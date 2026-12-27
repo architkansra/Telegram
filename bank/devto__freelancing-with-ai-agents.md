@@ -1,42 +1,63 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: A Practical Guide
+# How I Freelance With AI Agents (Without Losing the Craft)
 
-I have built a steady stream of freelance projects by integrating AI agents into my workflow. Below is the exact process I follow, the tools I rely on, and the trade‑off I manage every day.
+The first time I let an agent write a database migration for a client, I almost shipped a `DROP COLUMN` that would have nuked six months of analytics data. The diff looked clean. The tests passed. The only thing that saved me was a habit I had built years earlier: reading every line of a migration by hand before running it. That fifteen-minute review is the reason I still have that client.
 
-## 1. Choose a High‑Value Niche  
-I focus on tasks that are repetitive, data‑intensive, or require rapid turnaround — examples include draft blog outlines, code scaffolding, and basic legal research. By narrowing the scope, I can demonstrate measurable value to clients and command a higher rate.
+That incident shaped how I freelance with AI agents today. I use them heavily, I bill for the result, and I treat every generated artifact as a draft that has not earned trust yet.
 
-## 2. Set Up the Agent Stack  
-1. **Large Language Model** – I use OpenAI’s GPT‑4 via the API.  
-2. **Framework** – LangChain handles prompt chaining and memory.  
-3. **Vector Store** – Pinecone stores embeddings for context‑aware retrieval.  
-4. **Automation** – Zapier connects the agent to Google Sheets for order tracking and to Stripe for invoicing.  
+## What I actually delegate
 
-I spend roughly 3–5 hours initial setup, then maintain a minimal codebase that remains functional with occasional updates to the API key.
+I work mostly on small-to-mid SaaS builds and integrations, typically in Node/TypeScript and Python. My agent setup is three tools: Cursor for inline edits, Claude Code for repo-wide changes, and a small set of shell scripts that wrap `ripgrep`, `jq`, and `git` for tasks the models are bad at, like finding every call site of a renamed function.
 
-## 3. Build a Repeatable Service Package  
-- **Scope Definition** – A one‑page brief that lists deliverables, input format, and turnaround expectations.  
-- **Prompt Engineering** – I craft a base prompt that instructs the agent to produce clean, ready‑to‑use output (e.g., “Generate a 500‑word blog outline with H2 headings”).  
-- **Testing** – I run 20 sample inputs before delivering the first client project, ensuring consistency.  
+The work I hand off:
 
-## 4. Find and Onboard Clients  
-I list my services on platforms such as Upwork and Toptal, emphasizing the AI‑augmented nature of the work. My pitch includes concrete metrics: “Deliver a 1,000‑word article in under 2 hours with 95% accuracy on keyword placement.”  
+- Boilerplate: route handlers, form validation, CRUD endpoints, DTOs
+- Test scaffolding: Jest/Vitest unit tests, pytest fixtures, factory functions
+- Refactors with a clear mechanical spec: "rename `userId` to `accountId` across these 14 files"
+- Documentation drafts: README sections, OpenAPI descriptions, changelog entries
+- Glue code: mapping one JSON shape to another, writing small adapters
 
-When a client accepts, I send a short onboarding form (Google Forms) that captures the specific requirements and preferred output format. The data automatically populates a Zapier workflow that creates a new project folder in GitHub and triggers a Stripe invoice.
+The work I keep:
 
-## 5. Pricing and Contracts  
-My standard rate is $80 per hour or $300 per completed project, whichever is more appropriate. I require a 50% deposit before work begins and a clear revision clause. The contract is a simple PDF generated via DocuSign, ensuring legal enforceability without extensive negotiation.
+- Anything touching auth, billing, or data deletion
+- Schema design and migration review
+- Performance work where the bottleneck is unknown
+- Client-facing copy and UX decisions
+- Final code review and merge
 
-## 6. Workflow and Quality Control  
-1. **Input Reception** – Client submits the brief through the automated form.  
-2. **Agent Execution** – The LangChain script runs the prompt, retrieves relevant context from Pinecone, and returns the draft.  
-3. **Review** – I run a quick sanity check (≈10 minutes) to catch any hallucinations or formatting errors.  
-4. **Delivery** – The final file is sent via email and marked as paid in Stripe.  
+The split is not about prestige. It is about where a wrong answer is cheap to fix versus expensive. Generating a bad React component costs me ten minutes. Generating a bad Stripe webhook handler costs me a client and possibly a refund.
 
-## 7. Honest Limitation  
-The primary trade‑off is cost management. Each additional reasoning step in the agent increases API usage, which can raise expenses beyond the project budget. To mitigate this, I cap the number of internal tool calls and monitor usage daily, adjusting the prompt length when needed.
+## A concrete workflow: Stripe webhook endpoint
 
----
+A typical task lands like this: client wants a webhook that handles `invoice.paid`, `invoice.payment_failed`, and `customer.subscription.deleted`, updates a local `subscriptions` table, and emails the account owner on failure.
 
-By following these concrete steps — selecting a niche, assembling a reliable agent stack, packaging a repeatable service, and pricing transparently — I have turned AI agents into a sustainable freelance revenue stream. The process remains effective regardless of when the article is read, and the only ongoing challenge is balancing API costs against project scope.
+My sequence:
+
+1. I write a one-page spec myself: events, idempotency key, retry behavior, failure alerting. About 25 minutes.
+2. I ask the agent to scaffold the handler, Zod schema for the payload, and a test file with three happy paths and three failure cases. About 4 minutes of generation.
+3. I read the diff top to bottom. On a recent run, the agent used `invoice.lines.data[0].period.end` without guarding for an empty array. Fixed in two lines.
+4. I run the tests, then add two edge cases the agent missed: duplicate delivery and out-of-order events.
+5. I deploy to a staging endpoint and replay real events from the Stripe CLI.
+6. I write the client note and invoice.
+
+Total elapsed: roughly 2.5 hours. Before agents, the same task was a 5-6 hour job. I do not bill by the hour for this kind of work, so the speed is mine to keep.
+
+## Pricing and how I talk about it
+
+I price fixed-fee per feature, not per hour. A webhook endpoint like the above is $450-$650 depending on whether the client already has an email provider wired up. I do not discount because an agent helped. The client is paying for a working, reviewed, deployed result, not for keystrokes.
+
+What I do tell clients, plainly: "I use AI tooling to move faster on boilerplate, and I review everything by hand before it ships." That sentence has never cost me a deal. Hiding it has cost other freelancers deals, because clients notice when velocity is suspiciously high and quality is uneven.
+
+Two rules I hold myself to:
+
+- I never paste client code or data into a model I have not cleared with the client. For NDA-bound work I run a local model or redact aggressively.
+- I never bill for agent exploration time. If I spend an hour prompting and get nothing usable, that hour is on me.
+
+## Where agents still bite me
+
+The honest limitation: agents are confident about things they do not know, and the confidence is contagious. I have caught an agent inventing a `stripe.subscriptions.schedule` method that does not exist, and a `prisma.$transaction` option that is not in the version the client uses. The code compiles in the agent's head. It does not compile in mine.
+
+My defense is boring and effective: I run the code, I read the official docs for any API I have not touched recently, and I keep a "do not trust" list pinned in my notes. Right now that list has five entries: anything involving dates and timezones, anything involving money rounding, webhook signature verification, OAuth token refresh, and database transactions. Those five I write by hand every time.
+
+The trade-off I accept: I ship more features per week, but my review load went up, not down. The bottleneck moved from typing to reading. If I am tired or rushed
