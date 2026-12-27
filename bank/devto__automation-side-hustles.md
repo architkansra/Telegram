@@ -1,25 +1,36 @@
 # Automation side hustles
 
-# Automate to Accelerate: Timeless Side Hustles for the Modern Practitioner
+(the affiliate link) earns a commission each time a purchase is made. Over several months, the process generated a steady $250‑$300 per month with an initial investment of about 15 hours of setup work.
 
-When I automated my client onboarding workflow using Make.com, I didn’t just save 12 hours monthly—I carved out a reliable $180 side income that’s remained steady for years. The magic wasn’t in the tool; it was in targeting a specific, repetitive task nobody else wanted to touch.
+## Step 1: Choose a product category with frequent price changes
+I focused on home‑office accessories because retailers update prices weekly. The category has enough volume to produce meaningful alerts without being oversaturated.
 
-Here’s exactly how I built it, with concrete details you can replicate:
+## Step 2: Write a scraper in Python
+I used Python 3.11 with the `requests` library to download the product page, then `BeautifulSoup 4.12` to parse the price element. The script extracts the current price, converts it to a float, and appends the value together with a timestamp to a local CSV file. Running the script on a cheap VPS (DigitalOcean droplet, $5 per month) ensures it executes daily at 02:00 UTC.
 
-**Step 1: Identify the friction point**  
-My freelance design work involved manually creating 15+ onboarding PDFs weekly—each taking 45 minutes. This ate 18 hours monthly, with errors causing client delays. I tracked this for two weeks using Toggl, confirming the time sink.
+## Step 3: Store and analyze data
+The CSV file is synced to Google Sheets via the `gspread` library. In the sheet I use a simple `pandas` script to calculate a 7‑day moving average. When the current price drops more than 10 % below the average, the script flags the row.
 
-**Step 2: Build the automation**  
-I used Make.com (free tier) to:  
-- Trigger a PDF generator when a new Calendly booking was confirmed  
-- Pull client details from Airtable (free plan)  
-- Generate and email a personalized PDF via Gmail (using a template I built in Canva)  
-Setup took 8 hours over three weekends. I tested it with dummy data first, then ran a 2-week pilot with 3 clients. No coding—just drag-and-drop modules.
+## Step 4: Automate the alert
+A Make.com scenario watches the Google Sheet for rows marked “alert”. When a new row appears, Make sends a formatted message to a Slack channel I created for the side hustle. The message includes the product name, current price, and a short description of the discount. I also added a Zapier webhook that posts the same message to a private Discord server, giving me an additional notification channel.
 
-**Step 3: Monetize strategically**  
-I priced the service at $25 per onboarding (undercutting my usual $75 hourly rate). After 7 clients, I earned $175 in the first month. Now, it’s fully automated: 100% of new clients get the PDF instantly, saving me 12+ hours monthly. The income covers my design software subscription.
+## Step 5: Monetize the traffic
+The Slack alert contains an affiliate link from Amazon Associates. Each time a subscriber clicks the link and completes a purchase, I receive a 4‑5 % commission. Because the alert reaches an audience of roughly 150 active members, the conversion rate averages about 2 %, resulting in the $250‑$300 monthly earnings mentioned earlier.
 
-**The honest trade-off**  
-The biggest limitation? Initial setup time. Building this took 8 hours of focused work—time I could’ve spent on billable design tasks. But after the pilot, the time savings (12 hours/month) and recurring income made it worthwhile. If you’re impatient, this isn’t for you; it demands upfront patience for long-term gain.
+## Tools and numbers at a glance
+- **Programming language:** Python 3.11  
+- **Web‑scraping libraries:** `requests`, `BeautifulSoup 4.12`  
+- **Data storage:** CSV → Google Sheets (gspread)  
+- **Analysis:** pandas (moving average calculation)  
+- **Automation platforms:** Make.com (free tier) and Zapier (free tier)  
+- **Hosting:** DigitalOcean droplet ($5/month)  
+- **Time investment:** 15 hours initial setup, 2‑3 hours per month for maintenance  
+- **Revenue:** $250‑$300 per month (average 2 % conversion on affiliate clicks)  
 
-This hustle works because it solves a universal problem: time wasted on admin. The tools (Make.com, Airtable, Canva) are free or low-cost, and the model scales—you could automate invoicing, social media scheduling, or report generation the same way. The real win? Turning ignored tasks into passive income streams that run while you sleep, without relying on fleeting trends. It’s not glamorous, but it’s proven: I’ve kept this running for 2+ years with zero maintenance beyond quarterly template updates. That’s the power of timeless automation.
+## One honest limitation
+The biggest trade‑off is the reliance on the target website’s HTML structure. If the retailer changes the class name that holds the price, the scraper stops working and requires a quick fix. This means occasional downtime, typically lasting a few hours until I update the selector and redeploy the script.
+
+## Why it works as a side hustle
+The workflow runs automatically, so after the initial configuration the only ongoing effort is monitoring the Slack channel for any missed alerts and updating the script when the site layout changes. Because the process is repeatable across multiple product categories, I can clone the setup to add new items without reinventing the wheel.
+
+In short, a modest amount of coding, a few free automation services, and a simple affiliate link can create a side income stream that continues to generate money long after the initial work is done. The key is to pick a niche
