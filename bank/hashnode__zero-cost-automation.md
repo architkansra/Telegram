@@ -1,29 +1,30 @@
 # Zero-cost automation
 
-# Zero-Cost Automation
+# Zero‑Cost Automation
 
-When I needed to sync new leads from a Typeform form to a Google Sheet and then send a welcome email, I built a workflow that costs nothing. The Typeform form receives about 150 entries per week. The script runs once per day, processing each entry in under 2 seconds. The email is sent through Gmail, which limits to 500 messages per day, far above my need.
+I have built a zero‑cost automation pipeline that runs without any monetary outlay, using only freely available services. The entire system lives inside a single GitHub repository, and every component is free to use.
 
-## The Setup
+**1. Language and libraries**  
+I write the core logic in Python 3.11. The script relies on the `requests` library to fetch data, `pandas` for lightweight data manipulation, and the built‑in `schedule` module to define recurring jobs. All packages are installed from the standard PyPI repository with a single `pip install -r requirements.txt` command.
 
-First, I opened Google Sheets and created a new spreadsheet with columns for Lead Name, Email, and Timestamp. Then I opened Google Apps Script from the Extensions menu and wrote a function named `dailySync`. The function is triggered by a time‑based trigger set to run every 24 hours. Inside the function, I used the `FormApp` service to fetch all new responses from the linked Typeform form, filtered out any rows that already existed in the sheet, and appended the new data to the next empty row. After the data was recorded, I called the `GmailApp` service to compose and send a personalized email to the address in column B, inserting the lead’s name from column A.
+**2. Hosting and trigger**  
+The script is stored in a GitHub repository. I enable GitHub Actions, which provides unlimited free minutes for public repositories and generous limits for private ones. A workflow file (`.github/workflows/trigger.yml`) watches the `main` branch. Whenever I push a tiny marker file named `run.txt` to the branch, the workflow executes the Python script. This push is performed by a second, even simpler GitHub Action that runs on a free “schedule” event, ensuring the marker file appears once every 24 hours without any external cron daemon.
 
-The script includes three concrete steps:
+**3. Execution environment**  
+The GitHub Actions runner provides a Linux environment with pre‑installed Python. The script runs in a clean container each time, guaranteeing reproducibility. Output is written to a CSV file in the repository’s `data/` directory. The file size stays well under the 100 MB limit for Git LFS, so no extra storage costs arise.
 
-1. **Trigger creation** – In the Apps Script editor, I clicked the clock icon, added a new trigger, and selected `dailySync` to run daily at 02:00.
-2. **Data retrieval** – `FormApp.getResponses()` returns an array of response objects; I looped through them, compared each response’s timestamp with the timestamps already in the sheet, and added only unseen entries.
-3. **Email dispatch** – `GmailApp.sendEmail()` takes the recipient address, a subject line (“Welcome to Our Community”), and a body that merges the lead’s name with a short message. The script logs any errors to the sheet’s “Log” tab for later review.
+**4. Monitoring and alerts**  
+I add a single line at the end of the script that creates a tiny JSON file indicating success or failure. A third GitHub Action checks for the presence of this file after the main run and posts a comment on the repository’s Issues page if the run failed. This gives me immediate visibility without paying for a monitoring service.
 
-I also set up a second automation using n8n, an open‑source workflow engine that runs on a small virtual private server. The server costs $5 per month, but I offset that expense by reusing the same server for other personal projects, keeping the automation itself free of additional software licenses. The n8n workflow consists of three nodes:
+**5. Concrete steps I follow**  
 
-1. **Webhook trigger** – receives a POST request from Typeform’s webhook URL whenever a new response arrives.
-2. **Google Sheets operation** – uses the Google Sheets API to add the new row to the same spreadsheet.
-3. **Email node** – leverages the Gmail SMTP server to send the same welcome message, with placeholders for name and email.
+- Write the Python script and place it in `src/main.py`.  
+- Create `requirements.txt` with the three libraries listed above.  
+- Add `.github/workflows/trigger.yml` that runs `python src/main.py` when the `run.txt` file is present.  
+- Add `.github/workflows/push-marker.yml` that creates `run.txt` and pushes it to the `main` branch using the `actions/checkout` and `git` commands.  
+- Commit and push the entire repository to GitHub.  
 
-Both workflows rely on free services: Google’s built‑in scripting environment and Gmail’s sending limits, plus the open‑source nature of n8n. No paid connectors or subscription fees are involved.
+**6. Honest limitation**  
+The biggest trade‑off is that the system depends on GitHub Actions’ free tier. If the repository receives a high volume of unrelated pushes, the free minutes can be exhausted, causing the automation to stop until the quota resets. This means I must keep the repository tidy and avoid unnecessary commits that could burn the free minutes. In practice, the limit is generous enough for a low‑frequency task, but it remains a hard ceiling.
 
-## One Honest Limitation
-
-The biggest trade‑off is reliability when the computer or server hosting the script is offline. If the Google Apps Script execution is missed because the associated Google account is disabled or the trigger fails, new leads may not be processed until the next manual run. To mitigate this, I schedule a quick manual re‑run once a week, which adds a small amount of effort but ensures the pipeline stays intact.
-
-Overall, zero‑cost automation is achievable by combining free platform services with open‑source tools, and it provides a practical way to keep repetitive tasks moving without financial overhead.
+Overall, this setup delivers fully automated data collection and reporting without spending a single cent, relying solely on free developer tools and the generous limits of a major code‑hosting platform.

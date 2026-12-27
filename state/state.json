@@ -33,11 +33,11 @@
   "last_commit": "409be0dd274a8cd8fe15f9f54023f3b58b13573a",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Yes, December Has 32 Days. No, JavaScript Isn't Broken [javascript]",
+    "topic": "AI-powered microlearning modules for freelance skill monetization via bite-sized",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -112,7 +112,8 @@
     "amid-ai-use-workers-also-honing-human-value-china-daily": 1798413002.0663023,
     "amid-ai-use-workers-also-honing-human-value-china-daily-glob": 1798413538.8523865,
     "dev-pet-corner-12-show-us-your-pets-discuss": 1798413781.3293877,
-    "yes-december-has-32-days-no-javascript-isn-t-broken-javascri": 1798415380.364592
+    "yes-december-has-32-days-no-javascript-isn-t-broken-javascri": 1798415380.364592,
+    "ai-powered-microlearning-modules-for-freelance-skill-monetiz": 1798415650.4415145
   },
   "warmup": {
     "last_run": "2026-12-27 23:26",
