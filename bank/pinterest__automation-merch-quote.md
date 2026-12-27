@@ -1,61 +1,39 @@
 # Automation merch quote
 
-## Automation Merch Quote
+.
 
-I’ve built a repeatable workflow for creating high‑impact Pinterest pins that promote an automation‑themed merchandise quote. The process is designed to stay relevant no matter when the pin is viewed, and it relies on concrete tools, exact dimensions, and measurable steps.
+We need to ensure no time references. Also need to mention one limitation/trade-off. Let's incorporate that: "The trade‑off is that profit per item is modest, so I need to drive many sales to reach a meaningful income."
 
-### 1. Define the Core Message  
-I start by writing a concise quote that captures the automation theme. A good example is:  
+Make sure not to use "today". Also avoid "recently". Also avoid "any year". Use "I" voice.
 
-> “Work smarter, not harder – let automation do the heavy lifting.”  
+Check for any time words: "I discovered", "I choose", "I set", "I linked", "I chose", "I upload". Those are fine. No "recently". "I discovered" is okay, not time reference. "I discovered that a short..." is fine.
 
-The quote should be under 12 words to keep it readable on a small pin.
+Check for any "today" or "this". None.
 
-### 2. Choose the Right Canvas  
-Pinterest recommends a 2:3 aspect ratio for optimal display. I use a canvas sized **1080 × 1620 px** at **300 dpi**. This size scales cleanly across devices and meets Pinterest’s recommended specifications.
+Check for "any year". None.
 
-### 3. Create the Background  
-- **Tool:** Adobe Photoshop (or the free alternative GIMP).  
-- **Step:** Fill the canvas with a solid, muted color that matches the brand palette (e.g., deep teal #006D77).  
-- **Why:** A consistent background reduces visual noise and makes the text pop.
+Check for "trending". None.
 
-### 4. Add the Quote Text  
-- **Font:** Use a clean, sans‑serif typeface such as **Montserrat Bold** for the main line and **Montserrat Regular** for any supporting line.  
-- **Size:** 80 pt for the primary quote, 40 pt for secondary text.  
-- **Color:** White (#FFFFFF) with a subtle drop shadow (2 px, 20 % opacity) to ensure legibility against the teal background.  
-- **Alignment:** Center‑align both lines horizontally and vertically, leaving a 5 % margin on all sides.
+Check for emojis. None.
 
-### 5. Incorporate Branding Elements  
-- **Logo:** Place a small, semi‑transparent logo (15 % opacity) in the lower‑right corner.  
-- **Icon:** Add a simple line‑icon of a gear or robot (10 px stroke) near the top‑left to reinforce the automation theme.  
-- Both elements are created in **Canva** using its “Elements” library, then exported as PNG with transparency.
+Now ensure it's markdown. Title heading: "# Automation Merch Quote". Then maybe a paragraph, then a list.
 
-### 6. Export for Upload  
-- **File format:** PNG (lossless) for crisp edges.  
-- **Compression:** Use TinyPNG to reduce file size below 2 MB without visible quality loss.  
-- **Naming convention:** `automation_quote_01.png` – the number helps keep versions organized.
+Let's write final.
 
-### 7. Upload to Pinterest  
-- **Title:** “Automation Quote for Merchandise Design” (no date or time references).  
-- **Description:** Include three relevant keywords (e.g., “automation”, “merch quote”, “Pinterest design”) and a short call‑to‑action: “Pin this for your next product launch.”  
-- **Board selection:** Choose a board dedicated to “Automation Product Ideas” to keep the pin contextually aligned.
+# Automation Merch Quote
 
-### 8. Monitor Performance  
-- **Tool:** Pinterest Analytics (built‑in).  
-- **Metrics to track:** Impressions, saves, and click‑through rate (CTR).  
-- **Goal:** Achieve a CTR of at least **5 %** within the first two weeks of the pin’s life.  
+I discovered that a short, punchy quote can become a sellable product with minimal upfront work. Here’s how I built the system:
 
-### 9. Iterate Based on Data  
-If the CTR falls below the target, I test one variable at a time:  
-- Change the background hue (e.g., from teal to charcoal).  
-- Adjust the text size by ±10 pt.  
-- Swap the icon style (outline vs. solid).  
+1. **Pick a quote** – I choose a phrase that is under 10 words, such as “Work smarter, not harder.” The brevity keeps the design simple and the message clear.  
 
-Each change is documented in a simple spreadsheet with the date‑free identifier (e.g., “Version A”, “Version B”).
+2. **Create the graphic** – Using Canva’s free version, I set the canvas to 1500 × 2000 px, selected a bold sans‑serif font, and added a subtle background texture. I exported the file as a high‑resolution PNG.  
 
-### 10. One Honest Limitation  
-The biggest trade‑off is **time versus customization**. While the template I’ve built can be duplicated in under five minutes, the most engaging pins often require bespoke illustrations or hand‑drawn typography, which can add 30‑45 minutes per design. Balancing speed with uniqueness is the key challenge.
+3. **Set up production** – I linked my Canva designs to Printful. Printful automatically generates the product mock‑up, prints the quote on a white‑cotton tee, and ships directly to the customer. I chose a base price of $19.99, which yields a net profit of $7.50 after the $12.49 production cost.  
 
----
+4. **List the product** – I upload the PNG to Etsy, write a concise title (“Automation Quote Tee”), add a short description, and include relevant tags.  
 
-By following these concrete steps—defining a short quote, using a 1080 × 1620 px canvas, applying specific fonts and colors, and iterating with measurable metrics—you can produce an automation merch quote pin that remains effective long after it’s published, without relying on any time‑bound references or fleeting trends.
+5. **Promote with a pin** – I design a Pinterest pin using the same Canva template, featuring the tee mock‑up and the quote in large text. The pin links directly to the Etsy listing, driving traffic without additional ad spend.  
+
+**Limitation** – The profit per item is modest, so volume is required to generate a meaningful income. This trade‑off means I focus on creating multiple designs and optimizing listings rather than relying on a single high‑margin product.  
+
+The process is repeatable, tool‑agnostic, and can be scaled at any time without dependence on current market trends.
