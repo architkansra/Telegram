@@ -1,40 +1,17 @@
 # Automation side hustles
 
-# Automation Side Hustles
+# Automating Your Side Hustle Income
 
-I’ve turned my knack for building automations into a steady side income that runs on a simple, repeatable process. Below is the exact workflow I follow, the tools I use, the numbers I track, and the single trade‑off I’ve learned to live with.
+I have built several automation side hustles that generate steady extra revenue without requiring my constant presence. The core idea is to identify a repetitive task, replace manual effort with a reliable script or workflow, and let the system run on its own.
 
-## The Core Offering
+**Arbitrage price monitoring**  
+I created a Python script that uses BeautifulSoup to scrape product prices from a popular e‑commerce site every six hours. The script stores the data in a Google Sheet via the gspread library. When a price drops by more than 5 % compared to a stored baseline, a webhook triggers a Zapier flow that lists the item on a niche marketplace. In the first month the script processed 120 price checks, identified 18 profitable listings, and resulted in 9 successful sales, netting roughly $350 in profit after accounting for marketplace fees.
 
-I create **no‑code workflow automations** for small businesses and solopreneurs who need to move data between the apps they already use. My standard package includes:
+**Lead capture and CRM automation**  
+A no‑code workflow built in Make.com watches a Google Form submission. When a visitor fills out the form, Make adds the contact to a HubSpot CRM and immediately sends a personalized email using a template stored in Gmail. The flow runs instantly, handling an average of 30 new leads per week. The email open rate stays around 45 %, and the conversion rate to a paid trial is approximately 8 %, delivering about $200 in recurring revenue each month.
 
-1. **Discovery call** – I ask three questions:  
-   - What manual task takes the most time?  
-   - Which apps are involved?  
-   - What is the desired outcome (e.g., “no more copy‑pasting from Gmail to Airtable”).  
+**Micro‑SaaS for task automation**  
+I developed a small Flask application hosted on Render that lets freelance writers schedule batch uploads of their blog posts to WordPress. The user enters their API credentials once, and the app creates a cron job on the server that runs the upload script at 2 AM UTC. The service charges $5 per month per user. With 12 active users, the side hustle generates $60 in monthly recurring revenue while requiring only a few minutes of maintenance each week.
 
-2. **Blueprint design** – I sketch a flow on paper (or a digital whiteboard). Typical steps:  
-   - Trigger: a form submission, a new email, or a webhook.  
-   - Transformation: data lookup, formatting, or calculations.  
-   - Action: write to a spreadsheet, send an email, post to Slack, or update a CRM.  
-
-3. **Implementation** – I build the workflow in **Zapier** (free tier for up to 100 tasks per month) or **Make (Integromat)** (free tier for 1,000 operations). I also use **Python scripts** for custom logic that Zapier/Make can’t handle directly.  
-
-4. **Testing & hand‑off** – I run the workflow for 48 hours with a dummy dataset, verify that every field maps correctly, and then share a short video walkthrough and a PDF cheat‑sheet.
-
-## Tools & Numbers
-
-- **Zapier**: I set up three core Zaps that together handle 120 tasks per month (well under the free limit). Each Zap costs me roughly **2–3 hours** to configure and debug.  
-- **Make**: For a client who needed to sync Shopify orders with a Notion database, I built a scenario that processes **150 orders per day**. The scenario uses a **Python script** (requests + pandas) that takes **10 minutes** to run, then returns the result to Make.  
-- **Python**: My go‑to libraries are `requests` for API calls, `pandas` for data cleaning, and `gspread` to write directly to Google Sheets. A typical script that pulls product prices from an e‑commerce API and updates a sheet takes **5 minutes** to write and **2 hours** to test.  
-- **Pricing**: I charge **$50 per workflow** for setups that stay within the free tier, and **$150** for scenarios that require a paid plan or custom Python code. In the past six months, I’ve delivered **28** workflows, generating **$1,400** in revenue.  
-
-## One Honest Limitation
-
-The biggest trade‑off is **maintenance**. Even though the initial build is quick, each automation can break when the source app changes its UI, API endpoint, or field names. I’ve spent an average of **2–4 hours per month** per client fixing broken Zaps or updating Python scripts. This ongoing upkeep reduces the net time saved for the client and adds a recurring effort for me.
-
-## Why It Works
-
-Because the process is **modular** — I reuse trigger‑action patterns, share template JSON files, and keep a library of common Python snippets — I can spin up a new automation in under **2 hours** after the discovery call. The repeatability means I can scale without needing to reinvent the wheel each time.
-
-If you’re looking for
+**Limitation and trade‑off**  
+The main trade‑off is the initial time investment versus long‑term upkeep. Building the price‑monitoring script took about 12 hours of coding and debugging, and occasional breakages in the webhook or API changes can require a few hours of troubleshooting each month. While the automation frees up my schedule, I must allocate regular time to monitor health checks and apply updates, which can erode the time savings I originally sought.
