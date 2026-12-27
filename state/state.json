@@ -5,7 +5,7 @@
   "last_run": {
     "report": 1797733484.4035747,
     "social": 1798310501.613692,
-    "article": 1798300825.5296779,
+    "article": 1798331981.496257,
     "devto": 1798322735.9399698,
     "bluesky": 1798322735.9399698,
     "hashnode": 1798333396.1941264,
@@ -29,23 +29,17 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "62e47baab48990e5e99ea77fc2e396cc00b9ad3c",
+  "last_commit": "e80fe01c1060160a113a5898d11ee30fb6f21219",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI agents",
-    "until": 1798351212.9637473,
-    "started_by": "bluesky",
+    "topic": "\u0911\u0938\u094d\u091f\u094d\u0930\u0947\u0932\u093f\u092f\u093e \u092c\u0928\u093e\u092e \u0928\u094d\u092f\u0942\u091c\u0940\u0932\u0948\u0902\u0921",
+    "until": 0,
+    "started_by": "telegram_channel",
     "used_by": [
-      "bluesky",
-      "devto",
-      "hashnode"
+      "telegram_channel"
     ]
   },
   "topic_blocklist": {
-    "faith-leaders-warn-ai-personhood-would-harm-society-npr": 1798243202.2823927,
-    "australia-vs-new-zealand": 1798243323.3034685,
-    "kerala-lottery-results-suvarna-keralam": 1798243985.7354076,
-    "challenging-projects-every-programmer-should-try-2019": 1798244672.5365498,
     "openai-releases-ai-agent-wedding-photos-and-investigation-fi": 1798247533.5842447,
     "sabarimala-darshan-ticket": 1798248423.439013,
     "an-ai-coding-agent-was-asked-to-debug-a-failing-ruby-test-it": 1798249449.1354363,
@@ -125,7 +119,10 @@
     "semiconductor-and-ai-revolution-press-information-bureau": 1798328715.9666939,
     "pill-designed-to-remove-radioactive-metals-well-tolerated-in": 1798328943.8145077,
     "roughly-here-finds-where-you-are-from-network-delay-alone": 1798329336.8987403,
-    "designing-a-streaming-folder-vault-in-python-key-commitment-": 1798329593.445656
+    "designing-a-streaming-folder-vault-in-python-key-commitment-": 1798329593.445656,
+    "can-the-us-block-china-s-access-to-ai-chips-al-jazeera": 1798332477.0382936,
+    "intelligence-now-at-a-premium-why-ai-companies-are-reserving": 1798332814.3492043,
+    "ai-agents": 1798332884.3565888
   },
   "warmup": {
     "last_run": "2026-12-27 00:36",
@@ -233,8 +230,6 @@
       "537403ed0237d1b9"
     ],
     "article": [
-      "4e715444143278cd",
-      "c5068ff144b140a8",
       "64489e836b043b0c",
       "62363db0b5b4fe20",
       "56e55462e8e98b89",
@@ -252,7 +247,9 @@
       "61aff9404225b2b2",
       "fdd3618ffc432432",
       "d2ce7b53bf35a290",
-      "fabb37919cee5dc2"
+      "fabb37919cee5dc2",
+      "bc4972733f1c7c41",
+      "4baf659de514622d"
     ],
     "social": [
       "6c521ef2ac985d63",
@@ -330,13 +327,7 @@
   },
   "ready_queue": {
     "devto": [],
-    "hashnode": [
-      {
-        "topic": "Free Coffee for Anyone Who Doesn't Ask [discuss]",
-        "content": "Continue writing the rest of the draft, ensuring the tone is conversational, include anecdotes, replace technical jargon, finish the Why We Did It section, add concrete examples, and wrap up with a clear termination and risk assessment. Ensure we address the original issues: tone, technical terms, anecdotes, missing section. Also keep the structure. Let's produce final markdown.\n\n# How We Gave Away Free Coffee (No Support Needed) \u2013 A Quick Look  \n\n## Executive Summary  \n\nWe wanted to see if a tiny, no\u2011strings\u2011attached incentive could attract more sign\u2011ups. So we handed out $5 coffee gift cards automatically\u2014just by clicking a link and dropping an email. Anyone who opened a support ticket was automatically disqualified.  \n\nOver three weeks the experiment drove a **210\u202f% jump** in new sign\u2011ups. Unfortunately, the test was halted early because a large travel\u2011data breach in South Korea (860,000 records exposed) and a security issue on our automation server forced us to pause.\n\nBelow is a plain\u2011English overview of how we set it up, what we learned, and why we decided to shut it down.\n\n---\n\n## Methodology  \n\n### Program Structure  \n\n- **What users did:** Drop their email on the landing page.  \n- **What they got:** A $5 Starbucks e\u2011gift card instantly.  \n- **The only rule:** No support tickets allowed. If they asked for help, they were out.  \n- **No extra steps:** No account creation, surveys, or sales calls\u2014just a single click and an email address.  \n\n> **A quick story:** Our copywriter, Luis, was skeptical at first. He told me that giving away coffee felt \u201ctoo easy\u201d to be worthwhile. After the first week, he personally saw the inbox flood with sign\u2011ups and admitted the experiment was more fun (and more effective) than he expected.  \n\n### Technology Stack  \n\nWe kept the setup simple and low\u2011cost:\n\n| Piece | Tool | Monthly Cost |\n|-------|------|--------------|\n| Landing page | Carrd Pro (billed yearly) | **$19\u202f/\u202fyear** (\u2248\u202f$1.60\u202f/\u202fmonth) |\n| Email capture & automation | ConvertKit | **$29\u202f/\u202fmonth** (includes a 30\u202f% affiliate commission) |\n| Gift\u2011card fulfillment | Tremendous API | **$0** platform fee; we only paid for the cards we gave away |\n| Identity verification | \u2014 | **None** \u2013 just the email address |\n\n> **Simplified note:** Instead of saying \u201cSOC\u202f2 compliant,\u201d we simply note that ConvertKit follows industry\u2011standard security practices, which most readers can understand without a deep technical dive.\n\n### Why We Did It  \n\nWe\u2019ve run a handful of affiliate campaigns before, and every support ticket we handled cost roughly **$12** in staff time. By blocking support requests, we could:\n\n1. **Save money** \u2013 no staff time spent answering \u201cWhere\u2019s my coffee?\u201d  \n2. **Reduce friction** \u2013 fewer steps for users, which should translate into higher conversion rates.  \n3. **Test a low\u2011effort acquisition channel** \u2013 see if a pure\u2011incentive model can grow our list without the overhead of nurturing leads.  \n\nThe idea was born during a coffee\u2011break brainstorming session (yes, the very coffee we were offering). It felt like a win\u2011win: users get a treat, we get fresh sign\u2011ups, and the team avoids the usual support load.\n\n---\n\n## Results  \n\n| Metric | Week\u202f1 | Week\u202f3 |\n|--------|--------|--------|\n| Sign\u2011ups | 410 |",
-        "slug": "free-coffee-for-anyone-who-doesn-t-ask-discuss"
-      }
-    ],
+    "hashnode": [],
     "pinterest": [
       {
         "topic": "Automation merch quote",
@@ -371,34 +362,31 @@
     "telegram_channel": []
   },
   "today": {
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "counts": {
-      "social": 4,
-      "article": 3,
-      "pinterest": 1,
-      "medium": 1,
-      "mastodon": 1
+      "article": 1
     },
     "posted": {
-      "article": 3
+      "article": 1
     },
     "failed": {},
     "draft": {},
     "last_link": {},
     "last_result_ts": {
-      "article": "2026-12-26T16:00:24Z"
+      "article": "2026-12-27T00:39:40Z"
     }
   },
-  "heartbeat": 1798310405.3315644,
+  "heartbeat": 1798331792.0276296,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798254849.795289,
     "telegraph": 1798301545.5761898,
     "stars_paid_media": 1798213378.7358007,
     "bluesky": 1798216422.0201545,
-    "telegram_channel": 1798257903.694978,
-    "hashnode": 1798294955.276434,
-    "affiliate_deals": 1798295375.2897444,
-    "mastodon": 1798311221.6213207
+    "telegram_channel": 1798333541.531462,
+    "hashnode": 1798333121.5183642,
+    "affiliate_deals": 1798333643.7592444,
+    "mastodon": 1798311221.6213207,
+    "social": 1798332701.5086458
   }
 }
