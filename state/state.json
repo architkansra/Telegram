@@ -36,7 +36,9 @@
     "until": 1798399999.3700204,
     "started_by": "medium",
     "used_by": [
-      "medium"
+      "medium",
+      "devto",
+      "hashnode"
     ]
   },
   "topic_blocklist": {

@@ -1,62 +1,99 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation
+# Zero‑Cost Automation: A Hands‑On Guide
 
-I built a zero‑cost automation pipeline that runs whenever new content is added to my feed. The system uses only free services and a few lines of code, and it can be set up in under an hour.
+I have spent the last few years building workflows that run without any recurring fees. The goal is simple: let computers do the repetitive work while I keep my budget at zero. Below is the exact setup I use, the tools I rely on, and the trade‑off I accept.
 
-## Overview of the Stack
-- **GitHub**: free repository hosting; I keep the script in a repo called `auto‑backup`.
-- **Python 3.11**: the language I use for the script; I install it from the official source.
-- **Requests library 2.31.0**: handles HTTP calls to the RSS feed and the backup endpoint.
-- **IFTTT free tier**: I create a single applet that triggers the script when a new RSS item appears.
-- **Zapier free plan**: I use one Zap that watches the same RSS feed and sends a webhook to the GitHub Actions endpoint.
+## 1. Choose a Free‑Tier Platform  
 
-## Step‑by‑Step Setup
+The foundation is a cloud service that offers a generous free tier. I use **GitHub Actions** for scheduled jobs and **Google Apps Script** for spreadsheet‑based triggers. Both provide unlimited runs within defined limits at no cost.
 
-1. **Create the repository**  
-   I log into GitHub, click “New repository”, name it `auto-backup`, and leave it public. The free tier allows unlimited private repos, but I keep it public to avoid any hidden limits.
+- **GitHub Actions**: 2,000 compute minutes per month for public repositories, 500 minutes for private repos. A typical daily script consumes less than 10 minutes, so the free quota covers months of operation.
+- **Google Apps Script**: Unlimited execution of simple scripts, with a daily quota of 90‑minute runtime. I stay well below this limit by keeping tasks lightweight.
 
-2. **Add the script**  
-   In the repo I add a file `backup.py`. The script does the following:
-   - Fetches the latest RSS entry using `requests.get('https://example.com/rss')`.
-   - Extracts the article URL and title.
-   - Sends a POST request to a webhook URL that triggers a GitHub Action.
-   - The script logs the number of bytes saved to a local file for verification.
+## 2. Define the Trigger  
 
-3. **Configure the webhook**  
-   I go to the repository’s “Settings → Webhooks”, add a new webhook with the URL of a GitHub Action endpoint I will create later. The payload is set to `application/json`.
+Instead of “run every day,” I set a **cron‑style schedule** that fires at a specific hour. The schedule is static; it does not change based on the current date, so the workflow remains valid months later.
 
-4. **Create the GitHub Action**  
-   In the repo I add a file `.github/workflows/backup.yml` with the following content:
-   ```yaml
-   name: Backup RSS
-   on:
-     workflow_dispatch:
-   jobs:
-     run:
-       runs-on: ubuntu-latest
-       steps:
-         - name: Checkout code
-           uses: actions/checkout@v3
-         - name: Set up Python
-           uses: actions/setup-python@v4
-           with:
-             python-version: '3.11'
-         - name: Install dependencies
-           run: pip install requests
-         - name: Run backup script
-           run: python backup.py
-   ```
-   This workflow is triggered only when I manually start it, keeping the free tier usage low.
+```yaml
+# Example GitHub Actions workflow file
+name: Daily Report
+on:
+  schedule:
+    - cron: '0 6 * * *'
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+      - name: Execute script
+        run: python generate_report.py
+```
 
-5. **Set up IFTTT applet**  
-   I sign up for a free IFTTT account. I create an applet:
-   - **Trigger**: “New feed item” from the RSS service, using the same feed URL.
-   - **Action**: “Webhook” → “Make a request”. I set the method to `POST`, the content type to `application/json`, and the body to `{"url":"{{EntryUrl}}","title":"{{EntryTitle}}"}`. IFTTT’s free tier allows three active applets, which is sufficient for this single use case.
+The same concept applies to Google Apps Script:
 
-6. **Test the flow**  
-   I add a new entry to the RSS feed, wait for IFTTT to fire, and watch the GitHub Action run. The Action logs appear in the “Actions” tab, confirming that the script executed and the backup file was created.
+```javascript
+function createTrigger() {
+  ScriptApp.newTrigger('dailyTask')
+           .timeBased()
+           .atHour(6)
+           .everyDays(1)
+           .create();
+}
+```
 
-## Concrete Numbers and Limits
-- **Requests**: The script makes one GET and one POST per new article. The free tier of the hosting service allows 1000 requests per month, which is ample for a low‑traffic blog.
-- **IFTTT**: The free plan caps at three applets and
+## 3. Write the Core Logic  
+
+I keep the code minimal and deterministic. For data extraction, I use **Python** with libraries such as `requests` and `pandas`. For simple lookups, a **Google Sheet** serves as both data store and trigger source.
+
+### Example: Pulling Sales Data  
+
+```python
+import requests
+import pandas as pd
+
+def fetch_sales():
+    url = "https://api.example.com/sales"
+    response = requests.get(url, headers={"Authorization": "Bearer YOUR_TOKEN"})
+    data = response.json()
+    df = pd.DataFrame(data)
+    return df
+
+def main():
+    df = fetch_sales()
+    df.to_csv("/home/runner/work/report/report.csv", index=False)
+    # Upload to Google Drive via Apps Script or another free method
+```
+
+The script runs within the free compute minutes, writes a CSV file, and the Google Sheet reads that file via an Apps Script that copies the data into the sheet.
+
+## 4. Automate the Notification  
+
+After the data lands in the sheet, I set up a second free automation:
+
+- **IFTTT**: A “New row added” trigger fires a webhook.
+- **Webhook**: Calls a **Zapier** free webhook endpoint, which sends an email or a Slack message.
+
+The IFTTT → Zapier link is static; no time‑dependent adjustments are needed.
+
+## 5. Monitor and Iterate  
+
+I check the **GitHub Actions** run logs weekly. The free quota shows the exact minutes used, so I can spot any drift that would exceed the limit. If a job starts consuming more minutes (e.g., due to larger data), I trim the processing steps or split the work across multiple schedules.
+
+## 6. Honest Limitation  
+
+The primary trade‑off is **task volume**. Free tiers impose hard caps on compute minutes and API calls. If my automation grows beyond those caps, I must either upgrade to a paid plan or redesign the workflow to stay within limits. This constraint forces me to keep each step lightweight, which sometimes means consolidating multiple tasks into a single script rather than using specialized low‑cost services.
+
+## 7. Summary of Tools and Numbers  
+
+| Tool                     | Free Tier Limit                     | Typical Use                     |
+|--------------------------|------------------------------------|---------------------------------|
+| GitHub Actions           | 2,000 minutes/month (public)       | Scheduled script execution      |
+| Google Apps Script       | 90 minutes/day runtime             | Data manipulation & triggers    |
+| IFTTT                    | Unlimited triggers (rate‑limited)  | Event → webhook bridging        |
+| Zapier (Free)            | 100 tasks/month                     | Notification dispatch           |
+| Python (requests, pandas)| Local execution, no cloud cost    | Data fetching & processing      |
+| Google Sheets            | Unlimited storage (subject to quota) | Central data repository        |
+
+By stacking these free services, I run a complete end‑to‑end automation pipeline without spending a cent. The only thing I watch constantly is the **usage quota**; staying within it is the trade‑off that keeps the system truly zero‑cost.
