@@ -4,8 +4,8 @@
   "pending": [],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798310501.613692,
-    "article": 1798300825.5296779,
+    "social": 1798336950.1994007,
+    "article": 1798336633.5701659,
     "devto": 1798322735.9399698,
     "bluesky": 1798322735.9399698,
     "hashnode": 1798333396.1941264,
@@ -29,7 +29,7 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "62e47baab48990e5e99ea77fc2e396cc00b9ad3c",
+  "last_commit": "7e0c31cec1132a899f29a0905b2b89fc346460d4",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "\u0911\u0938\u094d\u091f\u094d\u0930\u0947\u0932\u093f\u092f\u093e \u092c\u0928\u093e\u092e \u0928\u094d\u092f\u0942\u091c\u0940\u0932\u0948\u0902\u0921",
@@ -227,8 +227,6 @@
       "537403ed0237d1b9"
     ],
     "article": [
-      "4e715444143278cd",
-      "c5068ff144b140a8",
       "64489e836b043b0c",
       "62363db0b5b4fe20",
       "56e55462e8e98b89",
@@ -246,7 +244,9 @@
       "61aff9404225b2b2",
       "fdd3618ffc432432",
       "d2ce7b53bf35a290",
-      "fabb37919cee5dc2"
+      "fabb37919cee5dc2",
+      "b385aa120a60973a",
+      "c892aae0bab05a72"
     ],
     "social": [
       "6c521ef2ac985d63",
@@ -365,25 +365,22 @@
     "telegram_channel": []
   },
   "today": {
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "counts": {
-      "social": 4,
-      "article": 3,
-      "pinterest": 1,
-      "medium": 1,
-      "mastodon": 1
+      "article": 1,
+      "social": 1
     },
     "posted": {
-      "article": 3
+      "article": 1
     },
     "failed": {},
     "draft": {},
     "last_link": {},
     "last_result_ts": {
-      "article": "2026-12-26T16:00:24Z"
+      "article": "2026-12-27T01:57:12Z"
     }
   },
-  "heartbeat": 1798310405.3315644,
+  "heartbeat": 1798336490.3420117,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798254849.795289,
