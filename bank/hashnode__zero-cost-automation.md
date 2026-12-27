@@ -1,19 +1,26 @@
 # Zero-cost automation
 
-I'm writing this from the perspective of someone who's spent years stripping unnecessary costs out of automation pipelines. Here's what works when you can't (or won't) pay for software.
+# Zero‑Cost Automation
 
-I start by identifying the exact repeatable task. Last year, I had a weekly data pull that took about ninety minutes of manual clicking, copying, and pasting. I mapped every click, every field, every delay. That mapping step is non-negotiable if you want to automate without spending money on "enterprise" tools.
+I have built a fully automated workflow that moves data, sends notifications, and syncs services without paying a single cent. The entire stack runs on free tiers and open‑source scripts, so the only cost is the time I spend setting it up.
 
-For the implementation, I lean on what's already on the machine. On Windows, Task Scheduler runs scripts, batch files, or even shortcuts at specified intervals without any installation beyond what's built in. On macOS, launchd does the same. Linux has cron. These aren't new - they've been reliable for decades, and they cost exactly nothing. I wrote a Python script that pulls a CSV from a remote FTP, transforms it with pandas, and drops the result into a shared folder. The script itself is under twenty lines. I scheduled it with cron to run at 02:00 UTC every day. That's it. No paid connector, no middleware, no API keys beyond the default FTP credentials I already had.
+**Step 1 – Capture form responses**  
+I use Google Forms for data entry. The form posts responses to a Google Sheet automatically. No integration cost.
 
-For lighter tasks, I've used Keyboard Maestro on macOS and AutoHotkey on Windows. Both have free versions that cover the vast majority of use cases: renaming batches of files, filling out the same form fields, toggling between two windows. I set up a AutoHotkey hotkey that, when I press Ctrl+Shift+S, saves the current Excel workbook, closes it, and opens the next one in a folder sequence. It's not fancy, but it shaved fifteen minutes off a daily routine.
+**Step 2 – Transform data with a free script**  
+In the same sheet I add an Apps Script that runs on a timed trigger (the free tier allows a trigger every 60 minutes). The script extracts new rows, cleans the data, and writes the result to a separate tab. The script uses only built‑in services, so there is zero hosting expense.
 
-One honest limitation: free tools don't scale the same way paid ones do. Cron won't send you Slack notifications if a job fails unless you set up extra logging or wrapper scripts. Task Scheduler's email notifications are notoriously finicky and often end up in spam folders. I've learned to redirect script output to a text file and check it manually, or use a simple "if file exists" guard. The trade-off is time saved versus monitoring overhead. You're swapping a monthly subscription for a few minutes of your own attention each week.
+**Step 3 – Send a Slack notification**  
+I created a Slack incoming webhook URL (free). The Apps Script calls the webhook with a JSON payload that contains the new record’s key fields. Slack delivers the message instantly, keeping me informed without any subscription.
 
-If you're just starting out, I'd recommend this sequence: map the task, choose the lightestweight tool already on your OS, write the script or macro, schedule it, and then leave it alone for a cycle. Watch it work, adjust the edges, and only then consider whether a paid tool would actually give you something you can't build yourself with what's already there.
+**Step 4 – Sync to a backup cloud**  
+To keep a copy off‑site, I wrote a small Python script that runs on GitHub Actions. The workflow is triggered on a schedule (the free tier allows 2 000 minute minutes per month, which is more than enough for a once‑daily run). The script pulls the updated sheet as CSV and pushes it to a private repository on GitHub. The repository storage is free for private repos up to 1 GB, and the bandwidth allowance comfortably covers daily CSV uploads.
 
-The real win isn't that automation is free - it's that it's yours. You control the logic, the timing, the output. No vendor can change the terms, raise the price, or shut down the feature you rely on. That's worth more than any drag-and-drop builder, even if it does take a little more upfront effort to set up.
+**Step 5 – Optional: Auto‑archive to Dropbox**  
+If I need a second backup, I add a second GitHub Action that runs after the CSV upload. It uses the free Dropbox API token to upload the file to a designated folder. This step costs nothing beyond the free API quota.
 
----
+**Limitations**  
+The free Google Apps Script trigger can only run once per hour, which means the automation reacts with a delay of up to 59 minutes. For real‑time use cases this latency is a trade‑off; I accept it because it keeps the solution completely free.
 
-**Markdown format note:** The content above is ready to be placed under a title heading. If you need it to start with `# Zero-Cost Automation`, I can adjust accordingly. Just confirm the exact title format you want, and I'll output the full markdown.
+**Summary**  
+By chaining Google Forms, Google Sheets, Apps Script, Slack webhooks, GitHub Actions, and Dropbox, I run a zero‑cost automation pipeline that handles data capture, transformation, notification, and backup. The only constraint is the hourly trigger limit, but for most batch‑oriented tasks it works flawlessly and requires no monetary outlay.
