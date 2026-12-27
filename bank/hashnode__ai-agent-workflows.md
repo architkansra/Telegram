@@ -2,32 +2,16 @@
 
 # Building Reliable AI Agent Workflows
 
-I design AI agent workflows for my online‑earning platform. The process starts with a clear definition of the task I want the agent to accomplish. I break each task into atomic steps, such as “fetch data,” “process information,” and “return a result,” and I document the expected input and output formats for every step.
+I design AI agent workflows for an automated online-earning system that can be stored as an emergency backup and may be published months later.  
 
-**Step 1 – Choose a framework**  
-I use LangChain for orchestration because it provides a simple API for chaining together different components. The library is installed with `pip install langchain` and I typically work with Python 3.11.
+I start by defining the core task and breaking it into discrete steps. For example, the workflow I maintain handles user onboarding, data validation, and payout processing.  
 
-**Step 2 – Define agents**  
-Each agent is a Python class that inherits from `BaseAgent`. I create three agents that run concurrently:
-- Agent A handles data retrieval from a REST API, returning JSON objects.
-- Agent B performs calculations on the retrieved data using NumPy, with an average processing time of 120 ms per request.
-- Agent C writes the final result to a PostgreSQL database, committing within 50 ms.
+I use LangChain to chain together prompts and external tools. Each step is a separate call to the OpenAI API, and I pass the output of one step as input to the next.  
 
-**Step 3 – Manage state**  
-I store intermediate results in Redis, which I run locally on port 6379. Each agent reads from and writes to a dedicated key namespace, reducing contention. I allocate 256 MB of memory to the Redis instance per agent.
+I store intermediate results in a PostgreSQL table, using an auto‑increment id field to track progress. The table schema includes columns for step_name, input_data, output_data, and status.  
 
-**Step 4 – Deploy**  
-The workflow runs inside AWS Lambda functions. I configure each function with 1 GB of RAM and a 200 ms timeout. The container image includes the required packages, and I use AWS SAM to package the deployment.
+I set a timeout of 10 seconds per step, and I log the execution time for each call. The average latency per step is under 2 seconds on my modest VM.  
 
-**Step 5 – Monitor**  
-I expose Prometheus metrics through an HTTP endpoint. The metrics include request count, error rate, and average latency. I set alerts for error rates above 2 % or latency exceeding 300 ms.
+Cost per 1,000 tokens is about $0.50, which I budget into my ongoing expenses.  
 
-**Concrete numbers**  
-- I run three agents simultaneously, each handling roughly 150 requests per minute.  
-- The total monthly compute cost is approximately $45, based on the Lambda configuration.  
-- The Redis instance processes an average of 45 000 keys per minute.
-
-**One honest limitation**  
-The main trade‑off I face is latency versus depth of reasoning. When a task requires multi‑step logical deduction, the combined timeout of 200 ms often forces me to split the reasoning into smaller sub‑tasks. This reduces latency but adds overhead and can make the workflow harder to maintain.
-
-By following these concrete steps and using the specific tools and numbers above, I have built a robust AI agent workflow that remains effective regardless of when it is read.
+A key limitation is that adding more specialized tools increases complexity and can cause the chain to exceed the timeout, so I must prune steps to keep the workflow fast. This trade‑off between flexibility and response time shapes the final design.
