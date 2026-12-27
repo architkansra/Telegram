@@ -1,45 +1,76 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: How I Run Workflows Without Paying for SaaS
+# Zero-Cost Automation: The Stack I Actually Use
 
-I used to pay $29 a month for an automation platform to move data between three tools I already used. The workflow was simple: when a form was submitted, add a row to a spreadsheet, send a Slack message, and create a task in a project board. The price felt wrong for something that ran for maybe ten seconds a day.
+I run five automated workflows that handle form responses, email reminders, and repository notifications. My monthly infrastructure bill is exactly zero dollars. I did not get here by signing up for every "free forever" plan I could find. I got here by picking tools that stay free at the scale I actually need, and by accepting that free means I am responsible for the maintenance.
 
-I rebuilt the same system for zero dollars. It has been running for over two years without a subscription bill. Here is how I did it, the exact stack I use, and where it breaks.
+## The Free Stack
 
-## The free stack I actually use
+I rely on four tools. None of them require a credit card to start, and none of them have asked me for one yet.
 
-I only count a tool as zero-cost if it has a permanent free tier or can be self-hosted on hardware I already own. Trial periods do not count.
+**GitHub Actions**  
+I use this for anything tied to code or a schedule. The free tier includes enough build minutes for personal automation. I use cron syntax to trigger jobs on a timer, so a workflow can run every morning without me touching it.
 
-- **n8n (self-hosted)**: A visual workflow builder. I run it in Docker on an old laptop that sits on my desk. It handles API connections, conditional logic, and scheduled triggers.
-- **GitHub Actions**: Free for public repositories and includes 2,000 minutes per month for private ones. I use it for scripts that need to run on a schedule without leaving a computer on.
-- **Google Apps Script**: Free with a Google account. It runs in the cloud and can read Gmail, write to Google Sheets, and manage Drive files.
-- **Bash and cron**: Built into Linux and macOS. I use it for local file renaming, log rotation, and moving backups between folders.
-- **Make.com free tier**: Limited to 1,000 operations per month. I keep it as a backup for quick webhooks, but I do not rely on it for anything critical.
+**Google Apps Script**  
+This runs JavaScript inside Google’s ecosystem. I connect it to Google Sheets, Gmail, and Google Forms. It has a built-in trigger system, so I can tell a script to run daily or hourly without managing a server.
 
-## A concrete example: receipt archiving
+**n8n**  
+I self-host n8n on a small machine I already own. It gives me a visual workflow builder. Because I host it myself, there is no per-execution fee. The trade-off is that I handle updates and uptime.
 
-Every month I receive about 40 receipts by email. I used to download them manually and log them in a spreadsheet. Now the process runs without me.
+**Telegram**  
+I use a Telegram bot as a notification channel. It is free to create a bot, and messages cost nothing. I send alerts from GitHub Actions and n8n directly to my phone.
 
-I wrote a Google Apps Script that:
-1. Searches Gmail for messages with the label `receipts` received in the last hour.
-2. Downloads every PDF attachment.
-3. Saves the files to a specific Drive folder named by month.
-4. Appends a row to a Google Sheet with the sender, date, subject, and file link.
-5. Removes the label so the message is not processed twice.
+## Three Workflows I Run
 
-To set it up, open a Google Sheet, go to **Extensions > Apps Script**, paste the code, and add a time-driven trigger to run every hour. The script processes roughly 40 receipts per month and saves me about 30 minutes of manual work. The cost is zero because it stays within Google’s daily quota for personal accounts.
+### Workflow 1: Spreadsheet to Email Reminder
 
-For more complex logic, I use the self-hosted n8n instance. A typical workflow looks like this:
+I keep a Google Sheet with a list of tasks and a column for due dates. An Apps Script reads the sheet every morning. If a due date is today, the script sends an email to the address in the next column.
 
-- Webhook receives a form submission.
-- IF email contains an invoice, THEN extract the total amount using a regex.
-- IF amount is greater than 500, THEN create a high-priority task in the project board.
-- ELSE, add a row to the accounting spreadsheet.
+Here is the core logic:
 
-All of this runs on the old laptop. The only electricity cost is the one I would pay anyway to keep the machine on.
+```javascript
+function sendReminders() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const data = sheet.getDataRange().getValues();
+  
+  data.forEach((row, index) => {
+    if (index === 0) return; // skip header
+    
+    const task = row[0];
+    const dueDate = new Date(row[1]);
+    const email = row[2];
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    
+    if (dueDate.getTime() === today.getTime()) {
+      MailApp.sendEmail(email, 'Task Due Today', task);
+    }
+  });
+}
+```
 
-## Where zero-cost automation fails
+I set a time-driven trigger to run this function once per day. It costs nothing, and it means I do not manually check the sheet.
 
-The honest trade-off is support. When a paid platform breaks, you email support and someone fixes it. When my self-hosted n8n instance crashes after a Docker update, I am the support team. I have spent Saturday mornings reading logs because a node deprecated an authentication method or a cron job filled up a disk.
+### Workflow 2: GitHub Issue to Chat Notification
 
-Free tiers also have hard ceilings. GitHub Actions stops after the monthly minutes are used. Google Apps Script throttles if too many scripts run at once. Make.com cuts off at 1,000 operations. You have to design workflows that stay inside
+When someone opens an issue in one of my repositories, I want to know immediately without checking email. I created a GitHub Action that triggers on `issues: opened`. The action sends an HTTP POST to a Telegram bot webhook with the issue title, number, and link.
+
+The workflow file looks like this:
+
+```yaml
+name: Notify on Issue
+on:
+  issues:
+    types: [opened]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Telegram Message
+        run: curl -X POST "https://api.telegram.org/bot${{ secrets.BOT_TOKEN }}/sendMessage" \
+          -d "chat_id=${{ secrets.CHAT_ID }}" \
+          -d "text=New issue #${{ github.event.issue.number }}: ${{ github.event.issue.title }}"
+```
+
+I store the bot token and chat ID as GitHub secrets so they are not visible in the repository. The action runs on GitHub’s infrastructure, so I
