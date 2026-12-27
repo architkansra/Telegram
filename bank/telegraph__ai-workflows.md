@@ -1,22 +1,20 @@
 # AI workflows
 
-# My AI Workflow: A Step-by-Step Blueprint
+# My AI Workflow
 
-I begin every project by gathering raw data in a Google Sheets file, where I tag each record with a unique ID and a brief description. For a typical text classification task, I allocate 30 minutes to label 2,000 images using the LabelImg tool, then export the annotations as a CSV file.
+I begin by defining the problem and gathering data. For a recent classification task I collected a CSV file containing 5,000 rows and 12 columns, each row representing a single observation. I use Python 3.11 with pandas to load the file and inspect the first 100 records, confirming that the target column is balanced (approximately 50% of each class).
 
-Next, I move the data into a PostgreSQL database. I write a Python script with pandas that removes rows containing more than 10 % missing values and creates an 80/20 train‑validation split. The script logs the number of rows processed—usually around 15,000—to a text file for audit purposes.
+Next, I clean the data. I remove rows with missing values in the target column, which reduces the dataset to 4,800 records. For the remaining rows I impute missing numeric features using the median and encode categorical variables with one‑hot encoding, resulting in 15 input features. I split the cleaned data into a training set of 4,000 records and a validation set of 800 records, using a stratified split to preserve class distribution.
 
-For preprocessing, I apply TF‑IDF vectorization to the text columns, setting the maximum feature count to 5,000. I also normalize numeric fields using MinMax scaling, which keeps all values between 0 and 1. This step takes roughly 5 minutes on my workstation.
+I select a model architecture. For this task I choose a Gradient Boosting Classifier from the XGBoost library (version 1.7). I configure the hyperparameters as follows: maximum depth 6, learning rate 0.1, and 200 estimators. These settings have proven to balance speed and accuracy in past projects.
 
-Model selection follows. I start with a scikit‑learn RandomForest classifier, configuring 200 trees and a maximum depth of 15. I then experiment with a DistilBERT model from HuggingFace, using the default tokenizer and a sequence length of 128 tokens. I measure performance with the F1 score: RandomForest reaches 0.79, while DistilBERT achieves 0.87, so I select the latter for the final model.
+Training proceeds on a single NVIDIA RTX 3080 GPU. I convert the training data into an XGBoost DMatrix and run the fit function for 8 hours. During training I monitor the validation loss, stopping early if it does not improve for three consecutive epochs. The final model achieves a validation accuracy of 92% and a macro‑F1 score of 0.91.
 
-Training is performed on an Nvidia RTX 3080 GPU. I set the batch size to 32, the learning rate to 2e‑5, and run for 5 epochs. Each epoch completes in about 12 minutes, giving a total training time of roughly an hour. I monitor loss with TensorBoard, noting a steady decline without any spikes.
+After training, I evaluate the model on a held‑out test set of 1,000 records that were not used during any stage of development. I compute precision, recall, and F1 for each class and report an overall macro‑F1 of 0.89. To ensure reproducibility I log the exact library versions, random seed (42), and hardware specifications in a JSON file that I commit to version control.
 
-After training, I evaluate the model on the validation set. I compute precision, recall, and generate a confusion matrix. The model misclassifies roughly 5 % of the validation examples, mainly on the minority class. I export the trained DistilBERT model as an ONNX file for portability.
+Deployment is straightforward. I export the trained model to a portable ONNX file (version 1.13) and containerize it with Docker (version 24). The container runs on a Kubernetes cluster, exposing a REST API that returns predictions within 150 ms per request under typical load. I set up automated logging with Prometheus and Grafana to track request latency and error rates.
 
-Deployment involves containerizing the ONNX model with Docker. I write a Dockerfile that installs the necessary ONNX Runtime libraries, copies the model artifact, and sets the entrypoint to a FastAPI server. The container is then pushed to a private registry and deployed on a Kubernetes cluster with two replicas, enabling horizontal scaling.
-
-To keep latency in check, I integrate Prometheus for metrics collection. I set an alert for average inference time exceeding 200 ms, which helps me spot performance regressions early.
+Monitoring and feedback complete the loop. I schedule daily batch jobs that feed new unlabeled data into the pipeline, automatically re‑evaluating model performance. If the validation F1 drops more than 2% over a week, I trigger a retraining cycle using the expanded dataset.
 
 **Limitation and trade‑off**  
-The primary trade‑off is cost versus speed: running the DistilBERT model on a dedicated GPU instance delivers high accuracy but increases operational expenses. If budget constraints are tight, I must reduce batch size or switch to a lighter model, which lowers accuracy by about 0.05 in F1 score. This compromise forces a careful balance between resource allocation and model performance.
+The primary limitation is the dependence on high‑quality labeled data. Expanding the labeled set improves accuracy but increases annotation cost and slows the overall workflow, forcing a trade‑off between model performance and resource expenditure. Balancing these factors is essential for maintaining an efficient, evergreen AI pipeline.
