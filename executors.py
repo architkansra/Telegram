@@ -6,6 +6,7 @@ import logging
 import re
 import os
 import time
+import uuid
 from datetime import datetime, timezone
 from urllib.parse import quote
 
@@ -15,6 +16,29 @@ import config
 from approvals import Proposal
 
 _bot_getter = None
+_approval_context = None
+
+
+def set_approval_context(queue, notifier) -> None:
+    global _approval_context
+    _approval_context = (queue, notifier)
+
+
+async def _submit_follow_up(proposal: Proposal, title: str, body: str, payload: dict) -> str:
+    if _approval_context is None:
+        raise RuntimeError("approval context missing")
+    queue, notifier = _approval_context
+    follow = Proposal(
+        id=f"self-fix-{uuid.uuid4().hex[:8]}",
+        job=proposal.job,
+        title=title,
+        body=body,
+        payload=payload,
+        requires_approval=True,
+    )
+    await queue.submit(follow)
+    await notifier(follow)
+    return follow.id
 
 
 def set_bot(getter) -> None:
@@ -1679,6 +1703,14 @@ def _split_tweets(content: str, limit: int = 5) -> list:
 
 async def exec_decepticon(proposal: Proposal) -> str:
     task = str(proposal.payload.get("task") or proposal.title)[:500]
+    if proposal.payload.get("stage", "plan") != "plan":
+        import decepticon_self_fix
+
+        return await decepticon_self_fix.run(
+            proposal,
+            archive=_archive,
+            follow_up=_submit_follow_up,
+        )
     try:
         import llm
 
