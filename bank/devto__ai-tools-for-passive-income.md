@@ -1,61 +1,58 @@
 # AI tools for passive income
 
-# Building Passive Income Streams with AI Tools: What Actually Worked for Me
+# How I Use AI Tools to Build Passive Income Streams
 
-I started experimenting with AI tools for passive income because I wanted to see if I could build revenue streams that didn't trade hours for dollars one-to-one. After running three different experiments over the past year, I have a clear picture of what works, what doesn't, and where the real effort lives.
+I run three small income streams that require less than five hours of maintenance per month after setup. None of them required a large upfront budget, but all of them required upfront work. Here is the exact stack and workflow I use, with the numbers I actually see.
 
-## Experiment 1: Niche Content Site with AI Drafts
+## 1. Niche content sites with AI-assisted writing
 
-I built a content site focused on home coffee equipment. My goal was to publish informational articles that would attract search traffic and earn money through display ads and affiliate links.
+I build narrow-content sites around specific problems people search for. My current site covers care guides for low-light houseplants. I do not publish raw AI output. My workflow looks like this:
 
-**The workflow:**
-1. I used an AI writing tool to generate article outlines and first drafts based on keyword research.
-2. I personally rewrote every introduction, added product photos I took myself, and inserted specific buying advice based on actual testing.
-3. I published one article every three days until I had 40 posts live.
+- I find keyword opportunities using a free keyword tool, looking for terms with under 500 monthly searches and low competition.
+- I use an AI writing assistant to generate a detailed outline and a first draft based on that outline.
+- I rewrite the introduction, add my own photos, and fact-check every product recommendation before publishing.
+- I publish one article every two days until the site has 40 to 50 posts.
+- I monetize with display ads and affiliate links to products I have personally used.
 
-**The numbers:**
-- Average time to produce each article: 45 minutes (down from roughly 3 hours when writing from scratch).
-- Total articles published: 40.
-- Traffic after six months: approximately 14,000 monthly page views.
-- Monthly revenue: around $320 split between display ads and affiliate commissions.
+One site reached roughly $300 to $500 per month after about four months of consistent publishing. Maintenance now means updating two or two articles per quarter and checking affiliate links once a month.
 
-The AI handled the structure and basic explanations, but I still spent about two hours per article on editing, fact-checking, and adding original images. Without that human layer, the content felt generic and did not rank.
+## 2. Digital templates sold through a storefront
 
-## Experiment 2: Digital Templates Sold on Marketplaces
+I create simple digital products—Notion templates, spreadsheet trackers, and printable planners—and list them on a digital marketplace. AI helps me with the copy and structure, but I build the actual files myself.
 
-I created a Notion workspace template for freelance writers to track clients, invoices, and deadlines. I listed it on a digital marketplace and used AI to help write the product description, FAQ section, and email onboarding sequence.
+My process:
 
-**The workflow:**
-1. I designed the template in Notion myself.
-2. I used an AI copywriting tool to draft the sales page copy and five automated email follow-ups.
-3. I listed the template at $15.
+- I use AI to draft the sales page copy, email sequence, and FAQ section.
+- I design the template in Notion or Google Sheets, then export it as a PDF or duplicate link.
+- I list the product for $12 to $28 and connect the storefront to Stripe for automatic delivery.
+- I drive traffic through Pinterest pins and short-form videos, both of which I draft with AI and record myself.
 
-**The numbers:**
-- Time to build and list: roughly 12 hours total.
-- Copies sold in the first two months: 31.
-- Revenue: $465.
-- Ongoing time investment: about 30 minutes per month answering customer questions.
+A single template priced at $18 has sold between 15 and 30 copies per month with no active promotion after the first six weeks. The trade-off is that digital products face price compression over time, so I add a new product every quarter to keep the average order value stable.
 
-This stream felt more passive than the content site because the product exists independently of search traffic. However, the marketplace takes a cut of each sale, and I had to spend time promoting it initially through social media and Reddit threads.
+## 3. Faceless short-form video channels
 
-## Experiment 3: Faceless Video Channel
+I operate one short-form video channel that explains personal finance concepts in under 60 seconds. I do not appear on camera.
 
-I launched a channel that explains basic personal finance concepts using stock footage, AI-generated voiceovers, and scripts written with AI assistance. The goal was ad revenue and affiliate links to financial tools.
+My production stack:
 
-**The workflow:**
-1. I used AI to write video scripts around 800 words each.
-2. I generated voiceovers using an AI text-to-speech tool.
-3. I paired the audio with stock video clips and simple captions.
-4. I published one video per week.
+- I write the script using an AI writing tool, then read it myself into a microphone for the voiceover. Some creators use AI voice synthesis, but I keep my own voice for higher retention.
+- I generate background visuals with an AI image tool and simple motion in a video editor.
+- I publish three videos per week and cross-post them to two platforms.
+- Monetization comes from platform creator funds and affiliate links in the bio.
 
-**The numbers:**
-- Videos published: 12.
-- Average views per video after 90 days: 1,800.
-- Monthly ad revenue: roughly $45.
-- Time per video: about 90 minutes.
+This channel currently earns between $100 and $250 per month. The income is volatile because it depends on algorithmic distribution, which is why I treat it as a secondary stream rather than a primary one.
 
-This was the least profitable per hour invested. The CPM (cost per thousand views) in this niche is low, and the platform's recommendation system took a long time to surface the videos to new viewers.
+## The tools in my stack
 
-## One Honest Limitation
+- AI writing: one general-purpose large language model for outlines and drafts
+- AI images: one image generation model for thumbnails and blog headers
+- Voice: my own recorded audio, edited in free desktop software
+- Storefront: a digital marketplace with built-in payment processing
+- Site hosting: a low-cost WordPress host with a free theme
+- Analytics: free platform analytics plus a spreadsheet where I log revenue by source
 
-None of these streams were passive at the start. The AI reduced production time, but it did not eliminate the need for strategy, editing, or promotion. The biggest trade-off is that income from AI-assisted content can disappear quickly if search algorithms or platform recommendation systems change. I treat these as supplemental income, not a replacement for steady client
+Monthly tool costs stay under $60 total.
+
+## The honest limitation
+
+AI accelerates production, but it does not remove the need for quality control. If I publish unedited AI articles or low-effort videos, traffic drops within weeks and rarely recovers.
