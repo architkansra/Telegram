@@ -33,15 +33,14 @@
   "last_commit": "409be0dd274a8cd8fe15f9f54023f3b58b13573a",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "iOS 27.3 is here. Apple says it makes Siri AI more useful. - Mashable",
+    "topic": "AI-powered microlearning platform that pays gig workers $5 per completed 2\u2011minut",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "devto",
     "used_by": [
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "banking-cyber-attacks": 1798324729.463987,
     "the-bitter-lesson-of-biology-compute-doesn-t-always-win": 1798326230.0756972,
     "the-3-200-month-side-hustle-how-a-python-script-scraped-link": 1798326695.748045,
     "passive-income-systems": 1798327150.8590076,
@@ -109,7 +108,8 @@
     "my-ai-wrote-a-tutorial-i-trashed-it-and-started-over-ai": 1798409804.9206276,
     "how-i-made-47-000-in-one-week-selling-ai-powered-invoice-tem": 1798410016.294111,
     "automation-tips": 1798410556.3690865,
-    "ios-27-3-is-here-apple-says-it-makes-siri-ai-more-useful-mas": 1798410878.0447452
+    "ios-27-3-is-here-apple-says-it-makes-siri-ai-more-useful-mas": 1798410878.0447452,
+    "ai-powered-microlearning-platform-that-pays-gig-workers-5-pe": 1798411464.3117945
   },
   "warmup": {
     "last_run": "2026-12-27 22:38",

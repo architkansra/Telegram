@@ -1,27 +1,51 @@
 # Automation side hustles
 
-# How I Run a Small Automation Side Hustle
+# I Sell Small Automations to Local Businesses: My Side Hustle Setup
 
-I started selling small automations after I got tired of manually copying form submissions into my own invoicing spreadsheet. A friend asked if I could do the same for his business. I charged $300 for a setup that took me about two hours. That was the first side-hustle project, and the model has not changed much since then.
+I bill between $800 and $1,400 a month from automation side projects while keeping a full-time job. I do not build enterprise platforms or AI agents. I sell small, boring workflow automations to local service businesses: cleaning companies, electricians, landscaping crews, and boutique agencies.
 
-I sell bounded, repeatable automations rather than custom software. The most common requests I handle are routing web form leads into a CRM, syncing ecommerce orders to a fulfillment sheet, sending overdue invoice reminders, and cross-posting content from one platform to another. These are tasks that take a business owner ten minutes a day, but they hate doing them, and they add up over a month.
+Here is exactly how the side hustle is structured, what I charge, and the one trade-off that keeps me from scaling it further.
 
-My stack stays deliberately simple. I use Make.com for visual workflows, Airtable as a lightweight database, Google Sheets for client-facing dashboards, and Gmail or Outlook connectors for email triggers. When a target website does not offer an API, I use Puppeteer to click through a login and scrape what I need. I try to avoid writing custom backend code because maintenance becomes my problem, not a one-time build.
+## What I actually sell
 
-Finding clients happens in three places. First, I watch local business Facebook groups and Reddit threads where someone complains about copying data between two tools. Second, I take one or two Upwork jobs to get a review, then move the client off-platform for repeat work. Third, I email solo consultants whose websites have a contact form but no obvious follow-up system. I do not run ads, and I do not cold-call.
+Most small business owners do not need "digital transformation." They need one specific manual task to stop eating their time. I sell fixes for three repeatable pain points:
 
-Pricing is flat-fee per project. A simple two-step automation usually lands between $250 and $450. A multi-app workflow with conditional logic and error handling goes for $600 to $900. Ongoing maintenance is $75 per hour, billed in fifteen-minute increments. I do not charge hourly for the initial build because finishing faster would punish my income.
+- **Lead intake:** A website form submission goes into a spreadsheet, triggers a text message to the owner, and creates a calendar event.
+- **Invoice routing:** A vendor email with an attachment gets saved to cloud storage, logged in a tracking sheet, and flagged in Slack for payment.
+- **Client onboarding:** A signed contract triggers a welcome email, a folder structure in cloud storage, and a task in a project board.
 
-Here is how a typical project goes.
+Each build takes between four and ten hours. I charge a flat setup fee of $200 to $500 per automation, plus a monthly maintenance fee of $75 to $150 depending on how many runs the workflow executes.
 
-Step one: I ask the client to record a five-minute Loom video showing the manual process they want to replace. I watch it and list every app they touch, every field they copy, and every decision point where they choose what happens next.
+## The stack I use
 
-Step two: I build a version on my own accounts using dummy data. If they use Typeform and Airtable, I create a test Typeform, a test Airtable base, and a Make scenario that watches for new submissions and creates a record. I add a Slack notification so they know it worked without checking Airtable.
+I keep the toolset small so I do not spend my evenings learning new software.
 
-Step three: I test edge cases. What happens if a required field is blank? What happens if the same person submits twice? What happens if their email provider delays the webhook? I fix those before the client sees anything.
+- **Make.com** for the workflow logic. It handles the triggers, filters, and API connections better than anything else I have tried for this price point.
+- **Airtable** as the lightweight database. Clients can edit records without breaking the automation.
+- **Gmail and Google Workspace** for email triggers and attachments.
+- **Slack** for internal notifications.
+- **Twilio** when SMS is required.
+- **Google Sheets** for clients who refuse Airtable and want something they already understand.
 
-Step four: I hand it over with a screen recording showing exactly where to click if something breaks, plus a written list of the apps and credentials involved. I include a fourteen-day window to fix bugs caused by my build, after which changes are billed at my maintenance rate.
+I do not write custom code unless a client needs something the no-code tools cannot handle. In those cases, I use a small Python script hosted on Pipedream, but that is the exception, not the rule.
 
-One honest limitation: clients often underestimate how messy their own data is. I spend more time cleaning inconsistent spreadsheet columns, deduplicating contacts, and fixing broken email addresses than I do wiring the actual automation. A perfect workflow fails if the input is garbage, and the client usually assumes I will fix their source data as part of the automation fee.
+## How I find clients
 
-If you want to start, pick one repetitive task you already do for yourself or a friend. Document it with screenshots. Build a free-tier version using Make or Zapier and Google Sheets. Show it to one person who hates that task. Charge for the second person.
+I do not run ads. I do not post on TikTok. I get clients through three channels:
+
+1. **Local Facebook groups and Nextdoor.** I search for people complaining about manual data entry or missed leads. I reply with a short, specific observation about their process and offer a 15-minute call.
+2. **Referrals from accountants and bookkeepers.** They see the messy spreadsheets their clients use and are happy to hand off the automation piece to someone else.
+3. **Upwork.** I search for "Zapier," "Make," and "Airtable" jobs with budgets under $1,000. I treat these as portfolio pieces, not long-term income.
+
+When I talk to a prospect, I do not lead with features. I ask what task they do every Monday morning that they hate. If it involves moving information between two apps, I can probably automate it.
+
+## A typical build, step by step
+
+Here is a real example of a workflow I built for a residential cleaning company:
+
+1. **Trigger:** New submission on their website contact form.
+2. **Action:** Create a record in Airtable with the client name, address, service type, and preferred date.
+3. **Condition:** If the preferred date is within 48 hours, flag the record as "urgent."
+4. **Action:** Send an email to the owner with the client details and a link to the Airtable record.
+5. **Action:** Send an SMS to the client confirming receipt and giving a booking window.
+6. **Action:** Add a task to the team's Trello board with the job address and
