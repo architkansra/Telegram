@@ -9,7 +9,7 @@ import httpx
 
 import config
 
-SAFE_SUFFIXES = {".py", ".md", ".txt", ".yaml", ".yml", ".json", ".toml", ".cfg", ".ini"}
+SAFE_SUFFIXES = {".py", ".md", ".txt", ".yaml", ".yml", ".json", ".toml", ".cfg", ".ini", ".sh"}
 BLOCKED_PREFIXES = (".github/", ".env", "state/", "bank/", "drafts/", "articles/", "assets/")
 MAX_PATCH_FILES = 5
 MAX_PATCH_CHARS = 20000

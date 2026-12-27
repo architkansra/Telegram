@@ -127,6 +127,13 @@ class DecepticonSelfFixTest(unittest.TestCase):
 
         asyncio.run(run())
 
+    def test_validate_patch_allows_shell_script(self):
+        shell_patch = PATCH.replace("example.py", "scripts/install_dependencies.sh")
+        self.assertEqual(
+            self_fix._validate_patch(shell_patch),
+            ["scripts/install_dependencies.sh"],
+        )
+
     def test_stage_2_runs_tests_and_requests_branch_push(self):
         async def run():
             proposal = make_proposal("fix-2", patch=PATCH)
