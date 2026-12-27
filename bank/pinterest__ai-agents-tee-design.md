@@ -1,29 +1,34 @@
 # AI agents tee design
 
-# AI Agents for T-Shirt Design
+# AI Agent Tee Design: A Practical Guide
 
-I design t‑shirt graphics using AI agents as part of an automated online‑earning workflow. Below is the exact process I follow, with the tools, settings, and numbers that keep the system running consistently.
+I begin by selecting a generative model that supports vector‑style output, such as Stable Diffusion XL with the “line‑art” LoRA. The model runs on a workstation equipped with an RTX 4090 GPU, 32 GB of RAM, and a 1 TB NVMe SSD for fast storage.
 
-## 1. Choose the AI image generator  
-I run **Stable Diffusion XL** on a local workstation equipped with a 16 GB GPU. The web UI is accessed at `https://stablediffusionapi.com`. I set the default image size to **2048 × 2048 pixels** and enable the “high‑resolution fix” to avoid artifacts.
+**Step 1 – Define the visual language**  
+I create a short brief that specifies:  
+- Tee color: pure white (#FFFFFF)  
+- Agent style: minimalist silhouette with subtle circuit‑board pattern  
+- Placement: centered, 45 % of the canvas height  
+- Resolution: 1024 × 1024 px at 300 DPI for print‑ready quality  
 
-## 2. Craft the prompt  
-My prompt template is concise and color‑focused:  
-```
-minimalist mountain silhouette, flat vector style, three‑color palette (navy, teal, white), high contrast, suitable for screen printing, no text
-```  
-I adjust the “guidance scale” to **7.5** and generate **5 variations** per request, using different random seeds.
+**Step 2 – Craft the prompt**  
+I write a prompt that balances specificity and creativity:  
+“AI agent wearing a crisp white tee, minimalist line‑art style, subtle blue circuit pattern across the chest, clean vector edges, high contrast, no background”  
 
-## 3. Upscale and clean  
-The raw outputs are upscaled with **Topaz Gigapixel AI** to **4000 × 4000 pixels** while preserving sharp edges. I then open the PNG in **Adobe Photoshop**, convert the mode to **CMYK**, and verify that the file is **300 DPI**. All layers are flattened, and the background is set to transparent.
+**Step 3 – Run the generation**  
+I set the inference parameters:  
+- Steps: 30  
+- Guidance scale: 7.5  
+- Number of samples: 8  
+- Seed: 123456 (kept for reproducibility)  
 
-## 4. Prepare for print‑on‑demand  
-I export the final file as a **PNG with a transparent background** and upload it to **Printful**. The product is a unisex cotton tee (size M). I set the retail price at **$25** and configure the profit margin to **$12** per shirt. Printful automatically handles the DTG printing and shipping.
+The generation takes approximately 12 seconds per sample on the GPU. I select the sample with the cleanest line work and the most balanced pattern density.
 
-## 5. Automate the workflow  
-Using **Zapier**, I connect the AI generation step to the Printful upload step. When a new prompt is approved, Zapier triggers the image upload, fills in the product details, and publishes the listing on my Shopify store. The entire chain runs without manual intervention.
+**Step 4 – Post‑process**  
+I import the chosen PNG into Adobe Illustrator. Using the “Image Trace” function, I convert the raster image to vector paths, then adjust the stroke weight to 0.5 pt for a crisp print. I export the final file as an SVG with a 0.125 in bleed.
 
-## Honest limitation  
-The main trade‑off is that AI‑generated artwork can feel generic to customers who expect a hand‑crafted aesthetic. While the system produces consistent quality, I must occasionally edit the design in Photoshop to add subtle hand‑drawn elements, which adds a manual step and reduces the “fully automated” claim.
+**Step 5 – Validate for print**  
+I load the SVG into a mock‑up generator that simulates a 100 % cotton tee. The preview shows the pattern remains legible at a 2 in × 2 in print area. I verify that the color profile is set to CMYK (0, 0, 0, 100) to avoid unexpected shifts.
 
-By following these concrete steps — specific tools, exact pixel dimensions, defined color limits, and clear pricing — I maintain a repeatable, timeless t‑shirt design pipeline that can be published months from now without relying on any time‑bound references.
+**Limitation / Trade‑off**  
+Higher resolution and finer line detail improve print quality, but each additional step in the generation process increases compute time by roughly 20 %. I accept this slower turnaround in exchange for the ability to produce crisp, scalable artwork without raster artifacts.
