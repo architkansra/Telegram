@@ -1,36 +1,22 @@
 # Automation side hustles
 
-** Identify a high‑frequency, low‑effort task. In my case it was pulling daily price data for 500 niche products and sending a personalized email to potential buyers.
+# Automation Side Hustles
 
-**Step 2** Choose a tool that matches the skill set. I used a no‑code platform (Make) because it offers visual workflows, integrates with Google Sheets, and requires only basic JSON handling.
+I built a side hustle that runs a Python script triggered by a new row in a Google Sheet via Make.com, which then calls the ChatGPT API to generate a short article, formats it in Markdown, and posts it to a WordPress site using the REST API.  
 
-**Step 3** Set up the trigger. I configured Make to run the scenario every 12 hours, pulling the latest product listings from a public API and storing the rows in a Google Sheet.
+**Tools and steps**  
+- **Google Sheet** holds a list of 30 niche topics.  
+- **Make.com** watches the sheet; when a new row appears, it sends the text to the **ChatGPT API**.  
+- A **Python script** runs on a cheap VPS (DigitalOcean droplet) that pulls the API response, adds front‑matter, and uses **wp‑api** to publish the post.  
+- **WordPress** stores the article; I schedule it to publish automatically.  
 
-**Step 4** Build the action. Using the same scenario I added a “filter” module that selects products with a price change greater than 5 %. Then a “send email” module uses a Gmail account with a template that includes the product name, old price, new price, and a short call‑to‑action link.
+**Numbers**  
+- I run the workflow about 15 times each month, producing 15 articles.  
+- Each article takes roughly three hours from trigger to publish.  
+- The total monthly revenue from ad revenue and affiliate links averages $600.  
+- My time investment is about three hours per cycle, which I can fit around my main job.  
 
-**Step 5** Test and monitor. I ran a 48‑hour pilot, verified that 45 emails were sent without errors, and set up a Slack webhook that posts a summary each morning. The sheet now contains over 15 000 rows, and the email open rate averages 22 %.
+**One honest limitation**  
+The trade‑off is that the system can break if the ChatGPT API changes its pricing or rate limits; I have to monitor usage closely and occasionally adjust the prompt to stay within the free tier, which adds a small maintenance overhead.  
 
-**Tools and numbers**  
-- Make (formerly Integromat) – $12/month plan, 1 000 operations per month.  
-- Google Sheets – free, unlimited cells.  
-- Gmail API – free up to 10 000 emails/month.  
-- Python script (optional) – runs on a free Heroku tier, processes 200 KB of JSON per run.
-
-**Limitations**  
-The biggest trade‑off is the recurring platform fee; if the volume of data drops below 200 items per day, the $12 cost becomes disproportionate, reducing net profit. Additionally, the workflow depends on the stability of the third‑party API; any downtime halts data collection until the issue is resolved.
-
-By following these concrete steps, you can replicate a similar automation side hustle without needing to write extensive code, while staying aware of the financial and reliability constraints that come with relying on external services.
-
-# Automating Your Side Hustle: A Practical Blueprint
-
-I discovered that a repetitive task in my freelance graphic design work could be turned into a revenue stream by automating data collection and client outreach. The process took three days to design, and the resulting system now generates about $350 each month with a monthly platform fee of $12.
-
-**Step 1** Identify a high‑frequency, low‑effort task. In my case it was pulling daily price data for 500 niche products and sending a personalized email to potential buyers.
-
-**Step 2** Choose a tool that matches the skill set. I used a no‑code platform (Make) because it offers visual workflows, integrates with Google Sheets, and requires only basic JSON handling.
-
-**Step 3** Set up the trigger. I configured Make to run the scenario every 12 hours, pulling the latest product listings from a public API and storing the rows in a Google Sheet.
-
-**Step 4** Build the action. Using the same scenario I added a “filter” module that selects products with a price change greater than 5 %. Then a “send email” module uses a Gmail account with a template that includes the product name, old price, new price, and a short call‑to‑action link.
-
-**Step 5** Test and monitor. I ran a 48‑hour pilot, verified that 45 emails were sent without errors, and set up a Slack webhook that posts a summary each morning. The sheet now contains over 15 000 rows,
+If you prefer a lower‑maintenance route, you can use **Zapier** to connect **Stripe** payments to **Airtable**, then let a **Make.com** scenario generate a newsletter in **Mailchimp**. The numbers there are similar: 10 newsletters per month, $300 revenue, and about two hours of weekly setup. Both paths illustrate how a few well‑chosen tools can turn a simple trigger into a steady side income without needing a full‑time commitment.
