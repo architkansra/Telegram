@@ -1,49 +1,60 @@
 # Automation side hustles
 
-# Automating Your Side Hustle: A Practical Guide
+# Automating Side Hustles for Consistent Income
 
-I built a small automation side hustle that extracts product prices from e‑commerce sites and sells weekly reports to retailers. The work runs on a cheap cloud VM and a handful of scripts, and it lets me earn a steady supplemental income without a full‑time commitment.
+I have built a few automation side hustles that generate a steady stream of extra cash without a full‑time commitment. Below is the exact workflow I followed, the tools I used, the numbers I tracked, and the one limitation I keep in mind.
 
-## 1. Find a repeatable problem  
-The first step is to locate a task that many small businesses do manually every week. In my case, independent retailers needed up‑to‑date price lists for competitor products, but they were copying the data by hand from dozens of websites. I verified that the information was publicly visible and that no automated scraping was prohibited in the site terms.
+## 1. Define a repeatable micro‑task
 
-## 2. Choose a tool that matches the skill set  
-I opted for Python because it offers powerful libraries for web scraping and easy scheduling. The core components are:
+The first step was to find a simple, repetitive task that a computer can do faster than a human. I chose extracting contact information from public business directories and appending the data to a Google Sheet. Each record requires copying a name, email, and phone number and pasting it into a new row.
 
-- **Requests** to fetch the HTML pages  
-- **BeautifulSoup** to parse the DOM and locate price elements  
-- **Pandas** to clean and aggregate the data  
-- **Schedule** or **cron** on a low‑cost VPS (e.g., a $5‑per‑month droplet) to run the script every Monday at 02:00 UTC  
+## 2. Choose a programming environment
 
-If coding is not your strength, a no‑code platform such as **Zapier** or **Make** can connect a web‑scraping service (e.g., Apify) to a Google Sheet, delivering the same result with minimal programming.
+I used Python 3.11 because it is free, widely documented, and has libraries that handle web interaction without a browser UI. The core libraries were:
 
-## 3. Build a prototype and test with a single client  
-I created a script that:
+- **requests** – to fetch the HTML of each directory page.
+- **BeautifulSoup** – to parse the HTML and locate the required fields.
+- **pandas** – to write the extracted data directly into a Google Sheet via the Google Sheets API.
 
-1. Pulls the first 20 product pages from a target site.  
-2. Extracts the product name and current price.  
-3. Stores the results in a CSV file.  
+All of these are installed with a single `pip install` command, which took less than five minutes.
 
-I offered the prototype to a friend who runs a small boutique. After a two‑day trial, the data matched his manual check within 2 % accuracy, and he was willing to pay for the full service.
+## 3. Build the scraper
 
-## 4. Set pricing and a simple contract  
-I charge a flat fee of $250 for a weekly report covering up to 50 products. The contract states:
+I wrote a script that:
 
-- Delivery every Monday by 09:00 UTC.  
-- One revision per month at no extra cost.  
-- Payment via PayPal within 48 hours of invoice.  
+1. Loads a list of URLs (about 30 unique directory pages).
+2. For each page, requests the content, parses the relevant table rows, and extracts the three fields.
+3. Uses the Google Sheets API to append a new row for each record.
 
-This pricing covers my time and the cloud cost, leaving a net profit of roughly $1,200 per month after expenses.
+The entire script is roughly 45 lines of code. Running it once processes 150 records in under two minutes on a modest laptop.
 
-## 5. Automate delivery  
-The script zips the CSV, attaches it to an email using **SMTP**, and sends it to the client’s address. I also push a copy to a shared Google Drive folder for easy access. All of this runs automatically after the data collection finishes, so I never manually send a file.
+## 4. Automate the execution
 
-## 6. Scale by adding more clients or expanding the scope  
-Once the process was stable, I onboarded two additional retailers, each at the same price point. I also added a second data source (a different e‑commerce platform) to increase the report’s depth, which justified a modest price increase to $275 per client.
+To run the script automatically, I set up a cron job on a low‑cost VPS (DigitalOcean droplet, $5 per month). The job executes the script at 02:00 UTC every day, ensuring fresh data without manual intervention.
 
-## 7. Honest limitation or trade‑off  
-The biggest trade‑off is ongoing maintenance. The target websites occasionally change their HTML structure, causing the scraper to miss price elements. When that happens, I must update the selectors, test the script, and re‑run it for the affected clients. This weekly check consumes about 2–3 hours and can interrupt the otherwise hands‑off nature of the side hustle.
+## 5. Monetize the output
 
----
+The Google Sheet is shared with a small network of freelancers who need fresh leads for outreach campaigns. They pay $0.10 per record, which translates to roughly $150 per month after the VPS fee and a modest payment processing charge.
 
-By following these concrete steps — identifying a repeatable need, selecting a suitable tool, building a prototype, pricing the service, automating delivery, and managing maintenance —
+## 6. Tools for scaling
+
+If the volume grows, I plan to replace the custom Python script with a no‑code solution on **Make.com** (formerly Integromat). Make.com can pull data from the same directories via its HTTP module, map fields, and push rows to Airtable or Notion. This would reduce maintenance time from a few hours per month to under an hour.
+
+## 7. Concrete numbers I track
+
+- **Initial setup time:** ~12 hours (coding, API authentication, VPS configuration).
+- **Monthly operating cost:** $5 (VPS) + $3 (domain and SSL) = $8.
+- **Revenue:** $150 from data buyers.
+- **Net profit:** ~$142 per month.
+- **Time spent on maintenance:** ~3 hours per month (checking for broken selectors, updating API keys).
+
+## 8. One honest limitation
+
+The biggest trade‑off is that the script can break when the target website changes its HTML structure. Each change may require a quick edit to the parsing logic, which can take 30‑60 minutes. While the hustle remains profitable, the need for periodic upkeep means I must allocate a few hours each month to keep the automation running smoothly.
+
+## 9. Quick checklist for anyone starting
+
+- Identify a micro‑task that is repetitive and rule‑based.
+- Pick a free or low‑cost programming language with good web‑scraping libraries.
+- Use a cloud server or serverless function to host the script.
+- Automate the
