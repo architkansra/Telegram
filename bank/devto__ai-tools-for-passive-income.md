@@ -1,53 +1,60 @@
 # AI tools for passive income
 
-# Building a Passive Income System With AI Tools
+# Building a Small Passive Income Stream with AI Tools
 
-I started using AI to build income streams that run without daily attention. The goal was not to replace work, but to move the work forward so it pays later. After running these systems for a while, I have settled on three repeatable patterns: written assets, digital templates, and voice-driven content. Each one uses specific tools and follows a set of steps you can copy.
+I run a small side income stream built almost entirely around AI-assisted content and digital products. It is not a set-it-and-forget-it machine, but after the initial build, it requires only a few hours of maintenance each week. Here is exactly how I put it together, what tools I use, and where it falls short.
 
-## 1. Write once, monetize repeatedly
+## The Core Model
 
-I publish niche articles on platforms that handle distribution and payment, such as Medium and Substack. I pick a narrow topic, for example home office ergonomics or personal finance for freelancers, and write product comparisons and how-to guides. Each article contains affiliate links. When a reader clicks and buys, I earn a commission.
+The system has three parts:
 
-My workflow looks like this:
+1. **AI-generated evergreen content** that ranks in search engines.
+2. **A digital product** that solves a specific problem for those readers.
+3. **Automated delivery** so the product sells without manual intervention.
 
-1. Choose a keyword with commercial intent, such as "best standing desk under 400 dollars."
-2. Use an AI writing assistant like ChatGPT or Claude to draft an outline and a first draft of 800 to 1200 words.
-3. Rewrite the introduction and conclusion in my own voice so the piece does not read like generic output.
-4. Add affiliate links to three to five products.
-5. Publish and set the post to evergreen status so it stays visible.
+I focus on narrow topics where I have some baseline knowledge—personal finance templates, freelance onboarding checklists, and small-business SOPs. I do not compete on broad terms like "make money online." I target longer, specific questions people type into search engines.
 
-I spend about 90 minutes per article from outline to publish. A single article can earn between 10 and 80 dollars per month depending on traffic and commission rates. The math works when you have twenty to thirty articles in rotation.
+## Step 1: Find a Topic With Search Demand
 
-## 2. Sell AI-assisted digital templates
+I start with a keyword research tool. I look for phrases with at least a few hundred monthly searches and low domain-authority competition. Examples might be "freelance invoice template for designers" or "simple bookkeeping spreadsheet for e-commerce."
 
-I create digital products such as Notion templates, budget spreadsheets, and social media kits. I use AI image generators like Midjourney or DALL-E to make cover art and preview images. I write the copy and structure with an AI writing tool, then assemble the final file in Notion, Google Sheets, or Canva.
+Once I pick a topic, I outline the article manually. I do not let the AI choose the angle because generic angles rarely rank. I write the outline in a notes app, then feed section-by-section prompts to an AI writing tool.
 
-I list these on Gumroad or Lemon Squeezy. Both platforms handle file delivery and taxes, so I do not have to manage customers manually after the listing is live.
+## Step 2: Draft With AI, Edit Heavily
 
-Example numbers from my own listings:
-- A Notion content planner template priced at 19 dollars.
-- A freelance invoice tracker priced at 12 dollars.
-- I aim for five to ten sales per month per template.
+I use an AI writing assistant to draft the body of each article. My prompt usually looks like this:
 
-Once the template is built, the only ongoing work is occasional updates and answering customer questions. The product itself is infinite inventory.
+> Write a 1,200-word guide about [topic]. Use a practical tone. Include step-by-step instructions. Avoid fluff introductions. Format with H2 headings and bullet points.
 
-## 3. Produce voice content without showing your face
+The first draft is never publishable. I spend about 45 minutes rewriting introductions, removing repetitive transitions, and adding screenshots from my own accounts. AI tends to be vague about button locations and menu names, so I replace those details with real steps I have performed.
 
-I make short explainer videos and audio articles using AI voice tools such as ElevenLabs or Murf.ai. I write a script, generate the voiceover, and pair it with stock footage or simple animations. I publish to YouTube and enable monetization once the channel meets the platform's requirements.
+I also generate a featured image using an image-generation tool. I keep the style consistent across the site so the content looks like it belongs to one brand.
 
-My production loop:
-1. Script a five to eight minute video on a specific problem, such as how to set up automatic savings.
-2. Generate the voiceover with an AI voice that matches the tone of the topic.
-3. Edit the video in CapCut or DaVinci Resolve, adding subtitles and background music.
-4. Upload with an SEO-optimized title and description.
-5. Add affiliate links in the description and enable ads.
+## Step 3: Build the Digital Product
 
-A five-minute video takes me about two hours to produce. It earns money through ad revenue and affiliate links as long as people keep searching for the topic.
+Every article links to a digital product. I build these in a notes and database app. Examples include:
 
-## 4. Connect the tools with automation
+- A Notion template for tracking freelance income.
+- A Google Sheets budget template for side hustlers.
+- A short PDF checklist for onboarding new clients.
 
-I use Make.com or Zapier to move content between services without manual copying. For example, when I add a new row to a Google Sheet, an automation can send the topic to an AI writing tool, draft a social media post, and schedule it. This removes the daily effort of repurposing content across platforms.
+I use AI to draft the copy inside the product—welcome messages, tooltips, and FAQ sections—but I design the layout myself. A messy product will get refunded no matter how good the AI copy is.
 
-## The honest limitation
+I list the product on a digital marketplace that handles file delivery and payments. I set the price between $12 and $27 depending on complexity. Low price points reduce refund requests and make the purchase an impulse decision.
 
-AI can draft and assemble, but it cannot build trust
+## Step 4: Automate the Delivery
+
+When someone buys the product, the marketplace sends the download link automatically. I connect the marketplace to an email tool using an automation platform. The flow is:
+
+1. Customer completes purchase.
+2. Automation adds the email to a welcome sequence.
+3. Customer receives the product link plus a short onboarding email.
+4. Three days later, they receive a follow-up asking for feedback.
+
+I write the email sequence once. The automation sends it indefinitely. I do not touch it unless a product link breaks or I update the template.
+
+## Step 5: Maintain and Refresh
+
+Evergreen content decays. Links change. Software interfaces update. I set aside one morning every few weeks to check my top-performing articles. I refresh screenshots, update outdated steps, and re-submit the URLs to search consoles.
+
+I also monitor which articles send
