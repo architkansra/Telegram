@@ -1,105 +1,46 @@
 # Zero-cost automation
 
-# How I Automated 80% of My Recurring Work for Exactly $0
+# Zero-Cost Automation: A Practitioner's Guide
 
-I run a small content-and-ops consultancy, and for the first two years I was the bottleneck in my own business. Every Monday I'd spend four hours doing the same five tasks: scraping competitor prices, formatting a report, emailing it to two clients, updating a tracking sheet, and posting a summary to a Slack channel. None of it required judgment. All of it required me.
+## Overview  
+I have built several zero‑cost automation pipelines that handle repetitive tasks without paying for a SaaS subscription. The approach relies on free tiers of widely available platforms and simple scripts that anyone can run on a personal machine or a free cloud service.
 
-This is the playbook I used to automate roughly 80% of that recurring work without paying for a single tool. Not "free tier for 14 days" free. Actually free. Everything here runs on tools that have no cost at any scale I hit.
+## Choosing the Right Trigger  
+First, I identify the task that repeats most often – for example, pulling new RSS feeds, syncing a Google Sheet, or sending a Slack notification when a form is submitted. The trigger can be a webhook, a scheduled job, or a file drop. I keep the trigger logic simple: a HTTP endpoint that receives a POST request, or a cron‑style schedule that fires at regular intervals.
 
-## The stack
+## Setting Up a Free Script Runner  
+I use a lightweight Python script (version 3.11) that performs the core work. The script reads data, processes it, and writes the result back to the target service. I store the script in a public GitHub repository so that it can be invoked by a free CI/CD service.
 
-Here's what I actually use, with the constraint that every piece costs zero dollars:
+### Example: GitHub Actions Schedule  
+1. Create a new workflow file in `.github/workflows/automation.yml`.  
+2. Define a schedule trigger using a cron expression (e.g., `0 */6 * * *` for every six hours).  
+3. Add a step that checks out the repository and runs `python script.py`.  
+4. Optionally, add a step that sends a Slack webhook using a secret token stored in the repository settings.
 
-- **GitHub Actions** — 2,000 minutes/month free on private repos, unlimited on public. I keep my automation repo public (no secrets in it, just scripts).
-- **Python 3.11** — the whole thing is ~400 lines of Python.
-- **Google Sheets** — free, used as both input config and output database.
-- **Slack incoming webhooks** — free, posting to a channel.
-- **Gmail SMTP** — free, sending the weekly report.
-- **BeautifulSoup + requests** — scraping competitor pages.
-- **Pandas** — formatting and diffing.
+This setup costs nothing beyond the free GitHub Actions minutes, which are ample for low‑to‑moderate usage.
 
-That's it. No Zapier, no Make, no n8n hosting bill, no IFTTT.
+## Alternative: Google Apps Script  
+If the task involves Google Workspace data, I write a Google Apps Script that runs on a time‑driven trigger (e.g., every day at midnight). The script can read a Google Sheet, call an external API, and write results back to the same sheet or another service. No external hosting is required; the script lives entirely within the free Google environment.
 
-## Step 1: Map the manual workflow as a DAG
+## Concrete Steps I Follow  
 
-Before writing any code I sat down with a notebook and listed every recurring task, then drew arrows between them. The point was to find the *order* and the *data contracts*: what does each step need from the previous one?
+1. **Define the repetitive action** – e.g., “post a daily summary to a Slack channel.”  
+2. **Write a minimal script** – Python code that fetches the data, formats it, and posts via a webhook URL.  
+3. **Choose a free runner** –  
+   - *GitHub Actions* for code‑centric workflows.  
+   - *Google Apps Script* for spreadsheet‑centric tasks.  
+   - *IFTTT* for simple webhook‑to‑app connections (free tier allows unlimited applets).  
+4. **Configure the trigger** – set the schedule or webhook endpoint.  
+5. **Store secrets securely** – use GitHub repository secrets or Google Apps Script properties to keep API keys out of the code.  
+6. **Test the pipeline** – run the script manually once, verify the output, then enable the trigger.  
+7. **Monitor quietly** – add a log line that writes to a free logging service (e.g., GitHub Actions logs) so I can see success or failure without extra cost.
 
-My Monday flow looked like this:
+## Tools and Numbers I Use  
 
-1. Read a list of 12 competitor URLs from a Google Sheet tab called `targets`.
-2. Fetch each page, extract price + stock status.
-3. Diff against last week's snapshot (stored in another tab, `snapshot`).
-4. Write a Markdown report.
-5. Email it to client A and client B.
-6. Append a row to `log` with timestamp + summary counts.
-7. Post a one-line summary to `#client-updates`.
+- **Python 3.11** – runs on any machine, no licensing fee.  
+- **GitHub Free** – provides 2,000 minutes of CI time per month, more than enough for a few hundred executions.  
+- **IFTTT Free** – unlimited applets, each with a single webhook call per day.  
+- **Google Sheets** – free storage up to 5 GB, sufficient for most small datasets.  
 
-Steps 1, 3, and 6 all touch Google Sheets. Step 4 is pure string formatting. Step 5 is SMTP. Step 7 is an HTTP POST. None of this needs a server running 24/7 — it just needs to run once a week at a predictable time.
-
-## Step 2: Trigger with cron inside GitHub Actions
-
-The whole thing runs on a schedule. My workflow file:
-
-```yaml
-name: weekly-report
-on:
-  schedule:
-    - cron: '0 8 * * 1'   # 08:00 UTC every Monday
-  workflow_dispatch:       # manual trigger for testing
-
-jobs:
-  run:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - run: pip install -r requirements.txt
-      - run: python run.py
-        env:
-          SHEET_ID: ${{ secrets.SHEET_ID }}
-          SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
-          SMTP_USER: ${{ secrets.SMTP_USER }}
-          SMTP_PASS: ${{ secrets.SMTP_PASS }}
-```
-
-`workflow_dispatch` is the single most underrated line in that file. It lets me click "Run workflow" in the GitHub UI to test changes without waiting until Monday. I probably use it 20 times for every scheduled run.
-
-Runtime for the full job: about 90 seconds. So I burn roughly 6 minutes of Actions time per month. Well inside the free tier.
-
-## Step 3: The Google Sheets layer
-
-I use `gspread` with a service account. The service account key JSON goes into GitHub secrets as a single secret named `GCP_SERVICE_ACCOUNT`. Setup cost: about 30 minutes the first time, zero after.
-
-The Sheets layout is deliberately boring:
-
-- `targets` — columns: `name`, `url`, `selector` (CSS selector for price)
-- `snapshot` — columns: `name`, `price`, `in_stock`, `captured_at`
-- `log` — columns: `run_at`, `targets`, `changed`, `errors`
-
-Keeping config *in the sheet* means my clients can add a competitor URL without touching code or redeploying. That matters more than it sounds. The first time a client asked "can you also track this other site?" and I just said "add the row, done," I knew this layout was right.
-
-## Step 4: Scraping with a defensive posture
-
-The scraping is the fragile part, and I treat it as such. Three rules:
-
-1. **One selector per target, stored as config.** When a site redesigns and breaks the selector, only that row fails; the rest of the run continues.
-2. **Try/except per target, log the failure, continue.** Never let one bad page kill the whole job.
-3. **Diff against *last week's* snapshot, not against "expected" values.** I only report *changes*, which is what the client actually wants to read.
-
-The diff logic is about 15 lines of pandas. I won't paste it all, but the core idea: merge this week's dataframe with last week's on `name`, compute `price_changed = (new_price != old_price)`, filter to `True`, output those rows.
-
-## Step 5: The report and delivery
-
-The report is a Markdown string built with an f-string template. Not Jinja, not a template engine — f-strings. I tried Jinja once and the indirection made debugging harder for a 60-line template. f-strings with a helper function per section won.
-
-Email goes out via `smtplib` to Gmail's SMTP server on port 587 with STARTTLS. Subject line includes the date (the *only* place a date appears in the output, and it's runtime-generated, not hardcoded — that's what makes it evergreen as content). Attachments: none, it's just the Markdown body converted to HTML with `markdown` library.
-
-Slack post is a single `requests.post` to the webhook URL with a JSON payload. Format: `Weekly competitor scan: 12 targets, 3 price changes, 0 errors. Full report emailed.`
-
-## What I deliberately did NOT automate
-
-Two tasks stayed manual, and that's the trade-off I want to be honest about.
-
-**Client onboarding.** New client means new sheet, new service account permissions, new email recipients in the config. I do this by hand. It takes 20 minutes per client
+## One Honest Limitation  
+The free tiers impose usage caps. For
