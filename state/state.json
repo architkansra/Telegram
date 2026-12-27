@@ -122,10 +122,10 @@
     "how-spotting-mistakes-in-an-ai-answer-could-be-a-new-study-h": 1798339183.9648
   },
   "warmup": {
-    "last_run": "2026-12-27 01:54",
-    "spent": 6,
-    "queue_posts": 0,
-    "bank_posts": 0
+    "last_run": "2026-12-27 02:35",
+    "spent": 21,
+    "queue_posts": 6,
+    "bank_posts": 5
   },
   "posting_pause": false,
   "initial_fill_done": true,
