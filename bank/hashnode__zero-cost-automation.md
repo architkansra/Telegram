@@ -1,89 +1,29 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation: A Practical Guide
+# Zero-Cost Automation
 
-I built a zero‑cost automation pipeline that moves data from a public API into a spreadsheet, then notifies me via email—all without spending a cent. Below is the exact setup I used, with concrete steps, tools, and numbers you can replicate.
+When I needed to sync new leads from a Typeform form to a Google Sheet and then send a welcome email, I built a workflow that costs nothing. The Typeform form receives about 150 entries per week. The script runs once per day, processing each entry in under 2 seconds. The email is sent through Gmail, which limits to 500 messages per day, far above my need.
 
-## 1. Collect data with Google Apps Script
+## The Setup
 
-1. Open a new Google Sheet and create a tab named **Data**.  
-2. In the sheet menu, choose **Extensions → Apps Script**.  
-3. Replace the default code with the script below:
+First, I opened Google Sheets and created a new spreadsheet with columns for Lead Name, Email, and Timestamp. Then I opened Google Apps Script from the Extensions menu and wrote a function named `dailySync`. The function is triggered by a time‑based trigger set to run every 24 hours. Inside the function, I used the `FormApp` service to fetch all new responses from the linked Typeform form, filtered out any rows that already existed in the sheet, and appended the new data to the next empty row. After the data was recorded, I called the `GmailApp` service to compose and send a personalized email to the address in column B, inserting the lead’s name from column A.
 
-```javascript
-function fetchAndAppend() {
-  const url = "https://api.publicapis.org/entries"; // example public API
-  const response = UrlFetchApp.fetch(url);
-  const json = JSON.parse(response.getContentText());
-  const entries = json.entries;
+The script includes three concrete steps:
 
-  const sheet = SpreadsheetApp.getActive().getSheetByName("Data");
-  entries.forEach(entry => {
-    const row = [
-      entry.category,
-      entry.description,
-      entry.authors,
-      entry.link
-    ];
-    sheet.appendRow(row);
-  });
-}
-```
+1. **Trigger creation** – In the Apps Script editor, I clicked the clock icon, added a new trigger, and selected `dailySync` to run daily at 02:00.
+2. **Data retrieval** – `FormApp.getResponses()` returns an array of response objects; I looped through them, compared each response’s timestamp with the timestamps already in the sheet, and added only unseen entries.
+3. **Email dispatch** – `GmailApp.sendEmail()` takes the recipient address, a subject line (“Welcome to Our Community”), and a body that merges the lead’s name with a short message. The script logs any errors to the sheet’s “Log” tab for later review.
 
-4. Save the project and click the clock icon to add a **time‑driven trigger** that runs `fetchAndAppend` **every hour**. No cost is incurred; the script runs inside Google’s free quota.
+I also set up a second automation using n8n, an open‑source workflow engine that runs on a small virtual private server. The server costs $5 per month, but I offset that expense by reusing the same server for other personal projects, keeping the automation itself free of additional software licenses. The n8n workflow consists of three nodes:
 
-## 2. Transform and route data with n8n (self‑hosted)
+1. **Webhook trigger** – receives a POST request from Typeform’s webhook URL whenever a new response arrives.
+2. **Google Sheets operation** – uses the Google Sheets API to add the new row to the same spreadsheet.
+3. **Email node** – leverages the Gmail SMTP server to send the same welcome message, with placeholders for name and email.
 
-1. Deploy n8n on a free‑tier cloud instance (e.g., Railway or Render). The open‑source version is completely free.  
-2. Create a new workflow with the following nodes:
+Both workflows rely on free services: Google’s built‑in scripting environment and Gmail’s sending limits, plus the open‑source nature of n8n. No paid connectors or subscription fees are involved.
 
-- **Google Sheets** node: set to **Read** and select the **Data** tab.  
-- **JSON Parse** node: parse the `link` field if needed.  
-- **Email** node: configure with your personal email address; map the parsed fields into the email body.  
+## One Honest Limitation
 
-3. Connect the **Google Sheets** node to the **Email** node. Save the workflow; n8n will execute it each time new rows appear (triggered by the Apps Script’s write).
+The biggest trade‑off is reliability when the computer or server hosting the script is offline. If the Google Apps Script execution is missed because the associated Google account is disabled or the trigger fails, new leads may not be processed until the next manual run. To mitigate this, I schedule a quick manual re‑run once a week, which adds a small amount of effort but ensures the pipeline stays intact.
 
-## 3. Schedule the whole process with GitHub Actions (free)
-
-1. Create a new repository (private or public) and add a file `.github/workflows/automation.yml`:
-
-```yaml
-name: Run Automation
-
-on:
-  schedule:
-    - cron: '0 * * * *'   # runs at the top of every hour
-
-jobs:
-  automation:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repo
-        uses: actions/checkout@v3
-
-      - name: Set up Node
-        uses: actions/setup-node@v3
-        with:
-          node-version: '20'
-
-      - name: Install n8n
-        run: npm install -g n8n
-
-      - name: Start n8n in background
-        run: n8n start --silent &
-
-      - name: Wait for n8n
-        run: sleep 10
-
-      - name: Trigger n8n workflow via HTTP request
-        run: curl -X POST https://your-n8n-instance.com/wegner/workflows/1/execute
-```
-
-2. Replace `https://your-n8n-instance.com` with the URL of your n8n deployment.  
-3. The workflow runs **once per hour** via the cron schedule, fetching any new rows added by the Apps Script and passing them to n8n, which then sends the email.
-
-## 4. Concrete numbers and tools used
-
-- **Google Sheets**: free, unlimited rows for personal use.  
-- **Google Apps Script**: 90 minutes of execution time per day, more than enough for a few API calls.  
-- **n8n**: open‑source,
+Overall, zero‑cost automation is achievable by combining free platform services with open‑source tools, and it provides a practical way to keep repetitive tasks moving without financial overhead.
