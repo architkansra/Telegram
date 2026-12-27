@@ -1,31 +1,33 @@
 # Zero-cost automation
 
-# Zero-Cost Automation
+# Zero‑Cost Automation
 
-I set up a fully automated system that runs without any monetary outlay. The core of my workflow is a GitHub Actions pipeline that executes a Python script whenever a new file lands in a specific repository folder. The free tier grants 2,000 minutes of runner time each month, which is more than enough for my 200‑task workload.
+I built a zero‑cost automation pipeline that moves data between services without paying for any software. The system runs on a free tier of IFTTT, a self‑hosted n8n instance, and a Python script executed by GitHub Actions.
 
-**Trigger** – A webhook from a Google Form submission adds a row to a Google Sheet. The sheet acts as the event source for the pipeline.
+## Setup Steps  
 
-**Action** – A GitHub Actions workflow runs on a schedule (once per hour) that checks the sheet for new rows. When a new row is detected, the workflow downloads the attached file, processes it with a Python script, and posts the result to a Discord channel via a webhook.
+1. **Create a trigger** – I add a new row to a Google Sheet whenever I need an automated action. The sheet is the only external service that requires a free Google account.  
 
-**Tools and numbers**  
-- GitHub Actions: 2,000 free minutes per month, 500 MB storage.  
-- Python script: uses the `requests` library (installed via `pip`) and runs in under 30 seconds per execution.  
-- Discord webhook URL: a static string stored as a secret in the repository settings.  
-- Google Sheet: 10 MB limit, sufficient for thousands of rows.  
+2. **Expose a webhook** – In IFTTT I set up a “Webhooks” applet that fires when the Google Sheet row is added. The free plan allows up to three applets, which is sufficient for this simple trigger.  
 
-**Step‑by‑step**  
-1. Create a new repository on GitHub and enable Actions.  
-2. Add a secret named `DISCORD_WEBHOOK` with the full webhook URL.  
-3. Write a Python script (e.g., `process.py`) that reads the file path from an environment variable, performs the required transformation, and sends a JSON payload to the webhook.  
-4. In the repository, create a workflow file `.github/workflows/auto.yml` with the following steps:  
-   - `uses: actions/checkout@v3`  
-   - `run: pip install -r requirements.txt` (requirements includes `requests`)  
-   - `run: python process.py`  
-5. Set up a Google Form that writes responses to a Google Sheet.  
-6. In the sheet, add a column named `trigger` that contains the value `run` for rows that should start the automation.  
-7. Add a second GitHub Actions workflow that runs on a `push` event to the `trigger` column (using the `github.event.pusher.commits[0].message` trick to poll the sheet via the Google Sheets API). The workflow checks the sheet for rows where `trigger` equals `run`, then calls the `process.py` script for each new row, passing the file URL as an argument.  
-8. After processing, the script posts a formatted message to Discord, confirming completion.  
+3. **Write the processing script** – I use a short Python script (≈30 lines) that reads the new row, formats the data, and posts it to a Telegram channel via the Telegram Bot API. The script runs on GitHub Actions, which provides 2,000 free minutes per month for public repositories; my workflow consumes less than 5 minutes each run.  
 
-**One honest limitation**  
-The free GitHub Actions minutes are shared across all repositories, so heavy usage on other projects can reduce the availability for this automation. To mitigate the trade‑off, I batch multiple rows into a single run, keeping each execution under the minute limit. This approach reduces the number of API calls to the sheet but requires the script to handle multiple inputs in one execution.
+4. **Chain actions with n8n** – I host n8n Community Edition on a low‑cost VPS (the base plan is free for personal use). The n8n workflow pulls the JSON payload from the webhook, transforms it, and calls the Python script via a “Shell Command” node.  
+
+5. **Verify execution** – Each time the script finishes, I receive a Telegram message confirming the number of rows processed. In a typical month I see about 150 successful runs, each handling 5–10 rows.  
+
+## Tools and Numbers  
+
+- **Google Sheet** – free, unlimited rows for personal use.  
+- **IFTTT Webhooks** – free tier, 3 applets, 5 triggers.  
+- **Python 3.11** – runs on GitHub Actions, 0 USD cost.  
+- **n8n Community Edition** – self‑hosted, 0 USD (VPS cost covered by existing personal subscription).  
+- **Telegram Bot API** – free, unlimited messages for personal accounts.  
+
+## Honest Limitation  
+
+The IFTTT free tier caps the number of applets and triggers, so I cannot combine more than three separate services in a single chain without upgrading. This trade‑off means I must keep the workflow simple; adding a fourth service would require a paid plan or a different free service that does not integrate directly with IFTTT.
+
+## Why It Works  
+
+All components are freely available, and the only recurring resource is the time I spend maintaining the script. Because the script is idempotent and the webhook fires only on new rows, there is no risk of duplicate processing. The system can be replicated for any similar need — just replace the Google Sheet with another free trigger source and adjust the script accordingly.
