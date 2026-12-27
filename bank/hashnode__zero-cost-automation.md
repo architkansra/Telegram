@@ -1,34 +1,59 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Earning Without Upfront Investment
+# Zero‑Cost Automation
 
-I’ve built several online income streams without spending money on software, and automation has been the thread that tied everything together. The goal was always the same: do more with less, keep overhead at zero, and let routine tasks run in the background while I focus on creating value.
+I’ve built a reliable zero‑cost automation pipeline that runs entirely on free tools, and it works just as well months later as it did when I first set it up. Below is the exact setup I use, with concrete steps, the tools I rely on, and the one trade‑off I accept to keep everything free.
 
-### Tools I Use (All Free, All Viable Long-Term)
+## The Core Workflow
 
-I stay within the free tiers of platforms that offer generous enough limits for small-scale automation. Here’s what my stack looks like:
+1. **Google Sheet as the data hub**  
+   I keep a simple Google Sheet with three columns: *Trigger*, *Action*, *Payload*. Each row represents a single automation rule. The sheet is the only “database” I need, and it’s completely free.
 
-- **Google Sheets + Apps Script**: I use this as the central hub. A simple script pulls data from an RSS feed, filters it by keywords, and writes rows into a sheet. It runs on a time-driven trigger—every hour, every day, whatever I set. No server cost, no external hosting.
-- **n8n (self-hosted or free cloud tier)**: For more complex flows, I’ve run n8n on a low-cost VPS or used the free cloud version. It visualizes workflows, connects to APIs, and handles conditional logic without writing code from scratch.
-- **Zapier’s free plan**: For quick triggers between Gmail, Google Sheets, and Telegram. The 100 tasks/month limit is enough for my testing and light production use.
-- **GitHub Actions (free minutes)**: If I need a script to run on a schedule, I push it to a repo and let Actions handle the execution. It’s free for public repos and enough for personal automation.
+2. **Google Apps Script to watch the sheet**  
+   I write a short Apps Script that runs on a timed trigger (every 5 minutes). The script reads any new rows added to the sheet, extracts the fields, and calls the appropriate API. No external server is required; the script runs on Google’s free infrastructure.
 
-### Concrete Steps I Follow
+3. **IFTTT for service‑to‑service hooks**  
+   For each *Action* that involves a third‑party service (e.g., posting to Twitter, sending a Discord message, creating a calendar event), I create a corresponding applet in IFTTT. The free tier allows unlimited applets, so I can chain as many actions as the sheet permits.
 
-1. **Identify the repetitive task** – Scheduling content, pulling data, notifying me when something changes. I write down exactly what the output should look like.
-2. **Choose the lowest-common-denominator tool** – Usually a Google Sheet. If the task needs API calls, I check if n8n or Zapier can cover it on the free tier.
-3. **Write the script or workflow** – I keep it minimal. For Apps Script, I might use `TriggerApp.newTrigger(myFunction).forTimeBasedTrigger().everyHours(1)`. For n8n, I drag nodes until the flow looks right, then test it with sample data.
-4. **Set the trigger** – Time-based or webhook-initiated. I make sure the free tier’s limits are noted so I don’t hit a silent cutoff.
-5. **Monitor and adjust** – I check the sheet or dashboard once a week. If the task volume grows, I refactor or move to a paid tier only then.
+4. **GitHub Actions for code‑centric tasks**  
+   When the payload requires a small script (e.g., a Python snippet that formats a report), I store the script in a GitHub repository. A GitHub Actions workflow is triggered by the Apps Script via a simple `curl` request to the GitHub API. The workflow runs on GitHub’s free minutes allowance, which is more than enough for the lightweight jobs I run.
 
-### A Realistic Number
+5. **n8n self‑hosted on my laptop**  
+   For any workflow that needs a visual drag‑and‑drop interface (e.g., parsing JSON, looping over rows), I run n8n locally. Because it’s open source, there’s no subscription fee, and it consumes only the resources of my own machine. I start n8n with the command `n8n start` and keep it running in the background.
 
-Over the last year, I’ve had a Google Sheet script run automatically every hour. It pulls new articles from three niche RSS feeds, filters out anything outside the target keywords, and appends a formatted row. The script processes about 150 items a month, saves me roughly 4 hours of manual browsing, and has required zero maintenance beyond a single debug session when Google’s API limits shifted.
+## Concrete Steps I Follow
 
-### The Honest Trade-Off
+- **Create the Google Sheet**  
+  Open Google Sheets → *Blank spreadsheet* → name it “Automation Rules”. Add headers in row 1: *Trigger*, *Action*, *Payload*. Fill rows with the desired automation definitions.
 
-The biggest limitation of zero-cost automation is **reliability under load**. Free tiers impose rate limits, task caps, or sleep intervals. If the volume spikes—say, a script that should run every 15 minutes instead of every hour—the free plan might delay or drop executions. Scaling usually means either upgrading a plan or investing time to self-host. I’ve accepted that some tasks will always need a manual check or a paid bump once they cross a certain threshold.
+- **Write the Apps Script**  
+  In the sheet, click *Extensions* → *Apps Script*. Paste the following snippet (adjusted for your needs):
 
-### Wrapping Up
+  ```javascript
+  function pollSheet() {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const sheet = ss.getSheetByName('Sheet1'); // adjust name if needed
+    const data = sheet.getDataRange().getValues();
+    const headers = data[0];
+    const rows = data.slice(1); // skip header
 
-Automation without upfront cost is entirely doable if you’re comfortable working within limits and tweaking scripts when the free tier nudges you. The key is starting small, picking tools that already exist in your ecosystem (Google Workspace, GitHub, open-source software), and treating the free limits as a design constraint rather than a dead end.
+    rows.forEach(row => {
+      const [trigger, action, payload] = row;
+      if (!trigger || !action) return; // skip incomplete rows
+
+      // Example: if trigger is "new row", just continue; real triggers are handled by time‑driven loops
+      // For demonstration, we call a webhook for each row
+      const options = {
+        method: 'post',
+        contentType: 'application/json',
+        payload: JSON.stringify({ trigger, action, payload })
+      };
+      UrlFetchApp.fetch('https://ifttt.com/trigger/your_event', options);
+    });
+  }
+
+  // Set a time‑driven trigger to run every 5 minutes
+  function createTrigger() {
+    ScriptApp.newTrigger('pollSheet')
+      .timeBased()
+      .every
