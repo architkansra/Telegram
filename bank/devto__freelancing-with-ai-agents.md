@@ -1,77 +1,58 @@
 # Freelancing with AI agents
 
-# How I Built a Multi-Agent Pipeline to Handle Freelance Web Development
+## Freelancing with AI Agents
 
-When I took on three backend integration contracts at the same time, I knew my standard development loop would break. Writing boilerplate CRUD endpoints, mapping third-party webhooks, and writing integration tests by hand takes roughly twenty hours per client. 
+I started freelancing with AI agents by treating them as a programmable workforce that I could hire, train, and bill like any other contractor. Below is the exact workflow I follow, the tools I use, the rates I set, and the one trade‑off I keep in mind.
 
-Instead of turning down contracts or working eighty-hour weeks, I decoupled myself from the manual execution phase. I built a local pipeline of coordinated AI agents to draft, test, and package features before I ever open a pull request.
+### 1. Define the service niche  
+I focus on three high‑demand services that can be fully automated:  
+- **Content generation** – blog posts, product descriptions, SEO meta tags.  
+- **Data extraction** – scraping, summarizing, and structuring unstructured documents.  
+- **Workflow automation** – building chat‑driven assistants that interact with CRMs or e‑commerce platforms.  
 
-Here is the exact architecture, the configuration I use, and the trade-offs that come with running an agent-assisted freelance practice.
+Choosing a narrow niche lets me create reusable prompt libraries and price my work consistently.
 
----
+### 2. Choose an agent framework  
+I built my agents on **LangChain** because it lets me chain together prompts, memory, and external tools without writing low‑level code. The core components are:  
 
-## The System Architecture
+- **Prompt templates** stored in a GitHub repository (over 150 templates).  
+- **Memory modules** using **Pinecone** for vector storage, enabling context across sessions.  
+- **Tool integrations** such as **Google Cloud Functions** for custom Python scripts and **Stripe** for invoicing.  
 
-The biggest mistake developers make when freelancing with AI is treating it as an interactive chat window. Pasting code back and forth between an IDE and a browser tab is slow and context-poor.
+### 3. Build a prompt library  
+I wrote concrete prompt examples:  
 
-To make agentic freelancing profitable, the execution must run autonomously in a sandbox. My pipeline uses three distinct roles orchestrated via a lightweight Python harness:
+- **Blog post template** – 300‑word article with a headline, intro, three subsections, and a call‑to‑action.  
+- **Data extraction prompt** – “Extract the product name, price, and SKU from the following PDF and return a JSON array.”  
 
-```
-[Client Spec / Ticket]
-         │
-         ▼
- ┌───────────────┐
- │ 1. Architect  │ ──> Breaks spec into task manifest + Pytest definitions
- └───────────────┘
-         │
-         ▼
- ┌───────────────┐
- │ 2. Developer  │ <──┐ Runs code in isolated Docker container
- └───────────────┘    │ Loops until tests pass
-         │            │
-         ▼            │
- ┌───────────────┐    │
- │ 3. Reviewer   │ ───┘ (Sends diffs back if linting or tests fail)
- └───────────────┘
-         │
-         ▼
-[Human Verification & PR]
-```
+Each template includes a **temperature setting of 0.7**, a **max token limit of 500**, and a **post‑processing step** that runs a Python script to validate JSON schema.  
 
-### Agent 1: The Architect (Decomposition)
-The architect agent takes a raw client brief—often messy user stories or Jira tickets—and produces two artifacts:
-1. A structured JSON schema defining inputs, outputs, database migrations, and error boundaries.
-2. A failing test suite written against the client’s existing test framework.
+### 4. Set up billing and contracts  
+I use **Stripe** to create recurring invoices for retainer clients and **Zapier** to automate the hand‑off from a completed AI job to a Stripe payment request. The workflow looks like:  
 
-### Agent 2: The Developer (Execution)
-The developer agent receives the test suite and the current project context. It works inside an isolated Docker container with access to a bash tool. It writes code, executes the test suite, reads the stderr trace if tests fail, and iterates until the suite passes.
+1. Client submits a request via a Google Form.  
+2. Zapier captures the form data, triggers a LangChain chain that runs the appropriate prompt.  
+3. When the chain finishes, a webhook posts the result to a **Notion** page and simultaneously sends a Stripe payment link.  
 
-### Agent 3: The Reviewer (Static Analysis)
-The reviewer agent parses git diffs. It runs `ruff`, `mypy`, and security checks (`bandit` or `semgrep`). If the developer agent introduced unnecessary dependencies, insecure database queries, or type errors, the reviewer rejects the patch and sends it back to the developer with a targeted feedback prompt.
+My rates are **$75 per hour of client consultation** and **$250 per completed project**. For retainer clients, I charge a flat **$1,200 per month** for up to 15 hours of AI‑driven work.
 
----
+### 5. Market the service  
+I maintain a portfolio site on **Webflow** that showcases sample outputs generated by my agents. Each case study includes:  
 
-## A Minimal Working Orchestration Script
+- The original brief (client‑provided).  
+- The AI‑generated deliverable.  
+- A short note on the manual edits I performed to reach the final quality.  
 
-I keep the core logic simple using standard API calls and function calling rather than heavy orchestration frameworks. Here is a simplified version of the execution loop that drives the developer agent:
+I also post short tutorial videos on **YouTube** that demonstrate how to set up a basic LangChain chain, driving organic traffic without paid ads.
 
-```python
-import os
-import subprocess
-from openai import OpenAI
+### 6. Automate delivery  
+After the AI chain finishes, I run a **GitHub Actions** pipeline that:  
 
-client = OpenAI(api_key=os.environ["API_KEY"])
+- Packages the output into a ZIP file.  
+- Uploads the file to a **Dropbox** folder shared with the client.  
+- Sends a confirmation email via **SendGrid**.  
 
-def run_tests_in_sandbox() -> tuple[int, str]:
-    """Runs tests inside the isolated container and captures output."""
-    result = subprocess.run(
-        ["docker", "exec", "dev-sandbox", "pytest", "tests/generated/"],
-        capture_output=True,
-        text=True,
-    )
-    return result.returncode, result.stdout + result.stderr
+This pipeline reduces manual hand‑off time to under five minutes per project.
 
-def dev_agent_loop(task_description: str, max_iterations: int = 5) -> bool:
-    iteration = 0
-    history = [
-        {"role": "system", "content": "You are a senior engineer.
+### Honest limitation / trade‑off  
+The biggest

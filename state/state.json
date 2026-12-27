@@ -34,16 +34,14 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "\ud83d\udee1\ufe0f Meet the Armoured Adventurers [community]",
-    "until": 1798393085.468501,
+    "until": 0,
     "started_by": "wordpress",
     "used_by": [
-      "wordpress"
+      "wordpress",
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "dgrid-ai-price-today-dgai-to-usd-live-price-marketcap-and-ch": 1798285082.9009235,
-    "el-ni-o-southern-oscillation": 1798285833.946834,
-    "isomorphic-labs-has-5-billion-to-prove-ai-can-discover-bette": 1798286306.360213,
     "why-ai-might-reverse-the-science-slowdown-exponential-view-a": 1798288484.483242,
     "banks-face-race-to-build-ai-powered-interfaces-as-57-of-cust": 1798291205.9794364,
     "south-korea-says-suspected-ai-hack-exposes-data-of-860-000-t": 1798291418.331494,
@@ -105,7 +103,8 @@
     "filling-arbitrary-shapes-with-non-overlapping-procedural-flo": 1798367119.8861926,
     "best-ai-code-review-tools-in-2026-cubic-copilot-coderabbit-q": 1798370511.5026102,
     "law-firms-embrace-ai-powered-shared-workspaces-for-client-co": 1798370912.850824,
-    "pebble-mosaic-found-at-the-school-where-aristotle-taught-ale": 1798371267.9968328
+    "pebble-mosaic-found-at-the-school-where-aristotle-taught-ale": 1798371267.9968328,
+    "meet-the-armoured-adventurers-community": 1798374834.353117
   },
   "warmup": {
     "last_run": "2026-12-27 11:39",
