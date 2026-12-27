@@ -33,11 +33,11 @@
   "last_commit": "409be0dd274a8cd8fe15f9f54023f3b58b13573a",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI-powered microlearning platform that pays gig workers $5 per completed 2\u2011minut",
+    "topic": "Trump says he will not sign bill that puts tight limits on AI chip exports - BBC",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -109,7 +109,8 @@
     "how-i-made-47-000-in-one-week-selling-ai-powered-invoice-tem": 1798410016.294111,
     "automation-tips": 1798410556.3690865,
     "ios-27-3-is-here-apple-says-it-makes-siri-ai-more-useful-mas": 1798410878.0447452,
-    "ai-powered-microlearning-platform-that-pays-gig-workers-5-pe": 1798411464.3117945
+    "ai-powered-microlearning-platform-that-pays-gig-workers-5-pe": 1798411464.3117945,
+    "trump-says-he-will-not-sign-bill-that-puts-tight-limits-on-a": 1798411688.8601835
   },
   "warmup": {
     "last_run": "2026-12-27 22:38",
