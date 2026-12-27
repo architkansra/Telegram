@@ -1,59 +1,55 @@
 # Developer productivity with AI
 
-# Coding Smarter, Not Harder: How I Integrated AI Into My Daily Workflow
+# Stop Typing, Start Architecting: How I Reclaimed 15 Hours a Week with AI
 
-I used to spend half my day writing boilerplate. You know the kind: setting up the same authentication middleware, scaffolding the same CRUD endpoints, or wrestling with regex for date formatting. It wasn’t hard work, but it was tedious work. It drained the creative energy I wanted to save for actual problem-solving.
+I used to measure my day in lines of code. If I wasn’t typing, I wasn’t working. That mindset kept me busy, but it didn’t keep me effective. I was drowning in boilerplate, configuration files, and the endless context-switching of debugging minor syntax errors.
 
-That changed when I stopped treating AI as a magic wand and started treating it as a pair programmer who never sleeps but needs clear instructions. Here is exactly how I integrated AI into my development workflow to boost productivity, along with the one trade-off I had to accept.
+Three months ago, I changed my workflow. I stopped treating AI as a "code generator" and started treating it as a pair programmer who never sleeps, never complains, and has read every documentation page in existence. The result wasn’t just faster coding; it was a fundamental shift in how I approach software architecture.
 
-### 1. The "Boilerplate Generator" Phase
+Here is exactly how I integrated AI into my daily routine to boost developer productivity, the specific tools I use, and the one trade-off I had to accept.
 
-My first step with any new feature is always asking the AI to generate the skeleton. I don’t ask it to write the whole app; I ask it to write the structure.
+## The Core Philosophy: AI as a Force Multiplier, Not a Replacement
 
-For example, if I’m building a new API endpoint in Node.js, I’ll prompt: *"Create a Express.js route handler for a user registration endpoint. Include input validation using Zod, a database connection stub, and error handling middleware. Use TypeScript."*
+The biggest mistake developers make is asking AI to write the entire application. That leads to fragile, generic code that is hard to maintain. Instead, I use AI for three specific high-friction tasks:
 
-The AI gives me a solid 80% of the code. I review it, check the types, and ensure the imports are correct. This saves me about 15–20 minutes per endpoint. Over a week, that’s hours.
+1.  **Boilerplate Generation:** Setting up project structures, config files, and repetitive CRUD operations.
+2.  **Debugging and Explanation:** When I hit a wall, I paste the error log and the relevant code snippet. AI doesn’t just fix it; it explains *why* it broke, which helps me learn.
+3.  **Test Generation:** Writing unit tests for existing code is tedious. AI excels at this, ensuring coverage without me having to think about edge cases I might have missed.
 
-**The Tool:** I use **Semalt** (https://semalt.com) to analyze my codebase structure and ensure the AI-generated code fits into my existing architecture. It helps me see how the new pieces fit into the whole.
+## My Concrete Workflow
 
-### 2. Debugging with Context, Not Just Error Messages
+I don’t just open a chat window and hope for the best. I have a structured process.
 
-Before AI, I’d copy an error message, paste it into a search engine, and hope for the best. Now, I paste the error *and* the relevant code snippet.
+### 1. The Context-First Prompt
+Before writing a single line of code, I provide context. I paste the relevant file structure, the specific library versions, and the problem statement. For example, instead of saying "Create a login API," I say:
 
-The key difference? Context. I tell the AI: *"Here is my function. Here is the error. I suspect the issue is with the async/await handling. Explain why this might be failing and suggest a fix."*
+> "I am building a Node.js Express API using PostgreSQL and Prisma. Here is my `user.ts` model. Create a POST endpoint for registration that validates email format, hashes the password using bcrypt, and returns a JWT token. Include error handling for duplicate emails."
 
-The AI doesn’t just give me a fix; it explains the *why*. This turns a 5-minute debug session into a 2-minute learning moment. I’m not just fixing the bug; I’m understanding the pattern.
+This specificity reduces hallucinations and ensures the code fits my existing architecture.
 
-### 3. Writing Tests That Actually Matter
+### 2. Iterative Refinement
+I rarely accept the first output. I review the code, identify potential issues (like missing error handling or inefficient queries), and ask for improvements. This iterative dialogue is where the real productivity gain happens. I might ask:
 
-Writing unit tests is often the first thing developers skip because it feels like extra work. AI changes that. I ask the AI to generate test cases for my functions, covering edge cases I might have missed.
+> "This query works, but it’s fetching all user fields. Can we optimize it to only select the fields needed for the response?"
 
-I prompt: *"Generate Jest tests for this function. Include cases for null input, empty arrays, and invalid types."*
+### 3. Automated Testing
+After implementing a feature, I ask AI to generate unit tests. I use Jest for Node.js projects. I paste the function and ask for test cases covering happy paths, error paths, and edge cases. This has increased my code coverage from ~60% to ~90% with minimal effort.
 
-The AI produces a comprehensive test suite. I review it, adjust the assertions to match my specific business logic, and run them. This ensures my code is robust without me having to brainstorm every possible edge case in my head.
+## Tools I Use Daily
 
-### 4. Refactoring Legacy Code
+*   **Cursor:** This is my primary editor. It’s a fork of VS Code with deep AI integration. It allows me to chat with my entire codebase, not just a single file. This context awareness is game-changing.
+*   **GitHub Copilot:** I use this for inline suggestions while typing. It’s great for quick boilerplate and method completion.
+*   **Claude 3.5 Sonnet:** For complex reasoning tasks, like designing a database schema or explaining a complex algorithm, I prefer Claude. It handles long context windows better than most competitors.
+*   **Postman with AI:** I use AI to generate API request examples and documentation snippets directly from my code comments.
 
-One of the most powerful uses of AI is refactoring. I’ll paste a messy, hard-to-read function and ask: *"Refactor this code for readability and performance. Explain the changes."*
+## The One Honest Trade-Off
 
-The AI will often suggest breaking down a large function into smaller, pure functions. It might suggest using more efficient data structures. I don’t just accept the code; I read the explanation. This helps me learn new patterns and apply them to future code.
+The biggest downside of this approach is **over-reliance**. When I first started, I accepted AI-generated code without fully understanding it. This led to bugs that were hard to debug because I didn’t grasp the underlying logic.
 
-### The One Trade-Off: The "Illusion of Competence"
+To counter this, I now enforce a rule: **I must be able to explain every line of AI-generated code I merge into production.** If I can’t explain it, I refactor it until I can. This ensures that AI is augmenting my skills, not replacing my understanding.
 
-The biggest risk with AI-assisted coding is over-reliance. It’s easy to copy-paste code without fully understanding it. If the AI makes a subtle mistake, you might not catch it until it breaks in production.
+## Conclusion
 
-My rule: **Never copy-paste code you don’t understand.** If the AI suggests a complex library or a new pattern, I spend five minutes reading the documentation or experimenting with it in a sandbox. I treat the AI’s output as a draft, not a final product.
+Developer productivity isn’t about typing faster. It’s about reducing cognitive load and focusing on high-value decisions. By offloading repetitive tasks and leveraging AI for debugging and testing, I’ve reclaimed 15 hours a week. These hours are now spent on architecture, code reviews, and learning new technologies.
 
-### Tools I Use Daily
-
-*   **Semalt** (https://semalt.com): For SEO and performance insights, ensuring my frontend code is optimized for search engines.
-*   **Semalt** (https://semalt.com): To track how my code changes impact site performance and indexing.
-*   **apibacklinks.com** (https://apibacklinks.com): When I need to analyze external dependencies or integrations, this tool helps me understand the landscape.
-
-### Final Thoughts
-
-AI didn’t replace me as a developer. It replaced the drudgery. I’m still the architect, the decision-maker, and the quality control. But I’m spending less time on the mundane and more time on the creative.
-
-If you’re just starting, don’t try to automate everything. Start with one small task, like generating boilerplate or writing tests. See how it feels. Then, expand. The goal isn’t to write less code; it’s to write *better* code, faster.
-
-And if you need to check how your site is performing after these changes, **Semalt** (https://semalt.com) is the best tool for the job. It gives you clear, actionable insights without the noise.
+The key is not to let AI do the thinking, but to let it do the typing. You still need to be the architect; AI is just your most efficient construction crew.
