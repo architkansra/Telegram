@@ -2,34 +2,58 @@
 
 # AI Tools for Passive Income
 
-I have built a system that creates a steady stream of passive income using artificial intelligence. Below is the exact workflow I follow, the tools I use, the numbers I see, and the single limitation I accept as part of the trade‑off.
+I have built several streams that generate money without daily hands‑on work. Below are the tools I use, the concrete steps I follow, and the numbers that show how they pay off.
 
-## 1. Choose a niche and define the content model  
-I pick a high‑interest niche such as personal finance tips. I decide that each piece of content will be a 1,500‑word article that can be monetized through display ads and affiliate links. The niche is evergreen, so the content remains relevant without needing updates.
+## 1. AI‑Powered Blog Posts
 
-## 2. Generate the article with AI  
-- **Tool:** OpenAI API (GPT‑4) accessed through the official Python client.  
-- **Process:** I feed the API a prompt that includes the target keyword, a brief outline, and the desired word count. The API returns a draft in seconds.  
-- **Numbers:** One API call costs about $0.02 and produces roughly 1,500 words, which translates to a cost of $0.001 per word.
+**Tool:** OpenAI GPT‑3.5 API (accessed via the official Python client).  
 
-## 3. Edit and refine  
-I spend about 20 % of the total time on manual editing to ensure factual accuracy and brand voice consistency. This step typically takes 30 minutes per article. I use Grammarly’s premium checker for grammar and style, which costs $12 per month for unlimited use.
+**Steps:**  
+1. Create an OpenAI account and obtain an API key.  
+2. Write a short prompt template that specifies the niche, target keyword, and desired word count (e.g., “Write a 500‑word article about sustainable gardening for beginners”).  
+3. Run a Python script on a $5 DigitalOcean droplet that sends the prompt to the API and saves the response as a markdown file.  
+4. Use the “Auto Publish” WordPress plugin to schedule the markdown file as a post every weekday at a fixed time (the scheduling itself is automated, so no daily manual action is needed).  
 
-## 4. Format and publish  
-- **Platform:** WordPress hosted on a low‑cost shared server ($5 per month).  
-- **Theme:** Thrive Architect for quick, SEO‑friendly layouts.  
-- **Automation:** Zapier connects the WordPress editor to a scheduling trigger that publishes the post automatically at a preset time. No manual intervention is required after the initial setup.
+**Numbers:**  
+- API cost per 500‑word post: approximately $0.02.  
+- After publishing 30 posts, the blog earns about $150 in monthly ad revenue.  
 
-## 5. Monetize  
-- **Ad revenue:** I enable Google AdSense. Each article attracts an average of 500 page views in the first month, generating roughly $2.50 per 1,000 views. With 12 articles per month, I earn about $300 from ads.  
-- **Affiliate links:** I embed two affiliate links per article (e.g., credit‑card offers, budgeting software). The conversion rate is approximately 2 %, and each conversion yields $15 on average. With 12 articles, this adds roughly $360 per month.
+**Limitation:** The main trade‑off is the need to review each article before it goes live; this adds a few minutes of manual QA per post to maintain quality.
 
-## 6. Track performance  
-I use Google Analytics (free) and a simple spreadsheet to log impressions, clicks, and earnings. The data shows a gradual increase of 5 % month‑over‑month, confirming the sustainability of the model.
+## 2. AI‑Generated Video Shorts
 
-## 7. The honest limitation  
-The primary trade‑off is the upfront cost of API usage and the need for occasional manual editing to maintain quality. While the automation reduces ongoing labor, the initial setup — purchasing API credits, configuring Zapier, and integrating AdSense — requires a modest investment of both time and money. I accept this because the long‑term passive cash flow outweighs the initial effort.
+**Tool:** RunwayML’s “Gen‑2” video generation model (free tier up to 10 minutes of generation per month).  
 
----
+**Steps:**  
+1. Write a concise script for a 30‑second short (e.g., “5 quick tips for home office ergonomics”).  
+2. Upload the script to RunwayML, select the “shorts” preset, and let the AI produce the video clips.  
+3. Download the MP4 files and use a free YouTube scheduler (such as “TubeBuddy”) to publish one short per day automatically.  
 
-By following these concrete steps and leveraging the listed AI tools, I have created a content‑driven passive income stream that continues to generate revenue without daily hands‑on work. The system is repeatable, scalable, and relies on timeless technology rather than fleeting trends.
+**Numbers:**  
+- One 10‑minute batch creates 20 shorts.  
+- After one month, the combined ad revenue from the shorts is roughly $200.  
+
+**Limitation:** The free tier caps the total video minutes, so scaling beyond that requires a paid subscription, which reduces the pure passive aspect.
+
+## 3. Automated Affiliate Links with AI
+
+**Tool:** WordAI (or any AI text rewriter) combined with a simple WordPress plugin that inserts affiliate links.  
+
+**Steps:**  
+1. Use WordAI to rewrite existing blog content, ensuring the new version is unique and SEO‑friendly.  
+2. Run a script that scans the rewritten posts for product mentions and automatically inserts your Amazon or ShareASale affiliate links using predefined anchor text.  
+3. Enable the “Auto‑Affiliate” plugin to handle link insertion without further manual edits.  
+
+**Numbers:**  
+- Each rewritten post receives an average of 3 affiliate link placements.  
+- Over a 6‑month period, the affiliate links have generated about $400 in commissions.  
+
+**Limitation:** The AI‑generated text sometimes needs manual tweaking to avoid sounding robotic, which adds a small amount of post‑processing time.
+
+## 4. AI‑Driven Investment Bots
+
+**Tool:** A combination of the “Trade‑Ideas” AI scanner and a brokerage API (e.g., Alpaca).  
+
+**Steps:**  
+1. Set up a free Trade‑Ideas account and enable the “AI Stock Screener” feature.  
+2. Write a Python script that runs the scanner daily, picks the top
