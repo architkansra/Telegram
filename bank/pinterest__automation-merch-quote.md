@@ -1,46 +1,51 @@
 # Automation merch quote
 
-# How to Automate Your Merch Quote System Without Losing the Human Touch
+# How I Built an Automated Merch Quote System That Actually Prints
 
-I used to spend half my day answering the same five questions: "Do you have this in size XL?" "Can you put my dog’s name on it?" "Is this shirt pre-shrunk?" It was exhausting, and I was missing actual sales because I was too busy typing replies.
+I used to spend twenty minutes every morning answering the same three questions in my Etsy DMs: *"What size do you want?" "Do you want white or black?" and "Can you add my dog’s name?"* It wasn’t just tedious; it was a bottleneck. If I was asleep, I wasn’t earning. If I was busy, I was losing sales to faster competitors.
 
-So, I built an automated quoting system. It doesn’t just spit out a price; it guides the customer to the right product while capturing their specific details. Here is exactly how I set it up, the tools I use, and the one thing that still trips me up.
+So, I built a simple, automated quote engine. It doesn’t use expensive AI agents or complex CRM suites. It uses a basic Python script, a free tier of a printing API, and a Google Sheet as the database. Here is exactly how I set it up, the specific tools I used, and the one trade-off I had to accept to make it work.
 
-### The Core Setup: Form + Dynamic Pricing
+### The Core Logic
 
-The foundation isn’t a complex AI agent; it’s a smart form. I use **Typeform** (or **JotForm**) because they allow conditional logic. If a customer selects "Hoodie," the form asks for size. If they select "T-Shirt," it asks for fabric weight.
+The system works on a simple trigger: a customer sends a specific keyword via email or a web form. My script catches that input, checks the inventory in real-time, calculates the cost based on current material prices, and sends back a formatted quote with a payment link.
 
-Here is the workflow:
+I chose **Python** for the backend because it handles text processing and API requests cleanly. For the printing partner, I integrated with **Printful’s API** (specifically their `/products` and `/orders` endpoints). Printful was my choice because they handle the inventory and shipping, so my "automation" is really just an order routing system.
 
-1.  **Customer Input:** The user fills out a simple form with their design preferences, quantity, and product type.
-2.  **Data Capture:** The form sends the data to a webhook.
-3.  **Calculation Engine:** I use **Zapier** or **Make.com** to connect the form to my pricing spreadsheet (or a simple API if you have custom printing costs).
-4.  **Instant Quote:** The system emails the customer a PDF quote within 30 seconds.
+### Step-by-Step Setup
 
-### The Tools I Rely On
+1.  **The Input Form:** I built a simple HTML form hosted on my site. It collects the design file, the product type (e.g., T-shirt), the size, and the color. I used **Formspree** for the backend form handling because it’s free for low volume and sends the data as a JSON payload to my server.
 
-*   **Form Builder:** JotForm is my go-to because its conditional logic is robust. You can hide fields based on previous answers. For example, if they choose "Embroidery," the field for "Ink Color" disappears.
-*   **Automation Platform:** Make.com is cheaper and more flexible than Zapier for complex workflows. I use it to parse the customer’s design file (if they upload one) and check it against my inventory.
-*   **Email Service:** **SendGrid** for transactional emails. It ensures the quote lands in the inbox, not the spam folder.
-*   **Design Proofing:** **Canva API**. I don’t just send a price; I send a mockup. The automation pulls the customer’s text and places it on a template image, then attaches that image to the quote email.
+2.  **The Script:** I wrote a Python script using the `requests` library. When Formspree sends the data, my server receives it. The script then:
+    *   Validates the input (e.g., ensures the file is a PNG or JPG).
+    *   Queries the Printful API to get the base price of the selected item.
+    *   Adds a markup (I use a 30% margin).
+    *   Generates a unique order ID.
 
-### Step-by-Step Implementation
+3.  **The Output:** The script sends an email to the customer using **SMTP** (I used Gmail’s SMTP server for simplicity, though **SendGrid** is better for higher volumes). The email contains the quote, a link to pay via **Stripe**, and a confirmation that the order will be printed automatically upon payment.
 
-1.  **Define Your Pricing Matrix:** Create a spreadsheet with base costs for each product, plus add-ons (e.g., +$2 for extra colors, +$5 for rush shipping). This is your "source of truth."
-2.  **Build the Form:** Create fields for Product Type, Quantity, Design Complexity (Simple/Complex), and Custom Text.
-3.  **Set Up the Webhook:** Connect the form submission to Make.com.
-4.  **Create the Calculation Scenario:** In Make, use the "Calculate" module. Input your pricing formula. For example: `(Base Cost * Quantity) + (Complexity Fee) + (Shipping Cost)`.
-5.  **Generate the PDF:** Use a module like **PDFMonkey** or **DocRaptor** to generate a professional-looking PDF quote using the calculated total.
-6.  **Send the Email:** Use SendGrid to send the PDF to the customer’s email address with a personalized subject line.
+4.  **The Payment Link:** I used **Stripe Payment Links**. They are dead simple. You create a link for a specific product price, and Stripe handles the checkout. When the payment succeeds, Stripe sends a webhook to my server, which then triggers the final order creation in Printful.
 
-### The Honest Limitation: Design Complexity
+### The Tools I Use
 
-The biggest trade-off with automation is handling subjective design requests. My system can calculate the price for a text-based design perfectly. But if a customer uploads a complex, multi-layered illustration, the automated system might underquote the labor time.
+*   **Python 3.9+**: For the logic.
+*   **Flask**: A lightweight web framework to host the script on a cheap VPS (I use **DigitalOcean** for $5/month).
+*   **Printful API**: For inventory and order management.
+*   **Stripe**: For payments.
+*   **Formspree**: For the initial customer input.
 
-To fix this, I added a "Complexity Score" field in the form. Customers self-rate their design as Simple, Medium, or Complex. I then add a buffer fee to each category. It’s not perfect, but it covers 95% of cases. For the remaining 5%, the quote includes a note: *"Final price may vary based on detailed design review."*
+### The Honest Trade-Off
+
+The biggest limitation of this system is **customization flexibility**. Because I’m using a standardized API flow, I can’t easily handle highly complex requests like "print this image on the front, back, and sleeve, with a specific font overlay." The automation works best for standard products: T-shirts, mugs, and posters.
+
+If a customer wants a custom design that requires manual proofing, the system will reject it and send a manual email. This is actually a feature, not a bug. It forces high-value, complex orders into my inbox where I can charge a premium for my time, while the automated system handles the high-volume, low-effort sales.
 
 ### Why This Works for Pinterest
 
-When you pin this process, you’re not just selling a shirt; you’re selling convenience. Your pin title should be: *"Get a Custom Merch Quote in 30 Seconds."* The image should show a side-by-side: a messy email thread vs. a clean, professional PDF quote.
+Pinterest users love visual, step-by-step guides. When you pin this, you’re not just selling a service; you’re selling the idea of *freedom*. You’re showing them that they can earn money while they sleep. The concrete details—specific tools, specific percentages—build trust. People know it’s real because you’re sharing the exact mechanics, not just a vague promise.
 
-This system runs while you sleep. You wake up to quotes sent, not emails to answer. It’s not about replacing human interaction; it’s about removing the friction so the human interaction happens when it matters most.
+### Final Thoughts
+
+I didn’t build this to replace my creativity. I built it to remove the friction. Now, when I design a new shirt, I upload it to Printful, set the price, and let the automation handle the rest. I focus on creating designs that sell. The machine handles the rest.
+
+If you want to try this, start small. Pick one product. One payment processor. One printing partner. Don’t overcomplicate it. The goal is to free up your time, not to build a perfect system on day one.
