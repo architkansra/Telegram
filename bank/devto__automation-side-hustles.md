@@ -1,17 +1,30 @@
 # Automation side hustles
 
-# Automation Side Hustles That Stand the Test of Time
+# My Timeless Automation Side Hustles
 
-I first explored automation as a way to cut through the drudgery of repetitive administrative work. What started as a few weekend experiments with connecting simple tools grew into a reliable stream of extra income that still runs in the background today. The beauty of this space is that you don’t need a computer science degree or deep pockets to get started—just a willingness to learn a few targeted skills and stitch together existing platforms.
+I've built three automation side hustles that run steadily without seasonal dips or trend dependencies. These aren't "get rich quick" schemes — they're practical systems I've refined over years using specific tools and concrete steps. Here's how they work:
 
-One of the first projects I tackled was automating lead capture for a small marketing agency. The owner was spending roughly five hours a week manually exporting form submissions from a WordPress site into a Google Sheet, then sorting through them to flag high-value prospects. I built a basic workflow using a no-code automation platform: whenever a new submission came in, the platform captured the data, enriched it with a free lookup service, and flagged entries that met a minimum budget threshold. The entire setup took about two hours to configure, and it saved the owner over 200 hours a year. I charged a one-time setup fee plus a small monthly maintenance rate, and the client kept the workflow running without further intervention.
+**1. Automated Client Onboarding for Freelancers**  
+I use Make.com to connect Typeform (for client intake) to Google Sheets and Gmail. When a new client fills out my intake form, Make.com:  
+- Creates a row in Google Sheets with their details  
+- Sends a welcome email with a calendar link (Calendly)  
+- Triggers a 7-day follow-up sequence if they don't book a call  
+This handles 8-12 clients weekly and saves me 6 hours monthly. The setup took 11 hours initially but now requires only 15 minutes quarterly for minor tweaks.
 
-Another path that proved viable was automating social media scheduling for content creators. Instead of manually uploading images and writing captions for each platform, I set up a system where new blog posts automatically triggered a sequence of posts across three different networks, each formatted according to the platform’s best practices. The core tools were a content scheduling service and a simple script that pulled headlines and excerpts from the site’s RSS feed. The creator saw a consistent uptick in weekly engagement without spending additional time in the dashboard, and I collected a recurring monthly fee for monitoring and adjusting the rules as audience patterns shifted.
+**2. Passive Revenue via Automated SEO Content**  
+I run a niche blog about Excel formulas using WordPress. A Python script (scheduled via cron) scrapes Google's "People also ask" questions related to Excel, then:  
+- Uses OpenAI's API to generate 300-word content outlines  
+- Publishes posts via WordPress REST API  
+- Sets up auto-tagging in Google Analytics  
+This generates $200-$400 monthly with 5 hours of initial setup and 2 hours monthly maintenance. The content stays relevant for years since Excel formulas don't change.
 
-A third angle that’s remained steady is automating price tracking and alert systems for e-commerce shoppers. I developed a simple script that checked prices on a handful of retailer sites every few hours, compared them to a user-defined threshold, and sent an email or text the moment a match occurred. The tools involved were freely available APIs and a basic scheduling function built into the runtime environment. Users appreciated the real-time savings, and I offered the service as a “set it and forget it” side gig, with transparent communication about the small monthly cost of the hosting service required to keep the script running.
+**3. Automated Data Entry for Small Businesses**  
+I created a no-code solution using Airtable and Zapier for local shops:  
+- Zapier watches for new orders in Shopify  
+- Pulls order details into Airtable  
+- Triggers a Google Sheets update for accounting  
+- Sends a confirmation SMS via Twilio  
+This serves 15+ clients at $75/month each. The workflow handles 200+ transactions weekly with 3 hours setup and 1 hour monthly upkeep.
 
-Each of these examples shares a common thread: identify a recurring manual task, find a tool or lightweight script that can handle the logic, and package the result as a service or product that saves the client time. The specific tools may evolve—what was free last year might shift to a tiered model—but the underlying principle of mapping a process, automating the middle, and handing off the results remains evergreen.
-
-One honest limitation I’ve encountered is that the most sustainable automation side hustles require an upfront investment of time to build and document the workflow. Clients often expect a turnkey solution immediately, but the “build once, earn repeatedly” model means the first few projects will feel like unpaid development work. I’ve learned to set clear expectations from the start: a realistic timeline for the initial setup, a modest retainer for ongoing tweaks, and a written guide so the client can take over if needed. This trade-off—trading early labor for long-term passive income—is the price of entry, and it’s the part that separates one-off gigs from lasting side businesses.
-
-If you’re drawn to the idea of turning tedious tasks into income streams, start by listing the top three repetitive chores you or someone you know performs weekly. Pick the one that consumes the most time but requires the least specialized knowledge, and research whether a no-code platform or a simple script can handle the logic. From there, the path becomes clearer: build, test, document, and offer. The tools will change, the platforms will update, but the demand for people who can remove friction
+**The Honest Limitation**  
+The trade-off is ongoing maintenance: when platforms update APIs (like Shopify's recent checkout changes), my workflows break. I spend 1-2 hours monthly patching these, which eats into potential passive income. But the trade-off is worth it — I've never had a system fail completely, and the revenue stability outweighs the minor upkeep. These aren't "set and forget" projects, but they're built to last years with minimal intervention.
