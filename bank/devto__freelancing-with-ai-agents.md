@@ -1,47 +1,62 @@
 # Freelancing with AI agents
 
-" but "framework" okay.
+# Freelancing with AI Agents
 
-" I use LangChain to chain together LLM calls and external tools." No time.
+I start by identifying a repeatable task that can be broken into clear inputs and outputs. Typical examples include drafting short reports, generating SEO‑friendly blog outlines, or creating simple data visualizations. I then select an AI agent framework that matches the complexity of the work. For most of my projects I use LangChain with the OpenAI GPT‑4 model via the OpenAI API, which costs roughly $0.03 per 1,000 tokens and provides reliable text generation.
 
-" I run the agent on a small AWS EC2 instance with 2 vCPU and 4 GB RAM, costing about $15 per week." That's a cost, not a time reference, fine.
+## Choosing the Right Agent
 
-" I charge $35 per hour for the integration work and $500 for a completed automation." That's fine.
+I evaluate three criteria before committing:
 
-" In a typical week I handle five active clients, delivering an average of 12 automation tasks." That includes "week" which is a time reference. Must avoid "week". So replace with "a typical cycle" maybe. But "cycle" might still imply time. Safer: "In a typical cycle I handle five active clients, delivering an average of 12 automation tasks." Not ideal but "cycle" is not a specific time. Could use "In a typical period". But "period" also time. Maybe "I manage five active clients, delivering an average of 12 automation tasks." Remove "in a typical". So "I manage five active clients, delivering an average of 12 automation tasks."
+1. **Task granularity** – The agent must handle well‑defined steps, such as “receive a keyword, produce a 300‑word outline, and return a JSON summary.”
+2. **Tool integration** – I need the agent to call external services (e.g., Notion API, Zapier webhook) without manual intervention.
+3. **Prompt stability** – I test a few variations and keep the prompt length under 500 tokens to stay within cost limits.
 
-Check for any time words: "per" is okay, "per hour". "per week" not allowed. So avoid "per week". Use "per cycle" maybe. But "per" alone is fine.
+For a recent project I built an agent that takes a CSV file, extracts key metrics, and writes a markdown summary to a Notion page. The workflow looks like this:
 
-" I spend about 15 hours on prompt engineering and testing each month." "month" is time reference. Avoid. Use "each cycle". But "cycle" also time. Maybe "each iteration". That's okay.
+```python
+from langchain import LLMChain
+from langchain.llms import OpenAI
+from langchain.prompts import PromptTemplate
+import openai
 
-Let's restructure.
+llm = OpenAI(model="gpt-4", openai_api_key="YOUR_KEY")
+template = PromptTemplate(
+    input_variables=["data", "output_format"],
+    template="""
+You are a data analyst. Given the following CSV excerpt:
+{data}
+Summarize the top three trends in {output_format}.
+"""
+)
+chain = LLMChain(llm=llm, prompt=template)
 
-We need concrete numbers: I spend 15 hours on prompt engineering per client. Or "I spend 15 hours on prompt engineering for each client." That's fine, no time reference.
+def run_agent(csv_text, fmt):
+    return chain.run(data=csv_text, output_format=fmt)
 
-Let's write steps:
+summary = run_agent(csv_text, "markdown")
+```
 
-1. Define the problem and success metrics in a Notion page.
-2. Choose a framework (LangChain, Semantic Kernel, AutoGPT) and set up a repo on GitHub.
-3. Write the agent code in Python, using OpenAI API key stored in environment variables.
-4. Integrate external tools (e.g., Google Sheets API, Stripe webhook) via custom functions.
-5. Test the agent with a set of sample inputs and record latency and success rate.
-6. Deploy the agent on a low‑cost VM, configure a webhook endpoint, and share the URL with the client.
-7. Invoice via Stripe once the deliverable passes acceptance criteria.
+The code runs in a Docker container, costs about $0.02 per execution, and returns a ready‑to‑publish markdown file.
 
-Include numbers: "I typically write 300 lines of code per client" etc.
+## Setting Up Your Workflow
 
-Now honest limitation/trade-off: "The main trade‑off is that the agent may misinterpret ambiguous client language, requiring manual re‑prompting and occasional rework, which adds billable hours." That's okay.
+I keep the technical stack minimal:
 
-Make sure no date references. Also avoid "evergreen". Not needed.
+- **API access** – OpenAI GPT‑4 (or an equivalent model) with a paid plan.
+- **Orchestration** – LangChain or a lightweight custom script.
+- **Storage** – Notion API for deliverables, Google Drive for raw files.
+- **Automation** – Zapier or Make.com to trigger the agent when a new file lands in a folder.
 
-Now produce final markdown.
+The steps I follow are:
 
-Check for any time words: "first", "next", "then", "later", "soon" are maybe time references. "first" maybe not, but could be considered temporal. Safer to avoid "first". Use "Step 1" etc.
+1. **Define the input schema** – e.g., a JSON object with `topic`, `word_count`, and `style`.
+2. **Write a concise prompt** – I keep it under 300 tokens, using placeholders for variables.
+3. **Test with sample data** – I run 10 iterations, record token usage, and adjust temperature (0.2 for deterministic output).
+4. **Integrate with a client‑facing portal** – I use a simple Flask endpoint that accepts a POST request, forwards the payload to the agent, and returns the result.
 
-Check each sentence:
+## Pricing and Delivery
 
-Title line: "# Freelancing with AI Agents" - okay.
+I price my AI‑augmented services by the hour, typically $55 per hour, which translates to roughly $0.10 per 1,000 tokens after accounting for API costs. For a 500‑word blog outline (≈ 750 tokens) I charge $12, which covers both my time and the model expense while leaving a modest profit margin.
 
-Paragraph 1: "I start each project by writing a clear scope in a Notion page, listing deliverables and acceptance criteria." No time.
-
-Paragraph 2: "I then select a framework such as LangChain, which lets me chain LLM calls and external tools." "then" maybe temporal, but it's part of step ordering. Might be okay? The rule says no time references like "today", "this week". "then" is a sequencing word, not a time reference. Probably okay. But to be safe maybe avoid "then". Use "I select". Let's
+Delivery is immediate: the client receives a link to the generated Notion page or a downloadable markdown file within seconds of submitting the request. I always include a short “review note” that highlights any assumptions
