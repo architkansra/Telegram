@@ -33,11 +33,11 @@
   "last_commit": "9eac2789d9c9503e0836dba42da98f199ad54449",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Online earning basics",
+    "topic": "Agent pipelines",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -105,13 +105,14 @@
     "harry-potter-and-the-philosopher-apos-s-stone-2026": 1798402943.0006838,
     "king-movie-worldwide-collection": 1798403934.0401738,
     "json-huang-an-algorithm-for-parsing-json-on-gpus": 1798404160.2116983,
-    "online-earning-basics": 1798404694.6725385
+    "online-earning-basics": 1798404694.6725385,
+    "agent-pipelines": 1798405069.89559
   },
   "warmup": {
-    "last_run": "2026-12-27 20:31",
-    "spent": 7,
-    "queue_posts": 0,
-    "bank_posts": 0
+    "last_run": "2026-12-27 20:58",
+    "spent": 31,
+    "queue_posts": 6,
+    "bank_posts": 5
   },
   "posting_pause": false,
   "initial_fill_done": true,
