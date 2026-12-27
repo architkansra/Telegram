@@ -1,15 +1,3 @@
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-27T05:40:07Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-27T05:40:07Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-27T05:40:07Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T05:40:38Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T05:40:57Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2767 -> 2769 chars)", "ts": "2026-12-27T05:40:57Z"}
-{"type": "offline_prewarm", "id": "ollama", "work": "ollama", "detail": "dolphin-mistral:7b cached — offline tank ready", "ts": "2026-12-27T05:41:23Z"}
-{"type": "offline_prewarm", "id": "ollama", "work": "ollama", "detail": "gemma3:4b cached — offline tank ready", "ts": "2026-12-27T05:41:38Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T05:44:28Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-27T05:44:28Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T05:45:04Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-27T05:45:04Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T05:45:24Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-27T05:45:24Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T05:45:44Z"}
@@ -398,3 +386,15 @@
 {"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3181 -> 3000 chars)", "ts": "2026-12-27T09:33:17Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T09:36:15Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-27T09:36:15Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T09:36:41Z"}
+{"type": "survival_bake_reject", "id": "devto", "work": "devto", "detail": "hard-gate fail: cut-off lagta hai - sentence adhura khatam hua, poora content remake karo", "ts": "2026-12-27T09:36:41Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: AI-driven cyberattacks in India cut across sectors", "ts": "2026-12-27T09:36:41Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T09:37:08Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T09:37:34Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2759 -> 2694 chars)", "ts": "2026-12-27T09:37:34Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T09:38:41Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T09:39:57Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T09:41:31Z"}
+{"type": "survival_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "hard-gate fail: cut-off lagta hai - sentence adhura khatam hua, poora content remake karo", "ts": "2026-12-27T09:41:31Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T09:41:55Z"}
+{"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Earning motivation design", "ts": "2026-12-27T09:41:55Z"}
