@@ -112,10 +112,10 @@
     "cmg-to-unveil-new-ai-technologies-for-media-and-broadcasting": 1798359947.628802
   },
   "warmup": {
-    "last_run": "2026-12-27 08:00",
-    "spent": 24,
+    "last_run": "2026-12-27 08:32",
+    "spent": 21,
     "queue_posts": 6,
-    "bank_posts": 3
+    "bank_posts": 1
   },
   "posting_pause": false,
   "initial_fill_done": true,
