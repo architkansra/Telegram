@@ -33,15 +33,14 @@
   "last_commit": "03e69e3d0370f4edb67239873dd98e610c0db330",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Looking Back: Why workers in India are training their AI robot replacements - NPR",
+    "topic": "India AI Impact Summit 2026 Showcases Youth-Led AI Innovation for Public Good - Press Information Bureau",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "devto",
     "used_by": [
-      "telegraph"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "ai-shopping-agents-set-to-reshape-consumer-buying-forcing-br": 1798312741.725673,
     "gmp-ai-in-2026-the-rulebook-started-to-arrive-and-the-first-": 1798313336.7621002,
     "everyone-is-building-something-and-no-one-is-using-anything": 1798314258.3474202,
     "frontier-ai-arrives-in-laptop-sized-open-models-approximatel": 1798314650.9396176,
@@ -104,7 +103,8 @@
     "claim-ai-may-peak-in-the-next-three-years-forbes": 1798392498.9364083,
     "rrb-ntpc-ug-city-intimation-slip-2026": 1798393538.3358884,
     "the-de-claude-moment-is-anthropic-seeking-to-control-who-get": 1798398168.1774714,
-    "looking-back-why-workers-in-india-are-training-their-ai-robo": 1798398723.4401882
+    "looking-back-why-workers-in-india-are-training-their-ai-robo": 1798398723.4401882,
+    "india-ai-impact-summit-2026-showcases-youth-led-ai-innovatio": 1798399301.90334
   },
   "warmup": {
     "last_run": "2026-12-27 18:28",
