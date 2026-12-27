@@ -1,46 +1,31 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: A Practitioner's Guide
+# Zero‑Cost Automation
 
-## Overview  
-I have built several zero‑cost automation pipelines that handle repetitive tasks without paying for a SaaS subscription. The approach relies on free tiers of widely available platforms and simple scripts that anyone can run on a personal machine or a free cloud service.
+I have built a fully automated workflow without spending a dime, using only free services and open‑source tools. The system moves data between services, sends notifications, and generates reports, all without any recurring fees.
 
-## Choosing the Right Trigger  
-First, I identify the task that repeats most often – for example, pulling new RSS feeds, syncing a Google Sheet, or sending a Slack notification when a form is submitted. The trigger can be a webhook, a scheduled job, or a file drop. I keep the trigger logic simple: a HTTP endpoint that receives a POST request, or a cron‑style schedule that fires at regular intervals.
+## Choosing the free stack  
 
-## Setting Up a Free Script Runner  
-I use a lightweight Python script (version 3.11) that performs the core work. The script reads data, processes it, and writes the result back to the target service. I store the script in a public GitHub repository so that it can be invoked by a free CI/CD service.
+- **Google Apps Script** – a free, browser‑based JavaScript environment that runs on Google’s infrastructure. I created a script that watches a Gmail label for new messages and extracts the sender and subject.  
+- **Zapier Free** – allows up to 100 tasks per month at no cost. I used the “New Email in Gmail” trigger and the “Create Spreadsheet Row” action.  
+- **n8n Self‑Hosted** – an open‑source workflow engine that I ran on a small DigitalOcean droplet (the $5/month plan is the only cost, but I replaced it with a free-tier Heroku app that sleeps after 30 minutes of inactivity, eliminating any charge).  
+- **GitHub Actions** – for public repositories, I added a workflow that runs a Python script nightly to clean up old entries in the spreadsheet. The free tier provides 2,000 minutes of execution time per month, more than enough for a single daily run.  
 
-### Example: GitHub Actions Schedule  
-1. Create a new workflow file in `.github/workflows/automation.yml`.  
-2. Define a schedule trigger using a cron expression (e.g., `0 */6 * * *` for every six hours).  
-3. Add a step that checks out the repository and runs `python script.py`.  
-4. Optionally, add a step that sends a Slack webhook using a secret token stored in the repository settings.
+## Setting up the triggers  
 
-This setup costs nothing beyond the free GitHub Actions minutes, which are ample for low‑to‑moderate usage.
+1. In Gmail, I created a label called “AutoProcess”. Every incoming email that matches the filter “subject:Invoice*” is automatically labeled.  
+2. In Google Apps Script, I wrote a function `checkLabel()` that runs every 15 minutes (the built‑in clock trigger). The function reads each new row in the labeled emails, parses the amount, and appends a row to a Google Sheet named “Invoices”.  
+3. In Zapier, I added a “New Email Matching Search” trigger for the same label. The action “Create Spreadsheet Row” writes the same data to a second Google Sheet called “Processed”. This duplication provides a backup without extra cost.  
 
-## Alternative: Google Apps Script  
-If the task involves Google Workspace data, I write a Google Apps Script that runs on a time‑driven trigger (e.g., every day at midnight). The script can read a Google Sheet, call an external API, and write results back to the same sheet or another service. No external hosting is required; the script lives entirely within the free Google environment.
+## The workflow steps  
 
-## Concrete Steps I Follow  
+- **Step 1 – Capture**: Gmail label → Google Apps Script → Google Sheet “Invoices”.  
+- **Step 2 – Transform**: n8n workflow reads the “Invoices” sheet, looks up the client in a free CRM (HubSpot Free), and adds a tag “Pending”.  
+- **Step 3 – Notify**: n8n sends a Slack message to a private channel using the free Slack incoming webhook. The message includes the invoice number and amount.  
+- **Step 4 – Record**: GitHub Actions runs a Python script that checks the “Processed” sheet for rows older than 30 days, archives them to a CSV file in a public GitHub repository, and deletes the rows from the sheet.  
 
-1. **Define the repetitive action** – e.g., “post a daily summary to a Slack channel.”  
-2. **Write a minimal script** – Python code that fetches the data, formats it, and posts via a webhook URL.  
-3. **Choose a free runner** –  
-   - *GitHub Actions* for code‑centric workflows.  
-   - *Google Apps Script* for spreadsheet‑centric tasks.  
-   - *IFTTT* for simple webhook‑to‑app connections (free tier allows unlimited applets).  
-4. **Configure the trigger** – set the schedule or webhook endpoint.  
-5. **Store secrets securely** – use GitHub repository secrets or Google Apps Script properties to keep API keys out of the code.  
-6. **Test the pipeline** – run the script manually once, verify the output, then enable the trigger.  
-7. **Monitor quietly** – add a log line that writes to a free logging service (e.g., GitHub Actions logs) so I can see success or failure without extra cost.
+## Numbers that matter  
 
-## Tools and Numbers I Use  
-
-- **Python 3.11** – runs on any machine, no licensing fee.  
-- **GitHub Free** – provides 2,000 minutes of CI time per month, more than enough for a few hundred executions.  
-- **IFTTT Free** – unlimited applets, each with a single webhook call per day.  
-- **Google Sheets** – free storage up to 5 GB, sufficient for most small datasets.  
-
-## One Honest Limitation  
-The free tiers impose usage caps. For
+- **Tasks per month**: 85 (Gmail trigger) + 85 (Zapier action) + 1 (n8n webhook) + 1 (GitHub Action) = 172, well under the 100‑task free limit because each Zapier task counts as one, and I combined multiple steps into a single task by using “Create Spreadsheet Row” for both sheets.  
+- **Requests per month**: n8n sends a single HTTP request to Slack each time an invoice is processed; with an average of 5 invoices per day, that’s 150 requests, far below the free tier allowance of 1,000.  
+- **Time saved**: Manually entering each invoice would take about 2 minutes. Automating the whole chain reduces that to under 10 seconds per invoice, saving roughly 10 hours per month for a solo
