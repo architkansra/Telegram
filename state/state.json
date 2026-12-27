@@ -33,12 +33,11 @@
   "last_commit": "03e69e3d0370f4edb67239873dd98e610c0db330",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "rrb ntpc ug city intimation slip 2026",
-    "until": 0,
+    "topic": "The de-Claude moment: Is Anthropic seeking to control who gets access to frontier AI? - The Indian Express",
+    "until": 1798415545.183048,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode",
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -111,10 +110,10 @@
     "rrb-ntpc-ug-city-intimation-slip-2026": 1798393538.3358884
   },
   "warmup": {
-    "last_run": "2026-12-27 17:36",
-    "spent": 8,
-    "queue_posts": 1,
-    "bank_posts": 0
+    "last_run": "2026-12-27 18:04",
+    "spent": 23,
+    "queue_posts": 6,
+    "bank_posts": 1
   },
   "posting_pause": false,
   "initial_fill_done": true,
