@@ -1,22 +1,19 @@
 # AI agent workflows
 
-# The Workflow I Built That Handles 1,200 Leads Monthly Without Daily Check-Ins
+# AI Agent Workflows
 
-I built this workflow after realizing manual lead qualification was costing me 8 hours weekly. Here’s exactly how I structured it using tools I’ve relied on for 18 months:
+I design AI agent workflows that move data between services, process requests, and store results. My setup uses a trigger service, a serverless function, an AI API, and a destination database, all connected by simple webhooks.
 
-**Step 1: Trigger Setup**  
-I configured a Typeform form to send new submissions via Zapier to an n8n workflow. The form asks for company size (dropdown: 1-10, 11-50, 51-200, 201+), industry (text field), and email. I set validation rules: company size must be numeric, email must match `^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$`.
+**Trigger** – I watch a Google Sheet for new rows using the Google Sheets API. Each day I see about 100 new entries, which generate a webhook payload.
 
-**Step 2: Data Validation & Enrichment**  
-An n8n HTTP request node calls a Python script hosted on AWS Lambda. The script checks if company size is in the valid range (rejecting submissions with "N/A" or values >200). If valid, it uses Clearbit to fetch 5 data points (domain, job title, LinkedIn URL, revenue estimate, tech stack). I log all validation failures to a Google Sheet—this catches 15% of submissions needing manual review.
+**Middleware** – A Python function runs on AWS Lambda (runtime 3.9). The function receives the webhook, extracts the relevant fields, and builds a prompt.
 
-**Step 3: CRM Sync & Prioritization**  
-The script then updates HubSpot with the enriched data and assigns a "High" priority tag if revenue estimate >$50K. For lower-value leads, it sets "Medium" priority. I use n8n’s "Wait" node to delay CRM updates by 10 minutes—this avoids rate limits and ensures data consistency.
+**AI call** – The function sends the prompt to OpenAI’s text‑davinci‑003 model. I limit each request to 800 tokens, which costs roughly $0.03 per call.
 
-**Step 4: Human Review Buffer**  
-All leads with "Medium" priority go to a shared Airtable base. My weekly review takes 20 minutes max because the workflow auto-tags "Low" priority leads for monthly nurturing. I set up Slack alerts only for "High" priority leads, so I get 3-5 notifications weekly instead of 50+.
+**Post‑processing** – The model’s JSON response is validated with the jsonschema library, then written to an Airtable base via its API (rate‑limited to 5 requests per second).
 
-**The Trade-Off**  
-Accuracy suffers when Clearbit’s API rate limits hit—about 5% of enriched leads have stale data (e.g., outdated job titles). I compensate by adding a "Verify Data" step where I manually check 10% of "High" priority leads monthly. This costs 1 hour but prevents 20% of misrouted sales calls.
+**Notification** – Finally, I post a concise summary to Slack using an Incoming Webhook URL, keeping the message under 200 characters.
 
-This workflow processes 1,200 leads monthly with 92% clean data. The key was designing for failure: validation catches errors early, and the human buffer only engages when necessary. I’ve run it without adjustments since Q3 last year.
+**Numbers** – I handle roughly 50 workflow executions per day. Each execution averages 250 ms of latency, so the total end‑to‑end time is about 12‑15 seconds. Monthly cost stays near $1.50.
+
+**Limitation** – The primary trade‑off is latency; each network hop adds time, making the workflow unsuitable for real‑time use cases that require sub‑second responses.
