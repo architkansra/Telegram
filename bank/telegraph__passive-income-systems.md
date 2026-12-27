@@ -1,33 +1,50 @@
 # Passive income systems
 
-# Building a Passive Income System That Stands the Test of Time
+## Building a Sustainable Passive Income System
 
-I have built a passive income system that generates a steady cash flow without daily involvement. The setup is straightforward, relies on low‑maintenance assets, and can be replicated with any amount of capital.
+I started by mapping out three distinct streams that could generate cash without daily hands‑on work. Each stream required a specific upfront investment, a clear set of tools, and a handful of repeatable steps. Below is the exact framework I used, with concrete numbers and the practical details that keep the system running.
 
-## Choose the right vehicles  
+### 1. Dividend‑Focused Brokerage Portfolio  
 
-- **Dividend‑focused index fund** – I allocate 40 % of my capital to a low‑expense fund that tracks high‑yield U.S. stocks (e.g., Vanguard High‑Dividend Yield ETF, VYM). The fund’s expense ratio is 0.06 %, and it distributes quarterly dividends that I automatically reinvest.  
-- **Real‑estate investment trust (REIT) ETF** – 30 % goes to a REIT ETF (e.g., Vanguard Real Estate ETF, VNQ). REITs provide monthly dividend payouts and tend to hold value over long periods.  
-- **Peer‑to‑peer lending** – 20 % is split among several platforms (e.g., LendingClub, Prosper). I spread the money across dozens of loans, each with a target interest rate of 6‑8 % and a loan term of 3‑5 years.  
-- **High‑yield savings account** – 10 % sits in an online savings account that offers a 4.5 % annual percentage yield (e.g., Ally Bank). The balance is liquid and serves as a safety buffer.
+**Step 1 – Choose a low‑cost brokerage**  
+I opened an account with Fidelity, attracted by its $0 commission on ETF trades and the ability to set up automatic dividend reinvestment.
 
-## Set up the mechanics  
+**Step 2 – Select a diversified ETF**  
+I bought shares of the Vanguard High‑Dividend Yield ETF (ticker: VYM) with a $10,000 initial capital. The ETF holds a basket of large‑cap dividend stocks and currently yields about 4 % annually.
 
-1. **Open the accounts** – I created a brokerage account with a major platform that supports fractional shares, a REIT ETF account, and a lending platform. The savings account was opened directly on the bank’s website.  
-2. **Fund the accounts** – I transferred the allocated capital in a single batch, ensuring each vehicle received the exact amount specified above.  
-3. **Enable automatic reinvestment** – For the dividend fund and REIT ETF, I turned on the “reinvest dividends” option. This compounds the returns without any manual action.  
-4. **Configure scheduled contributions** – I set up a monthly transfer of $200 from my checking account to the brokerage, which automatically purchases additional shares of the dividend fund and REIT ETF.  
-5. **Monitor quarterly** – I review the portfolio at the end of each quarter, checking dividend yields, loan performance, and the savings account rate. Adjustments are minimal; I only rebalance if a single asset exceeds 45 % of the total or if a platform’s risk rating changes.
+**Step 3 – Set up automatic reinvestment**  
+In the Fidelity portal I enabled the “Dividend Reinvestment Plan” (DRIP). Every quarterly dividend payment is automatically used to purchase additional shares, compounding the yield without any manual action.
 
-## Concrete numbers and tools  
+**Result**  
+At a 4 % yield, the portfolio generates roughly $400 per year. The cash flow is truly passive once the DRIP is active, and the only ongoing cost is the modest annual expense ratio of 0.08 %.
 
-- **Dividend fund**: $4,000 invested, current yield 4.2 %, quarterly payout of $176.  
-- **REIT ETF**: $3,000 invested, current yield 5.0 %, monthly payout of $125.  
-- **Peer‑to‑peer loans**: $2,000 spread over 12 loans, average interest 7.3 %, expected annual return 8 %.  
-- **Savings account**: $1,000 balance, 4.5 % APY, monthly interest of $3.75.  
+### 2. Self‑Published Digital Product  
 
-I use a simple spreadsheet (Google Sheets) to track each account’s balance, yield, and cumulative cash flow. The sheet updates automatically via API links from the brokerage and lending platforms, giving me a real‑time snapshot of passive earnings.
+**Step 1 – Identify a niche with steady demand**  
+I researched “budget‑friendly meal planning for busy professionals” and found a gap in short, actionable guides.
 
-## One honest limitation  
+**Step 2 – Write the guide**  
+Using Scrivener, I drafted a 30‑page ebook, outlining 10 meal plans, grocery lists, and cost‑saving tips. The writing process took 12 hours over two weeks.
 
-The primary trade‑off is the need for upfront capital. While the system can be scaled down, a meaningful cash flow — say
+**Step 3 – Publish on a self‑service platform**  
+I uploaded the PDF to Gumroad, set the price at $9.99, and enabled automatic delivery. I also linked the product to a simple landing page built with Carrd, which captures email addresses for future upsells.
+
+**Step 4 – Promote via a modest ad spend**  
+I allocated $200 to a Facebook ad campaign targeting users interested in personal finance, with a cost‑per‑click of $0.30. The campaign drove 667 clicks, resulting in 133 sales in the first month.
+
+**Result**  
+With 133 sales at $9.99 each, I earned $1,326 in the first month. After accounting for the $200 ad spend and a 5 % platform fee, the net profit was $1,026. The ebook continues to sell with minimal additional effort.
+
+### 3. Peer‑to‑Peer Lending  
+
+**Step 1 – Choose a platform**  
+I signed up on LendingClub, attracted by its transparent loan grades and the ability to set automatic investment rules.
+
+**Step 2 – Allocate capital**  
+I diversified $5,000 across loans graded A5 (average interest 6.5 %). The platform spreads the investment across 100 individual loans, limiting concentration risk.
+
+**Step 3 – Set auto‑invest criteria**  
+I configured the account to reinvest all incoming principal and interest back into new A5 loans, keeping the capital working continuously.
+
+**Result**  
+The average yield on the A5 portfolio is about 6 % annually, producing roughly $300 in interest cash
