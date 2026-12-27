@@ -1,7 +1,3 @@
-{"type": "gate_reject", "id": "telegram_channel", "work": "telegram_channel", "detail": "final gate reject (topic: ऑस्ट्रेलिया बनाम न्यूजीलैंड) - post BLOCK", "ts": "2026-12-27T01:00:31Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): ऑस्ट्रेलिया बनाम न्यूजीलैंड", "ts": "2026-12-27T01:00:31Z"}
-{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-27T01:00:31Z"}
-{"type": "runs", "id": "tick budget se kata (420s): telegram_channel — 299s retry backoff", "work": "tick budget se kata (420s): telegram_channel — 299s retry backoff", "detail": "", "ts": "2026-12-27T01:00:41Z"}
 {"type": "runs", "id": "tick budget se kata (420s): affiliate_deals — 299s retry backoff", "work": "tick budget se kata (420s): affiliate_deals — 299s retry backoff", "detail": "", "ts": "2026-12-27T01:02:23Z"}
 {"type": "ready_slot_stale", "id": "hashnode", "work": "hashnode", "detail": "slot content purana ho chuka - discard, fresh generate: Free Coffee for Anyone Who Doesn't Ask [discuss]", "ts": "2026-12-27T01:03:16Z"}
 {"type": "poster_tick", "id": "hashnode", "work": "hashnode", "detail": "poster tick 1/6", "ts": "2026-12-27T01:03:16Z"}
@@ -398,3 +394,7 @@
 {"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agents tee design", "ts": "2026-12-27T04:36:53Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T04:37:15Z"}
 {"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agents tee design", "ts": "2026-12-27T04:37:15Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T04:37:39Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T04:38:05Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2630 -> 2599 chars)", "ts": "2026-12-27T04:38:05Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 24/40, queue total 6, bank total 3", "ts": "2026-12-27T04:39:13Z"}
