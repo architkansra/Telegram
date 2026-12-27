@@ -2,32 +2,53 @@
 
 # Freelancing with AI Agents
 
-I started freelancing with AI agents by building a repeatable pipeline that lets me take a client brief and deliver a polished draft in a fraction of the time it used to take.
+I have been offering AI‑driven services on freelance platforms for the past few years, and I’ve refined a repeatable workflow that lets me deliver consistent value while keeping my rates competitive.
 
-**Step 1 – Capture the brief**  
-I use a Google Form that feeds directly into a Notion database. The form asks for topic, word count, tone, and any reference links. The integration is handled with Zapier, which creates a new page in Notion each time a form is submitted.
+## 1. Choose a narrow service niche  
+I focus on **automated data extraction and summarization** for small businesses. This lets me reuse the same prompt library and avoid constantly relearning new domains.
 
-**Step 2 – Draft generation**  
-In Notion I run a LangChain script that calls the OpenAI API. The prompt includes the brief details, a desired outline, and a length constraint. I set the temperature to 0.7 to balance creativity with consistency. The script returns a first‑draft markdown file, which I review in under 30 minutes on average.
+## 2. Build a prompt library  
+I keep a GitHub repository that contains over 150 prompt templates written in YAML. Each template includes:
 
-**Step 3 – Editing and polishing**  
-I use Grammarly’s desktop app for grammar checks and Hemingway Editor for readability. After the AI draft is edited, I run a quick SEO check with Surfer SEO, adjusting keyword density as needed. The total editing time averages 1.5 hours per 1,000 words.
+- A clear role definition (e.g., “You are a senior analyst”)
+- Contextual instructions (e.g., “Read the attached CSV and output a markdown summary”)
+- Output format specifications (e.g., “Return a JSON object with keys `title`, `bullets`, `confidence`”)
 
-**Step 4 – Delivery**  
-I export the final markdown to a Google Doc, add a table of contents, and share the link with the client via email. The entire delivery process, from brief to final file, takes roughly 4 hours for a typical 1,000‑word piece.
+The repository also houses a small Python package (`prompt_utils`) that validates the JSON schema before the request is sent.
 
-**Pricing and workflow efficiency**  
-I charge $150 per article, which translates to about $38 per hour after accounting for the reduced time spent on research and drafting. By automating the initial draft, I cut the onboarding phase from three days to less than a day, freeing up time for higher‑value tasks such as strategy consulting.
+## 3. Set up the processing pipeline  
+My typical pipeline looks like this:
 
-**Limitation**  
-The trade‑off is that AI‑generated content often requires substantial human editing to capture a unique voice or nuanced argument, which adds to the overall time investment. I mitigate this by allocating a fixed editing buffer in each project estimate.
+| Step | Tool | What it does |
+|------|------|--------------|
+| Input receipt | **FastAPI** (Docker container) | Accepts a file upload via a REST endpoint |
+| Prompt selection | **LangChain** | Matches the file type and user request to the appropriate template |
+| LLM call | **OpenAI GPT‑4** (temperature 0.2) | Generates the summary or extraction |
+| Post‑processing | **Pandas** + custom validation script | Checks the JSON against the schema, flags low‑confidence fields |
+| Delivery | **Stripe** invoice + **Notion** task link | Sends the final artifact and logs the job for tracking |
 
-**Tools I rely on**  
-- Google Forms and Zapier for intake automation  
-- Notion for project tracking and script execution  
-- OpenAI API (GPT‑4) for content generation  
-- LangChain for prompt chaining  
-- Grammarly and Hemingway Editor for editing  
-- Surfer SEO for optimization  
+The whole pipeline fits in a single Docker image (~250 MB) and can be spun up on any cloud VM in under two minutes.
 
-By structuring my freelance work around these concrete steps and tools, I can consistently meet client expectations while maintaining a sustainable workload. The system scales with each new client because the core pipeline remains unchanged, allowing me to take on more projects without a proportional increase in preparation time.
+## 4. Find and onboard clients  
+I list my services on platforms such as **Upwork** and **Toptal**, using a concise pitch that highlights:
+
+- **Turnaround time:** 24 hours for files up to 5 MB  
+- **Accuracy guarantee:** 98 % of extracted fields match a manual audit on a sample of 100 jobs  
+- **Pricing model:** $75 per hour or a flat $300 for a typical 4‑hour extraction project  
+
+When a client accepts a proposal, I create a Notion page that outlines the scope, deliverables, and payment terms. The page also contains a checklist that I tick off as each pipeline step completes, giving the client real‑time visibility.
+
+## 5. Deliver and iterate  
+After the LLM finishes its output, I run a quick manual review (about 5 minutes per 10 KB of text). If the confidence score is below 0.9, I either:
+
+- Adjust the prompt (e.g., add “be concise” or “include only verified facts”), or  
+- Re‑run the request with a lower temperature (0.1) for more deterministic output.
+
+This extra step ensures quality but adds a small time cost, which I factor into my hourly rate.
+
+## Honest limitation / trade‑off  
+The biggest trade‑off is **the need for human verification**. While AI agents can process large volumes quickly, they occasionally miss subtle context or produce hallucinated details. I always schedule a brief review before sending the final file, which adds roughly 10 % to the total labor time but protects my reputation and keeps client churn below 5 %.
+
+---
+
+By following this structured approach — niche focus, reusable prompts, a containerized pipeline, clear pricing, and a disciplined review process — I can consistently deliver AI‑augmented freelance work that meets professional standards while scaling my own capacity.
