@@ -1,98 +1,33 @@
 # AI agents tee design
 
-# AI Agent‑Powered T‑Shirt Design Workflow  
+# AI Agents Tee Design
 
-I have been designing t‑shirts for an automated online‑earning platform for several years, and I rely on AI agents to accelerate the creative phase while keeping the final artwork print‑ready. Below is the exact workflow I follow, broken into concrete steps, the tools I use, and a single limitation I have learned to accept.
+## Overview
+I design tees for AI agents using a repeatable workflow that balances automation with manual refinement.
 
----
+## Step‑by‑step process
 
-## 1. Define the Concept  
+1. **Concept definition** – I write a short prompt that captures the agent’s core function, for example “a sleek robot courier with a digital badge, minimal line art”. I keep the description under 20 words to stay focused.
 
-I start with a handwritten sketch on a 5 × 7 in. sheet of paper. The sketch captures the core silhouette, the focal element, and any text that will appear on the shirt. I keep the concept simple enough that the AI can interpret it without ambiguity.
+2. **AI image generation** – I feed the prompt into Midjourney V5 with the “--style 4c” flag and a 1:1 aspect ratio. The service returns four variations; I select the one with the strongest silhouette.
 
----
+3. **Upscaling** – I run the chosen variation through Topaz Gigapixel AI, scaling it to 3000 × 3000 px at 300 dpi. This resolution ensures crisp printing on a 12‑inch square canvas.
 
-## 2. Choose the Generation Engine  
+4. **Vector conversion** – In Adobe Illustrator, I trace the raster image using the “Image Trace” preset set to “High Fidelity Photo”. The result is a clean SVG that retains sharp edges while staying lightweight.
 
-For the image generation I use **Stable Diffusion 2.1** via the **Automatic1111** web UI. I have found this combination gives me full control over prompt length, seed selection, and output resolution.
+5. **Color refinement** – I open the SVG in Photoshop CC, apply a limited palette of three brand colors (hex #0A74DA, #FF6F61, #F5E663), and adjust contrast using Curves. I keep the total color count below six to simplify screen printing.
 
-- **Prompt length:** 120–150 characters (including commas) – long enough to convey details but short enough for the model to stay focused.  
-- **Resolution:** 1024 × 1024 pixels (default). I upscale to 2048 × 2048 using the **ESRGAN** upscaler before vector conversion.  
-- **Sampling steps:** 30 – this yields a clean balance between detail and artifact reduction.  
+6. **Export** – I save the final file as a PNG with a transparent background, 300 dpi, and a maximum file size of 5 MB. The file is ready for upload to print‑on‑demand services such as Printful or Teespring.
 
-I keep the seed constant for a given concept; changing the seed only when I want a fresh variation.
+## Tools and numbers I rely on
+- Midjourney V5 (prompt‑to‑image)
+- Topaz Gigapixel AI (3000 × 3000 px, 300 dpi)
+- Adobe Illustrator (Image Trace, SVG export)
+- Photoshop CC (color grading, PNG export)
+- Wacom Intuos Pro tablet (pressure sensitivity for hand‑drawn tweaks)
 
----
+## Honest limitation
+The trade‑off is that AI‑generated line art often lacks the nuanced texture that hand‑drawn work provides, requiring additional manual polishing in Photoshop. This extra step adds roughly 30–45 minutes per design, which can affect turnaround time for bulk orders.
 
-## 3. Write the Prompt  
-
-I craft the prompt using the following structure:
-
-```
-[subject], [key visual elements], [style], [color palette], [background], [output format]
-```
-
-Example (for a nature‑themed tee):
-
-```
-"a stylized pine tree, minimal line art, monochrome black, subtle watercolor wash, plain white background, vector‑ready"
-```
-
-I always include the phrase “vector‑ready” to signal the model to avoid heavy gradients that complicate later tracing.
-
----
-
-## 4. Generate and Iterate  
-
-I run **5 iterations** per prompt, keeping the same seed. After each batch I:
-
-1. Review the images for composition balance.  
-2. Select the two strongest candidates.  
-3. Re‑run each candidate with a modified prompt (e.g., “add subtle texture to bark” or “reduce background contrast”).  
-
-This iterative loop typically produces a final image that matches the original sketch within two rounds.
-
----
-
-## 5. Convert to Vector  
-
-The raster image is imported into **Adobe Illustrator**. I use the **Image Trace** feature with the following settings:
-
-- **Mode:** Black and White Logo  
-- **Threshold:** 128  
-- **Paths:** 75%  
-- **Corners:** 50%  
-- **Noise:** 2 pixels  
-
-The resulting vector file is saved as an **AI** document and also exported as an **SVG** for backup. I verify that all text elements are outlined (Ctrl+Shift+O) to avoid font licensing issues.
-
----
-
-## 6. Prepare for Print  
-
-Before uploading to the print‑on‑demand service, I perform these checks:
-
-- **Color mode:** Convert to **CMYK** using the service’s provided profile.  
-- **Resolution:** Confirm 300 DPI after any final scaling.  
-- **Bleed:** Add a 0.125 in. bleed around the outer edge of the artwork.  
-- **File format:** Export a **PDF/X‑1a** file, which is the most widely accepted format for apparel printing.
-
----
-
-## 7. Upload and Test  
-
-I upload the PDF to the platform’s mock‑up generator, view the shirt from multiple angles, and order a single sample. The sample helps me confirm that line thickness remains legible after dye sublimation and that the color palette translates correctly to the fabric.
-
----
-
-## Honest Limitation  
-
-The AI tends to simplify intricate line work, especially when the prompt emphasizes “minimal” or “clean” aesthetics. While this reduces file complexity, it can sacrifice fine details such as texture in foliage or subtle shading in a portrait. I mitigate this by adding “high detail” or “intricate texture” to the prompt and by manually refining the vector trace in Illustrator. The trade‑off is a slightly longer iteration cycle, but the final print quality remains consistent.
-
----
-
-### Summary of Tools and Numbers  
-
-| Step | Tool | Key Parameter |
-|------|------|----------------|
-| Concept sketch | Paper, pen
+## Why this works
+By combining a concise prompt, high‑resolution upscaling, vector tracing, and a tight color palette, I achieve a design that scales from a small chest print to a full‑front graphic without loss of detail. The process is repeatable, and the resulting tee maintains sharpness whether produced on demand or in a small batch run.
