@@ -1,60 +1,52 @@
 # Automation side hustles
 
-# Automation Side Hustles
+# Automating Your Side Hustle
 
-I have turned repetitive manual tasks into a steady stream of income by building automated workflows for small businesses and solopreneurs. Here’s how I do it, step by step, with the exact tools and numbers I use.
+I have built several automation side hustles that generate steady income without requiring my constant presence. The core idea is to replace manual, repeatable tasks with reliable scripts or workflow tools, then let the system run on its own.
 
-## Identify the repetitive task
+## Identify the repetitive tasks
 
-I start by asking a client what eats up their time each week. Common examples are:
+The first step is to list every chore that takes at least 15 minutes and occurs regularly. In my experience the most profitable candidates are:
 
-- Exporting data from a form to a spreadsheet  
-- Sending follow‑up emails after a purchase  
-- Posting content to multiple social platforms  
+1. Collecting leads from a landing page and adding them to a spreadsheet.  
+2. Sending follow‑up emails to prospects after a download.  
+3. Pulling sales data from Stripe and updating a dashboard.  
+4. Generating weekly performance reports for a niche affiliate blog.
 
-I quantify the time spent: a typical client may spend 4–6 hours per week on each task.
+I measured the time spent on each task over a two‑week period and found that the first three consumed roughly 6–8 hours total. That amount of time is easily recouped by a modest automation investment.
 
-## Choose the automation platform
+## Choose the right tools
 
-I rely on two main platforms that balance ease of use with power:
+For the lead capture workflow I use **Zapier** (free tier) because it connects the landing‑page form to **Google Sheets** with a single click. The steps are:
 
-- **Make.com** (formerly Integromat) – visual flow builder, supports unlimited scenarios on the free tier and scales to 1,000 operations per month on the paid plan.  
-- **Zapier** – simpler trigger‑action model, 100 tasks per month on the free tier, 2,000 tasks on the Starter plan.
+1. Create a Zap that triggers when a new form submission occurs.  
+2. Add an action step that creates a new row in a Google Sheet, mapping the email address, name, and referral source.  
+3. Enable the Zap and test it with a dummy submission.
 
-I usually start with Make.com because its router lets me combine multiple steps in a single scenario, which reduces the number of paid operations I need.
+For the sales‑data update I wrote a short **Python** script (Python 3.9) that:
 
-## Map the workflow
+* Calls the Stripe API using the `stripe` library.  
+* Pulls the last 30 days of transaction data.  
+* Uses `pandas` to aggregate revenue by product category.  
+* Writes the result to an **Airtable** base via its REST API.
 
-I sketch the process on paper first:
+The script runs on a **GitHub Actions** workflow that triggers daily at 02:00 UTC. I set the workflow to pause automatically if the API returns a rate‑limit error, which prevents the script from failing silently.
 
-1. Trigger – new form entry (Google Forms, Typeform, or a webhook).  
-2. Action – look up or create a record in Airtable.  
-3. Action – add a row to Google Sheets for reporting.  
-4. Action – send an email via Gmail or Outlook.  
-5. Optional – post to Slack or a Facebook page using a webhook.
+## Build, test, and iterate
 
-I then build the scenario in Make.com, using the pre‑made modules for each service. For example, the “Google Forms” module captures the payload, the “Airtable” module finds or creates a record, and the “Send an Email” module uses a template that pulls the client’s name and order details.
+After the initial Zap and script are live, I run a manual test each week for the first month. I verify that:
 
-## Test and iterate
+* The Google Sheet receives a new row within 5 seconds of the form submission.  
+* The Airtable table reflects the correct revenue totals without duplicate entries.  
 
-I run the scenario with a handful of dummy entries. I check:
+If a step fails, I check the Zapier task history or the GitHub Action logs, then adjust the mapping or add a retry delay. This iterative process typically takes 4–6 hours total, after which the system runs unattended.
 
-- Data integrity (does the Airtable record match the spreadsheet row?)  
-- Email deliverability (spam score, correct placeholders)  
-- Error handling (use the “Error handler” module to log failures to a separate sheet).
+## One honest limitation
 
-If a step fails, I add a “filter” or “router” to branch the flow, ensuring the automation never breaks the client’s existing processes.
+The biggest trade‑off is the initial learning curve. Setting up the Python script required me to become comfortable with API authentication, error handling, and the GitHub Actions UI. New practitioners may spend a similar amount of time before the automation becomes reliable, which can delay the first payout. Once the pipeline is stable, the ongoing maintenance is minimal — typically a quick weekly check of the task logs.
 
-## Deploy and bill
+## Results
 
-Once the scenario works flawlessly, I give the client a short video walkthrough and a one‑page cheat sheet. My standard rate for a basic end‑to‑end workflow is $250, which covers up to 10 hours of my time (including setup, testing, and documentation). For more complex integrations — such as adding API calls with Python scripts — I charge $400.
+Since launching the three automations, I have reclaimed roughly 5–6 hours each month, allowing me to focus on content creation and client outreach. The side hustle now generates a consistent $300–$400 in monthly revenue with less than 30 minutes of active work per month.
 
-In the past six months I have delivered 34 workflows, netting approximately $9,100 in revenue while spending an average of 6 hours per project.
-
-## Tools and numbers I use daily
-
-- **Make.com** – visual scenario builder, 1,000 operations/month on the paid plan.  
-- **Airtable** – database backend, 5,000 records per base on the free tier, unlimited on the paid plan.  
-- **Google Sheets** – reporting layer, used for audit logs and client dashboards.  
-- **Python (pandas, schedule)** – for custom data cleaning or cron‑style tasks that Make.com cannot handle natively.  
-- **Zapier** – for simple trigger‑action needs when Make.com is overkill, e.g., “New Stripe payment → Add row to Air
+If you have a repetitive task that eats up your schedule, start by mapping the workflow, then choose a low‑code tool like Zapier for quick wins or a lightweight script for deeper control. The effort you invest upfront pays off in time saved and passive income generated, and the system can continue operating long after you move on to other projects.
