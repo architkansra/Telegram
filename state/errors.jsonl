@@ -1,5 +1,3 @@
-{"type": "error", "work": "social", "detail": "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-26T14:05:29Z"}
-{"type": "error", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: nothing phone 4c india launch) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-26T14:06:19Z"}
 {"type": "error", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: A proposal for a new KDE design system) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-26T14:07:12Z"}
 {"type": "error", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: I Built a Government Department for Doing Absolutely Nothing) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-26T14:08:01Z"}
 {"type": "error", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: How Many Times Should an AI Agent Loop? Run Two Rounds and S) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-26T14:08:52Z"}
@@ -398,3 +396,5 @@
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (yxNvw4J80Q8): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T18:56:26Z"}
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-27T18:57:22Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: The de-Claude moment: Is Anthropic seeking to control who ge) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-27T19:02:48Z"}
+{"type": "error", "work": "brain", "detail": "pollinations: HTTP 413", "heal": "", "ts": "2026-12-27T19:11:40Z"}
+{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: Looking Back: Why workers in India are training their AI rob) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-27T19:12:03Z"}

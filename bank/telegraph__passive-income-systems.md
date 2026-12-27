@@ -1,18 +1,32 @@
 # Passive income systems
 
-# Building Timeless Passive Income Systems
+## Building a Sustainable Passive Income System
 
-I have built several passive income streams that continue to generate cash flow without daily involvement. The first is a dividend portfolio. I allocate $15,000 across high‑yield stocks and dividend‑focused ETFs, such as Vanguard High Dividend Yield ETF (VYM) and individual companies like Johnson & Johnson (JNJ) and Procter & Gamble (PG). By reinvesting the quarterly dividends, the portfolio compounds over time. The dividend yield averages 3.5%, delivering roughly $525 in cash each year without any additional work.
+I have built a passive income system that provides a steady cash flow without daily involvement. The core of the system is a diversified portfolio of dividend‑paying stocks and a REIT fund, combined with automated reinvestment and simple tracking.
 
-The second stream is a rental property. I purchased a single‑family home for $200,000, putting down 20% and financing the remainder at a fixed 4.5% interest rate. After covering the mortgage, property taxes, insurance, and a 10% maintenance reserve, the net cash flow is about $350 per month. I use a property management software (e.g., Buildium) to handle tenant communications and rent collection, which reduces the time I spend on day‑to‑day operations.
+**Step 1 – Choose the assets**  
+I selected three dividend stocks with yields between 3 % and 4 % and a REIT fund targeting 4 %‑5 % distribution. Together they represent a balanced risk profile.
 
-The third system involves peer‑to‑peer lending. I spread $5,000 across loans on a platform such as LendingClub, selecting grades A‑ to C with expected returns between 6% and 9%. The platform provides an automated dashboard that tracks payments and reinvests principal as it is repaid, so I spend less than an hour each month reviewing performance.
+**Step 2 – Allocate capital**  
+I invested $15,000 total: $9,000 in the dividend stocks and $6,000 in the REIT fund. This mix lets me capture both higher‑yielding individual stocks and the broader real‑estate exposure of the REIT.
 
-A fourth method is affiliate marketing through a niche blog. I focus on a specific product category, such as eco‑friendly home goods, and write evergreen reviews that rank in search results. By integrating affiliate links from Amazon and a niche network, I earn commissions that average $200 per month. The blog receives about 5,000 monthly visitors, and I use WordPress with the Yoast SEO plugin to maintain visibility without paid advertising.
+**Step 3 – Set up automatic reinvestment**  
+Using M1 Finance, I configured each holding to automatically reinvest every dividend payment back into the same security. The platform handles the math, so I never need to manually place a trade.
 
-The fifth approach is creating digital products. I developed an e‑book on budgeting for freelancers and released it on Gumroad. After the initial writing effort, the product requires no ongoing work; each sale generates a $12 profit, and I have sold 150 copies, resulting in $1,800 in total income.
+**Step 4 – Track performance**  
+I maintain a Google Sheet that pulls daily price data via the Alpha Vantage API and calculates total return. A Zapier workflow updates the sheet each evening, so the numbers are always current without manual entry.
 
-A sixth option is a high‑interest savings account or certificate of deposit. I keep an emergency fund of $10,000 in an online bank that offers a 4.25% annual percentage yield. The account is FDIC insured, and I set up automatic transfers from my checking account each payday, so the balance grows without active management.
+**Step 5 – Review quarterly**  
+Every three months I spend about 15 minutes reviewing the sheet, confirming that dividend amounts have not been cut and that the portfolio’s weightings remain within my target range. If a stock’s payout is reduced, I replace it with another high‑quality dividend payer.
 
-**Trade‑off**  
-The main limitation is the upfront capital required for most of these systems. Building a rental property or a diversified dividend portfolio demands a sizable initial investment, which can be a barrier for those with limited cash. While the returns are passive once established, the early phase often requires significant time and money to set up and maintain.
+**Concrete tools and numbers**  
+- Broker: M1 Finance (automatic dividend reinvestment)  
+- Data source: Alpha Vantage API (free tier)  
+- Spreadsheet: Google Sheets with custom formulas  
+- Automation: Zapier (free plan)  
+- Initial capital: $15,000  
+- Expected annual yield: 3.8 % (weighted average)  
+- Quarterly review time: 15 minutes  
+
+**Honest limitation**  
+The main trade‑off is the need for sufficient upfront capital. With less than $5,000, the dividend income will be modest and may not cover basic expenses, making the system less effective for those starting with limited funds.

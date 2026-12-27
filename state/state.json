@@ -33,12 +33,11 @@
   "last_commit": "03e69e3d0370f4edb67239873dd98e610c0db330",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "The de-Claude moment: Is Anthropic seeking to control who gets access to frontier AI? - The Indian Express",
+    "topic": "Looking Back: Why workers in India are training their AI robot replacements - NPR",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode",
-      "devto"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -104,7 +103,8 @@
     "how-ai-is-changing-kpmg-s-auditing-process-wsj": 1798390645.6072762,
     "claim-ai-may-peak-in-the-next-three-years-forbes": 1798392498.9364083,
     "rrb-ntpc-ug-city-intimation-slip-2026": 1798393538.3358884,
-    "the-de-claude-moment-is-anthropic-seeking-to-control-who-get": 1798398168.1774714
+    "the-de-claude-moment-is-anthropic-seeking-to-control-who-get": 1798398168.1774714,
+    "looking-back-why-workers-in-india-are-training-their-ai-robo": 1798398723.4401882
   },
   "warmup": {
     "last_run": "2026-12-27 18:28",
