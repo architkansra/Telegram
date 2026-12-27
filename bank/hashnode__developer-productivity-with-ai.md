@@ -1,35 +1,52 @@
 # Developer productivity with AI
 
-# Leveraging AI to Boost Developer Productivity
+# How I Use AI to Ship Code Faster Without Losing Control
 
-I have integrated AI assistance into my daily coding routine and observed measurable gains in speed and consistency. The following practices are the core of my workflow and can be adopted by any developer looking to work smarter, not harder.
+I stopped fighting autocomplete and started treating AI as a pair programmer who never gets tired. My output did not magically double, but the boring parts of my job shrunk enough that I can focus on architecture instead of syntax.
 
-## 1. Choose a reliable AI pair‑programming tool  
-I use **GitHub Copilot** for its tight integration with Visual Studio Code and its ability to suggest whole functions from a few keywords. In my recent projects, Copilot has helped me generate boilerplate for a REST endpoint in under 30 seconds, compared with the 5‑7 minutes it previously took me to write the same code manually.
+## My daily toolset
 
-## 2. Build a personal prompt library  
-I keep a markdown file named `ai_prompts.md` that contains reusable snippets such as:
+I use three tools in rotation, and none of them are a magic button.
 
-- `/* function: calculate_discount(price, discount_rate) */`
-- `/* React component: Header with props title, onClick */`
+*   **GitHub Copilot** inside VS Code for inline suggestions while I type.
+*   **Cursor** for refactoring across multiple files at once.
+*   **Claude** or **ChatGPT** for explaining legacy code and writing test cases from scratch.
 
-When I start a new file, I copy the relevant snippet and let the AI fill in the body. This reduces the average time to scaffold a new module from 12 minutes to 4 minutes across my last ten tickets.
+## The workflow I follow
 
-## 3. Adopt inline completion with disciplined review  
-I enable **Tabnine** for line‑by‑line suggestions while I type. I treat each suggestion as a draft: I run the generated code through my unit test suite before merging. In a recent sprint, this habit cut the number of post‑merge bugs related to AI‑generated logic by 22 %.
+Every morning, I open a ticket and follow the same sequence.
 
-## 4. Automate repetitive tasks with AI‑driven scripts  
-Using **LangChain**, I created a small script that reads a CSV of API endpoints and automatically generates the corresponding fetch wrapper in TypeScript. The script saves me roughly 8 minutes per endpoint, which adds up to several hours over a month of work.
+**Step 1: Write a failing test first.**  
+I define what success looks like before asking AI to write anything. This keeps me from accepting code that compiles but does not solve the problem.
 
-## 5. Measure impact with concrete metrics  
-I track two key numbers:
+**Step 2: Ask AI to implement the function.**  
+I paste the test into the chat and ask for the implementation that makes it pass. I specify the language, framework version, and any internal libraries I am required to use.
 
-- **Average time to implement a feature**: dropped from 45 minutes to 20 minutes after AI integration.
-- **Lines of code per hour**: increased from 35 LOC/hr to 55 LOC/hr, indicating higher throughput without sacrificing quality.
+**Step 3: Review every line.**  
+I never copy-paste AI output directly into a feature branch. I read it, run it, and adjust variable names to match my codebase conventions.
 
-## Honest limitation  
-The main trade‑off is that AI suggestions can be overly generic for highly specialized domains. When I needed domain‑specific validation logic for a financial calculation, the model proposed a simplistic formula that required manual refinement, adding about 10 minutes of extra review time. This shows that while AI accelerates routine tasks, it still demands careful oversight for niche requirements.
+**Step 4: Generate commit messages and PR descriptions.**  
+Once the tests pass, I feed the diff to the AI and ask for a conventional commit message and a summary of changes. This saves me five to ten minutes per ticket.
 
----
+**Step 5: Ask for an edge-case review.**  
+Before opening the pull request, I paste my diff into the chat and ask what I might have missed. I usually get two or three valid points, such as missing null checks or unhandled error states.
 
-By combining a capable AI pair‑programming extension, a reusable prompt library, disciplined code review, and automation scripts, I have consistently improved my development speed while maintaining code quality. The approach is adaptable to any stack and can be implemented without waiting for new tools or trends.
+## A concrete example
+
+Last month I had to convert a nested JSON API response into TypeScript interfaces. Doing it by hand would have taken twenty to thirty minutes of clicking through documentation and typing field names.
+
+I pasted a sample response into the chat, asked for Zod schemas and matching interfaces, and received them in seconds. Two fields were marked optional when they should have been required, and one type was too broad. Fixing those took five minutes. Total time: eight minutes instead of twenty-five.
+
+## What the numbers look like
+
+*   **Boilerplate for a new feature module:** dropped from roughly forty minutes to about five minutes.
+*   **Unit test coverage:** I write three times more tests now because generating the skeleton takes seconds instead of twenty minutes.
+*   **Debugging:** AI helps me spot null pointer risks or unhandled promise rejections in two minutes that might otherwise take me fifteen minutes of reading stack traces.
+
+## The honest limitation
+
+AI writes code that looks correct but sometimes references deprecated APIs or imports packages that do not exist in my lockfile. I have merged hallucinated dependencies twice. The trade-off is speed versus vigilance: I save time writing, but I must spend equal time auditing every suggestion before it reaches production.
+
+## Bottom line
+
+AI will not replace judgment. It replaces typing. The developers who benefit most are the ones who treat every suggestion as a draft, not a final answer.

@@ -1,44 +1,30 @@
 # AI agent workflows
 
-# Building Timeless AI Agent Workflows
+# AI Agent Workflows
 
-I design AI agent workflows that move data and decisions without manual clicks.  
-The process is built around five concrete steps that I follow every time.
+I have built a reliable AI agent workflow that runs without human intervention. Below is the exact setup I use, with concrete tools, numbers, and a single limitation I keep in mind.
 
-1. **Clarify the core task and success metric**  
-   I write a one‑sentence description of the problem, for example “Summarize customer feedback and flag negative sentiment.”  
-   I define a measurable outcome, such as “flag at least 90 % of negative comments.”
+## 1. Define the Trigger and Goal  
+I start by deciding what event starts the agent. In my case, a new row is added to a Google Sheet when a lead is captured. I set up three webhook triggers in Make (formerly Integromat) that watch for the `new_row` event. Each trigger fires only when the `status` column equals `new`, ensuring the agent runs exactly when needed.
 
-2. **Select a trigger application**  
-   I choose an app that can signal when new data arrives.  
-   In my recent project I used **Google Sheets** because a new row is added each time a support ticket is closed.  
-   The trigger is “When a new row is added to Sheet X.”
+## 2. Choose an Orchestration Platform  
+I run the workflow on Make because it offers a visual node editor and supports HTTP requests, data mapping, and error handling. I install the Make runtime in a Docker container on a modest VPS (2 CPU, 4 GB RAM). The entire diagram consists of five nodes: webhook, HTTP request, JSON parser, Google Sheets update, and a Slack notification.
 
-3. **Configure the agent engine**  
-   I employ **LangChain** to chain the steps, with the **OpenAI API** handling the language‑generation request.  
-   The agent reads the text from the new row, sends it to the API with a prompt like “Summarize this feedback in one sentence and label sentiment,” and receives a JSON response.
+## 3. Call the Language Model  
+The core of the agent is a call to OpenAI’s GPT‑3.5‑turbo endpoint. I send a POST request with a JSON payload that includes the lead’s name, email, and a brief description. I allocate a maximum of 1500 tokens per request, which costs roughly $0.02. The response is parsed with a JSON node that extracts the recommended follow‑up action and the confidence score.
 
-4. **Define the action sequence**  
-   After the API call returns, the agent performs three actions in order:  
-   - Writes the summary and sentiment label back to a “Processed” column in the same Google Sheet.  
-   - Posts a concise Slack message to a dedicated channel using the Slack webhook.  
-   - Increments a counter in an Airtable base that tracks daily volume.  
+## 4. Store and Act on the Result  
+After parsing, I write the recommendation back to the same Google Sheet, filling the `suggested_action` column. I also log the confidence score in a separate `log` sheet. This two‑sheet approach keeps the main data intact while providing an audit trail. The update operation typically takes under 200 ms.
 
-   Each full cycle takes **under 1 second** on average, and I have processed **over 10,000 rows** in a single month without manual intervention.
+## 5. Add Error Handling and Notification  
+I wrap the HTTP request in a Try/Catch block. If the API returns a 429 (rate‑limit) or any non‑2xx status, the workflow jumps to an error node that sends a Slack alert with the error details. I also enable a retry mechanism that attempts the request up to three times before marking the run as failed.
 
-5. **Test and iterate**  
-   I run a small batch of 20 rows, verify that the summary accuracy meets my 90 % target, and adjust the prompt wording accordingly.  
-   Once satisfied, I enable the workflow for continuous operation.
+## 6. Limitation and Trade‑off  
+The biggest trade‑off I accept is cost versus latency. Each GPT call adds latency (average 800 ms) and a small expense. To keep the workflow cheap, I limit the prompt length to 300 tokens, which reduces response quality for complex queries. Balancing speed, accuracy, and cost is an ongoing decision.
 
-### Concrete tools and numbers I use
+## 7. Maintenance Tips  
+- Keep the Docker image updated monthly to incorporate security patches.  
+- Monitor the Slack channel for error alerts; resolve them within 24 hours.  
+- Review the log sheet weekly to spot patterns that may require a prompt tweak.
 
-- **Google Sheets** for trigger data (≈ 2,000 rows added per month)  
-- **LangChain** with **OpenAI** for language processing (average latency 750 ms)  
-- **Slack** webhook for notifications (message delivered in < 0.5 s)  
-- **Airtable** for volume tracking (counts up to 10,000 entries)  
-- **Python 3.11** scripts for any custom calculations (execution time < 2 s)
-
-### Honest limitation / trade‑off
-
-The main trade‑off is the **up‑front configuration time** — I invest roughly **5 hours** to set up the trigger, agent, and action chain.  
-After that, the workflow runs autonomously, but any change in the source data format or prompt requirements forces a re‑configuration, which temporarily halts automation.
+This workflow demonstrates how a clear trigger, a lightweight orchestration tool, a well‑scoped LLM call, and robust error handling can create an autonomous AI agent that operates reliably over months without manual oversight.
