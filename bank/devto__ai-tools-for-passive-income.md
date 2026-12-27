@@ -1,44 +1,61 @@
 # AI tools for passive income
 
-# How I Use AI Tools to Build a Small Passive-Income Site
+# Building Passive Income Streams with AI Tools: What Actually Worked for Me
 
-I run a niche content site that earns money through affiliate links and display ads. It is not a “set it and forget it” machine, and I never tell people it is. What it is: a system where I do the heavy lifting once, then maintain it in a few hours per week. AI tools handle the drafting and production work that used to take me days. I still do the strategy, editing, and promotion myself.
+I started experimenting with AI tools for passive income because I wanted to see if I could build revenue streams that didn't trade hours for dollars one-to-one. After running three different experiments over the past year, I have a clear picture of what works, what doesn't, and where the real effort lives.
 
-Here is the stack I use, the exact workflow, and the one trade-off I accept.
+## Experiment 1: Niche Content Site with AI Drafts
 
-## The tools in my stack
+I built a content site focused on home coffee equipment. My goal was to publish informational articles that would attract search traffic and earn money through display ads and affiliate links.
 
-I use four categories of tools, and I have stuck with the same ones for years because they solve specific production bottlenecks.
+**The workflow:**
+1. I used an AI writing tool to generate article outlines and first drafts based on keyword research.
+2. I personally rewrote every introduction, added product photos I took myself, and inserted specific buying advice based on actual testing.
+3. I published one article every three days until I had 40 posts live.
 
-- **AI writing assistant:** I draft articles with an AI writing tool. I have used Jasper and Copy.ai at different times. I do not publish raw output. I use the tool to generate an outline, expand section headers, and write a first draft that I then rewrite heavily.
-- **Image generation:** For featured images and simple illustrations, I use Midjourney. I generate one image per article and sometimes a Pinterest-sized vertical variant.
-- **Site and monetization:** I host the site on WordPress with a lightweight theme. I monetize through Amazon Associates and a few niche affiliate programs. I also sell a $19 PDF guide on Gumroad that complements the site’s main topic.
-- **Voiceover (optional):** When I turn an article into a short YouTube video, I use ElevenLabs for the narration. I record the intro myself and let AI handle the rest.
+**The numbers:**
+- Average time to produce each article: 45 minutes (down from roughly 3 hours when writing from scratch).
+- Total articles published: 40.
+- Traffic after six months: approximately 14,000 monthly page views.
+- Monthly revenue: around $320 split between display ads and affiliate commissions.
 
-## My step-by-step workflow
+The AI handled the structure and basic explanations, but I still spent about two hours per article on editing, fact-checking, and adding original images. Without that human layer, the content felt generic and did not rank.
 
-I follow the same process for every piece of content. It takes me about 90 minutes per article after the AI draft is done.
+## Experiment 2: Digital Templates Sold on Marketplaces
 
-**Step 1: Pick a narrow, commercial-intent topic**
-I look for questions people ask before buying something. Examples from my site: “best budget microphone for podcasting under $100” or “how to choose a standing desk for a small apartment.” I avoid broad topics like “best headphones” because established sites dominate them.
+I created a Notion workspace template for freelance writers to track clients, invoices, and deadlines. I listed it on a digital marketplace and used AI to help write the product description, FAQ section, and email onboarding sequence.
 
-**Step 2: Generate an outline with AI**
-I paste the topic into the writing assistant and ask for an outline with H2 and H3 headers. I delete anything that feels generic and add sections based on actual product comparisons I have researched.
+**The workflow:**
+1. I designed the template in Notion myself.
+2. I used an AI copywriting tool to draft the sales page copy and five automated email follow-ups.
+3. I listed the template at $15.
 
-**Step 3: Draft and rewrite**
-I have the AI write the first draft section by section. Then I rewrite every paragraph. I add specific product names, price points I have verified myself, and personal observations. A raw AI draft reads like a brochure; my rewrite reads like a buyer’s guide.
+**The numbers:**
+- Time to build and list: roughly 12 hours total.
+- Copies sold in the first two months: 31.
+- Revenue: $465.
+- Ongoing time investment: about 30 minutes per month answering customer questions.
 
-**Step 4: Create visuals**
-I generate one featured image in Midjourney using a simple prompt describing the product and setting. I also make one Pinterest pin using a template in Canva. This takes about 20 minutes.
+This stream felt more passive than the content site because the product exists independently of search traffic. However, the marketplace takes a cut of each sale, and I had to spend time promoting it initially through social media and Reddit threads.
 
-**Step 5: Publish and add affiliate links**
-I publish on WordPress, insert affiliate links where I mention specific products, and add a disclosure statement at the top. I also link to my $19 PDF guide when the topic is related.
+## Experiment 3: Faceless Video Channel
 
-**Step 6: Distribute once**
-I share the article in one relevant Reddit community (where self-promotion is allowed), one Facebook group, and Pinterest. I do not chase traffic daily. One solid distribution round per article is enough.
+I launched a channel that explains basic personal finance concepts using stock footage, AI-generated voiceovers, and scripts written with AI assistance. The goal was ad revenue and affiliate links to financial tools.
 
-## What the numbers look like
+**The workflow:**
+1. I used AI to write video scripts around 800 words each.
+2. I generated voiceovers using an AI text-to-speech tool.
+3. I paired the audio with stock video clips and simple captions.
+4. I published one video per week.
 
-I publish one long-form article every 10 to 14 days. The site currently brings in roughly $400 to $600 per month from affiliate commissions and display ads. The PDF guide adds another $100 to $200 per month, mostly from email signups driven by the articles.
+**The numbers:**
+- Videos published: 12.
+- Average views per video after 90 days: 1,800.
+- Monthly ad revenue: roughly $45.
+- Time per video: about 90 minutes.
 
-My ongoing maintenance is about three hours per week: checking broken affiliate links, answering
+This was the least profitable per hour invested. The CPM (cost per thousand views) in this niche is low, and the platform's recommendation system took a long time to surface the videos to new viewers.
+
+## One Honest Limitation
+
+None of these streams were passive at the start. The AI reduced production time, but it did not eliminate the need for strategy, editing, or promotion. The biggest trade-off is that income from AI-assisted content can disappear quickly if search algorithms or platform recommendation systems change. I treat these as supplemental income, not a replacement for steady client
