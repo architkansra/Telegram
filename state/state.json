@@ -116,10 +116,10 @@
     "dev-pet-corner-12-show-us-your-pets-discuss": 1798413781.3293877
   },
   "warmup": {
-    "last_run": "2026-12-27 23:03",
-    "spent": 35,
+    "last_run": "2026-12-27 23:26",
+    "spent": 33,
     "queue_posts": 6,
-    "bank_posts": 8
+    "bank_posts": 5
   },
   "posting_pause": false,
   "initial_fill_done": true,
