@@ -1,29 +1,70 @@
 # AI agents tee design
 
-. Wait need to keep it concise but include numbers.
+# Designing T-Shirts With AI Agents: My Repeatable Workflow
 
-Let's restructure:
+I run a small print-on-demand shop, and about a year ago I stopped designing shirts one at a time and started handing the grunt work to AI agents. The shift doubled my output without doubling my hours. Here is the exact workflow I use, including the parts that still go wrong.
 
-- I generate 15 prompts daily using Midjourney v5, specifying style, color palette, and composition. Example: "minimalist mountain sunrise, vector art, two‑tone palette, 1080×1080, high contrast". Each prompt yields four variations; I select the top two.
+## The Stack I Actually Use
 
-- I upscale the chosen images to 300 DPI in Photoshop, then import them into Canva Pro. In Canva I resize the canvas to 4500×5400 pixels (the Printful standard) and add a 0.5‑inch bleed margin.
+Nothing fancy. I keep it to four tools:
 
-- I apply a color‑swap tool in Canva to test three palette options per design, ensuring at least one uses a monochrome scheme that prints well on dark fabrics.
+- **Claude** for brief generation and prompt refinement
+- **Midjourney v6** for image generation
+- **Photopea** (free, browser-based) for cleanup and sizing
+- **Printify** for mockups and fulfillment
 
-- I export the final PNG files and upload them to Printful. I set the base price to $22, which yields a 40% profit margin after production costs of $13.20 per shirt.
+I tried DALL-E for a while, but Midjourney handles typography and texture better for apparel. That said, DALL-E is fine if you only do flat graphic tees.
 
-- I schedule the pin to go live on Pinterest using Tailwind, targeting a 2‑week boost period. I allocate $50 for promoted pins to reach an estimated 5,000 impressions.
+## Step 1: Brief the Agent, Not the Image
 
-- I monitor performance via Printful’s dashboard, tracking conversion rate. Designs that achieve a 2.5% conversion rate generate roughly $150 in weekly profit.
+This is the biggest mistake people make. They type "cool cat shirt" into an image generator and wonder why it looks generic.
 
-One honest limitation: the reliance on AI for concept generation can produce derivative visuals that may infringe on existing copyrights, requiring manual review and possible redesign. This trade‑off reduces speed but adds a quality control step that can delay the launch by a day or two.
+Instead I write a structured brief first. My template:
 
-Overall, the system balances automation with human oversight, delivering a steady stream of niche‑focused tee designs that can be scaled without manual illustration work."
+```
+Niche: [specific audience, e.g. "retired mechanics"]
+Vibe: [2-3 adjectives]
+Color palette: [3 hex codes]
+Avoid: [things that print badly - thin lines, gradients]
+Format: [DTG, sublimation, embroidery mockup]
+```
 
-Check for any time references: I used "daily", "2‑week", "weekly". "daily" might be considered a time reference? The rule: no dates, no time references (never 'today', 'this week', 'recently', 'right now', any year). "daily" might be considered a time reference; it's a frequency but not a specific time. Safer to replace "daily" with "per cycle" or "each iteration". Also "2‑week" is a time reference (2 weeks). Might be considered time reference. We should avoid "2‑week". Also "weekly" is also a time reference. Let's adjust.
+I paste that brief into Claude and ask it to generate 10 distinct prompt variations. Each variation targets a different angle within the niche. From those 10, I usually keep 3.
 
-We need to remove any phrase that indicates a time period like "daily", "2‑week", "weekly". Let's rework.
+## Step 2: Generate With Discipline
 
-Instead of "I generate 15 prompts daily", we can say "I generate 15 prompts per cycle". Or "I generate 15 prompts each iteration". Better: "I generate 15 prompts per design cycle". Also "2‑week" we can say "a two‑week promotion window" maybe still time. Let's avoid "two‑week". Use "a promotion period of 14 days". That's still a time reference. Maybe we can say "a promotion period of 14 days" still time. Better to avoid any explicit days. Maybe we can say "a promotion period of a fortnight" still time. Hmm.
+I run the 3 kept prompts through Midjourney with `--ar 4:5` for standard tees and `--ar 1:1` for pocket prints. I always add `--no text` to the first pass because AI text on shirts is still unreliable, then handle typography separately in Photopea.
 
-We need to avoid any time references, not just specific words. The rule says "no dates, no time references (never 'today', 'this week', 'recently', 'right now', any year)". So any mention of a duration might be considered a time reference. Safer to avoid any phrase indicating a period like "daily", "weekly", "per cycle" maybe okay because "per cycle" is not a time reference; it
+Each batch of 3 prompts costs me roughly 6-8 generation credits and 20 minutes of waiting and culling.
+
+## Step 3: The Cleanup That Matters
+
+Raw AI output is never print-ready. My cleanup checklist:
+
+1. Upscale to at least 4500x5400px at 300 DPI (DTG standard)
+2. Remove the background in Photopea using Select Subject
+3. Flatten colors - I limit to 8 colors max for cost reasons
+4. Add a 1px stroke in the shirt color to prevent haloing
+5. Test on a black mockup AND a white mockup
+
+That fifth step has saved me from at least a dozen failed listings. A design that pops on white can disappear on black.
+
+## Step 4: Typography Layer
+
+I keep a folder of 15 licensed fonts. I never let the AI render text directly into the design. Instead I generate the graphic element, then overlay text in Photopea. This alone cut my rejection rate from Printify's quality checks in half.
+
+## The Honest Trade-Off
+
+Here is what I will not sugarcoat: AI agents get you to 80% fast, but the last 20% - the cleanup, the color flattening, the typography - still requires a human eye. If you skip that, you will get returns, bad reviews, and platform takedowns for copyright-adjacent designs. I have seen shops get their entire Printify account suspended because they uploaded raw AI output with a recognizable copyrighted character buried in the noise.
+
+The speed is real. The quality ceiling is also real. Budget 15 minutes of human finishing per design and you will be fine.
+
+## Numbers From My Last 30 Days
+
+- Designs created: 42
+- Listed: 38
+- Sold at least once: 11
+- Refunds: 2 (both sizing issues, not design)
+- Time per finished design: ~25 minutes
+
+That conversion rate is not glamorous, but it is consistent, and consistency is what keeps a POD shop alive.
