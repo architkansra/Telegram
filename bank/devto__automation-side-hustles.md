@@ -1,64 +1,49 @@
 # Automation side hustles
 
-# Automation Side Hustles: A Practical Blueprint
+# How I Run a Small Automation Side Hustle
 
-I have built several small automation side hustles that generate a steady supplemental income. Below is the exact workflow I use, the tools I rely on, and the numbers I see each month.
+I started selling small automations after I built a script that moved form submissions into a spreadsheet and emailed the client. It took me four hours to build and saved them five hours of manual work every time they ran the report. I charged $450 for that first project. Two years later, I still take on a few automation clients each month while keeping a full-time job.
 
-## 1. Identify a Low‑Barrier Niche  
-I look for data that is publicly available but manually repetitive, such as price listings, inventory counts, or social‑media content. The key is that the target site allows programmatic access (via HTML parsing or an official API) and that there is a clear monetization path — affiliate links, ad revenue, or a subscription model.
+Here is how I structure the work, the tools I use, and what I charge.
 
-## 2. Choose the Right Stack  
-- **Language:** Python 3 (stable, extensive libraries)  
-- **Scraping:** `requests` for HTTP, `BeautifulSoup` for HTML parsing, `lxml` for speed  
-- **Scheduling:** `cron` on a low‑cost VPS (e.g., $5/month) or GitHub Actions (free tier) for daily runs  
-- **Data Storage:** Google Sheets API (free up to 10 k reads per day) or a simple SQLite database on the VPS  
-- **Notification:** Discord webhook or Telegram bot API for real‑time alerts  
-- **Monetization:** Affiliate links inserted into a tiny static site hosted on Netlify (free tier) or a Substack newsletter  
+## The services I actually sell
 
-## 3. Build the Core Script  
-```python
-import requests
-from bs4 import BeautifulSoup
-import json
-import smtplib
+I do not sell "digital transformation." I sell one narrow outcome: move data from point A to point B without a human copying and pasting it.
 
-def fetch_prices():
-    url = "https://example‑store.com/category/widgets"
-    resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"})
-    soup = BeautifulSoup(resp.text, "lxml")
-    items = []
-    for row in soup.select("table#price-list tr"):
-        name = row.select_one("td.name").text.strip()
-        price = row.select_one("td.price").text.strip()
-        items.append({"name": name, "price": price})
-    return items
+The three requests I get most often are:
 
-def send_discord_alert(data):
-    webhook_url = "https://discord.com/api/webhooks/...."
-    payload = {"content": f"New price drop:\n{json.dumps(data, indent=2)}"}
-    requests.post(webhook_url, json=payload)
+1. **Lead capture.** A website form or social media message lands in an inbox, and someone manually types it into a CRM or spreadsheet. I connect the source to the destination and add a confirmation email.
+2. **Status updates.** A team updates a project board, and a client needs a PDF summary every time a status changes. I generate the document and send it automatically.
+3. **Data cleanup.** A monthly export from a vendor has inconsistent names, dates, or line items. I write a script to normalize it before it reaches the accounting team.
 
-prices = fetch_prices()
-send_discord_alert(prices)
-```
-The script runs once per day, extracts the current price of each widget, and posts a concise message to a Discord channel where I have an affiliate relationship. When a follower clicks the link and makes a purchase, I earn a 5 % commission.
+## My stack
 
-## 4. Measure Earnings  
-- **Revenue:** $80 – $120 per month after affiliate payouts  
-- **Cost:** $5 per month for the VPS + $0 for all other services (free tiers)  
-- **Net profit:** roughly $75 – $115 per month  
+I keep the toolbox small so I do not spend my side-hustle hours learning new platforms.
 
-## 5. Scale or Diversify  
-Once the first script is stable, I duplicate the process for a second niche (e.g., monitoring crypto token supply on a public API). Each additional script adds roughly $30–$50 of net profit, limited only by the time I can allocate to maintenance.
+- **Make** for visual workflows. It handles most app-to-app connections and costs less than Zapier at the volume I run.
+- **Airtable** when a client needs a simple database with a frontend they can edit.
+- **Google Sheets** when the client already lives in Google Workspace and just needs a sheet that stays updated.
+- **Python with BeautifulSoup** for scraping sites that do not offer an API. I run these scripts on a $5-per-month virtual private server.
+- **Gmail API** and **SendGrid** for transactional emails. I avoid generic marketing tools because clients usually want receipts, welcome messages, or alerts, not newsletters.
 
-## 6. Honest Limitation  
-The biggest trade‑off is **maintenance overhead**. The target site’s HTML structure can change without notice, causing the script to fail. I must review the output weekly and adjust the selectors, which can eat 2–3 hours per month. If I’m unable to keep up, the earnings drop quickly.
+## Pricing I use
 
-## 7. Quick Checklist for New Hustlers  
-- [ ] Verify the site’s terms of service allow scraping or API use.  
-- [ ] Set up a cheap VPS or use a free CI runner.  
-- [ ] Write a minimal script that fetches and parses one page.  
-- [ ] Test the notification channel before adding monetization.  
-- [ ] Track revenue vs. cost in a simple spreadsheet.  
+I quote flat fees for defined deliverables and hourly rates for open-ended fixes.
 
-By following this blueprint, you can launch an automation side hustle that yields a reliable cash flow without needing a full‑time commitment. The only constant requirement is staying on top of minor updates to keep the script running.
+- **Simple workflow:** $300 to $500. Example: form submission to spreadsheet plus one email. Usually takes me three to six hours including testing.
+- **Multi-step workflow:** $750 to $1,200. Example: scrape a directory, enrich the data, create an Airtable record, and notify a Slack channel.
+- **Hourly support:** $75 per hour. This covers maintenance when an API changes or a workflow breaks.
+
+I do not charge ongoing retainers unless the client wants me to monitor the automation. Instead, I sell the build and offer a 30-day bug-fix window. After that, repairs are billed hourly.
+
+## A typical project, step by step
+
+1. **Record the manual process.** I ask the client to record a five-minute video of themselves doing the task. I watch it once and write down every click, copy-paste, and decision point.
+2. **Draw the workflow.** I sketch the steps on paper: trigger, action, condition, output. If there are more than eight steps, I simplify before I build anything.
+3. **Build in a sandbox.** I use dummy data and a test email address. I never connect to a client’s live production database on the first run.
+4. **Add error handling.** I set up the workflow to send me an email if a step fails, so I find out before the client does.
+5. **Handoff.** I record a three-minute Loom video showing the client how to turn it on, where to find the logs, and who to email if something stops.
+
+## The honest limitation
+
+Automations break when third-party
