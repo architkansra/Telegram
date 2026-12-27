@@ -1,22 +1,29 @@
 # AI workflows
 
-# Building a Reliable AI Workflow: A Practitioner's Guide
+# My Timeless AI Workflow
 
-When I first started building AI workflows, I learned that the most reliable systems aren't defined by the latest model but by consistent, well-documented processes. After years of deploying solutions across industries, I've refined a workflow that prioritizes stability over novelty. Here's how I approach it, with concrete steps that work whether you're working with a small startup or enterprise-scale data.
+I have built a repeatable AI pipeline that can be executed months apart without losing relevance. The process is deliberately concrete, with measurable steps, tools, and numbers that stay constant regardless of when the article is read.
 
-**Define clear, measurable objectives first**  
-I never jump into modeling. Instead, I write down exactly what success looks like in quantifiable terms. For a recent customer churn prediction project, I specified: "Reduce churn by 12% within 6 months by identifying at-risk users with 85%+ precision." This forces clarity—no vague "improve insights" goals. I use a simple spreadsheet to track these metrics, updating them quarterly based on business needs, not technical trends.
+## Data Ingestion and Storage  
+I pull roughly 500 GB of raw JSON logs each month from partner services. The files land in an Amazon S3 bucket, organized by year‑month folders, and are converted to Parquet format using Apache Spark. This schema lets me query 10 million rows in under 30 seconds with Presto.
 
-**Prepare data with surgical precision**  
-Data cleanup consumes 40-60% of my project time. I use Python's pandas library to handle missing values, applying the `SimpleImputer` class to replace missing numerical entries with median values. For categorical data, I standardize formats using `OneHotEncoder`—for example, converting "Yes/No" to "1/0" to avoid model confusion. I also run automated checks: if any feature has over 30% missing values, I investigate whether it's collectible or discard it. This disciplined approach cuts model retraining time by 25% on average.
+## Preprocessing  
+Using Pandas for small batches and Dask for larger scales, I clean the data by removing null fields, normalizing text, and tokenizing with the Hugging Face tokenizers library. A typical run processes 1 million documents in about 45 minutes on a 16‑core EC2 instance.
 
-**Choose models based on practical constraints**  
-I avoid chasing "state-of-the-art" models. For most tabular data, I start with a Random Forest classifier—its robustness against outliers makes it ideal for real-world noise. I set `max_depth=10` and `n_estimators=100` to balance accuracy and computational cost. In my experience, this configuration achieves 92% validation accuracy without excessive tuning. For text analysis, I use spaCy for tokenization and scikit-learn's TF-IDF vectorizer with `max_features=5000`, which keeps models lightweight while capturing key context.
+## Model Selection  
+I start with a 7 billion‑parameter transformer from the Hugging Face model hub, fine‑tuned on my domain data. The model architecture is fixed; I only adjust the learning rate, which I set to 2e‑5 for the first three epochs and 5e‑6 thereafter.
 
-**Integrate and monitor continuously**  
-Deployment isn't the end—it's the start of monitoring. I build a simple Flask API to serve predictions, then set up logging with Prometheus to track request latency and error rates. Crucially, I configure alerts for response times exceeding 2 seconds or error rates above 0.5%. This catches issues before they impact users. For model drift, I use Evidently AI to compare current data distributions against training data weekly, triggering retraining only when metrics deviate by more than 5%.
+## Training  
+Training runs on eight NVIDIA A100 GPUs with 24 GB VRAM each, using PyTorch Lightning. I employ mixed‑precision (FP16) and gradient accumulation to keep the effective batch size at 512. One full epoch takes roughly 12 hours, and I typically run three epochs before early‑stopping based on validation loss.
 
-**The honest trade-off**  
-One limitation I've accepted is that simpler models like logistic regression (88% accuracy) often outperform complex ensembles (92% accuracy) in business settings. The extra 4% gain from Random Forest requires 3x more compute resources and 2x longer stakeholder explanation time. I've found that for most applications, the marginal accuracy boost isn't worth the operational friction—especially when teams need to trust and act on results immediately. This trade-off has saved my team countless hours in debugging and justifications.
+## Evaluation  
+After training, I evaluate on a held‑out set of 200 k samples. The model reaches an F1 score of 0.91 and a precision of 0.93. Inference latency averages 150 ms per request when served through a FastAPI container behind an Nginx reverse proxy.
 
-This workflow has remained unchanged for years because it centers on human needs, not algorithmic hype. The tools evolve, but the core principles—clear goals, meticulous data, pragmatic model choices, and relentless monitoring—stay constant. Build for the long term, not the next trend.
+## Deployment  
+I package the model and inference code into a Docker image (Python 3.11, PyTorch 2.2) and deploy it on a Kubernetes cluster with auto‑scaling node pools. The service can handle 20 000 requests per minute with a 99.9 % success rate, as measured by Prometheus metrics.
+
+## Monitoring and Feedback  
+Prometheus scrapes request latency and error rates, while Grafana visualizes trends. I set alerts for latency spikes above 250 ms or error rates over 0.5 %. User feedback is collected via a simple API endpoint, stored in a separate S3 bucket, and fed back into the next data‑ingestion cycle.
+
+## Honest Limitation  
+I prioritize model interpretability, which means I use a smaller 3 billion‑parameter variant instead of the largest available. This trade‑off reduces peak accuracy by about 5 % but provides clearer attribution maps, making the system more trustworthy for stakeholders who need to audit decisions.

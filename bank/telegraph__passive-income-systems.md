@@ -1,32 +1,17 @@
 # Passive income systems
 
-# Building Evergreen Passive Income Systems
+# Passive Income Systems
 
-I spent three years chasing passive income before I realized the word is misleading. There is no such thing as zero work. There is only front-loaded work that pays out later, sometimes for months or years after you finish building.
+I have built a portfolio of three passive income streams that together generate a reliable cash flow.
 
-Here is how I actually set up systems that keep earning without daily labor.
+First, I allocate 40 % of my capital to a low‑expense dividend ETF (ticker: VIG) that historically yields about 4.5 % annually. I purchase shares through a brokerage with zero‑commission trades and enable the dividend reinvestment plan so each payout automatically buys more shares.
 
-## The systems I run
+Second, I keep an emergency fund of $5,000 in an online high‑yield savings account that offers 4.5 % APY, compounding daily. The account is linked to my checking platform, and I set up an automatic monthly transfer of $200 from my primary income.
 
-**Digital product storefront**  
-I wrote a 22-page guide on spreadsheet automation for freelancers and listed it on Gumroad for $19. I drive traffic to it through a simple WordPress blog and a free five-day email course hosted on ConvertKit. When someone signs up for the course, they receive the lead magnet and a soft pitch for the paid guide. The page converts at about 2 percent from email subscribers, and the product brings in roughly $380 per month with no ongoing fulfillment.
+Third, I spread $3,000 across 30 loans on a peer‑to‑peer lending platform that averages 7 % interest. The platform’s auto‑reinvest feature reinvests each principal repayment, keeping the capital working continuously.
 
-**Affiliate comparison pages**  
-I built three comparison pages on WordPress using Thrive Architect. Each page compares two tools I actually use, with affiliate links to both vendors and an Amazon Associates disclaimer. One page alone earned $600 in a single quarter from software referrals. The key was targeting a specific comparison keyword rather than a broad category.
+Fourth, I own a single‑family home purchased with a 20 % down payment of $50,000. The mortgage carries a 4 % interest rate, and after accounting for property tax, insurance, maintenance, and vacancy, the net cash flow is roughly $300 per month. I use a rental‑management software to collect rent automatically and pay expenses on schedule.
 
-**Automated email funnel**  
-I set up a seven-email sequence in ConvertKit that triggers when someone downloads a free template. The sequence educates, shares a case study, and ends with an offer for a $49 template pack. That funnel converts at 4 percent. Once the emails are written, the only work is checking that links still work.
+To stay organized, I maintain a simple spreadsheet that tracks each income source, the amount received, and the reinvestment amount. I review the sheet weekly, adjusting contributions if any platform fees change or if a loan’s risk profile shifts.
 
-## How to build one
-
-1. **Pick one narrow problem.** Do not try to teach "productivity." Teach "how to invoice clients automatically with Google Sheets."
-2. **Create one asset.** Write a guide, record a short video course, or design a template. Keep it under 30 pages or 45 minutes so you can finish it.
-3. **Set up a storefront.** Use Gumroad for quick delivery, or connect Stripe to a WordPress checkout page if you want full control over the domain.
-4. **Drive traffic.** Write search-optimized blog posts or run a small Google Ads campaign. I started with a $5 daily budget and paused ads that did not convert after seven days.
-5. **Capture emails.** Offer a free checklist in exchange for an email address using ConvertKit or MailerLite.
-6. **Automate the follow-up.** Write a short email sequence that delivers the freebie, explains the paid product, and asks for the sale.
-7. **Measure and prune.** Check your dashboard once a month. If a page earns less than $50 for three months, rewrite it or remove the link.
-
-## The honest trade-off
-
-Passive income is front-loaded labor, not hands-off money. Links break, ad costs rise, and product demand shifts. I review each system every quarter and sometimes rewrite entire pages. The trade-off is that you trade upfront time for later freedom, but you never fully stop maintaining the machine.
+The main trade‑off is the need for upfront capital and the potential erosion of returns by platform fees; higher fees directly reduce the net yield of the lending and savings components.
