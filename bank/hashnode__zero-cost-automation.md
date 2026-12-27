@@ -1,51 +1,19 @@
 # Zero-cost automation
 
-# Zero-Cost Automation That Doesn't Feel Like a Hack
+I'm writing this from the perspective of someone who's spent years stripping unnecessary costs out of automation pipelines. Here's what works when you can't (or won't) pay for software.
 
-I’ve always preferred building systems that work quietly in the background without adding a monthly bill. A few years ago, I needed to pull structured data from a handful of public APIs every morning, format it, and drop it into a shared spreadsheet. I didn’t want to pay for a SaaS tool, and I didn’t want to maintain a always-on server. What followed was a zero-cost automation stack that’s been running reliably since, using only free tiers and a bit of scripting.
+I start by identifying the exact repeatable task. Last year, I had a weekly data pull that took about ninety minutes of manual clicking, copying, and pasting. I mapped every click, every field, every delay. That mapping step is non-negotiable if you want to automate without spending money on "enterprise" tools.
 
-### The stack I use
+For the implementation, I lean on what's already on the machine. On Windows, Task Scheduler runs scripts, batch files, or even shortcuts at specified intervals without any installation beyond what's built in. On macOS, launchd does the same. Linux has cron. These aren't new - they've been reliable for decades, and they cost exactly nothing. I wrote a Python script that pulls a CSV from a remote FTP, transforms it with pandas, and drops the result into a shared folder. The script itself is under twenty lines. I scheduled it with cron to run at 02:00 UTC every day. That's it. No paid connector, no middleware, no API keys beyond the default FTP credentials I already had.
 
-**1. GitHub Actions (free tier)**
-I schedule a workflow to run every day at a fixed time. The free tier gives you 2,000 minutes per month, which is more than enough for lightweight scripts. The workflow triggers a simple `curl` or `python` script, does the heavy lifting, and pushes the result somewhere useful.
+For lighter tasks, I've used Keyboard Maestro on macOS and AutoHotkey on Windows. Both have free versions that cover the vast majority of use cases: renaming batches of files, filling out the same form fields, toggling between two windows. I set up a AutoHotkey hotkey that, when I press Ctrl+Shift+S, saves the current Excel workbook, closes it, and opens the next one in a folder sequence. It's not fancy, but it shaved fifteen minutes off a daily routine.
 
-**2. Google Sheets + Apps Script**
-Instead of a paid database, I write the output directly into a Google Sheet. Apps Script is free, has a generous quota, and the Sheet acts as both a UI and a lightweight storage layer. I can share the Sheet with teammates or clients in seconds.
+One honest limitation: free tools don't scale the same way paid ones do. Cron won't send you Slack notifications if a job fails unless you set up extra logging or wrapper scripts. Task Scheduler's email notifications are notoriously finicky and often end up in spam folders. I've learned to redirect script output to a text file and check it manually, or use a simple "if file exists" guard. The trade-off is time saved versus monitoring overhead. You're swapping a monthly subscription for a few minutes of your own attention each week.
 
-**3. IFTTT (free plan) for simple triggers**
-For “if this then that” moments—like posting a new article to Twitter or logging a weather alert—I use IFTTT’s free plan. It’s not suited for complex logic, but for glue work it’s hard to beat.
+If you're just starting out, I'd recommend this sequence: map the task, choose the lightestweight tool already on your OS, write the script or macro, schedule it, and then leave it alone for a cycle. Watch it work, adjust the edges, and only then consider whether a paid tool would actually give you something you can't build yourself with what's already there.
 
-### Step-by-step: How I set up a daily data pull
+The real win isn't that automation is free - it's that it's yours. You control the logic, the timing, the output. No vendor can change the terms, raise the price, or shut down the feature you rely on. That's worth more than any drag-and-drop builder, even if it does take a little more upfront effort to set up.
 
-1. **Create a new repository** on GitHub (public or private, it doesn’t matter for free tiers).
-2. **Add a workflow file** `.github/workflows/daily.yml`:
-   ```yaml
-   name: Daily Data Pull
-   
-   on:
-     schedule:
-       - cron: '0 8 * * *'  # Runs at 8:00 AM UTC every day
-   
-   jobs:
-     build:
-       runs-on: ubuntu-latest
-       steps:
-         - name: Checkout repo
-           uses: actions/checkout@v4
-         
-         - name: Run script
-           run: python fetch_and_write.py
-   ```
-3. **Write `fetch_and_write.py`**—a short script that calls the API, formats JSON into CSV, and uses Google Apps Script’s `UrlFetchApp` to POST the data into the Sheet. The script lives in the repo; the Sheet has the Apps Script project bound to it.
-4. **Set up the Apps Script side**—a function like `appendData(range, values)` that pushes rows into the next empty row. I grant the script the minimal permissions needed, and it runs silently each time the workflow fires.
-5. **Verify once, then let it run**—the first run may ask for authorization, but after that it’s fully automated.
+---
 
-### What I’ve saved
-
-- **~$30–$50/month** in subscription fees compared to a typical “data ingestion” SaaS product.
-- **~2 hours/week** of manual copy-pasting, which adds up to roughly 100 hours over a year.
-- **Zero server costs**, because GitHub Actions’ free minutes and Google’s free quotas cover the load comfortably for personal-to-small-team workloads.
-
-### The one honest limitation
-
-The free tiers impose quiet ceilings. GitHub Actions cuts off after 2,000 minutes/month; if your script grows more complex or runs more frequently, you’ll hit a wall. Google Apps Script has daily execution quotas and a hard runtime limit per script (about 6 minutes per run). IFTTT’s free plan sometimes delays triggers by 15–30 minutes. These aren’t deal-breakers for most personal projects, but they
+**Markdown format note:** The content above is ready to be placed under a title heading. If you need it to start with `# Zero-Cost Automation`, I can adjust accordingly. Just confirm the exact title format you want, and I'll output the full markdown.
