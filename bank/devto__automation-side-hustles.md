@@ -1,54 +1,59 @@
 # Automation side hustles
 
-# Automation Side Hustles: How I Sell Outcomes, Not Hours
+# Automation Side Hustles: What Actually Works
 
-I stopped billing by the hour after a client questioned a $150 invoice for a task that took me twenty minutes because I had already done it three times before. That moment pushed me toward automation side hustles: building systems that run without me, then charging for the result instead of the time.
+I sell small automations to businesses that hate manual data entry. The setups are simple: a form submission triggers a Slack message, an invoice reminder, or a row in a spreadsheet. Clients pay because the task used to take someone an hour every morning and now it takes zero minutes.
 
-My first automation moved form submissions from a website into a Google Sheet, tagged them by priority, and emailed the right salesperson. I charged a $350 setup fee plus $60 per month for upkeep. It took about eight hours to build and test. The client never saw my timesheet. They saw leads routed correctly without manual forwarding.
+Here is how I run it, what I charge, and where it falls apart.
 
-Here is how I approach these projects, the tools I use, and the numbers that make it work.
+## The offer that sells
 
-## What I sell
+I do not sell "automation" as a concept. I sell one specific outcome.
 
-Clients do not care about the number of modules in a scenario or the lines of code in a script. They care that a repetitive task disappears. I sell the outcome: fewer manual data entries, no missed follow-ups, reports that arrive every Monday morning without anyone opening a spreadsheet.
+Examples of offers that have worked:
 
-The most reliable side hustles I have built fall into three patterns:
+- **Lead intake:** Website form → Google Sheets → Slack notification → Gmail confirmation email. One-time setup fee of $400, $50 per month for monitoring.
+- **Invoice follow-up:** Spreadsheet row marked "unpaid" → automatic polite reminder email after 7 days. $350 setup, no retainer unless they want changes.
+- **Content cross-posting:** RSS feed → LinkedIn and Twitter via an automation platform. $300 setup, $40 per month maintenance.
 
-1. **Lead intake and routing.** A web form feeds a database, which enriches the record and assigns it to a team member based on rules.
-2. **Scheduled reporting.** Data pulls from one or more sources, compiles into a document or dashboard, and lands in an inbox or Slack channel on a fixed schedule.
-3. **Content distribution.** A new row in a database triggers social posts, email newsletters, and calendar events without manual copying.
+The price is based on how much time the task used to consume, not on how long it took me to build. A client paying $400 to save five hours a week is happy even if I finished the workflow in an afternoon.
 
-Each pattern uses the same underlying logic: trigger, transform, action. Once you internalize that loop, you can replicate it across industries.
+## My stack
 
-## The stack I keep coming back to
+I keep the toolbox small so I am not learning new software for every client.
 
-I do not chase new tools. I use a small, stable set that handles most business automation:
+- **Make.com** or **n8n** for the workflow logic. Both have visual builders and free tiers good enough to prototype before charging.
+- **Airtable** or **Google Sheets** as the lightweight database.
+- **Gmail** and **Slack** for notifications and outgoing messages.
+- **Typeform** or **Tally** for client-facing intake forms.
 
-- **Make** (formerly Integromat) for visual workflows with conditional logic
-- **Zapier** when a client already pays for it and needs simple two-app connections
-- **Airtable** as a lightweight database with a usable frontend
-- **Google Sheets** when the client wants to edit data directly
-- **Python** with Playwright or BeautifulSoup for scraping and heavy data cleaning
-- **AWS Lambda** for small scripts that need to run on a schedule without a server
-- **Stripe** for collecting setup fees and monthly retainers
+I do not write custom code unless the client needs something the visual builders cannot handle. If I do, it is usually a short Python script running on a $5-per-month VPS.
 
-My monthly tool cost for a typical client automation stays under $40. I pass that cost through as part of the retainer or absorb it into the margin.
+## How I get the first client
 
-## How I price
+I look for one repetitive task that a business owner already complains about. Then I document it.
 
-I use a two-part model: a one-time build fee and a monthly maintenance retainer.
+1. Ask the client to record a five-minute Loom video of themselves doing the task manually.
+2. Map each click to a trigger or action in an automation tool.
+3. Build a version that works with dummy data.
+4. Record a two-minute video showing the automation running while they watch.
+5. Ask for payment before connecting their real accounts.
 
-- **Build fee:** $300 to $1,200 depending on complexity. A simple two-app Zapier flow lands at the low end; a multi-step Make scenario with error handling and Airtable logic lands higher.
-- **Retainer:** $50 to $150 per month. This covers monitoring, fixing broken connections when an API changes, and minor tweaks.
+Selling the demo before the build prevents scope creep. If they do not see value in the demo, I do not build it.
 
-If I build ten automations at a $500 average setup fee and a $75 average retainer, that is $5,000 upfront plus $750 recurring monthly. The recurring portion compounds as I add clients, while the build work front-loads the cash.
+## Pricing structure
 
-## Finding work without a marketplace
+I charge two ways:
 
-I avoid general freelance marketplaces where price races to the bottom. Instead, I look for businesses that already use one piece of the stack and have an obvious manual gap.
+- **Setup fee:** $250 to $800, depending on the number of steps and apps involved.
+- **Monthly retainer:** $25 to $100 per month to monitor logs, fix broken connections, and make small edits.
 
-Examples of places to look:
+Most of my side hustle income comes from the retainers. A setup fee is cash up front; a retainer is predictable cash every month.
 
-- Local service businesses using Typeform or Gravity Forms but copying entries into a spreadsheet by hand
-- E-commerce stores exporting order data to email shipping updates manually
-- Agencies compiling weekly performance reports from
+## The honest limitation
+
+Automation side hustles are not passive. You inherit someone else's broken process. When an API changes its authentication method or a client adds a new field to their form without telling you, the workflow breaks. You are on the hook to fix it, often outside normal hours, because the client's morning routine now depends on it. The more clients you have, the more likely it is that something breaks on a Sunday.
+
+## What I would do if starting over
+
+I would pick one niche—say, real estate agents or e-commerce store owners—and build the same automation five times. Repetition makes you faster, and faster means a higher effective hourly rate. I would also avoid platforms with aggressive pricing changes; I only build on tools where I can export the client's data if I need to move them elsewhere
