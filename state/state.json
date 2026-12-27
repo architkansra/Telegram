@@ -50,11 +50,11 @@
   "last_commit": "c3fed0978705cf7527972594b46e7a906d82b393",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "ahmedabad temperature",
+    "topic": "How AI Is Changing KPMG\u2019s Auditing Process - WSJ",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "devto",
     "used_by": [
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -122,7 +122,8 @@
     "ndmc-introduces-ai-education-programme-for-school-students-t": 1798389419.8810287,
     "asahi-linux-progress-linux-7-4": 1798389533.5955286,
     "ai-is-done-waiting-for-your-prompts-heralding-a-new-era-axio": 1798389919.813073,
-    "ahmedabad-temperature": 1798390296.3320303
+    "ahmedabad-temperature": 1798390296.3320303,
+    "how-ai-is-changing-kpmg-s-auditing-process-wsj": 1798390645.6072762
   },
   "warmup": {
     "last_run": "2026-12-27 16:53",

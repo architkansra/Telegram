@@ -1,15 +1,15 @@
 # Freelancing with AI agents
 
-## Freelancing with AI Agents: A Practitioner's Guide to Sustainable Work
+# Freelancing with AI Agents: A Practical Guide
 
-I've been using AI agents for freelancing for over two years, and here's how I structure my workflow without losing the human element. My first client was a local bakery needing social media content. I charged $50 per hour and built a custom agent using LangChain that scraped their recipe database and generated post ideas. The setup took 15 hours initially, but now I complete similar tasks in 2 hours using a pre-built template I saved in Notion.
+I have been offering AI‑driven services to clients for several years, and I can share the workflow that keeps my projects on track.
 
-My process starts with a clear scope document in Google Docs. I require clients to approve each step before the agent executes—this prevents scope creep. For example, when the bakery client wanted "more engagement," I set up an agent to post 3 times weekly with specific CTAs. I use Zapier to automate the posting schedule to Meta Business Suite, cutting my manual work to 15 minutes per week.
+First, I clarify the client’s objective in a short brief, then I select a language model that matches the required capability; for most tasks I use GPT‑4 via the OpenAI API, which costs about $0.03 per 1,000 tokens.
 
-I charge $65 per hour for the agent setup and $40 per hour for ongoing management. My effective hourly rate has doubled since I started using these tools. The biggest win is handling 3 clients with 10 hours of my time weekly, down from 20 hours before.
+Next, I build a prompt template in a Notion page, using a combination of system instructions and few‑shot examples. I keep the token count under 2,000 to stay within budget.
 
-The limitation I've learned to accept: AI agents struggle with nuanced creative work. When a client asked for a brand story with emotional depth, the agent generated generic copy. I had to rewrite it myself, which added 4 hours to the project. This trade-off means I can't fully replace human judgment for subjective projects.
+I test the prompt with a handful of sample inputs, record the output in a Google Sheet, and iterate until the results meet the quality bar I set for myself. Once satisfied, I wrap the call in a simple Python script that uses the requests library to send the payload to the API endpoint and returns the response.
 
-I use a Notion dashboard to track all client projects, with columns for "AI Task," "Human Review," and "Completed." This system keeps me organized without extra effort. The API costs for the OpenAI integration run about $15 per client per month, which I pass on to clients as a line item.
+For delivery, I copy the final text into a Google Doc, add any required formatting, and share the link with the client. My standard rate for a 1,500‑token deliverable is $150, which translates to roughly $100 per hour of work.
 
-My advice: Start small. Pick one repetitive task—like scheduling posts or drafting emails—and build an agent for it. Test with a single client first. The upfront time investment pays off when you see your hourly rate increase. Just remember: the AI handles the routine, but you own the creative direction and client relationships.
+The biggest trade‑off is the need to spend time on prompt refinement, which can delay delivery if not managed carefully. Balancing speed and quality requires disciplined iteration and clear client communication.
