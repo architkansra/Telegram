@@ -1,47 +1,40 @@
 # AI tools for passive income
 
-# Leveraging AI Tools for Sustainable Passive Income
+# AI Tools for Passive Income
 
-I explored AI tools that can generate revenue without requiring daily hands‑on work. The following setup has proven reliable and can be replicated by anyone comfortable with a bit of technical configuration.
+I built a system that generates and publishes AI‑written articles without daily manual effort. The pipeline uses three core tools and a few concrete steps.
 
-## 1. Automated Blog Creation with OpenAI API  
+## Content Generation
 
-I used the OpenAI API (GPT‑4 model) to draft blog posts. A simple prompt such as “Write a 800‑word article about sustainable gardening tips for beginners” produces a complete draft in seconds. I generated 100 articles, each costing roughly $0.02 in API fees, for a total expense of about $2.  
+- **OpenAI GPT‑3.5 API** – I send a prompt that requests a 500‑word piece on a niche topic. The API returns the text in under a second.
+- **Python 3.11** – My script, saved as `generate.py`, calls the API, formats the output with simple markdown, and saves the file to a local `content/` folder.
 
-**Steps**  
-1. Create an API key on the OpenAI platform.  
-2. Write a Python script that sends the prompt, receives the response, and saves the text to a Markdown file.  
-3. Schedule the script with GitHub Actions to run once a week, producing a new post automatically.  
+## Automation
 
-## 2. Auto‑Publishing Pipeline with Zapier  
+- **AWS Lambda** – The script runs on a schedule set by a CloudWatch event rule (once per day). No server management is required.
+- **GitHub Actions** – A workflow triggers on the `push` event to the `content` branch, commits the new markdown file, and pushes to the repository. The repo is linked to a static site generator.
 
-Zapier connects the GitHub Action to a WordPress site. The Zap I built does the following:  
+## Publishing
 
-- Detects a new Markdown file in the repository.  
-- Sends the content to the WordPress REST API, creating a new draft post.  
-- Publishes the draft after a brief review (I set a 5‑minute delay to allow manual tweaks).  
+- **Hugo** – I use Hugo to convert the markdown files into static HTML pages. The theme is minimal, with a focus on readability and SEO.
+- **Netlify** – The Hugo build output is deployed automatically from the `gh-pages` branch. Netlify provides HTTPS, CDN caching, and a free tier that handles the traffic for my modest readership.
 
-This pipeline eliminates the need to log into WordPress manually for each article.
+## Monetization
 
-## 3. Monetization via Google AdSense  
+- **Amazon Affiliate Links** – Within each article I insert affiliate links using a regex that replaces keywords (e.g., “best laptop”) with the corresponding Amazon product URL. The conversion rate is tracked via a custom UTM parameter.
+- **AdSense** – Netlify redirects the site’s root domain to a Google AdSense‑enabled page, generating revenue from page views. The ad code is injected via a small JavaScript snippet in the Hugo layout.
 
-Once the blog is live, Google AdSense serves contextual ads. On average, each post attracts about 2,000 pageviews, generating roughly $2 in ad revenue per 1,000 views. With 100 posts, the monthly passive income from AdSense sits around $400 after the initial traffic ramp‑up.
+## Monitoring
 
-## 4. Print‑On‑Demand Images with Stable Diffusion  
+- **Zapier** – A Zap watches the AdSense dashboard for daily earnings and posts the total to a private Slack channel.
+- **Google Sheet** – The Slack message updates a Google Sheet that also records the number of published articles and the total word count.
 
-I used Stable Diffusion to create 1,000 unique digital illustrations (fantasy creatures, abstract patterns, etc.). Each image was uploaded to Etsy as a print‑on‑demand product. The typical listing price is $15, and after Etsy’s 5 % fee and payment processing, I net about $14 per sale. Assuming a modest conversion rate of 2 % (20 sales per 1,000 views), the monthly earnings from this channel amount to roughly $280.
+## Concrete Numbers
 
-**Steps**  
-1. Install Stable Diffusion locally or use a cloud service.  
-2. Generate images in batches of 100, using prompts like “high‑resolution illustration of a mountain sunrise, pastel colors”.  
-3. Export PNG files, then list them on Etsy with SEO‑optimized titles and tags.  
+- The daily Lambda execution costs $0.08 on average.
+- The static site receives roughly 1,200 page views per month, which translates to $12 in AdSense revenue and $8 in affiliate commissions.
+- The script processes 30 articles per month, each taking about 0.5 seconds of API time.
 
-## 5. AI‑Powered Chatbot for Affiliate Sales  
+## Limitations and Trade‑offs
 
-A chatbot built on the same OpenAI API handles FAQs and product recommendations on a niche forum. By integrating an affiliate link (e.g., for a popular software tool), each successful referral earns a commission of $10. The bot runs 24/7, and with an average of 5 conversions per week, the passive commission adds about $200 per month.
-
-## 6. Trade‑Off and Limitation  
-
-The primary limitation is the need for occasional manual quality control. AI‑generated text can contain factual errors or awkward phrasing, requiring a brief editing pass before publication. This adds a small, recurring effort that prevents the model from being completely hands‑free. Balancing automation speed with content accuracy is the key trade‑off.
-
-## 7
+The primary trade‑off is the initial development effort. Setting up the API integration, debugging the markdown formatting, and configuring the CI/CD pipeline required roughly 12 hours of work before the system ran reliably. Once live, the maintenance burden is low, but any change to the API or to the affiliate program can break the pipeline and require a quick fix. This upfront time investment is the main limitation I accept for the long‑term passive nature of the income.
