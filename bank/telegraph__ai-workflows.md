@@ -1,20 +1,34 @@
 # AI workflows
 
-# My AI Workflow
+# AI Workflows
 
-I begin by defining the problem and gathering data. For a recent classification task I collected a CSV file containing 5,000 rows and 12 columns, each row representing a single observation. I use Python 3.11 with pandas to load the file and inspect the first 100 records, confirming that the target column is balanced (approximately 50% of each class).
+I design my AI workflows to be repeatable and transparent. My typical pipeline runs on a workstation equipped with a 16 GB NVIDIA RTX 4090 GPU, 32 GB of system RAM, and a 2 TB NVMe SSD for fast I/O. I store raw data in a PostgreSQL database that holds roughly 500 GB of structured CSV exports, and I keep versioned code in a GitHub repository.
 
-Next, I clean the data. I remove rows with missing values in the target column, which reduces the dataset to 4,800 records. For the remaining rows I impute missing numeric features using the median and encode categorical variables with one‑hot encoding, resulting in 15 input features. I split the cleaned data into a training set of 4,000 records and a validation set of 800 records, using a stratified split to preserve class distribution.
+**Step 1 – Data ingestion**  
+I use pandas 2.0 to read the CSV files with `pd.read_csv('s3://bucket/raw/*.csv')`. I verify that each file contains the expected columns by checking the schema against a JSON schema file.
 
-I select a model architecture. For this task I choose a Gradient Boosting Classifier from the XGBoost library (version 1.7). I configure the hyperparameters as follows: maximum depth 6, learning rate 0.1, and 200 estimators. These settings have proven to balance speed and accuracy in past projects.
+**Step 2 – Cleaning and sampling**  
+I drop rows where the target column is null, and I apply a 10 % random sample to speed up experimentation. Missing values in categorical fields are filled with the most frequent category using `df[col].fillna(df[col].mode()[0])`.
 
-Training proceeds on a single NVIDIA RTX 3080 GPU. I convert the training data into an XGBoost DMatrix and run the fit function for 8 hours. During training I monitor the validation loss, stopping early if it does not improve for three consecutive epochs. The final model achieves a validation accuracy of 92% and a macro‑F1 score of 0.91.
+**Step 3 – Train‑validation‑test split**  
+I employ `train_test_split` from scikit‑learn 1.3, allocating 70 % for training, 15 % for validation, and 15 % for testing while stratifying on the target label to preserve class balance.
 
-After training, I evaluate the model on a held‑out test set of 1,000 records that were not used during any stage of development. I compute precision, recall, and F1 for each class and report an overall macro‑F1 of 0.89. To ensure reproducibility I log the exact library versions, random seed (42), and hardware specifications in a JSON file that I commit to version control.
+**Step 4 – Model definition**  
+In PyTorch 2.2 I construct a feed‑forward network with an input size matching the number of features, a hidden layer of 128 units, and an output layer sized for the number of classes. I set the learning rate to 0.001 and use the Adam optimizer.
 
-Deployment is straightforward. I export the trained model to a portable ONNX file (version 1.13) and containerize it with Docker (version 24). The container runs on a Kubernetes cluster, exposing a REST API that returns predictions within 150 ms per request under typical load. I set up automated logging with Prometheus and Grafana to track request latency and error rates.
+**Step 5 – Training loop**  
+I run the training for 50 epochs, monitoring validation loss. Early stopping triggers if the validation loss does not improve for 5 consecutive epochs. Each epoch processes roughly 1 million records and completes in under 12 minutes on the GPU.
 
-Monitoring and feedback complete the loop. I schedule daily batch jobs that feed new unlabeled data into the pipeline, automatically re‑evaluating model performance. If the validation F1 drops more than 2% over a week, I trigger a retraining cycle using the expanded dataset.
+**Step 6 – Logging and version control**  
+I log training and validation metrics to TensorBoard, and I commit the notebook and scripts to Git after each major change. This practice ensures that the exact code version used for a given model can be reproduced later.
 
-**Limitation and trade‑off**  
-The primary limitation is the dependence on high‑quality labeled data. Expanding the labeled set improves accuracy but increases annotation cost and slows the overall workflow, forcing a trade‑off between model performance and resource expenditure. Balancing these factors is essential for maintaining an efficient, evergreen AI pipeline.
+**Step 7 – Containerization**  
+I wrap the trained model and its inference code in a Docker 24 image based on the official Python slim variant. The Dockerfile installs the required library versions, copies the model artifact, and sets the entrypoint to a FastAPI server that listens on port 8000.
+
+**Step 8 – Deployment**  
+The Docker image is pushed to a private registry and deployed on a Kubernetes cluster. I define a Deployment with a replica count of 3, a Service of type ClusterIP, and an Ingress rule that routes traffic through an NGINX ingress controller. Resource limits are set to 4 CPU cores and 8 GB RAM per pod.
+
+**One honest limitation**  
+The main trade‑off is between flexibility and reproducibility. While automated pipelines guarantee that the same steps are executed each time, they reduce the ability to quickly experiment with ad‑hoc modifications or manual tweaks. I accept this compromise because consistent results are essential for production reliability.
+
+Overall, my AI workflow combines well‑defined data handling, clear versioning, containerized inference, and scalable deployment, enabling me to deliver reliable models without sacrificing the core principles of reproducibility and transparency.
