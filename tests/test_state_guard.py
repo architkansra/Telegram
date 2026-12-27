@@ -249,6 +249,36 @@ class StateGuardTest(unittest.TestCase):
             lines = git("--git-dir", remote, "show", "main:state/log.jsonl", cwd=tmp).stdout.splitlines()
             self.assertEqual([json.loads(line)["n"] for line in lines], [1, 2, 3])
 
+    def test_json_merge_campaign_prefers_newer_window(self):
+        base = {"campaign": {"topic": "old", "until": 0, "started_by": "old", "used_by": ["old"]}}
+        local = {"campaign": {"topic": "local", "until": 100, "started_by": "local", "used_by": ["local"]}}
+        remote = {"campaign": {"topic": "remote", "until": 200, "started_by": "remote", "used_by": ["remote"]}}
+        merged = state_guard._merge_json_value(base, local, remote, "state/state.json")
+        self.assertEqual(merged["campaign"]["topic"], "remote")
+        self.assertEqual(merged["campaign"]["started_by"], "remote")
+        self.assertEqual(merged["campaign"]["used_by"], ["remote"])
+
+    def test_json_merge_campaign_combines_used_by_for_same_topic(self):
+        base = {"campaign": {"topic": "same", "until": 0, "used_by": []}}
+        local = {"campaign": {"topic": "same", "until": 100, "used_by": ["local"]}}
+        remote = {"campaign": {"topic": "same", "until": 200, "used_by": ["remote"]}}
+        merged = state_guard._merge_json_value(base, local, remote, "state/state.json")
+        self.assertEqual(merged["campaign"]["used_by"], ["local", "remote"])
+
+    def test_json_merge_campaign_same_window_merges_used_by(self):
+        base = {"campaign": {"topic": "same", "until": 100, "started_by": "owner", "used_by": []}}
+        local = {"campaign": {"topic": "same", "until": 100, "started_by": "owner", "used_by": ["local"]}}
+        remote = {"campaign": {"topic": "same", "until": 100, "started_by": "owner", "used_by": ["remote"]}}
+        merged = state_guard._merge_json_value(base, local, remote, "state/state.json")
+        self.assertEqual(merged["campaign"]["used_by"], ["local", "remote"])
+
+    def test_json_merge_campaign_equal_window_conflict_fails_closed(self):
+        base = {"campaign": {"topic": "old", "until": 0}}
+        local = {"campaign": {"topic": "local", "until": 100}}
+        remote = {"campaign": {"topic": "remote", "until": 100}}
+        with self.assertRaises(ValueError):
+            state_guard._merge_json_value(base, local, remote, "state/state.json")
+
 
 if __name__ == "__main__":
     unittest.main()

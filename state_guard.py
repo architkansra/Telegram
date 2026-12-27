@@ -141,6 +141,31 @@ def _merge_timestamp(local, remote):
     return local if local_value >= remote_value else remote
 
 
+def _campaign_until(campaign):
+    value = campaign.get("until")
+    return max(0.0, float(value)) if _is_number(value) else 0.0
+
+
+def _merge_campaign(base, local, remote, path):
+    if base is not _MISSING and not isinstance(base, dict):
+        raise ValueError(path)
+    local_until = _campaign_until(local)
+    remote_until = _campaign_until(remote)
+    same_topic = local.get("topic") == remote.get("topic")
+    same_starter = local.get("started_by") == remote.get("started_by")
+    if local_until == remote_until and not (same_topic and same_starter):
+        raise ValueError(path)
+    winner = local if local_until >= remote_until else remote
+    if not str(winner.get("topic") or "").strip():
+        raise ValueError(path)
+    merged = dict(winner)
+    if same_topic:
+        merged["used_by"] = list(
+            dict.fromkeys([*(local.get("used_by") or []), *(remote.get("used_by") or [])])
+        )
+    return merged
+
+
 def _merge_json_value(base, local, remote, path):
     if local == remote:
         return local
@@ -183,6 +208,8 @@ def _merge_json_value(base, local, remote, path):
     if ".warmup." in normalized_path and normalized_path.rsplit(".", 1)[-1] in {"spent", "queue_posts", "bank_posts"}:
         if _is_number(local) and _is_number(remote):
             return max(local, remote)
+    if normalized_path.endswith(".campaign") and isinstance(local, dict) and isinstance(remote, dict):
+        return _merge_campaign(base, local, remote, path)
     if isinstance(local, dict) and isinstance(remote, dict):
         if base is not _MISSING and not isinstance(base, dict):
             raise ValueError(path)
