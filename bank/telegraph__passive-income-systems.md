@@ -2,16 +2,22 @@
 
 # Passive Income Systems
 
-I have built a portfolio of three passive income streams that together generate a reliable cash flow.
+I have built a diversified set of streams that generate cash flow without daily involvement. The key is to choose assets that pay out regularly and to automate the processes as much as possible.
 
-First, I allocate 40 % of my capital to a low‑expense dividend ETF (ticker: VIG) that historically yields about 4.5 % annually. I purchase shares through a brokerage with zero‑commission trades and enable the dividend reinvestment plan so each payout automatically buys more shares.
+## Dividend Stocks
 
-Second, I keep an emergency fund of $5,000 in an online high‑yield savings account that offers 4.5 % APY, compounding daily. The account is linked to my checking platform, and I set up an automatic monthly transfer of $200 from my primary income.
+I allocate a portion of my investment capital to high‑quality dividend stocks. I use Vanguard’s brokerage platform and enable the Dividend Reinvestment Plan (DRIP) so that each quarterly payout is automatically used to buy more shares. For example, I invested $10,000 in the Vanguard High Dividend Yield ETF (VYM). The ETF currently yields about 3.5% annually, which translates to roughly $350 in dividend income each year. I hold the position for at least five years to let compounding work, and I review the portfolio quarterly to ensure the dividend coverage ratio stays above 70%.
 
-Third, I spread $3,000 across 30 loans on a peer‑to‑peer lending platform that averages 7 % interest. The platform’s auto‑reinvest feature reinvests each principal repayment, keeping the capital working continuously.
+## Rental Property
 
-Fourth, I own a single‑family home purchased with a 20 % down payment of $50,000. The mortgage carries a 4 % interest rate, and after accounting for property tax, insurance, maintenance, and vacancy, the net cash flow is roughly $300 per month. I use a rental‑management software to collect rent automatically and pay expenses on schedule.
+I own a single‑family home purchased with a 25% down payment. The mortgage on the property is $1,200 per month, and the average rent in the area is $1,500 per month. After accounting for property taxes, insurance, and a 10% maintenance reserve, the net cash flow is about $200 per month. I use a property management software called Buildium to handle rent collection and maintenance requests, which reduces the time I spend on day‑to‑day tasks to under five hours per month.
 
-To stay organized, I maintain a simple spreadsheet that tracks each income source, the amount received, and the reinvestment amount. I review the sheet weekly, adjusting contributions if any platform fees change or if a loan’s risk profile shifts.
+## Digital Products
 
-The main trade‑off is the need for upfront capital and the potential erosion of returns by platform fees; higher fees directly reduce the net yield of the lending and savings components.
+I create print‑on‑demand designs using Canva and upload them to Redbubble. A typical design sells for $15, and I earn a $2 royalty per sale. By dedicating 5 hours per week to design work and keyword optimization, I generate an average of 30 sales per month, which provides roughly $60 in passive earnings. The platform handles production, shipping, and customer service, so the only active effort required is the initial creation and occasional updates.
+
+## One Honest Limitation
+
+The main trade‑off I accept is the need for upfront capital and the exposure to market fluctuations. Dividend stocks can drop in value during downturns, and rental properties require a significant initial investment and can face vacancy periods. These factors mean that while the cash flow is relatively steady, the capital base is not entirely liquid and can be affected by economic cycles.
+
+By combining dividend income, rental cash flow, and digital product royalties, I have created a resilient passive income ecosystem that continues to operate with minimal day‑to‑day intervention. The structure can be replicated with different assets, but the core principle remains the same: choose assets that pay out regularly, automate where possible, and maintain a disciplined review schedule.
