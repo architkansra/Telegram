@@ -1,15 +1,39 @@
 # Automation side hustles
 
-# The Quiet Power of Automation Side Hustles
+# Automating Your Side Hustle Income
 
-There’s a special kind of satisfaction that comes from building something that works while you’re asleep. For the past two years, my automation side hustle has been quietly generating income with minimal ongoing effort. It started as a simple Python script that scraped product prices from an e-commerce site and saved them to a Google Sheet. Now, it runs on a cheap VPS and brings in about $150 per month with less than 3 hours of work per month.
+I started my automation side hustle after noticing how many small business owners spent hours manually moving data between spreadsheets, email, and their CRM. By turning those repetitive steps into simple automated workflows, I can earn a reliable supplemental income without needing a full‑time job.
 
-I built it using Python and the BeautifulSoup library. The initial setup took about three weeks of evenings and weekends. I had to learn the basics of web scraping, which was new to me. The trade-off? A steep initial time investment that required learning new skills while balancing my main job. But once the script was stable, the maintenance became minimal — just checking for site layout changes and updating selectors occasionally.
+## Discover the repetitive task  
+I ask prospects what occupies most of their weekly time. Common pain points include:
+- Adding new leads from a Typeform to a Google Sheet and then to a Mailchimp list.  
+- Generating invoices from Airtable rows and sending them via Gmail.  
+- Pulling daily sales data from Shopify and posting a summary in a Slack channel.
 
-The most reliable part is how it handles the repetitive work. The script checks prices daily at 2 AM, processes the data, and updates the Google Sheet automatically. I set up email alerts for errors, so I only need to intervene if something breaks. This system has no human interaction beyond my monthly review of the data. It’s not passive income at the start, but after the initial build, it’s one of the most sustainable side hustles I’ve created.
+## Choose the right tool  
+I evaluate three platforms based on cost, ease of use, and integration breadth:
+1. **Zapier** – $20‑$100 per month for up to 100 tasks; ideal for quick, UI‑driven flows.  
+2. **Make (formerly Integromat)** – $9‑$29 per month for higher task volumes and visual scenario building.  
+3. **Python scripts with Google Apps Script** – free if you already have a Google account; requires coding knowledge.
 
-Another example I’ve seen work well is using Zapier to automate social media scheduling. A friend built a workflow that posts curated content to Twitter and LinkedIn based on RSS feeds from industry blogs. She set it up in a weekend using free Zapier tiers and now saves 5 hours weekly. The trade-off there is ongoing content curation — she still needs to find and organize the source material, but the scheduling itself is fully automated.
+For most of my clients, I start with Zapier because it requires no code and offers a free tier for testing.
 
-The key is focusing on systems that solve a small, specific problem. I avoided building anything too broad like a full e-commerce store. Instead, I targeted a narrow niche: price monitoring for a single product category. This kept the scope manageable. The tools I used were all free or low-cost — Python (free), BeautifulSoup (free), Google Sheets (free tier), and a $5/month VPS. No expensive software or complex infrastructure.
+## Build the workflow (step‑by‑step)  
+1. **Trigger** – Set a Google Form submission as the trigger.  
+2. **Action 1** – Use Zapier’s “Create Spreadsheet Row” action to log the lead in a Google Sheet.  
+3. **Action 2** – Add a “Find or Create” step in Airtable to match the lead with an existing contact.  
+4. **Action 3** – Include a “Send Email” action that pulls the lead’s details from Airtable and emails a welcome message via Gmail.  
+5. **Action 4** – End with a “Post to Slack” action that notifies the sales team of a new lead.
 
-The biggest lesson is that automation isn’t about eliminating work — it’s about shifting it. The upfront time investment is real, but the long-term payoff is stability. You trade months of learning and debugging for years of consistent, low-effort income. That’s the quiet power of this side hustle: it’s not flashy, but it’s reliable. And when you see that $150 hit your account while you’re on vacation, it makes the initial grind worth it.
+I typically spend **4‑5 hours** from requirement gathering to a functional prototype. After the first client approves, I replicate the scenario for similar businesses, cutting setup time to **2‑3 hours** per additional workflow.
+
+## Pricing and earnings  
+I charge **$150 per workflow** for a basic, fully tested automation. Most clients need 1‑2 workflows, so a single engagement averages **$300**. With **25 active clients** in my portfolio, my monthly revenue from this side hustle is roughly **$2,000**. I allocate about **5 hours per week** to maintenance, client support, and new project acquisition.
+
+## One honest limitation  
+The biggest trade‑off is the reliance on third‑party platform stability. When Zapier updates its API, a workflow can break overnight, requiring me to rewrite steps and test again. This occasional downtime can delay delivery and adds a maintenance overhead that reduces net profit.
+
+## Why it works long‑term  
+Because the core value is saving hours of manual work, the demand stays steady across industries. Small businesses continually need to connect the tools they already use, and the barrier to entry remains low once the initial learning curve is cleared.
+
+If you’re comfortable learning a visual automation platform and want a flexible income stream that scales with each new client, this side hustle can fit neatly into a busy schedule while delivering consistent earnings.
