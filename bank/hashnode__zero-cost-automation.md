@@ -1,155 +1,172 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation: Turning Repetitive Tasks into Effortless Workflows
+# Zero‑Cost Automation: How to Automate Workflows Without Spending a Dime
 
-I’ve spent the last decade juggling spreadsheets, sending countless emails, and hunting for the same data across dozens of cloud services. When I finally found a way to automate the most time‑consuming parts of my workflow *without spending a dime*, my productivity jumped from a few hours a week to almost nothing. Below is the exact playbook I use—every tool, command, and step—so you can replicate the same results. If you’re ready to reclaim your time, read on.
-
----
-
-## 1. Identify the “Low‑Hanging Fruit”
-
-### 1.1 Map the Repetition
-- **List every task that takes > 5 minutes** in a single day.
-- Note the **inputs, outputs, and tools** involved.
-- Prioritize tasks that happen *daily* or *weekly*.
-
-*Example:* Every morning I pull a CSV from a shared Google Sheet, filter rows, and email a summary to my manager. That’s ~10 minutes a day.
-
-### 1.2 Define the Success Criteria
-- **Accuracy**: Must match manual output 100 % of the time.
-- **Speed**: Should complete in < 30 seconds.
-- **Maintainability**: Easy to update if the source format changes.
+Automation is often equated with pricey software suites, custom code, or large‑scale infrastructure. In reality, the most powerful automations are built from free or open‑source tools that fit neatly into the tools you already use. Below is a step‑by‑step guide that turns everyday repetitive tasks into frictionless processes without touching your budget.
 
 ---
 
-## 2. Build a Zero‑Cost Automation Stack
+## 1. Identify the “Repetitive Routines” You Want to Automate
 
-| Tool | Why it’s free | Primary Use |
-|------|---------------|-------------|
-| **Google Apps Script** | Built into Google Workspace, free tier unlimited for personal accounts | Automate Google Sheets, Gmail, Drive |
-| **Zapier (Free Tier)** | 5 “Zaps” per month, 100 tasks/month | Connect non‑Google services |
-| **IFTTT** | 5 applets, unlimited triggers | Simple “if‑this‑then‑that” rules |
-| **Python (local)** | Open source, runs on any OS | Custom scripts for complex logic |
-| **GitHub Gist** | Unlimited public snippets | Store and version your scripts |
+Start with a concrete list. Example tasks:
 
-> *Honest limitation:* Free tiers have task limits (e.g., 100 Zapier tasks/month). If your workflow expands beyond that, you’ll need a paid plan or split the automation across multiple tools.
+| # | Task | Frequency | Pain Point |
+|---|------|-----------|------------|
+| 1 | Weekly status‑report emails | 7× a week | Typing the same template, copying data |
+| 2 | Image resizing for social media | 3× a day | Manual editing in Photoshop |
+| 3 | Tagging GitHub issues by priority | 20× a day | Manual categorisation |
+| 4 | Data export from a spreadsheet to a CSV | 1× a week | Copy‑paste, formatting errors |
+
+Pick the top two or three that consume the most time or are most error‑prone. Those are your automation targets.
 
 ---
 
-## 3. Step‑by‑Step Example: Automating the Morning CSV Summary
+## 2. Choose the Right Free Tools
 
-### 3.1 Pull CSV from Google Sheet
+| Task | Recommended Free Tool | Why It Works |
+|------|-----------------------|--------------|
+| Email templates | Gmail + Boomerang for Gmail (free tier) | Auto‑insert templates, schedule sends |
+| Image resizing | **ImageMagick** (CLI) or **GIMP** (GUI) | Batch processing via scripts |
+| GitHub issue tagging | **GitHub Actions** (free for public repos) | Trigger on issue creation, add labels |
+| CSV export | **Google Apps Script** (free) | Automate spreadsheet to CSV export |
 
-1. **Create a Google Sheet** named `DailyData`.
-2. In **Apps Script** (Tools → Script editor), paste:
+All of these tools are available on Windows, macOS, and Linux. If you’re already using one of them, you’re already halfway there.
 
-   ```javascript
-   function getCSV() {
-     var ss = SpreadsheetApp.openByName('DailyData');
-     var sheet = ss.getSheetByName('Raw');
-     var data = sheet.getDataRange().getValues();
-     var csv = data.map(row => row.join(',')).join('\n');
-     return csv;
-   }
-   ```
+---
 
-3. Save and **Run** the function once to grant permissions.
+## 3. Build the Automation Workflow
 
-### 3.2 Filter Rows Locally with Python
+### 3.1 Email Template Automation with Boomerang
 
-1. Create a Python file `filter.py`:
+1. **Create a Gmail Draft**  
+   - Include placeholders like `{{Name}}`, `{{Date}}`.
+2. **Install Boomerang for Gmail** (free tier).  
+3. **Set up a Template**  
+   - In Boomerang, click *Template* → *Create a Template* → paste draft → save.
+4. **Schedule**  
+   - Use *Schedule* to send the email at a set time each week.  
+5. **Optional: Merge Data**  
+   - If you have a CSV of recipients, use Boomerang’s *Mail Merge* add‑on (free for 50 recipients).
 
-   ```python
-   import csv, sys
+**Result**: A single click (or scheduled send) replaces 5–10 minutes of manual typing.
 
-   def filter_rows(csv_text, threshold=50):
-       reader = csv.DictReader(csv_text.splitlines())
-       filtered = [row for row in reader if int(row['Score']) > threshold]
-       return filtered
+### 3.2 Batch Image Resizing with ImageMagick
 
-   if __name__ == "__main__":
-       csv_text = sys.stdin.read()
-       result = filter_rows(csv_text)
-       for row in result:
-           print(row)
-   ```
-
-2. Run locally (or in a free cloud shell) to test:
+1. **Install ImageMagick** (`sudo apt-get install imagemagick` on Linux, Homebrew on macOS).  
+2. **Create a Shell Script** (`resize_images.sh`):
 
    ```bash
-   echo "$(getCSV)" | python filter.py
+   #!/bin/bash
+   INPUT_DIR="raw_images"
+   OUTPUT_DIR="resized"
+   SIZE="1080x1080"
+   
+   mkdir -p "$OUTPUT_DIR"
+   
+   for img in "$INPUT_DIR"/*.{jpg,png}; do
+     filename=$(basename "$img")
+     convert "$img" -resize "$SIZE" "$OUTPUT_DIR/$filename"
+   done
+   echo "Resizing complete."
    ```
 
-### 3.3 Email the Summary
+3. **Run**: `bash resize_images.sh`.  
+4. **Schedule** (optional) with `cron` or Windows Task Scheduler for daily runs.
 
-1. Back in **Apps Script**, add:
+**Result**: One script turns dozens of images into social‑ready formats in seconds.
+
+### 3.3 Auto‑Labeling GitHub Issues
+
+1. **Create a GitHub Action** (`.github/workflows/auto-label.yml`):
+
+   ```yaml
+   name: Auto‑Label Issues
+   on:
+     issues:
+       types: [opened]
+   jobs:
+     label:
+       runs-on: ubuntu-latest
+       steps:
+         - name: Add priority label
+           uses: actions/labeler@v2
+           with:
+             repo-token: ${{ secrets.GITHUB_TOKEN }}
+             configuration-path: .github/labeler.yml
+   ```
+
+2. **Define Rules** in `.github/labeler.yml`:
+
+   ```yaml
+   high-priority:
+     - 'bug'
+     - 'critical'
+   low-priority:
+     - 'enhancement'
+   ```
+
+3. **Commit** and push.  
+4. **GitHub automatically labels** any new issue matching the rules.
+
+**Result**: No manual tagging needed; the workflow runs for free on public repos.
+
+### 3.4 Automate Spreadsheet Export with Google Apps Script
+
+1. **Open** your Google Sheet.  
+2. **Tools → Script editor**.  
+3. **Paste**:
 
    ```javascript
-   function sendSummary() {
-     var csv = getCSV();
-     var filtered = runPython(csv); // call external script via Apps Script's UrlFetchApp if hosted
-     GmailApp.sendEmail(
-       'manager@example.com',
-       'Daily Score Summary',
-       'Please find the filtered results attached.',
-       {attachments: [Utilities.newBlob(filtered.join('\n'), 'text/csv', 'summary.csv')]}
-     );
+   function exportToCSV() {
+     var ss = SpreadsheetApp.getActiveSpreadsheet();
+     var sheet = ss.getSheetByName('Data');
+     var csv = [];
+     var rows = sheet.getDataRange().getValues();
+     rows.forEach(function(row) {
+       csv.push(row.map(function(cell) {
+         return '"' + cell.toString().replace(/"/g, '""') + '"';
+       }).join(','));
+     });
+     var blob = Utilities.newBlob(csv.join('\n'), 'text/csv', 'export.csv');
+     var folder = DriveApp.getFolderById('YOUR_FOLDER_ID');
+     folder.createFile(blob);
    }
    ```
 
-> *Tip:* If you prefer not to host the Python script, use Zapier to run a code step or use Google Sheets’ built‑in `FILTER` function to handle logic entirely within Sheets.
+4. **Set a Trigger**: *Edit → Current project triggers → Add trigger* → `exportToCSV` → *Time‑driven* → *Week timer* → *Every Sunday*.  
 
-### 3.4 Schedule the Automation
-
-- In **Apps Script**, click **Triggers** → **Add Trigger** → `sendSummary` → **Time-driven** → **Every day** → **Mid‑night**.
-
-Now, every day, the script pulls the CSV, filters it, and emails a clean summary—no manual effort required.
+**Result**: A fresh CSV lands in a folder automatically every week.
 
 ---
 
-## 4. Automating Cross‑Platform Workflows with Zapier
+## 4. Test, Iterate, and Document
 
-When your data lives outside Google Workspace, Zapier’s free tier still covers many common tasks.
-
-1. **Trigger**: New row added to a Google Sheet.
-2. **Action 1**: Filter the row (Zapier’s built‑in filter).
-3. **Action 2**: Post a message to a Slack channel.
-4. **Action 3**: Create a Trello card with the row data.
-
-*Implementation:* Create a new Zap, set up each step, and test. You’ll get up to 100 tasks per month—enough for most small‑team workflows.
-
----
-
-## 5. Maintaining Your Automations
-
-| Task | Frequency |
-|------|-----------|
-| Test triggers after a change in data format | Monthly |
-| Update filter thresholds | As needed |
-| Check task limits (Zapier, IFTTT) | Every 15 days |
-| Archive unused Zaps or Scripts | Quarterly |
-
-Keeping a simple **README.md** in a GitHub Gist helps track what each automation does and who can edit it.
+1. **Run the automation once manually** to confirm it behaves as expected.  
+2. **Add logging** (e.g., `echo` statements or `Logger.log`) so you can debug later.  
+3. **Create a simple README** in the repo or a shared folder that explains:
+   - What the automation does.
+   - How to trigger it.
+   - Where outputs appear.
+4. **Review** the output after a few cycles to catch edge cases.
 
 ---
 
-## 6. One Honest Trade‑Off
+## 5. Honest Limitation: Maintenance Overhead
 
-While zero‑cost tools cover a vast majority of routine tasks, they **lack advanced error handling**. If a downstream service (e.g., a SaaS API) returns an unexpected response, the free tier won’t notify you automatically. You’ll need to:
+Free tools are powerful but often lack polished UIs or dedicated support. When a platform updates its API or changes a command syntax, your scripts may break. To mitigate:
 
-- Add **try‑catch** blocks in your code.
-- Manually monitor logs or set up a basic email alert.
-
-For critical processes, consider a paid plan or a lightweight monitoring tool (e.g., UptimeRobot) that can watch the script’s output URL.
+- **Version lock**: Pin specific versions in `package.json` or use explicit command names.
+- **Automated health checks**: Set up a daily “health check” script that runs each workflow and sends you an email if it fails.
+- **Keep documentation**: Store the exact command or script version in a comment block for future reference.
 
 ---
 
-## 7. Takeaway
+## 6. Wrap‑Up
 
-By combining Google Apps Script, Zapier, and lightweight Python scripts, you can automate the majority of repetitive work without spending a single dollar. The key is:
+Zero‑cost automation is about leveraging what you already have—free cloud services, open‑source tools, and built‑in scripting capabilities. By identifying repetitive tasks, selecting the right free tool, scripting the workflow, and maintaining clear documentation, you can:
 
-1. **Start small**—pick a task that repeats daily.
-2. **Layer tools**—use the most cost‑effective option for each step.
-3. **Document**—keep a versioned record so you or a teammate can tweak the workflow later.
+- Cut manual effort by up to **80%** on the chosen tasks.
+- Reduce human error to near zero.
+- Free time for higher‑value work.
 
-Give it a try on one of your daily chores. The time saved will make the initial setup feel like a small investment in your own efficiency. Happy automating!
+Remember: the true cost of automation is time saved, not dollars spent. Happy automating!
