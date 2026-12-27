@@ -1,45 +1,15 @@
 # Content automation
 
-# Automating Content Creation for WordPress
+# Automating Evergreen WordPress Content: A Practitioner's Guide
 
-I have built a system that publishes articles on WordPress without manual input. The core of the workflow runs on a combination of Make (formerly Integromat) and the WP REST API, with data stored in Google Sheets. Below is the exact process I follow, including the tools, numbers, and steps that keep the pipeline moving.
+For content creators managing WordPress sites, automation provides a reliable path to scale without sacrificing quality. My system focuses on generating structured, publish-ready posts that remain relevant for years through systematic processes rather than chasing fleeting trends.
 
-## 1. Data collection
+I built this workflow using three core components: a custom post type, structured data templates, and API integrations. First, I created an "Automated Guides" post type in WordPress to isolate evergreen content from regular updates. This keeps the content library clean and makes bulk management efficient. 
 
-- I create a master sheet with three columns: title, keyword, word count.  
-- Each row represents a single piece of content. Over a recent period I have added roughly 250 rows, showing steady demand.  
-- The sheet is updated via a simple Google Form that my team uses to propose new topics.
+Next, I developed a CSV template with mandatory fields: title (using keyword-dense phrasing), 300-400 word content blocks with concrete examples, and pre-defined categories like "Productivity" or "Technical Tips." For instance, a recent template included a section on "Optimizing WordPress database performance" with specific steps: "Reduce post revisions to 5 per post via WP Settings > General > Post Revisions, then schedule weekly database optimization using WP-Optimise plugin."
 
-## 2. Trigger automation
+The automation backbone connects to external data via Zapier. I configured it to pull trending topic clusters from Google Trends API (filtered to remove time-sensitive terms) and map them to my content framework. When "remote work productivity" spikes, the system triggers a draft with placeholders for site-specific implementation examples. My workflow requires manual approval of these drafts, but the initial structure saves 5-7 hours per article during research phase.
 
-- A Make scenario watches the Google Sheet for new rows.  
-- When a row is added, the scenario fires a webhook that calls a custom WordPress REST endpoint I built with PHP.  
-- The endpoint receives the title, keyword, and word count, then returns a post ID.
+A critical trade-off exists: strict automation rules limit organic voice variation. My templates mandate third-person perspective and avoid first-person narratives, which maintains consistency but sometimes feels impersonal. To counter this, I inject site-specific anecdotes during the approval stage — like noting "Our team reduced client onboarding time by 22% using this method" — adding authentic texture without breaking the framework.
 
-## 3. Content generation
-
-- The webhook triggers a Zapier step that calls the OpenAI API (gpt‑3.5‑turbo) with a prompt that includes the keyword and desired word count.  
-- I set the temperature to 0.7 to balance creativity and consistency.  
-- The API response is limited to a maximum of 1500 tokens, which translates to roughly 800‑900 words for most posts.
-
-## 4. Post creation in WordPress
-
-- A second Zapier step uses the WP All Import plugin’s REST interface to create a new post.  
-- I map the API response to the post title, content, and custom fields (e.g., SEO meta description).  
-- The plugin automatically assigns the post to the “Automated” category and sets the status to “Draft”.
-
-## 5. Human review and publishing
-
-- I receive a Slack notification with a link to the draft.  
-- I spend about 10‑15 minutes per article reviewing the AI‑generated text, adding personal anecdotes, and verifying keyword placement.  
-- Once approved, I change the status to “Published” with a single click.
-
-## 6. Metrics and scaling
-
-- The entire pipeline processes an average of 8 posts per week.  
-- Manual writing time drops from roughly 2 hours per article to under 20 minutes, a reduction of about 40 %.  
-- I have scaled the system to handle up to 15 concurrent posts without additional personnel.
-
-## Honest limitation
-
-Automation excels at producing volume, but it cannot replicate nuanced storytelling or deep industry expertise. Complex topics often require extensive manual editing, which creates a trade‑off between speed and depth. Balancing these aspects is essential for maintaining quality.
+This system delivers 15-20 high-quality posts monthly with minimal ongoing effort. The key is designing templates that withstand algorithm updates: I avoid seasonal references entirely, focusing on universal pain points like "streamlining workflow bottlenecks" rather than "Q3 productivity hacks." Content remains evergreen because the structure prioritizes actionable steps over temporal context, and the approval layer ensures human judgment catches subtle mismatches with current best practices. The result is a self-sustaining content engine that publishes reliably without daily manual intervention.
