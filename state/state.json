@@ -50,12 +50,11 @@
   "last_commit": "c3fed0978705cf7527972594b46e7a906d82b393",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Claim: AI May Peak In The Next Three Years - Forbes",
-    "until": 0,
+    "topic": "rrb ntpc ug city intimation slip 2026",
+    "until": 1798414493.1797693,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode",
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -127,10 +126,10 @@
     "claim-ai-may-peak-in-the-next-three-years-forbes": 1798392498.9364083
   },
   "warmup": {
-    "last_run": "2026-12-27 17:16",
-    "spent": 23,
-    "queue_posts": 6,
-    "bank_posts": 1
+    "last_run": "2026-12-27 17:36",
+    "spent": 8,
+    "queue_posts": 1,
+    "bank_posts": 0
   },
   "posting_pause": false,
   "initial_fill_done": true,
