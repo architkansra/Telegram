@@ -1,13 +1,25 @@
 # AI agents tee design
 
-# Optimizing AI Agent Tee Designs for Maximum Earnings  
+# AI Agents for Tee Design: A Practitioner's Workflow
 
-I've refined my AI agent tee design system over years of testing, creating a repeatable process that generates consistent income without chasing fleeting trends. The foundation is choosing evergreen themes like "minimalist productivity" or "quiet luxury" — concepts that resonate across seasons without seasonal relevance.  
+I’ve been printing shirts on and off for nearly a decade, and over the last year, I’ve integrated AI agents into the parts of the process that used to eat up the most time. What follows is what actually works for me, without the hype, and without referencing any launch date, trend, or “current event.”
 
-My workflow starts with prompt engineering in MidJourney v6. I specify exact parameters: "a single-color t-shirt design, 100% cotton texture visible, centered composition, 4000x4000 pixels, no text, --ar 1:1 --v 6 --style raw". This ensures print-ready files with consistent quality. For each concept, I generate 5 variations, then spend 20 minutes refining the top 3 using DALL-E 3's "variation" tool to adjust color palettes or negative space.  
+### From Prompt to Printable Art
 
-I validate designs through a 100-impression Pinterest test campaign. If the click-through rate stays below 2.5%, I scrap the design — my most successful pins average 5.8% CTR. Top-performing designs feature simple icons like a "done" checkmark inside a circle or a single-line mountain silhouette, which maintain relevance for 18+ months.  
+**1. Concept generation**
+I start with a clear prompt structure that focuses on garment type, style constraints, and output format. Something like: “Minimalist line-art t-shirt design of a fox, single-color, centered composition, vector-compatible style.” I run three to five variations through an image-generation model, keeping the ones that have clean edges and limited color noise. The goal isn’t a finished shirt graphic on the first pass—it’s a high-quality base layer I can trace or recolor.
 
-The biggest trade-off is time investment: crafting one polished design takes 2.5 hours on average. This limits my weekly output to 8-10 new designs, but the higher conversion rate (32% vs. industry average of 18%) makes it worthwhile. I use Canva's "Printful template" to finalize files at 12x14 inches for standard sizing, ensuring compatibility with all major print-on-demand platforms.  
+**2. Vector cleanup**
+Most AI outputs need vectorization. I import the selected image into a vector editor and use the “image trace” or “pen tool” workflow to convert lines to paths. For a typical single-color design, this takes me about twelve to fifteen minutes. I’ve found that starting with a 1024×1024 pixel canvas at 300 DPI gives enough resolution to maintain clarity through the trace step, especially for fine details like text or intricate line work.
 
-This system works because it prioritizes structural clarity over novelty — every element serves a functional purpose in conversion, not just aesthetics. The designs remain effective whether viewed in 2024 or 2027.
+**3. Color separation and separations**
+If the design uses multiple colors, I manually separate the vector layers. I keep the palette to three or fewer ink colors whenever possible—this is where the biggest production savings happen. I’ll adjust separations for underbase, highlight, and shadow, ensuring each color layer separates cleanly for screen printing or DTG. The AI agent does the heavy lifting on the initial concept, but the color logic is still entirely manual; I won’t trust an agent to guess ink order or underbase coverage.
+
+**4. Mockup and spec prep**
+I drop the final vectors into a mockup template at actual print size (typically 12×14 inches centered on a standard adult tee). I export a PNG at 300 DPI and a separate SVG for the client or printer. The whole pipeline—from prompt to final spec sheet—runs under an hour for a simple design, which used to take me three to four hours of sketching, scanning, and manual tracing.
+
+### The One Honest Trade-Off
+
+The trade-off I’ve landed on is this: AI agents give me speed and a massive volume of visual ideas, but they don’t understand garment construction, ink limits, or print-ready separation rules. I still have to do the manual vector and color-separation work. If I skip that step and send a raw AI output to a printer, the result is almost always a failed print run—misaligned colors, lost detail, or ink that won’t lay flat. The agent is a sketch partner, not a finished-art delivery system.
+
+If you’re thinking about adding AI to your tee design workflow, I’d suggest starting with the concept phase only. Use the agent to explore directions, then bring every final design through your usual vector and separation pipeline. The time saved is real, but the print quality only holds up when the human hands are still in control of the technical steps.
