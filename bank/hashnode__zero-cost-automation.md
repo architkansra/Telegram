@@ -1,78 +1,89 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation
+# Zero-Cost Automation: My Free-Tier Stack for Repetitive Work
 
-I have built a system that moves data between services without paying for any software. The following steps describe the exact tools, numbers, and actions I used, so you can replicate the workflow yourself.
+I used to spend forty minutes every week copying rows from one spreadsheet into another and emailing the result to three people. It was boring, error-prone, and entirely predictable. Predictable tasks are the best candidates for automation, so I replaced that manual routine with a pipeline that costs nothing to run.
 
-## Define the workflow
+Here is the stack I actually use, the exact workflow I built, and the one trade-off you should accept before you start.
 
-- Identify a source that produces new items for free, such as an RSS feed, a Gmail label, or a Google Form.
-- Choose a destination where the data will be stored or acted upon, for example a Google Sheet, a Discord channel, or a Slack workspace.
-- Decide on the action to take when a new item appears: add a row, send a message, or trigger another API call.
+## The tools I rely on
 
-## Set up the trigger with IFTTT
+I do not pay for automation software. My setup combines three layers:
 
-1. Create a free IFTTT account.
-2. Add a new applet.
-3. Choose “RSS Feed” as the trigger service and select “New feed item” as the trigger event.
-4. Enter the URL of the RSS feed you want to monitor (for example, `https://example.com/rss`).
-5. Choose “Webhooks” as the action service.
-6. Select “Receive a web request” and give the event a short name, such as `new_item`.
-7. Save the applet.
+1. **GitHub Actions** for scheduled execution. It provides free build minutes for public repositories and a smaller free allotment for private ones. I use it as the timer and runner.
+2. **Google Apps Script** for reading and writing Google Sheets without maintaining a server. The quotas are generous enough for personal and small-team volume.
+3. **n8n self-hosted** for visual workflow logic when I need to connect more than two services. Running it on hardware I already own keeps the software cost at zero.
 
-## Write the Google Apps Script
+I also use the Telegram Bot API for notifications because it is free and does not require an email delivery service.
 
-1. Open Google Drive, click “New → Google Apps Script.”
-2. In the script editor, add the following code:
+## A concrete automation I run
 
-```javascript
-function receiveNewItem(event) {
-  var payload = JSON.parse(event.parameter.payload);
-  var title = payload.title;
-  var link = payload.url;
-  var sheet = SpreadsheetApp.openById('YOUR_SHEET_ID').getSheetByName('Items');
-  sheet.appendRow([new Date(), title, link]);
-}
+I monitor a product page for price changes. When the price drops below a threshold, I get a message on my phone. The entire stack runs on free tiers.
+
+### Step 1: Write the checker script
+
+I created a Python script called `check_price.py`. It uses `requests` to fetch the page and `BeautifulSoup` to find the price element.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+import os
+
+URL = os.environ["TARGET_URL"]
+THRESHOLD = float(os.environ["PRICE_THRESHOLD"])
+BOT_TOKEN = os.environ["TELEGRAM_TOKEN"]
+CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
+
+def check():
+    response = requests.get(URL, timeout=15)
+    soup = BeautifulSoup(response.text, "html.parser")
+    price_text = soup.select_one(".price").get_text(strip=True)
+    price = float(price_text.replace("$", "").replace(",", ""))
+
+    if price <= THRESHOLD:
+        message = f"Price dropped to ${price}: {URL}"
+        requests.post(
+            f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
+            data={"chat_id": CHAT_ID, "text": message},
+        )
+
+if __name__ == "__main__":
+    check()
 ```
 
-3. Replace `YOUR_SHEET_ID` with the ID of the Google Sheet you created for this automation.
-4. Click “Deploy → New deployment,” choose “Web app,” set “Execute as” to “Me,” and “Who has access” to “Anyone, even anonymous.”
-5. Copy the generated URL; this is the webhook endpoint that IFTTT will call.
+### Step 2: Add the schedule
 
-## Connect IFTTT to the script
+I added a GitHub Actions workflow at `.github/workflows/price-check.yml`:
 
-1. In the IFTTT applet editor, set the webhook request body to `payload={{Value1}}` and `payload={{Value2}}` (the actual fields will be filled automatically).
-2. In the “Add filter code” section, paste:
+```yaml
+name: Price Check
 
-```javascript
-if (payload.title && payload.url) {
-  // proceed
-}
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4
+      - name: Run checker
+        env:
+          TARGET_URL: ${{ secrets.TARGET_URL }}
+          PRICE_THRESHOLD: ${{ secrets.PRICE_THRESHOLD }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python check_price.py
 ```
 
-3. Save the applet. Now every new RSS item will trigger the script, which appends a row to the sheet.
+This runs every six hours. I store the URL, threshold, and credentials in GitHub repository secrets so they never appear in the code.
 
-## Add a processing step
+### Step 3: Handle the output
 
-1. In the same Apps Script project, create a second function that runs on a time‑driven trigger (for example, every 6 hours).
-
-```javascript
-function postDailySummary() {
-  var sheet = SpreadsheetApp.openById('YOUR_SHEET_ID').getSheetByName('Items');
-  var data = sheet.getDataRange().getValues();
-  var lastRow = data[data.length - 1];
-  var title = lastRow[1];
-  var link = lastRow[2];
-  var message = "New article: " + title + " – " + link;
-  
-  var webhookUrl = "YOUR_DISCORD_WEBHOOK_URL";
-  var options = {
-    method: "post",
-    payload: JSON.stringify({content: message})
-  };
-  UrlFetchApp.fetch(webhookUrl, options);
-}
-```
-
-2. Replace `YOUR_DISCORD_WEBHOOK_URL` with the URL you obtain from Discord’s webhook creation page.
-3. In the Apps Script UI, set a trigger for `postDailySummary` to run every 6 hours (or any interval you prefer).
+If the script finds a qualifying price, Telegram sends me a message. If nothing happens, the workflow finishes silently and costs zero minutes
