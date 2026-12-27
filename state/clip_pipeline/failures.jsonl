@@ -773,3 +773,5 @@
 {"video_id": "byhoiHfNlyc", "reason": "i/Extractors#exporting-youtube-cookies .\nERROR: [youtube] byhoiHfNlyc: Video unavailable. This content isn\u2019t available.\n", "source": "youtube", "ts": "2026-12-27T18:28:58.705658+00:00"}
 {"video_id": "Y1DG3isWsik", "reason": "i/Extractors#exporting-youtube-cookies .\nERROR: [youtube] Y1DG3isWsik: Video unavailable. This content isn\u2019t available.\n", "source": "youtube", "ts": "2026-12-27T18:29:15.487709+00:00"}
 {"video_id": "whAExFG-YJg", "reason": "i/Extractors#exporting-youtube-cookies .\nERROR: [youtube] whAExFG-YJg: Video unavailable. This content isn\u2019t available.\n", "source": "youtube", "ts": "2026-12-27T18:29:18.139277+00:00"}
+{"video_id": "q6rbMy4LRmg", "reason": "//github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "source": "youtube", "ts": "2026-12-27T18:56:22.285114+00:00"}
+{"video_id": "yxNvw4J80Q8", "reason": "//github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "source": "youtube", "ts": "2026-12-27T18:56:26.423709+00:00"}
