@@ -1,31 +1,24 @@
 # Automation merch quote
 
-# Automation Merch Quote: A Timeless Design Blueprint
+# Automation Merch Quote
 
-I start every project by picking a concise phrase that captures the core message in five words or fewer. A favorite is “Automation fuels profit.” The brevity ensures readability on small items like mugs and large prints alike.
+I start by opening Canva and creating a new design with dimensions of 1000 × 1500 pixels, the size that performs best for Pinterest feeds. I select a clean white background and lock the layer so I can work on the text without accidental movement.
 
-## Step 1 – Set Up the Canvas  
-Open a free design tool such as Canva. Create a custom size of 1080 × 1080 px, which matches the standard square format for most print‑on‑demand platforms. Set the resolution to 300 dpi for crisp output on fabric and paper products.
+First, I choose a short, punchy quote that fits the theme of automation and can be read at a glance. My current favorite is “Work smarter, not harder.” I keep the word count under eight to ensure the text remains legible on mobile screens.
 
-## Step 2 – Choose a Color Palette  
-Select a high‑contrast pair. I use a deep charcoal background (#0A0A0A) with white text (#FFFFFF). This combination works on both light and dark merchandise without needing additional layers.
+Next, I pair two fonts. For the quote itself I use Playfair Display Bold, set at 80 pt, and for the attribution I use Montserrat Regular at 30 pt. This contrast draws the eye to the main message while keeping the credit clear.
 
-## Step 3 – Add the Text  
-Insert a text box and type the chosen quote. Apply the Montserrat Bold font at 80 pt size. Center the text both horizontally and vertically. Adjust line spacing to 1.2 to give the letters breathing room.
+I apply a brand color palette: the primary text color is #2C3E50 (a deep slate blue), and I add a subtle drop shadow in #ECF0F1 to improve readability against the white backdrop. To give the pin a hint of personality, I overlay a faint linen texture at 10 % opacity, which adds depth without distracting from the message.
 
-## Step 4 – Refine Layout  
-Use the alignment guides to ensure the text sits exactly in the middle. If the quote feels cramped, reduce the font size by 5 pt increments until the composition feels balanced. Keep the total character count under 30 to maintain visual impact.
+The layout steps are:
 
-## Step 5 – Export for Production  
-Download the design as a PNG with a transparent background. This format preserves the crisp edges needed for screen printing and embroidery. For higher‑quality prints, also export a PDF at 300 dpi.
+1. Add the quote text, center‑align it vertically, and leave generous margins on all sides.  
+2. Insert the attribution line beneath the quote, left‑aligned to the quote’s start point.  
+3. Adjust line spacing to 1.2 × font size for a balanced look.  
+4. Preview the pin on a phone mockup to confirm legibility.  
+5. Export the final file as a PNG with a transparent background for easy placement on merch mockups.
 
-## Tools and Resources  
-- **Canva (free tier)** – quick canvas setup, built‑in font library.  
-- **Adobe Photoshop** – optional for pixel‑perfect adjustments and layer effects.  
-- **GIMP** – open‑source alternative with similar layer capabilities.  
-- **Printful or Teespring** – platforms that accept the PNG/PDF files and handle fulfillment.
+Overall, I spend roughly 12 minutes on layout, 8 minutes on color and texture tweaks, and 5 minutes on final checks, totaling about 25 minutes per pin. This workflow is repeatable and yields consistent results across multiple designs.
 
-## One Honest Limitation  
-Relying on the free version of Canva limits access to premium fonts and advanced texture overlays. While the basic Montserrat font works well, more distinctive typefaces require a paid subscription or a separate design tool, which adds cost and a learning curve.
-
-By following these concrete steps and using the specified dimensions, fonts, and color values, you can produce a reusable automation merch quote that looks sharp on any product, today and months from now.
+**Limitation and trade‑off**  
+The primary trade‑off is text density: squeezing more than ten words into the same space forces the font size down, which can reduce readability on smaller screens. I accept this compromise because the concise nature of a merch quote aligns with the visual impact needed for Pinterest traffic.
