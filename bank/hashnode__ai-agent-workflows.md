@@ -1,47 +1,29 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: A Step-by-Step Guide
+# Designing Robust AI Agent Workflows
 
-The first agent I built sent 47 API calls to summarize a single blog post. It looped for eight minutes, burned through roughly $3.20 in tokens, and returned a paragraph that missed the main point. I had confused "agentic" with "unbounded." After rebuilding that same workflow three times, I learned that useful AI agent workflows are not about giving a model infinite tools. They are about giving it a tight loop, hard limits, and a way to know when to stop.
+I design AI agent workflows for a self‑service automation platform.  
 
-Here is how I design and run agent workflows in production, with the specific tools, numbers, and trade-offs I have encountered.
+## Define the trigger  
+I start with a webhook endpoint that receives a JSON payload containing a user ID and a request type. The endpoint is implemented in Node.js and returns a 202 response immediately.
 
-## What an agent workflow actually is
+## Build the agent core  
+I use LangChain with a Python 3.11 environment. The agent’s prompt is a single sentence that asks the model to choose among three predefined actions. I chain the prompt with a tool‑calling wrapper that invokes a PostgreSQL stored procedure via psycopg2. Each step writes a JSON record to a table called `agent_log`; the table holds a `step_id`, `timestamp`, `input`, `output`, and `status`.
 
-A standard LLM call is linear: input goes in, output comes out. An agent workflow is cyclical. The model receives a goal, chooses a tool, executes it, reads the result, and decides whether to call another tool or finish. That loop repeats until a completion condition is met.
+## Orchestrate the flow  
+I create a router script that reads the latest log entry, evaluates the `status` field, and decides the next step. The router is a simple Python function that uses a dictionary mapping `status` values to function calls. This keeps the logic deterministic and easy to test.
 
-I think of it as five parts:
+## Manage state and resources  
+I store intermediate state in Docker containers limited to 512 MB of RAM. Each container runs a lightweight FastAPI service that exposes a `/run` endpoint. The service reads the `agent_log` row, executes the next step, and updates the row with the new output.
 
-1. **Trigger** — a webhook, a scheduled cron job, a new row in a database, or a user message.
-2. **Planner** — an LLM with a system prompt that lists available tools and their signatures. I run this at temperature 0.1 or 0.2 so it picks tools consistently.
-3. **Executor** — code that runs the chosen tool. This can be a Python function, an HTTP request, a database query, or a browser automation step.
-4. **Memory** — short-term context (the last 5 to 8 turns) plus optional long-term retrieval from a vector store.
-5. **Evaluator** — a hard rule or a second LLM call that checks if the goal is satisfied. If not, the loop continues.
+## Test and validate  
+I generate 500 synthetic request scenarios using a Python script that iterates through a CSV file. I run the full pipeline for each scenario and record the success rate. My target is a 99 % success rate across all tests.
 
-## The workflow I use most often
+## Deploy and scale  
+I deploy the Docker images to a Kubernetes cluster with a Deployment that sets `replicas: 3`. Horizontal pod autoscaling is configured to scale between 2 and 5 replicas based on CPU utilization. A Prometheus scrape config collects metrics from each pod; an alert rule fires when the error rate exceeds 1 %.
 
-I run an inbound lead research agent. When a new lead is added to a spreadsheet, the agent finds public information, scores the fit, and drafts a first-touch email.
+## Monitor and iterate  
+I review the Prometheus dashboard daily. When a spike in latency is observed, I increase the replica count temporarily and investigate the root cause in the logs.
 
-Here is the exact sequence:
-
-**Step 1: Query generation.**  
-The planner receives the lead's company name and domain. It generates three search queries, such as `"{company} funding"` and `"{company} leadership team"`. I cap this at three queries to control cost.
-
-**Step 2: Search.**  
-I send the queries to a search API (I have used Serper.dev and Tavily). I request five results per query, giving me a maximum of 15 candidate URLs.
-
-**Step 3: Fetch and filter.**  
-A headless browser (Playwright) loads the top three URLs by relevance. Each page has a 15-second timeout. If a page does not load, the agent skips it and moves to the next URL rather than retrying endlessly.
-
-**Step 4: Extract and summarize.**  
-I send the cleaned page text to a completion model with a strict prompt: extract funding stage, headcount, recent product launches, and tech stack. Output is capped at 800 tokens. Temperature is 0.3.
-
-**Step 5: Score and draft.**  
-A second LLM call compares the extracted facts against my ideal customer profile and returns a score from 1 to 10, plus a 100-word email draft. If the score is below 6, the agent writes "not a fit" to the spreadsheet and stops.
-
-**Step 6: Write back.**  
-The final result, score, and draft are written to the spreadsheet row that triggered the run. A Slack message goes to the sales channel only if the score is 8 or higher.
-
-## Guardrails I never skip
-
-Without boundaries, agent workflows become expensive and unpredictable. I enforce these limits on every run
+## Honest limitation  
+Adding more specialized tools expands the number of possible failure points. To keep the system stable, I cap the number of active agents at five; beyond that, maintenance overhead rises sharply and the overall success rate begins to decline.
