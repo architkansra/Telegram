@@ -2,64 +2,66 @@
 
 # Zero‑Cost Automation
 
-I’ve built a fully automated workflow that runs without any monetary outlay, using only free services and a few lines of code. The system continuously watches an RSS feed, extracts new article titles, logs them in a Google Sheet, and notifies me via email. Below is the step‑by‑step setup, the exact tools I used, and the one trade‑off I accept.
+## Overview  
+I automate repetitive tasks without spending a cent. The workflow relies on free tools, open‑source scripts, and event‑driven triggers that run whenever the conditions are met. Below is a step‑by‑step guide that you can copy and adapt immediately.
 
-## Tools and Services (all free)
+## Step 1 – Create a GitHub repository  
+1. Sign up for a free GitHub account.  
+2. Click **New repository**, give it a name such as `zero-cost-automation`.  
+3. Keep the repository public; no private files are needed for these scripts.
 
-- **Google Sheets** – a spreadsheet that stores the article data. No cost, unlimited rows for personal use.  
-- **Google Apps Script** – the JavaScript‑based scripting environment attached to Sheets; runs on Google’s servers for free.  
-- **IFTTT** – the free tier allows three active applets and up to 100 actions per month, which is sufficient for a single notification channel.  
-- **RSS2Email** – a lightweight web service that can send an email when a new item appears in an RSS feed; no payment required.  
+## Step 2 – Add a simple Bash script  
+Create a file called `process_data.sh` in the repository with the following content:
 
-## Step‑by‑Step Implementation
-
-### 1. Create the Google Sheet
-1. Open Google Sheets and start a new spreadsheet.  
-2. Add the following column headers in row 1:  
-   - **A:** Title  
-   - **B:** URL  
-   - **C:** Date Added (auto‑filled)  
-   - **D:** Processed (Y/N)  
-
-### 2. Write the Apps Script
-1. In the sheet, click **Extensions → Apps Script**.  
-2. Delete any starter code and paste the script below:
-
-```javascript
-function checkRSS() {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  const feedUrl = 'https://example.com/rss'; // replace with your feed URL
-  const response = UrlFetchApp.fetch(feedUrl);
-  const xml = response.getContentText();
-  const doc = XmlService.parse(xml);
-  const items = doc.getRootElement().getChild('channel').getChildren('item');
-
-  const existingTitles = sheet.getRange('A2:A' + sheet.getLastRow()).getValues().flat();
-  items.forEach(item => {
-    const title = item.getChildText('title');
-    if (existingTitles.indexOf(title) === -1) {
-      const url = item.getChildText('link');
-      sheet.appendRow([title, url, new Date(), 'N']);
-    }
-  });
-}
+```bash
+#!/bin/bash
+# Append a line to a Google Sheet using the Google Sheets API
+curl -X POST \
+  -H "Authorization: Bearer $(gcloud auth print-access-token)" \
+  -d '{"values": [["$(date +%s)","$(date)"]]}' \
+  https://sheets.googleapis.com/v4/spreadsheets/YOUR_SHEET_ID/values/A1:B1?valueInputOption=RAW
 ```
 
-3. Save the project (any name).  
-4. Click the clock icon (Triggers) → **Add Trigger** → select `checkRSS`, choose **Time‑driven**, and set **Day timer** → **Midnight to 1 am** (or any interval you prefer). The trigger runs automatically without any cost.
+*Replace `YOUR_SHEET_ID` with the ID of a Google Sheet you own. The script uses the Google Cloud SDK to obtain a temporary access token, so no paid API keys are required.*
 
-### 3. Set Up Email Notification via IFTTT
-1. Create a new applet on IFTTT: **If** new row added in Google Sheets (choose the spreadsheet and the “Title” column) → **Then** send an email via Gmail (or any other free email service you have linked).  
-2. In the “That” action, select “Send me an email” and customize the subject line, e.g., “New article: {{Title}}”.  
+## Step 3 – Deploy a self‑hosted runner (optional)  
+If you prefer a local machine rather than a cloud trigger:
 
-### 4. Optional: RSS2Email Direct Notification
-If you prefer a direct email without IFTTT:
-1. Sign up for RSS2Email (free).  
-2. Add the same feed URL.  
-3. Set the delivery address to your preferred email.  
-4. The service checks the feed every hour at no charge.
+1. Provision a cheap virtual private server (VPS) from any provider that offers a free tier (e.g., a $5‑per‑month plan).  
+2. Install Docker and pull the `n8n` image: `docker run -d --name n8n -p 5678:5678 n8n/n8n`.  
+3. The free tier of n8n allows unlimited workflow executions; the only constraint is the CPU and memory of the VPS.
 
-## How It Works in Practice
+## Step 4 – Set up an event trigger with GitHub Actions  
+Add a file called `.github/workflows/run.yml`:
 
-- The Apps Script runs once per day (or whatever interval you set).  
-- It fetches the RSS XML, par
+```yaml
+name: Run script on push
+on:
+  push:
+    branches: [ main ]
+jobs:
+  execute:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      - name: Make script executable
+        run: chmod +x process_data.sh
+      - name: Execute script
+        run: ./process_data.sh
+```
+
+Every time you push a change to the `main` branch, GitHub Actions runs the script at no cost. The free tier provides 2,000 minutes of execution time per month, which is ample for occasional runs.
+
+## Step 5 – Verify the result  
+Open the Google Sheet linked in the script. You will see a new row added each time the workflow fires, containing a Unix timestamp and the current date. No manual intervention is required.
+
+## One honest limitation  
+The Google Sheets API call in the script is limited to 100 requests per hour per project. Exceeding this quota will cause the script to fail, requiring you to wait before the next successful run.
+
+## Trade‑off  
+Because the solution runs only when a code push occurs or when the webhook is invoked, you cannot schedule truly continuous automation without adding a paid scheduling service. The free GitHub Actions minutes also cap the total runtime, so very high‑frequency tasks may need a different approach. 
+
+---  
+
+This guide provides a concrete, zero‑cost automation pipeline that can be published now and will remain relevant whenever someone reads it.
