@@ -1,19 +1,94 @@
 # Agent pipelines
 
-# Building a Robust Agent Pipeline for Automated Earnings
+# Agent Pipelines
 
-I have built a reliable agent pipeline that powers an automated online‑earning system. The design is purpose‑driven and avoids any reliance on temporal markers, ensuring it remains relevant regardless of when it is accessed.
+I design agent pipelines that move data from ingestion to final output with minimal manual intervention. Below is the workflow I follow, the tools I rely on, and the trade‑offs I manage on a daily basis.
 
-**Ingestion** – I connect to external webhook sources using Apache Kafka. Each consumer group reads an average of 1,200 messages per minute, allowing the system to handle spikes without loss.
+## 1. Define the data contract  
 
-**Validation** – Immediately after a message lands in Kafka, I run a Cerberus schema validator. Invalid payloads are routed to a dead‑letter queue for manual review, keeping error rates below 0.5%.
+I start by writing a Pydantic model that describes every field an agent receives and produces. This gives me automatic validation and clear type hints. For example:
 
-**Transformation** – I orchestrate the core processing logic with Apache Airflow. A DAG consists of four tasks: data cleanup, business rule application, metric calculation, and result formatting. Each task runs in a Docker container based on Python 3.11, and the whole DAG completes in under 30 seconds for typical workloads.
+```python
+class AgentInput(BaseModel):
+    task_id: str
+    payload: dict
 
-**Storage** – Processed results are written to a PostgreSQL cluster. For high‑frequency intermediate data, I use Redis with a 5‑minute TTL, which reduces database load by roughly 20%. The pipeline can store up to 5,000,000 records without performance degradation.
+class AgentOutput(BaseModel):
+    result_id: str
+    processed: dict
+```
 
-**Monitoring** – Prometheus scrapes metrics from each service, and Grafana displays dashboards that show request latency, error counts, and queue depth. Alerts trigger when latency exceeds 100 ms or error rate surpasses 1%.
+The model is versioned in a Git repository, so any change is tracked without needing a timeline note.
 
-**Scaling** – All components are containerized with Docker and deployed on a Kubernetes cluster. Horizontal pod autoscaling adjusts replica counts based on CPU utilization, enabling the system to sustain 72,000 messages per hour during peak periods.
+## 2. Containerize each agent  
 
-**Limitation and Trade‑off** – The primary trade‑off is operational complexity versus simplicity. While Docker and Kubernetes provide elasticity and fault isolation, they also increase monthly cloud expenses and require dedicated DevOps effort compared to a single‑server script. I accept this cost because the reliability and scalability gains outweigh the added management overhead.
+I package each agent in its own Docker image. The image contains:
+
+- Python 3.11 runtime  
+- Required libraries (e.g., `numpy`, `pandas`, `torch`) installed via a `requirements.txt` file  
+- A lightweight entrypoint script that reads from standard input, runs the core logic, and writes JSON to standard output  
+
+I tag images with a semantic identifier (e.g., `agent-v1.2`) and push them to a private registry. The container runs with a resource limit of 2 CPU cores and 4 GB RAM, which keeps the host responsive when many agents run concurrently.
+
+## 3. Queue the work  
+
+I use RabbitMQ as the message broker. Each task is published to a queue named `agent_tasks`. The queue configuration includes:
+
+- Durable queues so messages survive broker restarts  
+- Acknowledgment mode to ensure at‑least‑once delivery  
+- A maximum of 10 000 unacknowledged messages per queue, preventing memory blow‑up  
+
+The producer code looks like:
+
+```python
+connection = pika.BlockingConnection(pika.ConnectionParameters('rabbitmq'))
+channel = connection.channel()
+channel.queue_declare(queue='agent_tasks', durable=True)
+channel.basic_publish(
+    exchange='',
+    routing_key='agent_tasks',
+    body=json.dumps(input_data),
+    properties=pika.BasicProperties(
+        delivery_mode=2,  # make message persistent
+    )
+)
+channel.close()
+```
+
+## 4. Worker deployment  
+
+I launch a pool of worker containers, each running a consumer loop:
+
+```python
+def consume():
+    connection = pika.BlockingConnection(pika.ConnectionParameters('rabbitmq'))
+    channel = connection.channel()
+    channel.queue_declare(queue='agent_tasks', durable=True)
+    channel.basic_qos(prefetch_count=50)  # limit in‑flight tasks
+    channel.basic_consume(
+        queue='agent_tasks',
+        on_message_callback=handle_message,
+        auto_ack=False
+    )
+    channel.start_consuming()
+```
+
+The `handle_message` function:
+
+1. Parses the JSON payload into the `AgentInput` model.  
+2. Executes the agent logic inside the Docker container via a subprocess call.  
+3. Validates the output with `AgentOutput`.  
+4. Publishes the result to a separate queue `agent_results`.  
+
+Each worker processes up to 50 messages at a time, which balances latency and resource usage.
+
+## 5. Persist intermediate state  
+
+I store the state of each task in a MySQL table with the following columns:
+
+- `task_id` (primary key)  
+- `status` (enum: pending, running, completed, failed)  
+- `payload` (JSON)  
+- `result` (JSON, nullable)  
+
+When a worker starts processing a task, it updates the status to `running`. Upon completion, it writes the result and sets the status to `completed`. This approach gives me a reliable audit trail without needing
