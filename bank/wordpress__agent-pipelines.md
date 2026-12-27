@@ -1,21 +1,13 @@
 # Agent pipelines
 
-# Designing a Robust Agent Pipeline for Continuous Learning  
+# Agent Pipelines: How I Turn Messy Requests Into Repeatable Work
 
-I build a five‑stage pipeline that runs without interruption and can be reproduced on any machine.  
+I stopped asking one agent to do everything in a single prompt. The results were inconsistent: skipped steps, invented facts, and tool calls in the wrong order. A pipeline fixes that by splitting the work into narrow stages, each with one job and a strict output shape.
 
-**1. Ingestion** – I query a PostgreSQL database with SQLAlchemy, pulling exactly 10,000 rows each execution. The connection string is stored in an environment variable, and the query is parameterized to avoid injection.  
+My default pipeline has five stages: intake, planner, executor, verifier, and delivery. Intake cleans the request and extracts the goal, audience, constraints, and source material. Planner turns that into a numbered task list with tool choices. Executor runs the tools and writes intermediate results. Verifier checks the result against the original goal and a checklist. Delivery formats the final output and stores the run log.
 
-**2. Preprocessing** – Using pandas I drop rows with missing values, fill remaining NaNs with the median, and one‑hot encode categorical columns. The cleaned DataFrame is serialized to TFRecord files and written to an S3 bucket using the boto3 client.  
+A concrete example: I use this for turning a rough product brief into a listing draft. Intake pulls out price, dimensions, materials, and target buyer. Planner emits a JSON plan with exactly four tasks: research comparable listings, draft title options, write bullet benefits, and flag missing compliance claims. Executor performs those tasks in order and saves each output under a run ID. Verifier compares the draft against the brief and rejects it if any required field is missing. Delivery then returns the approved draft plus a list of unresolved questions.
 
-**3. Training** – I launch a TensorFlow job via the `tf.keras` API. The configuration includes a batch size of 64, a learning rate of 0.001, and 50 epochs. The job runs inside a Docker container based on the `tensorflow:2.13.0-runtime` image, version 20.10.  
+The guardrails matter more than the model. I use a tool allowlist, so a stage can only call tools it needs. Every planner output must match a small schema: `goal`, `tasks`, `success_checks`, and `budget`. I cap each run at five tool calls, two retries per failed step, and a spend limit of $0.30. If a stage fails twice, the pipeline stops and returns a handoff note instead of guessing. Each run writes a plain-text log with inputs, tool outputs, verifier verdict, and final delivery, which makes debugging a 20-minute task instead of a weekend.
 
-**4. Evaluation** – After training, I compute accuracy, precision, recall, and F1‑score on a held‑out 20 % validation split. Results are logged to an MLflow tracking server, which stores the model artifact and a JSON file with the metric values.  
-
-**5. Deployment** – I export the trained model to a SavedModel format, then create a Docker image that bundles the model and a Flask API. The image is pushed to a private registry, and a Kubernetes Deployment manifest pulls the image, sets the replica count to 3, and exposes the service on port 80.  
-
-**Concrete tools and numbers** – Python 3.11, pandas 2.2, NumPy 1.26, scikit‑learn 1.3, TensorFlow 2.13, MLflow 2.12, Docker 20.10, Kubernetes 1.27, PostgreSQL 15, S3 standard storage.  
-
-**One honest limitation** – The pipeline adds latency because the training step can take up to 24 hours for the full dataset; I accept this delay to achieve higher model accuracy, trading speed for performance.  
-
-This structure lets me iterate continuously, monitor metrics in real time, and roll back to a previous model version with a single command.
+One honest trade-off: pipelines add latency and moving parts. A simple request that a single prompt could handle in eight seconds may take 45 to 90 seconds through five stages. For low-stakes, low-complexity work, I still use a direct prompt. For anything that affects money, clients, or published content, the extra structure pays for itself.
