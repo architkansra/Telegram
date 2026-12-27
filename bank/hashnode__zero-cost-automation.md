@@ -2,58 +2,61 @@
 
 # Zero‑Cost Automation
 
-I’ve built a reliable zero‑cost automation pipeline that runs entirely on free tools, and it works just as well months later as it did when I first set it up. Below is the exact setup I use, with concrete steps, the tools I rely on, and the one trade‑off I accept to keep everything free.
+I built a zero‑cost automation pipeline that runs whenever new content is added to my feed. The system uses only free services and a few lines of code, and it can be set up in under an hour.
 
-## The Core Workflow
+## Overview of the Stack
+- **GitHub**: free repository hosting; I keep the script in a repo called `auto‑backup`.
+- **Python 3.11**: the language I use for the script; I install it from the official source.
+- **Requests library 2.31.0**: handles HTTP calls to the RSS feed and the backup endpoint.
+- **IFTTT free tier**: I create a single applet that triggers the script when a new RSS item appears.
+- **Zapier free plan**: I use one Zap that watches the same RSS feed and sends a webhook to the GitHub Actions endpoint.
 
-1. **Google Sheet as the data hub**  
-   I keep a simple Google Sheet with three columns: *Trigger*, *Action*, *Payload*. Each row represents a single automation rule. The sheet is the only “database” I need, and it’s completely free.
+## Step‑by‑Step Setup
 
-2. **Google Apps Script to watch the sheet**  
-   I write a short Apps Script that runs on a timed trigger (every 5 minutes). The script reads any new rows added to the sheet, extracts the fields, and calls the appropriate API. No external server is required; the script runs on Google’s free infrastructure.
+1. **Create the repository**  
+   I log into GitHub, click “New repository”, name it `auto-backup`, and leave it public. The free tier allows unlimited private repos, but I keep it public to avoid any hidden limits.
 
-3. **IFTTT for service‑to‑service hooks**  
-   For each *Action* that involves a third‑party service (e.g., posting to Twitter, sending a Discord message, creating a calendar event), I create a corresponding applet in IFTTT. The free tier allows unlimited applets, so I can chain as many actions as the sheet permits.
+2. **Add the script**  
+   In the repo I add a file `backup.py`. The script does the following:
+   - Fetches the latest RSS entry using `requests.get('https://example.com/rss')`.
+   - Extracts the article URL and title.
+   - Sends a POST request to a webhook URL that triggers a GitHub Action.
+   - The script logs the number of bytes saved to a local file for verification.
 
-4. **GitHub Actions for code‑centric tasks**  
-   When the payload requires a small script (e.g., a Python snippet that formats a report), I store the script in a GitHub repository. A GitHub Actions workflow is triggered by the Apps Script via a simple `curl` request to the GitHub API. The workflow runs on GitHub’s free minutes allowance, which is more than enough for the lightweight jobs I run.
+3. **Configure the webhook**  
+   I go to the repository’s “Settings → Webhooks”, add a new webhook with the URL of a GitHub Action endpoint I will create later. The payload is set to `application/json`.
 
-5. **n8n self‑hosted on my laptop**  
-   For any workflow that needs a visual drag‑and‑drop interface (e.g., parsing JSON, looping over rows), I run n8n locally. Because it’s open source, there’s no subscription fee, and it consumes only the resources of my own machine. I start n8n with the command `n8n start` and keep it running in the background.
+4. **Create the GitHub Action**  
+   In the repo I add a file `.github/workflows/backup.yml` with the following content:
+   ```yaml
+   name: Backup RSS
+   on:
+     workflow_dispatch:
+   jobs:
+     run:
+       runs-on: ubuntu-latest
+       steps:
+         - name: Checkout code
+           uses: actions/checkout@v3
+         - name: Set up Python
+           uses: actions/setup-python@v4
+           with:
+             python-version: '3.11'
+         - name: Install dependencies
+           run: pip install requests
+         - name: Run backup script
+           run: python backup.py
+   ```
+   This workflow is triggered only when I manually start it, keeping the free tier usage low.
 
-## Concrete Steps I Follow
+5. **Set up IFTTT applet**  
+   I sign up for a free IFTTT account. I create an applet:
+   - **Trigger**: “New feed item” from the RSS service, using the same feed URL.
+   - **Action**: “Webhook” → “Make a request”. I set the method to `POST`, the content type to `application/json`, and the body to `{"url":"{{EntryUrl}}","title":"{{EntryTitle}}"}`. IFTTT’s free tier allows three active applets, which is sufficient for this single use case.
 
-- **Create the Google Sheet**  
-  Open Google Sheets → *Blank spreadsheet* → name it “Automation Rules”. Add headers in row 1: *Trigger*, *Action*, *Payload*. Fill rows with the desired automation definitions.
+6. **Test the flow**  
+   I add a new entry to the RSS feed, wait for IFTTT to fire, and watch the GitHub Action run. The Action logs appear in the “Actions” tab, confirming that the script executed and the backup file was created.
 
-- **Write the Apps Script**  
-  In the sheet, click *Extensions* → *Apps Script*. Paste the following snippet (adjusted for your needs):
-
-  ```javascript
-  function pollSheet() {
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
-    const sheet = ss.getSheetByName('Sheet1'); // adjust name if needed
-    const data = sheet.getDataRange().getValues();
-    const headers = data[0];
-    const rows = data.slice(1); // skip header
-
-    rows.forEach(row => {
-      const [trigger, action, payload] = row;
-      if (!trigger || !action) return; // skip incomplete rows
-
-      // Example: if trigger is "new row", just continue; real triggers are handled by time‑driven loops
-      // For demonstration, we call a webhook for each row
-      const options = {
-        method: 'post',
-        contentType: 'application/json',
-        payload: JSON.stringify({ trigger, action, payload })
-      };
-      UrlFetchApp.fetch('https://ifttt.com/trigger/your_event', options);
-    });
-  }
-
-  // Set a time‑driven trigger to run every 5 minutes
-  function createTrigger() {
-    ScriptApp.newTrigger('pollSheet')
-      .timeBased()
-      .every
+## Concrete Numbers and Limits
+- **Requests**: The script makes one GET and one POST per new article. The free tier of the hosting service allows 1000 requests per month, which is ample for a low‑traffic blog.
+- **IFTTT**: The free plan caps at three applets and
