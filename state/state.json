@@ -34,7 +34,7 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Mistral Crash Dynamics (Crashtral): physics foundation model - Mistral AI",
-    "until": 1798397655.709656,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
       "devto",
@@ -105,7 +105,8 @@
     "pebble-mosaic-found-at-the-school-where-aristotle-taught-ale": 1798371267.9968328,
     "meet-the-armoured-adventurers-community": 1798374834.353117,
     "ai-adoption-speeds-up-yet-67-employers-have-trained-less-tha": 1798375146.7749078,
-    "neeti-mohan-questions-using-ai-to-make-music-and-money-witho": 1798375783.2083972
+    "neeti-mohan-questions-using-ai-to-make-music-and-money-witho": 1798375783.2083972,
+    "mistral-crash-dynamics-crashtral-physics-foundation-model-mi": 1798377263.8878956
   },
   "warmup": {
     "last_run": "2026-12-27 13:04",
