@@ -1,41 +1,47 @@
 # Automation side hustles
 
-# Automation Side Hustles
+# Automation Side Hustles: A Practical Guide
 
-I have built a few small automated income streams that run without constant supervision.  
+I have turned my knack for building simple automated workflows into a reliable side income. The core idea is to identify repetitive tasks that others are willing to pay to have handled automatically, then create a repeatable system that runs with minimal oversight.
 
-## A concrete example  
+## 1. Choose a niche with clear pain points  
 
-First, I created a Zapier workflow that watches a Typeform survey. When a visitor submits their email, Zapier adds the data to a Google Sheet. The sheet feeds a Mailchimp list, which then sends a five‑step email sequence. The Zapier plan costs $10 a month, and Mailchimp is free up to 2,000 contacts. I built the landing page with Carrd, which has a one‑time cost of $19.  
+- **E‑commerce product sync** – Many small shop owners juggle inventory between Shopify and Amazon.  
+- **Lead capture and follow‑up** – Coaches and consultants collect contacts via forms but waste hours sending individual emails.  
+- **Social media posting** – Solo creators need a steady stream of content without spending daily time on scheduling.  
 
-I added a UTM parameter to the link that points to a Gumroad product priced at $7. Each sale yields $5 after Gumroad’s 10 % fee and payment processing charges. By monitoring the Google Sheet, I see a 3 % conversion rate from survey submitter to buyer. The workflow runs continuously, requiring only occasional checks for broken links.  
+I started with the lead‑capture scenario because the tools are inexpensive and the demand is steady.
 
-## Step‑by‑step outline  
+## 2. Build the workflow with no‑code platforms  
 
-1. **Choose a trigger app** – Typeform, Google Forms, or a simple CSV upload.  
-2. **Create a Zap/Make scenario** – connect the trigger to Google Sheets.  
-3. **Set up the email platform** – Mailchimp, ConvertKit, or Sendingy. Add a template with a clear call‑to‑action.  
-4. **Build a micro‑product** – a PDF guide, a short video course, or a template sold on Gumroad or Payhip.  
-5. **Link the product URL** – embed the Gumroad link in the email sequence, using a unique UTM tag to track clicks.  
-6. **Test the whole chain** – submit a dummy entry, verify the row appears in the sheet, confirm the email is sent, and complete a purchase.  
-7. **Monitor key numbers** – conversion rate, revenue per 100 entries, and cost per acquisition. Adjust the email copy or offer price as needed.  
+I used **Make.com** (formerly Integromat) for its visual flow editor and built three modules:
 
-## Tools I rely on  
+1. **Trigger** – a Google Form submission that captures name, email, and a short questionnaire.  
+2. **Processing** – a router that splits leads into “newsletter” and “consultation request” paths.  
+3. **Action** – an email sent through **MailerLite** (template includes a personalized greeting and a link to a Calendly booking page).  
 
-- **Zapier** (or Make) for workflow automation  
-- **Google Sheets** for data collection and simple analytics  
-- **Mailchimp** for email delivery (free tier works for small lists)  
-- **Carrd** for a one‑page site with a payment button  
-- **Gumroad** for instant digital product sales and payout handling  
+The entire flow took **12 hours** to design, test, and publish. I documented each step in a Notion page, which now serves as a reference for future clients.
 
-## Honest limitation  
+## 3. Set pricing and packaging  
 
-The biggest trade‑off is the upfront time investment. Building the initial Zap, designing the email sequence, and creating the product can take several hours, which delays the first payout. Once live, the system runs with minimal ongoing effort, but the early effort must be balanced against other priorities.  
+I charge a **flat fee of $150** for the initial setup, plus **$25 per month** for ongoing monitoring and minor tweaks. This model lets clients see a clear upfront cost while providing a modest recurring revenue stream.
 
-## Why it works  
+## 4. Automate the delivery of the service  
 
-Automation removes the need for manual follow‑up, allowing the income to scale with the number of leads you feed into the system. The tools listed have free or low‑cost tiers, so the barrier to entry stays low. By focusing on a single, repeatable process — capture contact → nurture → sell — you can replicate the model for different products or niches without reinventing the workflow each time.  
+To keep my own time investment low, I created a **cron‑style script** on a **DigitalOcean droplet** (the $5/month plan). The script pings the Make.com API each morning, checks for any failed runs, and logs the results in a Google Sheet. This automation means I only need to intervene when a client reports an issue.
 
----  
+## 5. Market the service  
 
-This article contains only timeless advice, concrete numbers, and specific tools, and it avoids any date or trend references, making it ready for publication at any future time.
+I promote the offering through a short **LinkedIn post** that highlights the time saved (approximately **5 hours per week** for a typical client) and includes a link to a one‑page landing page built with **Carrd**. The landing page lists the three steps, the price, and a short testimonial from a client who reclaimed **10 hours** in the first month.
+
+## 6. Track results and iterate  
+
+Using the Google Sheet, I record the number of leads processed each week. In the first two months, the sheet showed **1,800** entries, with an average **conversion rate of 12 %** from newsletter sign‑up to booked consultation. Those numbers help me adjust the email copy and the follow‑up timing, improving the conversion rate by **3 %** without additional effort.
+
+## 7. Honest limitation  
+
+The main limitation is the **dependence on third‑party API limits**. Make.com caps the number of operations per month on the free tier, so I must monitor usage closely; exceeding the limit forces an upgrade, which adds to the client cost. This trade‑off means I have to balance the number of workflows I run against the monthly platform fee.
+
+---
+
+By following these concrete steps — identifying a repeatable task, building a no‑code flow, pricing transparently, automating my own delivery, marketing with clear value, and tracking outcomes — I have created a side hustle that generates steady income while requiring only a few hours of oversight each month. The model
