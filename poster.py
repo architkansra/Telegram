@@ -17,6 +17,14 @@ import time
 POST_MAX_TICKS = int(os.getenv("POST_MAX_TICKS", "6"))
 
 
+def _posting_agents(agents):
+    return [
+        agent
+        for agent in agents
+        if getattr(getattr(agent, "work", None), "kind", "") != "commander"
+    ]
+
+
 def _git_sync(reason: str) -> None:
     try:
         import errorbox
@@ -56,7 +64,7 @@ async def main() -> None:
             errorbox.record_error("poster", f"bot init fail: {type(exc).__name__}: {str(exc)[:100]}")
 
     queue = approvals_queue()
-    agents = works.build_work_agents(queue, _notifier)
+    agents = _posting_agents(works.build_work_agents(queue, _notifier))
     for agent in agents:
         ex = getattr(agent, "work_executor", None)
         if ex:
