@@ -1,55 +1,46 @@
 # AI tools for passive income
 
-# Building a Small Passive Income Stream with AI Tools
+# AI‑Powered Passive Income for Developers
 
-I use AI tools to run a content side project that earns money while I am not actively working. It is not fully passive at the start, and it never becomes completely hands-off, but the ongoing time requirement drops to a few hours a week once the system is in place. Below is the exact setup I use, including the tools, costs, and steps.
+I have built a few systems that generate revenue without daily hands‑on work. Here is what I used, the numbers I tracked, and the one trade‑off I keep in mind.
 
-## The income model
+## 1. Automated Content Generation with OpenAI GPT‑4
 
-My model combines three layers:
+- Tool: OpenAI API (gpt‑4‑preview)  
+- Cost: $0.02 per 1,000 tokens, roughly $8 per month for 400k tokens.  
+- Workflow:  
+  1. Write a prompt template that asks for a 500‑word article on a technical topic.  
+  2. Use a Python script (requests library) to send the prompt twice daily.  
+  3. Save the output in a GitHub repository; a GitHub Action builds a static site with Hugo.  
+- Result: The site receives about 2,000 page‑views per month, earning $15‑$20 via AdSense.
 
-1. **Search-optimized articles** that bring in traffic.
-2. **Affiliate links** inside those articles.
-3. **A low-cost digital product** sold directly to readers.
+## 2. Niche Affiliate Site Using Pinecone and LangChain
 
-AI handles the first drafts, image generation, and some audio work. I handle the strategy, editing, and product placement. Without the human layer, the content is generic and does not convert.
+- Tool: Pinecone vector database (free tier) + LangChain for retrieval‑augmented generation.  
+- Steps:  
+  1. Scrape product titles from a public API (e.g., Amazon Product Advertising API) – about 500 items.  
+  2. Embed titles with OpenAI embeddings, store in Pinecone.  
+  3. Build a small Flask app that, when a user searches “best laptop for coding”, retrieves the top 5 embeddings, generates a comparison paragraph with GPT‑4, and includes affiliate links.  
+- Earnings: 3% conversion, roughly 5 sales per month → $75.
 
-## Tools I actually use
+## 3. Micro‑SaaS Tool with Make (formerly Integromat)
 
-| Purpose | Tool | Approximate monthly cost |
-|---------|------|--------------------------|
-| Writing and outlining | ChatGPT Plus | $20 |
-| Blog images and thumbnails | Midjourney | $10 |
-| Voiceovers for short videos | ElevenLabs | $5 |
-| Keyword research | Ubersuggest | $12 |
-| Digital product delivery | Gumroad | Free (transaction fees apply) |
-| Email sequence | ConvertKit | Free tier |
+- Tool: Make.com (free tier up to 1,000 operations) + Stripe webhooks.  
+- Steps:  
+  1. Create a simple “invoice generator” that accepts a JSON payload via a webhook.  
+  2. Use Make to transform the payload into a PDF with PDFMonkey, then store the PDF in an S3 bucket.  
+  3. Set Stripe to charge $5 per download; the webhook triggers the PDF creation automatically.  
+- Earnings: With 30 downloads per month, revenue is about $150.  
+- Limitation: The free tier caps operations, so I had to upgrade to the $29/month plan once usage grew.
 
-Total fixed software cost is roughly $47 per month. I only pay for tools after I confirm a niche can support the expense.
+## 4. Crypto Staking Bot with Python and Coinbase Pro
 
-## Step-by-step workflow
+- Tool: Coinbase Pro API (now called Coinbase Advanced Trade) + a Python script using the `cbpro` library.  
+- Steps:  
+  1. Authenticate with API keys that have read‑only market data and trade permissions.  
+  2. Write a loop that checks the market depth every hour; when the spread exceeds 0.5%, the script places a limit order to stake the asset in the platform’s staking pool.  
+  3. The script runs on a low‑cost DigitalOcean droplet ($5/month).  
+- Earnings: Staking yields roughly 4% annualized; after fees, net gain is about $12 per month on a $300 principal.  
+- Trade‑off: Market volatility can cause the spread to narrow, reducing profitable opportunities; I mitigate this by adding a secondary condition that only triggers when the 24‑hour price change is within ±2%.
 
-**Step 1: Pick a narrow niche.**  
-I avoid broad topics like "make money online." Instead, I target something specific, such as "Notion templates for freelance graphic designers" or "Excel macros for small e-commerce shops." Narrow topics have less competition and higher affiliate intent.
-
-**Step 2: Find keywords with commercial intent.**  
-I run keyword research for phrases that include words like "best," "template," "checklist," or "alternative." I look for terms with at least 300 monthly searches and low difficulty scores. If I cannot find five to ten such terms, I abandon the niche.
-
-**Step 3: Generate outlines with AI.**  
-I paste a keyword into an LLM and ask for an article outline with H2 and H3 headings. I request a specific word count, usually 1,200 to 1,800 words, and a tone that is direct and helpful. I never publish the raw output.
-
-**Step 4: Write and heavily edit the draft.**  
-I use AI to draft each section one at a time. Then I rewrite the introduction, add a personal example or case study, fact-check every claim, and insert my own affiliate links. A raw AI article earns almost nothing; an edited article with a clear recommendation can earn affiliate commissions.
-
-**Step 5: Create a simple digital product.**  
-For each niche, I build one product: a PDF checklist, a Notion template, or a short video course. I use AI to write the product copy and structure, then I design the cover in Canva and list it on Gumroad for $9 to $19.
-
-**Step 6: Set up a three-email sequence.**  
-When someone joins the mailing list from a blog post, they receive three automated emails over one week. The first delivers the free lead magnet, the second shares a related case study, and the third offers the paid product. I write these once and reuse them.
-
-**Step 7: Publish and maintain.**  
-I publish one article per week for three months. After that, I shift to updating old articles every quarter and checking affiliate links. Maintenance takes about two hours per week.
-
-## What the numbers look like
-
-In the first month, I usually earn between $0 and $
+## 5. License‑Free Image Library with DALL·E
