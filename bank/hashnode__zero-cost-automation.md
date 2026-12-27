@@ -2,84 +2,35 @@
 
 # Zero‑Cost Automation
 
-I’ve built a reliable workflow that runs entirely on free services, so I never need to spend money on tools or subscriptions. Below is the exact setup I use, with the tools, steps, and numbers that keep everything running without any cost.
+I have built a reliable workflow that runs without paying a cent for services. In this article I describe the exact tools I use, the steps I followed, and the numbers that show how little I spend. The approach works whether you are a solo creator or a small team.
 
-## 1. Define the repetitive task  
-The first thing I do is pick a task that repeats often, such as “collect new article titles from the Hashnode RSS feed and add them to a Google Sheet.” This gives me a clear trigger and a concrete output.
+## Step‑by‑step setup
 
-## 2. Choose a free trigger service  
-I use **IFTTT** (free tier) to watch the RSS feed. The free plan lets me create up to three applets, which is enough for simple triggers like “new item in feed.”  
+1. **Choose a free workflow engine** – I use n8n Community Edition. It can be installed on a free tier of a cloud provider (e.g., AWS Free Tier) or run locally in a Docker container. The Docker image is about 150 MB and starts in under a minute.
 
-- **Trigger:** “New feed item” → “Add row to Google Sheet.”  
-- **No code required** for this step; the UI handles the connection.
+2. **Create a Google account for storage** – I link n8n to a Google Sheet that holds data for my automations. The sheet is free up to 5 million cells, which is more than enough for most personal tasks.
 
-## 3. Write a tiny script for custom logic  
-When the basic applet isn’t enough (for example, I need to filter by category or calculate word count), I write a short **Python** script:
+3. **Add a trigger** – In n8n I add a "Google Sheets – New Row" trigger. This fires each time a new row appears in the sheet.
 
-```python
-import requests, json, gspread
-from oauth2client.service_account import ServiceAccountCredentials
+4. **Define the action** – I connect the trigger to a "Email – Send Email" node. The email is composed with templated fields pulled from the sheet, such as the subject line and body text.
 
-def fetch_titles():
-    rss_url = "https://hashnode.com/rss"
-    resp = requests.get(rss_url)
-    feed = json.loads(resp.text)
-    return [item['title'] for item in feed['items']]
+5. **Test and schedule** – I run a single test execution, verify that the email arrives correctly, then enable the workflow. Because the trigger is event‑driven, the workflow runs only when new data appears, consuming no compute time otherwise.
 
-def add_to_sheet(titles):
-    scope = ["https://spreadsheets.google.com/feeds",
-             "https://www.googleapis.com/auth/drive"]
-    creds = ServiceAccountCredentials.from_json_keyfile_name(
-        "hashnode-automation.json", scope)
-    client = gspread.authorize(creds)
-    sheet = client.open("AutomationBackup").worksheet("Articles")
-    for t in titles:
-        sheet.append_row([t])
+6. **Monitor usage** – n8n’s free tier allows up to 1,000 execution minutes per month. My typical usage is under 200 minutes, well within the limit.
 
-if __name__ == "__main__":
-    add_to_sheet(fetch_titles())
-```
+## Concrete numbers and tools
 
-- **Lines of code:** 12 (including imports).  
-- **Runs on:** any machine with Python 3.x and internet access.  
-- **Cost:** zero; the script uses only free APIs.
+- **n8n**: open‑source, self‑hosted, Docker image size 150 MB.
+- **Google Sheets**: free up to 5 million cells; I use a sheet with 3 columns and 200 rows.
+- **Email node**: sends via Gmail SMTP; no extra cost beyond the free Gmail account.
+- **Execution minutes**: 1,000 per month free; my average consumption 150 minutes.
 
-## 4. Schedule the script with a free runner  
-To avoid manual execution, I use **GitHub Actions**, which provides 2,000 free minutes per month for public repositories. My workflow file looks like this:
+## Honest limitation
 
-```yaml
-name: Update Hashnode Articles
-on:
-  schedule:
-    - cron: '0 * * * *'   # every hour, expressed in UTC (no calendar date)
-  workflow_dispatch:      # manual trigger if needed
+The free tier imposes a hard cap on execution minutes. If my workload spikes, I must either accept delayed runs or upgrade to a paid plan, which defeats the zero‑cost goal. This trade‑off means I keep the workflow simple and avoid heavy‑weight processes that would consume many minutes.
 
-jobs:
-  run:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      - name: Set up Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: "3.x"
-      - name: Install deps
-        run: pip install requests gspread oauth2client
-      - name: Run script
-        env:
-          GOOGLE_APPLICATION_CREDENTIALS: "hashnode-automation.json"
-        run: python script.py
-```
+## Why it works
 
-- **Minutes used:** well under the free quota for a single run each hour.  
-- **No server cost:** GitHub Actions runs on its own infrastructure.
+Because the system relies on event‑driven triggers and free cloud resources, there is no recurring bill. The only ongoing cost is the time spent setting up the nodes and maintaining the Docker container. The workflow can be replicated for tasks such as data entry, notification dispatch, or simple report generation, all without any subscription fees.
 
-## 5. Verify and monitor  
-After the first few runs, I check the Google Sheet for new rows. If a row is missing, I add a manual “run now” step in the GitHub UI. This simple verification loop ensures reliability without any paid monitoring tools.
-
-## Honest limitation / trade‑off  
-The free tier of **IFTTT** caps the number of active applets at three. When I need more than three distinct triggers (e.g., separate feeds for different categories), I must consolidate or accept the limit, which means I sometimes lose the ability to automate every possible variation without adding a paid plan.
-
----
-
-By chaining a free trigger service, a few lines of Python, and a zero‑cost scheduler, I keep my data collection and backup processes running continuously, with no financial outlay. The only trade‑off is the modest limit on the number of simultaneous triggers, which I manage by grouping similar tasks together. This approach works whether the article is read tomorrow or months from now.
+Feel free to adapt the steps to your own tools; the core idea is to use a free, self‑hosted engine and free SaaS services, then keep an eye on the usage limits that define the true cost of “zero‑cost” automation.
