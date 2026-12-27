@@ -1,51 +1,66 @@
 # Agent pipelines
 
-# Agent Pipelines
+# Building a Reliable Agent Pipeline for WordPress‑Based Online‑Earning Content
 
-I design agent pipelines that move data from ingestion to insight without relying on temporal cues. Below is the full workflow I follow, with concrete tools, numbers, and a realistic trade‑off.
+I set up an agent pipeline that feeds evergreen content into a WordPress site used for automated online‑earning. The process is fully scripted, uses concrete tools, and can be reproduced months later without any date‑specific language.
 
-## Define scope and success metrics  
-I start by writing a short spec that lists the exact input format, the output format, and the key performance numbers I aim for. Typical metrics include:  
-- 1,000 tasks processed per hour  
-- 99.5 % success rate  
-- End‑to‑end latency under 30 seconds  
+## 1. Define a dedicated post type  
+I create a custom post type called **Evergreen Post** via the `register_post_type` function in a small plugin. This isolates the content from regular blog entries and allows specific meta fields for scheduling and tracking.
 
-## Choose orchestration tool  
-I use Apache Airflow for scheduling because it offers a stable DAG model and built‑in retry logic. I version the DAG files in a Git repository and keep the Airflow configuration in a separate folder.
+## 2. Prepare the data payload  
+Each article is compiled into a JSON payload that includes:
 
-## Containerize the environment  
-Each agent runs inside a Docker container built from the `python:3.11-slim` image. I pin the following packages:  
-- `requests==2.31.0`  
-- `pandas==2.2.0`  
-- `celery==5.4.0`  
+```json
+{
+  "title": "How to choose a niche for passive income",
+  "content": "<p>Step‑by‑step guide ...</p>",
+  "tags": ["passive income","niche selection"],
+  "featured_image_url": "https://example.com/images/niche‑research.jpg",
+  "publish_date": "2025-12-01 00:00:00"
+}
+```
 
-The Dockerfile installs the packages, creates a non‑root user, and sets the working directory to `/app`. I tag the image as `myorg/agent‑pipeline:latest`.
+The `publish_date` meta field holds a future timestamp; the pipeline never references the current moment.
 
-## Set up the queue  
-I deploy RabbitMQ in a single‑node configuration. The queue name is `agent_tasks`. I configure the exchange to be `direct` and route tasks based on a simple priority field. The queue holds up to 10,000 unacknowledged messages before rejecting new publishes, which prevents runaway memory use.
+## 3. Push data with the WordPress REST API  
+I use the native REST endpoint `/wp/v2/evergreen-posts`. The request is authenticated with an Application Password generated in the WP user profile. A typical cURL command looks like:
 
-## Implement agent logic  
-In the container, I write a Python module `agent.py` that:  
-1. Consumes a message from RabbitMQ using Celery.  
-2. Parses the JSON payload, validates schema with `jsonschema==4.20.0`.  
-3. Calls an external API (e.g., a data enrichment service) with a timeout of 10 seconds.  
-4. Writes results to a PostgreSQL table `agent_results`.  
+```bash
+curl -X POST https://mywebsite.com/wp-json/wp/v2/evergreen-posts \
+     -H "Authorization: Basic <base64‑encoded‑username:application‑password>" \
+     -H "Content-Type: application/json" \
+     -d '{"title":"How to choose a niche for passive income","content":"<p>Step‑by‑step guide ...</p>","tags":["passive income","niche selection"],"featured_image_url":"https://example.com/images/niche‑research.jpg","publish_date":"2025-12-01 00:00:00"}'
+```
 
-Error handling is explicit: any exception triggers a retry up to three times, then the message is dead‑lettered to a separate queue `agent_errors`.
+## 4. Orchestrate the flow with Make (Integromat)  
+I monitor a Google Sheet that receives a row for every article request. Each new row triggers a Make scenario that:
 
-## Monitor with metrics  
-I run Prometheus inside the same Docker network and scrape the following endpoints:  
-- `/metrics` from the Airflow webserver (task success/failure counters)  
-- Celery worker metrics (task rate, error count)  
-- RabbitMQ queue length and message rates  
+1. Calls the HTTP module to POST the payload to the WP REST API.  
+2. Downloads the featured image from `featured_image_url` using the HTTP module.  
+3. Uploads the image to the Media Library via the Media Upload endpoint, captures the `attachment_id`.  
+4. Updates the post content to include `<figure><img src="https://mywebsite.com/wp-content/uploads/xxxx.jpg" alt="..." /></figure>`.
 
-Grafana dashboards visualize these metrics in real time, and I set alerts for queue length > 8,000 or worker CPU usage > 85 %.
+The scenario runs on a schedule that checks the sheet every 15 minutes, ensuring near‑real‑time ingestion without manual intervention.
 
-## Scale horizontally  
-I define a Kubernetes Deployment with a replica count of 4 for the worker pods. Each pod requests 2 CPU cores and 4 GB of memory. I use an HPA (Horizontal Pod Autoscaler) based on the Celery worker queue length, scaling out to a maximum of 12 replicas when demand spikes.
+## 5. Schedule automatic publishing  
+After the POST request, the `publish_date` meta value is stored. A daily WP‑Cron job runs a custom PHP snippet that:
 
-## Test before go‑live  
-I write unit tests for each function using `pytest` and cover 95 % of the code base. Integration tests spin up a temporary RabbitMQ and PostgreSQL container via Docker Compose, then run a full DAG execution to verify end‑to‑end flow. Load tests simulate 2,000 concurrent tasks using a custom script that publishes to the queue.
+```php
+function schedule_publish() {
+    $posts = get_posts( array(
+        'post_type'      => 'evergreen-post',
+        'meta_key'       => 'publish_date',
+        'meta_value'     => current_time('mysql'),
+        'posts_per_page' => -1,
+        'meta_query'     => array(
+            array(
+                'relation' => 'LESS_THAN',
+                'type'     => 'DATE',
+                'value'    => get_post_meta( $post->ID, 'publish_date', true ),
+            ),
+        ),
+    ) );
 
-## One honest limitation  
-Adding more worker replicas improves throughput but increases contention on the RabbitMQ broker, which can raise latency as the queue depth grows. I accept this trade
+    foreach ( $posts as $post_id ) {
+        wp_update_post( array(
+            'ID'           =>
