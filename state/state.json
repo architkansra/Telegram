@@ -19,26 +19,27 @@
     "stars_paid_media": 1798329897.7355256,
     "wordpress": 1798261789.5170805,
     "buttondown": 1798261789.5170805,
-    "star_subscriptions": 1798255812.928416,
+    "star_subscriptions": 1798342316.6894758,
     "suggested_posts": 1797632563.9139946,
     "ads_revenue": 1797632563.9139946,
-    "teepublic": 1798255812.928416,
+    "teepublic": 1798342323.3308313,
     "itchio": 1798261789.5170805,
     "apify": 1797635381.6259906,
     "rapidapi": 1797635381.6259906,
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "1fa4a10e227ae1953545facff969ad5a1d0ce432",
+  "last_commit": "05b009dad29a62689c554d45a2502502132a06c4",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "chief of army staff of the indian army",
-    "until": 1798361165.41038,
+    "until": 0,
     "started_by": "hashnode",
     "used_by": [
       "hashnode",
       "devto",
-      "telegraph"
+      "telegraph",
+      "star_subscriptions"
     ]
   },
   "topic_blocklist": {
@@ -121,7 +122,8 @@
     "25": 1798337717.7271318,
     "shah-rukh-khan-king-movie": 1798337840.4651744,
     "how-spotting-mistakes-in-an-ai-answer-could-be-a-new-study-h": 1798339183.9648,
-    "apos": 1798341612.360492
+    "apos": 1798341612.360492,
+    "chief-of-army-staff-of-the-indian-army": 1798342316.688372
   },
   "warmup": {
     "last_run": "2026-12-27 03:29",
@@ -222,7 +224,9 @@
       "4cb0d4d4c6d66a40",
       "38aad73bd084975a",
       "9d1f9362904f3094",
-      "3931fbc86fde87bd"
+      "3931fbc86fde87bd",
+      "c5db767bd52a43c5",
+      "7a36c527d0bf478a"
     ],
     "affiliate_deals": [
       "69e4d3a79c581f00",
@@ -314,7 +318,9 @@
       "a-teepublic-print-on-demand-store-that-uses-ai-to-generate-n",
       "an-automated-system-that-monitors-teepublic-sales-data-to-id",
       "a-tool-that-helps-creators-analyze-teepublic-market-trends-b",
-      "an-ai-powered-workflow-that-integrates-teepublic-with-social"
+      "an-ai-powered-workflow-that-integrates-teepublic-with-social",
+      "north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-s",
+      "harry-potter-series-severus-snape"
     ],
     "affiliate_deals": [
       "everyone-is-a-target-now-ai-enabled-hacks-leave-cybersecurit",
@@ -370,19 +376,24 @@
     "date": "2026-12-27",
     "counts": {
       "article": 1,
-      "social": 1
+      "social": 1,
+      "star_subscriptions": 1,
+      "teepublic": 1
     },
     "posted": {
       "article": 1
     },
     "failed": {},
-    "draft": {},
+    "draft": {
+      "teepublic": 1
+    },
     "last_link": {},
     "last_result_ts": {
-      "article": "2026-12-27T01:57:12Z"
+      "article": "2026-12-27T01:57:12Z",
+      "teepublic": "2026-12-27T03:32:03Z"
     }
   },
-  "heartbeat": 1798339692.8389308,
+  "heartbeat": 1798342200.6068738,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798254849.795289,
