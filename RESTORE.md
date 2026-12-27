@@ -3,17 +3,18 @@
 <!-- RESUME:AUTO:START -->
 # Auto resume snapshot
 
-Generated: 2026-12-27T14:45:47.398770+00:00
+Generated: 2026-12-27T14:59:26.275250+00:00
 
 ## Git
 
-- Branch: `vibe/decepticon-shell-patch-4b469f`
-- HEAD: `693620b5dd3cfde417112ef5fcb5aa42f1c0eb49`
+- Branch: `vibe/decepticon-full-reset-4b469f`
+- HEAD: `978938f40554ce81c2fde78363d37ed5c7816802`
 - Dirty: True
-- Status: M decepticon_self_fix.py
- M tests/test_decepticon_self_fix.py
-?? specs/005-decepticon-shell-patch/
-- Recent commits: 693620b warmup autocommit: pinterest bank+1 (spent 23); 3c73964 warmup autocommit: pinterest bank+1 (spent 22); 738d9da warmup autocommit: pinterest bank+1 (spent 21); 0381cfb warmup autocommit: pinterest bank+1 (spent 20); ad4631c warmup autocommit: pinterest bank+1 (spent 19)
+- Status: D  drafts/decepticon/2026-12-27-135740-clip-pipeline-setup-secret-fail-download-fail-77208401701315.md
+ M state/errors.jsonl
+ M state/messages.jsonl
+ M state/state.json
+- Recent commits: 978938f Merge remote-tracking branch 'origin/vibe/telegram-earning-bot-3c4ce3' into vibe/telegram-earning-bot-3c4ce3; 933e785 bot state update; be4a435 site update: state/campaign_radar/state.json; 1118e97 warmup state update; df8f8e3 Merge remote-tracking branch 'origin/vibe/telegram-earning-bot-3c4ce3' into vibe/telegram-earning-bot-3c4ce3
 
 ## Rules to apply
 
@@ -150,7 +151,7 @@ Sections: ## R291–R299 CLIP FACTORY end-to-end fix (2026-12-18/19) — join→
 
 - Resume next action: Review uncommitted changes before continuing; preserve unrelated user work.
 - Recorded next_action: Read CHECKPOINT.md pending section
-- Last run: {"report": 1797733484.4035747, "social": 1798377077.1381032, "article": 1798377165.1007428, "devto": 1798369444.81549, "bluesky": 1798369444.81549, "hashnode": 1798370102.942162, "mastodon": 1798373581.8755271, "nostr": 1798380273.048677, "pinterest": 1798381007.6016996, "medium": 1798381007.6016996, "telegram_channel": 1798370102.942162, "affiliate_deals": 1798370102.942162, "telegraph": 1798373581.8755271, "stars_paid_media": 1798374241.0445983, "wordpress": 1798349344.0963023, "buttondown": 1798349344.0963023, "star_subscriptions": 1798342362.0475028, "suggested_posts": 1797632563.9139946, "ads_revenue": 1797632563.9139946, "teepublic": 1798342362.0475028, "itchio": 1798349344.0963023, "apify": 1797635381.6259906, "rapidapi": 1797635381.6259906, "github_sponsors": 1797635381.6259906, "mini_app": 1797635381.6259906, "decepticon": 1798379816.8727982}
+- Last run: {"report": 1797733484.4035747, "social": 1798377077.1381032, "article": 1798377165.1007428, "devto": 1798369444.81549, "bluesky": 1798369444.81549, "hashnode": 1798370102.942162, "mastodon": 1798373581.8755271, "nostr": 1798380273.048677, "pinterest": 1798381007.6016996, "medium": 1798381007.6016996, "telegram_channel": 1798370102.942162, "affiliate_deals": 1798370102.942162, "telegraph": 1798373581.8755271, "stars_paid_media": 1798374241.0445983, "wordpress": 1798349344.0963023, "buttondown": 1798349344.0963023, "star_subscriptions": 1798342362.0475028, "suggested_posts": 1797632563.9139946, "ads_revenue": 1797632563.9139946, "teepublic": 1798342362.0475028, "itchio": 1798349344.0963023, "apify": 1797635381.6259906, "rapidapi": 1797635381.6259906, "github_sponsors": 1797635381.6259906, "mini_app": 1797635381.6259906}
 - Retry after: {"nostr": 1798380536.8807578, "telegraph": 1798348328.7807722, "stars_paid_media": 1798213378.7358007, "bluesky": 1798216422.0201545, "telegram_channel": 1798257903.694978, "hashnode": 1798294955.276434, "affiliate_deals": 1798295375.2897444, "mastodon": 1798356312.0978386}
 - Pending proposals: []
 
