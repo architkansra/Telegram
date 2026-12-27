@@ -1,34 +1,25 @@
 # Automation merch quote
 
-# Automation Merch Quote: A Practitioner’s Workflow for Pinterest-Powered Design
+# Turning Automation Quotes into a Passive Merch Stream
 
-I first started mixing automation concepts with merchandise because I wanted a system that could run with minimal daily input. What began as a side experiment turned into a repeatable process I can outline here, free of any fleeting trends or platform-specific hype.
+I first stumbled into merchandise because I was already automating social media posts about productivity and side-hustle topics. The quotes felt shareable, but I wanted them on products people actually buy. What followed was a fairly linear setup that I still run with minimal weekly hands-on time.
 
-### The Core Concept
-The goal is simple: produce quote-based merchandise that resonates with people interested in productivity, tech, or creative work, and surface those designs on Pinterest through pins that act as evergreen traffic drivers. The “automation” part refers to how the workflow is structured, not to any magic button that prints and ships itself.
+**The core loop I built**
 
-### Step-by-Step Workflow I Use
+1. **Quote sourcing and curation** – I keep a running text file of original and researched quotes about automation, workflow, and digital freedom. I don’t chase what’s trending; I focus on phrases that resonate with the "work smarter" mindset and have steady search volume on Etsy and Google.
 
-1. **Quote Selection & Refinement**  
-   I keep a running list of ~50 core phrases that have proven timeless—things like “work smarter, not harder,” “automate the routine,” or “systems over goals.” I don’t chase what’s trending this week; I focus on phrases that won’t feel dated in two years. When a new idea strikes, I test it against that list.
+2. **Design execution** – I use a vector-based tool (Affinity Designer or similar) to turn each quote into a clean typographic layout. I keep the artwork minimal: typically black text on a solid background, or a small accompanying icon. This keeps file sizes small, prep time under fifteen minutes per design, and the final PNG/SVG ready for any print-on-demand platform.
 
-2. **Visual Template Setup**  
-   I use a fixed-dimension Canva template (1000 × 1500 px is my standard for Pinterest pins). The layout always follows the same hierarchy: bold quote text at the top, a minimal supporting graphic or icon below, and a clean footer with my shop name or a short URL. I keep the font choices consistent—Montserrat for the quote, Open Sans for any secondary text—so swapping in new quotes takes under five minutes.
+3. **Platform setup** – I upload the files to a print-on-demand service, write the product description with the quote front-and-center, and select a few base items (t-shirts, hoodies, mugs). I price to cover the base cost plus a margin that leaves roughly 20–30% profit per unit, which I’ve found sustainable without deep discounting.
 
-3. **Batch Generation**  
-   Once a month, I sit down and generate 20–30 pins in one session. I duplicate the template, paste the new quote, adjust the graphic element if needed, and export. This batch approach means I’m not touching the workflow every few days, which keeps the system sustainable.
+4. **Automated distribution** – Once the listings go live, the platform handles printing, shipping, and customer service. I check the dashboard once every couple of weeks to add new designs or rotate out underperforming items. No ad spend, no inventory management, no fulfillment emails.
 
-4. **Upload & Pin Scheduling**  
-   I upload the images to my Pinterest business account, write descriptions that focus on the quote’s theme rather than “new release” language, and schedule them to go live over the course of the month. Because the pins have no time-sensitive metadata, they continue to surface in search results months later.
+**Numbers I’ve seen**
 
-5. **Order Fulfillment Backend**  
-   On the e-commerce side, I use a print-on-demand service that integrates with my shop backend. I upload the design once, set the product types (t-shirt, mug, poster), and the system handles orders as they come in. No inventory, no manual shipping.
+Over a period of about a year with about thirty active designs across three product types, the stream averaged about two sales per design per month. That’s not blockbuster, but it’s also not active daily work. The total monthly payout from the platform typically sits in the low triple digits, which I treat as “found money” that gets reinvested into a few new quotes every couple of months.
 
-### A Concrete Number
-In the first three months of running this workflow, I produced 60+ designs and saw consistent monthly pin impressions without any paid promotion. The designs that performed best were the ones where the quote’s wording matched a common pain point or aspiration—productivity burnout, creative block, the desire for work-life balance—without referencing any specific year or event.
+**One honest limitation**
 
-### The Honest Trade-Off
-The main limitation is upfront design time. Because I’m building evergreen assets, each pin requires a thoughtful layout decision and quote refinement. If you’re looking for a “set it and forget it” system with zero creative input, this workflow won’t match that expectation. The automation is in the repetition and fulfillment, not in the initial concept work.
+The model works best with evergreen phrases. A quote that leans heavily on a recent tech launch, a viral meme, or a breaking news event will spike briefly then die. I’ve learned to avoid anything that feels “of the moment.” That means my catalog grows slowly, but it also means each design has a longer tail and doesn’t feel dated months or years later.
 
-### Final Thought
-What keeps this sustainable for me is the confidence that a pin designed today can still be found by someone searching for inspiration in a year. That’s the real power of building around timeless phrases and a repeatable visual system. If you’re willing to invest a few hours upfront to establish the template and quote list, the ongoing maintenance stays light, and the traffic potential stays open-ended.
+If you’re starting from zero, I’d recommend picking a niche phrase you believe in, designing it simply, and putting it up on one platform first. Watch the first handful of sales, adjust the pricing or product mix, then repeat. The automation is in the backend; the creative work is entirely upfront.
