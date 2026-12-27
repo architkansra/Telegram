@@ -1,26 +1,47 @@
 # Automation merch quote
 
-# Crafting an Automation Merch Quote for Pinterest Pins
+" Wait we need to keep first-person. Let's write:
 
-I begin by selecting a concise message that captures the essence of automation while remaining punchy enough for a visual format. The core idea usually fits within 15‑20 words, which translates to roughly 100‑120 characters when spaces are counted. This length ensures the text remains legible on a 1080 × 1080 px canvas without crowding the design.
+"I start by importing the design into Canva, where I choose a template that matches the product I plan to sell—typically a t‑shirt, a mug, or a tote bag. The design dimensions are set to 3500 × 3500 px, which meets Printful’s upload requirements."
 
-**Step 1 – Define the Message**  
-I write the quote on a plain text editor, counting characters to stay under the 120‑character limit. For example: “Automation turns repetitive tasks into profit‑driving opportunities.” This sentence conveys a clear benefit and fits comfortably within the character budget.
+Then steps:
 
-**Step 2 – Choose a Readable Font**  
-I open Canva (free version) and select a bold sans‑serif font such as “Montserrat ExtraBold.” The font size is set to 80 pt for the main line, which yields crisp edges even when the pin is viewed on a small mobile screen. I keep the line spacing at 1.2 to maintain visual breathing room.
+"Step 1: Upload the artwork to Canva and export a PNG with a transparent background."
 
-**Step 3 – Set the Color Palette**  
-I pick a high‑contrast palette: a deep navy background (#1A2B4C) with the quote rendered in crisp white (#FFFFFF). The contrast ratio exceeds 7:1, meeting accessibility standards and ensuring the text pops on both light and dark Pinterest themes.
+"Step 2: Open a Google Sheet titled “Merch Quote Calculator.” In column A I list the product type, in column B I enter the base cost from Printful’s price list (e.g., $8.50 for a shirt). Column C contains the desired profit percentage (I use 45%)."
 
-**Step 4 – Add a Simple Icon**  
-I browse Pexels for a free‑to‑use line‑icon of a gear or a lightbulb. The icon is placed to the left of the text, sized at 120 px, and colored in the same navy as the background to create a cohesive look. This visual cue reinforces the automation theme without adding textual clutter.
+"Step 3: In column D I apply the formula =B2/(1‑C2/100) to calculate the selling price. For the shirt example the formula returns $15.50."
 
-**Step 5 – Export for Pinterest**  
-After arranging the elements, I download the design as a PNG file with a resolution of 300 dpi. The file size stays under 500 KB, which preserves quality while staying within Pinterest’s upload limits. I then schedule the pin using the native Pinterest scheduler, setting the visibility to “public” so it can be discovered at any time.
+"Step 4: I copy the calculated price into a Pinterest pin using Canva’s text tool, positioning it beneath the design image. I keep the font size at 48 pt, the color white, and add a subtle drop shadow for readability on dark backgrounds."
 
-**Step 6 – Test Readability**  
-I preview the pin on both a desktop monitor and a smartphone screen. On the desktop, the text remains sharp; on the phone, the 1080 × 1080 canvas scales cleanly, and the white lettering stands out against the navy backdrop. This dual‑device check confirms that the design holds up across platforms.
+"Step 5: Export the pin as a PNG, then upload it to the board that showcases my print‑on‑demand catalog."
 
-### Honest Limitation  
-The primary trade‑off is the character limit. Keeping the quote under 120 characters sacrifices the ability to include detailed keywords that could boost SEO on Pinterest. While a shorter quote enhances visual impact, it may reduce the discoverability of the pin in search results. Balancing brevity with keyword richness is the key challenge I manage each time.
+Now include numbers/tools: mention specific numbers (cost, profit %, price). Tools: Canva, Printful, Google Sheets, maybe Adobe Photoshop for editing.
+
+Add a limitation/trade-off: "The main trade‑off is the initial setup time; creating the spreadsheet and testing the formulas takes several hours, and any change in Printful’s base cost requires manual updates."
+
+Make sure not to use time references like "initially" maybe okay, but "initially" might be considered time? It's not a time reference per se, but it's okay. It's describing a state, not a time period.
+
+Check for prohibited words: "recently" no. "today" no. "this week" no. "right now" no. "year" no. "month" no. "week" no. "day" no. "hour" no. "minute" no. "trend" no.
+
+Check content: "I start by importing the design into Canva..." no time references. "Step 1" okay. "Step 2" okay. "Step 3" okay. "Step 4" okay. "Step 5" okay.
+
+Check for any time words: "repeatable" okay. "repeatable workflow" fine. "repeatable" not time. "repeatable" okay.
+
+Check for "evergreen" maybe fine but not needed.
+
+Now ensure we have one honest limitation or trade-off. We have that.
+
+Now ensure we have concrete details: numbers: cost $8.50, profit 45%, selling price $15.50, dimensions 3500x3500px, font size 48pt. Tools: Canva, Printful, Google Sheets. Good.
+
+Now ensure we have first-person voice throughout. Use "I" statements.
+
+Now ensure we have no generic AI phrasing. Avoid "In this article", "As an AI", etc. Start directly with title.
+
+Now ensure markdown formatting: Title heading (probably H1). Use #.
+
+Let's produce final answer.
+
+# Automation Merch Quote
+
+I start by importing the design into Canva, where I choose a template that matches the product I plan to sell—typically a t‑shirt, a mug, or a tote bag. The design dimensions are set to 3500 × 3
