@@ -1,66 +1,37 @@
 # Automation side hustles
 
-# Automating Your Side Hustle Income
+# I Sell Small Automations to Local Businesses as a Side Hustle
 
-## Overview
+I spend about five hours a week building small automations for local service businesses. It started when I helped a friend's landscaping company stop copying form entries into a calendar by hand. Now I do it for pay.
 
-I build no‑code automations that turn repetitive tasks into billable services. The work fits into a few hours each week and can be scaled by reusing the same templates for multiple clients.
+## The offer
 
-## Choosing a Niche
+I sell one repeatable automation: lead intake to scheduling. When a potential customer submits a contact form, the system creates a calendar event, sends a confirmation email, and pings the business owner in Slack. That is the entire product. I do not build custom apps or dashboards. I connect tools the client already pays for so they stop doing manual data entry.
 
-I look for a task that small businesses perform manually every week. Common examples are:
+## The stack
 
-- Collecting leads from a landing page and entering them into a CRM.
-- Posting daily updates to social platforms.
-- Generating a weekly performance report from Google Analytics.
+- **Form:** Tally or Typeform
+- **Automation:** Make (formerly Integromat)
+- **Calendar:** Google Calendar
+- **Email:** Gmail
+- **Notifications:** Slack
 
-For my first side hustle I focused on real‑estate agents who need a fresh list of new listings each Monday.
+Total monthly tool cost for a basic setup is usually under $30, most of which the client pays directly.
 
-## Tools and Setup
+## How I build it
 
-| Tool | Role | Cost (as of writing) |
-|------|------|----------------------|
-| Carrd | Simple landing page | $19/year |
-| Google Forms | Capture lead data | Free |
-| Make.com | Visual workflow builder | Free tier (up to 1,000 operations/month) |
-| Airtable | Store and sort leads | Free tier |
-| Gmail API (via Google Apps Script) | Send personalized emails | Free |
-| Stripe | Receive payments | 2.9 % + $0.30 per transaction |
+1. **Map the manual process.** I watch the owner handle a lead from form submission to booked appointment. I write down every copy-paste step.
+2. **Build the form.** I create a Tally form that captures name, email, phone, service type, and preferred date.
+3. **Connect Make.** I create a scenario that triggers on form submission. The first module creates a Google Calendar event. The second sends a Gmail confirmation to the lead. The third sends a Slack message to the owner with the lead details.
+4. **Add a delay and reminder.** I add a Make module that sends a reminder email twenty-four hours before the appointment.
+5. **Hand over and document.** I record a five-minute Loom video showing how to edit the scenario and where to find logs if something stops.
 
-I started with the free tiers of Make.com and Airtable to keep overhead low. The landing page links to a Google Form; the form’s webhook URL points to a Make scenario.
+## Pricing and finding clients
 
-## Step‑by‑Step Workflow
+I charge $250 to build the automation and $50 per month for maintenance and monitoring. I find clients in local Facebook groups and by emailing service businesses whose contact forms look like they are not connected to anything. One client usually pays for two to three months of the side hustle in a single setup fee.
 
-1. **Create the form** – fields for name, email, property address, and a checkbox for “interested in a call.”
-2. **Build the Make scenario** – a webhook trigger receives the form submission, parses the JSON, and adds a new record to an Airtable base.
-3. **Add a filter** – only records with the “interested” checkbox are sent to the next step.
-4. **Send the email** – a Google Apps Script attached to the Make scenario pulls the lead’s details, drafts a short email, and sends it through Gmail.
-5. **Log the activity** – the scenario updates a “Contacted” field in Airtable and writes a timestamp to a separate log table.
+## The honest limitation
 
-The whole scenario runs in under a minute for each submission, and I can duplicate it for other niches by swapping the email template and the Airtable fields.
+It is not passive income. APIs change, clients edit their forms and break the connection, and occasionally a webhook stops firing on a Friday evening. You are selling reliability, so you have to be available to fix it, even if you only planned to work on weekends.
 
-## Pricing and Delivery
-
-I charge a flat fee of $150 for a set of 20 leads delivered in a CSV file, plus $10 for each additional lead. The delivery process is:
-
-- Export the Airtable view as CSV.
-- Attach the file to an automated email sent via Gmail.
-- Confirm receipt with the client.
-
-A typical client signs up through the Carrd page, pays via Stripe, and receives the first CSV within 24 hours.
-
-## Honest Limitation
-
-The workflow relies on third‑party APIs (Google Forms, Make.com, Airtable, Gmail). If any of those services change their terms, reduce the free quota, or discontinue the API, the automation may break and require re‑building. This trade‑off means I must monitor the services regularly and be ready to switch tools, which adds a small maintenance overhead.
-
-## Scaling the Side Hustle
-
-- **Reuse templates** – copy the Make scenario, change the form fields, and adjust the email copy for a new niche.
-- **Package the service** – create a short PDF guide that explains the process to clients who want to run it themselves.
-- **Automate invoicing** – use Stripe’s “subscription” feature to bill clients monthly without manual entry.
-
-By keeping the core automation simple and modular, I can add new clients without a proportional increase in effort.
-
-## Final Thoughts
-
-Automation side hustles let you monetize a skill that
+If you can map a repetitive office task and connect three tools with Make, you have a service worth selling. Start with one business, document the build, and repeat the same scenario for the next client.
