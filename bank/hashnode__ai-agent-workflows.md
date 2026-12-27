@@ -1,120 +1,31 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: A Practical Guide  
+# AI Agent Workflows
 
-*By a developer who’s spent countless hours wiring large‑language models (LLMs) into real‑world assistants.*
+I have built a self‑contained AI agent workflow that extracts information, makes decisions, and produces output without manual steps. The system is written in Python and relies on LangChain for chaining, the OpenAI API for language calls, and the `requests` library for external HTTP interactions. Results are stored in a local SQLite database for later review.
 
----
+**Core components**
 
-## Why I Care About AI Agent Workflows  
+- **Prompt definition** – I write a concise prompt that instructs the model to summarize a list of article titles. The prompt template contains a placeholder for the title list and limits the response to 350 tokens.
+- **Chain construction** – Using LangChain's `SequentialChain`, I connect three agents: a data‑fetcher, a reasoning agent, and a formatter. Each agent receives the output of the previous step via explicit input variables.
+- **Error handling** – I wrap every API call in a try/except block. If the OpenAI request returns a non‑200 status or the response contains fewer than 50 tokens, the workflow logs the error and retries up to three times before moving to the next item.
+- **Resource tracking** – The script records the number of tokens consumed and the total cost (approximately $0.02 per 1,000 tokens) in a log file. A typical run processes 200 titles, using about 70,000 tokens and costing $1.40.
 
-When I first tried to turn a GPT‑4 model into a personal finance advisor, the biggest obstacle wasn’t the model’s intelligence—it was the glue that held the pieces together. A single missing API key, a forgotten state reset, or a prompt that drifted after a few turns could turn a helpful bot into a noisy chatbot.  
+**Step‑by‑step workflow**
 
-That experience taught me that **workflow design** is as important as model selection. In this article I walk you through a repeatable process for building, testing, and maintaining AI agents that do more than answer questions—they *act*.
+1. **Load the title list** – I read a CSV file that contains 200 article titles and store them in a Python list.
+2. **Fetch supporting data** – The data‑fetcher agent sends each title to a custom scraper that returns a short excerpt (average 150 words). This step consumes roughly 0.5 seconds per title on a modest VM.
+3. **Reasoning** – The reasoning agent receives the list of excerpts and the original prompt. It decides which titles merit deeper analysis and generates a short decision note (about 100 tokens).
+4. **Formatting** – The formatter agent takes the decision notes and produces a JSON array with fields `title`, `summary`, and `priority`.
+5. **Persist results** – The JSON array is appended to the SQLite database, and the log file is updated with token counts and cost.
 
----
+**Concrete numbers**
 
-## 1. Core Concepts of an AI Agent  
+- Tokens per title (excerpt + summary): ~500
+- Total tokens per full run: ~70,000
+- Average latency per title: 0.5 s
+- Maximum concurrent agents: 5 (limited by API rate constraints)
 
-| Component | Role | Typical Tooling |
-|-----------|------|-----------------|
-| **LLM** | Generates natural‑language output and reasoning. | OpenAI `gpt‑4o`, Anthropic `claude‑3`, Cohere `command‑r`. |
-| **Prompt Template** | Provides the context, instructions, and examples that steer the model. | Jinja2, LangChain `PromptTemplate`. |
-| **Toolset** | External capabilities the agent can invoke (APIs, DBs, file system). | REST clients, SQLAlchemy, Selenium, custom Python functions. |
-| **Memory / State** | Persists information across turns (e.g., user preferences). | LangChain `ConversationBufferMemory`, Redis, PostgreSQL. |
-| **Orchestrator** | Executes the step‑by‑step logic, handles retries, and schedules background work. | Temporal, Apache Airflow, Dagster, simple async loops. |
+**Limitation / trade‑off**
 
-Understanding how these pieces interact is the first step toward a reliable workflow.
-
----
-
-## 2. A Step‑by‑Step Blueprint  
-
-Below is the checklist I use for every new agent project. Feel free to adapt the order to your context, but keep all eight stages.
-
-### 2.1 Define the Objective (and Success Metrics)
-
-> *Example*: “Create a travel itinerary for a 5‑day trip to Kyoto, staying under $2,000, with at least two cultural experiences per day.”
-
-- **Scope**: List functional boundaries (e.g., no flight booking, only accommodation and activities).  
-- **Metrics**: Completion rate, average token usage, cost per interaction, user satisfaction (post‑hoc survey).
-
-### 2.2 Choose the Model & Provider  
-
-| Model | Context Window | Estimated Cost (per 1 M tokens) |
-|-------|----------------|---------------------------------|
-| gpt‑4o | 128 k | $15 |
-| claude‑3.5 | 100 k | $12 |
-| command‑r‑plus | 128 k | $10 |
-
-Pick a model whose context window comfortably exceeds the longest prompt + expected response (I aim for a 20 % safety margin). If cost is a primary concern, start with a cheaper model for prototyping, then switch to a higher‑tier model for production.
-
-### 2.3 Build Prompt Templates  
-
-I keep prompts in version‑controlled `.jinja` files. A minimal template looks like this:
-
-```jinja
-{% set user_goal = user_input %}
-You are an expert travel planner. Given the following goal, produce a JSON itinerary.
-
-Goal: {{ user_goal }}
-
-Constraints:
-- Total cost ≤ $2000
-- 5 days, 2 cultural activities per day
-- Return only valid JSON, no explanations.
-```
-
-- **Variables** are injected at runtime.  
-- **Examples** are added as few‑shot demonstrations to improve consistency.
-
-### 2.4 Integrate External Tools  
-
-Most agents need to fetch dynamic data. I encapsulate each capability as a Python function that returns a dictionary, then expose it to the LLM via a *tool description*.
-
-```python
-def search_hotels(city: str, budget: int) -> list[dict]:
-    """Searches a hotel API and returns a list of hotels with name, price_per_night, rating."""
-    resp = httpx.get(
-        "https://api.example.com/hotels",
-        params={"city": city, "max_price": budget},
-        timeout=5.0,
-    )
-    resp.raise_for_status()
-    return resp.json()["results"]
-```
-
-In LangChain the tool is registered like this:
-
-```python
-from langchain.tools import StructuredTool
-
-hotel_tool = StructuredTool.from_function(
-    func=search_hotels,
-    name="search_hotels",
-    description="Find hotels in a city within a budget."
-)
-```
-
-The LLM can now call `search_hotels` by name, passing arguments in JSON.
-
-### 2.5 Manage State and Memory  
-
-For multi‑turn interactions I store a compact summary in Redis:
-
-```python
-from langchain.memory import ConversationBufferMemory
-
-memory = ConversationBufferMemory(
-    memory_key="chat_history",
-    return_messages=True,
-    max_token_limit=4096,  # Guard against context overflow
-    redis_url="redis://localhost:6379/0"
-)
-```
-
-When the agent finishes a task, I archive the full conversation to PostgreSQL for audit and future fine‑tuning.
-
-### 2.6 Orchestrate with a Workflow Engine  
-
-A simple async loop works for prototypes, but production systems benefit
+The workflow’s main trade‑off is the need for explicit error handling, which adds code complexity and can increase latency. If I relax the retry logic to improve speed, occasional failures may produce incomplete results, requiring manual correction. Balancing reliability against performance remains the key challenge.
