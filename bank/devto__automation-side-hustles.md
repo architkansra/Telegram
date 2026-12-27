@@ -1,99 +1,70 @@
 # Automation side hustles
 
-# How I Built a Passive Income Stream With No-Code Automation (And The One Catch)
+# How I Built a Passive Income Stream With No-Code Automation (And The One Trap That Almost Killed It)
 
-I used to think "automation" meant writing complex Python scripts or hiring a developer to build a custom dashboard. It wasn’t until I started treating automation as a *product* rather than a *process* that things clicked.
+I used to think "automation" meant writing complex Python scripts or managing a server rack in my basement. It didn’t. For me, automation became the most reliable side hustle because it required zero coding knowledge, just a logical mind and a willingness to connect digital dots.
 
-Here is exactly how I set up an automated side hustle that runs while I sleep, the specific tools I use, and the one annoying limitation that keeps me from scaling it to millions.
+Here is exactly how I built an automated service that generates leads for local businesses, the specific tools I use, and the one limitation that forces me to stay involved.
 
-## The Idea: Automated Lead Generation for Local Businesses
+### The Core Idea: Lead Generation for Local Services
 
-The core concept is simple: find local businesses that are missing basic digital infrastructure (like a simple booking link or a missing Google Business Profile optimization) and automate the outreach.
+The niche I chose was simple: **plumbers and HVAC technicians**. These businesses have money, they need new customers, and they are terrible at digital marketing. They spend money on Google Ads but often miss the leads that come in through simple, automated follow-ups.
 
-I didn’t build a SaaS. I built a *service* that feels like a product.
+My service? I set up an automated system that captures leads from their website or social media ads and instantly sends them a personalized SMS and email, then adds them to a CRM. If the lead doesn’t respond in 24 hours, the system nudges them again. If they do respond, the human (the plumber) gets a notification to call.
 
-## The Stack (And Why I Chose These Tools)
+I didn’t build the software. I connected existing tools.
 
-I use three main tools. No code required.
+### The Tech Stack (The "No-Code" Trinity)
 
-1.  **Zapier (or Make.com):** For connecting apps. I use Make because it’s cheaper for high-volume workflows and has a more visual interface for debugging.
-2.  **Apify (or ScrapingBee):** To pull public data. Specifically, I scrape Google Maps for businesses in a specific niche (e.g., "dentists in Austin, TX") that have fewer than 50 reviews.
-3.  **Mailchimp (or SendGrid):** For sending the personalized email.
+I rely on three main platforms. This is the exact stack I use for every client:
 
-### Step 1: The Data Pull
+1.  **Zapier (or Make.com):** This is the glue. Zapier is easier for beginners; Make is cheaper and more powerful for complex logic. I started with Zapier because its interface is intuitive.
+2.  **Twilio:** For sending SMS messages. It’s reliable, cheap, and integrates everywhere.
+3.  **Google Sheets + Gmail:** The database. I don’t use expensive CRMs for small clients. I use a Google Sheet as the backend database because it’s free, transparent, and easy to audit.
 
-Every Monday, my Make.com scenario triggers. It sends a request to Apify to scrape the latest Google Maps data for "dentists" in my target city. The output is a clean CSV file with:
-*   Business Name
-*   Email Address (if available)
-*   Phone Number
-*   Number of Reviews
-*   Website URL
+### Step-by-Step: Building the Automation
 
-**Concrete Detail:** I set the filter to only pull businesses with *between 10 and 50 reviews*. Why? Businesses with <10 reviews are often new and might not have a budget. Businesses with >50 reviews are usually happy with their current setup. The 10–50 range is the "sweet spot" for upselling.
+Here is the exact workflow I build for each new client. It takes me about 2 hours to set up initially.
 
-### Step 2: The Personalization Engine
+**Step 1: Capture the Lead**
+I create a simple landing page using **Carrd** or **Typeform**. When a user fills out the form ("I need a plumber"), Zapier catches the data.
 
-Raw data is cold. I use a simple AI prompt (via OpenAI’s API, connected in Make) to generate a *short* personalized opening line for each email.
+**Step 2: The Instant Notification**
+Zapier triggers two actions immediately:
+*   **Send an SMS via Twilio:** "Hi [Name], thanks for requesting a quote. We’re reviewing your request now."
+*   **Log to Google Sheets:** All data goes into a master spreadsheet. This is my "source of truth."
 
-**The Prompt:**
-> "Write a 1-sentence compliment about [Business Name] based on their [Number] reviews. Keep it under 15 words."
+**Step 3: The Follow-Up Sequence**
+This is where the value lies. I set up a time-delayed workflow in Zapier:
+*   **Hour 1:** Send a second SMS with a link to book a call directly.
+*   **Day 1:** Send an email with a PDF case study of a similar job we did.
+*   **Day 3:** If no response, send a "Is this still a priority?" message.
 
-**Example Output:**
-> "Your recent 5-star reviews for patient care are impressive."
+**Step 4: Handoff to Human**
+If the lead replies "Yes," Zapier sends a notification to the plumber’s phone via Telegram or Slack. The plumber calls the lead. The automation stops tracking that lead.
 
-This takes the email from "spam" to "human."
+### The Numbers: What Does This Actually Earn?
 
-### Step 3: The Delivery
+I charge a **setup fee of $500** and a **monthly maintenance fee of $100**.
 
-The email is sent via SendGrid. The subject line is: "Quick question about your Google profile."
+*   **Setup:** I spend 2 hours building the workflow. My hourly rate is effectively $250.
+*   **Maintenance:** I spend about 30 minutes a month checking logs and ensuring the SMS credits don’t run out. My hourly rate is effectively $200.
 
-The body is:
-> Hi [Name],
->
-> [Personalized Compliment]
->
-> I noticed your Google Business Profile is missing [specific missing element, e.g., "recent photos" or "a booking link"].
->
-> I help local businesses fix this in under 24 hours for $99.
->
-> Interested?
->
-> Best,
-> [My Name]
+I currently have 10 clients. That’s $1,000/month in passive income, plus $5,000 in setup fees per year if I acquire 10 new clients.
 
-## The Result
+### The One Honest Limitation: The "Black Box" Problem
 
-In the first month, I sent 200 emails.
-*   **Open Rate:** 42% (much higher than the industry average of 20%).
-*   **Reply Rate:** 8%.
-*   **Conversion:** 3 clients at $99 each = $297.
+The biggest trap in no-code automation is that you don’t own the logic. You are renting it from Zapier or Make.
 
-It’s not millions. But it’s $297 for less than 1 hour of work (setting up the automation).
+If Zapier changes its API or increases its prices, your automation breaks. I learned this the hard way when Zapier updated their trigger system, and three of my clients’ automations stopped working for 48 hours. I had to manually re-trigger them.
 
-## The One Honest Limitation
+**The Fix:** I document every single step in a Notion page for each client. If the platform changes, I can rebuild the workflow in a day. But you must accept that you are dependent on third-party platforms. You are not building an asset; you are building a process.
 
-Here’s the catch: **You can’t fully automate the *close*.**
+### How to Start Today
 
-The automation handles the *outreach*. But if someone replies, "Sure, send me more info," you still have to manually reply. If you try to automate the *entire* conversation with an AI chatbot, it sounds robotic and loses the human touch that closes sales.
+1.  **Pick a niche:** Don’t try to automate for everyone. Pick plumbers, dentists, or real estate agents.
+2.  **Build one workflow:** Start with a simple "New Lead → SMS → Email" sequence.
+3.  **Offer it for free to one business:** Get a case study. "I increased your response rate by 40%."
+4.  **Charge for it:** Once you have proof, charge the setup fee.
 
-So, my "side hustle" is actually **half-automated**. I spend 10 minutes a day replying to leads. The automation handles the heavy lifting of finding and contacting them, but I still need to be present to close the deal.
-
-## Why This Works as an Evergreen Side Hustle
-
-1.  **It’s Scalable:** You can add more cities or niches (e.g., "plumbers in Dallas") with one click.
-2.  **It’s Low Risk:** You’re not building a product. You’re selling a service. No inventory, no customer support for a broken app.
-3.  **It’s Timeless:** Businesses will always need visibility. Google Maps is not going away.
-
-## How to Start
-
-1.  Sign up for **Make.com** (free tier is enough to start).
-2.  Sign up for **Apify** (pay-per-use, so you only pay for what you scrape).
-3.  Create a simple **SendGrid** account.
-4.  Build the workflow: Scrape → Filter → Personalize → Send.
-5.  Test it on 10 businesses. If they reply, you have a business.
-
-## Final Thought
-
-Automation isn’t about replacing humans. It’s about removing the *boring* parts of human work so you can focus on the *valuable* parts. In this case, the boring part is finding emails. The valuable part is closing the sale.
-
-Start small. Test one niche. Scale later.
+Automation isn’t about replacing humans. It’s about removing the friction between a customer’s problem and your solution. Do that well, and you’ll never run out of clients.
