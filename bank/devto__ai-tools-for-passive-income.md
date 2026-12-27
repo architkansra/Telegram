@@ -1,58 +1,53 @@
 # AI tools for passive income
 
-# How I Use AI Tools to Build Passive Income Streams
+# Building a Passive Income System With AI Tools
 
-I run three small income streams that require less than five hours of maintenance per month after setup. None of them required a large upfront budget, but all of them required upfront work. Here is the exact stack and workflow I use, with the numbers I actually see.
+I started using AI to build income streams that run without daily attention. The goal was not to replace work, but to move the work forward so it pays later. After running these systems for a while, I have settled on three repeatable patterns: written assets, digital templates, and voice-driven content. Each one uses specific tools and follows a set of steps you can copy.
 
-## 1. Niche content sites with AI-assisted writing
+## 1. Write once, monetize repeatedly
 
-I build narrow-content sites around specific problems people search for. My current site covers care guides for low-light houseplants. I do not publish raw AI output. My workflow looks like this:
+I publish niche articles on platforms that handle distribution and payment, such as Medium and Substack. I pick a narrow topic, for example home office ergonomics or personal finance for freelancers, and write product comparisons and how-to guides. Each article contains affiliate links. When a reader clicks and buys, I earn a commission.
 
-- I find keyword opportunities using a free keyword tool, looking for terms with under 500 monthly searches and low competition.
-- I use an AI writing assistant to generate a detailed outline and a first draft based on that outline.
-- I rewrite the introduction, add my own photos, and fact-check every product recommendation before publishing.
-- I publish one article every two days until the site has 40 to 50 posts.
-- I monetize with display ads and affiliate links to products I have personally used.
+My workflow looks like this:
 
-One site reached roughly $300 to $500 per month after about four months of consistent publishing. Maintenance now means updating two or two articles per quarter and checking affiliate links once a month.
+1. Choose a keyword with commercial intent, such as "best standing desk under 400 dollars."
+2. Use an AI writing assistant like ChatGPT or Claude to draft an outline and a first draft of 800 to 1200 words.
+3. Rewrite the introduction and conclusion in my own voice so the piece does not read like generic output.
+4. Add affiliate links to three to five products.
+5. Publish and set the post to evergreen status so it stays visible.
 
-## 2. Digital templates sold through a storefront
+I spend about 90 minutes per article from outline to publish. A single article can earn between 10 and 80 dollars per month depending on traffic and commission rates. The math works when you have twenty to thirty articles in rotation.
 
-I create simple digital products—Notion templates, spreadsheet trackers, and printable planners—and list them on a digital marketplace. AI helps me with the copy and structure, but I build the actual files myself.
+## 2. Sell AI-assisted digital templates
 
-My process:
+I create digital products such as Notion templates, budget spreadsheets, and social media kits. I use AI image generators like Midjourney or DALL-E to make cover art and preview images. I write the copy and structure with an AI writing tool, then assemble the final file in Notion, Google Sheets, or Canva.
 
-- I use AI to draft the sales page copy, email sequence, and FAQ section.
-- I design the template in Notion or Google Sheets, then export it as a PDF or duplicate link.
-- I list the product for $12 to $28 and connect the storefront to Stripe for automatic delivery.
-- I drive traffic through Pinterest pins and short-form videos, both of which I draft with AI and record myself.
+I list these on Gumroad or Lemon Squeezy. Both platforms handle file delivery and taxes, so I do not have to manage customers manually after the listing is live.
 
-A single template priced at $18 has sold between 15 and 30 copies per month with no active promotion after the first six weeks. The trade-off is that digital products face price compression over time, so I add a new product every quarter to keep the average order value stable.
+Example numbers from my own listings:
+- A Notion content planner template priced at 19 dollars.
+- A freelance invoice tracker priced at 12 dollars.
+- I aim for five to ten sales per month per template.
 
-## 3. Faceless short-form video channels
+Once the template is built, the only ongoing work is occasional updates and answering customer questions. The product itself is infinite inventory.
 
-I operate one short-form video channel that explains personal finance concepts in under 60 seconds. I do not appear on camera.
+## 3. Produce voice content without showing your face
 
-My production stack:
+I make short explainer videos and audio articles using AI voice tools such as ElevenLabs or Murf.ai. I write a script, generate the voiceover, and pair it with stock footage or simple animations. I publish to YouTube and enable monetization once the channel meets the platform's requirements.
 
-- I write the script using an AI writing tool, then read it myself into a microphone for the voiceover. Some creators use AI voice synthesis, but I keep my own voice for higher retention.
-- I generate background visuals with an AI image tool and simple motion in a video editor.
-- I publish three videos per week and cross-post them to two platforms.
-- Monetization comes from platform creator funds and affiliate links in the bio.
+My production loop:
+1. Script a five to eight minute video on a specific problem, such as how to set up automatic savings.
+2. Generate the voiceover with an AI voice that matches the tone of the topic.
+3. Edit the video in CapCut or DaVinci Resolve, adding subtitles and background music.
+4. Upload with an SEO-optimized title and description.
+5. Add affiliate links in the description and enable ads.
 
-This channel currently earns between $100 and $250 per month. The income is volatile because it depends on algorithmic distribution, which is why I treat it as a secondary stream rather than a primary one.
+A five-minute video takes me about two hours to produce. It earns money through ad revenue and affiliate links as long as people keep searching for the topic.
 
-## The tools in my stack
+## 4. Connect the tools with automation
 
-- AI writing: one general-purpose large language model for outlines and drafts
-- AI images: one image generation model for thumbnails and blog headers
-- Voice: my own recorded audio, edited in free desktop software
-- Storefront: a digital marketplace with built-in payment processing
-- Site hosting: a low-cost WordPress host with a free theme
-- Analytics: free platform analytics plus a spreadsheet where I log revenue by source
-
-Monthly tool costs stay under $60 total.
+I use Make.com or Zapier to move content between services without manual copying. For example, when I add a new row to a Google Sheet, an automation can send the topic to an AI writing tool, draft a social media post, and schedule it. This removes the daily effort of repurposing content across platforms.
 
 ## The honest limitation
 
-AI accelerates production, but it does not remove the need for quality control. If I publish unedited AI articles or low-effort videos, traffic drops within weeks and rarely recovers.
+AI can draft and assemble, but it cannot build trust
