@@ -3,24 +3,22 @@
 <!-- RESUME:AUTO:START -->
 # Auto resume snapshot
 
-Generated: 2026-12-27T09:24:52.382130+00:00
+Generated: 2026-12-27T11:21:17.431598+00:00
 
 ## Git
 
-- Branch: `vibe/decepticon-self-fix-4b469f`
-- HEAD: `20d60b56469cb1eda0115493b3545ad9d5f013e6`
+- Branch: `vibe/state-sync-self-fix-4b469f`
+- HEAD: `0f53b7bce0ae4866537efca9c1524d5c3c9d1101`
 - Dirty: True
-- Status: M  .github/workflows/bot.yml
-M  RESTORE.md
-M  decepticon_commander.py
-A  decepticon_self_fix.py
-M  executors.py
-A  specs/003-decepticon-self-fix/plan.md
-A  specs/003-decepticon-self-fix/spec.md
-A  specs/003-decepticon-self-fix/tasks.md
-A  tests/test_decepticon_self_fix.py
-M  works.py
-- Recent commits: 20d60b5 Merge pull request #62 from architkansra/vibe/decepticon-commander-4b469f
+- Status: M  RESTORE.md
+M  poster.py
+A  specs/004-state-sync-campaign-poster/plan.md
+A  specs/004-state-sync-campaign-poster/spec.md
+A  specs/004-state-sync-campaign-poster/tasks.md
+MM state_guard.py
+A  tests/test_poster.py
+MM tests/test_state_guard.py
+- Recent commits: 0f53b7b poster autocommit: affiliate_deals tick
 
 ## Rules to apply
 
@@ -157,7 +155,7 @@ Sections: ## R291–R299 CLIP FACTORY end-to-end fix (2026-12-18/19) — join→
 
 - Resume next action: Review uncommitted changes before continuing; preserve unrelated user work.
 - Recorded next_action: Read CHECKPOINT.md pending section
-- Last run: {"report": 1797733484.4035747, "social": 1798336950.1994007, "article": 1798336633.5701659, "devto": 1798352337.97646, "bluesky": 1798352337.97646, "hashnode": 1798352337.97646, "mastodon": 1798356048.6023796, "nostr": 1798349344.0963023, "pinterest": 1798343928.5291321, "medium": 1798343928.5291321, "telegram_channel": 1798352337.97646, "affiliate_deals": 1798352337.97646, "telegraph": 1798349344.0963023, "stars_paid_media": 1798352337.97646, "wordpress": 1798349344.0963023, "buttondown": 1798349344.0963023, "star_subscriptions": 1798342362.0475028, "suggested_posts": 1797632563.9139946, "ads_revenue": 1797632563.9139946, "teepublic": 1798342362.0475028, "itchio": 1798349344.0963023, "apify": 1797635381.6259906, "rapidapi": 1797635381.6259906, "github_sponsors": 1797635381.6259906, "mini_app": 1797635381.6259906}
+- Last run: {"report": 1797733484.4035747, "social": 1798336950.1994007, "article": 1798336633.5701659, "devto": 1798369444.81549, "bluesky": 1798369444.81549, "hashnode": 1798370102.942162, "mastodon": 1798356048.6023796, "nostr": 1798365222.8663156, "pinterest": 1798363417.760082, "medium": 1798363417.760082, "telegram_channel": 1798370102.942162, "affiliate_deals": 1798370102.942162, "telegraph": 1798349344.0963023, "stars_paid_media": 1798352337.97646, "wordpress": 1798349344.0963023, "buttondown": 1798349344.0963023, "star_subscriptions": 1798342362.0475028, "suggested_posts": 1797632563.9139946, "ads_revenue": 1797632563.9139946, "teepublic": 1798342362.0475028, "itchio": 1798349344.0963023, "apify": 1797635381.6259906, "rapidapi": 1797635381.6259906, "github_sponsors": 1797635381.6259906, "mini_app": 1797635381.6259906, "decepticon": 1798365222.8663156}
 - Retry after: {"nostr": 1798254849.795289, "telegraph": 1798348328.7807722, "stars_paid_media": 1798213378.7358007, "bluesky": 1798216422.0201545, "telegram_channel": 1798257903.694978, "hashnode": 1798294955.276434, "affiliate_deals": 1798295375.2897444, "mastodon": 1798356312.0978386, "social": 1798361916.6137648, "article": 1798362453.3711119}
 - Pending proposals: []
 
@@ -165,7 +163,7 @@ Sections: ## R291–R299 CLIP FACTORY end-to-end fix (2026-12-18/19) — join→
 
 - Manual tasks: {"total": 44, "open": 17, "items": [{"id": "setup:clip_pipeline:download fail (7720840170131524878): -dlp/yt-dlp#impersonati", "title": "clip_pipeline: setup/secret fail - download fail (7720840170131524878): -dlp/yt-dlp#impersonation  for information on installing the re", "category": "setup", "since": "2026-12-20T10:10:27Z", "status": "open"}, {"id": "user:e3766f236564", "title": "[live:telegram_channel] Replace embed code with the actual Telegram post text/media from saanchitagents/73, or delete if content cannot be retrieved.", "category": "fix_order", "since": "2026-12-18T16:30:28Z", "status": "open"}, {"id": "user:515e3bdd1d0c", "title": "[live:telegraph] Complete the sentence and ensure the post ends with a coherent concluding statement.", "category": "fix_order", "since": "2026-12-18T16:30:22Z", "status": "open"}, {"id": "user:dd0ea557d188", "title": "[live:github_sponsors] Complete step 5 and any following sections; ensure post has proper ending", "category": "fix_order", "since": "2026-12-17T22:39:33Z", "status": "open"}, {"id": "user:111fe89605ad", "title": "[live:ads_revenue] Remove the post entirely and replace it with a complete, original article if needed.", "category": "fix_order", "since": "2026-12-17T22:38:27Z", "status": "open"}, {"id": "user:e034e9b612c8", "title": "[live:stars_paid_media] Replace the garbled content with a clear, human-written message relevant to the campaign topic.", "category": "fix_order", "since": "2026-12-17T22:34:01Z", "status": "open"}, {"id": "user:1beb38dad869", "title": "[live:star_subscriptions] Re-publish with actual Telegram post content rendered, not raw embed script", "category": "fix_order", "since": "2026-12-17T22:33:51Z", "status": "open"}, {"id": "user:58dd900ef551", "title": "[devto] last post ka link dead/mismatch (HTTP 404) - post delete ya fix + repost karo", "category": "other", "since": "2026-12-17T22:33:37Z", "status": "open"}, {"id": "user:2803c84caba3", "title": "[live:suggested_posts] delete this post immediately as it duplicates content already published elsewhere in the system", "category": "fix_order", "since": "2026-12-17T18:23:53Z", "status": "open"}, {"id": "user:9a955c98630e", "title": "mastodon: setup/secret fail - secrets missing: MASTODON_TOKEN", "category": "setup", "since": "2026-12-15T13:05:12Z", "status": "open"}, {"id": "user:097d8d53381b", "title": "medium: setup/secret fail - secrets missing: MEDIUM_TOKEN", "category": "setup", "since": "2026-12-15T11:10:25Z", "status": "open"}, {"id": "key:medium:MEDIUM_TOKEN", "title": "medium: secret MEDIUM_TOKEN missing - add karo", "category": "key", "since": "2026-12-13T00:32:50Z", "status": "open"}, {"id": "expiry:PINTEREST_TOKEN", "title": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo", "category": "expiry", "since": "2026-12-11T23:07:59Z", "status": "open"}, {"id": "channel_dp", "title": "Telegram channel ki DP banao/set karo", "category": "other", "since": "2026-12-11T23:07:59Z", "status": "open"}, {"id": "subscriber_unlock", "title": "Channel subscriber-unlock monetization setup", "category": "monetization", "since": "2026-12-11T23:07:59Z", "status": "open"}, {"id": "promotion", "title": "Channel/site promotion karo (audience badhao)", "category": "monetization", "since": "2026-12-11T22:14:57Z", "status": "open"}, {"id": "user:ea273f4e5b4f", "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo", "category": "other", "since": "2026-12-11T09:16:06Z", "status": "open"}]}
 - Posting: {"pending_approval": {"id": "clip-f9144a70e8", "campaign_key": "b0614c84-a926-4237-bf28-6ba7f768d436", "campaign": "Reach", "approved": false, "created_at": "2026-12-27T02:26:28.740905+05:30", "card_sent": true, "clip": {"video_id": "7722253294973865229", "url": "https://www.tiktok.com/@lacy/video/7722253294973865229", "status": "ready_to_post"}}, "pending_yt": false, "pending_ig": false, "failed_campaigns": [{"key": "d19077f3-1249-4292-8cd8-efd0a01542bd", "brand": "Global Southing Podcast", "reason": "clip ready nahi tha"}, {"key": "222867c0-d182-4a4a-bfc9-9d30c13b3079", "brand": "Clip Farm", "reason": "clip ready nahi tha"}, {"key": "d193a618-beb1-4add-867d-f458979e9f14", "brand": "The Clip Ship", "reason": "clip ready nahi tha"}, {"key": "aa0b3e29-0080-42c8-9e0d-a1cce1d3a738", "brand": "Clipping Culture", "reason": "clip ready nahi tha"}, {"key": "2b32d783-7b45-40ac-b7aa-127f000e09fa", "brand": "Clipping Culture", "reason": "clip ready nahi tha"}, {"key": "97fc912b-9c74-4b32-91cf-6e944f87f878", "brand": "Eclipse", "reason": "clip ready nahi tha"}, {"key": "2f60ac08-22f0-4143-ac1d-6c63083eb2d0", "brand": "Clip Farm", "reason": "clip ready nahi tha"}], "posted_today": [], "last_post_at": ""}
-- Spec Kit: {"constitution_version": "1.2.0", "feature_pointer": "", "features": [{"directory": "specs/001-cross-sandbox-resume", "spec": true, "plan": true, "tasks_total": 10, "tasks_done": 10}, {"directory": "specs/002-decepticon-commander", "spec": true, "plan": true, "tasks_total": 9, "tasks_done": 9}, {"directory": "specs/003-decepticon-self-fix", "spec": true, "plan": true, "tasks_total": 8, "tasks_done": 8}]}
+- Spec Kit: {"constitution_version": "1.2.0", "feature_pointer": "", "features": [{"directory": "specs/001-cross-sandbox-resume", "spec": true, "plan": true, "tasks_total": 10, "tasks_done": 10}, {"directory": "specs/002-decepticon-commander", "spec": true, "plan": true, "tasks_total": 9, "tasks_done": 9}, {"directory": "specs/003-decepticon-self-fix", "spec": true, "plan": true, "tasks_total": 8, "tasks_done": 8}, {"directory": "specs/004-state-sync-campaign-poster", "spec": true, "plan": true, "tasks_total": 6, "tasks_done": 6}]}
 - Open PRs: {"available": true, "items": [{"number": 54, "title": "Fix clip source reliability and campaign fairness", "isDraft": true, "headRefName": "vibe/clip-source-reliability-697c37", "url": "https://github.com/architkansra/Telegram/pull/54"}, {"number": 19, "title": "Add durable resume setting conventions", "isDraft": true, "headRefName": "vibe/durable-resume-1d32ba", "url": "https://github.com/architkansra/Telegram/pull/19"}, {"number": 18, "title": "Use official YouTube Data API for source metadata", "isDraft": true, "headRefName": "vibe/youtube-data-api-1d32ba", "url": "https://github.com/architkansra/Telegram/pull/18"}, {"number": 15, "title": "Remove suggestion manager and suggestions lane", "isDraft": true, "headRefName": "vibe/remove-suggestions-1d32ba", "url": "https://github.com/architkansra/Telegram/pull/15"}, {"number": 13, "title": "Fix brain daily budget and offline failure cooldowns", "isDraft": true, "headRefName": "vibe/fix-brain-budget-1d32ba", "url": "https://github.com/architkansra/Telegram/pull/13"}, {"number": 4, "title": "merge: reconcile main with default state", "isDraft": true, "headRefName": "vibe/reconcile-main-default-39134a", "url": "https://github.com/architkansra/Telegram/pull/4"}]}
 
 ## Resume instructions
