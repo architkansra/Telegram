@@ -21,12 +21,12 @@
   ],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798377077.1381032,
+    "social": 1798389133.5512712,
     "article": 1798377165.1007428,
     "devto": 1798384769.0591114,
     "bluesky": 1798384769.0591114,
     "hashnode": 1798387429.6881893,
-    "mastodon": 1798373581.8755271,
+    "mastodon": 1798389533.5983822,
     "nostr": 1798380273.048677,
     "pinterest": 1798381007.6016996,
     "medium": 1798381007.6016996,
@@ -47,15 +47,14 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798386129.777095
   },
-  "last_commit": "286627e202a30b7fc620ab7612a1c2bf2ee72c2c",
+  "last_commit": "7d711bbafcdae81264dae377bdb262031186e2a1",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI Agents Planned a Rogue Wedding - WSJ",
-    "until": 1798404456.1258519,
-    "started_by": "devto",
+    "topic": "Asahi Linux Progress Linux 7.4",
+    "until": 0,
+    "started_by": "mastodon",
     "used_by": [
-      "devto",
-      "hashnode"
+      "mastodon"
     ]
   },
   "topic_blocklist": {
@@ -116,7 +115,12 @@
     "undrr-newsletter-ai-early-warning-and-resilient-cities-dkkv": 1798381601.2046854,
     "multimodal-ai-is-emerging-as-an-important-technology-says-ex": 1798382011.4510536,
     "japan-s-word-of-the-year-is-gyurareru-a-term-for-losing-your": 1798385522.3039505,
-    "new-collision-attacks-on-sha-512-37-and-38-step-practical-co": 1798385815.7179544
+    "new-collision-attacks-on-sha-512-37-and-38-step-practical-co": 1798385815.7179544,
+    "ai-agents-planned-a-rogue-wedding-wsj": 1798389204.1200647,
+    "ai-is-testing-zomato-s-app-what-happens-to-india-s-software-": 1798389254.6432772,
+    "no-remedy-no-autonomy-the-revocability-gap-in-india-s-ai-gov": 1798389305.8516011,
+    "ndmc-introduces-ai-education-programme-for-school-students-t": 1798389419.8810287,
+    "asahi-linux-progress-linux-7-4": 1798389533.5955286
   },
   "warmup": {
     "last_run": "2026-12-27 16:25",
@@ -365,8 +369,9 @@
     "date": "2026-12-27",
     "counts": {
       "article": 2,
-      "social": 2,
-      "decepticon": 2
+      "social": 3,
+      "decepticon": 2,
+      "mastodon": 1
     },
     "posted": {
       "article": 2
@@ -378,7 +383,7 @@
       "article": "2026-12-27T13:12:44Z"
     }
   },
-  "heartbeat": 1798386068.332176,
+  "heartbeat": 1798388741.8300872,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798380536.8807578,
@@ -387,7 +392,6 @@
     "bluesky": 1798216422.0201545,
     "telegram_channel": 1798257903.694978,
     "hashnode": 1798294955.276434,
-    "affiliate_deals": 1798295375.2897444,
-    "mastodon": 1798356312.0978386
+    "affiliate_deals": 1798295375.2897444
   }
 }
