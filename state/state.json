@@ -33,11 +33,11 @@
   "last_commit": "836526af67f952163dbc31e31b45ab8a85f926d7",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Build a Rust GPU Driver and Serve Gemma 4 on an RTX 3050, Step by Step [gemma]",
+    "topic": "OpenAI releases AI agent wedding photos and investigation findings - Mashable",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -105,7 +105,8 @@
     "neeti-mohan-questions-using-ai-to-make-music-and-money-witho": 1798375783.2083972,
     "mistral-crash-dynamics-crashtral-physics-foundation-model-mi": 1798377263.8878956,
     "portfolio-museum-night-portfolio": 1798377597.1830027,
-    "build-a-rust-gpu-driver-and-serve-gemma-4-on-an-rtx-3050-ste": 1798377868.4126928
+    "build-a-rust-gpu-driver-and-serve-gemma-4-on-an-rtx-3050-ste": 1798377868.4126928,
+    "openai-releases-ai-agent-wedding-photos-and-investigation-fi": 1798378129.9844987
   },
   "warmup": {
     "last_run": "2026-12-27 13:04",
