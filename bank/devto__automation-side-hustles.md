@@ -1,32 +1,39 @@
 # Automation side hustles
 
-# Leveraging Automation for Passive Income: A Guide to Side Hustles
+# Automating Your Side Hustle Income
 
-As a developer, I've always been fascinated by the potential of automation to free up time and create opportunities for passive income. Over the years, I've experimented with various automation side hustles, and I'd like to share my experiences and insights with you.
+I started my automation side hustle after noticing how many small business owners spent hours manually moving data between spreadsheets, email, and their CRM. By turning those repetitive steps into simple automated workflows, I can earn a reliable supplemental income without needing a full‑time job.
 
-## The Power of Automation
+## Discover the repetitive task  
+I ask prospects what occupies most of their weekly time. Common pain points include:
+- Adding new leads from a Typeform to a Google Sheet and then to a Mailchimp list.  
+- Generating invoices from Airtable rows and sending them via Gmail.  
+- Pulling daily sales data from Shopify and posting a summary in a Slack channel.
 
-Automation has the ability to perform repetitive tasks with precision and speed, allowing you to focus on high-leverage activities that generate more value. For instance, I used to spend hours setting up and maintaining a manual email marketing system. However, I soon realized that automation tools like Zapier and IFTTT could perform these tasks in a fraction of the time and with much greater accuracy.
+## Choose the right tool  
+I evaluate three platforms based on cost, ease of use, and integration breadth:
+1. **Zapier** – $20‑$100 per month for up to 100 tasks; ideal for quick, UI‑driven flows.  
+2. **Make (formerly Integromat)** – $9‑$29 per month for higher task volumes and visual scenario building.  
+3. **Python scripts with Google Apps Script** – free if you already have a Google account; requires coding knowledge.
 
-## My Automation Side Hustle Journey
+For most of my clients, I start with Zapier because it requires no code and offers a free tier for testing.
 
-My journey into automation side hustles began with creating a simple online course on web development using a platform like Teachable or Thinkific. I automated the course sales and email marketing using Zapier and IFTTT, which saved me about 5 hours of work per week.
+## Build the workflow (step‑by‑step)  
+1. **Trigger** – Set a Google Form submission as the trigger.  
+2. **Action 1** – Use Zapier’s “Create Spreadsheet Row” action to log the lead in a Google Sheet.  
+3. **Action 2** – Add a “Find or Create” step in Airtable to match the lead with an existing contact.  
+4. **Action 3** – Include a “Send Email” action that pulls the lead’s details from Airtable and emails a welcome message via Gmail.  
+5. **Action 4** – End with a “Post to Slack” action that notifies the sales team of a new lead.
 
-Next, I shifted my focus to creating a dropshipping store using platforms like Shopify or Oberlo. I used automation tools like Oberlo's automation features and Zapier's integrations to automate product research, order fulfillment, and customer support. This side hustle allowed me to generate a decent passive income, but it required a significant upfront investment of time and money.
+I typically spend **4‑5 hours** from requirement gathering to a functional prototype. After the first client approves, I replicate the scenario for similar businesses, cutting setup time to **2‑3 hours** per additional workflow.
 
-## The Limitation: Scalability
+## Pricing and earnings  
+I charge **$150 per workflow** for a basic, fully tested automation. Most clients need 1‑2 workflows, so a single engagement averages **$300**. With **25 active clients** in my portfolio, my monthly revenue from this side hustle is roughly **$2,000**. I allocate about **5 hours per week** to maintenance, client support, and new project acquisition.
 
-While automation has been a game-changer for my side hustles, there's a limitation to consider. As the scale of your business grows, automation tools can become less effective, and you may need to invest more time in setting up and maintaining them. For example, when I scaled my dropshipping store to handle 500 orders per day, I needed to invest more time in automating and optimizing various processes, which reduced my overall productivity.
+## One honest limitation  
+The biggest trade‑off is the reliance on third‑party platform stability. When Zapier updates its API, a workflow can break overnight, requiring me to rewrite steps and test again. This occasional downtime can delay delivery and adds a maintenance overhead that reduces net profit.
 
-## Tools and Steps to Get Started
+## Why it works long‑term  
+Because the core value is saving hours of manual work, the demand stays steady across industries. Small businesses continually need to connect the tools they already use, and the barrier to entry remains low once the initial learning curve is cleared.
 
-If you're interested in exploring automation side hustles, here are some tools and steps to get started:
-
-1. **Choose a niche**: Select a specific area of interest or expertise to focus on. This could be creating online courses, dropshipping, or affiliate marketing.
-2. **Research automation tools**: Look into tools like Zapier, IFTTT, or Automator that can help you automate various tasks and processes.
-3. **Set up automation workflows**: Use the chosen tools to set up automation workflows that perform repetitive tasks with precision and speed.
-4. **Monitor and optimize**: Continuously monitor your automation workflows and optimize them as needed to ensure maximum efficiency and productivity.
-
-## Conclusion
-
-Automation side hustles have the potential to generate significant passive income, but they require careful planning, research, and execution. By leveraging automation tools and processes, you can free up time and focus on high-leverage activities that create more value. However, it's essential to be aware of the limitations and potential trade-offs, such as scalability and the need for ongoing optimization.
+If you’re comfortable learning a visual automation platform and want a flexible income stream that scales with each new client, this side hustle can fit neatly into a busy schedule while delivering consistent earnings.

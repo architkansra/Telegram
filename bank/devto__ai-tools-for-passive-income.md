@@ -1,34 +1,67 @@
 # AI tools for passive income
 
-# AI Tools for Sustainable Passive Income
+# Building a Passive Income System With AI Tools
 
-I’ve always been skeptical of “set it and forget it” promises. A few years ago, I decided to test whether AI could actually help build income streams that don’t require swapping every hour for a dollar. What follows is what actually worked for me, the tools I keep in the rotation, and the one hard truth I’ve learned along the way.
+I built a small passive income stream using AI tools and digital templates. It took me about six weeks to set up, and now it runs with a few hours of maintenance each month.
 
-### Tools that Stayed in the Rotation
+Here is the exact system I use, including the tools, the numbers, and the one trade-off I accept.
 
-I don’t chase every new release. I stick with tools that have proven reliable for creating reusable assets:
+## The Core Offer
 
-- **Language-model writing assistants** – I use them to draft outlines, fill product descriptions, and generate evergreen blog posts that I later edit and repurpose. The key for me has been treating the output as a first draft, not a finished article.
-- **AI image generation platforms** – I create cover art, template backgrounds, and visual assets for digital products. I’ve found that setting specific parameters and saving prompt recipes gives me consistent results without constant tweaking.
-- **Code-assist tools** – When I’ve wanted to spin up small SaaS prototypes or automation scripts, these have shaved hours off the setup phase. I’m not building production software, but enough to test a concept and potentially sell a minimal viable version.
+I sell digital templates and short guides for freelancers. The specific niche is Notion workspaces for writers and developers. I chose it because the audience already searches for organization tools, and the product costs nothing to reproduce after the first build.
 
-### A Concrete Pipeline I Use
+I do not sell the AI output directly. I use AI to accelerate production, then I edit everything myself before it goes live.
 
-Instead of aiming for a massive launch, I built a small, repeatable process:
+## Tools I Use
 
-1. **Prompt recipe** – I write a short, specific prompt tied to a niche problem (e.g., “A 30-day planner page for freelancers who struggle with time blocking”). I save this prompt in a text file.
-2. **Run and format** – I feed the prompt into the language model, then paste the output into a Notion template I designed once. The template already has headings, checklists, and spacing locked in.
-3. **Export and upload** – One click exports a PDF or Markdown file. I upload it to a low-maintenance storefront I set up years ago.
-4. **Cost** – Each run costs me about $0.02–$0.05 in API fees. I don’t track it obsessively; I just make sure the monthly total stays under what I’d spend on a single coffee run.
+- **Writing and outlining:** ChatGPT for article outlines and first drafts; I rewrite roughly 60 percent of what it produces.
+- **Images:** Midjourney for blog headers and template preview images.
+- **Landing page:** Gumroad to host files and process payments.
+- **Email sequence:** ConvertKit to send a five-email onboarding sequence after someone downloads a free lead magnet.
+- **Design:** Canva for the actual template layouts and PDF checklists.
 
-In the first three months of doing this, I uploaded 12 products. Two of them started generating small but consistent downloads without any paid ads or ongoing effort from me. The others sat as inventory, which brings me to the trade-off.
+Total monthly tool cost: around $75.
 
-### The Honest Limitation
+## The Step-by-Step Process
 
-The main trade-off is that AI-generated content requires editorial oversight. I’ve had products where the AI nailed the structure but missed the nuance of the target audience. A quick read-through and a few tweaks fixed it, but it’s not truly “zero-work.” If you’re looking for completely hands-free income, this model won’t hit that mark. It’s more “low-maintenance than a service business” than “set it and forget it forever.”
+### 1. Validate with search, not assumptions
 
-### What I’d Do Differently
+I start with a keyword phrase I can realistically rank for, such as "Notion template for freelance writers." I check whether people are already buying similar products on marketplaces. If there is existing demand, I proceed.
 
-If I were starting over, I’d focus on one niche and three product types max, rather than spreading across many ideas. I’d also build a simple email capture or follow-up sequence so the initial download leads to something else, even if it’s just a related free resource. The AI handles the heavy lifting of creation; the human part is deciding what to build and how to present it.
+### 2. Generate ten article ideas
 
-If you’re curious about testing this route, I’d suggest picking one tool from the list above, one niche you understand well, and committing to five iterations. Track what sells, what doesn’t, and adjust the prompt recipes accordingly. The system scales only as much as you want it to, and the upfront time investment is entirely within your control.
+I prompt the writing tool with: "List ten specific problems freelance writers face when organizing client work in Notion." I pick the three problems that map directly to my template features.
+
+### 3. Draft content with heavy editing
+
+For each problem, I write a 1,200-word article. I use the AI to generate an outline and a rough first draft, then I rewrite the introduction, add screenshots from my own Notion setup, and remove generic filler. The final draft takes me about 45 minutes per article instead of three hours.
+
+### 4. Build the lead magnet
+
+I create a one-page checklist called "Freelancer Notion Setup Checklist." I draft the checklist items with AI, design it in Canva, and export it as a PDF. This is the free incentive that captures email addresses.
+
+### 5. Set up the product page
+
+On Gumroad, I upload the full Notion template file, write a description based on my best-performing article, and set the price at $19. I connect Gumroad to ConvertKit so buyers are automatically added to my customer list.
+
+### 6. Automate the email sequence
+
+I write five emails using AI drafts, then edit them to sound like me:
+
+1. Welcome and download link for the free checklist.
+2. A case study of how I use the template myself.
+3. Common setup mistakes to avoid.
+4. A limited-time discount for the full template.
+5. Final reminder.
+
+The sequence runs automatically after someone signs up.
+
+### 7. Publish and maintain
+
+I publish one article per week. I spend about three hours on Sunday batching the next week’s drafts and images. Once an article ranks and brings traffic, it continues to send visitors to the landing page without additional work.
+
+## The Numbers
+
+I currently publish four articles per month. My email list grows by roughly 60 to 90 subscribers per month. About 3 percent of list members buy the template within 60 days.
+
+At a $19 price point, this generates between $300 and $600 per month. It is not life-changing income, but it covers my tool subscriptions and several utility bills with very little ongoing effort.
