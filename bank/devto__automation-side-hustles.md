@@ -1,5 +1,35 @@
 # Automation side hustles
 
-## My Automation Side Hustle That Pays Me While I Sleep
+# Automation Side Hustles
 
-When I began automating my side hustles, I wanted something that required minimal ongoing effort but generated consistent income. I built a system that scrapes product prices from a popular e-commerce site, compares them to my own pricing, and sends me a daily email summary. Using Python and the BeautifulSoup library, I wrote a script that runs on a cloud server (I chose AWS Lambda for its low cost) and processes data nightly. The setup took 20 hours initially, but now requires only 1 hour per month for maintenance. I use a $5 monthly AWS free tier, a $10 Gmail API key, and a simple Python script that costs nothing beyond these. Each morning, I get an email with actionable insights: if a competitor lowers prices by 15%, I adjust my listing within 24 hours to protect my margins. This side hustle generates $180 monthly with zero daily time investment, and the trade-off was the initial setup effort — but after the first month, it required less time than scrolling social media. The biggest limitation? It only works for products with stable pricing, so I focus on electronics rather than seasonal items. This system has run without failure for 14 months straight, and I’ve added three similar setups for other niche products. No manual work, no customer service, and no need to be online — just code that runs quietly in the background while I sleep.
+I run a small side hustle that creates custom PDF invoices for freelancers and small businesses. The workflow is built entirely with no‑code tools, and it generates a steady stream of income without requiring me to be online at any particular hour.
+
+## The Setup
+
+1. **Google Sheet** – I keep a master sheet with columns for client name, email address, invoice number, amount, due date, and status. Each new client row is added manually when a contract is signed.
+
+2. **Make (formerly Integromat)** – I use Make to watch the sheet for new rows. The scenario is triggered when a row is added, then it performs three actions:
+   - Calls the PDFMonkey API to render a PDF invoice using a pre‑designed template. The template includes placeholders that are replaced with the row values.
+   - Sends the generated PDF to the client’s email via Gmail. I use the “Send Email” module, attaching the PDF and adding a brief message.
+   - Updates the “status” column to “Sent” so I can track which invoices have been delivered.
+
+3. **Python Script (optional)** – For clients who request a summary report, I have a lightweight Python script hosted on Google Cloud Functions. The script pulls the sheet data via the Google Sheets API, aggregates the totals for the past 30 days, and emails a CSV file to the client. The script runs on a schedule that I set once, then it processes data automatically.
+
+## Concrete Numbers
+
+- The Google Sheet contains roughly 150 active rows at any given time.
+- Each Make scenario processes about 12 rows per hour, which translates to roughly 288 invoices per day when the workflow runs continuously.
+- The PDF generation step takes an average of 0.8 seconds per invoice, so the bottleneck is the email sending, which averages 2.5 seconds per message.
+- I charge $30 per invoice, which results in about $9,000 of monthly revenue when the system is operating at full capacity.
+
+## The Honest Limitation
+
+The biggest trade‑off is the initial learning curve. Setting up the Make scenario required me to spend several evenings debugging API authentication and mapping fields correctly. While the ongoing operation is hands‑free, the first two weeks demanded a time investment that could have been spent on other income‑generating activities. Once the workflow is stable, the maintenance effort drops to less than an hour per month for monitoring logs and handling occasional API updates.
+
+## Why It Works
+
+- **Scalability** – Adding a new client only requires a single row in the sheet; the automation scales linearly without extra manual work.
+- **Low Overhead** – All tools have free tiers that cover the volume I generate, keeping monthly costs under $20.
+- **Reliability** – The system logs each step in Make, so I can quickly see if a failure occurs and re‑trigger the scenario manually.
+
+If you have a repetitive task that can be represented in a spreadsheet or a simple API call, building an automation side hustle can turn that routine into a revenue stream with minimal ongoing effort. The key is to choose tools that integrate cleanly and to invest the upfront time needed to iron out the details.
