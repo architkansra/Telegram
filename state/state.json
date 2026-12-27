@@ -128,10 +128,10 @@
     "designing-a-streaming-folder-vault-in-python-key-commitment-": 1798329593.445656
   },
   "warmup": {
-    "last_run": "2026-12-27 00:04",
-    "spent": 33,
-    "queue_posts": 6,
-    "bank_posts": 6
+    "last_run": "2026-12-27 00:36",
+    "spent": 2,
+    "queue_posts": 1,
+    "bank_posts": 0
   },
   "posting_pause": false,
   "initial_fill_done": true,
