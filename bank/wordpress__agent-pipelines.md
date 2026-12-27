@@ -1,45 +1,51 @@
 # Agent pipelines
 
-# Building a Reliable Agent Pipeline for Online Earning Automation
+# Agent Pipelines
 
-I design agent pipelines that move data from raw offers to actionable earnings reports with minimal manual intervention. The system runs on a Linux server and is containerized with Docker, ensuring consistent execution across environments.
+I design agent pipelines that move data from ingestion to insight without relying on temporal cues. Below is the full workflow I follow, with concrete tools, numbers, and a realistic trade‑off.
 
-## Data Ingestion & Storage  
-- **Source**: Webhooks from affiliate networks deliver JSON payloads.  
-- **Tool**: A lightweight Python script using `requests` pulls the payloads and pushes them into a Redis queue (single‑node, 10 k messages per minute).  
-- **Volume**: Average throughput is 3 k offers per hour, peaking at 7 k during promotional periods.  
-- **Processing**: Each message is validated with a schema check (Python `pydantic`), then written to a PostgreSQL table (`offers_raw`) using `psycopg2`.  
+## Define scope and success metrics  
+I start by writing a short spec that lists the exact input format, the output format, and the key performance numbers I aim for. Typical metrics include:  
+- 1,000 tasks processed per hour  
+- 99.5 % success rate  
+- End‑to‑end latency under 30 seconds  
 
-## Pre‑processing & Feature Engineering  
-- **Cleaning**: Remove duplicate `offer_id` entries (average 0.3 % duplicates).  
-- **Transformation**: Convert timestamp fields to UTC, normalize monetary values, and create categorical encodings for `country` and `device_type`.  
-- **Tool**: `pandas` DataFrames are persisted to a Parquet file (`offers_features.parquet`) stored on an NFS mount (250 GB).  
+## Choose orchestration tool  
+I use Apache Airflow for scheduling because it offers a stable DAG model and built‑in retry logic. I version the DAG files in a Git repository and keep the Airflow configuration in a separate folder.
 
-## Model Training & Evaluation  
-- **Framework**: Scikit‑learn for baseline Gradient Boosting (XGBoost) and TensorFlow for deep learning models.  
-- **Pipeline**: A `sklearn.pipeline.Pipeline` chains a `StandardScaler` with `XGBRegressor` (learning rate 0.01, max depth 6, 200 estimators).  
-- **Training Split**: 80 % of historical data for training, 20 % for validation.  
-- **Metrics**: Root Mean Squared Error (RMSE) and Mean Absolute Percentage Error (MAPE) are logged to Prometheus. Typical validation RMSE is 4.2 % of the target earnings value.  
-- **Iterations**: I run a grid search over `max_depth` (4‑8) and `learning_rate` (0.001‑0.05) using `optuna` (10 trials, 5 min each).  
+## Containerize the environment  
+Each agent runs inside a Docker container built from the `python:3.11-slim` image. I pin the following packages:  
+- `requests==2.31.0`  
+- `pandas==2.2.0`  
+- `celery==5.4.0`  
 
-## Model Deployment  
-- **Container**: A Docker image (≈350 MB) contains the trained model, a FastAPI inference server, and a `uvicorn` worker.  
-- **Orchestration**: Kubernetes Deployment with 3 replicas, each exposing port 8000.  
-- **Autoscaling**: Horizontal Pod Autoscaler triggers at CPU > 70 % or request latency > 50 ms.  
-- **Latency**: Average inference time is 45 ms per offer, well within the 100 ms SLA.  
+The Dockerfile installs the packages, creates a non‑root user, and sets the working directory to `/app`. I tag the image as `myorg/agent‑pipeline:latest`.
 
-## Monitoring & Feedback Loop  
-- **Metrics**: Prometheus collects request count, latency, and error rates; Grafana dashboards display real‑time trends.  
-- **Alerting**: Alertmanager sends Slack notifications when error rate exceeds 0.5 % or latency spikes above 150 ms.  
-- **Feedback**: Predicted earnings are compared against actual payouts (settled weekly). Discrepancies > 10 % trigger a retraining job that re‑ingests the latest 30 days of labeled data.  
+## Set up the queue  
+I deploy RabbitMQ in a single‑node configuration. The queue name is `agent_tasks`. I configure the exchange to be `direct` and route tasks based on a simple priority field. The queue holds up to 10,000 unacknowledged messages before rejecting new publishes, which prevents runaway memory use.
 
-## Human Workflow Integration  
-- **Dashboard**: A simple React front‑end consumes the API, showing key KPIs: daily earnings, pipeline throughput, and model health.  
-- **Alert Handling**: I review Slack alerts, verify data integrity, and manually adjust feature pipelines when new offer types appear.  
+## Implement agent logic  
+In the container, I write a Python module `agent.py` that:  
+1. Consumes a message from RabbitMQ using Celery.  
+2. Parses the JSON payload, validates schema with `jsonschema==4.20.0`.  
+3. Calls an external API (e.g., a data enrichment service) with a timeout of 10 seconds.  
+4. Writes results to a PostgreSQL table `agent_results`.  
 
-## Honest Limitation / Trade‑off  
-The pipeline’s reliance on a fully labeled dataset creates a bottleneck: introducing a new affiliate network often requires manual labeling of several thousand offers before the model can be retrained, slowing rollout. To mitigate this, I accept a modest reduction in model accuracy (≈0.5 % RMSE increase) in exchange for faster adaptation to novel offers, balancing interpretability and time‑to‑value.  
+Error handling is explicit: any exception triggers a retry up to three times, then the message is dead‑lettered to a separate queue `agent_errors`.
 
----  
+## Monitor with metrics  
+I run Prometheus inside the same Docker network and scrape the following endpoints:  
+- `/metrics` from the Airflow webserver (task success/failure counters)  
+- Celery worker metrics (task rate, error count)  
+- RabbitMQ queue length and message rates  
 
-This pipeline delivers a repeatable, observable, and scalable process for converting raw affiliate offers into reliable earnings forecasts, ready to serve as a backup asset for any WordPress‑based online‑earning system.
+Grafana dashboards visualize these metrics in real time, and I set alerts for queue length > 8,000 or worker CPU usage > 85 %.
+
+## Scale horizontally  
+I define a Kubernetes Deployment with a replica count of 4 for the worker pods. Each pod requests 2 CPU cores and 4 GB of memory. I use an HPA (Horizontal Pod Autoscaler) based on the Celery worker queue length, scaling out to a maximum of 12 replicas when demand spikes.
+
+## Test before go‑live  
+I write unit tests for each function using `pytest` and cover 95 % of the code base. Integration tests spin up a temporary RabbitMQ and PostgreSQL container via Docker Compose, then run a full DAG execution to verify end‑to‑end flow. Load tests simulate 2,000 concurrent tasks using a custom script that publishes to the queue.
+
+## One honest limitation  
+Adding more worker replicas improves throughput but increases contention on the RabbitMQ broker, which can raise latency as the queue depth grows. I accept this trade
