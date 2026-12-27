@@ -33,11 +33,11 @@
   "last_commit": "e8f1a7b001182aa42b999c17d463fa492f30d9f7",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Minneapolis biotech startup used AI to slash FDA filing time by 40% cutting comp",
+    "topic": "indian idol winner legends return",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -104,7 +104,8 @@
     "json-huang-an-algorithm-for-parsing-json-on-gpus": 1798404160.2116983,
     "a-minneapolis-freelance-developer-automated-invoice-reconcil": 1798405826.6508038,
     "the-startup-caf-weekly-edition-3-the-holiday-table-community": 1798406155.0441363,
-    "minneapolis-biotech-startup-used-ai-to-slash-fda-filing-time": 1798406596.246683
+    "minneapolis-biotech-startup-used-ai-to-slash-fda-filing-time": 1798406596.246683,
+    "indian-idol-winner-legends-return": 1798406857.6567194
   },
   "warmup": {
     "last_run": "2026-12-27 21:19",
