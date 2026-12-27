@@ -85,21 +85,23 @@ def build_proposal() -> Proposal | None:
         "and any action without a new owner Yes/No approval."
     )
     body = (
-        "# Decepticon commander task\n\n"
+        "# Decepticon self-fix task\n\n"
         f"**Task:** {task['title']}\n\n"
         f"**Category:** {task['category']}\n\n"
-        "Next step requires owner Yes. No Decepticon run starts before approval."
+        "Next step requires owner Yes. Yes = patch/design banakar draft archive karna. No = stop."
     )
     return Proposal(
         id="pending",
         job=WORK_NAME,
-        title=f"Decepticon commander: {task['title'][:80]}",
+        title=f"Decepticon self-fix: {task['title'][:80]}",
         body=body,
         payload={
             "slug": slug,
             "content": body,
             "task_id": task["id"],
             "task": task["title"],
+            "category": task["category"],
+            "stage": "fix-1",
             "instruction": instruction,
         },
         requires_approval=True,

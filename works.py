@@ -1010,6 +1010,7 @@ def record_fingerprint(work: str, content: str) -> bool:
 def build_work_agents(queue, notifier) -> list:
     import executors
 
+    executors.set_approval_context(queue, notifier)
     agents = []
     for work in CATALOG:
         if work.name == "decepticon":
