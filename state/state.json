@@ -34,7 +34,7 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "AI-driven cyberattacks in India cut across sectors in 2026 - BusinessLine",
-    "until": 1798385529.3371694,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
       "devto",
@@ -42,7 +42,6 @@
     ]
   },
   "topic_blocklist": {
-    "trending-tool-alma-ai-agent-harness-and-the-gui-client-for-h": 1798277020.5955565,
     "fear-among-doctors-after-ai-found-to-abandon-medical-advice-": 1798280768.967373,
     "cybersecurity-stocks-rally-up-to-72-in-a-month-on-ai-threat-": 1798281068.4654226,
     "slowing-it-is-extremely-naive-won-t-ever-work-expert-on-ai-t": 1798281559.5794597,
@@ -108,7 +107,8 @@
     "shah-rukh-khan-king-movie": 1798337840.4651744,
     "how-spotting-mistakes-in-an-ai-answer-could-be-a-new-study-h": 1798339183.9648,
     "apos": 1798341612.360492,
-    "cmg-to-unveil-new-ai-technologies-for-media-and-broadcasting": 1798359947.628802
+    "cmg-to-unveil-new-ai-technologies-for-media-and-broadcasting": 1798359947.628802,
+    "ai-driven-cyberattacks-in-india-cut-across-sectors-in-2026-b": 1798366090.057257
   },
   "warmup": {
     "last_run": "2026-12-27 09:42",
