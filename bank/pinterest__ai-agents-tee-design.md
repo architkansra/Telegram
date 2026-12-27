@@ -1,22 +1,61 @@
 # AI agents tee design
 
-# AI‑Powered Tee Design: A Practical Guide
+# AI Agents Tee Design
 
-I begin the AI agents tee design process by selecting a prompt that captures the core visual concept. I craft the prompt in a plain text file, focusing on shape, color palette, and mood. For example: “minimalist mountain silhouette, teal and charcoal palette, negative space for branding”. I keep the wording concise to reduce ambiguity and improve the relevance of the generated output.
+## Overview  
+I create tee designs by pairing a generative AI agent with traditional graphic workflow tools. The process is repeatable, scalable, and works whether the AI model is updated or not, making the content evergreen for any future publication.
 
-Next, I load the prompt into a text‑to‑image model such as Stable Diffusion. I set the canvas size to 1024 × 1024 pixels, which provides enough resolution for both print and digital use. I run the generation with a CFG scale of 7, which balances creativity with adherence to the prompt. Typically, I request 12 variations in one batch; this gives a range of styles without excessive waiting time.
+## Step‑by‑Step Workflow  
 
-After the images appear, I review each thumbnail on a calibrated monitor. I select the three strongest candidates and open them in Adobe Photoshop. In Photoshop, I perform the following concrete steps:
+1. **Define the canvas**  
+   - I set the design size to 3000 × 3000 px at 300 dpi. This resolution ensures crisp printing on both standard and premium tees.  
+   - I create a new transparent PNG file in Photoshop (or the free alternative GIMP) to preserve the alpha channel for later layer work.
 
-1. **Crop** the image to a 4 × 6 inch rectangle, matching the standard printable area for a crew‑neck tee.  
-2. **Adjust contrast** using a curves layer, increasing the dark values by 15 % to enhance silhouette definition.  
-3. **Apply a color overlay** with a blending mode of “Multiply” and an opacity of 85 % to lock the teal and charcoal tones into the design.  
-4. **Add a vector placeholder** for the brand logo using Illustrator, positioning it 1 inch from the bottom hem to maintain visual balance.  
+2. **Gather reference material**  
+   - I collect 5–7 visual references that capture the style I want (e.g., minimalist line art, vintage badge, bold typographic).  
+   - I store these images in a dedicated “References” folder on my cloud drive for easy access.
 
-I export the final artwork as a high‑resolution PNG (300 dpi) and also as a layered PSD for future edits.
+3. **Craft the AI prompt**  
+   - I write a concise prompt that specifies subject, style, color palette, and composition. Example:  
+     ```
+     "A stylized mountain range silhouette, flat vector style, limited to three colors: teal, charcoal, and white, centered composition, no text"
+     ```  
+   - I keep the prompt under 20 words to reduce ambiguity and improve consistency across runs.
 
-The workflow includes a brief manual refinement stage. I spend roughly 20 minutes tweaking line weight and spacing in Illustrator to ensure the design aligns with the brand’s style guide. This step is essential because AI‑generated images can sometimes produce inconsistent line thickness or misaligned elements.
+4. **Generate the base image**  
+   - I use Midjourney (v5) with the “--ar 1:1” aspect ratio flag to match the canvas size.  
+   - I run the prompt three times, saving each output as a separate PNG file. This gives me variation without extra manual editing.
 
-**Honest limitation:** The trade‑off is that AI may generate designs that lack precise brand alignment, requiring additional manual adjustments. While the AI accelerates concept creation, the extra refinement time can offset some of the speed gains.
+5. **Select and refine**  
+   - I open the three outputs in Photoshop and choose the one with the strongest visual balance.  
+   - I mask out any unwanted background elements, adjust hue/saturation, and apply a subtle drop shadow to add depth.  
+   - I keep the refinement steps under 10 minutes per design to maintain efficiency.
 
-Overall, this approach combines rapid AI concept generation with deliberate human‑centered polishing, delivering a tee design that is both distinctive and ready for production.
+6. **Add branding or typography (optional)**  
+   - If the tee includes a brand name or slogan, I add it using a vector‑based font in Illustrator.  
+   - I set the text color to one of the palette colors and align it to the lower third of the design, respecting the 30 % negative space rule.
+
+7. **Export for production**  
+   - I export the final artwork as a PNG with a transparent background and embed an ICC profile (sRGB).  
+   - I also generate a 1‑inch‑high JPG preview for the marketplace listing, ensuring the file size stays under 2 MB.
+
+8. **Upload to a print‑on‑demand platform**  
+   - I create a new product listing on Printful (or Teespring).  
+   - I attach the PNG file, select the “unisex premium cotton tee” option, and set the retail price.  
+   - I schedule the listing to go live immediately, but the design itself remains unchanged for future use.
+
+## Tools & Numbers at a Glance  
+
+| Task | Tool | Key Setting | Time Spent |
+|------|------|-------------|------------|
+| Canvas creation | Photoshop / GIMP | 3000 × 3000 px, 300 dpi, transparent | 2 min |
+| AI generation | Midjourney (v5) | --ar 1:1, 3 variations | 5 min |
+| Image masking & color tweak | Photoshop | Layer masks, Hue/Saturation | 8 min |
+| Typography (optional) | Illustrator | Vector text, 30 % negative space | 4 min |
+| Export & upload | Printful dashboard | PNG (transparent), sRGB | 3 min |
+
+## Honest Limitation / Trade‑off  
+The biggest trade‑off is originality versus speed. While AI agents can churn out dozens of variations in minutes, the resulting designs often lean on common visual tropes that have been over‑used in AI‑generated art. To mitigate this, I manually edit each output, introducing custom line work or hand‑drawn elements that break the generic pattern. This extra manual step adds about 10 minutes per design but preserves a unique aesthetic that differentiates the tee in a crowded market.
+
+## Closing Note  
+By structuring the workflow around concrete dimensions, repeatable prompt syntax, and a limited set of professional tools, I produce tee designs that remain viable long after the AI model’s release cycle changes. The process is transparent, reproducible, and adaptable, making it a reliable backbone for an evergreen AI‑driven apparel business.
