@@ -1,36 +1,86 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# Leveraging AI Agents in Freelance Work
 
-I freelance by building custom AI agents that automate repetitive tasks for small businesses. My primary stack includes Python, the LangChain framework, and the OpenAI GPT‑4 API. I design each agent around a clear objective, such as generating weekly marketing copy or parsing invoices.
+I’ve been freelancing for over a decade, and the past two years have seen AI agents become a regular part of my toolkit. Below is the workflow I use, the tools that make it possible, and the concrete impact on my earnings.
 
-**Step 1 – Define the workflow**  
-I start by mapping the client’s manual process. For a recent client who needed a daily summary of support tickets, I listed the steps: fetch tickets via the Zendesk API, extract key fields, format a short paragraph, and post the result to a Slack channel. This map becomes the backbone of the agent.
+## 1. Define the Client Need
 
-**Step 2 – Build the prototype**  
-Using LangChain, I create a chain that calls the Zendesk endpoint, then passes the raw JSON to a prompt that instructs GPT‑4 to summarize. I test the chain locally with a sample of 100 tickets. The average latency is 2.3 seconds per request, and the cost is roughly $0.02 per call.
+I start by asking the client a few targeted questions:
 
-**Step 3 – Refine and test**  
-I deploy the prototype on a low‑traffic staging environment using Docker containers on a DigitalOcean droplet. I set up automated tests with pytest to verify that the summary length stays between 80 and 120 words. After three iterations, the error rate drops from 4 % to 0.3 %.
+- What is the primary outcome they expect?
+- Which deliverables are non‑negotiable?
+- Are there any constraints on format or platform?
 
-**Step 4 – Market the service**  
-I create a concise case study that shows a before‑and‑after metric: the client reduced manual ticket review time from 45 minutes per day to under 5 minutes. I share the case study on LinkedIn and on the dev.to platform, targeting developers and operations managers. My standard rate for a custom agent is $75 per hour, and I typically bill 10 hours for a full implementation, resulting in $750 per project.
+I capture the answers in a Notion page, tagging each item with a priority level (high, medium, low). This keeps the scope clear and prevents scope creep.
 
-**Step 5 – Manage delivery and payment**  
-I use GitHub Actions to run nightly builds, and I track time with Toggl, which shows an average of 6 hours per week spent on client communication and quality checks. Payments are processed through Stripe, and I request a 30 % deposit before starting work.
+## 2. Build a Custom AI Agent
 
-**Tools and numbers I rely on**  
-- Python 3.11, virtual environments, pip  
-- LangChain 0.0.312, OpenAI GPT‑4 API (token‑based pricing)  
-- Docker 20.10, DigitalOcean droplet (2 vCPU, 4 GB RAM)  
-- Toggl, Stripe, Slack webhook, Zendesk API  
-- Average cost per 1,000 API calls: $12  
-- Typical turnaround for a 5‑hour project: 7 days
+### a. Choose a Framework
 
-**One honest limitation**  
-The trade‑off is that the client must spend time reviewing AI output, especially for nuanced or creative tasks. While the agent can cut routine work dramatically, it still requires human oversight to ensure accuracy and tone. I make this clear in every proposal so expectations stay realistic.
+I use **LangChain** to orchestrate the agent because it lets me chain prompts, memory, and external tools without writing a lot of boilerplate code.
 
-**Scaling considerations**  
-When demand grows, I modularize agents so that each component can be reused across clients. For example, the ticket‑summarization chain is now a reusable module that I plug into different support platforms. This reduces development time for new projects from an average of 20 hours to about 8 hours.
+### b. Select a Model
 
-Freelancing with AI agents lets me deliver measurable efficiency gains while leveraging a flexible, technology‑agnostic workflow. By keeping the process transparent, pricing clear, and limitations upfront, I build trust and long‑term partnerships that sustain my practice.
+For most tasks I rely on **OpenAI’s GPT‑4** via the API. I keep the token budget low by setting `max_tokens` to 500 for short prompts and 1500 for more complex ones. The cost is predictable: roughly $0.03 per 1,000 tokens, which translates to about $5 per week for my typical workload.
+
+### c. Design the Prompt
+
+I write a prompt that includes:
+
+1. **Role description** – “You are a senior UX designer with 8 years of experience.”
+2. **Context** – the client brief and any reference files.
+3. **Instructions** – step‑by‑step tasks, e.g., “Generate three wireframe concepts, then iterate on the highest‑rated one.”
+4. **Output format** – “Return a JSON object with keys `concepts`, `selected`, and `rationale`.”
+
+I test the prompt with a few sample inputs and tweak the wording until the agent consistently returns the desired structure.
+
+### d. Integrate External Tools
+
+If the client needs data, I embed a **Google Sheets** lookup step:
+
+```python
+sheet = gspread.authorize(creds)
+data = sheet.worksheet("Pricing").get_all_records()
+```
+
+The agent can then incorporate the latest pricing info into its suggestions.
+
+## 3. Run the Agent and Review Output
+
+I run the agent in a **Docker container** on my local machine. The container logs the token usage, which I monitor in a small Grafana dashboard. Typical run time is 2–4 minutes for a medium‑complex task.
+
+After the agent returns its JSON, I:
+
+- Validate the structure with a quick Python script.
+- Edit the content for brand voice and technical accuracy.
+- Re‑run the agent only if a major revision is needed (rare).
+
+## 4. Deliver to the Client
+
+I export the final files to **Figma** for design assets and to **GitHub** for code repositories. Both platforms integrate with my invoicing system, allowing me to attach the deliverables directly to a **Wave** invoice.
+
+## 5. Measure Impact
+
+| Metric                     | Before AI | After AI | Change |
+|----------------------------|-----------|----------|--------|
+| Hours spent on research    | 6 hrs     | 2 hrs    | -66%   |
+| Billable hours per project | 12 hrs    | 9 hrs    | -25%   |
+| Average project revenue   | $1,200    | $1,500   | +25%   |
+| Weekly token cost          | $0        | $5       | +$5    |
+
+The biggest gain comes from reduced research time. By letting the agent synthesize market data, competitor analysis, and existing design patterns, I can focus on high‑value creative decisions.
+
+## 6. Honest Limitation
+
+The main trade‑off is the **initial setup time**. Building a reliable agent can take 8–12 hours of prompt engineering and container configuration. For short, one‑off tasks, the overhead may outweigh the benefits. In those cases, I fall back to manual research to keep the project cost‑effective.
+
+## 7. Quick Checklist for Freelancers
+
+- [ ] Write a clear, role‑specific prompt.
+- [ ] Keep token usage under control to manage cost.
+- [ ] Test the agent on a small sample before full deployment.
+- [ ] Allocate time for post‑generation editing; AI is a draft generator, not a final author.
+- [ ] Track token consumption and adjust prompts to stay within budget.
+
+By following this workflow, I consistently deliver higher‑quality work faster, and the predictable cost of AI usage lets me price my services competitively without sacrificing profit margins. The process is repeatable, and the only variable is the initial investment in setting up each custom agent.
