@@ -1,37 +1,120 @@
 # AI agent workflows
 
-# AI Agent Workflows: A Practical Framework for Automation
+# Building Reliable AI Agent Workflows: A Practical Guide  
 
-I spent years debugging why my automations fell apart the moment a model hallucinated a parameter or a network request timed out. What kept them running wasn't fancier models, but a small set of repeatable patterns I now use across different projects.
+*By a developer who’s spent countless hours wiring large‑language models (LLMs) into real‑world assistants.*
 
-## What an "agentic" workflow actually does
+---
 
-At the core, an agent workflow differs from a simple script by three things: memory of past steps, a decision point that chooses the next action, and a way to verify that the action succeeded before moving on. I organize every agent I build around these three pillars, regardless of whether I'm using OpenAI functions, a local LLM, or a hosted platform like LangChain or AutogPT.
+## Why I Care About AI Agent Workflows  
 
-The most common structure I rely on looks like this:
+When I first tried to turn a GPT‑4 model into a personal finance advisor, the biggest obstacle wasn’t the model’s intelligence—it was the glue that held the pieces together. A single missing API key, a forgotten state reset, or a prompt that drifted after a few turns could turn a helpful bot into a noisy chatbot.  
 
-1. **Input parsing** – Extract the user's intent into a small, structured object (usually JSON). I keep a tight schema here; if the LLM can't conform, I fall back to a regex or a simple validator before anything else runs.
+That experience taught me that **workflow design** is as important as model selection. In this article I walk you through a repeatable process for building, testing, and maintaining AI agents that do more than answer questions—they *act*.
 
-2. **Tool selection** – Based on the parsed intent, the agent picks one or more tools. I usually map intent categories to tool names in a dictionary. This keeps the prompt small and the routing deterministic.
+---
 
-3. **Execute & validate** – Run the tool, capture the output, and check it against a success predicate. If the predicate fails, the agent either retries (with a capped attempt count) or surfaces the error to the user.
+## 1. Core Concepts of an AI Agent  
 
-I've found that keeping the "thinking" separate from the "acting" reduces bugs dramatically. The LLM decides *what* to do; a piece of deterministic code does the actual calling.
+| Component | Role | Typical Tooling |
+|-----------|------|-----------------|
+| **LLM** | Generates natural‑language output and reasoning. | OpenAI `gpt‑4o`, Anthropic `claude‑3`, Cohere `command‑r`. |
+| **Prompt Template** | Provides the context, instructions, and examples that steer the model. | Jinja2, LangChain `PromptTemplate`. |
+| **Toolset** | External capabilities the agent can invoke (APIs, DBs, file system). | REST clients, SQLAlchemy, Selenium, custom Python functions. |
+| **Memory / State** | Persists information across turns (e.g., user preferences). | LangChain `ConversationBufferMemory`, Redis, PostgreSQL. |
+| **Orchestrator** | Executes the step‑by‑step logic, handles retries, and schedules background work. | Temporal, Apache Airflow, Dagster, simple async loops. |
 
-## Concrete steps I use to set up a working loop
+Understanding how these pieces interact is the first step toward a reliable workflow.
 
-If you're building from scratch, here's the exact sequence I follow, with specific tools and numbers that have stayed reliable for me:
+---
 
-- **Step 1: Define the schema.** I write a JSON schema that describes the expected input. I use `jsonschema` (Python) or `zod` (JavaScript) to validate before the LLM sees the request. This cuts down on "garbage in, garbage out" issues by roughly 70% in my experience.
+## 2. A Step‑by‑Step Blueprint  
 
-- **Step 2: Build a tool belt.** I pick 3–5 tools that cover 80% of the use cases I need: a calculator, a search API, a file system handler, and a web request wrapper. I keep each tool's interface identical: `name`, `description`, `parameters` (following the function-calling format). This lets me swap models or platforms without rewriting the routing logic.
+Below is the checklist I use for every new agent project. Feel free to adapt the order to your context, but keep all eight stages.
 
-- **Step 3: Write the validation loop.** After each tool call, I check the output against a simple boolean function. Example: "did the web request return a 2xx status?" "does the file exist?" If false, I increment a counter. If the counter hits 3, I stop and report failure. This keeps the loop from spinning endlessly.
+### 2.1 Define the Objective (and Success Metrics)
 
-- **Step 4: Add a fallback prompt.** I keep a one-sentence system message that tells the agent what to do if it hits the retry limit. Something like: "The operation failed after 3 attempts. Summarize what was attempted and ask the user if they'd like to adjust their request."
+> *Example*: “Create a travel itinerary for a 5‑day trip to Kyoto, staying under $2,000, with at least two cultural experiences per day.”
 
-I typically cap the total number of LLM calls per workflow at 7–9. Beyond that, the cost and latency climb faster than the value gained.
+- **Scope**: List functional boundaries (e.g., no flight booking, only accommodation and activities).  
+- **Metrics**: Completion rate, average token usage, cost per interaction, user satisfaction (post‑hoc survey).
 
-## One honest limitation
+### 2.2 Choose the Model & Provider  
 
-The biggest trade-off I've accepted is that these workflows are rigid by design. Because I rely on deterministic validation and a fixed tool set, the agent can't easily handle open-ended tasks that require creative iteration beyond the defined loop. If the user's intent drifts outside the schema, the agent either fails or asks for clarification. I've found this constraint actually
+| Model | Context Window | Estimated Cost (per 1 M tokens) |
+|-------|----------------|---------------------------------|
+| gpt‑4o | 128 k | $15 |
+| claude‑3.5 | 100 k | $12 |
+| command‑r‑plus | 128 k | $10 |
+
+Pick a model whose context window comfortably exceeds the longest prompt + expected response (I aim for a 20 % safety margin). If cost is a primary concern, start with a cheaper model for prototyping, then switch to a higher‑tier model for production.
+
+### 2.3 Build Prompt Templates  
+
+I keep prompts in version‑controlled `.jinja` files. A minimal template looks like this:
+
+```jinja
+{% set user_goal = user_input %}
+You are an expert travel planner. Given the following goal, produce a JSON itinerary.
+
+Goal: {{ user_goal }}
+
+Constraints:
+- Total cost ≤ $2000
+- 5 days, 2 cultural activities per day
+- Return only valid JSON, no explanations.
+```
+
+- **Variables** are injected at runtime.  
+- **Examples** are added as few‑shot demonstrations to improve consistency.
+
+### 2.4 Integrate External Tools  
+
+Most agents need to fetch dynamic data. I encapsulate each capability as a Python function that returns a dictionary, then expose it to the LLM via a *tool description*.
+
+```python
+def search_hotels(city: str, budget: int) -> list[dict]:
+    """Searches a hotel API and returns a list of hotels with name, price_per_night, rating."""
+    resp = httpx.get(
+        "https://api.example.com/hotels",
+        params={"city": city, "max_price": budget},
+        timeout=5.0,
+    )
+    resp.raise_for_status()
+    return resp.json()["results"]
+```
+
+In LangChain the tool is registered like this:
+
+```python
+from langchain.tools import StructuredTool
+
+hotel_tool = StructuredTool.from_function(
+    func=search_hotels,
+    name="search_hotels",
+    description="Find hotels in a city within a budget."
+)
+```
+
+The LLM can now call `search_hotels` by name, passing arguments in JSON.
+
+### 2.5 Manage State and Memory  
+
+For multi‑turn interactions I store a compact summary in Redis:
+
+```python
+from langchain.memory import ConversationBufferMemory
+
+memory = ConversationBufferMemory(
+    memory_key="chat_history",
+    return_messages=True,
+    max_token_limit=4096,  # Guard against context overflow
+    redis_url="redis://localhost:6379/0"
+)
+```
+
+When the agent finishes a task, I archive the full conversation to PostgreSQL for audit and future fine‑tuning.
+
+### 2.6 Orchestrate with a Workflow Engine  
+
+A simple async loop works for prototypes, but production systems benefit
