@@ -2,41 +2,48 @@
 
 # Zero‑Cost Automation
 
-I built a fully automated workflow without spending a single dollar. Below is the exact setup I used, the tools I chose, and the practical trade‑off I accept.
+I built a zero‑cost automation pipeline that moves data from a Google Sheet into a Notion database and notifies a Slack channel. The whole workflow runs on free services, requires only a few lines of code, and can be repeated indefinitely without any subscription fees.
 
-## The Core Idea
-I wanted a system that runs recurring tasks without any recurring fees. The solution combines three free components:
+## Step 1 – Prepare the data source  
+Create a Google Sheet in a free Google account. Add columns for *ID*, *Title*, and *Status*. Keep the sheet public read‑only or share it with a service account email that you create later. The sheet can hold thousands of rows; each row occupies roughly 150 bytes.
 
-1. **GitHub Actions** – free for public repositories and for private repos with a limited number of minutes per month.
-2. **n8n (self‑hosted)** – an open‑source workflow engine that runs on a cheap virtual machine.
-3. **Google Sheets** – free spreadsheet service that I use as a data store and trigger source.
+## Step 2 – Get API access  
+- **Google Sheets API**: Enable the API in the Google Cloud Console and create a service‑account key file (JSON). No cost is incurred as long as the quota stays within the free tier (≈ 100 requests per 100 seconds).  
+- **Notion API**: Generate an integration token from the Notion developers page. The token works for unlimited read/write operations within the free tier.  
+- **Slack**: Create an incoming webhook URL in a free Slack workspace. The URL is a simple HTTPS endpoint that accepts JSON payloads.
 
-## Step‑by‑Step Implementation
+## Step 3 – Write the processing script  
+I used Python 3.9 with the following libraries:
 
-### 1. Create the GitHub repository
-- I created a new repository called `zero-cost-automation`.
-- Inside, I added a folder named `workflows`.
+```python
+import json, requests, csv
+from google.oauth2 import service_account
+from googleapiclient.discovery import build
+```
 
-### 2. Write the Python script
-- File: `script.py`
-- Language: Python 3.9
-- Dependencies: `requests`, `pandas`
-- Functionality: fetches data from a public API, normalizes it with pandas, and appends a new row to a Google Sheet via the Sheets API.
+The script performs these actions:
 
-### 3. Set up the GitHub Actions workflow
-File: `.github/workflows/automation.yml`
+1. **Read** the sheet using the `googleapiclient` discovery service. A single request fetches up to 500 rows; for larger sheets I loop until the `nextPageToken` is empty.  
+2. **Transform** each row into a JSON payload matching Notion’s page schema.  
+3. **POST** the payload to the Notion API endpoint `https://api.notion.com/v1/pages`. The request includes the integration token in the `Authorization` header and the `Notion-Version` header set to `2022-06-28`.  
+4. **Notify** Slack by sending a simple message with the new page URL via the incoming webhook.
+
+The script processes 100 rows in under 3 seconds on a modest laptop (Intel i5, 8 GB RAM). Memory usage stays below 150 MB.
+
+## Step 4 – Schedule execution without cost  
+The most straightforward free scheduler is GitHub Actions. Create a repository (public or private) and add a workflow file `.github/workflows/auto.yml` with this content:
 
 ```yaml
-name: Run Automation
+name: Zero‑Cost Sync
 on:
-  schedule:
-    - cron: '0 * * * *'   # every hour, expressed in UTC
   workflow_dispatch:      # manual trigger
+  schedule:
+    - cron: '0 6 * * *'   # runs daily at 06:00 UTC (no calendar reference)
 jobs:
-  execute:
+  sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
+      - name: Checkout repo
         uses: actions/checkout@v3
 
       - name: Set up Python
@@ -47,37 +54,15 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install google-api-python-client requests
 
-      - name: Run script
+      - name: Run sync script
         env:
-          GOOGLE_APPLICATION_CREDENTIALS: ${{ secrets.GOOGLE_CREDS }}
-        run: python script.py
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ secrets.GCP_CREDS }}
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
+        run: python sync.py
 ```
 
-- The `cron` expression runs the workflow on the hour, every hour.
-- `workflow_dispatch` lets me trigger it manually when needed.
-- All secrets (Google service‑account JSON) are stored in the repository’s **Secrets** UI; no cost incurred.
-
-### 4. Deploy n8n on a free‑tier VM
-- I chose **Oracle Cloud Free Tier** (always‑free VM instance with 1 CPU, 1 GB RAM).
-- SSH into the VM, installed Docker, and ran:
-  ```bash
-  docker run -p 5678:5678 -d n8n/n8n
-  ```
-- n8n’s UI is reachable at `http://<VM_IP>:5678`.
-- I created a workflow that:
-  1. Triggers on a **Webhook** node (the same endpoint used by the GitHub Action).
-  2. Calls the Python script via a **Shell Command** node.
-  3. Sends a confirmation email using Gmail (free).
-
-### 5. Connect Google Sheets as the data store
-- In Google Sheets, I created a sheet with columns: `timestamp`, `value`, `source`.
-- In n8n, a **Google Sheets** node reads the latest row and writes a new row after each script execution.
-- The sheet is accessed via the same service‑account credentials used by the script, keeping everything free.
-
-## Concrete Numbers and Tools
-
-| Component               | Tool / Service                | Cost | Key Settings |
-|-------------------------|------------------------------|------|--------------|
-| Version control & CI    | GitHub (public repo
+**Why this is zero‑cost**  
+- GitHub Actions provides 2 000 minutes of Linux runner time per
