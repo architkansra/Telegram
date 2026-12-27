@@ -1,17 +1,31 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows
+## Building a Reliable AI Agent Workflow
 
-I design AI agent workflows for an automated online-earning system that can be stored as an emergency backup and may be published months later.  
+I have built a reusable AI agent workflow that connects a language model, a data store, and a notification step. The design is independent of any particular model version and works with any API that supports HTTP calls.
 
-I start by defining the core task and breaking it into discrete steps. For example, the workflow I maintain handles user onboarding, data validation, and payout processing.  
+**Define the task**  
+I write a clear prompt that specifies the required output format, for example, a JSON object with fields `summary` and `action`.
 
-I use LangChain to chain together prompts and external tools. Each step is a separate call to the OpenAI API, and I pass the output of one step as input to the next.  
+**Choose the framework**  
+I use LangChain in a Python environment, installing it via pip and importing the necessary classes.
 
-I store intermediate results in a PostgreSQL table, using an auto‑increment id field to track progress. The table schema includes columns for step_name, input_data, output_data, and status.  
+**Set up the LLM call**  
+I create a `ChatOpenAI` instance with a temperature of 0.7 and a maximum token limit of 500. I wrap the call in a `PromptTemplate` that injects the user’s query and the output schema.
 
-I set a timeout of 10 seconds per step, and I log the execution time for each call. The average latency per step is under 2 seconds on my modest VM.  
+**Add data handling**  
+I store intermediate results in a SQLite database using SQLAlchemy. After the LLM returns JSON, I parse the fields, update a `status` column, and write a log entry to a text file for audit purposes.
 
-Cost per 1,000 tokens is about $0.50, which I budget into my ongoing expenses.  
+**Implement the notification step**  
+I configure a Slack webhook URL as an environment variable. When the agent finishes, I send a concise message that includes the `summary` and a link to the stored log file.
 
-A key limitation is that adding more specialized tools increases complexity and can cause the chain to exceed the timeout, so I must prune steps to keep the workflow fast. This trade‑off between flexibility and response time shapes the final design.
+**Test and iterate**  
+I run a series of 50 synthetic queries, verify that each response conforms to the schema, and adjust the prompt engineering accordingly. I also monitor API usage metrics to keep costs predictable.
+
+**Deploy**  
+I package the script into a Docker container, expose port 8000, and run it on a cloud VM that I manage via SSH. The container starts the agent on demand, processes the input, and exits cleanly.
+
+### Honest limitation / trade‑off
+The main trade‑off is cost: each execution incurs API charges proportional to the number of tokens processed, so high‑volume workloads can become expensive. I mitigate this by batching inputs when possible and by setting strict token limits, but the expense remains a constant consideration.
+
+This workflow has proven robust across many use cases, and its modular components make it easy to replace any part without rewriting the whole system.
