@@ -1,43 +1,55 @@
 # Automation side hustles
 
-# Automating Your Side Hustle: A Practical Guide  
+# Automating Side Hustles: A Practical Guide
 
-I started a side hustle that sends automated outreach emails to freelance writers. The whole system runs on a handful of tools and a short Python script, and it now handles the majority of the daily workload.
+I have turned a handful of automation projects into reliable side income. The common thread is identifying a repetitive manual task, selecting the right tool, and delivering a finished solution that saves time for a client or generates recurring revenue for me.
 
-## The Core Workflow  
+## 1. Web‑Scraping Data for Small Retailers  
 
-1. **Lead Capture** – I use a Google Form that feeds directly into a Google Sheet. The sheet acts as the source of truth for new contacts.  
-2. **Data Enrichment** – A Make (formerly Integromat) scenario watches the sheet for new rows. When a row appears, it calls the Clearbit API to append the writer’s email address and company name. This step adds about 5 % more usable data per batch.  
-3. **Email Generation** – The Python script runs on a free-tier AWS Lambda function. It pulls the latest 50 rows, pulls the enriched data from the sheet, and constructs a personalized email using a templated Jinja2 file. The script sends the emails via SendGrid’s API, which costs roughly $20 per month for the volume I handle (about 1,200 emails).  
-4. **Tracking & Logging** – Each sent email writes a line to a separate Airtable base. The base includes columns for the writer’s name, send date, open status, and reply status. I set up an automation in Airtable that flags any email that remains unopened after 48 hours, prompting a follow‑up manually.  
+I built a Python script that scrapes product listings from a niche e‑commerce site and writes the data to a CSV file. The script runs nightly via a simple cron job on a low‑cost VPS.  
 
-## Concrete Numbers  
+- **Tools**: Python 3.11, pandas, requests, BeautifulSoup, Google Sheet API for automatic upload.  
+- **Steps**:  
+  1. Identify the target site and its pagination pattern.  
+  2. Write a loop that requests each page, parses product name, price, and URL with BeautifulSoup.  
+  3. Append each record to a pandas DataFrame.  
+  4. Export the DataFrame to CSV and push it to a Google Sheet using the API.  
+  5. Schedule the script to run after midnight.  
 
-- **Time saved:** The manual process used to take 6 hours per week; the automated flow now averages 1 hour of oversight per week.  
-- **Cost:** Google Sheet (free), Clearbit (first 100 enrichments free, then $0.50 per additional), SendGrid (free tier up to 100 emails, then $20/month), AWS Lambda (free tier covers the compute). Total monthly expense stays under $30.  
-- **Throughput:** The script processes 200 new leads per day without manual intervention.  
+The retailer’s manual data‑entry time dropped from 8 hours per week to under 30 minutes, and I charge $15 per hour of setup plus $5 for ongoing maintenance.
 
-## Steps to Replicate  
+## 2. No‑Code Workflow Automation  
 
-1. **Create a Google Form** that asks for the writer’s name, niche, and preferred contact method.  
-2. **Link the form to a Google Sheet**; enable “Create a new spreadsheet” in the form settings.  
-3. **Set up a Make scenario**:  
-   - Trigger: “Watch rows added to Google Sheet.”  
-   - Action 1: “HTTP request to Clearbit Enrichment API” (use the writer’s name and niche).  
-   - Action 2: “Update the Google Sheet with the new email address.”  
-4. **Write the Python script**:  
-   - Import `boto3` for AWS Lambda, `pandas` for reading the sheet (via the Google Sheets API), and `sendgrid` for sending emails.  
-   - Loop through the new rows, format the email body with placeholders like `{{first_name}}`, and send via SendGrid.  
-   - Append a log entry to Airtable after each send.  
-5. **Deploy the script** to AWS Lambda; set a CloudWatch event to run it daily at a fixed time (e.g., 09:00).  
-6. **Create an Airtable base** with fields for tracking opens and replies; enable the “When a record matches conditions” automation to send a Slack notification for unopened emails.  
+Using Make.com (formerly Integromat), I created a workflow that moves new Typeform submissions into an Airtable base and triggers a Gmail email with a personalized PDF quote.  
 
-## One Honest Limitation  
+- **Tools**: Make.com free tier, Typeform, Airtable, Gmail.  
+- **Steps**:  
+  1. Add a Typeform trigger module.  
+  2. Add an Airtable “Create Record” module that maps form fields.  
+  3. Add a Gmail “Send Email” module with merge tags for the PDF link.  
+  4. Set a filter to only act on submissions marked “new lead.”  
+  5. Turn the scenario on and monitor the run history.  
 
-The biggest trade‑off is the initial learning curve. Setting up the Python script required me to spend roughly 12 hours learning the Google Sheets API, the SendGrid client, and error‑handling for API rate limits. If you’re not comfortable with basic coding, the time investment can feel steep, and any change in the API (e.g., a new version of Clearbit) can break the flow until you update the script.
+The workflow processes roughly 200 submissions each week, and I bill a flat $25 for the initial setup plus $10 per month for monitoring.
 
-## Why It Works  
+## 3. Simple Chatbots for Local Services  
 
-Because the system is built around services that scale automatically, the effort stays constant regardless of how many leads pour in. The automation handles the repetitive tasks, freeing me to focus on crafting the actual message and on the high‑value follow‑ups that convert leads into paid work.  
+I deployed a Dialogflow chatbot for a plumber who wants to answer common questions and book appointments.  
 
-If you’re willing to invest a few hours upfront to wire these components together, the side hustle can run itself for months with minimal ongoing attention.
+- **Tools**: Dialogflow CX, Google Cloud Functions, Twilio SMS.  
+- **Steps**:  
+  1. Define intents for “hourly rate,” “service availability,” and “book now.”  
+  2. Build a webhook in Cloud Functions that checks the plumber’s calendar via an API and returns a booking link.  
+  3. Connect the webhook to the Dialogflow fulfillment.  
+  4. Configure Twilio to forward inbound SMS to the webhook.  
+
+The plumber reports a 40 % reduction in phone inquiries, and I charge $15 per hour of development plus $20 for ongoing intents updates.
+
+## Honest Limitation  
+
+The biggest trade‑off is maintenance. Automated scripts and workflows rely on the stability of the external services they consume. When a website changes its HTML structure or an API deprecates a field, the automation breaks and requires manual adjustments. This means I must allocate time each week to monitor run logs and update selectors, which can erode the time savings I initially promised.
+
+## 4. Getting Started  
+
+1. **Identify a repetitive task** that consumes at least 2–3 hours per week for a client or for yourself.  
+2. **Choose a tool
