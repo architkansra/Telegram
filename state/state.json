@@ -33,11 +33,11 @@
   "last_commit": "c37a75a3bcffb2f510daf9ce009cb1bfc8bc3aa8",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Multimodal AI is emerging as an important technology, says expert - The Hindu",
-    "until": 0,
-    "started_by": "hashnode",
+    "topic": "AI Agents Planned a Rogue Wedding - WSJ",
+    "until": 1798404456.1258519,
+    "started_by": "devto",
     "used_by": [
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {

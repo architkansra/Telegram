@@ -1,33 +1,55 @@
 # AI tools for passive income
 
-# Leveraging AI for Sustainable Passive Income
+# Building a Small Passive Income Stream with AI Tools
 
-I have built a modest passive income stream by combining a content‑driven website with AI‑generated articles, affiliate marketing, and display ads. The system runs continuously with minimal day‑to‑day oversight, allowing earnings to accrue while I focus on other projects.
+I use AI tools to run a content side project that earns money while I am not actively working. It is not fully passive at the start, and it never becomes completely hands-off, but the ongoing time requirement drops to a few hours a week once the system is in place. Below is the exact setup I use, including the tools, costs, and steps.
 
-## Tool stack and costs  
-- **Domain and hosting:** I rent a DigitalOcean droplet for $5 USD per month; the site runs on a LAMP stack.  
-- **AI content generation:** I use the OpenAI API (GPT‑3.5) via the “text‑davinci‑003” model. My typical monthly usage is 500 k tokens, costing roughly $10 USD.  
-- **Image creation:** For accompanying visuals I run Stable Diffusion on a $5 USD per month GPU instance (a single‑GPU VM).  
-- **SEO and keyword research:** I employ Ahrefs’ free keyword explorer for initial research, then refine topics with Surfer SEO’s content planner (subscription $29 USD per month).  
-- **Automation:** I set up Zapier “Zaps” that trigger a GitHub Action to push new markdown files to the repo, which automatically rebuilds the site via Netlify. Social posts are scheduled through Buffer (free tier).  
+## The income model
 
-## Step‑by‑step workflow  
-1. **Niche selection** – I target evergreen topics with steady search volume, such as “home office ergonomics” and “budget travel gear.”  
-2. **Keyword research** – Using Ahrefs, I pull 20–30 long‑tail keywords per month, noting search volume and keyword difficulty.  
-3. **Prompt engineering** – I craft prompts that include the target keyword, desired word count (1500–2000 words), and a brief outline. Example prompt: “Write a 1800‑word article about budget travel gear, include a H2 heading for each category, and embed three affiliate link placeholders.”  
-4. **Content generation** – The API returns the draft in under a minute. I run the output through a quick quality check, correcting factual errors and adding personal anecdotes to avoid generic phrasing.  
-5. **Image production** – I feed the article’s main headings into Stable Diffusion to generate royalty‑free illustrations, saving the files in the `assets/` folder.  
-6. **SEO optimization** – Surfer SEO suggests keyword density, heading structure, and word count; I adjust the draft accordingly.  
-7. **Publishing automation** – A Zapier workflow watches the GitHub repo; when a new markdown file appears, the Netlify build triggers, pushing the article live.  
-8. **Affiliate integration** – I insert affiliate links from Amazon, ShareASale, and CJ Affiliate, using tracking IDs that I monitor in the respective dashboards.  
-9. **Monetization** – Display ads from Media.net are added via an async script; revenue is tracked in the Media.net console.  
+My model combines three layers:
 
-## Revenue snapshot (as of the latest full month)  
-- **Affiliate commissions:** $120 USD  
-- **Ad revenue:** $45 USD  
-- **Total passive earnings:** $165 USD  
+1. **Search-optimized articles** that bring in traffic.
+2. **Affiliate links** inside those articles.
+3. **A low-cost digital product** sold directly to readers.
 
-## Honest limitation / trade‑off  
-The primary trade‑off is the need for ongoing quality control. AI‑generated drafts are often generic and require manual editing to incorporate expertise, personal experience, and accurate data. This editing step consumes time that could otherwise be spent on pure automation, meaning the system is not fully “set‑and‑forget” without some hands‑on work each week.
+AI handles the first drafts, image generation, and some audio work. I handle the strategy, editing, and product placement. Without the human layer, the content is generic and does not convert.
 
-By keeping the tool costs low, automating publishing, and focusing on evergreen topics, the setup delivers a reliable stream of passive income that persists without seasonal fluctuations or reliance on fleeting trends.
+## Tools I actually use
+
+| Purpose | Tool | Approximate monthly cost |
+|---------|------|--------------------------|
+| Writing and outlining | ChatGPT Plus | $20 |
+| Blog images and thumbnails | Midjourney | $10 |
+| Voiceovers for short videos | ElevenLabs | $5 |
+| Keyword research | Ubersuggest | $12 |
+| Digital product delivery | Gumroad | Free (transaction fees apply) |
+| Email sequence | ConvertKit | Free tier |
+
+Total fixed software cost is roughly $47 per month. I only pay for tools after I confirm a niche can support the expense.
+
+## Step-by-step workflow
+
+**Step 1: Pick a narrow niche.**  
+I avoid broad topics like "make money online." Instead, I target something specific, such as "Notion templates for freelance graphic designers" or "Excel macros for small e-commerce shops." Narrow topics have less competition and higher affiliate intent.
+
+**Step 2: Find keywords with commercial intent.**  
+I run keyword research for phrases that include words like "best," "template," "checklist," or "alternative." I look for terms with at least 300 monthly searches and low difficulty scores. If I cannot find five to ten such terms, I abandon the niche.
+
+**Step 3: Generate outlines with AI.**  
+I paste a keyword into an LLM and ask for an article outline with H2 and H3 headings. I request a specific word count, usually 1,200 to 1,800 words, and a tone that is direct and helpful. I never publish the raw output.
+
+**Step 4: Write and heavily edit the draft.**  
+I use AI to draft each section one at a time. Then I rewrite the introduction, add a personal example or case study, fact-check every claim, and insert my own affiliate links. A raw AI article earns almost nothing; an edited article with a clear recommendation can earn affiliate commissions.
+
+**Step 5: Create a simple digital product.**  
+For each niche, I build one product: a PDF checklist, a Notion template, or a short video course. I use AI to write the product copy and structure, then I design the cover in Canva and list it on Gumroad for $9 to $19.
+
+**Step 6: Set up a three-email sequence.**  
+When someone joins the mailing list from a blog post, they receive three automated emails over one week. The first delivers the free lead magnet, the second shares a related case study, and the third offers the paid product. I write these once and reuse them.
+
+**Step 7: Publish and maintain.**  
+I publish one article per week for three months. After that, I shift to updating old articles every quarter and checking affiliate links. Maintenance takes about two hours per week.
+
+## What the numbers look like
+
+In the first month, I usually earn between $0 and $
