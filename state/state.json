@@ -51,14 +51,14 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Claim: AI May Peak In The Next Three Years - Forbes",
-    "until": 1798412525.3226595,
+    "until": 0,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode"
+      "hashnode",
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "a-small-sporting-goods-company-embraces-an-ai-first-culture-": 1798304762.571536,
     "ai-may-have-solved-one-of-math-s-greatest-mysteries-but-no-h": 1798309246.987441,
     "if-ai-is-so-good-why-is-no-one-using-it-eduardo-porter-the-g": 1798309565.224645,
     "6-39-crore-salary-hundreds-of-applicants-a-week-yet-these-ai": 1798309856.6935537,
@@ -123,7 +123,8 @@
     "asahi-linux-progress-linux-7-4": 1798389533.5955286,
     "ai-is-done-waiting-for-your-prompts-heralding-a-new-era-axio": 1798389919.813073,
     "ahmedabad-temperature": 1798390296.3320303,
-    "how-ai-is-changing-kpmg-s-auditing-process-wsj": 1798390645.6072762
+    "how-ai-is-changing-kpmg-s-auditing-process-wsj": 1798390645.6072762,
+    "claim-ai-may-peak-in-the-next-three-years-forbes": 1798392498.9364083
   },
   "warmup": {
     "last_run": "2026-12-27 17:16",

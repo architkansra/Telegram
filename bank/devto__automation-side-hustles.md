@@ -1,72 +1,66 @@
 # Automation side hustles
 
-# I Built 4 Automation Side Hustles — Here's What Actually Paid Off
+# Automating Your Side Hustle Income
 
-I started automating things for fun. Then I noticed people kept asking me to do the same thing for them, and suddenly I had a side income stream. Over the last couple of years I've tried roughly a dozen automation-based side hustles. Four of them stuck. The rest were either too much maintenance or too little demand.
+## Overview
 
-Here's what worked, what didn't, and the honest math behind each.
+I build no‑code automations that turn repetitive tasks into billable services. The work fits into a few hours each week and can be scaled by reusing the same templates for multiple clients.
 
-## 1. Automated Data Entry for Small Businesses
+## Choosing a Niche
 
-**What it is:** I build Python scripts (usually with `pandas`, `openpyxl`, and `selenium` or `playwright`) that pull data from emails, PDFs, or web portals and dump it into a structured spreadsheet or database. A local accountant pays me $150/month per client to automate their data collection. I have 6 clients now.
+I look for a task that small businesses perform manually every week. Common examples are:
 
-**The build:** Most scripts take 4-8 hours to write. I charge $300 setup fee + $50/month maintenance. The ongoing work is maybe 20 minutes per month per client checking logs.
+- Collecting leads from a landing page and entering them into a CRM.
+- Posting daily updates to social platforms.
+- Generating a weekly performance report from Google Analytics.
 
-**Annual revenue:** ~$5,400 (6 clients × $50/month + setup fees from new clients)
+For my first side hustle I focused on real‑estate agents who need a fresh list of new listings each Monday.
 
-**The catch:** When a client's source system changes its UI or export format, the script breaks. This happens every 3-4 months on average. I spend one Saturday a month fixing broken scrapers. That's the trade-off — you're trading one-time effort for recurring fragility.
+## Tools and Setup
 
-## 2. Scheduled Report Generation
+| Tool | Role | Cost (as of writing) |
+|------|------|----------------------|
+| Carrd | Simple landing page | $19/year |
+| Google Forms | Capture lead data | Free |
+| Make.com | Visual workflow builder | Free tier (up to 1,000 operations/month) |
+| Airtable | Store and sort leads | Free tier |
+| Gmail API (via Google Apps Script) | Send personalized emails | Free |
+| Stripe | Receive payments | 2.9 % + $0.30 per transaction |
 
-**What it is:** I built a system using `cron`, `n8n`, and Google Sheets API that generates weekly performance reports for e-commerce store owners. The reports pull from Shopify, Google Analytics, and ad platforms, then email a formatted PDF.
+I started with the free tiers of Make.com and Airtable to keep overhead low. The landing page links to a Google Form; the form’s webhook URL points to a Make scenario.
 
-**Revenue:** $75/month per store. Currently 8 stores.
+## Step‑by‑Step Workflow
 
-**The build:** n8n handles the orchestration nicely. The hardest part was authentication — OAuth tokens for multiple Google accounts expire and need refreshing. I wrote a small Flask app just to handle token refreshes centrally.
+1. **Create the form** – fields for name, email, property address, and a checkbox for “interested in a call.”
+2. **Build the Make scenario** – a webhook trigger receives the form submission, parses the JSON, and adds a new record to an Airtable base.
+3. **Add a filter** – only records with the “interested” checkbox are sent to the next step.
+4. **Send the email** – a Google Apps Script attached to the Make scenario pulls the lead’s details, drafts a short email, and sends it through Gmail.
+5. **Log the activity** – the scenario updates a “Contacted” field in Airtable and writes a timestamp to a separate log table.
 
-**Annual revenue:** ~$7,200
+The whole scenario runs in under a minute for each submission, and I can duplicate it for other niches by swapping the email template and the Airtable fields.
 
-**The catch:** OAuth token management is a nightmare. If you're using n8n or Zapier for this, budget extra time for authentication edge cases. I lost two weeks to debugging a token refresh loop.
+## Pricing and Delivery
 
-## 3. Automated Social Media Cross-Posting
+I charge a flat fee of $150 for a set of 20 leads delivered in a CSV file, plus $10 for each additional lead. The delivery process is:
 
-**What it is:** A tool that takes a single blog post and generates platform-specific formatted versions for Twitter/X, LinkedIn, and Mastodon using OpenAI's API, then schedules them via Buffer.
+- Export the Airtable view as CSV.
+- Attach the file to an automated email sent via Gmail.
+- Confirm receipt with the client.
 
-**Revenue:** I sell access to the tool itself for $15/month. 40 users currently.
+A typical client signs up through the Carrd page, pays via Stripe, and receives the first CSV within 24 hours.
 
-**The build:** Python backend, Flask frontend, OpenAI API calls, Buffer API integration. Took about 30 hours to build. Hosting on a $6/month VPS.
+## Honest Limitation
 
-**Annual revenue:** ~$7,200 (minus ~$400 in API and hosting costs)
+The workflow relies on third‑party APIs (Google Forms, Make.com, Airtable, Gmail). If any of those services change their terms, reduce the free quota, or discontinue the API, the automation may break and require re‑building. This trade‑off means I must monitor the services regularly and be ready to switch tools, which adds a small maintenance overhead.
 
-**The catch:** Social platform APIs change constantly. Twitter's API pricing changes alone have forced me to rewrite the integration twice. This is the highest-maintenance hustle on the list.
+## Scaling the Side Hustle
 
-## 4. Webhook-Based Lead Routing
+- **Reuse templates** – copy the Make scenario, change the form fields, and adjust the email copy for a new niche.
+- **Package the service** – create a short PDF guide that explains the process to clients who want to run it themselves.
+- **Automate invoicing** – use Stripe’s “subscription” feature to bill clients monthly without manual entry.
 
-**What it is:** I built a small service that catches form submissions from various landing pages via webhooks and routes them to the correct Slack channel, CRM, and email sequence based on form fields. Think "Zapier but custom and cheaper for high volume."
+By keeping the core automation simple and modular, I can add new clients without a proportional increase in effort.
 
-**Revenue:** $200/month per client. 3 clients.
+## Final Thoughts
 
-**The build:** FastAPI + Redis queue + Celery for async processing. Deployed on a $12/month VPS. The Redis queue is critical — without it, burst traffic from a viral landing page would drop leads.
-
-**Annual revenue:** ~$7,200
-
-**The catch:** You become on-call. If a lead gets dropped, the client notices immediately and it's your fault. I set up PagerDuty alerts for failed webhook deliveries, but it's still stressful.
-
----
-
-## What Didn't Work
-
-- **Automated resume screening:** Companies were interested but legal/compliance concerns killed every deal.
-- **Crypto arbitrage bots:** Worked for 2 months, then fees ate all profit. Not worth the stress.
-- **Automated SEO content generation:** Google's updates made this unreliable. Clients left within 3 months.
-- **Zapier template selling:** The market is saturated. I made $40 total.
-
-## The Honest Summary
-
-Total annual revenue from these four hustles: roughly $27,000. Time investment: about 8-10 hours per week (mostly maintenance and support, not new builds).
-
-The pattern I noticed: the best automation side hustles solve a **boring, repetitive, high-frequency problem** for a **specific niche**. Not "AI-powered" anything. Not "passive income." Just scripts that save someone 5 hours a week, charged at a fraction of what that time is worth.
-
-If you're starting out, pick one problem you've solved for yourself. Build it cleanly. Find 3 people who have the same problem. Charge them. Iterate.
-
-The hardest part isn't the code. It's finding the 3 people.
+Automation side hustles let you monetize a skill that
