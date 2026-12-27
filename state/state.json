@@ -1,5 +1,5 @@
 {
-  "update_offset": 965744061,
+  "update_offset": 965744075,
   "chat_id": null,
   "pending": [],
   "last_run": {
@@ -27,18 +27,17 @@
     "apify": 1797635381.6259906,
     "rapidapi": 1797635381.6259906,
     "github_sponsors": 1797635381.6259906,
-    "mini_app": 1797635381.6259906
+    "mini_app": 1797635381.6259906,
+    "decepticon": 1798379816.8727982
   },
-  "last_commit": "836526af67f952163dbc31e31b45ab8a85f926d7",
+  "last_commit": "c37a75a3bcffb2f510daf9ce009cb1bfc8bc3aa8",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "UK Pirate Radio \u2013 Archive of British pirate radio stations",
-    "until": 1798399999.3700204,
-    "started_by": "medium",
+    "topic": "UNDRR Newsletter: AI, early warning and resilient cities - DKKV",
+    "until": 1798401785.8011642,
+    "started_by": "nostr",
     "used_by": [
-      "medium",
-      "devto",
-      "hashnode"
+      "nostr"
     ]
   },
   "topic_blocklist": {
@@ -108,7 +107,8 @@
     "portfolio-museum-night-portfolio": 1798377597.1830027,
     "build-a-rust-gpu-driver-and-serve-gemma-4-on-an-rtx-3050-ste": 1798377868.4126928,
     "openai-releases-ai-agent-wedding-photos-and-investigation-fi": 1798378129.9844987,
-    "godfather-of-ai-warns-world-risks-a-very-bleak-future-if-ai-": 1798378276.9747677
+    "godfather-of-ai-warns-world-risks-a-very-bleak-future-if-ai-": 1798378276.9747677,
+    "uk-pirate-radio-archive-of-british-pirate-radio-stations": 1798380185.798372
   },
   "warmup": {
     "last_run": "2026-12-27 13:56",
@@ -357,7 +357,8 @@
     "date": "2026-12-27",
     "counts": {
       "article": 2,
-      "social": 2
+      "social": 2,
+      "decepticon": 1
     },
     "posted": {
       "article": 2
@@ -369,10 +370,10 @@
       "article": "2026-12-27T13:12:44Z"
     }
   },
-  "heartbeat": 1798376650.2681894,
+  "heartbeat": 1798379774.9296958,
   "pending_reminders": {},
   "retry_after": {
-    "nostr": 1798254849.795289,
+    "nostr": 1798380536.8807578,
     "telegraph": 1798348328.7807722,
     "stars_paid_media": 1798213378.7358007,
     "bluesky": 1798216422.0201545,
