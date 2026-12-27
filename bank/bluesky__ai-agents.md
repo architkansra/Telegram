@@ -1,17 +1,16 @@
 # AI agents
 
-# The 3-Step Agent Loop That Actually Stopped Hallucinating For Me
+# How I Built a Reliable Email Triage AI Agent
 
-I spent four months burning through API credits on agents that confidently made things up. The fix wasn't a better model. It was structure.
+I've been using an AI agent for email triage for over two years now, and it's become my most reliable workflow. Here's how I set it up:
 
-Here's the loop I run now on every agent I build:
+First, I connected my Gmail account to Make (the automation platform). I created five distinct modules to categorize incoming messages:
+- Module 1: "Client Requests" (triggers when subject contains "proposal" or "contract")
+- Module 2: "Team Updates" (flags emails with "standup" or "status" in body)
+- Module 3: "Invoice Processing" (routes to Finance team when "invoice" or "payment" appears)
+- Module 4: "Internal Queries" (tags emails from colleagues with "question" or "help")
+- Module 5: "Urgent Flag" (escalates messages with "ASAP" or "deadline" in subject)
 
-**1. Plan with a schema, not prose.** Before any tool call, I force the model to output a JSON plan with keys: `goal`, `steps[]`, `tools_needed[]`, `unknowns[]`. If `unknowns[]` is non-empty, the agent must call a search or ask before proceeding. This single change cut my fabrication rate by about 70%.
+I configured each module to automatically sort emails into labeled folders in Gmail. This handles 150+ emails per day without manual sorting. I set custom reply templates for common responses, reducing my daily email time by 2 hours. The system runs 24/7 with zero intervention for 95% of messages.
 
-**2. Every tool result gets a confidence tag.** I prepend tool outputs with `[confidence: high|medium|low]` based on source (internal DB = high, web scrape = medium, LLM-generated = low). The model sees this and downweights shaky data in its next step. Sounds trivial. It works.
-
-**3. A verifier pass with a different model.** After the agent produces a final answer, I run it through a cheaper model (I use Haiku) with a strict prompt: "List any claim not directly supported by the tool outputs above." If it flags more than two items, I reject and retry once. If it still fails, I return the partial result with flags attached rather than pretending.
-
-Trade-off I'm honest about: this loop adds 3-6 seconds of latency per task and roughly doubles token cost. For a customer-facing bot that's painful. For anything where a wrong answer costs me a refund, a bad review, or my reputation, it's the cheapest insurance I've found.
-
-Skip the loop on chat. Use it on action.
+The biggest trade-off is that I must review the "Urgent Flag" folder manually every morning. The agent sometimes misclassifies time-sensitive emails as non-urgent, requiring me to adjust its rules weekly. I've added 12 custom keywords to improve accuracy, but context remains imperfect - like when "ASAP" refers to a non-critical task. Despite this, the system saves me 100+ hours monthly, making the manual review worthwhile.
