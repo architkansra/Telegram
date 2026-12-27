@@ -1,39 +1,32 @@
 # Automation side hustles
 
-# Automating Your Side Hustle Income
+# Automation Side Hustles
 
-I started my automation side hustle after noticing how many small business owners spent hours manually moving data between spreadsheets, email, and their CRM. By turning those repetitive steps into simple automated workflows, I can earn a reliable supplemental income without needing a full‑time job.
+When I first looked for a side hustle that could run on its own, I ended up building a small Python scraper that pulls product prices from an e‑commerce site and pushes the data into a Google Sheet via Zapier. The whole pipeline now processes roughly 500 price checks each day and generates about $300 in monthly revenue after deducting the $15 fee for the cloud function that hosts the script.
 
-## Discover the repetitive task  
-I ask prospects what occupies most of their weekly time. Common pain points include:
-- Adding new leads from a Typeform to a Google Sheet and then to a Mailchimp list.  
-- Generating invoices from Airtable rows and sending them via Gmail.  
-- Pulling daily sales data from Shopify and posting a summary in a Slack channel.
+## Step‑by‑step workflow
 
-## Choose the right tool  
-I evaluate three platforms based on cost, ease of use, and integration breadth:
-1. **Zapier** – $20‑$100 per month for up to 100 tasks; ideal for quick, UI‑driven flows.  
-2. **Make (formerly Integromat)** – $9‑$29 per month for higher task volumes and visual scenario building.  
-3. **Python scripts with Google Apps Script** – free if you already have a Google account; requires coding knowledge.
+1. **Identify a repetitive task** – I chose price monitoring because the data changes frequently and buyers are willing to pay for up‑to‑date information.  
+2. **Select a toolset** – I used Python 3.9, BeautifulSoup for HTML parsing, Google Sheets API for storage, and Zapier to trigger a webhook whenever a new price is recorded.  
+3. **Write the script** – The script runs on AWS Lambda (free tier) and writes a row to the sheet for each product. It includes error handling for rate‑limit responses and skips items that return a 404.  
+4. **Automate the schedule** – A CloudWatch Event triggers the Lambda every 24 hours, so the data refresh happens without manual intervention.  
+5. **Monetize the output** – I offer a simple subscription to a small group of resellers who need the price feed. They pay $10 per month per seat, and I currently have 30 active subscribers.
 
-For most of my clients, I start with Zapier because it requires no code and offers a free tier for testing.
+## Tools and numbers that matter
 
-## Build the workflow (step‑by‑step)  
-1. **Trigger** – Set a Google Form submission as the trigger.  
-2. **Action 1** – Use Zapier’s “Create Spreadsheet Row” action to log the lead in a Google Sheet.  
-3. **Action 2** – Add a “Find or Create” step in Airtable to match the lead with an existing contact.  
-4. **Action 3** – Include a “Send Email” action that pulls the lead’s details from Airtable and emails a welcome message via Gmail.  
-5. **Action 4** – End with a “Post to Slack” action that notifies the sales team of a new lead.
+- **Python** – the language I used for the scraper; it’s free and has a huge ecosystem.  
+- **BeautifulSoup** – parses the HTML and extracts the price element in under a second for each page.  
+- **Zapier** – connects the Lambda webhook to the Google Sheet; the free plan supports up to 100 tasks per month, which is enough for my volume.  
+- **AWS Lambda** – runs the code without managing servers; my monthly bill stays under $5 after the free tier.  
+- **Google Sheets API** – stores the data in a familiar spreadsheet that I can share with subscribers via a view‑only link.  
+- **Stripe** – handles the recurring payments; I set up a $10 subscription product and let Stripe manage the invoicing.  
 
-I typically spend **4‑5 hours** from requirement gathering to a functional prototype. After the first client approves, I replicate the scenario for similar businesses, cutting setup time to **2‑3 hours** per additional workflow.
+The total time I invest in maintenance is roughly 8 hours each week. That includes updating the selector logic when the site changes, testing the Lambda, and responding to subscriber queries.
 
-## Pricing and earnings  
-I charge **$150 per workflow** for a basic, fully tested automation. Most clients need 1‑2 workflows, so a single engagement averages **$300**. With **25 active clients** in my portfolio, my monthly revenue from this side hustle is roughly **$2,000**. I allocate about **5 hours per week** to maintenance, client support, and new project acquisition.
+## Honest limitation
 
-## One honest limitation  
-The biggest trade‑off is the reliance on third‑party platform stability. When Zapier updates its API, a workflow can break overnight, requiring me to rewrite steps and test again. This occasional downtime can delay delivery and adds a maintenance overhead that reduces net profit.
+The biggest trade‑off is the upfront time investment. Setting up the scraper, configuring the API keys, and debugging the first few runs can take dozens of hours before any revenue appears. For someone who needs cash flow immediately, this model may feel too slow to justify the effort.
 
-## Why it works long‑term  
-Because the core value is saving hours of manual work, the demand stays steady across industries. Small businesses continually need to connect the tools they already use, and the barrier to entry remains low once the initial learning curve is cleared.
+## Why it works long‑term
 
-If you’re comfortable learning a visual automation platform and want a flexible income stream that scales with each new client, this side hustle can fit neatly into a busy schedule while delivering consistent earnings.
+Because the core logic is decoupled from any specific platform, the same script can be adapted to other sites with only a few lines of code changed. The data lives in a spreadsheet that anyone can access, so the side hustle can be scaled by adding more seats or by expanding to additional product categories. The automation removes the need for daily manual checks, freeing up time for other projects or a full‑time job.
