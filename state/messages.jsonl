@@ -1,5 +1,3 @@
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1774 -> 1691 chars)", "ts": "2026-12-27T00:54:37Z"}
-{"type": "gate_reject", "id": "telegram_channel", "work": "telegram_channel", "detail": "final gate reject (topic: AI agents) - post BLOCK", "ts": "2026-12-27T00:54:44Z"}
 {"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI agents", "ts": "2026-12-27T00:54:44Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI agents", "ts": "2026-12-27T00:54:44Z"}
 {"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-27T00:54:44Z"}
@@ -398,3 +396,5 @@
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-27T04:33:26Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T04:33:58Z"}
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation", "ts": "2026-12-27T04:33:58Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T04:34:30Z"}
+{"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agents tee design", "ts": "2026-12-27T04:34:30Z"}

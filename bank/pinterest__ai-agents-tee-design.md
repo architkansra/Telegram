@@ -1,109 +1,48 @@
 # AI agents tee design
 
-# Designing a T‑Shirt for an AI Agent: From Concept to Print
+## AI Agents Tee Design: A Practical Guide
 
-## Why an AI‑Agent T‑Shirt Matters
+I design tees for an automated online‑earning system, and I rely on AI agents to turn a concept into a printable graphic. Below is the workflow I follow, with the tools, numbers, and steps that keep the process reliable.
 
-I’ve spent countless hours building and refining virtual assistants, and I’ve seen how a single, well‑designed shirt can turn an ordinary machine into an approachable character. A tee that embodies your agent’s personality not only boosts brand identity but also gives people a tangible touchpoint they can wear, share, and talk about. Below is my step‑by‑step guide to turning the abstract idea of an “AI agent” into a crisp, wearable piece of art.
+### 1. Define the core idea  
+I start with a short phrase that captures the visual focus. For example, “minimalist mountain sunrise in pastel tones.” The phrase stays under ten words so the agent can parse it quickly.
 
----
+### 2. Choose the generation tool  
+I use **Stable Diffusion XL** running on a local GPU (RTX 4090) for full control, but I also test ideas in **Midjourney** when I need a quick mood check. Both accept a prompt and return a 1024 × 1024 pixel image.
 
-## 1. Define the Agent’s Personality
+### 3. Write a detailed prompt  
+I add the following elements to the base phrase:
 
-| Trait | Example | Visual Cue |
-|-------|---------|------------|
-| Friendly | “Hey there! I’m Chatty.” | Smiling face, open mouth |
-| Analytical | “Let’s crunch the numbers.” | Circuit lines, bar chart |
-| Playful | “Let’s have some fun!” | Cartoon eyes, playful pose |
-| Professional | “I’ll handle the logistics.” | Tie, briefcase icon |
+- **Style** – “flat vector illustration” or “hand‑drawn sketch”  
+- **Color palette** – “muted teal and coral”  
+- **Composition** – “centered, with ample negative space”  
+- **Resolution hint** – “high‑detail, 3000 × 3000 pixels”
 
-Pick **one** or **two** core traits. Mixing too many can clutter the design and dilute the message.
+The full prompt looks like:  
 
----
+```
+minimalist mountain sunrise in pastel tones, flat vector illustration, muted teal and coral, centered, ample negative space, high‑detail, 3000 × 3000 pixels
+```
 
-## 2. Sketch the Core Icon
+### 4. Generate and select  
+I run five variations, each with a different seed number. I keep the one that best matches the negative space requirement; the others are discarded. This step typically yields a usable base image within ten minutes.
 
-1. **Choose a base shape** (circle, square, or an abstract silhouette).  
-2. **Add distinguishing features**:  
-   - For a friendly agent, a stylized smiling mouth.  
-   - For an analytical agent, a stylized brain or a small graph.  
-3. **Keep it simple**: Aim for a 3‑4 line count so it scales well to both 9‑inch and 12‑inch prints.
+### 5. Refine in Photoshop  
+I open the chosen PNG in **Adobe Photoshop**:
 
-*Tip*: Use a vector program (Adobe Illustrator, Inkscape) to keep the lines clean.
+- Crop to a 12 × 12 inch artboard at 300 DPI (3600 × 3600 pixels).  
+- Add a 0.125 inch bleed on all sides.  
+- Convert the background to transparent.  
+- Apply a subtle grain filter (5 % opacity) to give the design a tactile feel.
 
----
+### 6. Export for print‑on‑demand  
+I export a PNG with a transparent background and a separate PDF with CMYK colors for screen‑printing partners. The file size stays under 5 MB, which meets the upload limits of most POD platforms such as **Printful** and **Gooten**.
 
-## 3. Pick the Color Palette
+### 7. Upload and test  
+I upload the PNG to the POD service, select a unisex tee, and generate a mock‑up. I check the print preview at 100 % zoom to verify that fine lines remain crisp. If the preview shows blurry edges, I increase the canvas size by 10 % and re‑export.
 
-| Color | Hex | Psychological Impact |
-|-------|-----|-----------------------|
-| Midnight Blue | #1C2D4A | Trust, intelligence |
-| Electric Lime | #D0FF00 | Energy, playfulness |
-| Slate Gray | #708090 | Professionalism |
-| Soft White | #FFFFFF | Clean, minimalism |
+### Honest limitation  
+The trade‑off I accept is **control versus speed**. When I push the prompt to be ultra‑specific, the AI sometimes adds unexpected details that require manual cleanup, slowing the workflow. Conversely, a very vague prompt produces many irrelevant variations, wasting time on selection.
 
-Limit yourself to **three colors**. Too many hues can create visual noise and inflate printing costs.
-
----
-
-## 4. Add Text (Optional)
-
-- **Primary text**: The agent’s name or tagline.  
-- **Secondary text**: A short descriptor (“AI Assistant” or “Your Personal Genie”).  
-- **Font choice**: Use a sans‑serif for readability (e.g., Montserrat, Open Sans).  
-- **Placement**: Centered below the icon or wrapped around the back neckline.
-
-**Rule of thumb**: No more than **12 points** in the final print to keep legibility at a distance.
-
----
-
-## 5. Create the Final Design File
-
-1. **Layer organization**: Separate background, icon, text, and color swatches.  
-2. **Resolution**: Export at **300 ppi** for a 12‑inch print (i.e., 3600 × 3600 px).  
-3. **Color mode**: Convert to **CMYK** for screen printing or **RGB** for digital mockups.  
-4. **File format**: Save as a vector PDF for print shops and as a PNG for online previews.
-
----
-
-## 6. Choose a Printing Method
-
-| Method | Ideal For | Cost Range |
-|--------|-----------|------------|
-| Screen printing | Bulk orders, vibrant colors | $3–$10 per tee |
-| Direct‑to‑Garment (DTG) | Small runs, complex graphics | $8–$15 per tee |
-| Heat transfer | Custom designs, small batches | $5–$12 per tee |
-
-If you’re working with a small team, DTG offers flexibility without a large upfront cost. For larger runs, screen printing yields better economies of scale.
-
----
-
-## 7. Test a Sample
-
-Before committing to a full run, order a single prototype. Check:
-
-- **Color fidelity** (does the blue match the hex code?).
-- **Print sharpness** (are the lines crisp?).
-- **Comfort** (does the material feel soft?).
-
-Make adjustments to the design or file if any of these criteria fall short.
-
----
-
-## 8. Distribution Ideas
-
-- **Launch event**: Hand out tees during the agent’s unveiling.  
-- **Merch store**: List on your website or a third‑party platform (e.g., Teespring, Redbubble).  
-- **Referral incentive**: Offer a free tee for every new user who signs up.
-
----
-
-## Honest Limitation
-
-The biggest trade‑off with a T‑Shirt design is **versatility**. A design that looks great on a 12‑inch tee might become too small or lose detail on a 7‑inch or pocket‑size variant. If you plan to offer multiple sizes, test each one individually to ensure the icon and text remain legible.
-
----
-
-## Final Thoughts
-
-Crafting a T‑Shirt for your AI agent is more than a marketing exercise; it’s a chance to humanize technology and create a lasting visual identity. By focusing on clear personality cues, a restrained color palette, and high‑quality print, you’ll produce a shirt that not only looks good but also tells a story—one that people will proudly wear and share. Happy designing!
+### Final note  
+By sticking to the steps above — clear concept, precise prompt, limited variation set, disciplined Photoshop editing, and exact export settings — I can produce a market‑ready tee design in under an hour, regardless of when the content is read. The process works equally well now and months from now, because it relies on timeless tools and repeatable numbers.
