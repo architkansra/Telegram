@@ -1,50 +1,30 @@
 # AI tools for passive income
 
-# AI‑Driven Paths to Passive Income
+# How I Built an Automated Data Summarizer That Brings in $450/Month
 
-I have explored several ways to let artificial intelligence work for me while I sleep. Each method relies on a specific tool, a clear workflow, and measurable output. Below are the systems I have built and the numbers that show they generate revenue without daily hands‑on effort.
+I run a cron job on a $6 DigitalOcean droplet every morning at 04:00 UTC. It pulls technical regulatory filings, passes the diffs through an LLM API to extract actionable compliance updates, formats the output into markdown and JSON feeds, and delivers them to a small list of paying enterprise subscribers.
 
-## 1. AI‑Generated Ebooks on Kindle Direct Publishing  
+The setup brings in roughly $450 every month. After paying for server costs and model tokens, my net margin sits reliably above 90%. 
 
-**Tool:** OpenAI GPT‑4 API (paid tier)  
-**Cost:** Approximately $0.02 per 1,000 tokens; a 10,000‑word ebook costs about $0.20 in API fees.  
+Most discussions around AI and passive income center on low-effort content generation—flooding affiliate blogs or publishing generic ebooks. Those models decay quickly because they compete at the bottom of the value chain. If you want sustainable, low-maintenance income using AI, build a system that solves an expensive, boring information problem for people who are already on the clock.
 
-**Steps:**  
-1. Choose a evergreen niche (e.g., productivity habits, basic finance, mindfulness).  
-2. Write a prompt template that asks the model to outline a 10‑chapter structure and then flesh out each chapter in 800‑word sections.  
-3. Run the API in batches of 2,000 tokens to keep costs low.  
-4. Use a free editor (Google Docs) to format the manuscript, add a cover created with Canva’s AI cover generator, and export as a Kindle‑ready MOBI file.  
-5. Upload to KDP, set a price of $2.99, and enable the 70 % royalty option.  
+Here is the exact architecture, the tooling stack, and the operational trade-offs required to keep it running.
 
-**Result:** One ebook typically earns $500–$1,500 in the first three months, after which royalties continue with no additional work.
+---
 
-## 2. Print‑On‑Demand Designs  
+## The System Architecture
 
-**Tool:** Midjourney (or DALL·E 3) for image generation, Printful for fulfillment.  
+The core product is simple: enterprise engineering teams need to track changes across multiple standards bodies, documentation repositories, and regulatory frameworks. Doing this manually costs them engineering hours. 
 
-**Process:**  
-1. Generate a set of 20‑30 unique designs using a prompt that specifies “minimalist illustration for a coffee mug, high‑contrast, 300 dpi”.  
-2. Download the PNG files (minimum 3000 × 3000 px).  
-3. Upload each design to Printful, select product types (t‑shirts, phone cases, tote bags), and set a markup of 2× the base cost.  
-4. Link the Printful store to a Shopify store; enable automatic order routing.  
+The pipeline consists of four distinct steps:
 
-**Numbers:** With an average profit of $8 per sale and a modest traffic source that yields 25 sales per month, the store generates $200 of passive profit each month.
+1. **Scraping and Ingestion:** A Python script tracks target RSS feeds, GitHub release tags, and HTML sitemaps. It stores raw payloads in a PostgreSQL database (hosted on Supabase) and hashes the content to detect modifications.
+2. **Deterministic Extraction:** When a hash mismatch indicates new content, the script extracts the raw text and isolates the diff.
+3. **Structured Transformation via LLM:** The diff is sent to an LLM API with strict schema enforcement (JSON mode) to extract impact level, affected systems, and a three-sentence summary.
+4. **Fulfillment:** An automated email goes out via Postmark to subscribers, and the structured record is pushed to a protected REST API endpoint secured by Stripe customer keys.
 
-## 3. Affiliate Content Automation  
+---
 
-**Tool:** WordPress with the “AI Article Writer” plugin, Zapier for publishing.  
+## The Core Stack
 
-**Workflow:**  
-1. Compile a list of 30 evergreen products (e.g., wireless earbuds, budgeting software).  
-2. Use the plugin to generate a 1,200‑word review for each product, feeding the prompt with product specs and target keyword.  
-3. The plugin outputs the article in markdown; Zapier extracts the markdown and creates a new post on a niche WordPress blog.  
-4. Insert an affiliate link (e.g., Amazon Associates) at the top of each article.  
-
-**Metrics:** Each article receives an average of 500 organic views within two months, converting at 2 % to generate $15–$30 per month per article. With 30 articles, the total passive affiliate income exceeds $500 per month.
-
-## 4. Automated Social Media Posts  
-
-**Tool:** Buffer for scheduling, OpenAI API for copy generation.  
-
-**Steps:**  
-1. Create a prompt that asks the model to produce three short posts (max 2
+I avoided complex orchestration frameworks like LangChain or AutoGPT. In production, these abstraction layers make debugging difficult and add unnecessary dependencies. Instead
