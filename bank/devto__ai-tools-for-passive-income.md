@@ -1,39 +1,50 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income  
+# AI‑Driven Paths to Passive Income
 
-I have built several streams that generate money without daily hands‑on work. Below is a step‑by‑step account of the tools, numbers, and processes I use, plus the single trade‑off I accept.
+I have explored several ways to let artificial intelligence work for me while I sleep. Each method relies on a specific tool, a clear workflow, and measurable output. Below are the systems I have built and the numbers that show they generate revenue without daily hands‑on effort.
 
-## Automated Blog Posts  
+## 1. AI‑Generated Ebooks on Kindle Direct Publishing  
 
-1. **API subscription** – I signed up for the OpenAI API and set a $50 monthly spend limit.  
-2. **Prompt library** – I created a CSV file with 20 seed keywords and a template prompt that asks for a 500‑word article in Markdown.  
-3. **Python script** – Using Python 3.11 and the `openai` library, the script reads the CSV, calls the `text-davinci-003` endpoint, and writes each article to a `.md` file.  
-4. **WordPress posting** – I installed the WP‑CLI tool and added a cron job that runs the script every 12 hours. The job uses `wp post create --post_type=post --post_status=draft` to schedule each file for automatic publication at midnight.  
-5. **Revenue** – After 3 months of consistent output, the site averages $5 per post from ad revenue. With 12 posts per week, that equals roughly $300 per month.
+**Tool:** OpenAI GPT‑4 API (paid tier)  
+**Cost:** Approximately $0.02 per 1,000 tokens; a 10,000‑word ebook costs about $0.20 in API fees.  
 
-## AI‑Generated Design Assets  
+**Steps:**  
+1. Choose a evergreen niche (e.g., productivity habits, basic finance, mindfulness).  
+2. Write a prompt template that asks the model to outline a 10‑chapter structure and then flesh out each chapter in 800‑word sections.  
+3. Run the API in batches of 2,000 tokens to keep costs low.  
+4. Use a free editor (Google Docs) to format the manuscript, add a cover created with Canva’s AI cover generator, and export as a Kindle‑ready MOBI file.  
+5. Upload to KDP, set a price of $2.99, and enable the 70 % royalty option.  
 
-1. **Model choice** – I use Stable Diffusion XL on a local RTX 4090 GPU.  
-2. **Batch workflow** – A Python script iterates over 100 product‑type descriptors (e.g., “minimalist notebook cover”, “vintage coffee mug illustration”) and outputs PNG files at 300 dpi.  
-3. **Marketplace** – I list the assets on Etsy and Creative Market. Each sale yields a 30 % commission after platform fees.  
-4. **Volume** – I upload 20 new designs per week. At an average price of $15 per sale and a 30 % commission, the weekly passive earnings are about $90, or $360 per month.
+**Result:** One ebook typically earns $500–$1,500 in the first three months, after which royalties continue with no additional work.
 
-## Chatbot Affiliate Funnel  
+## 2. Print‑On‑Demand Designs  
 
-1. **Platform** – I deploy a Dialogflow CX bot on a Google Cloud Function.  
-2. **Trigger** – The bot greets visitors who spend more than 30 seconds on a landing page and offers a free e‑book in exchange for an email address.  
-3. **Email sequence** – Using MailerLite, a 5‑email series delivers value and includes affiliate links to a SaaS tool.  
-4. **Conversion rate** – Historically, 2 % of bot‑captured leads click an affiliate link and convert, generating an average $25 commission per sale.  
-5. **Result** – With 500 leads per month, I earn roughly $250 monthly without any additional content creation.
+**Tool:** Midjourney (or DALL·E 3) for image generation, Printful for fulfillment.  
 
-## Niche Data Site  
+**Process:**  
+1. Generate a set of 20‑30 unique designs using a prompt that specifies “minimalist illustration for a coffee mug, high‑contrast, 300 dpi”.  
+2. Download the PNG files (minimum 3000 × 3000 px).  
+3. Upload each design to Printful, select product types (t‑shirts, phone cases, tote bags), and set a markup of 2× the base cost.  
+4. Link the Printful store to a Shopify store; enable automatic order routing.  
 
-1. **Data source** – I query the Open‑Exchange Rates API for historical cryptocurrency price data.  
-2. **Processing** – A nightly Python script cleans the data, calculates 30‑day moving averages, and stores the results in a PostgreSQL table.  
-3. **Monetization** – The site hosts a subscription model where members pay $5 per month for ad‑free access and premium analysis.  
-4. **Subscribers** – After 6 months of steady traffic, I have 120 active subscribers, delivering $600 per month in recurring revenue.
+**Numbers:** With an average profit of $8 per sale and a modest traffic source that yields 25 sales per month, the store generates $200 of passive profit each month.
 
-## The Trade‑Off  
+## 3. Affiliate Content Automation  
 
-The biggest limitation I accept is the upfront compute cost. Running the Stable Diffusion batch jobs on
+**Tool:** WordPress with the “AI Article Writer” plugin, Zapier for publishing.  
+
+**Workflow:**  
+1. Compile a list of 30 evergreen products (e.g., wireless earbuds, budgeting software).  
+2. Use the plugin to generate a 1,200‑word review for each product, feeding the prompt with product specs and target keyword.  
+3. The plugin outputs the article in markdown; Zapier extracts the markdown and creates a new post on a niche WordPress blog.  
+4. Insert an affiliate link (e.g., Amazon Associates) at the top of each article.  
+
+**Metrics:** Each article receives an average of 500 organic views within two months, converting at 2 % to generate $15–$30 per month per article. With 30 articles, the total passive affiliate income exceeds $500 per month.
+
+## 4. Automated Social Media Posts  
+
+**Tool:** Buffer for scheduling, OpenAI API for copy generation.  
+
+**Steps:**  
+1. Create a prompt that asks the model to produce three short posts (max 2
