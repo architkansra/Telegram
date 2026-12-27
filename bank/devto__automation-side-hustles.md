@@ -1,31 +1,64 @@
 # Automation side hustles
 
-# Automation Side Hustles
+# Automation Side Hustles: A Practical Guide
 
-I have turned a handful of simple scripts into a steady stream of extra income. Below is the workflow I follow, the tools I use, the numbers I track, and the trade‑off I accept.
+I started my first automation side hustle by targeting price‑monitoring for a niche e‑commerce market. The goal was simple: scrape product listings, detect drops of more than 10 %, and notify interested buyers via SMS. Below is the exact workflow I followed, the tools I used, and the numbers that showed it was viable.
 
-## The Core Idea
-I scrape publicly available product listings from an e‑commerce site, extract price, title, and stock status, and push the data into a Google Sheet. The sheet feeds a Zapier automation that notifies me on Discord when a new row appears, allowing me to evaluate each item quickly.
+## 1. Choose a concrete niche
+I selected a set of 12 niche online stores that sold handmade accessories. Each store displayed product titles and prices on a static HTML page, which made scraping straightforward. This specificity kept the scope manageable and reduced the risk of encountering constantly changing layouts.
 
-## Tools and Setup
-- **Programming language:** Python 3.11  
-- **Libraries:** `requests`, `BeautifulSoup`, `pandas`  
-- **Hosting:** A $5‑per‑month DigitalOcean droplet running a cron job that executes the script every 12 hours.  
-- **Data storage:** Google Sheets API (free tier) linked via a service account.  
-- **Automation platform:** Zapier (free plan) – creates a “Zap” that watches the sheet for new rows and posts a message to a Discord channel.  
+## 2. Write the scraper
+I used Python 3.9 with the following libraries:
+- **requests** – to fetch the page content.
+- **BeautifulSoup** – to parse the HTML and extract the price element (class `price-value`).
+- **pandas** – to store the results in a CSV file on the local filesystem.
 
-## Step‑by‑Step Process
-1. **Write the scraper** – I locate the product page URL pattern, send a GET request with a custom header, parse the HTML with BeautifulSoup, and collect the required fields into a list of dictionaries.  
-2. **Validate and clean** – Using pandas, I drop duplicates, convert price strings to floats, and flag items with missing data.  
-3. **Load to Google Sheets** – The script authenticates with the service account, opens the target spreadsheet, and appends the cleaned rows using the `append_rows` method.  
-4. **Set up the Zap** – In Zapier, I choose Google Sheets as the trigger (new row in the sheet) and Discord as the action (send a formatted message). I add a filter to only forward rows where the price exceeds $20, keeping the workload manageable.  
-5. **Monitor and iterate** – I review the Discord alerts once a day, decide which items to list on a freelance marketplace, and adjust the scraper if the site’s HTML changes.  
+The core function looked like this:
 
-## Numbers That Matter
-- **Initial development time:** about 4 hours.  
-- **Ongoing maintenance:** roughly 30 minutes per week.  
-- **Cost of hosting and services:** $5/month for the droplet + $0 for Google Sheets API + free Zapier plan.  
-- **Revenue:** I list vetted items on a niche marketplace and earn an average of $25 per successful sale. With an average of 12 qualifying items per month, I generate roughly $300 in side‑hustle income.  
+```python
+import requests
+from bs4 import BeautifulSoup
+import pandas as pd
 
-## Honest Limitation
-The biggest trade‑off is the reliance on the target site’s terms of service. If the site updates its layout or explicitly forbids automated scraping, the script breaks and may expose me to a account suspension risk. I mitigate this by keeping the scraper lightweight and by reviewing the site’s policy periodically, but the potential for disruption remains a constant concern.
+def get_price(url):
+    resp = requests.get(url, headers={'User-Agent': 'Mozilla/5.0'})
+    soup = BeautifulSoup(resp.text, 'html.parser')
+    price_tag = soup.find('span', class_='price-value')
+    return float(price_tag.text.replace('$', '').strip())
+```
+
+I wrapped the function in a loop that iterated over a list of 12 URLs, appending each result to a DataFrame, then saved the file as `prices.csv`.
+
+## 3. Host the script on a low‑cost VPS
+I rented a $5 per month DigitalOcean droplet (1 vCPU, 1 GB RAM). The droplet ran Ubuntu 20.04 and had Python pre‑installed. I transferred the script via `scp` and set up a cron job to execute it at 02:00 UTC every day:
+
+```
+0 2 * * * /usr/bin/python3 /home/automation/monitor.py >> /home/automation/log.txt 2>&1
+```
+
+## 4. Detect significant drops and send alerts
+After the script saved the new CSV, a second Python function compared the current price with the previous day's price (read from a separate file `prices_prev.csv`). If the difference exceeded 10 %, I used Twilio's free tier to send an SMS:
+
+```python
+from twilio.rest import Client
+
+def send_alert(product, old_price, new_price):
+    client = Client('YOUR_SID', 'YOUR_TOKEN')
+    message = client.messages.create(
+        body=f'📉 {product} dropped from ${old_price:.2f} to ${new_price:.2f}',
+        from_='+1234567890',
+        to='+1987654321'
+    )
+```
+
+I charged $5 per alert to a small list of 8 interested buyers. Each month, the average number of alerts was 6, generating $30 in revenue.
+
+## 5. Calculate profit
+- **Revenue:** 6 alerts × $5 = $30 per month.
+- **Costs:** $5 VPS + $0 Twilio (free tier) = $5 per month.
+- **Net profit:** $25 per month.
+
+Even after a modest 15‑hour initial setup (writing the script, testing, configuring the VPS, and wiring the Twilio integration), the ongoing maintenance required only a few minutes each week to verify that the price element class hadn’t changed.
+
+## 6. Honest limitation / trade‑off
+The
