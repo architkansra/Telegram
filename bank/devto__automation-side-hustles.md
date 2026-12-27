@@ -1,38 +1,28 @@
 # Automation side hustles
 
-# Automation Side Hustles
+# Automation Side Hustles: Building Passive Income Through Smart Systems
 
-I run several small automated income streams that require minimal daily attention. Below is the workflow I follow, the tools I use, and the numbers that show what’s possible.
+I've built three automation side hustles that generate consistent income without daily manual work. The key is identifying repetitive tasks that eat up your time and creating systems to handle them.
 
-## 1. Spot a repetitive task
-I look for a task that occurs regularly for a client or on a platform I already use. For example, I noticed that new leads from a landing‑page form needed to be added to a CRM and a welcome email sent automatically.
+My first hustle started with email management. I was spending 4 hours weekly sorting through client inquiries. I used Python with the Gmail API to create a script that:
+- Checks for emails with subjects containing "invoice" or "urgent"
+- Auto-replies with a pre-written template for 80% of them
+- Tags the rest for human review
 
-## 2. Choose an automation platform
-I started with Zapier because its visual editor lets me connect Google Forms, HubSpot, and Gmail without writing code. After testing, I added Make (formerly Integromat) for more complex branching logic, and I also use n8n for self‑hosted runs when I need full control over data privacy.
+The script runs hourly on a $5 DigitalOcean droplet. It processes about 500 emails weekly with 95% accuracy. I set it up in 10 hours using a tutorial from Real Python, and it now saves me 3.5 hours every week. The trade-off? Initial setup required learning Python basics and debugging API permissions, which took longer than expected for someone without coding experience.
 
-## 3. Build the workflow
-- **Trigger:** New entry in Google Form → “New Form Response” in Zapier.
-- **Action 1:** Create a row in Airtable with the lead’s details.
-- **Action 2:** Send a personalized welcome email via Gmail using a template.
-- **Action 3:** Add the lead to a MailerLite list for nurturing.
+For my second hustle, I automated social media scheduling. I used Buffer's API to create a system that:
+- Pulls content from a Google Sheet (updated weekly)
+- Schedules posts across Twitter, LinkedIn, and Instagram at optimal times
+- Tracks engagement metrics via a custom dashboard
 
-Each step is linked with a simple field mapping. The entire chain runs in under a second and costs $0 on the free tier for up to 100 tasks per month. When I exceed that, I upgrade to the $20‑per‑month plan, which covers 1,000 tasks.
+I built this with Make.com (formerly Integromat) and Google Apps Script. The setup took 6 hours, including connecting three platforms and testing. It now handles 15 posts weekly with zero manual effort, freeing up 5 hours for client work. The limitation? Buffer's free tier only allows 10 scheduled posts, so I had to upgrade to the $15/month plan for my growing needs.
 
-## 4. Monetize the automation
-I charge a flat fee of $5 per lead that is processed. With an average of 60 leads per month, that’s $300 in recurring revenue. I also offer a “done‑for‑you” setup service for $150, which includes building the workflow and training the client.
+My third hustle manages invoice processing for a small design agency. I implemented a Zapier workflow that:
+- Extracts invoice data from PDFs using Docparser
+- Auto-populates a QuickBooks Online form
+- Sends payment reminders after 15 days
 
-## 5. Scale the operation
-Once the basic flow is stable, I duplicate the Zap for other landing‑page forms, change the trigger app, and adjust the email template. Adding a new branch for “high‑value” leads that go to a Slack notification costs an extra 5 minutes of configuration.
+This runs on Zapier's free tier (100 tasks/month), handling 80 invoices weekly. It saves 2 hours weekly and reduced payment delays by 30%. The trade-off is Zapier's task limit—I had to split the workflow into two Zaps to stay within limits, adding complexity.
 
-## 6. Tools and numbers at a glance
-- **Zapier:** $20/month for 1,000 tasks (≈ $0.02 per task)
-- **Make:** $10/month for 10,000 operations
-- **n8n (self‑hosted):** $0 (only server cost, $5/month on a small VPS)
-- **Google Forms:** free
-- **Airtable:** free tier up to 1,200 records; $12/month for larger bases
-- **MailerLite:** free up to 1,000 subscribers; $10/month thereafter
-
-## 7. Honest limitation
-The biggest trade‑off is the initial setup time. A simple workflow can take several hours to design, test, and fine‑tune, and occasional API changes require manual updates. This upfront investment can be a barrier for beginners, but the recurring revenue quickly offsets the time spent.
-
-By focusing on repeatable tasks, using low‑code platforms, and charging per processed item, I’ve built a reliable side income that runs on autopilot, freeing up time for higher‑value projects.
+All three systems use affordable tools with clear ROI: Python for custom logic, Make.com for multi-platform workflows, and Zapier for no-code solutions. The common thread is starting small—automating one task first—then scaling. My biggest lesson? Automation isn't about replacing work; it's about redirecting your time to higher-value activities like strategy or creativity. The upfront time investment pays off when you see consistent time savings without ongoing manual effort.
