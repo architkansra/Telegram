@@ -1,35 +1,60 @@
 # Automation side hustles
 
-# Automating Your Side Hustle Income
+# I Build Tiny Automations for Local Businesses as a Side Hustle
 
-I have turned a modest side project into a semi‑passive revenue stream by wiring together a handful of low‑code tools. The core of my setup is a small digital‑product store that sells ready‑made UI kits. Each sale triggers a webhook, which feeds into a Zapier workflow that adds a row to a Google Sheet, then a Make.com scenario emails the buyer a secure download link and logs the transaction for bookkeeping.
+The first automation I sold was a four-step workflow that moved new website inquiries into a spreadsheet and sent a confirmation email. I charged $200. It took me six hours to build and test. That single project proved people will pay to remove repetitive manual work from their day.
 
-**Step‑by‑step workflow**
+I do not build enterprise systems. I build small, bounded automations for service businesses: landscapers, cleaning companies, photographers, and boutique agencies. These are the businesses that still copy-paste leads from a contact form into a Google Sheet, or manually text clients to confirm appointments.
 
-1. **Capture the sale** – I use Stripe as the payment processor. When a customer completes a checkout, Stripe sends a webhook to Zapier.  
-2. **Log the order** – In Zapier, the “New Webhook Received” trigger adds a new row to a Google Sheet. The row includes the customer’s email, order ID, product name, and amount.  
-3. **Send the delivery** – A second Zap watches the Google Sheet for the new row. When it detects a row, it runs a Make.com scenario that queries an S3 bucket for the product file, then sends an email via Gmail with a pre‑signed URL.  
-4. **Track revenue** – The same Google Sheet feeds a simple Airtable base that updates a dashboard showing daily earnings, conversion rate, and average order value.  
-5. **Automate pricing** – I run a Python script on a free‑tier AWS Lambda that scrapes competitor pricing from publicly listed pages once per day. The script updates a CSV file in the same Google Sheet, and a third Zap adjusts my Stripe product price via the Stripe API based on the latest average market price.
+## The services I actually sell
 
-**Tools I rely on**
+Most of my side hustle revenue comes from three repeatable packages:
 
-- Stripe (payment processing)  
-- Zapier (webhook → Google Sheet)  
-- Make.com (advanced branching and email sending)  
-- Google Sheets (central data hub)  
-- Gmail (transactional email)  
-- AWS Lambda (price‑scraping script)  
-- Airtable (visual reporting)
+1. **Lead intake to CRM.** A website form submission creates a row in Airtable or Google Sheets, adds a contact to the CRM, and sends an email to the business owner.
+2. **Appointment reminders.** A booking triggers a calendar event, and two hours before the appointment the client receives an SMS or email reminder.
+3. **Invoice follow-up.** When a payment is marked overdue in a spreadsheet, the system sends a polite email to the client and notifies the owner in Slack.
 
-**Concrete results**
+Each package has a setup fee and an optional monthly maintenance fee.
 
-- The end‑to‑end automation handles roughly 120 orders per month with zero manual intervention after the initial setup.  
-- My average profit margin per order sits around 65 % after accounting for payment processing fees and the $15 monthly cost of the Zapier plan.  
-- The dashboard shows a 28 % month‑over‑month growth in repeat purchases, driven by the automated follow‑up emails that include a “new product” announcement.
+## My stack
 
-**One honest limitation**
+I keep the toolset small so I do not spend my weekends learning new platforms.
 
-The main trade‑off is the upfront time investment: configuring the three Zaps and the Lambda script took about 12 hours of work, which delayed the first payment receipt by a few days. Once running, the system requires only occasional monitoring for API changes or quota limits.
+- **Make** (formerly Integromat) for the workflow logic. It handles complex branching better than Zapier for my use cases, and the free tier covers testing.
+- **Zapier** for simple one-to-one connections when a client already pays for it and does not want to switch.
+- **Airtable** as a lightweight database when the client needs to view and filter records.
+- **Google Sheets** when the client already lives in spreadsheets and wants to edit data manually.
+- **Gmail** and **Slack** for notifications.
+- **Typeform** or **Tally** for intake forms that feed into the automation.
 
-If you’re comfortable with a modest learning curve and want to free up hours each week, automating order flow, delivery, and pricing can turn a side project into a reliable income source without constant hands‑on management.
+I avoid writing custom code unless a client needs something the no-code tools cannot do. When I do code, it is usually a short Python script running on a $5-per-month VPS to parse an email attachment.
+
+## How I find clients
+
+I do not run ads. I look for businesses with visible contact forms and slow response times. My outreach is a short email or direct message that references a specific gap I saw on their site, not a generic pitch.
+
+Example message structure:
+
+> I filled out the contact form on your site and did not get an automated confirmation. I build small automations that send instant replies and log the lead into a spreadsheet so nothing gets missed. I did one for a local cleaning service last month. Happy to show you a five-minute video of how it works.
+
+One in ten messages gets a reply. One in three replies turns into a paid project.
+
+## A real project walkthrough
+
+A landscaping business wanted to stop losing inquiries from their website. I built this flow:
+
+1. Website contact form submission via webhook to Make.
+2. Make creates a record in Airtable with the lead details.
+3. Make sends an email to the lead confirming receipt and listing service areas.
+4. Make sends a Slack message to the owner with the lead name and phone number.
+5. If the lead is not marked as contacted in Airtable within 24 hours, Make sends the owner a reminder.
+
+Build time: 8 hours.  
+Setup fee: $450.  
+Monthly maintenance: $60 to monitor the webhook and fix broken connections.
+
+The client paid because they were losing leads to competitors who replied faster. The automation did not make them more skilled at landscaping; it just made them faster at replying.
+
+## Pricing
+
+I charge setup fees between $200 and $80
