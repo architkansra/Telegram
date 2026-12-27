@@ -1,15 +1,25 @@
 # Online earning basics
 
-## Foundations of Sustainable Online Earning
+# Online Earning Basics
 
-I start by selecting a skill that can be packaged as a service. In my case, I write short articles for niche blogs. I create a profile on a freelance marketplace, set my rate at $15 per 500‑word piece, and include a portfolio of five completed samples.
+I have built a modest online income by offering freelance writing on a marketplace platform. My rate is $15 for every 500 words, and I track every assignment in a Google Sheet that I update within 15 minutes after each completed job. I allocate two hours each day to search for new orders, deliver the work, and update my records.
 
-Next, I build credibility by delivering on time and exceeding expectations. I use a checklist that includes: verify brief, outline key points, write 500 words, proofread, and submit. Each completed order earns a five‑star review, which in turn attracts more clients.
+**Step‑by‑step guide**
 
-I track every transaction in a Google Sheet that logs date, client, payment amount, and platform fee. The sheet automatically calculates my net earnings and shows a monthly average of $120. For withdrawals, I link my PayPal account and request funds once the balance reaches $30, which the platform processes within a few days.
+1. Identify a skill you can deliver reliably – writing, graphic design, data entry, or tutoring are common entry points.  
+2. Register on a reputable platform such as Upwork, Fiverr, or Freelancer.  
+3. Create a concise profile that highlights your skill, relevant experience, and a clear value proposition.  
+4. Set specific rates; for example, $15 per 500 words or $25 per hour of work.  
+5. Dedicate a fixed block of time – I spend two hours daily – to browse available jobs, submit proposals, and complete assignments.  
+6. Use a simple spreadsheet to log each job: client name, description, hours worked, rate, and payment status.  
+7. Choose a payment method; PayPal and direct deposit are the most common. Set a withdrawal threshold of $100 to keep the process efficient.  
 
-My routine also includes taking short surveys on a rewards site. I spend five minutes each day answering questions and earn roughly $30 per month, which I deposit into the same PayPal account. This supplemental income helps cover small expenses without affecting my primary freelance work.
+**Tools I rely on**
 
-The main limitation I face is income variability. Some weeks I receive three orders and earn $45, while other weeks I have no new requests and earn nothing. I compensate by diversifying across multiple platforms and by setting aside a portion of each payment to build a buffer.
+- Google Sheets for real‑time tracking of earnings and hours.  
+- PayPal for fast, low‑fee payouts.  
+- A timer app (such as Toggl) to record actual time spent on each task, ensuring accurate billing.  
 
-Overall, the process is straightforward: develop a marketable skill, set clear rates, maintain quality, track earnings with a spreadsheet, withdraw through a reliable payment method, and balance time investment against expected returns. This structure works whether you are just beginning or looking to expand an existing online income stream.
+**Honest limitation**
+
+The main trade‑off is income variability: earnings depend on the number of gigs you secure, and the first payment may arrive after several weeks of work. This model requires consistent effort and may not replace a full‑time salary immediately.
