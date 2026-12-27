@@ -1,11 +1,3 @@
-{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:ReadTimeout;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:ReadTimeout", "heal": "", "ts": "2026-12-26T06:01:42Z"}
-{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-26T06:24:29Z"}
-{"type": "error", "work": "brain", "detail": "pollinations: HTTP 413", "heal": "", "ts": "2026-12-26T06:24:39Z"}
-{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-26T06:24:39Z"}
-{"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-26T06:26:10Z"}
-{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: i Was Learning Programming Wrong for 4 Years [productivity]) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-26T06:31:29Z"}
-{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: It Looks Like a Game, But It's an Experiment: Interviewing M) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-26T06:40:10Z"}
-{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-26T07:00:40Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Hyderabad medical college student booked for allegedly creat) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-26T07:01:04Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Safety tests for powerful models, role-based duties, liabili) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-26T07:05:39Z"}
 {"type": "error", "work": "telegraph_article", "detail": "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-26T07:11:19Z"}
@@ -398,3 +390,11 @@
 {"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-27T09:08:40Z"}
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-27T09:13:17Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: AI-driven cyberattacks in India cut across sectors in 2026 -) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-27T09:13:17Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (ZHUtRxkZp18): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T09:42:56Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (4ZgTdoBNNjU): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T09:43:27Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (tdTyiQ2MxTQ): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T09:43:29Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (ESi-EfblXIY): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T09:43:31Z"}
+{"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: AI-driven cyberattacks in India cut across sectors in 2026 -) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-27T09:47:59Z"}
+{"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: Law firms embrace AI-powered shared workspaces for client co) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-27T09:49:14Z"}
+{"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: AI-driven cyberattacks hit China's payment firms on Christma) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-27T09:50:35Z"}
+{"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: Filling arbitrary shapes with non-overlapping procedural flo) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-27T09:51:25Z"}
