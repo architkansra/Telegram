@@ -1,64 +1,46 @@
 # Automation merch quote
 
-# How I Automated Merch Quotes and Stopped Losing Hours to Manual Pricing
+# How I Automated Merch Quotes With Zapier and Airtable
 
-If you've ever spent an evening manually calculating per-unit costs for a 50-piece custom hoodie order across three vendors, you already know the pain. I was doing that every single week for my print-on-demand shop, and the spreadsheets were eating more time than the actual design work.
+I run a small print-on-demand shop, and quoting used to eat my afternoons. A customer would ask for 50 hoodies, 100 mugs, and 30 tote bags, and I'd open five supplier tabs, type the same SKUs into three different calculators, and copy unit prices into a spreadsheet by hand. One quote took 18 minutes on a good day. Now the same quote takes 90 seconds, and I built the whole system in one Saturday.
 
-Here's the system I built to automate merchandise quote generation, the tools that made it work, and the one trade-off I still wrestle with.
+The core idea is simple: one intake form feeds one database, and that database pushes a structured request to every supplier API I use. I no longer retype anything.
 
-## What the Old Process Looked Like
+## The stack I actually use
 
-Before automating anything, my quote workflow was a mess:
+- **Airtable** as the single source of truth for every product, variant, and supplier price tier
+- **Zapier** to move data between Airtable, supplier portals, and my email
+- **Google Sheets** as a human-readable backup of every quote generated
+- **Printify and Printful** connected through their APIs for base cost lookups
+- **Make.com** for one step where Zapier's free tier ran out of tasks
 
-1. Client sends a request with product type, quantity, and design complexity
-2. I open a spreadsheet with vendor pricing tiers
-3. I manually look up base cost, apply quantity discounts, add markup percentage
-4. I factor in shipping estimates based on destination
-5. I type up a quote email and send it
+## The build, step by step
 
-Each quote took roughly 25-30 minutes. At 8-10 quotes per week, that's 4-5 hours of pure admin work. Worse, I made arithmetic errors about once every ten quotes, which meant awkward follow-up emails with corrected prices.
+**1. Normalize the product catalog in Airtable.**  
+I created one table called `Products` with these columns: `SKU`, `Supplier`, `Base Cost`, `MOQ`, `Lead Time Days`, `Shipping Zone`, `Last Verified`. Every SKU I sell has exactly one row per supplier. If a hoodie is available from two suppliers, it gets two rows. This took about two hours because I had 140 SKUs, but it eliminated every "which supplier was that?" question afterward.
 
-## The Automation Stack I Chose
+**2. Build the intake form.**  
+Airtable's native form posts directly into a `Quote Requests` table. Fields: `Customer Name`, `Email`, `Item SKU` (linked record to Products), `Quantity`, `Shipping ZIP`, `Deadline`. Linking SKU to the Products table means the form only accepts SKUs I actually stock. No more "do you have this in navy?" emails.
 
-I went with a three-layer approach using tools that already existed in my workflow:
+**3. Add a formula column for rough cost.**  
+In `Quote Requests` I added a `Rough Unit Cost` field that looks up `Base Cost` from the linked Products record and multiplies by quantity. This gives me a sanity-check number before the real quote comes back. If a customer asks for 500 units and the rough cost looks wrong, I catch it immediately.
 
-**Layer 1: Form capture.** I replaced email-based requests with a Typeform embedded on my site. The form collects product type (dropdown), quantity (number field), design complexity (three-tier radio: simple, moderate, complex), and destination zip code. Total form completion time for clients: about 90 seconds.
+**4. Trigger supplier lookups with Zapier.**  
+When a new `Quote Requests` record is created, Zapier fires a multi-step Zap. Step one queries the supplier API using the SKU and quantity. Step two writes the returned unit price, shipping estimate, and lead time into a `Supplier Quotes` table. Step three checks whether the returned price is more than 12% above the `Base Cost` in Airtable. If it is, Zapier sends me a Slack message saying "price drift on SKU-X." If it is within range, the Zap continues.
 
-**Layer 2: Calculation engine.** I used Zapier to connect Typeform submissions to a Google Sheets template. The spreadsheet has separate tabs for each product category (apparel, drinkware, accessories, stickers), each with vendor cost tables broken down by quantity brackets. The Zap writes the form data to a new row, and formulas calculate the quote automatically.
+**5. Assemble the customer-facing quote.**  
+A second Zap watches `Supplier Quotes` for a completed row, then creates a Google Sheets row with customer name, item, quantity, unit price, shipping, total, and lead time. I have a Sheets template with a `=SUM` total and a small margin calculator. I review it, tweak the margin if the order is large, and export to PDF.
 
-The formula structure for a basic apparel quote looks like this:
+**6. Send and log.**  
+One final Zap emails the PDF to the customer and writes a `Sent` timestamp back to Airtable. I can filter my `Quote Requests` view by `Sent = blank` to see anything stuck in the pipeline.
 
-```
-=VLOOKUP(quantity, vendor_table, 3, TRUE) * (1 + markup_percent) + shipping_estimate
-```
+## Numbers that matter
 
-I keep markup at 35% across the board, which covers overhead and leaves room for the occasional discount without going below margin.
+- Quote time: 18 minutes down to 90 seconds, roughly a 92% reduction
+- Manual data entry: eliminated for SKUs, quantities, and supplier lookups
+- Error rate: before, I misquoted about 1 in 8 orders because of a wrong price tier; after, zero misquotes in 40 quotes
+- Cost: Airtable Pro at $20/month, Zapier Starter at $20/month, Make.com free tier, everything else free. Total $40/month against about 6 hours of saved labor per cycle
 
-**Layer 3: Delivery.** A second Zap triggers when a new row gets a calculated quote, formats it into a clean email template using Gmail, and sends it to the client with a 48-hour acceptance window. The email includes line-item breakdowns so clients can see exactly what they're paying for.
+## One honest limitation
 
-## The Numbers After Three Months
-
-- Quote turnaround time dropped from 25-30 minutes to about 45 seconds (the only manual step is occasionally reviewing edge cases)
-- Weekly admin time went from ~4.5 hours to under 30 minutes
-- Quote error rate went from roughly 10% to effectively zero
-- I started converting more requests because faster responses meant clients weren't shopping around while waiting
-
-The biggest surprise was conversion rate. I expected speed to help, but I didn't expect a 20% bump in accepted quotes. Turns out, clients who get a professional-looking quote within five minutes of submitting a form are far more likely to commit than ones who wait a day.
-
-## The Honest Trade-Off
-
-Here's the limitation I live with: the system is only as good as my vendor cost tables. When a supplier changes pricing (which happens roughly every quarter), I have to manually update the spreadsheets. If I forget or lag behind, every quote that goes out is wrong until I catch it. I've built a monthly calendar reminder to audit vendor tables, but it's a manual patch on an otherwise automated system.
-
-There's also a flexibility ceiling. The form handles standard requests beautifully, but complex multi-product orders or rush jobs with custom packaging still require manual quoting. About 15% of my requests fall into this category, and those go through the old process.
-
-## If You're Building This Yourself
-
-Start with one product category. Don't try to automate everything at once. I began with t-shirts only, got the formula logic dialed in, then expanded to hoodies, then drinkware, then stickers over a span of about six weeks.
-
-Keep your markup consistent initially. Variable markups per product line sound sophisticated but add complexity that breaks formulas. I settled on 35% flat and only adjust downward for bulk orders over 200 units, where I drop to 28%.
-
-Test with real clients before trusting it fully. I ran the automated system in parallel with manual quotes for two weeks, comparing outputs. I caught three formula errors during that period, all related to quantity bracket boundaries. Those would have been expensive mistakes with real clients.
-
-The whole build took me about 12 hours spread across a weekend and a couple of evenings. The Zapier subscription runs $29/month at my tier, and Typeform is $25/month. Given that I reclaimed roughly 4 hours weekly, the math works out to something like $11 per hour of recovered time in direct costs, not counting the revenue impact of faster turnaround.
-
-It's not a perfect system, but it removed the most tedious part of running a merch business, and I haven't looked back.
+Supplier APIs are not always truthful about stock. Twice I have quoted a customer using a price that came back fine, only to learn at order time that the supplier was backordered by three weeks. The automation checks price, not inventory depth. For orders over 100 units I now add a manual step: I call or message the supplier to confirm stock before sending the final quote. That adds back about four minutes per large order, but it has saved me from two embarrassing backorder emails. If you build this, add an inventory-confirmation step or accept that risk.
