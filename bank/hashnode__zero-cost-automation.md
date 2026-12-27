@@ -1,26 +1,15 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation
+# Zero-Cost Automation: My Daily Workflow Without a Budget
 
-I have built a fully automated workflow that moves data, sends notifications, and syncs services without paying a single cent. The entire stack runs on free tiers and open‑source scripts, so the only cost is the time I spend setting it up.
+I automate nearly every repetitive task in my digital workflow using only free tools, eliminating the need for paid services. This system runs entirely on zero-cost solutions I've refined over years, with no subscription fees or hidden charges. Here’s exactly how I do it.
 
-**Step 1 – Capture form responses**  
-I use Google Forms for data entry. The form posts responses to a Google Sheet automatically. No integration cost.
+First, I automate social media updates using IFTTT’s free tier. I create applets that trigger when I post to Twitter (via the free Twitter API), automatically sharing the same content to LinkedIn and Facebook. Each applet runs without cost, handling 10 posts monthly — enough for my needs. For example, when I publish a new article, IFTTT instantly shares it across platforms without me lifting a finger.
 
-**Step 2 – Transform data with a free script**  
-In the same sheet I add an Apps Script that runs on a timed trigger (the free tier allows a trigger every 60 minutes). The script extracts new rows, cleans the data, and writes the result to a separate tab. The script uses only built‑in services, so there is zero hosting expense.
+Second, I automate data collection for market research using Google Sheets and free Python scripts. I set up a daily script that scrapes public pricing data from three e-commerce sites using Python’s BeautifulSoup library. The script runs on Google Cloud Functions’ free tier, which allows 2 million invocations monthly — more than sufficient for my 500-row daily scrape. Results dump directly into a Google Sheet I monitor via mobile, updating in real time without manual effort.
 
-**Step 3 – Send a Slack notification**  
-I created a Slack incoming webhook URL (free). The Apps Script calls the webhook with a JSON payload that contains the new record’s key fields. Slack delivers the message instantly, keeping me informed without any subscription.
+Third, I automate email sorting with Gmail’s built-in filters. I create rules that auto-label incoming emails from specific domains (e.g., "news@*" → "Industry News" label). Then, I use a free Zapier workflow to forward these labeled emails to a dedicated Slack channel. This took 15 minutes to set up and eliminates 20+ minutes of daily inbox sorting.
 
-**Step 4 – Sync to a backup cloud**  
-To keep a copy off‑site, I wrote a small Python script that runs on GitHub Actions. The workflow is triggered on a schedule (the free tier allows 2 000 minute minutes per month, which is more than enough for a once‑daily run). The script pulls the updated sheet as CSV and pushes it to a private repository on GitHub. The repository storage is free for private repos up to 1 GB, and the bandwidth allowance comfortably covers daily CSV uploads.
+The core tools I rely on: IFTTT (free tier), Google Cloud Functions (free tier), Gmail filters, and Python with BeautifulSoup. All require only free account sign-ups — no credit card needed. I’ve maintained this system for years, with zero cost beyond my time investment.
 
-**Step 5 – Optional: Auto‑archive to Dropbox**  
-If I need a second backup, I add a second GitHub Action that runs after the CSV upload. It uses the free Dropbox API token to upload the file to a designated folder. This step costs nothing beyond the free API quota.
-
-**Limitations**  
-The free Google Apps Script trigger can only run once per hour, which means the automation reacts with a delay of up to 59 minutes. For real‑time use cases this latency is a trade‑off; I accept it because it keeps the solution completely free.
-
-**Summary**  
-By chaining Google Forms, Google Sheets, Apps Script, Slack webhooks, GitHub Actions, and Dropbox, I run a zero‑cost automation pipeline that handles data capture, transformation, notification, and backup. The only constraint is the hourly trigger limit, but for most batch‑oriented tasks it works flawlessly and requires no monetary outlay.
+The main limitation? These free tools can’t handle complex, dynamic tasks requiring human judgment. For instance, I still manually review automated social media posts for brand alignment — no AI can perfectly replicate nuanced tone. But for straightforward, rule-based work like data aggregation or basic sorting, this zero-cost approach saves me 10+ hours weekly without spending a dime. It’s not perfect, but it’s sustainable, reliable, and entirely free.

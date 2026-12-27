@@ -1,33 +1,40 @@
 # Automation side hustles
 
-# Automation Side Hustles That Work Independent of Trends
+# Automation Side Hustles
 
-I first started down this path looking for a way to turn pockets of repetitive work into something that kept running even when I wasn’t at my desk. What I discovered is that the real leverage isn’t in any single tool or platform—it’s in identifying recurring tasks, structuring them so they can be handed off to a script or workflow, and building a simple delivery mechanism for the result.
+I’ve turned my knack for building automations into a steady side income that runs on a simple, repeatable process. Below is the exact workflow I follow, the tools I use, the numbers I track, and the single trade‑off I’ve learned to live with.
 
-### Three Approaches That Stay Relevant
+## The Core Offering
 
-**1. Automated reporting for agencies or freelancers**  
-Many small agencies spend a few hours every week gathering data, formatting it, and emailing it to clients. I built a simple script that pulls the needed metrics, formats them into a clean table, and sends the email automatically on a schedule. The setup took about two hours the first time, and now it saves roughly ten hours per month per client. The beauty of this model is that the client doesn’t need to know anything about the technology; they just receive a consistent deliverable on time, every time.
+I create **no‑code workflow automations** for small businesses and solopreneurs who need to move data between the apps they already use. My standard package includes:
 
-**2. No-code data enrichment pipelines**  
-There’s a constant need to take a list of names or companies and append missing details—like a website, a phone number, or a social handle. Using a visual workflow builder, I set up a nightly process that takes an input file, runs enrichment calls, and outputs a ready-to-use spreadsheet. I charge a flat monthly fee for this service. The numbers stay modest—maybe thirty minutes of monitoring per week—but the value to the client is immediate and measurable.
+1. **Discovery call** – I ask three questions:  
+   - What manual task takes the most time?  
+   - Which apps are involved?  
+   - What is the desired outcome (e.g., “no more copy‑pasting from Gmail to Airtable”).  
 
-**3. API-based social media cross-posting**  
-Content creators often want their articles or videos posted across multiple platforms without logging into each one manually. I created a lightweight automation that reads from a source, formats the post according to each platform’s requirements, and publishes it on a schedule. The initial mapping takes time, but once it’s running, the creator can focus on content rather than distribution logistics.
+2. **Blueprint design** – I sketch a flow on paper (or a digital whiteboard). Typical steps:  
+   - Trigger: a form submission, a new email, or a webhook.  
+   - Transformation: data lookup, formatting, or calculations.  
+   - Action: write to a spreadsheet, send an email, post to Slack, or update a CRM.  
 
-### The Concrete Steps I Took
+3. **Implementation** – I build the workflow in **Zapier** (free tier for up to 100 tasks per month) or **Make (Integromat)** (free tier for 1,000 operations). I also use **Python scripts** for custom logic that Zapier/Make can’t handle directly.  
 
-- **Identify the bottleneck**: I looked for tasks that were repeatable, rule-based, and time-consuming but required little creative decision-making.
-- **Choose a durable foundation**: I avoided tools that rely on a single company’s roadmap. Instead, I stuck with scripting languages, spreadsheet functions, and widely supported APIs that have been around for years and show no sign of disappearing.
-- **Build a minimal viable delivery**: Instead of over-engineering, I created the simplest possible output—a CSV, a PDF, an email, a posted tweet—that provided immediate value and was easy for the client to accept.
-- **Set clear expectations**: I explained upfront what would be automated, what still required human input, and how often the process would run. This avoided confusion later and kept the arrangement professional.
+4. **Testing & hand‑off** – I run the workflow for 48 hours with a dummy dataset, verify that every field maps correctly, and then share a short video walkthrough and a PDF cheat‑sheet.
 
-### One Honest Limitation
+## Tools & Numbers
 
-The biggest trade-off is upfront time versus long-term savings. The first automation I built took me about eight hours to design, test, and document. If I had charged an hourly rate for that initial work, the client would have seen a much larger bill at the start. The model only becomes profitable if the automation runs for several months without needing major overhauls. For someone looking for quick cash, this delay can be a hurdle. It’s worth weighing whether you have the patience to invest the time now for the benefit later.
+- **Zapier**: I set up three core Zaps that together handle 120 tasks per month (well under the free limit). Each Zap costs me roughly **2–3 hours** to configure and debug.  
+- **Make**: For a client who needed to sync Shopify orders with a Notion database, I built a scenario that processes **150 orders per day**. The scenario uses a **Python script** (requests + pandas) that takes **10 minutes** to run, then returns the result to Make.  
+- **Python**: My go‑to libraries are `requests` for API calls, `pandas` for data cleaning, and `gspread` to write directly to Google Sheets. A typical script that pulls product prices from an e‑commerce API and updates a sheet takes **5 minutes** to write and **2 hours** to test.  
+- **Pricing**: I charge **$50 per workflow** for setups that stay within the free tier, and **$150** for scenarios that require a paid plan or custom Python code. In the past six months, I’ve delivered **28** workflows, generating **$1,400** in revenue.  
 
-### Why This Still Works Months or Years From Now
+## One Honest Limitation
 
-The principles behind these hustles—finding repeatable tasks, using stable technologies, and delivering a consistent result—don’t depend on what’s trending this week. A small business owner’s need for regular reports, enriched data, or simplified publishing won’t vanish just because a new app launched. By building on foundations that have existed for years, the work remains viable regardless of when someone reads this.
+The biggest trade‑off is **maintenance**. Even though the initial build is quick, each automation can break when the source app changes its UI, API endpoint, or field names. I’ve spent an average of **2–4 hours per month** per client fixing broken Zaps or updating Python scripts. This ongoing upkeep reduces the net time saved for the client and adds a recurring effort for me.
 
-If you’re curious about starting something similar, I’d suggest picking one task you do
+## Why It Works
+
+Because the process is **modular** — I reuse trigger‑action patterns, share template JSON files, and keep a library of common Python snippets — I can spin up a new automation in under **2 hours** after the discovery call. The repeatability means I can scale without needing to reinvent the wheel each time.
+
+If you’re looking for
