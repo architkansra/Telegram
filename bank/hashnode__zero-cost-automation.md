@@ -2,67 +2,77 @@
 
 # Zero‑Cost Automation
 
-I built a zero‑cost automation pipeline that moves data from a Google Sheet into a Notion database and notifies a Slack channel. The whole workflow runs on free services, requires only a few lines of code, and can be repeated indefinitely without any subscription fees.
+I have built a system that moves data between services without paying for any software. The following steps describe the exact tools, numbers, and actions I used, so you can replicate the workflow yourself.
 
-## Step 1 – Prepare the data source  
-Create a Google Sheet in a free Google account. Add columns for *ID*, *Title*, and *Status*. Keep the sheet public read‑only or share it with a service account email that you create later. The sheet can hold thousands of rows; each row occupies roughly 150 bytes.
+## Define the workflow
 
-## Step 2 – Get API access  
-- **Google Sheets API**: Enable the API in the Google Cloud Console and create a service‑account key file (JSON). No cost is incurred as long as the quota stays within the free tier (≈ 100 requests per 100 seconds).  
-- **Notion API**: Generate an integration token from the Notion developers page. The token works for unlimited read/write operations within the free tier.  
-- **Slack**: Create an incoming webhook URL in a free Slack workspace. The URL is a simple HTTPS endpoint that accepts JSON payloads.
+- Identify a source that produces new items for free, such as an RSS feed, a Gmail label, or a Google Form.
+- Choose a destination where the data will be stored or acted upon, for example a Google Sheet, a Discord channel, or a Slack workspace.
+- Decide on the action to take when a new item appears: add a row, send a message, or trigger another API call.
 
-## Step 3 – Write the processing script  
-I used Python 3.9 with the following libraries:
+## Set up the trigger with IFTTT
 
-```python
-import json, requests, csv
-from google.oauth2 import service_account
-from googleapiclient.discovery import build
+1. Create a free IFTTT account.
+2. Add a new applet.
+3. Choose “RSS Feed” as the trigger service and select “New feed item” as the trigger event.
+4. Enter the URL of the RSS feed you want to monitor (for example, `https://example.com/rss`).
+5. Choose “Webhooks” as the action service.
+6. Select “Receive a web request” and give the event a short name, such as `new_item`.
+7. Save the applet.
+
+## Write the Google Apps Script
+
+1. Open Google Drive, click “New → Google Apps Script.”
+2. In the script editor, add the following code:
+
+```javascript
+function receiveNewItem(event) {
+  var payload = JSON.parse(event.parameter.payload);
+  var title = payload.title;
+  var link = payload.url;
+  var sheet = SpreadsheetApp.openById('YOUR_SHEET_ID').getSheetByName('Items');
+  sheet.appendRow([new Date(), title, link]);
+}
 ```
 
-The script performs these actions:
+3. Replace `YOUR_SHEET_ID` with the ID of the Google Sheet you created for this automation.
+4. Click “Deploy → New deployment,” choose “Web app,” set “Execute as” to “Me,” and “Who has access” to “Anyone, even anonymous.”
+5. Copy the generated URL; this is the webhook endpoint that IFTTT will call.
 
-1. **Read** the sheet using the `googleapiclient` discovery service. A single request fetches up to 500 rows; for larger sheets I loop until the `nextPageToken` is empty.  
-2. **Transform** each row into a JSON payload matching Notion’s page schema.  
-3. **POST** the payload to the Notion API endpoint `https://api.notion.com/v1/pages`. The request includes the integration token in the `Authorization` header and the `Notion-Version` header set to `2022-06-28`.  
-4. **Notify** Slack by sending a simple message with the new page URL via the incoming webhook.
+## Connect IFTTT to the script
 
-The script processes 100 rows in under 3 seconds on a modest laptop (Intel i5, 8 GB RAM). Memory usage stays below 150 MB.
+1. In the IFTTT applet editor, set the webhook request body to `payload={{Value1}}` and `payload={{Value2}}` (the actual fields will be filled automatically).
+2. In the “Add filter code” section, paste:
 
-## Step 4 – Schedule execution without cost  
-The most straightforward free scheduler is GitHub Actions. Create a repository (public or private) and add a workflow file `.github/workflows/auto.yml` with this content:
-
-```yaml
-name: Zero‑Cost Sync
-on:
-  workflow_dispatch:      # manual trigger
-  schedule:
-    - cron: '0 6 * * *'   # runs daily at 06:00 UTC (no calendar reference)
-jobs:
-  sync:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repo
-        uses: actions/checkout@v3
-
-      - name: Set up Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: '3.9'
-
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install google-api-python-client requests
-
-      - name: Run sync script
-        env:
-          GOOGLE_APPLICATION_CREDENTIALS: ${{ secrets.GCP_CREDS }}
-          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
-          SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
-        run: python sync.py
+```javascript
+if (payload.title && payload.url) {
+  // proceed
+}
 ```
 
-**Why this is zero‑cost**  
-- GitHub Actions provides 2 000 minutes of Linux runner time per
+3. Save the applet. Now every new RSS item will trigger the script, which appends a row to the sheet.
+
+## Add a processing step
+
+1. In the same Apps Script project, create a second function that runs on a time‑driven trigger (for example, every 6 hours).
+
+```javascript
+function postDailySummary() {
+  var sheet = SpreadsheetApp.openById('YOUR_SHEET_ID').getSheetByName('Items');
+  var data = sheet.getDataRange().getValues();
+  var lastRow = data[data.length - 1];
+  var title = lastRow[1];
+  var link = lastRow[2];
+  var message = "New article: " + title + " – " + link;
+  
+  var webhookUrl = "YOUR_DISCORD_WEBHOOK_URL";
+  var options = {
+    method: "post",
+    payload: JSON.stringify({content: message})
+  };
+  UrlFetchApp.fetch(webhookUrl, options);
+}
+```
+
+2. Replace `YOUR_DISCORD_WEBHOOK_URL` with the URL you obtain from Discord’s webhook creation page.
+3. In the Apps Script UI, set a trigger for `postDailySummary` to run every 6 hours (or any interval you prefer).
