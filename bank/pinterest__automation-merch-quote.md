@@ -1,41 +1,25 @@
 # Automation merch quote
 
-# Automation Merch Quote for Pinterest Design Pin  
+# Automation Merch Quote: Designing a Timeless Pinterest Pin
 
-I design automation merch quotes for Pinterest pins that drive traffic to an automated online‑earning system. Below is the exact workflow I follow, with the tools, measurements, and steps you can replicate immediately.  
+I start by brainstorming a concise statement that captures the essence of automation and earnings. A favorite line I use is:
 
-## 1. Define the Core Message  
-- Keep the headline to **6–7 words** so it remains legible on mobile screens.  
-- Example: “Earn Automatically, Live Freely.”  
+**“Work smarter, earn faster – automate your income.”**
 
-## 2. Choose the Canvas  
-- Set the pin dimensions to **1000 × 1500 px** (the standard Pinterest ratio).  
-- Open **Canva** (free version) or **Adobe Express**; both let you input exact pixel sizes.  
+### Step‑by‑step creation
 
-## 3. Select Fonts and Colors  
-- **Headline font:** Montserrat Bold, 80 pt, all caps.  
-- **Sub‑text font:** Montserrat Regular, 40 pt, sentence case.  
-- **Background color:** deep navy (#1A237E).  
-- **Text color:** metallic gold (#FFC107) for high contrast.  
+1. **Choose a design tool** – I open Canva and select “Custom dimensions.”  
+2. **Set canvas size** – I enter 1000 × 1500 px, which matches the vertical format that performs best on Pinterest.  
+3. **Select a font** – I pick Montserrat Bold, size 60 pt, to ensure the quote remains legible when the pin is viewed on a phone screen.  
+4. **Apply color scheme** – I use a stark black text on a pure white background, with an accent color #FF6F61 for a small underline or icon.  
+5. **Add visual hierarchy** – I place the quote centered, then add a smaller sub‑text “#Automation #PassiveIncome” at the bottom, set to 30 pt.  
+6. **Enhance readability** – I apply a 2 px black drop shadow to the main text, which improves contrast without cluttering the design.  
+7. **Export** – I download the file as PNG at 300 dpi, preserving crisp edges for both desktop and mobile views.  
 
-## 4. Layout the Elements  
-1. **Top third:** place the headline centered, with a letter‑spacing of 2.  
-2. **Middle:** add the sub‑text (the “quote”) directly below, left‑aligned, line height 1.2.  
-3. **Bottom:** insert a small call‑to‑action button (“Learn More”) in a rounded rectangle, 120 × 60 px, gold fill, white text.  
+### Testing and upload
 
-## 5. Apply Branding Consistency  
-- Save the navy and gold as custom colors in Canva’s **Brand Kit** so every future pin uses the same palette.  
-- Use the same font pair across all merch quotes to build recognition.  
+After exporting, I upload the PNG to Pinterest, adding a brief description that includes the keywords “automation,” “earn,” and “merch.” I avoid any time‑bound language and keep the caption evergreen.
 
-## 6. Export and Optimize  
-- Export as **PNG** with a maximum file size of **2 MB** to retain crispness.  
-- Verify the file loads quickly on mobile data connections.  
+### Honest limitation
 
-## 7. Publish and Track  
-- Upload the pin to your Pinterest board dedicated to automation tools.  
-- After publishing, monitor the **click‑through rate** in the Pinterest analytics dashboard to gauge effectiveness.  
-
-## Honest Limitation  
-The main trade‑off is **design time versus uniqueness**: a generic quote can be created quickly, but it may blend into the sea of pins and reduce engagement. To stand out, I occasionally invest an extra 30 minutes to customize the wording or add a subtle icon that reflects the specific earning method (e.g., a tiny dollar‑sign or gear). This extra effort improves differentiation but adds to the overall production schedule.  
-
-By following these concrete steps — precise dimensions, consistent fonts, a high‑contrast palette, and a clear layout — you can produce an evergreen automation merch quote that performs well whenever it is discovered on Pinterest.
+The high‑contrast black‑on‑white style can appear harsh on small mobile screens, which may reduce click‑through rates. To mitigate this, I sometimes lower the text weight to Regular and increase the line spacing, trading a slightly softer look for better mobile readability.
