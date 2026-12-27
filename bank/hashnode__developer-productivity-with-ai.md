@@ -1,29 +1,32 @@
 # Developer productivity with AI
 
-# Leveraging AI to Boost Developer Productivity
+# Boosting Developer Productivity with AI
 
-I spend most of my time writing code in a modern IDE. By integrating an AI pair programmer, I can reduce the time spent on repetitive boilerplate and focus on problem solving.
+I start each coding session by opening VS Code and enabling the Copilot extension. The interface loads instantly, and I can see suggestions appear as I type.
 
-**Tool examples**  
-- **GitHub Copilot** – I enable the “suggest as you type” setting and feed it a concise prompt that emphasizes type‑annotated snippets. When I type a function signature, Copilot often completes the body within a few keystrokes, cutting the time to write a standard CRUD endpoint from roughly 15 minutes to under 5 minutes.  
-- **Tabnine** – I run it in offline mode to avoid latency. Its predictive completions respect my naming conventions, allowing me to generate an entire class definition with a single Tab press, which saves an estimated 20% of the time spent on class scaffolding.  
-- **Code Llama** – Hosted locally, it lets me experiment with custom models without network constraints. I fine‑tune it on my project’s codebase, then use it to generate unit test skeletons that match the existing style.
+**Step 1 – Choose a pair‑programming AI**  
+I use GitHub Copilot because it integrates directly with my editor and supports dozens of languages. The subscription cost is $10 per month, which fits my budget.
 
-**Concrete steps I follow**  
+**Step 2 – Configure the settings**  
+I set the suggestion temperature to 0.7 to balance creativity and reliability. I enable the “auto‑import” option so that missing library statements are added automatically. I also bind the “accept suggestion” shortcut to Ctrl + Enter to keep my hands on the keyboard.
 
-1. Install the extension in the IDE (e.g., VS Code plugin for Copilot).  
-2. Sign in with my account and turn on “suggest as you type”.  
-3. Create a personal prompt file that defines naming conventions, documentation style, and preferred libraries.  
-4. Run a quick benchmark: write a simple function without AI, note the elapsed time, then repeat with AI assistance and record the difference.  
+**Step 3 – Generate boilerplate**  
+When I need a new endpoint, I type a short comment such as “// create a REST endpoint for user login”. Copilot expands this into a full function skeleton, including route definition, request parsing, and response handling. In my experience, this step cuts the time spent on repetitive code by roughly 15 %.
 
-**Measured impact**  
-In a recent project I tracked the following:  
+**Step 4 – Review and edit**  
+I read the generated code line by line. While the syntax is correct, I watch for logical oversights such as missing validation or error handling. I usually spend about 5 minutes per function to adjust the logic to my project’s conventions.
 
-- **Lines of code per hour** rose from 45 to 68 after AI integration, a 51% increase.  
-- **Time to write unit tests** dropped from an average of 12 minutes per file to 7 minutes, a 42% reduction.  
-- **Feature implementation time** shrank by roughly 30%, freeing up capacity for additional work in the same sprint.  
+**Step 5 – Commit and test**  
+After the edits, I run the local test suite and then push the changes. The CI pipeline flags any failures, and I address them before merging.
 
-**Limitation / trade‑off**  
-The AI suggestions are not infallible; they can propose incorrect APIs or outdated patterns. I must review every output, which adds a verification step that can offset some of the time saved. Moreover, the subscription cost for certain services represents a recurring expense that must be weighed against the productivity gain.
+**Concrete tools and numbers**  
+- Editor: VS Code (version 1.78)  
+- AI extension: GitHub Copilot (subscription $10/month)  
+- Language coverage: Python, JavaScript, Go, Rust  
+- Time saved on boilerplate: ~15 % per function  
+- Additional review time: ~5 minutes per function  
 
-Overall, when used thoughtfully, AI tools act as a force multiplier, letting me focus on higher‑level design and problem solving while the routine code generation becomes a smoother, faster process.
+**Limitation**  
+The AI sometimes hallucinates code that compiles but contains subtle logic errors. This requires me to allocate extra time for manual verification, which can offset the time saved on generation.
+
+Overall, integrating an AI pair‑programming tool into my workflow has made it easier to focus on problem‑solving rather than routine coding tasks. The trade‑off is the need for careful review, but the net gain in productivity is clear.
