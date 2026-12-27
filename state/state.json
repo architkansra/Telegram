@@ -33,15 +33,14 @@
   "last_commit": "e8f1a7b001182aa42b999c17d463fa492f30d9f7",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "The Startup Caf\u00e9 Weekly \u2615 Edition 3, the holiday table [community]",
+    "topic": "Minneapolis biotech startup used AI to slash FDA filing time by 40% cutting comp",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "devto",
     "used_by": [
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "matias-fernandez-pardo": 1798319849.921575,
     "nobody-talks-about-how-lonely-it-feels-to-build-something-fr": 1798321569.2891848,
     "netflix-at-qcon-ai-ny-2026-one-infrastructure-every-model-in": 1798321998.4008253,
     "ai-is-killing-jobs-just-not-in-the-way-we-expected-careers-l": 1798323842.471928,
@@ -104,7 +103,8 @@
     "king-movie-worldwide-collection": 1798403934.0401738,
     "json-huang-an-algorithm-for-parsing-json-on-gpus": 1798404160.2116983,
     "a-minneapolis-freelance-developer-automated-invoice-reconcil": 1798405826.6508038,
-    "the-startup-caf-weekly-edition-3-the-holiday-table-community": 1798406155.0441363
+    "the-startup-caf-weekly-edition-3-the-holiday-table-community": 1798406155.0441363,
+    "minneapolis-biotech-startup-used-ai-to-slash-fda-filing-time": 1798406596.246683
   },
   "warmup": {
     "last_run": "2026-12-27 21:19",
