@@ -32,14 +32,11 @@
   "last_commit": "d4980c6224f1acedf22f63f433f38a7749df9d94",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "chief of army staff of the indian army",
-    "until": 1798361165.41038,
-    "started_by": "hashnode",
+    "topic": "AI-driven cyberattacks in India cut across sectors in 2026 - BusinessLine",
+    "until": 1798383796.3194091,
+    "started_by": "devto",
     "used_by": [
-      "hashnode",
-      "devto",
-      "telegraph",
-      "mastodon"
+      "devto"
     ]
   },
   "topic_blocklist": {
