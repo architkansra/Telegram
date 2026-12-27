@@ -1,43 +1,52 @@
 # AI agents tee design
 
-# Building High-Converting Pinterest Pins for Technical "AI Agent" Tee Designs
+# AI Agents Tee Design
 
-When I started testing technical apparel niches inside my automated print-on-demand pipeline, broad themes like generic coding humor or basic robot clip art yielded mediocre conversion rates. The audience felt oversaturated, and the designs failed to generate meaningful saves on Pinterest. 
+## Concept & Vision  
+I start with a clear brief: a graphic that conveys the idea of autonomous AI agents working together. The theme should be simple enough to reproduce on fabric while still feeling modern. I usually aim for a 12 × 12 inch canvas at 300 dpi, which translates to 3600 × 3600 pixels – a size that prints cleanly on most t‑shirt vendors.
 
-The shift happened when I narrowed the focus to autonomous systems, multi-agent architectures, and terminal-style system diagrams. Apparel centered on autonomous agents hits a specific intersection: software engineers, system architects, and technical hobbyists who want subtle, insider visual cues rather than loud, novelty graphics.
+## Research & Mood Board  
+I gather visual references from a few trusted sources:  
+- Classic tech illustrations from the 1970s (for a retro vibe)  
+- Minimalist line‑art icons from the Noun Project (for clean shapes)  
+- Color palettes from Adobe Color (I pick a limited palette of three to four hues to keep printing costs low)  
 
-Here is the exact pipeline I use to design, mock up, and schedule evergreen Pinterest pins for AI-agent-themed graphic tees.
+I keep the mood board in a single PDF file, annotated with notes on spacing, balance, and the emotions I want the design to evoke.
 
----
+## Sketching the Layout  
+Using a tablet and Procreate, I sketch three thumbnail versions:  
+1. A central robot head with surrounding floating icons.  
+2. A stacked arrangement where each agent occupies a quadrant.  
+3. A circular flow diagram suggesting interaction.  
 
-## 1. The Design Blueprint: Visualizing Multi-Agent Workflows
+I choose the second thumbnail because it balances symmetry with a clear hierarchy. The sketch is saved as a high‑resolution PNG for later reference.
 
-Technical buyers do not buy generic robot faces. They buy schematics, directed acyclic graphs (DAGs), terminal logs, and system loop abstractions.
+## AI‑Generated Assets  
+I feed the sketch into a vector‑based AI tool (Adobe Illustrator’s “Image Trace” feature) to create clean outlines. Then I run the same sketch through a generative model (Stable Diffusion) to produce texture variations. I export three texture options:  
+- A smooth vector style (SVG) for crisp printing.  
+- A lightly pixelated style (PNG, 2560 × 2560) for a retro feel.  
+- A hand‑drawn brush style (PNG) for a more artistic look.  
 
-### Core Visual Motifs
-* **Architecture Flowcharts:** Rectilinear node-and-edge diagrams showing worker loops, supervisor agents, and tool execution blocks.
-* **Minimalist Terminal Blocks:** Monospace type blocks displaying simulated subroutines, memory states, or recursive loops.
-* **Schematic Line Art:** Clean vector blueprints with subtle technical callouts (e.g., input tokens, vector search coordinates, state trees).
+I test each texture on a mock‑up of a white 100% cotton tee using a free online t‑shirt preview generator, adjusting opacity and contrast until the design reads well on fabric.
 
-### File Standards for Apparel
-* **Canvas:** 4500 × 5400 pixels at 300 DPI.
-* **Color Profile:** sRGB.
-* **Palette Strategy:** High-contrast monochromatic layouts (chalk white, bone, or warm grey graphics on vintage black and dark charcoal heavyweight blanks). Technical graphics look significantly more premium when printed in single-color or dual-color ink passes rather than full-color spectrums.
+## Refinement in Vector Software  
+I import the chosen AI‑generated texture into Affinity Designer. Here I:  
+- Convert the raster texture to a vector mask, preserving scalability.  
+- Apply a duotone color scheme using the selected palette (e.g., deep navy, electric teal, soft gray).  
+- Add a subtle drop shadow to give depth without compromising printability.  
 
-I generate the base node architectures in vector illustration software, clean up line paths to ensure no stray anchor points exceed print tolerances, and export transparent PNGs with strict boundary padding.
+I keep the file as an AI‑compatible PDF with layers intact, which allows the printer to separate colors if needed.
 
----
+## Export & Print Preparation  
+Before sending to the vendor, I:  
+- Export a CMYK‑converted PDF at 300 dpi, ensuring color fidelity.  
+- Include a 0.125 in bleed on all sides.  
+- Verify that no elements extend beyond the safe zone (0.25 in from the edge).  
 
-## 2. Pin Composition Strategy (2:3 Aspect Ratio)
+I also generate a PNG version at 150 dpi for online promotion, making sure the file size stays under 2 MB for quick loading.
 
-A static product mock-up on a blank canvas gets ignored in the home feed. Pinterest is a discovery engine driven by lifestyle context and visual clarity.
+## Real‑World Application  
+The final design prints cleanly on a standard 100% cotton tee, with the colors holding up after multiple washes. The limited palette reduces ink usage, keeping the per‑shirt cost low while maintaining visual impact.
 
-I generate pins using a fixed 1000 × 1500 pixel canvas, testing three specific layout variations per design:
-
-### Template A: The Workspace Flat-Lay
-* **Visual:** The folded tee positioned beside a mechanical keyboard, a coiled cable, and a matte black coffee mug on a dark walnut surface.
-* **Text Overlay:** None. Let the design on the fabric function as the hook.
-* **Focus:** Top-down angle showing the upper-chest placement clearly.
-
-### Template B: The High-Contrast Split
-* **Visual:** Top 60% of the pin shows an authentic, candid lifestyle crop (chest level, natural studio lighting, fabric texture visible). The bottom 40
+## Honest Limitation  
+A trade‑off I accept is the need for manual tweaking: AI‑generated textures can sometimes introduce unwanted artifacts that require hand‑cleaning in the vector editor. This extra step adds time to the workflow, but it ensures the final product meets professional print standards.
