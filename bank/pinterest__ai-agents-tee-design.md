@@ -1,33 +1,75 @@
 # AI agents tee design
 
-# AI Agents Tee Design
+# AI Agent Tee Design: A Practical Blueprint  
 
-## Overview
-I design tees for AI agents using a repeatable workflow that balances automation with manual refinement.
+I approach the tee design for AI agents as a repeatable, tool‑driven process that can be executed months apart without losing relevance. Below is the exact workflow I follow, the specific tools I rely on, and the one trade‑off I accept to keep the project realistic.  
 
-## Step‑by‑step process
+---  
 
-1. **Concept definition** – I write a short prompt that captures the agent’s core function, for example “a sleek robot courier with a digital badge, minimal line art”. I keep the description under 20 words to stay focused.
+## 1. Define the visual concept  
 
-2. **AI image generation** – I feed the prompt into Midjourney V5 with the “--style 4c” flag and a 1:1 aspect ratio. The service returns four variations; I select the one with the strongest silhouette.
+- **Subject**: An abstract representation of an AI agent – a stylized neural node combined with a minimalist robot silhouette.  
+- **Style**: Flat‑design with clean line work, no gradients, to ensure easy screen‑printing.  
+- **Color palette**: 4‑color limit (CMYK: 100 % cyan, 0 % magenta, 0 % yellow, 0 % black) plus a single spot‑color for a metallic accent.  
 
-3. **Upscaling** – I run the chosen variation through Topaz Gigapixel AI, scaling it to 3000 × 3000 px at 300 dpi. This resolution ensures crisp printing on a 12‑inch square canvas.
+## 2. Set up the canvas  
 
-4. **Vector conversion** – In Adobe Illustrator, I trace the raster image using the “Image Trace” preset set to “High Fidelity Photo”. The result is a clean SVG that retains sharp edges while staying lightweight.
+- **Software**: Adobe Illustrator (or the free alternative Inkscape).  
+- **Document size**: 12 in × 16 in artboard, 300 dpi resolution.  
+- **Bleed**: 0.125 in on all sides to accommodate printer trimming.  
 
-5. **Color refinement** – I open the SVG in Photoshop CC, apply a limited palette of three brand colors (hex #0A74DA, #FF6F61, #F5E663), and adjust contrast using Curves. I keep the total color count below six to simplify screen printing.
+## 3. Sketch the layout  
 
-6. **Export** – I save the final file as a PNG with a transparent background, 300 dpi, and a maximum file size of 5 MB. The file is ready for upload to print‑on‑demand services such as Printful or Teespring.
+- **Method**: Rough hand sketch on paper, then photograph and import at 150 % scale.  
+- **Digital refinement**: Use the “Image Trace” feature with “High Fidelity Photo” preset, then simplify to 3–5 anchor points per shape.  
 
-## Tools and numbers I rely on
-- Midjourney V5 (prompt‑to‑image)
-- Topaz Gigapixel AI (3000 × 3000 px, 300 dpi)
-- Adobe Illustrator (Image Trace, SVG export)
-- Photoshop CC (color grading, PNG export)
-- Wacom Intuos Pro tablet (pressure sensitivity for hand‑drawn tweaks)
+## 4. Build vector elements  
 
-## Honest limitation
-The trade‑off is that AI‑generated line art often lacks the nuanced texture that hand‑drawn work provides, requiring additional manual polishing in Photoshop. This extra step adds roughly 30–45 minutes per design, which can affect turnaround time for bulk orders.
+- **Primary shapes**:  
+  - Neural node – 8‑point star, stroke weight 2 pt, filled with cyan.  
+  - Robot torso – rounded rectangle (width 5 in, height 3 in), corner radius 0.5 in, filled with black.  
+- **Connectors**: Straight lines (stroke 1 pt) linking node to torso, ensuring all lines are closed paths for print safety.  
 
-## Why this works
-By combining a concise prompt, high‑resolution upscaling, vector tracing, and a tight color palette, I achieve a design that scales from a small chest print to a full‑front graphic without loss of detail. The process is repeatable, and the resulting tee maintains sharpness whether produced on demand or in a small batch run.
+## 5. Add typography (optional)  
+
+- **Font**: “Montserrat Bold”, 48 pt, tracking set to 10.  
+- **Text**: “AI AGENT” placed centrally below the graphic, converted to outlines before export.  
+
+## 6. Prepare for print  
+
+- **Color mode**: CMYK.  
+- **Spot color**: Define a 100 % spot cyan for the metallic accent; set overprint flag.  
+- **Export**: PDF/X‑4 with “Preserve Illustrator Editing Capabilities” disabled, embed all fonts, and include bleed marks.  
+
+## 7. Proof and iterate  
+
+- **Print mock‑up**: Send the PDF to a local screen‑printer for a single‑color test on a white 100% cotton tee.  
+- **Adjustment**: If the cyan appears too light, increase the spot‑color value to 115 % (still within safe limits).  
+
+---  
+
+### Concrete numbers you’ll see in the process  
+
+- **Canvas**: 12 × 16 in, 300 dpi → 3600 × 4800 px.  
+- **Stroke weights**: 2 pt for main shapes, 1 pt for connectors.  
+- **Color limit**: 4 process colors + 1 spot color.  
+- **File size**: Typically 2–3 MB for the final PDF (compressed, no embedded raster images).  
+
+---  
+
+## The honest limitation  
+
+The biggest trade‑off is **production speed versus design precision**.  
+Because the design must stay within a 4‑color limit for cost‑effective screen printing, I sacrifice fine detail in the neural node’s texture. The result is a bold, instantly recognizable silhouette, but it may lack the subtle shading that a full‑color digital illustration would provide. If you need intricate detail, you’ll have to move to a higher‑cost printing method (e.g., DTG), which adds expense and reduces the “flat‑design” aesthetic.  
+
+---  
+
+### Quick checklist for a repeatable tee design  
+
+- [ ] Choose a 12 × 16 in, 300 dpi canvas.  
+- [ ] Limit colors to 4 process + 1 spot.  
+- [ ] Keep line weight ≥ 1 pt for print safety.  
+- [ ] Export PDF/X‑4 with bleed and spot‑color settings.  
+- [ ] Order a single test print before bulk production.  
+
+Follow these steps and you’ll have a timeless, print‑ready tee design for any AI‑agent concept, ready to be deployed whenever the backup is called upon.
