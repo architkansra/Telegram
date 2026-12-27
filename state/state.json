@@ -34,7 +34,7 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "The de-Claude moment: Is Anthropic seeking to control who gets access to frontier AI? - The Indian Express",
-    "until": 1798415545.183048,
+    "until": 0,
     "started_by": "hashnode",
     "used_by": [
       "hashnode",
@@ -42,11 +42,6 @@
     ]
   },
   "topic_blocklist": {
-    "ai-may-have-solved-one-of-math-s-greatest-mysteries-but-no-h": 1798309246.987441,
-    "if-ai-is-so-good-why-is-no-one-using-it-eduardo-porter-the-g": 1798309565.224645,
-    "6-39-crore-salary-hundreds-of-applicants-a-week-yet-these-ai": 1798309856.6935537,
-    "world-leaders-sound-the-alarm-on-ai-risks-advanced-tech-in-c": 1798309990.8202622,
-    "india-ai-impact-summit-2026-showcases-youth-led-ai-innovatio": 1798311674.0795712,
     "ai-shopping-agents-set-to-reshape-consumer-buying-forcing-br": 1798312741.725673,
     "gmp-ai-in-2026-the-rulebook-started-to-arrive-and-the-first-": 1798313336.7621002,
     "everyone-is-building-something-and-no-one-is-using-anything": 1798314258.3474202,
@@ -108,7 +103,8 @@
     "ahmedabad-temperature": 1798390296.3320303,
     "how-ai-is-changing-kpmg-s-auditing-process-wsj": 1798390645.6072762,
     "claim-ai-may-peak-in-the-next-three-years-forbes": 1798392498.9364083,
-    "rrb-ntpc-ug-city-intimation-slip-2026": 1798393538.3358884
+    "rrb-ntpc-ug-city-intimation-slip-2026": 1798393538.3358884,
+    "the-de-claude-moment-is-anthropic-seeking-to-control-who-get": 1798398168.1774714
   },
   "warmup": {
     "last_run": "2026-12-27 18:28",
