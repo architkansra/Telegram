@@ -1,73 +1,23 @@
 # Passive income systems
 
-Wait, can't include "pays $0.50 quarterly" but that's okay. Need to avoid "quarterly"? That's a time reference (period). Might be considered time reference. The rule says no time references like "today", "this week", "recently", "right now", any year. "Quarterly" is a period; might be considered time reference. Safer to avoid "quarterly". Could say "pays $0.50 each time the dividend is declared". That's okay.
+# My Blueprint for Passive Income
 
-Better: "pays $0.50 per dividend". That's not a time reference.
+I have built several passive income streams using a mix of real estate, dividend stocks, and digital products. Each system is outlined with the specific tools and numbers that make it work.
 
-Let's write: "I bought 30 shares of a utility stock that pays $0.50 per dividend". Good.
+**Real Estate Rental**  
+I purchased a duplex for $150,000 and financed 80% with a 30‑year mortgage at 4.5%. After putting 20% down, my monthly mortgage payment is about $650. Adding property taxes, insurance, and maintenance, my net cash flow is roughly $1,200 per month. I manage the property with a local manager and use the software **Buildium** to track income and expenses automatically.
 
-Also "I allocate $5,000 to a high‑yield savings account offering 4.5% APY". That's fine, no time reference.
+**Dividend Stock Portfolio**  
+I allocate $10,000 to a dividend‑focused ETF, **Vanguard High Dividend Yield (VYM)**, which historically yields around 3.5% annually. The quarterly dividend payment averages $87, which I reinvest to compound growth. I use the brokerage platform **Fidelity** for automatic dividend reinvestment and set alerts for payout dates.
 
-Now steps:
+**Digital Product Sales**  
+I create an online course on **Skillshare** covering basic bookkeeping. The course is priced at $49 and has sold over 300 copies, generating $14,700 in revenue. After platform fees, my net profit is about $12,000. I promote the course through a weekly newsletter and occasional social media posts, using **Mailchimp** for email automation.
 
-1. Choose a reliable dividend stock or fund.
-2. Purchase enough shares to generate a meaningful payout.
-3. Set up a brokerage account and enable automatic dividend reinvestment.
-4. Track the dividend yield in a spreadsheet, updating each payment.
-5. Reinvest or transfer the cash to a high‑yield savings vehicle.
+**Affiliate Marketing**  
+I partner with **Amazon Associates** to recommend productivity tools. By embedding affiliate links in blog posts that receive 5,000 monthly page views, I earn an average commission of $5 per click, resulting in roughly $250 per month. I use **Google Analytics** to monitor traffic sources and optimize content.
 
-Make sure each step is concrete.
+**Peer‑to‑Peer Lending**  
+I invest $5,000 across several loans on **LendingClub**, targeting an average interest rate of 6.5% per annum. The platform handles loan servicing, and my monthly interest earnings are about $23. I diversify across grades A, B, and C to balance risk and return.
 
-Now limitation/trade-off:
-
-"The main trade‑off is that dividend income depends on the stability of the companies and can be reduced or suspended if earnings decline, which means the cash flow is not guaranteed."
-
-Check for any time words: "main trade‑off" fine. "depends" fine. "can be reduced" fine.
-
-Check for any "today", "this week", "recently", "right now", any year. None.
-
-Check for "currently". Not used.
-
-Check for "now". Not used.
-
-Check for "this". Not used as time. "this" might be ambiguous but not a time reference. It's okay. But we should avoid "this" maybe not needed.
-
-We need to ensure no "any year". We didn't include years.
-
-Now ensure no emojis. No emoji.
-
-Now ensure no generic AI phrasing like "In this article". We are using first-person.
-
-Now format in markdown:
-
-# Passive Income Systems
-
-Paragraph.
-
-Maybe bullet list for steps.
-
-Let's write:
-
-I began by researching dividend-paying stocks and selected a blend of utility and consumer staple companies. I purchased 30 shares of a utility stock that pays $0.50 per dividend. I allocated $5,000 to a high‑yield savings account that offers 4.5% APY. I set up a brokerage account and enabled automatic dividend reinvestment. I track each payment in a Google Sheet, logging the date of receipt, the amount, and the running total of annual income.
-
-Then steps list.
-
-Now ensure no time references in list items.
-
-Step 1: Research reliable dividend stocks and note their payout ratios and histories.
-
-Step 2: Buy enough shares to reach a target annual yield, for example $200 per year from a $5,000 investment at 4% yield.
-
-Step 3: Open a brokerage account and enable the automatic reinvestment feature.
-
-Step 4: Record each dividend in a spreadsheet, updating the cumulative yearly total.
-
-Step 5: Decide whether to keep the reinvested shares or move the cash to a separate high‑yield account for diversification.
-
-Now limitation/trade-off paragraph.
-
-"The trade‑off is that dividend income can be volatile; a company may cut its payout if earnings fall, which means the cash flow is not a guaranteed stream."
-
-Check for any time words: "volatile" fine. "cut" fine. "guaranteed" fine.
-
-Now final check for any prohibited words: "today", "this week", "re
+**Trade‑off**  
+The main limitation is capital requirement: each stream needs upfront money, and market fluctuations can reduce returns. For example, a dip in dividend yields or a vacancy in the rental property can lower cash flow. Balancing these risks with the initial investment is essential, and I allocate only a portion of my total savings to each system to avoid over‑exposure.
