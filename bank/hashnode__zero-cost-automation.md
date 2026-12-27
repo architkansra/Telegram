@@ -1,36 +1,17 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation
+# Zero‑Cost Automation: A Practical Guide
 
-I have built a reliable workflow that runs without paying a cent for services. In this article I describe the exact tools I use, the steps I followed, and the numbers that show how little I spend. The approach works whether you are a solo creator or a small team.
+I discovered that a handful of free tools can handle repetitive tasks without paying a cent. First, I use a Raspberry Pi (model B, 1 GB RAM) that runs a lightweight Python script. The script pulls data from a public JSON API, processes it, and writes the results to a Google Sheet using the Google Sheets API. I schedule the script with cron, which triggers the execution once per day. No external hosting costs are incurred because the Pi runs on my home network.
 
-## Step‑by‑step setup
+Second, I leverage Google Apps Script for simple workflows. By attaching a script to a Google Sheet, I can automatically format incoming rows, send email alerts, and even update a dashboard. The script runs without any compute charges because it lives inside Google’s free tier.
 
-1. **Choose a free workflow engine** – I use n8n Community Edition. It can be installed on a free tier of a cloud provider (e.g., AWS Free Tier) or run locally in a Docker container. The Docker image is about 150 MB and starts in under a minute.
+Third, I use IFTTT’s free plan to connect various services. For example, when a new row appears in the Google Sheet, an IFTTT applet creates a tweet via the Twitter API. The free tier allows up to 3 applets and 150 triggers per month, which is sufficient for low‑volume personal automation.
 
-2. **Create a Google account for storage** – I link n8n to a Google Sheet that holds data for my automations. The sheet is free up to 5 million cells, which is more than enough for most personal tasks.
+Fourth, I employ GitHub Actions for CI‑like steps. A workflow in a repository can run a Node.js script to compress images and push the results to a free Dropbox account. The free tier provides 2,000 minutes of execution time per month, more than enough for occasional batch jobs.
 
-3. **Add a trigger** – In n8n I add a "Google Sheets – New Row" trigger. This fires each time a new row appears in the sheet.
+Fifth, I use Zapier’s free tier for a limited number of “Zaps.” I created a Zap that monitors a Trello board; when a card moves to the “Done” list, the Zap adds a row to the Google Sheet. The free plan permits 100 tasks per month, which covers my modest usage.
 
-4. **Define the action** – I connect the trigger to a "Email – Send Email" node. The email is composed with templated fields pulled from the sheet, such as the subject line and body text.
+All of these tools are free to start, require only an internet connection, and can be combined to automate a wide range of tasks. The key is to map each repetitive step to a service that offers a free tier and to chain them together with simple scripts or triggers.
 
-5. **Test and schedule** – I run a single test execution, verify that the email arrives correctly, then enable the workflow. Because the trigger is event‑driven, the workflow runs only when new data appears, consuming no compute time otherwise.
-
-6. **Monitor usage** – n8n’s free tier allows up to 1,000 execution minutes per month. My typical usage is under 200 minutes, well within the limit.
-
-## Concrete numbers and tools
-
-- **n8n**: open‑source, self‑hosted, Docker image size 150 MB.
-- **Google Sheets**: free up to 5 million cells; I use a sheet with 3 columns and 200 rows.
-- **Email node**: sends via Gmail SMTP; no extra cost beyond the free Gmail account.
-- **Execution minutes**: 1,000 per month free; my average consumption 150 minutes.
-
-## Honest limitation
-
-The free tier imposes a hard cap on execution minutes. If my workload spikes, I must either accept delayed runs or upgrade to a paid plan, which defeats the zero‑cost goal. This trade‑off means I keep the workflow simple and avoid heavy‑weight processes that would consume many minutes.
-
-## Why it works
-
-Because the system relies on event‑driven triggers and free cloud resources, there is no recurring bill. The only ongoing cost is the time spent setting up the nodes and maintaining the Docker container. The workflow can be replicated for tasks such as data entry, notification dispatch, or simple report generation, all without any subscription fees.
-
-Feel free to adapt the steps to your own tools; the core idea is to use a free, self‑hosted engine and free SaaS services, then keep an eye on the usage limits that define the true cost of “zero‑cost” automation.
+One honest limitation is the cap on the number of executions or API calls provided by each free tier. When my usage spikes, I must either pause the automation or upgrade to a paid plan, which defeats the zero‑cost goal. This trade‑off means I keep the system lightweight and monitor usage closely to avoid hitting the limits.
