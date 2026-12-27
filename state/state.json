@@ -33,12 +33,13 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "chief of army staff of the indian army",
-    "until": 1798361165.41038,
+    "until": 0,
     "started_by": "hashnode",
     "used_by": [
       "hashnode",
       "devto",
-      "telegraph"
+      "telegraph",
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -123,7 +124,8 @@
     "how-spotting-mistakes-in-an-ai-answer-could-be-a-new-study-h": 1798339183.9648,
     "apos": 1798341612.360492,
     "harry-potter-series-severus-snape": 1798343250.6971796,
-    "online-earning-basics": 1798343564.4531512
+    "online-earning-basics": 1798343564.4531512,
+    "chief-of-army-staff-of-the-indian-army": 1798343700.1434877
   },
   "warmup": {
     "last_run": "2026-12-27 03:16",
