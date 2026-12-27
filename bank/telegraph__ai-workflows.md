@@ -1,57 +1,37 @@
 # AI workflows
 
-# How I Built an AI Workflow That Writes and Publishes Client Articles
+# My AI Workflow for Hands-Off Online Earnings
 
-A single broken API connection once cost me an afternoon and $47 in lost client billing. That failure taught me to build workflows with manual checkpoints instead of fully autonomous pipelines. Here is the exact system I use now to move a client brief from a spreadsheet to a published article without touching the keyboard for every sentence.
+I used to write every draft by hand, move it into a scheduler, and chase the publish button myself. It ate my mornings. Now I run an AI workflow that takes a raw idea and turns it into a published piece without me touching the keyboard for most of the steps.
 
-## The stack
+Here is the exact setup.
 
-I run the workflow on four tools:
+## The trigger
 
-- **Google Sheets** as the intake database
-- **Make.com** as the automation glue
-- **OpenAI API (GPT-4)** for drafting
-- **WordPress REST API** for publishing
+I keep a Google Sheet with three columns: topic, target word count, and status. When I type a one-sentence topic into a new row and set the status to "Ready," the workflow starts. I use Make.com to watch that sheet. As soon as a row flips to "Ready," Make passes the topic to the next module.
 
-Total monthly tool cost sits around $60, not including my time.
+## The outline stage
 
-## The workflow, step by step
+Make sends the topic to the OpenAI API with a prompt that asks for a six-point outline and a suggested title. The API returns plain text. Make writes that outline back into the same Google Sheet row, in a column called "Outline," and changes the status to "Outline Ready."
 
-**Step 1: Intake**  
-I add a row to a Google Sheet with four columns: client name, article topic, target word count, and tone notes. A status column starts at "Pending."
+I check the sheet once a day. If the outline looks thin, I edit it directly in the cell and set the status back to "Ready." If it looks good, I set the status to "Write."
 
-**Step 2: Trigger**  
-Make.com watches the sheet. When the status flips to "Pending," the scenario grabs the row data and passes it into an OpenAI completion module.
+## The drafting stage
 
-**Step 3: Drafting**  
-I use a saved prompt template with variables inserted from the sheet:
+When the status hits "Write," Make calls the OpenAI API again, this time section by section. It feeds the outline heading plus the target word count, and asks for 300 to 400 words per section. It appends each section into a single document in Google Docs.
 
-```
-Write a {target_word_count}-word article about {topic} for {client_name}.
-Tone: {tone_notes}.
-Include an H1 headline, three H2 sections, and a short conclusion.
-Do not invent statistics. If you reference a study, cite it plainly.
-```
+To keep the facts grounded, I added a Perplexity API step before each section is written. It searches for three recent sources on the subtopic, and Make inserts those URLs as footnotes at the end of the document. I do not let the AI invent citations.
 
-I set temperature to 0.7 and max tokens to 2,500. The model returns a draft in plain text.
+## The publish stage
 
-**Step 4: Human checkpoint**  
-Make.com pushes the draft into a second Google Sheet tab labeled "Review." I open it, read the full draft, fix any hallucinated claims, and change the status to "Approved" or "Reject." If I reject it, the workflow stops and I rewrite the prompt for that client.
-
-**Step 5: Publish**  
-When I mark a draft "Approved," Make.com sends the H1 and body text to WordPress via the REST API as a draft post. I log into WordPress, add the featured image, schedule the post, and hit publish.
-
-**Step 6: Invoice**  
-The scenario logs the completed article in a separate billing sheet. At the end of the month, I multiply the approved article count by my per-article rate and send the invoice.
+Once the full draft is in Google Docs, Make converts it to HTML and sends it to WordPress as a draft post. It also sends me a Telegram message with the post title and a link to the WordPress editor. I open the link, skim for tone, hit publish, and change the sheet status to "Done."
 
 ## The numbers
 
-I handle roughly 12 articles per client per month. Each article takes me about 18 minutes of review and publishing time, down from roughly 90 minutes when I wrote everything from scratch. My effective hourly rate on the writing portion has roughly tripled since I added the workflow, though the editing step still cannot be fully handed off.
+Before this workflow, one article took me about four hours from idea to publish. Now the same article takes about twenty minutes of my time, mostly reviewing the outline and giving the final publish click. I run eight pieces through this system each week. The API costs run roughly $12 to $18 per month at that volume, plus the Make.com subscription.
 
 ## The honest limitation
 
-The trade-off is that the AI regularly invents plausible-sounding sources or misstates niche industry details. I cannot publish anything without reading it first, which means the workflow saves drafting time but not review time. If I skip the checkpoint, error rates climb fast enough to damage client trust.
+The biggest trade-off is voice. The drafts are clean and accurate, but they sound like the AI unless I spend ten minutes rewriting the introduction and adding a personal example. If I skip that edit, readers can tell, and engagement drops.
 
-## What I would change
-
-If I were building this again, I would add a plagiarism scan step between drafting and review. I have caught near-duplicate phrases twice, and an automated check would have flagged them before I wasted time reading them.
+If you want to copy this, start with just the Google Sheet and Make.com. Add the AI writing step only after you trust the trigger. Do not try to automate the whole chain on day one.
