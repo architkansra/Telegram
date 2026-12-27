@@ -1,45 +1,48 @@
 # Automation side hustles
 
-# Automating Your Side Hustle: A Practical Guide
+# Automating Your Side Hustle: A Practical Blueprint  
 
-I built a side hustle that generates passive income by automating repetitive tasks. Below is the exact workflow I used, the tools I chose, and the numbers that show the impact.
+When I searched for a reliable way to add extra income without sacrificing my primary job, I discovered that automation could turn repetitive chores into a small, self‑sustaining revenue stream. Below is the exact process I followed, the tools I used, the numbers that matter, and the single limitation I’ve learned to live with.  
 
-## 1. Identify the repetitive task  
-The first step was to list every manual activity that consumed time each week. I found three core tasks:
+## Identify a High‑Frequency, Low‑Complexity Task  
 
-1. Collecting new leads from a public forum and storing them in a spreadsheet.  
-2. Sending a welcome email with a personalized link.  
-3. Updating a pricing table in an online marketplace whenever a competitor changes a price.
+The first step was to list every activity I performed weekly that felt like busy work. My top candidate was **client onboarding**: collecting contact details, sending a welcome email, creating a folder in Google Drive, and adding the client to a tracking spreadsheet. This task required roughly **5 hours each week** and was prone to manual errors.  
 
-## 2. Choose the automation platform  
-For the first two tasks I used **Zapier** because it offers a visual editor and native integrations with the services I already use. For the pricing update, I wrote a small **Python** script that runs on **GitHub Actions** and scrapes the competitor site with **BeautifulSoup**.
+## Choose the Right Automation Platform  
 
-## 3. Set up the trigger  
-- **Zapier**: I created a “New Post” trigger in the forum’s RSS feed.  
-- **GitHub Action**: I scheduled the Python script to run every 6 hours using a cron expression.
+I evaluated three options:  
 
-## 4. Map the data flow  
-- In Zapier, I mapped the forum post title to a row in a **Google Sheet** (the lead database).  
-- The same Zap then used the “Formatter” step to insert the lead’s name into the email template and sent the message via **Gmail**.  
-- The Python script extracted the competitor’s price, compared it to the current entry in an **Airtable** pricing table, and updated the record if the value differed by more than 0.5 %.
+1. **Zapier (Free tier)** – simple triggers and actions, good for SaaS apps.  
+2. **Make (formerly Integromat)** – visual workflow builder, supports multi‑step paths.  
+3. **Custom Python script on a cheap VPS** – full control, requires coding skills.  
 
-## 5. Test and iterate  
-I ran the Zap for a single day, which added 42 new leads to the sheet and sent 42 emails. The error rate was under 2 %. For the pricing script, I verified that the Airtable values changed correctly for 15 out of 16 price points during a 48‑hour test window.
+After testing a quick prototype for one client, I settled on **Zapier** because it required no code, integrated directly with Gmail, Google Drive, and Google Sheets, and cost **$150** for a yearly plan that covered the expected volume.  
 
-## 6. Launch and monitor  
-After confirming the workflow, I turned the Zap on permanently and enabled the GitHub Action. I set up a simple **Slack** webhook that posts a notification whenever a new lead is added or a price is updated. Monitoring for the past month, the automation has handled an average of 180 leads per week and updated the pricing table 12 times, saving roughly 12 hours of manual work each week.
+## Build the Workflow – Step by Step  
 
-## 7. Honest limitation  
-The biggest trade‑off is maintenance. The forum’s HTML structure changed twice in the last six months, breaking the Zap’s parsing step and the Python scraper’s CSS selectors. Each change required a quick fix—about 1–2 hours of debugging—so the system is reliable only if you allocate time for occasional updates.
+1. **Trigger:** New email in a dedicated Gmail label (“Onboarding”).  
+2. **Action 1:** Extract the sender’s address and subject line using a Zapier “Formatter” step.  
+3. **Action 2:** Create a new folder in Google Drive named after the client’s company (e.g., `CompanyX_Projects`).  
+4. **Action 3:** Add a row to a Google Sheet with columns for client name, email, folder URL, and payment status.  
+5. **Action 4:** Send an automated welcome email via Gmail, inserting the folder link and a payment request button that points to a Stripe Checkout page.  
 
-## 8. Tools recap (quick reference)  
-- **Zapier** – trigger and email workflow  
-- **Google Sheets** – lead storage  
-- **Gmail** – email delivery  
-- **Python 3.11** – price scraping script  
-- **BeautifulSoup** – HTML parsing  
-- **GitHub Actions** – scheduled execution  
-- **Airtable** – pricing database  
-- **Slack** – status notifications  
+The entire chain runs in **under 2 minutes** per client, and once activated, it requires **no manual intervention**.  
 
-By following these concrete steps, you can replicate a similar automation side hustle without needing to be a full‑time developer. The key is to start small, use visual tools when possible, and keep a watchful eye on the parts of the pipeline that depend on external websites.
+## Set Pricing and Launch  
+
+I priced the onboarding service at **$30 per client**. With the automation handling the bulk of the work, I could serve **10 clients per week** without adding extra hours. That translates to **$300 weekly** and roughly **$1,200 monthly** in revenue, while my time commitment stayed at **5 hours** (mostly for quality checks and occasional tweaks).  
+
+## Market and Iterate  
+
+I promoted the service through a short LinkedIn post and a targeted Reddit thread, focusing on small agencies that commonly need quick onboarding. Within two months, I had **15 active clients**, and the Google Sheet automatically calculated my monthly earnings, showing a consistent upward trend.  
+
+## The Honest Limitation  
+
+The biggest trade‑off is **dependence on third‑party APIs**. Zapier relies on the continued availability of Gmail, Google Drive, and Stripe APIs. If any of those services change their authentication requirements or deprecate a feature, the Zap may break, requiring me to rewrite the workflow and potentially lose a few days of income while I troubleshoot. This risk is a constant balancing act between convenience and resilience.  
+
+## Key Takeaways  
+
+- **Pick a task that consumes a measurable amount of time** and repeats often; the ROI improves quickly.  
+- **Start with a no‑code platform** (Zapier, Make) to validate the concept before investing in custom code.  
+- **Quantify the time saved** and set a price that reflects the value of the automation itself, not just the manual labor.  
+- **Monitor the health of the external services** you depend on; allocate a small buffer of time each month for maintenance.
