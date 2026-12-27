@@ -75,6 +75,8 @@ CATALOG = [
          ["Motivational quote tees", "AI humor merch", "Minimalist slogan designs"]),
     Work("itchio", "itch.io product", 86400, "product", ["ITCHIO_API_KEY"],
          ["Notion-style templates", "Prompt packs", "Indie toolkits"]),
+    Work("decepticon", "Decepticon commander", 86400, "commander", [], [],
+         owner_approval=True),
 ]
 
 BIG_BRAIN_JOBS = {"article", "itchio"}
@@ -1010,7 +1012,12 @@ def build_work_agents(queue, notifier) -> list:
 
     agents = []
     for work in CATALOG:
-        agent = GenericWorkAgent(queue, notifier, work)
+        if work.name == "decepticon":
+            from decepticon_commander import DecepticonCommanderAgent
+
+            agent = DecepticonCommanderAgent(queue, notifier, work)
+        else:
+            agent = GenericWorkAgent(queue, notifier, work)
         agent.work_executor = executors.EXECUTORS.get(work.name, executors.DRAFT_EXECUTOR)
         agents.append(agent)
     return agents
