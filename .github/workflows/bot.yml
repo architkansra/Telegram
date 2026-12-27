@@ -8,6 +8,7 @@ on:
 permissions:
   contents: write
   pages: write
+  pull-requests: write
   models: read    # R283: GitHub Models free inference brain (GITHUB_TOKEN se)
 
 concurrency:
