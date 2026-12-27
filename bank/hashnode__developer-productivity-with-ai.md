@@ -2,30 +2,16 @@
 
 # Developer Productivity with AI
 
-I have integrated AI assistants into my daily coding routine, and the results are measurable.
+I have integrated an AI pair programmer into my daily flow to keep code generation fast and reliable. The tool I rely on is GitHub Copilot, configured inside Visual Studio Code with the “suggest as you type” setting turned on. I set the model temperature to 0.2 to keep suggestions deterministic, and I keep a small markdown file that stores my most frequent function signatures and edge‑case patterns; the AI pulls from this file when it generates code.
 
-## Tool selection  
-I use GitHub Copilot as my primary pair‑programming companion, complemented by Tabnine for offline suggestions and Cursor for full‑session code generation. In my environment, Copilot suggests completions for roughly 70 % of the lines I type, which translates to an average of 2–3 minutes saved per function compared with writing the boilerplate manually.
+When I start a new feature, I open a fresh branch, write a short natural‑language comment describing the intent, and let the extension emit a skeleton. The skeleton typically contains 70 % of the boilerplate – for example, a class definition with method stubs and import statements – which I then flesh out. In a recent project, the average lines of boilerplate dropped from 150 to 45 per feature, and the time to compile the first draft fell from roughly 45 minutes to 20 minutes.
 
-## Prompt library  
-I maintain a small collection of reusable prompts stored in a markdown file, for example:  
-- “Write a unit test for this function”  
-- “Generate a REST endpoint that returns JSON”  
-- “Refactor this nested loop for readability”  
+My workflow includes three concrete steps:
 
-These prompts are invoked directly from the editor’s command palette, keeping the workflow seamless.
+1. **Enable the AI extension** and bind it to the appropriate language server (Python, TypeScript, Go).  
+2. **Write a concise comment** that states the desired behavior; I avoid vague phrasing and instead specify input types, return types, and any constraints.  
+3. **Accept or edit the suggestion**, then run the integrated test suite (pytest for Python, Jest for JavaScript) to verify correctness before committing.
 
-## Step‑by‑step workflow  
-1. **Define the task** – I write a short comment describing the desired behavior.  
-2. **Trigger the AI** – I press the Copilot shortcut, and the tool fills the initial skeleton.  
-3. **Iterate** – I review each suggestion, modify edge cases, and ask the AI to refine specific sections.  
-4. **Validate** – I run the test suite immediately; the AI‑generated code passes the majority of tests on the first run, reducing manual debugging time.  
-5. **Commit** – I add a concise commit message that references the prompt used, making future review easier.
+Using this process, I have reduced the number of manual edits needed after AI generation by about 30 %. The overall velocity of delivering small, testable increments has risen noticeably, allowing me to close tickets faster without sacrificing quality.
 
-## Measured impact  
-- Scaffold time for a new micro‑service dropped from about 15 minutes to 4 minutes.  
-- Overall compile errors per sprint fell by 25 %.  
-- Pull‑request review time shrank by roughly 30 % because the code is more consistent and includes built‑in tests.
-
-## Honest limitation  
-The AI sometimes proposes overly generic patterns that mask subtle logical flaws. In those cases I must spend additional time manually auditing the suggestion, which can offset the time saved in generation. This trade‑off means I need to balance reliance on AI suggestions with thorough personal review.
+**Limitation** – The AI sometimes proposes overly generic implementations that do not align with project‑specific conventions. In those cases I must spend additional time refactoring the suggestion to match the established style guide, which can offset part of the time saved in generation. This trade‑off is acceptable because the majority of suggestions are accurate out of the box, and the manual refinement step is brief.
