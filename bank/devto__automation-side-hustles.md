@@ -1,51 +1,32 @@
 # Automation side hustles
 
-# I Sell Small Automations to Local Businesses: My Side Hustle Setup
+# Automation Side Hustles
 
-I bill between $800 and $1,400 a month from automation side projects while keeping a full-time job. I do not build enterprise platforms or AI agents. I sell small, boring workflow automations to local service businesses: cleaning companies, electricians, landscaping crews, and boutique agencies.
+I built my first automation side hustle by connecting a Google Sheet to a webhook using Zapier, then writing a short Python script that reads the sheet and sends a Slack notification when a price drops. The workflow runs on a free-tier AWS Lambda function, and I charge $15 per month per client. I spend about three hours setting up each new client and another hour each month monitoring the script.
 
-Here is exactly how the side hustle is structured, what I charge, and the one trade-off that keeps me from scaling it further.
+**Step‑by‑step workflow**
 
-## What I actually sell
+1. **Data collection** – I use the “New Row in Google Sheet” trigger in Zapier to capture product URLs from a supplier’s CSV export.  
+2. **Processing** – A Python script on AWS Lambda pulls the price from the product page via the `requests` library and parses it with BeautifulSoup.  
+3. **Notification** – The script posts a message to a Slack channel using a webhook, and Zapier forwards that message to the client’s email if they prefer.  
+4. **Billing** – I set up a Stripe subscription in the Google Sheet; Zapier watches for the “Subscription created” event and sends an invoice via Gmail.  
 
-Most small business owners do not need "digital transformation." They need one specific manual task to stop eating their time. I sell fixes for three repeatable pain points:
+**Tools I rely on**
 
-- **Lead intake:** A website form submission goes into a spreadsheet, triggers a text message to the owner, and creates a calendar event.
-- **Invoice routing:** A vendor email with an attachment gets saved to cloud storage, logged in a tracking sheet, and flagged in Slack for payment.
-- **Client onboarding:** A signed contract triggers a welcome email, a folder structure in cloud storage, and a task in a project board.
+- Zapier (free tier for up to 100 tasks per month)  
+- Google Sheets (shared with clients)  
+- AWS Lambda (free tier)  
+- Python 3.9 with `requests` and `beautifulsoup4`  
+- Slack webhook URL  
+- Stripe account for recurring payments  
 
-Each build takes between four and ten hours. I charge a flat setup fee of $200 to $500 per automation, plus a monthly maintenance fee of $75 to $150 depending on how many runs the workflow executes.
+**Concrete numbers**
 
-## The stack I use
+- I earn $15 per client each month.  
+- With five active clients I generate $75 in recurring revenue.  
+- The initial setup for a new client takes roughly three hours.  
+- Ongoing maintenance is about one hour per month per client.  
 
-I keep the toolset small so I do not spend my evenings learning new software.
+**Limitations and trade‑offs**
 
-- **Make.com** for the workflow logic. It handles the triggers, filters, and API connections better than anything else I have tried for this price point.
-- **Airtable** as the lightweight database. Clients can edit records without breaking the automation.
-- **Gmail and Google Workspace** for email triggers and attachments.
-- **Slack** for internal notifications.
-- **Twilio** when SMS is required.
-- **Google Sheets** for clients who refuse Airtable and want something they already understand.
-
-I do not write custom code unless a client needs something the no-code tools cannot handle. In those cases, I use a small Python script hosted on Pipedream, but that is the exception, not the rule.
-
-## How I find clients
-
-I do not run ads. I do not post on TikTok. I get clients through three channels:
-
-1. **Local Facebook groups and Nextdoor.** I search for people complaining about manual data entry or missed leads. I reply with a short, specific observation about their process and offer a 15-minute call.
-2. **Referrals from accountants and bookkeepers.** They see the messy spreadsheets their clients use and are happy to hand off the automation piece to someone else.
-3. **Upwork.** I search for "Zapier," "Make," and "Airtable" jobs with budgets under $1,000. I treat these as portfolio pieces, not long-term income.
-
-When I talk to a prospect, I do not lead with features. I ask what task they do every Monday morning that they hate. If it involves moving information between two apps, I can probably automate it.
-
-## A typical build, step by step
-
-Here is a real example of a workflow I built for a residential cleaning company:
-
-1. **Trigger:** New submission on their website contact form.
-2. **Action:** Create a record in Airtable with the client name, address, service type, and preferred date.
-3. **Condition:** If the preferred date is within 48 hours, flag the record as "urgent."
-4. **Action:** Send an email to the owner with the client details and a link to the Airtable record.
-5. **Action:** Send an SMS to the client confirming receipt and giving a booking window.
-6. **Action:** Add a task to the team's Trello board with the job address and
+The main limitation is the need for a modest amount of technical skill; setting up the Python script and debugging API changes can be challenging for beginners. Additionally, the free tier of the cloud service imposes usage caps that may require upgrading to a paid plan as the number of tasks grows, which adds a small recurring cost to the hustle.
