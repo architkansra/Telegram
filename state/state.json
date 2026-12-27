@@ -125,10 +125,10 @@
     "apos": 1798341612.360492
   },
   "warmup": {
-    "last_run": "2026-12-27 06:42",
-    "spent": 3,
-    "queue_posts": 0,
-    "bank_posts": 0
+    "last_run": "2026-12-27 08:00",
+    "spent": 24,
+    "queue_posts": 6,
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
