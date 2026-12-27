@@ -1,42 +1,33 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: A Hands‑On Guide  
+# Freelancing with AI Agents
 
-I started freelancing with AI agents after realizing that repetitive writing and data‑processing tasks could be automated without sacrificing quality. Below is the exact workflow I use, the tools that keep everything running, and the single trade‑off I’ve learned to live with.
+I have built a freelance practice that pairs human expertise with AI agents to deliver client work faster and at lower cost. Below is the workflow I follow, the tools I use, the rates I charge, and the trade‑off I manage.
 
-## 1. Choose the Right Agent for the Job  
+## 1. Choose the right AI agent
 
-- **Task definition** – I break every project into a clear outcome (e.g., “write a 1,500‑word SEO article” or “generate a CSV report from a Google Sheet”).  
-- **Model selection** – For text generation I rely on GPT‑4 via the OpenAI API. For structured data extraction I use the same model with a prompt that forces JSON output, or I switch to Claude‑3 for lower‑cost summarization.  
-- **Cost check** – GPT‑4 costs roughly $0.02 per 1,000 tokens. A 1,500‑word article averages 1,800 tokens, so the API fee is about $0.04 per piece. I factor this into my pricing from day one.  
+I rely on the GPT‑4 model via the OpenAI API. The pricing is $0.02 per 1,000 tokens, which translates to about $8 per hour of output after accounting for my markup. I also experiment with Claude 3 via Anthropic's API at a comparable rate, but GPT‑4 remains my primary workhorse because of its broader plugin ecosystem.
 
-## 2. Build a Reliable Workflow  
+## 2. Build reusable prompt libraries
 
-1. **Prompt template** – I keep a reusable prompt in a Notion page, inserting placeholders for client‑specific data (keyword, tone, word count).  
-2. **LangChain integration** – My Python script imports LangChain, loads the OpenAI API key from environment variables, and chains the prompt with a “verification” step that calls a second model to flag factual inconsistencies.  
-3. **Automation** – I connect the script to a Make (formerly Integromat) scenario: when a new Trello card moves to “In Progress,” the scenario pulls the brief, runs the script, and posts the draft back to the card.  
-4. **Version control** – All prompts and scripts live in a private GitHub repo. Each change is tagged, so I can roll back if a prompt drift occurs.  
+I keep a Git repository that stores prompt templates in Markdown files. Each template uses placeholders such as {{client_name}} and {{topic}}. Before a project starts, I run a quick test suite that checks token usage and cost; a typical 2,000‑token prompt costs $0.04. This practice prevents surprise expenses and ensures consistency across clients.
 
-## 3. Pricing and Client Management  
+## 3. Automate the workflow with integration platforms
 
-- **Base rate** – I charge $300 for a standard SEO article (≈1,500 words).  
-- **Cost recovery** – Subtracting the $0.04 API fee and allocating 15 % of my time for review, my net profit per article is roughly $260.  
-- **Client communication** – I always state the expected delivery window in days, not hours, and I include a short “quality assurance” note: “All facts will be double‑checked by a secondary model before final delivery.”  
+I connect the AI agent to client‑facing tools using Make (formerly Integromat). For example, when a new project card appears in a Notion workspace, Make triggers the GPT‑4 API, pulls the relevant template, fills in the placeholders, and writes the draft directly into a Google Doc. The entire chain runs in under two minutes and costs roughly $0.06 per project.
 
-## 4. Real‑World Example  
+## 4. Price the service
 
-A client asked for a list of 20 marketing trends. I:  
+My base rate for AI‑augmented copywriting is $120 per hour. Because the AI handles research and first‑draft generation, I can deliver a 1,500‑word article in about three hours, resulting in an effective cost of $8 per 1,000 tokens. I bill clients on a per‑project basis, quoting $600 for a standard blog post that includes research, outline, draft, and two rounds of revision.
 
-1. Prompted the agent to output a JSON array of objects, each with “title” and “summary.”  
-2. Ran the output through a validation script that checks each summary against a curated list of reputable sources (using a local Llama‑2 model).  
-3. Delivered the cleaned list in a Google Docs file, which the client approved without revisions.  
+## 5. Upsell with specialized agents
 
-The total time from brief to delivery was 4 hours, and the API cost was $0.03, giving me a comfortable margin.
+For SEO‑focused work, I deploy a custom agent that integrates the Surfer SEO API and the Ahrefs keyword explorer. The agent pulls keyword data, generates an outline, and suggests headings. This adds roughly $150 to the project fee and cuts my research time by 40 %.
 
-## 5. The Trade‑Off You Must Accept  
+## 6. Honest limitation
 
-The biggest limitation I’ve encountered is **hallucination**. Even with a verification step, the primary model can fabricate statistics or misinterpret nuanced prompts. To mitigate this, I run a secondary check, which adds roughly 15 % to my delivery time and increases my workload. I’ve learned to price this extra effort into every quote, because skipping it would risk client trust.
+The biggest trade‑off is the time I spend on prompt engineering. Fine‑tuning a prompt for a niche industry can require 10 % of the total project hours, which eats into profit if the client’s budget is tight. I mitigate this by reusing well‑tested templates and charging a modest “prompt setup” fee for highly specialized requests.
 
 ---
 
-By following these concrete steps — selecting the appropriate model, building a repeatable prompt‑driven pipeline, pricing with API costs in mind, and acknowledging the hallucination trade‑off — you can freelance confidently with AI agents, no matter when you read this guide.
+By treating the AI as a collaborative partner rather than a replacement, I can take on more clients, reduce turnaround time, and maintain high quality while keeping my own workload manageable. The system is flexible enough to adapt to new niches, and the core principles — clear prompts, automated handoffs, and transparent pricing — remain effective regardless of when the article is read.
