@@ -33,11 +33,11 @@
   "last_commit": "e8f1a7b001182aa42b999c17d463fa492f30d9f7",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Infosys Enterprise AI World Tour, Canada - Infosys",
-    "until": 0,
-    "started_by": "devto",
+    "topic": "Automation tips",
+    "until": 1798431741.0501976,
+    "started_by": "bluesky",
     "used_by": [
-      "devto"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -106,13 +106,16 @@
     "indian-idol-winner-legends-return": 1798406857.6567194,
     "online-earning-basics": 1798407406.832864,
     "agent-pipelines": 1798407688.502913,
-    "infosys-enterprise-ai-world-tour-canada-infosys": 1798409000.9468718
+    "infosys-enterprise-ai-world-tour-canada-infosys": 1798409000.9468718,
+    "ai-debt-insurance-cost-surges-to-record-level-financial-time": 1798409235.2064118,
+    "my-ai-wrote-a-tutorial-i-trashed-it-and-started-over-ai": 1798409804.9206276,
+    "how-i-made-47-000-in-one-week-selling-ai-powered-invoice-tem": 1798410016.294111
   },
   "warmup": {
-    "last_run": "2026-12-27 21:41",
-    "spent": 32,
+    "last_run": "2026-12-27 22:22",
+    "spent": 31,
     "queue_posts": 6,
-    "bank_posts": 5
+    "bank_posts": 7
   },
   "posting_pause": false,
   "initial_fill_done": true,
