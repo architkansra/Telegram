@@ -1,37 +1,77 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# How I Built a Multi-Agent Pipeline to Handle Freelance Web Development
 
-I have built a freelance practice around AI agents, turning raw language models into repeatable service workflows. Below is the exact process I follow, the tools I use, the numbers that keep the business sustainable, and the single limitation I accept as part of the trade‑off.
+When I took on three backend integration contracts at the same time, I knew my standard development loop would break. Writing boilerplate CRUD endpoints, mapping third-party webhooks, and writing integration tests by hand takes roughly twenty hours per client. 
 
-## Defining the Service Scope
+Instead of turning down contracts or working eighty-hour weeks, I decoupled myself from the manual execution phase. I built a local pipeline of coordinated AI agents to draft, test, and package features before I ever open a pull request.
 
-1. **Identify the client problem** – I ask the client to describe the desired outcome in one sentence.  
-2. **Map the workflow** – I break the outcome into discrete steps that an AI agent can execute, such as data extraction, content generation, and report formatting.  
-3. **Set success criteria** – I define measurable checkpoints (e.g., word count, error rate) that the agent must meet before delivery.
+Here is the exact architecture, the configuration I use, and the trade-offs that come with running an agent-assisted freelance practice.
 
-## Building the Agent Stack
+---
 
-- **Framework**: I use **LangChain** to chain together prompts, memory, and external tools.  
-- **Language Model**: The core is **OpenAI’s GPT‑4** (or an equivalent open‑source model hosted on **RunPod**).  
-- **Data Retrieval**: For research‑type tasks I embed **LlamaIndex** to query a vector store built from public PDFs and my own notes.  
-- **Automation**: I orchestrate repetitive actions with **Zapier** or **Make.com**, linking the agent’s output to Google Sheets, Notion, or Stripe for invoicing.  
-- **Version Control**: All code and prompts live in a **GitHub** repository, with **Docker** containers that I spin up on demand via **GitHub Actions**.  
-- **Monitoring**: I log each request in a **Google Sheet** that tracks request count, average latency, and error flags.
+## The System Architecture
 
-## Concrete Steps I Follow
+The biggest mistake developers make when freelancing with AI is treating it as an interactive chat window. Pasting code back and forth between an IDE and a browser tab is slow and context-poor.
 
-1. **Create a prompt template** – I write a concise system message that tells the model its role (e.g., “You are a research assistant that extracts key figures from technical documents”).  
-2. **Add memory** – I enable a short‑term memory buffer so the agent can retain context across multiple turns within a single client request.  
-3. **Integrate tools** – I add a “search” tool that calls the **Perplexity API**, a “summarize” tool that uses a summarization model, and a “file‑format” tool that converts markdown to PDF via **Pandoc**.  
-4. **Test locally** – I run the agent in a **Docker** container on my laptop, feeding it sample inputs and verifying that the output meets the success criteria.  
-5. **Deploy to a serverless endpoint** – I push the container to **Render** or **Fly.io**, exposing a REST endpoint that I can call from Zapier.  
-6. **Set up client onboarding** – I create a short questionnaire in **Typeform**, store the responses in **Airtable**, and trigger the agent via a Zap that passes the questionnaire data as parameters.  
-7. **Deliver and invoice** – After the agent finishes, I review the final artifact, add any manual polish, and send an invoice through **Stripe** automatically.
+To make agentic freelancing profitable, the execution must run autonomously in a sandbox. My pipeline uses three distinct roles orchestrated via a lightweight Python harness:
 
-## Numbers That Matter
+```
+[Client Spec / Ticket]
+         │
+         ▼
+ ┌───────────────┐
+ │ 1. Architect  │ ──> Breaks spec into task manifest + Pytest definitions
+ └───────────────┘
+         │
+         ▼
+ ┌───────────────┐
+ │ 2. Developer  │ <──┐ Runs code in isolated Docker container
+ └───────────────┘    │ Loops until tests pass
+         │            │
+         ▼            │
+ ┌───────────────┐    │
+ │ 3. Reviewer   │ ───┘ (Sends diffs back if linting or tests fail)
+ └───────────────┘
+         │
+         ▼
+[Human Verification & PR]
+```
 
-- **Average project duration**: 4–6 client interactions (each interaction lasts roughly 30 minutes of agent time).  
-- **Hourly rate**: $85 per hour of client‑facing work, which translates to $250–$350 per full project.  
-- **Monthly earnings**: I consistently handle 12–15 projects, yielding $3,000–$5,250 in revenue.  
-- **Tool costs**: OpenAI API usage averages $0.02 per 1,000 tokens; a typical project consumes 500
+### Agent 1: The Architect (Decomposition)
+The architect agent takes a raw client brief—often messy user stories or Jira tickets—and produces two artifacts:
+1. A structured JSON schema defining inputs, outputs, database migrations, and error boundaries.
+2. A failing test suite written against the client’s existing test framework.
+
+### Agent 2: The Developer (Execution)
+The developer agent receives the test suite and the current project context. It works inside an isolated Docker container with access to a bash tool. It writes code, executes the test suite, reads the stderr trace if tests fail, and iterates until the suite passes.
+
+### Agent 3: The Reviewer (Static Analysis)
+The reviewer agent parses git diffs. It runs `ruff`, `mypy`, and security checks (`bandit` or `semgrep`). If the developer agent introduced unnecessary dependencies, insecure database queries, or type errors, the reviewer rejects the patch and sends it back to the developer with a targeted feedback prompt.
+
+---
+
+## A Minimal Working Orchestration Script
+
+I keep the core logic simple using standard API calls and function calling rather than heavy orchestration frameworks. Here is a simplified version of the execution loop that drives the developer agent:
+
+```python
+import os
+import subprocess
+from openai import OpenAI
+
+client = OpenAI(api_key=os.environ["API_KEY"])
+
+def run_tests_in_sandbox() -> tuple[int, str]:
+    """Runs tests inside the isolated container and captures output."""
+    result = subprocess.run(
+        ["docker", "exec", "dev-sandbox", "pytest", "tests/generated/"],
+        capture_output=True,
+        text=True,
+    )
+    return result.returncode, result.stdout + result.stderr
+
+def dev_agent_loop(task_description: str, max_iterations: int = 5) -> bool:
+    iteration = 0
+    history = [
+        {"role": "system", "content": "You are a senior engineer.
