@@ -1,41 +1,90 @@
 # AI agent workflows
 
-## Building Reliable AI Agent Workflows
+## AI Agent Workflows
 
-I have built dozens of automated pipelines that handle everything from data extraction to user interaction. Each workflow follows a clear, repeatable pattern that can be reproduced months later without losing relevance.
+I have built dozens of AI agent pipelines for client projects, and I’ll walk you through the exact stack and steps I use. My goal is to keep the system reliable, cheap, and easy to debug.
 
-### Define the core task
-The first step is a precise description of what the agent must accomplish. For example, I needed a system that could pull product details from an e‑commerce API, summarize them in a concise paragraph, and store the result in a cloud database. A concrete success metric – such as a summary length of 150 words or less – keeps the design focused.
+**Stack**  
+- Python 3.11  
+- LangChain (v0.0.312) for prompt chaining and memory handling  
+- OpenAI GPT‑4 (api_key stored in environment variable)  
+- PostgreSQL 15 for persistent state  
+- Docker Compose for container orchestration  
 
-### Choose the model and representation
-I select a language model with sufficient context length and cost efficiency. In my recent projects I use OpenAI’s GPT‑4 model via the official API. For retrieval‑augmented tasks I pair the model with a vector store (Pinecone) that holds 200 k embeddings, enabling sub‑second similarity lookups.
+**Step 1 – Define the agent’s purpose**  
+I write a one‑sentence description, for example “extract key insights from unstructured PDFs”. This keeps the scope tight and makes it easier to measure success.
 
-### Orchestrate with a framework
-The workflow is wired together with LangChain, which lets me chain prompts, memory, and tool calls. A typical chain looks like this:
+**Step 2 – Build the prompt skeleton**  
+I create a prompt template that takes three inputs: `context`, `question`, and `memory`. I store the template as a Python string and load it with `PromptTemplate` from LangChain. Example:
 
-1. **Input handler** – receives the raw request and validates parameters.
-2. **Retriever** – queries Pinecone for the top‑5 relevant documents.
-3. **Prompt template** – formats the retrieved context and the user query into a single prompt.
-4. **LLM call** – sends the prompt to GPT‑4 and captures the response.
-5. **Post‑processor** – trims the output to the target word count and extracts key fields.
-6. **Storage writer** – inserts the final record into a MongoDB collection.
+```python
+from langchain.prompts import PromptTemplate
 
-Each node is a Python function, and the whole chain runs in under 200 ms on average, thanks to asynchronous I/O.
+prompt = PromptTemplate(
+    input_variables=["context", "question", "memory"],
+    template="Given the following context: {context}\nQuestion: {question}\nMemory: {memory}\nAnswer concisely."
+)
+```
 
-### Connect to external services
-For tasks that require data beyond the model’s knowledge, I integrate third‑party services via their APIs. In one project I used Zapier to trigger a Slack notification when the summary exceeds a certain sentiment score. The integration is configured with webhook URLs and a simple Python script that polls the Slack API every 30 seconds.
+**Step 3 – Choose a language model**  
+I use GPT‑4 via the OpenAI API. I set `max_tokens=256` and `temperature=0.2` to keep costs low while preserving quality. The call looks like:
 
-### Monitor and iterate
-After deployment, I monitor three key metrics:
+```python
+import os, openai
 
-- **Latency** – average request time; I keep it below 250 ms.
-- **Cost** – token usage; I stay under $0.02 per 1 000 tokens.
-- **Accuracy** – percentage of summaries that pass a manual QA checklist; I aim for 92 % or higher.
+openai.api_key = os.getenv("OPENAI_API_KEY")
 
-When accuracy dips, I refine the prompt template or add a few example demonstrations, which typically restores performance within a few hours.
+def call_gpt4(prompt_text):
+    response = openai.ChatCompletion.create(
+        model="gpt-4",
+        messages=[{"role": "user", "content": prompt_text}],
+        max_tokens=256,
+        temperature=0.2,
+    )
+    return response.choices[0].message["content"]
+```
 
-### Honest limitation
-The main trade‑off is the upfront configuration effort. Setting up the vector store, testing the prompt templates, and wiring the external webhooks can take several days before the system runs smoothly. While this investment pays off in reliability, it may delay rapid prototyping for teams that need immediate results.
+**Step 4 – Add memory for context continuity**  
+I use LangChain’s `ConversationBufferMemory` to retain the last three exchanges. This lets the agent refer back to earlier parts of the conversation without re‑processing the entire history.
 
-### Summary
-AI agent workflows become robust when they are built around clear task definitions, well‑chosen models, and a modular orchestration layer. Concrete tools like LangChain, GPT‑4, Pinecone, and Zapier provide the building blocks, and measurable targets keep the system aligned with business goals. The inevitable upfront setup time is the only real limitation, but the resulting consistency makes the effort worthwhile for any long‑term automation strategy.
+```python
+from langchain.memory import ConversationBufferMemory
+
+memory = ConversationBufferMemory(memory_key="memory", return_messages=True)
+```
+
+**Step 5 – Wire the components together**  
+I instantiate a `LLMChain` that ties the prompt, model, and memory:
+
+```python
+from langchain.chains import LLMChain
+
+chain = LLMChain(llm=ChatOpenAI(model="gpt-4", openai_api_key=os.getenv("OPENAI_API_KEY")),
+                 prompt=prompt,
+                 memory=memory)
+```
+
+**Step 6 – Orchestrate with a simple script**  
+A Python script drives the workflow:
+
+```python
+def run_agent(pdf_path):
+    # 1. Extract text (using PyPDF2)
+    text = extract_text(pdf_path)  # returns a string
+
+    # 2. Split into chunks (LangChain TextSplitter)
+    splitter = CharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
+    chunks = splitter.create_documents([text])
+
+    # 3. Build context string
+    context = "\n".join([c.page_content for c in chunks])
+
+    # 4. Ask the agent
+    question = "What are the main takeaways?"
+    answer = chain.run(context=context, question=question)
+
+    return answer
+```
+
+**Step 7 – Persist results**  
+After the agent returns an answer,
