@@ -1,16 +1,30 @@
 # AI agents
 
-# How I Built a Reliable Email Triage AI Agent
+# I Built an AI Agent to Handle My Follow-Ups
 
-I've been using an AI agent for email triage for over two years now, and it's become my most reliable workflow. Here's how I set it up:
+I run a small online-earning setup that sells digital templates. For a long time, I lost sales because I never followed up with people who downloaded a free guide but didn’t buy. I built an AI agent to fix that.
 
-First, I connected my Gmail account to Make (the automation platform). I created five distinct modules to categorize incoming messages:
-- Module 1: "Client Requests" (triggers when subject contains "proposal" or "contract")
-- Module 2: "Team Updates" (flags emails with "standup" or "status" in body)
-- Module 3: "Invoice Processing" (routes to Finance team when "invoice" or "payment" appears)
-- Module 4: "Internal Queries" (tags emails from colleagues with "question" or "help")
-- Module 5: "Urgent Flag" (escalates messages with "ASAP" or "deadline" in subject)
+Here is the exact stack I use:
 
-I configured each module to automatically sort emails into labeled folders in Gmail. This handles 150+ emails per day without manual sorting. I set custom reply templates for common responses, reducing my daily email time by 2 hours. The system runs 24/7 with zero intervention for 95% of messages.
+- Make.com for the workflow logic
+- Anthropic’s Claude for writing the messages
+- Google Sheets as the lead database
+- Gmail for sending
 
-The biggest trade-off is that I must review the "Urgent Flag" folder manually every morning. The agent sometimes misclassifies time-sensitive emails as non-urgent, requiring me to adjust its rules weekly. I've added 12 custom keywords to improve accuracy, but context remains imperfect - like when "ASAP" refers to a non-critical task. Despite this, the system saves me 100+ hours monthly, making the manual review worthwhile.
+The agent runs on a simple loop. It pulls rows from the sheet where “contacted” is false and “downloaded_guide” is true. It drafts a short email referencing the specific guide they grabbed, waits six hours, then checks if they replied. If no reply, it sends one follow-up. If still no reply after three attempts, it moves them to a “cold” tab and stops.
+
+Numbers from my account over the last quarter:
+
+- 120 leads entered the flow
+- 28 replied to the first or second message
+- 6 bought a $47 template
+- The agent cost about $19 in API fees and two hours of setup time
+
+Setup steps:
+
+1. Connect your lead sheet to Make and filter for new downloads.
+2. Feed the lead’s name and guide title into Claude with a prompt to write a two-sentence follow-up.
+3. Route the draft to Gmail as a scheduled send.
+4. Add a Gmail watch module so the agent stops messaging anyone who replies.
+
+One honest limitation: the agent occasionally writes a follow-up that sounds pushy or references the wrong product, so I review every draft before it sends. That manual check saves me from embarrassing leads, but it means the system is semi-automated rather than fully hands-off.
