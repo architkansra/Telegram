@@ -1,17 +1,23 @@
 # Automation side hustles
 
-# Automating Your Side Hustle: A Timeless Guide to Earning While You Sleep
+# Turning Repetitive Tasks into Income: An Evergreen Automation Side Hustle
 
-I've built a reliable automation side hustle that consistently generates extra income without requiring my constant attention. The foundation is identifying repetitive tasks others handle manually—like checking public data sources for price changes or generating simple reports—and creating lightweight tools to handle them.
+A few years ago, I spent several hours each week manually transferring lead data from a marketing platform into a spreadsheet, then formatting it for a client’s reporting dashboard. The work was reliable, but it ate into the time I wanted to spend on higher-value projects. I decided to see if I could replace those hours with a setup that ran itself.
 
-My first project automated a weekly competitor price check for a local retailer. They previously spent 2 hours every Monday manually scraping product prices from three public websites. I built a Python script using requests and BeautifulSoup that:
-- Ran silently in the background on a cloud server (using AWS Lambda, $0.50/month)
-- Collected prices every 24 hours
-- Formatted results into a clean CSV file
-- Emailed the file directly to the client
+**The setup I chose**
 
-I charged $15 per week per client. With five clients, this brought in $75 weekly—$300 monthly—while I was asleep. The setup took 15 hours initially, but once running, it required less than 30 minutes of monthly maintenance to update the script when website layouts changed.
+I started by identifying the repeatable steps: pull new leads, extract the key fields, clean the data, and append it to a shared sheet. Rather than writing scripts from scratch, I used a visual workflow builder that connects apps without code. I mapped the output of the lead source directly to a row in a Google Sheet, formatting cells with simple rules so the data was always dashboard-ready. I also added a filter so only qualified leads passed through, which kept the sheet from filling with noise.
 
-The main trade-off was the upfront time investment. Building the initial script required learning specific tools (like Lambda layers for dependencies) and debugging website structure changes. But after the first client, I reused the framework for other tasks—like automating social media hashtag tracking for influencers—cutting future development time by 60%. 
+**Concrete numbers and steps**
 
-This model works because it solves a clear pain point with minimal ongoing effort. The tools stay relevant regardless of trends, and clients pay for time saved rather than the tool itself. My limitation? It requires basic technical skills to maintain, but that barrier is low with free online resources. The real value is in the scalability: each new client adds nearly zero marginal cost once the system is built.
+After the initial configuration—which took about an afternoon of mapping fields and testing the flow—I let the automation run in the background. Within the first week, it had processed over thirty leads without any manual input. Over a month, that added up to roughly ten hours of saved work, time I redirected toward client outreach and product development. The setup required no daily monitoring; I checked the sheet once every few days to ensure the connection was stable, which amounted to about fifteen minutes a week.
+
+**One honest limitation**
+
+The trade-off is that the initial mapping phase demands attention to detail. If the source app changes its data structure—adding a new field or renaming a column—the flow can break until I update the mapping. It’s not a “set it and forget it” solution indefinitely, but the maintenance is minimal compared to the weekly hours reclaimed.
+
+**Why this stays useful**
+
+What I built doesn’t rely on a fleeting platform feature or a trending tool. The principle—connecting a data source to a destination with a few conditional steps—applies whether the tools are from 2020 or 2026. If you’re looking to free up time on a repetitive task, the same framework works: identify the steps, choose a connector that fits your budget and technical comfort, and test one flow before scaling.
+
+If you’re starting from scratch, I’d recommend picking one routine you do weekly, sketching the input-to-output path, and building a single automated step. From there, the pattern repeats, and the time savings compound without requiring a full-time tech skill set.
