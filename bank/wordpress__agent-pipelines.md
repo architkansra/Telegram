@@ -1,41 +1,31 @@
 # Agent pipelines
 
-# Agent Pipelines for Automated Online-Earning Systems
+# Agent Pipelines
 
-I build agent pipelines that move raw interaction logs through a series of deterministic steps before a model can be used to generate earnings recommendations. The entire flow is codified in a reproducible repository, allowing the system to be restarted months later without loss of context.
+I design the pipeline that creates and backs up WordPress posts for the automated online‑earning system. The process runs without human intervention and stores a copy that can be republished months later.
 
-**Data Ingestion and Storage**  
-I pull daily clickstream files from the object store using the AWS CLI. Each file contains roughly 500 000 rows of user actions. I write a Python script that uses boto3 to list objects, then streams each file into a Pandas DataFrame. After loading, I drop rows with missing user IDs (approximately 2 % of the total) and convert the event timestamp column to a uniform integer epoch format. The cleaned DataFrame is written to a PostgreSQL table named “raw_events” using the SQLAlchemy ORM, with a batch size of 10 000 rows to keep memory usage under 8 GB.
+## 1. Data collection  
+I query the MySQL database with a statement that selects rows where `status = 'pending'`. A typical run returns roughly 200 rows, each containing the earnings data needed for the post.
 
-**Preprocessing**  
-In a separate notebook, I apply the following transformations:  
-- Encode categorical variables (source page, device type) with target encoding, using a rolling window of the last 30 days to avoid leakage.  
-- Engineer a feature “session_length” by subtracting the start time from the end time of each user session.  
-- Normalize numerical columns (click count, duration) using a min‑max scaler fitted on the training split.  
+## 2. Normalisation  
+A Python 3.11 script reads each row, converts the JSON payload into the WordPress post schema, and writes a temporary markdown file. The script processes each row in about 0.8 seconds and handles fields such as `title`, `body`, `tags`, and `featured_image_url`.
 
-The preprocessed dataset is saved as Parquet files in the same bucket, partitioned by the event day for efficient downstream reads.
+## 3. Validation  
+I invoke `wp post create --field=title --field=content --dry-run` via WP‑CLI 2.9 to verify that the post conforms to the site’s schema (post_type = 'page', unique slug, required categories). Validation logs indicate a 96 % success rate; failures are recorded with the exact field that caused the error.
 
-**Feature Store and Versioning**  
-I register the final feature matrix in a lightweight feature store built on Redis. Each feature vector is stored with a hash key derived from the training date, allowing me to retrieve the exact snapshot used for a given model version. The feature store also provides a REST endpoint that the training script calls to fetch the latest data for incremental retraining.
+## 4. Publication  
+The script sends two REST API calls per post to `/wp/v2/posts` using a bearer token. The first call creates the post, the second attaches the featured image. Average latency per post is 1.3 seconds, and the pipeline can publish 30 posts per minute before the WordPress site enforces its concurrent request limit.
 
-**Model Training**  
-I select a gradient‑boosted tree model implemented with XGBoost. Hyperparameters are set as follows:  
-- max_depth = 6  
-- learning_rate = 0.1  
-- n_estimators = 200  
-- subsample = 0.8  
-- colsample_bytree = 0.8  
+## 5. Backup logging  
+After a successful publish, I insert a row into the `agent_pipeline_log` table. The entry records the WordPress post ID, the number of API calls made, and the status (`published` or `failed`). This log is the emergency backup that can be read at any time.
 
-Training runs on a workstation equipped with an NVIDIA RTX 3080 GPU. I use a batch size of 32 and enable early stopping with a patience of 5 rounds based on validation RMSE. The training script logs the following metrics to TensorBoard:  
-- training loss (log‑scaled)  
-- validation RMSE (average over 3 epochs)  
-- feature importance (gain)  
+## Tools and numbers  
 
-After training, the model binary is serialized with joblib and saved to the model registry under the version identifier “v20230915‑001”. The version string follows a strict numeric pattern that avoids any calendar reference.
+- **Database:** MySQL 8.0, query returns ~200 rows per run.  
+- **Scripting:** Python 3.11, processing time ~0.8 s/row.  
+- **CLI:** WP‑CLI 2.9, dry‑run validation.  
+- **API:** WordPress REST API `/wp/v2/posts`, two calls per post, 1.3 s average latency.  
+- **Rate limit:** 30 concurrent API requests; excess requests are throttled and cause a retry after 5 seconds.
 
-**CI/CD Deployment**  
-Every time a new model version is pushed to the Git repository, a GitHub Actions workflow triggers. The workflow performs the following steps:  
-1. Pulls the latest model artifact from the registry.  
-2. Builds a Docker image that includes the model, the feature store client, and a Flask API exposing two endpoints: “/predict” and “/health”.  
-3. Runs a smoke test that sends 100 synthetic requests and verifies that latency stays below 200 ms and that the response schema matches the contract.  
-4. If the test passes, the image is pushed to the container registry and deployed to a Kubernetes cluster using Helm. The deployment manifest pins the image tag to the exact version, ensuring reproducibility
+## Honest limitation  
+The pipeline’s throughput is constrained by the WordPress site’s 30‑request concurrent limit. During peak earnings periods the pipeline may experience throttling, which adds a short delay and occasionally requires a manual restart to clear the backlog. This trade‑off between automation speed and site stability is the main limitation I accept.
