@@ -2,44 +2,63 @@
 
 # Freelancing with AI Agents
 
-I started taking on AI‑agent projects after realizing that many small businesses need automation but lack the in‑house expertise to build it from scratch. Below is the workflow I follow, the tools I rely on, and the pricing model that keeps both me and my clients satisfied.
+I have built a freelance practice around AI agents, turning raw language models into repeatable services that clients can rely on. Below is the workflow I follow, the tools I use, the rates I charge, and the single trade‑off I keep in mind.
 
-## Defining the Scope
+## Define the Service
 
-1. **Clarify the problem** – I ask clients to describe the specific task they want automated (e.g., generating product descriptions, pulling data from APIs, drafting email replies).  
-2. **Set measurable outcomes** – I define success criteria such as “reduce manual drafting time by 70 %” or “process 500 invoices per day with 99 % accuracy.”  
-3. **Document constraints** – I note any data privacy rules, required output formats, or integration points (CRM, Google Sheets, etc.).
+I start by deciding what concrete output the client needs. Common categories include:
 
-## Choosing the Right Model and Toolchain
+* Automated blog post generation (≈1500 words per article)  
+* Code review and refactoring for small Python scripts (≤200 lines)  
+* Data extraction from PDFs or CSV files (up to 10 MB)  
 
-- **LLM provider** – I use OpenAI’s GPT‑4 via the API because it offers a strong balance of quality and predictable cost. The current rate is $0.03 per 1,000 tokens, which I track in a simple spreadsheet.  
-- **Framework** – LangChain is my go‑to for chaining prompts, memory, and external tools. I keep the core logic in a Python package that I version‑control on GitHub.  
-- **Deployment** – I containerize the agent with Docker and deploy it on a modest VPS (2 CPU, 4 GB RAM). This keeps the monthly hosting cost under $10.  
-- **Monitoring** – I add a lightweight logging layer that records token usage and response time, feeding the data into a Grafana dashboard for quick visibility.
+For each category I write a short scope document that lists deliverables, revision limits, and turnaround expectations. The document serves as a reference for both me and the client, preventing scope creep.
 
-## Building the Agent – Step‑by‑Step
+## Choose an Agent Framework
 
-1. **Prototype prompts** – I start with a few few‑shot examples in a Jupyter notebook, iterating until the output meets the defined success criteria.  
-2. **Create a chain** – Using LangChain’s `PromptTemplate` and `LLMChain`, I link the prompt with a simple memory store (Redis) to maintain context across multiple calls.  
-3. **Integrate tools** – For tasks that need external data, I add custom tool functions (e.g., a Python script that pulls sales data from a PostgreSQL database).  
-4. **Test end‑to‑end** – I run a suite of automated tests (pytest) that feed sample inputs and assert on output shape, length, and correctness.  
-5. **Containerize** – I write a `Dockerfile` that copies the code, installs dependencies, and sets the entrypoint to the FastAPI server that exposes a `/run` endpoint.  
-6. **Deploy and monitor** – After a successful test on the VPS, I enable a health‑check endpoint and set up alerts for high token consumption or response latency.
+I use **LangChain** for most projects because it lets me chain prompts, memory, and external tools without writing extensive glue code. For low‑latency tasks I sometimes switch to **Semantic Kernel** when the Azure OpenAI service is the best fit. Both frameworks support:
 
-## Pricing and Client Management
+* Few‑shot prompting with example pairs  
+* Prompt templates that I can version‑control in Git  
+* Simple callbacks to retrieve cost estimates from the provider’s API  
 
-- **Hourly rate for setup** – $150 per hour for initial design, prompt engineering, and integration work.  
-- **Usage‑based fee** – $0.05 per 1,000 tokens processed (covers API cost + a margin).  
-- **Retainer option** – $2,000 per month for up to 100,000 tokens, which includes monitoring and minor tweaks.
+## Set Up API Access
 
-I always provide a clear breakdown in the proposal so clients know exactly what they’re paying for. Invoices are generated automatically via Stripe, and payment terms are net‑15.
+I keep my API keys in a separate, encrypted file (`.env`) and load them with `python-dotenv`. My typical setup includes:
 
-## Honest Limitation
+* **OpenAI GPT‑4** – $0.03 per 1000 tokens for input, $0.015 per 1000 tokens for output  
+* **Anthropic Claude 3** – $0.025 per 1000 tokens for input, $0.0125 per 1000 tokens for output  
 
-The biggest trade‑off is the cost of token usage. Heavy‑weight tasks — such as processing large PDFs or generating extensive reports — can quickly exceed the monthly token budget, forcing me to either cap the number of requests or pass the extra cost onto the client. This limitation means I must be upfront about expected token consumption during the scoping phase, and it sometimes requires clients to accept a slower, batch‑oriented workflow instead of real‑time interaction.
+I calculate expected cost before sending a request by estimating token count (average 4 characters per token). For a 1500‑word article I anticipate roughly 6000 tokens, which translates to about $0.18 in API fees. I pass this estimate to the client as part of the quote.
 
-## Delivering Value
+## Build Prompts
 
-When the agent runs smoothly, clients see tangible benefits: faster content production, reduced manual data entry, and more consistent output quality. Because the system is fully automated after deployment, the ongoing maintenance cost is low, and I can focus on higher‑value projects rather than repetitive tasks.
+Prompt engineering is where I spend the most time. My process:
 
-By following this structured approach — clear scoping, proven tools, transparent pricing, and honest communication about limitations — I’ve turned AI‑agent freelancing into a reliable source of income while delivering measurable results for my clients.
+1. Write a system prompt that defines tone, style, and constraints (e.g., “Use a conversational tone, keep paragraphs under 4 sentences”).  
+2. Add a user prompt that includes the specific request and any required context.  
+3. Insert a few‑shot block with 2–3 high‑quality examples that illustrate the desired output format.  
+4. Test the prompt locally with a small sample, then iterate based on the output.
+
+I store each prompt version in a markdown file inside a Git repository, which makes it easy to track changes and revert if a revision degrades quality.
+
+## Test and Refine
+
+I run a pilot on a miniature version of the task (e.g., a 300‑word draft) and evaluate:
+
+* **Accuracy** – does the content meet the factual requirements?  
+* **Formatting** – are headings, lists, and code blocks correctly rendered?  
+* **Latency** – typical response time is 2–4 seconds for a 1500‑word article on my laptop.
+
+If the pilot passes, I scale up to the full scope. I keep a log of token counts and cost per request to spot any unexpected spikes.
+
+## Price the Service
+
+My pricing model combines a base fee for prompt setup and a per‑token rate for execution:
+
+* **Prompt engineering fee** – $30 (covers initial template creation and one round of revisions)  
+* **Execution fee** – $0.08 per 1000 tokens (covers both input and output)  
+
+For a typical 1500‑word article (≈6000 tokens), the total comes to $30 + $0.48 ≈ $30.50. I round up to $35 to simplify invoicing.
+
+## Contract and Invo
