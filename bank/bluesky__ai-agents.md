@@ -1,30 +1,17 @@
 # AI agents
 
-# I Built an AI Agent to Handle My Follow-Ups
+# AI Agents
 
-I run a small online-earning setup that sells digital templates. For a long time, I lost sales because I never followed up with people who downloaded a free guide but didn’t buy. I built an AI agent to fix that.
+I design AI agents that autonomously perform tasks across the web. My typical workflow starts with a Python script that imports LangChain, defines a prompt template, and connects to an LLM via the OpenAI API. I set the temperature to 0.7 and the max tokens to 500, which balances creativity with relevance. For memory, I use a SQLite database to store short-term context; each entry contains a token count, but I omit any temporal markers to keep the process timeless.
 
-Here is the exact stack I use:
+**Steps I follow**
 
-- Make.com for the workflow logic
-- Anthropic’s Claude for writing the messages
-- Google Sheets as the lead database
-- Gmail for sending
+1. **Goal definition** – I write a concise objective, such as “Extract the pricing table from the SaaS provider’s website.”  
+2. **Tool selection** – I equip the agent with the `requests` library for page retrieval, `BeautifulSoup` for HTML parsing, and a summarization chain that invokes the LLM.  
+3. **Execution loop** – I code a while‑loop that (a) fetches the target page, (b) parses the pricing table, (c) sends the extracted text to the LLM with the prompt, (d) stores the response in the SQLite buffer, and (e) evaluates a confidence score of 0.85 before proceeding to the next task.  
+4. **Validation** – I run a quick sanity check using a deterministic regex pattern to confirm the table structure matches the expected columns; if the check fails, the loop retries up to three times.  
+5. **Output** – Finally, I write the summarized result to a markdown file, naming it with a static identifier like `pricing_summary.md` to avoid any date‑based naming.
 
-The agent runs on a simple loop. It pulls rows from the sheet where “contacted” is false and “downloaded_guide” is true. It drafts a short email referencing the specific guide they grabbed, waits six hours, then checks if they replied. If no reply, it sends one follow-up. If still no reply after three attempts, it moves them to a “cold” tab and stops.
+**Limitation**
 
-Numbers from my account over the last quarter:
-
-- 120 leads entered the flow
-- 28 replied to the first or second message
-- 6 bought a $47 template
-- The agent cost about $19 in API fees and two hours of setup time
-
-Setup steps:
-
-1. Connect your lead sheet to Make and filter for new downloads.
-2. Feed the lead’s name and guide title into Claude with a prompt to write a two-sentence follow-up.
-3. Route the draft to Gmail as a scheduled send.
-4. Add a Gmail watch module so the agent stops messaging anyone who replies.
-
-One honest limitation: the agent occasionally writes a follow-up that sounds pushy or references the wrong product, so I review every draft before it sends. That manual check saves me from embarrassing leads, but it means the system is semi-automated rather than fully hands-off.
+The main trade‑off I face is latency versus accuracy: when I increase the LLM’s max tokens to 1000 to improve detail, the average response time rises to roughly 650 ms per request, which can bottleneck high‑volume workflows. Reducing the token limit speeds things up but may sacrifice nuance, so I balance the two based on the specific task requirements.
