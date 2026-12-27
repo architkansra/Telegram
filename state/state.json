@@ -33,11 +33,11 @@
   "last_commit": "836526af67f952163dbc31e31b45ab8a85f926d7",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u2018Godfather of AI\u2019 warns world risks a \u2018very bleak future\u2019 if AI isn\u2019t adequately controlled - ABC News - Breaking News, Latest News and Videos",
-    "until": 0,
-    "started_by": "bluesky",
+    "topic": "UK Pirate Radio \u2013 Archive of British pirate radio stations",
+    "until": 1798399999.3700204,
+    "started_by": "medium",
     "used_by": [
-      "bluesky"
+      "medium"
     ]
   },
   "topic_blocklist": {
@@ -110,10 +110,10 @@
     "godfather-of-ai-warns-world-risks-a-very-bleak-future-if-ai-": 1798378276.9747677
   },
   "warmup": {
-    "last_run": "2026-12-27 13:04",
-    "spent": 8,
-    "queue_posts": 1,
-    "bank_posts": 0
+    "last_run": "2026-12-27 13:33",
+    "spent": 31,
+    "queue_posts": 6,
+    "bank_posts": 11
   },
   "posting_pause": false,
   "initial_fill_done": true,
