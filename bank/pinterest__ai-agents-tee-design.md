@@ -1,19 +1,25 @@
 # AI agents tee design
 
-# AI‑Powered Tee Design: A Practical Guide
+# AI Agents for T‑Shirt Design  
 
-I begin each tee design by gathering visual references. I create a mood board in Milanote, pulling in vintage graphics, nature photography, and abstract patterns. The board usually contains 15–20 images, which helps me articulate the style direction before I fire up any generative model.
+I start every tee design by picking a clear theme that can be expressed in a single visual concept. My go‑to workflow uses three tools in a loop: a text‑to‑image model, a vector editor, and a print‑on‑demand platform.  
 
-**Prompt engineering** is the first concrete step. I write prompts that specify composition, color palette, and mood. For example:  
-- “A minimalist mountain silhouette in teal and charcoal, flat vector style, centered on a white background.”  
-I keep the prompt length around 25 words to stay within the model’s token limit and avoid vague adjectives. I experiment with 3–5 variations of the same concept, adjusting the style keyword (e.g., “line art”, “watercolor”, “pixel art”) to see how the output shifts.
+**1. Prompt creation**  
+I write a prompt that specifies subject, style, color palette, and composition. For example: “a minimalist mountain silhouette, flat vector style, limited to three colors – teal, charcoal, and white, centered on a crew‑neck tee.” I keep the prompt under 20 words to avoid dilution, and I test it in the model before committing.  
 
-The generative engine I use is Stable Diffusion XL, run locally on a GPU with 12 GB VRAM. I set the resolution to 1024 × 1024 pixels and the inference steps to 30. After the initial render, I upscale the image with Topaz Gigapixel AI to 2048 × 2048 pixels, preserving edge detail for screen‑printing.
+**2. Generation**  
+I run the prompt in Midjourney V5 at a resolution of 3000 × 3000 px. I generate four variations, each with a different seed, and I keep the best two for further work. The model’s output is a raster PNG with a transparent background.  
 
-**Post‑processing** happens in Adobe Photoshop. I convert the PNG to CMYK, check the color gamut, and add a 0.5 mm bleed around the edges. I also create a vector version in Illustrator for clients who request embroidered logos; this step typically takes 20–30 minutes per design.
+**3. Refinement in vector software**  
+I import the chosen PNG into Adobe Illustrator. Using the “Image Trace” function, I convert the raster to a vector path, then I clean up stray points and simplify the shape to reduce file size. I adjust the color swatches to match the exact CMYK values required by the printer (C 100 M 0 Y 0 K 0 for teal, etc.). The final vector file is saved as an AI document and exported as a high‑resolution PDF.  
 
-Once the artwork is finalized, I upload it to a print‑on‑demand platform (Printful). The platform charges $4.50 per shirt for DTG printing, and I set my retail price at $19.99, yielding a $15.49 margin per unit. I schedule the product listing to go live immediately, but I keep the design file in a private cloud folder for future revisions.
+**4. Upload and test**  
+I upload the PDF to a print‑on‑demand service such as Printful. I select a unisex cotton tee, set the print area to 12 × 12 inches, and preview the design on both white and black garment colors. I note that the black shirt reduces contrast, so I create a secondary version with inverted colors for that product.  
 
-**One honest limitation** I’ve encountered is color fidelity. The AI may produce gradients that look vibrant on screen but shift noticeably when printed on dark garments, especially with neon shades. To mitigate this, I always request a physical proof before committing to a bulk order, which adds about 2–3 days to the production timeline and an extra $2 per sample.
+**5. Pricing and launch**  
+Based on my cost analysis, the production cost for a white tee is $8.50, and I price the final product at $22.00, yielding a $13.50 margin per sale. I add the design to my storefront and promote it through a static image post that shows the tee on a model, a flat lay, and a close‑up of the print.  
 
-Overall, the workflow is repeatable: mood board → prompt → generate → upscale → post‑process → upload → sell. By sticking to these concrete steps and acknowledging the trade‑off of color adjustment, I can consistently produce market‑ready tee designs without relying on fleeting trends or time‑bound references.
+**Limitation**  
+The main trade‑off is that AI‑generated prompts can be unpredictable; a slight wording change may produce a completely different style, requiring multiple iterations and extra time. Additionally, some print‑on‑demand platforms restrict commercial use of AI‑derived artwork unless you purchase a commercial license, which adds an extra cost to the workflow.  
+
+By following these concrete steps — crafting tight prompts, generating high‑resolution outputs, converting to vector, testing on multiple garment colors, and pricing with a clear margin — I create market‑ready tee designs without relying on dated trends or time‑bound references.
