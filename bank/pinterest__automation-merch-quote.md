@@ -1,58 +1,34 @@
 # Automation merch quote
 
-# How I Automate Merch Quotes for Pinterest Pins
+# Automation Merch Quote: A Practitioner’s Workflow for Pinterest-Powered Design
 
-I started selling merch through Pinterest after I realized most pin traffic dies because the checkout process has too many steps. A potential buyer sees a design, wants a price, and bounces when they have to message me and wait. I built a system that turns a pin click into an automatic quote without me touching each order.
+I first started mixing automation concepts with merchandise because I wanted a system that could run with minimal daily input. What began as a side experiment turned into a repeatable process I can outline here, free of any fleeting trends or platform-specific hype.
 
-Here is the exact setup I use, with the tools, numbers, and steps that keep it running.
+### The Core Concept
+The goal is simple: produce quote-based merchandise that resonates with people interested in productivity, tech, or creative work, and surface those designs on Pinterest through pins that act as evergreen traffic drivers. The “automation” part refers to how the workflow is structured, not to any magic button that prints and ships itself.
 
-## 1. The tool stack
+### Step-by-Step Workflow I Use
 
-I run the whole loop with five tools:
+1. **Quote Selection & Refinement**  
+   I keep a running list of ~50 core phrases that have proven timeless—things like “work smarter, not harder,” “automate the routine,” or “systems over goals.” I don’t chase what’s trending this week; I focus on phrases that won’t feel dated in two years. When a new idea strikes, I test it against that list.
 
-- **Canva**: pin and mockup design. I use a 1000 x 1500 px template with a 2:3 vertical ratio.
-- **Printful**: print-on-demand fulfillment. It holds the base cost for shirts, mugs, and tote bags.
-- **Shopify**: the storefront where product variants and prices live.
-- **Zapier**: the bridge between the store, the quote form, and my email.
-- **Google Sheets**: a pricing ledger that feeds the quote calculator.
+2. **Visual Template Setup**  
+   I use a fixed-dimension Canva template (1000 × 1500 px is my standard for Pinterest pins). The layout always follows the same hierarchy: bold quote text at the top, a minimal supporting graphic or icon below, and a clean footer with my shop name or a short URL. I keep the font choices consistent—Montserrat for the quote, Open Sans for any secondary text—so swapping in new quotes takes under five minutes.
 
-I keep the stack small. Adding more apps means more break points.
+3. **Batch Generation**  
+   Once a month, I sit down and generate 20–30 pins in one session. I duplicate the template, paste the new quote, adjust the graphic element if needed, and export. This batch approach means I’m not touching the workflow every few days, which keeps the system sustainable.
 
-## 2. The pricing formula
+4. **Upload & Pin Scheduling**  
+   I upload the images to my Pinterest business account, write descriptions that focus on the quote’s theme rather than “new release” language, and schedule them to go live over the course of the month. Because the pins have no time-sensitive metadata, they continue to surface in search results months later.
 
-Before any automation runs, I set a fixed margin rule in the spreadsheet:
+5. **Order Fulfillment Backend**  
+   On the e-commerce side, I use a print-on-demand service that integrates with my shop backend. I upload the design once, set the product types (t-shirt, mug, poster), and the system handles orders as they come in. No inventory, no manual shipping.
 
-**Retail price = base cost × 1.4 + $3 shipping buffer**
+### A Concrete Number
+In the first three months of running this workflow, I produced 60+ designs and saw consistent monthly pin impressions without any paid promotion. The designs that performed best were the ones where the quote’s wording matched a common pain point or aspiration—productivity burnout, creative block, the desire for work-life balance—without referencing any specific year or event.
 
-If a unisex tee costs Printful $12.50, the listed price is $20.50. I round up to $21.99 for psychology pricing. That 40 percent markup covers platform fees and leaves room for occasional discounts without losing money.
+### The Honest Trade-Off
+The main limitation is upfront design time. Because I’m building evergreen assets, each pin requires a thoughtful layout decision and quote refinement. If you’re looking for a “set it and forget it” system with zero creative input, this workflow won’t match that expectation. The automation is in the repetition and fulfillment, not in the initial concept work.
 
-I update the base cost column in Google Sheets once a month. If a supplier raises a blank price by $1.50, the sheet flags it and I adjust the retail price before the next pin goes live.
-
-## 3. Building the pin-to-quote flow
-
-Step one is the design. I make one master mockup in Canva with the quote text on the left and the product on the right. I export it as a PNG at 1000 x 1500 px and upload it to Shopify as the product featured image.
-
-Step two is the pin. I create a Pinterest pin using that same image, write a keyword-rich description (for example, "minimalist coffee lover quote mug"), and link it directly to the product page. I do not link to a generic homepage. The pin must land on the exact item shown.
-
-Step three is automation. When a customer wants a custom version—different text, different color, bulk order—they fill out a short Typeform embedded on the product page. The form captures: product type, quantity, garment color, and deadline.
-
-Zapier watches that Typeform. When a submission arrives, it:
-
-1. Pulls the base cost from Google Sheets based on the product selected.
-2. Applies the 1.4 multiplier and adds $3 per item for shipping.
-3. Generates a quote number (format: Q-####).
-4. Sends the customer a PDF quote via Gmail with a one-click payment link to the Shopify draft order.
-
-The whole process takes under two minutes from form submission to delivered quote.
-
-## 4. Pin design rules that actually convert
-
-Pinterest is a search engine, not a social feed. I treat every pin like a product listing.
-
-- Image: 1000 x 1500 px, no borders, high contrast.
-- Text overlay: under 20 words, readable at thumbnail size.
-- Title: includes the product category and the quote theme.
-- Description: two sentences, front-loaded with search terms.
-- Board: one board per niche (e.g., "Teacher Quote Tees," "Gym Motivation Mugs").
-
-I do not redesign every
+### Final Thought
+What keeps this sustainable for me is the confidence that a pin designed today can still be found by someone searching for inspiration in a year. That’s the real power of building around timeless phrases and a repeatable visual system. If you’re willing to invest a few hours upfront to establish the template and quote list, the ongoing maintenance stays light, and the traffic potential stays open-ended.
