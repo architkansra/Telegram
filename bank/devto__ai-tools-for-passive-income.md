@@ -2,58 +2,58 @@
 
 # AI Tools for Passive Income
 
-I have built several streams that generate money without daily hands‑on work. Below are the tools I use, the concrete steps I follow, and the numbers that show how they pay off.
+## Introduction  
 
-## 1. AI‑Powered Blog Posts
+I have built several streams of passive income by pairing artificial intelligence with proven online business models. The tools I rely on are not futuristic experiments; they are mature services that let me automate tasks that would otherwise demand daily hands‑on work. Below I describe each system, the concrete steps I follow, the numbers that matter, and the single trade‑off I accept in exchange for automation.
 
-**Tool:** OpenAI GPT‑3.5 API (accessed via the official Python client).  
+---
 
-**Steps:**  
-1. Create an OpenAI account and obtain an API key.  
-2. Write a short prompt template that specifies the niche, target keyword, and desired word count (e.g., “Write a 500‑word article about sustainable gardening for beginners”).  
-3. Run a Python script on a $5 DigitalOcean droplet that sends the prompt to the API and saves the response as a markdown file.  
-4. Use the “Auto Publish” WordPress plugin to schedule the markdown file as a post every weekday at a fixed time (the scheduling itself is automated, so no daily manual action is needed).  
+## 1. AI‑Powered Blog Content for Affiliate Marketing  
 
-**Numbers:**  
-- API cost per 500‑word post: approximately $0.02.  
-- After publishing 30 posts, the blog earns about $150 in monthly ad revenue.  
+**Tool:** OpenAI ChatGPT API (gpt‑3.5‑turbo)  
 
-**Limitation:** The main trade‑off is the need to review each article before it goes live; this adds a few minutes of manual QA per post to maintain quality.
+**Why it works:** The API can generate SEO‑optimized articles in minutes, allowing me to maintain a publishing schedule without writing each post myself.  
 
-## 2. AI‑Generated Video Shorts
+**Steps I follow**  
 
-**Tool:** RunwayML’s “Gen‑2” video generation model (free tier up to 10 minutes of generation per month).  
+1. **Keyword research** – I use Ahrefs to pull a list of 30‑plus low‑competition keywords (search volume 100‑1,000).  
+2. **Prompt creation** – For each keyword I craft a prompt that includes the target word count (1,200 ± 200), a brief outline, and a call to embed a natural affiliate link.  
+3. **API call** – I send the prompt via a simple Python script (requests library) that returns the article in JSON format.  
+4. **Proofreading** – I run the output through Grammarly (free tier) and check that the affiliate link follows the required disclosure format.  
+5. **Publish** – The article is scheduled in WordPress using the “Scheduled Posts” feature; I set the publish date manually, but the content itself is ready to go.  
 
-**Steps:**  
-1. Write a concise script for a 30‑second short (e.g., “5 quick tips for home office ergonomics”).  
-2. Upload the script to RunwayML, select the “shorts” preset, and let the AI produce the video clips.  
-3. Download the MP4 files and use a free YouTube scheduler (such as “TubeBuddy”) to publish one short per day automatically.  
+**Numbers that matter**  
 
-**Numbers:**  
-- One 10‑minute batch creates 20 shorts.  
-- After one month, the combined ad revenue from the shorts is roughly $200.  
+- Cost: $0.002 per 1,000 tokens → an average article costs about $0.15.  
+- Time saved: 4–5 hours per article versus manual writing.  
+- Earnings: With a 5 % conversion rate on a $50 product, one article can generate $25–$35 in commissions.  
 
-**Limitation:** The free tier caps the total video minutes, so scaling beyond that requires a paid subscription, which reduces the pure passive aspect.
+**Limitation / trade‑off**  
 
-## 3. Automated Affiliate Links with AI
+The main drawback is the need for careful prompt engineering; generic outputs often miss the nuance required for high‑converting affiliate copy, so I spend extra time tweaking prompts to avoid “spammy” language that can hurt rankings.
 
-**Tool:** WordAI (or any AI text rewriter) combined with a simple WordPress plugin that inserts affiliate links.  
+---
 
-**Steps:**  
-1. Use WordAI to rewrite existing blog content, ensuring the new version is unique and SEO‑friendly.  
-2. Run a script that scans the rewritten posts for product mentions and automatically inserts your Amazon or ShareASale affiliate links using predefined anchor text.  
-3. Enable the “Auto‑Affiliate” plugin to handle link insertion without further manual edits.  
+## 2. Automated Faceless YouTube Channels  
 
-**Numbers:**  
-- Each rewritten post receives an average of 3 affiliate link placements.  
-- Over a 6‑month period, the affiliate links have generated about $400 in commissions.  
+**Tool:** Pictory.ai (video creation) + ElevenLabs (text‑to‑speech)  
 
-**Limitation:** The AI‑generated text sometimes needs manual tweaking to avoid sounding robotic, which adds a small amount of post‑processing time.
+**Why it works:** Both services turn a script into a fully edited video without showing my face, and the voice sounds natural enough to retain viewer attention.  
 
-## 4. AI‑Driven Investment Bots
+**Steps I follow**  
 
-**Tool:** A combination of the “Trade‑Ideas” AI scanner and a brokerage API (e.g., Alpaca).  
+1. **Script generation** – I feed a list of target topics (e.g., “budget travel tips”) into the ChatGPT API, requesting a 5‑minute script with timestamps.  
+2. **Voiceover** – I copy the script into ElevenLabs, select a male voice, and download the MP3.  
+3. **Video assembly** – In Pictory, I upload the MP3, choose a template (slideshow with stock footage), and let the platform sync the narration with matching clips.  
+4. **Optimization** – I add a custom thumbnail (created in Canva) and schedule the upload for a weekday evening.  
+5. **Monetization** – I enable ads and affiliate links in the video description; the channel’s revenue is fully passive after the first month of uploads.  
 
-**Steps:**  
-1. Set up a free Trade‑Ideas account and enable the “AI Stock Screener” feature.  
-2. Write a Python script that runs the scanner daily, picks the top
+**Numbers that matter**  
+
+- Cost: $19 per month for Pictory (unlimited videos) + $15 per month for ElevenLabs (up to 10 hours of voice).  
+- Initial investment: 10 hours to set up the workflow, then roughly 30 minutes per video.  
+- Earnings: A channel with 50 videos averaging 2,000 views each can earn $50–$150 per month from ad revenue alone, plus affiliate commissions.  
+
+**Limitation / trade‑off**  
+
+The upfront content creation (script + voice) requires a modest learning curve, and the platform policies can change, meaning I must periodically adapt titles and descriptions to stay compliant
