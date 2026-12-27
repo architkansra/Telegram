@@ -251,10 +251,6 @@ jobs:
           SERPSEARCH_API_KEY: ${{ secrets.SERPSEARCH_API_KEY }}
           PARALLEL_API_KEY: ${{ secrets.PARALLEL_API_KEY }}
           QSTASH_TOKEN: ${{ secrets.QSTASH_TOKEN }}
-          DECEPTICON_API_URL: ${{ vars.DECEPTICON_API_URL }}
-          DECEPTICON_WORKSPACE_PATH: ${{ vars.DECEPTICON_WORKSPACE_PATH }}
-          DECEPTICON_ASSISTANT: ${{ vars.DECEPTICON_ASSISTANT || 'soundwave' }}
-          DECEPTICON_SCAN_MODE: ${{ vars.DECEPTICON_SCAN_MODE || 'quick' }}
       - name: Commit state
         if: always()
         continue-on-error: true

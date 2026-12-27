@@ -39,7 +39,7 @@ def _open_tasks() -> list[dict]:
 
 def _next_task() -> dict | None:
     state = state_store.load()
-    seen = set(state.get("decepticon_dispatched") or [])
+    seen = set(state.get("decepticon_planned") or [])
     pending_ids = {
         str((item.get("payload") or {}).get("task_id") or "")
         for item in state.get("pending", [])
@@ -60,11 +60,11 @@ def _next_task() -> dict | None:
     return None
 
 
-def mark_task_dispatched(task_id: str) -> None:
+def mark_task_planned(task_id: str) -> None:
     if not task_id:
         return
     state = state_store.load()
-    seen = state.setdefault("decepticon_dispatched", [])
+    seen = state.setdefault("decepticon_planned", [])
     if task_id not in seen:
         seen.append(task_id)
         del seen[:-50]

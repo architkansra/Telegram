@@ -3,17 +3,23 @@
 <!-- RESUME:AUTO:START -->
 # Auto resume snapshot
 
-Generated: 2026-12-27T09:08:00.685524+00:00
+Generated: 2026-12-27T09:14:57.521473+00:00
 
 ## Git
 
 - Branch: `vibe/decepticon-commander-4b469f`
-- HEAD: `4156ba703d7f8606fe47086f484ffcea114b77ea`
+- HEAD: `3c1e300d3fd0dbee7af66b68d4e98deb04e8903c`
 - Dirty: True
-- Status: M .github/workflows/bot.yml
+- Status: M .env.example
+ M .github/workflows/bot.yml
+ M config.py
+ M decepticon_commander.py
+ M executors.py
  M specs/002-decepticon-commander/plan.md
+ M specs/002-decepticon-commander/spec.md
  M specs/002-decepticon-commander/tasks.md
-- Recent commits: 4156ba7 Add supervised Decepticon commander; 9af49fe site update: state/campaign_radar/state.json
+ M tests/test_decepticon_commander.py
+- Recent commits: 3c1e300 Wire Decepticon variables into bot workflow; 4156ba7 Add supervised Decepticon commander; 9af49fe site update: state/campaign_radar/state.json
 
 ## Rules to apply
 
