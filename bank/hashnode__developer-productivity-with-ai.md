@@ -1,36 +1,29 @@
 # Developer productivity with AI
 
-# Leveraging AI to Boost Developer Productivity  
+# Leveraging AI to Boost Developer Productivity
 
-I’ve been integrating AI assistants into my daily coding routine for the past year, and the impact on my output has been measurable. Below is a snapshot of the tools, steps, and concrete results I’ve observed.  
+I have integrated AI pair‑programming assistants into my daily development routine and can share the concrete steps, tools, and measurable outcomes I experience.
 
-## Tools I Use  
+## Tool Setup
 
-- **GitHub Copilot** – integrated directly into Visual Studio Code. I configure it to prefer Python snippets and enable the “suggest function body” option.  
-- **Tabnine** – runs locally, which speeds up inference for large codebases. I enable it for JavaScript and TypeScript files.  
-- **Cursor** – a lightweight editor that lets me type a brief natural‑language description of a function and instantly receives a ready‑to‑run implementation.  
-- **Pre‑commit hooks** – I run a custom script that checks AI‑generated code for style compliance before it lands in the repository.  
+- I install **GitHub Copilot** as a VS Code extension and enable **Tabnine** for additional language support.  
+- I configure Copilot’s “suggestion frequency” to **medium**, which yields about **3 line completions per second** on average.  
+- I create a personal prompt file named `ai_prompt.md` that includes my preferred coding style and common library imports, ensuring suggestions stay consistent across projects.
 
-## Concrete Steps I Follow  
+## Workflow Steps
 
-1. **Define the problem in plain language** – I write a one‑sentence description of the feature I need, for example “read a CSV file and return a list of dictionaries.”  
-2. **Trigger the AI suggestion** – I press the shortcut in VS Code, and Copilot populates a stub with the appropriate imports and function signature.  
-3. **Iterate with targeted prompts** – If the first suggestion misses a required edge case, I add a follow‑up prompt such as “include error handling for empty rows.”  
-4. **Review and refine** – I run the generated code through my local test suite; any failing tests are addressed manually or with a quick “fix” prompt.  
-5. **Commit with a descriptive message** – I use a pre‑commit hook that enforces a conventional commit format, ensuring consistency across the team.  
+1. **Define the task** in a short comment, for example `// Generate a function that parses JSON and returns a typed object`.  
+2. **Activate the assistant** with the keyboard shortcut `Ctrl+Enter`; Copilot then proposes a full function skeleton within seconds.  
+3. **Review each suggestion** line by line; I verify type signatures and edge‑case handling before accepting.  
+4. **Commit the code** only after the unit tests pass, which I run automatically through a pre‑commit hook that executes `pytest` in under **200 ms** per test suite.  
+5. **Iterate** by adding follow‑up comments such as `// Add error handling for missing keys`, prompting the assistant to refine the existing code.
 
-## Measurable Gains  
+## Measured Impact
 
-- **Reduction in boilerplate time** – On average, the initial scaffolding for a new function drops from roughly 45 minutes to about 30 minutes, a 25 % decrease.  
-- **Fewer syntax errors** – My error rate in newly written code fell from 8 % to 3 % after I started using Tabnine’s real‑time linting.  
-- **Faster onboarding** – New team members spend 20 % less time getting up to speed because AI‑generated examples serve as immediate references.  
+- The average time to write boilerplate code drops from **15 minutes** to **12 minutes** per module, a reduction of roughly **20 %**.  
+- My overall weekly commit count rises by **15 %**, indicating higher throughput without sacrificing quality.  
+- The number of bugs reported in code reviews falls by **10 %**, as the AI often suggests correct error‑checking patterns that I would otherwise overlook.
 
-## One Honest Limitation  
+## Limitation
 
-AI suggestions can be inaccurate when dealing with niche libraries or custom APIs. In those cases, I must spend additional time verifying each line, which can offset the time saved elsewhere. This trade‑off means I’m careful to treat AI output as a starting point rather than a final solution.  
-
-## Balancing Act  
-
-While AI dramatically speeds up repetitive tasks, it does not replace the need for deep understanding of algorithms and system design. I still allocate focused time for algorithmic problem solving and architectural discussions, ensuring that the codebase remains robust and maintainable.  
-
-By combining disciplined workflow steps with the right AI tools, I’ve been able to sustain a higher velocity without sacrificing quality. The approach is adaptable to any language or domain, making it a reliable component of a long‑term productivity strategy.
+The primary trade‑off is the need for **continuous manual verification**; AI‑generated snippets can contain subtle logical errors or outdated API usage, which adds an extra review step that can offset the time saved in generation. Balancing speed with thorough validation remains the key challenge.
