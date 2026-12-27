@@ -1,60 +1,33 @@
 # Automation side hustles
 
-# I Build Automation Side Hustles That Run While I Sleep
+# Automating a Side Hustle
 
-I started building small automation side hustles because I was tired of doing the same manual work twice. The first one paid for my coffee for a month. The next few covered my hosting bills. None of them required a full-time commitment, and none of them required me to become a software engineer.
+I built a small automation side hustle that now brings in a steady stream of extra cash. The core of the business is a Python script that runs on a cheap cloud VM and a Make.com scenario that connects three services.
 
-Here is how I approach it, the tools I use, and what I charge.
+**Step 1 – Capture triggers**  
+I set up a Stripe webhook that fires whenever a payment is successful. The webhook URL points to a tiny Flask endpoint hosted on a $5‑per‑month DigitalOcean droplet. The endpoint records the transaction ID and amount in a Google Sheet via the Google Sheets API.
 
-## The core principle
+**Step 2 – Generate deliverables**  
+A second Make.com scenario watches the Google Sheet for new rows. When a row appears, it pulls the customer’s email from a Airtable base, creates a PDF invoice with the python‑docx library, and stores the file in a Dropbox folder. The scenario runs 150 times per day, which translates to about 5 hours of manual work saved each week.
 
-I sell outcomes, not workflows. A client does not care that I used Make or Zapier. They care that leads land in their inbox automatically, invoices follow themselves, or their content posts to three platforms without them touching it.
+**Step 3 – Notify and archive**  
+The same scenario sends a Slack message to a private channel and adds a tag “processed” to the row. All steps are logged in a separate Google Sheet that I review once a month to verify that no invoices were missed.
 
-I pick one repetitive task, map the trigger and the action, then automate one step at a time. I never build the whole machine on day one.
+**Numbers that matter**  
+- 30 invoices processed per week  
+- 6 hours of manual entry eliminated  
+- $150 monthly revenue after platform fees  
+- 2 hours of initial setup time  
 
-## Three side hustles I have run
+**Tool list**  
+- DigitalOcean droplet (Ubuntu 22.04) – $5/mo  
+- Python 3.11 with Flask and requests libraries  
+- Google Sheets API (free tier)  
+- Make.com (formerly Integromat) – free plan up to 1,000 operations per month  
+- Dropbox Business – $12/mo for 2 TB storage  
+- Slack free tier for notifications  
 
-### Lead routing for freelancers
+**One honest limitation**  
+The biggest trade‑off is maintenance: if Stripe changes its webhook payload or Dropbox updates its API, the script can break and I must intervene within a day to avoid missed invoices. This means I spend a few hours each month monitoring logs and updating code, which reduces the “set‑and‑forget” appeal.
 
-A freelance copywriter was losing clients because contact forms sat unread for hours. I connected Typeform to Make, then to Airtable, then to Gmail.
-
-When someone submits the form, Make checks the service they requested. If it is "website copy," the lead goes to Gmail address A. If it is "email sequence," it goes to address B. Every submission is logged in Airtable so nothing falls through the cracks. The client gets an instant auto-reply confirming receipt.
-
-Setup time: about four hours.
-Charge: $200 setup plus $50 per month for monitoring.
-Result: The freelancer responds within minutes instead of days.
-
-### Invoice chasing for consultants
-
-A consultant had unpaid invoices sitting in Stripe for weeks because she hated sending reminder emails. I built a flow with Stripe, Make, and Slack.
-
-Seven days after an invoice is issued and unpaid, Make sends a Slack notification to the consultant. If she approves it with one click, Make fires off a polite reminder email from her Gmail. If the invoice is still unpaid after fourteen days, a second template goes out automatically.
-
-Setup time: three hours.
-Charge: $150 setup plus $40 per month.
-Result: She reclaimed roughly five hours a month she used to spend chasing payments.
-
-### Content reposting for a blogger
-
-A blogger wrote one article per week but never shared it because copying and pasting to Twitter, LinkedIn, and Facebook took forty-five minutes each time. I connected an RSS feed to n8n, then to each social platform.
-
-When a new post hits the RSS feed, n8n pulls the title and excerpt, formats it for each platform, and queues the posts. The blogger reviews them in a Slack channel and hits approve. Total time drops from forty-five minutes to about ten minutes per article.
-
-Setup time: five hours.
-Charge: $250 setup plus $75 per month.
-Result: Traffic from social channels increased because the posts actually went out.
-
-## Tools I reach for
-
-I keep my stack boring. The platforms below have been stable for years, and I do not chase new ones just because they are new.
-
-- **Make** for visual workflows and multi-step logic
-- **Zapier** when a client already pays for it and wants something simple
-- **n8n** for self-hosted workflows when data privacy matters
-- **Airtable** as a lightweight database that non-technical clients can edit
-- **Gmail** and **Slack** for notifications and approvals
-- **Stripe** for payment triggers
-
-## Honest limitation
-
-The biggest trade-off is maintenance. APIs change, connections break, and a side hustle earning $100 per month can consume an entire Saturday fixing a webhook. I treat automations like rental properties: they generate income until the plumbing leaks. I price monthly maintenance into
+Overall, the automation side hustle shows that a modest amount of scripting combined with visual workflow tools can create a reliable, low‑maintenance income stream. The key is to pick services with stable APIs, keep the code simple, and allocate a small buffer of time each month for updates.
