@@ -1,70 +1,89 @@
 # AI agents tee design
 
-# Designing T-Shirts With AI Agents: My Repeatable Workflow
+# How I Design Profitable T-Shirts Using AI: A Step-by-Step Guide
 
-I run a small print-on-demand shop, and about a year ago I stopped designing shirts one at a time and started handing the grunt work to AI agents. The shift doubled my output without doubling my hours. Here is the exact workflow I use, including the parts that still go wrong.
+I've been designing t-shirts for over five years, and I'll admit—when I first tried using AI for design work, I was skeptical. The results looked artificial and uninspired. But I kept experimenting, tweaking my approach, and now I consistently create designs that sell like hotcakes using AI tools. Here's exactly how I do it.
 
-## The Stack I Actually Use
+## What Are AI T-Shirt Design Agents?
 
-Nothing fancy. I keep it to four tools:
+AI design agents are tools that use artificial intelligence to generate or assist with creating visual designs for t-shirts. These tools analyze patterns, styles, and design principles to produce original artwork based on your prompts and parameters. Unlike traditional design software that requires manual creation, AI agents can generate dozens of concepts in minutes.
 
-- **Claude** for brief generation and prompt refinement
-- **Midjourney v6** for image generation
-- **Photopea** (free, browser-based) for cleanup and sizing
-- **Printify** for mockups and fulfillment
+## My Go-To AI Tools for T-Shirt Design
 
-I tried DALL-E for a while, but Midjourney handles typography and texture better for apparel. That said, DALL-E is fine if you only do flat graphic tees.
+I primarily work with three AI tools that give me the best results for commercial t-shirt designs:
 
-## Step 1: Brief the Agent, Not the Image
+1. **Midjourney**: My top choice for artistic, complex designs. I use the "--style raw" parameter for more creative control and the "--ar 2:3" aspect ratio that works well for t-shirt prints.
 
-This is the biggest mistake people make. They type "cool cat shirt" into an image generator and wonder why it looks generic.
+2. **DALL-E 3**: Integrated with ChatGPT Plus, this is perfect for generating designs based on specific concepts or text descriptions. I find it excels at creating more literal interpretations of ideas.
 
-Instead I write a structured brief first. My template:
+3. **Stable Diffusion**: The open-source alternative I use when I need more control over the generation process. I run it locally with automatic1111 for custom extensions that help with t-shirt-specific adjustments.
 
-```
-Niche: [specific audience, e.g. "retired mechanics"]
-Vibe: [2-3 adjectives]
-Color palette: [3 hex codes]
-Avoid: [things that print badly - thin lines, gradients]
-Format: [DTG, sublimation, embroidery mockup]
-```
+## My Step-by-Step Process for Creating T-Shirt Designs
 
-I paste that brief into Claude and ask it to generate 10 distinct prompt variations. Each variation targets a different angle within the niche. From those 10, I usually keep 3.
+### Step 1: Concept Development
 
-## Step 2: Generate With Discipline
+Before touching any AI tool, I spend 10 minutes brainstorming. I focus on:
+- Target audience (age, interests, style preferences)
+- Current design trends that have longevity (avoiding anything too fleeting)
+- Color palettes that work well on different t-shirt colors
 
-I run the 3 kept prompts through Midjourney with `--ar 4:5` for standard tees and `--ar 1:1` for pocket prints. I always add `--no text` to the first pass because AI text on shirts is still unreliable, then handle typography separately in Photopea.
+I create a simple document with 3-5 core concepts I want to explore. For example, instead of "ocean design," I'll specify "minimalist wave design with negative space" or "vintage nautical illustration with seagulls."
 
-Each batch of 3 prompts costs me roughly 6-8 generation credits and 20 minutes of waiting and culling.
+### Step 2: Prompt Engineering
 
-## Step 3: The Cleanup That Matters
+This is where the magic happens. I craft detailed prompts that include:
+- Subject matter
+- Art style (e.g., "watercolor," "line art," "vector illustration")
+- Composition details
+- Color specifications
+- Quality parameters
 
-Raw AI output is never print-ready. My cleanup checklist:
+Example prompt: "Minimalist mountain line art, single continuous line forming mountain peaks, negative space sky, vector style, clean edges, --ar 2:3 --style raw"
 
-1. Upscale to at least 4500x5400px at 300 DPI (DTG standard)
-2. Remove the background in Photopea using Select Subject
-3. Flatten colors - I limit to 8 colors max for cost reasons
-4. Add a 1px stroke in the shirt color to prevent haloing
-5. Test on a black mockup AND a white mockup
+### Step 3: Initial Generation
 
-That fifth step has saved me from at least a dozen failed listings. A design that pops on white can disappear on black.
+I generate 4-8 variations per concept. I don't settle for the first result—even if it looks good. I find that the 4th-6th images often have the most interesting compositions or details.
 
-## Step 4: Typography Layer
+### Step 4: Refinement and Selection
 
-I keep a folder of 15 licensed fonts. I never let the AI render text directly into the design. Instead I generate the graphic element, then overlay text in Photopea. This alone cut my rejection rate from Printify's quality checks in half.
+I review the generated images and select the top 2-3 concepts to develop further. At this stage, I look for:
+- Scalability (does it look good both small and large?)
+- Printability (enough contrast and detail?)
+- Originality (does it stand out from existing designs?)
 
-## The Honest Trade-Off
+### Step 5: Post-Processing
 
-Here is what I will not sugarcoat: AI agents get you to 80% fast, but the last 20% - the cleanup, the color flattening, the typography - still requires a human eye. If you skip that, you will get returns, bad reviews, and platform takedowns for copyright-adjacent designs. I have seen shops get their entire Printify account suspended because they uploaded raw AI output with a recognizable copyrighted character buried in the noise.
+The AI-generated images rarely print perfectly, so I always do some post-processing:
+- Remove backgrounds using tools like Remove.bg
+- Adjust colors in Photoshop or GIMP for print accuracy
+- Enhance details or simplify overly complex areas
+- Ensure the design works at various sizes (from 1" to 12" prints)
 
-The speed is real. The quality ceiling is also real. Budget 15 minutes of human finishing per design and you will be fine.
+### Step 6: Mockup Creation
 
-## Numbers From My Last 30 Days
+I create mockups using:
+- Placeit for quick digital mockups
+- Adobe Photoshop for custom lighting and positioning
+- Smart Object layers in my mockup templates
 
-- Designs created: 42
-- Listed: 38
-- Sold at least once: 11
-- Refunds: 2 (both sizing issues, not design)
-- Time per finished design: ~25 minutes
+I always test designs on multiple t-shirt colors to ensure they look good across the product line.
 
-That conversion rate is not glamorous, but it is consistent, and consistency is what keeps a POD shop alive.
+## Pro Tips for Better AI-Generated T-Shirt Designs
+
+1. **Iterate, don't settle**: I rarely get perfect results on the first try. I'll modify prompts and regenerate 10-15 times before finding something I love.
+
+2. **Understand your printing method**: The needs for DTG (Direct to Garment) printing differ from screen printing. I always design with the final printing method in mind.
+
+3. **Create design systems**: When working on a collection, I use consistent elements across designs. I'll generate base elements separately and combine them for cohesion.
+
+4. **Focus on simplicity**: The most successful t-shirt designs are often simple. I've learned to specify "minimalist" and "clean" in my prompts to avoid overly complex AI creations.
+
+5. **Test with real customers**: Before committing to a full print run, I'll test designs with a small batch. I've found that what I think will sell doesn't always align with actual customer preferences.
+
+## The Honest Limitation
+
+AI tools have revolutionized my design process, but they're not perfect. The biggest limitation I've encountered is the lack of cultural context and nuanced understanding that human designers bring. AI can create technically proficient designs, but sometimes misses subtle references or cultural sensitivities that a human would catch. I've had to scrap several promising designs after realizing they contained unintentional cultural appropriation or insensitive imagery that I didn't catch initially.
+
+## Final Thoughts
+
+Using AI for t-shirt design has transformed my business. What once took me hours or days of manual work now takes minutes, allowing me to focus more on marketing and business strategy rather than getting stuck on design execution. The key isn't to let AI do everything, but to use it as a powerful assistant that expands your creative
