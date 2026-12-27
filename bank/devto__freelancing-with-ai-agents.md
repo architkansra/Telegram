@@ -1,46 +1,40 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: My Client Workflow
+# I Let AI Agents Handle the Boring Parts of My Freelance Business
 
-I started using AI agents for freelance work after I lost a project because I quoted too many hours for repetitive research. The client wanted competitor summaries across ten industries. I built a small agent that scraped public pages, extracted pricing and positioning, and dumped it into a spreadsheet. I delivered in two hours what would have taken me two days. I charged the same project fee. That was the moment I stopped treating agents as experiments and started treating them as subcontractors I manage.
+I used to spend Monday mornings copying client briefs into spreadsheets, drafting proposals, and chasing invoices. Now an AI agent does most of that while I review the output. I still do the creative and strategic work myself, but the agent handles the administrative glue between projects.
 
-Here is the workflow I use now.
+## What I mean by an AI agent
 
-## 1. Sell the outcome, not the hours
+An AI agent isn't just a chat window. It's a system that can take a goal, break it into steps, and use tools to complete them without me clicking through every screen. I connect a large language model to my email, calendar, project board, and file storage through an automation platform like n8n or Make. When a new lead fills out my intake form, the agent reads the submission, pulls public information from the client's website, drafts a project scope, and adds a line item to my tracking sheet. I open the draft, edit it, and send it.
 
-Clients do not pay for how long you sit at the keyboard. They pay for a finished asset. When I scope a project, I write the deliverable first: a market brief, a set of SEO article outlines, a cleaned CRM export, or a prototype landing page. Then I decide which parts an agent can handle and which parts require my judgment.
+## My actual workflow
 
-I bill flat project fees between $800 and $2,400 depending on scope. If an agent cuts my delivery time from three days to four hours, my effective rate goes up. I do not disclose my internal stack in the contract unless the client asks. I disclose that I use automated tools to accelerate research and drafting, and that a human reviews everything before delivery.
+Here is the sequence I run for a typical web development freelance project.
 
-## 2. Break the project into agent-ready chunks
+**Step 1: Intake and research**
+When a submission hits my form, the agent extracts the client name, budget, timeline, and technical requirements. It then visits the client's homepage and summarizes their current tech stack and business model. I review the summary in about two minutes instead of the twenty minutes I used to spend clicking around manually.
 
-Agents fail when you give them vague goals like "do my freelance writing." They succeed when the input, output, and success criteria are rigid.
+**Step 2: Proposal drafting**
+The agent writes a first draft of the proposal using a template I maintain in Google Docs. It fills in the deliverables, timeline, and payment schedule based on rules I set. For example, if the budget field is under five thousand dollars, the agent automatically scopes a fixed-price deliverable instead of an hourly retainer. I adjust the language and attach my standard contract.
 
-I split a typical project into three layers:
+**Step 3: Code scaffolding**
+Once a client signs, I feed the project requirements into a coding agent that can read my repository and generate file structures. It writes boilerplate React components, sets up Tailwind configuration, and creates placeholder API routes. I still write the business logic and handle database design, but the agent removes the first hour of setup.
 
-- **Research agent:** Queries search APIs, reads pages, extracts structured facts, and saves them to a database.
-- **Drafting agent:** Takes the extracted facts and writes a first draft according to a style guide I provide.
-- **Review layer:** Me. I read the output, fix hallucinations, add client-specific nuance, and format the final file.
+**Step 4: Testing and documentation**
+I ask the agent to write unit tests for the functions I just built and to generate a README file with setup instructions. It catches obvious missing edge cases about half the time. I run the test suite myself before deploying.
 
-For example, if a client hires me to write eight industry blog posts, the research agent pulls the top five competitors for each keyword, summarizes their headings and word counts, and outputs a JSON file. The drafting agent uses that JSON plus my outline template to write drafts. I spend ninety minutes editing all eight drafts instead of writing them from scratch.
+**Step 5: Invoicing and follow-up**
+At the end of the month, the agent pulls time entries from my tracker, matches them to signed contracts, and drafts invoices in my accounting software. It also sends a polite payment reminder three days after an invoice is due. I approve every invoice before it goes out.
 
-## 3. The stack I actually use
+## Numbers that matter
 
-I keep the toolbox small so I am not rewriting pipelines every month.
+Before I used agents, I could realistically take on two active clients at once without dropping balls. Now I manage three to four with the same weekly hours. Proposal writing dropped from roughly four hours to forty minutes per client. Invoice drafting went from a Friday afternoon chore to a ten-minute approval queue. My effective hourly rate went up because I bill for development work instead of administrative cleanup.
 
-- **LLM API:** Anthropic or OpenAI, depending on which model handles the specific task better. I pay per token, usually $2 to $8 per project in API costs.
-- **Orchestration:** CrewAI or LangGraph. I define roles, give each agent a backstory and a goal, and chain them so the output of one becomes the input of the next.
-- **Memory:** pgvector or Pinecone. I store client brand guidelines, past work, and style preferences so the agent can reference them without me re-pasting everything.
-- **Glue:** Make or Zapier to move data between the client’s Google Sheet, my agent, and my delivery folder.
-- **Tracking:** Airtable. I log every project, the agent cost, my time spent, and the final fee.
+## The honest trade-off
 
-I avoid no-code agent platforms that lock me into their pricing. I prefer writing Python scripts I own and can move to another server.
+The agent is fast but tone-deaf. It once drafted a client email that sounded demanding because it missed the context of a previous casual conversation. Because of that, I never let the agent send client-facing messages without my approval. I treat everything it writes as a first draft that requires a human pass. If you remove that review step, you risk sounding robotic and losing trust.
 
-## 4. Human-in-the-loop checkpoints
+## How to start without overcomplicating it
 
-An agent is not an autopilot. It is a junior assistant who works fast but lies with confidence.
-
-Before anything reaches a client, I run three checkpoints:
-
-1. **Fact check:** I verify every statistic, URL, and company name the agent pulled. Agents hallucinate sources constantly.
-2. **Voice check:** I read the draft aloud. If it sounds like generic marketing sludge, I rewrite the opening and closing paragraphs.
+Pick one repetitive task in your freelance business. Connect your form or email to an automation tool, add an AI step to summarize or draft, and route the output to a place you already check daily. Do not try to automate your entire pipeline in one weekend.
