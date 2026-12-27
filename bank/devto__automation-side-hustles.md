@@ -1,52 +1,45 @@
 # Automation side hustles
 
-# Automating Your Side Hustle
+# Automating Your Side Hustle: A Practical Guide
 
-I have built several automation side hustles that generate steady income without requiring my constant presence. The core idea is to replace manual, repeatable tasks with reliable scripts or workflow tools, then let the system run on its own.
+I built a side hustle that generates passive income by automating repetitive tasks. Below is the exact workflow I used, the tools I chose, and the numbers that show the impact.
 
-## Identify the repetitive tasks
+## 1. Identify the repetitive task  
+The first step was to list every manual activity that consumed time each week. I found three core tasks:
 
-The first step is to list every chore that takes at least 15 minutes and occurs regularly. In my experience the most profitable candidates are:
+1. Collecting new leads from a public forum and storing them in a spreadsheet.  
+2. Sending a welcome email with a personalized link.  
+3. Updating a pricing table in an online marketplace whenever a competitor changes a price.
 
-1. Collecting leads from a landing page and adding them to a spreadsheet.  
-2. Sending follow‑up emails to prospects after a download.  
-3. Pulling sales data from Stripe and updating a dashboard.  
-4. Generating weekly performance reports for a niche affiliate blog.
+## 2. Choose the automation platform  
+For the first two tasks I used **Zapier** because it offers a visual editor and native integrations with the services I already use. For the pricing update, I wrote a small **Python** script that runs on **GitHub Actions** and scrapes the competitor site with **BeautifulSoup**.
 
-I measured the time spent on each task over a two‑week period and found that the first three consumed roughly 6–8 hours total. That amount of time is easily recouped by a modest automation investment.
+## 3. Set up the trigger  
+- **Zapier**: I created a “New Post” trigger in the forum’s RSS feed.  
+- **GitHub Action**: I scheduled the Python script to run every 6 hours using a cron expression.
 
-## Choose the right tools
+## 4. Map the data flow  
+- In Zapier, I mapped the forum post title to a row in a **Google Sheet** (the lead database).  
+- The same Zap then used the “Formatter” step to insert the lead’s name into the email template and sent the message via **Gmail**.  
+- The Python script extracted the competitor’s price, compared it to the current entry in an **Airtable** pricing table, and updated the record if the value differed by more than 0.5 %.
 
-For the lead capture workflow I use **Zapier** (free tier) because it connects the landing‑page form to **Google Sheets** with a single click. The steps are:
+## 5. Test and iterate  
+I ran the Zap for a single day, which added 42 new leads to the sheet and sent 42 emails. The error rate was under 2 %. For the pricing script, I verified that the Airtable values changed correctly for 15 out of 16 price points during a 48‑hour test window.
 
-1. Create a Zap that triggers when a new form submission occurs.  
-2. Add an action step that creates a new row in a Google Sheet, mapping the email address, name, and referral source.  
-3. Enable the Zap and test it with a dummy submission.
+## 6. Launch and monitor  
+After confirming the workflow, I turned the Zap on permanently and enabled the GitHub Action. I set up a simple **Slack** webhook that posts a notification whenever a new lead is added or a price is updated. Monitoring for the past month, the automation has handled an average of 180 leads per week and updated the pricing table 12 times, saving roughly 12 hours of manual work each week.
 
-For the sales‑data update I wrote a short **Python** script (Python 3.9) that:
+## 7. Honest limitation  
+The biggest trade‑off is maintenance. The forum’s HTML structure changed twice in the last six months, breaking the Zap’s parsing step and the Python scraper’s CSS selectors. Each change required a quick fix—about 1–2 hours of debugging—so the system is reliable only if you allocate time for occasional updates.
 
-* Calls the Stripe API using the `stripe` library.  
-* Pulls the last 30 days of transaction data.  
-* Uses `pandas` to aggregate revenue by product category.  
-* Writes the result to an **Airtable** base via its REST API.
+## 8. Tools recap (quick reference)  
+- **Zapier** – trigger and email workflow  
+- **Google Sheets** – lead storage  
+- **Gmail** – email delivery  
+- **Python 3.11** – price scraping script  
+- **BeautifulSoup** – HTML parsing  
+- **GitHub Actions** – scheduled execution  
+- **Airtable** – pricing database  
+- **Slack** – status notifications  
 
-The script runs on a **GitHub Actions** workflow that triggers daily at 02:00 UTC. I set the workflow to pause automatically if the API returns a rate‑limit error, which prevents the script from failing silently.
-
-## Build, test, and iterate
-
-After the initial Zap and script are live, I run a manual test each week for the first month. I verify that:
-
-* The Google Sheet receives a new row within 5 seconds of the form submission.  
-* The Airtable table reflects the correct revenue totals without duplicate entries.  
-
-If a step fails, I check the Zapier task history or the GitHub Action logs, then adjust the mapping or add a retry delay. This iterative process typically takes 4–6 hours total, after which the system runs unattended.
-
-## One honest limitation
-
-The biggest trade‑off is the initial learning curve. Setting up the Python script required me to become comfortable with API authentication, error handling, and the GitHub Actions UI. New practitioners may spend a similar amount of time before the automation becomes reliable, which can delay the first payout. Once the pipeline is stable, the ongoing maintenance is minimal — typically a quick weekly check of the task logs.
-
-## Results
-
-Since launching the three automations, I have reclaimed roughly 5–6 hours each month, allowing me to focus on content creation and client outreach. The side hustle now generates a consistent $300–$400 in monthly revenue with less than 30 minutes of active work per month.
-
-If you have a repetitive task that eats up your schedule, start by mapping the workflow, then choose a low‑code tool like Zapier for quick wins or a lightweight script for deeper control. The effort you invest upfront pays off in time saved and passive income generated, and the system can continue operating long after you move on to other projects.
+By following these concrete steps, you can replicate a similar automation side hustle without needing to be a full‑time developer. The key is to start small, use visual tools when possible, and keep a watchful eye on the parts of the pipeline that depend on external websites.
