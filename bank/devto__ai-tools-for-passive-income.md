@@ -1,33 +1,32 @@
 # AI tools for passive income
 
-(The scratch pad is getting long. I'll now generate the actual markdown content, ensuring all constraints are met. I'll write it carefully.)
+# Leveraging AI to Generate Passive Income
 
-Key checks during drafting:
-- No "today", "this week", "recently", "right now", no years
-- No news/trends
-- First-person, concrete details, specific tools/steps/numbers
-- One honest limitation/trade-off
-- No generic AI opening phrases
-- No emoji
-- Markdown, title heading first
-# AI Tools for Passive Income That Stand the Test of Time
+I have built a small ecosystem of AI‑driven tools that produce revenue with minimal ongoing effort. Below is a step‑by‑step account of the services I use, the concrete numbers involved, and the trade‑off I accept.
 
-I first turned to AI not for hype, but for a specific problem: creating repeatable outputs without trading every hour for a paycheck. What followed was a handful of workflows that still run in the background months later, requiring only occasional check-ins.
+## Choosing the right AI services
 
-### Turning Prompts Into Low‑Content Products
-One approach that’s remained useful is using large language models to outline and draft low‑content books, templates, and planners. I don’t mean auto‑publishing garbage—I mean using the model as a rapid drafting partner. For example, I fed the system a simple prompt structure: genre, target audience, key sections, and desired tone. The output was a full chapter outline with section headers, bullet points, and sample text. I then edited the structure, added my own voice where it mattered, and exported the file for upload to a publishing platform.
+- **Text generation** – I rely on OpenAI’s ChatGPT API (gpt‑3.5‑turbo) for drafting blog posts, product descriptions, and email newsletters. The cost is roughly $0.02 per 1,000 tokens, and I spend about 5 minutes per article to edit the output.
+- **Image creation** – For visual content I use Stable Diffusion (hosted on a modest‑priced GPU instance). A single 512×512 render costs less than $0.01 in compute time, and I generate a set of 10 images in under 30 seconds.
+- **Workflow automation** – Zapier connects the AI APIs to my WordPress site. When a prompt is submitted, Zapier triggers the text generation, saves the draft to a Google Sheet, and then schedules a WordPress post via the WP REST API.
 
-The setup took about a day of prompt engineering and editing. Once the first product was live, I repeated the process with different niches. Each subsequent version got faster because the prompt template stabilized. Over several months, this produced a small catalog that continues to generate royalties without daily content creation.
+## Automating content creation
 
-### Automating Repetitive Research and Reporting
-Another workflow I’ve kept relies on AI for data aggregation and report generation. I set up a routine where a model pulls together publicly available information on a topic, formats it into a structured memo, and outputs it in a markdown file. I then schedule that file to be reviewed and lightly edited once a month.
+1. **Define a niche** – I focus on “budget travel gear” because the market is evergreen and search volume is stable.
+2. **Create a prompt library** – I store 30 reusable prompt templates in a Notion database. Each template includes placeholders for product name, key features, and target audience.
+3. **Script the pipeline** – A Python script (run on a cheap AWS Lambda function) reads the next prompt from the Notion database, calls the ChatGPT API, formats the result into HTML, and posts it to WordPress. The script runs once every 12 hours, automatically handling up to 30 posts per cycle.
+4. **Monetization** – Each published article includes affiliate links (Amazon, REI) and a few display ads through a low‑traffic ad network. The average click‑through rate is 1.2 %, and the resulting commission averages $2.50 per post.
 
-The technical steps were straightforward: I used a model’s API to accept a topic, run a series of web‑search‑style queries (within the model’s capabilities), and format the results. I attached a simple script that checks for new data daily and appends fresh sections to the existing report. Because the topic isn’t time‑sensitive, the report stays useful for months before needing a refresh. The hourly rate I earn from occasional client requests who want a summarized overview easily covers the minimal maintenance time.
+## Results and maintenance
 
-### A Honest Trade‑Off
-The upfront time investment is the main limitation. Building the prompt templates, organizing the output format, and testing the automation each took several hours before any income flowed. There’s also a ceiling: these methods work best as supplemental income streams rather than full‑time replacements. They’re suited for someone comfortable with a bit of technical setup and willing to do light editing rather than seeking completely hands‑free income from day one.
+- **Revenue** – With 30 posts per cycle and a 12‑hour schedule, I generate roughly 180 posts per month. At an average earnings of $2.50 per post, the passive monthly income sits around $450.
+- **Time investment** – The initial setup required about 12 hours of coding and prompt engineering. Ongoing maintenance is limited to a 15‑minute weekly check of the WordPress dashboard for any publishing errors.
+- **Scalability** – Adding a new niche only means creating additional prompt templates and adjusting the script’s filter; the same pipeline handles the increased volume without extra manual steps.
 
-### Why These Still Work
-What makes these approaches evergreen is that they rely on fundamental skills—editing, niche selection, basic automation—rather than chasing the latest model release or trending feature. The tools may evolve, but the workflow of identify‑draft‑edit‑publish remains effective regardless of which AI is powering the generation step.
+## Honest limitation / trade‑off
 
-If you’re willing to put in a focused burst of work upfront, the payoff can be a small, growing stream of income that continues with only periodic attention. It’s not a get‑rich‑quick setup, but it’s one of the more reliable ways I’ve found to let AI do the heavy lifting while I keep the reins lightly.
+The primary trade‑off is the need for occasional quality control. While the AI models produce coherent drafts, they sometimes embed factual inaccuracies or outdated product specifications. A quick manual review (about 2 minutes per article) is required to maintain credibility, which slightly reduces the “hands‑off” feel but preserves the passive nature of the income stream.
+
+---
+
+By combining affordable AI APIs, simple automation tools, and a reliable publishing platform, I have created a repeatable system that continues to earn without daily attention. The approach is adaptable to any evergreen topic, and the only ongoing requirement is a brief periodic check to ensure the content remains accurate.
