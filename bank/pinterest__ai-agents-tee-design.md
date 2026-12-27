@@ -1,31 +1,16 @@
 # AI agents tee design
 
-# AI Agents Tee Design
+# Designing Tee Graphics with AI Agents
 
-I start by sketching the concept on paper, then translate it into a digital prompt that an AI image generator can interpret. For a standard 12 × 12 inch print, I create a 3000 × 3000 pixel canvas at 300 DPI in Photoshop, which gives enough resolution for crisp detail on fabric.
+I start by defining the core concept for the tee and listing the essential visual keywords. For a minimalist mountain silhouette, my keyword list might read: “mountain, line art, negative space, monochrome, vector”.
 
-**Step 1 – Define the visual goal**  
-I write a concise brief that specifies subject, style, color palette, and any brand elements. For example: “minimalist mountain silhouette, muted teal and charcoal, vector‑style line art, no text.”
+I set the canvas size to 3000 × 3000 pixels in a raster editor, which gives enough resolution for both screen display and print scaling. I choose Stable Diffusion XL as my generative engine, configuring the CFG scale to 7 and the inference steps to 30 for a balanced blend of creativity and fidelity.
 
-**Step 2 – Craft the prompt**  
-I use a prompt that includes the brief plus technical modifiers:  
-`mountain silhouette, minimalist line art, muted teal and charcoal, vector style, high contrast, 3000x3000px, 300 DPI, clean edges`  
+My prompt is concise yet detailed: “mountain silhouette, clean line art, negative space, monochrome, vector style, high contrast”. I run the model and obtain eight distinct variations in a single batch. I review the outputs, selecting the one with the strongest contrast and the cleanest edges.
 
-**Step 3 – Generate with the AI agent**  
-I run the prompt through Stable Diffusion XL, setting the sampler to Euler a and the steps to 50. I let the model produce four variations, each with a different seed, to explore compositional differences.
+The chosen image is upscaled with Gigapixel AI to 6000 × 6000 pixels, preserving edge sharpness for larger print runs. I then open the file in Photoshop, where I adjust the color balance, add a subtle texture layer, and place the brand name in a custom typeface. The text is set at 150 pt size, with a 2 px stroke to ensure legibility on fabric.
 
-**Step 4 – Select and upscale**  
-From the four outputs, I pick the one with the strongest silhouette and the cleanest edges. I then upscale it using Topaz Gigapixel AI, targeting a 2× increase to reach 6000 × 6000 px while preserving edge sharpness.
+Finally, I export the design as a PNG with a transparent background at 300 DPI, ready for upload to print‑on‑demand platforms.
 
-**Step 5 – Refine in Photoshop**  
-I import the upscaled image and perform the following edits:  
-- Adjust contrast to 15 % and brightness to –10 % for better fabric contrast.  
-- Apply a subtle color balance shift toward teal to match the brand palette.  
-- Convert the layer to a smart object, then use the “Filter → Sharpen → Unsharp Mask” with a radius of 1.0 px and amount of 80 % to enhance line definition.  
-- Save the final file as a PNG with a transparent background at 300 DPI.
-
-**Step 6 – Prepare for print**  
-I export the PNG to a 12 × 12 inch artboard in the print‑ready PDF template supplied by the t‑shirt manufacturer. The file size stays under 15 MB, meeting their upload limits.
-
-### Honest limitation / trade‑off
-The main trade‑off is the need for manual refinement. While the AI can generate a clean silhouette quickly, it often produces subtle artifacts — such as uneven line weight or stray pixels — that require hands‑on tweaking in Photoshop. This extra step adds roughly 30–45 minutes of work per design, but it ensures the final print meets the high‑quality standards required for retail.
+**Limitation and trade‑off**  
+The primary trade‑off is the need for manual verification. AI‑generated graphics can inadvertently incorporate copyrighted motifs or stylized elements that require careful checking, which adds an extra step to the workflow and may delay the final approval.
