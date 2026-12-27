@@ -33,11 +33,11 @@
   "last_commit": "e8f1a7b001182aa42b999c17d463fa492f30d9f7",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "How I Made \u20b947,000 in One Week Selling AI-Powered Invoice Templates to Freelance",
-    "until": 0,
-    "started_by": "wordpress",
+    "topic": "Automation tips",
+    "until": 1798431741.0501976,
+    "started_by": "bluesky",
     "used_by": [
-      "wordpress"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -112,10 +112,10 @@
     "how-i-made-47-000-in-one-week-selling-ai-powered-invoice-tem": 1798410016.294111
   },
   "warmup": {
-    "last_run": "2026-12-27 21:41",
-    "spent": 32,
+    "last_run": "2026-12-27 22:22",
+    "spent": 31,
     "queue_posts": 6,
-    "bank_posts": 5
+    "bank_posts": 7
   },
   "posting_pause": false,
   "initial_fill_done": true,
