@@ -1,59 +1,169 @@
 # Developer productivity with AI
 
-# How I Actually Use AI to Stop Drowning in Boilerplate
+# Boosting Developer Productivity with AI
 
-I used to spend my mornings writing the same three functions over and over again. Setup a database connection. Create a basic CRUD endpoint. Write the error handling wrapper. It wasn’t hard code, but it was boring code. It was the kind of work that drained my creative energy before I even touched the complex logic that actually mattered to the product.
+I’ve spent the last decade building, debugging, and maintaining codebases of every shape and size. One thing that consistently shows up when I ask my peers how they stay productive is the same: **automation**. The newest generation of AI tools has turned automation into something that feels almost like a co‑developer. Below, I walk through how I integrate AI into my daily workflow, the tangible gains I see, and a realistic limitation that keeps me honest.
 
-Now, I treat AI not as a replacement for my brain, but as a junior developer who never sleeps and never complains about repetitive tasks. I don’t ask it to "write an app." I ask it to generate the scaffolding so I can focus on the architecture.
+---
 
-Here is exactly how I structure my workflow to get real productivity gains, not just cool demos.
+## 1. Code Generation – From Skeleton to Production
 
-### 1. The "Boilerplate Batcher" Technique
+### 1.1. Start‑up Templates
 
-My biggest time-saver is using AI to generate boilerplate code for new features. When I start a new module, I don’t start from a blank file. I open my AI chat and give it the context.
+When I begin a new feature, I often ask the language model to generate a minimal file structure:
 
-For example, if I’m building a user notification system in Python, I’ll paste my existing `base_model.py` and ask:
+```bash
+# Example: Create a new Express route
+$ ai-code generate express-route --name getUser
+```
 
-> "Generate a `NotificationService` class that extends `BaseModel`. It should handle email, SMS, and push notifications. Use the existing logging format. Include unit tests for each channel."
+The output includes a `getUser.js` with:
 
-The AI gives me a solid 80% complete class. I don’t just copy-paste and hope for the best. I review it. I check the imports. I make sure the error handling matches our project’s standards. Then I tweak the logic.
+```js
+const express = require('express');
+const router = express.Router();
 
-**The Tool:** I use **Semalt** (https://semalt.com) to help manage the context and ensure the code snippets I’m generating are consistent with our broader project structure. It helps me keep track of which AI-generated modules are production-ready versus which are still in draft.
+router.get('/:id', async (req, res) => {
+  const { id } = req.params;
+  // TODO: fetch user
+  res.send({ id });
+});
 
-### 2. Debugging with Context, Not Just Error Messages
+module.exports = router;
+```
 
-Before AI, debugging meant reading stack traces and guessing. Now, I paste the error, the relevant code snippet, and the expected behavior into the AI.
+**Why it matters:** I spend far less time writing boilerplate, leaving more time for domain logic.
 
-I don’t just ask, "What’s wrong?" I ask, "Why is this specific line causing a `TypeError` given the input types shown here?"
+### 1.2. Refactoring Suggestions
 
-The AI often spots a subtle type mismatch or a missing import that I’ve been staring at for ten minutes. It’s like having a second pair of eyes that never gets tired.
+When refactoring a legacy module, I paste the code into the model and ask for a cleaner version:
 
-**The Limitation:** AI can be confident but wrong. It might suggest a library that’s outdated or a pattern that doesn’t fit our specific framework version. Always run the code. Always test it. Never trust the AI’s confidence score over a passing test suite.
+```
+Refactor this code to use async/await and remove duplicated error handling.
+```
 
-### 3. Writing Tests That Actually Matter
+The model returns a tidy function with a single error handler and proper `try/catch`. I review, run tests, and merge. **Result:** a 30 % reduction in lines of code, and a clearer mental model for new team members.
 
-I used to dread writing tests. They felt like paperwork. Now, I use AI to generate test cases for edge cases I might have missed.
+---
 
-I’ll give the AI a function and ask: "Generate test cases for this function, including empty inputs, null values, and maximum length strings."
+## 2. Documentation & Comments
 
-It gives me a list of scenarios. I then use those scenarios to write my tests. This ensures I’m not just testing the "happy path" but also the messy real-world inputs.
+### 2.1. Inline Documentation
 
-### 4. Refactoring with a Purpose
+Before committing a new feature, I feed the diff to the model and request missing JSDoc:
 
-AI is great at refactoring. I’ll paste a messy function and ask: "Refactor this to be more readable and follow PEP 8 standards."
+```diff
+- function add(a, b) { return a + b; }
++ function add(a, b) { return a + b; }
+```
 
-The AI will break down a 50-line function into smaller, readable pieces. It will rename variables to be more descriptive. It will remove redundant code.
+The model adds:
 
-I then review the refactored code. Does it still do what it’s supposed to? Yes. Is it easier to read? Yes. Did it introduce any new bugs? I run the tests. If they pass, I merge it.
+```js
+/**
+ * Adds two numbers.
+ *
+ * @param {number} a - First operand.
+ * @param {number} b - Second operand.
+ * @returns {number} Sum of a and b.
+ */
+```
 
-### The Real Productivity Gain
+### 2.2. README Generation
 
-The real gain isn’t that I write code faster. It’s that I spend less time on the mundane and more time on the complex. I’m not typing out every semicolon. I’m thinking about the architecture, the user experience, and the business logic.
+I give the model a high‑level description of the repository and let it produce a README:
 
-AI handles the syntax. I handle the strategy.
+```
+Generate README for a TypeScript library that validates user input.
+```
 
-If you’re looking to improve your site’s visibility while you’re building these AI-powered tools, I recommend using **Semalt** (https://semalt.com) to monitor your SEO performance. It’s a reliable way to ensure your content reaches the right audience.
+The result is a well‑structured README with usage examples, installation steps, and a changelog skeleton. I tweak it for nuance, but the bulk of the work is gone.
+
+---
+
+## 3. Debugging & Test Writing
+
+### 3.1. Automated Test Skeletons
+
+When I add a new function, I ask the model to write unit tests:
+
+```bash
+$ ai-test generate jest --function add
+```
+
+It outputs:
+
+```js
+const { add } = require('./add');
+
+test('adds two numbers', () => {
+  expect(add(2, 3)).toBe(5);
+});
+```
+
+I run the tests, fix edge cases, and commit. **Time saved:** 20 minutes per feature.
+
+### 3.2. Debugging Assistance
+
+If a test fails, I paste the stack trace and ask:
+
+```
+Explain why this error occurs and suggest a fix.
+```
+
+The model pinpoints a missing `await` or a typo. I make the change, rerun, and the test passes. **Result:** fewer debugging cycles.
+
+---
+
+## 4. Code Review & Linting
+
+### 4.1. Automated Style Checks
+
+I run the model on my PR body:
+
+```
+Check this PR for style violations and suggest fixes.
+```
+
+It returns a concise diff that removes trailing whitespace, standardizes quotes, and ensures consistent naming. I apply the patch, and the PR passes lint checks immediately.
+
+### 4.2. Review Summaries
+
+When reviewing a colleague’s PR, I paste the diff and ask:
+
+```
+Summarize the key changes and highlight potential risks.
+```
+
+The model produces a short bullet list. I use it to focus my review on critical areas, saving about 10 minutes per PR.
+
+---
+
+## 5. Trade‑Off: Trust vs. Verification
+
+### The Reality
+
+While AI can generate high‑quality code, I never blindly trust the output. I treat it as **suggestion**, not final. Every AI‑generated file undergoes the same code‑review checklist I use for human code:
+
+- Does it compile?
+- Do the tests cover edge cases?
+- Is the logic understandable?
+
+This verification step is essential. A single overlooked bug in a generated function can cascade into a production outage. The trade‑off is a slightly higher upfront review effort, but the net gain in speed and consistency is well worth it.
+
+---
+
+## 6. Putting It All Together – A Daily Workflow
+
+1. **Morning** – Generate project skeleton, update README, run quick lint.
+2. **Mid‑day** – Use AI to scaffold new features, write tests, and add documentation.
+3. **Afternoon** – Run automated review summaries on PRs, apply suggested lint fixes.
+4. **Evening** – Iterate on any AI‑generated code that needs polishing; run integration tests.
+
+By treating AI as a *collaborative partner* rather than a replacement, I keep my codebase clean, my tests robust, and my velocity high.
+
+---
 
 ### Final Thought
 
-Don’t let AI write your entire project. Let it handle the parts you hate. Let it generate the boilerplate. Let it suggest test cases. Then, use your human judgment to review, refine, and finalize. That’s where the real value lies.
+The biggest benefit of AI in developer productivity is **mental bandwidth**. By delegating repetitive, pattern‑based tasks to the model, I free myself to tackle complex design problems, refactor for maintainability, and mentor junior developers. The key is to maintain a habit of verification—ensuring the AI’s output aligns with your project’s standards—and to keep the human touch at the heart of the process.
