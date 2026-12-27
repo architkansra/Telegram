@@ -1,35 +1,42 @@
 # Automation side hustles
 
-# Automation Side Hustles
+# I Sell Small Automations as a Side Hustle
 
-I run a small side hustle that creates custom PDF invoices for freelancers and small businesses. The workflow is built entirely with no‑code tools, and it generates a steady stream of income without requiring me to be online at any particular hour.
+I work a full-time software job. On evenings and weekends, I build small automations for other businesses and charge between $300 and $1,200 per project. This side work now reliably covers my rent. Here is how I do it, what I charge, and where it breaks down.
 
-## The Setup
+## What I actually sell
 
-1. **Google Sheet** – I keep a master sheet with columns for client name, email address, invoice number, amount, due date, and status. Each new client row is added manually when a contract is signed.
+Most of my revenue comes from four repeatable templates. I do not build custom enterprise software. I move data from one place to another so a human does not have to copy-paste it.
 
-2. **Make (formerly Integromat)** – I use Make to watch the sheet for new rows. The scenario is triggered when a row is added, then it performs three actions:
-   - Calls the PDFMonkey API to render a PDF invoice using a pre‑designed template. The template includes placeholders that are replaced with the row values.
-   - Sends the generated PDF to the client’s email via Gmail. I use the “Send Email” module, attaching the PDF and adding a brief message.
-   - Updates the “status” column to “Sent” so I can track which invoices have been delivered.
+1. **Lead capture to CRM.** A potential customer fills out a Typeform. Make.com parses the response and creates a record in Airtable, then sends a Slack message to the sales owner. I charge $450 for setup plus $50 per month for maintenance.
+2. **Invoice follow-up.** A Google Sheets row marked "unpaid" triggers a Gmail draft. The owner reviews and sends it. I charge $300 flat.
+3. **Content cross-posting.** An RSS feed from a blog creates posts on Twitter and LinkedIn via Make. I charge $600 for the initial scenario and documentation.
+4. **Client onboarding.** When a deal moves to "closed won" in a CRM, a Trello board and a welcome email sequence generate automatically. I charge $800 to $1,200 depending on how many steps are involved.
 
-3. **Python Script (optional)** – For clients who request a summary report, I have a lightweight Python script hosted on Google Cloud Functions. The script pulls the sheet data via the Google Sheets API, aggregates the totals for the past 30 days, and emails a CSV file to the client. The script runs on a schedule that I set once, then it processes data automatically.
+## My tool stack
 
-## Concrete Numbers
+- **Make.com** for multi-step scenarios with filters and routers. It handles the bulk of my client work.
+- **Zapier** for clients who refuse to learn Make and want a simpler interface. I charge more for Zapier builds because the task limits get expensive quickly.
+- **Airtable** as a lightweight database when the client does not have a CRM.
+- **Google Workspace** (Sheets, Gmail, Calendar) because almost every small business already pays for it.
+- **Python and Selenium** for the one in ten jobs that requires scraping a website without an API. I only take these if the budget is at least $1,000 because maintenance is a headache.
 
-- The Google Sheet contains roughly 150 active rows at any given time.
-- Each Make scenario processes about 12 rows per hour, which translates to roughly 288 invoices per day when the workflow runs continuously.
-- The PDF generation step takes an average of 0.8 seconds per invoice, so the bottleneck is the email sending, which averages 2.5 seconds per message.
-- I charge $30 per invoice, which results in about $9,000 of monthly revenue when the system is operating at full capacity.
+## How I find clients
 
-## The Honest Limitation
+I avoid general freelance marketplaces. The race to the bottom on those platforms makes it impossible to charge for the thinking time behind an automation.
 
-The biggest trade‑off is the initial learning curve. Setting up the Make scenario required me to spend several evenings debugging API authentication and mapping fields correctly. While the ongoing operation is hands‑free, the first two weeks demanded a time investment that could have been spent on other income‑generating activities. Once the workflow is stable, the maintenance effort drops to less than an hour per month for monitoring logs and handling occasional API updates.
+Instead, I post in niche Slack communities and Facebook groups for e-commerce shop owners, real estate agents, and boutique marketing agencies. I do not pitch automation. I offer a free fifteen-minute audit. I record a Loom video walking through their current manual process and point to exactly where data is being re-entered. Most clients hire me after seeing their own inefficiency on video.
 
-## Why It Works
+## Pricing and numbers
 
-- **Scalability** – Adding a new client only requires a single row in the sheet; the automation scales linearly without extra manual work.
-- **Low Overhead** – All tools have free tiers that cover the volume I generate, keeping monthly costs under $20.
-- **Reliability** – The system logs each step in Make, so I can quickly see if a failure occurs and re‑trigger the scenario manually.
+My first three projects earned me $200 total because I underpriced to get testimonials. After that, I moved to flat project fees plus an optional monthly retainer.
 
-If you have a repetitive task that can be represented in a spreadsheet or a simple API call, building an automation side hustle can turn that routine into a revenue stream with minimal ongoing effort. The key is to choose tools that integrate cleanly and to invest the upfront time needed to iron out the details.
+- **Build fee:** $300 to $1,200, paid upfront.
+- **Maintenance retainer:** $50 to $150 per month, paid only if the client wants me to monitor the automation and fix breaks when an API changes.
+- **Hourly equivalent:** roughly $60 to $90 per hour once you include client emails, documentation, and revisions.
+
+I currently run four active retainers and take on one new build per month. That adds up to roughly $2,000 per month in side income before taxes.
+
+## The honest limitation
+
+Automations break. A vendor changes an API endpoint, a spreadsheet column gets renamed, or a platform updates its terms of service. When that happens, the client expects an immediate fix because their workflow has stopped. I have spent Sunday evenings rewriting Make scenarios because a third-party service changed its webhook format without
