@@ -1,5 +1,3 @@
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T16:33:49Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T16:34:14Z"}
 {"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4041 -> 2677 chars)", "ts": "2026-12-27T16:34:14Z"}
 {"type": "gate_reject", "id": "mastodon", "work": "mastodon", "detail": "final gate reject (topic: AI Is Testing Zomato’s App. What Happens to India’s Software) - post BLOCK", "ts": "2026-12-27T16:34:14Z"}
 {"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI Is Testing Zomato’s App. What Happens to India’", "ts": "2026-12-27T16:34:14Z"}
@@ -398,3 +396,5 @@
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): New Collision Attacks on SHA-512", "ts": "2026-12-27T19:23:39Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T19:23:56Z"}
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-27T19:23:56Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T19:24:21Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation", "ts": "2026-12-27T19:24:21Z"}
