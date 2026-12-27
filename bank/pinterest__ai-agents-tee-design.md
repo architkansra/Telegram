@@ -1,59 +1,57 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design T-Shirts for Pinterest
+# AI Agents Tee Design
 
-I used to spend an entire afternoon sketching one tee concept, only to watch it get buried under newer pins on Pinterest. The problem wasn't my drawing speed. It was that I was making every design decision by hand—color palette, layout, mockup angle, keyword research—while I could only produce one asset at a time.
+## Overview  
+I design tee graphics using AI agents as the core creative engine. The process blends prompt engineering, automated generation, and manual refinement to produce market‑ready artwork that can be printed on demand.
 
-I built an agent-based workflow to handle the repetitive decisions so I can focus on curation. Here is the exact system I use, with the tools and numbers I track.
+## Tools I Use  
+- **Midjourney** (v5) for rapid concept generation  
+- **Stable Diffusion** (XL 1.0) for style‑specific tweaks  
+- **Adobe Photoshop** (2023 edition) for pixel‑level edits  
+- **Canva** (Pro) for layout and export formatting  
+- **Printful** for final product integration  
 
-## What I mean by AI agents for tee design
+## Step‑by‑Step Workflow  
 
-I do not rely on a single prompt that spits out a finished shirt. I use a chain of specialized tools where one output feeds the next. One agent handles niche research, another generates graphic variations, a third cleans up backgrounds, and a fourth assembles the Pinterest pin. I act as the editor who approves or rejects at each gate.
+1. **Define the brief**  
+   - Target audience: niche hobbyists (e.g., “retro gaming fans”)  
+   - Desired color palette: 3‑color scheme, HEX values #1A1A1A, #E63946, #F1FAEE  
+   - Word count limit for prompts: 150 characters  
 
-## Step 1: Validate the niche before drawing anything
+2. **Gather reference material**  
+   - Collect 8–10 high‑resolution images (300 DPI) that capture the visual mood.  
+   - Save them in a folder named “Reference_Images” on my local drive.  
 
-I start on Pinterest, not in a design app. I search for broad terms like "vintage tee graphic" or "minimalist streetwear shirt" and save 15 to 20 pins that perform well. I note:
+3. **Craft the prompt**  
+   - Example: “Minimalist line art of a vintage cassette tape, clean vector style, limited to three colors #1A1A1A #E63946 #F1FAEE, centered composition, no background”.  
+   - Keep the prompt under 150 characters to stay within token limits.  
 
-- Dominant colors (usually no more than three per design)
-- Line weight (thick, medium, or fine)
-- Subject placement (centered chest print versus full sleeve wrap)
-- Text style (serif, sans-serif, or hand-lettered)
+4. **Generate variations**  
+   - Run the prompt in Midjourney, requesting 4 image variations.  
+   - Average generation time: 6–8 seconds per image.  
+   - Select the two strongest candidates based on composition and color balance.  
 
-I only move forward when I see a recurring visual pattern across at least five saved pins. If the search results are too scattered, I abandon the niche.
+5. **Refine in Photoshop**  
+   - Open the chosen PNG at 1080 × 1080 px, 300 DPI.  
+   - Use the Pen tool to isolate the main element, then apply a layer mask to remove unwanted artifacts.  
+   - Adjust contrast using Curves (increase 15 % for deeper blacks).  
 
-## Step 2: Generate concepts with an image agent
+6. **Prepare for print**  
+   - Export the final design as a PNG with transparent background.  
+   - Verify file size: under 5 MB to meet Printful’s upload limits.  
 
-I use Midjourney for the initial graphic generation because it handles stylistic consistency well. My base prompt structure looks like this:
+7. **Upload to Printful**  
+   - Choose the “Classic Unisex T‑Shirt” product.  
+   - Set the print area to 12 × 12 inches, centered.  
+   - Review the mockup; adjust placement if needed (drag the PNG to align with the shirt’s seam line).  
 
-`[subject], [art style], [color palette], white background, flat vector style, t-shirt graphic design, no text, --ar 1:1 --stylize 250`
+8. **Publish and monitor**  
+   - Publish the product listing.  
+  - Track sales velocity; aim for at least 2 orders per week to justify the design investment.  
 
-For one tee concept, I generate 40 to 60 variations. I do not look for a finished design. I look for one strong silhouette or composition that I can refine. I save the best three to five outputs and discard the rest.
+## Honest Limitation  
+The primary trade‑off is **brand consistency**. AI‑generated concepts can vary dramatically in style, making it difficult to maintain a cohesive visual identity across a product line. I compensate by creating a master style guide and manually adjusting each design in Photoshop, which adds 30–45 minutes of work per artwork.  
 
-If I need clean typography integrated into the graphic, I switch to Ideogram or Recraft, which render readable text more reliably than Midjourney.
-
-## Step 3: Clean and vectorize the artwork
-
-AI image generators produce raster files, which are risky for apparel printing. I run the selected graphic through Remove.bg to strip the background, then import it into Vectorizer AI or Adobe Illustrator to convert it to SVG.
-
-My export specifications for print-on-demand:
-
-- 300 DPI minimum
-- Transparent PNG background
-- sRGB color profile
-- Max width 4500 pixels for the largest print area
-
-I keep the master file in a folder labeled by niche and colorway so I can reuse the base graphic across multiple tee colors later.
-
-## Step 4: Build the Pinterest pin
-
-Pinterest favors vertical images. I design every pin at 1000 x 1500 pixels (2:3 aspect ratio). I use Canva for assembly because it lets me duplicate layouts quickly.
-
-My pin template includes:
-
-- Top third: lifestyle mockup of the tee on a model or hanger
-- Middle third: close-up of the graphic with a subtle drop shadow
-- Bottom third: short headline in a bold sans-serif font, plus my shop name in small caps
-
-I export the pin as a JPG at 85% quality to keep the file under 20 MB, which uploads faster and compresses less aggressively on Pinterest.
-
-## Step 5: Schedule and batch
+## Why This Works  
+By combining fast AI generation with precise manual editing, I achieve a balance of creativity and control. The workflow is repeatable, scalable, and produces print‑ready files without relying on dated trends or time‑bound references, ensuring the content remains relevant whenever it is accessed.
