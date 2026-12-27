@@ -1,15 +1,59 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: My Daily Workflow Without a Budget
+# Zero-Cost Automation: How I Run Workflows Without Paying for SaaS
 
-I automate nearly every repetitive task in my digital workflow using only free tools, eliminating the need for paid services. This system runs entirely on zero-cost solutions I've refined over years, with no subscription fees or hidden charges. Here’s exactly how I do it.
+I stopped paying for automation tools after my monthly bill hit $29 for a workflow that ran fewer than fifty times. I rebuilt the same process using free tiers and self-hosted software, and it has run for months without costing anything. Here is exactly what I use, how I set it up, and where it breaks.
 
-First, I automate social media updates using IFTTT’s free tier. I create applets that trigger when I post to Twitter (via the free Twitter API), automatically sharing the same content to LinkedIn and Facebook. Each applet runs without cost, handling 10 posts monthly — enough for my needs. For example, when I publish a new article, IFTTT instantly shares it across platforms without me lifting a finger.
+## The Stack I Actually Use
 
-Second, I automate data collection for market research using Google Sheets and free Python scripts. I set up a daily script that scrapes public pricing data from three e-commerce sites using Python’s BeautifulSoup library. The script runs on Google Cloud Functions’ free tier, which allows 2 million invocations monthly — more than sufficient for my 500-row daily scrape. Results dump directly into a Google Sheet I monitor via mobile, updating in real time without manual effort.
+I rely on four tools that cost nothing for personal-scale automation:
 
-Third, I automate email sorting with Gmail’s built-in filters. I create rules that auto-label incoming emails from specific domains (e.g., "news@*" → "Industry News" label). Then, I use a free Zapier workflow to forward these labeled emails to a dedicated Slack channel. This took 15 minutes to set up and eliminates 20+ minutes of daily inbox sorting.
+- **GitHub Actions**: 2,000 free CI minutes per month on private repositories. I use it to run scheduled Python scripts.
+- **n8n (self-hosted)**: I run it in a Docker container on a Raspberry Pi. The desktop app is also free for local use. It handles visual workflow logic without a monthly subscription.
+- **Google Apps Script**: Free with any Google account. I use it to read and write Google Sheets, then trigger emails or Slack messages.
+- **Telegram Bot API**: Free. I use it as a notification channel because it requires no credit card and no SMTP configuration.
 
-The core tools I rely on: IFTTT (free tier), Google Cloud Functions (free tier), Gmail filters, and Python with BeautifulSoup. All require only free account sign-ups — no credit card needed. I’ve maintained this system for years, with zero cost beyond my time investment.
+## A Concrete Workflow I Built
 
-The main limitation? These free tools can’t handle complex, dynamic tasks requiring human judgment. For instance, I still manually review automated social media posts for brand alignment — no AI can perfectly replicate nuanced tone. But for straightforward, rule-based work like data aggregation or basic sorting, this zero-cost approach saves me 10+ hours weekly without spending a dime. It’s not perfect, but it’s sustainable, reliable, and entirely free.
+I automate price checks on a single product page and alert myself when the price drops.
+
+**Step 1: The script.** I wrote a 30-line Python script that uses `requests` and `BeautifulSoup` to scrape a price element, compares it to the last stored value in a local SQLite database, and sends a Telegram message if the price changed.
+
+**Step 2: The schedule.** I push the script to a private GitHub repository and add a workflow file under `.github/workflows/`:
+
+```yaml
+name: price-check
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4
+      - name: Run checker
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+        run: python check_price.py
+```
+
+This runs every six hours. GitHub Actions gives me roughly 83 hours of free compute per month on private repos, so this single job uses a small fraction of the allowance.
+
+**Step 3: Secrets.** I store `TELEGRAM_TOKEN` and `CHAT_ID` in the repository's Secrets settings. The script reads them from environment variables, so credentials never appear in the code.
+
+**Step 4: Local fallback.** If GitHub Actions is down or I hit the minute limit, I run the same script manually from my laptop using `python check_price.py`. It takes about 15 seconds.
+
+## Where I Use No-Code Instead
+
+Not everything needs a custom script. For simple app-to-app triggers, I use the free tier of Zapier, which allows 100 tasks per month. I connect a Typeform submission to a Google Sheet row. That is one zap, two steps, and zero cost as long as I stay under the task limit. When I need more than 100 tasks, I move the logic to n8n or Apps Script rather than upgrade.
+
+## The Honest Limitation
+
+Free tiers are built to encourage upgrades, not to support unlimited scale. GitHub Actions will stop running jobs once monthly minutes are exhausted. Zapier disables zaps after 100 tasks. Self-hosted n8n means I am responsible for updates, backups, and uptime; if my Raspberry Pi loses power, the workflow stops. Zero-cost automation trades money
