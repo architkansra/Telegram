@@ -1,21 +1,17 @@
 # Online earning basics
 
-# Earning Online the Way I Do It
+# Online Earning Basics
 
-When I first looked for a reliable way to bring in extra income from home, I quickly learned that most advice is either too vague or tied to fleeting trends. What actually worked for me was a simple, repeatable framework I still follow. I’ll walk you through it exactly as I use it, with the tools, numbers, and trade-offs that matter.
+I start by selecting a skill that can be turned into a product or service. In my case, I focus on short‑form copywriting for niche blogs and small businesses. I have found that a rate of $0.10 per word works well for 300‑word articles, which translates to $30 per piece after a brief 2‑hour research and writing session.
 
-### The Starting Point
-I didn’t sign up for every platform I found. Instead, I picked one task-based system that pays per completed piece, not per click or view. I created a basic spreadsheet with three columns: task ID, estimated minutes, and payout. Before starting any task, I check the ratio. If a task takes fifteen minutes and pays $2.00, I calculate $8.00 per hour. If it’s lower, I skip it. This one habit—running the math before I commit—filtered out the low-paying noise immediately.
+To get paid, I set up a PayPal account and link it to my bank. I also create a simple portfolio on Carrd, where I showcase three sample articles and a brief bio. The site loads quickly and costs $19 per year, a modest expense that pays for itself after a handful of commissions.
 
-### The Daily Routine
-I set a fixed block of time each day, usually two hours, and treat it like a scheduled appointment. During that block, I focus only on tasks that meet my minimum hourly threshold. I use the same spreadsheet to log every task as I finish it, noting the actual time taken and the exact payout. At the end of the month, I total the rows. In a typical month, this routine brought in just over $200, which covered a specific recurring expense—like my monthly internet bill—without interfering with my regular schedule.
+Finding clients is the next step. I browse Upwork and Fiverr, applying to projects that match my niche. For each proposal, I include a short cover letter that references a relevant sample from my portfolio and states my rate clearly. On average, I secure one new client per week, which adds roughly $120 to my monthly income.
 
-### The Toolset
-- **Spreadsheet:** Google Sheets or any local spreadsheet app. I keep it minimal: date (omitted here for timelessness), task type, time spent, earnings.
-- **Payment method:** I linked a single online payment account that transfers directly to my bank. I never split earnings across multiple wallets; one connection keeps the tracking simple and the withdrawal fees predictable.
-- **Task filter:** A mental rule of thumb. Anything below $6.00 per hour after I calculate the time is automatically excluded.
+Tracking everything is essential. I maintain a Google Sheet with columns for client name, project description, gross amount, platform fee percentage, and net earnings. This spreadsheet lets me see that after a 20 % platform fee, my net profit per article is about $24. Over a typical month, I complete four articles, resulting in $96 of net income, plus occasional affiliate commissions that add $50 to $150.
 
-### The Honest Limitation
-This approach won’t replace a full-time income, and it doesn’t offer the excitement of a get-rich-quick story. The trade-off is stability over speed. I accept that the earnings are modest, but they’re consistent, and because the method doesn’t rely on any single platform’s whims, it’s endured changes in the online earning landscape over many years.
+A concrete tool I rely on is the “Invoice Ninja” app, which generates professional invoices with a single click. I set the payment terms to “due on receipt,” which speeds up cash flow. The app also sends automatic reminders, reducing the need for manual follow‑ups.
 
-If you’re looking for a no-nonsense way to put a small but reliable amount toward a regular bill, this is the framework I’ve stuck with. It’s not flashy, but it’s worked every time I’ve applied it consistently.
+The main trade‑off I accept is the platform fee structure. While the fees keep administrative work low, they cut into my earnings, especially on smaller jobs. For larger contracts, the percentage fee becomes less impactful, so I prioritize those when possible.
+
+Overall, the process is straightforward: develop a marketable skill, build a minimal online presence, set up reliable payment methods, actively seek clients, and keep precise records. With consistent effort, the income stream can grow without relying on any external timeline or fleeting trend.
