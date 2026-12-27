@@ -33,16 +33,14 @@
   "last_commit": "836526af67f952163dbc31e31b45ab8a85f926d7",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Portfolio Museum Night \ud83c\udf19\ud83c\udfdb\ufe0f [portfolio]",
+    "topic": "Build a Rust GPU Driver and Serve Gemma 4 on an RTX 3050, Step by Step [gemma]",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
-    "banks-face-race-to-build-ai-powered-interfaces-as-57-of-cust": 1798291205.9794364,
-    "south-korea-says-suspected-ai-hack-exposes-data-of-860-000-t": 1798291418.331494,
     "nothing-phone-4c-india-launch": 1798293979.9642825,
     "a-proposal-for-a-new-kde-design-system": 1798294032.8112257,
     "i-built-a-government-department-for-doing-absolutely-nothing": 1798294081.1766467,
@@ -106,7 +104,8 @@
     "ai-adoption-speeds-up-yet-67-employers-have-trained-less-tha": 1798375146.7749078,
     "neeti-mohan-questions-using-ai-to-make-music-and-money-witho": 1798375783.2083972,
     "mistral-crash-dynamics-crashtral-physics-foundation-model-mi": 1798377263.8878956,
-    "portfolio-museum-night-portfolio": 1798377597.1830027
+    "portfolio-museum-night-portfolio": 1798377597.1830027,
+    "build-a-rust-gpu-driver-and-serve-gemma-4-on-an-rtx-3050-ste": 1798377868.4126928
   },
   "warmup": {
     "last_run": "2026-12-27 13:04",
