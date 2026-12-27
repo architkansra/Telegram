@@ -1,43 +1,13 @@
 # Online earning basics
 
-# The Timeless Basics of Earning Online
+# Online Earning Basics
 
-I have built a reliable stream of income by treating online work as a series of repeatable actions rather than a fleeting trend. Below are the concrete steps I follow, the tools I use, and the realistic trade‑off I accept.
+I start by identifying a marketable skill that I already possess, such as copywriting or basic graphic design. I set a clear hourly target of $15 and a per‑article rate of $5, which gives me a concrete income goal.
 
-## 1. Identify a marketable skill  
-I start by listing abilities that others need: copywriting, graphic design, basic video editing, or simple data entry. I choose one skill and focus on mastering it before expanding.
+Next, I create a simple portfolio using free tools like Google Docs for writing samples and Canva for visual work. I keep the portfolio to three to five pieces, each showcasing a different style or project type, so potential clients can see my range quickly.
 
-## 2. Create a professional profile  
-I sign up on a well‑known freelance platform (e.g., Upwork) and on a niche marketplace (e.g., Fiverr). My profile includes:
+I then register on a freelance platform such as Upwork or Fiverr. My profile includes a headline that states “Professional Writer – $15/hr” and a short description that mentions my turnaround time of 48 hours per article. I upload the portfolio, set my rates, and enable automatic proposals for new jobs that match my criteria.
 
-- A concise headline that states the exact service (“I write SEO‑friendly blog posts”).  
-- A short paragraph that tells what I deliver, using numbers (“I deliver 500‑word articles in under 2 hours”).  
-- A portfolio of three to five completed pieces, each with a brief description of the client’s brief and the outcome.
+To secure the first paying gig, I submit tailored proposals that reference specific details from the client’s brief. I aim to complete at least five tasks in the first month, which translates to roughly $25 in gross earnings before platform fees.
 
-## 3. Set clear rates  
-I research what peers charge for similar work and then set my own price. For example, I charge $15 per hour for writing and $30 for a 500‑word article. I keep the rates stable for at least a few months to build trust, then adjust gradually based on demand.
-
-## 4. Build a simple tracking system  
-I use a spreadsheet (Google Sheets) with columns for:
-
-- Date of each job (omitted for timelessness)  
-- Client name  
-- Scope of work  
-- Hours spent  
-- Rate per hour or flat fee  
-- Total earnings  
-
-This sheet lets me see which types of work are most profitable and where I need to improve efficiency.
-
-## 5. Market through direct outreach  
-I spend a few minutes each day sending personalized messages to potential clients on LinkedIn or niche forums. I reference a specific need they have and attach a short sample that matches their request. This direct approach yields higher conversion than waiting for platform algorithms.
-
-## 6. Deliver consistently and request feedback  
-I meet deadlines, keep communication clear, and ask clients for a brief testimonial after completion. Positive reviews improve my visibility on the platforms and justify higher rates over time.
-
-## The honest limitation  
-The main trade‑off I accept is that income is project‑based, which can create periods of uneven cash flow. While I can control my workload, I cannot guarantee a steady monthly paycheck without continuously hunting for new gigs.
-
----
-
-By following these concrete steps — skill focus, professional profile, set rates, tracking, direct outreach, and consistent delivery — I have created a sustainable online earning model that works regardless of external changes. The process is replicable, measurable, and adaptable, making it a solid foundation for anyone looking to earn money online.
+A trade‑off I accept is the 20% commission that the platform deducts from each payment, meaning my net income is lower than the quoted price. Additionally, higher‑paying projects often require specialized certifications or longer preparation time, which can limit the number of opportunities I can accept.
