@@ -1,58 +1,32 @@
 # Automation side hustles
 
-# How I Built a Recurring Revenue Side Hustle Selling Simple Automations
+# Leveraging Automation for Passive Income: A Guide to Side Hustles
 
-I build simple automations for small business owners and charge a flat setup fee plus a monthly retainer. No custom software, no venture funding, just connecting tools they already pay for so they stop doing manual data entry.
+As a developer, I've always been fascinated by the potential of automation to free up time and create opportunities for passive income. Over the years, I've experimented with various automation side hustles, and I'd like to share my experiences and insights with you.
 
-## The specific automation I sell most
+## The Power of Automation
 
-The most common request I get is lead intake. A business runs ads or has a contact form, and someone manually copies each submission into a spreadsheet, then sends a text message, then adds a task to their calendar. It takes them fifteen minutes per lead. At twenty leads a week, that is five hours of administrative work.
+Automation has the ability to perform repetitive tasks with precision and speed, allowing you to focus on high-leverage activities that generate more value. For instance, I used to spend hours setting up and maintaining a manual email marketing system. However, I soon realized that automation tools like Zapier and IFTTT could perform these tasks in a fraction of the time and with much greater accuracy.
 
-I replace that with a four-step workflow:
+## My Automation Side Hustle Journey
 
-1. A form submission arrives (Typeform, Tally, or Google Forms).
-2. Make watches for the new submission and checks a Google Sheet to see if the email already exists.
-3. If it is new, Make sends an SMS through Twilio and creates a row in the sheet.
-4. Make sends a Slack message to the owner so they know to follow up.
+My journey into automation side hustles began with creating a simple online course on web development using a platform like Teachable or Thinkific. I automated the course sales and email marketing using Zapier and IFTTT, which saved me about 5 hours of work per week.
 
-Total build time: about five hours once you have done it a few times.
+Next, I shifted my focus to creating a dropshipping store using platforms like Shopify or Oberlo. I used automation tools like Oberlo's automation features and Zapier's integrations to automate product research, order fulfillment, and customer support. This side hustle allowed me to generate a decent passive income, but it required a significant upfront investment of time and money.
 
-## The stack I actually use
+## The Limitation: Scalability
 
-I do not invent new tools. I use:
+While automation has been a game-changer for my side hustles, there's a limitation to consider. As the scale of your business grows, automation tools can become less effective, and you may need to invest more time in setting up and maintaining them. For example, when I scaled my dropshipping store to handle 500 orders per day, I needed to invest more time in automating and optimizing various processes, which reduced my overall productivity.
 
-- **Make** as the automation platform (scenario builder, not code)
-- **Google Sheets** as the lightweight database
-- **Twilio** for SMS notifications
-- **Gmail** or **Outlook** for email triggers
-- **Slack** for internal alerts
-- **Loom** for client handoff videos
+## Tools and Steps to Get Started
 
-Monthly tool costs for a typical client setup run around $35 to $60, depending on SMS volume. I bill that separately or bake it into the retainer.
+If you're interested in exploring automation side hustles, here are some tools and steps to get started:
 
-## Pricing and numbers
+1. **Choose a niche**: Select a specific area of interest or expertise to focus on. This could be creating online courses, dropshipping, or affiliate marketing.
+2. **Research automation tools**: Look into tools like Zapier, IFTTT, or Automator that can help you automate various tasks and processes.
+3. **Set up automation workflows**: Use the chosen tools to set up automation workflows that perform repetitive tasks with precision and speed.
+4. **Monitor and optimize**: Continuously monitor your automation workflows and optimize them as needed to ensure maximum efficiency and productivity.
 
-For a standard lead-intake automation like the one above, I charge:
+## Conclusion
 
-- **Setup fee:** $450
-- **Monthly retainer:** $60 (covers monitoring, minor fixes, and one change request per month)
-
-At five clients, that is $2,250 upfront and $300 recurring. My time cost per build drops after the first two because I duplicate the scenario and swap credentials. The honest limitation is that maintenance owns my weekends. If a client changes their form fields or Twilio updates an API, the automation breaks and I am the one who gets the alert. I cap my client list at six active automations so I am not doing support instead of building.
-
-## How I find work without a portfolio site
-
-I do not run ads. I search local business directories for companies with contact forms but no obvious CRM, then send a short email:
-
-- Subject: Your contact form
-- Body: I noticed you receive inquiries through your website. I built an automation that logs those submissions into a spreadsheet and texts you immediately, so nothing sits overnight. I can show you a 3-minute video of how it works.
-
-I attach a Loom screen recording of a dummy scenario running with fake data. Specificity wins: I mention their industry, I name the tools I would connect, and I quote a price in the first email. Most replies come from owner-operated businesses with five to twenty employees.
-
-## A sample build from start to finish
-
-Here is the exact sequence I follow for a new client:
-
-1. **Discovery call (30 minutes):** I ask them to show me their most hated repetitive task. If it happens in a browser and involves copying information between two places, it is a candidate.
-2. **Process map:** I draw the steps in a notebook. Trigger, condition, action, notification. If I cannot explain it in three sentences, it is too complex for a fixed-price side-hustle build.
-3. **Build in Make:** I connect the accounts, map the data fields, and add a filter so duplicate submissions do not create duplicate rows.
-4. **Test with
+Automation side hustles have the potential to generate significant passive income, but they require careful planning, research, and execution. By leveraging automation tools and processes, you can free up time and focus on high-leverage activities that create more value. However, it's essential to be aware of the limitations and potential trade-offs, such as scalability and the need for ongoing optimization.
