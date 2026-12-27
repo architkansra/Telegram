@@ -109,10 +109,10 @@
     "irandu-vaanam-box-office-collection": 1798399712.217177
   },
   "warmup": {
-    "last_run": "2026-12-27 19:17",
-    "spent": 26,
+    "last_run": "2026-12-27 19:30",
+    "spent": 17,
     "queue_posts": 6,
-    "bank_posts": 5
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
