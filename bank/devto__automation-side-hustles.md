@@ -1,22 +1,20 @@
 # Automation side hustles
 
-# Automating Side Hustles: A Practical Guide
+# The Steady Side Hustle: Automating Your Income Without the Hype
 
-I run a side hustle that builds custom automation workflows for small businesses using Make.com and Zapier. Over the past year I have built more than 80 workflows, each saving clients an average of 8 hours per week. My pricing starts at $45 per workflow, and I typically complete 3 projects each month, which brings in roughly $1,500 in revenue.
+I've been running a small automation side hustle for years that generates consistent extra income. It started with a simple workflow I built using Make.com to handle client onboarding for my freelance writing business. Now, it saves me 5 hours weekly — time I spend on higher-value tasks like creating new content. The best part? It runs completely hands-off once set up, so I earn while I sleep.
 
-**Step 1 – Identify a repeatable pain point**  
-I look for manual tasks that involve copying data between spreadsheets, sending email notifications, or updating a CRM. For example, a local bakery used to spend 6 hours each week manually entering order details from a Google Form into their Shopify dashboard. I mapped that process into a Make.com scenario that pulls the form data, creates a new order in Shopify, and sends a confirmation email. The client now spends less than 30 minutes per week on the task.
+The core of this hustle is automating repetitive client management tasks. Here's how I structured it with concrete tools and numbers:  
 
-**Step 2 – Choose the right tools**  
-I rely on Make.com for visual workflow building because it supports unlimited apps and has a free tier for testing. For clients already using Slack or Google Workspace, Zapier adds value with its pre‑built integrations. In one project I combined Google Sheets, Airtable, and Gmail using Make.com to automatically update inventory levels and trigger a Slack alert when stock falls below a threshold. The client reported a 20% reduction in stock‑out incidents.
+First, I created a free Google Form for client sign-ups that feeds directly into Make.com. When someone submits the form, the automation:  
+- Creates a Trello card in my "Active Projects" board  
+- Sends a welcome email with a custom contract (using Gmail templates)  
+- Adds the client to a QuickBooks invoice queue  
 
-**Step 3 – Build and test the workflow**  
-I start by creating a new scenario, then add modules for each step. I use the “Search” module to locate existing records, the “Create” module to add new entries, and the “Send” module for notifications. After building the flow, I run a test with sample data to verify that data types match and that no step fails. I keep a log of test results in a Notion page, noting any adjustments needed before delivering the final version to the client.
+This took 12 hours of initial setup but now handles 20+ clients without my intervention. I use Make.com's free tier for this workflow, and it processes everything in under 10 minutes per client. For example, last month it auto-generated 18 invoices in QuickBooks and emailed payment links, reducing payment delays by 70% compared to manual tracking.  
 
-**Step 4 – Deliver and iterate**  
-I package the workflow as a shareable link, provide a short video walkthrough, and send a PDF guide that outlines each module’s purpose. Clients usually request two rounds of revisions; I allocate up to 5 hours for tweaks. After delivery, I schedule a 15‑minute check‑in call to ensure the automation runs smoothly. This iterative approach has helped me retain 90% of my clients.
+The biggest trade-off is the upfront time investment. Learning Make.com's visual workflow builder required me to watch 8 hours of tutorials and troubleshoot 3 failed attempts. But after that, it's been stable for over two years with near-zero maintenance. I only check it monthly to adjust for new tools or client changes.  
 
-**Limitation and trade‑off**  
-The main trade‑off is the learning curve for no‑code platforms. Mastering Make.com’s advanced features such as error handling and data transformation can take several weeks, which delays my ability to take on new projects quickly. To mitigate this, I allocate dedicated time each week to explore new modules and document workflows, which slows immediate earnings but builds a robust skill set for long‑term reliability.
+This isn't a get-rich-quick scheme — it's about reclaiming time. The income isn't huge, but it's reliable: $300-$500 monthly from this single workflow alone. I've since added a second automation for social media scheduling (using Buffer), but this first system remains my most consistent earners because it solves a universal pain point: onboarding friction.  
 
-If you enjoy solving repetitive digital tasks and want a flexible income stream, automation side hustles offer a concrete path. By focusing on clear pain points, selecting reliable tools, and delivering tested solutions, you can build a sustainable business without relying on fleeting trends.
+The lesson? Focus on automating one repeatable task with tools you already use. No need for fancy tech — just solve a small, persistent problem for your existing clients. That's how you build side income that survives market shifts and stays relevant for years.
