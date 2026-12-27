@@ -1,36 +1,22 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# Freelancing with AI Agents: What Actually Changes When You Delegate Execution
 
-I have been freelancing with AI agents, delivering code reviews, data analysis, and content generation for clients worldwide. My workflow blends prompt engineering, API integration, and automated bookkeeping, allowing me to take on four to six projects each month while maintaining a steady hourly rate of $80.
+The first time I let an agent rebuild a client’s landing page, I spent more time watching it than building it. The agent scaffolded the React components, wired the form to an email endpoint, and deployed the preview URL while I was still writing the project brief. I did not touch a single line of HTML. My job shifted from typing code to reviewing output, and that shift changed how I price, pitch, and deliver freelance work.
 
-## Building the Agent Stack
+Here is how I run my freelance business with AI agents, what I charge, and where the system still breaks.
 
-1. **Choose a language model** – I use OpenAI’s GPT‑4 via the official API. The cost per 1,000 tokens is predictable, so I budget $0.15 for a typical 2,000‑token request.
-2. **Frame the task with LangChain** – I create a simple chain that receives a user prompt, injects a system message, and forwards the request to the model. This abstraction lets me swap models without rewriting code.
-3. **Persist context** – For multi‑turn projects, I store conversation history in Pinecone. A 5‑minute setup reduces context loss and cuts re‑work by roughly 30 %.
-4. **Automate invoicing** – I connect the agent’s completion endpoint to a Stripe webhook. When a project status changes to “completed,” the webhook creates an invoice automatically, saving me about 2 hours of manual entry per month.
-5. **Version control** – All prompt templates live in a GitHub repository. I tag each version, which makes rollback painless when a client requests revisions.
+## The difference between a chatbot and an agent
 
-## Concrete Steps I Follow
+A chatbot answers questions. An agent executes tasks. I use agents that can read a repository, write files, run a terminal command, open a headless browser, and verify that a checkout flow actually loads. They do not just suggest code; they change state.
 
-- **Define scope in a one‑page brief** – I list deliverables, success criteria, and any data sources. This prevents scope creep and keeps the agent’s focus narrow.
-- **Write a prompt template** – Example:  
-  ```
-  You are a senior Python developer. Review the attached code and return:
-  1. A list of critical bugs.
-  2. Suggested refactor with a short rationale.
-  3. Estimated time to implement.
-  ```  
-  I keep the template under 150 tokens to stay within cost limits.
-- **Test with sample inputs** – I run 10 synthetic cases and record accuracy. My average precision is 87 % across tests.
-- **Deploy via a lightweight Flask app** – The app exposes a single POST endpoint. I host it on a $10‑per‑month Heroku dyno, which handles up to 50 concurrent requests.
-- **Monitor usage** – I set up a daily log that alerts me when token consumption exceeds 80 % of my monthly allowance.
+For my work, that means I separate projects into two buckets:
 
-## Limits and Trade‑offs
+- **Agent-safe work:** Scaffold new pages, convert Figma designs to Tailwind, write unit tests, scrape public directories, generate SEO metadata for 200 product pages.
+- **Human-only work:** Strategy calls, pricing negotiations, final design decisions, production deploys, anything involving a client’s private credentials.
 
-The biggest limitation I face is the need for continuous prompt maintenance. As models evolve, the same prompt can yield different quality, requiring me to re‑tune phrasing and re‑run test suites. This adds roughly 3–4 hours of work each month, which I consider an unavoidable trade‑off for reliability.
+I never hand an agent production access. It runs in a staging sandbox, and I merge the results myself.
 
-## Why It Works
+## How I price work now
 
-By treating the AI as a specialized subcontractor — clear on scope, equipped with a repeatable prompt, and connected to automated finances — I can scale my freelance practice without proportional increases in overhead. The system delivers consistent quality, predictable costs, and a steady flow of billable hours, making AI agents a practical partner for long‑term freelance work.
+I used to bill by the hour. That model breaks when an agent cuts a sixteen-hour build down to four hours of my
