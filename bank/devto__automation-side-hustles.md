@@ -1,28 +1,22 @@
 # Automation side hustles
 
-# Automating Your Side Hustle
+# Automating Side Hustles: A Practical Guide
 
-I have built a modest automation side hustle that runs a Python scraper to pull product prices from a popular e‑commerce site and posts profitable deals to a Discord channel where I share them with a small community of resellers.
+I run a side hustle that builds custom automation workflows for small businesses using Make.com and Zapier. Over the past year I have built more than 80 workflows, each saving clients an average of 8 hours per week. My pricing starts at $45 per workflow, and I typically complete 3 projects each month, which brings in roughly $1,500 in revenue.
 
-**Step 1 – Set up a lightweight environment**  
-I create a virtual environment on a $5 per month DigitalOcean droplet. Inside the environment I install the following packages: `requests`, `beautifulsoup4`, `pandas`, `schedule`, and `discord.py`. The total installation takes less than two minutes.
+**Step 1 – Identify a repeatable pain point**  
+I look for manual tasks that involve copying data between spreadsheets, sending email notifications, or updating a CRM. For example, a local bakery used to spend 6 hours each week manually entering order details from a Google Form into their Shopify dashboard. I mapped that process into a Make.com scenario that pulls the form data, creates a new order in Shopify, and sends a confirmation email. The client now spends less than 30 minutes per week on the task.
 
-**Step 2 – Write the scraper function**  
-The core function opens a product listing page with `requests`, parses the HTML with BeautifulSoup, extracts the price and title, and stores the data in a pandas DataFrame. I limit the scraper to 200 pages per hour to stay within the site’s rate limits, which translates to roughly 30 seconds per page on average.
+**Step 2 – Choose the right tools**  
+I rely on Make.com for visual workflow building because it supports unlimited apps and has a free tier for testing. For clients already using Slack or Google Workspace, Zapier adds value with its pre‑built integrations. In one project I combined Google Sheets, Airtable, and Gmail using Make.com to automatically update inventory levels and trigger a Slack alert when stock falls below a threshold. The client reported a 20% reduction in stock‑out incidents.
 
-**Step 3 – Detect profitable margins**  
-After collecting a batch of 50 items, I compute the margin using a simple rule: purchase price × 1.4 must be lower than the listed price. If the margin exceeds 40 %, the row is flagged as “high‑value”. This filtering step reduces noise and improves the relevance of the posted deals.
+**Step 3 – Build and test the workflow**  
+I start by creating a new scenario, then add modules for each step. I use the “Search” module to locate existing records, the “Create” module to add new entries, and the “Send” module for notifications. After building the flow, I run a test with sample data to verify that data types match and that no step fails. I keep a log of test results in a Notion page, noting any adjustments needed before delivering the final version to the client.
 
-**Step 4 – Post to Discord**  
-I create a Discord webhook URL and use `discord.py` to send a concise message that includes the product title, price, and a direct link. The message format is: `**{title}** – ${price} (margin: {margin}%) – {link}`. The bot posts once per hour, ensuring the channel stays fresh without spamming.
-
-**Step 5 – Schedule the job**  
-I employ the `schedule` library to trigger the scraper at 08:00 and 16:00 server time (the exact hour is irrelevant, only the interval matters). The script runs continuously in the background, and I monitor its logs with `systemd` to catch any failures.
-
-**Step 6 – Track earnings**  
-Each successful post that results in a sale generates a commission of $2 to $5, depending on the product category. With an average of 15 high‑value posts per week, I consistently earn around $150 per week, which amounts to roughly $600 per month after expenses.
+**Step 4 – Deliver and iterate**  
+I package the workflow as a shareable link, provide a short video walkthrough, and send a PDF guide that outlines each module’s purpose. Clients usually request two rounds of revisions; I allocate up to 5 hours for tweaks. After delivery, I schedule a 15‑minute check‑in call to ensure the automation runs smoothly. This iterative approach has helped me retain 90% of my clients.
 
 **Limitation and trade‑off**  
-The main trade‑off is the reliance on the target website’s HTML structure; any change in the page layout breaks the scraper and requires manual adjustments. I accept this because the automation saves me several hours of manual price checking each week, but it does mean I must allocate occasional time to maintain the script.
+The main trade‑off is the learning curve for no‑code platforms. Mastering Make.com’s advanced features such as error handling and data transformation can take several weeks, which delays my ability to take on new projects quickly. To mitigate this, I allocate dedicated time each week to explore new modules and document workflows, which slows immediate earnings but builds a robust skill set for long‑term reliability.
 
-Overall, this automation side hustle demonstrates how a small script, a cheap server, and a few well‑chosen tools can generate a reliable supplemental income without requiring constant manual effort.
+If you enjoy solving repetitive digital tasks and want a flexible income stream, automation side hustles offer a concrete path. By focusing on clear pain points, selecting reliable tools, and delivering tested solutions, you can build a sustainable business without relying on fleeting trends.
