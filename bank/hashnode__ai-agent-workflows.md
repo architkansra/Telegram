@@ -1,52 +1,61 @@
 # AI agent workflows
 
-# AI Agent Workflows: A Practitioner's Guide
+# Building AI Agent Workflows That Actually Work: A Practitioner’s Guide
 
-I have built and maintained dozens of AI‑driven automations for small‑business owners, freelancers, and SaaS teams. Below is the exact workflow I use to design, test, and run an agent that handles inbound customer queries, extracts data, and triggers downstream actions.
+I used to think "AI agent" was just a buzzword for a chatbot with a memory. Then I tried to build one that could actually book a flight, check the weather, and update my calendar without me holding its hand. It failed. Miserably.
 
-## 1. Define the core task in plain language  
-I start by writing a one‑sentence description of what the agent must accomplish. Example: “When a new support ticket arrives, classify it, pull the relevant order details, and send a personalized reply.” This keeps the scope tight and makes measurement easy.
+The problem wasn’t the model. It was the workflow.
 
-## 2. Choose a trigger and a data source  
-- **Trigger:** A webhook from the ticketing system (Zendesk) that fires on every new ticket.  
-- **Data source:** The ticket’s JSON payload is fetched via a simple `requests` call, then parsed with `json.loads`.  
+If you want to build AI agents that don’t just hallucinate but actually *do* things, you need to stop thinking about prompts and start thinking about architecture. Here is how I structure AI agent workflows for reliability, along with the one trade-off you have to accept.
 
-I store the webhook URL in an environment variable called `TICKET_WEBHOOK` so the same code can be reused across projects.
+## 1. Stop Writing Monolithic Prompts
 
-## 3. Build the prompt template with LangChain  
-I use LangChain version 0.0.312 to create a prompt that feeds the ticket text into GPT‑4. The template looks like:
+The biggest mistake beginners make is writing one giant prompt that says: *"Find a flight from NYC to London, check the weather in London, and book it if it’s sunny."*
 
-```python
-from langchain.prompts import PromptTemplate
+The model tries to do everything at once. It gets confused. It misses steps.
 
-template = """You are a customer‑support assistant.  
-Ticket subject: {subject}  
-Ticket body: {body}  
+Instead, break the workflow into **distinct tools**. Each tool should have a single, clear responsibility.
 
-Classify the request into one of: Billing, Technical, General.  
-Provide a concise reply (max 150 words)."""
-prompt = PromptTemplate.from_template(template)
-```
+- **Tool 1:** `search_flights(origin, destination, date)`
+- **Tool 2:** `get_weather(destination, date)`
+- **Tool 3:** `book_flight(flight_id, user_id)`
 
-The placeholders `{subject}` and `{body}` are filled with the parsed JSON fields.
+The agent’s job isn’t to *know* how to book a flight. Its job is to *decide* when to call the `book_flight` tool. This is called **ReAct** (Reasoning + Acting). The agent thinks, looks up the flight, thinks again, checks the weather, and then decides: "Should I book?"
 
-## 4. Chain the steps and add validation  
-The workflow runs in this order:
+## 2. Use a Framework, Not Just Raw API Calls
 
-1. **Extract** – pull the JSON payload from the webhook.  
-2. **Parse** – use a small Python function to isolate `subject` and `body`.  
-3. **Call the LLM** – invoke the LangChain chain; I set `temperature=0.2` for deterministic output.  
-4. **Validate** – a rule‑based check ensures the reply length is ≤ 150 words and that the classification matches one of the allowed categories. If validation fails, the agent logs the error and exits.
+Don’t write your own loop from scratch unless you’re building a new framework. Use established tools like **LangChain**, **LlamaIndex**, or **Microsoft AutoGen**.
 
-Each step is wrapped in a Docker container, so the whole pipeline runs with `docker compose up -d`.
+I prefer **LangGraph** for complex workflows because it lets you define state explicitly. You can see exactly what data is passed from one step to the next. This makes debugging possible. If your agent gets stuck, you can inspect the state graph and see exactly where it broke.
 
-## 5. Deploy and monitor  
-I host the containers on a modest VPS (2 vCPU, 4 GB RAM). The service listens on port 8080 and is reachable via an Nginx reverse proxy.  
+## 3. Design for Failure
 
-Metrics I track:
-- **Requests per day:** ~1,200  
-- **Average latency:** 250 ms per request (including LLM call)  
-- **Cost per request:** $0.02 (GPT‑4 token usage)
+AI agents are probabilistic. They make mistakes. Your workflow must handle errors gracefully.
 
-## 6. Honest limitation / trade‑off  
-The biggest trade‑off is **latency versus modularity**. Adding extra verification steps — such as a secondary LLM for sentiment analysis or a database lookup for past interactions — adds roughly 150 ms per additional step. In high‑volume periods (over 2,000 requests per day) this latency can cause queue buildup, so I must balance the number of modules against the acceptable response time for my users.
+- **Retry Logic:** If a tool call fails (e.g., the flight API is down), the agent should retry once or twice.
+- **Fallback Plans:** If the weather API returns an error, should the agent proceed with the booking anyway? Define a rule: "If weather data is missing, assume neutral conditions and proceed."
+- **Human-in-the-Loop:** For high-stakes actions (like spending money), add a step where the agent presents the plan to a human for approval before executing.
+
+## 4. The One Honest Limitation: Context Window Costs
+
+Here’s the trade-off: The more steps you add to your workflow, the more tokens you consume. Each tool call, each thought, each retry adds to the context window.
+
+If your agent has to check 10 different flights, each with a long description, you’ll burn through your token limit quickly. This means higher costs and slower response times.
+
+**My solution:** Keep tool outputs concise. Don’t pass the entire HTML of a flight page to the agent. Pass only the structured data: price, duration, airline. This keeps the context window lean and the agent focused.
+
+## 5. Test with Real Data, Not Just Examples
+
+Don’t test your agent with "NYC to London." Test it with edge cases:
+
+- What if the flight is sold out?
+- What if the weather API returns a 500 error?
+- What if the user’s calendar is full?
+
+I build a suite of 20–30 test cases that cover these scenarios. If the agent passes all of them, I consider it ready for production.
+
+## Final Thought
+
+AI agent workflows aren’t about making the AI smarter. They’re about making the *process* more robust. By breaking down tasks, using clear tools, and designing for failure, you build agents that feel reliable.
+
+Start small. One tool. One decision. Then add the next. That’s how you build something that lasts.

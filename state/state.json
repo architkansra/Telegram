@@ -36,7 +36,9 @@
     "until": 1798351212.9637473,
     "started_by": "bluesky",
     "used_by": [
-      "bluesky"
+      "bluesky",
+      "devto",
+      "hashnode"
     ]
   },
   "topic_blocklist": {
