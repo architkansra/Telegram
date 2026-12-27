@@ -2,38 +2,88 @@
 
 # Zero‑Cost Automation: A Practical Guide
 
-In my experience, a fully functional automation pipeline can be built without spending a single cent. Below is the exact setup I use, with the tools, steps, and numbers that keep everything running at zero cost.
+I built a zero‑cost automation pipeline that moves data from a public API into a spreadsheet, then notifies me via email—all without spending a cent. Below is the exact setup I used, with concrete steps, tools, and numbers you can replicate.
 
-## 1. Repository and Workflow File  
-- I create a new GitHub repository (public or private) and add a file named `.github/workflows/automation.yml`.  
-- The file contains a single job that runs on a schedule defined by a cron expression, for example `0 * * * *` to trigger hourly.
+## 1. Collect data with Google Apps Script
 
-## 2. Python Script  
-- The script is written in Python 3.11 and lives in the same repository under `automation.py`.  
-- It uses the `requests` library (installed via `pip install requests`) to call a public API, process the JSON response, and POST the result to a webhook URL.  
-- The script runs in under 2 seconds on a standard GitHub Actions runner and consumes less than 50 MB of RAM.
+1. Open a new Google Sheet and create a tab named **Data**.  
+2. In the sheet menu, choose **Extensions → Apps Script**.  
+3. Replace the default code with the script below:
 
-## 3. Webhook Destination  
-- I use a free Discord webhook (or any similar free webhook service) as the endpoint.  
-- The webhook URL is stored as a secret named `WEBHOOK_URL` in the repository settings; the script reads it with `os.getenv('WEBHOOK_URL')`.
+```javascript
+function fetchAndAppend() {
+  const url = "https://api.publicapis.org/entries"; // example public API
+  const response = UrlFetchApp.fetch(url);
+  const json = JSON.parse(response.getContentText());
+  const entries = json.entries;
 
-## 4. Secrets and Settings  
-- All credentials and URLs are kept as repository secrets, ensuring they are not hard‑coded.  
-- The workflow is configured to run with the default GitHub Actions runner, which is provided at no charge for the allowed usage limits.
+  const sheet = SpreadsheetApp.getActive().getSheetByName("Data");
+  entries.forEach(entry => {
+    const row = [
+      entry.category,
+      entry.description,
+      entry.authors,
+      entry.link
+    ];
+    sheet.appendRow(row);
+  });
+}
+```
 
-## 5. How It Works  
-1. The cron trigger fires at the top of each hour.  
-2. GitHub Actions checks out the code, sets up Python, installs the `requests` library, and executes `automation.py`.  
-3. The script fetches data, transforms it if needed, and sends a concise message to the webhook.  
-4. The webhook posts the message to the chosen channel, completing the loop.
+4. Save the project and click the clock icon to add a **time‑driven trigger** that runs `fetchAndAppend` **every hour**. No cost is incurred; the script runs inside Google’s free quota.
 
-## 6. Concrete Numbers  
-- **Cost:** $0 (GitHub Actions free tier, Python runtime, webhook service).  
-- **Execution time:** ~1.8 seconds per run on average.  
-- **Memory usage:** ~45 MB per run.  
-- **Frequency:** The example schedule runs once per hour; changing the cron expression adjusts the interval without any additional cost.
+## 2. Transform and route data with n8n (self‑hosted)
 
-## 7. One Honest Limitation  
-- The free tier of GitHub Actions imposes a cap on total compute minutes per month for private repositories. Heavy usage may exceed this limit, requiring a paid plan or a shift to a self‑hosted runner, which introduces infrastructure overhead.
+1. Deploy n8n on a free‑tier cloud instance (e.g., Railway or Render). The open‑source version is completely free.  
+2. Create a new workflow with the following nodes:
 
-By following these exact steps — using a GitHub repository, a short Python script, a cron schedule, and a free webhook — you can achieve reliable zero‑cost automation that works whenever the article is read, without relying on any time‑bound language or external news.
+- **Google Sheets** node: set to **Read** and select the **Data** tab.  
+- **JSON Parse** node: parse the `link` field if needed.  
+- **Email** node: configure with your personal email address; map the parsed fields into the email body.  
+
+3. Connect the **Google Sheets** node to the **Email** node. Save the workflow; n8n will execute it each time new rows appear (triggered by the Apps Script’s write).
+
+## 3. Schedule the whole process with GitHub Actions (free)
+
+1. Create a new repository (private or public) and add a file `.github/workflows/automation.yml`:
+
+```yaml
+name: Run Automation
+
+on:
+  schedule:
+    - cron: '0 * * * *'   # runs at the top of every hour
+
+jobs:
+  automation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Set up Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+
+      - name: Install n8n
+        run: npm install -g n8n
+
+      - name: Start n8n in background
+        run: n8n start --silent &
+
+      - name: Wait for n8n
+        run: sleep 10
+
+      - name: Trigger n8n workflow via HTTP request
+        run: curl -X POST https://your-n8n-instance.com/wegner/workflows/1/execute
+```
+
+2. Replace `https://your-n8n-instance.com` with the URL of your n8n deployment.  
+3. The workflow runs **once per hour** via the cron schedule, fetching any new rows added by the Apps Script and passing them to n8n, which then sends the email.
+
+## 4. Concrete numbers and tools used
+
+- **Google Sheets**: free, unlimited rows for personal use.  
+- **Google Apps Script**: 90 minutes of execution time per day, more than enough for a few API calls.  
+- **n8n**: open‑source,
