@@ -33,12 +33,11 @@
   "last_commit": "03e69e3d0370f4edb67239873dd98e610c0db330",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "New Collision Attacks on SHA-512",
+    "topic": "irandu vaanam box office collection",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "telegraph",
     "used_by": [
-      "wordpress",
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -106,7 +105,8 @@
     "the-de-claude-moment-is-anthropic-seeking-to-control-who-get": 1798398168.1774714,
     "looking-back-why-workers-in-india-are-training-their-ai-robo": 1798398723.4401882,
     "india-ai-impact-summit-2026-showcases-youth-led-ai-innovatio": 1798399301.90334,
-    "new-collision-attacks-on-sha-512": 1798399419.284423
+    "new-collision-attacks-on-sha-512": 1798399419.284423,
+    "irandu-vaanam-box-office-collection": 1798399712.217177
   },
   "warmup": {
     "last_run": "2026-12-27 19:17",
