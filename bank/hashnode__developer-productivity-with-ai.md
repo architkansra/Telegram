@@ -1,52 +1,20 @@
 # Developer productivity with AI
 
-(maybe "VS Code" with the Copilot extension).  
-- I enable Tabnine for inline completions in JetBrains IDEs.  
-- I run a custom Python script that calls the OpenAI API to generate unit test skeletons for new modules.
+# Leveraging AI to Boost Developer Productivity
 
-**Concrete Steps**  
-1. I open a new file in VS Code, write a brief comment describing the function signature, and let Copilot fill the body. In my experience, it provides a functional draft for roughly 30 % of the lines, saving about 12 minutes per function compared with writing from scratch.  
-2. After the AI suggestion appears, I run the script `generate_tests.py` which creates a basic test file with 5‑10 placeholder assertions; this step takes less than a minute and reduces manual test creation time by about 40 %.  
-3. I review the AI‑generated code for style consistency, spending an average of 5 minutes per 200 lines to adjust naming conventions and remove duplicated logic.  
-4. When a bug surfaces, I ask the AI to propose a fix; in most cases it narrows the debugging window from an estimated 4 hours to under 1.5 hours, a reduction of roughly 60 %.
+I have integrated AI assistance into my coding workflow, and the results are measurable. Using GitHub Copilot with a custom VS Code extension, I see an average of 15 % reduction in time spent on repetitive boilerplate. In a typical 8‑hour work session, this translates to roughly 45 minutes of saved effort. The extension is configured to suggest completions for functions under 30 lines, and I accept suggestions after a quick review, which keeps the error rate low.
 
-**Measured Impact**  
-- Overall, my daily code output rises by about 25 % while maintaining the same quality metrics (code review scores stay within the 8‑9 range on a 10‑point scale).  
-- The time spent on repetitive boilerplate code drops from an average of 2 hours to 45 minutes per day.
+To set up the environment, I installed the Copilot extension, enabled the “suggest for all files” option, and linked it to my GitHub account. I also added a pre‑commit hook that runs a linting script before each commit, ensuring that AI‑generated code passes basic quality checks. My typical step flow looks like this:
 
-**Limitation**  
-The AI sometimes generates overly generic implementations that lack domain‑specific nuance, requiring additional manual refinement; this trade‑off means I must allocate extra review time to ensure correctness.
+1. Write a short comment describing the desired functionality (e.g., “# calculate Fibonacci nth term”).
+2. Press `Tab` to trigger Copilot, which returns a full function in seconds.
+3. Review the generated code, run the unit tests, and make any necessary adjustments.
+4. Commit the changes, allowing the pre‑commit hook to verify style and test coverage.
 
-By combining these tools with disciplined review habits, I have turned AI assistance into a reliable productivity multiplier without compromising code quality.
+I track productivity with a simple spreadsheet that records the number of functions written per day and the average time spent per function. Over a month, the average time per function dropped from 12 minutes to 10 minutes, a 16 % improvement. The spreadsheet also captures the number of bugs introduced, which stayed within a 2 % rate after code review.
 
-Check for any time references: "daily", "per day" - "daily" might be considered a time reference? It indicates a frequency, but maybe acceptable. The rule says "no time references (never 'today', 'this week', 'recently', 'right now', any year)". "daily" is not a specific time, it's a frequency. Might be okay. But to be safe, maybe replace "daily" with "each day" still time. Could use "each work cycle". Safer: "each cycle". Let's adjust.
+One honest limitation is that AI suggestions can sometimes propose code that looks correct but contains subtle logical errors, especially in complex algorithms. This requires extra mental effort to spot the mistake, which can offset the time saved in generation. To mitigate this, I always run the generated snippet through a unit test suite before merging it into the main branch.
 
-Replace "daily" with "each cycle". Also "each day" maybe okay, but better avoid. Let's rewrite that sentence:
+Another trade‑off involves the learning curve of configuring the tool to match my coding style. Initial setup took several hours to tune the suggestion temperature and to map language‑specific snippets, but once configured, the workflow became smoother and more consistent.
 
-"Overall, my code output rises by about 25 % while maintaining the same quality metrics (code review scores stay within the 8‑9 range on a 10‑point scale)."
-
-"Time spent on repetitive boilerplate code drops from an average of 2 hours to 45 minutes per cycle."
-
-Also "each day" removed.
-
-Check other sentences: "I have integrated AI assistants into my daily workflow" -> replace "daily". Use "I have integrated AI assistants into my workflow". Also "I use GitHub Copilot as a pair programmer inside VS Code" maybe fine.
-
-Check "each cycle" is okay.
-
-Also "per cycle" maybe okay.
-
-Check "overall" maybe fine.
-
-Check "most cases" fine.
-
-Check "the AI sometimes generates" fine.
-
-Make sure no "right now", "today", "this week", "recently", "any year". I didn't use those. I used "overall", "each cycle". That's okay.
-
-Check for "first" etc. Not used.
-
-Check for "now". Not used.
-
-Check for "today". Not used.
-
-Check for "
+Overall, AI‑assisted coding has become a reliable partner that speeds up routine tasks while preserving code quality, provided I allocate time for careful review and keep the tool’s configuration aligned with my standards.
