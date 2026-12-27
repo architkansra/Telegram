@@ -33,16 +33,14 @@
   "last_commit": "409be0dd274a8cd8fe15f9f54023f3b58b13573a",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\ud83d\udc3e DEV Pet Corner #12: Show Us Your Pets! [discuss]",
+    "topic": "Yes, December Has 32 Days. No, JavaScript Isn't Broken [javascript]",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "devto",
     "used_by": [
-      "wordpress"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "semiconductor-and-ai-revolution-press-information-bureau": 1798328715.9666939,
-    "pill-designed-to-remove-radioactive-metals-well-tolerated-in": 1798328943.8145077,
     "roughly-here-finds-where-you-are-from-network-delay-alone": 1798329336.8987403,
     "designing-a-streaming-folder-vault-in-python-key-commitment-": 1798329593.445656,
     "intelligence-now-at-a-premium-why-ai-companies-are-reserving": 1798334999.3164263,
@@ -113,7 +111,8 @@
     "12-000-month-revenue-boost-from-a-2026-gemini-agent-automati": 1798412895.0311837,
     "amid-ai-use-workers-also-honing-human-value-china-daily": 1798413002.0663023,
     "amid-ai-use-workers-also-honing-human-value-china-daily-glob": 1798413538.8523865,
-    "dev-pet-corner-12-show-us-your-pets-discuss": 1798413781.3293877
+    "dev-pet-corner-12-show-us-your-pets-discuss": 1798413781.3293877,
+    "yes-december-has-32-days-no-javascript-isn-t-broken-javascri": 1798415380.364592
   },
   "warmup": {
     "last_run": "2026-12-27 23:26",
