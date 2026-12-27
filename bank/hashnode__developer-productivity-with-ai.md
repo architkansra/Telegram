@@ -1,51 +1,52 @@
 # Developer productivity with AI
 
-). Provide numbers.
-- Use AI for boilerplate generation (e.g., using a prompt to generate functions).
-- Use AI for documentation (e.g., generating README from code comments).
+# How I Use AI to Ship Code Faster Without Losing Control
 
-Include numbers: e.g., "I reduced the time to write a CRUD endpoint from 45 minutes to 15 minutes", "my average daily lines of code increased by 20% without sacrificing quality", "my PR review time dropped 25%".
+I stopped fighting autocomplete and started treating AI as a pair programmer who never gets tired. My output did not magically double, but the boring parts of my job shrunk enough that I can focus on architecture instead of syntax.
 
-But need to avoid "average" maybe okay; it's not a time reference. It's a metric.
+## My daily toolset
 
-Include limitation: "The limitation is that AI may propose code that doesn't align with our team's style, requiring manual adjustment."
+I use three tools in rotation, and none of them are a magic button.
 
-Make sure to avoid any date references. No "last year", "this year", "2024". Also no "ever" as a time reference. "Ever" might be okay but let's avoid.
+*   **GitHub Copilot** inside VS Code for inline suggestions while I type.
+*   **Cursor** for refactoring across multiple files at once.
+*   **Claude** or **ChatGPT** for explaining legacy code and writing test cases from scratch.
 
-We need to ensure we don't inadvertently use "recently". So avoid that word.
+## The workflow I follow
 
-Let's write.
+Every morning, I open a ticket and follow the same sequence.
 
-Be careful about "first-person" voice: use "I", "my". Also mention "my team". Provide concrete details: specific tools: GitHub Copilot, Tabnine, Cursor, VS Code, JetBrains AI Assistant, etc. Provide steps: "I enable the extension", "I write a comment describing the function", "I accept the suggestion", "I run tests".
+**Step 1: Write a failing test first.**  
+I define what success looks like before asking AI to write anything. This keeps me from accepting code that compiles but does not solve the problem.
 
-Make sure no time references like "now", "today", "this week", "recently". Also avoid "ever" maybe not needed.
+**Step 2: Ask AI to implement the function.**  
+I paste the test into the chat and ask for the implementation that makes it pass. I specify the language, framework version, and any internal libraries I am required to use.
 
-Check for any time words: "first", "next", "then" are okay. "First" is not a time reference; it's ordinal.
+**Step 3: Review every line.**  
+I never copy-paste AI output directly into a feature branch. I read it, run it, and adjust variable names to match my codebase conventions.
 
-Check for "ever" - I think "ever" might be considered a time reference? It's ambiguous. Safer to avoid.
+**Step 4: Generate commit messages and PR descriptions.**  
+Once the tests pass, I feed the diff to the AI and ask for a conventional commit message and a summary of changes. This saves me five to ten minutes per ticket.
 
-Now craft content:
+**Step 5: Ask for an edge-case review.**  
+Before opening the pull request, I paste my diff into the chat and ask what I might have missed. I usually get two or three valid points, such as missing null checks or unhandled error states.
 
-Title: "# Developer Productivity with AI"
+## A concrete example
 
-Then maybe a short intro: "When I write code, I lean on AI to keep my workflow efficient and focused." That's okay.
+Last month I had to convert a nested JSON API response into TypeScript interfaces. Doing it by hand would have taken twenty to thirty minutes of clicking through documentation and typing field names.
 
-Now steps:
+I pasted a sample response into the chat, asked for Zod schemas and matching interfaces, and received them in seconds. Two fields were marked optional when they should have been required, and one type was too broad. Fixing those took five minutes. Total time: eight minutes instead of twenty-five.
 
-1. Choose an AI pair programming tool. I use GitHub Copilot in VS Code. I configure it to accept suggestions only after I type a short comment describing the intent.
+## What the numbers look like
 
-2. Write a brief comment, e.g., "# Create a user registration endpoint". Copilot then suggests the full function skeleton. I accept and adjust.
+*   **Boilerplate for a new feature module:** dropped from roughly forty minutes to about five minutes.
+*   **Unit test coverage:** I write three times more tests now because generating the skeleton takes seconds instead of twenty minutes.
+*   **Debugging:** AI helps me spot null pointer risks or unhandled promise rejections in two minutes that might otherwise take me fifteen minutes of reading stack traces.
 
-3. Use AI to generate unit tests. I ask the tool "Write pytest cases for the register function". It returns a set of tests, cutting my test creation time from about 12 minutes to 3 minutes per function.
+## The honest limitation
 
-4. Leverage AI for boilerplate. For repetitive CRUD operations, I prompt "Generate the full REST controller for the Product model". The generated code includes routes, service layer, and DTOs, saving roughly 30 minutes of manual typing per model.
+AI writes code that looks correct but sometimes references deprecated APIs or imports packages that do not exist in my lockfile. I have merged hallucinated dependencies twice. The trade-off is speed versus vigilance: I save time writing, but I must spend equal time auditing every suggestion before it reaches production.
 
-5. Use AI for code review assistance. I run a custom script that sends my PR description to an AI service, which highlights potential bugs and suggests improvements. In my experience, this reduces the number of comment cycles from an average of 4 to 3 per PR.
+## Bottom line
 
-6. Integrate AI into documentation. By feeding the code comments into an AI summarizer, I obtain a concise README section in seconds, which I then paste into the repository.
-
-Numbers: include percentages maybe: "Copilot suggests code for about 40% of my edits", "My average time to write a new feature drops by 25%", "My PR review time drops 20%".
-
-But need to avoid time references like "average" maybe okay. It's not a time reference; it's a metric.
-
-Now limitation/trade-off: "The main trade‑off is that AI suggestions can sometimes propose code that doesn't follow our team's naming conventions, requiring manual correction. Additionally, over‑reliance may reduce my ability to write
+AI will not replace judgment. It replaces typing. The developers who benefit most are the ones who treat every suggestion as a draft, not a final answer.
