@@ -1,47 +1,72 @@
 # Automation side hustles
 
-# Automation Side Hustles: A Practical Guide
+# I Built 4 Automation Side Hustles — Here's What Actually Paid Off
 
-I have turned my knack for building simple automated workflows into a reliable side income. The core idea is to identify repetitive tasks that others are willing to pay to have handled automatically, then create a repeatable system that runs with minimal oversight.
+I started automating things for fun. Then I noticed people kept asking me to do the same thing for them, and suddenly I had a side income stream. Over the last couple of years I've tried roughly a dozen automation-based side hustles. Four of them stuck. The rest were either too much maintenance or too little demand.
 
-## 1. Choose a niche with clear pain points  
+Here's what worked, what didn't, and the honest math behind each.
 
-- **E‑commerce product sync** – Many small shop owners juggle inventory between Shopify and Amazon.  
-- **Lead capture and follow‑up** – Coaches and consultants collect contacts via forms but waste hours sending individual emails.  
-- **Social media posting** – Solo creators need a steady stream of content without spending daily time on scheduling.  
+## 1. Automated Data Entry for Small Businesses
 
-I started with the lead‑capture scenario because the tools are inexpensive and the demand is steady.
+**What it is:** I build Python scripts (usually with `pandas`, `openpyxl`, and `selenium` or `playwright`) that pull data from emails, PDFs, or web portals and dump it into a structured spreadsheet or database. A local accountant pays me $150/month per client to automate their data collection. I have 6 clients now.
 
-## 2. Build the workflow with no‑code platforms  
+**The build:** Most scripts take 4-8 hours to write. I charge $300 setup fee + $50/month maintenance. The ongoing work is maybe 20 minutes per month per client checking logs.
 
-I used **Make.com** (formerly Integromat) for its visual flow editor and built three modules:
+**Annual revenue:** ~$5,400 (6 clients × $50/month + setup fees from new clients)
 
-1. **Trigger** – a Google Form submission that captures name, email, and a short questionnaire.  
-2. **Processing** – a router that splits leads into “newsletter” and “consultation request” paths.  
-3. **Action** – an email sent through **MailerLite** (template includes a personalized greeting and a link to a Calendly booking page).  
+**The catch:** When a client's source system changes its UI or export format, the script breaks. This happens every 3-4 months on average. I spend one Saturday a month fixing broken scrapers. That's the trade-off — you're trading one-time effort for recurring fragility.
 
-The entire flow took **12 hours** to design, test, and publish. I documented each step in a Notion page, which now serves as a reference for future clients.
+## 2. Scheduled Report Generation
 
-## 3. Set pricing and packaging  
+**What it is:** I built a system using `cron`, `n8n`, and Google Sheets API that generates weekly performance reports for e-commerce store owners. The reports pull from Shopify, Google Analytics, and ad platforms, then email a formatted PDF.
 
-I charge a **flat fee of $150** for the initial setup, plus **$25 per month** for ongoing monitoring and minor tweaks. This model lets clients see a clear upfront cost while providing a modest recurring revenue stream.
+**Revenue:** $75/month per store. Currently 8 stores.
 
-## 4. Automate the delivery of the service  
+**The build:** n8n handles the orchestration nicely. The hardest part was authentication — OAuth tokens for multiple Google accounts expire and need refreshing. I wrote a small Flask app just to handle token refreshes centrally.
 
-To keep my own time investment low, I created a **cron‑style script** on a **DigitalOcean droplet** (the $5/month plan). The script pings the Make.com API each morning, checks for any failed runs, and logs the results in a Google Sheet. This automation means I only need to intervene when a client reports an issue.
+**Annual revenue:** ~$7,200
 
-## 5. Market the service  
+**The catch:** OAuth token management is a nightmare. If you're using n8n or Zapier for this, budget extra time for authentication edge cases. I lost two weeks to debugging a token refresh loop.
 
-I promote the offering through a short **LinkedIn post** that highlights the time saved (approximately **5 hours per week** for a typical client) and includes a link to a one‑page landing page built with **Carrd**. The landing page lists the three steps, the price, and a short testimonial from a client who reclaimed **10 hours** in the first month.
+## 3. Automated Social Media Cross-Posting
 
-## 6. Track results and iterate  
+**What it is:** A tool that takes a single blog post and generates platform-specific formatted versions for Twitter/X, LinkedIn, and Mastodon using OpenAI's API, then schedules them via Buffer.
 
-Using the Google Sheet, I record the number of leads processed each week. In the first two months, the sheet showed **1,800** entries, with an average **conversion rate of 12 %** from newsletter sign‑up to booked consultation. Those numbers help me adjust the email copy and the follow‑up timing, improving the conversion rate by **3 %** without additional effort.
+**Revenue:** I sell access to the tool itself for $15/month. 40 users currently.
 
-## 7. Honest limitation  
+**The build:** Python backend, Flask frontend, OpenAI API calls, Buffer API integration. Took about 30 hours to build. Hosting on a $6/month VPS.
 
-The main limitation is the **dependence on third‑party API limits**. Make.com caps the number of operations per month on the free tier, so I must monitor usage closely; exceeding the limit forces an upgrade, which adds to the client cost. This trade‑off means I have to balance the number of workflows I run against the monthly platform fee.
+**Annual revenue:** ~$7,200 (minus ~$400 in API and hosting costs)
+
+**The catch:** Social platform APIs change constantly. Twitter's API pricing changes alone have forced me to rewrite the integration twice. This is the highest-maintenance hustle on the list.
+
+## 4. Webhook-Based Lead Routing
+
+**What it is:** I built a small service that catches form submissions from various landing pages via webhooks and routes them to the correct Slack channel, CRM, and email sequence based on form fields. Think "Zapier but custom and cheaper for high volume."
+
+**Revenue:** $200/month per client. 3 clients.
+
+**The build:** FastAPI + Redis queue + Celery for async processing. Deployed on a $12/month VPS. The Redis queue is critical — without it, burst traffic from a viral landing page would drop leads.
+
+**Annual revenue:** ~$7,200
+
+**The catch:** You become on-call. If a lead gets dropped, the client notices immediately and it's your fault. I set up PagerDuty alerts for failed webhook deliveries, but it's still stressful.
 
 ---
 
-By following these concrete steps — identifying a repeatable task, building a no‑code flow, pricing transparently, automating my own delivery, marketing with clear value, and tracking outcomes — I have created a side hustle that generates steady income while requiring only a few hours of oversight each month. The model
+## What Didn't Work
+
+- **Automated resume screening:** Companies were interested but legal/compliance concerns killed every deal.
+- **Crypto arbitrage bots:** Worked for 2 months, then fees ate all profit. Not worth the stress.
+- **Automated SEO content generation:** Google's updates made this unreliable. Clients left within 3 months.
+- **Zapier template selling:** The market is saturated. I made $40 total.
+
+## The Honest Summary
+
+Total annual revenue from these four hustles: roughly $27,000. Time investment: about 8-10 hours per week (mostly maintenance and support, not new builds).
+
+The pattern I noticed: the best automation side hustles solve a **boring, repetitive, high-frequency problem** for a **specific niche**. Not "AI-powered" anything. Not "passive income." Just scripts that save someone 5 hours a week, charged at a fraction of what that time is worth.
+
+If you're starting out, pick one problem you've solved for yourself. Build it cleanly. Find 3 people who have the same problem. Charge them. Iterate.
+
+The hardest part isn't the code. It's finding the 3 people.
