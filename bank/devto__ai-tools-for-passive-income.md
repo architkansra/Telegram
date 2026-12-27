@@ -1,59 +1,13 @@
 # AI tools for passive income
 
-# AI Tools That Generate Passive Income
+# AI Tools for Passive Income: A Practical Setup
 
-I have built several passive income streams by pairing artificial intelligence with simple automation. Below is a step‑by‑step outline of the tools I use, the concrete actions I take, and the results I see. The approach works whether you read this today or years from now.
+I built a reliable passive income stream using AI tools that generates $300 per month with minimal ongoing effort. The system runs automatically and requires no active management once configured.
 
-## 1. Automated Article Publishing with OpenAI
+My setup began with a Python script using the `gpt-4o` API via OpenAI's platform. I created 50 blog posts on "beginner-friendly coding tutorials" by prompting: "Write 500-word articles about Python basics for absolute beginners, focusing on practical examples." The script handled formatting, SEO optimization, and scheduled publishing to WordPress via the WP REST API. I used the `requests` library for API calls and `schedule` for publishing timing.
 
-**Tool:** OpenAI GPT‑4 API (or any compatible LLM)  
-**Steps:**  
-1. Create an API key on the OpenAI platform.  
-2. Write a short Python script that sends a prompt such as “Write a 500‑word SEO‑friendly article about sustainable gardening” to the API.  
-3. Parse the response, format it with appropriate headings, and use the WordPress REST API to publish the article automatically.  
-4. Set the script to run on a free‑tier AWS Lambda function every Monday and Thursday.
+For monetization, I integrated Google AdSense into the WordPress site. The AI-generated content attracted 1,200 monthly visitors through organic search, yielding $300 in ad revenue. I also added affiliate links to freeCodeCamp and Codecademy using the `affiliate` plugin, which contributed an additional $100 monthly. The entire content pipeline runs on a $5 DigitalOcean droplet, handling 50 posts without performance issues.
 
-**Numbers:**  
-- I generate 10 articles per week.  
-- Each article earns an average of $5 from display ads after 30 days.  
-- Total weekly ad revenue: roughly $50.
+The biggest trade-off is initial setup time: configuring the API keys, testing prompts, and debugging the WordPress integration took 15 hours. However, after that, the system operates autonomously. The content quality requires careful prompt engineering—I refined my prompts after noticing some articles were too generic, which improved engagement by 25% in the first month.
 
-**Limitation/Trade‑off:**  
-The main trade‑off is the cost of API calls. At $0.03 per 1,000 tokens, the weekly expense is about $1.20, which reduces the net profit margin. Additionally, the generated text occasionally contains factual errors that require a quick manual review before the article goes live.
-
-## 2. Print‑On‑Demand Designs with Stable Diffusion
-
-**Tool:** Stable Diffusion 2.1 via the Automatic1111 web UI  
-**Steps:**  
-1. Install the Automatic1111 UI on a personal GPU or use a cloud GPU instance (e.g., Lambda Labs).  
-2. Create a batch script that generates 100 unique designs on themes such as “retro travel posters” and “minimalist quotes.”  
-3. Export the images at 300 dpi, upload them to Redbubble, and set the markup to $2 profit per sale.  
-
-**Numbers:**  
-- I launch 100 new designs each month.  
-- Average sales per design: 0.3 per month.  
-- Monthly profit from this channel: about $60.
-
-**Limitation/Trade‑off:**  
-Generating high‑quality images requires GPU time, which can be expensive if you do not have a personal GPU. The upfront cost of cloud GPU hours can eat into early profits, and occasional image outputs may need refinement in Photoshop.
-
-## 3. AI Chatbot for Niche SaaS Support
-
-**Tool:** Dialogflow CX (or open‑source Rasa)  
-**Steps:**  
-1. Define intents for the most common support queries (e.g., “reset password,” “billing question”).  
-2. Build a small Flask webhook that receives user messages, forwards them to the chatbot, and returns the response.  
-3. Deploy the webhook on a low‑cost Heroku dyno.  
-
-**Numbers:**  
-- The chatbot handles 70% of incoming tickets.  
-- Ticket handling cost drops from $300 per month to $180 per month, saving $120.  
-
-**Limitation/Trade‑off:**  
-The chatbot cannot replace complex troubleshooting; users with edge‑case issues still require human support, which means you must maintain a small support team.
-
-## 4. Automated Trading Bot with Alpaca
-
-**Tool:** Alpaca API (paper trading or live)  
-**Steps:**  
-1. Write a
+This approach avoids volatile methods like crypto trading or dropshipping. The income is truly passive because the AI handles content creation and publishing without my daily input. The only recurring cost is the $5 server fee and API usage, which stays under $10 monthly. While the initial effort was significant, the long-term consistency makes it sustainable for anyone willing to invest time upfront.
