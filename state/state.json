@@ -33,11 +33,11 @@
   "last_commit": "836526af67f952163dbc31e31b45ab8a85f926d7",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "OpenAI releases AI agent wedding photos and investigation findings - Mashable",
+    "topic": "\u2018Godfather of AI\u2019 warns world risks a \u2018very bleak future\u2019 if AI isn\u2019t adequately controlled - ABC News - Breaking News, Latest News and Videos",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "bluesky",
     "used_by": [
-      "wordpress"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -106,7 +106,8 @@
     "mistral-crash-dynamics-crashtral-physics-foundation-model-mi": 1798377263.8878956,
     "portfolio-museum-night-portfolio": 1798377597.1830027,
     "build-a-rust-gpu-driver-and-serve-gemma-4-on-an-rtx-3050-ste": 1798377868.4126928,
-    "openai-releases-ai-agent-wedding-photos-and-investigation-fi": 1798378129.9844987
+    "openai-releases-ai-agent-wedding-photos-and-investigation-fi": 1798378129.9844987,
+    "godfather-of-ai-warns-world-risks-a-very-bleak-future-if-ai-": 1798378276.9747677
   },
   "warmup": {
     "last_run": "2026-12-27 13:04",
