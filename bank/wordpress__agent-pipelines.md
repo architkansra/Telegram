@@ -1,94 +1,54 @@
 # Agent pipelines
 
-# Agent Pipelines
+# Building Agent Pipelines That Earn While You Sleep
 
-I design agent pipelines that move data from ingestion to final output with minimal manual intervention. Below is the workflow I follow, the tools I rely on, and the trade‑offs I manage on a daily basis.
+I run three agent pipelines that handle lead qualification, content distribution, and payout reconciliation without me touching them after setup. An agent pipeline is not just a sequence of automations. It is a chain where each step can reason, decide, and hand off context to the next step. If one agent rejects a lead, the pipeline stops. If another agent approves it, the pipeline moves to outreach and invoicing automatically.
 
-## 1. Define the data contract  
+Here is the architecture I use, the exact numbers I track, and the one trade-off I accept.
 
-I start by writing a Pydantic model that describes every field an agent receives and produces. This gives me automatic validation and clear type hints. For example:
+## The Stack I Use
 
-```python
-class AgentInput(BaseModel):
-    task_id: str
-    payload: dict
+- **n8n** for orchestration and webhook triggers
+- **OpenAI API** for reasoning and drafting
+- **Pinecone** for vector memory on past customer interactions
+- **Serper** for web search inside research agents
+- **SendGrid** for outbound email
+- **Stripe** for invoicing and payouts
+- **Google Sheets** as a run log and audit trail
 
-class AgentOutput(BaseModel):
-    result_id: str
-    processed: dict
-```
+I chose this combination because every piece exposes an API, and none of them lock me into a proprietary workflow builder that raises prices overnight.
 
-The model is versioned in a Git repository, so any change is tracked without needing a timeline note.
+## A Pipeline Example: Lead-to-Invoice
 
-## 2. Containerize each agent  
+This is the pipeline I run for a high-ticket service offer.
 
-I package each agent in its own Docker image. The image contains:
+**Step 1: Trigger.** A webhook fires when a prospect submits a qualifying form. The payload includes name, email, budget range, and problem description.
 
-- Python 3.11 runtime  
-- Required libraries (e.g., `numpy`, `pandas`, `torch`) installed via a `requirements.txt` file  
-- A lightweight entrypoint script that reads from standard input, runs the core logic, and writes JSON to standard output  
+**Step 2: Research agent.** The pipeline sends the problem description to Serper, pulls the top three search results, and feeds them plus the form data into an OpenAI prompt. The agent writes a one-paragraph summary of the prospect’s likely pain points.
 
-I tag images with a semantic identifier (e.g., `agent-v1.2`) and push them to a private registry. The container runs with a resource limit of 2 CPU cores and 4 GB RAM, which keeps the host responsive when many agents run concurrently.
+**Step 3: Qualification agent.** A second OpenAI call scores the lead from 1 to 10 based on budget, urgency, and fit. I hard-code a gate: anything below 7 gets a polite decline email and the pipeline ends. Anything 7 or above moves forward.
 
-## 3. Queue the work  
+**Step 4: Outreach agent.** The pipeline drafts a personalized email using the research summary and the qualification reasoning. It sends through SendGrid and logs the message ID in Google Sheets.
 
-I use RabbitMQ as the message broker. Each task is published to a queue named `agent_tasks`. The queue configuration includes:
+**Step 5: Payment agent.** If the prospect replies with a keyword like “yes” or “send invoice,” a second webhook triggers Stripe to generate an invoice for the agreed amount and email it automatically.
 
-- Durable queues so messages survive broker restarts  
-- Acknowledgment mode to ensure at‑least‑once delivery  
-- A maximum of 10 000 unacknowledged messages per queue, preventing memory blow‑up  
+**Step 6: Logging agent.** Every run appends a row to Google Sheets with timestamp, lead score, email status, and invoice ID.
 
-The producer code looks like:
+## The Numbers I Watch
 
-```python
-connection = pika.BlockingConnection(pika.ConnectionParameters('rabbitmq'))
-channel = connection.channel()
-channel.queue_declare(queue='agent_tasks', durable=True)
-channel.basic_publish(
-    exchange='',
-    routing_key='agent_tasks',
-    body=json.dumps(input_data),
-    properties=pika.BasicProperties(
-        delivery_mode=2,  # make message persistent
-    )
-)
-channel.close()
-```
+I track three metrics per pipeline:
 
-## 4. Worker deployment  
+- **Cost per run:** roughly $0.14 in API tokens and search calls
+- **Daily volume:** 40 to 60 runs per active offer
+- **Close rate:** about 12 percent of qualified leads turn into paid invoices
 
-I launch a pool of worker containers, each running a consumer loop:
+At that volume, the pipeline costs under $10 per day to operate and generates invoices that cover the stack ten times over. I do not optimize for maximum automation. I optimize for the lowest cost per qualified lead that still requires zero manual intervention until the invoice stage.
 
-```python
-def consume():
-    connection = pika.BlockingConnection(pika.ConnectionParameters('rabbitmq'))
-    channel = connection.channel()
-    channel.queue_declare(queue='agent_tasks', durable=True)
-    channel.basic_qos(prefetch_count=50)  # limit in‑flight tasks
-    channel.basic_consume(
-        queue='agent_tasks',
-        on_message_callback=handle_message,
-        auto_ack=False
-    )
-    channel.start_consuming()
-```
+## How I Build One
 
-The `handle_message` function:
-
-1. Parses the JSON payload into the `AgentInput` model.  
-2. Executes the agent logic inside the Docker container via a subprocess call.  
-3. Validates the output with `AgentOutput`.  
-4. Publishes the result to a separate queue `agent_results`.  
-
-Each worker processes up to 50 messages at a time, which balances latency and resource usage.
-
-## 5. Persist intermediate state  
-
-I store the state of each task in a MySQL table with the following columns:
-
-- `task_id` (primary key)  
-- `status` (enum: pending, running, completed, failed)  
-- `payload` (JSON)  
-- `result` (JSON, nullable)  
-
-When a worker starts processing a task, it updates the status to `running`. Upon completion, it writes the result and sets the status to `completed`. This approach gives me a reliable audit trail without needing
+1. Map the decision points on paper before touching any tool. If a step does not require a decision, it is a regular automation, not an agent step.
+2. Pick a single trigger, such as a form submission, an inbound email, or a scheduled RSS check.
+3. Build the research loop first. Give the agent access to search and memory so it does not hallucinate context.
+4. Add a scoring gate with a hard number. Do not let the agent “use its best judgment” on whether to spend money.
+5. Connect the money step only after the gate passes. Stripe or PayPal should never receive a request from an unqualified lead.
+6. Add a human-in-the-middle review for
