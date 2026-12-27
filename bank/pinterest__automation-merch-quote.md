@@ -1,25 +1,26 @@
 # Automation merch quote
 
-# Turning Automation Quotes into a Passive Merch Stream
+## Automation Merch Quote
 
-I first stumbled into merchandise because I was already automating social media posts about productivity and side-hustle topics. The quotes felt shareable, but I wanted them on products people actually buy. What followed was a fairly linear setup that I still run with minimal weekly hands-on time.
+I craft a Pinterest‑ready design for merch using a single, timeless quote that reads:
 
-**The core loop I built**
+**“Automation turns effort into earnings.”**
 
-1. **Quote sourcing and curation** – I keep a running text file of original and researched quotes about automation, workflow, and digital freedom. I don’t chase what’s trending; I focus on phrases that resonate with the "work smarter" mindset and have steady search volume on Etsy and Google.
+### Design Process (step‑by‑step)
 
-2. **Design execution** – I use a vector-based tool (Affinity Designer or similar) to turn each quote into a clean typographic layout. I keep the artwork minimal: typically black text on a solid background, or a small accompanying icon. This keeps file sizes small, prep time under fifteen minutes per design, and the final PNG/SVG ready for any print-on-demand platform.
+1. **Canvas setup** – I open Canva and choose “Custom dimensions,” entering **1000 × 1500 px**. This size matches the standard Pinterest pin ratio and scales cleanly for print on mugs, t‑shirts, or stickers.  
+2. **Background** – I apply a solid navy shade (#0A1F44) as the base, then add a subtle diagonal stripe in a muted teal (#00C5B7) to give depth without clutter.  
+3. **Typography** – I select a bold sans‑serif font (Montserrat ExtraBold) for the main line and a lighter weight (Montserrat Regular) for a short tagline underneath: “#OnlineIncome”. I set the headline size to **80 pt** and the tagline to **30 pt**, aligning both centrally.  
+4. **Iconography** – I insert a small gear icon (vector, 48 × 48 px) placed to the left of the word “Automation.” The gear is colored in the same teal accent to create visual cohesion.  
+5. **Export** – I download the final file as a high‑resolution PNG, preserving the 300 dpi setting for crisp printing on merch.
 
-3. **Platform setup** – I upload the files to a print-on-demand service, write the product description with the quote front-and-center, and select a few base items (t-shirts, hoodies, mugs). I price to cover the base cost plus a margin that leaves roughly 20–30% profit per unit, which I’ve found sustainable without deep discounting.
+### Concrete Tools & Numbers
 
-4. **Automated distribution** – Once the listings go live, the platform handles printing, shipping, and customer service. I check the dashboard once every couple of weeks to add new designs or rotate out underperforming items. No ad spend, no inventory management, no fulfillment emails.
+- **Canva** (free tier) for layout and export.  
+- **Montserrat** font family, available without licensing fees.  
+- **File size**: the exported PNG is roughly **250 KB**, easy to upload and quick to load on Pinterest.  
+- **Color palette**: limited to three hex codes, which keeps the design printable on both dark and light substrates while reducing production cost.
 
-**Numbers I’ve seen**
+### Honest Limitation / Trade‑off
 
-Over a period of about a year with about thirty active designs across three product types, the stream averaged about two sales per design per month. That’s not blockbuster, but it’s also not active daily work. The total monthly payout from the platform typically sits in the low triple digits, which I treat as “found money” that gets reinvested into a few new quotes every couple of months.
-
-**One honest limitation**
-
-The model works best with evergreen phrases. A quote that leans heavily on a recent tech launch, a viral meme, or a breaking news event will spike briefly then die. I’ve learned to avoid anything that feels “of the moment.” That means my catalog grows slowly, but it also means each design has a longer tail and doesn’t feel dated months or years later.
-
-If you’re starting from zero, I’d recommend picking a niche phrase you believe in, designing it simply, and putting it up on one platform first. Watch the first handful of sales, adjust the pricing or product mix, then repeat. The automation is in the backend; the creative work is entirely upfront.
+The trade‑off is that the bold, high‑contrast text looks striking on a screen but can become less legible on very small printed items (e.g., a 2 × 2 inch sticker) because the line spacing tightens. To mitigate this, I sometimes add a thin white outline (2 px) around the headline, which improves readability at miniature sizes but adds an extra step to the workflow.
