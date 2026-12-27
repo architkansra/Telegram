@@ -1,42 +1,58 @@
 # Automation side hustles
 
-# I Sell Small Automations as a Side Hustle
+# I Sell Small Automations to Local Businesses
 
-I work a full-time software job. On evenings and weekends, I build small automations for other businesses and charge between $300 and $1,200 per project. This side work now reliably covers my rent. Here is how I do it, what I charge, and where it breaks down.
+The first automation I sold took me forty-five minutes to build and earned me $350.
 
-## What I actually sell
+A neighborhood roofing company was manually copying new leads from their website contact form into a spreadsheet, then emailing each lead a PDF price list. I connected their form to Google Sheets, added an automatic email trigger, and moved on. That single workflow paid for my entire automation tool stack for the year.
 
-Most of my revenue comes from four repeatable templates. I do not build custom enterprise software. I move data from one place to another so a human does not have to copy-paste it.
+Here is how I run this side hustle, the tools I use, and the trade-off I accept every month.
 
-1. **Lead capture to CRM.** A potential customer fills out a Typeform. Make.com parses the response and creates a record in Airtable, then sends a Slack message to the sales owner. I charge $450 for setup plus $50 per month for maintenance.
-2. **Invoice follow-up.** A Google Sheets row marked "unpaid" triggers a Gmail draft. The owner reviews and sends it. I charge $300 flat.
-3. **Content cross-posting.** An RSS feed from a blog creates posts on Twitter and LinkedIn via Make. I charge $600 for the initial scenario and documentation.
-4. **Client onboarding.** When a deal moves to "closed won" in a CRM, a Trello board and a welcome email sequence generate automatically. I charge $800 to $1,200 depending on how many steps are involved.
+## The model
 
-## My tool stack
+I do not build custom software. I sell small, repeatable automations that connect tools a business already pays for. The client keeps their existing apps; I just make them talk to each other so someone stops doing manual data entry.
 
-- **Make.com** for multi-step scenarios with filters and routers. It handles the bulk of my client work.
-- **Zapier** for clients who refuse to learn Make and want a simpler interface. I charge more for Zapier builds because the task limits get expensive quickly.
-- **Airtable** as a lightweight database when the client does not have a CRM.
-- **Google Workspace** (Sheets, Gmail, Calendar) because almost every small business already pays for it.
-- **Python and Selenium** for the one in ten jobs that requires scraping a website without an API. I only take these if the budget is at least $1,000 because maintenance is a headache.
+My typical customers are service businesses with five to twenty employees: cleaning companies, landscapers, accountants, and boutique agencies. They have enough revenue to feel the pain of repetitive admin work, but not enough to hire a developer.
 
-## How I find clients
+## My stack
 
-I avoid general freelance marketplaces. The race to the bottom on those platforms makes it impossible to charge for the thinking time behind an automation.
+I stick to three tools and rarely deviate:
 
-Instead, I post in niche Slack communities and Facebook groups for e-commerce shop owners, real estate agents, and boutique marketing agencies. I do not pitch automation. I offer a free fifteen-minute audit. I record a Loom video walking through their current manual process and point to exactly where data is being re-entered. Most clients hire me after seeing their own inefficiency on video.
+- **Make.com** (or Zapier) for the workflow logic
+- **Airtable** or **Google Sheets** as the lightweight database
+- **Gmail** or **Outlook** for email triggers and outgoing messages
 
-## Pricing and numbers
+When I need something those cannot handle, I add **Twilio** for SMS or **PDFMonkey** for generating documents. My total monthly tool cost stays under $60.
 
-My first three projects earned me $200 total because I underpriced to get testimonials. After that, I moved to flat project fees plus an optional monthly retainer.
+## A concrete example
 
-- **Build fee:** $300 to $1,200, paid upfront.
-- **Maintenance retainer:** $50 to $150 per month, paid only if the client wants me to monitor the automation and fix breaks when an API changes.
-- **Hourly equivalent:** roughly $60 to $90 per hour once you include client emails, documentation, and revisions.
+A local bookkeeping client needed to do this every Monday:
 
-I currently run four active retainers and take on one new build per month. That adds up to roughly $2,000 per month in side income before taxes.
+1. Download bank statements from a client portal as CSV files.
+2. Upload them to a folder.
+3. Manually match each transaction to a customer in Airtable.
+4. Email the customer a receipt.
+
+I built a Make scenario that watches the folder, parses the CSV, matches transactions by customer email in Airtable, and sends the receipt automatically. The setup took about six hours across two sessions. I charged $900 upfront and $120 per month for monitoring and fixes.
+
+## How I find and scope work
+
+1. **Pick one boring task.** I ask prospects: "What is the thing you or an employee does every week that feels like copying and pasting?" If they can show me the screen while doing it, it is usually automatable.
+2. **Record the manual process.** I record a short Loom video of the task being performed. I watch it twice and map every app, button, and data field.
+3. **Build with dummy data.** I never test with real customer records first. I create fake rows in Sheets and run the workflow five times before touching production data.
+4. **Handover with a screen share.** I walk the client through the finished automation, show them where to find error logs, and give them a one-page document explaining what each step does.
+
+## Pricing
+
+I use a two-part model:
+
+- **Setup fee:** $300 to $1,500, depending on how many apps are involved and whether I need to clean up their data first.
+- **Maintenance retainer:** $50 to $200 per month. This covers fixing broken connections, updating field mappings, and minor changes.
+
+Most of my active clients pay between $400 and $1,100 per month in combined fees. I cap my side-hustle load at four clients so it stays under fifteen hours a week.
 
 ## The honest limitation
 
-Automations break. A vendor changes an API endpoint, a spreadsheet column gets renamed, or a platform updates its terms of service. When that happens, the client expects an immediate fix because their workflow has stopped. I have spent Sunday evenings rewriting Make scenarios because a third-party service changed its webhook format without
+Automations break. An API changes, a password expires, or a client adds a new column to their spreadsheet and the whole scenario stops. I spend roughly one day every month repairing existing workflows instead of building new ones. If you hate troubleshooting other people's tech at odd hours, this side hustle will frustrate you.
+
+## What I would do first
