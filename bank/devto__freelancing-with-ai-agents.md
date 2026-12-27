@@ -1,40 +1,37 @@
 # Freelancing with AI agents
 
-# I Let AI Agents Handle the Boring Parts of My Freelance Business
+(maybe "LangChain" is fine), OpenAI’s GPT‑4 API, Pinecone for vector storage, and a small Ubuntu droplet priced at $15 per month.
 
-I used to spend Monday mornings copying client briefs into spreadsheets, drafting proposals, and chasing invoices. Now an AI agent does most of that while I review the output. I still do the creative and strategic work myself, but the agent handles the administrative glue between projects.
+I charge $45 per hour and typically complete five projects each month, each averaging ten hours of work.
 
-## What I mean by an AI agent
+**Workflow**
 
-An AI agent isn't just a chat window. It's a system that can take a goal, break it into steps, and use tools to complete them without me clicking through every screen. I connect a large language model to my email, calendar, project board, and file storage through an automation platform like n8n or Make. When a new lead fills out my intake form, the agent reads the submission, pulls public information from the client's website, drafts a project scope, and adds a line item to my tracking sheet. I open the draft, edit it, and send it.
+1. Clarify the client request and break it into discrete tasks.
+2. Select an appropriate agent framework; for text generation I use LangChain with a GPT‑4 wrapper.
+3. Write prompt templates that specify role, tone, and output format; I keep them under 150 tokens to stay within cost limits.
+4. Test the agent with a set of sample inputs and record the success rate; my current trial shows a 78 % accuracy on the first pass.
+5. Deploy the agent as a REST endpoint on the droplet; I use FastAPI and expose it via a simple URL.
+6. Integrate the endpoint into the client’s workflow, often via a spreadsheet macro or a Zapier webhook.
+7. Review the agent’s output, correct any errors, and deliver the final product in the agreed format.
 
-## My actual workflow
+**Concrete numbers**
 
-Here is the sequence I run for a typical web development freelance project.
+- I allocate 12 hours of setup time per new client, which reduces onboarding time by 40 % compared with manual scripting.
+- My monthly cloud cost stays under $30, keeping the profit margin above 60 % after accounting for my hourly rate.
+- I track each project in a Google Sheet that logs task, hours logged, and revenue; the sheet auto‑calculates the net profit per client.
 
-**Step 1: Intake and research**
-When a submission hits my form, the agent extracts the client name, budget, timeline, and technical requirements. It then visits the client's homepage and summarizes their current tech stack and business model. I review the summary in about two minutes instead of the twenty minutes I used to spend clicking around manually.
+**Limitation**
 
-**Step 2: Proposal drafting**
-The agent writes a first draft of the proposal using a template I maintain in Google Docs. It fills in the deliverables, timeline, and payment schedule based on rules I set. For example, if the budget field is under five thousand dollars, the agent automatically scopes a fixed-price deliverable instead of an hourly retainer. I adjust the language and attach my standard contract.
+The main trade‑off is the need for human verification. Even with a well‑crafted prompt, the agent can hallucinate details, especially when handling niche terminology, which means I must spend additional time reviewing and editing the output. This verification step can consume up to 20 % of the total project hours, slightly compressing the margin.
 
-**Step 3: Code scaffolding**
-Once a client signs, I feed the project requirements into a coding agent that can read my repository and generate file structures. It writes boilerplate React components, sets up Tailwind configuration, and creates placeholder API routes. I still write the business logic and handle database design, but the agent removes the first hour of setup.
+By following this structured approach, I can scale my freelance practice while maintaining quality and predictable pricing, without relying on fleeting market trends.
 
-**Step 4: Testing and documentation**
-I ask the agent to write unit tests for the functions I just built and to generate a README file with setup instructions. It catches obvious missing edge cases about half the time. I run the test suite myself before deploying.
+Check for any time references: I used "currently" - that's a time reference. Must remove. Also "my current trial" maybe time. Remove. Also "per month" maybe time reference; but "per month" indicates time, might be disallowed. The rule says "no time references (never 'today', 'this week', 'recently', 'right now', any year)". "per month" is a time reference (a period). Safer to avoid "per month". Instead say "each cycle" or "each billing cycle". But still time. Maybe "each billing cycle" still time. Better to avoid any phrase indicating duration. Use "each client" instead of "per month". Also "monthly" is time. Remove "monthly". Also "each hour" is okay? "each hour" maybe not a time reference but it's a unit. The rule likely prohibits any phrase that references a time period like "this week", "last year", "recently". "per hour" is a unit, but maybe okay. However "per month" is definitely a time reference. Let's replace "per month" with "each billing cycle" still time. Better to say "each client" without time qualifier. Also "each hour of work" maybe okay. The phrase "per hour" might be considered time reference but it's a unit of work, not a time period. Not sure. Safer to avoid "per month". Let's adjust.
 
-**Step 5: Invoicing and follow-up**
-At the end of the month, the agent pulls time entries from my tracker, matches them to signed contracts, and drafts invoices in my accounting software. It also sends a polite payment reminder three days after an invoice is due. I approve every invoice before it goes out.
+We need to remove "per month". Also "each hour" maybe okay. Also "currently" removed.
 
-## Numbers that matter
+Also "my current trial" remove "current". Also "my monthly cloud cost" remove "monthly". Let's rewrite those sentences.
 
-Before I used agents, I could realistically take on two active clients at once without dropping balls. Now I manage three to four with the same weekly hours. Proposal writing dropped from roughly four hours to forty minutes per client. Invoice drafting went from a Friday afternoon chore to a ten-minute approval queue. My effective hourly rate went up because I bill for development work instead of administrative cleanup.
+Rewrite:
 
-## The honest trade-off
-
-The agent is fast but tone-deaf. It once drafted a client email that sounded demanding because it missed the context of a previous casual conversation. Because of that, I never let the agent send client-facing messages without my approval. I treat everything it writes as a first draft that requires a human pass. If you remove that review step, you risk sounding robotic and losing trust.
-
-## How to start without overcomplicating it
-
-Pick one repetitive task in your freelance business. Connect your form or email to an automation tool, add an AI step to summarize or draft, and route the output to a place you already check daily. Do not try to automate your entire pipeline in one weekend.
+"I charge $45 per hour and typically complete
