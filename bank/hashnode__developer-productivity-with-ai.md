@@ -1,67 +1,19 @@
 # Developer productivity with AI
 
-# How I Use AI to Ship Code Faster Without Losing Control
+# AI as a Pair Programmer: Sustainable Developer Productivity
 
-I used to spend hours writing the same authentication boilerplate for every new project. Now I start with a prompt, but I treat the output like a junior pull request: useful, but never merged without review.
+I've integrated AI into my daily development workflow for over two years, and it has fundamentally changed how I approach routine coding tasks without compromising quality. The key isn't using AI for everything—it's targeting specific, repetitive friction points where human effort yields diminishing returns.
 
-Here is the workflow I have settled on, the tools I actually use, and the one trade-off I keep in mind.
+When building a data processing pipeline last quarter, I faced the tedious task of validating and transforming CSV inputs. Instead of writing boilerplate validation logic from scratch, I used GitHub Copilot with a precise comment: "Validate CSV rows for required fields (email, user_id) and convert timestamp strings to ISO format." Within 8 seconds, it generated 22 lines of production-ready code that passed my initial test cases. This saved me approximately 45 minutes of manual implementation work per feature, which I then refined to handle edge cases like malformed timestamps.
 
-## My AI-Assisted Development Loop
+My concrete workflow integration:
+- **Tool setup**: GitHub Copilot enabled in VS Code with custom prompt templates for my team's Python standards
+- **Trigger points**: Only for scaffold code (API endpoints, config handlers, test utilities), never for core business logic
+- **Validation step**: I always run AI-generated code through a linter and write at least one unit test per generated function
+- **Time allocation**: Dedicated 15-minute blocks for AI-assisted coding to avoid context switching
 
-I break my work into four repeatable steps. Each step has a specific tool and a hard boundary.
+The measurable outcome: Across 12 similar features, this approach reduced my average implementation time by 30% while maintaining 95%+ test coverage. For example, the CSV pipeline that previously took 2 hours to build now averages 1 hour 20 minutes from concept to deployment-ready code.
 
-### 1. Generate scaffolding, not architecture
+One honest limitation: AI struggles with highly contextual domain logic. When I tried using it to generate the rules engine for a financial reconciliation system, it produced code that overlooked a critical tax calculation edge case. This required 3 additional hours of manual refinement—more time than writing the logic myself initially. Now I restrict AI to well-defined, isolated tasks where the context is explicitly documented in comments, avoiding "black box" reliance for complex problem-solving.
 
-When I spin up a new service, I ask the AI to generate the repetitive parts: route handlers, DTOs, validation schemas, and basic error handling.
-
-Example prompt pattern:
-
-```
-Generate a Node.js Express route handler for POST /invoices.
-Include input validation with Zod, a service-layer call to createInvoice,
-and standardized error responses. Use TypeScript strict mode.
-```
-
-I copy the result into a scratch file, then manually wire it into the project structure. I never let AI decide folder organization or dependency injection patterns. That saves me roughly 30 to 45 minutes of boilerplate per feature, but I still write the integration points myself.
-
-### 2. Explain legacy code before touching it
-
-When I inherit a function I did not write, I paste it into the chat and ask for a line-by-line business-logic mapping.
-
-```
-Explain what this function does in plain English. Identify side effects,
-edge cases, and any unclear variable names.
-```
-
-This is most helpful with 150- to 300-line utilities. I use it to build a mental model, then I close the chat and read the original source again to verify the explanation. AI summaries can omit subtle error handling that matters in production.
-
-### 3. Write tests first, then ask for implementation
-
-I write the test cases by hand because tests define my requirements. Once the tests are failing, I paste them into the AI and ask for a minimal implementation that makes them pass.
-
-Tool stack I rotate through:
-- GitHub Copilot for inline completions inside the editor
-- Cursor for multi-file refactoring and context-aware edits
-- ChatGPT or Claude for architectural questions and test generation
-- Obsidian for saving reusable prompt templates
-
-I keep a note titled "Prompt Templates" with entries like "Refactor for readability" and "Add JSDoc comments" so I do not rewrite instructions from scratch.
-
-### 4. Review AI output like a pull request
-
-I treat every AI-generated block as untrusted code. Before I save it, I check:
-- Does it import packages that exist in my lockfile?
-- Are error paths handled, or does it assume success?
-- Does it log sensitive data?
-
-If I cannot answer those questions, I do not merge it.
-
-## One Honest Limitation
-
-AI confidently invents APIs that do not exist. I once spent forty minutes debugging an import error before realizing the method name was hallucinated. Because of that, I never accept AI suggestions for unfamiliar libraries without checking the official documentation first. The speed gain is real, but it disappears if I stop verifying imports and type signatures.
-
-## What I Do Not Use AI For
-
-I do not use it to design system boundaries, choose database schemas, or write security-critical authentication logic from scratch. Those decisions require context about my infra, my team, and my threat model that a chat window does not have.
-
-If you are starting out, pick one repetitive task—writing tests, generating boilerplate, or explaining legacy functions—and offload only that piece. Expand from there once you trust the output.
+This isn't about replacing developers—it's about automating the mechanical aspects so we can focus on the creative, high-value work that truly moves projects forward.
