@@ -1,23 +1,22 @@
 # AI agents tee design
 
-# AI Agent T‑Shirt Design
+# AI‑Powered Tee Design: A Practical Guide
 
-I begin every tee design by defining the core visual language that will represent the AI agent. First, I create a quick mood board in Milanote, pulling in existing brand colors, iconography, and typography that convey intelligence, efficiency, and approachability. I select a limited palette of three to four hues to keep printing costs low and maintain visual harmony.
+I begin the AI agents tee design process by selecting a prompt that captures the core visual concept. I craft the prompt in a plain text file, focusing on shape, color palette, and mood. For example: “minimalist mountain silhouette, teal and charcoal palette, negative space for branding”. I keep the wording concise to reduce ambiguity and improve the relevance of the generated output.
 
-**Step 1 – Concept Sketch**  
-Using a tablet and Procreate, I sketch three thumbnail concepts. Each thumbnail stays within a 4 × 4 inch canvas to ensure the final print fits standard shirt sizes. I label each sketch with a brief descriptor: “Circuit brain,” “Neural wave,” and “Data pulse.” After 15 minutes of rapid drawing, I choose the “Circuit brain” concept because it balances recognizability with a clean silhouette.
+Next, I load the prompt into a text‑to‑image model such as Stable Diffusion. I set the canvas size to 1024 × 1024 pixels, which provides enough resolution for both print and digital use. I run the generation with a CFG scale of 7, which balances creativity with adherence to the prompt. Typically, I request 12 variations in one batch; this gives a range of styles without excessive waiting time.
 
-**Step 2 – Vectorization**  
-I import the chosen sketch into Adobe Illustrator. With the Pen tool, I trace the outline, snapping to a 0.5 pt stroke for crisp edges. I convert all shapes to outlines and apply a single‑color fill to test how the design reproduces on dark and light fabric. I set the artboard to 12 × 16 inches at 300 dpi, which matches the resolution required for most screen‑printing vendors.
+After the images appear, I review each thumbnail on a calibrated monitor. I select the three strongest candidates and open them in Adobe Photoshop. In Photoshop, I perform the following concrete steps:
 
-**Step 3 – Detail Layer**  
-To add depth, I create a secondary layer for internal circuitry details. I use the “Pattern Brush” feature to repeat tiny node icons along the brain’s pathways. This layer stays at 150 dpi, allowing fine detail without inflating the file size. I export the main artwork as an SVG for embroidery shops and as a PNG (transparent background, 300 dpi) for digital mockups.
+1. **Crop** the image to a 4 × 6 inch rectangle, matching the standard printable area for a crew‑neck tee.  
+2. **Adjust contrast** using a curves layer, increasing the dark values by 15 % to enhance silhouette definition.  
+3. **Apply a color overlay** with a blending mode of “Multiply” and an opacity of 85 % to lock the teal and charcoal tones into the design.  
+4. **Add a vector placeholder** for the brand logo using Illustrator, positioning it 1 inch from the bottom hem to maintain visual balance.  
 
-**Step 4 – Color Test**  
-I generate three mockups: one with the original palette, one with a monochrome version, and one with a complementary accent color. Using Placeit, I place each mockup on a model photo to evaluate visual impact. The monochrome version proves most versatile for fabric colors, while the accent version adds a pop that catches the eye on heather gray shirts.
+I export the final artwork as a high‑resolution PNG (300 dpi) and also as a layered PSD for future edits.
 
-**Step 5 – Final Export**  
-Before sending the files to the printer, I perform a final check: all layers are flattened, fonts are outlined, and the SVG is saved with “preserve Illustrator editing capabilities” disabled to reduce file weight. The PNG is renamed with a clear identifier (e.g., `ai_agent_tee_v1.png`) and stored in a folder labeled “Print‑Ready Assets.”
+The workflow includes a brief manual refinement stage. I spend roughly 20 minutes tweaking line weight and spacing in Illustrator to ensure the design aligns with the brand’s style guide. This step is essential because AI‑generated images can sometimes produce inconsistent line thickness or misaligned elements.
 
-**Limitation**  
-A trade‑off I accept is the reduced texture detail when the design is scaled down to a small chest print; fine gradients lose definition, so I simplify shading to maintain legibility at that size.
+**Honest limitation:** The trade‑off is that AI may generate designs that lack precise brand alignment, requiring additional manual adjustments. While the AI accelerates concept creation, the extra refinement time can offset some of the speed gains.
+
+Overall, this approach combines rapid AI concept generation with deliberate human‑centered polishing, delivering a tee design that is both distinctive and ready for production.
