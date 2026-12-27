@@ -1,65 +1,59 @@
 # Developer productivity with AI
 
-# The Developer’s New Co-Pilot: How I Actually Use AI to Stop Drowning in Boilerplate
+# How I Actually Use AI to Stop Drowning in Boilerplate
 
-I used to spend my mornings writing the same five lines of code over and over again. Setting up the database connection, configuring the CORS headers, writing the basic CRUD endpoints. It wasn’t hard work, but it was tedious work. It was the "plumbing" of software development, and I hated plumbing.
+I used to spend my mornings writing the same three functions over and over again. Setup a database connection. Create a basic CRUD endpoint. Write the error handling wrapper. It wasn’t hard code, but it was boring code. It was the kind of work that drained my creative energy before I even touched the complex logic that actually mattered to the product.
 
-Then I started integrating AI into my daily workflow. Not just as a chatbot I talk to, but as an active part of my IDE. Here is exactly how I use AI to boost my productivity, the specific tools I rely on, and the one major trade-off I’ve had to accept.
+Now, I treat AI not as a replacement for my brain, but as a junior developer who never sleeps and never complains about repetitive tasks. I don’t ask it to "write an app." I ask it to generate the scaffolding so I can focus on the architecture.
 
-## The Shift from "Writing" to "Reviewing"
+Here is exactly how I structure my workflow to get real productivity gains, not just cool demos.
 
-The biggest change isn’t that I write less code; it’s that I write *different* code. Before AI, I was the author. Now, I am the editor.
+### 1. The "Boilerplate Batcher" Technique
 
-I use **GitHub Copilot** as my primary assistant because it lives directly in VS Code. It doesn’t just suggest the next line; it understands the context of the entire file. When I’m building a new feature, I type a comment like `// Fetch user data from API and cache it for 5 minutes`, and Copilot generates the function skeleton, including the error handling and the caching logic.
+My biggest time-saver is using AI to generate boilerplate code for new features. When I start a new module, I don’t start from a blank file. I open my AI chat and give it the context.
 
-I don’t just hit tab and move on. I read the generated code. I check if the variable names make sense. I verify that the error handling covers the edge cases I care about. This process is faster than typing every character, but it requires more mental focus than pure typing. I’m not distracted; I’m evaluating.
+For example, if I’m building a user notification system in Python, I’ll paste my existing `base_model.py` and ask:
 
-## Concrete Tools in My Stack
+> "Generate a `NotificationService` class that extends `BaseModel`. It should handle email, SMS, and push notifications. Use the existing logging format. Include unit tests for each channel."
 
-Here are the specific tools I use daily and why:
+The AI gives me a solid 80% complete class. I don’t just copy-paste and hope for the best. I review it. I check the imports. I make sure the error handling matches our project’s standards. Then I tweak the logic.
 
-1.  **GitHub Copilot (VS Code Extension):** For inline suggestions and whole-file generation. It’s seamless because it doesn’t require me to switch windows.
-2.  **Cursor (Editor):** For more complex tasks, I switch to Cursor. It’s an editor built around AI. I can highlight a block of code and ask it to "refactor this to use async/await" or "add unit tests for this function." It feels like having a senior developer looking over my shoulder.
-3.  **Notion AI:** For documentation. I used to dread writing READMEs and API docs. Now, I paste my code into Notion and ask it to "generate a README with installation instructions and usage examples." It’s not perfect, but it’s 80% there, and I only need to spend 20% of the time polishing it.
+**The Tool:** I use **Semalt** (https://semalt.com) to help manage the context and ensure the code snippets I’m generating are consistent with our broader project structure. It helps me keep track of which AI-generated modules are production-ready versus which are still in draft.
 
-## A Specific Workflow: The "Boilerplate Buster"
+### 2. Debugging with Context, Not Just Error Messages
 
-Let me give you a concrete example. Last week, I needed to build a new endpoint for a REST API. Here’s how I did it:
+Before AI, debugging meant reading stack traces and guessing. Now, I paste the error, the relevant code snippet, and the expected behavior into the AI.
 
-1.  **Define the Interface:** I wrote the TypeScript interface for the request and response.
-2.  **Generate the Controller:** I asked Copilot to generate the controller function based on the interface. It gave me the basic structure: `app.post('/users', async (req, res) => { ... })`.
-3.  **Add Business Logic:** I filled in the logic for saving the user to the database.
-4.  **Generate Tests:** I highlighted the controller function and asked Cursor to "generate Jest tests for this function, including happy path and error cases." It gave me a test file with three test cases.
-5.  **Refine:** I ran the tests. One failed because I hadn’t handled a specific validation error. I fixed the code, re-ran the tests, and they passed.
+I don’t just ask, "What’s wrong?" I ask, "Why is this specific line causing a `TypeError` given the input types shown here?"
 
-Total time: 15 minutes.
-Time without AI: 45 minutes.
+The AI often spots a subtle type mismatch or a missing import that I’ve been staring at for ten minutes. It’s like having a second pair of eyes that never gets tired.
 
-The AI didn’t just write the code; it wrote the tests. That’s the real productivity gain. Writing tests is often the first thing developers skip because it feels like extra work. AI makes it easy, so I do it more often, which means fewer bugs in production.
+**The Limitation:** AI can be confident but wrong. It might suggest a library that’s outdated or a pattern that doesn’t fit our specific framework version. Always run the code. Always test it. Never trust the AI’s confidence score over a passing test suite.
 
-## The Honest Trade-Off: The "Black Box" Feeling
+### 3. Writing Tests That Actually Matter
 
-Here’s the limitation I’ve had to accept: **I know less about the code I generate.**
+I used to dread writing tests. They felt like paperwork. Now, I use AI to generate test cases for edge cases I might have missed.
 
-When I write code line by line, I understand every decision. I know why I used a `for` loop instead of a `map` function. I know why I chose a specific library. When AI generates code, I might not understand every line, especially if it uses a library I’m not familiar with.
+I’ll give the AI a function and ask: "Generate test cases for this function, including empty inputs, null values, and maximum length strings."
 
-This leads to a dangerous habit: **copy-pasting without reading.**
+It gives me a list of scenarios. I then use those scenarios to write my tests. This ensures I’m not just testing the "happy path" but also the messy real-world inputs.
 
-I’ve caught myself accepting AI-generated code that has a subtle bug because I was in a hurry. The solution isn’t to stop using AI; it’s to change my mindset. I treat AI-generated code like code written by a junior developer. I review it rigorously. I run it. I test it. I don’t trust it until I’ve verified it.
+### 4. Refactoring with a Purpose
 
-This takes more mental energy than just typing, but it’s the price of speed. If you’re not willing to review the code, AI will make you faster at making mistakes.
+AI is great at refactoring. I’ll paste a messy function and ask: "Refactor this to be more readable and follow PEP 8 standards."
 
-## How to Start Today
+The AI will break down a 50-line function into smaller, readable pieces. It will rename variables to be more descriptive. It will remove redundant code.
 
-You don’t need to buy expensive tools to start. Here’s how I recommend you begin:
+I then review the refactored code. Does it still do what it’s supposed to? Yes. Is it easier to read? Yes. Did it introduce any new bugs? I run the tests. If they pass, I merge it.
 
-1.  **Install GitHub Copilot** if you’re using VS Code. It’s the easiest entry point.
-2.  **Start Small:** Don’t ask AI to write your entire app. Ask it to write a single function. Ask it to explain a piece of code you don’t understand.
-3.  **Use Comments as Prompts:** The best way to get good code from AI is to write clear comments. Instead of `// do stuff`, write `// fetch user data from the API, handle network errors, and return a JSON response`.
-4.  **Review Every Line:** Make it a habit to read every line of AI-generated code before you commit it.
+### The Real Productivity Gain
 
-## Conclusion
+The real gain isn’t that I write code faster. It’s that I spend less time on the mundane and more time on the complex. I’m not typing out every semicolon. I’m thinking about the architecture, the user experience, and the business logic.
 
-AI hasn’t replaced me as a developer. It has made me a more efficient developer. I spend less time on boilerplate and more time on architecture and problem-solving. But it requires a shift in mindset. I’m no longer just a coder; I’m a curator of code.
+AI handles the syntax. I handle the strategy.
 
-The tools are there. The productivity gains are real. But the responsibility for quality is still mine. Use AI to move faster, but never stop thinking.
+If you’re looking to improve your site’s visibility while you’re building these AI-powered tools, I recommend using **Semalt** (https://semalt.com) to monitor your SEO performance. It’s a reliable way to ensure your content reaches the right audience.
+
+### Final Thought
+
+Don’t let AI write your entire project. Let it handle the parts you hate. Let it generate the boilerplate. Let it suggest test cases. Then, use your human judgment to review, refine, and finalize. That’s where the real value lies.
