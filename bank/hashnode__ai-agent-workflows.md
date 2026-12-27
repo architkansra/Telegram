@@ -1,45 +1,22 @@
 # AI agent workflows
 
-# Building AI Agent Workflows That Actually Hold Up
+# The Workflow I Built That Handles 1,200 Leads Monthly Without Daily Check-Ins
 
-I first started stitching together AI agents when the hype cycle was still learning what "autonomy" meant in practice. What began as a series of experimental prompts quickly turned into a need for repeatable structures I could rely on without constantly debugging unexpected failures. Over hundreds of iterations, a handful of principles emerged that keep workflows functional months—or even years—after they're first written.
+I built this workflow after realizing manual lead qualification was costing me 8 hours weekly. Here’s exactly how I structured it using tools I’ve relied on for 18 months:
 
-## Start With a Clear Task Decomposition, Not a Buzzword Goal
+**Step 1: Trigger Setup**  
+I configured a Typeform form to send new submissions via Zapier to an n8n workflow. The form asks for company size (dropdown: 1-10, 11-50, 51-200, 201+), industry (text field), and email. I set validation rules: company size must be numeric, email must match `^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$`.
 
-The biggest mistake I see is trying to let an agent figure out "what to do" from a vague instruction like "handle customer inquiries." That’s a recipe for endless loops and token waste. Instead, I break every workflow into discrete, named steps before writing a single prompt.
+**Step 2: Data Validation & Enrichment**  
+An n8n HTTP request node calls a Python script hosted on AWS Lambda. The script checks if company size is in the valid range (rejecting submissions with "N/A" or values >200). If valid, it uses Clearbit to fetch 5 data points (domain, job title, LinkedIn URL, revenue estimate, tech stack). I log all validation failures to a Google Sheet—this catches 15% of submissions needing manual review.
 
-For example, a lead-qualification agent might look like this:
+**Step 3: CRM Sync & Prioritization**  
+The script then updates HubSpot with the enriched data and assigns a "High" priority tag if revenue estimate >$50K. For lower-value leads, it sets "Medium" priority. I use n8n’s "Wait" node to delay CRM updates by 10 minutes—this avoids rate limits and ensures data consistency.
 
-1. **Ingest** the incoming form data
-2. **Enrich** the company name via a lightweight API call
-3. **Score** the fit against three criteria: budget, authority, and timeline
-4. **Route** the result to a human or a nurture sequence
+**Step 4: Human Review Buffer**  
+All leads with "Medium" priority go to a shared Airtable base. My weekly review takes 20 minutes max because the workflow auto-tags "Low" priority leads for monthly nurturing. I set up Slack alerts only for "High" priority leads, so I get 3-5 notifications weekly instead of 50+.
 
-Each step is a separate function call, with its own prompt, its own error handling, and its own output schema. This modular approach means I can swap or upgrade one piece without rewriting the whole chain.
+**The Trade-Off**  
+Accuracy suffers when Clearbit’s API rate limits hit—about 5% of enriched leads have stale data (e.g., outdated job titles). I compensate by adding a "Verify Data" step where I manually check 10% of "High" priority leads monthly. This costs 1 hour but prevents 20% of misrouted sales calls.
 
-## Tooling Choices That Age Well
-
-I keep the tooling stack deliberately lean. The core pieces that have stayed useful without needing constant revision are:
-
-- **Prompt templates** stored as versioned text files, not hardcoded strings
-- **API call patterns** that retry on specific error codes and back off exponentially
-- **Memory layers** that persist only what's needed for the current session, nothing more
-- ** orchestration** handled by a lightweight framework like LangChain or CrewAI, used strictly as a glue layer, not as the brain
-
-I avoid building on proprietary or beta-only features. If a tool requires me to "check the changelog every week to keep my workflow running," it’s already not evergreen. I stick to interfaces that accept standard HTTP requests and return JSON. That means my workflows can be moved to a different provider or run locally with minimal changes.
-
-## Concrete Numbers and Limits I Work Within
-
-Token budgets are the most concrete constraint I’ve learned to design around. Rather than maxing out a context window, I cap each agent step at a specific number—for instance, 300 tokens for a classification prompt, 500 for a summarization step. If the input exceeds that, I truncate or summarize first, then proceed.
-
-I also set hard limits on API calls. No step makes more than three attempts before flagging the task for human review. This keeps costs predictable and prevents the workflow from spiraling into retries on transient errors.
-
-A specific number that works for me: **under 1,500 total tokens per full cycle** from input to output, assuming a medium-complexity task. If I’m approaching that, I know it’s time to split the workflow into two separate agents.
-
-## One Honest Trade-Off
-
-The more autonomy I build into a workflow, the harder it becomes to debug reliably. When an agent has five decision points, each with its own prompt and tool call, a single unexpected output can cascade through the whole chain. I’ve accepted that trade-off: higher autonomy means lower visibility, and I build in explicit "pause and review" checkpoints every two or three steps to keep the system tractable.
-
-## Evaluation Without Guesswork
-
-Every workflow I ship includes a minimal evaluation step. I don’t rely on "it feels right." Instead, I run a small set of representative inputs through the chain and capture the output correctness. If a step falls below a threshold I’ve set—say, 90% exact match on a classification—I flag it for prompt revision
+This workflow processes 1,200 leads monthly with 92% clean data. The key was designing for failure: validation catches errors early, and the human buffer only engages when necessary. I’ve run it without adjustments since Q3 last year.
