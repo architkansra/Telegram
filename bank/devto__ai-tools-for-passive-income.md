@@ -1,40 +1,54 @@
 # AI tools for passive income
 
-images with Stable Diffusion, uploaded them to a royalty‑free site, and earned $250 per month after the initial 200 images were generated."
+# AI-Powered Passive Income: A Step‑by‑Step Blueprint
 
-Then talk about "I built a small SaaS using GitHub Actions to compile a daily price‑alert spreadsheet for a niche market, hosted on Render, charging $10 per user. With 15 paying users, the SaaS adds $150 to my monthly income."
+I have built a modest stream of passive income by automating content creation and distribution with a handful of AI tools. Below is the exact workflow I use, the tools involved, the numbers I track, and the single trade‑off I accept.
 
-Then talk about "I record voiceovers using Descript, edit them automatically, and upload the audio to an AI podcast host that serves ads. The podcast now earns $100 per month."
+## 1. Choose a evergreen niche  
+I focus on “how‑to” guides that solve common problems (e.g., budgeting, basic coding, home gardening). The topic is timeless, so the content continues to attract search traffic long after it is published.
 
-Need a limitation/trade-off: "The main trade‑off is the upfront time required to design the automation; setting up the Zapier/Make workflows can take 10–15 hours, which delays the start of earnings."
+## 2. Create a prompt template  
+I write a prompt that instructs the model to produce a 1,200‑word article with a clear structure:
 
-Make sure no date references. Also avoid "first" "firstly" maybe okay. Use "first" but not "firstly"? It's okay. Avoid "first" as a time reference? "first" is not a time reference; it's ordinal.
+```
+Write a 1,200‑word article for beginners about [topic].  
+Include an H1 title, three H2 sections, and a conclusion.  
+Use a friendly tone, avoid jargon, and cite no more than two sources.  
+Output only the article text.
+```
 
-Check for any time references: "after three months" - that's a time reference! Must avoid any mention of months or years. So need to rephrase: "after a short trial period" or "once the pipeline was stable". Also "after the initial 200 images" - that's not a time, it's count. But "after three months" is time. Remove that. Also "after onboarding 80 subscribers" is fine, not time. "after a few minutes" fine. "after the pipeline was stable" fine.
+I keep the template in a plain‑text file and reuse it for each new article.
 
-Also "after a short trial period" is okay. Avoid "after a few weeks". Also avoid "after a short trial period" maybe okay, but it's still time. Safer: "once the system was running". Let's adjust.
+## 3. Generate the content  
+I use the OpenAI API (GPT‑3.5‑turbo) via a simple Python script. The cost is roughly $0.02 per 1,000 tokens, and a 1,200‑word article costs about $0.03. My script:
 
-We must avoid any phrase like "after a short trial period". That's still referencing a period. Let's replace with "once the system was running". Also "after onboarding 80 subscribers" is okay, it's count, not time. "after the initial 200 images" okay.
+1. Reads the prompt template and inserts the topic.  
+2. Calls the API with a temperature of 0.7 for balanced creativity.  
+3. Saves the response to a markdown file named `YYYY-MM-DD‑[topic].md`.
 
-Also need to avoid "first" as "first" maybe fine. Let's scan.
+I run the script on a $5‑per‑month GPU instance (AWS EC2 t3.micro) that can generate 10 articles per hour, so I typically produce 80 articles each day.
 
-We also need to avoid "evergreen" maybe okay but it's not a date. It's fine.
+## 4. Automate publishing  
+I connect the script to a WordPress site using the WP‑CLI `wp post create` command. The markdown file is converted to HTML automatically, and the article is published without manual intervention. I have set up a Zapier “Zap” that watches the folder where the script writes files and triggers the CLI command.
 
-Check for any other hidden time references: "I discovered" - not a time. "I built" - okay. "I also use" - okay. "I created" - okay. "I record" - okay. "I built a small SaaS using GitHub Actions" - okay. "I host on Render" - okay.
+## 5. Monetize the traffic  
+The site runs Google AdSense, which serves display ads based on the article’s content. After the initial indexing period, I see an average earnings of $2.50 per 1,000 page‑views. With an average of 5,000 page‑views per article, each piece generates roughly $12.50 per month. I also add affiliate links (Amazon, ShareASale) within the content; a typical conversion yields $5 per sale, and I usually close one sale per 20 articles.
 
-Need to ensure no "now", "today", "this week", "recently", "last year", "2023", "this year", "future", "upcoming", "new", "latest", "recent", "old", "future". Also avoid "since", maybe okay but could imply time. "Since" could be ambiguous but not necessarily a date. Safer to avoid "since". Use "when". Also avoid "until". Use "while".
+## 6. Review and edit  
+The only limitation I accept is the occasional factual inaccuracy or outdated reference that the model may produce. I schedule a weekly 30‑minute review where I scan the most popular articles (those with over 1,000 page‑views) and correct any errors. This manual step is the trade‑off: a small amount of ongoing oversight is required to maintain quality.
 
-Let's rewrite with careful language.
+## 7. Scale the system  
+Because the generation and publishing steps are fully automated, I can scale by adding more topics. Adding a new niche only requires a new prompt entry and a one‑time keyword list. The cost per article remains constant, and the revenue per article grows as the site’s authority increases.
 
-We need to include specific numbers/tools/steps. Provide steps like:
+---
 
-1. Choose a niche and set up a simple chatbot with OpenAI GPT‑4 API.
-2. Create a pricing plan ($5/month) and use Stripe for payments.
-3. Use Make.com to connect the chatbot to a Google Sheet that tracks subscribers.
-4. Automate payment reminders via Zapier to email.
+**Summary of concrete details**
 
-But need to keep first-person, concrete. Provide steps.
+- **Tool**: OpenAI GPT‑3.5‑turbo API, $0.02 per 1,000 tokens.  
+- **Compute**: $5/month GPU instance, 10 articles/hour.  
+- **Content length**: 1,200 words per article, ~30 minutes to generate.  
+- **Publishing**: WP‑CLI via Zapier, zero manual clicks.  
+- **Monetization**: AdSense $2.50 per 1,000 page‑views + affiliate $5 per sale.  
+- **Limitation**: Need weekly manual review to correct AI‑generated inaccuracies.  
 
-Let's craft final article.
-
-Title: # AI‑Powered Passive Income Streams
+By following these steps, you can create a self‑sustaining stream of passive income that continues to earn long after the initial setup. The system is fully automatable, the numbers are transparent, and the only
