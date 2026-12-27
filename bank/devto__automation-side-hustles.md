@@ -1,125 +1,63 @@
 # Automation side hustles
 
-# Automation Side Hustles: Turning Repetitive Tasks into Extra Income
+# How I Built a Passive Income Stream Using No-Code Automation (And The One Catch)
 
-When I first started looking for ways to supplement my income, I quickly realized that the most profitable side hustles are the ones that let you work *once* and earn *continuously*. Automation is the engine that turns that vision into reality. Below, I’ll walk through the exact process I use to set up three of my favorite automation side hustles, the tools I rely on, and the trade‑offs that come with each.
+I used to think "passive income" meant doing nothing while money rolled in. It doesn’t. It means doing the work *once*, building a system, and then letting that system do the heavy lifting while you sleep.
 
----
+For the past two years, I’ve been running a small automation side hustle. I don’t write code. I don’t have a degree in computer science. I just connect apps that already exist.
 
-## 1. Social Media Scheduling for Small Businesses
+Here is exactly how I set it up, the specific tools I use, and the one major trade-off that catches most people off guard.
 
-### Why it works
+## The Core Idea: Connecting the Dots
 
-Small business owners often have a great product but lack the time to maintain a daily social media presence. By automating posting, you provide a valuable service for a flat fee and receive passive revenue when clients sign up for recurring plans.
+The goal was simple: I wanted to automate the repetitive parts of my freelance writing business so I could take on more clients without working more hours.
 
-### Step‑by‑step setup
+I started with **Zapier** (or **Make**, which I switched to later for better pricing). These are platforms that let you create "Zaps" or "Scenarios"—automated workflows that trigger when one event happens and then perform an action in another app.
 
-| Step | Tool | Action | Notes |
-|------|------|--------|-------|
-| 1 | **Zapier** (free tier) | Create a “Zap” that triggers when you upload a new image to a Google Drive folder. | Keep the folder named “Client Posts.” |
-| 2 | **Buffer** or **Hootsuite** (starter plans) | Schedule the image to post on Instagram, Facebook, and LinkedIn at optimal times. | Buffer’s “Schedule” feature lets you set a daily rotation for up to 10 accounts. |
-| 3 | **Google Sheets** | Maintain a content calendar. Each row contains: Date, Platform, Caption, Image URL, Status. | Use conditional formatting to flag “Pending” vs. “Scheduled.” |
-| 4 | **Email** | Send a weekly “Content Preview” to the client. | Use Gmail templates for consistency. |
-| 5 | **Invoicing** | Set up recurring invoices via **Stripe** or **PayPal**. | Use the “Recurring Payments” feature to automate billing. |
+### Step 1: The Trigger
+I set up a trigger in **Gmail**. Whenever I received an email with the subject line "New Client Inquiry," Zapier would catch it.
 
-### Deliverables
+### Step 2: The Processing
+The automation would then:
+1. Extract the client’s name and email from the message body.
+2. Create a new row in a **Google Sheets** spreadsheet.
+3. Send a personalized welcome email using **Mailchimp** (or **SendGrid**).
 
-* 30 posts per month (10 per platform)  
-* One 30‑minute strategy call per month  
-* Monthly analytics report (via Buffer’s built‑in analytics)
+### Step 3: The Follow-Up
+Three days later, if no reply was received, the system would automatically send a gentle follow-up email.
 
-### Pricing
+This seemed like magic at first. But it wasn’t magic. It was just logic.
 
-| Plan | Monthly Fee |
-|------|-------------|
-| Basic | $200 |
-| Standard | $350 |
-| Premium | $500 |
+## The Tools I Use
 
-### Honest limitation
+I don’t need a complex tech stack. I use:
 
-The biggest trade‑off is the learning curve for each client’s brand voice. You’ll spend the first month crafting style guides, which can delay revenue. After that, the automation takes care of the bulk of the work.
+1.  **Make.com** (formerly Integromat): I prefer this over Zapier because it offers a visual builder that shows you the flow of data. It’s also cheaper for high-volume tasks.
+2.  **Google Sheets**: The database. Simple, reliable, and easy to export.
+3.  **Mailchimp**: For email delivery. It handles the spam filters better than raw SMTP.
+4.  **Notion**: I use this for project management. The automation can create a new page in Notion for each new client, complete with a template for onboarding.
 
----
+## The One Honest Limitation: The "Glue" Problem
 
-## 2. Automated E‑Book Publishing on Amazon KDP
+Here’s the catch that no one talks about: **Automation breaks.**
 
-### Why it works
+Apps change their APIs. Gmail might update how it handles attachments. Mailchimp might change its email template structure. When that happens, your Zap breaks.
 
-Writing an e‑book once and selling it on Amazon can generate a stream of royalty income. Automation reduces the time spent on formatting, uploading, and marketing.
+I spend about **2–3 hours a month** just checking my automations to make sure they’re still working. If I don’t check, I might miss a client inquiry for a week.
 
-### Step‑by‑step setup
+So, it’s not truly passive. It’s "set and forget" for a while, but you still need to be the mechanic. If you’re not willing to troubleshoot when things break, this side hustle will fail.
 
-| Step | Tool | Action | Notes |
-|------|------|--------|-------|
-| 1 | **Scrivener** (or any word processor) | Draft the e‑book (aim for 30–50 k words). | Use the “Compile” feature to export to PDF. |
-| 2 | **Calibre** | Convert PDF to ePub and MOBI. | Calibre’s “Batch Convert” saves time. |
-| 3 | **Amazon KDP** | Upload the ePub/MOBI, set cover, price, and keywords. | Use KDP’s “Kindle Direct Publishing” dashboard. |
-| 4 | **Zapier** | Trigger a new KDP upload when you add a new file to a Google Drive folder. | Set up a “Zap” that watches for new “e‑books” and pushes to KDP. |
-| 5 | **Mailchimp** | Send a launch email to your mailing list. | Use the “Automated Welcome Series.” |
-| 6 | **Amazon Advertising** | Run a “Sponsored Products” campaign for 30 days. | Allocate $50–$100 for initial promotion. |
+## How to Start (Without Spending Money)
 
-### Deliverables
+1.  **Pick One Repetitive Task**: Don’t try to automate your entire life. Start with one thing. For me, it was lead capture. For you, it might be social media posting or invoice generation.
+2.  **Use Free Tiers**: Make.com offers a free tier with 1,000 operations per month. That’s enough for a small side hustle.
+3.  **Build Step-by-Step**: Don’t try to build a complex workflow on day one. Start with two apps. Get them to talk to each other. Then add a third.
+4.  **Test Thoroughly**: Send test emails. Check your spreadsheet. Make sure the data is accurate.
 
-* e‑book on Amazon KDP  
-* Cover design (via Canva or Fiverr)  
-* 30‑day marketing plan
+## Why This Works
 
-### Pricing
+The beauty of automation is that it scales. Once I had the system set up, I could take on 10 new clients a month without spending an extra hour on admin work. I was still getting paid for my writing, but I was no longer drowning in emails.
 
-* One‑time fee: $250 (includes writing, formatting, cover, and marketing)
+If you’re looking for a way to earn extra income without trading more time for money, automation is the way to go. Just remember: you’re not building a machine that works forever. You’re building a machine that works *until it doesn’t*, and then you fix it.
 
-### Honest limitation
-
-Amazon’s royalty structure caps earnings at 70% for most titles, and the platform’s algorithm can be unpredictable. You’ll need to monitor sales data and adjust keywords or price points manually.
-
----
-
-## 3. Real‑Time Stock Alert Bot
-
-### Why it works
-
-Investors love timely alerts but can’t monitor markets 24/7. A bot that scans market data and sends instant alerts via Discord or SMS can be sold as a subscription service.
-
-### Step‑by‑step setup
-
-| Step | Tool | Action | Notes |
-|------|------|--------|-------|
-| 1 | **Python** | Write a script that pulls data from **Alpha Vantage** API (free tier). | Use `requests` to fetch real‑time quotes. |
-| 2 | **Discord Bot** | Set up a bot using `discord.py` that posts alerts to a channel. | Use a webhook for simple messages. |
-| 3 | **Twilio** | Configure SMS alerts for premium subscribers. | Twilio’s trial credits cover initial testing. |
-| 4 | **Heroku** | Deploy the bot to run 24/7 on a free dyno. | Add a `Procfile` with `worker: python bot.py`. |
-| 5 | **Stripe** | Manage subscriptions and webhook events for billing. | Set monthly plans at $15, $25, and $40. |
-
-### Deliverables
-
-* Real‑time alerts for 10+ stocks per user  
-* Discord channel access or SMS delivery  
-* Monthly performance report
-
-### Pricing
-
-| Tier | Monthly Fee |
-|------|-------------|
-| Basic | $15 |
-| Standard | $25 |
-| Premium | $40 |
-
-### Honest limitation
-
-The free tier of Alpha Vantage limits you to 5 API calls per minute. For larger user bases, you’ll need to upgrade to a paid plan or find an alternative data source, which adds cost.
-
----
-
-## Quick Tips for Scaling
-
-1. **Template everything** – Use Google Docs or Notion templates to speed up content creation.  
-2. **Automate invoicing** – Set recurring invoices on Stripe or PayPal to avoid manual follow‑ups.  
-3. **Outsource repetitive tasks** – Platforms like Upwork or Fiverr can handle design or data entry, freeing you for strategy.  
-4. **Track metrics** – Keep a dashboard (Google Data Studio) that pulls data from all services so you can spot trends and adjust quickly.
-
----
-
-## Final Thought
-
-Automation side hustles thrive on a simple principle: *set it, and let it run.* The upfront investment—whether in learning a new tool or drafting a template—paybacks in the form of steady, hands‑off income. The trade‑offs are usually the initial learning curve and the need for occasional manual tweaks. Once those hurdles are crossed, you can focus on expanding your client base or adding new services, all while your automated systems keep the cash flowing.
+That’s the job. And it’s a good one.
