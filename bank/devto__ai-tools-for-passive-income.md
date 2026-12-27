@@ -1,62 +1,67 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income
+# Building a Passive Income System With AI Tools
 
-I have built several streams of passive income using AI tools that require minimal ongoing effort after the initial setup. Below is a practical, step‑by‑step outline of the tools I use, the concrete numbers involved, and the trade‑off I accept.
+I built a small passive income stream using AI tools and digital templates. It took me about six weeks to set up, and now it runs with a few hours of maintenance each month.
 
-## OpenAI GPT‑4 for Content Generation  
+Here is the exact system I use, including the tools, the numbers, and the one trade-off I accept.
 
-**Tool:** OpenAI API (GPT‑4)  
-**Steps:**  
-1. Create an API account and obtain an API key.  
-2. Write a prompt template that specifies the article length (e.g., 800 words) and target keyword.  
-3. Use a simple Python script to send the prompt once per day, capture the response, and save the article to a Google Sheet.  
-4. Connect the sheet to a WordPress site via the WP‑Automation plugin to publish automatically.  
+## The Core Offer
 
-**Numbers:**  
-- Cost: $0.02 per 1,000 tokens. I generate roughly 10,000 tokens per month, which is about $0.20.  
-- Revenue: The articles attract an average of 5,000 page views each month, earning $0.10 per view through display ads, for a total of $500.  
+I sell digital templates and short guides for freelancers. The specific niche is Notion workspaces for writers and developers. I chose it because the audience already searches for organization tools, and the product costs nothing to reproduce after the first build.
 
-## Jasper for SEO Blog Posts  
+I do not sell the AI output directly. I use AI to accelerate production, then I edit everything myself before it goes live.
 
-**Tool:** Jasper AI (Boss Mode plan)  
-**Steps:**  
-1. Choose the “SEO Blog Post” template.  
-2. Input a primary keyword and let Jasper generate a draft in under a minute.  
-3. Spend 10 minutes editing for brand voice and adding internal links.  
-4. Schedule the post using the WordPress scheduler.  
+## Tools I Use
 
-**Numbers:**  
-- Subscription: $29 per month.  
-- Output: 30 drafts per month, each requiring minimal editing.  
-- Earnings: Affiliate links within the posts generate $200 per month.  
+- **Writing and outlining:** ChatGPT for article outlines and first drafts; I rewrite roughly 60 percent of what it produces.
+- **Images:** Midjourney for blog headers and template preview images.
+- **Landing page:** Gumroad to host files and process payments.
+- **Email sequence:** ConvertKit to send a five-email onboarding sequence after someone downloads a free lead magnet.
+- **Design:** Canva for the actual template layouts and PDF checklists.
 
-## Stable Diffusion for Print‑on‑Demand Designs  
+Total monthly tool cost: around $75.
 
-**Tool:** Stable Diffusion (local GPU)  
-**Steps:**  
-1. Write a set of 20 prompt variations that cover different niches (e.g., “minimalist mountain landscape for t‑shirt”).  
-2. Run the prompts on the GPU (≈5 minutes per image) to create 100 unique designs.  
-3. Upload the images to Redbubble, set a profit margin of 30 %, and enable automatic product creation.  
+## The Step-by-Step Process
 
-**Numbers:**  
-- Up‑front cost: $0 (using existing GPU).  
-- Monthly earnings: $150 from sales after Redbubble’s cut.  
+### 1. Validate with search, not assumptions
 
-## Zapier for Automated Social Posting  
+I start with a keyword phrase I can realistically rank for, such as "Notion template for freelance writers." I check whether people are already buying similar products on marketplaces. If there is existing demand, I proceed.
 
-**Tool:** Zapier (Starter plan)  
-**Steps:**  
-1. Create a Zap: trigger = new row in Google Sheet (new article).  
-2. Action = generate a tweet caption with GPT‑4, then post to Twitter via the Twitter integration.  
-3. Turn on the Zap; it runs automatically each time a new article is added.  
+### 2. Generate ten article ideas
 
-**Numbers:**  
-- Cost: $20 per month.  
-- Result: 15 % increase in blog traffic, which translates to an extra $100 in ad revenue.  
+I prompt the writing tool with: "List ten specific problems freelance writers face when organizing client work in Notion." I pick the three problems that map directly to my template features.
 
-## Honest Limitation / Trade‑off  
+### 3. Draft content with heavy editing
 
-The primary trade‑off is the upfront investment in prompt engineering and content editing. While the tools automate publication, I still spend several hours each week refining AI‑generated drafts to ensure quality and avoid plagiarism flags. This initial time commitment can offset the “passive” label, especially for newcomers who expect immediate cash flow without any work.  
+For each problem, I write a 1,200-word article. I use the AI to generate an outline and a rough first draft, then I rewrite the introduction, add screenshots from my own Notion setup, and remove generic filler. The final draft takes me about 45 minutes per article instead of three hours.
 
----
+### 4. Build the lead magnet
+
+I create a one-page checklist called "Freelancer Notion Setup Checklist." I draft the checklist items with AI, design it in Canva, and export it as a PDF. This is the free incentive that captures email addresses.
+
+### 5. Set up the product page
+
+On Gumroad, I upload the full Notion template file, write a description based on my best-performing article, and set the price at $19. I connect Gumroad to ConvertKit so buyers are automatically added to my customer list.
+
+### 6. Automate the email sequence
+
+I write five emails using AI drafts, then edit them to sound like me:
+
+1. Welcome and download link for the free checklist.
+2. A case study of how I use the template myself.
+3. Common setup mistakes to avoid.
+4. A limited-time discount for the full template.
+5. Final reminder.
+
+The sequence runs automatically after someone signs up.
+
+### 7. Publish and maintain
+
+I publish one article per week. I spend about three hours on Sunday batching the next week’s drafts and images. Once an article ranks and brings traffic, it continues to send visitors to the landing page without additional work.
+
+## The Numbers
+
+I currently publish four articles per month. My email list grows by roughly 60 to 90 subscribers per month. About 3 percent of list members buy the template within 60 days.
+
+At a $19 price point, this generates between $300 and $600 per month. It is not life-changing income, but it covers my tool subscriptions and several utility bills with very little ongoing effort.
