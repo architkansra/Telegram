@@ -33,11 +33,11 @@
   "last_commit": "e8f1a7b001182aa42b999c17d463fa492f30d9f7",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Online earning basics",
+    "topic": "Agent pipelines",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -106,13 +106,14 @@
     "the-startup-caf-weekly-edition-3-the-holiday-table-community": 1798406155.0441363,
     "minneapolis-biotech-startup-used-ai-to-slash-fda-filing-time": 1798406596.246683,
     "indian-idol-winner-legends-return": 1798406857.6567194,
-    "online-earning-basics": 1798407406.832864
+    "online-earning-basics": 1798407406.832864,
+    "agent-pipelines": 1798407688.502913
   },
   "warmup": {
-    "last_run": "2026-12-27 21:19",
-    "spent": 14,
+    "last_run": "2026-12-27 21:41",
+    "spent": 32,
     "queue_posts": 6,
-    "bank_posts": 1
+    "bank_posts": 5
   },
   "posting_pause": false,
   "initial_fill_done": true,
