@@ -12,7 +12,7 @@
     "mastodon": 1798340135.9155784,
     "nostr": 1798333396.1941264,
     "pinterest": 1798343928.5291321,
-    "medium": 1798325612.8469796,
+    "medium": 1798343928.5291321,
     "telegram_channel": 1798333396.1941264,
     "affiliate_deals": 1798333396.1941264,
     "telegraph": 1798324959.8837178,
@@ -33,13 +33,12 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "chief of army staff of the indian army",
-    "until": 0,
+    "until": 1798361165.41038,
     "started_by": "hashnode",
     "used_by": [
       "hashnode",
       "devto",
-      "telegraph",
-      "wordpress"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -122,16 +121,13 @@
     "25": 1798337717.7271318,
     "shah-rukh-khan-king-movie": 1798337840.4651744,
     "how-spotting-mistakes-in-an-ai-answer-could-be-a-new-study-h": 1798339183.9648,
-    "apos": 1798341612.360492,
-    "harry-potter-series-severus-snape": 1798343250.6971796,
-    "online-earning-basics": 1798343564.4531512,
-    "chief-of-army-staff-of-the-indian-army": 1798343700.1434877
+    "apos": 1798341612.360492
   },
   "warmup": {
-    "last_run": "2026-12-27 03:58",
-    "spent": 35,
+    "last_run": "2026-12-27 03:16",
+    "spent": 17,
     "queue_posts": 6,
-    "bank_posts": 5
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
