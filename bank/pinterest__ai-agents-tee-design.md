@@ -1,32 +1,58 @@
 # AI agents tee design
 
-. The prompt includes the following tokens: “AI agent, vector illustration, flat design, 4‑color, crisp edges, no shading, 1024x1024”. I keep the token count under 50 to stay within the model’s context window.
+# AI Agent Tee Design: My Step-by-Step Print-on-Demand Workflow
 
-**Generation settings**  
-- Model: Stable Diffusion XL 1.0  
-- VRAM allocation: 8 GB (GPU)  
-- Inference steps: 500  
-- CFG scale: 7  
-- Seed: 123456 (fixed for reproducibility)  
+I started using AI agents to design t-shirts after I spent an entire weekend hand-drawing a graphic that sold zero copies. Now my process runs on a loop: research, generate, refine, upload. The designs live on print-on-demand platforms, and Pinterest pins do the front-end selling.
 
-I run the generation on a local workstation equipped with an RTX 3080. Each batch produces 4 variations; I select the one with the cleanest edge definition.
+Here is the exact system I use, with the tools, numbers, and steps I follow every time.
 
-**Post‑processing**  
-1. I feed the chosen 1024 × 1024 PNG into ESRGAN x2 to sharpen details, preserving the original aspect ratio.  
-2. Using GIMP, I isolate the pattern layer, delete any residual background pixels, and apply a slight hue‑adjustment to match the client’s brand palette (Cyan #00BFFF, Magenta #FF00FF, Yellow #FFD700, Black #000000).  
-3. The final artwork is exported as a 300 dpi PNG with a transparent background, ready for direct upload to the print‑on‑demand platform.
+## 1. Pick a narrow niche before opening any AI tool
 
-**Workflow automation**  
-I script the entire pipeline in Python using the `diffusers` library and `requests` for API calls. The script accepts a JSON input containing the reference images, the desired color hex codes, and the target DPI. It then:  
-- Loads the model, sets the seed, runs the diffusion loop, and saves the intermediate results.  
-- Calls the ESRGAN API for upscaling.  
-- Opens the PNG in GIMP via the `gimp` Python bindings for batch color correction.  
+I do not design "funny t-shirts." I design for micro-niches like "weekend vegetable gardeners who own cats" or "left-handed guitar players over 40." A narrow niche means less competition and higher conversion on Pinterest.
 
-**Limitation / trade‑off**  
-The main trade‑off is computational cost: generating high‑resolution (300 dpi) prints with sharp edges often requires 10‑12 GB of VRAM and longer inference times (up to 3 minutes per design). To stay within budget, I sometimes compromise by using a 512 × 512 base resolution and upscale later, which can introduce minor artifacts that need manual cleanup.
+I search Pinterest using terms like "gardening tee shirt gift" or "cat lover apparel" and save the top 10 pins to a secret board. I look at the colors, the typography style, and the phrasing. If I see three pins with watercolor tomatoes and hand-lettered text, that is a visual pattern worth testing—not copying, but using as a style direction.
 
-With this repeatable process, I can produce a new AI‑generated tee design in under 15 minutes from start to finish, while maintaining a consistent visual style that aligns with brand guidelines.
+## 2. Prompt the AI agent with a design brief, not a vague wish
 
-Check for any prohibited references: No dates, no time words like "today", "this week", "recently", "right now". I used "under 15 minutes" which is a time reference? It's a duration, not a time reference like "now". Might be okay, but maybe safer to avoid "under 15 minutes". Replace with "within a quarter‑hour". That's still a time phrase but not a specific reference. Could say "in a short cycle". Let's adjust that sentence: "produce a new AI‑generated tee design in a short cycle, while maintaining...". Also "under 15 minutes" maybe okay, but it's a time reference. The rule says no time references like "today", "this week", "recently", "right now", any year. "under 15 minutes" is a duration, not a time reference like "now". I think it's fine. However to be safe, we can say "in a concise cycle". Let's adjust that sentence accordingly.
+I use Midjourney for image generation and Canva for layout. My prompt follows a repeatable formula:
 
-Also "repeat
+```
+[subject], [art style], [color palette], [composition], --no text --no watermark --ar 4:5 --v 6
+```
+
+Example:
+```
+Vintage-style illustration of a tabby cat holding a trowel, flat vector, muted sage green and cream, isolated on white background, centered, minimal detail, --no text --no watermark --ar 4:5
+```
+
+I generate 20 variations per concept. I usually keep three. I never use the first image that looks "okay." The difference between a design that sits idle and one that sells is often the fourth or fifth revision.
+
+## 3. Prep the file for print-on-demand
+
+Print-on-demand vendors require specific file specs. I export my final AI upscale at:
+
+- **4500 x 5400 pixels**
+- **300 DPI**
+- **PNG with transparent background**
+- **sRGB color profile**
+
+I remove the background using Remove.bg or Photoshop’s select-and-mask tool, then I check the edges at 100% zoom. White halos around the artwork look cheap on a heather gray tee, so I clean them manually before uploading.
+
+## 4. Build the Pinterest pin around the mockup
+
+The pin is not the tee file itself. It is a vertical image designed to stop a scroll.
+
+- **Pin size:** 1000 x 1500 pixels (2:3 ratio)
+- **Hero image:** A lifestyle mockup of the tee on a model or hanger, not a flat white-background PNG
+- **Text overlay:** One short line in a bold, readable font. Example: "Garden Cat Tee" or "New Drop: Vintage Garden Graphics"
+- **Brand mark:** Small logo in the bottom corner so repins credit me
+
+I create the pin in Canva using a saved template so I do not redesign the layout from scratch each time. I export as PNG at 1500 pixels on the short side for crisp display on mobile.
+
+## 5. Upload and price for margin
+
+I connect Printify to my Etsy shop (Shopify works the same way). For a standard unisex cotton tee:
+
+- **Base cost:** around $12.50
+- **Shipping:** around $4.00 (charged to buyer)
+- **My retail price:** $24.99
