@@ -1,5 +1,3 @@
-{"type": "bank_bake_reject", "id": "wordpress", "work": "wordpress", "detail": "evergreen draft gate pass nahi hua - freezer skip: Agent pipelines", "ts": "2026-12-27T01:39:08Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5050 -> 4872 chars)", "ts": "2026-12-27T01:40:36Z"}
 {"type": "gate_reject", "id": "bluesky", "work": "bluesky", "detail": "final gate reject (topic: ऑस्ट्रेलिया बनाम न्यूजीलैंड) - post BLOCK", "ts": "2026-12-27T01:40:36Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): ऑस्ट्रेलिया बनाम न्यूजीलैंड", "ts": "2026-12-27T01:40:36Z"}
 {"type": "survival_bake", "id": "bluesky", "work": "bluesky", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agents", "ts": "2026-12-27T01:40:42Z"}
@@ -398,3 +396,5 @@
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-27T05:13:36Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T05:14:03Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-27T05:14:03Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T05:14:24Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-27T05:14:25Z"}

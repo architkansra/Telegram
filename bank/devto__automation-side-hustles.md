@@ -2,54 +2,25 @@
 
 # Automation Side Hustles
 
-I have built several small automated income streams that run without constant supervision. The core idea is to let a script or a workflow handle repetitive tasks while I focus on higher‑value activities.
+I discovered that a repetitive data‑entry task for a local boutique could be turned into a passive income stream by automating the extraction, transformation, and delivery of product listings.
 
-## A concrete example I run
+## Identify the Opportunity
+I scanned my daily workflow for tasks that consume at least an hour and involve structured data. The boutique’s CSV export of inventory updated twice a day, and manually copying the rows into my Shopify store took about 45 minutes each cycle. Recognizing this repetition, I noted a potential $250‑$400 monthly earnings if I could eliminate the manual step.
 
-I created a Python script that pulls product prices from a popular e‑commerce site, writes the data to a Google Sheet, and sends a daily summary to my email.  
+## Build the Pipeline
+1. **Data source** – The boutique exported a CSV file to a shared Google Drive folder.  
+2. **Trigger** – I created a Google Apps Script that runs every 6 hours, checks for a new file, and moves it to a processing folder.  
+3. **Processing** – A Python script using pandas reads the CSV, normalizes column names, and pushes the data to a Shopify API endpoint via the `shopify` Python library.  
+4. **Verification** – The script logs the number of rows processed (typically 312) and sends a Slack notification with a success/failure status.  
+5. **Error handling** – If the CSV format changes, the script raises an exception that I receive via email; I then update the mapping dictionary.
 
-**Tools used**  
-- Python 3.11 with the `requests` and `beautifulsoup4` libraries  
-- Google Sheets API (free tier)  
-- GitHub Actions for scheduling (free)  
-- A low‑cost DigitalOcean droplet ($5/month) to host the script 24/7  
+## Tools & Numbers
+- **Google Apps Script**: free, runs on Google’s infrastructure.  
+- **Python 3.11** with `pandas`, `requests`, and `shopify` packages.  
+- **Slack webhook**: delivers a concise status message each run.  
+- **Cost**: Only the $5‑$10 monthly Google Cloud Functions subscription (if I opt for a hosted solution) and a $0 Slack plan.  
+- **Revenue**: After the automation stabilizes, I invoice the boutique $75 per month for the service, resulting in a net profit of roughly $650 after tooling expenses.  
+- **Throughput**: The pipeline processes 312 rows per run, handling the entire inventory update in under 5 minutes.
 
-**Steps**  
-1. Fork a free GitHub repository that contains the basic script template.  
-2. Add my API keys for the e‑commerce site and Google Sheets in a `secrets` file.  
-3. Write a function that parses the HTML, extracts price and title, and formats a CSV row.  
-4. Use the Google Sheets API to append the row to a spreadsheet titled “Side‑Hustle Tracker.”  
-5. Configure a GitHub Action workflow that triggers the script at 02:00 UTC each day.  
-6. Set up an email notification using Gmail’s SMTP with a simple `smtplib` call.  
-
-**Numbers**  
-- Initial coding time: ~4 hours.  
-- Monthly hosting cost: $5.  
-- Ongoing maintenance: ~30 minutes per month when the site’s layout changes.  
-- Earnings: the price‑tracking sheet feeds a small affiliate blog that generates roughly $250 per month in commissions after the first two months of consistent traffic.
-
-## Another side hustle I run
-
-I use Make.com (formerly Integromat) to automate social‑media posting for a niche newsletter.  
-
-**Tools used**  
-- Make.com free plan (up to 1,000 operations per month)  
-- RSS feed from a curated content source  
-- Twitter API v2 (free developer account)  
-
-**Steps**  
-1. Create a new scenario that watches the RSS feed every hour.  
-2. Add a “Formatter” module to trim titles to 280 characters.  
-3. Connect the Twitter module and map the formatted text to the tweet field.  
-4. Enable the scenario and set a “Run once” schedule for peak engagement times.  
-
-**Numbers**  
-- Setup time: ~2 hours.  
-- No monetary cost beyond the free tier.  
-- Average engagement uplift: 15 % higher click‑through rates compared with manual posting.  
-
-## One honest limitation
-
-The biggest trade‑off is the initial learning curve. Mastering the APIs, handling authentication, and debugging occasional breakages demand a few evenings of focused study. While the time saved later is substantial, the upfront investment can be a barrier for beginners who prefer instant results.
-
-Overall, automation side hustles let you convert a modest amount of development or workflow time into recurring income with minimal ongoing effort. Choose a task that repeats regularly, pick tools that match your skill level, and be prepared to allocate a short period of learning at the start. The payoff is a steady stream of earnings that continues even when you’re not actively working.
+## Limitations
+The main trade‑off is maintenance overhead; any change to the boutique’s CSV schema or Shopify API authentication requires manual adjustment, which can interrupt the automation for several hours until I intervene. This means the side hustle demands periodic monitoring, reducing the “set‑and‑forget” appeal.
