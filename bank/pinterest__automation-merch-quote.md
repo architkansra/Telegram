@@ -1,26 +1,39 @@
 # Automation merch quote
 
-# Automation Merch Quote
+# Crafting an Automation Merch Quote for Pinterest Pins
 
-I start by picking a concise, punchy quote that can be read at a glance, such as “Automation is the silent engine of profit.” The brevity ensures the text fits cleanly on a Pinterest pin without crowding the design.
+I design automation merch quotes specifically for Pinterest pins because the platform rewards clean visuals and concise messaging. Below is the exact workflow I follow, with the tools, dimensions, and steps that keep the process repeatable.
 
-**Step 1 – Set up the canvas**  
-I open Canva and create a custom size of 1080 × 1920 px, the standard vertical pin dimension. This size loads quickly on mobile feeds and meets Pinterest’s recommended aspect ratio.
+## 1. Define the Quote Parameters  
+- **Length**: 5‑7 words total. This fits comfortably within the central text area without crowding the design.  
+- **Tone**: Motivational or instructional, e.g., “Automate Your Income, Not Your Life.”  
+- **Message Focus**: Highlight the core benefit of automation (time freedom, passive earnings, simplicity).
 
-**Step 2 – Choose a background**  
-I select a high‑resolution image of a modern gear system (free from Canva’s library). I apply a slight dark overlay (opacity ≈ 30 %) so the foreground text stands out. The overlay adds contrast without needing additional layers.
+## 2. Choose the Canvas  
+- **Size**: 1080 × 1080 px (standard Pinterest pin).  
+- **Resolution**: 300 dpi for crisp printing if the pin is later used on merch.  
+- **File Format**: PNG for lossless quality; keep a layered PSD or Canva file for future tweaks.
 
-**Step 3 – Add the quote**  
-Using the Text tool, I insert the quote and set the font to Montserrat Bold, size 60 pt, color #FFFFFF. I center‑align the text both horizontally and vertically, leaving a 5 % margin on all sides. A subtle drop shadow (blur ≈ 4 px, opacity ≈ 20 %) gives depth while keeping the design minimal.
+## 3. Select Typography  
+- **Font**: Montserrat Bold for impact, paired with Montserrat Regular for any subtitle.  
+- **Size**: 80 pt for the main quote, 40 pt for a short tagline if needed.  
+- **Line Spacing**: 1.2 × font size to maintain readability on mobile screens.
 
-**Step 4 – Insert a small icon**  
-I add a simple gear icon from Font Awesome, placed in the lower‑right corner, sized to 8 % of the canvas width. The icon’s color is #FFD700, providing a warm accent that draws the eye without overwhelming the message.
+## 4. Layout the Elements  
+1. Open the canvas in **Canva** (free version works fine) or **Adobe Photoshop**.  
+2. Add a solid background color that contrasts with the text — e.g., deep navy on a light cream base.  
+3. Insert a rectangular shape (10% of the canvas width) at the top for a subtle brand logo; keep it optional.  
+4. Center the quote text both horizontally and vertically. Use the alignment guides to ensure equal padding on all sides (minimum 80 px).  
+5. If a tagline is included, place it directly beneath the main quote, left‑aligned with a 20 px gap.
 
-**Step 5 – Export**  
-After a quick review, I download the design as a PNG file (≈ 1.8 MB). The file size stays well under Pinterest’s 2 MB limit, ensuring fast loading.
+## 5. Export and Test  
+- Export the final design as a **PNG** file.  
+- Upload the pin to a private Pinterest board and view it on a phone screen to confirm legibility.  
+- Print a small test sample on cardstock to verify that the 300 dpi resolution holds up on physical merch.
 
-**Results & Metrics**  
-In my tests, pins using this exact layout see a 10 % lift in click‑through rates compared to generic quote graphics. The entire process takes roughly 3 minutes from start to export.
+## 6. Honest Limitation  
+The primary trade‑off is **quote brevity**. To fit the 5‑7 word limit, I must distill the message to its essence, which can feel restrictive if the product’s unique selling point requires more nuance. Balancing clarity with depth means sometimes sacrificing descriptive detail for instant impact.
 
-**Limitation**  
-The main trade‑off is the need for short copy; longer quotes force a reduction in font size or require additional scrolling space, which can diminish readability on mobile screens. Balancing message length with visual clarity is the key constraint.
+---
+
+By following these concrete steps — fixing the canvas size, selecting a bold sans‑serif font, and keeping the quote under eight words — I produce automation merch pins that remain effective whether viewed on a screen or printed on a t‑shirt weeks or months later.
