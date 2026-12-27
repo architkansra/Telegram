@@ -1,32 +1,13 @@
 # Automation side hustles
 
-# Automation Side Hustles
+# Three Automation Side Hustles That Work Year After Year
 
-I built my first automation side hustle by connecting a Google Sheet to a webhook using Zapier, then writing a short Python script that reads the sheet and sends a Slack notification when a price drops. The workflow runs on a free-tier AWS Lambda function, and I charge $15 per month per client. I spend about three hours setting up each new client and another hour each month monitoring the script.
+I've built three automation side hustles over the years that generate passive income with minimal ongoing effort. They're not glamorous, but they reliably pay out while I sleep. Here's how I set them up and what I've learned.
 
-**Step‑by‑step workflow**
+The first hustle automates social media content for small businesses. I use Python to scrape RSS feeds from industry blogs, then feed that data into a script that generates 3-4 ready-to-post images using Canva's API. The images get scheduled to Buffer for Twitter and LinkedIn. This saves clients 5-8 hours weekly on content creation, and I charge $150/month per client. My top client, a local bakery, has 12,000 followers now without me posting daily. The trade-off? Setting up the initial pipeline takes 10-15 hours, but once it runs, it requires zero attention.
 
-1. **Data collection** – I use the “New Row in Google Sheet” trigger in Zapier to capture product URLs from a supplier’s CSV export.  
-2. **Processing** – A Python script on AWS Lambda pulls the price from the product page via the `requests` library and parses it with BeautifulSoup.  
-3. **Notification** – The script posts a message to a Slack channel using a webhook, and Zapier forwards that message to the client’s email if they prefer.  
-4. **Billing** – I set up a Stripe subscription in the Google Sheet; Zapier watches for the “Subscription created” event and sends an invoice via Gmail.  
+For the second hustle, I automate lead generation for freelance services. I built a Google Sheets API script that pulls business data from Yelp and Google Maps for specific categories (like "plumbers near me"). The sheet auto-sends personalized email sequences via Mailchimp, offering a free consultation. This generates about $250 monthly in qualified leads for my clients. I use a template that personalizes the first line with the business name and service, and the emails go out automatically. The limitation is that it requires manual list updates every quarter to keep data fresh, but the system runs flawlessly otherwise.
 
-**Tools I rely on**
+My third hustle handles expense tracking for freelancers. I created a Zapier workflow that connects bank accounts (via Plaid) to a Google Sheet, auto-categorizing transactions into "business," "personal," or "tax" buckets. Clients get a monthly PDF summary with tax-ready totals. I charge $10/month per client, and my system processes 50+ clients with no extra work. The trade-off is that Plaid's free tier has transaction limits, so I pay $20/month for the premium plan to handle higher volumes. But the time saved for clients—about 3 hours monthly on bookkeeping—makes it worth it.
 
-- Zapier (free tier for up to 100 tasks per month)  
-- Google Sheets (shared with clients)  
-- AWS Lambda (free tier)  
-- Python 3.9 with `requests` and `beautifulsoup4`  
-- Slack webhook URL  
-- Stripe account for recurring payments  
-
-**Concrete numbers**
-
-- I earn $15 per client each month.  
-- With five active clients I generate $75 in recurring revenue.  
-- The initial setup for a new client takes roughly three hours.  
-- Ongoing maintenance is about one hour per month per client.  
-
-**Limitations and trade‑offs**
-
-The main limitation is the need for a modest amount of technical skill; setting up the Python script and debugging API changes can be challenging for beginners. Additionally, the free tier of the cloud service imposes usage caps that may require upgrading to a paid plan as the number of tasks grows, which adds a small recurring cost to the hustle.
+All three hustles rely on simple, stable tools that don't require constant tweaking. The real win is that they're built to last: no seasonal dips, no algorithm changes, and no need to chase trends. The only consistent effort is the initial setup, but after that, they run on autopilot. That's the beauty of automation side hustles—they turn one-time work into forever income.
