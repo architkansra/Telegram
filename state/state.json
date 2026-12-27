@@ -50,11 +50,11 @@
   "last_commit": "c3fed0978705cf7527972594b46e7a906d82b393",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "How AI Is Changing KPMG\u2019s Auditing Process - WSJ",
-    "until": 0,
-    "started_by": "devto",
+    "topic": "Claim: AI May Peak In The Next Three Years - Forbes",
+    "until": 1798412525.3226595,
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
