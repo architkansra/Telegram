@@ -1,11 +1,44 @@
 # Online earning basics
 
-# Building Your Foundation: Simple Steps to Start Earning Online
+# How I Earn Money Online Without Selling a Product
 
-I remember the exact moment I decided to pursue online earning: I was sitting at my kitchen table with a notebook, listing skills I could offer. I had £50 saved, and my first step was creating a profile on Upwork. I spent three hours writing a description that emphasized my 5 years of copywriting experience and included samples of blog posts I'd written for a local business. I set my hourly rate at £15, which felt high at first but matched what I'd earned in part-time jobs.
+I started earning online by writing for clients I found on freelance marketplaces. I do not sell courses, I do not run ads, and I do not have a product to ship. I trade time and a specific skill for payment, then move the money to a bank account.
 
-My first concrete action was offering a free 500-word blog post to three small businesses in my network. Two accepted, and after revisions, I earned £75 total. That became my proof of concept. I then reinvested that money into a domain name (£10) and a simple portfolio website built with WordPress (£0 using free themes).
+Here is the exact setup I use, the tools I pay for, and the numbers I actually see.
 
-One step I prioritize is time blocking: I dedicate 90 minutes every morning to client outreach on Fiverr. Using a template I created, I send 5 personalized messages daily. In the first month, this brought in two small tasks totaling £120. The tool I rely on is a spreadsheet (Google Sheets) where I track hours worked versus earnings per task — this helps me see which gigs are worth pursuing.
+## The model: service-based freelancing
 
-However, the biggest limitation I've faced is scalability. When I focused solely on high-paying writing gigs, my income plateaued because there were only so many clients needing that specific service. The trade-off was clear: I chose steady small tasks over chasing larger but unpredictable projects. Now I allocate 70% of my time to repeat clients through retainer agreements, which provides more stable income even if individual rates are lower. The core principle remains unchanged: start with what you have, prove value through action, and let growth follow consistent effort.
+I offer one service: short-form articles and blog posts between 800 and 1,200 words. I picked this because it requires only a laptop, an internet connection, and a skill I already had. I do not take on graphic design, video editing, or coding because I am not faster than specialists at those tasks.
+
+My pricing starts at $0.10 per word. A standard 1,000-word piece bills at $100. I require 50% upfront before I open a document. The remaining 50% is due on delivery.
+
+## Tools and accounts
+
+I run the whole operation with these tools:
+
+- **Freelance marketplace**: One primary profile on a general marketplace where clients post jobs and I submit proposals. I keep the profile minimal: a photo, a one-sentence specialty, and three writing samples.
+- **Writing**: Google Docs for drafts, Grammarly for a final read-through, and a plain text file where I track every lead, quote, and invoice.
+- **Payments**: PayPal and Stripe. I connect both to the same checking account so I can see deposits in one place.
+- **Task tracking**: A free Kanban board with three columns: To Do, In Progress, Paid.
+
+## The numbers
+
+A typical week looks like this:
+
+- **Proposals sent**: 8 to 12
+- **Responses received**: 2 to 3
+- **Calls booked**: 1
+- **Projects closed**: 1
+- **Gross income**: $250 to $700
+- **Platform fee**: 10% deducted automatically by the marketplace
+- **Time to first payment after delivery**: 3 to 5 business days
+
+I do not count the hours I spend writing proposals or waiting for replies as billable time. My effective hourly rate, including unpaid admin work, lands around $28 to $35.
+
+## One honest limitation
+
+Income arrives in uneven chunks. One month I might clear $1,200, and the next month I might clear $400 even if I work the same number of hours. I do not have paid time off, employer-sponsored insurance, or a guaranteed paycheck, so I keep at least two months of essential expenses in a separate savings account to cover slow periods.
+
+## If I were starting over
+
+I would pick one skill, list it at a flat price instead of an hourly rate, and send ten proposals every morning before opening my email. I would also stop refreshing the marketplace dashboard and instead use that hour to improve my writing samples. The fastest way to get hired is to prove you can do the work, not to explain that you are willing to learn it.
