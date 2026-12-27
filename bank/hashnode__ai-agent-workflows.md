@@ -1,70 +1,94 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: A Practitioner’s Guide to Automation That Actually Works
+# Building AI Agent Workflows That Actually Work: A Practitioner’s Guide
 
-When I first started experimenting with AI agents, I treated them like magic boxes. You feed them a prompt, and out comes a perfect result. In reality, building a robust AI agent workflow is less about magic and more about engineering. It’s about creating a chain of logic where one step hands off context to the next, and where failures are caught before they cascade into nonsense.
+When I first started experimenting with AI agents, I treated them like magic boxes. You put a prompt in, and a perfect, structured output came out. It worked in isolation. But the moment I tried to chain these agents together to handle real-world tasks—like scraping a website, analyzing the data, and writing a report—the whole system collapsed. The hallucinations compounded. The context window overflowed. The costs skyrocketed.
 
-If you want to build systems that don’t just "kind of work" but actually handle real-world complexity, you need to move beyond simple chatbots. You need structured workflows. Here is how I approach building them, the tools I use, and the one major trade-off you have to accept.
+I learned that building an AI agent workflow isn’t about writing the smartest prompt. It’s about designing a robust, fault-tolerant pipeline. Here is how I structure my workflows now, using tools like LangChain and custom Python scripts, and why I prioritize deterministic steps over pure creativity.
 
-## The Core Concept: From Linear to Graph
+## 1. The Core Principle: Decompose, Don’t Delegate
 
-Most beginners start with a linear chain: Input -> LLM -> Output. This works for simple tasks like summarizing a text. But an agent needs to make decisions. It needs to look at data, decide if it has enough information, call a tool, and then refine the answer.
+The biggest mistake beginners make is asking a single LLM to "Do everything." An agent should not be a generalist; it should be a specialist in a narrow task. I break every complex workflow into three distinct phases: **Perception**, **Reasoning**, and **Action**.
 
-I structure my workflows as a Directed Acyclic Graph (DAG). Think of it as a flowchart where nodes are actions (like "search the web" or "query a database") and edges are the flow of data between them. This allows for parallel processing and conditional branching. If the first tool call fails, the agent can retry or switch strategies without starting from scratch.
+*   **Perception:** Gathering data. This might mean reading a PDF, querying a database, or scraping a webpage.
+*   **Reasoning:** Analyzing the data. This is where the LLM thinks, compares, and decides.
+*   **Action:** Executing a task. This involves writing code, sending an email, or updating a CRM.
 
-## Essential Tools in the Stack
+By separating these, I can swap out the LLM for the reasoning phase without breaking the data collection or the execution logic.
 
-You don’t need to build everything from scratch. The ecosystem has matured significantly. Here is my standard stack for building these workflows:
+## 2. Tool Selection: Keeping It Simple
 
-1.  **Framework:** I use **LangGraph** (built on top of LangChain) for orchestration. It gives you explicit control over the state of the conversation and the ability to define cycles (loops) in the agent’s logic. Unlike simpler frameworks, LangGraph allows you to pause execution, save state, and resume later, which is crucial for long-running tasks.
-2.  **LLM Provider:** I rely on **OpenAI** for their GPT-4o models due to their strong reasoning capabilities and consistent API performance. For cheaper, faster tasks, I switch to **Anthropic’s Claude** via their API, as it often handles long context windows more efficiently.
-3.  **Memory:** I use **Redis** for short-term memory storage. It’s fast, reliable, and easy to integrate. For long-term memory, I store embeddings in **Pinecone** or **Weaviate**, allowing the agent to retrieve relevant past interactions or documents.
-4.  **Tool Execution:** I define tools using **Pydantic** models for strict input validation. This ensures that when the LLM decides to call a function, the arguments it passes are valid, reducing errors.
+You don’t need a heavy framework like LangGraph for every project. For most workflows, I stick to a simple Python script with a few key libraries:
 
-## Step-by-Step: Building a Research Agent
+*   **LangChain:** For chaining prompts and managing context. It’s the industry standard for a reason—it handles the messy parts of token management and prompt formatting.
+*   **Pydantic:** For structured output. LLMs are notorious for returning malformed JSON. Pydantic models force the LLM to return data in a specific schema, which makes parsing reliable.
+*   **Requests or HTTPX:** For external API calls. Don’t let the LLM make direct HTTP calls unless necessary. It’s safer to have your code handle the API requests and pass the results to the LLM.
 
-Let’s walk through building a simple research agent that gathers information, synthesizes it, and outputs a report.
+## 3. Step-by-Step Workflow Construction
 
-### Step 1: Define the State
+Let’s build a practical example: An agent that monitors a news site, extracts relevant articles, and summarizes them for a newsletter.
 
-In LangGraph, you define a state schema. This state carries information through the entire workflow. For a research agent, the state might include:
-*   `query`: The initial user question.
-*   `steps`: A list of actions taken so far.
-*   `findings`: A collection of data points.
-*   `draft`: The current state of the report.
+### Step 1: Data Ingestion (The Perception Layer)
 
-### Step 2: Create the Nodes
+I start with a simple Python script that scrapes the target website. I use `BeautifulSoup` for HTML parsing. The key here is to clean the data *before* it reaches the LLM. LLMs are expensive and slow; sending them raw HTML is wasteful.
 
-Each node is a function that takes the current state and returns an updated state.
+```python
+import requests
+from bs4 import BeautifulSoup
 
-*   **Search Node:** Uses a tool like **Tavily** or **Google Search** to find relevant URLs. It updates the `findings` list with the raw data.
-*   **Synthesize Node:** Takes the `findings` and the original `query`, then calls the LLM to draft a section of the report. It updates the `draft`.
-*   **Critique Node:** Checks if the draft meets certain criteria (e.g., word count, clarity). If not, it loops back to the Search Node.
+def fetch_article(url):
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    # Extract only the main content, not the nav or ads
+    content = soup.find('div', class_='article-body').get_text()
+    return content
+```
 
-### Step 3: Define the Edges
+### Step 2: Structured Extraction (The Reasoning Layer)
 
-Edges determine the flow. After the Search Node, you might have a conditional edge: if enough data is gathered, go to Synthesize; otherwise, search again. After Synthesize, the Critique Node decides whether to loop back or finish.
+Now, I pass the cleaned text to an LLM. But I don’t just ask for a summary. I ask for a structured JSON object. This is crucial for downstream processing.
 
-### Step 4: Add Human-in-the-Loop
+```python
+from langchain.prompts import ChatPromptTemplate
+from langchain.chat_models import ChatOpenAI
+from pydantic import BaseModel, Field
 
-One of the most powerful features of LangGraph is the ability to pause the workflow. I often add a checkpoint after the Synthesize Node where a human can review the draft before it’s finalized. This is crucial for high-stakes decisions.
+class ArticleSummary(BaseModel):
+    title: str = Field(description="The headline of the article")
+    key_points: list[str] = Field(description="A list of 3-5 key takeaways")
+    sentiment: str = Field(description="Positive, Negative, or Neutral")
 
-## The Major Trade-off: Latency vs. Accuracy
+# Create a prompt that enforces the schema
+prompt = ChatPromptTemplate.from_template("""
+You are an expert editor. Analyze the following article text and extract the requested information.
+Return ONLY valid JSON matching the schema.
 
-Here is the honest limitation you must accept: **Complex workflows are slow.**
+Text: {content}
+""")
 
-When you chain multiple LLM calls, tool executions, and memory retrievals, the latency adds up. A simple chat response might take 2 seconds. A complex research agent with 5 tool calls and a synthesis step might take 30-60 seconds.
+# Chain it together
+chain = prompt | ChatOpenAI(temperature=0) | ArticleSummary
+result = chain.invoke({"content": fetch_article("https://example.com/article")})
+```
 
-To mitigate this, I use parallelization. Instead of searching for three different keywords sequentially, I run three search tools in parallel. I also use smaller, faster models for intermediate steps (like checking if a URL is relevant) and reserve the expensive, large models for the final synthesis. But you will always trade speed for depth. If you need real-time responses, keep your workflows simple. If you need high-quality, comprehensive results, expect delays.
+Notice the `temperature=0`. For extraction tasks, you want determinism, not creativity. A high temperature might make the LLM invent key points that aren’t in the text.
 
-## Practical Tips for Debugging
+### Step 3: Action and Output (The Execution Layer)
 
-1.  **Log Everything:** Use a structured logger to record every state change. When an agent goes off-track, you can replay the exact sequence of events.
-2.  **Test Tools Independently:** Before integrating a tool into the agent, test it in isolation. Ensure it returns the expected format.
-3.  **Use Temperature Wisely:** Set the LLM temperature low (0.2-0.4) for deterministic tasks like data extraction. Use higher temperatures (0.7-0.9) for creative tasks like drafting content.
+Once I have the structured data, I can do whatever I want with it. I might format it into an HTML email, save it to a database, or push it to a Slack channel. Because the data is structured, this step is predictable and easy to debug.
+
+## 4. Handling Failures: The "Retry" Logic
+
+AI agents are probabilistic. They fail. Sometimes the LLM returns malformed JSON. Sometimes the API times out. My workflow includes a retry mechanism with exponential backoff.
+
+If the JSON parsing fails, I don’t just crash. I log the error, wait a few seconds, and try again. I also include a "fallback" prompt that asks the LLM to correct its own output if it detects a schema violation. This self-correction loop significantly improves reliability.
+
+## 5. One Honest Limitation: Context Window Costs
+
+The biggest trade-off in agent workflows is cost vs. context. As you add more steps and more data to the context, the cost per request increases exponentially. I’ve learned to be ruthless about what I include in the context.
+
+If I’m analyzing a 100-page document, I don’t send the whole document to the LLM. I use a "RAG" (Retrieval-Augmented Generation) approach, where I only send the most relevant chunks. This keeps costs down and reduces hallucinations, but it adds complexity to the retrieval step. You have to balance the accuracy of the retrieval with the simplicity of the workflow.
 
 ## Conclusion
 
-Building AI agent workflows is about creating reliable, repeatable processes. By using frameworks like LangGraph, defining clear states, and leveraging parallel processing, you can build agents that go beyond simple chat. Remember, the trade-off is always latency for accuracy. Start small, test thoroughly, and always keep a human in the loop for critical decisions.
-
-The future of AI isn’t just about better models; it’s about better orchestration. Master the workflow, and you master the agent.
+Building AI agent workflows is less about writing clever prompts and more about engineering a reliable pipeline. By decomposing tasks, enforcing structured outputs, and handling failures gracefully, you can build systems that work consistently. Start simple, test each step in isolation, and only then chain them together. The magic isn’t in the AI; it’s in the architecture.
