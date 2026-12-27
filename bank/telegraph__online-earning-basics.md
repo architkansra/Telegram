@@ -1,29 +1,32 @@
 # Online earning basics
 
-# Building a Sustainable Online Income: Core Principles
+## Practical Steps to Build a Sustainable Online Income
 
-I have built a reliable online income by treating each step as a repeatable process rather than a one‑off experiment.
+I have found that a clear, step‑by‑step approach makes online earning feel manageable and reliable.
 
 **Choose a marketable skill**  
-I selected freelance copywriting because it required only a laptop, an internet connection, and basic editing tools. I assessed demand by searching for “copywriting services” on major platforms and noted the typical rate range.
+I start by listing the abilities I already possess, such as logo design, short‑form copywriting, or basic video editing. I then verify demand on freelance marketplaces; for example, logo design consistently attracts small business owners.
 
 **Create a professional profile**  
-I signed up on a well‑known freelance marketplace, filled the bio with concrete achievements (e.g., “produced 150 blog posts with an average 5‑minute read time”), and uploaded a short portfolio PDF. I set my hourly rate at $12, based on market research and my own cost calculations.
+I set up a profile on a platform like Upwork, using a headline that reads “Experienced Logo Designer – 10+ Portfolio Pieces.” I upload ten high‑quality sample works and write a concise description that highlights my process and turnaround time.
 
-**Set clear pricing and packages**  
-I defined three service tiers: a 300‑word blog post for $30, a 1,000‑word article for $80, and a full‑length landing page package for $250. Each tier includes a specific delivery timeframe (48 hours, 72 hours, 5 days) and a clear list of revisions included.
+**Set clear pricing**  
+My baseline rate is $25 per hour. A typical 3‑hour logo package therefore costs $75. I adjust the rate after receiving positive feedback, raising it to $35 per hour for repeat clients.
 
-**Use a trusted payment processor**  
-I linked my profile to PayPal, which allows instant transfers to my bank account. For larger projects, I request a 30 % deposit upfront via PayPal and the remainder upon completion.
+**Equip yourself with the right tools**  
+I use Canva for rapid mockups, a Wacom tablet for detailed illustration, and a PayPal account to receive payments securely. All tools are free or low‑cost, keeping overhead minimal.
 
-**Track every transaction**  
-I maintain a simple Google Sheet with columns for client name, project description, amount received, payment method, and date received. This spreadsheet lets me calculate weekly earnings, identify the highest‑paying clients, and spot any recurring fees.
+**Market your services**  
+I share my profile link in relevant LinkedIn groups and respond to inquiries within a day. I also offer a limited‑time discount on the first project to encourage initial contact.
 
-**Reinvest strategically**  
-I allocate 20 % of net profit to tools that improve efficiency, such as a premium grammar‑checking subscription and a project‑management app. The remaining 80 % covers living expenses and savings.
+**Deliver and gather feedback**  
+For each project I complete the work within 48 hours, deliver files via Google Drive, and request a review. Positive reviews improve my visibility and allow me to charge higher rates.
 
-**Scale by diversifying sources**  
-Beyond the freelance platform, I publish short how‑to articles on a personal blog, monetize through affiliate links, and offer a monthly retainer package to two long‑term clients. This mix reduces reliance on a single source of income.
+**Scale gradually**  
+After three repeat clients, I increase my hourly rate and add a basic package priced at $120. This step expands my income without a proportional increase in workload.
 
-**Honest limitation**  
-The primary trade‑off is the upfront time investment required to build a client base; earnings remain modest until trust and repeat business are established.
+**Typical earnings**  
+I devote around 6 hours per week to client work, which results in roughly $300 of monthly earnings. The exact amount varies with the number of active projects.
+
+**One honest limitation**  
+The main trade‑off is that income is directly tied to the number of billable hours; without a steady flow of new clients, earnings can decline sharply. This means consistent effort in client acquisition is essential for sustained revenue.
