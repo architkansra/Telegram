@@ -2,39 +2,60 @@
 
 # Zero‑Cost Automation
 
-I have built a handful of zero‑cost automation pipelines that run without any subscription fees. The core idea is to stitch together free tools, write a few lines of code, and let the system handle repetitive steps for me.
+I have built a zero‑cost automation workflow that moves data between services without paying a cent. The whole setup runs on free tiers of widely available tools, and I can share the exact steps I follow.
 
-## Identify the repetitive task  
-The first step is to pick a task that occurs regularly enough to justify automation but not so infrequently that a free service’s limits become a barrier. Common examples include:
+## Choose a trigger
+The first step is to pick an event that happens automatically and is free to monitor. I use a Google Form to capture new sign‑ups. Every time a respondent submits the form, Google Forms creates a new row in a linked Google Sheet. This row addition is the trigger for the rest of the workflow.
 
-* Adding new rows from a Google Form to a spreadsheet  
-* Sending a confirmation email when a form is submitted  
-* Pulling a daily sales figure from a website and appending it to a Google Sheet  
+## Create the automation script
+I write a short Google Apps Script that runs whenever a new row appears. The script lives in the same spreadsheet and costs nothing.
 
-## Choose a free trigger source  
-I often use Google Forms, Typeform, or a simple RSS feed as the trigger. All of these provide webhook or API access at no charge. For email‑based triggers, Gmail’s “filter and forward” feature can push a message onto a Pub/Sub topic without any cost.
+```javascript
+function onFormSubmit(e) {
+  var email = e.values[2];          // column C holds the email address
+  var name  = e.values[1];          // column B holds the name
+  MailApp.sendEmail(email,
+    "Welcome " + name,
+    "Thanks for signing up! You are now on our list."
+  );
+}
+```
 
-## Build the workflow with a free orchestrator  
+The function is attached to the spreadsheet via **Extensions → Apps Script → Triggers → Add Trigger → onFormSubmit → From spreadsheet → On form submit**. The free quota of Google Apps Script (90 minutes per day) is more than enough for thousands of submissions each month.
 
-1. **n8n (community edition)** – I self‑host n8n on a low‑cost VPS (the VPS itself costs a few dollars per month, but the n8n software is free). The interface lets me drag‑and‑drop nodes such as “Google Forms”, “HTTP Request”, “Google Sheets”, and “Email”. A typical workflow I created takes about 5 minutes to assemble.  
+## Add a second action
+After sending the email, I want the new subscriber to appear in a Slack channel. I create an incoming webhook URL in Slack (free) and add a second line to the script:
 
-2. **GitHub Actions** – For script‑heavy tasks, I write a short Python or JavaScript file that performs the needed logic (e.g., parsing a CSV, making an API call, updating a sheet). I store the file in a repository and enable the free tier of GitHub Actions, which grants 2 000 minute runs per month. A single run usually consumes less than 30 seconds, so I can schedule it hourly or daily without hitting the limit.  
+```javascript
+var slackUrl = "https://hooks.slack.com/services/XXXXX/XXXXX/XXXXX";
+var payload = {
+  text: ":handshake: New subscriber: " + name + " (" + email + ")"
+};
+UrlFetchApp.fetch(slackUrl, {
+  method: "post",
+  contentType: "application/json",
+  payload: JSON.stringify(payload)
+});
+```
 
-3. **Google Apps Script** – When the data lives entirely in Google Workspace, a simple Apps Script attached to a Sheet can watch for new rows and fire a webhook. The script runs on Google’s free servers and can execute up to 90 seconds per run, which is ample for most lookup‑and‑write operations.
+Both the email and Slack steps run in under a second each, well within the free execution limits.
 
-## Concrete example  
-I needed to capture every new lead from a Typeform survey and add it to a Airtable base. Here’s how I did it:
+## Optional: Chain multiple services
+If you need to move data to another service, you can add more actions in the same script or create a separate script that reads the new row and calls additional APIs. For example, I have a second script that posts the same information to a free Twitter account via the Twitter API v2 (the free tier allows up to 500 tweets per month). The steps are identical: obtain a bearer token, make a POST request, and handle the response.
 
-1. **Trigger** – Typeform’s webhook URL points to an n8n “Webhook” node.  
-2. **Transform** – The n8n “JSON” node extracts the fields I care about (name, email, company).  
-3. **Action** – An n8n “Airtable” node writes the record to the appropriate table.  
+## Test the workflow
+I always test with a dummy entry. I fill the form with my own email, watch the email arrive, check the Slack channel, and verify the row was added correctly. The whole process takes less than five minutes from start to finish.
 
-The entire workflow was live within 10 minutes, and I have processed over 1 200 leads without paying a single cent for the automation platform itself.
+## One honest limitation
+The free Google Apps Script quota caps the total execution time at 90 minutes per day. If you anticipate more than a few hundred submissions per day, you will need to split the workload across multiple triggers or consider a self‑hosted solution such as n8n, which requires a server but still incurs no monetary cost. This trade‑off means you must monitor usage to avoid sudden failures.
 
-## One honest limitation  
-The free tiers impose hard caps on the number of executions or the frequency of runs. For high‑volume tasks — say, processing thousands of entries per day — I must either split the workload across multiple free accounts or accept a modest delay while the system catches up. This trade‑off means I sometimes schedule the automation to run every hour rather than every minute, which adds a small latency to the end‑to‑end process.
+## Summary of tools and steps
+- **Trigger:** Google Form → Google Sheet (free)
+- **Script engine:** Google Apps Script (free quota)
+- **Email:** Gmail (free with a Google account)
+- **Chat:** Slack incoming webhook (free)
+- **Optional tweet:** Twitter API v2 free tier
+- **Setup time:** ~5 minutes for a basic version
+- **Monthly cost:** $0
 
-## Why it works  
-Because each component is either open‑source or offers a generous free tier, the total cost of the automation itself stays at zero. The only recurring expense is the optional VPS that hosts self‑hosted tools, and even that can be avoided by using purely cloud‑based free services.
-
-By selecting the right trigger, using a free orch
+By sticking to free tiers and a few lines of code, I keep the automation running without any subscription fees. The only constraint is the daily execution limit of the script engine, which I manage by
