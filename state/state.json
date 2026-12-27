@@ -33,20 +33,14 @@
   "last_commit": "d4980c6224f1acedf22f63f433f38a7749df9d94",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Filling arbitrary shapes with non-overlapping procedural floral patterns",
+    "topic": "Best AI Code Review Tools in 2026: Cubic, Copilot, CodeRabbit, Qodo and more - MarkTechPost",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "devto",
     "used_by": [
-      "telegraph"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "fear-among-doctors-after-ai-found-to-abandon-medical-advice-": 1798280768.967373,
-    "cybersecurity-stocks-rally-up-to-72-in-a-month-on-ai-threat-": 1798281068.4654226,
-    "slowing-it-is-extremely-naive-won-t-ever-work-expert-on-ai-t": 1798281559.5794597,
-    "h-1b-registrations-plunge-infosys-tcs": 1798281795.1106389,
-    "still-no-signs-of-the-great-ai-job-apocalypse-forbes": 1798283403.796964,
-    "sydney-sixers-vs-brisbane-heat-standings": 1798283681.2402093,
     "monetizing-model-context-protocol-mcp-how-to-build-and-sell-": 1798284189.9005082,
     "dgrid-ai-price-today-dgai-to-usd-live-price-marketcap-and-ch": 1798285082.9009235,
     "el-ni-o-southern-oscillation": 1798285833.946834,
@@ -109,7 +103,8 @@
     "cmg-to-unveil-new-ai-technologies-for-media-and-broadcasting": 1798359947.628802,
     "ai-driven-cyberattacks-in-india-cut-across-sectors-in-2026-b": 1798366090.057257,
     "union-education-minister-pitches-lifelong-learning-as-ai-pos": 1798366343.880409,
-    "filling-arbitrary-shapes-with-non-overlapping-procedural-flo": 1798367119.8861926
+    "filling-arbitrary-shapes-with-non-overlapping-procedural-flo": 1798367119.8861926,
+    "best-ai-code-review-tools-in-2026-cubic-copilot-coderabbit-q": 1798370511.5026102
   },
   "warmup": {
     "last_run": "2026-12-27 10:27",
