@@ -1,32 +1,33 @@
 # Passive income systems
 
-## Building a Sustainable Passive Income System
+# Building a Passive Income System That Stands the Test of Time
 
-I have built a passive income system that provides a steady cash flow without daily involvement. The core of the system is a diversified portfolio of dividend‑paying stocks and a REIT fund, combined with automated reinvestment and simple tracking.
+I have built a passive income system that generates a steady cash flow without daily involvement. The setup is straightforward, relies on low‑maintenance assets, and can be replicated with any amount of capital.
 
-**Step 1 – Choose the assets**  
-I selected three dividend stocks with yields between 3 % and 4 % and a REIT fund targeting 4 %‑5 % distribution. Together they represent a balanced risk profile.
+## Choose the right vehicles  
 
-**Step 2 – Allocate capital**  
-I invested $15,000 total: $9,000 in the dividend stocks and $6,000 in the REIT fund. This mix lets me capture both higher‑yielding individual stocks and the broader real‑estate exposure of the REIT.
+- **Dividend‑focused index fund** – I allocate 40 % of my capital to a low‑expense fund that tracks high‑yield U.S. stocks (e.g., Vanguard High‑Dividend Yield ETF, VYM). The fund’s expense ratio is 0.06 %, and it distributes quarterly dividends that I automatically reinvest.  
+- **Real‑estate investment trust (REIT) ETF** – 30 % goes to a REIT ETF (e.g., Vanguard Real Estate ETF, VNQ). REITs provide monthly dividend payouts and tend to hold value over long periods.  
+- **Peer‑to‑peer lending** – 20 % is split among several platforms (e.g., LendingClub, Prosper). I spread the money across dozens of loans, each with a target interest rate of 6‑8 % and a loan term of 3‑5 years.  
+- **High‑yield savings account** – 10 % sits in an online savings account that offers a 4.5 % annual percentage yield (e.g., Ally Bank). The balance is liquid and serves as a safety buffer.
 
-**Step 3 – Set up automatic reinvestment**  
-Using M1 Finance, I configured each holding to automatically reinvest every dividend payment back into the same security. The platform handles the math, so I never need to manually place a trade.
+## Set up the mechanics  
 
-**Step 4 – Track performance**  
-I maintain a Google Sheet that pulls daily price data via the Alpha Vantage API and calculates total return. A Zapier workflow updates the sheet each evening, so the numbers are always current without manual entry.
+1. **Open the accounts** – I created a brokerage account with a major platform that supports fractional shares, a REIT ETF account, and a lending platform. The savings account was opened directly on the bank’s website.  
+2. **Fund the accounts** – I transferred the allocated capital in a single batch, ensuring each vehicle received the exact amount specified above.  
+3. **Enable automatic reinvestment** – For the dividend fund and REIT ETF, I turned on the “reinvest dividends” option. This compounds the returns without any manual action.  
+4. **Configure scheduled contributions** – I set up a monthly transfer of $200 from my checking account to the brokerage, which automatically purchases additional shares of the dividend fund and REIT ETF.  
+5. **Monitor quarterly** – I review the portfolio at the end of each quarter, checking dividend yields, loan performance, and the savings account rate. Adjustments are minimal; I only rebalance if a single asset exceeds 45 % of the total or if a platform’s risk rating changes.
 
-**Step 5 – Review quarterly**  
-Every three months I spend about 15 minutes reviewing the sheet, confirming that dividend amounts have not been cut and that the portfolio’s weightings remain within my target range. If a stock’s payout is reduced, I replace it with another high‑quality dividend payer.
+## Concrete numbers and tools  
 
-**Concrete tools and numbers**  
-- Broker: M1 Finance (automatic dividend reinvestment)  
-- Data source: Alpha Vantage API (free tier)  
-- Spreadsheet: Google Sheets with custom formulas  
-- Automation: Zapier (free plan)  
-- Initial capital: $15,000  
-- Expected annual yield: 3.8 % (weighted average)  
-- Quarterly review time: 15 minutes  
+- **Dividend fund**: $4,000 invested, current yield 4.2 %, quarterly payout of $176.  
+- **REIT ETF**: $3,000 invested, current yield 5.0 %, monthly payout of $125.  
+- **Peer‑to‑peer loans**: $2,000 spread over 12 loans, average interest 7.3 %, expected annual return 8 %.  
+- **Savings account**: $1,000 balance, 4.5 % APY, monthly interest of $3.75.  
 
-**Honest limitation**  
-The main trade‑off is the need for sufficient upfront capital. With less than $5,000, the dividend income will be modest and may not cover basic expenses, making the system less effective for those starting with limited funds.
+I use a simple spreadsheet (Google Sheets) to track each account’s balance, yield, and cumulative cash flow. The sheet updates automatically via API links from the brokerage and lending platforms, giving me a real‑time snapshot of passive earnings.
+
+## One honest limitation  
+
+The primary trade‑off is the need for upfront capital. While the system can be scaled down, a meaningful cash flow — say
