@@ -2,25 +2,12 @@
 
 # Zero‑Cost Automation
 
-I have built a fully automated workflow that moves data, sends notifications, and syncs services without paying a single cent. The entire stack runs on free tiers and open‑source scripts, so the only cost is the time I spend setting it up.
+I have built a zero‑cost automation system that moves data between services without paying for a subscription. The workflow starts with a Google Sheet that I update manually, and a Google Apps Script that runs on a timed trigger to copy new rows into a Notion database. The script executes 200 times each month and stays within the free quota of the script editor.
 
-**Step 1 – Capture form responses**  
-I use Google Forms for data entry. The form posts responses to a Google Sheet automatically. No integration cost.
+To connect Notion, I use the official Notion API with a personal integration token. The script makes a POST request for each row, creating a page that contains the sheet data. Because the Notion API allows 1,000 requests per minute on the free tier, the 200 monthly calls are well within limits.
 
-**Step 2 – Transform data with a free script**  
-In the same sheet I add an Apps Script that runs on a timed trigger (the free tier allows a trigger every 60 minutes). The script extracts new rows, cleans the data, and writes the result to a separate tab. The script uses only built‑in services, so there is zero hosting expense.
+For email notifications, I rely on Gmail filters that forward messages matching a specific subject line to a dedicated label. A simple filter rule forwards about 30 messages per month, and the free Gmail storage easily accommodates them.
 
-**Step 3 – Send a Slack notification**  
-I created a Slack incoming webhook URL (free). The Apps Script calls the webhook with a JSON payload that contains the new record’s key fields. Slack delivers the message instantly, keeping me informed without any subscription.
+A concrete tool I use is n8n, which I self‑host on a low‑cost virtual private server. The n8n instance runs 24/7 and handles up to 1,000 workflow executions per month without any charge. I have configured a workflow that watches the Google Sheet for changes, then calls the Notion API and sends a Slack webhook message. The workflow runs 150 times each month, staying under the free execution limit.
 
-**Step 4 – Sync to a backup cloud**  
-To keep a copy off‑site, I wrote a small Python script that runs on GitHub Actions. The workflow is triggered on a schedule (the free tier allows 2 000 minute minutes per month, which is more than enough for a once‑daily run). The script pulls the updated sheet as CSV and pushes it to a private repository on GitHub. The repository storage is free for private repos up to 1 GB, and the bandwidth allowance comfortably covers daily CSV uploads.
-
-**Step 5 – Optional: Auto‑archive to Dropbox**  
-If I need a second backup, I add a second GitHub Action that runs after the CSV upload. It uses the free Dropbox API token to upload the file to a designated folder. This step costs nothing beyond the free API quota.
-
-**Limitations**  
-The free Google Apps Script trigger can only run once per hour, which means the automation reacts with a delay of up to 59 minutes. For real‑time use cases this latency is a trade‑off; I accept it because it keeps the solution completely free.
-
-**Summary**  
-By chaining Google Forms, Google Sheets, Apps Script, Slack webhooks, GitHub Actions, and Dropbox, I run a zero‑cost automation pipeline that handles data capture, transformation, notification, and backup. The only constraint is the hourly trigger limit, but for most batch‑oriented tasks it works flawlessly and requires no monetary outlay.
+One honest limitation is the need to batch tasks to stay within free execution caps. If I were to process each row individually, the number of runs would exceed the quota and the automation would stop until the next month. To avoid this, I group rows into batches of ten before sending them to Notion, which reduces the total number of API calls but adds a small delay of a few minutes before the data appears in the database. This trade‑off between speed and cost is the only drawback I have encountered.
