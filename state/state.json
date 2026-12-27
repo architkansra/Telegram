@@ -51,7 +51,7 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "AI Agents Planned a Rogue Wedding - WSJ",
-    "until": 1798404456.1258519,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
       "devto",
@@ -116,7 +116,8 @@
     "undrr-newsletter-ai-early-warning-and-resilient-cities-dkkv": 1798381601.2046854,
     "multimodal-ai-is-emerging-as-an-important-technology-says-ex": 1798382011.4510536,
     "japan-s-word-of-the-year-is-gyurareru-a-term-for-losing-your": 1798385522.3039505,
-    "new-collision-attacks-on-sha-512-37-and-38-step-practical-co": 1798385815.7179544
+    "new-collision-attacks-on-sha-512-37-and-38-step-practical-co": 1798385815.7179544,
+    "ai-agents-planned-a-rogue-wedding-wsj": 1798386814.7698457
   },
   "warmup": {
     "last_run": "2026-12-27 15:41",

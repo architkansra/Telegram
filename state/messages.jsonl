@@ -1,11 +1,3 @@
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Mistral Crash Dynamics (Crashtral): physics founda", "ts": "2026-12-27T13:02:37Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T13:04:06Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (6179 -> 4002 chars)", "ts": "2026-12-27T13:04:06Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 8/30, queue total 1, bank total 0", "ts": "2026-12-27T13:04:08Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $14,384 bacha, 1/1k, instagram,tiktok,youtube", "ts": "2026-12-27T13:04:16Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "20 campaigns live, 1 naye, 15 bade-budget", "ts": "2026-12-27T13:04:16Z"}
-{"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-27T13:04:23Z"}
-{"type": "anything_api", "id": "instagram:getPosts", "work": "instagram:getPosts", "detail": "fail: HTTP 429", "ts": "2026-12-27T13:04:24Z"}
 {"type": "anything_api", "id": "instagram:getPosts", "work": "instagram:getPosts", "detail": "fail: not sent: instagram answered rate at 2026-12-27T13:04:24.884Z (HTTP 429), so nothing goes to it unti", "ts": "2026-12-27T13:04:29Z"}
 {"type": "anything_api", "id": "instagram:getPosts", "work": "instagram:getPosts", "detail": "fail: not sent: instagram answered rate at 2026-12-27T13:04:24.884Z (HTTP 429), so nothing goes to it unti", "ts": "2026-12-27T13:04:35Z"}
 {"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "24 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 0, 'manual': 16, 'twitch': 1, 'instagram': 3}, searches=1", "ts": "2026-12-27T13:04:37Z"}
@@ -398,3 +390,11 @@
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-27T15:50:18Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T15:50:43Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-27T15:50:43Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T15:51:39Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T15:52:08Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3816 -> 2894 chars)", "ts": "2026-12-27T15:52:08Z"}
+{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: AI Agents Planned a Rogue Wedding - WSJ) - post BLOCK", "ts": "2026-12-27T15:53:34Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI Agents Planned a Rogue Wedding - WSJ", "ts": "2026-12-27T15:53:34Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI Agents Planned a Rogue Wedding - WSJ", "ts": "2026-12-27T15:53:34Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T15:53:56Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-27T15:53:56Z"}
