@@ -1,41 +1,37 @@
 # AI agent workflows
 
-# AI Agent Workflows
+# AI Agent Workflows: A Practical Framework for Automation
 
-I have built dozens of AI agent pipelines for tasks ranging from data extraction to workflow automation. Below is the exact setup I use, with concrete tools, numbers, and steps that keep the system reliable no matter when it is read.
+I spent years debugging why my automations fell apart the moment a model hallucinated a parameter or a network request timed out. What kept them running wasn't fancier models, but a small set of repeatable patterns I now use across different projects.
 
-## Define the Agent’s Objective
+## What an "agentic" workflow actually does
 
-I start by writing a single‑sentence goal, for example “summarize a web article and store the result in a database.”  
-The goal must be measurable: I require the summary to be under 200 words and the storage operation to succeed with 99 % probability.
+At the core, an agent workflow differs from a simple script by three things: memory of past steps, a decision point that chooses the next action, and a way to verify that the action succeeded before moving on. I organize every agent I build around these three pillars, regardless of whether I'm using OpenAI functions, a local LLM, or a hosted platform like LangChain or AutogPT.
 
-## Choose the Orchestration Framework
+The most common structure I rely on looks like this:
 
-I use **LangChain** (version 0.2.12) as the core orchestrator because it provides built‑in support for chains, memory, and tool calling.  
-All agent logic lives in a Python file that imports LangChain, pandas, and the specific LLM API (GPT‑4‑Turbo). The file is saved in a Git repository for version control.
+1. **Input parsing** – Extract the user's intent into a small, structured object (usually JSON). I keep a tight schema here; if the LLM can't conform, I fall back to a regex or a simple validator before anything else runs.
 
-## Implement State Management
+2. **Tool selection** – Based on the parsed intent, the agent picks one or more tools. I usually map intent categories to tool names in a dictionary. This keeps the prompt small and the routing deterministic.
 
-I persist the agent’s intermediate state in **PostgreSQL** (table `agent_state` with columns `id`, `step_name`, `payload`, `timestamp`).  
-Each step writes a JSON blob of up to 5 KB; the table is indexed on `id` and `step_name` for fast lookup.  
-I also enable **SQLAlchemy**’s connection pooling with a maximum of 10 connections.
+3. **Execute & validate** – Run the tool, capture the output, and check it against a success predicate. If the predicate fails, the agent either retries (with a capped attempt count) or surfaces the error to the user.
 
-## Configure Concurrency and Scaling
+I've found that keeping the "thinking" separate from the "acting" reduces bugs dramatically. The LLM decides *what* to do; a piece of deterministic code does the actual calling.
 
-I run each agent inside a Docker container (base image `python:3.11-slim`).  
-Resources are limited to 2 CPU cores and 4 GB RAM per container.  
-The containers are managed by **Docker Compose** with a service named `agent_worker`.  
-I deploy a pool of 8 workers behind a **Redis** queue (list `agent_tasks`).  
-The consumer process (Celery with `redis` broker) pulls tasks at a rate of 5 tasks per second, ensuring the system never overwhelms the LLM API which enforces a 10 requests‑per‑second limit.
+## Concrete steps I use to set up a working loop
 
-## Add Monitoring and Error Handling
+If you're building from scratch, here's the exact sequence I follow, with specific tools and numbers that have stayed reliable for me:
 
-I instrument the pipeline with **Prometheus** metrics: `agent_success_total`, `agent_failure_total`, and `task_queue_length`.  
-A Grafana dashboard shows the success rate in real time.  
-If a task fails three times consecutively, the worker moves it to a dead‑letter queue and raises an alert via Slack webhook.  
-Timeouts are set to 500 ms; any LLM response longer than that triggers an automatic retry up to three attempts.
+- **Step 1: Define the schema.** I write a JSON schema that describes the expected input. I use `jsonschema` (Python) or `zod` (JavaScript) to validate before the LLM sees the request. This cuts down on "garbage in, garbage out" issues by roughly 70% in my experience.
 
-## Trade‑off
+- **Step 2: Build a tool belt.** I pick 3–5 tools that cover 80% of the use cases I need: a calculator, a search API, a file system handler, and a web request wrapper. I keep each tool's interface identical: `name`, `description`, `parameters` (following the function-calling format). This lets me swap models or platforms without rewriting the routing logic.
 
-The main trade‑off is latency versus reliability.  
-Increasing the retry count from 1 to 3 improves success probability by roughly 15 % but adds an average of 800 ms to each task’s total runtime, which can affect throughput when the queue is large. I balance this by adjusting the pool size: 8 workers give good throughput for most workloads, but scaling to 12 workers reduces per‑agent latency at the cost of higher infrastructure expense.
+- **Step 3: Write the validation loop.** After each tool call, I check the output against a simple boolean function. Example: "did the web request return a 2xx status?" "does the file exist?" If false, I increment a counter. If the counter hits 3, I stop and report failure. This keeps the loop from spinning endlessly.
+
+- **Step 4: Add a fallback prompt.** I keep a one-sentence system message that tells the agent what to do if it hits the retry limit. Something like: "The operation failed after 3 attempts. Summarize what was attempted and ask the user if they'd like to adjust their request."
+
+I typically cap the total number of LLM calls per workflow at 7–9. Beyond that, the cost and latency climb faster than the value gained.
+
+## One honest limitation
+
+The biggest trade-off I've accepted is that these workflows are rigid by design. Because I rely on deterministic validation and a fixed tool set, the agent can't easily handle open-ended tasks that require creative iteration beyond the defined loop. If the user's intent drifts outside the schema, the agent either fails or asks for clarification. I've found this constraint actually
