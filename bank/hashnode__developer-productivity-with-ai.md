@@ -1,65 +1,65 @@
 # Developer productivity with AI
 
-# How I Reclaimed 15 Hours a Week: A Developer’s Guide to Real AI Productivity
+# How I Reclaimed 15 Hours a Week Using AI-Assisted Coding
 
-I used to think "AI coding assistant" meant a magic wand that would write my entire application if I just asked nicely. I was wrong. The real value isn’t in generating code from scratch; it’s in removing the friction of the mundane.
+I used to spend my Friday afternoons drowning in boilerplate. You know the type: setting up a new Express server, configuring CORS, writing the same pagination logic for the tenth time, or debugging a CSS grid layout that refuses to align in Safari. It wasn’t hard work, but it was tedious, repetitive work that drained my creative energy before I even got to the unique parts of the product.
 
-Here is how I actually integrated AI into my workflow to boost productivity, along with the specific tools and steps I use daily.
+Three years ago, I decided to stop fighting the machine and start collaborating with it. I didn’t replace my brain with an AI; I used it as a force multiplier. Here is exactly how I structure my workflow to get real developer productivity, not just "cool demos."
 
-## 1. Stop Writing Boilerplate from Scratch
+### 1. The "Boilerplate Generator" Pattern
 
-The biggest time sink in my day was writing repetitive code: CRUD operations, API endpoints, or unit test structures. I stopped typing these from scratch.
+The biggest time-sink for me was starting new projects or new features. I stopped manually creating folder structures and configuration files. Instead, I created a simple prompt template that I feed to the AI.
 
-**The Workflow:**
-1.  **Context is King:** I don’t just ask, "Write a login endpoint." I paste the relevant schema (e.g., Prisma model or SQLAlchemy class) and the existing controller structure into the chat.
-2.  **Specific Prompts:** I use prompts like: *"Generate a REST endpoint for this User model using FastAPI, including input validation and error handling. Do not use global variables."*
-3.  **Review, Don’t Just Copy:** I never blindly accept the code. I check for type safety and edge cases.
+**My Prompt Template:**
+> "Act as a senior Node.js developer. Create a project structure for a REST API using Express, TypeScript, and Prisma. Include a `docker-compose.yml` for PostgreSQL, a `.env.example`, and a basic health check endpoint. Explain the directory structure."
 
-**The Tool:** I use **Cursor** (cursor.com) as my primary editor because it indexes my entire codebase. This means when I ask it to refactor a function, it understands the broader context of my project, not just the file I’m looking at.
+This takes 30 seconds. The AI outputs a complete, working skeleton. I then review it, tweak the database schema to match my needs, and I’m ready to code in 5 minutes instead of 45.
 
-**The Trade-off:** You must be disciplined. If you don’t review the AI’s output, you will inherit its bugs. AI is fast, but it is not always correct. I spend 20% more time reviewing code, but I save 80% of the time I would have spent typing it.
+**The Trade-off:** You have to trust the AI’s folder structure. Sometimes it over-engineers. I’ve learned to keep my prompts specific to my stack so the output is immediately usable.
 
-## 2. Debugging with Precision, Not Guesswork
+### 2. Writing Tests That Actually Catch Bugs
 
-Before AI, debugging meant reading stack traces and guessing where the error originated. Now, I use AI as a second pair of eyes.
+I used to hate writing unit tests because they felt like busywork. Now, I use AI to generate the test cases first.
 
-**The Workflow:**
-1.  **Copy the Error:** I copy the exact error message and the surrounding 10-20 lines of code.
-2.  **Ask for Hypotheses:** Instead of asking for a fix, I ask: *"What are the top 3 likely causes for this TypeError in this context?"*
-3.  **Iterative Fix:** I apply the most likely fix and test. If it fails, I paste the new error back into the AI.
+Before writing a single line of business logic, I describe the function’s expected behavior in plain English. For example:
+> "Write Jest tests for a function that calculates cart totals. It should handle discounts, tax, and free shipping thresholds. Include edge cases like empty carts and negative quantities."
 
-**The Tool:** I rely on the built-in chat in **VS Code** with the **GitHub Copilot** extension for quick, inline suggestions. For deeper debugging, I switch to **Claude** (claude.ai) because it handles long context windows better, allowing me to paste larger logs without hitting token limits.
+The AI generates 10-15 test cases. I run them, and they fail (because the function doesn’t exist yet). Then I write the function to pass the tests. This "Test-Driven Development" (TDD) approach with AI cuts my debugging time by half because I know exactly what the code is supposed to do before I build it.
 
-**The Trade-off:** AI can sometimes "hallucinate" a fix that looks correct but introduces a subtle bug. Always run your test suite after applying an AI-generated fix.
+**Concrete Tool:** I use **Jest** with **TypeScript**. The AI is very good at generating Jest syntax, but I always double-check the imports and mock setups.
 
-## 3. Writing Tests That Actually Matter
+### 3. Debugging with Context, Not Just Error Messages
 
-I used to skip tests because writing them felt like a chore. Now, I use AI to generate test cases, but I focus on *edge cases* rather than happy paths.
+When an error occurs, I don’t just paste the stack trace. I paste the relevant code snippet, the error message, and a brief description of what I was trying to achieve.
 
-**The Workflow:**
-1.  **Generate Base Tests:** I ask the AI to generate unit tests for a function I just wrote.
-2.  **Add Edge Cases:** I manually add tests for null inputs, empty arrays, and unexpected data types.
-3.  **Refactor Tests:** If the AI generates redundant tests, I ask it to consolidate them.
+**Example:**
+> "I’m getting a `TypeError: Cannot read property 'map' of undefined` in my React component. Here is the component code and the API response structure. Why is this happening?"
 
-**The Tool:** I use **Jest** for JavaScript/TypeScript projects and **Pytest** for Python. I feed the AI the test framework’s documentation to ensure it uses the correct syntax.
+The AI doesn’t just say "check for null." It points out that the API response might be an array of objects, but the code expects a single object, or that the data is still loading. This contextual debugging is faster than Googling the error message.
 
-**The Trade-off:** AI-generated tests can be verbose. I often have to clean up the code to make it readable for my team.
+**The Limitation:** AI can hallucinate solutions. If the AI suggests a complex fix, I always verify it by reading the code, not just trusting the explanation. I treat it as a pair programmer who might be slightly overconfident.
 
-## 4. Documentation That Doesn’t Suck
+### 4. Refactoring Legacy Code
 
-Documentation is often an afterthought. I now use AI to generate initial drafts of README files and function docstrings.
+I have a legacy module in my project that’s a mess of nested `if` statements. Instead of refactoring it myself, I ask the AI to refactor it.
 
-**The Workflow:**
-1.  **Paste Code:** I paste a complex function into the AI.
-2.  **Ask for Documentation:** I request: *"Write a docstring for this function following the Google style guide, including parameters, return values, and exceptions."*
-3.  **Human Touch:** I read through the generated docstring to ensure it accurately reflects the function’s behavior.
+> "Refactor this function to use early returns and reduce nesting. Keep the same logic but make it more readable."
 
-**The Tool:** I use **Notion** for project documentation and **GitHub** for READMEs. I copy the AI-generated text directly into these platforms.
+The AI often provides a cleaner version. I then compare it line-by-line with the original to ensure no logic was lost. This process turns a 2-hour refactoring task into a 20-minute review task.
 
-**The Trade-off:** AI can miss the "why" behind the code. It documents what the code does, not why it was written that way. I always add a brief note about the business logic or constraints that influenced the implementation.
+### 5. Documentation as a Byproduct
 
-## Final Thoughts
+I used to write documentation after the fact, which meant it was often outdated. Now, I ask the AI to generate documentation as I code.
 
-AI didn’t replace me as a developer. It replaced the part of me that hated typing repetitive code. By focusing on context, review, and edge cases, I’ve become more productive, not less. The key is to treat AI as a junior developer who works fast but needs supervision.
+After completing a function, I paste the code and ask:
+> "Generate JSDoc comments for this function, including parameters, return values, and examples."
 
-If you’re just starting, don’t try to automate everything. Pick one task—like writing tests or debugging—and master that first. Then expand.
+This ensures my code is documented without me having to switch contexts. It’s not perfect, but it’s 80% there, and I only need to tweak it.
+
+### The Human Element
+
+AI doesn’t replace developer productivity; it replaces *drudgery*. The key is to use it for the parts of coding that are repetitive, verbose, or prone to syntax errors. The creative problem-solving, the architecture decisions, and the user experience design still require human judgment.
+
+My productivity didn’t come from typing faster. It came from spending less time on boilerplate and more time on solving the actual business problem. If you’re not using AI to handle the mundane, you’re leaving hours on the table every week.
+
+Start small. Pick one repetitive task in your workflow this week and ask the AI to help you automate it. You’ll be surprised how much time you reclaim.
