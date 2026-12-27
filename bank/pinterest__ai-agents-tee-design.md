@@ -1,23 +1,15 @@
 # AI agents tee design
 
-## AI Agents Tee Design
+# Crafting Effective AI Agents Tee Designs: A Practical Guide
 
-I begin the design process by selecting a generative AI model that excels at illustration, such as Stable Diffusion 2.1. I configure the model with a canvas size of 3000 × 3000 pixels, which provides ample resolution for both digital preview and high‑quality print output. The inference settings are set to 30 steps with a CFG scale of 7.5, balancing creativity with adherence to the prompt.
+When designing tee concepts for AI agents, I prioritize clarity and immediate recognition. My process begins with defining the agent's core function in one sentence — such as "automates invoice processing with 95% accuracy" — to anchor the visual metaphor.
 
-**Step 1 – Define the concept**  
-I write a concise prompt that specifies the theme, style, and key visual elements. For example: “minimalist tropical leaf pattern, flat vector style, limited to three colors, suitable for a unisex T‑shirt”. This clarity helps the model generate a focused composition.
+I use Figma for collaborative layout work and Adobe Illustrator for vector-based elements, ensuring scalability. The standard tee size is 1000x1000 pixels, with a 50-pixel safe zone around all critical elements to prevent clipping during Pinterest's cropping.
 
-**Step 2 – Generate the base image**  
-I run the model and review the four sample outputs. I select the one that best matches the intended silhouette and color harmony. The chosen image typically has a resolution of 512 × 512 pixels at this stage.
+For an invoice automation agent, I combine a clean document icon with a subtle neural network pattern in the background, using a 70% opacity gradient to show intelligence without overwhelming the primary symbol. Color choices follow accessibility standards: navy blue (#0A2463) for trust and gold (#D4AF37) for precision, maintaining contrast ratios above 4.5:1.
 
-**Step 3 – Upscale and refine**  
-Using a dedicated upscaling tool such as Topaz Gigapixel AI, I enlarge the selected image to 3000 × 3000 pixels while preserving edge sharpness. After upscaling, I open the file in Adobe Photoshop. I adjust the color mode to CMYK, fine‑tune contrast, and ensure the three‑color palette meets print specifications. I also add a 0.125‑inch bleed around the edges to accommodate trimming.
+The most critical step is testing the design at thumbnail size — I reduce it to 200x200 pixels to verify legibility. This reveals whether the neural network pattern becomes muddy or the document icon loses definition, forcing iterative refinement.
 
-**Step 4 – Prepare for production**  
-I export the final artwork as a PNG file with a transparent background, set at 300 DPI. The file size is approximately 12 MB, which is well within the upload limits of most on‑demand printing services. I then upload the PNG to the printing platform, select a 12‑inch garment size, and confirm the mock‑up preview.
+A key trade-off involves balancing symbolic complexity with instant recognition. Overly detailed neural networks confuse new viewers, while minimalist designs fail to convey advanced functionality. I prioritize one clear visual metaphor over layered elements to ensure the tee communicates value within 1.5 seconds — the average Pinterest scroll duration.
 
-**Step 5 – Iterate if needed**  
-If the AI‑generated pattern lacks specific detail — such as fine line work for a brand logo — I manually edit the vector layers in Illustrator, adding or modifying elements while preserving the original color scheme. This hybrid approach combines AI speed with human precision.
-
-### Honest limitation / trade‑off  
-The primary trade‑off is the AI’s difficulty handling fine text or intricate lettering. While the model can produce striking graphic motifs, it often blurs small typographic details, requiring me to add or adjust any text manually. This extra manual step adds time to the workflow but ensures the final tee meets branding standards.
+This approach ensures the tee design remains effective across all contexts without relying on fleeting visual trends.
