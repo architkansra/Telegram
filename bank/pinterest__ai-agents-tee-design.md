@@ -1,53 +1,43 @@
 # AI agents tee design
 
-# AI Agents Tee Design
+# Building High-Converting Pinterest Pins for Technical "AI Agent" Tee Designs
 
-I create tee designs for an automated online‑earning platform by orchestrating AI agents that generate, refine, and export graphics. Below is the workflow I follow, the tools I use, and the concrete numbers that keep the process reliable.
+When I started testing technical apparel niches inside my automated print-on-demand pipeline, broad themes like generic coding humor or basic robot clip art yielded mediocre conversion rates. The audience felt oversaturated, and the designs failed to generate meaningful saves on Pinterest. 
 
-## 1. Define the brief
-- **Target audience**: niche hobbyists, gamers, or pet lovers (chosen by the client’s product line).  
-- **Key elements**: a central illustration, a short tagline, and a color palette limited to three shades.  
-- **Deliverable specs**: 1080 × 1080 px canvas, 300 DPI, PNG with transparent background.
+The shift happened when I narrowed the focus to autonomous systems, multi-agent architectures, and terminal-style system diagrams. Apparel centered on autonomous agents hits a specific intersection: software engineers, system architects, and technical hobbyists who want subtle, insider visual cues rather than loud, novelty graphics.
 
-## 2. Prompt engineering with an AI image generator
-I use **Stable Diffusion XL** via the **Automatic1111** web UI. The prompt template I keep in a text file looks like this:
+Here is the exact pipeline I use to design, mock up, and schedule evergreen Pinterest pins for AI-agent-themed graphic tees.
 
-```
-A high‑detail illustration of {subject} wearing a {style} tee, {color palette}, clean lines, flat shading, 4k resolution, centered composition, no background
-```
+---
 
-I replace the placeholders with specifics, for example:
+## 1. The Design Blueprint: Visualizing Multi-Agent Workflows
 
-- Subject: “a vintage motorcycle”
-- Style: “retro badge”
-- Color palette: “forest green, charcoal, cream”
+Technical buyers do not buy generic robot faces. They buy schematics, directed acyclic graphs (DAGs), terminal logs, and system loop abstractions.
 
-I run the generator with **CFG scale 7**, **sampling steps 30**, and **seed 12345** to keep results reproducible. Typically I generate **4 variations** per prompt.
+### Core Visual Motifs
+* **Architecture Flowcharts:** Rectilinear node-and-edge diagrams showing worker loops, supervisor agents, and tool execution blocks.
+* **Minimalist Terminal Blocks:** Monospace type blocks displaying simulated subroutines, memory states, or recursive loops.
+* **Schematic Line Art:** Clean vector blueprints with subtle technical callouts (e.g., input tokens, vector search coordinates, state trees).
 
-## 3. Selection and refinement
-From the four outputs I pick the one with the strongest visual balance. I then open the chosen image in **Adobe Photoshop**:
+### File Standards for Apparel
+* **Canvas:** 4500 × 5400 pixels at 300 DPI.
+* **Color Profile:** sRGB.
+* **Palette Strategy:** High-contrast monochromatic layouts (chalk white, bone, or warm grey graphics on vintage black and dark charcoal heavyweight blanks). Technical graphics look significantly more premium when printed in single-color or dual-color ink passes rather than full-color spectrums.
 
-- Crop to a **1:1 square** if needed, keeping the focal point at the center.  
-- Adjust **levels** and **curves** to achieve the exact three‑color palette (I lock the color mode to **RGB/8**).  
-- Add the tagline using **Montserrat Bold**, 48 pt, tracking set to **10**. The text is placed on the lower third, leaving a 5 % margin from the edge.
+I generate the base node architectures in vector illustration software, clean up line paths to ensure no stray anchor points exceed print tolerances, and export transparent PNGs with strict boundary padding.
 
-## 4. Export and quality check
-After the design is finalized, I export two files:
+---
 
-1. **PNG** – 1080 × 1080 px, 300 DPI, transparent background.  
-2. **JPG** – 1080 × 1080 px, 85 % quality, for quick previews.
+## 2. Pin Composition Strategy (2:3 Aspect Ratio)
 
-I verify that the PNG file passes the platform’s automated checksum test (the system flags any file larger than 2 MB or with non‑standard color profiles).
+A static product mock-up on a blank canvas gets ignored in the home feed. Pinterest is a discovery engine driven by lifestyle context and visual clarity.
 
-## 5. Automation pipeline
-The entire sequence is wrapped in a **Python 3.11** script that:
+I generate pins using a fixed 1000 × 1500 pixel canvas, testing three specific layout variations per design:
 
-- Calls the Stable Diffusion API with the prepared prompt.  
-- Downloads the top‑ranked image (based on a simple brightness metric).  
-- Opens the image in Photoshop via its **COM** interface to apply the preset actions (color swap, text addition).  
-- Saves the final PNG and JPG to the designated folder, then logs the **file size** and **creation timestamp** (the timestamp is only for internal tracking, not part of the published content).
+### Template A: The Workspace Flat-Lay
+* **Visual:** The folded tee positioned beside a mechanical keyboard, a coiled cable, and a matte black coffee mug on a dark walnut surface.
+* **Text Overlay:** None. Let the design on the fabric function as the hook.
+* **Focus:** Top-down angle showing the upper-chest placement clearly.
 
-The script runs on a **Windows 10** workstation with an **NVIDIA RTX 3080** GPU, processing a batch of **10 designs** in roughly **15 minutes**.
-
-## 6. Honest limitation / trade‑off
-The main trade‑off is **brand consistency**. While the AI can produce striking visuals quickly, it sometimes interprets the color palette loosely, resulting in hues that drift outside the client’s approved shades. I mitigate this by adding a post‑generation step where I manually adjust the hue/saturation curves, which adds about **2–3 minutes** per design but ensures the final tee aligns perfectly with brand guidelines.
+### Template B: The High-Contrast Split
+* **Visual:** Top 60% of the pin shows an authentic, candid lifestyle crop (chest level, natural studio lighting, fabric texture visible). The bottom 40

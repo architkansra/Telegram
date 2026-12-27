@@ -33,15 +33,14 @@
   "last_commit": "d4980c6224f1acedf22f63f433f38a7749df9d94",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Best AI Code Review Tools in 2026: Cubic, Copilot, CodeRabbit, Qodo and more - MarkTechPost",
+    "topic": "Law firms embrace AI-powered shared workspaces for client collaboration - ETLegalWorld",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
-    "monetizing-model-context-protocol-mcp-how-to-build-and-sell-": 1798284189.9005082,
     "dgrid-ai-price-today-dgai-to-usd-live-price-marketcap-and-ch": 1798285082.9009235,
     "el-ni-o-southern-oscillation": 1798285833.946834,
     "isomorphic-labs-has-5-billion-to-prove-ai-can-discover-bette": 1798286306.360213,
@@ -104,7 +103,8 @@
     "ai-driven-cyberattacks-in-india-cut-across-sectors-in-2026-b": 1798366090.057257,
     "union-education-minister-pitches-lifelong-learning-as-ai-pos": 1798366343.880409,
     "filling-arbitrary-shapes-with-non-overlapping-procedural-flo": 1798367119.8861926,
-    "best-ai-code-review-tools-in-2026-cubic-copilot-coderabbit-q": 1798370511.5026102
+    "best-ai-code-review-tools-in-2026-cubic-copilot-coderabbit-q": 1798370511.5026102,
+    "law-firms-embrace-ai-powered-shared-workspaces-for-client-co": 1798370912.850824
   },
   "warmup": {
     "last_run": "2026-12-27 10:27",
