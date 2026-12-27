@@ -1,45 +1,64 @@
 # Zero-cost automation
 
-# Building a Zero-Cost Automation Engine with n8n and GitHub Actions
+# Building a Zero-Cost Automation Engine: My Hands-On Guide to Free Tools
 
-I used to spend hours every week manually copying data from a Google Sheet into a CRM, then emailing a client, and finally updating a project management board. It was tedious, error-prone, and boring. Then I decided to build a zero-cost automation engine using tools that didn’t require a credit card or a monthly subscription. The result? A system that runs 24/7, costs me exactly $0, and handles the repetitive grunt work while I focus on strategy.
+I used to spend hours every week manually copying data from emails into spreadsheets, tagging leads in a CRM, and posting updates to social media. It was tedious, error-prone, and frankly, boring. The turning point for me came when I decided to stop paying for expensive automation platforms and start building my own workflow using only free, open-source, or freemium tools.
 
-Here is exactly how I built it, the specific tools I used, and the one trade-off you need to accept.
+The result? A fully automated system that runs 24/7 without a monthly subscription fee. It wasn’t magic, but it did require some specific choices and a willingness to tweak code when things broke. Here is exactly how I built it, the tools I used, and the one major trade-off you need to accept.
 
-### The Core Stack
+## The Core Philosophy: Connect the Dots, Don’t Buy the Bridge
 
-My automation stack relies on three free-tier components that play nicely together:
+Most automation platforms (like Zapier or Make) charge you for every "task" or "step." To go zero-cost, you need to use tools that have generous free tiers or are completely free, and connect them using APIs or webhooks that don’t incur per-action fees.
 
-1.  **n8n (Self-Hosted):** This is the brain. Unlike many competitors, n8n offers a generous free tier for self-hosting. I run it on a small VPS or even a Raspberry Pi at home. It connects to over 200 apps via webhooks and API calls.
-2.  **GitHub Actions:** This is the scheduler and executor. It triggers workflows based on time (cron jobs) or events. It’s perfect for running scripts at specific intervals without paying for a server that’s always on.
-3.  **Make.com (Free Tier) or Zapier (Free Tier):** For simple, one-way data transfers (like "when a new row is added to Sheet A, post to Slack"), I use the free tier of Make or Zapier. They handle the API connections so I don’t have to write code for every single integration.
+I focused on three pillars:
+1. **Trigger:** Where the data comes from (e.g., a new email, a form submission).
+2. **Logic:** What happens to that data (filtering, formatting).
+3. **Action:** Where the data goes (a spreadsheet, a database, a notification).
 
-### Step 1: Setting Up the Trigger
+## The Toolkit I Actually Use
 
-I started with a simple problem: I needed to monitor a Google Sheet for new entries. Instead of writing a complex script to poll the Google Sheets API every 5 minutes (which wastes resources), I used n8n’s native Google Sheets node.
+I didn’t use a single platform for everything. Instead, I stitched together these free tools:
 
-I configured the trigger to watch for "New Row" events. When a new row appeared, n8n would capture the data and pass it to the next step. This eliminated the need for a separate scheduler for this part of the workflow.
+### 1. n8n (Self-Hosted or Cloud Free Tier)
+This is the engine. n8n is a workflow automation tool that is "fair-code" licensed. You can use their cloud version for free up to a certain number of executions per month (usually 1,000–2,000, which is plenty for small projects), or you can self-host it on a cheap VPS or even a Raspberry Pi for absolute zero cost.
 
-### Step 2: Processing the Data
+I chose the cloud free tier to start because it required no server management. It handles the logic: "If this happens, do that."
 
-Once the data was in n8n, I needed to transform it. For example, if the sheet contained a customer’s email and name, I wanted to format a personalized message.
+### 2. Google Sheets + Google Apps Script
+For data storage and simple logic, Google Sheets is unbeatable. It’s free, and it has a built-in scripting language (Apps Script) that can trigger webhooks. I used this as the "brain" for simple data transformations. For example, if a lead comes in, I’d use a simple script to check if the email domain is valid before passing it to the next step.
 
-I used n8n’s "Code" node to write a simple JavaScript snippet. This allowed me to manipulate the data precisely. For instance, I could trim whitespace, capitalize names, or check if an email address was valid using a regular expression. This step is crucial because it ensures the data going into the next stage is clean and consistent.
+### 3. Telegram Bot
+For notifications, I use Telegram. It’s free, reliable, and has a simple API. I created a bot that sends me a message whenever a critical task completes. This is better than email because it’s instant and doesn’t get buried in spam.
 
-### Step 3: Executing the Action
+### 4. GitHub Actions (for API Calls)
+If you need to trigger an action based on a code repository update or a scheduled time, GitHub Actions is free for public repositories and has a generous monthly allowance for private ones. I used it to run a simple Python script that fetches data from an API and posts it to my n8n webhook.
 
-The final step was to send the formatted data to its destination. In my case, I used the Gmail node in n8n to send an email. I configured the SMTP settings to use my personal Gmail account. Since I was self-hosting n8n, I had full control over the environment, which meant I could handle authentication securely without relying on third-party OAuth flows that might expire.
+## A Concrete Example: Automating Lead Capture
 
-### Step 4: Scheduling with GitHub Actions
+Let’s say I have a simple contact form on my website. Here’s how I automated the process without spending a dime:
 
-For tasks that needed to run on a schedule (like "every Monday at 9 AM"), I used GitHub Actions. I created a simple YAML file that defined a cron job. This job would trigger a script that called my n8n webhook. This approach is powerful because GitHub provides ample free minutes for public repositories, and even private repositories get a generous allowance.
+1. **The Trigger:** I used **Formspree** (free tier) to handle the form submissions. When someone submits the form, Formspree sends a POST request to a webhook URL.
+2. **The Logic:** That webhook URL points to my **n8n** workflow. In n8n, I added a "Webhook" node. When it receives the data, it passes it to a "Function" node where I wrote a simple JavaScript snippet to clean up the email address (remove extra spaces, convert to lowercase).
+3. **The Action:** The cleaned data is then sent to a **Google Sheet** via the Google Sheets API (using a free service account). Simultaneously, n8n sends a message to my **Telegram bot** with the lead’s name and email.
 
-### The One Honest Limitation
+That’s it. No paid Zapier. No paid Make. Just free tools talking to each other.
 
-The trade-off with this zero-cost stack is **maintenance**. When you use a managed service like Zapier, they handle server updates, security patches, and uptime. When you self-host n8n or run scripts on GitHub Actions, you are responsible for the infrastructure. If your VPS goes down, your automations stop. If a API changes its endpoint, your workflow breaks. You need to be comfortable checking logs and debugging errors. It’s not "set and forget," but it is "set and own."
+## The One Honest Limitation: Maintenance Overhead
 
-### Why This Works
+Here’s the trade-off: **You pay with time, not money.**
 
-This setup is ideal for freelancers, small teams, or individuals who want to automate without committing to a monthly fee. It’s scalable, too. If your volume grows, you can upgrade your VPS or use more GitHub Actions minutes, but the core logic remains the same.
+When you use a paid automation platform, they handle the API changes, the rate limits, and the error handling. When you build your own zero-cost stack, you are the support team.
 
-I’ve saved myself at least 5 hours a week by automating these tasks. The initial setup took about a weekend, but the time savings have been immediate and ongoing. If you’re looking to cut costs and gain control over your workflows, this is the way to start.
+For example, if Google changes its API authentication method, your script breaks. If Formspree hits its daily limit, your form stops working. I spend about 2–3 hours a month checking my workflows, updating API keys, and debugging errors. If you’re not comfortable reading error logs or tweaking a JSON payload, this might feel overwhelming. But if you’re willing to learn a little bit of basic API handling, it’s a small price to pay for $0 monthly bills.
+
+## How to Get Started Today
+
+1. **Sign up for n8n** (cloud free tier) and create a simple workflow that triggers on a webhook.
+2. **Create a Telegram bot** and get your bot token.
+3. **Set up a Google Sheet** and enable the Apps Script editor.
+4. **Build one simple workflow:** Trigger a webhook -> Send a message to Telegram -> Log to a Sheet.
+5. **Test it.** Break it. Fix it.
+
+Once you have that one workflow working, you’ll see the pattern. Every automation is just a series of these small steps. The beauty of zero-cost automation is that you can experiment freely. If a workflow doesn’t work, you delete it and try again without worrying about burning through your monthly task allowance.
+
+Start small. Automate one repetitive task. Then another. Before you know it, you’ll have a system that works for you, not the other way around.
