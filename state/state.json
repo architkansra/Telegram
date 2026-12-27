@@ -42,12 +42,6 @@
     ]
   },
   "topic_blocklist": {
-    "faith-leaders-warn-ai-personhood-would-harm-society-npr": 1798243202.2823927,
-    "australia-vs-new-zealand": 1798243323.3034685,
-    "kerala-lottery-results-suvarna-keralam": 1798243985.7354076,
-    "challenging-projects-every-programmer-should-try-2019": 1798244672.5365498,
-    "openai-releases-ai-agent-wedding-photos-and-investigation-fi": 1798247533.5842447,
-    "sabarimala-darshan-ticket": 1798248423.439013,
     "an-ai-coding-agent-was-asked-to-debug-a-failing-ruby-test-it": 1798249449.1354363,
     "ask-hn-what-fiction-books-have-you-been-reading-in-2026": 1798251839.3022547,
     "c-portify-usb-b-to-usb-c-conversion-kit": 1798251882.7599945,
@@ -125,7 +119,8 @@
     "semiconductor-and-ai-revolution-press-information-bureau": 1798328715.9666939,
     "pill-designed-to-remove-radioactive-metals-well-tolerated-in": 1798328943.8145077,
     "roughly-here-finds-where-you-are-from-network-delay-alone": 1798329336.8987403,
-    "designing-a-streaming-folder-vault-in-python-key-commitment-": 1798329593.445656
+    "designing-a-streaming-folder-vault-in-python-key-commitment-": 1798329593.445656,
+    "intelligence-now-at-a-premium-why-ai-companies-are-reserving": 1798334999.3164263
   },
   "warmup": {
     "last_run": "2026-12-27 00:36",
