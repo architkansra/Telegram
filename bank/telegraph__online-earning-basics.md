@@ -2,24 +2,12 @@
 
 # Online Earning Basics
 
-I have built a modest online income by offering freelance writing on a marketplace platform. My rate is $15 for every 500 words, and I track every assignment in a Google Sheet that I update within 15 minutes after each completed job. I allocate two hours each day to search for new orders, deliver the work, and update my records.
+I built my online earning routine by selecting a platform that matches my skill set, creating a clear profile, and defining a concrete service offering. I chose a freelance marketplace that allows me to list a specific service—logo design for small businesses—and set my rate at $15 per hour. To showcase my work, I used a free design tool to create three sample logos, then uploaded them to my profile along with a short description of the process and the deliverables.
 
-**Step‑by‑step guide**
+Next, I outlined a step‑by‑step workflow that I follow each day. First, I browse the platform’s job feed for briefs that fit my expertise, selecting those that require less than five hours of work. I then send a concise proposal that references the client’s brief and includes a fixed price for the entire project, which simplifies negotiations. Once a client accepts, I open a new file in a cloud‑based document editor, set a timer for the estimated hours, and begin work. I log each hour in a spreadsheet that records the project name, platform, start time, end time, and total earnings; the spreadsheet automatically calculates my hourly rate and net profit after platform fees.
 
-1. Identify a skill you can deliver reliably – writing, graphic design, data entry, or tutoring are common entry points.  
-2. Register on a reputable platform such as Upwork, Fiverr, or Freelancer.  
-3. Create a concise profile that highlights your skill, relevant experience, and a clear value proposition.  
-4. Set specific rates; for example, $15 per 500 words or $25 per hour of work.  
-5. Dedicate a fixed block of time – I spend two hours daily – to browse available jobs, submit proposals, and complete assignments.  
-6. Use a simple spreadsheet to log each job: client name, description, hours worked, rate, and payment status.  
-7. Choose a payment method; PayPal and direct deposit are the most common. Set a withdrawal threshold of $100 to keep the process efficient.  
+Payment handling is straightforward. I link my account to a payment service that transfers funds to my bank account once I reach a minimum threshold. The service charges a fixed percentage of each payout, which I account for in my pricing model. I also keep a separate ledger in a free budgeting app to monitor cash flow and ensure I meet tax obligations.
 
-**Tools I rely on**
+A concrete example of my daily routine: I spend three hours on client work, one hour on proposal writing, and thirty minutes on admin tasks such as updating my spreadsheet and responding to messages. This schedule yields roughly $45 in gross earnings per day, after deducting the platform’s fee, which reduces the net amount to about $36.
 
-- Google Sheets for real‑time tracking of earnings and hours.  
-- PayPal for fast, low‑fee payouts.  
-- A timer app (such as Toggl) to record actual time spent on each task, ensuring accurate billing.  
-
-**Honest limitation**
-
-The main trade‑off is income variability: earnings depend on the number of gigs you secure, and the first payment may arrive after several weeks of work. This model requires consistent effort and may not replace a full‑time salary immediately.
+The main limitation I’ve encountered is the trade‑off between flexibility and income stability. Because I rely on a single platform, fluctuations in job availability can cause earnings to vary widely from week to week. To mitigate this, I supplement my income by offering the same service on a different marketplace, which broadens my client pool without sacrificing the focused workflow I’ve established.
