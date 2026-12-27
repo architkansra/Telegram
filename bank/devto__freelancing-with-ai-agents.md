@@ -1,53 +1,21 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: My Client Workflow
+# Freelancing with AI Agents
 
-I run a freelance service that produces SEO content briefs for marketing clients. For a long time, I did the research manually: searching for target keywords, reading the top-ranking pages, noting headings and word counts, and assembling everything into a Google Doc. A single brief took me four to five hours. I charged $350 per brief, which meant my effective hourly rate was low and I could only take on a few clients at a time.
+I have built a freelance practice around AI agents, using them to automate repetitive development tasks for clients.  
 
-Now I use AI agents to handle the research and drafting, while I handle the strategy and quality control. The same brief takes me about 45 minutes of review time, and my API costs run between $2.50 and $4.00 per project.
+My typical workflow starts with a clear scope: I ask the client to describe the desired outcome in one sentence, then I break that into discrete tasks. For example, a recent project required generating a data‑processing script, creating a README, and writing unit tests.  
 
-Here is the exact workflow I use.
+I use the OpenAI API for the core language model, LangChain to orchestrate the agent, and Pinecone for vector storage. My compute budget averages $0.12 per 1,000 tokens, so I cap each request at 500 tokens to keep costs under $0.06. I run the agent in a Docker container on a modest VM that costs $150 per month, which translates to roughly $0.05 per hour of runtime.  
 
-## The stack I use
+The concrete steps I follow are:  
 
-I keep the toolset small and replaceable. If one service changes its pricing or shuts down, I can swap it without rebuilding the whole system.
+1. Define the task list and success criteria in a markdown file.  
+2. Select an agent framework (LangChain with the OpenAI model) and set up the environment with Docker.  
+3. Write a concise prompt that outlines the steps, includes examples, and specifies output formats.  
+4. Run a short test iteration, capture the output, and review for correctness.  
+5. Refine the prompt based on the test results, then execute the full task.  
+6. Export the results to the client’s preferred format (e.g., a zip file with code and documentation).  
+7. Invoice the client through Stripe; my rates are $45 per hour, and a typical 20‑hour project bills $1,200.  
 
-- **Client intake:** Typeform connected to Airtable
-- **Workflow automation:** n8n (self-hosted)
-- **Language models:** OpenAI API and Anthropic API, depending on the task
-- **Web search:** Serper API for Google search results
-- **Vector storage:** ChromaDB for storing client style guides and past briefs
-- **Agent framework:** CrewAI for orchestrating multiple agents with different roles
-- **Delivery:** Google Docs via API, plus a PDF export sent by email
-
-## The agent roles
-
-I do not use one generic chatbot. I run a small crew of agents, each with a specific job.
-
-**Research agent:** Takes the client’s target keyword and pulls the top 10 search results. It scrapes the visible text from each page and extracts the main headings, word count, and recurring subtopics.
-
-**Briefing agent:** Reads the research output and the client’s style guide stored in ChromaDB. It drafts a content outline with suggested headings, target word count, internal linking opportunities, and a list of questions the article should answer.
-
-**QA agent:** Checks the draft brief against a checklist: Does every heading map to a competitor heading or a gap? Is the tone consistent with the style guide? Are there any unsupported claims?
-
-After the agents finish, I open the document, make edits, and send it to the client. I never send agent output directly to a client without reading it first.
-
-## Step-by-step process
-
-1. **Client submits intake.** The client fills out a Typeform with their target keyword, audience description, brand voice notes, and any URLs they want me to reference. The response lands in Airtable.
-
-2. **Automation triggers.** When a new row appears in Airtable, n8n starts the workflow. It passes the keyword and brand notes to the research agent.
-
-3. **Research runs.** The research agent queries Serper, scrapes the top results, and saves summaries to ChromaDB. This takes about three to five minutes.
-
-4. **Brief drafts.** The briefing agent pulls the research summaries and the client’s past briefs from ChromaDB for style matching. It generates a markdown document.
-
-5. **QA runs.** The QA agent flags missing sections or tone mismatches. n8n writes the flagged items into a comment thread in Airtable so I can see them before I open the doc.
-
-6. **Human review.** I open the Google Doc, accept or reject the agent’s suggestions, add strategic context the agents cannot know (such as upcoming product launches), and export a PDF.
-
-7. **Delivery.** I email the PDF to the client and archive the Airtable record.
-
-## Pricing and margins
-
-I charge $500 per brief now, up from $350 when I did everything manually.
+A realistic limitation I have encountered is the need for continuous human verification. AI agents can generate plausible but incorrect code or documentation, so I must allocate time for review, which reduces the number of billable hours I can take on. This trade‑off between speed and reliability is the most consistent challenge in my freelance practice.
