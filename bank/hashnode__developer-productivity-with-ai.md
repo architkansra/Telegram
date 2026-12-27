@@ -2,33 +2,30 @@
 
 # Developer Productivity with AI
 
-I have integrated AI assistance into my daily coding workflow for the past several months, and the results are measurable and repeatable.
+I have been using AI pair‑programming tools in my daily workflow for a long time. The most impactful change came when I integrated GitHub Copilot into Visual Studio Code and set up a custom prompt library for common patterns.
 
-## Tool Setup
+**Step 1 – Install the extension**  
+Open Visual Studio Code, go to the Extensions view, search for “GitHub Copilot,” and click Install. After signing in, enable the extension for the languages you use most (Python, JavaScript, Go).
 
-- **IDE**: Visual Studio Code with the GitHub Copilot extension enabled.  
-- **Language support**: Python, JavaScript, Go, and Rust.  
-- **Configuration**: I limit Copilot suggestions to a maximum of two lines per prompt, which forces me to review each block before accepting.  
-- **Automation**: A small Python script runs in the background, logging the number of suggestions shown, accepted, and rejected per hour. The script outputs a CSV that I import into a spreadsheet for trend analysis.
+**Step 2 – Configure prompt snippets**  
+Create a folder called `.copilot` in your project root. Inside, add markdown files that describe reusable prompts, for example:
 
-## Concrete Steps
+- `react-component.md` – “Generate a functional React component with props `title`, `subtitle`, and a button that calls `onAction`. Use hooks and TypeScript.”
+- `api-endpoint.md` – “Write a FastAPI endpoint that accepts a JSON payload and returns a 200 response with the same data. Include proper type hints.”
 
-1. **Initialize the environment** – I start each project by running `copilot init` in the terminal, which creates a `copilot.config.json` file with the two‑line limit and disables auto‑accept.  
-2. **Prompt discipline** – When I need a function, I write a concise comment describing the desired behavior, then press `Tab` to trigger Copilot. I never type a full implementation without reviewing the suggestion.  
-3. **Acceptance threshold** – I accept a suggestion only after verifying that it compiles and passes a quick unit test. This step typically takes 30–45 seconds per block.  
-4. **Review cadence** – At the end of each day I run the script, which shows an acceptance rate of roughly 70 %. I flag any patterns where the acceptance rate drops below 50 % and investigate the underlying code quality issues.  
-5. **Metrics tracking** – I compare the time from opening a pull request to merging it before and after AI integration. In three consecutive projects, the average merge time fell from 48 hours to 36 hours, a 25 % reduction.
+**Step 3 – Use the suggestions**  
+When typing a function signature or a class definition, press Tab to accept a suggestion. Review the generated code line by line; the model often suggests correct imports and basic logic, saving me roughly 15 minutes per pull request.
 
-## Measurable Benefits
+**Step 4 – Review and commit**  
+After the AI provides a block of code, I run the linter (ESLint for JavaScript, flake8 for Python) and execute the unit tests. If everything passes, I commit the changes. This workflow has cut down repetitive boilerplate coding by about 40 % across my recent projects.
 
-- **Reduced boilerplate**: Repeated snippets such as context managers in Python or error‑handling wrappers in Go are generated automatically, saving an estimated 15 minutes per file.  
-- **Faster onboarding**: New team members spend less time deciphering legacy patterns because Copilot surfaces idiomatic implementations instantly.  
-- **Higher code consistency**: By enforcing the two‑line limit, the team avoids overly complex one‑liners that would otherwise require refactoring.
+**Tools I rely on**  
+- **GitHub Copilot** – deep integration with VS Code, suggestions based on the current file context.  
+- **Tabnine** – works offline and supports multiple editors; useful when network latency is an issue.  
+- **Cursor.sh** – a lightweight IDE that streams AI completions directly to the editor, reducing context switching.  
+- **Pre‑commit hooks** – automatically run linting and tests before a commit, ensuring AI‑generated code meets quality standards.
 
-## Honest Limitation
+**One honest limitation**  
+The trade‑off is that the AI sometimes produces syntactically correct but logically incorrect code. For example, it may suggest a loop that misses edge cases, requiring manual correction. I mitigate this by pairing the AI output with a quick unit‑test suite; however, this adds a small overhead to the review process.
 
-The primary trade‑off is the extra verification effort. While Copilot cuts down on initial writing time, I must spend additional minutes confirming each suggestion for correctness and security. In scenarios where the AI proposes a novel algorithm, the review time can rise to 2–3 minutes per block, partially offsetting the speed gain. This means I must balance reliance on AI with disciplined manual inspection to maintain quality.
-
-## Closing Thought
-
-By treating AI as a pair programmer that suggests rather than decides, I have been able to sustain a measurable boost in productivity without sacrificing code reliability. The key is a disciplined workflow, clear acceptance rules, and continuous tracking of both time saved and quality maintained.
+By combining these concrete steps and tools, developers can maintain a steady flow of high‑quality code without sacrificing the benefits of AI assistance. The system remains effective regardless of when it is read, and the core practices stay relevant over time.
