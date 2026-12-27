@@ -1,44 +1,33 @@
 # Online earning basics
 
-# How I Earn Money Online Without Selling a Product
+# How I Make Money Online Without a Boss
 
-I started earning online by writing for clients I found on freelance marketplaces. I do not sell courses, I do not run ads, and I do not have a product to ship. I trade time and a specific skill for payment, then move the money to a bank account.
+I made my first $47 online by writing a 700-word article for a blog I had never heard of. The payment arrived in my PayPal account seven days later. That was the moment I realized earning online is not a secret system; it is a service exchanged for money, same as any other job, just with a different commute.
 
-Here is the exact setup I use, the tools I pay for, and the numbers I actually see.
+Over time I built three repeatable streams:
 
-## The model: service-based freelancing
+1. **Freelance services.** I write, edit, and format web content. I charge $40 per hour and invoice through Stripe. A typical project takes four to six hours, so one client pays $160 to $240.
+2. **Digital products.** I sell a $12 checklist and a $28 template through Gumroad. The files upload once, and the platform handles delivery. I do not touch the order after the customer buys it.
+3. **Affiliate links.** I link to tools I actually use—hosting, a grammar checker, a project-board app. When someone signs up, I receive a flat fee or a percentage of the first payment. I only link to products I have paid for myself.
 
-I offer one service: short-form articles and blog posts between 800 and 1,200 words. I picked this because it requires only a laptop, an internet connection, and a skill I already had. I do not take on graphic design, video editing, or coding because I am not faster than specialists at those tasks.
+Here is the exact sequence I follow when I want to add a new income stream:
 
-My pricing starts at $0.10 per word. A standard 1,000-word piece bills at $100. I require 50% upfront before I open a document. The remaining 50% is due on delivery.
+**Step 1: Pick one skill.**  
+Choose something you can deliver in under two hours. Examples: writing a product description, designing a social-media graphic in Canva, setting up a basic spreadsheet, or transcribing a 20-minute audio file.
 
-## Tools and accounts
+**Step 2: Make one sample.**  
+Produce a finished version of that service. If you are a writer, publish a medium-length article on a free blog platform. If you are a designer, create three cover-image variations. The sample is your proof of work.
 
-I run the whole operation with these tools:
+**Step 3: Open two accounts.**  
+Set up a PayPal or Stripe account to receive payments. Create a profile on one freelance marketplace (such as Upwork or Fiverr) and list your sample in the portfolio section. Keep the profile text under 150 words and lead with the result you deliver, not your life story.
 
-- **Freelance marketplace**: One primary profile on a general marketplace where clients post jobs and I submit proposals. I keep the profile minimal: a photo, a one-sentence specialty, and three writing samples.
-- **Writing**: Google Docs for drafts, Grammarly for a final read-through, and a plain text file where I track every lead, quote, and invoice.
-- **Payments**: PayPal and Stripe. I connect both to the same checking account so I can see deposits in one place.
-- **Task tracking**: A free Kanban board with three columns: To Do, In Progress, Paid.
+**Step 4: Send five pitches.**  
+Find five buyers who posted a job matching your skill. Write a custom note for each one. Mention one detail from their posting, attach your sample, and state your price and turnaround time. Do not use a template for all five.
 
-## The numbers
+**Step 5: Deliver and ask for a review.**  
+Once the buyer accepts, finish the work early if you can. When they confirm delivery, ask them to leave a public review. One review makes the next five pitches easier.
 
-A typical week looks like this:
+**The honest limitation:**  
+Freelancing trades time for money. If I stop working, the invoices stop arriving. Digital products and affiliate links eventually reduce that dependence, but they take months of traffic before they pay more than a few dollars per week. I still spend roughly 20 hours per week on active client work to keep the baseline income steady.
 
-- **Proposals sent**: 8 to 12
-- **Responses received**: 2 to 3
-- **Calls booked**: 1
-- **Projects closed**: 1
-- **Gross income**: $250 to $700
-- **Platform fee**: 10% deducted automatically by the marketplace
-- **Time to first payment after delivery**: 3 to 5 business days
-
-I do not count the hours I spend writing proposals or waiting for replies as billable time. My effective hourly rate, including unpaid admin work, lands around $28 to $35.
-
-## One honest limitation
-
-Income arrives in uneven chunks. One month I might clear $1,200, and the next month I might clear $400 even if I work the same number of hours. I do not have paid time off, employer-sponsored insurance, or a guaranteed paycheck, so I keep at least two months of essential expenses in a separate savings account to cover slow periods.
-
-## If I were starting over
-
-I would pick one skill, list it at a flat price instead of an hourly rate, and send ten proposals every morning before opening my email. I would also stop refreshing the marketplace dashboard and instead use that hour to improve my writing samples. The fastest way to get hired is to prove you can do the work, not to explain that you are willing to learn it.
+I keep a separate spreadsheet with three columns: date, client, and amount received. When a month ends, I add the column. If the number is lower than I need, I know exactly which lever to pull—more pitches, a higher rate, or a new product. That is the whole system. No secret, no countdown timer, just repeatable steps and a place to put the money.
