@@ -1,31 +1,37 @@
 # AI agents tee design
 
-# Designing AI Agent T‑Shirt Pins for Pinterest
+# AI Agents Tee Design
 
-I begin by selecting a niche that translates well to a visual pin and a t‑shirt graphic. My current focus is “AI agents” – a subject that conveys tech curiosity without relying on fleeting trends. I keep the concept simple: a stylized illustration of a robot arm handing a pixelated heart to a human silhouette, with the phrase “Code & Care” underneath.
+I design tee graphics using AI agents because the combination of speed and creative flexibility saves me hours compared to drawing from scratch. My workflow is built around three core tools: Midjourney for image generation, Adobe Photoshop for refinement, and Printful for on‑demand production.  
 
-**Step 1 – Define the visual dimensions**  
-I set the canvas size to 1080 × 1080 px, which matches Pinterest’s preferred square format, and I export the final pin at 300 dpi to ensure crisp printing on a t‑shirt. I also keep a 150 × 150 px version for the thumbnail preview.
+## Define the concept  
+I start by writing a short brief that specifies the visual style, subject, and color constraints. For example, I might ask for “minimalist line art of a pine tree, flat design, limited to four colors, 12 × 12 inches, 300 dpi.”  
 
-**Step 2 – Generate the base illustration**  
-Using Midjourney, I craft a prompt that balances specificity with creative flexibility:  
-`/imagine prompt: minimalist line art, robot arm handing a glowing heart to a human silhouette, clean negative space, limited color palette of teal and coral, high contrast, suitable for screen printing on a tee`  
+## Prompt engineering  
+I craft the prompt with precise descriptors:  
+- Subject: pine tree  
+- Style: flat, line art  
+- Colors: forest green, sky blue, earth brown, white  
+- Composition: centered, negative space around edges  
+- Technical specs: 12 × 12 inches, 300 dpi, transparent background  
 
-I run the prompt three times, selecting the version with the cleanest line work and the most balanced color distribution. The chosen output is a 2048 × 2048 px PNG with a transparent background.
+I submit the prompt to Midjourney, which returns four variations. I typically run five iterations, spending about two minutes per run, to explore subtle differences in line weight and color balance.  
 
-**Step 3 – Refine in vector software**  
-I import the PNG into Figma. Using the pen tool, I trace the main shapes to create scalable vector paths. This step lets me adjust line weight and ensure the design remains legible at small sizes. I replace the default teal with a Pantone 186 C shade to match my brand palette, and I add a subtle drop shadow to give depth without compromising printability.
+## Selection and refinement  
+I choose the variation that best balances visual impact and simplicity. I import the PNG into Photoshop, where I:  
+1. Adjust contrast to make the lines crisp.  
+2. Verify that no element exceeds the four‑color limit.  
+3. Add a small tagline in a clean sans‑serif font, keeping the text under 15 % of the canvas area.  
 
-**Step 4 – Add branding and text**  
-I place the text “Code & Care” in a Montserrat Bold font, sized at 48 pt, and align it centrally beneath the illustration. To keep the pin SEO‑friendly, I embed the keywords “AI art”, “tech t‑shirt”, and “digital illustration” in the pin’s alt text later, but here I focus on visual balance. I lock the text layer and export a PDF for the t‑shirt printer and a PNG for Pinterest.
+After refinement, I export the final file as a PNG with a transparent background at 300 dpi. The file size stays under 5 MB, which is well within Printful’s upload limits.  
 
-**Step 5 – Optimize for Pinterest**  
-I upload the 1080 × 1080 px PNG to Pinterest, selecting the “ Pin it ” button and writing a description that reads: “Minimalist AI agent illustration for a tech‑themed t‑shirt. Clean lines, vibrant teal and coral accents, perfect for creators who value code and compassion.” I schedule the pin without referencing any temporal context, ensuring it remains relevant regardless of when it’s discovered.
+## Production setup  
+I log into Printful, create a new product, and select a unisex tee. I set the print area to 12 × 12 inches, matching the canvas size. The platform automatically scales the PNG to the correct resolution, so I do not need to resize manually.  
 
-**Step 6 – Print and test the t‑shirt**  
-I send the PDF to a local screen‑printing shop. They confirm the design fits within a 12 × 12 inch printable area and advise a two‑color separation (teal and coral) to keep costs low. After the first print run, I notice the coral shade appears slightly muted on fabric. To compensate, I increase the coral’s saturation by 15 % in the vector file and re‑export.
+## Pricing and launch  
+I price the tee at $24, which gives me a $8 profit margin after Printful’s base cost of $16 per shirt. I publish the listing and share the link on my social channels, where the design has already generated interest from niche communities.  
 
-**Limitation**  
-The most time‑intensive part of this workflow is the iterative prompt‑to‑vector process. Each Midjourney iteration can take 10–15 minutes, and translating the raster output into clean vectors adds another 30–45 minutes per design. While the final quality is high, the trade‑off is a slower turnaround compared to hand‑drawn concepts.
+## One honest limitation  
+The main trade‑off is the need for manual cleanup. AI agents sometimes embed copyrighted patterns or overly complex details that exceed the four‑color rule, requiring me to spend additional time cleaning up the image in Photoshop. This extra step can add 30‑45 minutes to the overall process, but it ensures the final product meets both legal and aesthetic standards.  
 
-Overall, this method delivers a repeatable, scalable pipeline for creating AI‑driven t‑shirt graphics that double as eye‑catching Pinterest pins, balancing visual impact with the practical constraints of screen printing.
+Overall, using AI agents for tee design lets me produce professional‑looking graphics in a repeatable, scalable way while keeping costs low and maintaining creative control.
