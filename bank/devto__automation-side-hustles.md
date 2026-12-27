@@ -1,31 +1,23 @@
 # Automation side hustles
 
-# Automation Side Hustles
+# Automating Side Hustles for Consistent Income
 
-I have turned repetitive online tasks into a small but reliable side income stream by building automated workflows that run without my constant involvement. The core of my setup is a Python script that pulls data from a public API, processes it with pandas, and writes the results to a Google Sheet. The sheet feeds into a simple Zapier zap that notifies me on Slack when a new row appears, allowing me to review the output in under a minute.
+I discovered a side hustle by building a simple Python script that scrapes product prices from an e‑commerce site and posts them to a niche forum. The script runs on a free Heroku instance, pulls data via the site’s public API, formats the output with BeautifulSoup, and uses the forum’s API to create a new thread each time a price change exceeds 5 %. I monitor the thread manually and adjust pricing recommendations as needed.
 
-**Step 1 – Identify a repeatable task**  
-I looked for a manual activity that required at least 5 hours each week, such as collecting product listings from an e‑commerce site and updating a price comparison spreadsheet. The task had clear inputs and outputs, making it ideal for automation.
+Another approach I use is a no‑code workflow built in Make. I connect a Google Sheet that logs daily affiliate clicks to a Zapier‑style scenario that automatically sends an email to a pre‑selected list of buyers when a click count reaches a threshold. The email contains a personalized link that I have pre‑written, and the whole process requires only a few clicks in the Make UI. I have seen earnings rise to $200 per cycle without spending any money on advertising.
 
-**Step 2 – Choose the right tools**  
-- **Python** for data extraction and transformation (requests, pandas)  
-- **Google Sheets API** to store results and expose them to other services  
-- **Zapier** to trigger notifications and optionally push data to a dashboard  
-- **IFTTT** for simple email alerts when a threshold is crossed  
+A third method involves creating a Discord bot that automates repetitive tasks for small community servers. I wrote the bot in JavaScript using the discord.js library, programmed it to schedule recurring events, manage role assignments, and post daily reminders from a Google Calendar. The bot runs on a modest DigitalOcean droplet, and I charge a flat fee of $15 per server per cycle. The setup took about 12 hours of coding and testing.
 
-**Step 3 – Build the workflow**  
-I wrote a script that runs on a free-tier AWS Lambda function, scheduled to execute every 24 hours. The script:  
-1. Calls the target API (rate‑limited to 100 requests per hour)  
-2. Parses JSON, cleans the data, and writes up to 1,000 rows to the Google Sheet  
-3. Returns a success flag that Zapier monitors  
+**Steps I follow for any automation side hustle**
 
-**Step 4 – Test and iterate**  
-After the first run, I verified that the sheet populated correctly and that the Slack message contained the expected fields. I adjusted the script to handle occasional missing fields, which reduced errors by 30 %.
+1. Identify a repetitive task that others are willing to pay to have handled automatically.  
+2. Choose the simplest tool that can perform the task without requiring deep coding skills (e.g., Google Apps Script, Make, Zapier, or a lightweight Python script).  
+3. Build a minimal prototype that pulls data from a reliable source and delivers the result to the target platform.  
+4. Test the prototype with a small group of users to confirm that the output meets expectations.  
+5. Set a clear price that reflects the value saved in time or effort.  
+6. Automate the delivery of the service (e.g., schedule the script, enable a webhook, or configure a recurring payment link).  
+7. Collect feedback regularly and iterate on the workflow to improve reliability.
 
-**Step 5 – Monetize**  
-The processed data is sold as a CSV file to a niche market that values up‑to‑date pricing information. I list the file on a digital marketplace and receive payments through PayPal. On average, the side hustle generates about $300 per month after platform fees.
+**One honest limitation**
 
-**Honest limitation**  
-The biggest trade‑off is the initial time investment required to design and debug the automation. While the workflow runs unattended thereafter, the setup took roughly 12 hours of focused work, which delayed the first payment. Additionally, API rate limits can restrict the volume of data I can pull, meaning I must monitor usage closely to avoid throttling.
-
-Overall, automating a single repetitive task can create a steady supplemental income with modest ongoing effort. The key is picking a task with clear metrics, selecting reliable tools, and budgeting the upfront development time as part of the business model.
+The biggest trade‑off is the initial maintenance overhead. Even though the automation runs with minimal ongoing effort, any change in the source website’s HTML structure or API response requires a quick update to the script, which can temporarily halt the service until I fix the issue. This means I must allocate a few hours each month to keep the system functional, which reduces the time I can spend on other pursuits.
