@@ -1,25 +1,23 @@
 # AI workflows
 
-# Designing a Sustainable AI Workflow
+# The AI Workflow That Runs My Automated Income
 
-I begin by writing a clear problem statement and listing the metrics that will define success. My experience shows that a measurable target such as a 5 % lift in precision or a reduction of error by 0.2 % keeps the project focused.
+I run a small automated income system that brings in roughly $1,200 a month with about four hours of maintenance per week. It is not fully passive—nothing with API connections ever is—but it is stable enough that I can step away for a weekend without checking dashboards.
 
-## 1. Data handling  
-I pull raw CSV files from an S3 bucket, verify schema with Great Expectations, and store cleaned parquet files in a dedicated folder. I keep a log of the total rows processed – for a recent project I handled 1.2 million records – and version the data with DVC. This ensures reproducibility without relying on manual copy‑paste.
+The core is a chain of AI workflows. Here is the exact stack I use, the steps I follow, and where it still breaks.
 
-## 2. Model selection and training  
-I experiment with a range of algorithms, starting with a baseline logistic regression and moving to gradient‑boosted trees (XGBoost) and a small transformer (DistilBERT). For each run I allocate a GPU with 16 GB VRAM, train for up to 12 hours, and record the following metrics in MLflow: training loss, validation accuracy, and inference latency. I use an 80/20 train‑validation split and early stopping based on validation loss.
+## Step 1: Source topics with a keyword scraper
 
-## 3. Experiment tracking  
-I log every run to an MLflow server, tagging each experiment with the data version, hyperparameter set, and hardware configuration. This creates a searchable history that lets me compare a random forest with 200 trees against a shallow neural network with two hidden layers. The detailed logs also reveal that increasing the number of estimators from 100 to 300 improves accuracy by 0.4 % but adds 15 % to training time.
+I keep a Google Sheet with seed keywords in my niche. A Make.com scenario watches that sheet. When I add a row, it calls the Perplexity API to pull five questions people are asking about that keyword. I set the temperature to 0.3 so the answers stay factual. Output: about 25 article ideas per week.
 
-## 4. Deployment pipeline  
-Once a model meets the target metrics, I export it as a ONNX file and containerize it with Docker. The Docker image includes the model, a Flask API, and a requirements.txt file. I push the image to a private registry and schedule a daily pull on a Kubernetes cluster using a CronJob. The deployment script runs a smoke test that checks the API response time stays under 200 ms for 95 % of requests.
+## Step 2: Draft with a local LLM
 
-## 5. Monitoring and alerts  
-I expose Prometheus metrics from the Flask service, including request count, error rate, and latency histogram. Grafana dashboards display these metrics, and I set alerts for error rate > 1 % or latency > 300 ms. This proactive approach catches degradation before it impacts downstream users.
+I send those ideas to a self-hosted instance of Llama 3 running on a Hetzner server. I use a prompt template I refined over several months. It asks for a 1,200-word article with H2 headers, a short introduction, and one product recommendation section. I cap the length because longer drafts cost more in compute and take longer to edit. Each draft costs about $0.12 to generate.
 
-## 6. Maintenance and cost trade‑off  
-The main limitation I face is the balance between model size and compute cost. Larger transformer models deliver higher accuracy on niche tasks but require more GPU hours and memory, raising monthly expenses. To mitigate this, I keep the production model lightweight — typically under 100 MB — and use quantization to halve inference latency at a modest 1 % accuracy loss. This trade‑off allows me to maintain a sustainable budget while still delivering reliable results.
+## Step 3: Human edit and voice check
 
-Overall, the workflow I describe is deliberately modular: each stage can be updated or replaced without disrupting the others. By documenting data schemas, tracking experiments, and automating deployment, I create a system that remains functional and understandable months or years after the initial build.
+I never publish raw AI text. I spend roughly 20 minutes per article rewriting the first paragraph, adding one detail from my own experience, and verifying that the product recommendation matches something I have actually used. This is the part that cannot be automated without losing reader trust.
+
+## Step 4: Publish and distribute
+
+A Zapier workflow moves the finished draft from Notion to WordPress, assigns the category, and schedules it for 9
