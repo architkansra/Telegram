@@ -1,44 +1,58 @@
 # Automation merch quote
 
-# Crafting Timeless Automation Merch Quotes for Pinterest Pins  
+# How I Automate Merch Quotes for Pinterest Pins
 
-I design automation‑themed merchandise quotes that work as evergreen Pinterest pins for an online‑earning system. The process is straightforward, repeatable, and yields pins that stay relevant long after they’re created.  
+I started selling merch through Pinterest after I realized most pin traffic dies because the checkout process has too many steps. A potential buyer sees a design, wants a price, and bounces when they have to message me and wait. I built a system that turns a pin click into an automatic quote without me touching each order.
 
-## Pick a Quote That Stands the Test of Time  
+Here is the exact setup I use, with the tools, numbers, and steps that keep it running.
 
-- **Length:** Aim for 8‑12 words. Short enough to read at a glance, long enough to convey a clear message.  
-- **Structure:** Use a simple subject‑verb‑object format or a punchy contrast. Example: “Automation turns effort into profit.”  
-- **Keyword focus:** Include the word “automation” and a benefit word such as “profit,” “efficiency,” or “growth.” This keeps the pin searchable without relying on trends.  
+## 1. The tool stack
 
-## Choose the Right Tools  
+I run the whole loop with five tools:
 
-- **Canva (free version):** Set a custom dimension of 1000 × 1500 px, which matches Pinterest’s optimal pin ratio (2:3).  
-- **Adobe Photoshop (optional):** Use the same dimensions for tighter control over layers and text rendering.  
-- **Font pairings:**  
-  - Header: *Montserrat Bold* (size 80‑100 pt) for high impact.  
-  - Sub‑text (if needed): *Open Sans Regular* (size 30‑40 pt).  
-- **Color palette:** Stick to 2‑3 colors. I use a dark navy background, white text, and an accent orange for the word “profit.” This creates contrast without overwhelming the viewer.  
+- **Canva**: pin and mockup design. I use a 1000 x 1500 px template with a 2:3 vertical ratio.
+- **Printful**: print-on-demand fulfillment. It holds the base cost for shirts, mugs, and tote bags.
+- **Shopify**: the storefront where product variants and prices live.
+- **Zapier**: the bridge between the store, the quote form, and my email.
+- **Google Sheets**: a pricing ledger that feeds the quote calculator.
 
-## Step‑by‑Step Design Workflow  
+I keep the stack small. Adding more apps means more break points.
 
-1. **Create a new canvas** in Canva at 1000 × 1500 px.  
-2. **Add a solid background** in navy (#0A1F44).  
-3. **Insert a text box** for the main quote. Type the chosen phrase, set the font to Montserrat Bold, size 90 pt, color white.  
-4. **Highlight the benefit word** (“profit”) by changing its color to orange (#FF6F00) and increasing its size to 110 pt.  
-5. **Center the text** both horizontally and vertically using Canva’s alignment tools.  
-6. **Add a subtle border** (2 px) in white to improve visibility on mobile screens.  
-7. **Export** as PNG with a transparent background (optional) for use on product mockups.  
+## 2. The pricing formula
 
-## Prepare the Pin for Publishing  
+Before any automation runs, I set a fixed margin rule in the spreadsheet:
 
-- **File size:** Keep the PNG under 2 MB to ensure fast loading.  
-- **Alt text:** Write a concise description such as “Automation turns effort into profit – a motivational quote for online earners.”  
-- **Board selection:** Pin the image to a board titled “Automation Income Ideas” to attract the right audience.  
+**Retail price = base cost × 1.4 + $3 shipping buffer**
 
-## One Honest Limitation  
+If a unisex tee costs Printful $12.50, the listed price is $20.50. I round up to $21.99 for psychology pricing. That 40 percent markup covers platform fees and leaves room for occasional discounts without losing money.
 
-The main trade‑off is that generic motivational quotes can become saturated over time. To stay competitive, I refresh the visual style (swap the accent color or try a different font) every few months while keeping the core message unchanged. This requires extra design effort but prevents the pin from looking stale in search results.  
+I update the base cost column in Google Sheets once a month. If a supplier raises a blank price by $1.50, the sheet flags it and I adjust the retail price before the next pin goes live.
 
-## Final Thoughts  
+## 3. Building the pin-to-quote flow
 
-By following these concrete steps—choosing a concise 8‑12‑word quote, using Canva’s 1000 × 1500 px canvas, applying a limited color palette, and maintaining a clear visual hierarchy—I create automation merch quotes that function as timeless Pinterest pins. The process is repeatable, requires only free or familiar tools, and delivers a product that can generate clicks and sales long after the initial publish date.
+Step one is the design. I make one master mockup in Canva with the quote text on the left and the product on the right. I export it as a PNG at 1000 x 1500 px and upload it to Shopify as the product featured image.
+
+Step two is the pin. I create a Pinterest pin using that same image, write a keyword-rich description (for example, "minimalist coffee lover quote mug"), and link it directly to the product page. I do not link to a generic homepage. The pin must land on the exact item shown.
+
+Step three is automation. When a customer wants a custom version—different text, different color, bulk order—they fill out a short Typeform embedded on the product page. The form captures: product type, quantity, garment color, and deadline.
+
+Zapier watches that Typeform. When a submission arrives, it:
+
+1. Pulls the base cost from Google Sheets based on the product selected.
+2. Applies the 1.4 multiplier and adds $3 per item for shipping.
+3. Generates a quote number (format: Q-####).
+4. Sends the customer a PDF quote via Gmail with a one-click payment link to the Shopify draft order.
+
+The whole process takes under two minutes from form submission to delivered quote.
+
+## 4. Pin design rules that actually convert
+
+Pinterest is a search engine, not a social feed. I treat every pin like a product listing.
+
+- Image: 1000 x 1500 px, no borders, high contrast.
+- Text overlay: under 20 words, readable at thumbnail size.
+- Title: includes the product category and the quote theme.
+- Description: two sentences, front-loaded with search terms.
+- Board: one board per niche (e.g., "Teacher Quote Tees," "Gym Motivation Mugs").
+
+I do not redesign every
