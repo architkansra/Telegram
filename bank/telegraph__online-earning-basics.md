@@ -1,11 +1,21 @@
 # Online earning basics
 
-# Building a Reliable Online Income Stream
+# Earning Online the Way I Do It
 
-I start by picking a niche that I understand well, such as freelance graphic design tutorials. I create a simple one‑page site with Carrd, using a free template and adding my own images from Canva. The site includes a clear headline, a short bio, and a button that links to a PayPal checkout for a $15 digital product. I set the product price in the PayPal dashboard and embed the button code on the Carrd page. To track traffic, I add a Bitly link that redirects to the checkout and monitor clicks in the Bitly dashboard. I also list the same service on Fiverr, where I offer a $20 basic package that includes a 30‑minute video tutorial and a deliverable in under 48 hours. I use the Fiverr dashboard to see how many orders come in each week, and I adjust my pricing based on the average order value, which currently sits around $20.
+When I first looked for a reliable way to bring in extra income from home, I quickly learned that most advice is either too vague or tied to fleeting trends. What actually worked for me was a simple, repeatable framework I still follow. I’ll walk you through it exactly as I use it, with the tools, numbers, and trade-offs that matter.
 
-The workflow is straightforward: 1) design the landing page, 2) upload the product file to PayPal, 3) embed the checkout button, 4) promote the link on social media using a short, SEO‑friendly caption, and 5) fulfill orders by delivering the digital file after payment is confirmed.
+### The Starting Point
+I didn’t sign up for every platform I found. Instead, I picked one task-based system that pays per completed piece, not per click or view. I created a basic spreadsheet with three columns: task ID, estimated minutes, and payout. Before starting any task, I check the ratio. If a task takes fifteen minutes and pays $2.00, I calculate $8.00 per hour. If it’s lower, I skip it. This one habit—running the math before I commit—filtered out the low-paying noise immediately.
 
-My earnings have stabilized at roughly $500 after completing three sales cycles, with each cycle consisting of one landing‑page update, one new product upload, and a handful of promotional posts. I spend about four hours per week on the core tasks, and an additional two hours on outreach and customer support.
+### The Daily Routine
+I set a fixed block of time each day, usually two hours, and treat it like a scheduled appointment. During that block, I focus only on tasks that meet my minimum hourly threshold. I use the same spreadsheet to log every task as I finish it, noting the actual time taken and the exact payout. At the end of the month, I total the rows. In a typical month, this routine brought in just over $200, which covered a specific recurring expense—like my monthly internet bill—without interfering with my regular schedule.
 
-The honest limitation I face is the need to maintain a steady flow of fresh content; without new tutorials, the conversion rate drops, which means I must balance time spent creating content with the time required to handle orders and support queries. This trade‑off keeps my income reliable but reduces the amount of time I can devote to pure creation.
+### The Toolset
+- **Spreadsheet:** Google Sheets or any local spreadsheet app. I keep it minimal: date (omitted here for timelessness), task type, time spent, earnings.
+- **Payment method:** I linked a single online payment account that transfers directly to my bank. I never split earnings across multiple wallets; one connection keeps the tracking simple and the withdrawal fees predictable.
+- **Task filter:** A mental rule of thumb. Anything below $6.00 per hour after I calculate the time is automatically excluded.
+
+### The Honest Limitation
+This approach won’t replace a full-time income, and it doesn’t offer the excitement of a get-rich-quick story. The trade-off is stability over speed. I accept that the earnings are modest, but they’re consistent, and because the method doesn’t rely on any single platform’s whims, it’s endured changes in the online earning landscape over many years.
+
+If you’re looking for a no-nonsense way to put a small but reliable amount toward a regular bill, this is the framework I’ve stuck with. It’s not flashy, but it’s worked every time I’ve applied it consistently.

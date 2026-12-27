@@ -33,15 +33,14 @@
   "last_commit": "409be0dd274a8cd8fe15f9f54023f3b58b13573a",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Amid AI use, workers also honing 'human value' - China Daily",
+    "topic": "Amid AI use, workers also honing 'human value' - China Daily Global Edition",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
-    "the-3-200-month-side-hustle-how-a-python-script-scraped-link": 1798326695.748045,
     "passive-income-systems": 1798327150.8590076,
     "content-automation": 1798327334.3971312,
     "semiconductor-and-ai-revolution-press-information-bureau": 1798328715.9666939,
@@ -114,7 +113,8 @@
     "north-korea-s-hackers-used-american-ai-to-steal-faces-files-": 1798412232.3463495,
     "earning-online": 1798412481.420163,
     "12-000-month-revenue-boost-from-a-2026-gemini-agent-automati": 1798412895.0311837,
-    "amid-ai-use-workers-also-honing-human-value-china-daily": 1798413002.0663023
+    "amid-ai-use-workers-also-honing-human-value-china-daily": 1798413002.0663023,
+    "amid-ai-use-workers-also-honing-human-value-china-daily-glob": 1798413538.8523865
   },
   "warmup": {
     "last_run": "2026-12-27 23:03",
