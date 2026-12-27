@@ -1,31 +1,30 @@
 # Freelancing with AI agents
 
-# Freelancing with Intelligent Agents: A Workflow That Outlasts Hype
+# Freelancing with AI Agents: A Sustainable Workflow
 
-When I first decided to integrate an AI agent into my freelance practice, the goal wasn’t to replace my expertise but to extend it. I was juggling three concurrent client projects—one a technical writing contract, another a small e-commerce site rebuild, and a third a data-heavy market research brief. Without an extra pair of hands (or eyes), the turnaround time was creeping toward two weeks per deliverable. I wanted to see if a systematized AI workflow could shave that down without sacrificing quality.
+I use AI agents to handle repeatable parts of my freelance work, and it’s changed how I price and deliver projects. The goal wasn’t to replace human judgment, but to offload the tasks that ate up time without adding proportional value.
 
-What I built was not a "set it and forget it" bot, but a calibrated partner. Here’s the framework I still use, the concrete numbers it moved, and the one hard truth I’ve learned along the way.
+### How I set up the workflow
 
-### The Workflow in Practice
+1. **Identify the bottleneck**  
+   I started by tracking where my week went. For me, it was client onboarding emails, initial research, and formatting deliverables. Those three categories alone chewed up about twelve hours a week.
 
-**1. Scope capture and briefing**
-Before any code or text generation, I feed the agent a structured brief. I use a consistent template that includes: client problem, target audience, tone constraints, word count or line count, and deliverable format. I’ve found that the more granular the input, the less editing required downstream. I typically spend 10–15 minutes refining the brief, and the agent returns a first draft that’s 70–80% usable.
+2. **Pick a framework that fits**  
+   I use a lightweight setup built around function-calling models and a small Python script that routes requests. The core idea is: the model decides *what* to do, and the script executes it. I keep the prompt logic separate from the execution logic, which makes it easier to swap or upgrade either side later.
 
-**2. Research acceleration**
-For the market research brief, I task the agent with synthesizing publicly available data, identifying key trends, and citing sources. I don’t ask it to “write an article” at this stage; I ask it to “list the top five statistics about X, with source links, and a one-sentence interpretation of each.” This keeps the output factual and citation-ready, which I can then weave into my own narrative.
+3. **Build the first agent**  
+   My first agent handled client onboarding. I gave it a clear set of tools: a template engine for the welcome email, a form parser for the intake questionnaire, and a calendar API slot-checker. The agent doesn’t “think” freely; it follows a narrow, defined path. That discipline is what keeps it reliable.
 
-**3. Code and prototype scaffolding**
-When a client needs a quick prototype—a landing page, a data visualization, a simple automation script—I use the agent to generate the initial HTML/CSS/JS skeleton or Python script. I recently had a client request a dashboard that pulled data from a public API and displayed it in real time. Instead of starting from scratch, I prompted the agent to “build a minimal Flask app that fetches X endpoint every 5 minutes and renders the JSON in a table.” I received a functional starting point in under two minutes, which I then customized, tested, and deployed. The client received the working prototype in under 24 hours, and my billable hours for that task dropped from an estimated 6 to about 1.5.
+4. **Test with real clients**  
+   I ran the agent on three onboarding sequences before adjusting the prompts. The first iteration missed a couple of conditional fields, so I added a validation step. After that, the agent completed the full flow without my input, and I reclaimed those twelve hours.
 
-**4. Review and attribution**
-Every output gets a human pass. I check for factual accuracy, brand voice alignment, and edge cases the agent might miss. I also keep a mental (and sometimes actual) log of what was generated vs. what I authored, both for quality control and for transparency with clients who value knowing how the work was produced.
+5. **Price accordingly**  
+   I now quote projects based on the *human* time required plus a small agent-maintenance fee. Clients understand that a portion of the work is automated, and I’m transparent about what the agent handles and what still needs my eyes.
 
-### Numbers That Stuck
+### One honest trade-off
 
-- **Turnaround time:** On the technical writing project, the first AI-assisted draft cut my research-and-write cycle from 10 days to 5.5 days. On the e-commerce rebuild, the AI-scaffolded code reduced my initial setup time from 4 hours to 45 minutes.
-- **Error rate:** I’ve found that the agent catches about 60% of typos and structural inconsistencies in drafts, but the remaining 40% require a human eye—especially for nuanced tone or industry-specific terminology.
-- **Client feedback:** In three months of integrating this workflow, zero clients pushed back on “how much AI was used.” Instead, they commented on faster delivery and more thorough research sections.
+The upfront time investment to build and debug the agent was real. My first functional onboarding agent took about eighteen hours of setup, testing, and tweaking. That’s time I didn’t bill to a client. If you’re looking for an immediate win, this isn’t it. The payoff comes later, when the agent runs on autopilot for multiple projects.
 
-### The Honest Trade-Off
+### A concrete next step
 
-The limitation I’ve had to accept is that the agent is only as good as the prompt and the human oversight behind it. When I’ve tried to hand off an entire deliverable—
+If you want to try this without building from scratch, start small. Choose one recurring task—invoice generation, status updates, or data entry—and connect a model’s function-calling feature to a script that finishes the job. Keep the prompt narrow, test it on a real task, and only then consider expanding. The technology stays available; the real work is in defining the boundary between what the agent does and what you do.
