@@ -4,8 +4,8 @@
   "pending": [],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798336950.1994007,
-    "article": 1798336633.5701659,
+    "social": 1798377077.1381032,
+    "article": 1798377165.1007428,
     "devto": 1798369444.81549,
     "bluesky": 1798369444.81549,
     "hashnode": 1798370102.942162,
@@ -30,7 +30,7 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798365222.8663156
   },
-  "last_commit": "d4980c6224f1acedf22f63f433f38a7749df9d94",
+  "last_commit": "836526af67f952163dbc31e31b45ab8a85f926d7",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Mistral Crash Dynamics (Crashtral): physics foundation model - Mistral AI",
@@ -213,8 +213,6 @@
       "537403ed0237d1b9"
     ],
     "article": [
-      "64489e836b043b0c",
-      "62363db0b5b4fe20",
       "56e55462e8e98b89",
       "78e952d58458b36f",
       "a39cfbf903e582a2",
@@ -232,7 +230,9 @@
       "d2ce7b53bf35a290",
       "fabb37919cee5dc2",
       "b385aa120a60973a",
-      "c892aae0bab05a72"
+      "c892aae0bab05a72",
+      "22e6854c7bc27239",
+      "73a1b302646f44bd"
     ],
     "social": [
       "6c521ef2ac985d63",
@@ -353,20 +353,20 @@
   "today": {
     "date": "2026-12-27",
     "counts": {
-      "article": 1,
-      "social": 1
+      "article": 2,
+      "social": 2
     },
     "posted": {
-      "article": 1
+      "article": 2
     },
     "failed": {},
     "draft": {},
     "last_link": {},
     "last_result_ts": {
-      "article": "2026-12-27T01:57:12Z"
+      "article": "2026-12-27T13:12:44Z"
     }
   },
-  "heartbeat": 1798361083.2292912,
+  "heartbeat": 1798376650.2681894,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798254849.795289,
@@ -376,8 +376,6 @@
     "telegram_channel": 1798257903.694978,
     "hashnode": 1798294955.276434,
     "affiliate_deals": 1798295375.2897444,
-    "mastodon": 1798356312.0978386,
-    "social": 1798361916.6137648,
-    "article": 1798362453.3711119
+    "mastodon": 1798356312.0978386
   }
 }
