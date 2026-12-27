@@ -32,11 +32,11 @@
   "last_commit": "7e0c31cec1132a899f29a0905b2b89fc346460d4",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u0906\u091c \u0915\u0947 \u092e\u094c\u0938\u092e \u0915\u0940 \u091c\u093e\u0928\u0915\u093e\u0930\u0940",
+    "topic": "How spotting mistakes in an AI answer could be a new study habit for students - The Hindu",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "devto",
     "used_by": [
-      "telegraph"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -118,7 +118,8 @@
     "ai-powered-financial-coaches-personal-wealth-building-throug": 1798336121.0772402,
     "ai-agents": 1798335170.8047636,
     "25": 1798337717.7271318,
-    "shah-rukh-khan-king-movie": 1798337840.4651744
+    "shah-rukh-khan-king-movie": 1798337840.4651744,
+    "how-spotting-mistakes-in-an-ai-answer-could-be-a-new-study-h": 1798339183.9648
   },
   "warmup": {
     "last_run": "2026-12-27 01:54",
