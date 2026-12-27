@@ -1,35 +1,28 @@
 # AI agents tee design
 
-# Designing AI Agent T‑Shirt Graphics for an Automated Earning System
+# AI Agent‑Powered Tee Design  
 
-I begin each design cycle by defining a clear visual theme and a short list of keywords that capture the mood I want to convey. For example, I might choose “retro futurism,” “minimalist mountain,” or “abstract geometry” and note the primary colors—navy, teal, and gold.
+I begin every tee design project by narrowing the concept to a handful of clear parameters. First, I pick a niche — such as “minimalist nature,” “retro gaming,” or “abstract geometry” — and list three to five visual keywords that will guide the AI. This keeps the prompt focused and reduces the number of unwanted variations I have to discard.  
 
-**Step 1 – Prompt creation in Midjourney**  
-I write a concise prompt that includes the theme, style, and color constraints. A typical prompt looks like:  
+Next, I choose an image‑generation model that balances quality and speed. For my workflow I rely on **Stable Diffusion XL** running on a local GPU. I set the canvas size to **768 × 768 pixels**, use a **CFG scale of 7**, and run **30 diffusion steps**. These settings give me crisp details while keeping generation time under two minutes per image.  
+
+My prompt structure follows a simple template:  
 
 ```
-/imagine prompt: retro futurism, sleek vector lines, navy teal gold palette, t‑shirt graphic, high contrast, clean edges --v 5 --ar 2:3
+[subject] in [style], [color palette], [composition], centered on a white cotton tee, high‑contrast, 4k resolution
 ```  
 
-I run the prompt five times, then ask the bot to generate eight variations of each, ending up with roughly 40 images. I spend about 25 minutes per batch, adjusting the wording only when the output consistently misses the intended silhouette.
+For example: “A stylized mountain range in pastel teal and coral, flat vector style, centered on a white cotton tee, high‑contrast, 4k resolution.” I keep the prompt under 60 tokens so the model stays on target.  
 
-**Step 2 – Selection and upscaling**  
-From the 40 images, I pick the two strongest candidates and request an upscale to 2× resolution. This gives me a 4500 × 5400 pixel file, which I set as the base canvas size for print‑ready output at 150 DPI.
+After the first generation, I produce **5–7 seed variations** by changing the random seed only. I select the two strongest candidates and run an **upscaling pass** with **Gigapixel AI** to reach **3000 × 3000 pixels** at **300 DPI**. This size meets the print‑ready requirements for most on‑demand services.  
 
-**Step 3 – Refinement in Photoshop**  
-I import the upscaled PNG into Photoshop. Here I perform three concrete edits:  
+Color fidelity is the next hurdle. I import the upscaled PNG into **Adobe Photoshop**, convert the file to **CMYK**, and verify that the hex values translate to printable inks. I pay special attention to the teal and coral tones, adjusting them with selective color curves until the mock‑up looks consistent across different fabric colors.  
 
-1. **Color tweak** – I use the “Selective Color” adjustment to shift the teal to a more vibrant hue, matching the exact Pantone 322 C value I use for branding.  
-2. **Background removal** – With the “Select Subject” tool I isolate the graphic, then apply a layer mask to eliminate any stray pixels.  
-3. **Vector conversion** – I trace the main shapes with the Pen tool and convert them to Smart Objects, ensuring the final file stays crisp at any size.
+Once the artwork is print‑ready, I create a mock‑up. I use **Placeit’s smart‑object templates** or Photoshop’s **Smart Object** feature to place the design on a **standard unisex tee** (size M). I check that the design occupies **10–12 inches** of printable area, leaving a safe margin of at least **0.5 inches** from the seam.  
 
-**Step 4 – Layout and text placement in Canva**  
-I open the refined PNG in Canva and set the canvas to the final print dimensions (12 × 14 inches). I add a bold headline using the “League Spartan” font, set at 48 pt, and align it to the upper third of the design. I also insert a small tagline at the bottom, sized to 24 pt, and adjust the spacing so the text does not overlap critical visual elements.
+The final step is uploading the file to an on‑demand platform such as **Printful** or **Printify**. I select the **100% cotton, 180 gsm** tee, enable the **transparent background** option, and run a quick preview to confirm alignment.  
 
-**Step 5 – Export and upload**  
-Finally, I export the design as a PNG with a transparent background at 300 DPI. The file size stays under 5 MB, which satisfies the upload limits of most print‑on‑demand services such as Printful or Teespring. I then upload the file, select the garment style (a unisex cotton tee), and set the price point.
+**Limitation and trade‑off**  
+The main trade‑off I encounter is texture fidelity. AI‑generated images can appear overly smooth, which may not translate well to the tactile feel of a fabric surface. To counter this, I often add **hand‑drawn line work or subtle grain** in Photoshop after the AI step, which adds a few extra minutes but preserves the uniqueness of the final product.  
 
-**One honest limitation**  
-The AI sometimes introduces subtle copyrighted motifs—like recognizable character silhouettes or trademarked patterns—into the generated images. Detecting and manually removing these elements can add 10–15 minutes per design, and there is a risk that the final product may still trigger a takedown if the offending element is not fully cleared. This trade‑off between speed and legal safety means I must allocate extra time for a thorough visual audit before the design goes live.
-
-Overall, the process blends rapid AI generation with deliberate manual polishing, delivering a scalable workflow that keeps the creative pipeline moving while respecting the practical constraints of print production and intellectual‑property safety.
+By following these concrete steps — defining a tight concept, using specific model settings, iterating with controlled seeds, upscaling to print resolution, managing color conversion, and validating with a mock‑up — I create tee designs that remain viable regardless of when the content is accessed.
