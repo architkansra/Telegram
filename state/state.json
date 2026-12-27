@@ -33,16 +33,14 @@
   "last_commit": "c37a75a3bcffb2f510daf9ce009cb1bfc8bc3aa8",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "UNDRR Newsletter: AI, early warning and resilient cities - DKKV",
+    "topic": "Multimodal AI is emerging as an important technology, says expert - The Hindu",
     "until": 0,
-    "started_by": "nostr",
+    "started_by": "hashnode",
     "used_by": [
-      "nostr",
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
-    "everton-vs-sunderland": 1798295232.9349558,
     "your-ai-agent-isn-t-working-for-you-the-atlantic": 1798297273.0282176,
     "meta-spends-over-100-million-a-year-on-news-for-ai-what-is-j": 1798298739.0507264,
     "a-small-sporting-goods-company-embraces-an-ai-first-culture-": 1798304762.571536,
@@ -99,7 +97,8 @@
     "openai-releases-ai-agent-wedding-photos-and-investigation-fi": 1798378129.9844987,
     "godfather-of-ai-warns-world-risks-a-very-bleak-future-if-ai-": 1798378276.9747677,
     "uk-pirate-radio-archive-of-british-pirate-radio-stations": 1798380185.798372,
-    "undrr-newsletter-ai-early-warning-and-resilient-cities-dkkv": 1798381601.2046854
+    "undrr-newsletter-ai-early-warning-and-resilient-cities-dkkv": 1798381601.2046854,
+    "multimodal-ai-is-emerging-as-an-important-technology-says-ex": 1798382011.4510536
   },
   "warmup": {
     "last_run": "2026-12-27 13:56",
