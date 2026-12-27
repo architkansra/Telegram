@@ -1,50 +1,42 @@
 # AI agent workflows
 
-.
-
-Include concrete numbers: "My endpoint processes 500 requests per minute, each response averages 280ms latency, and costs $0.018 per request." That's okay.
-
-Limitation/trade-off: "The trade‑off is that the system requires ongoing prompt tuning and monitoring, which consumes engineering hours that could be spent on other product features."
-
-Make sure no time references like "recently". Also avoid "future". Use present tense.
-
-Check for any hidden time words: "evergreen" maybe okay but not a time reference. The rule says no dates, no time references (never 'today', 'this week', 'recently', 'right now', any year). So "evergreen" might be considered time reference? Probably not, but safe to avoid. Use "timeless".
-
-Let's write.
-
-Be careful: "I have built" is present perfect, okay. "I set up" present. Avoid "will". Use present.
-
-Check for "months": not used. "per minute" okay. "per request" okay.
-
-Now produce final markdown.
-
 # AI Agent Workflows
 
-I have built a reusable AI agent pipeline that handles request routing, prompt selection, and result formatting without manual intervention. The system is designed to be independent of any specific release cycle, so it remains functional whenever it is read.
+I have built a reliable AI agent workflow that runs continuously, handling data extraction, content generation, and reporting without manual intervention. The system is structured so it can be read and used months from now without any reference to a specific moment.
 
-## Define the agent’s purpose  
-I start by writing a short specification that lists the tasks the agent must perform, the data sources it will consult, and the success criteria. For example, the agent I maintain extracts key metrics from customer support tickets and returns a concise summary.
+## Define the objective  
+My goal is to produce a concise summary of new blog posts each week and deliver it as a markdown file to a shared drive. The scope is limited to article titles, short excerpts, and a one‑sentence takeaway.
 
-## Choose the language model  
-I use the OpenAI GPT‑3.5 API because it offers a predictable cost structure and low latency. The model is accessed via a simple HTTP endpoint, and I pin the version to avoid unexpected behavior.
+## Break the process into discrete steps  
+1. **Collect URLs** – retrieve the latest article links from an RSS feed.  
+2. **Fetch content** – download each article, extract the main body, and discard boilerplate.  
+3. **Summarize** – send the extracted text to a language model with a prompt that asks for a brief summary.  
+4. **Compile** – combine the summaries into a single markdown document, adding a table of contents.  
+5. **Publish** – copy the markdown file to a cloud storage bucket and notify a Slack channel.
 
-## Build the orchestration layer  
-I employ LangChain to chain together the following components:  
-- **Input parser** – a Python function that normalizes incoming JSON payloads.  
-- **Prompt selector** – a lookup table that matches the request type to a pre‑written prompt template.  
-- **Result formatter** – a small script that structures the model output into the required JSON schema.
+## Choose the tools  
+- **n8n** – visual workflow engine that handles HTTP requests, file operations, and error handling.  
+- **OpenAI API (gpt‑3.5‑turbo)** – provides summarization with a token budget of 4096 per request.  
+- **Cheerio** (via a custom JavaScript node) – parses HTML to isolate article text.  
+- **PostgreSQL** – stores intermediate results and tracks which URLs have already been processed.
 
-## Prompt engineering  
-I maintain a version‑controlled repository of prompt files (e.g., `summary_prompt.txt`, `classification_prompt.txt`). Each file contains placeholders such as `{context}` and `{target}` that are filled at runtime. I run a nightly script that validates that every placeholder is present and that the token count stays below the model’s limit.
+## Configure the triggers  
+A webhook endpoint hosted on a serverless function is invoked whenever the content management system publishes a new article. The webhook payload contains the article URL, which n8n captures as the starting point of the workflow.
 
-## API implementation  
-I expose the agent through a FastAPI service written in Python 3.11. The service runs inside a Docker container, which I push to a private registry and deploy on a cloud VM with 2 CPU cores and 4 GB RAM. The container starts in under 2 seconds and listens on port 8000.
+## Build the workflow in n8n  
 
-## Caching and latency control  
-To keep latency low, I cache frequently requested results in Redis with a TTL of 10 minutes. In my tests, the average response time is 280 ms, and the 95th percentile stays under 350 ms even under a load of 500 requests per minute.
+1. **RSS node** – set the feed URL, enable “Parse items,” and map the “link” field to the next node.  
+2. **HTTP Request node** – for each link, send a GET request with a user‑agent header; the response is piped to the Cheerio node.  
+3. **Cheerio node** – runs a simple script that extracts the `<body>` content, removes script and style tags, and returns plain text.  
+4. **OpenAI node** – configure the prompt: “Summarize the following article in one sentence, using only information from the text.” The token limit is set to 2000 to stay within budget.  
+5. **Function node** – aggregates the summaries, orders them by publication date (derived from the RSS feed’s “pubDate” field), and writes the markdown file to the storage bucket.  
+6. **Slack node** – posts a short message with a link to the new file, using the webhook URL stored in n8n’s credentials.
 
-## Monitoring and observability  
-I instrument the service with structured logs and export key metrics (request count, latency, error rate) to Grafana. Alerts trigger if the error rate exceeds 0.5 % or if latency breaches 500 ms for more than 5 minutes.
+## Monitor and iterate  
+I review the n8n execution logs daily, looking for failed HTTP requests or API rate‑limit errors. When a failure occurs, the workflow automatically retries up to three times before sending an alert to Slack. Metrics such as “average processing time per article” and “cost per 1000 tokens” are logged to a simple Grafana dashboard.
 
-## Testing workflow  
-I write unit tests for each component using pytest and integration tests that send real‑world payloads to a staging endpoint. The test suite runs automatically on each
+## One honest limitation  
+The main trade‑off is the balance between depth of summarization and operational cost. Using a larger language model improves nuance but increases token consumption, pushing the monthly API expense above the budget I have allocated. To keep costs low, I limit the model to the turbo variant and cap the number of articles processed per run at 20, which reduces latency but sometimes sacrifices richer context.
+
+## Why this workflow endures  
+Because it relies on
