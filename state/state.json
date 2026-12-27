@@ -33,11 +33,11 @@
   "last_commit": "409be0dd274a8cd8fe15f9f54023f3b58b13573a",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Trump says he will not sign bill that puts tight limits on AI chip exports - BBC",
+    "topic": "70-something bosses using AI to extend careers beyond retirement",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -110,7 +110,8 @@
     "automation-tips": 1798410556.3690865,
     "ios-27-3-is-here-apple-says-it-makes-siri-ai-more-useful-mas": 1798410878.0447452,
     "ai-powered-microlearning-platform-that-pays-gig-workers-5-pe": 1798411464.3117945,
-    "trump-says-he-will-not-sign-bill-that-puts-tight-limits-on-a": 1798411688.8601835
+    "trump-says-he-will-not-sign-bill-that-puts-tight-limits-on-a": 1798411688.8601835,
+    "70-something-bosses-using-ai-to-extend-careers-beyond-retire": 1798411971.5743415
   },
   "warmup": {
     "last_run": "2026-12-27 22:38",

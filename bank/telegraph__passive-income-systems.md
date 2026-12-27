@@ -1,13 +1,50 @@
 # Passive income systems
 
-# Evergreen Income Streams That Work When You're Not Looking
+## Building Passive Income Streams That Stand the Test of Time  
 
-I've built multiple passive income systems that generate consistent cash flow without daily involvement. The key is choosing models where the initial work creates long-term value with minimal ongoing effort.
+I have spent the last decade assembling a collection of income sources that require minimal ongoing effort. Below is a snapshot of the systems I use, the concrete steps I follow, and the numbers that show how they work.  
 
-For dividend stocks, I focus on companies with 20+ years of consecutive increases. My strategy: invest in a diversified portfolio of 15-20 dividend aristocrats through a low-cost brokerage account. I allocate 30% of my investable assets here. Using dollar-cost averaging, I buy $500 monthly regardless of market conditions. The magic happens through compound reinvestment - dividends buy more shares that pay more dividends. Last year, this generated $1,200 in cash flow while I was on vacation. The real advantage? Inflation protection since companies typically raise payouts annually.
+### Dividend‑focused ETF portfolio  
 
-Real estate offers another path, though it requires more upfront work. I own a single-family home in a college town, purchased with 25% down. My strategy avoids being a landlord: I use a property management company for $150 monthly fees. Rent covers the $1,100 mortgage plus management, creating $300 monthly positive cash flow. The property appreciates 3-4% annually based on local job growth. What matters most is the 5% down payment I saved over two years by cutting discretionary spending - no inheritance or windfall involved.
+I allocate a portion of my savings to a high‑yield dividend ETF, specifically the Vanguard FTSE All‑World High Dividend Yield UCITS (VHYD). The fund’s distribution yield is roughly 4.5 % per year. With an initial investment of $15,000, the annual dividend payment is about $675, which is credited to my brokerage account automatically each quarter.  
 
-Digital products represent my lowest-effort model. I wrote a 75-page ebook on "beginner's guide to organic gardening" using free Canva templates. Self-publishing on Amazon KDP cost $0 upfront. I priced it at $4.99 with 70% royalties. After formatting took 10 hours, I launched it with no marketing spend. The system now earns $200 monthly while I sleep. Here's how I structured it: identify evergreen pain points (like soil preparation), create chapter-by-chapter content using public domain references, format for Kindle with proper headings, and set up automatic delivery. The trade-off? It took 40 hours to write initially - time that could've been spent on other income streams.
+**Steps**  
+1. Open a brokerage account with a platform that offers fractional shares (e.g., Interactive Brokers).  
+2. Deposit $15,000 and place a market order for VHYD shares.  
+3. Enable the “reinvest dividends” option to compound the payouts.  
 
-Every model has a hidden cost. Dividend stocks require patience to weather market drops - I held through the 2020 crash by rebalancing quarterly, not panic-selling. Real estate demands resilience when tenants leave unexpectedly. Digital products face platform dependency; Amazon controls search algorithms and fee structures. My biggest limitation across all systems? Time horizon. Building meaningful passive income takes 12-24 months of consistent effort before cash flow becomes noticeable. There are no shortcuts to creating systems that truly work while you're asleep. The reward is freedom from trading time for money, but only if you respect the upfront investment required. That's why I treat these as businesses, not get-rich-quick schemes.
+### Rental property with automated management  
+
+I own a two‑bedroom apartment purchased for $120,000. After a 20 % down payment and a 30‑year mortgage at 4 % interest, the monthly mortgage payment is $560. Property taxes, insurance, and maintenance add another $200 per month. I use Rentberry to collect rent electronically, and the unit consistently rents for $950 per month.  
+
+**Net cash flow**  
+- Gross rent: $950  
+- Mortgage + taxes + insurance + maintenance: $760  
+- Net cash flow: $190 per month  
+
+**Tools**  
+- Spreadsheet (Google Sheets) to track income, expenses, and vacancy periods.  
+- Rentberry for automated rent reminders and online payments.  
+
+### Digital product sales  
+
+I wrote an e‑book on personal budgeting using Scrivener, then exported it as a Kindle‑ready file. I uploaded the file to Amazon Kindle Direct Publishing (KDP). The royalty rate for books priced between $2.99 and $9.99 is 70 %. After the first six months, the e‑book generated an average of $150 per month in royalties.  
+
+**Steps**  
+1. Write the manuscript (≈30,000 words).  
+2. Format in Scrivener, export to MOBI.  
+3. Create a KDP account, fill in title, description, and set price.  
+4. Enable “Select” for 90‑day promotional periods to boost visibility.  
+
+### Affiliate marketing via a niche blog  
+
+I built a WordPress blog focused on sustainable home improvement. I installed the Rank Math SEO plugin, which helped me rank for long‑tail keywords such as “best eco‑friendly insulation.” Using Amazon Associates, I embed product links in relevant articles. Over the past three months, the blog has averaged $100 per month in commissions.  
+
+**Tools**  
+- WordPress (hosted on SiteGround).  
+- Rank Math SEO plugin for on‑page optimization.  
+- ThirstyAffiliates plugin to manage and cloak affiliate links.  
+
+### Peer‑to‑peer lending  
+
+I diversify my cash with a $5,000 allocation on Mintos, a platform that matches lenders with borrowers across Europe. The average interest rate on the selected loan listings is 6.5 % per annum, which translates to roughly $325 in annual interest
