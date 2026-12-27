@@ -30,7 +30,7 @@
     "nostr": 1798380273.048677,
     "pinterest": 1798381007.6016996,
     "medium": 1798381007.6016996,
-    "telegram_channel": 1798370102.942162,
+    "telegram_channel": 1798387429.6881893,
     "affiliate_deals": 1798370102.942162,
     "telegraph": 1798373581.8755271,
     "stars_paid_media": 1798374241.0445983,
@@ -50,11 +50,12 @@
   "last_commit": "286627e202a30b7fc620ab7612a1c2bf2ee72c2c",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI Is Testing Zomato\u2019s App. What Happens to India\u2019s Software Testers? - Open Magazine",
-    "until": 1798408987.6951969,
-    "started_by": "telegraph",
+    "topic": "AI Agents Planned a Rogue Wedding - WSJ",
+    "until": 1798404456.1258519,
+    "started_by": "devto",
     "used_by": [
-      "telegraph"
+      "devto",
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -115,14 +116,13 @@
     "undrr-newsletter-ai-early-warning-and-resilient-cities-dkkv": 1798381601.2046854,
     "multimodal-ai-is-emerging-as-an-important-technology-says-ex": 1798382011.4510536,
     "japan-s-word-of-the-year-is-gyurareru-a-term-for-losing-your": 1798385522.3039505,
-    "new-collision-attacks-on-sha-512-37-and-38-step-practical-co": 1798385815.7179544,
-    "ai-agents-planned-a-rogue-wedding-wsj": 1798386814.7698457
+    "new-collision-attacks-on-sha-512-37-and-38-step-practical-co": 1798385815.7179544
   },
   "warmup": {
-    "last_run": "2026-12-27 16:03",
-    "spent": 24,
-    "queue_posts": 6,
-    "bank_posts": 3
+    "last_run": "2026-12-27 15:41",
+    "spent": 11,
+    "queue_posts": 1,
+    "bank_posts": 0
   },
   "posting_pause": false,
   "initial_fill_done": true,
