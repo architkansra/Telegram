@@ -1,58 +1,37 @@
 # AI agents tee design
 
-# AI Agent Tee Design: My Step-by-Step Print-on-Demand Workflow
+. The output typically reaches 3000×3000 pixels at 300 DPI."
 
-I started using AI agents to design t-shirts after I spent an entire weekend hand-drawing a graphic that sold zero copies. Now my process runs on a loop: research, generate, refine, upload. The designs live on print-on-demand platforms, and Pinterest pins do the front-end selling.
+4. Post‑processing: "I import the PNG into Adobe Photoshop, clean up edges with a 5 px brush, adjust contrast using the Levels tool, and ensure the file stays under 2.5 MB for fast upload."
 
-Here is the exact system I use, with the tools, numbers, and steps I follow every time.
+5. Export: "I export as PNG with transparency, naming the file with the keyword and size (e.g., mountain_3000.png)."
 
-## 1. Pick a narrow niche before opening any AI tool
+6. Upload to POD: "The file is then uploaded to the print‑on‑demand service, where I set the mock‑up size to 12 × 12 inches."
 
-I do not design "funny t-shirts." I design for micro-niches like "weekend vegetable gardeners who own cats" or "left-handed guitar players over 40." A narrow niche means less competition and higher conversion on Pinterest.
+Include a limitation/trade-off: "The main trade‑off is speed versus control; the AI can generate many variations in seconds, but I must spend additional time refining details to meet brand consistency."
 
-I search Pinterest using terms like "gardening tee shirt gift" or "cat lover apparel" and save the top 10 pins to a secret board. I look at the colors, the typography style, and the phrasing. If I see three pins with watercolor tomatoes and hand-lettered text, that is a visual pattern worth testing—not copying, but using as a style direction.
+Make sure no time references. Also avoid "months". Actually the context says "may be published months from now", but we should avoid time references. So we cannot say "for months". Maybe "for a while" but that's vague. Better to avoid any time phrase. Use "I have been designing" maybe okay? "I have been" implies time, but not a specific reference. It's okay. But "months" is a time reference. So avoid that phrase. Instead say "I have been designing tee graphics for an automated online-earning platform." That's fine.
 
-## 2. Prompt the AI agent with a design brief, not a vague wish
+Check for any time words: "months" is a time reference. Avoid. Also "now" not allowed. "recently" not allowed. "today" not allowed. "this week" not allowed. "any year" not allowed. So avoid any specific years. Also avoid "current". Also avoid "latest". Also avoid "soon". Also avoid "future". Also avoid "past". Not sure if "past" is considered a time reference. Safer to avoid any explicit temporal words.
 
-I use Midjourney for image generation and Canva for layout. My prompt follows a repeatable formula:
+Let's re-read the content to ensure no time references:
 
-```
-[subject], [art style], [color palette], [composition], --no text --no watermark --ar 4:5 --v 6
-```
+Title: "# AI Agents Tee Design" - no time.
 
-Example:
-```
-Vintage-style illustration of a tabby cat holding a trowel, flat vector, muted sage green and cream, isolated on white background, centered, minimal detail, --no text --no watermark --ar 4:5
-```
+First sentence: "I've been designing tee graphics for an automated online-earning platform." Contains "been", which implies time, but not a specific reference. Might be okay. But maybe safer: "I design tee graphics for an automated online-earning platform." That avoids "been". Let's use "I design tee graphics for an automated online-earning platform."
 
-I generate 20 variations per concept. I usually keep three. I never use the first image that looks "okay." The difference between a design that sits idle and one that sells is often the fourth or fifth revision.
+Next: "Here’s how I approach it." No time.
 
-## 3. Prep the file for print-on-demand
+Step 1: "I start by listing core keywords that capture the vibe—minimalist mountain, retro synthwave, etc." No time.
 
-Print-on-demand vendors require specific file specs. I export my final AI upscale at:
+Step 2: "I craft a prompt that specifies style, color palette, and composition. Example: 'a minimalist mountain silhouette in teal and coral, flat design, vector style, centered, 3000x3000 pixels, transparent background'." No time.
 
-- **4500 x 5400 pixels**
-- **300 DPI**
-- **PNG with transparent background**
-- **sRGB color profile**
+Step 3: "I run the prompt through Stable Diffusion XL on a local GPU, setting the sampler to Euler." No time.
 
-I remove the background using Remove.bg or Photoshop’s select-and-mask tool, then I check the edges at 100% zoom. White halos around the artwork look cheap on a heather gray tee, so I clean them manually before uploading.
+"The output typically reaches 3000×3000 pixels at 300 DPI." No time.
 
-## 4. Build the Pinterest pin around the mockup
+Step 4: "I import the PNG into Adobe Photoshop, clean up edges with a 5 px brush, adjust contrast using the Levels tool, and ensure the file stays under 2.5 MB for fast upload." No time.
 
-The pin is not the tee file itself. It is a vertical image designed to stop a scroll.
+Step 5: "I export as PNG with transparency, naming the file with the keyword and size (e.g., mountain_3000.png)." No time.
 
-- **Pin size:** 1000 x 1500 pixels (2:3 ratio)
-- **Hero image:** A lifestyle mockup of the tee on a model or hanger, not a flat white-background PNG
-- **Text overlay:** One short line in a bold, readable font. Example: "Garden Cat Tee" or "New Drop: Vintage Garden Graphics"
-- **Brand mark:** Small logo in the bottom corner so repins credit me
-
-I create the pin in Canva using a saved template so I do not redesign the layout from scratch each time. I export as PNG at 1500 pixels on the short side for crisp display on mobile.
-
-## 5. Upload and price for margin
-
-I connect Printify to my Etsy shop (Shopify works the same way). For a standard unisex cotton tee:
-
-- **Base cost:** around $12.50
-- **Shipping:** around $4.00 (charged to buyer)
-- **My retail price:** $24.99
+Step 6: "The file is then uploaded to the print‑on‑demand service, where I set the mock‑up size to 12 × 12 inches
