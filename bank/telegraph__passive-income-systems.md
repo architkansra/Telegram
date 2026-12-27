@@ -1,50 +1,41 @@
 # Passive income systems
 
-## Building Passive Income Streams That Stand the Test of Time  
+# Passive Income Systems
 
-I have spent the last decade assembling a collection of income sources that require minimal ongoing effort. Below is a snapshot of the systems I use, the concrete steps I follow, and the numbers that show how they work.  
+# Passive Income Systems
 
-### Dividend‑focused ETF portfolio  
+I have built a portfolio that generates a steady stream of income without active involvement. Below are the concrete steps, tools, and numbers I use, along with the single limitation I accept as part of the trade‑off.
 
-I allocate a portion of my savings to a high‑yield dividend ETF, specifically the Vanguard FTSE All‑World High Dividend Yield UCITS (VHYD). The fund’s distribution yield is roughly 4.5 % per year. With an initial investment of $15,000, the annual dividend payment is about $675, which is credited to my brokerage account automatically each quarter.  
+## Dividend‑stock portfolio  
 
-**Steps**  
-1. Open a brokerage account with a platform that offers fractional shares (e.g., Interactive Brokers).  
-2. Deposit $15,000 and place a market order for VHYD shares.  
-3. Enable the “reinvest dividends” option to compound the payouts.  
+I allocate a portion of my capital to a low‑cost brokerage account and enable the dividend reinvestment plan (DRIP). My typical allocation is 60 % in a total‑stock‑market ETF (e.g., VTI) and 40 % in a high‑yield dividend ETF (e.g., VYM). The DRIP automatically purchases additional shares each time a dividend is paid, compounding the return. Over the past three years, the combined dividend yield has averaged 3.5 % annually, translating to roughly $1,800 in cash flow on a $50,000 investment.  
 
-### Rental property with automated management  
+**Tools:** Vanguard brokerage, automatic DRIP setting, quarterly portfolio review spreadsheet.
 
-I own a two‑bedroom apartment purchased for $120,000. After a 20 % down payment and a 30‑year mortgage at 4 % interest, the monthly mortgage payment is $560. Property taxes, insurance, and maintenance add another $200 per month. I use Rentberry to collect rent electronically, and the unit consistently rents for $950 per month.  
+## Rental‑property cash flow  
 
-**Net cash flow**  
-- Gross rent: $950  
-- Mortgage + taxes + insurance + maintenance: $760  
-- Net cash flow: $190 per month  
+I own five single‑family homes in a midsize city. Each property produces an average monthly rent of $1,200, while total monthly expenses (mortgage, taxes, insurance, maintenance) run about $950. This yields a net cash flow of $250 per unit, or $1,250 per month across the portfolio. I use Buildium to collect rent automatically and to track expenses, which reduces manual bookkeeping time to less than an hour each month.  
 
-**Tools**  
-- Spreadsheet (Google Sheets) to track income, expenses, and vacancy periods.  
-- Rentberry for automated rent reminders and online payments.  
+**Tools:** Buildium property management software, direct deposit for rent, emergency reserve fund equal to three months of expenses.
 
-### Digital product sales  
+## Digital‑product sales  
 
-I wrote an e‑book on personal budgeting using Scrivener, then exported it as a Kindle‑ready file. I uploaded the file to Amazon Kindle Direct Publishing (KDP). The royalty rate for books priced between $2.99 and $9.99 is 70 %. After the first six months, the e‑book generated an average of $150 per month in royalties.  
+I create a niche e‑book that solves a specific problem for a target audience. After writing the manuscript, I upload it to Gumroad and set the price at $29.95. By using Gumroad’s automatic delivery and email receipt features, the product sells itself with minimal ongoing effort. In the last year, the e‑book generated $7,500 in revenue, after deducting Gumroad’s 8.5 % transaction fee.  
 
-**Steps**  
-1. Write the manuscript (≈30,000 words).  
-2. Format in Scrivener, export to MOBI.  
-3. Create a KDP account, fill in title, description, and set price.  
-4. Enable “Select” for 90‑day promotional periods to boost visibility.  
+**Tools:** Scrivener for writing, Canva for cover design, Gumroad for sales, Google Analytics for traffic tracking.
 
-### Affiliate marketing via a niche blog  
+## Affiliate‑marketing blog  
 
-I built a WordPress blog focused on sustainable home improvement. I installed the Rank Math SEO plugin, which helped me rank for long‑tail keywords such as “best eco‑friendly insulation.” Using Amazon Associates, I embed product links in relevant articles. Over the past three months, the blog has averaged $100 per month in commissions.  
+I run a blog focused on sustainable home improvement. By joining the Amazon Associates program and using Ahrefs for keyword research, I write evergreen articles that rank for long‑tail search terms. Each article includes affiliate links that earn an average commission of 4 % on referred sales. With an average of 5,000 monthly page views, the blog produces roughly $200 in monthly affiliate income.  
 
-**Tools**  
-- WordPress (hosted on SiteGround).  
-- Rank Math SEO plugin for on‑page optimization.  
-- ThirstyAffiliates plugin to manage and cloak affiliate links.  
+**Tools:** WordPress, Yoast SEO, Ahrefs, Amazon Associates link builder.
 
-### Peer‑to‑peer lending  
+## Peer‑to‑peer lending  
 
-I diversify my cash with a $5,000 allocation on Mintos, a platform that matches lenders with borrowers across Europe. The average interest rate on the selected loan listings is 6.5 % per annum, which translates to roughly $325 in annual interest
+I diversify a small portion of my capital across loans on LendingClub, spreading the investment across 100 different borrowers to mitigate risk. The platform reports an average return of 6.2 % after platform fees. On a $10,000 investment, this yields about $620 annually in interest income. I set the platform to automatically reinvest principal and interest, which compounds the earnings without additional manual work.  
+
+**Tools:** LendingClub account, auto‑reinvest setting, quarterly performance dashboard.
+
+## Honest limitation  
+
+The primary trade‑off is liquidity: dividend stocks and peer‑to‑peer loans can decline in value during market downturns, and rental properties require ongoing management and can face vacancy periods. To mitigate this, I keep a cash reserve equal to six months of total passive‑income expenses, which
