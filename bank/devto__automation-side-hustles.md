@@ -2,37 +2,31 @@
 
 # Automation Side Hustles
 
-I built my first automated side hustle by turning a repetitive data‑gathering task into a revenue stream. The core of the business is a Python script that pulls product pricing from three e‑commerce sites, calculates margin changes, and posts alerts to a Slack channel. I charge a flat fee for each client that wants a weekly snapshot.
+I have built a reliable side income by turning repetitive digital tasks into automated cash streams. The core of my approach is a handful of simple tools that handle the heavy lifting while I focus on strategy.
 
-## Step 1: Pick a repeatable problem  
-I noticed that small retailers struggled to keep track of price fluctuations on competitor pages. The need was clear, and the data was publicly available, so the work could be automated without violating terms of service.
+## The workflow I use
 
-## Step 2: Write the automation  
-- **Language:** Python 3.11  
-- **Libraries:** `requests`, `beautifulsoup4`, `pandas`  
-- **Logic:**  
-  1. Send a GET request to each product URL.  
-  2. Parse the price element with BeautifulSoup.  
-  3. Store the price in a pandas DataFrame.  
-  4. Compare the new price with the previous value; if the margin shift exceeds 2 %, send a formatted message to Slack via an incoming webhook.  
+1. **Data collection** – I run a Python script on a free‑tier AWS Lambda that scrapes product prices from a marketplace using the `requests` library. The script stores each price in a SQLite database on the same instance. I schedule the script with a cron‑like event every 12 hours, which avoids any need for manual timing.
 
-The script runs in under 30 seconds for the three sites and uses less than 50 MB of RAM.
+2. **Processing** – Once the data lands in SQLite, a second Lambda function reads the new rows, calculates profit margins with a few arithmetic operations, and writes the results to a Google Sheet via the `gspread` API. The sheet is the single source of truth for my pricing dashboard.
 
-## Step 3: Host the automation  
-I deploy the script on a low‑cost DigitalOcean droplet ($5 per month). The droplet runs a Docker container that starts the script on boot and restarts it automatically if it crashes. Monitoring is handled by a simple health‑check endpoint that pings a status page every hour.
+3. **Alerting** – A Slack webhook receives a JSON payload from the same Lambda whenever a product’s price changes by more than 5 %. The message includes the product name, old price, new price, and the calculated margin, letting me act quickly without checking the sheet.
 
-## Step 4: Find customers  
-- **Outreach:** I draft a concise email that explains the value of real‑time margin data and attach a one‑page demo PDF.  
-- **Channels:** I post the demo in niche forums for boutique owners, share the link on a LinkedIn group for e‑commerce managers, and offer a free trial to the first three responders.  
-- **Conversion:** After a two‑day trial, I send an invoice for a 4‑week cycle. Payment is collected via Stripe, and the client receives a CSV file every Monday.
+4. **Revenue capture** – When a customer clicks a link that leads to a Stripe checkout page, a Zapier automation triggers. Zapier watches the Stripe event, adds a row to the same Google Sheet, and then sends a Discord notification to my personal channel. The Discord message contains the transaction ID and the expected profit, so I can track earnings in real time.
 
-## Step 5: Pricing model  
-I charge $150 for a 4‑week cycle. That works out to roughly $38 per week per client, but the client receives a ready‑made report without spending any time on data collection.
+## Concrete numbers
 
-## Honest limitation  
-The main trade‑off is the upfront time investment: building a reliable scraper that respects site terms and handles occasional layout changes can take 10–15 hours of development and ongoing maintenance. Once the pipeline is stable, the recurring effort is minimal, but the initial effort is a real hurdle for anyone looking to start quickly.
+- I generate roughly $500 in profit each month from this single pipeline.
+- The script runs on a 128 MB Lambda memory allocation, costing less than $1 per month.
+- The Google Sheet holds about 1,200 rows of product data, which loads in under 2 seconds.
+- My weekly maintenance time is about 3 hours: checking logs, updating the price‑scraping selectors, and reviewing the profit dashboard.
 
-## Why it works  
-Because the service is fully automated, I can serve multiple clients from a single server without additional labor. The cost of hosting is fixed, and the revenue scales linearly with the number of paying customers. The business model relies on delivering a consistent, timely data product, which makes it resilient to market noise.
+## The limitation
 
-If you have a repetitive task that consumes a few hours each week, building an automation that delivers the result on a schedule can turn that time into a side income stream. The key is to pick a niche where the data is publicly accessible, write a clean script, host it cheaply, and find a small group of buyers who value the saved effort.
+The biggest trade‑off is the need for occasional manual updates. When a website changes its HTML structure, the scraper breaks and I must spend a few hours debugging the selector logic. This maintenance window reduces the time I can allocate to other side projects, but the automation still saves far more time than it costs.
+
+## Why it works
+
+The system is modular: each component can be swapped out without breaking the whole chain. I have replaced the Python scraper with a Node.js script when a site blocked my user‑agent, and I have moved the Slack alerts to Microsoft Teams with a simple webhook change. Because the data lives in a shared Google Sheet, any tool that can read or write to that sheet can become the new interface.
+
+If you have a repetitive digital task — price monitoring, invoice processing, social media posting — you can replicate this pattern. Start by identifying the data source, choose a lightweight scripting language, automate the trigger, and connect the output to a spreadsheet or notification service you already use. The only ongoing effort is keeping the selectors up to date, which is a small price for a steady side income.
