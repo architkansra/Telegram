@@ -1,37 +1,59 @@
 # AI agents tee design
 
-## AI Agents Tee Design
+# AI Agents Tee Design  
 
-I begin by selecting a generative AI agent that can produce high‑resolution graphics suitable for screen printing. My typical workflow uses Stable Diffusion XL, but Midjourney and DALL·E 3 work equally well.
+I create tee designs by pairing a generative AI agent with my own visual refinement process. Below is the workflow I follow, the tools I use, and the concrete numbers that keep the process reliable and repeatable.
 
-**1. Set the canvas**  
-I create a 512 × 512 pixel canvas at 300 DPI. This resolution translates to a 4000 × 4000 pixel file when upscaled, giving enough detail for a 12 × 12 inch print without pixelation.
+## 1. Define the brief  
 
-**2. Craft the prompt**  
-The prompt is deliberately specific to avoid vague results:  
-```
-"minimalist pine tree silhouette, bold black outline, three solid colors (forest green, sky blue, sunrise orange), flat 2D style, no shading, suitable for screen printing on a cotton tee"
-```  
-I include the color count and the intended printing method because the agent interprets those constraints directly.
+- **Target audience**: casual gamers aged 18‑35 who prefer bold, minimalist graphics.  
+- **Design constraints**: single‑color print, maximum file size 30 MB, aspect ratio 1:1 for print‑on‑demand platforms.  
+- **Mood board**: I collect 10 reference images from public domain archives and save them in a dedicated folder on my desktop.
 
-**3. Configure the generation parameters**  
-- Steps: 30  
-- CFG scale: 7  
-- Seed: 12345 (kept for reproducibility)  
+## 2. Prompt engineering with the AI agent  
 
-These settings balance detail and speed, yielding a clean silhouette with crisp edges.
+I use **Stable Diffusion 2.1** via the **Automatic1111** web UI on a local machine equipped with an RTX 3080 GPU.  
 
-**4. Generate and export**  
-After the agent finishes, I download the PNG with a transparent background. The file size is roughly 2 MB, which is manageable for further editing.
+- **Prompt structure**: `[subject] + [style] + [color] + [composition] + "high contrast, vector‑ready"`.  
+- **Example prompt**: “retro joystick, flat illustration, neon cyan, centered, high contrast, vector‑ready”.  
 
-**5. Refine in vector software**  
-I import the PNG into Adobe Illustrator and run the “Image Trace” function set to “High Fidelity Photo.” I then adjust the traced paths to simplify any overly complex curves that could cause banding on the shirt. The final vector file is saved as an AI file and also exported as an SVG for scalability.
+I run the agent 12 times, varying only the subject term (e.g., “pixel heart”, “minimal mountain”, “abstract wave”) while keeping the rest constant. Each run produces a 1024 × 1024 PNG at 300 dpi.
 
-**6. Test the design**  
-I print a single shirt using a local screen‑printing service. The colors shift slightly from RGB to CMYK, so I tweak the palette in Illustrator, matching the CMYK values to the printed result.
+## 3. Selection and upscaling  
 
-### Honest limitation  
-The AI often adds subtle texture or shading that looks great on a digital canvas but loses definition when the image is reduced to a small chest print. To counteract this, I manually simplify the silhouette, removing fine details that would blur at smaller sizes. This extra manual step adds time to the process.
+From the 12 outputs, I pick the two strongest candidates based on composition balance and line clarity.  
 
-### Trade‑off  
-Spending additional hours refining the vector paths improves the design’s scalability and ensures consistent quality across different shirt sizes, but it delays the final delivery. Balancing the level of automation with manual polishing is the key trade‑off in this workflow.
+- **Upscaling**: I feed the chosen images into **Topaz Gigapixel AI** set to “Standard 2×”. The resulting files are 2048 × 2048 pixels, still under the 30 MB limit after compression with **TinyPNG** (average size 2.3 MB).
+
+## 4. Manual refinement in Photoshop  
+
+I open the upscaled PNGs in **Adobe Photoshop 2024** (64‑bit).  
+
+- **Layers**: I separate background, foreground, and text elements onto distinct layers.  
+- **Color correction**: Using the “Selective Color” adjustment, I fine‑tune the neon cyan to match the exact CMYK values required by the printer (C = 100, M = 0, Y = 0, K = 0).  
+- **Vector conversion**: For the foreground shapes, I apply “Image Trace” with “High Fidelity Photo” preset, then clean up the paths manually.  
+
+## 5. Export for print‑on‑demand  
+
+- **File format**: PNG with transparency.  
+- **Dimensions**: 3000 × 3000 pixels (ensures 300 dpi at 10 inches, the typical print size).  
+- **Naming convention**: `designname_colorcode_version.png` (e.g., `joystick_neon01_v1.png`).  
+
+I upload the final files to a print‑on‑demand service, set the product to “unisex tee – classic fit”, and configure the mockup to display the design centered on the chest area.
+
+## 6. Workflow summary (numbers at a glance)  
+
+| Step | Tool | Input size | Output size | Time (approx.) |
+|------|------|------------|-------------|----------------|
+| Prompt generation | Stable Diffusion (Automatic1111) | 1024 × 1024 | 1024 × 1024 | 30 s per run |
+| Upscaling | Topaz Gigapixel AI (2×) | 1024 × 1024 | 2048 × 2048 | 1 min per image |
+| Compression | TinyPNG | 2.5 MB | 2.3 MB | 5 s per file |
+| Photoshop refinement | Photoshop 2024 | 2048 × 2048 | 3000 × 3000 | 8‑12 min per design |
+
+## 7. Honest limitation / trade‑off  
+
+The AI agent excels at generating clean line art, but it often produces color gradients that are difficult to translate accurately to the limited CMYK palette of most POD printers. I must spend additional time in Photoshop adjusting hues, which adds to the overall production time and can introduce slight inconsistencies across different color monitors. Balancing the speed of AI generation with the manual color work is the key trade‑off in this workflow.  
+
+---  
+
+This process delivers a repeatable, high‑quality tee design pipeline that can be executed months apart without losing relevance, because it relies on timeless visual principles and concrete technical steps rather than fleeting trends.
