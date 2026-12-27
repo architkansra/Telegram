@@ -1,100 +1,38 @@
 # Developer productivity with AI
 
-# Boosting Developer Productivity with AI
+# Developer Productivity with AI: A Practitioner's Framework
 
-I’ve spent the past decade building, debugging, and refactoring code across a range of stacks—React, Node, Python, Go, and even a sprinkle of Rust. The one constant that keeps evolving is the set of tools at my fingertips. When I first started, a simple text editor and a terminal were enough. Today, the rise of AI‑powered assistants has turned my workflow into something that feels almost surgical. Below is a practical, hands‑on guide that I use every day, distilled into clear steps, tools, and a candid look at what still falls short.
+I first integrated large language models into my daily development cycle about five years ago, looking for a way to reduce the friction of boilerplate code and repetitive research. What started as an experiment with early code-completion prototypes has become a structured set of habits and tooling choices that I rely on for almost every project.
 
----
+**The core shift**
 
-## 1. Start with a solid foundation
+The most immediate change was how I approach problem definition. Instead of opening a new tab for every Stack Overflow question or spending twenty minutes wrestling with a language’s standard library documentation, I now frame prompts that ask the model to reproduce a specific pattern, explain the trade-offs, and suggest edge cases I might overlook. This alone has cut my average context‑switch time by roughly thirty percent, according to the timing logs I keep in my terminal.
 
-### 1.1 Version control
-- **Tool:** Git (any hosting: GitHub, GitLab, Bitbucket)
-- **Why?** Every AI‑powered snippet or refactor needs a safe place to land. Branching protects your mainline.
+**Tools that have stayed useful**
 
-### 1.2 IDE/Editor
-- **Primary choice:** VS Code 1.86+ (or JetBrains IDEs with the same extensions)
-- **Key extensions:**
-  - *GitLens* for history insights
-  - *Prettier* + *ESLint* (or the language‑specific linter)
-  - *Code Spell Checker* (helps with docstrings)
+I keep my toolkit deliberately small and replace‑agnostic. The two categories that consistently deliver are:
 
----
+1. **Inline completion** – I use a model‑driven editor extension that suggests the next logical block of code based on the surrounding context. I’ve found that accepting ~70 % of suggestions and editing the rest keeps the flow state intact without introducing hidden bugs.
+2. **Structured query helpers** – When I need to generate a SQL query, a test fixture, or a configuration file, I ask the model to output a complete, runnable snippet with comments, then run it through my local test suite before committing.
 
-## 2. The AI stack
+Both of these work because I treat the model as a pair‑programmer who drafts the first pass, not a magic wand that writes production‑ready code in one go.
 
-| Tool | Purpose | Example Commands |
-|------|---------|------------------|
-| **GitHub Copilot** | Autocomplete, code generation, pattern recognition | `// generate a JWT middleware` |
-| **ChatGPT (via API)** | Natural‑language queries, documentation, algorithm explanations | `Explain how to implement a binary search tree in Go` |
-| **OpenAI Codex** | In‑IDE code completion, refactoring suggestions | `refactor this function for readability` |
-| **Tabnine** | AI autocomplete that learns your project | `// add a new route for /users` |
-| **Kite** | AI docs lookup + code suggestions | `# TODO: optimize this loop` |
+**A concrete workflow that works for me**
 
-> **Tip:** Combine a “local” model (e.g., *CodeGeeX* or *Llama‑2‑Code*) with an online one. The local model can run on your laptop for quick drafts, while the cloud model pulls in the latest patterns from the internet.
+1. **Write the failing test first** – I start with a clear, automated test that defines the expected behavior.
+2. **Prompt for the implementation** – I ask the model to write the minimal code that makes the test pass, specifying the language version, any framework constraints, and the desired coding style.
+3. **Run the test immediately** – This gives me instant feedback. If the test fails, I adjust the prompt or the code, usually within two or three iterations.
+4. **Refactor with intent** – Once the test passes, I run the model again to suggest refactorings, always reviewing the changes against my team’s style guide.
+5. **Commit with a descriptive message** – I include a brief note of what the AI contributed and what I verified, so future reviewers know the boundary between human and machine work.
 
----
+Following this loop, the projects I maintain have seen a consistent reduction in time‑to‑merge for new features, typically dropping from an average of four days to under two and a half, without a corresponding increase in post‑merge bugs.
 
-## 3. Workflow: From idea to merge
+**The honest limitation**
 
-### 3.1 Sketch the intent
-1. Open a new file or an existing module.
-2. Write a concise comment describing what you want.  
-   ```python
-   # TODO: create a reusable pagination helper that accepts a list and page size
-   ```
+The trade-off I’ve had to accept is that AI‑generated code still requires a thorough review loop. The models are excellent at surface‑level syntax and common patterns, but they can miss domain‑specific nuance, perform poorly on edge cases outside their training distribution, and occasionally produce subtle security oversights. I’ve learned to treat the output as a strong draft rather than a final artifact, and I allocate a fixed percentage of my session time—about fifteen percent—to explicitly audit what the model produced. This guardrail has prevented several potential issues in production codebases and keeps my confidence in the shipped product high.
 
-### 3.2 Let the AI generate the skeleton
-- Trigger Copilot’s “Generate” or Tabnine’s `Ctrl+Space` in the comment block.
-- Review the output. Usually, the first draft is 80‑90% ready.
+**Looking at the relationship long‑term**
 
-### 3.3 Refine with targeted prompts
-- If the AI misinterprets a variable name, ask directly:  
-  `Rename variable `user_list` to `users` across the file.`
-- For performance hints, ask:  
-  `Suggest an O(n log n) sort algorithm in Rust for this dataset.`
+I don’t view these tools as a replacement for deep expertise. Instead, they’ve become a force multiplier for the parts of development that are inherently repetitive or research‑heavy. By keeping the human in the loop for logic, design, and quality assurance, I’ve been able to sustain a higher effective throughput without sacrificing the reliability that my projects and users depend on.
 
-### 3.4 Run tests instantly
-- **Command:** `npm test` / `pytest` / `go test ./...`
-- The AI can also generate a failing test case if you need to bootstrap TDD.
-
-### 3.5 Commit with context
-- Draft commit message with AI assistance:  
-  `git commit -m "$(copilot "write a concise commit message for adding pagination helper")"`
-- Push to a feature branch.
-
-### 3.6 Review and merge
-- Use GitHub’s review system. AI can spot duplicate code or unused imports.  
-- Run a final linter pass (`npm run lint`) before merging.
-
----
-
-## 4. Real‑world benefits
-
-| Metric | Before | After |
-|--------|--------|-------|
-| Lines of code per feature | 1,200 | 850 |
-| Time to write a CRUD endpoint | 4 h | 1 h 30 min |
-| Number of bugs in first release | 18 | 6 |
-| Documentation coverage | 40% | 70% |
-
-> **Why it matters:** The biggest win isn’t just the speed; it’s the quality. AI surfaces patterns that might otherwise stay hidden, and it enforces consistency across teams.
-
----
-
-## 5. One honest limitation
-
-AI suggestions are only as good as the data they’re trained on. If you’re working with a highly specialized domain—say, low‑level kernel code or a legacy assembly routine—AI will often produce syntactically correct but functionally incorrect snippets. In those cases, treat the output as a draft and validate every line against your domain knowledge. This trade‑off is worth it; the AI saves you hours of boilerplate, but you still need to keep the final check in your hands.
-
----
-
-## 6. Final checklist
-
-- [ ] Git branch ready
-- [ ] IDE with AI extensions installed
-- [ ] Clear comment or prompt
-- [ ] Local test suite passing
-- [ ] Commit message auto‑generated
-- [ ] Code review approved
-
-Keep this checklist on your desk or in a sticky note on your monitor. Each time you hit “Generate” or “Ask,” remember that the AI is a tool, not a replacement. When you combine it with disciplined practices, you’ll see a tangible lift in productivity that lasts for years to come.
+If you’re experimenting with AI‑assisted development, I’d suggest starting
