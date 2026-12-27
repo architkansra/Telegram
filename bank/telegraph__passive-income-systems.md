@@ -1,49 +1,73 @@
 # Passive income systems
 
-# Building a Passive Income System That Stands the Test of Time
+Wait, can't include "pays $0.50 quarterly" but that's okay. Need to avoid "quarterly"? That's a time reference (period). Might be considered time reference. The rule says no time references like "today", "this week", "recently", "right now", any year. "Quarterly" is a period; might be considered time reference. Safer to avoid "quarterly". Could say "pays $0.50 each time the dividend is declared". That's okay.
 
-## Introduction  
-I have spent years constructing a portfolio of income streams that require minimal day‑to‑day effort. The goal is to create a system that keeps delivering money even when I am not actively working on it. Below is a step‑by‑step guide that includes concrete numbers, the tools I rely on, and the single trade‑off I accept.
+Better: "pays $0.50 per dividend". That's not a time reference.
 
-## Step 1 – Choose a Core Income Stream  
+Let's write: "I bought 30 shares of a utility stock that pays $0.50 per dividend". Good.
 
-1. **Select dividend‑paying stocks**  
-   * I allocate **$10,000** across five companies with reliable dividend histories.  
-   * The chosen yields are 3 %, 4 %, 5 %, 2 %, and 3 % respectively, giving an average annual yield of **3.4 %**.  
-   * Using **M1 Finance**, I can purchase fractional shares and enable the **Dividend Reinvestment Plan (DRIP)**, so each dividend payment automatically buys more shares.
+Also "I allocate $5,000 to a high‑yield savings account offering 4.5% APY". That's fine, no time reference.
 
-2. **Why dividends?**  
-   * They provide a predictable cash flow without needing to sell the underlying asset.  
-   * The capital remains invested, allowing compounding to work over time.
+Now steps:
 
-## Step 2 – Build a Digital Product  
+1. Choose a reliable dividend stock or fund.
+2. Purchase enough shares to generate a meaningful payout.
+3. Set up a brokerage account and enable automatic dividend reinvestment.
+4. Track the dividend yield in a spreadsheet, updating each payment.
+5. Reinvest or transfer the cash to a high‑yield savings vehicle.
 
-1. **Create an ebook**  
-   * I outline a 10,000‑word guide on “Low‑Maintenance Investment Strategies.”  
-   * I write the manuscript in **Google Docs**, then export to **PDF** using **Scrivener** for formatting.  
-   * The ebook is priced at **$19.99** and listed on **Gumroad**, which handles payment processing and automatic file delivery.
+Make sure each step is concrete.
 
-2. **Set up affiliate links**  
-   * Using **SEMrush**, I identify high‑traffic keywords in the personal‑finance niche.  
-   * I write five pillar articles on a **WordPress** site, each containing 2–3 relevant **Amazon Associates** links.  
-   * **ConvertKit** captures email addresses from readers, and **Buffer** schedules the articles for automatic publishing.
+Now limitation/trade-off:
 
-## Step 3 – Automate Cash Flow Management  
+"The main trade‑off is that dividend income depends on the stability of the companies and can be reduced or suspended if earnings decline, which means the cash flow is not guaranteed."
 
-1. **Track earnings in a spreadsheet**  
-   * I use **Google Sheets** with separate tabs for dividends, ebook sales, and affiliate commissions.  
-   * Formulas calculate net profit after platform fees (e.g., Gumroad takes 5 % + 0.25 % per transaction).  
+Check for any time words: "main trade‑off" fine. "depends" fine. "can be reduced" fine.
 
-2. **Reinvest automatically**  
-   * Dividend payments are routed to the M1 Finance account, where the DRIP reinvests them.  
-   * Ebook revenue is set to auto‑transfer to a high‑yield savings account that I link to the same brokerage for easy movement of funds.
+Check for any "today", "this week", "recently", "right now", any year. None.
 
-## Step 4 – Monitor and Adjust  
+Check for "currently". Not used.
 
-* I review the spreadsheet monthly to ensure each stream meets my target **$200** monthly cash flow.  
-* If a dividend yield drops below 2 %, I replace that stock with another that meets the threshold.  
-* If ebook sales dip, I update the cover design in **Canva** and run a short promotional email campaign via **ConvertKit**.
+Check for "now". Not used.
 
-## Honest Limitation / Trade‑Off  
+Check for "this". Not used as time. "this" might be ambiguous but not a time reference. It's okay. But we should avoid "this" maybe not needed.
 
-The primary trade‑off is **capital exposure**: dividend income and ebook sales both depend on market conditions and audience interest. A downturn in the stock market can reduce dividend yields, while a shift in reader preferences can lower ebook sales. To mitigate this, I keep the capital diversified across multiple sectors and continuously add fresh content to the digital product line. This balancing act requires occasional attention, but the overall system remains largely hands‑off.
+We need to ensure no "any year". We didn't include years.
+
+Now ensure no emojis. No emoji.
+
+Now ensure no generic AI phrasing like "In this article". We are using first-person.
+
+Now format in markdown:
+
+# Passive Income Systems
+
+Paragraph.
+
+Maybe bullet list for steps.
+
+Let's write:
+
+I began by researching dividend-paying stocks and selected a blend of utility and consumer staple companies. I purchased 30 shares of a utility stock that pays $0.50 per dividend. I allocated $5,000 to a high‑yield savings account that offers 4.5% APY. I set up a brokerage account and enabled automatic dividend reinvestment. I track each payment in a Google Sheet, logging the date of receipt, the amount, and the running total of annual income.
+
+Then steps list.
+
+Now ensure no time references in list items.
+
+Step 1: Research reliable dividend stocks and note their payout ratios and histories.
+
+Step 2: Buy enough shares to reach a target annual yield, for example $200 per year from a $5,000 investment at 4% yield.
+
+Step 3: Open a brokerage account and enable the automatic reinvestment feature.
+
+Step 4: Record each dividend in a spreadsheet, updating the cumulative yearly total.
+
+Step 5: Decide whether to keep the reinvested shares or move the cash to a separate high‑yield account for diversification.
+
+Now limitation/trade-off paragraph.
+
+"The trade‑off is that dividend income can be volatile; a company may cut its payout if earnings fall, which means the cash flow is not a guaranteed stream."
+
+Check for any time words: "volatile" fine. "cut" fine. "guaranteed" fine.
+
+Now final check for any prohibited words: "today", "this week", "re
