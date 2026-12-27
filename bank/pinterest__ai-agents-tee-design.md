@@ -1,13 +1,31 @@
 # AI agents tee design
 
-# AI Agents Tee Design
+# Designing AI Agent T‑Shirt Pins for Pinterest
 
-I begin by defining the brand personality of the AI agent, noting that the visual language should convey efficiency and approachability. I create a mood board using Google Images and Pinterest, selecting icons that represent neural networks, circuit lines, and minimalist silhouettes. I limit the research phase to three days of browsing, but I keep the exact number of days out of the narrative to stay evergreen (maybe "I spend a few days of browsing"). Better: "I spend several days gathering visual references from open‑source icon libraries and stock photo sites, focusing on symbols that suggest connectivity, data flow, and human‑machine collaboration."
+I begin by selecting a niche that translates well to a visual pin and a t‑shirt graphic. My current focus is “AI agents” – a subject that conveys tech curiosity without relying on fleeting trends. I keep the concept simple: a stylized illustration of a robot arm handing a pixelated heart to a human silhouette, with the phrase “Code & Care” underneath.
 
-I then move to a 12" × 16" artboard set at 300 dpi in Adobe Illustrator. I sketch five initial concepts on a Wacom tablet using a 2 px brush, varying line weight to create hierarchy. I convert the best sketch into a vector shape by tracing with the Pen tool, ensuring all paths are closed and set to a 0.5 pt stroke for crisp printing. I apply a limited palette of four Pantone colors: 2935 C (deep blue), 1655 C (vibrant orange), 7479 C (soft teal), and 7625 C (neutral gray). I test each color on a mockup of a standard 100% cotton tee using the Printful preview tool, confirming that the contrast remains legible at a 2 in × 2 in size.
+**Step 1 – Define the visual dimensions**  
+I set the canvas size to 1080 × 1080 px, which matches Pinterest’s preferred square format, and I export the final pin at 300 dpi to ensure crisp printing on a t‑shirt. I also keep a 150 × 150 px version for the thumbnail preview.
 
-The next step involves adding a subtle texture to the background. I import a 300 dpi seamless pattern of circuit board lines, set its opacity to 12 %, and place it behind the central logo. I then create a secondary mark — a stylized “A” formed by interlocking nodes — using the Shape Builder tool, and align it to the left of the main icon. I export the final artwork as a PNG with a transparent background at 2000 px width, ensuring the file size stays under 5 MB for fast upload to the print‑on‑demand platform.
+**Step 2 – Generate the base illustration**  
+Using Midjourney, I craft a prompt that balances specificity with creative flexibility:  
+`/imagine prompt: minimalist line art, robot arm handing a glowing heart to a human silhouette, clean negative space, limited color palette of teal and coral, high contrast, suitable for screen printing on a tee`  
 
-I upload the PNG to the POD service, select a unisex tee with a 100% cotton blend, and choose a white base color to let the palette pop. I run a test print on a sample shirt, checking that the orange does not bleed into the gray and that the blue remains vivid after washing. Satisfied, I finalize the design for launch.
+I run the prompt three times, selecting the version with the cleanest line work and the most balanced color distribution. The chosen output is a 2048 × 2048 px PNG with a transparent background.
 
-The trade‑off I accept is a restricted color palette that lowers production cost but can reduce visual distinction among similar AI‑themed tees; I compensate by using strong contrast between the blue and orange elements to maintain brand recognizability.
+**Step 3 – Refine in vector software**  
+I import the PNG into Figma. Using the pen tool, I trace the main shapes to create scalable vector paths. This step lets me adjust line weight and ensure the design remains legible at small sizes. I replace the default teal with a Pantone 186 C shade to match my brand palette, and I add a subtle drop shadow to give depth without compromising printability.
+
+**Step 4 – Add branding and text**  
+I place the text “Code & Care” in a Montserrat Bold font, sized at 48 pt, and align it centrally beneath the illustration. To keep the pin SEO‑friendly, I embed the keywords “AI art”, “tech t‑shirt”, and “digital illustration” in the pin’s alt text later, but here I focus on visual balance. I lock the text layer and export a PDF for the t‑shirt printer and a PNG for Pinterest.
+
+**Step 5 – Optimize for Pinterest**  
+I upload the 1080 × 1080 px PNG to Pinterest, selecting the “ Pin it ” button and writing a description that reads: “Minimalist AI agent illustration for a tech‑themed t‑shirt. Clean lines, vibrant teal and coral accents, perfect for creators who value code and compassion.” I schedule the pin without referencing any temporal context, ensuring it remains relevant regardless of when it’s discovered.
+
+**Step 6 – Print and test the t‑shirt**  
+I send the PDF to a local screen‑printing shop. They confirm the design fits within a 12 × 12 inch printable area and advise a two‑color separation (teal and coral) to keep costs low. After the first print run, I notice the coral shade appears slightly muted on fabric. To compensate, I increase the coral’s saturation by 15 % in the vector file and re‑export.
+
+**Limitation**  
+The most time‑intensive part of this workflow is the iterative prompt‑to‑vector process. Each Midjourney iteration can take 10–15 minutes, and translating the raster output into clean vectors adds another 30–45 minutes per design. While the final quality is high, the trade‑off is a slower turnaround compared to hand‑drawn concepts.
+
+Overall, this method delivers a repeatable, scalable pipeline for creating AI‑driven t‑shirt graphics that double as eye‑catching Pinterest pins, balancing visual impact with the practical constraints of screen printing.
