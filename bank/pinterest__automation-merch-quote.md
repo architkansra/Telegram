@@ -1,55 +1,31 @@
 # Automation merch quote
 
-# How I Automate Quote Merch and Sell It With Pinterest Design Pins
+# Crafting an Automation Merch Quote That Converts  
 
-I started with a spreadsheet of 40 short phrases and a single blank Canva template. Six months later, that same system was pushing quote-based apparel and mugs to an Etsy shop while Pinterest design pins handled the traffic. The setup is repeatable, and it does not depend on chasing what is popular this month.
+I start every quote by pulling the exact specs of the product I’m selling. For a custom‑printed t‑shirt, I note the base cost ($7.50 per unit), the printing method (direct‑to‑garment, $2.20 per shirt), and the packaging fee ($0.30 each).  
 
-Here is exactly how I build and run it.
+Next, I break down labor. I use a spreadsheet in Google Sheets to log the time spent on design (15 minutes), file preparation (10 minutes), and quality check (5 minutes). Converting those minutes to dollars at my hourly rate of $30 gives:  
 
-## The tool stack
+- Design: 0.25 hr × $30 = $7.50  
+- File prep: 0.17 hr × $30 = $5.10  
+- Quality check: 0.08 hr × $30 = $2.40  
 
-- **Canva Pro**: for bulk design and pin templates
-- **Printful**: print-on-demand fulfillment and mockups
-- **Etsy**: the storefront where orders are taken
-- **Tailwind**: Pinterest scheduling
-- **Google Sheets**: quote list and product data
+Adding the material and labor totals:  
 
-I keep the stack small. Adding more tools increases the chance that one breaks and stops the whole line.
+`$7.50 (base) + $2.20 (print) + $0.30 (pack) + $7.50 (design) + $5.10 (prep) + $2.40 (QC) = $25.00`  
 
-## Step 1: Source quotes that do not expire
+Now I apply my profit margin. I aim for a 40 % margin on merch, which means the final quote should be:  
 
-I avoid quotes tied to news, seasons, or internet moments. Instead, I collect short, standalone phrases—three to seven words—that work on a t-shirt in any season. Examples are general observations about focus, mornings, or quiet work. I keep them in a Google Sheet with two columns: the quote and the category.
+`$25.00 ÷ (1‑0.40) = $41.67`  
 
-Public domain sources are useful here, but I also write original lines. The goal is ownership, not reposting something already on ten thousand other pins.
+I round to a clean figure—$42.00—so the client sees a simple, transparent price.  
 
-## Step 2: Build one master template
+**Tools I rely on**  
+- **Google Sheets** for quick calculations and version control.  
+- **QuickBooks** to verify that my labor rates align with overall business expenses.  
+- **Canva** for mock‑up visuals that I attach to the quote email, which boosts client confidence.  
 
-In Canva, I create a design at 4500 by 5400 pixels for the product mockup. I set up:
+**One honest trade‑off**  
+The biggest limitation is the time needed to gather accurate material costs for each SKU. If a supplier changes their pricing, I must revisit the entire spreadsheet, which can delay the quote by several hours. Balancing thoroughness with speed means I sometimes accept a slightly lower margin on fast‑turn items to keep the quoting process efficient.  
 
-- One text box for the quote
-- Two font choices: a clean sans-serif for the body and a serif for emphasis
-- A three-color palette that prints well on fabric and ceramic
-
-I do not use complex illustrations. Quote merch lives or dies by readability at thumbnail size, so I keep the layout centered with high contrast between text and background.
-
-## Step 3: Bulk-generate designs
-
-Using Canva’s Bulk Create feature, I upload the Google Sheet and connect the quote column to the text box. This generates 40 design variations in minutes. I review each one to fix awkward line breaks, then export them as PNGs.
-
-For Pinterest, I make a separate 1000 by 1500 pixel pin template. I create three pins per design: one with just the quote, one with the product mockup, and one with a lifestyle photo plus short text overlay. That gives me 120 pins from the original 40 quotes.
-
-## Step 4: Connect to fulfillment
-
-I upload the designs to Printful, pair each with a product—usually a unisex cotton tee and an 11-ounce ceramic mug—and set the retail price. I aim for a base cost plus roughly 40 percent markup after platform fees. Once a design is live in Printful, I push it to Etsy as a draft listing, write the title and tags manually, then publish.
-
-Orders flow from Etsy to Printful automatically. Printful prints, packs, and ships. I do not hold inventory.
-
-## Step 5: Schedule Pinterest pins
-
-I upload the product mockups and quote pins to Tailwind and schedule them to niche-specific boards. I use board names that describe the style or topic, not the date. Each pin links directly to the Etsy listing.
-
-I space pins out over several weeks rather than dumping them all at once. Pinterest rewards consistent saves and clicks over time, so a steady drip works better than a single burst.
-
-## The honest limitation
-
-Profit per sale is thin. After Printful’s base price, Etsy’s listing and transaction fees, and payment processing, I keep only a few dollars per item. The business model depends on volume and automated traffic
+By following these concrete steps—cataloguing costs, logging labor minutes, calculating the base total, applying a consistent margin, and using the listed tools—I deliver quotes that are clear, competitive, and ready for immediate client approval.
