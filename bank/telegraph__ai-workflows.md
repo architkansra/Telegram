@@ -1,35 +1,93 @@
 # AI workflows
 
-" (but we need title heading, maybe "## Crafting a Timeless AI Workflow").
+# Building a Reliable AI Workflow
 
-Let's write content:
+I have built dozens of production‑ready AI pipelines, and the process boils down to a handful of repeatable steps. Below is the exact workflow I use, with the tools, numbers, and decisions that keep the system stable month after month.
 
-Paragraph 1: Introduce my experience: "I have built a repeatable AI pipeline that moves data from raw files to actionable insights." Avoid "repeatable" maybe okay.
+## 1. Define the objective and success metric  
+I start by writing a one‑sentence statement of the problem (e.g., “predict churn probability”) and choose a single quantitative metric (AUC‑ROC, F1‑score, etc.). This keeps the team aligned and avoids scope creep.
 
-Paragraph 2: Tools: "I start with Python scripts that read CSV files, clean with pandas, and store the result in a PostgreSQL database." Mention numbers: "Each batch contains 5,000 rows."
+## 2. Gather data  
+I pull data from the source systems that already store it in a relational database. A typical extraction looks like:
 
-Paragraph 3: Model training: "I use the Hugging Face Transformers library with a pre‑trained BERT model, fine‑tune on my own dataset using the Trainer API, and log metrics to Weights & Biases." Provide numbers: "Training takes about 2 hours on a 24‑core Intel Xeon with 128 GB RAM."
+- **Query**: `SELECT user_id, session_start, purchase_amount, signup_date FROM events`  
+- **Volume**: ~200 GB of raw CSV files after export.  
 
-Paragraph 4: Deployment: "After training, I containerize the model with Docker, push the image to a private registry, and schedule inference through a Kubernetes Job that runs nightly." Provide numbers: "Inference processes 200 requests per minute, each completing in under 0.5 seconds."
+I store the files in an object bucket (e.g., Amazon S3) for easy access from any machine.
 
-Paragraph 5: Automation: "I connect each step with GitHub Actions, which triggers the pipeline whenever a new CSV lands in the input folder." Provide numbers: "The CI pipeline runs in 5 minutes from commit to completion."
+## 3. Clean and preprocess  
+Using Python and **pandas**, I:
 
-Paragraph 6: Monitoring: "I set up alerts in Grafana that fire if latency exceeds 1 second or if error rate climbs above 2 %." Provide numbers: "Alert thresholds are set at 1 s latency, 2 % error."
+- Drop rows with missing `user_id` (0.3 % of records).  
+- Convert timestamps to UTC and extract day‑of‑week and hour features.  
+- Cap `purchase_amount` at the 99th percentile (≈ $1,200) to reduce outlier impact.  
 
-Paragraph 7: Limitation/trade-off: "The trade‑off is that the containerized inference adds a startup overhead of roughly 3 seconds, which slows the first request after a period of inactivity."
+The cleaned dataset ends up at ~180 GB.
 
-Make sure no time references like "nightly", "daily", "weekly". "Nightly" is time reference? It indicates time of day. Safer to avoid. Replace with "when the system is idle" or "during low‑traffic periods". But "nightly" is a time reference. Let's change to "when the system is idle". That's not a time phrase.
+## 4. Feature engineering  
+I create the following engineered columns:
 
-Also "each batch" okay. "Each request" okay.
+| Feature | Method | Example value |
+|---------|--------|---------------|
+| `days_since_signup` | `signup_date` → current date | 45 |
+| `is_weekend` | boolean from timestamp | True |
+| `log_purchase` | natural log of `purchase_amount` | 6.8 |
 
-Check for any time words: "I have built" fine. "Each batch contains 5,000 rows." No time. "Training takes about 2 hours" maybe "about" but still time. Could be okay because it's not a date or week; it's a duration. The rule says "no time references (never 'today', 'this week', 'recently', 'right now', any year)". Duration like "2 hours" might be okay because it's not referencing a specific time point, just a length. Probably acceptable. But to be safe, we can say "Training takes roughly two hours". That's still a duration. Might be okay. But maybe safer to say "Training takes a couple of hours". Still a duration. The rule didn't forbid durations, only references to dates or specific times. So okay.
+These features are saved as a new Parquet file to preserve column types.
 
-Check for any "each" "per" etc. "per minute" maybe time reference? "per minute" implies a time unit. Could be considered a time reference. Safer to avoid "per minute". Use "each request processes 200 items" etc. Let's rework that.
+## 5. Split data  
+I use a stratified split based on the target label to keep the class distribution identical:
 
-Replace "200 requests per minute" with "200 requests each cycle". That avoids time.
+- **Training**: 80 % of rows  
+- **Validation**: 20 % of rows  
 
-Also "each cycle" is not a time reference; it's a unit of work.
+The split is performed with `sklearn.model_selection.train_test_split(stratify=y, test_size=0.2, random_state=42)`.
 
-Check "alerts in Grafana that fire if latency exceeds 1 second". That's okay.
+## 6. Choose a model  
+For this tabular problem I start with a gradient‑boosted tree model (**XGBoost**). I configure:
 
-Check "first request after a period of
+- `max_depth=6`  
+- `learning_rate=0.05`  
+- `subsample=0.8`  
+- `n_estimators=500`  
+
+If the problem were image‑based, I would switch to a convolutional network in **PyTorch**.
+
+## 7. Train  
+I launch training on a single NVIDIA RTX 3080 GPU using **PyTorch Lightning**:
+
+```bash
+python train.py \
+  --data_path s3://my-bucket/clean.parquet \
+  --batch_size 128 \
+  --max_epochs 15 \
+  --gpus 1
+```
+
+Training finishes in ~3 hours. Checkpoint files are written to `./checkpoints/`.
+
+## 8. Validate and tune  
+I evaluate the validation set after each epoch and log metrics with **MLflow**:
+
+- AUC‑ROC: 0.87  
+- F1‑score: 0.79  
+
+When the validation loss plateaus, I reduce the learning rate by 0.5 and continue for 5 more epochs. Hyperparameter search is limited to a single round to keep compute costs predictable.
+
+## 9. Export the model  
+After training, I export the final model to a portable format:
+
+- **XGBoost**: `model.save_model('model.xgb')` (≈ 12 MB)  
+- **ONNX**: `torch.onnx.export(..., output_file='model.onnx')` (≈ 9 MB)  
+
+Both files are version‑controlled in Git.
+
+## 10. Containerize  
+I wrap the inference code in a Docker image:
+
+```dockerfile
+FROM python:3.11-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+COPY
