@@ -10,7 +10,7 @@
     "bluesky": 1798337650.2252948,
     "hashnode": 1798333396.1941264,
     "mastodon": 1798340135.9155784,
-    "nostr": 1798333396.1941264,
+    "nostr": 1798349344.0963023,
     "pinterest": 1798343928.5291321,
     "medium": 1798343928.5291321,
     "telegram_channel": 1798333396.1941264,
@@ -124,10 +124,10 @@
     "apos": 1798341612.360492
   },
   "warmup": {
-    "last_run": "2026-12-27 05:28",
-    "spent": 24,
-    "queue_posts": 6,
-    "bank_posts": 3
+    "last_run": "2026-12-27 04:59",
+    "spent": 1,
+    "queue_posts": 1,
+    "bank_posts": 0
   },
   "posting_pause": false,
   "initial_fill_done": true,
