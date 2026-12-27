@@ -1,50 +1,64 @@
 # Agent pipelines
 
-# Building Agent Pipelines for Automated Online Earnings
+# Building Reliable Agent Pipelines: A Practical Guide to Orchestrating AI Workflows
 
-I run three agent pipelines that handle lead generation, qualification, and follow-up for my affiliate and service offers. A pipeline is just a chain of autonomous steps where an LLM decides what to do next based on the output from the previous step. I do not check them daily. They run on schedule and flag exceptions when something breaks.
+When I first started experimenting with autonomous agents, I treated them like magic boxes. You feed them a prompt, and out comes a perfect result. But in production, agents are messy. They hallucinate, they loop, and they forget context. The solution isn’t a smarter model; it’s a better pipeline.
 
-Here is how I built them, what they cost, and where they fail.
+An agent pipeline is simply a structured sequence of steps where one AI task hands off its output to the next. Think of it like an assembly line in a factory. The first worker cuts the wood, the second sands it, and the third assembles it. If you skip sanding, the final product is rough. If you skip cutting, there’s nothing to sand. In AI terms, this means breaking down complex problems into smaller, verifiable stages.
 
-## The Stack I Actually Use
+Here is how I build these pipelines, the tools I use, and the one trade-off you need to accept.
 
-- **n8n** self-hosted on a $6-per-month VPS as the workflow orchestrator
-- **Apify** for scraping Google Maps and local business directories
-- **Serper.dev** for finding contact pages and email patterns
-- **OpenAI GPT-4o mini** for drafting outreach and scoring leads
-- **SendGrid** for email delivery
-- **Google Sheets** as the lightweight database and lead log
+### 1. The Core Structure: Chain of Thought as Code
 
-Total monthly tooling cost sits around $40 to $60 depending on volume.
+Most beginners write a single long prompt. I write code. I use Python with libraries like LangChain or LlamaIndex, but the logic is simple: **Input -> Step 1 -> Step 2 -> Output**.
 
-## A Concrete Pipeline Walkthrough
+Let’s say you want to build a research agent that finds news about a specific company and summarizes it.
 
-**Step 1: Trigger.**  
-n8n runs a cron job every six hours. It pulls a list of target cities and service categories from a Google Sheet.
+**Step 1: Retrieval**
+The agent doesn’t guess. It queries a search API (like SerpApi or Google Custom Search). I set a strict limit: 5 results. This reduces noise.
 
-**Step 2: Scrape.**  
-An Apify actor searches Google Maps for businesses matching the query, such as "emergency plumber" or "mobile car detailing," filtered by businesses without a website listed. It returns name, address, phone number, and rating. Cost runs roughly half a cent per record.
+**Step 2: Filtering**
+The output of Step 1 is raw HTML or JSON. I pass this to a second agent whose only job is to filter. "Keep only articles from the last 30 days and from reputable sources." This step is crucial because it prevents the final summary from being based on outdated or low-quality data.
 
-**Step 3: Enrich.**  
-Serper.dev searches for the business name plus "contact" to locate a contact page or email format. The LLM then drafts a two-sentence critique of their current online presence—missing contact form, no booking link, slow mobile load time, or similar.
+**Step 3: Synthesis**
+Now, the filtered text goes to the final agent. "Summarize these articles in 3 bullet points."
 
-**Step 4: Decide.**  
-An agent node evaluates the enriched data. If the business has a working contact form and fewer than 50 reviews, it routes to outreach. If the phone number is disconnected or the business is permanently closed, it skips.
+By separating these steps, I can debug each one independently. If the summary is bad, I know it’s not a retrieval problem. If the retrieval is bad, I know the filter is working correctly.
 
-**Step 5: Outreach.**  
-SendGrid sends a plain-text email using the LLM draft. I cap each pipeline run at 20 emails to stay under spam-filter thresholds. The message references the specific issue found in Step 3 and offers a fixed-price audit.
+### 2. Tools of the Trade
 
-**Step 6: Log.**  
-n8n writes a row to Google Sheets with the lead name, city, status, estimated deal value, and timestamp. If a lead replies, the sheet flags it for manual follow-up.
+I don’t use expensive, all-in-one platforms for this. I use:
 
-## Real Numbers From My Setup
+*   **Python 3.10+**: The backbone. It’s reliable and has great libraries.
+*   **LangChain or LlamaIndex**: These frameworks help manage the state between steps. I prefer LlamaIndex for data-heavy pipelines because it handles document loading and indexing more efficiently.
+*   **OpenAI API or Anthropic API**: I use these for the actual "thinking" parts. I don’t use the same model for everything. For filtering, I use a cheaper, faster model (like GPT-3.5-turbo). For complex synthesis, I use a more powerful model (like GPT-4 or Claude 3).
 
-Each pipeline processes between 50 and 100 leads per week. My blended cost per qualified lead is about $0.40 in scraping and API fees. One closed service client typically pays $800 to $1,200 per month, so a single conversion covers pipeline costs for several months.
+### 3. A Concrete Example: The Email Drafting Pipeline
 
-I spend roughly two hours per week reviewing the exception log and adjusting prompts. The rest is hands-off.
+Here’s a real pipeline I built for a client who needed to draft personalized outreach emails.
 
-## The Limitation
+1.  **Input**: A list of 100 prospect names and companies.
+2.  **Step 1 (Enrichment)**: An agent queries a database to find the prospect’s recent LinkedIn activity.
+2.  **Step 2 (Personalization)**: An agent reads that activity and writes a 2-sentence opener referencing it.
+3.  **Step 3 (Drafting)**: An agent writes the full email using the opener and a standard template.
+4.  **Step 4 (Review)**: A final agent checks for tone and length. If it’s too long, it trims it.
 
-The biggest trade-off is fragility. When a directory changes its HTML structure or Google updates its Maps layout, the scraper breaks and the pipeline returns empty results. I have to spend an hour fixing the selector or switching actors. Agent pipelines are not set-and-forget; they are set-and-monitor.
+This pipeline takes about 2 minutes to process 100 emails. Doing it manually would take hours.
 
-If you are building your first one, start with a single pipeline and one traffic source. Add complexity only after the first lead pays for the infrastructure.
+### 4. The Honest Trade-off: Latency vs. Quality
+
+The biggest downside of agent pipelines is speed. Each step adds latency. If you have 5 steps, and each takes 2 seconds, you’re waiting 10 seconds for a single output. In a real-time chat interface, this feels sluggish.
+
+To mitigate this, I use **parallel processing**. If Step 1 and Step 2 don’t depend on each other, I run them at the same time. For example, while the agent is retrieving data, it can also be formatting the output structure. This cuts the total time in half.
+
+But you can’t always parallelize. Sometimes Step 3 *needs* the exact output of Step 2. In those cases, you accept the delay. The trade-off is clear: you get higher quality and more reliable results, but you pay for it in time.
+
+### 5. Debugging: The "Trace" Log
+
+When a pipeline fails, it’s hard to know why. Did the retrieval fail? Did the filter miss something? Did the synthesis hallucinate?
+
+I solve this by logging every step. I save the input and output of each stage to a file. If the final result is bad, I look at the log. I see exactly what the filter passed to the synthesizer. This makes debugging systematic, not guesswork.
+
+### Conclusion
+
+Agent pipelines turn chaotic AI experiments into reliable systems. They force you to think about data flow, not just prompts. Start small: two steps. Then add a third. Log everything. And accept that you’ll pay for reliability with time. That’s the price of building something that works when you’re not watching.
