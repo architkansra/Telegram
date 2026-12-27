@@ -34,24 +34,14 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "UNDRR Newsletter: AI, early warning and resilient cities - DKKV",
-    "until": 1798401785.8011642,
+    "until": 0,
     "started_by": "nostr",
     "used_by": [
-      "nostr"
+      "nostr",
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "nothing-phone-4c-india-launch": 1798293979.9642825,
-    "a-proposal-for-a-new-kde-design-system": 1798294032.8112257,
-    "i-built-a-government-department-for-doing-absolutely-nothing": 1798294081.1766467,
-    "how-many-times-should-an-ai-agent-loop-run-two-rounds-and-st": 1798294132.2381995,
-    "my-seo-agent-got-23-out-of-24-title-counts-wrong-sentry-reve": 1798294235.2415087,
-    "the-underrated-luxury-of-having-time-to-think-productivity": 1798294283.9785073,
-    "how-a-solo-creator-used-ai-powered-micro-saas-tools-to-gener": 1798294448.839292,
-    "king-movie-sequence-removed": 1798294768.1286745,
-    "the-pillars-of-cryptographic-security-cybersecurity": 1798294850.9085991,
-    "book-deals-for-creators": 1798294902.7619288,
-    "automation-gear-picks": 1798294986.5920885,
     "everton-vs-sunderland": 1798295232.9349558,
     "your-ai-agent-isn-t-working-for-you-the-atlantic": 1798297273.0282176,
     "meta-spends-over-100-million-a-year-on-news-for-ai-what-is-j": 1798298739.0507264,
@@ -108,7 +98,8 @@
     "build-a-rust-gpu-driver-and-serve-gemma-4-on-an-rtx-3050-ste": 1798377868.4126928,
     "openai-releases-ai-agent-wedding-photos-and-investigation-fi": 1798378129.9844987,
     "godfather-of-ai-warns-world-risks-a-very-bleak-future-if-ai-": 1798378276.9747677,
-    "uk-pirate-radio-archive-of-british-pirate-radio-stations": 1798380185.798372
+    "uk-pirate-radio-archive-of-british-pirate-radio-stations": 1798380185.798372,
+    "undrr-newsletter-ai-early-warning-and-resilient-cities-dkkv": 1798381601.2046854
   },
   "warmup": {
     "last_run": "2026-12-27 13:56",
