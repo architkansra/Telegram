@@ -1,17 +1,47 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# Freelancing With AI Agents: My Client Workflow
 
-I start by picking a framework that lets me chain calls to language models, such as LangChain, and I connect it to an API like OpenAI's GPT‑4 or Anthropic's Claude. The first concrete step is to define the exact service I will offer—for example, “automated drafting of LinkedIn outreach emails” or “generation of SEO‑friendly blog outlines.” I write a short brief that specifies input format, expected output length, and any style constraints.
+I started using AI agents for client work after I lost a bid because my quote was too high. The project was a routine content audit: crawl 200 pages, extract metadata, flag broken links, and summarize findings. I quoted $1,200 and two weeks. A competitor did it in three days for $400 using automation. I did not copy them exactly, but I rebuilt my process around agent pipelines. Now I run most repeatable freelance work through agents and keep the human layer for judgment, client calls, and final quality control.
 
-Next, I select a model that balances quality and price. A 7B‑parameter Llama‑2 model via the Hugging Face API costs roughly $0.001 per 1,000 tokens and returns a response in about 2 seconds on a modest GPU. A 70B‑parameter GPT‑4‑Turbo endpoint costs about $0.02 per 1,000 tokens and delivers a response in under 500 ms, but the per‑request expense is an order of magnitude higher. I keep a spreadsheet that tracks token usage and total cost for each project, which helps me set reliable pricing.
+## What I mean by "agent"
 
-After the model choice, I craft prompts that guide the agent toward consistent output. I use a template that inserts the user’s raw request into a structured prompt, then adds a “temperature” setting of 0.2 for deterministic replies and a “max_tokens” limit of 500 to control length. I test the prompt locally with a few sample inputs, logging the exact token count and response time, then iterate until the output meets the success criteria defined in the brief.
+An agent is not just a chatbot. It is a script that decides which tool to call next based on output from the previous step. In my setup, an agent can open a headless browser, scrape a page, write the result to a database, read that database, and draft an email—all without me clicking a button for each step. I use Python for the orchestration layer, PostgreSQL for state, and a task queue so jobs do not collide. I pay for LLM API tokens per project and bill the client a flat project fee plus a small platform surcharge.
 
-Once the prompt is stable, I wrap the agent in a lightweight HTTP endpoint using FastAPI. The server runs on a cheap 1 GB RAM droplet that costs $5 per month, and it processes an average of 30 requests per hour. I containerize the app with Docker, which lets me move the service to any cloud provider without re‑configuring dependencies. For scaling, I enable a simple autoscaling rule that spins up an additional container when request latency exceeds 3 seconds, keeping average response time under 1 second for most calls.
+## My five-step workflow
 
-Deployment is the next practical step. I push the Docker image to a private registry on GitHub, then configure a CI/CD pipeline that automatically rebuilds and redeploys the service whenever I merge to the main branch. The pipeline runs on GitHub Actions, which I schedule to execute only on weekdays to avoid unnecessary compute charges. After deployment, I test the live endpoint with curl commands, confirming that the response headers include the expected “X‑Rate‑Limit” information and that the latency stays within the target range.
+### 1. Define the deliverable, not the task
 
-Pricing my service to freelance clients involves a clear, transparent model. I charge $0.10 per 1,000 tokens, which aligns with the cost of a 7B model plus a modest margin. For a typical 500‑token draft, the client pays $0.05, and I spend roughly $0.01 on compute, netting $0.04 per request. I also offer a flat‑rate package: $150 for up to 10,000 tokens of output per month, which encourages repeat business and simplifies billing.
+Before I write any agent code, I write down exactly what the client receives. For a recent SEO briefing job, the deliverable was a spreadsheet with three columns: target keyword, top three competing URLs, and a 50-word content gap summary. I did not tell the agent to "research SEO." I told it to produce those three columns for a list of 40 URLs.
 
-A key limitation I have observed is the trade‑off between cost and response speed. When I switch to a cheaper 7B model to stay under a $10 monthly compute budget, the average latency rises to 3–4 seconds, which can frustrate clients expecting near‑instant feedback. Conversely, using a high‑performance 70B model cuts latency to under half a second but pushes the monthly cost above $30, making the service less competitive for price‑sensitive freelancers. I mitigate this by offering two service tiers—one
+### 2. Break the job into atomic agent tasks
+
+I split the deliverable into steps that can fail independently:
+
+- Task A: Fetch page HTML and extract visible text.
+- Task B: Send text to an LLM with a strict prompt that returns JSON only.
+- Task C: Validate JSON schema. If invalid, retry once with a corrected prompt.
+- Task D: Write valid rows to PostgreSQL.
+- Task E: Export the table to CSV and email it to the client.
+
+If Task B fails, the pipeline stops and alerts me. I do not let a bad scrape propagate into a bad invoice.
+
+### 3. Build human checkpoints
+
+I never send raw agent output to a client. Every agent pipeline has a review step where I open the database table, spot-check 10 percent of rows, and fix obvious errors. For writing tasks, I read the final draft aloud before delivery. This checkpoint takes 15 to 30 minutes per project, but it prevents the kind of hallucinated statistic that destroys client trust.
+
+### 4. Run and monitor
+
+I launch the agent from a cron job or a webhook, depending on whether the job is scheduled or triggered by a client upload. I watch the logs for the first 10 runs of any new pipeline. After that, I check in once a day until the project ends. If an agent gets stuck in a retry loop, I kill it and do the step manually rather than burning API tokens.
+
+### 5. Deliver and document
+
+I send the client the file they expected, plus a one-page note explaining what was automated and where I manually reviewed. I keep the agent code and the prompt templates in a private Git repository so I can reuse them for the next client with similar needs.
+
+## A concrete example
+
+A client hired me to audit 150 local business listings for inconsistent phone numbers and addresses. Doing it manually would have taken roughly 25 hours at my usual rate. I built an agent that:
+
+1. Read the business names from a CSV.
+2. Searched each name on a maps API.
+3. Compared the returned address and phone to the client's master
