@@ -33,11 +33,11 @@
   "last_commit": "03e69e3d0370f4edb67239873dd98e610c0db330",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Can we just not? A manifesto on defeating the AI apocalypse with laziness - The Guardian",
+    "topic": "Pulling Up the Ladder, Locking Down the Future",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -103,7 +103,8 @@
     "india-ai-impact-summit-2026-showcases-youth-led-ai-innovatio": 1798399301.90334,
     "new-collision-attacks-on-sha-512": 1798399419.284423,
     "irandu-vaanam-box-office-collection": 1798399712.217177,
-    "can-we-just-not-a-manifesto-on-defeating-the-ai-apocalypse-w": 1798401506.3502364
+    "can-we-just-not-a-manifesto-on-defeating-the-ai-apocalypse-w": 1798401506.3502364,
+    "pulling-up-the-ladder-locking-down-the-future": 1798401813.6178107
   },
   "warmup": {
     "last_run": "2026-12-27 19:30",
