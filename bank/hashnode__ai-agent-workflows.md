@@ -1,38 +1,47 @@
 # AI agent workflows
 
-AI Agent Workflows That Stay Useful Years From Now
+# Building Sustainable AI Agent Workflows
 
-I’ve spent years stitching together reliable AI agent workflows that actually get things done without needing a “prompt engineer” title or a new model release every month. What keeps them working months or years later is treating the system like a process, not a parlor trick.
+I first encountered the promise of autonomous AI agents a few years ago: a system that could take a goal, break it into steps, call the right tools, and deliver a result without me hovering over every prompt. What I actually built—and keep refining—is a lot more grounded. Below is the workflow pattern that has stayed useful across different models, data shapes, and project sizes. No buzzwords, just the concrete steps, tools, and trade-offs that matter when you’re the one debugging the output at 2 AM.
 
-Here’s the pattern I use, the tools that have held up, and one honest trade-off I’ve learned to live with.
+### 1. Start with a “single‑source-of-truth” prompt template
+Every agent I build starts with a prompt file that never changes during runtime. It defines the agent’s role, the exact output format (JSON or structured text), and the guardrails for what counts as a successful run. I keep this template in version control alongside the code. When the model updates or I need to adjust behavior, I edit the template, not the execution logic.
 
-### 1. Start With a Clear Trigger, Not a “Cool Idea”
-Every workflow I build begins with a specific, repeatable trigger. It’s usually a file appearing in a folder, a form submission, or a scheduled time. I don’t try to make the agent decide *when* to run; I tell it.
+**What this looks like in practice:**
+```json
+{
+  "role": "Data research assistant",
+  "output_format": {
+    "summary": "string",
+    "sources": ["URL"],
+    "confidence": "0-100"
+  },
+  "guardrails": [
+    "Never hallucinate source URLs",
+    "If information is missing, return confidence < 50"
+  ]
+}
+```
+I’ve found that keeping the format strict (JSON schema validated at runtime) saves more time than any fancy few-shot prompting.
 
-**Concrete step:** I set up a simple cron job or directory watcher that fires a single HTTP request to my agent endpoint. That’s it. No magic. Just a clear “when X happens, do Y.”
+### 2. Break the goal into explicit, numbered steps
+Rather than asking the agent to “go research X and write a report,” I list each sub-task as a separate invocation. Step 1: fetch sources. Step 2: summarize each source. Step 3: synthesize the summary into the final format. This approach makes it trivial to retry a single step without re-running the whole chain, and it lets me insert human review at any point.
 
-### 2. Choose a Lightweight Framework and Stick With It
-Early on I bounced between half a dozen SDKs. What actually stuck was picking one framework and learning its idiosyncrasies inside out. For Python-heavy work, I keep coming back to LangChain’s core expression language. For no-code or rapid prototyping, n8n’s HTTP request and function nodes do the job without forcing me to maintain a package that changes every week.
+**Typical step breakdown:**
+1. **Search**: Use a search tool or API to retrieve top‑k results.
+2. **Filter**: Remove anything that doesn’t match the query intent (simple keyword checks or a lightweight classifier).
+3. **Summarize**: Prompt the model to condense each remaining source into 2‑3 sentences.
+4. **Synthesize**: Combine the summaries into the requested output format.
+5. **Validate**: Run the output against the JSON schema; if it fails, loop back to step 3 with a prompt correction.
 
-**Specific detail:** I structure each agent as a directed graph of no more than 5–7 nodes. If it grows beyond that, I split it into a parent-child relationship between two separate workflows. That keeps debug time under 20 minutes instead of wandering into a maze of 30+ interdependent prompts.
+### 3. Tool selection and integration
+I keep the tool list minimal and purpose‑driven. Common tools in my workflows:
+- **Web search** (Tavily, SerpAPI, or a custom RSS parser) for up‑to‑date information.
+- **SQL/NoSQL queries** when the agent needs to enrich data from a database.
+- **File system access** for reading CSVs, JSON logs, or generating output files.
+- **Code execution** (sandboxed) for any calculations or data transformations that need to be exact.
 
-### 3. External Tools Over Built-In Hallucination
-I used to try to make agents do everything in one LLM call. Big mistake. Now I reserve the LLM for decision-making and hand off execution to specialized tools: a calculator for math, a search API for factual lookups, a script for file manipulation.
+Each tool has its own wrapper function with a single responsibility. If a tool fails, the workflow catches the error, logs the input that caused it, and either retries (with a max of 2 attempts) or moves to the next step with a “data missing” flag. This keeps the agent from getting stuck in an infinite retry loop.
 
-**Example:** Instead of asking the agent to “find the latest price of X and email it,” I have it output a JSON decision, then a separate node hits a price API, formats the email, and sends it. The agent never sees the raw API response unless it needs to.
-
-### 4. Prompt Templates That Are Boringly Stable
-I keep prompts short, deterministic, and focused on output format. I use a two-line system prompt plus a one-line user prompt that ends with “Output only JSON with keys: …”. That way, the parsing code is trivial and I don’t have to baby-sit the model’s creativity.
-
-**Numbers:** In my setup, this pattern consistently drops extraction error rates from around 25% (when I used free-form prompts) to under 3%.
-
-### 5. Testing Loop That Doesn’t Require a New Release
-I run the same 3–5 representative inputs every time I make a change. If the output still matches the expected schema, I merge. No “v2” branding, no changelog bloat. The workflow either works or it doesn’t, and the test suite tells me which.
-
----
-
-### The Honest Trade-Off
-The main limitation I’ve hit is that building these structured workflows takes more upfront design time than just “asking the AI to figure it out.” If I need a result in 10 minutes, I’ll just prompt directly. But if I need this to still be running reliably six months from now, the design-time investment pays off many times over.
-
-### What This Looks Like in Practice
-I have a daily workflow that scans a specific folder for new CSV files, validates the schema, converts them to JSON, and drops them into a storage bucket. Total setup time: about two
+### 4. State management without over‑engineering
+I used to store every intermediate result in a database, but for most agent tasks a lightweight in‑memory dict or a JSON file per run is sufficient. I assign a unique run ID at the start, and every step writes its output to `runs/{run_id}/step_N.json`. This makes debugging a matter of opening the right file, and it
