@@ -9,7 +9,7 @@ description: "Ordered tasks for supervised Decepticon commander"
 ## Phase 1: Definition
 
 - [x] T001 Record the commander specification, safety constraints, and technical plan
-- [x] T002 Add Decepticon API, workspace, assistant, and scan-mode configuration
+- [x] T002 Add Decepticon API, workspace, assistant, and scan-mode configuration plus `bot.yml` variable wiring
 
 ## Phase 2: Commander proposal
 

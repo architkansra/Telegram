@@ -44,6 +44,7 @@ specs/002-decepticon-commander/
 
 decepticon_commander.py       # proposal selection and commander agent
 config.py                     # Decepticon environment settings
+.github/workflows/bot.yml     # pass Decepticon repository variables to run-once
 executors.py                  # approved Decepticon dispatch and archive
 works.py                      # catalog and agent registration
 tests/test_decepticon_commander.py
