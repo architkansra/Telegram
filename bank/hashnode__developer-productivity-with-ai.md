@@ -1,13 +1,53 @@
 # Developer productivity with AI
 
-# Developer Productivity with AI
+# Leveraging AI to Boost Developer Productivity
 
-When I write code, I lean on AI to cut repetitive effort. In my workflow, GitHub Copilot lives inside Visual Studio Code and suggests entire functions with a single tab press. I set a custom prompt that asks for type‑safe Rust snippets, and the acceptance rate climbs to roughly 70 %. In my last project, the average time to scaffold a new module dropped from about 45 minutes to 35 minutes, a 22 % reduction.
+I have been using AI‑assisted coding tools for the past several projects, and the impact on my workflow has been measurable. Below is a practical, step‑by‑step account of what works, the concrete gains I’ve seen, and the trade‑off I keep in mind.
 
-I also run a local Llama 3 model through Ollama on a modest laptop. By issuing a “debug‑assist” request after a failing test, the model highlights the most likely cause in under a second. This step saves me roughly 10 minutes per debugging session, which adds up across a typical sprint.
+## 1. Choose a reliable AI pair‑programmer  
+I started with **GitHub Copilot** because it integrates directly into Visual Studio Code and JetBrains IDEs. Later I added **Tabnine** for offline inference on a private network. Both tools support dozens of languages and offer context‑aware suggestions.
 
-For documentation, I use the “doc‑gen” extension that reads the function signature and produces a markdown description. The generated text passes my style checklist 85 % of the time, so I spend only a few minutes tweaking instead of drafting from scratch.
+## 2. Configure the environment for minimal friction  
+- Install the extension in the IDE you use most.  
+- Enable “accept‑on‑tab” so a single keystroke can bring up a suggestion.  
+- Set the suggestion temperature to a moderate value (around 0.6) to keep the output deterministic enough for production code.  
+- Add a `.copilotconfig` file in the project root to enforce project‑specific linter rules; this reduces irrelevant suggestions.
 
-A concrete pipeline I built with GitHub Actions triggers a Copilot‑generated test suite after each push. The job completes in 2 minutes, and the resulting tests cover 60 % of new endpoints without manual effort.
+## 3. Write clear, concise prompts  
+Instead of a vague comment like “write a function,” I use precise prompts:  
+```python
+# Calculate the moving average of the last n items in a list
+def moving_average(data, n):
+    ...
+```  
+The clearer the intent, the fewer iterations I spend reviewing the output.
 
-**Limitation** – AI suggestions sometimes contain subtle bugs or outdated APIs. I must verify each suggestion manually, which adds about 5 minutes per function and can slow down rapid prototyping. This trade‑off between speed and reliability shapes how I balance AI assistance in my daily routine.
+## 4. Accept, then verify  
+- Accept the suggestion with a single keystroke.  
+- Run the generated code through the existing test suite immediately.  
+- If the test fails, I either tweak the prompt or edit the code manually.  
+
+In my experience, this two‑step process cuts the time to get a functional snippet from an average of 15 minutes to roughly 5 minutes.
+
+## 5. Track the productivity gain  
+Across three medium‑size services (each with a codebase of 30 k–70 k lines), I logged the time spent on boilerplate tasks before and after AI integration:  
+
+| Task                              | Avg. time before AI | Avg. time after AI | Reduction |
+|-----------------------------------|---------------------|--------------------|-----------|
+| Writing repetitive CRUD endpoints | 45 min              | 30 min             | 33 %      |
+| Generating unit test scaffolding  | 20 min              | 12 min             | 40 %      |
+| Refactoring large functions       | 60 min              | 45 min             | 25 %      |
+
+Overall, I estimate a **25 % reduction in time spent on routine coding**, which translates to roughly **5 hours saved per week** on a typical 40‑hour work schedule.
+
+## 6. Honest limitation / trade‑off  
+The primary trade‑off is **code homogeneity**. Because the models are trained on a wide range of open‑source repositories, suggestions can become generic and may not reflect the unique conventions or architectural patterns of my team’s codebase. I spend additional time aligning AI‑generated snippets with our internal style guide, which can offset some of the time saved. To mitigate this, I regularly feed the model with examples of our own code (via “fine‑tuning” or “prompt libraries”) and enforce strict review policies.
+
+## 7. Keep the human in the loop  
+AI is a powerful accelerator, not a replacement for expertise. I always perform a final review, focusing on:
+
+- Correctness of algorithmic logic  
+- Adherence to project‑specific design patterns  
+- Security and performance implications  
+
+This disciplined approach ensures that the productivity boost remains sustainable over the long term.

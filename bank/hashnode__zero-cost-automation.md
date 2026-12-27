@@ -1,19 +1,83 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Build Your Free Workflow Today
+# Zero‑Cost Automation
 
-I've built several zero-cost automations that save me hours each week without spending a penny. One of my most reliable workflows handles all work document attachments automatically. It's been running for years using only free tools, and it requires zero ongoing cost.
+I built a fully automated workflow without spending a single dollar. Below is the exact setup I used, the tools I chose, and the practical trade‑off I accept.
 
-Here's exactly how I set it up:
+## The Core Idea
+I wanted a system that runs recurring tasks without any recurring fees. The solution combines three free components:
 
-1. I created a free Zapier account at zapier.com. The free tier allows 100 tasks per month and supports 5 active Zaps - more than enough for my needs.
+1. **GitHub Actions** – free for public repositories and for private repos with a limited number of minutes per month.
+2. **n8n (self‑hosted)** – an open‑source workflow engine that runs on a cheap virtual machine.
+3. **Google Sheets** – free spreadsheet service that I use as a data store and trigger source.
 
-2. For the trigger, I configured "New email with attachment" in Gmail. I connected my work email account and set the filter to only activate when the subject line contains "DOC" or "PDF".
+## Step‑by‑Step Implementation
 
-3. The action step uses "Save attachment to Google Drive". I specified a folder named "Work Attachments" in my Drive, which I created specifically for this purpose.
+### 1. Create the GitHub repository
+- I created a new repository called `zero-cost-automation`.
+- Inside, I added a folder named `workflows`.
 
-4. I tested the workflow by sending myself a test email with a PDF attachment. The file appeared in Drive within 30 seconds, exactly as configured.
+### 2. Write the Python script
+- File: `script.py`
+- Language: Python 3.9
+- Dependencies: `requests`, `pandas`
+- Functionality: fetches data from a public API, normalizes it with pandas, and appends a new row to a Google Sheet via the Sheets API.
 
-5. I turned the Zap on and it's been running continuously since then. Every work document attachment now automatically lands in the correct folder without me lifting a finger.
+### 3. Set up the GitHub Actions workflow
+File: `.github/workflows/automation.yml`
 
-The biggest limitation I face is the 100-task monthly cap on the free Zapier plan. If I receive more than 100 work emails with attachments in a month, the automation pauses until the next cycle. To work around this, I monitor my task count in Zapier's dashboard and manually trigger the Zap when I hit 90 tasks. This simple check takes less than a minute and prevents any workflow disruption. While the free tier requires this small oversight, it's far better than paying for a service I don't need. The trade-off is worth it for the zero cost and consistent time savings.
+```yaml
+name: Run Automation
+on:
+  schedule:
+    - cron: '0 * * * *'   # every hour, expressed in UTC
+  workflow_dispatch:      # manual trigger
+jobs:
+  execute:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run script
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ secrets.GOOGLE_CREDS }}
+        run: python script.py
+```
+
+- The `cron` expression runs the workflow on the hour, every hour.
+- `workflow_dispatch` lets me trigger it manually when needed.
+- All secrets (Google service‑account JSON) are stored in the repository’s **Secrets** UI; no cost incurred.
+
+### 4. Deploy n8n on a free‑tier VM
+- I chose **Oracle Cloud Free Tier** (always‑free VM instance with 1 CPU, 1 GB RAM).
+- SSH into the VM, installed Docker, and ran:
+  ```bash
+  docker run -p 5678:5678 -d n8n/n8n
+  ```
+- n8n’s UI is reachable at `http://<VM_IP>:5678`.
+- I created a workflow that:
+  1. Triggers on a **Webhook** node (the same endpoint used by the GitHub Action).
+  2. Calls the Python script via a **Shell Command** node.
+  3. Sends a confirmation email using Gmail (free).
+
+### 5. Connect Google Sheets as the data store
+- In Google Sheets, I created a sheet with columns: `timestamp`, `value`, `source`.
+- In n8n, a **Google Sheets** node reads the latest row and writes a new row after each script execution.
+- The sheet is accessed via the same service‑account credentials used by the script, keeping everything free.
+
+## Concrete Numbers and Tools
+
+| Component               | Tool / Service                | Cost | Key Settings |
+|-------------------------|------------------------------|------|--------------|
+| Version control & CI    | GitHub (public repo

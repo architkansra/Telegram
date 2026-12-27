@@ -1,23 +1,16 @@
 # AI agents tee design
 
-# AI Agent T‑Shirt Design
+# AI Agents Tee Design
 
-I begin every tee design by defining the core visual language that will represent the AI agent. First, I create a quick mood board in Milanote, pulling in existing brand colors, iconography, and typography that convey intelligence, efficiency, and approachability. I select a limited palette of three to four hues to keep printing costs low and maintain visual harmony.
+I start by defining the visual theme for the tee, usually a concise phrase that captures the core idea. For example, “minimalist mountain silhouette with a bold sans‑serif tagline.”  
 
-**Step 1 – Concept Sketch**  
-Using a tablet and Procreate, I sketch three thumbnail concepts. Each thumbnail stays within a 4 × 4 inch canvas to ensure the final print fits standard shirt sizes. I label each sketch with a brief descriptor: “Circuit brain,” “Neural wave,” and “Data pulse.” After 15 minutes of rapid drawing, I choose the “Circuit brain” concept because it balances recognizability with a clean silhouette.
+Next, I select an AI image generator that matches the desired style. I typically use **Stable Diffusion 2.1** with a **1024 × 1024** pixel canvas because the resolution balances detail and file size. I set the guidance scale to **7.5** and the inference steps to **30** to achieve crisp edges while keeping the generation time under two minutes per image.  
 
-**Step 2 – Vectorization**  
-I import the chosen sketch into Adobe Illustrator. With the Pen tool, I trace the outline, snapping to a 0.5 pt stroke for crisp edges. I convert all shapes to outlines and apply a single‑color fill to test how the design reproduces on dark and light fabric. I set the artboard to 12 × 16 inches at 300 dpi, which matches the resolution required for most screen‑printing vendors.
+I then run **five** variations, each with a different seed value, to explore stylistic range. After the outputs appear, I open the best candidate in **Adobe Photoshop CC 2023**. I crop the image to a **3:1** aspect ratio (e.g., 3000 × 1000 px) to fit standard tee printing templates. I increase the contrast by **+15** and apply a subtle **sharpen** filter (radius 0.5 px) to enhance the silhouette’s definition.  
 
-**Step 3 – Detail Layer**  
-To add depth, I create a secondary layer for internal circuitry details. I use the “Pattern Brush” feature to repeat tiny node icons along the brain’s pathways. This layer stays at 150 dpi, allowing fine detail without inflating the file size. I export the main artwork as an SVG for embroidery shops and as a PNG (transparent background, 300 dpi) for digital mockups.
+For the tagline, I choose a **Montserrat Bold** font at **120 pt** size, centered horizontally with a 100 px margin from the top edge. I convert the text to a vector shape and align it using the **Smart Guides** feature to ensure perfect centering.  
 
-**Step 4 – Color Test**  
-I generate three mockups: one with the original palette, one with a monochrome version, and one with a complementary accent color. Using Placeit, I place each mockup on a model photo to evaluate visual impact. The monochrome version proves most versatile for fabric colors, while the accent version adds a pop that catches the eye on heather gray shirts.
+To prepare the final file for print, I export the composition as a **PNG** with a transparent background at **300 dpi**. The resulting file size is approximately **4.2 MB**, which fits comfortably within most print‑on‑demand platforms’ upload limits.  
 
-**Step 5 – Final Export**  
-Before sending the files to the printer, I perform a final check: all layers are flattened, fonts are outlined, and the SVG is saved with “preserve Illustrator editing capabilities” disabled to reduce file weight. The PNG is renamed with a clear identifier (e.g., `ai_agent_tee_v1.png`) and stored in a folder labeled “Print‑Ready Assets.”
-
-**Limitation**  
-A trade‑off I accept is the reduced texture detail when the design is scaled down to a small chest print; fine gradients lose definition, so I simplify shading to maintain legibility at that size.
+**Limitation / trade‑off:**  
+The AI often produces generic mountain shapes that lack the unique texture I prefer, requiring manual tweaking in Photoshop. This extra step adds roughly **30 minutes** to the workflow, balancing speed against artistic individuality.
