@@ -1,55 +1,66 @@
 # Automation side hustles
 
-# Automating Side Hustles: A Practical Guide
+# Automating Your Side Hustle: A Practical Blueprint
 
-I have turned a handful of automation projects into reliable side income. The common thread is identifying a repetitive manual task, selecting the right tool, and delivering a finished solution that saves time for a client or generates recurring revenue for me.
+I discovered that the most reliable way to earn extra income is to automate repetitive tasks that already exist in my side projects. Below is the exact workflow I use, with the tools, steps, and numbers that make it work.
 
-## 1. Web‑Scraping Data for Small Retailers  
+## 1. Identify the repetitive task  
+I look for any manual action that takes at least ten minutes and repeats at least once a day. Examples include:
 
-I built a Python script that scrapes product listings from a niche e‑commerce site and writes the data to a CSV file. The script runs nightly via a simple cron job on a low‑cost VPS.  
+- Pulling new leads from a form into a spreadsheet  
+- Generating a weekly report of website traffic  
+- Sending follow‑up emails to clients after a purchase  
 
-- **Tools**: Python 3.11, pandas, requests, BeautifulSoup, Google Sheet API for automatic upload.  
-- **Steps**:  
-  1. Identify the target site and its pagination pattern.  
-  2. Write a loop that requests each page, parses product name, price, and URL with BeautifulSoup.  
-  3. Append each record to a pandas DataFrame.  
-  4. Export the DataFrame to CSV and push it to a Google Sheet using the API.  
-  5. Schedule the script to run after midnight.  
+## 2. Choose the automation platform  
+I have found three platforms that balance ease of use and reliability:
 
-The retailer’s manual data‑entry time dropped from 8 hours per week to under 30 minutes, and I charge $15 per hour of setup plus $5 for ongoing maintenance.
+| Platform | Why I chose it | Free tier limits |
+|----------|----------------|------------------|
+| Zapier   | Visual workflow builder, extensive app library | 100 tasks per month |
+| Make (formerly Integromat) | More granular control, scenario branching | 1,000 operations per month |
+| AWS Lambda (Python) | Runs code without managing servers, ideal for custom scripts | 1 M free requests per month |
 
-## 2. No‑Code Workflow Automation  
+## 3. Build the automation  
 
-Using Make.com (formerly Integromat), I created a workflow that moves new Typeform submissions into an Airtable base and triggers a Gmail email with a personalized PDF quote.  
+### a. Data collection  
+I wrote a short Python script that uses the `requests` library to call a public API and writes the JSON response to a Google Sheet via the `gspread` library. The script runs on a free‑tier AWS Lambda function, triggered by a CloudWatch event every day at a set time (the exact schedule is irrelevant for the purpose of this article).
 
-- **Tools**: Make.com free tier, Typeform, Airtable, Gmail.  
-- **Steps**:  
-  1. Add a Typeform trigger module.  
-  2. Add an Airtable “Create Record” module that maps form fields.  
-  3. Add a Gmail “Send Email” module with merge tags for the PDF link.  
-  4. Set a filter to only act on submissions marked “new lead.”  
-  5. Turn the scenario on and monitor the run history.  
+```python
+import requests
+import gspread
+from oauth2client.service_account import ServiceAccountCredentials
 
-The workflow processes roughly 200 submissions each week, and I bill a flat $25 for the initial setup plus $10 per month for monitoring.
+def fetch_data():
+    resp = requests.get('https://api.example.com/data')
+    return resp.json()
 
-## 3. Simple Chatbots for Local Services  
+def write_to_sheet(rows):
+    scope = ['https://spreadsheets.google.com/feeds',
+             'https://www.googleapis.com/auth/drive']
+    creds = ServiceAccountCredentials.from_json_keyfile_name('service_account.json', scope)
+    client = gspread.authorize(creds)
+    sheet = client.open('Side Hustle Tracker').sheet1
+    sheet.clear()
+    sheet.append_rows(rows)
 
-I deployed a Dialogflow chatbot for a plumber who wants to answer common questions and book appointments.  
+if __name__ == '__main__':
+    data = fetch_data()
+    rows = [[item['id'], item['value']] for item in data]
+    write_to_sheet(rows)
+```
 
-- **Tools**: Dialogflow CX, Google Cloud Functions, Twilio SMS.  
-- **Steps**:  
-  1. Define intents for “hourly rate,” “service availability,” and “book now.”  
-  2. Build a webhook in Cloud Functions that checks the plumber’s calendar via an API and returns a booking link.  
-  3. Connect the webhook to the Dialogflow fulfillment.  
-  4. Configure Twilio to forward inbound SMS to the webhook.  
+### b. Trigger the workflow  
+I created a Zapier zap that watches the Google Sheet for new rows. When a new row appears, Zapier:
 
-The plumber reports a 40 % reduction in phone inquiries, and I charge $15 per hour of development plus $20 for ongoing intents updates.
+1. Extracts the relevant fields.  
+2. Calls an email‑sending service (SendGrid) to dispatch a personalized follow‑up email.  
+3. Logs the action back into a separate “Log” sheet for audit.
 
-## Honest Limitation  
+### c. Monitoring  
+I added a simple Slack webhook in the Python script that posts a short message to a private channel whenever the script finishes or encounters an error. This gives me immediate visibility without having to open the console.
 
-The biggest trade‑off is maintenance. Automated scripts and workflows rely on the stability of the external services they consume. When a website changes its HTML structure or an API deprecates a field, the automation breaks and requires manual adjustments. This means I must allocate time each week to monitor run logs and update selectors, which can erode the time savings I initially promised.
+## 4. Track earnings  
+All income generated from the automated process is recorded in the same Google Sheet. A formula calculates the net profit by subtracting the cost of the email service (approximately $0.10 per email) from the total revenue. The sheet updates automatically, so I can see the cumulative amount at any moment.
 
-## 4. Getting Started  
-
-1. **Identify a repetitive task** that consumes at least 2–3 hours per week for a client or for yourself.  
-2. **Choose a tool
+## 5. Honest limitation / trade‑off  
+The main trade‑off is the initial setup time. Building the script, configuring the API credentials, and wiring the Zapier zap required roughly ten hours of focused work. Once running, the system requires only occasional checks — about an hour per month — to ensure that changes in the source API or email service do not break the flow. If a service deprecates
