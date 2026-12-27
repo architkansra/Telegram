@@ -1,60 +1,60 @@
 # Automation side hustles
 
-# Automating Side Hustles for Consistent Income
+# How I Run an Automation Side Hustle
 
-I have built a few automation side hustles that generate a steady stream of extra cash without a full‑time commitment. Below is the exact workflow I followed, the tools I used, the numbers I tracked, and the one limitation I keep in mind.
+I automate repetitive data movement for small businesses. My clients are usually solo operators or small teams who copy information between the same three tools every morning. I replace that manual work with a scenario that runs in the background.
 
-## 1. Define a repeatable micro‑task
+Here is how the business works, what I charge, and where it falls short.
 
-The first step was to find a simple, repetitive task that a computer can do faster than a human. I chose extracting contact information from public business directories and appending the data to a Google Sheet. Each record requires copying a name, email, and phone number and pasting it into a new row.
+## The offer
 
-## 2. Choose a programming environment
+I sell two things: a setup fee and a monthly maintenance retainer.
 
-I used Python 3.11 because it is free, widely documented, and has libraries that handle web interaction without a browser UI. The core libraries were:
+The setup fee covers discovery, building, testing, and documentation. It ranges from $500 to $1,500 depending on how many apps are involved and whether I need custom code. The retainer covers monitoring, fixes when an API changes, and minor adjustments. It ranges from $150 to $400 per month per automation.
 
-- **requests** – to fetch the HTML of each directory page.
-- **BeautifulSoup** – to parse the HTML and locate the required fields.
-- **pandas** – to write the extracted data directly into a Google Sheet via the Google Sheets API.
+Right now I manage six active automations. That produces roughly $1,800 in recurring monthly revenue, plus occasional setup projects. I work on this about ten hours a week outside my full-time job.
 
-All of these are installed with a single `pip install` command, which took less than five minutes.
+## A real example
 
-## 3. Build the scraper
+One client runs a property management business. Every week they exported new tenant leads from a form tool into a CSV file, opened the file in Google Sheets, cleaned the phone numbers, and manually entered the rows into their CRM.
 
-I wrote a script that:
+I replaced that with a four-step scenario:
 
-1. Loads a list of URLs (about 30 unique directory pages).
-2. For each page, requests the content, parses the relevant table rows, and extracts the three fields.
-3. Uses the Google Sheets API to append a new row for each record.
+1. A webhook catches the new form submission.
+2. A formatter normalizes the phone number and splits the full name into first and last fields.
+3. A router checks whether the email already exists in the CRM to prevent duplicates.
+4. If it is new, the module creates the contact and sends a Slack message to the leasing agent.
 
-The entire script is roughly 45 lines of code. Running it once processes 150 records in under two minutes on a modest laptop.
+Tools used: Make, Google Sheets, Airtable, Gmail, Slack.
 
-## 4. Automate the execution
+The setup fee was $900. The retainer is $250 per month. The client saves about five hours of manual work every week.
 
-To run the script automatically, I set up a cron job on a low‑cost VPS (DigitalOcean droplet, $5 per month). The job executes the script at 02:00 UTC every day, ensuring fresh data without manual intervention.
+## My stack
 
-## 5. Monetize the output
+I keep the toolset small so I do not spend my weekends learning new platforms.
 
-The Google Sheet is shared with a small network of freelancers who need fresh leads for outreach campaigns. They pay $0.10 per record, which translates to roughly $150 per month after the VPS fee and a modest payment processing charge.
+- **Orchestration:** Make or Zapier, depending on which one has cheaper operations for the volume.
+- **Data storage:** Google Sheets for simple logs, Airtable when the client needs a visual interface, PostgreSQL if I am writing custom Python.
+- **Custom code:** Python scripts run on AWS Lambda or GitHub Actions when I need to scrape a site or transform data in a way no no-code module supports.
+- **Authentication:** OAuth2 where available, API keys stored as environment variables, never hardcoded.
 
-## 6. Tools for scaling
+## How I find clients
 
-If the volume grows, I plan to replace the custom Python script with a no‑code solution on **Make.com** (formerly Integromat). Make.com can pull data from the same directories via its HTTP module, map fields, and push rows to Airtable or Notion. This would reduce maintenance time from a few hours per month to under an hour.
+I do not run ads. I look for businesses that post about manual data entry in niche Facebook groups, Reddit threads, and local Slack communities. I search for phrases like "copy and paste," "export CSV," and "manually enter."
 
-## 7. Concrete numbers I track
+When I find one, I send a short message describing the exact task I saw them complaining about and offer to record a free Loom video showing how I would automate it. That video usually does the selling for me.
 
-- **Initial setup time:** ~12 hours (coding, API authentication, VPS configuration).
-- **Monthly operating cost:** $5 (VPS) + $3 (domain and SSL) = $8.
-- **Revenue:** $150 from data buyers.
-- **Net profit:** ~$142 per month.
-- **Time spent on maintenance:** ~3 hours per month (checking for broken selectors, updating API keys).
+## Pricing math
 
-## 8. One honest limitation
+| Item | Price |
+|------|-------|
+| Simple setup (2 apps, 1 trigger) | $500–$800 |
+| Complex setup (3+ apps, conditional logic) | $1,000–$1,800 |
+| Monthly retainer | $150–$400 |
+| Emergency fix outside retainer | $150/hour |
 
-The biggest trade‑off is that the script can break when the target website changes its HTML structure. Each change may require a quick edit to the parsing logic, which can take 30‑60 minutes. While the hustle remains profitable, the need for periodic upkeep means I must allocate a few hours each month to keep the automation running smoothly.
+I invoice the setup fee upfront and the retainer on the first of each month. I use Stripe for payments and a simple contract that says I am not liable for data loss caused by third-party API outages.
 
-## 9. Quick checklist for anyone starting
+## The honest limitation
 
-- Identify a micro‑task that is repetitive and rule‑based.
-- Pick a free or low‑cost programming language with good web‑scraping libraries.
-- Use a cloud server or serverless function to host the script.
-- Automate the
+This is not passive income. Automations break when a vendor changes an API endpoint, renames a field, or updates its authentication flow. I receive failure alerts and have to patch the scenario, sometimes
