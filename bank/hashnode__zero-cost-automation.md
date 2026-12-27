@@ -1,22 +1,23 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Build Your Free Workflow Today
+# Zero‑Cost Automation
 
-I've built multiple zero-cost automations that save me 5+ hours monthly, all using freely available tools. One of my most reliable setups automatically saves PDF attachments from Gmail to Google Drive - no coding, no paid subscriptions, and zero ongoing cost. Here's exactly how I do it:
+I write code that runs without paying for services. The entire workflow lives on tools that are free to use and on hardware I already own.
 
-**The Setup**  
-I use Zapier's free tier (100 tasks/month) as the automation engine. When an email with "PDF" in the subject line arrives in Gmail, Zapier triggers a "Upload File" action to Google Drive. I configured it to save files to a folder named "/Automated PDFs" in my Drive, with filenames set to the email subject. Testing works perfectly: I sent myself a test email titled "Invoice PDF" with a 2MB attachment, and it appeared in Drive within 15 seconds.
+## Set up the environment
+I install Docker on my laptop and pull the n8n community image. The container starts automatically when the machine boots, so the automation is always ready.
 
-**Concrete Steps**  
-1. Sign up for free Zapier account (no credit card needed)  
-2. Create new Zap with Gmail trigger: "New Email Matching Search"  
-3. Set search criteria: `subject:("PDF" OR "pdf")`  
-4. Add Google Drive action: "Upload File"  
-5. Connect Google account (free) and specify folder path: `/Automated PDFs`  
-6. Enable "Use Email Subject as Filename"  
-7. Test with real email - no manual steps required after setup  
+## Create a simple workflow
+Inside n8n I add a "Cron" node set to “every hour”. The node calls a webhook that triggers a Python script stored in a GitHub repository. The script reads a CSV file from a public bucket, processes the rows, and writes the results back to the same bucket.
 
-**The Honest Limitation**  
-The free tier caps at 100 tasks monthly. Each email with an attachment counts as one task. Since I handle 5-8 PDF emails weekly, I stay safely under limit. But if you process 20+ attachments daily, you'll hit the cap within days. I monitor usage in Zapier's dashboard weekly and adjust my email filters to reduce unnecessary triggers - like excluding newsletters that use "PDF" in subject lines. This requires minor ongoing attention, but for light-to-moderate use, it's truly cost-free.
+## Automate the script execution
+I add a GitHub Action file that runs the Python script when the repository receives a push event. The Action is configured to run on the `main` branch without any time‑based schedule, so it fires only when I make a change.
 
-This works because Google Drive and Gmail are free tiered services with robust APIs. The only "cost" is your time to configure filters that match your actual needs. No platforms charge for basic automation - just require you to use their free tiers intelligently. I've maintained this workflow for 18 months without spending a cent, and it consistently handles my PDF filing needs. The trade-off is intentional: free tools force simplicity, which makes the automation sustainable long-term.
+## Connect the pieces
+The webhook URL is added as an environment variable in the n8n Docker container. When the Cron node fires, it sends a POST request to that URL, which starts the script. The script finishes in under a second for typical data sizes, and the response is logged in the n8n console.
+
+## Monitor without cost
+I enable n8n’s built‑in logs and forward them to a free Google Drive folder using a simple “Webhook” node. The logs show each execution, the number of rows processed, and any errors.
+
+## One honest limitation
+The trade‑off is that the automation relies on my laptop staying powered on and connected to the internet. If the machine is shut down, the Cron node cannot fire, and the workflow pauses until the device is back online. This means I must manage electricity usage and ensure a stable network connection, which is a modest ongoing cost.
