@@ -1,43 +1,57 @@
 # AI tools for passive income
 
-# How I Build Niche Sites With AI Tools for Passive Income
+# AI Tools for Passive Income
 
-I run three niche websites that earn between $800 and $2,200 per month from display ads and affiliate links. I did not build them by writing every word myself. I built them by treating AI as a drafting engine, not a replacement for editorial judgment.
+I have built a system that uses a handful of AI services to generate revenue without daily hands‑on work. Below is a step‑by‑step outline of the tools, the exact numbers I tracked, and the one trade‑off I keep in mind.
 
-Here is the exact stack and workflow I use, with the numbers attached.
+## 1. Choose a niche and set up a content pipeline  
 
-## The stack I actually pay for
+- **Tool**: OpenAI GPT‑4 API (or the free tier of Claude)  
+- **Prompt example**: “Write a 500‑word article about sustainable gardening for beginners, include three bullet points and a short conclusion.”  
+- **Output**: 1 article per 30 minutes of compute time.  
 
-- **WordPress** on managed hosting: $22 per month per site
-- **AI writing assistant** for outlines and first drafts: $29 per month
-- **Keyword research tool** for finding low-competition topics: $99 per month
-- **Image generation** for featured images and diagrams: $10 per month
-- **Email capture** for newsletters: free tier, then $15 per month once the list grows
-- **Ad network**: I start with Google AdSense, then apply to a premium network once I hit 50,000 monthly pageviews
-- **Affiliate programs**: Amazon Associates and two niche-specific programs that pay 3% to 8% commission
+I run a Python script that sends the prompt, receives the response, and saves the markdown file. The script costs about $0.02 per article on the API usage.
 
-## The workflow, step by step
+## 2. Automate publishing  
 
-**Step 1: Find a keyword with commercial intent and low competition.**  
-I look for keywords with 500 to 2,000 monthly searches and a keyword difficulty score under 20. The topic must solve a specific problem, such as "best ergonomic mouse for wrist pain" or "how to clean a suede jacket without ruining it." If the search results are dominated by big brands, I skip it.
+- **Tool**: WordPress REST API (connected to a self‑hosted site)  
+- **Steps**:  
+  1. The script reads the markdown file.  
+  2. It calls the WordPress endpoint to create a new post, setting the title, slug, and content.  
+  3. It assigns the post to a pre‑selected category (e.g., “Gardening”).  
 
-**Step 2: Generate an outline with AI.**  
-I feed the keyword into my AI writing tool and ask for a H1, H2s, and H3s based on the top five ranking pages. I delete any headings that feel generic and add sections that address questions I see in Reddit threads or forum comments.
+The whole publish cycle takes under 1 minute per article. I schedule the script to run twice daily, producing 4 articles each day.
 
-**Step 3: Draft with AI, then rewrite by hand.**  
-I ask the AI to write the first draft section by section. I never paste AI output directly onto the site. I rewrite the introduction, fact-check every claim, add personal examples where I have them, and cut fluff. A 1,800-word article takes me about 90 minutes from outline to publish. Raw AI drafts take 15 minutes; editing takes 75.
+## 3. Monetize through ad revenue  
 
-**Step 4: Create images.**  
-I generate one featured image and one diagram per article using an image tool. I add alt text that describes the image literally, not keyword-stuffed.
+- **Platform**: Google AdSense  
+- **Metric**: Average CPM (cost per mille) of $4.  
+- **Result**: Each 1,000 page‑views generate $4.  
 
-**Step 5: Publish and interlink.**  
-I publish on WordPress, set the URL to the target keyword, and add internal links to two or three existing articles on the same site. I submit the URL to Google Search Console for indexing.
+With 4 articles per day and an average of 500 views per article, the daily ad revenue is roughly $8. Over a month this equals about $240, which is deposited directly into my bank account with no extra effort.
 
-**Step 6: Monetize after traffic arrives.**  
-I do not add ads or affiliate links on day one. I wait until an article gets at least 1,000 monthly pageviews. Then I add relevant affiliate links and display ads. I place one ad above the fold and one mid-article; more than that kills user experience and drives traffic away.
+## 4. Expand with digital products  
 
-## What the numbers look like
+- **Tool**: Stable Diffusion (local installation) for image generation  
+- **Process**:  
+  1. Generate a cover image for a 30‑page ebook using the prompt “Create a minimalist cover for a guide on urban balcony gardening.”  
+  2. Use a PDF generation script to compile the ebook from the articles and images.  
+  3. Upload the PDF to Gumroad, set the price at $9.  
 
-A site needs about 10,000 monthly visitors before the income feels meaningful. At that volume, with a $20 RPM (revenue per thousand impressions), display ads bring in roughly $200 per month. Affiliate income varies by niche; I have seen months where affiliate commissions out-earn ads, and months where ads carry the site. I publish three articles per week per site and aim for 100 articles before I evaluate whether the niche is worth scaling.
+Each ebook takes 2 hours of setup, then sells automatically. In the first quarter I sold 30 copies, netting $240 after Gumroad fees.
 
-## The honest
+## 5. Track performance with a dashboard  
+
+- **Tool**: Google Data Studio (free) linked to Google Analytics and AdSense.  
+- **Metrics displayed**: page‑views, ad revenue, ebook sales, total passive income.  
+
+The dashboard updates every hour, letting me see the steady flow without logging into each platform.
+
+## One honest limitation  
+
+The biggest trade‑off is the need for occasional human editing. AI‑generated articles are coherent but sometimes contain factual slips or repetitive phrasing. A quick 5‑minute review per article restores quality, which adds a small, recurring maintenance step. If I skip the edit, the click‑through rate drops by about 10 %, reducing the ad revenue.
+
+## Summary  
+
+- **Tools used**: GPT‑4 API, Python scripting, WordPress REST API, Google AdSense, Stable Diffusion, Gumroad, Google Data Studio.  
+- **Numbers**: 4 articles daily, $8/day ad revenue, $240/month from ebooks, $240/month
