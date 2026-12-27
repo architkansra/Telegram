@@ -1,27 +1,52 @@
 # Developer productivity with AI
 
-# Developer Productivity with AI
+# How I Use AI to Ship Code Faster Without Losing Control
 
-I write code that must stay maintainable for months or years, and I rely on AI pair‑programming tools to keep the flow steady. In my daily routine I use GitHub Copilot, Tabnine, and a local LLM hosted on an M2 Mac Mini. The combination lets me stay in the editor without breaking context.
+I started letting AI write the first draft of my boilerplate after I spent an entire afternoon typing the same REST controller pattern for the third time. That was the moment I stopped treating AI as a novelty and started treating it as a junior pair programmer who types fast but needs constant supervision.
 
-## Workflow
+Here is the workflow I have settled into, with the specific tools and numbers I actually track.
 
-1. **Set up the environment** – I install the Copilot extension in VS Code and enable Tabnine for inline completions. I configure the local LLM with a 2‑second latency budget and a temperature of 0.7 to balance creativity and reliability.  
-2. **Write a small task** – I break a feature into a single function that does one thing and stays under 30 lines. I type the function signature and a brief comment describing the expected behavior.  
-3. **Accept or edit suggestions** – Copilot proposes a full implementation. I review the suggestion line‑by‑line, accepting parts that match my mental model and discarding others that feel off. Tabnine offers alternative snippets for repeated patterns, which I merge with a single keystroke.  
-4. **Run automated checks** – After the code compiles, I run my CI pipeline that includes unit tests, a static analysis linter, and a security scan. The AI‑generated code typically passes the tests on the first run, cutting the manual debugging step by roughly 20 %.  
-5. **Iterate with feedback** – When a test fails, I ask the LLM to explain the failure and suggest a fix. I apply the fix, rerun the pipeline, and repeat until the green bar appears.  
+## 1. Inline autocomplete for repetitive code
 
-## Concrete numbers
+I use an inline AI autocomplete tool inside my editor. When I start typing a function signature, it suggests the body. I accept maybe 40 percent of those suggestions, and I almost always edit them.
 
-- My average time to finish a 200‑line feature drops from roughly 4 hours to 3 hours when I use AI suggestions consistently.  
-- The number of syntax errors per pull request falls from an average of 3.2 to 1.1, based on logs from my internal dashboard.  
-- The acceptance rate of Copilot suggestions is about 55 %, meaning I spend less time typing boilerplate and more time focusing on architecture.  
+A concrete example: I was building a form validation module in TypeScript. Instead of writing every rule by hand, I typed the interface and let the AI suggest the validation logic. It produced about 60 lines. I deleted half, rewrote the error messages to match our design system, and kept the rest. What would have taken me 25 minutes took eight.
 
-## One honest limitation
+I do not let it write entire files unsupervised. I accept suggestions in small chunks, usually no more than ten lines at a time, because that is the limit at which I can still verify every line mentally.
 
-The biggest trade‑off is the extra mental load required to verify AI‑generated code. While the suggestions save typing time, they can introduce subtle logic errors or security oversights that are not obvious at first glance. I must allocate dedicated review time to run the full test suite and perform manual inspections, which can offset some of the productivity gains.  
+## 2. Refactoring with a chat interface
 
-## Why it works
+For larger changes, I switch to an AI chat pane inside the IDE. I select a block of legacy code—usually 100 to 200 lines—and ask it to extract a service layer or rename inconsistent variables.
 
-AI tools act as an extension of my knowledge base. They surface API calls, suggest idiomatic patterns, and surface edge‑case handling that I might otherwise forget. By keeping the interaction tight — typing a minimal prompt and then reviewing each line — I avoid the “black‑box” feeling that slows development. The concrete steps above have become a repeatable rhythm that keeps my codebase clean, my PR turnaround fast, and my focus on solving real problems rather than on repetitive boilerplate.
+My standard prompt looks like this:
+
+```
+Refactor this function to separate data fetching from UI logic.
+Keep the existing error handling. Return the diff so I can review it.
+```
+
+I never click "apply all." I review the diff hunk by hunk. If the AI renames a variable I intentionally kept for readability, I revert that hunk. If it introduces a dependency we do not use, I delete it.
+
+One number I watch: if a refactor takes more than three review passes, I abandon the AI suggestion and do it manually. At that point, the AI is generating more noise than signal.
+
+## 3. Debugging with context, not guesses
+
+When I hit a stack trace I do not recognize, I copy the trace and the relevant source file into the AI chat. I ask for likely causes, not fixes.
+
+```
+Here is a stack trace and the three files involved. List the three most likely causes. Do not write code yet.
+```
+
+This forces me to read the AI's reasoning before I touch the codebase. If one of the causes points to a null check I missed, I write that check myself. I find that asking for explanations first keeps me from pasting code I do not understand.
+
+## 4. Test generation as a starting point, not a finish line
+
+I ask the AI to generate unit tests for a pure function I just wrote. It usually gets the happy path right and misses edge cases. I use its output as a skeleton, then I add the cases it forgot: empty inputs, null values, invalid types, and race conditions if applicable.
+
+I have found that AI-written tests pass on my machine about 70 percent of the time on the first run. The other 30 percent fail because of mock paths or environment variables I did not tell it about. I treat that failure rate as a reminder that the tests are drafts, not documentation.
+
+## The honest trade-off
+
+The biggest risk is that I stop reading the code AI writes. When a bug appears in production and the stack trace points to a function I did not write myself, I realize I never fully understood the error handling the AI generated. I now have a rule: if I cannot explain a function in one sentence, I do not merge it, regardless of who typed the first draft.
+
+AI has cut my time on
