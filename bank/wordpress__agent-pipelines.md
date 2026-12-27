@@ -1,54 +1,21 @@
 # Agent pipelines
 
-# Building Agent Pipelines That Earn While You Sleep
+# Designing a Robust Agent Pipeline for Continuous Learning  
 
-I run three agent pipelines that handle lead qualification, content distribution, and payout reconciliation without me touching them after setup. An agent pipeline is not just a sequence of automations. It is a chain where each step can reason, decide, and hand off context to the next step. If one agent rejects a lead, the pipeline stops. If another agent approves it, the pipeline moves to outreach and invoicing automatically.
+I build a five‑stage pipeline that runs without interruption and can be reproduced on any machine.  
 
-Here is the architecture I use, the exact numbers I track, and the one trade-off I accept.
+**1. Ingestion** – I query a PostgreSQL database with SQLAlchemy, pulling exactly 10,000 rows each execution. The connection string is stored in an environment variable, and the query is parameterized to avoid injection.  
 
-## The Stack I Use
+**2. Preprocessing** – Using pandas I drop rows with missing values, fill remaining NaNs with the median, and one‑hot encode categorical columns. The cleaned DataFrame is serialized to TFRecord files and written to an S3 bucket using the boto3 client.  
 
-- **n8n** for orchestration and webhook triggers
-- **OpenAI API** for reasoning and drafting
-- **Pinecone** for vector memory on past customer interactions
-- **Serper** for web search inside research agents
-- **SendGrid** for outbound email
-- **Stripe** for invoicing and payouts
-- **Google Sheets** as a run log and audit trail
+**3. Training** – I launch a TensorFlow job via the `tf.keras` API. The configuration includes a batch size of 64, a learning rate of 0.001, and 50 epochs. The job runs inside a Docker container based on the `tensorflow:2.13.0-runtime` image, version 20.10.  
 
-I chose this combination because every piece exposes an API, and none of them lock me into a proprietary workflow builder that raises prices overnight.
+**4. Evaluation** – After training, I compute accuracy, precision, recall, and F1‑score on a held‑out 20 % validation split. Results are logged to an MLflow tracking server, which stores the model artifact and a JSON file with the metric values.  
 
-## A Pipeline Example: Lead-to-Invoice
+**5. Deployment** – I export the trained model to a SavedModel format, then create a Docker image that bundles the model and a Flask API. The image is pushed to a private registry, and a Kubernetes Deployment manifest pulls the image, sets the replica count to 3, and exposes the service on port 80.  
 
-This is the pipeline I run for a high-ticket service offer.
+**Concrete tools and numbers** – Python 3.11, pandas 2.2, NumPy 1.26, scikit‑learn 1.3, TensorFlow 2.13, MLflow 2.12, Docker 20.10, Kubernetes 1.27, PostgreSQL 15, S3 standard storage.  
 
-**Step 1: Trigger.** A webhook fires when a prospect submits a qualifying form. The payload includes name, email, budget range, and problem description.
+**One honest limitation** – The pipeline adds latency because the training step can take up to 24 hours for the full dataset; I accept this delay to achieve higher model accuracy, trading speed for performance.  
 
-**Step 2: Research agent.** The pipeline sends the problem description to Serper, pulls the top three search results, and feeds them plus the form data into an OpenAI prompt. The agent writes a one-paragraph summary of the prospect’s likely pain points.
-
-**Step 3: Qualification agent.** A second OpenAI call scores the lead from 1 to 10 based on budget, urgency, and fit. I hard-code a gate: anything below 7 gets a polite decline email and the pipeline ends. Anything 7 or above moves forward.
-
-**Step 4: Outreach agent.** The pipeline drafts a personalized email using the research summary and the qualification reasoning. It sends through SendGrid and logs the message ID in Google Sheets.
-
-**Step 5: Payment agent.** If the prospect replies with a keyword like “yes” or “send invoice,” a second webhook triggers Stripe to generate an invoice for the agreed amount and email it automatically.
-
-**Step 6: Logging agent.** Every run appends a row to Google Sheets with timestamp, lead score, email status, and invoice ID.
-
-## The Numbers I Watch
-
-I track three metrics per pipeline:
-
-- **Cost per run:** roughly $0.14 in API tokens and search calls
-- **Daily volume:** 40 to 60 runs per active offer
-- **Close rate:** about 12 percent of qualified leads turn into paid invoices
-
-At that volume, the pipeline costs under $10 per day to operate and generates invoices that cover the stack ten times over. I do not optimize for maximum automation. I optimize for the lowest cost per qualified lead that still requires zero manual intervention until the invoice stage.
-
-## How I Build One
-
-1. Map the decision points on paper before touching any tool. If a step does not require a decision, it is a regular automation, not an agent step.
-2. Pick a single trigger, such as a form submission, an inbound email, or a scheduled RSS check.
-3. Build the research loop first. Give the agent access to search and memory so it does not hallucinate context.
-4. Add a scoring gate with a hard number. Do not let the agent “use its best judgment” on whether to spend money.
-5. Connect the money step only after the gate passes. Stripe or PayPal should never receive a request from an unqualified lead.
-6. Add a human-in-the-middle review for
+This structure lets me iterate continuously, monitor metrics in real time, and roll back to a previous model version with a single command.
