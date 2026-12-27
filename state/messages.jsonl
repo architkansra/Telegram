@@ -1,14 +1,3 @@
-{"type": "campaign_join", "id": "devto", "work": "devto", "detail": "campaign topic: AI agents", "ts": "2026-12-27T00:26:41Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5451 -> 5393 chars)", "ts": "2026-12-27T00:26:46Z"}
-{"type": "polish_empty", "id": "devto", "work": "devto", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-27T00:27:59Z"}
-{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Freelancing with AI agents", "ts": "2026-12-27T00:28:38Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: AI agents", "ts": "2026-12-27T00:28:38Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5945 -> 5928 chars)", "ts": "2026-12-27T00:31:09Z"}
-{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-27T00:33:20Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 2/30, queue total 1, bank total 0", "ts": "2026-12-27T00:36:30Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "20 campaigns live, 0 naye, 14 bade-budget", "ts": "2026-12-27T00:36:38Z"}
-{"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest fallback lane se bheja (5 campaigns)", "ts": "2026-12-27T00:36:39Z"}
-{"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST-FALLBACK-DM → chat -1005736439307: 5 campaigns", "ts": "2026-12-27T00:36:39.925328+00:00"}
 {"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest fallback lane se bheja (5 campaigns)", "ts": "2026-12-27T00:36:40Z"}
 {"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST-FALLBACK-DM → chat -1005736439307: 5 campaigns", "ts": "2026-12-27T00:36:40.884298+00:00"}
 {"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest fallback lane se bheja (3 campaigns)", "ts": "2026-12-27T00:36:41Z"}
@@ -398,3 +387,14 @@
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-27T04:11:26Z"}
 {"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2667 -> 2625 chars)", "ts": "2026-12-27T04:11:43Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 8/30, queue total 1, bank total 0", "ts": "2026-12-27T04:15:23Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "20 campaigns live, 0 naye, 15 bade-budget", "ts": "2026-12-27T04:15:32Z"}
+{"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST-FALLBACK-DM \u2192 chat -1005736439307: 5 campaigns", "ts": "2026-12-27T04:15:33.850844+00:00"}
+{"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest fallback lane se bheja (5 campaigns)", "ts": "2026-12-27T04:15:33Z"}
+{"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST-FALLBACK-DM \u2192 chat -1005736439307: 5 campaigns", "ts": "2026-12-27T04:15:34.669389+00:00"}
+{"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest fallback lane se bheja (5 campaigns)", "ts": "2026-12-27T04:15:34Z"}
+{"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST-FALLBACK-DM \u2192 chat -1005736439307: 3 campaigns", "ts": "2026-12-27T04:15:35.524474+00:00"}
+{"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest fallback lane se bheja (3 campaigns)", "ts": "2026-12-27T04:15:35Z"}
+{"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest bheja → chat -1005736439307: 13 campaigns", "ts": "2026-12-27T04:15:35Z"}
+{"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-27T04:15:40Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "23 sources, 2 naye videos ready, kind={'youtube': 2, 'kick': 0, 'manual': 15, 'twitch': 1, 'tiktok': 2}, searches=1", "ts": "2026-12-27T04:15:52Z"}
+{"type": "ig_verify_ok", "id": "ig_poster", "work": "ig_poster", "detail": "@reelbazaar.clips verified", "ts": "2026-12-27T04:16:11Z"}
