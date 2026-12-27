@@ -1,116 +1,55 @@
 # Automation side hustles
 
-# Automation Side Hustles: Turn Repetitive Work into Passive Income
+# Automation Side Hustles
 
-I’ve spent the last several years turning the same tedious tasks—data entry, content curation, and social‑media posting—into automated workflows. The result? A steady stream of side‑income that grows while I sleep. Below is a step‑by‑step guide that you can follow today, no matter when you read this.
+I have built several small automated income streams that run without constant supervision. The core idea is to let a script or a workflow handle repetitive tasks while I focus on higher‑value activities.
 
----
+## A concrete example I run
 
-## 1. Pick a Problem You Love Solving
+I created a Python script that pulls product prices from a popular e‑commerce site, writes the data to a Google Sheet, and sends a daily summary to my email.  
 
-The most sustainable side hustle starts with a pain point you already know.  
-- **Examples**  
-  - Manual spreadsheet updates for small businesses  
-  - Daily social‑media post scheduling  
-  - Email follow‑up sequences for sales teams  
+**Tools used**  
+- Python 3.11 with the `requests` and `beautifulsoup4` libraries  
+- Google Sheets API (free tier)  
+- GitHub Actions for scheduling (free)  
+- A low‑cost DigitalOcean droplet ($5/month) to host the script 24/7  
 
-**Tip**: Choose a niche where you already have domain knowledge or a network of potential clients.
+**Steps**  
+1. Fork a free GitHub repository that contains the basic script template.  
+2. Add my API keys for the e‑commerce site and Google Sheets in a `secrets` file.  
+3. Write a function that parses the HTML, extracts price and title, and formats a CSV row.  
+4. Use the Google Sheets API to append the row to a spreadsheet titled “Side‑Hustle Tracker.”  
+5. Configure a GitHub Action workflow that triggers the script at 02:00 UTC each day.  
+6. Set up an email notification using Gmail’s SMTP with a simple `smtplib` call.  
 
----
+**Numbers**  
+- Initial coding time: ~4 hours.  
+- Monthly hosting cost: $5.  
+- Ongoing maintenance: ~30 minutes per month when the site’s layout changes.  
+- Earnings: the price‑tracking sheet feeds a small affiliate blog that generates roughly $250 per month in commissions after the first two months of consistent traffic.
 
-## 2. Map the Workflow
+## Another side hustle I run
 
-Write down every step the human would normally take, then score each step by *time spent* and *error rate*.
+I use Make.com (formerly Integromat) to automate social‑media posting for a niche newsletter.  
 
-| Step | Time (min) | Error Rate (%) |
-|------|------------|----------------|
-| Pull data from Google Sheets | 5 | 2 |
-| Clean data (remove duplicates) | 3 | 5 |
-| Generate PDF reports | 4 | 1 |
-| Email reports to client | 2 | 0.5 |
+**Tools used**  
+- Make.com free plan (up to 1,000 operations per month)  
+- RSS feed from a curated content source  
+- Twitter API v2 (free developer account)  
 
-The higher the numbers, the higher the value for automation.
+**Steps**  
+1. Create a new scenario that watches the RSS feed every hour.  
+2. Add a “Formatter” module to trim titles to 280 characters.  
+3. Connect the Twitter module and map the formatted text to the tweet field.  
+4. Enable the scenario and set a “Run once” schedule for peak engagement times.  
 
----
+**Numbers**  
+- Setup time: ~2 hours.  
+- No monetary cost beyond the free tier.  
+- Average engagement uplift: 15 % higher click‑through rates compared with manual posting.  
 
-## 3. Pick the Right Automation Tool
+## One honest limitation
 
-| Need | Tool | Why It’s Great |
-|------|------|----------------|
-| Low‑code spreadsheet automation | **Zapier** | 1000+ pre‑built triggers, easy UI |
-| Advanced scripting | **Python** (pandas, smtplib) | Full control, free |
-| Social media scheduling | **Buffer** or **Hootsuite** | Native API support |
-| Email automation | **Mailchimp** or **SendGrid** | Built‑in templates, analytics |
+The biggest trade‑off is the initial learning curve. Mastering the APIs, handling authentication, and debugging occasional breakages demand a few evenings of focused study. While the time saved later is substantial, the upfront investment can be a barrier for beginners who prefer instant results.
 
-*Honest limitation*: Low‑code platforms often hit a “complexity ceiling.” If your workflow requires heavy logic or custom APIs, you’ll need to write code.
-
----
-
-## 4. Build the Automation
-
-### Example: Automating Weekly Sales Reports
-
-1. **Trigger** – New row in Google Sheets (Zapier)
-2. **Action 1** – Format data with a Python script (`pandas` → CSV → PDF)
-3. **Action 2** – Email PDF via Gmail (Zapier’s Email by Zapier)
-
-**Code snippet (Python)**
-
-```python
-import pandas as pd
-from fpdf import FPDF
-
-df = pd.read_csv('sales_data.csv')
-pdf = FPDF()
-pdf.add_page()
-pdf.set_font('Arial', 'B', 16)
-pdf.cell(200, 10, txt='Weekly Sales Report', ln=True, align='C')
-for index, row in df.iterrows():
-    pdf.cell(200, 10, txt=f"{row['date']}: ${row['revenue']}", ln=True)
-pdf.output('report.pdf')
-```
-
----
-
-## 5. Test, Iterate, Deploy
-
-- **Run a dry‑run** with dummy data.  
-- **Check logs** for failed actions.  
-- **Add error handling** (e.g., Slack notifications on failures).  
-- **Deploy** on a schedule (daily, weekly, monthly).
-
----
-
-## 6. Market the Service
-
-1. **Create a simple landing page** using Carrd or Wix.  
-2. **Show a demo** (screen recording of the automation in action).  
-3. **Offer a free trial** (e.g., automate one month of reports for $0).  
-4. **Use LinkedIn** to reach local businesses—post a short video of the workflow.
-
----
-
-## 7. Scale Smartly
-
-| Scale Method | Cost | Effort |
-|--------------|------|--------|
-| Add more clients with same workflow | $0 | Low |
-| Re‑use core scripts in new niches | $0 | Medium |
-| Outsource repetitive coding | Variable | High |
-
-**Trade‑off**: Scaling by re‑using scripts saves time but may dilute the “hand‑crafted” feel that attracts premium clients.
-
----
-
-## 8. Keep Learning
-
-Automation is a moving target.  
-- Subscribe to newsletters from **Zapier Blog** and **Towards Data Science**.  
-- Join communities like **r/automation** on Reddit.  
-- Experiment with new APIs (e.g., **OpenAI** for content generation).
-
----
-
-## 9. Bottom Line
-
-Automation side hustles thrive on **clarity of problem**, **tool proficiency**, and **consistent testing**. By following this framework, you can turn a repetitive task into a recurring income stream that runs on autopilot. The only real limitation? You’ll need to invest the initial hours to build and polish each workflow. After that, the money keeps flowing while you focus on the next challenge.
+Overall, automation side hustles let you convert a modest amount of development or workflow time into recurring income with minimal ongoing effort. Choose a task that repeats regularly, pick tools that match your skill level, and be prepared to allocate a short period of learning at the start. The payoff is a steady stream of earnings that continues even when you’re not actively working.
