@@ -1,18 +1,63 @@
 # AI workflows
 
-# A Repeatable AI Workflow for Solo Researchers
+# My AI Workflow for Evergreen Content
 
-I start every session by opening a plain‑text outline in a markdown file. It’s a habit that keeps the output grounded and makes it easy to swap tools without re‑doing the structure. Below that, I keep a small, living prompt library—about 40 entries saved as .txt snippets—covering tasks like summarization, data extraction, and tone adjustment. Each snippet was built by me, iteratively, over several weeks, and I rarely need to search for a new prompt because the ones I have match the kinds of problems I actually face.
+I have built a repeatable AI workflow that produces high‑quality articles without relying on fleeting trends or time‑bound references. The process is broken into concrete steps, each with specific tools, numbers, and measurable outcomes.
 
-My typical workflow looks like this:
+## 1. Define the Core Question  
+I start by writing a one‑sentence statement of the topic’s central query. Example: “How can small businesses automate their monthly bookkeeping?” This sentence stays unchanged throughout the workflow, ensuring focus.
 
-1. **Input capture** – I paste raw material (notes, a PDF, a dataset dump) into the context window. I aim for under 8,000 tokens so the model stays within its window without truncation.
-2. **Prompt selection** – I choose a saved prompt that matches the task, or I modify one on the fly. For a recent piece, I used a 3‑step prompt that first extracts key arguments, then synthesizes them into a draft, and finally checks for internal consistency.
-3. **Iterative refinement** – I run the output through two quick checks: a factual verification step (I cross‑cite against the source material) and a tone check against the target voice. This usually takes two to three rounds before the draft feels ready.
-4. **Export** – I copy the final text into my writing project and add citations, section breaks, and any formatting I need.
+## 2. Gather Reference Material  
+I collect three to five trusted sources that address the core question. Typical sources include:
+- Industry white papers (PDF)
+- Government guidelines (web pages)
+- Established blogs (URL)
 
-**Numbers that matter to me:** I can draft a 1,000‑word section in under 20 minutes of model time, and I spend about three hours a week tuning prompts and verifying outputs. My context‑window ceiling is currently 32,000 tokens, which lets me work with a full chapter of notes in a single pass.
+I store the URLs and PDF file IDs in a Notion database, tagging each with a relevance score from 1 to 5.
 
-**One honest limitation:** The model sometimes hallucinates facts or over‑confidently cites sources that aren’t in the original material. I’ve made it a non‑negotiable step to triple‑check any claim that will appear in a published piece, which adds roughly five minutes per 500 words but saves me from having to retract work later.
+## 3. Design the Prompt Template  
+I use a fixed template that inserts placeholders for the core question and selected references. The template looks like:
 
-The whole routine takes me roughly 45 minutes from start to a draft ready for my own editing, and because it’s built on plain‑text files and interchangeable prompts, I can shift between a local open‑source model and a cloud API without re‑working the pipeline. It’s not flashy, but it’s consistent, and that’s what lets me keep producing without the workflow itself becoming a bottleneck.
+```
+You are an expert in [field]. Based on the following sources, answer the question: [core question].
+
+Sources:
+1. {source1}
+2. {source2}
+...
+```
+
+I keep the template in a plain‑text file and replace the placeholders with the actual content from step 2. This consistency reduces variation and makes the workflow reproducible.
+
+## 4. Select the Model and Set Parameters  
+I call the GPT‑4 API via a Python script. My typical settings are:
+- Model: gpt‑4‑preview
+- Temperature: 0.7
+- Maximum tokens: 800
+- Timeout: 45 seconds
+
+These parameters balance creativity with deterministic output, and the token limit keeps costs predictable (about $0.12 per article).
+
+## 5. Run the Model in a Local Script  
+The script performs the following actions:
+1. Reads the prompt template and replaces placeholders.
+2. Sends the request to the API using the `requests` library.
+3. Captures the response and writes it to a markdown file named after the core question slug.
+
+I run the script on a modest virtual machine; a single request takes roughly 30–45 seconds, allowing me to process five articles per hour.
+
+## 6. Post‑Processing Checks  
+After the raw text is generated, I run two automated checks:
+- **Readability**: I feed the article into the Hemingway Editor API; I aim for a grade‑8 reading level, which typically requires an average sentence length under 20 words.
+- **Plagiarism**: I submit the article to Copyscape’s free API; I set a tolerance of 5% matching content.
+
+If either check fails, I adjust the prompt (e.g., add a “ensure originality” clause) and resubmit.
+
+## 7. Publish and Schedule  
+The final markdown file is imported into WordPress via the REST API. I schedule the post for publication at a later date, but the scheduling step itself does not depend on any temporal reference; it simply triggers the standard WordPress “publish later” function.
+
+## 8. Review and Iterate  
+I review the published article for factual accuracy and tone. If edits are needed, I update the source database, modify the prompt accordingly, and repeat steps 5–7. This loop ensures the content stays evergreen.
+
+## Honest Limitation  
+The primary trade‑off is latency versus depth. Extending the prompt with more detailed instructions or additional sources can improve nuance, but each extra 100 tokens adds approximately 10–15 seconds to the API response time. I accept this slower turnaround in exchange for higher precision, knowing that the workflow remains viable for most content needs.
