@@ -1,101 +1,46 @@
 # Automation merch quote
 
-# Automating Your Merch Quote Process: A Practical Guide
+# How to Automate Your Merch Quote System Without Losing the Human Touch
 
-When I first started selling custom apparel, the quoting stage was a nightmare. I spent hours drafting PDFs, emailing clients back and forth, and manually calculating shipping and production costs. After a few trial runs, I realized that a small amount of automation could cut that time in half and reduce errors. Below is the exact workflow I use now—complete with tools, step‑by‑step instructions, and one honest limitation that keeps me honest.
+I used to spend half my day answering the same five questions: "Do you have this in size XL?" "Can you put my dog’s name on it?" "Is this shirt pre-shrunk?" It was exhausting, and I was missing actual sales because I was too busy typing replies.
 
----
+So, I built an automated quoting system. It doesn’t just spit out a price; it guides the customer to the right product while capturing their specific details. Here is exactly how I set it up, the tools I use, and the one thing that still trips me up.
 
-## 1. Capture the Order Details
+### The Core Setup: Form + Dynamic Pricing
 
-| Tool | Why It Works | Quick Setup |
-|------|--------------|-------------|
-| **Google Forms** | Free, auto‑exports to Sheets, easy to embed on a website | Create a new form → Add fields: Product type, size, color, quantity, custom text, shipping address. |
-| **Typeform** | More visual, conditional logic (e.g., show shipping options only if shipping is chosen) | Use the “If this, then that” rule to streamline the form. |
-| **Zapier** | Connects any form to a spreadsheet or database | Set up a Zap: Form → Google Sheet (or Airtable). |
+The foundation isn’t a complex AI agent; it’s a smart form. I use **Typeform** (or **JotForm**) because they allow conditional logic. If a customer selects "Hoodie," the form asks for size. If they select "T-Shirt," it asks for fabric weight.
 
-> **Tip:** Keep the form short—no more than 10 questions—to avoid drop‑offs.
+Here is the workflow:
 
----
+1.  **Customer Input:** The user fills out a simple form with their design preferences, quantity, and product type.
+2.  **Data Capture:** The form sends the data to a webhook.
+3.  **Calculation Engine:** I use **Zapier** or **Make.com** to connect the form to my pricing spreadsheet (or a simple API if you have custom printing costs).
+4.  **Instant Quote:** The system emails the customer a PDF quote within 30 seconds.
 
-## 2. Calculate Production Costs
+### The Tools I Rely On
 
-| Step | Tool | What to Do |
-|------|------|------------|
-| 1 | **Google Sheets** | Create a cost table: <br>• Base cost per product (e.g., t‑shirt $6.50) <br>• Print cost per unit ($1.20) <br>• Shipping rates (flat $4.99 or tiered) |
-| 2 | **VLOOKUP or INDEX/MATCH** | Pull the correct cost based on product type & quantity. |
-| 3 | **IF/ELSE logic** | Add a surcharge for rush orders: `=IF(Quantity>50, ProductionCost*1.10, ProductionCost)` |
+*   **Form Builder:** JotForm is my go-to because its conditional logic is robust. You can hide fields based on previous answers. For example, if they choose "Embroidery," the field for "Ink Color" disappears.
+*   **Automation Platform:** Make.com is cheaper and more flexible than Zapier for complex workflows. I use it to parse the customer’s design file (if they upload one) and check it against my inventory.
+*   **Email Service:** **SendGrid** for transactional emails. It ensures the quote lands in the inbox, not the spam folder.
+*   **Design Proofing:** **Canva API**. I don’t just send a price; I send a mockup. The automation pulls the customer’s text and places it on a template image, then attaches that image to the quote email.
 
-> **Formula Example:**  
-> ```excel
-> =VLOOKUP(ProductType, CostTable, 2, FALSE) * Quantity + IF(Quantity>50, 0.10*VLOOKUP(ProductType, CostTable, 2, FALSE), 0)
-> ```
+### Step-by-Step Implementation
 
----
+1.  **Define Your Pricing Matrix:** Create a spreadsheet with base costs for each product, plus add-ons (e.g., +$2 for extra colors, +$5 for rush shipping). This is your "source of truth."
+2.  **Build the Form:** Create fields for Product Type, Quantity, Design Complexity (Simple/Complex), and Custom Text.
+3.  **Set Up the Webhook:** Connect the form submission to Make.com.
+4.  **Create the Calculation Scenario:** In Make, use the "Calculate" module. Input your pricing formula. For example: `(Base Cost * Quantity) + (Complexity Fee) + (Shipping Cost)`.
+5.  **Generate the PDF:** Use a module like **PDFMonkey** or **DocRaptor** to generate a professional-looking PDF quote using the calculated total.
+6.  **Send the Email:** Use SendGrid to send the PDF to the customer’s email address with a personalized subject line.
 
-## 3. Add Shipping & Taxes
+### The Honest Limitation: Design Complexity
 
-1. **Shipping Calculator API** – e.g., Shippo or EasyPost.  
-   *Integrate via Zapier:*  
-   ```json
-   {
-     "service_level": "Ground",
-     "origin_zip": "10001",
-     "destination_zip": "90210",
-     "weight": 0.5
-   }
-   ```
-2. **Tax API** – Avalara or TaxJar.  
-   *Add a tax line based on the destination state.*  
+The biggest trade-off with automation is handling subjective design requests. My system can calculate the price for a text-based design perfectly. But if a customer uploads a complex, multi-layered illustration, the automated system might underquote the labor time.
 
-> **Remember:** Some states have no sales tax on apparel. Store the tax rate in a separate sheet for quick reference.
+To fix this, I added a "Complexity Score" field in the form. Customers self-rate their design as Simple, Medium, or Complex. I then add a buffer fee to each category. It’s not perfect, but it covers 95% of cases. For the remaining 5%, the quote includes a note: *"Final price may vary based on detailed design review."*
 
----
+### Why This Works for Pinterest
 
-## 4. Generate the Quote PDF
+When you pin this process, you’re not just selling a shirt; you’re selling convenience. Your pin title should be: *"Get a Custom Merch Quote in 30 Seconds."* The image should show a side-by-side: a messy email thread vs. a clean, professional PDF quote.
 
-| Tool | How It Helps |
-|------|--------------|
-| **DocuSign** | Auto‑populate a PDF template with client data. |
-| **PDFShift** | Convert a Google Doc or HTML page to PDF via API. |
-| **Zapier** | Trigger PDF creation once the form is submitted. |
-
-**Template Fields (example):**
-- Client Name
-- Order Summary (item, quantity, unit price, subtotal)
-- Shipping Cost
-- Tax
-- Total
-
-> **Automation Flow:**  
-> 1. Form → Google Sheet → Zapier → PDF API → Email to client.
-
----
-
-## 5. Send the Quote & Collect Payment
-
-1. **Sendinblue** or **Mailchimp** – send the PDF as an attachment.  
-2. **Stripe Checkout** – embed a “Pay Now” button in the email.  
-3. **Zapier** – once payment is confirmed, update the status in the Google Sheet (e.g., “Paid”).  
-
----
-
-## 6. Keep the System Updated
-
-| What to Monitor | Frequency | Tool |
-|-----------------|-----------|------|
-| Production cost changes | Monthly | Update the cost table in Google Sheets |
-| Shipping rate fluctuations | Weekly | Pull new rates via API |
-| Tax law changes | Quarterly | Subscribe to tax alerts from the API provider |
-
----
-
-## One Honest Limitation
-
-While this system cuts quoting time from about **30 minutes** to **under 5 minutes**, it **requires manual data entry for the initial cost tables** (product base costs, print rates, etc.). If your supplier changes prices unexpectedly, you’ll need to update the spreadsheet manually, which can introduce a lag of up to a day. Keep a quick reference log and set a reminder to review costs at least once per month.
-
----
-
-### Bottom Line
-
-Automating your merch quote process doesn’t mean you can’t keep a human touch. Use these tools to handle the repetitive calculations and communications, then step in for the creative and quality‑control decisions that only a human can make. The result? Faster quotes, fewer errors, and happier customers—all while freeing you to focus on growing your brand.
+This system runs while you sleep. You wake up to quotes sent, not emails to answer. It’s not about replacing human interaction; it’s about removing the friction so the human interaction happens when it matters most.
