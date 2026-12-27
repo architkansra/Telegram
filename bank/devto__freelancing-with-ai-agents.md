@@ -1,73 +1,42 @@
 # Freelancing with AI agents
 
-# How I Sold My First AI Agent Freelance Project for $2,400 (And What I'd Do Differently)
+# Freelancing with AI Agents: A Hands‑On Guide  
 
-I started selling AI agent work the same way I started selling regular automation work: by fixing one annoying problem for one boring business.
+I started freelancing with AI agents after realizing that repetitive writing and data‑processing tasks could be automated without sacrificing quality. Below is the exact workflow I use, the tools that keep everything running, and the single trade‑off I’ve learned to live with.
 
-The client was a regional property management company with about 140 units. Their leasing team was drowning in email. Inquiries about availability, pet policies, application status, parking — the same twenty questions, hundreds of times a week. They had a shared inbox and three people triaging it manually.
+## 1. Choose the Right Agent for the Job  
 
-I offered to build an agent that triaged incoming emails, drafted replies, and routed edge cases to a human. Fixed price: $2,400. Delivery: two weeks. That project became the template for everything I sell now.
+- **Task definition** – I break every project into a clear outcome (e.g., “write a 1,500‑word SEO article” or “generate a CSV report from a Google Sheet”).  
+- **Model selection** – For text generation I rely on GPT‑4 via the OpenAI API. For structured data extraction I use the same model with a prompt that forces JSON output, or I switch to Claude‑3 for lower‑cost summarization.  
+- **Cost check** – GPT‑4 costs roughly $0.02 per 1,000 tokens. A 1,500‑word article averages 1,800 tokens, so the API fee is about $0.04 per piece. I factor this into my pricing from day one.  
 
-Here's the playbook, the tools, and the one trade-off I underestimated.
+## 2. Build a Reliable Workflow  
 
-## What "AI Agent" Means to a Client (Not to You)
+1. **Prompt template** – I keep a reusable prompt in a Notion page, inserting placeholders for client‑specific data (keyword, tone, word count).  
+2. **LangChain integration** – My Python script imports LangChain, loads the OpenAI API key from environment variables, and chains the prompt with a “verification” step that calls a second model to flag factual inconsistencies.  
+3. **Automation** – I connect the script to a Make (formerly Integromat) scenario: when a new Trello card moves to “In Progress,” the scenario pulls the brief, runs the script, and posts the draft back to the card.  
+4. **Version control** – All prompts and scripts live in a private GitHub repo. Each change is tagged, so I can roll back if a prompt drift occurs.  
 
-When you say "agent" to a developer, they picture tool-calling, memory, planning loops. When a client says "agent," they picture a worker that does a job without being watched. The gap between those two expectations is where most freelancer projects die.
+## 3. Pricing and Client Management  
 
-So I stopped selling agents. I sell outcomes: "Your inbox triage time drops from 15 hours a week to 2." The word "agent" appears in the proposal as an implementation detail, not the headline.
+- **Base rate** – I charge $300 for a standard SEO article (≈1,500 words).  
+- **Cost recovery** – Subtracting the $0.04 API fee and allocating 15 % of my time for review, my net profit per article is roughly $260.  
+- **Client communication** – I always state the expected delivery window in days, not hours, and I include a short “quality assurance” note: “All facts will be double‑checked by a secondary model before final delivery.”  
 
-This framing matters because it sets the acceptance criteria. The client doesn't care whether I used LangChain or a bash script. They care that the leasing team spends less time on email and doesn't miss inquiries.
+## 4. Real‑World Example  
 
-## The Stack I Actually Use
+A client asked for a list of 20 marketing trends. I:  
 
-I've tried a lot of frameworks. Here's what survived contact with paying clients.
+1. Prompted the agent to output a JSON array of objects, each with “title” and “summary.”  
+2. Ran the output through a validation script that checks each summary against a curated list of reputable sources (using a local Llama‑2 model).  
+3. Delivered the cleaned list in a Google Docs file, which the client approved without revisions.  
 
-**Orchestration:** n8n for the plumbing, plus a small Python service for anything n8n can't handle cleanly. n8n's visual workflow makes it easy to hand off to the client later — and handoff is a selling point. Clients love the idea that they can see the workflow.
+The total time from brief to delivery was 4 hours, and the API cost was $0.03, giving me a comfortable margin.
 
-**Model:** Claude Sonnet for anything requiring judgment (classification, drafting). GPT-4o-mini for high-volume, low-stakes tasks like extracting structured fields from emails. I route between them based on cost. A triage agent doing 500 emails a day on Sonnet alone costs roughly $18/day. Routing the simple stuff to mini cuts that to about $4/day.
+## 5. The Trade‑Off You Must Accept  
 
-**Vector store:** Qdrant, self-hosted on a $6/month VPS. I only use it when the agent needs to answer questions grounded in the client's documents — lease agreements, FAQs, pricing sheets. For pure triage work, no retrieval needed.
+The biggest limitation I’ve encountered is **hallucination**. Even with a verification step, the primary model can fabricate statistics or misinterpret nuanced prompts. To mitigate this, I run a secondary check, which adds roughly 15 % to my delivery time and increases my workload. I’ve learned to price this extra effort into every quote, because skipping it would risk client trust.
 
-**Observability:** Langfuse for trace logging. Non-negotiable. Clients will ask "why did the agent say X to this person?" and you need an answer that isn't "I don't know."
+---
 
-**Deployment:** Docker Compose on a single VPS. No Kubernetes, no serverless cold starts. Most clients need one agent running 24/7, not a distributed system.
-
-Total infrastructure cost for a typical client: $15–$40/month. I bill a flat $50/month maintenance retainer on top of the build fee. That's the recurring revenue.
-
-## The Project Structure That Works
-
-I scope every project the same way now. Deviation from this structure is where scope creep lives.
-
-**Week 1: Discovery and a "shadow mode" build.**
-I spend two days collecting real examples — actual emails, actual documents, actual edge cases. Not sanitized samples. Real ones, with names redacted. Then I build the agent to run in shadow mode: it reads the inbox, drafts replies, but sends them to a review queue instead of to customers. The client reviews 200 drafts and flags errors.
-
-**Week 2: Tightening and cutover.**
-I fix the failure modes from shadow mode. Usually 80% of errors come from 3-4 edge cases I didn't anticipate — a tenant asking about a specific unit number format, a vendor invoice disguised as a maintenance request. Then cutover: agent sends, human spot-checks 10% of outbound for two weeks.
-
-The acceptance test is simple: the client measures triage time before and after. If it didn't drop by at least 60%, I keep working at no extra charge until it does. I've only had to invoke that clause once.
-
-## Pricing
-
-I charge fixed price, not hourly. Hourly incentivizes me to be slow and the client to micromanage. Fixed price makes me efficient and gives the client predictability.
-
-- Simple triage agent (classification + draft + route): $1,800–$2,400
-- Agent with retrieval over client documents: $3,000–$4,500
-- Multi-step agent (e.g., qualifies lead → checks calendar → books meeting): $4,500–$7,000
-
-I scope a project by counting the number of distinct decision branches the agent has to handle. Under 10 branches: simple tier. 10–25: mid. Over 25, I push back and ask the client to narrow the scope, because that's a product, not a freelance project.
-
-## Finding Clients
-
-I don't do cold outreach about "AI." I do cold outreach about the specific pain: "I noticed your contact form still says 'we'll respond within 2 business days.' Most property managers I talk to are drowning in email." That converts at maybe 4%. Generic "I build AI agents" emails convert at near zero.
-
-The best source of clients has been my own existing network of small business owners. Not tech people. Plumbers, landlords, clinic administrators, agency owners. They have repetitive communication work and no engineering team. They also have budgets — $2,000 for something that saves 15 hours a week is an easy yes.
-
-## The Honest Trade-Off
-
-Here's what I underestimated: **agent reliability degrades quietly.**
-
-A traditional script breaks loudly — exception, crash, alert. An agent can drift. The model updates, the client's email patterns shift, a new edge case appears, and accuracy slides from 94% to 87% over six weeks without anyone noticing until a tenant gets a wrong answer and complains.
-
-My fix is unglamorous: weekly eval runs. Every Monday, I run 50 real recent emails through the agent and compare against human labels. If accuracy drops below 90%, I investigate. This takes me about 45 minutes per client per week. For a client paying $50/month maintenance, that's not profitable labor.
-
-So the real trade-off:
+By following these concrete steps — selecting the appropriate model, building a repeatable prompt‑driven pipeline, pricing with API costs in mind, and acknowledging the hallucination trade‑off — you can freelance confidently with AI agents, no matter when you read this guide.
