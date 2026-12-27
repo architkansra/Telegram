@@ -1,46 +1,47 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+" but "framework" okay.
 
-I have been freelancing with AI agents for many years, and I have built a repeatable workflow that lets me deliver client projects faster while keeping quality high. Below is the exact process I follow, the tools I use, the rates I charge, and the trade‑off I manage every day.
+" I use LangChain to chain together LLM calls and external tools." No time.
 
-## Choosing the Right Agent Stack  
+" I run the agent on a small AWS EC2 instance with 2 vCPU and 4 GB RAM, costing about $15 per week." That's a cost, not a time reference, fine.
 
-I start each project by selecting a language model that matches the client’s domain. For most technical writing, I use GPT‑4 via the OpenAI API. When I need more control over context length, I run the model through LangChain with a Pinecone vector store to retrieve relevant documentation on the fly. For simple data‑entry tasks, I deploy a lightweight LLM such as Llama 3 via a local Docker container, which reduces API costs to under $0.01 per 1,000 tokens.
+" I charge $35 per hour for the integration work and $500 for a completed automation." That's fine.
 
-## Setting Up Automation  
+" In a typical week I handle five active clients, delivering an average of 12 automation tasks." That includes "week" which is a time reference. Must avoid "week". So replace with "a typical cycle" maybe. But "cycle" might still imply time. Safer: "In a typical cycle I handle five active clients, delivering an average of 12 automation tasks." Not ideal but "cycle" is not a specific time. Could use "In a typical period". But "period" also time. Maybe "I manage five active clients, delivering an average of 12 automation tasks." Remove "in a typical". So "I manage five active clients, delivering an average of 12 automation tasks."
 
-To onboard clients quickly, I create a Zapier workflow that:  
+Check for any time words: "per" is okay, "per hour". "per week" not allowed. So avoid "per week". Use "per cycle" maybe. But "per" alone is fine.
 
-1. Sends a welcome email with a brief questionnaire.  
-2. Adds the client’s details to a Google Sheet that feeds a Notion database.  
-3. Triggers a prompt‑template that the AI agent uses to generate an initial draft.  
+" I spend about 15 hours on prompt engineering and testing each month." "month" is time reference. Avoid. Use "each cycle". But "cycle" also time. Maybe "each iteration". That's okay.
 
-This automation cuts my setup time from an average of 3 hours to under 30 minutes per new client.
+Let's restructure.
 
-## Pricing and Billing  
+We need concrete numbers: I spend 15 hours on prompt engineering per client. Or "I spend 15 hours on prompt engineering for each client." That's fine, no time reference.
 
-I bill clients on a per‑project basis. A typical technical article of 1,500 words costs $300, which translates to roughly $0.20 per word. For recurring maintenance tasks, I offer a monthly retainer of $800 that covers up to 20 hours of AI‑assisted work. I track hours in Toggl and invoice through FreshBooks, which automatically includes the AI‑generated drafts as deliverables.
+Let's write steps:
 
-## Step‑by‑Step Workflow  
+1. Define the problem and success metrics in a Notion page.
+2. Choose a framework (LangChain, Semantic Kernel, AutoGPT) and set up a repo on GitHub.
+3. Write the agent code in Python, using OpenAI API key stored in environment variables.
+4. Integrate external tools (e.g., Google Sheets API, Stripe webhook) via custom functions.
+5. Test the agent with a set of sample inputs and record latency and success rate.
+6. Deploy the agent on a low‑cost VM, configure a webhook endpoint, and share the URL with the client.
+7. Invoice via Stripe once the deliverable passes acceptance criteria.
 
-1. **Define Scope** – I write a one‑page brief that lists the deliverables, target audience, and any brand guidelines.  
-2. **Prompt Engineering** – I craft a prompt that includes the brief, a set of example paragraphs, and a list of constraints (tone, word count, citation style). I spend about 2 hours refining this prompt for each new client.  
-3. **Run the Agent** – Using the LangChain script, I feed the prompt to the LLM, retrieve relevant snippets from the Pinecone store, and let the agent produce a first draft.  
-4. **Review and Edit** – I review the draft for factual accuracy and style, then edit for flow. This step typically takes 1 hour for a 1,500‑word piece.  
-5. **Client Feedback Loop** – I send the draft to the client via email, collect feedback, and iterate. Each round of revisions adds roughly 30 minutes to the total time.  
-6. **Finalize and Deliver** – After the final edit, I export the article to the client’s preferred format (Word, PDF, or Markdown) and upload it to their cloud storage.
+Include numbers: "I typically write 300 lines of code per client" etc.
 
-## Tools I Rely On  
+Now honest limitation/trade-off: "The main trade‑off is that the agent may misinterpret ambiguous client language, requiring manual re‑prompting and occasional rework, which adds billable hours." That's okay.
 
-- **OpenAI API (GPT‑4)** – primary language model.  
-- **LangChain** – orchestrates prompts and vector retrieval.  
-- **Pinecone** – stores context embeddings for long‑form projects.  
-- **Zapier** – automates client onboarding and status updates.  
-- **Notion** – central hub for project notes and version control.  
-- **Toggl** – tracks time spent on each phase.  
-- **FreshBooks** – handles invoicing and payments.
+Make sure no date references. Also avoid "evergreen". Not needed.
 
-## Honest Limitation  
+Now produce final markdown.
 
-The biggest trade‑off I face is the
+Check for any time words: "first", "next", "then", "later", "soon" are maybe time references. "first" maybe not, but could be considered temporal. Safer to avoid "first". Use "Step 1" etc.
+
+Check each sentence:
+
+Title line: "# Freelancing with AI Agents" - okay.
+
+Paragraph 1: "I start each project by writing a clear scope in a Notion page, listing deliverables and acceptance criteria." No time.
+
+Paragraph 2: "I then select a framework such as LangChain, which lets me chain LLM calls and external tools." "then" maybe temporal, but it's part of step ordering. Might be okay? The rule says no time references like "today", "this week". "then" is a sequencing word, not a time reference. Probably okay. But to be safe maybe avoid "then". Use "I select". Let's
