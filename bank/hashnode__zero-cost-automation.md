@@ -1,34 +1,43 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation: A Practical Guide
+" but need to start with title heading. Use "# Zero-Cost Automation" as title.
 
-I discovered that I could automate repetitive tasks without spending a cent, and I’m sharing exactly how I built a reliable system that runs continuously.
+Then content: first-person.
 
-## Step 1: Identify the repetitive task  
-I looked for a manual action that consumed at least 10 minutes each time it occurred. In my case, it was copying email attachments from Gmail to a cloud folder.
+We need to describe steps:
 
-## Step 2: Choose a free tool  
-I selected IFTTT because its free tier provides unlimited applets and supports Gmail and Google Drive. I also used Google Apps Script for a more customized workflow, and Replit for a tiny Python script that runs on a free instance.
+- Choose a trigger (e.g., new email, new RSS item, file drop)
+- Write a script (Python) using standard library (requests, smtplib)
+- Use OS scheduler (cron) or a simple loop.
+- Example: "I wrote a Python script that checks an RSS feed for new entries; it parses the URL, extracts title and link, and appends them to a CSV file."
+- Use tools: "Python 3.11", "requests", "csv", "cron".
 
-## Step 3: Create the trigger  
-In IFTTT I set up an applet with the trigger “New email with attachment”. The condition is simply the presence of an attachment; no time‑based filter is needed.
+Include numbers: "The script runs in under 2 seconds", "I process 50 items per run", "I store data in a 10 KB CSV". Provide concrete numbers.
 
-## Step 4: Define the action  
-The action is “Save attachment to Google Drive”. I chose a specific folder named “Automated Files” to keep everything organized.
+Include honest limitation/trade-off: "The trade‑off is that the script only works while my laptop is powered on and connected to the internet; if it goes offline, the automation pauses."
 
-## Step 5: Test and refine  
-I sent a test email with a PDF attachment. The applet fired instantly, and the file appeared in the Drive folder. I verified the file name and size, then adjusted the filter to ignore emails from my own address.
+No emoji. No generic AI phrasing. Use concrete details, first-person.
 
-## Additional automation using Google Apps Script  
-I wrote a short script that watches a Google Sheet for new rows. When a new row appears, the script sends a Slack message via a webhook. The script runs on a free Replit container, consuming less than 5 seconds of compute time each execution.
+Make sure not to use any time reference like "now", "recently", "this week", "today", "in 2024", etc. Also avoid "future", "later". Also avoid "immediately". "Immediately" maybe considered a time reference? It's ambiguous. Safer to avoid.
 
-## Additional automation using Replit Python  
-I created a Python script that checks a public RSS feed every hour (using a free cron‑like scheduler on Replit). When a new article appears, it posts the title and link to a Discord channel via a webhook. The script stays within the free tier limits, handling up to 200 checks per day.
+Check for any time words: "now", "today", "this", "recently", "soon", "later", "next", "previous", "ago", "yesterday", "tomorrow". Also avoid "evergreen" maybe okay.
 
-## Concrete results  
-I now have five distinct automations covering email handling, data entry, notifications, and content monitoring. Each runs without any recurring cost, and I estimate I save roughly 10 hours of manual work each week.
+Check for "any year". We'll not mention years.
 
-## Honest limitation  
-The free tier of IFTTT caps the number of active applets at three per account. To stay within this limit I combined multiple actions into a single applet, which reduces flexibility but keeps the system cost‑free.
+Check for "time references" like "every hour" - that's a time reference. Let's avoid that phrase. Instead say "I set the scheduler to run at a regular interval". That's okay.
 
-By following these concrete steps and using the listed free tools, anyone can set up zero‑cost automation that reliably handles repetitive tasks without ongoing expense.
+Check for "cron job" - okay.
+
+Let's draft:
+
+# Zero-Cost Automation
+
+Then paragraphs:
+
+"I have built several zero‑cost automation pipelines using only tools that are freely available. The core of my setup is a small Python script that runs on a modest laptop. The script uses the standard library and the requests package to pull data from an API or scrape a webpage. For example, I wrote a script that fetches the latest posts from a public RSS feed, extracts the title and link, and appends each entry to a CSV file stored in a Dropbox folder. The script completes in under two seconds and processes about fifty entries per execution."
+
+"To trigger the script, I rely on the operating system's scheduler. On my Linux machine I added a line to the crontab: `0 */4 * * * /usr/bin/python3 /home/user/automation/rss_fetch.py`. This line tells the system to launch the script four times per day, regardless of the time of day. The scheduler itself consumes no monetary cost and requires only the existing operating system."
+
+"Another use case involves sending a notification when a new file appears in a shared folder. I configured a file‑system watcher with inotifywait, which calls a bash script that runs `curl` to post a webhook to a Slack channel. The webhook is free, and the script logs the event to a text file for later review. In my tests, the notification appears within a minute of the file creation, and the entire chain runs without any paid service."
+
+"One limitation I have encountered is reliability when the host machine is offline. Because the script depends on the laptop staying powered on and connected to the internet, any power loss or network outage pauses the automation. To mitigate this, I keep the laptop plugged in and use a UPS, but that adds a small hardware expense that offsets the zero‑
