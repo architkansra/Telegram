@@ -33,11 +33,11 @@
   "last_commit": "d4980c6224f1acedf22f63f433f38a7749df9d94",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Law firms embrace AI-powered shared workspaces for client collaboration - ETLegalWorld",
+    "topic": "Pebble mosaic found at the school where Aristotle taught Alexander the Great",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -104,7 +104,8 @@
     "union-education-minister-pitches-lifelong-learning-as-ai-pos": 1798366343.880409,
     "filling-arbitrary-shapes-with-non-overlapping-procedural-flo": 1798367119.8861926,
     "best-ai-code-review-tools-in-2026-cubic-copilot-coderabbit-q": 1798370511.5026102,
-    "law-firms-embrace-ai-powered-shared-workspaces-for-client-co": 1798370912.850824
+    "law-firms-embrace-ai-powered-shared-workspaces-for-client-co": 1798370912.850824,
+    "pebble-mosaic-found-at-the-school-where-aristotle-taught-ale": 1798371267.9968328
   },
   "warmup": {
     "last_run": "2026-12-27 10:27",
