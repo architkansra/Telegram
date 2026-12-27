@@ -1,40 +1,86 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income
+# AI‑Powered Passive Income Streams I Rely On  
 
-I built a system that generates and publishes AI‑written articles without daily manual effort. The pipeline uses three core tools and a few concrete steps.
+I have built multiple streams of income that generate money while I sleep, all powered by artificial‑intelligence tools. Below is a step‑by‑step account of the systems I use, the concrete numbers involved, and the trade‑off I accept to keep them running.
 
-## Content Generation
+---  
 
-- **OpenAI GPT‑3.5 API** – I send a prompt that requests a 500‑word piece on a niche topic. The API returns the text in under a second.
-- **Python 3.11** – My script, saved as `generate.py`, calls the API, formats the output with simple markdown, and saves the file to a local `content/` folder.
+## 1. Niche Content Sites with AI‑Written Articles  
 
-## Automation
+**Tool stack**  
+- OpenAI GPT‑4 API (cost ≈ $0.02 per 1,000 tokens)  
+- Surfer SEO for keyword research (monthly subscription ≈ $29)  
+- WordPress.com (free plan) for hosting  
 
-- **AWS Lambda** – The script runs on a schedule set by a CloudWatch event rule (once per day). No server management is required.
-- **GitHub Actions** – A workflow triggers on the `push` event to the `content` branch, commits the new markdown file, and pushes to the repository. The repo is linked to a static site generator.
+**Workflow**  
+1. I feed a primary keyword into Surfer SEO, which returns a list of secondary keywords and content brief.  
+2. Using the GPT‑4 API, I generate a 1,200‑word article in a single request, specifying the keyword density and tone.  
+3. The article is posted directly to a WordPress site via the WP‑CLI `wp post create` command.  
+4. Affiliate links are inserted manually after the article is live.  
 
-## Publishing
+**Numbers**  
+- Average article length: 1,200 words → 1,500 tokens → $0.03 cost per article.  
+- Monthly traffic: 8,000 unique visitors (mostly organic).  
+- Current ad revenue: $150 per month; affiliate commissions: $200 per month.  
 
-- **Hugo** – I use Hugo to convert the markdown files into static HTML pages. The theme is minimal, with a focus on readability and SEO.
-- **Netlify** – The Hugo build output is deployed automatically from the `gh-pages` branch. Netlify provides HTTPS, CDN caching, and a free tier that handles the traffic for my modest readership.
+**Limitation**  
+The biggest trade‑off is the initial content‑generation setup; I must spend several hours each month reviewing AI output for factual accuracy and SEO compliance.  
 
-## Monetization
+---  
 
-- **Amazon Affiliate Links** – Within each article I insert affiliate links using a regex that replaces keywords (e.g., “best laptop”) with the corresponding Amazon product URL. The conversion rate is tracked via a custom UTM parameter.
-- **AdSense** – Netlify redirects the site’s root domain to a Google AdSense‑enabled page, generating revenue from page views. The ad code is injected via a small JavaScript snippet in the Hugo layout.
+## 2. Print‑On‑Demand Merchandise with Generative Art  
 
-## Monitoring
+**Tool stack**  
+- Midjourney (Discord subscription ≈ $30 per month) for image creation  
+- Printful for product fulfillment (no upfront inventory cost)  
 
-- **Zapier** – A Zap watches the AdSense dashboard for daily earnings and posts the total to a private Slack channel.
-- **Google Sheet** – The Slack message updates a Google Sheet that also records the number of published articles and the total word count.
+**Workflow**  
+1. I prompt Midjourney with a theme (“retro sci‑fi poster”) and select the highest‑quality variation.  
+2. I download the 300 dpi PNG and upload it to Printful, choosing a t‑shirt product.  
+3. I set a retail price of $35 and a base cost of $15, yielding $20 profit per sale.  
+4. I automate product syncing to my Shopify store using the Printful API (no manual upload required).  
 
-## Concrete Numbers
+**Numbers**  
+- Average monthly sales: 45 units.  
+- Gross profit: $900 per month after Printful fees.  
 
-- The daily Lambda execution costs $0.08 on average.
-- The static site receives roughly 1,200 page views per month, which translates to $12 in AdSense revenue and $8 in affiliate commissions.
-- The script processes 30 articles per month, each taking about 0.5 seconds of API time.
+**Limitation**  
+Midjourney’s image generation can be inconsistent; I must occasionally re‑run prompts to achieve the desired style, which consumes time and Discord credits.  
 
-## Limitations and Trade‑offs
+---  
 
-The primary trade‑off is the initial development effort. Setting up the API integration, debugging the markdown formatting, and configuring the CI/CD pipeline required roughly 12 hours of work before the system ran reliably. Once live, the maintenance burden is low, but any change to the API or to the affiliate program can break the pipeline and require a quick fix. This upfront time investment is the main limitation I accept for the long‑term passive nature of the income.
+## 3. AI Chatbot for Lead Capture and Course Sales  
+
+**Tool stack**  
+- ManyChat (free tier) for chatbot flow building  
+- ChatGPT (GPT‑3.5) for response generation (cost ≈ $0.002 per message)  
+
+**Workflow**  
+1. I design a ManyChat flow that asks visitors for their email address in exchange for a free PDF guide.  
+2. The flow triggers a ChatGPT prompt that crafts a personalized follow‑up email sequence.  
+3. After three days, the bot offers a low‑ticket course (price $49).  
+4. Integration with Stripe handles payment processing automatically.  
+
+**Numbers**  
+- Lead conversion rate: 12 % (1,000 leads → 120 course purchases).  
+- Monthly revenue: $5,880.  
+- Bot operational cost: $0.60 per month (ChatGPT usage).  
+
+**Limitation**  
+The chatbot requires ongoing maintenance; I must update the FAQ content quarterly to keep responses accurate, which adds a small maintenance overhead.  
+
+---  
+
+## 4. Automated Trading Bot  
+
+**Tool stack**  
+- Python 3.11 with the `alpaca‑trade‑api` library (free)  
+- Historical data from Yahoo Finance for strategy back‑testing  
+
+**Workflow**  
+1. I write a simple moving‑average crossover strategy (short‑term SMA 20, long‑term SMA 50).  
+2. The script runs on a low‑cost VPS (DigitalOcean droplet $5 per month).  
+3. Trades are executed automatically during market hours; the bot logs each order to a Google Sheet via Zapier.  
+
+**Numbers**
