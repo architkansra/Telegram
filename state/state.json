@@ -33,7 +33,7 @@
   "last_commit": "9eac2789d9c9503e0836dba42da98f199ad54449",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "harry potter and the philosopher&apos;s stone 2026",
+    "topic": "king movie worldwide collection",
     "until": 0,
     "started_by": "devto",
     "used_by": [
@@ -41,9 +41,6 @@
     ]
   },
   "topic_blocklist": {
-    "an-a-i-agent-did-my-holiday-shopping-it-mostly-saved-christm": 1798316707.7324564,
-    "tell-hn-everyone-is-building-something-and-no-one-is-using-a": 1798316834.761996,
-    "simpler-faster-alternative-to-nix": 1798317272.882521,
     "west-ham-vs-norwich-city": 1798317619.569018,
     "mckinsey-cracks-down-on-ai-use-by-its-consultants-futurism": 1798319111.4543486,
     "show-hn-touch-screens-for-home-assistant-esphome-lvgl": 1798319432.4384067,
@@ -106,7 +103,8 @@
     "can-we-just-not-a-manifesto-on-defeating-the-ai-apocalypse-w": 1798401506.3502364,
     "pulling-up-the-ladder-locking-down-the-future": 1798401813.6178107,
     "i-spent-4-days-trying-to-fake-a-human-mouse": 1798402406.498414,
-    "harry-potter-and-the-philosopher-apos-s-stone-2026": 1798402943.0006838
+    "harry-potter-and-the-philosopher-apos-s-stone-2026": 1798402943.0006838,
+    "king-movie-worldwide-collection": 1798403934.0401738
   },
   "warmup": {
     "last_run": "2026-12-27 20:31",
