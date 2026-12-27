@@ -1,39 +1,51 @@
 # AI agents tee design
 
-# AI Agents Tee Design
+# AI Agent T‑Shirt Design Guide  
 
-I design tee graphics by collaborating with AI agents, then fine‑tune the output for print‑on‑demand production. The workflow is repeatable, and the numbers stay the same no matter when you read this.
+I begin every tee design with a clear purpose: a striking visual that instantly signals “AI agents” to anyone who sees it. The process is built around a few concrete steps, specific tools, and measurable outcomes, all while keeping the design adaptable for Pinterest pins and print‑on‑demand production.  
 
-## Concept and Tool Selection  
-I start with a clear visual idea – for example, a single pine tree silhouette or a stylized geometric pattern. I choose an AI agent that matches the style I need:  
-- **Midjourney** for painterly, illustrative results.  
-- **Stable Diffusion XL** for fast, controllable vector‑like output.  
-- **DALL·E 3** when I need precise, photorealistic details.
+## 1. Define the visual concept  
 
-## Canvas Setup  
-I create a canvas sized **3000 × 3000 px** at **300 dpi** in **RGB** mode. This resolution gives a printable area of roughly **10 × 10 inches**, which fits most standard tee templates. I export the file as a **PNG with a transparent background**, keeping the final file under **5 MB** to satisfy most POD platforms.
+I ask myself what symbol best represents an AI agent. Common choices include a stylized neural‑network node, a minimalist robot silhouette, or a flowing data stream. I sketch three quick thumbnails on paper, each using a different metaphor, and pick the one that balances recognizability with simplicity.  
 
-## Prompt Engineering  
-I craft prompts that embed the essential attributes:  
-- “Minimalist line art of a pine tree, solid teal background, flat vector style, high contrast, no text.”  
-I include style keywords (“flat design”, “vector”, “clean edges”) and avoid vague terms. I run **4–6 variations** per prompt, using the agent’s **Upscale** or **img2img** feature to increase detail when needed.
+## 2. Choose a color palette  
 
-## Manual Refinement  
-Even though the AI produces a clean base, I import the PNG into **Adobe Photoshop**. I adjust levels and curves to sharpen edges, and I verify that the transparent background remains intact. For print‑ready output I convert the file to **CMYK** only if the POD service requires it; otherwise I keep it in **RGB**.
+I limit the palette to four colors to keep production costs low and maintain visual impact. My typical set includes:  
 
-## Upload and Production  
-I upload the final PNG to a print‑on‑demand service such as **Printful**, **Teespring**, or **Redbubble**. I set the design size to **4000 × 4000 px** to ensure full coverage of the printable area, and I position the graphic centered with a 0.5‑inch margin. The platform automatically scales the image to the shirt’s printable dimensions (typically **12 × 16 inches**).
+- **Midnight navy** – background or primary fill (Pantone 2955)  
+- **Electric teal** – accent for circuitry lines (Pantone 322)  
+- **Bright white** – highlights and negative space  
+- **Solar yellow** – small detail for emphasis  
 
-## Honest Limitation  
-The main trade‑off is **color fidelity**: AI‑generated images may not match the exact Pantone shades required for brand‑specific tees. I compensate by doing a quick visual check on a calibrated monitor and, when needed, manually tweaking the hue/saturation in Photoshop before upload. This extra step adds time but preserves brand consistency.
+I test contrast by placing the design on a black mock‑up; the navy and teal must stand out without clashing.  
 
-## Summary of Steps  
-1. Define the visual concept.  
-2. Choose an AI agent (Midjourney, Stable Diffusion XL, DALL·E 3).  
-3. Set a 3000 × 3000 px, 300 dpi, RGB canvas; export PNG with transparency, <5 MB.  
-4. Write detailed prompts, generate 4–6 variations, upscale as needed.  
-5. Refine in Photoshop, verify edges and background.  
-6. Upload to POD service, set 4000 × 4000 px size, center with 0.5‑inch margin.  
-7. Test a sample shirt, adjust colors if the AI output deviates from the desired palette.
+## 3. Create vector artwork  
 
-By following these concrete steps, I can produce a ready‑to
+I open Adobe Illustrator and set the artboard to 3000 × 3000 px at 300 dpi, which matches the resolution required for most Pinterest pins and ensures crisp printing on fabric.  
+
+- **Step A:** Import the chosen thumbnail as a traced raster image.  
+- **Step B:** Convert the trace to editable paths using the “Image Trace” preset “High Fidelity Photo.”  
+- **Step C:** Simplify the paths by reducing anchor points (Object → Path → Simplify) to keep the file lightweight, aiming for under 200 KB.  
+- **Step D:** Apply the four‑color palette using solid fills; avoid gradients to prevent extra printing stations.  
+
+I export the final artwork as a PNG with a transparent background at 300 dpi, and also as an SVG for any future resizing.  
+
+## 4. Test printability  
+
+Before sending the file to a printer, I order a single sample shirt from a print‑on‑demand service (e.g., Printful). I compare the printed colors to my on‑screen swatches; the navy appears slightly darker, so I adjust the CMYK values by increasing the cyan component by 5 %. This tiny tweak ensures the final product matches the intended look without costly re‑runs.  
+
+## 5. Prepare the Pinterest pin  
+
+For the pin, I crop the same 3000 × 3000 px canvas to a 2:3 ratio (2000 × 3000 px) to fit Pinterest’s recommended dimensions. I keep the central AI‑agent graphic centered, add a short, bold tagline (“Smart. Connected. Ready.”) in a clean sans‑serif font (Montserrat Bold, 120 pt), and place the text at the top third of the canvas to avoid covering the main illustration.  
+
+## 6. Publish and monitor  
+
+I upload the pin to the Pinterest board dedicated to “AI Agent Merchandise.” The pin’s performance is tracked via Pinterest analytics; I note the save rate and click‑through ratio. If the save rate falls below 15 %, I consider tweaking the color contrast or simplifying the background.  
+
+## Honest limitation  
+
+A key trade‑off is the restriction on detail. Because most print‑on‑demand services charge per color, I must keep the design under four colors, which forces me to sacrifice fine line work. Highly intricate AI‑agent illustrations may need to be reduced to bold shapes, limiting the depth of visual storytelling but ensuring affordable production.  
+
+---  
+
+This guide offers a repeatable workflow that any designer can follow, using specific tools and measurable steps, while acknowledging the practical limitation of color count. The result is a timeless tee design that works both as a Pinterest pin and as a printable garment, ready for any future audience.
