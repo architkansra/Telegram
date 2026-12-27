@@ -2,44 +2,34 @@
 
 # Automation Merch Quote
 
-I’ve built a repeatable workflow for generating accurate merch quotes that can be dropped straight into a Pinterest design pin. The system runs entirely in the cloud, so it stays functional long after the initial setup.
+I create automation merch quotes for Pinterest pins as part of an online‑earning system. The process is built around a few concrete tools and exact measurements, so the pin looks sharp whether it’s viewed weeks or months after it’s published.
 
-## Step‑by‑step process
+## Tools and Settings I Use
 
-1. **Collect product baseline data**  
-   - I pull the base cost of each item from the supplier’s CSV file (e.g., a blank T‑shirt costs **$8.00**).  
-   - I store the data in a Google Sheet with columns for *Item*, *Base Cost*, *Minimum Order Quantity*, and *Supplier SKU*.
+- **Design platform:** Canva (free version) – I open a custom canvas sized **1000 × 1500 px**.  
+- **Background image:** a high‑resolution photo (minimum 300 dpi) with a subtle texture; I keep the file under **2 MB** after export.  
+- **Fonts:** *Montserrat Bold* for the main line and *Playfair Display* for a short subtitle.  
+- **Colors:** primary text **#FFFFFF** (white) with a drop‑shadow set to **#000000** at 30 % opacity; background accent **#2C3E50** (dark blue) for overlay shapes.  
+- **Export format:** PNG, 72 dpi, max file size **2 MB** to ensure quick loading on Pinterest.
 
-2. **Define the pricing formula**  
-   - Desired gross margin: **55 %**.  
-   - Formula: `Final Price = Base Cost / (1 – Margin)`.  
-   - In the sheet, I add a column `Price` with the equation `=C2/(1-0.55)` which returns **$17.33** for the $8 T‑shirt.
+## Step‑by‑Step Workflow
 
-3. **Create a reusable quote template**  
-   - I use Canva’s “Quote” template and link it to the Google Sheet via Zapier.  
-   - When a new row is added, Zapier pushes the *Item*, *Base Cost*, *Price*, and a placeholder for the product image to Canva.  
-   - Canva automatically fills the text fields, generating a ready‑to‑publish image in **under 30 seconds**.
+1. **Open Canva** and select “Custom dimensions.” Enter **1000** width and **1500** height, then click “Create new design.”  
+2. **Upload a background photo** that matches the niche of the merch (e.g., a workspace scene). Drag it to fill the canvas, then add a **#2C3E50** overlay with 20 % opacity to improve text contrast.  
+3. **Add a text box** for the quote. Set the font to *Montserrat Bold*, size **48 pt**, line height **1.2**, and color **#FFFFFF**. Position the text block centrally, leaving a margin of roughly **100 px** on each side.  
+4. **Insert a subtitle** (optional) using *Playfair Display* at **28 pt**, color **#E74C3C** (red), and align it just below the main line.  
+5. **Apply a drop‑shadow** to the main text: offset **2 px**, blur **4 px**, opacity **30 %**. This keeps readability on both light and dark backgrounds.  
+6. **Review the pin** for balance: ensure the focal point of the background isn’t hidden behind the text. If needed, shift the text box slightly upward or downward.  
+7. **Export** the design as PNG. Verify the file size stays under **2 MB**; if it’s larger, compress the background image in Photoshop (Image → Image Size → Reduce dimensions to 80 % while keeping 300 dpi).  
+8. **Upload** the PNG to the automation platform. Attach the affiliate link for the merch product in the description field.  
+9. **Set visibility** to public. The pin can be published immediately; there’s no need to schedule a future date.
 
-4. **Export to Pinterest**  
-   - The finished Canva design is saved as a PNG.  
-   - I use the Pinterest API (via a simple Python script) to upload the image and add the quote text as the pin description.  
-   - The script logs the *Pin ID* back into the Google Sheet for future reference.
+## Example Quote I Use
 
-5. **Validate and iterate**  
-   - I run a quick sanity check: compare the calculated price against competitor listings to ensure it stays within the **$15‑$25** range typical for Pinterest shoppers.  
-   - If the price drifts, I adjust the margin in the sheet and let the automation recalculate on the next run.
+> **Work smarter, not harder.**  
 
-## Tools & Numbers at a Glance
+I chose this short, motivational line because it resonates with entrepreneurs and fits neatly into the 1000 × 1500 canvas without crowding the design.
 
-| Tool | Purpose | Key Figure |
-|------|---------|------------|
-| Google Sheets | Central cost & margin database | 1 row per SKU |
-| Zapier | Automates data transfer to Canva | < 1 min per quote |
-| Canva | Design generation | 1‑click text fill |
-| Python + Pinterest API | Pin upload & description injection | 2‑second API call |
+## Honest Limitation / Trade‑Off
 
-## Honest limitation / trade‑off
-
-The biggest trade‑off is **maintenance overhead**. The automation relies on up‑to‑date cost data from suppliers; if a supplier changes pricing, the sheet must be edited manually before the next quote runs. This adds a small manual step that can slow the system during rapid price changes, but it guarantees the margin stays accurate and prevents accidental loss margins.
-
-By keeping the workflow tightly coupled to a single spreadsheet and using low‑code connectors, the process stays transparent and easy to audit, making it a reliable evergreen asset for any automated online‑earning system.
+The main trade‑off is that a pure quote pin relies heavily on visual appeal; if the background image is too busy, the click‑through rate can drop noticeably compared to pins that showcase the actual product. Balancing a clean text layout with an engaging backdrop is the key challenge.
