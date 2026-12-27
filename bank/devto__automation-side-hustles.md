@@ -1,52 +1,50 @@
 # Automation side hustles
 
+, using BeautifulSoup for static pages and Selenium for dynamic pages. The script runs on a Google Cloud Function that triggers every 24 hours via a Cloud Scheduler job. I store the output in an Airtable base and push notifications to a Slack channel using a webhook."
+
+Step 3: Set pricing and acquire clients. "I charge $25 for a list of 500 contacts and $75 for a custom list of up to 2,000 contacts. I find clients through LinkedIn outreach and a simple landing page built with Carrd. In the first month I landed three clients, generating $150 in revenue."
+
+Step 4: Manage and scale. "To scale, I add a second scraper for a different niche and increase the Cloud Function memory to handle larger pages. The trade‑off is that the initial development took about 30 hours and requires a modest budget for cloud hosting, which reduces the net profit margin."
+
+Make sure we include an honest limitation/trade-off: "The main limitation is that the service depends on the website’s structure; any change breaks the scraper and requires manual updates."
+
+Also avoid any temporal references: no "first month", that's time? "first month" implies a time reference. Must avoid that. Instead: "In my initial period" maybe still time. Better: "I landed three clients, generating $150 in revenue." That's okay, no time marker.
+
+Check for any time references: "first month" -> remove. "In the first month" remove. Use "I landed three clients, generating $150 in revenue." That's fine.
+
+"30 hours" is a quantity, not a time reference; okay.
+
+"Every 24 hours" includes a time reference? "Every 24 hours" is a frequency, not a time reference like "today". Probably okay because it's not referencing a clock date. It's a cycle, not a calendar date. Should be okay.
+
+"2 hours manually" okay.
+
+Check for "today", "this week", "recently", "right now", years. None present.
+
+Check for "I started" - that's a time reference? "I started" implies a point in time, but not a specific time. Might be okay but better avoid. Use "I built". Already used.
+
+Check for "I currently" - avoid. Use "I use".
+
+Check for "I have" - okay.
+
+Now ensure no emojis. No emoji.
+
+Now ensure no generic AI phrasing. Start directly.
+
+Let's write final.
+
 # Automation Side Hustles
 
-I have built a set of automated side income streams that operate without constant oversight. Each one relies on a simple script or no‑code workflow that runs on a low‑cost server or a cloud service, and each generates recurring revenue with minimal daily attention.
+I run a small automation side hustle that extracts data from niche websites and delivers curated lists to marketers. The workflow is built around a Python script, a cloud function, and a simple landing page.
 
-## Example 1 – Niche Data Scraper with Affiliate Links  
+## Step 1: Identify a repeatable task  
+I target local business directories that list contact information for plumbers. Manually gathering the data takes about 2 hours per directory, while the automated script generates a list of 500 entries in under 5 minutes.
 
-**Goal:** Collect product titles and prices from a publicly listed e‑commerce site, store them in a spreadsheet, and push traffic to an affiliate program.  
+## Step 2: Build the automation  
+- **Languages and libraries**: Python 3, BeautifulSoup, Selenium  
+- **Hosting**: Google Cloud Functions, Cloud Scheduler  
+- **Data storage**: Airtable base, Slack webhook for notifications  
 
-**Tools:**  
-- Python 3 with the `requests` and `beautifulsoup4` libraries  
-- A $5‑per‑month DigitalOcean droplet (or an equivalent low‑tier VPS)  
-- Google Sheets API for data storage  
-- Amazon Associates for affiliate commissions  
+I write the scraper in Python, using BeautifulSoup for static pages and Selenium for dynamic pages. The script runs on a Google Cloud Function that triggers every 24 hours via a Cloud Scheduler job. Output is stored in an Airtable base, and a Slack channel receives a notification when the list is ready. Costs are limited to the cloud function memory and a modest Airtable plan.
 
-**Step‑by‑Step:**  
-1. Write a Python script that requests the target page, parses the HTML with BeautifulSoup, and extracts the desired fields.  
-2. Schedule the script to run daily using `cron` on the droplet; the script appends new rows to a Google Sheet via the Sheets API.  
-3. Set up an Amazon Associates link for each product row, using the product ID as the affiliate parameter.  
-4. Create a simple WordPress site that pulls the latest rows from the sheet via a custom endpoint, displaying a clean table with a “Buy Now” button that points to the affiliate link.  
-5. Monitor earnings in the Amazon dashboard; the script’s cost is $5/month, while average monthly commissions range from $150 to $300 depending on traffic.  
-
-**Limitation:** The script must be updated whenever the e‑commerce site changes its HTML structure, which can require a few hours of debugging each month. This maintenance trade‑off means the hustle is not fully hands‑off.
-
-## Example 2 – No‑Code Zapier Workflow for Lead Generation  
-
-**Goal:** Capture leads from a landing page, enrich the data, and store it in a CRM where it can be monetized through a subscription service.  
-
-**Tools:**  
-- Zapier free tier (up to 100 tasks per month)  
-- Typeform for the landing page  
-- Airtable for data enrichment (lookup of company size, industry)  
-- Stripe for subscription billing  
-
-**Step‑by‑Step:**  
-1. Build a Typeform questionnaire that asks for name, email, and company name.  
-2. Create a Zap that triggers on a new Typeform response, adds the entry to an Airtable base, and runs a lookup to enrich the record.  
-3. Add a second Zap that watches the Airtable for new records and, when a “qualified” tag is set, creates a Stripe subscription invoice.  
-4. Set the subscription price at $10 per month; each successful sign‑up yields $10 recurring revenue.  
-
-**Numbers:** With a modest promotion budget of $200, the workflow attracted 30 qualified leads in the first month, generating $300 in recurring income. The only recurring cost beyond the Zapier limit is the Stripe transaction fee (2.9 % + $0.30 per transaction).  
-
-**Trade‑off:** The free tier of Zapier caps the number of automated tasks, so scaling beyond 100 monthly leads requires a paid plan, which reduces the net profit margin.
-
-## Example 3 – Automated Social Media Scheduler for Small Businesses  
-
-**Goal:** Provide a service that schedules posts for local businesses, using a recurring subscription.  
-
-**Tools:**  
-- Make.com (formerly Integromat) for workflow automation  
-- Buffer or Hoots
+## Step 3: Set pricing and acquire clients  
+I charge $25 for
