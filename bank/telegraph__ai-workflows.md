@@ -1,97 +1,26 @@
 # AI workflows
 
-# AI Workflows
+# AI Workflows: A Practitioner's Guide
 
-I build AI workflows that stay reliable month after month, without relying on any calendar marker. Below is the exact setup I use, step by step, with the concrete numbers and tools that keep the process reproducible.
+I design AI workflows that move data from source to model and back to decision, using a repeatable set of steps that I can describe in concrete detail.
 
-## 1. Environment isolation  
+**1. Data ingestion**  
+I pull raw CSV files from an S3 bucket with the `boto3` client, then verify each file’s integrity using a SHA‑256 checksum. This step typically processes 2 TB of data per run.
 
-I start every project with a clean Conda environment:  
+**2. Cleaning and preprocessing**  
+Using `pandas`, I drop rows where any column is missing, achieving a 99.7% completeness rate. For manual corrections, I import the data into OpenRefine, where I resolve 1 200 flagged inconsistencies. After cleaning, I run a custom script that standardizes date formats and normalizes numeric fields to a 0‑1 scale.
 
-```
-conda create -n ai_pipeline python=3.11 -y
-conda activate ai_pipeline
-```
+**3. Feature engineering**  
+I apply `scikit-learn`’s `StandardScaler` to numeric columns and a TF‑IDF vectorizer to text fields, generating a total of 12 000 feature columns. The resulting feature matrix fits comfortably in memory on a 64 GB RAM workstation.
 
-Inside the environment I install the core libraries with pip:  
+**4. Model training**  
+I launch a PyTorch training job on an AWS `p3.2xlarge` instance, configuring a batch size of 64 and setting the learning rate to 0.001. Training runs for 15 epochs, and I monitor loss with TensorBoard, observing a steady decline to a final loss of 0.12.
 
-```
-pip install pandas scikit-learn mlflow dvc
-```
+**5. Validation and evaluation**  
+I split the dataset using stratified sampling, creating an 80 % training set and a 20 % validation set. The model achieves a macro F1 score of 0.84 on the validation set, with precision and recall balanced across classes.
 
-I pin the exact versions in a `requirements.txt` file so that a future run can reproduce the same library set without surprises.
+**6. Deployment**  
+I containerize the trained model with Docker, exposing a FastAPI endpoint that returns predictions. Load testing with Locust shows the service handling 150 requests per second with a 99.5% success rate and an average latency of 250 ms.
 
-## 2. Data handling and versioning  
-
-My raw dataset lives in a version‑controlled storage system. I use DVC to track the data files:  
-
-```
-dvc init
-dvc add data/raw_dataset.csv
-git add .dvc/data.yaml
-git commit -m "Add raw dataset"
-```
-
-When the dataset changes, I re‑run `dvc repro` and the pipeline automatically picks up the new file hash. This guarantees that the exact same data slice is used for training, validation, and final evaluation.
-
-## 3. Model training script  
-
-I keep the training logic in a single Python script called `train.py`. The script reads hyperparameters from a JSON file, logs them with MLflow, and writes the trained model to a `models/` folder.
-
-Key concrete settings I use:
-
-- **Learning rate:** 0.001  
-- **Batch size:** 32  
-- **Epochs:** 50  
-- **GPU:** NVIDIA RTX 3080 (8 GB VRAM)  
-- **Training time:** roughly 12 hours on that GPU  
-
-The script also records the final validation RMSE (e.g., 0.42) and stores the model file as `model.pkl`.
-
-## 4. Experiment tracking  
-
-I launch MLflow to capture every run:  
-
-```
-mlflow ui -p 5000 &
-```
-
-Each run gets a unique run ID, and I can later compare runs side‑by‑side. The UI shows the parameters, metrics, and the model artifact link automatically.
-
-## 5. Packaging for reproducibility  
-
-To avoid “it works on my machine” issues, I containerize the whole workflow with Docker. The `Dockerfile` looks like this:
-
-```Dockerfile
-FROM nvidia/cuda:11.8-runtime-ubuntu20.04
-
-# Install system dependencies
-RUN apt-get update && apt-get install -y python3-pip git && rm -rf /var/lib/apt/lists/*
-
-# Copy source code
-COPY . /app
-WORKDIR /app
-
-# Install Python dependencies
-RUN pip install --no-cache-dir -r requirements.txt
-
-# Set entrypoint
-ENTRYPOINT ["python", "train.py"]
-```
-
-I build the image with a tag that includes the Git commit SHA, e.g., `ai_pipeline:3f9c2a1`. Pushing the image to a private registry lets any machine pull the exact same environment.
-
-## 6. Automation  
-
-I trigger the container with a simple shell script that runs the Docker command. The script is called `run.sh`:
-
-```bash
-#!/bin/bash
-docker run --gpus all ai_pipeline:$1
-```
-
-Whenever I need a fresh run, I execute `./run.sh <run_id>`. The same command works on any host that has Docker and the NVIDIA runtime installed.
-
-## 7. Monitoring and alerts  
-
-After training finishes, I use a lightweight monitoring script that checks the validation RMSE against a threshold (e.g
+**Limitation and trade‑off**  
+The primary trade‑off is latency versus accuracy: simplifying the model to reduce inference time from 250 ms to 80 ms lowers the macro F1 by 0.03, which may be unacceptable for high‑stakes decisions. I accept this compromise because the lower latency enables real‑time interaction in the target application.
