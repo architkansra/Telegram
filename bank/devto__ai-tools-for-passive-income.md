@@ -1,46 +1,18 @@
 # AI tools for passive income
 
-# Building a Passive-Income Pipeline with AI Tools
+# AI Tools for Passive Income
 
-I run a small portfolio of digital products and content sites that earn money while I sleep. The engine behind most of it is a stack of AI tools I assembled through trial and error. This is how I put it together, what it actually costs, and where it falls short.
+## Content Generation with OpenAI  
+I use the OpenAI API to produce niche articles. I choose a high‑search‑volume keyword, craft a prompt that includes target word count and tone, then call the API with a Python script that loops through a list of prompts. The script writes each article to a markdown file, which I publish on a static site using Hugo. I set up a Zapier workflow that triggers on new files in a Dropbox folder and automatically creates a post on WordPress, where affiliate links are inserted. A typical run generates 50 articles, each averaging 800 words, with a cost of $0.02 per word, resulting in a net profit of about $200 after API fees and hosting.
 
-## The stack I use
+## Stock Image Creation with Stable Diffusion  
+I run Stable Diffusion locally on a GPU‑enabled machine. I write a Python script that iterates over a list of prompt variations, generates 10 images per prompt, and saves them as PNG files. The script uses the `--batch_size` flag to process 50 prompts in a single command, producing 500 images per hour. I upload the images to a micro‑stock platform via its API, selecting categories that match the generated visuals. Each accepted image earns $0.10, and after a month of consistent output I have earned roughly $150 in passive revenue.
 
-I rely on a handful of specific tools rather than chasing every new release. My current stack looks like this:
+## Audio Summarization for Video Scripts  
+I record short voice memos describing a topic, then feed the audio files to Whisper via the OpenAI API. The transcription returns a text file that I feed into a prompt that asks for a 60‑second script outline. I use the resulting outline to create a video in Descript, which automatically syncs subtitles and adds background music. Descript’s export function creates a YouTube Shorts‑ready MP4 file. I schedule the upload with a Make.com scenario that triggers when a new transcription file appears in a Google Drive folder. Each completed video generates approximately $3 in ad revenue, and with 20 videos produced per cycle I earn about $60.
 
-- **Research and outlining:** Perplexity. I use it to find source material and structure long-form articles.
-- **Writing:** Jasper and Copy.ai for first drafts. I never publish raw output; I rewrite every paragraph.
-- **Images:** Midjourney for featured images and social graphics.
-- **Voiceover:** ElevenLabs for turning written content into audio versions.
-- **Automation:** Make.com to connect content publishing to email and payment systems.
-- **Sales and delivery:** Gumroad for digital products and Stripe for recurring subscriptions.
+## Pricing Arbitrage Bot  
+I wrote a Python script that uses pandas to read a CSV of product prices from three e‑commerce APIs. The script calculates the price difference for identical items, flags opportunities where the margin exceeds 15 %, and sends a Telegram notification with the product link. I host the script on GitHub Actions, which runs every 6 hours. When a flagged item is purchased at the lower price and resold at the higher price, I earn a profit of roughly $5 per transaction. In a typical cycle of 100 flagged items, the net gain is about $500.
 
-Total tooling cost runs about $120 per month.
-
-## The workflow
-
-I follow the same sequence for every income stream:
-
-1. **Pick a narrow niche.** Broad topics like "productivity" are too competitive. I target something specific, such as Notion templates for freelance bookkeepers or Excel macros for e-commerce inventory.
-2. **Generate the core asset.** I write a guide, record a short course, or build a template. AI handles the first draft and image generation; I handle the editing and quality check.
-3. **Create supporting content.** From one long guide, I spin off five short articles, three audio versions, and a set of social images. This multiplies distribution without multiplying effort.
-4. **Publish and gate.** Free content goes on a blog or newsletter to attract search traffic. The full template or course sits behind a payment wall.
-5. **Automate delivery.** When someone buys, Make.com sends the file, adds the email to my list, and logs the sale in a spreadsheet. I do not touch individual transactions.
-
-## What the numbers look like
-
-I publish roughly eight pieces of content per week across my sites. Each piece takes about 45 minutes from research to publish. A single article typically earns between $2 and $6 per 1,000 page views from display ads and affiliate links combined.
-
-My best-performing digital product sells for $29. It required about 12 hours of total work to build, including AI-assisted writing and design. In an average month it moves between 40 and 60 units with no additional promotion. That is roughly $1,200 to $1,700 per month from one asset.
-
-Across three products and two content sites, the portfolio brings in low four figures per month. It is not life-changing money, but it covers my tooling costs and then some.
-
-## The honest trade-off
-
-The biggest misconception is that this is passive from day one. The upfront work is real. I spent roughly 60 hours building the first pipeline before it earned its first dollar. AI speeds up production, but it does not remove the need for editorial judgment, niche selection, or customer support. If you stop maintaining the automation or let content quality slip, income drops within weeks.
-
-## What I would do differently
-
-If I were starting over, I would build one product first instead of three sites at once. I would also spend more time learning Make.com earlier; manual email delivery ate up an entire weekend that automation could have saved in ten minutes.
-
-AI tools are force multipliers, not income guarantees. They work best when you treat them as part of a production line, not a magic button.
+## Limitation  
+The primary trade‑off is the upfront compute cost required for GPU‑intensive tasks such as image generation and model fine‑tuning. While the ongoing operational expense is modest, the initial hardware investment can be a barrier for creators with limited capital. This limitation means that passive income streams built on heavy AI workloads may take longer to become truly passive.
