@@ -1,36 +1,60 @@
 # Automation side hustles
 
-(the affiliate link) earns a commission each time a purchase is made. Over several months, the process generated a steady $250‑$300 per month with an initial investment of about 15 hours of setup work.
+# How I Built an Automation Side Hustle That Pays My Rent
 
-## Step 1: Choose a product category with frequent price changes
-I focused on home‑office accessories because retailers update prices weekly. The category has enough volume to produce meaningful alerts without being oversaturated.
+I started selling automations after I built one for my own freelance business and realized other people hated the same manual work I did. The first one scraped pricing from competitor websites and dumped it into a Google Sheet every Monday. I charged $350 for it. It took me six hours to build. That was the moment I stopped trading hours for writing and started trading hours for systems.
 
-## Step 2: Write a scraper in Python
-I used Python 3.11 with the `requests` library to download the product page, then `BeautifulSoup 4.12` to parse the price element. The script extracts the current price, converts it to a float, and appends the value together with a timestamp to a local CSV file. Running the script on a cheap VPS (DigitalOcean droplet, $5 per month) ensures it executes daily at 02:00 UTC.
+Here is how the side hustle actually works.
 
-## Step 3: Store and analyze data
-The CSV file is synced to Google Sheets via the `gspread` library. In the sheet I use a simple `pandas` script to calculate a 7‑day moving average. When the current price drops more than 10 % below the average, the script flags the row.
+## The Stack I Use
 
-## Step 4: Automate the alert
-A Make.com scenario watches the Google Sheet for rows marked “alert”. When a new row appears, Make sends a formatted message to a Slack channel I created for the side hustle. The message includes the product name, current price, and a short description of the discount. I also added a Zapier webhook that posts the same message to a private Discord server, giving me an additional notification channel.
+I keep the toolbox small. More tools mean more things to break.
 
-## Step 5: Monetize the traffic
-The Slack alert contains an affiliate link from Amazon Associates. Each time a subscriber clicks the link and completes a purchase, I receive a 4‑5 % commission. Because the alert reaches an audience of roughly 150 active members, the conversion rate averages about 2 %, resulting in the $250‑$300 monthly earnings mentioned earlier.
+- **Make.com** for multi-step workflows that need logic, filters, and error handling.
+- **Zapier** only for simple one-to-one connections where speed matters more than cost.
+- **Airtable** as a lightweight database when the client needs to view and edit records.
+- **Python with BeautifulSoup** for scraping targets that block no-code tools.
+- **Puppeteer** for sites that require login sessions or JavaScript rendering.
 
-## Tools and numbers at a glance
-- **Programming language:** Python 3.11  
-- **Web‑scraping libraries:** `requests`, `BeautifulSoup 4.12`  
-- **Data storage:** CSV → Google Sheets (gspread)  
-- **Analysis:** pandas (moving average calculation)  
-- **Automation platforms:** Make.com (free tier) and Zapier (free tier)  
-- **Hosting:** DigitalOcean droplet ($5/month)  
-- **Time investment:** 15 hours initial setup, 2‑3 hours per month for maintenance  
-- **Revenue:** $250‑$300 per month (average 2 % conversion on affiliate clicks)  
+My monthly tool spend stays under $90. Everything else is profit.
 
-## One honest limitation
-The biggest trade‑off is the reliance on the target website’s HTML structure. If the retailer changes the class name that holds the price, the scraper stops working and requires a quick fix. This means occasional downtime, typically lasting a few hours until I update the selector and redeploy the script.
+## The Three Automations That Sell
 
-## Why it works as a side hustle
-The workflow runs automatically, so after the initial configuration the only ongoing effort is monitoring the Slack channel for any missed alerts and updating the script when the site layout changes. Because the process is repeatable across multiple product categories, I can clone the setup to add new items without reinventing the wheel.
+Most of my revenue comes from repeatable patterns, not custom inventions.
 
-In short, a modest amount of coding, a few free automation services, and a simple affiliate link can create a side income stream that continues to generate money long after the initial work is done. The key is to pick a niche
+**1. Lead enrichment**
+A client exports a list of prospects from LinkedIn Sales Navigator into a CSV. My automation cleans the names, finds company domains through Clearbit, checks if the domain is still active, and writes the results back to Airtable. I charge $600 to build it and $150 per month to keep it running.
+
+**2. Invoice chasing**
+When a payment is marked overdue in QuickBooks, the automation pulls the client contact, drafts a polite follow-up email in Gmail, and adds a task to Trello for the owner to review before sending. I charge $800 for setup.
+
+**3. Content cross-posting**
+A client publishes a blog post. The automation extracts the headline and featured image, then creates native posts on Twitter, LinkedIn, and a Facebook page with platform-specific formatting. I charge $450 to build it.
+
+## How I Find Work
+
+I do not run ads. I write short breakdowns on LinkedIn showing a manual process on the left and the automated version on the right. I include one number: hours saved per week. When a business owner sees they can reclaim five hours, they message me.
+
+I also browse the "Make" and "Zapier" expert directories. People there are already looking for automation help and are used to paying for it.
+
+## A Typical Build
+
+Let me walk through a recent lead-enrichment build.
+
+**Step 1:** I record a Loom video of the client doing the work manually. I watch for copy-paste steps, waiting periods, and decision points.
+
+**Step 2:** I map the workflow on paper. Trigger: new row in Google Sheets. Action 1: domain lookup. Action 2: email finder. Action 3: update Airtable. Action 4: Slack notification if confidence is below 80 percent.
+
+**Step 3:** I build it in Make using sample data, not live client data. I run it ten times to check edge cases.
+
+**Step 4:** I hand over a two-minute screen recording showing how to turn it on and off. I do not give clients editor access to my Make account. I export the blueprint and let them import it into their own workspace.
+
+**Step 5:** I invoice 50 percent upfront and 50 percent on delivery.
+
+## Pricing
+
+I price by the problem, not by the hour.
+
+- Simple one-app Zapier automation: $250 to $400
+- Multi-step Make workflow with two apps: $500 to $900
+- Custom Python scraper with
