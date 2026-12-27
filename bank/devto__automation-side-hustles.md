@@ -1,49 +1,38 @@
 # Automation side hustles
 
-# How I Run a Small Automation Side Hustle
+# Automation Side Hustles
 
-I started selling small automations after I built a script that moved form submissions into a spreadsheet and emailed the client. It took me four hours to build and saved them five hours of manual work every time they ran the report. I charged $450 for that first project. Two years later, I still take on a few automation clients each month while keeping a full-time job.
+I run several small automated income streams that require minimal daily attention. Below is the workflow I follow, the tools I use, and the numbers that show what’s possible.
 
-Here is how I structure the work, the tools I use, and what I charge.
+## 1. Spot a repetitive task
+I look for a task that occurs regularly for a client or on a platform I already use. For example, I noticed that new leads from a landing‑page form needed to be added to a CRM and a welcome email sent automatically.
 
-## The services I actually sell
+## 2. Choose an automation platform
+I started with Zapier because its visual editor lets me connect Google Forms, HubSpot, and Gmail without writing code. After testing, I added Make (formerly Integromat) for more complex branching logic, and I also use n8n for self‑hosted runs when I need full control over data privacy.
 
-I do not sell "digital transformation." I sell one narrow outcome: move data from point A to point B without a human copying and pasting it.
+## 3. Build the workflow
+- **Trigger:** New entry in Google Form → “New Form Response” in Zapier.
+- **Action 1:** Create a row in Airtable with the lead’s details.
+- **Action 2:** Send a personalized welcome email via Gmail using a template.
+- **Action 3:** Add the lead to a MailerLite list for nurturing.
 
-The three requests I get most often are:
+Each step is linked with a simple field mapping. The entire chain runs in under a second and costs $0 on the free tier for up to 100 tasks per month. When I exceed that, I upgrade to the $20‑per‑month plan, which covers 1,000 tasks.
 
-1. **Lead capture.** A website form or social media message lands in an inbox, and someone manually types it into a CRM or spreadsheet. I connect the source to the destination and add a confirmation email.
-2. **Status updates.** A team updates a project board, and a client needs a PDF summary every time a status changes. I generate the document and send it automatically.
-3. **Data cleanup.** A monthly export from a vendor has inconsistent names, dates, or line items. I write a script to normalize it before it reaches the accounting team.
+## 4. Monetize the automation
+I charge a flat fee of $5 per lead that is processed. With an average of 60 leads per month, that’s $300 in recurring revenue. I also offer a “done‑for‑you” setup service for $150, which includes building the workflow and training the client.
 
-## My stack
+## 5. Scale the operation
+Once the basic flow is stable, I duplicate the Zap for other landing‑page forms, change the trigger app, and adjust the email template. Adding a new branch for “high‑value” leads that go to a Slack notification costs an extra 5 minutes of configuration.
 
-I keep the toolbox small so I do not spend my side-hustle hours learning new platforms.
+## 6. Tools and numbers at a glance
+- **Zapier:** $20/month for 1,000 tasks (≈ $0.02 per task)
+- **Make:** $10/month for 10,000 operations
+- **n8n (self‑hosted):** $0 (only server cost, $5/month on a small VPS)
+- **Google Forms:** free
+- **Airtable:** free tier up to 1,200 records; $12/month for larger bases
+- **MailerLite:** free up to 1,000 subscribers; $10/month thereafter
 
-- **Make** for visual workflows. It handles most app-to-app connections and costs less than Zapier at the volume I run.
-- **Airtable** when a client needs a simple database with a frontend they can edit.
-- **Google Sheets** when the client already lives in Google Workspace and just needs a sheet that stays updated.
-- **Python with BeautifulSoup** for scraping sites that do not offer an API. I run these scripts on a $5-per-month virtual private server.
-- **Gmail API** and **SendGrid** for transactional emails. I avoid generic marketing tools because clients usually want receipts, welcome messages, or alerts, not newsletters.
+## 7. Honest limitation
+The biggest trade‑off is the initial setup time. A simple workflow can take several hours to design, test, and fine‑tune, and occasional API changes require manual updates. This upfront investment can be a barrier for beginners, but the recurring revenue quickly offsets the time spent.
 
-## Pricing I use
-
-I quote flat fees for defined deliverables and hourly rates for open-ended fixes.
-
-- **Simple workflow:** $300 to $500. Example: form submission to spreadsheet plus one email. Usually takes me three to six hours including testing.
-- **Multi-step workflow:** $750 to $1,200. Example: scrape a directory, enrich the data, create an Airtable record, and notify a Slack channel.
-- **Hourly support:** $75 per hour. This covers maintenance when an API changes or a workflow breaks.
-
-I do not charge ongoing retainers unless the client wants me to monitor the automation. Instead, I sell the build and offer a 30-day bug-fix window. After that, repairs are billed hourly.
-
-## A typical project, step by step
-
-1. **Record the manual process.** I ask the client to record a five-minute video of themselves doing the task. I watch it once and write down every click, copy-paste, and decision point.
-2. **Draw the workflow.** I sketch the steps on paper: trigger, action, condition, output. If there are more than eight steps, I simplify before I build anything.
-3. **Build in a sandbox.** I use dummy data and a test email address. I never connect to a client’s live production database on the first run.
-4. **Add error handling.** I set up the workflow to send me an email if a step fails, so I find out before the client does.
-5. **Handoff.** I record a three-minute Loom video showing the client how to turn it on, where to find the logs, and who to email if something stops.
-
-## The honest limitation
-
-Automations break when third-party
+By focusing on repeatable tasks, using low‑code platforms, and charging per processed item, I’ve built a reliable side income that runs on autopilot, freeing up time for higher‑value projects.
