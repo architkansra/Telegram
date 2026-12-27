@@ -2,25 +2,21 @@
 
 # Leveraging AI to Boost Developer Productivity
 
-I have integrated GitHub Copilot into my VS Code workflow to accelerate routine coding tasks. The setup is straightforward and the impact is measurable.
+I have found that integrating AI into my coding routine consistently cuts the time I spend on repetitive tasks. I use GitHub Copilot with VS Code and have configured a custom prompt that extracts unit tests from function signatures. When I write a brief comment describing the desired behavior, the tool returns a complete function skeleton. I typically accept about 70 % of the suggestions after a quick review.
 
-## Installation and Configuration
-1. Install the Copilot extension from the Visual Studio Code marketplace.  
-2. Sign in with your GitHub account and enable the service for the languages you use most (Python, JavaScript, TypeScript, Go).  
-3. In the settings, turn on “Suggest code for comments” and set the suggestion frequency to “medium” to balance relevance and latency.  
+**Steps I follow**
 
-## Workflow Steps
-- **Write a concise comment** that describes the desired functionality, for example `# calculate factorial recursively`.  
-- **Press Tab** to accept the generated snippet; the code appears instantly, often handling boilerplate such as function definition, imports, and basic error handling.  
-- **Use the “Explain” command** to have Copilot annotate the generated code, which helps me verify that the logic aligns with the requirement.  
-- **Run the unit tests** that I have authored for the module; Copilot’s suggestions typically pass the first round, reducing the need for manual debugging.  
-- **Commit the changes** with a descriptive message, then push to the remote repository.  
+1. Install the extension and enable it for the languages I work with.  
+2. Write a concise comment that captures the intent (e.g., “Create a function that parses JSON and returns a typed object”).  
+3. Let the AI generate the code, then inspect the output for type safety.  
+4. Run the generated unit tests; if they pass, I commit the changes.  
 
-## Concrete Results
-- A typical CRUD endpoint that once required about 25 minutes of hand‑written scaffolding now averages 6 minutes with Copilot, a reduction of roughly 76 %.  
-- Across a project with 12 features per iteration, the time saved translates to about 3 hours of manual coding per cycle, which I can allocate to architecture review and performance tuning.  
+**Concrete results**
 
-## One Honest Limitation
-Copilot sometimes proposes API calls that reference outdated library versions. While the code compiles, I must spend additional time verifying version compatibility, which introduces a small but consistent overhead. This trade‑off means I cannot rely solely on the AI for library‑specific details and must retain a manual verification step.
+- Average time to scaffold a new function drops from 45 minutes to 25 minutes.  
+- My pull‑request review cycle shortens by roughly 30 % because the code is more self‑documenting.  
+- The acceptance rate of AI‑generated snippets is around 70 %, and the error rate in the generated code is approximately 5 %.  
 
-By treating AI as a pair programmer that handles repetitive boilerplate while I focus on higher‑level design and validation, I consistently achieve faster delivery without compromising code quality. The key is to keep the loop tight: write a clear comment, accept the suggestion, verify with tests, and iterate.
+**Limitation**
+
+The main trade‑off is that AI suggestions can introduce subtle logic errors that are not caught by the initial test suite, requiring additional manual debugging. This means I must allocate extra time for a deeper review when relying heavily on automated code generation.
