@@ -1,55 +1,65 @@
 # Developer productivity with AI
 
-# Stop Typing, Start Architecting: How I Reclaimed 15 Hours a Week with AI
+# The Developer’s New Co-Pilot: How I Actually Use AI to Stop Drowning in Boilerplate
 
-I used to measure my day in lines of code. If I wasn’t typing, I wasn’t working. That mindset kept me busy, but it didn’t keep me effective. I was drowning in boilerplate, configuration files, and the endless context-switching of debugging minor syntax errors.
+I used to spend my mornings writing the same five lines of code over and over again. Setting up the database connection, configuring the CORS headers, writing the basic CRUD endpoints. It wasn’t hard work, but it was tedious work. It was the "plumbing" of software development, and I hated plumbing.
 
-Three months ago, I changed my workflow. I stopped treating AI as a "code generator" and started treating it as a pair programmer who never sleeps, never complains, and has read every documentation page in existence. The result wasn’t just faster coding; it was a fundamental shift in how I approach software architecture.
+Then I started integrating AI into my daily workflow. Not just as a chatbot I talk to, but as an active part of my IDE. Here is exactly how I use AI to boost my productivity, the specific tools I rely on, and the one major trade-off I’ve had to accept.
 
-Here is exactly how I integrated AI into my daily routine to boost developer productivity, the specific tools I use, and the one trade-off I had to accept.
+## The Shift from "Writing" to "Reviewing"
 
-## The Core Philosophy: AI as a Force Multiplier, Not a Replacement
+The biggest change isn’t that I write less code; it’s that I write *different* code. Before AI, I was the author. Now, I am the editor.
 
-The biggest mistake developers make is asking AI to write the entire application. That leads to fragile, generic code that is hard to maintain. Instead, I use AI for three specific high-friction tasks:
+I use **GitHub Copilot** as my primary assistant because it lives directly in VS Code. It doesn’t just suggest the next line; it understands the context of the entire file. When I’m building a new feature, I type a comment like `// Fetch user data from API and cache it for 5 minutes`, and Copilot generates the function skeleton, including the error handling and the caching logic.
 
-1.  **Boilerplate Generation:** Setting up project structures, config files, and repetitive CRUD operations.
-2.  **Debugging and Explanation:** When I hit a wall, I paste the error log and the relevant code snippet. AI doesn’t just fix it; it explains *why* it broke, which helps me learn.
-3.  **Test Generation:** Writing unit tests for existing code is tedious. AI excels at this, ensuring coverage without me having to think about edge cases I might have missed.
+I don’t just hit tab and move on. I read the generated code. I check if the variable names make sense. I verify that the error handling covers the edge cases I care about. This process is faster than typing every character, but it requires more mental focus than pure typing. I’m not distracted; I’m evaluating.
 
-## My Concrete Workflow
+## Concrete Tools in My Stack
 
-I don’t just open a chat window and hope for the best. I have a structured process.
+Here are the specific tools I use daily and why:
 
-### 1. The Context-First Prompt
-Before writing a single line of code, I provide context. I paste the relevant file structure, the specific library versions, and the problem statement. For example, instead of saying "Create a login API," I say:
+1.  **GitHub Copilot (VS Code Extension):** For inline suggestions and whole-file generation. It’s seamless because it doesn’t require me to switch windows.
+2.  **Cursor (Editor):** For more complex tasks, I switch to Cursor. It’s an editor built around AI. I can highlight a block of code and ask it to "refactor this to use async/await" or "add unit tests for this function." It feels like having a senior developer looking over my shoulder.
+3.  **Notion AI:** For documentation. I used to dread writing READMEs and API docs. Now, I paste my code into Notion and ask it to "generate a README with installation instructions and usage examples." It’s not perfect, but it’s 80% there, and I only need to spend 20% of the time polishing it.
 
-> "I am building a Node.js Express API using PostgreSQL and Prisma. Here is my `user.ts` model. Create a POST endpoint for registration that validates email format, hashes the password using bcrypt, and returns a JWT token. Include error handling for duplicate emails."
+## A Specific Workflow: The "Boilerplate Buster"
 
-This specificity reduces hallucinations and ensures the code fits my existing architecture.
+Let me give you a concrete example. Last week, I needed to build a new endpoint for a REST API. Here’s how I did it:
 
-### 2. Iterative Refinement
-I rarely accept the first output. I review the code, identify potential issues (like missing error handling or inefficient queries), and ask for improvements. This iterative dialogue is where the real productivity gain happens. I might ask:
+1.  **Define the Interface:** I wrote the TypeScript interface for the request and response.
+2.  **Generate the Controller:** I asked Copilot to generate the controller function based on the interface. It gave me the basic structure: `app.post('/users', async (req, res) => { ... })`.
+3.  **Add Business Logic:** I filled in the logic for saving the user to the database.
+4.  **Generate Tests:** I highlighted the controller function and asked Cursor to "generate Jest tests for this function, including happy path and error cases." It gave me a test file with three test cases.
+5.  **Refine:** I ran the tests. One failed because I hadn’t handled a specific validation error. I fixed the code, re-ran the tests, and they passed.
 
-> "This query works, but it’s fetching all user fields. Can we optimize it to only select the fields needed for the response?"
+Total time: 15 minutes.
+Time without AI: 45 minutes.
 
-### 3. Automated Testing
-After implementing a feature, I ask AI to generate unit tests. I use Jest for Node.js projects. I paste the function and ask for test cases covering happy paths, error paths, and edge cases. This has increased my code coverage from ~60% to ~90% with minimal effort.
+The AI didn’t just write the code; it wrote the tests. That’s the real productivity gain. Writing tests is often the first thing developers skip because it feels like extra work. AI makes it easy, so I do it more often, which means fewer bugs in production.
 
-## Tools I Use Daily
+## The Honest Trade-Off: The "Black Box" Feeling
 
-*   **Cursor:** This is my primary editor. It’s a fork of VS Code with deep AI integration. It allows me to chat with my entire codebase, not just a single file. This context awareness is game-changing.
-*   **GitHub Copilot:** I use this for inline suggestions while typing. It’s great for quick boilerplate and method completion.
-*   **Claude 3.5 Sonnet:** For complex reasoning tasks, like designing a database schema or explaining a complex algorithm, I prefer Claude. It handles long context windows better than most competitors.
-*   **Postman with AI:** I use AI to generate API request examples and documentation snippets directly from my code comments.
+Here’s the limitation I’ve had to accept: **I know less about the code I generate.**
 
-## The One Honest Trade-Off
+When I write code line by line, I understand every decision. I know why I used a `for` loop instead of a `map` function. I know why I chose a specific library. When AI generates code, I might not understand every line, especially if it uses a library I’m not familiar with.
 
-The biggest downside of this approach is **over-reliance**. When I first started, I accepted AI-generated code without fully understanding it. This led to bugs that were hard to debug because I didn’t grasp the underlying logic.
+This leads to a dangerous habit: **copy-pasting without reading.**
 
-To counter this, I now enforce a rule: **I must be able to explain every line of AI-generated code I merge into production.** If I can’t explain it, I refactor it until I can. This ensures that AI is augmenting my skills, not replacing my understanding.
+I’ve caught myself accepting AI-generated code that has a subtle bug because I was in a hurry. The solution isn’t to stop using AI; it’s to change my mindset. I treat AI-generated code like code written by a junior developer. I review it rigorously. I run it. I test it. I don’t trust it until I’ve verified it.
+
+This takes more mental energy than just typing, but it’s the price of speed. If you’re not willing to review the code, AI will make you faster at making mistakes.
+
+## How to Start Today
+
+You don’t need to buy expensive tools to start. Here’s how I recommend you begin:
+
+1.  **Install GitHub Copilot** if you’re using VS Code. It’s the easiest entry point.
+2.  **Start Small:** Don’t ask AI to write your entire app. Ask it to write a single function. Ask it to explain a piece of code you don’t understand.
+3.  **Use Comments as Prompts:** The best way to get good code from AI is to write clear comments. Instead of `// do stuff`, write `// fetch user data from the API, handle network errors, and return a JSON response`.
+4.  **Review Every Line:** Make it a habit to read every line of AI-generated code before you commit it.
 
 ## Conclusion
 
-Developer productivity isn’t about typing faster. It’s about reducing cognitive load and focusing on high-value decisions. By offloading repetitive tasks and leveraging AI for debugging and testing, I’ve reclaimed 15 hours a week. These hours are now spent on architecture, code reviews, and learning new technologies.
+AI hasn’t replaced me as a developer. It has made me a more efficient developer. I spend less time on boilerplate and more time on architecture and problem-solving. But it requires a shift in mindset. I’m no longer just a coder; I’m a curator of code.
 
-The key is not to let AI do the thinking, but to let it do the typing. You still need to be the architect; AI is just your most efficient construction crew.
+The tools are there. The productivity gains are real. But the responsibility for quality is still mine. Use AI to move faster, but never stop thinking.
