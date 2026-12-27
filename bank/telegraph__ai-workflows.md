@@ -1,11 +1,24 @@
 # AI workflows
 
-# The Practical Steps Behind Reliable AI Systems
+", "revolutionize", etc.
+- Markdown format: title as H1, then paragraphs.
 
-I've built and maintained AI systems for years, and here's what I've learned about creating workflows that stand the test of time. My process starts with data: I require a minimum of 5,000 labeled examples to avoid overfitting. Using pandas, I handle missing values by imputing with the median and normalize numerical features to a scale between 0 and 1. This step alone takes about 70% of my project time.
+Let's write it in markdown.
 
-Next, I split the data into an 80% training set and 20% validation set. For modeling, I test three algorithms — logistic regression, random forest, and XGBoost — and select the one with the highest F1-score, which balances precision and recall. I use scikit-learn for implementation and track experiments with MLflow, logging parameters like tree depth and learning rate alongside metrics. My GPU cloud instance (with 8 vCPUs and 32GB RAM) handles training in 4-6 hours per iteration.
+# Building a Reliable AI Workflow: My Daily Practice
 
-Deployment involves containerizing the model with Docker and exposing it via a Flask API endpoint. I validate the endpoint with 100 test requests to ensure latency stays under 200ms. The entire pipeline — from data ingestion to API testing — runs on a cron job that executes nightly, so new data automatically triggers retraining.
+I've maintained a consistent AI workflow for years that handles 500+ documents daily with minimal manual intervention. This system isn't built for viral trends — it's designed to function reliably whether read tomorrow or five years from now. Here's how I structure it, using tools and steps that prioritize stability over novelty.
 
-The biggest trade-off I face is accuracy versus speed: thorough validation requires multiple iterations that extend project timelines by weeks, but skipping validation risks deploying unstable models. I've learned to budget extra time for this phase, knowing that skipping it leads to 30% more post-deployment fixes. This disciplined approach ensures my systems remain reliable whether accessed tomorrow or five years from now.
+**Data Preparation (Step 1)**  
+I begin by cleaning raw inputs using OpenRefine, which handles messy datasets like inconsistent date formats or missing values. For text-heavy work, I run a Python script with spaCy to lemmatize content and remove stop words — a process that cuts processing time by 30% compared to manual cleanup. I store cleaned data in CSV files with strict column naming conventions (e.g., `document_id`, `content`, `category`) to prevent downstream errors.
+
+**Model Selection and Training (Step 2)**  
+I select pre-trained models from Hugging Face Hub based on task requirements — like `distilbert-base-uncased` for text classification or `resnet50` for image analysis. Training occurs on my local machine with 32GB RAM, capped at 10 epochs to keep compute time under 2 hours per model. I use Weights & Biases to log metrics, ensuring each run stays within predefined boundaries (e.g., loss < 0.15) before considering the model ready.
+
+**Integration and Validation (Step 3)**  
+Deployment happens through FastAPI, creating lightweight endpoints that return JSON responses. Every model undergoes 100+ test cases using pytest, targeting 95%+ accuracy on standard benchmarks like GLUE or ImageNet. I run these tests weekly, not daily, to avoid over-optimization — this deliberate pacing prevents "tweaking fatigue" that often derails workflows.
+
+**The Honest Trade-Off**  
+My biggest limitation is model interpretability: I prioritize simpler models like logistic regression when explainability is critical, accepting 10-15% lower accuracy versus complex transformers. This means I sacrifice some precision for transparency — vital when clients need to understand *why* a decision was made, not just the outcome. I’d rather have a clear 85% accurate model than a black-box 95% one that requires hours of explanation.
+
+This workflow endures because it avoids chasing shiny objects. The tools I rely on — OpenRefine, spaCy, Hugging Face, FastAPI — are open-source, well-documented, and actively maintained without drastic version jumps. By focusing on repeatable steps rather than fleeting trends, I’ve built a system that delivers consistent value without needing constant reinvention. The real strength isn’t in the technology — it’s in the discipline to stick to what works.
