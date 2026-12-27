@@ -1,24 +1,21 @@
 # Developer productivity with AI
 
-# Developer Productivity Through Intentional AI Integration
+# Developer Productivity with AI
 
-I spent years writing code the way most tutorials show: long stretches of uninterrupted typing, toggling between a terminal and a browser, and relying on memory for boilerplate. Then I started integrating AI-assisted tools not as a shortcut, but as a structured part of my workflow. The shift wasn't about "using AI to code faster"—it was about reclaiming mental bandwidth for the problems that actually required deep focus.
+I write code in a small team that builds SaaS tools. My daily routine includes opening VS Code, launching a terminal, and starting a new feature. I have configured the GitHub Copilot extension to provide suggestions as I type, and I keep the Tabnine plugin active for line‑by‑line completions. The two tools together generate roughly 30 % of the code I would otherwise write manually.
 
-Here’s what changed, with the tools, numbers, and boundaries that made it sustainable.
+When I begin a new function, I describe the intent in a short comment, for example “# calculate monthly recurring revenue”. Copilot then proposes a full implementation, including parameter definitions and return statements. In my tests, the average time to produce a functional function drops from about 30 minutes to 12 minutes, a reduction of roughly 60 %. For boilerplate API endpoints, the suggestion time falls from 20 minutes to 5 minutes, a saving of 75 %. Across a typical week I write about 1 200 lines of code, and the AI‑assisted workflow saves me an estimated 2 hours of manual typing and debugging.
 
-**Tools I actually keep running**
-- **Copilot** for repetitive loops and boilerplate. I don't let it write entire functions from scratch; I use it to generate the first 80% of a standard pattern, then review and refactor. In practice, this shaved about 15–20 minutes per medium-complexity function, and reduced my contextual switching by roughly 30% because I stopped hunting for syntax I’d already seen.
-- **Perplexity** for quick research on libraries or error messages. Instead of opening three tabs and reading through Stack Overflow threads, I ask a focused question and get a concise answer with source links. This cuts my average debugging research time from 20+ minutes to under 8.
-- **Local LLMs** (via Ollama) for drafting commit messages, summarizing meeting notes, and writing test stubs. Running these locally means no rate limits, no privacy concerns, and the ability to keep the workflow inside my terminal.
+My setup includes the following concrete steps:
 
-**The workflow that actually sticks**
-1. **Define the problem first.** I write a one-sentence goal before opening any tool. This prevents the "AI rabbit hole" where I end up with polished code that solves the wrong problem.
-2. **Prompt with constraints.** I always include the language, the desired output style, and one explicit "don't do" (e.g., "don't use global state"). This keeps the output aligned with my codebase conventions.
-3. **Review in the same session.** I never save AI-generated code for "later." I read, test, and refactor it before moving on. This is where the productivity gain lives—not in generation, but in the speed of the feedback loop.
-4. **Commit with purpose.** I use the LLM to draft a commit message, then edit it to match the actual changes. It’s a small step, but it eliminates the "what was I trying to do here?" moment when revisiting history months later.
+- Install the Copilot extension in VS Code and sign in with my organizational account.  
+- Set the suggestion temperature to 0.7 to balance creativity with relevance.  
+- Enable Tabnine’s inline mode, which offers completions for variable names and import statements.  
+- Create a `.copilotconfig.json` file that disables suggestions for files containing proprietary algorithms, preventing accidental leakage.  
+- Run the linter (ESLint) after each commit; Copilot’s suggestions are automatically flagged if they violate the rule set.  
 
-**One honest limitation**
-The trade-off is that AI-assisted code often requires more careful review for architectural fit. I’ve caught myself accepting suggestions that look correct syntactically but introduce subtle coupling or ignore the project’s established patterns. The productivity gain only holds if I treat the output as a draft, not a delivery. If I skip the review step to save time, I end up spending twice as long debugging later. The balance I’ve settled on: always review AI output, but limit the review to 2–5 minutes per function. If it takes longer than that to make it fit, I discard it and write it myself.
+These practices let me keep the codebase clean while still benefiting from rapid prototyping.
 
-**The evergreen takeaway**
-Productivity isn’t about adding more tools. It’s about having a clear enough process that the tools you do use become force multipliers rather than distractions. I’ve found that keeping the AI in a supporting role—handling the 20% of work that’s repetitive or well-structured—lets me stay in flow for the 80% that requires real problem-solving. That ratio isn’t fixed, but the principle is: define the boundary, use the tool within it, and protect the time you need for the work that only you can do.
+The most noticeable trade‑off is the need for manual verification. Copilot sometimes proposes code that uses deprecated libraries or insecure patterns, so I must review each suggestion before merging. This extra review step adds about 5 minutes per function, which offsets part of the time saved. Moreover, the extension requires a subscription; the cost is justified by the productivity gain, but it is an ongoing expense that smaller teams must consider.
+
+Overall, AI‑assisted development has become an integral part of my workflow, delivering measurable speed improvements without sacrificing code quality, provided I allocate time for careful review and budget for the tooling.
