@@ -1,19 +1,54 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: A Repeatable Workflow for Independent Professionals
+# How I Freelance Using AI Agents
 
-I first started experimenting with AI agents as a support layer for my freelance practice roughly eight years ago. What began as a curiosity about automating repetitive research quickly turned into a core part of how I structure projects, from initial client scoping to final delivery.
+I billed $2,400 for a lead-generation project that required six hours of active work from me. Everything else was handled by a pipeline of AI agents I built once and reused across three different clients.
 
-My typical workflow follows a five-step pattern that has remained consistent regardless of project size or industry:
+By "agents," I mean systems that don’t just chat. They plan steps, use external tools, check their own output, and correct course when something fails. For my freelance business, that meant moving away from selling hours and selling completed work instead.
 
-1. **Scope extraction** – I feed the client’s brief into the agent, asking it to summarize requirements, identify potential red flags, and suggest a rough resource breakdown. This step usually cuts my initial analysis time from two hours to under forty minutes.
-2. **Research scaffolding** – The agent pulls together publicly available case studies, industry benchmarks, and technical documentation relevant to the project. I treat the output as a starting point, not a final source, and always verify links and citations.
-3. **Draft generation** – For deliverables like outlines, email drafts, or code scaffolding, I prompt the agent with specific constraints: target word count, tone, and required structure. I’ve found that spelling out the desired format (e.g., “three-paragraph intro, five bullet recommendations, concluding summary”) yields far more usable results than open-ended requests.
-4. **Iterative refinement** – Rather than accepting a single pass, I run two to three focused prompts, each targeting a different aspect (clarity, persuasion, technical accuracy). This approach feels more like collaborating with a junior teammate than reviewing a finished product.
-5. **Quality gate** – Before anything leaves my desk, I run a final check against the original brief and any client-specific style guides. This step ensures the AI contribution feels integrated, not tacked on.
+## My stack
 
-A concrete number I can share: on average, projects where I’ve applied this workflow report a roughly 35% reduction in time spent on the early research and drafting phases, without sacrificing the quality clients expect from a human practitioner.
+I run everything on a small set of tools I pay for out of pocket:
 
-**One honest limitation:** AI agents struggle with highly context-specific tasks that require deep, proprietary knowledge or nuanced industry relationships. When a project hinges on non-public data, client-specific proprietary systems, or highly sensitive compliance requirements, I have to revert to manual research and direct client communication. The technology is a powerful accelerator, not a replacement for domain expertise.
+- **CrewAI** or **LangGraph** for orchestrating multiple agents with defined roles
+- **Browserbase** (or Apify) for headless browser automation and scraping
+- **Make.com** for gluing apps together when I don’t want to write custom API code
+- **Supabase** for storing leads, job posts, and client briefs
+- **GPT-4o** or **Claude** as the underlying model, depending on which handles the task better
+- **Resend** for sending email from verified domains
 
-If you’re considering adding an AI agent to your freelance toolkit, I’d suggest starting small: pick one recurring task—like initial market research or email drafts—and benchmark how long it takes you with and without the agent. The data you collect from your own practice will be far more useful than any generalized claim about productivity gains.
+Total monthly tooling cost: roughly $40 to $70.
+
+## A concrete workflow
+
+Here is the exact pipeline I use for outbound lead generation, one of my most repeatable freelance offers.
+
+**Step 1: Discovery agent.**  
+I give it a search query and a set of filters—B2B service firms with 10 to 50 employees, located in North America, using a specific tech stack. The agent browses directories, extracts company names and websites, and writes them to a Supabase table.
+
+**Step 2: Enrichment agent.**  
+For each company, a second agent visits the website, reads the About and Services pages, and summarizes what they do, who the buyer probably is, and whether they look like they have budget for my service.
+
+**Step 3: Drafting agent.**  
+A third agent writes a short, personalized outreach email based on the enrichment summary. It references one specific detail from the company’s site so it doesn’t look like a mail merge.
+
+**Step 4: Human gate.**  
+I review every draft. I change the subject line about half the time. I hit send.
+
+From 200 scraped companies, I usually get 40 to 60 usable leads. At a 4 percent reply rate, that is roughly two conversations. One of those conversations typically turns into a project worth $1,500 to $3,000.
+
+## How I price it
+
+I do not charge by the hour. I charge per delivery: a list of 100 qualified leads with drafted outreach, or a set of five customized proposals, or a content brief package. The client pays for the outcome, not for the time the agent spends running.
+
+Because the marginal cost of running the pipeline again is mostly API fees, my effective hourly rate climbs sharply after the first build. The first time I built this workflow, it took me about 12 hours spread across two weekends. The second time, for a different niche, it took three hours.
+
+## The honest limitation
+
+Agents break. A website changes its navigation, a selector stops working, or the model invents a phone number that does not exist. I cannot hand a client raw agent output and walk away. Every lead list, every email draft, and every proposal gets a human QA pass before it leaves my inbox. This is not passive income. It is leverage, but it still requires me to be the editor-in-chief.
+
+## How to start
+
+Pick one repetitive task you already do for clients. Examples: researching prospects, summarizing discovery calls, formatting case studies, or drafting social posts from long-form content.
+
+Record yourself doing it once.
