@@ -32,13 +32,11 @@
   "last_commit": "62e47baab48990e5e99ea77fc2e396cc00b9ad3c",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI agents",
-    "until": 1798351212.9637473,
-    "started_by": "bluesky",
+    "topic": "\u0911\u0938\u094d\u091f\u094d\u0930\u0947\u0932\u093f\u092f\u093e \u092c\u0928\u093e\u092e \u0928\u094d\u092f\u0942\u091c\u0940\u0932\u0948\u0902\u0921",
+    "until": 0,
+    "started_by": "wordpress",
     "used_by": [
-      "bluesky",
-      "devto",
-      "hashnode"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -120,7 +118,8 @@
     "pill-designed-to-remove-radioactive-metals-well-tolerated-in": 1798328943.8145077,
     "roughly-here-finds-where-you-are-from-network-delay-alone": 1798329336.8987403,
     "designing-a-streaming-folder-vault-in-python-key-commitment-": 1798329593.445656,
-    "intelligence-now-at-a-premium-why-ai-companies-are-reserving": 1798334999.3164263
+    "intelligence-now-at-a-premium-why-ai-companies-are-reserving": 1798334999.3164263,
+    "ai-agents": 1798335170.8047636
   },
   "warmup": {
     "last_run": "2026-12-27 00:36",
