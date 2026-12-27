@@ -50,11 +50,11 @@
   "last_commit": "7d711bbafcdae81264dae377bdb262031186e2a1",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI is done waiting for your prompts, heralding a new era - Axios",
+    "topic": "ahmedabad temperature",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -121,7 +121,8 @@
     "no-remedy-no-autonomy-the-revocability-gap-in-india-s-ai-gov": 1798389305.8516011,
     "ndmc-introduces-ai-education-programme-for-school-students-t": 1798389419.8810287,
     "asahi-linux-progress-linux-7-4": 1798389533.5955286,
-    "ai-is-done-waiting-for-your-prompts-heralding-a-new-era-axio": 1798389919.813073
+    "ai-is-done-waiting-for-your-prompts-heralding-a-new-era-axio": 1798389919.813073,
+    "ahmedabad-temperature": 1798390296.3320303
   },
   "warmup": {
     "last_run": "2026-12-27 16:25",
