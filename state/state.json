@@ -34,14 +34,14 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Automation tips",
-    "until": 1798431741.0501976,
+    "until": 0,
     "started_by": "bluesky",
     "used_by": [
-      "bluesky"
+      "bluesky",
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "ai-is-killing-jobs-just-not-in-the-way-we-expected-careers-l": 1798323842.471928,
     "ask-hn-what-is-with-the-whole-stop-reading-code-posts": 1798324342.501642,
     "banking-cyber-attacks": 1798324729.463987,
     "the-bitter-lesson-of-biology-compute-doesn-t-always-win": 1798326230.0756972,
@@ -109,7 +109,8 @@
     "infosys-enterprise-ai-world-tour-canada-infosys": 1798409000.9468718,
     "ai-debt-insurance-cost-surges-to-record-level-financial-time": 1798409235.2064118,
     "my-ai-wrote-a-tutorial-i-trashed-it-and-started-over-ai": 1798409804.9206276,
-    "how-i-made-47-000-in-one-week-selling-ai-powered-invoice-tem": 1798410016.294111
+    "how-i-made-47-000-in-one-week-selling-ai-powered-invoice-tem": 1798410016.294111,
+    "automation-tips": 1798410556.3690865
   },
   "warmup": {
     "last_run": "2026-12-27 22:22",
