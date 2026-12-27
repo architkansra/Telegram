@@ -1,54 +1,46 @@
 # AI tools for passive income
 
-# AI-Powered Passive Income: A Step‑by‑Step Blueprint
+# Building a Passive-Income Pipeline with AI Tools
 
-I have built a modest stream of passive income by automating content creation and distribution with a handful of AI tools. Below is the exact workflow I use, the tools involved, the numbers I track, and the single trade‑off I accept.
+I run a small portfolio of digital products and content sites that earn money while I sleep. The engine behind most of it is a stack of AI tools I assembled through trial and error. This is how I put it together, what it actually costs, and where it falls short.
 
-## 1. Choose a evergreen niche  
-I focus on “how‑to” guides that solve common problems (e.g., budgeting, basic coding, home gardening). The topic is timeless, so the content continues to attract search traffic long after it is published.
+## The stack I use
 
-## 2. Create a prompt template  
-I write a prompt that instructs the model to produce a 1,200‑word article with a clear structure:
+I rely on a handful of specific tools rather than chasing every new release. My current stack looks like this:
 
-```
-Write a 1,200‑word article for beginners about [topic].  
-Include an H1 title, three H2 sections, and a conclusion.  
-Use a friendly tone, avoid jargon, and cite no more than two sources.  
-Output only the article text.
-```
+- **Research and outlining:** Perplexity. I use it to find source material and structure long-form articles.
+- **Writing:** Jasper and Copy.ai for first drafts. I never publish raw output; I rewrite every paragraph.
+- **Images:** Midjourney for featured images and social graphics.
+- **Voiceover:** ElevenLabs for turning written content into audio versions.
+- **Automation:** Make.com to connect content publishing to email and payment systems.
+- **Sales and delivery:** Gumroad for digital products and Stripe for recurring subscriptions.
 
-I keep the template in a plain‑text file and reuse it for each new article.
+Total tooling cost runs about $120 per month.
 
-## 3. Generate the content  
-I use the OpenAI API (GPT‑3.5‑turbo) via a simple Python script. The cost is roughly $0.02 per 1,000 tokens, and a 1,200‑word article costs about $0.03. My script:
+## The workflow
 
-1. Reads the prompt template and inserts the topic.  
-2. Calls the API with a temperature of 0.7 for balanced creativity.  
-3. Saves the response to a markdown file named `YYYY-MM-DD‑[topic].md`.
+I follow the same sequence for every income stream:
 
-I run the script on a $5‑per‑month GPU instance (AWS EC2 t3.micro) that can generate 10 articles per hour, so I typically produce 80 articles each day.
+1. **Pick a narrow niche.** Broad topics like "productivity" are too competitive. I target something specific, such as Notion templates for freelance bookkeepers or Excel macros for e-commerce inventory.
+2. **Generate the core asset.** I write a guide, record a short course, or build a template. AI handles the first draft and image generation; I handle the editing and quality check.
+3. **Create supporting content.** From one long guide, I spin off five short articles, three audio versions, and a set of social images. This multiplies distribution without multiplying effort.
+4. **Publish and gate.** Free content goes on a blog or newsletter to attract search traffic. The full template or course sits behind a payment wall.
+5. **Automate delivery.** When someone buys, Make.com sends the file, adds the email to my list, and logs the sale in a spreadsheet. I do not touch individual transactions.
 
-## 4. Automate publishing  
-I connect the script to a WordPress site using the WP‑CLI `wp post create` command. The markdown file is converted to HTML automatically, and the article is published without manual intervention. I have set up a Zapier “Zap” that watches the folder where the script writes files and triggers the CLI command.
+## What the numbers look like
 
-## 5. Monetize the traffic  
-The site runs Google AdSense, which serves display ads based on the article’s content. After the initial indexing period, I see an average earnings of $2.50 per 1,000 page‑views. With an average of 5,000 page‑views per article, each piece generates roughly $12.50 per month. I also add affiliate links (Amazon, ShareASale) within the content; a typical conversion yields $5 per sale, and I usually close one sale per 20 articles.
+I publish roughly eight pieces of content per week across my sites. Each piece takes about 45 minutes from research to publish. A single article typically earns between $2 and $6 per 1,000 page views from display ads and affiliate links combined.
 
-## 6. Review and edit  
-The only limitation I accept is the occasional factual inaccuracy or outdated reference that the model may produce. I schedule a weekly 30‑minute review where I scan the most popular articles (those with over 1,000 page‑views) and correct any errors. This manual step is the trade‑off: a small amount of ongoing oversight is required to maintain quality.
+My best-performing digital product sells for $29. It required about 12 hours of total work to build, including AI-assisted writing and design. In an average month it moves between 40 and 60 units with no additional promotion. That is roughly $1,200 to $1,700 per month from one asset.
 
-## 7. Scale the system  
-Because the generation and publishing steps are fully automated, I can scale by adding more topics. Adding a new niche only requires a new prompt entry and a one‑time keyword list. The cost per article remains constant, and the revenue per article grows as the site’s authority increases.
+Across three products and two content sites, the portfolio brings in low four figures per month. It is not life-changing money, but it covers my tooling costs and then some.
 
----
+## The honest trade-off
 
-**Summary of concrete details**
+The biggest misconception is that this is passive from day one. The upfront work is real. I spent roughly 60 hours building the first pipeline before it earned its first dollar. AI speeds up production, but it does not remove the need for editorial judgment, niche selection, or customer support. If you stop maintaining the automation or let content quality slip, income drops within weeks.
 
-- **Tool**: OpenAI GPT‑3.5‑turbo API, $0.02 per 1,000 tokens.  
-- **Compute**: $5/month GPU instance, 10 articles/hour.  
-- **Content length**: 1,200 words per article, ~30 minutes to generate.  
-- **Publishing**: WP‑CLI via Zapier, zero manual clicks.  
-- **Monetization**: AdSense $2.50 per 1,000 page‑views + affiliate $5 per sale.  
-- **Limitation**: Need weekly manual review to correct AI‑generated inaccuracies.  
+## What I would do differently
 
-By following these steps, you can create a self‑sustaining stream of passive income that continues to earn long after the initial setup. The system is fully automatable, the numbers are transparent, and the only
+If I were starting over, I would build one product first instead of three sites at once. I would also spend more time learning Make.com earlier; manual email delivery ate up an entire weekend that automation could have saved in ten minutes.
+
+AI tools are force multipliers, not income guarantees. They work best when you treat them as part of a production line, not a magic button.
