@@ -1,57 +1,35 @@
 # AI agents tee design
 
-# AI Agents Tee Design
+# Designing AI Agent T‑Shirt Graphics for an Automated Earning System
 
-## Overview  
-I design tee graphics using AI agents as the core creative engine. The process blends prompt engineering, automated generation, and manual refinement to produce market‑ready artwork that can be printed on demand.
+I begin each design cycle by defining a clear visual theme and a short list of keywords that capture the mood I want to convey. For example, I might choose “retro futurism,” “minimalist mountain,” or “abstract geometry” and note the primary colors—navy, teal, and gold.
 
-## Tools I Use  
-- **Midjourney** (v5) for rapid concept generation  
-- **Stable Diffusion** (XL 1.0) for style‑specific tweaks  
-- **Adobe Photoshop** (2023 edition) for pixel‑level edits  
-- **Canva** (Pro) for layout and export formatting  
-- **Printful** for final product integration  
+**Step 1 – Prompt creation in Midjourney**  
+I write a concise prompt that includes the theme, style, and color constraints. A typical prompt looks like:  
 
-## Step‑by‑Step Workflow  
+```
+/imagine prompt: retro futurism, sleek vector lines, navy teal gold palette, t‑shirt graphic, high contrast, clean edges --v 5 --ar 2:3
+```  
 
-1. **Define the brief**  
-   - Target audience: niche hobbyists (e.g., “retro gaming fans”)  
-   - Desired color palette: 3‑color scheme, HEX values #1A1A1A, #E63946, #F1FAEE  
-   - Word count limit for prompts: 150 characters  
+I run the prompt five times, then ask the bot to generate eight variations of each, ending up with roughly 40 images. I spend about 25 minutes per batch, adjusting the wording only when the output consistently misses the intended silhouette.
 
-2. **Gather reference material**  
-   - Collect 8–10 high‑resolution images (300 DPI) that capture the visual mood.  
-   - Save them in a folder named “Reference_Images” on my local drive.  
+**Step 2 – Selection and upscaling**  
+From the 40 images, I pick the two strongest candidates and request an upscale to 2× resolution. This gives me a 4500 × 5400 pixel file, which I set as the base canvas size for print‑ready output at 150 DPI.
 
-3. **Craft the prompt**  
-   - Example: “Minimalist line art of a vintage cassette tape, clean vector style, limited to three colors #1A1A1A #E63946 #F1FAEE, centered composition, no background”.  
-   - Keep the prompt under 150 characters to stay within token limits.  
+**Step 3 – Refinement in Photoshop**  
+I import the upscaled PNG into Photoshop. Here I perform three concrete edits:  
 
-4. **Generate variations**  
-   - Run the prompt in Midjourney, requesting 4 image variations.  
-   - Average generation time: 6–8 seconds per image.  
-   - Select the two strongest candidates based on composition and color balance.  
+1. **Color tweak** – I use the “Selective Color” adjustment to shift the teal to a more vibrant hue, matching the exact Pantone 322 C value I use for branding.  
+2. **Background removal** – With the “Select Subject” tool I isolate the graphic, then apply a layer mask to eliminate any stray pixels.  
+3. **Vector conversion** – I trace the main shapes with the Pen tool and convert them to Smart Objects, ensuring the final file stays crisp at any size.
 
-5. **Refine in Photoshop**  
-   - Open the chosen PNG at 1080 × 1080 px, 300 DPI.  
-   - Use the Pen tool to isolate the main element, then apply a layer mask to remove unwanted artifacts.  
-   - Adjust contrast using Curves (increase 15 % for deeper blacks).  
+**Step 4 – Layout and text placement in Canva**  
+I open the refined PNG in Canva and set the canvas to the final print dimensions (12 × 14 inches). I add a bold headline using the “League Spartan” font, set at 48 pt, and align it to the upper third of the design. I also insert a small tagline at the bottom, sized to 24 pt, and adjust the spacing so the text does not overlap critical visual elements.
 
-6. **Prepare for print**  
-   - Export the final design as a PNG with transparent background.  
-   - Verify file size: under 5 MB to meet Printful’s upload limits.  
+**Step 5 – Export and upload**  
+Finally, I export the design as a PNG with a transparent background at 300 DPI. The file size stays under 5 MB, which satisfies the upload limits of most print‑on‑demand services such as Printful or Teespring. I then upload the file, select the garment style (a unisex cotton tee), and set the price point.
 
-7. **Upload to Printful**  
-   - Choose the “Classic Unisex T‑Shirt” product.  
-   - Set the print area to 12 × 12 inches, centered.  
-   - Review the mockup; adjust placement if needed (drag the PNG to align with the shirt’s seam line).  
+**One honest limitation**  
+The AI sometimes introduces subtle copyrighted motifs—like recognizable character silhouettes or trademarked patterns—into the generated images. Detecting and manually removing these elements can add 10–15 minutes per design, and there is a risk that the final product may still trigger a takedown if the offending element is not fully cleared. This trade‑off between speed and legal safety means I must allocate extra time for a thorough visual audit before the design goes live.
 
-8. **Publish and monitor**  
-   - Publish the product listing.  
-  - Track sales velocity; aim for at least 2 orders per week to justify the design investment.  
-
-## Honest Limitation  
-The primary trade‑off is **brand consistency**. AI‑generated concepts can vary dramatically in style, making it difficult to maintain a cohesive visual identity across a product line. I compensate by creating a master style guide and manually adjusting each design in Photoshop, which adds 30–45 minutes of work per artwork.  
-
-## Why This Works  
-By combining fast AI generation with precise manual editing, I achieve a balance of creativity and control. The workflow is repeatable, scalable, and produces print‑ready files without relying on dated trends or time‑bound references, ensuring the content remains relevant whenever it is accessed.
+Overall, the process blends rapid AI generation with deliberate manual polishing, delivering a scalable workflow that keeps the creative pipeline moving while respecting the practical constraints of print production and intellectual‑property safety.
