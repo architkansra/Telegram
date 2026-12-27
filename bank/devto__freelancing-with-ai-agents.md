@@ -1,61 +1,73 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: How I Divide Client Work Between Myself and Automation
+# How I Sold My First AI Agent Freelance Project for $2,400 (And What I'd Do Differently)
 
-I use AI agents to handle the repetitive parts of client projects so I can focus on the parts that require judgment. One client needed 400 competitor product pages scraped, cleaned, and formatted into a pricing spreadsheet. In the past, that would have been two days of manual copy-pasting. Now I spin up an agent, review the output, and deliver the file in an afternoon.
+I started selling AI agent work the same way I started selling regular automation work: by fixing one annoying problem for one boring business.
 
-Here is how I split the work, what tools I use, and where I draw the line.
+The client was a regional property management company with about 140 units. Their leasing team was drowning in email. Inquiries about availability, pet policies, application status, parking — the same twenty questions, hundreds of times a week. They had a shared inbox and three people triaging it manually.
 
-## What I mean by "agent"
+I offered to build an agent that triaged incoming emails, drafted replies, and routed edge cases to a human. Fixed price: $2,400. Delivery: two weeks. That project became the template for everything I sell now.
 
-I do not mean a chatbot that answers questions. I mean software that can take a goal, break it into steps, use tools, and produce a file or send a message without me clicking every button. The agent plans the steps; I provide the goal, the credentials, and the final review.
+Here's the playbook, the tools, and the one trade-off I underestimated.
 
-## My stack
+## What "AI Agent" Means to a Client (Not to You)
 
-I keep the toolbox small so I am not spending more time managing automation than doing billable work.
+When you say "agent" to a developer, they picture tool-calling, memory, planning loops. When a client says "agent," they picture a worker that does a job without being watched. The gap between those two expectations is where most freelancer projects die.
 
-- **Cursor** with GitHub Copilot for writing and refactoring code
-- **n8n** for self-hosted workflow automation (scraping, API calls, email triggers)
-- **Perplexity** for research that requires citations
-- **Puppeteer** for browser automation when a site has no API
-- **OpenAI API** (GPT-4 class models) for reasoning inside agent loops
+So I stopped selling agents. I sell outcomes: "Your inbox triage time drops from 15 hours a week to 2." The word "agent" appears in the proposal as an implementation detail, not the headline.
 
-I cap my monthly agent API spend at $300 and bill clients a flat automation fee on top of my project rate. That way the client pays for the result, not for my token usage.
+This framing matters because it sets the acceptance criteria. The client doesn't care whether I used LangChain or a bash script. They care that the leasing team spends less time on email and doesn't miss inquiries.
 
-## The workflow I use on every project
+## The Stack I Actually Use
 
-### Step 1: Decide what is agent work and what is human work
+I've tried a lot of frameworks. Here's what survived contact with paying clients.
 
-Before I write a single line of automation, I list every task in the project and mark it:
+**Orchestration:** n8n for the plumbing, plus a small Python service for anything n8n can't handle cleanly. n8n's visual workflow makes it easy to hand off to the client later — and handoff is a selling point. Clients love the idea that they can see the workflow.
 
-- **Agent**: data collection, formatting, first drafts, summarizing long documents, generating test data
-- **Human**: client interviews, final quality checks, architectural decisions, anything that touches production code or legal documents
+**Model:** Claude Sonnet for anything requiring judgment (classification, drafting). GPT-4o-mini for high-volume, low-stakes tasks like extracting structured fields from emails. I route between them based on cost. A triage agent doing 500 emails a day on Sonnet alone costs roughly $18/day. Routing the simple stuff to mini cuts that to about $4/day.
 
-If a task requires empathy, negotiation, or a signature, I do it myself. If it requires moving information from point A to point B, I consider an agent.
+**Vector store:** Qdrant, self-hosted on a $6/month VPS. I only use it when the agent needs to answer questions grounded in the client's documents — lease agreements, FAQs, pricing sheets. For pure triage work, no retrieval needed.
 
-### Step 2: Build the agent with a narrow scope
+**Observability:** Langfuse for trace logging. Non-negotiable. Clients will ask "why did the agent say X to this person?" and you need an answer that isn't "I don't know."
 
-I never tell an agent to "do my freelancing." I give it one job. For the competitor pricing project, the agent did this:
+**Deployment:** Docker Compose on a single VPS. No Kubernetes, no serverless cold starts. Most clients need one agent running 24/7, not a distributed system.
 
-1. Read a list of URLs from a Google Sheet.
-2. Visit each URL and extract product name, price, and availability.
-3. Save each record to a CSV.
-4. Flag any page where the price selector failed so I could fix it manually.
+Total infrastructure cost for a typical client: $15–$40/month. I bill a flat $50/month maintenance retainer on top of the build fee. That's the recurring revenue.
 
-The whole script was under 120 lines. It took me two hours to write and test. It saved roughly twelve hours of manual work across the engagement.
+## The Project Structure That Works
 
-### Step 3: Review before delivery
+I scope every project the same way now. Deviation from this structure is where scope creep lives.
 
-I never send agent output straight to a client. I open the CSV, spot-check ten random rows, and compare them against the live sites. If the error rate is above 5 percent, I rewrite the selector and run it again.
+**Week 1: Discovery and a "shadow mode" build.**
+I spend two days collecting real examples — actual emails, actual documents, actual edge cases. Not sanitized samples. Real ones, with names redacted. Then I build the agent to run in shadow mode: it reads the inbox, drafts replies, but sends them to a review queue instead of to customers. The client reviews 200 drafts and flags errors.
 
-This review step is non-negotiable. Agents hallucinate prices, misread tables, and break when a website changes its HTML structure. My name is on the deliverable, not the agent's.
+**Week 2: Tightening and cutover.**
+I fix the failure modes from shadow mode. Usually 80% of errors come from 3-4 edge cases I didn't anticipate — a tenant asking about a specific unit number format, a vendor invoice disguised as a maintenance request. Then cutover: agent sends, human spot-checks 10% of outbound for two weeks.
 
-### Step 4: Price for value, not hours
+The acceptance test is simple: the client measures triage time before and after. If it didn't drop by at least 60%, I keep working at no extra charge until it does. I've only had to invoke that clause once.
 
-Because agents compress time, hourly billing works against me. If a task used to take twenty hours and now takes two, charging by the hour penalizes efficiency.
+## Pricing
 
-I switched to flat project fees with an explicit "automation setup" line item. For example:
+I charge fixed price, not hourly. Hourly incentivizes me to be slow and the client to micromanage. Fixed price makes me efficient and gives the client predictability.
 
-- Lead list build and enrichment: $1,200 flat
-- Content research and first-draft outlines: $800 flat
-- Custom scraper and data delivery: $1,
+- Simple triage agent (classification + draft + route): $1,800–$2,400
+- Agent with retrieval over client documents: $3,000–$4,500
+- Multi-step agent (e.g., qualifies lead → checks calendar → books meeting): $4,500–$7,000
+
+I scope a project by counting the number of distinct decision branches the agent has to handle. Under 10 branches: simple tier. 10–25: mid. Over 25, I push back and ask the client to narrow the scope, because that's a product, not a freelance project.
+
+## Finding Clients
+
+I don't do cold outreach about "AI." I do cold outreach about the specific pain: "I noticed your contact form still says 'we'll respond within 2 business days.' Most property managers I talk to are drowning in email." That converts at maybe 4%. Generic "I build AI agents" emails convert at near zero.
+
+The best source of clients has been my own existing network of small business owners. Not tech people. Plumbers, landlords, clinic administrators, agency owners. They have repetitive communication work and no engineering team. They also have budgets — $2,000 for something that saves 15 hours a week is an easy yes.
+
+## The Honest Trade-Off
+
+Here's what I underestimated: **agent reliability degrades quietly.**
+
+A traditional script breaks loudly — exception, crash, alert. An agent can drift. The model updates, the client's email patterns shift, a new edge case appears, and accuracy slides from 94% to 87% over six weeks without anyone noticing until a tenant gets a wrong answer and complains.
+
+My fix is unglamorous: weekly eval runs. Every Monday, I run 50 real recent emails through the agent and compare against human labels. If accuracy drops below 90%, I investigate. This takes me about 45 minutes per client per week. For a client paying $50/month maintenance, that's not profitable labor.
+
+So the real trade-off:
