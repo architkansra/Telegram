@@ -1,58 +1,25 @@
 # Automation side hustles
 
-# I Sell Small Automations to Local Businesses
+# I Sell Automated Lead Routing as a Side Hustle
 
-The first automation I sold took me forty-five minutes to build and earned me $350.
+I started selling automation setups because I was tired of trading hours for dollars on freelance platforms. Instead of writing articles or designing graphics, I build one boring workflow once and charge a setup fee plus a monthly retainer to keep it running.
 
-A neighborhood roofing company was manually copying new leads from their website contact form into a spreadsheet, then emailing each lead a PDF price list. I connected their form to Google Sheets, added an automatic email trigger, and moved on. That single workflow paid for my entire automation tool stack for the year.
+The specific service I sell is lead routing. A small business has a contact form on their website. Right now, someone manually opens each submission, copies the details into a spreadsheet, and emails the right salesperson. I replace that with an automated system that captures the form, qualifies the lead, and delivers it to the correct person without human intervention.
 
-Here is how I run this side hustle, the tools I use, and the trade-off I accept every month.
+Here is the exact stack I use:
 
-## The model
+- Typeform for the intake form
+- Make.com for the workflow logic
+- Airtable as the lead database
+- Gmail for outgoing notifications
+- Slack for instant alerts to the sales team
 
-I do not build custom software. I sell small, repeatable automations that connect tools a business already pays for. The client keeps their existing apps; I just make them talk to each other so someone stops doing manual data entry.
+The workflow looks like this. When someone submits the Typeform, Make.com receives the payload via webhook. It checks the "budget" and "service type" fields. If the budget is above $5,000 and the service is SEO, the record goes to Airtable under the "Enterprise" view, and Make.com sends an email through Gmail to the senior account manager. It also posts a message to a dedicated Slack channel. If the lead is smaller, it routes to a junior salesperson instead. The entire scenario takes about four hours to build and test.
 
-My typical customers are service businesses with five to twenty employees: cleaning companies, landscapers, accountants, and boutique agencies. They have enough revenue to feel the pain of repetitive admin work, but not enough to hire a developer.
+My pricing is straightforward. I charge $350 to $500 for the initial setup, depending on how many routing rules are involved. Then I charge $75 per month for maintenance and monitoring. I currently manage four clients on this model, which brings in about $300 in recurring revenue each month plus occasional setup fees for new clients. I spend roughly five hours per month total across all four accounts, mostly checking that emails are delivering and that no records are stuck in the error queue.
 
-## My stack
+Finding clients is the part that takes the most time. I do not run ads. I look for businesses with contact forms that clearly have no automation behind them—I submit the form and see if a human replies within an hour. If the reply is slow or clearly manual, I send a Loom video showing their current submission and a screen recording of how the automation would handle it. I close about one in ten cold outreach attempts.
 
-I stick to three tools and rarely deviate:
+One honest limitation: automations break. A client changes a field name in their form, Typeform updates its API, or Gmail changes a sending limit, and the scenario stops. I do not charge for emergency fixes unless the client is on a higher-tier retainer, so I sometimes spend two unpaid hours fixing something that earns me $75 that month. I budget for this by pricing the initial setup high enough to absorb a few hours of future maintenance.
 
-- **Make.com** (or Zapier) for the workflow logic
-- **Airtable** or **Google Sheets** as the lightweight database
-- **Gmail** or **Outlook** for email triggers and outgoing messages
-
-When I need something those cannot handle, I add **Twilio** for SMS or **PDFMonkey** for generating documents. My total monthly tool cost stays under $60.
-
-## A concrete example
-
-A local bookkeeping client needed to do this every Monday:
-
-1. Download bank statements from a client portal as CSV files.
-2. Upload them to a folder.
-3. Manually match each transaction to a customer in Airtable.
-4. Email the customer a receipt.
-
-I built a Make scenario that watches the folder, parses the CSV, matches transactions by customer email in Airtable, and sends the receipt automatically. The setup took about six hours across two sessions. I charged $900 upfront and $120 per month for monitoring and fixes.
-
-## How I find and scope work
-
-1. **Pick one boring task.** I ask prospects: "What is the thing you or an employee does every week that feels like copying and pasting?" If they can show me the screen while doing it, it is usually automatable.
-2. **Record the manual process.** I record a short Loom video of the task being performed. I watch it twice and map every app, button, and data field.
-3. **Build with dummy data.** I never test with real customer records first. I create fake rows in Sheets and run the workflow five times before touching production data.
-4. **Handover with a screen share.** I walk the client through the finished automation, show them where to find error logs, and give them a one-page document explaining what each step does.
-
-## Pricing
-
-I use a two-part model:
-
-- **Setup fee:** $300 to $1,500, depending on how many apps are involved and whether I need to clean up their data first.
-- **Maintenance retainer:** $50 to $200 per month. This covers fixing broken connections, updating field mappings, and minor changes.
-
-Most of my active clients pay between $400 and $1,100 per month in combined fees. I cap my side-hustle load at four clients so it stays under fifteen hours a week.
-
-## The honest limitation
-
-Automations break. An API changes, a password expires, or a client adds a new column to their spreadsheet and the whole scenario stops. I spend roughly one day every month repairing existing workflows instead of building new ones. If you hate troubleshooting other people's tech at odd hours, this side hustle will frustrate you.
-
-## What I would do first
+If you want to start, pick one repetitive task you see small businesses doing manually. Build it for free for one friend or local business to use as a case study. Record a video of it working. Then sell the same setup to the next ten businesses with the same problem. The code does not care when you read this; the logic works the same in any year.
