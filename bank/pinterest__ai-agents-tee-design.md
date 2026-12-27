@@ -1,16 +1,37 @@
 # AI agents tee design
 
-# AI Agents Tee Design
+## AI Agents Tee Design
 
-I start by defining the visual theme for the tee, usually a concise phrase that captures the core idea. For example, “minimalist mountain silhouette with a bold sans‑serif tagline.”  
+I begin by selecting a generative AI agent that can produce high‑resolution graphics suitable for screen printing. My typical workflow uses Stable Diffusion XL, but Midjourney and DALL·E 3 work equally well.
 
-Next, I select an AI image generator that matches the desired style. I typically use **Stable Diffusion 2.1** with a **1024 × 1024** pixel canvas because the resolution balances detail and file size. I set the guidance scale to **7.5** and the inference steps to **30** to achieve crisp edges while keeping the generation time under two minutes per image.  
+**1. Set the canvas**  
+I create a 512 × 512 pixel canvas at 300 DPI. This resolution translates to a 4000 × 4000 pixel file when upscaled, giving enough detail for a 12 × 12 inch print without pixelation.
 
-I then run **five** variations, each with a different seed value, to explore stylistic range. After the outputs appear, I open the best candidate in **Adobe Photoshop CC 2023**. I crop the image to a **3:1** aspect ratio (e.g., 3000 × 1000 px) to fit standard tee printing templates. I increase the contrast by **+15** and apply a subtle **sharpen** filter (radius 0.5 px) to enhance the silhouette’s definition.  
+**2. Craft the prompt**  
+The prompt is deliberately specific to avoid vague results:  
+```
+"minimalist pine tree silhouette, bold black outline, three solid colors (forest green, sky blue, sunrise orange), flat 2D style, no shading, suitable for screen printing on a cotton tee"
+```  
+I include the color count and the intended printing method because the agent interprets those constraints directly.
 
-For the tagline, I choose a **Montserrat Bold** font at **120 pt** size, centered horizontally with a 100 px margin from the top edge. I convert the text to a vector shape and align it using the **Smart Guides** feature to ensure perfect centering.  
+**3. Configure the generation parameters**  
+- Steps: 30  
+- CFG scale: 7  
+- Seed: 12345 (kept for reproducibility)  
 
-To prepare the final file for print, I export the composition as a **PNG** with a transparent background at **300 dpi**. The resulting file size is approximately **4.2 MB**, which fits comfortably within most print‑on‑demand platforms’ upload limits.  
+These settings balance detail and speed, yielding a clean silhouette with crisp edges.
 
-**Limitation / trade‑off:**  
-The AI often produces generic mountain shapes that lack the unique texture I prefer, requiring manual tweaking in Photoshop. This extra step adds roughly **30 minutes** to the workflow, balancing speed against artistic individuality.
+**4. Generate and export**  
+After the agent finishes, I download the PNG with a transparent background. The file size is roughly 2 MB, which is manageable for further editing.
+
+**5. Refine in vector software**  
+I import the PNG into Adobe Illustrator and run the “Image Trace” function set to “High Fidelity Photo.” I then adjust the traced paths to simplify any overly complex curves that could cause banding on the shirt. The final vector file is saved as an AI file and also exported as an SVG for scalability.
+
+**6. Test the design**  
+I print a single shirt using a local screen‑printing service. The colors shift slightly from RGB to CMYK, so I tweak the palette in Illustrator, matching the CMYK values to the printed result.
+
+### Honest limitation  
+The AI often adds subtle texture or shading that looks great on a digital canvas but loses definition when the image is reduced to a small chest print. To counteract this, I manually simplify the silhouette, removing fine details that would blur at smaller sizes. This extra manual step adds time to the process.
+
+### Trade‑off  
+Spending additional hours refining the vector paths improves the design’s scalability and ensures consistent quality across different shirt sizes, but it delays the final delivery. Balancing the level of automation with manual polishing is the key trade‑off in this workflow.
