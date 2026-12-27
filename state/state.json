@@ -12,7 +12,7 @@
     "mastodon": 1798356048.6023796,
     "nostr": 1798349344.0963023,
     "pinterest": 1798363417.760082,
-    "medium": 1798343928.5291321,
+    "medium": 1798363417.760082,
     "telegram_channel": 1798352337.97646,
     "affiliate_deals": 1798352337.97646,
     "telegraph": 1798349344.0963023,
@@ -32,11 +32,14 @@
   "last_commit": "d4980c6224f1acedf22f63f433f38a7749df9d94",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI-powered hack hits over 50 Chinese payment firms, Caixin reports - ET Enterprise AI",
-    "until": 1798384636.583714,
-    "started_by": "telegraph",
+    "topic": "chief of army staff of the indian army",
+    "until": 1798361165.41038,
+    "started_by": "hashnode",
     "used_by": [
-      "telegraph"
+      "hashnode",
+      "devto",
+      "telegraph",
+      "mastodon"
     ]
   },
   "topic_blocklist": {
@@ -106,14 +109,13 @@
     "shah-rukh-khan-king-movie": 1798337840.4651744,
     "how-spotting-mistakes-in-an-ai-answer-could-be-a-new-study-h": 1798339183.9648,
     "apos": 1798341612.360492,
-    "cmg-to-unveil-new-ai-technologies-for-media-and-broadcasting": 1798359947.628802,
-    "ai-driven-cyberattacks-in-india-cut-across-sectors-in-2026-b": 1798362797.5481932
+    "cmg-to-unveil-new-ai-technologies-for-media-and-broadcasting": 1798359947.628802
   },
   "warmup": {
-    "last_run": "2026-12-27 09:23",
-    "spent": 16,
-    "queue_posts": 6,
-    "bank_posts": 3
+    "last_run": "2026-12-27 08:44",
+    "spent": 8,
+    "queue_posts": 1,
+    "bank_posts": 0
   },
   "posting_pause": false,
   "initial_fill_done": true,
