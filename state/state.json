@@ -1,18 +1,18 @@
 {
-  "update_offset": 965744075,
+  "update_offset": 965744079,
   "chat_id": null,
   "pending": [],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798389133.5512712,
-    "article": 1798377165.1007428,
+    "social": 1798400827.5113451,
+    "article": 1798400086.2321732,
     "devto": 1798384769.0591114,
-    "bluesky": 1798384769.0591114,
+    "bluesky": 1798400812.8435059,
     "hashnode": 1798387429.6881893,
     "mastodon": 1798389571.2459984,
     "nostr": 1798394718.4352703,
-    "pinterest": 1798381007.6016996,
-    "medium": 1798381007.6016996,
+    "pinterest": 1798400086.234097,
+    "medium": 1798400086.2356927,
     "telegram_channel": 1798387429.6881893,
     "affiliate_deals": 1798387429.6881893,
     "telegraph": 1798397067.9050748,
@@ -30,19 +30,17 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798386129.777095
   },
-  "last_commit": "03e69e3d0370f4edb67239873dd98e610c0db330",
+  "last_commit": "e4a1f951a113f3de3f374b0ad99c061605e21dc7",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "irandu vaanam box office collection",
+    "topic": "Earning online",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "bluesky",
     "used_by": [
-      "telegraph"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
-    "gmp-ai-in-2026-the-rulebook-started-to-arrive-and-the-first-": 1798313336.7621002,
-    "everyone-is-building-something-and-no-one-is-using-anything": 1798314258.3474202,
     "frontier-ai-arrives-in-laptop-sized-open-models-approximatel": 1798314650.9396176,
     "if-using-opus-5-6-check-your-projects-and-skills-with-a-diff": 1798315083.500112,
     "an-a-i-agent-did-my-holiday-shopping-it-mostly-saved-christm": 1798316707.7324564,
@@ -106,7 +104,13 @@
     "looking-back-why-workers-in-india-are-training-their-ai-robo": 1798398723.4401882,
     "india-ai-impact-summit-2026-showcases-youth-led-ai-innovatio": 1798399301.90334,
     "new-collision-attacks-on-sha-512": 1798399419.284423,
-    "irandu-vaanam-box-office-collection": 1798399712.217177
+    "irandu-vaanam-box-office-collection": 1798399712.217177,
+    "pulling-up-the-ladder-locking-down-the-future": 1798400189.039841,
+    "my-ai-wrote-a-tutorial-i-trashed-it-and-started-over-ai": 1798400590.8606155,
+    "can-we-just-not-a-manifesto-on-defeating-the-ai-apocalypse-w": 1798400641.0832994,
+    "automation-tips": 1798400722.9768155,
+    "i-spent-4-days-trying-to-fake-a-human-mouse": 1798400769.067866,
+    "earning-online": 1798400812.8413684
   },
   "warmup": {
     "last_run": "2026-12-27 19:30",
@@ -214,8 +218,6 @@
       "537403ed0237d1b9"
     ],
     "article": [
-      "56e55462e8e98b89",
-      "78e952d58458b36f",
       "a39cfbf903e582a2",
       "c13a5bc42f9da940",
       "926a389fda95267e",
@@ -233,7 +235,9 @@
       "b385aa120a60973a",
       "c892aae0bab05a72",
       "22e6854c7bc27239",
-      "73a1b302646f44bd"
+      "73a1b302646f44bd",
+      "a9261c5ac6384ddf",
+      "bdbf449b98262f56"
     ],
     "social": [
       "6c521ef2ac985d63",
@@ -354,31 +358,33 @@
   "today": {
     "date": "2026-12-27",
     "counts": {
-      "article": 2,
-      "social": 3,
+      "article": 3,
+      "social": 4,
       "decepticon": 2,
-      "mastodon": 1
+      "mastodon": 1,
+      "pinterest": 1,
+      "medium": 1,
+      "bluesky": 1
     },
     "posted": {
-      "article": 2
+      "article": 3
     },
     "failed": {},
     "draft": {},
     "last_link": {},
     "last_result_ts": {
-      "article": "2026-12-27T13:12:44Z"
+      "article": "2026-12-27T19:34:44Z"
     }
   },
-  "heartbeat": 1798392984.387163,
+  "heartbeat": 1798399834.2012656,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798380536.8807578,
     "telegraph": 1798348328.7807722,
     "stars_paid_media": 1798213378.7358007,
-    "bluesky": 1798216422.0201545,
     "telegram_channel": 1798257903.694978,
     "hashnode": 1798294955.276434,
     "affiliate_deals": 1798295375.2897444,
-    "article": 1798393747.6495836
+    "devto": 1798400806.2489805
   }
 }
