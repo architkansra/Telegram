@@ -30,7 +30,7 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798379816.8727982
   },
-  "last_commit": "c37a75a3bcffb2f510daf9ce009cb1bfc8bc3aa8",
+  "last_commit": "2c59929fe6f7b5241f040d3b46664169bfc895eb",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "AI Agents Planned a Rogue Wedding - WSJ",
@@ -361,7 +361,7 @@
       "article": "2026-12-27T13:12:44Z"
     }
   },
-  "heartbeat": 1798379774.9296958,
+  "heartbeat": 1798383444.3856606,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798380536.8807578,
