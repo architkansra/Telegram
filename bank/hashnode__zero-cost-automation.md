@@ -1,31 +1,65 @@
 # Zero-cost automation
 
-# Zero-Cost Automation
+# Zero‑Cost Automation
 
-I set up a fully automated system that runs without any monetary outlay. The core of my workflow is a GitHub Actions pipeline that executes a Python script whenever a new file lands in a specific repository folder. The free tier grants 2,000 minutes of runner time each month, which is more than enough for my 200‑task workload.
+I’ve built a fully automated workflow that runs without any monetary outlay, using only free services and a few lines of code. The system continuously watches an RSS feed, extracts new article titles, logs them in a Google Sheet, and notifies me via email. Below is the step‑by‑step setup, the exact tools I used, and the one trade‑off I accept.
 
-**Trigger** – A webhook from a Google Form submission adds a row to a Google Sheet. The sheet acts as the event source for the pipeline.
+## Tools and Services (all free)
 
-**Action** – A GitHub Actions workflow runs on a schedule (once per hour) that checks the sheet for new rows. When a new row is detected, the workflow downloads the attached file, processes it with a Python script, and posts the result to a Discord channel via a webhook.
+- **Google Sheets** – a spreadsheet that stores the article data. No cost, unlimited rows for personal use.  
+- **Google Apps Script** – the JavaScript‑based scripting environment attached to Sheets; runs on Google’s servers for free.  
+- **IFTTT** – the free tier allows three active applets and up to 100 actions per month, which is sufficient for a single notification channel.  
+- **RSS2Email** – a lightweight web service that can send an email when a new item appears in an RSS feed; no payment required.  
 
-**Tools and numbers**  
-- GitHub Actions: 2,000 free minutes per month, 500 MB storage.  
-- Python script: uses the `requests` library (installed via `pip`) and runs in under 30 seconds per execution.  
-- Discord webhook URL: a static string stored as a secret in the repository settings.  
-- Google Sheet: 10 MB limit, sufficient for thousands of rows.  
+## Step‑by‑Step Implementation
 
-**Step‑by‑step**  
-1. Create a new repository on GitHub and enable Actions.  
-2. Add a secret named `DISCORD_WEBHOOK` with the full webhook URL.  
-3. Write a Python script (e.g., `process.py`) that reads the file path from an environment variable, performs the required transformation, and sends a JSON payload to the webhook.  
-4. In the repository, create a workflow file `.github/workflows/auto.yml` with the following steps:  
-   - `uses: actions/checkout@v3`  
-   - `run: pip install -r requirements.txt` (requirements includes `requests`)  
-   - `run: python process.py`  
-5. Set up a Google Form that writes responses to a Google Sheet.  
-6. In the sheet, add a column named `trigger` that contains the value `run` for rows that should start the automation.  
-7. Add a second GitHub Actions workflow that runs on a `push` event to the `trigger` column (using the `github.event.pusher.commits[0].message` trick to poll the sheet via the Google Sheets API). The workflow checks the sheet for rows where `trigger` equals `run`, then calls the `process.py` script for each new row, passing the file URL as an argument.  
-8. After processing, the script posts a formatted message to Discord, confirming completion.  
+### 1. Create the Google Sheet
+1. Open Google Sheets and start a new spreadsheet.  
+2. Add the following column headers in row 1:  
+   - **A:** Title  
+   - **B:** URL  
+   - **C:** Date Added (auto‑filled)  
+   - **D:** Processed (Y/N)  
 
-**One honest limitation**  
-The free GitHub Actions minutes are shared across all repositories, so heavy usage on other projects can reduce the availability for this automation. To mitigate the trade‑off, I batch multiple rows into a single run, keeping each execution under the minute limit. This approach reduces the number of API calls to the sheet but requires the script to handle multiple inputs in one execution.
+### 2. Write the Apps Script
+1. In the sheet, click **Extensions → Apps Script**.  
+2. Delete any starter code and paste the script below:
+
+```javascript
+function checkRSS() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const feedUrl = 'https://example.com/rss'; // replace with your feed URL
+  const response = UrlFetchApp.fetch(feedUrl);
+  const xml = response.getContentText();
+  const doc = XmlService.parse(xml);
+  const items = doc.getRootElement().getChild('channel').getChildren('item');
+
+  const existingTitles = sheet.getRange('A2:A' + sheet.getLastRow()).getValues().flat();
+  items.forEach(item => {
+    const title = item.getChildText('title');
+    if (existingTitles.indexOf(title) === -1) {
+      const url = item.getChildText('link');
+      sheet.appendRow([title, url, new Date(), 'N']);
+    }
+  });
+}
+```
+
+3. Save the project (any name).  
+4. Click the clock icon (Triggers) → **Add Trigger** → select `checkRSS`, choose **Time‑driven**, and set **Day timer** → **Midnight to 1 am** (or any interval you prefer). The trigger runs automatically without any cost.
+
+### 3. Set Up Email Notification via IFTTT
+1. Create a new applet on IFTTT: **If** new row added in Google Sheets (choose the spreadsheet and the “Title” column) → **Then** send an email via Gmail (or any other free email service you have linked).  
+2. In the “That” action, select “Send me an email” and customize the subject line, e.g., “New article: {{Title}}”.  
+
+### 4. Optional: RSS2Email Direct Notification
+If you prefer a direct email without IFTTT:
+1. Sign up for RSS2Email (free).  
+2. Add the same feed URL.  
+3. Set the delivery address to your preferred email.  
+4. The service checks the feed every hour at no charge.
+
+## How It Works in Practice
+
+- The Apps Script runs once per day (or whatever interval you set).  
+- It fetches the RSS XML, par
