@@ -33,11 +33,11 @@
   "last_commit": "d4980c6224f1acedf22f63f433f38a7749df9d94",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI Adoption Speeds Up, Yet 67% Employers Have Trained Less Than A Quarter Of Their Staff In AI: Survey - NDTV Profit",
+    "topic": "Neeti Mohan Questions Using AI To Make Music And Money Without Learning The Art - NDTV",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -103,7 +103,8 @@
     "law-firms-embrace-ai-powered-shared-workspaces-for-client-co": 1798370912.850824,
     "pebble-mosaic-found-at-the-school-where-aristotle-taught-ale": 1798371267.9968328,
     "meet-the-armoured-adventurers-community": 1798374834.353117,
-    "ai-adoption-speeds-up-yet-67-employers-have-trained-less-tha": 1798375146.7749078
+    "ai-adoption-speeds-up-yet-67-employers-have-trained-less-tha": 1798375146.7749078,
+    "neeti-mohan-questions-using-ai-to-make-music-and-money-witho": 1798375783.2083972
   },
   "warmup": {
     "last_run": "2026-12-27 11:39",
