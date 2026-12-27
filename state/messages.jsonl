@@ -1,14 +1,3 @@
-{"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; embed-video-dl https://skills.sh/bearmancer/skills/e", "ts": "2026-12-27T16:31:46Z"}
-{"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; embed-video-dl https://skills.sh/bearmancer/skills/e", "ts": "2026-12-27T16:31:47Z"}
-{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: AI Agents Planned a Rogue Wedding - WSJ", "ts": "2026-12-27T16:32:13Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T16:32:38Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T16:32:59Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2671 -> 2631 chars)", "ts": "2026-12-27T16:32:59Z"}
-{"type": "gate_reject", "id": "mastodon", "work": "mastodon", "detail": "final gate reject (topic: AI Agents Planned a Rogue Wedding - WSJ) - post BLOCK", "ts": "2026-12-27T16:33:24Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI Agents Planned a Rogue Wedding - WSJ", "ts": "2026-12-27T16:33:24Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI Agents Planned a Rogue Wedding - WSJ", "ts": "2026-12-27T16:33:24Z"}
-{"type": "gate_bridge", "id": "mastodon", "work": "mastodon", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-27T16:33:24Z"}
-{"type": "campaign_start", "id": "mastodon", "work": "mastodon", "detail": "topic: AI Is Testing Zomato’s App. What Happens to India’ - 6h window, sab content works isko use karenge", "ts": "2026-12-27T16:33:24Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T16:33:49Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T16:34:14Z"}
 {"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4041 -> 2677 chars)", "ts": "2026-12-27T16:34:14Z"}
@@ -398,3 +387,14 @@
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): India AI Impact Summit 2026 Showcases Youth-Led AI", "ts": "2026-12-27T19:21:41Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T19:22:02Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-27T19:22:02Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T19:22:30Z"}
+{"type": "survival_bake_reject", "id": "devto", "work": "devto", "detail": "hard-gate fail: cut-off lagta hai - sentence adhura khatam hua, poora content remake karo", "ts": "2026-12-27T19:22:30Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: New Collision Attacks on SHA-512", "ts": "2026-12-27T19:22:30Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T19:23:19Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T19:23:39Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2546 -> 2345 chars)", "ts": "2026-12-27T19:23:39Z"}
+{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: New Collision Attacks on SHA-512) - post BLOCK", "ts": "2026-12-27T19:23:39Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: New Collision Attacks on SHA-512", "ts": "2026-12-27T19:23:39Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): New Collision Attacks on SHA-512", "ts": "2026-12-27T19:23:39Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T19:23:56Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-27T19:23:56Z"}
