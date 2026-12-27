@@ -1,26 +1,30 @@
 # Automation merch quote
 
-# Crafting an Evergreen Automation Merch Quote for Pinterest Pins
+# Automation Merch Quote
 
-I start by selecting a concise quote that captures the essence of automation and online earnings. A favorite line I use is “Earn while you sleep.” The wording must be short enough to remain legible on a small t‑shirt print and striking enough to catch a viewer’s eye on a Pinterest pin.
+I create Pinterest pins for an automated online‑earning system, and the core element is a concise quote that captures the promise of automation. Keeping the copy under ten words ensures legibility on mobile screens, which is essential for the platform’s visual format.
 
-**Tools and specifications**  
-- I work in Canva, creating a custom canvas sized 1080 × 1080 px, which matches the standard Pinterest pin dimension.  
-- The background color is set to a deep charcoal #1A1A1A to provide strong contrast for white text.  
-- For the headline, I choose Montserrat Bold at 80 pt, and for any supporting line I use Open Sans Regular at 40 pt.  
-- An icon of a simple gear, colored #FF6F61, is added to the left of the text to reinforce the automation theme.  
+**Step 1 – Choose a quote**  
+Select a line that is clear, motivational, and directly tied to automation benefits. Example: “Work smarter, earn more.”
 
-**Step‑by‑step workflow**  
-1. I open Canva and click “Create a design” → “Custom dimensions.” I enter 1080 × 1080 px and confirm.  
-2. I add a square shape, fill it with #1A1A1A, and lock the layer so it cannot be moved accidentally.  
-3. I type the quote “Earn while you sleep.” and center it horizontally. I adjust the line spacing to 1.2 to keep the text balanced.  
-4. I drag the gear icon onto the canvas, position it 30 px from the left edge, and align its vertical center with the text.  
-5. I duplicate the text layer, change the color to #FF6F61, and place it beneath the main quote to create a subtle accent.  
-6. I preview the design on both a desktop monitor and a mobile phone screen to ensure readability at different sizes.  
-7. I click “Share” → “Download,” select PNG, tick “Transparent background,” and hit “Download.” The file size is roughly 1.2 MB, which loads quickly on Pinterest.  
+**Step 2 – Define the visual style**  
+I use a limited color palette: a dark navy background, white text, and an accent teal for the accent word. This contrast remains strong across devices.
 
-**Publishing and merch production**  
-After exporting, I upload the PNG to Printful, a print‑on‑demand service I trust. I choose a unisex tee, set the print area to 12 × 12 inches, and confirm the placement matches the central area of the design. The platform automatically scales the image to 300 dpi, preserving sharpness. I then add the product to my Pinterest shop, write a short description, and schedule the pin for later posting.  
+**Step 3 – Set up the canvas**  
+In Canva I create a 1080 × 1080 px canvas, which matches Pinterest’s recommended square size. I lock the background layer to avoid accidental movement.
 
-**One honest limitation**  
-The main trade‑off I face is legibility at very small sizes. When the same design is printed on a mini‑sized sticker (about 2 × 2 inches), the fine details of the gear icon can become indistinct. To mitigate this, I sometimes simplify the icon to a single solid shape, which reduces visual impact but guarantees clarity. This compromise means I must occasionally sacrifice a decorative element to keep the quote readable across all merch formats.
+**Step 4 – Add the text**  
+- Main quote: Font = Montserrat Bold, size = 48 pt, color = white.  
+- Sub‑text (optional): Font = Montserrat Regular, size = 24 pt, color = teal.  
+I center both text blocks vertically and horizontally, leaving a 5 % margin on all sides.
+
+**Step 5 – Export**  
+I download the design as a PNG with a transparent background, then upload it directly to the pin scheduler.
+
+**Tools & Numbers**  
+- Canva (free tier) for layout and export.  
+- Font sizes: 48 pt for the headline, 24 pt for supporting text.  
+- Color codes: #0A1F44 (navy), #FFFFFF (white), #00A8A8 (teal).  
+
+**Limitation / Trade‑off**  
+The main trade‑off is balancing brevity with originality; a very short quote can feel generic, so I spend extra time tweaking wording to keep it fresh while staying within the ten‑word limit. This extra iteration adds a few minutes to the workflow but preserves the pin’s impact.
