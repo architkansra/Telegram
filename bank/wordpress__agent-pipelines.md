@@ -1,50 +1,88 @@
 # Agent pipelines
 
-# Building Agent Pipelines for Automated Online Earnings
+# Building Reliable Agent Pipelines: A Practical Guide to Orchestrating Autonomous AI
 
-I run three agent pipelines that handle lead generation, qualification, and follow-up for my affiliate and service offers. A pipeline is just a chain of autonomous steps where an LLM decides what to do next based on the output from the previous step. I do not check them daily. They run on schedule and flag exceptions when something breaks.
+When I first started experimenting with autonomous agents, I treated them like magic bullets. I’d hand a large language model a prompt and expect it to solve complex, multi-step problems in one go. It rarely worked as expected. The model would hallucinate, forget context, or get stuck in a loop. The breakthrough came when I stopped treating agents as single monolithic entities and started building them as **pipelines**—a sequence of distinct, specialized steps where each agent has a clear role, input, and output.
 
-Here is how I built them, what they cost, and where they fail.
+An agent pipeline is not just a chain of prompts; it is a structured workflow where the output of one step becomes the input for the next, often with validation or decision-making gates in between. This approach transforms fragile, one-shot interactions into robust, reproducible systems. Here is how I build them, the tools I use, and the specific trade-offs you need to manage.
 
-## The Stack I Actually Use
+## The Core Philosophy: Decompose to Automate
 
-- **n8n** self-hosted on a $6-per-month VPS as the workflow orchestrator
-- **Apify** for scraping Google Maps and local business directories
-- **Serper.dev** for finding contact pages and email patterns
-- **OpenAI GPT-4o mini** for drafting outreach and scoring leads
-- **SendGrid** for email delivery
-- **Google Sheets** as the lightweight database and lead log
+The biggest mistake people make is asking an agent to "do everything." Instead, break the task into atomic actions. A typical pipeline for a complex task (like researching a topic and writing a report) might look like this:
 
-Total monthly tooling cost sits around $40 to $60 depending on volume.
+1.  **Research Agent:** Searches the web and extracts raw data.
+2.  **Synthesis Agent:** Summarizes and structures the raw data.
+3.  **Writing Agent:** Drafts the final content based on the summary.
+4.  **Review Agent:** Checks for tone, accuracy, and formatting.
 
-## A Concrete Pipeline Walkthrough
+Each agent is simpler, cheaper, and more reliable than a single monolithic model.
 
-**Step 1: Trigger.**  
-n8n runs a cron job every six hours. It pulls a list of target cities and service categories from a Google Sheet.
+## Step-by-Step: Building Your First Pipeline
 
-**Step 2: Scrape.**  
-An Apify actor searches Google Maps for businesses matching the query, such as "emergency plumber" or "mobile car detailing," filtered by businesses without a website listed. It returns name, address, phone number, and rating. Cost runs roughly half a cent per record.
+### 1. Define the Interface (Input/Output Contracts)
 
-**Step 3: Enrich.**  
-Serper.dev searches for the business name plus "contact" to locate a contact page or email format. The LLM then drafts a two-sentence critique of their current online presence—missing contact form, no booking link, slow mobile load time, or similar.
+Before writing code, define the data structure. If the Research Agent outputs JSON, the Synthesis Agent must expect JSON. I use **Pydantic** models in Python to enforce these contracts. This prevents the common error where an agent returns a markdown table when the next step expects a list of dictionaries.
 
-**Step 4: Decide.**  
-An agent node evaluates the enriched data. If the business has a working contact form and fewer than 50 reviews, it routes to outreach. If the phone number is disconnected or the business is permanently closed, it skips.
+### 2. Choose Your Orchestration Framework
 
-**Step 5: Outreach.**  
-SendGrid sends a plain-text email using the LLM draft. I cap each pipeline run at 20 emails to stay under spam-filter thresholds. The message references the specific issue found in Step 3 and offers a fixed-price audit.
+You don’t need to build the pipeline logic from scratch. I recommend using **LangGraph** or **Microsoft AutoGen** for complex, stateful pipelines. For simpler linear flows, **LangChain**’s `SequentialChain` is sufficient.
 
-**Step 6: Log.**  
-n8n writes a row to Google Sheets with the lead name, city, status, estimated deal value, and timestamp. If a lead replies, the sheet flags it for manual follow-up.
+*   **LangGraph**: Best for cyclic graphs where agents need to revisit previous steps (e.g., if the Review Agent finds an error, it sends the task back to the Writing Agent).
+*   **AutoGen**: Excellent for multi-agent conversations where agents debate or collaborate in real-time.
 
-## Real Numbers From My Setup
+### 3. Implement the Agents
 
-Each pipeline processes between 50 and 100 leads per week. My blended cost per qualified lead is about $0.40 in scraping and API fees. One closed service client typically pays $800 to $1,200 per month, so a single conversion covers pipeline costs for several months.
+Each agent is a function or a class that takes input, processes it, and returns output. Keep the logic simple.
 
-I spend roughly two hours per week reviewing the exception log and adjusting prompts. The rest is hands-off.
+```python
+def research_agent(query: str) -> dict:
+    # Use a search tool like Tavily or Serper
+    results = search_tool.search(query)
+    return {"sources": results, "summary": extract_summary(results)}
 
-## The Limitation
+def synthesis_agent(data: dict) -> dict:
+    # Use an LLM to structure the data
+    prompt = f"Structure this data: {data['sources']}"
+    structured_data = llm.generate(prompt)
+    return {"structured_content": structured_data}
+```
 
-The biggest trade-off is fragility. When a directory changes its HTML structure or Google updates its Maps layout, the scraper breaks and the pipeline returns empty results. I have to spend an hour fixing the selector or switching actors. Agent pipelines are not set-and-forget; they are set-and-monitor.
+### 4. Add Validation Gates
 
-If you are building your first one, start with a single pipeline and one traffic source. Add complexity only after the first lead pays for the infrastructure.
+This is the most critical step. After each agent completes its task, run a validation check. If the output doesn’t meet criteria (e.g., word count, presence of specific keywords), the pipeline can retry or route to a different agent. I use simple regex checks or a lightweight LLM evaluator for this.
+
+## Tools of the Trade
+
+*   **LangGraph**: For building stateful, cyclic agent workflows.
+*   **Tavily API**: For fast, reliable web search integration.
+*   **Pydantic**: For strict data validation and type safety.
+*   **Docker**: To containerize each agent for consistent environments.
+
+## A Concrete Example: Automated Blog Post Generation
+
+Let’s say you want to generate a blog post from a trending topic. Here’s how I structure the pipeline:
+
+1.  **Input Agent**: Takes a topic keyword.
+2.  **Search Agent**: Uses Tavily to find 5 recent articles.
+3.  **Summarizer Agent**: Extracts key points from each article.
+4.  **Writer Agent**: Drafts a unique blog post using the summaries.
+5.  **Editor Agent**: Checks for readability and SEO keywords.
+6.  **Output Agent**: Formats the post as Markdown and saves it.
+
+Each step is independent. If the Writer Agent fails, you can retry just that step without re-running the search.
+
+## The Trade-Off: Latency vs. Reliability
+
+The main downside of agent pipelines is **latency**. Each step adds time. A single LLM call might take 2 seconds. A 5-step pipeline could take 10–15 seconds, plus network overhead. You must balance this with the need for reliability. For real-time applications, you might simplify the pipeline. For asynchronous tasks (like content creation), the extra time is worth the improved output quality.
+
+Another trade-off is **cost**. More steps mean more API calls. I optimize by using smaller, cheaper models for simple tasks (like summarization) and reserving expensive models (like GPT-4) for critical decision-making steps.
+
+## Common Pitfalls
+
+*   **Context Overload**: Passing too much data between agents can exceed token limits. Always summarize or truncate before passing to the next agent.
+*   **Error Propagation**: If one agent fails, the whole pipeline breaks. Implement try-catch blocks and fallback mechanisms at each step.
+*   **Over-Engineering**: Don’t use a complex graph for a simple linear task. Start simple and add complexity only when needed.
+
+## Conclusion
+
+Building agent pipelines is about breaking down complexity. By decomposing tasks into smaller, validated steps, you create systems that are easier to debug, more reliable, and more cost-effective. Start with a simple linear pipeline, add validation gates, and gradually introduce cyclic logic as your needs grow. The key is to treat each agent as a specialized worker, not a general-purpose solver.
