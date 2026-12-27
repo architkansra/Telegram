@@ -32,16 +32,14 @@
   "last_commit": "7e0c31cec1132a899f29a0905b2b89fc346460d4",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "shah rukh khan king movie",
+    "topic": "\u0906\u091c \u0915\u0947 \u092e\u094c\u0938\u092e \u0915\u0940 \u091c\u093e\u0928\u0915\u093e\u0930\u0940",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
-    "ask-hn-what-fiction-books-have-you-been-reading-in-2026": 1798251839.3022547,
-    "c-portify-usb-b-to-usb-c-conversion-kit": 1798251882.7599945,
     "pyaar-ka-pressure-cooker": 1798252338.313536,
     "nagaland-lottery-result": 1798253669.548294,
     "free-coffee-for-anyone-who-doesn-t-ask-discuss": 1798257525.9085908,

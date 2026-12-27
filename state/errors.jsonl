@@ -1,7 +1,3 @@
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (HJq9U4dxPHE): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-26T00:34:37Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (-lgKoe0CMOM): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-26T00:34:39Z"}
-{"type": "error", "work": "brain", "detail": "gonka: HTTP 403", "heal": "", "ts": "2026-12-26T00:34:40Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (O9wtzZnYFD8): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-26T00:34:42Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (eDOrVtncRZY): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-26T00:34:44Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (X0g6ZLFClOA): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-26T00:34:45Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (HHtVRZvnFyk): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-26T00:34:48Z"}
@@ -398,3 +394,7 @@
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: पीएम किसान योजना 25वीं किस्त) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-27T02:15:17Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-27T02:16:29Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: shah rukh khan king movie) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-27T02:17:20Z"}
+{"type": "error", "work": "brain", "detail": "github_models: JSONDecodeError", "heal": "", "ts": "2026-12-27T02:28:22Z"}
+{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: आज के मौसम की जानकारी) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-27T02:28:22Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-27T02:28:23Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-27T02:28:23Z"}
