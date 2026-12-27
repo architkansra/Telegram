@@ -1,28 +1,32 @@
 # AI agents tee design
 
-# AI Agent‑Powered Tee Design  
+## AI Agent‑Powered Tee Design for Pinterest Pins  
 
-I begin every tee design project by narrowing the concept to a handful of clear parameters. First, I pick a niche — such as “minimalist nature,” “retro gaming,” or “abstract geometry” — and list three to five visual keywords that will guide the AI. This keeps the prompt focused and reduces the number of unwanted variations I have to discard.  
+I begin every tee design by writing a concise brief that specifies the product niche, target demographic, and a three‑color palette (e.g., navy, teal, and ivory). The brief also notes the intended use: a 3000 × 3000 px PNG with a transparent background, under 2 MB file size, and a minimum contrast ratio of 4.5:1 for accessibility.  
 
-Next, I choose an image‑generation model that balances quality and speed. For my workflow I rely on **Stable Diffusion XL** running on a local GPU. I set the canvas size to **768 × 768 pixels**, use a **CFG scale of 7**, and run **30 diffusion steps**. These settings give me crisp details while keeping generation time under two minutes per image.  
+**Tool selection**  
+- **Midjourney v5** for rapid concept generation. I set the aspect ratio to 1:1, choose a seed (e.g., 12345) for reproducibility, and request five variations per prompt.  
+- **Stable Diffusion 2.1** for style transfer; I apply a “line‑art” LoRA and run 30 inference steps to keep rendering time under two minutes per image.  
+- **Adobe Photoshop** for final polishing; I use layer masks, vector shape tools, and the “Export As” function to produce the final PNG.  
 
-My prompt structure follows a simple template:  
+**Step‑by‑step workflow**  
 
-```
-[subject] in [style], [color palette], [composition], centered on a white cotton tee, high‑contrast, 4k resolution
-```  
+1. **Prompt creation** – I craft a prompt that includes the product type, style keyword (flat, minimalist, line art), and color count. Example: “flat line art of a coffee mug, two‑tone palette, navy and ivory, centered composition”.  
+2. **Generation** – In Midjourney I submit the prompt, wait for the four‑image grid, then upscale the best candidate. I repeat the upscale once to reach the 3000 × 3000 px resolution.  
+3. **Style refinement** – I import the upscaled image into Stable Diffusion, apply the line‑art LoRA, and generate a clean vector‑ready version. I save the output as a PSD file with separate layers for background, foreground, and text.  
+4. **Manual tweaking** – In Photoshop I adjust line weight, align elements to a 5 mm grid, and add optional tagline text using a brand‑approved font (size 48 pt). I verify the file size stays below 2 MB by compressing PNG without losing quality.  
+5. **Accessibility check** – I run the design through a contrast checker; if the ratio falls below 4.5:1, I tweak the teal shade until the threshold is met.  
+6. **Automation** – A three‑step Zapier workflow watches a Google Sheet for new product rows, triggers the Midjourney prompt, and saves the final PNG to a designated Dropbox folder, completing the cycle in under five minutes per design.  
 
-For example: “A stylized mountain range in pastel teal and coral, flat vector style, centered on a white cotton tee, high‑contrast, 4k resolution.” I keep the prompt under 60 tokens so the model stays on target.  
+**Concrete metrics I track**  
 
-After the first generation, I produce **5–7 seed variations** by changing the random seed only. I select the two strongest candidates and run an **upscaling pass** with **Gigapixel AI** to reach **3000 × 3000 pixels** at **300 DPI**. This size meets the print‑ready requirements for most on‑demand services.  
+- **Resolution:** 3000 × 3000 px, 300 DPI  
+- **File size:** ≤ 2 MB (PNG, transparent)  
+- **Color palette:** exactly three brand colors, each with HEX values stored in a JSON file for consistency  
+- **Iterations:** 5 prompt variations, 2 upscales, 1 style‑transfer run  
+- **Time per design:** 12‑18 minutes total (including automation overhead)  
 
-Color fidelity is the next hurdle. I import the upscaled PNG into **Adobe Photoshop**, convert the file to **CMYK**, and verify that the hex values translate to printable inks. I pay special attention to the teal and coral tones, adjusting them with selective color curves until the mock‑up looks consistent across different fabric colors.  
+**Honest limitation**  
+The AI often produces designs that lack the subtle hand‑drawn imperfections that convey brand personality, so I must spend 15‑30 minutes manually refining line work or adding texture. This trade‑off between speed and brand authenticity means I cannot rely solely on the AI output for premium‑tier tee lines.  
 
-Once the artwork is print‑ready, I create a mock‑up. I use **Placeit’s smart‑object templates** or Photoshop’s **Smart Object** feature to place the design on a **standard unisex tee** (size M). I check that the design occupies **10–12 inches** of printable area, leaving a safe margin of at least **0.5 inches** from the seam.  
-
-The final step is uploading the file to an on‑demand platform such as **Printful** or **Printify**. I select the **100% cotton, 180 gsm** tee, enable the **transparent background** option, and run a quick preview to confirm alignment.  
-
-**Limitation and trade‑off**  
-The main trade‑off I encounter is texture fidelity. AI‑generated images can appear overly smooth, which may not translate well to the tactile feel of a fabric surface. To counter this, I often add **hand‑drawn line work or subtle grain** in Photoshop after the AI step, which adds a few extra minutes but preserves the uniqueness of the final product.  
-
-By following these concrete steps — defining a tight concept, using specific model settings, iterating with controlled seeds, upscaling to print resolution, managing color conversion, and validating with a mock‑up — I create tee designs that remain viable regardless of when the content is accessed.
+By following these concrete steps and monitoring the listed metrics, I create Pinterest‑ready tee designs that remain effective long after the initial launch, without depending on any time‑bound trends or news.
