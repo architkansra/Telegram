@@ -29,7 +29,7 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "25c17a5858c79c8caadd1433fc35ebb5de649f6d",
+  "last_commit": "0e88d1a73b85cf61335e078a183e7d19c6bae4ef",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "chief of army staff of the indian army",
@@ -382,7 +382,7 @@
       "article": "2026-12-27T01:57:12Z"
     }
   },
-  "heartbeat": 1798347564.853503,
+  "heartbeat": 1798350609.4718862,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798254849.795289,
@@ -392,6 +392,7 @@
     "telegram_channel": 1798257903.694978,
     "hashnode": 1798294955.276434,
     "affiliate_deals": 1798295375.2897444,
-    "mastodon": 1798311221.6213207
+    "mastodon": 1798311221.6213207,
+    "social": 1798351371.333942
   }
 }
