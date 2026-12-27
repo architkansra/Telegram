@@ -1,5 +1,3 @@
-{"type": "gate_reject", "id": "wordpress", "work": "wordpress", "detail": "final gate reject (topic: ऑस्ट्रेलिया बनाम न्यूजीलैंड) - post BLOCK", "ts": "2026-12-27T01:33:43Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: ऑस्ट्रेलिया बनाम न्यूजीलैंड", "ts": "2026-12-27T01:33:43Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): ऑस्ट्रेलिया बनाम न्यूजीलैंड", "ts": "2026-12-27T01:33:43Z"}
 {"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Creator economy", "ts": "2026-12-27T01:34:08Z"}
 {"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Agent pipelines", "ts": "2026-12-27T01:34:55Z"}
@@ -398,3 +396,5 @@
 {"type": "offline_prewarm", "id": "llama_cpp", "work": "llama_cpp", "detail": "llama3.2-3b gguf cached", "ts": "2026-12-27T05:09:29Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T05:12:10Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-27T05:12:10Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T05:12:43Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-27T05:12:43Z"}

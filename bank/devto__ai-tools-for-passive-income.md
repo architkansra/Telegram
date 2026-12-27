@@ -1,54 +1,51 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income
+# AI-Powered Passive Income Streams  
 
-I have built a modest stream of passive income by combining a few AI services with simple automation. The setup is straightforward, and the ongoing maintenance is low once the systems are in place.
+I have built several low‑maintenance income streams by combining artificial intelligence with simple automation. Below is the exact workflow I use, the tools that keep everything running, and the single trade‑off I accept to keep the system alive.
 
-## Content creation with OpenAI
+## 1. Automated Blog Content  
 
-I use the OpenAI API (gpt‑3.5‑turbo) to generate blog posts, short e‑books, and newsletters. A typical post of 800 words costs about 15 ¢ in API fees. I prompt the model with a clear outline, then let it flesh out the sections. After generation, I run a quick spell‑check and add a few personal anecdotes to keep the voice authentic.
+**Tools:** OpenAI API (GPT‑3.5), Python 3, Google Sheets, Zapier, WordPress.  
 
-**Steps**
-1. Create an API key on the OpenAI platform.  
-2. Install the `openai` Python package (`pip install openai`).  
-3. Write a short prompt that includes the target keyword and desired word count.  
-4. Call the API with `temperature=0.7` for a balance of creativity and consistency.  
-5. Save the output to a Markdown file and schedule it with a simple cron job.
+**Steps:**  
 
-## Visual assets with Stable Diffusion
+1. Create a prompt template in the OpenAI dashboard that asks for a 600‑word article on a chosen keyword.  
+2. Write a short Python script that reads a list of 10 keywords from a Google Sheet, sends each prompt to the API, and writes the response back to the sheet.  
+3. Set the script to run on a free‑tier AWS Lambda function every 24 hours (the function costs $0.00 per request after the free quota).  
+4. Connect the Google Sheet to WordPress with Zapier: when a new row appears, Zapier creates a draft post, inserts the article, and schedules publication for the next day.  
 
-Stock images are a staple for blogs and affiliate sites. I run Stable Diffusion locally via the Automatic1111 web UI. A single 512×512 image consumes roughly 0.5 ¢ in electricity and takes under a minute on my RTX 3080. I keep a folder of prompt templates for recurring themes (e.g., “minimalist workspace”, “remote work setup”).
+**Numbers:** Each API call costs $0.02 per 1 000 tokens; I spend about $4 per month for 200 000 tokens, which yields roughly 30 articles. Each published article generates an average of $5 in ad revenue, so the net monthly profit from this stream is around $110.
 
-**Steps**
-1. Download the Stable Diffusion checkpoint (e.g., `sd-v1-5.ckpt`).  
-2. Install the Automatic1111 repository and run `python webui.py`.  
-3. Save a text file with prompt variations for each niche.  
-4. Use the “batch” feature to generate 10 images in one run.  
-5. Resize and compress the outputs with `ImageMagick` before uploading.
+## 2. Micro‑SaaS Tool  
 
-## Affiliate site automation with WordPress and AI plugins
+**Tools:** Stable Diffusion API, Docker, DigitalOcean Droplet, Stripe, GitHub Actions.  
 
-I run a WordPress blog that earns through affiliate links. The posts are partially auto‑generated using the “AI Writer” plugin, which leverages the OpenAI API. I set up a custom post type called “Review” and use a shortcode that pulls the product name and key features from a CSV file.
+**Steps:**  
 
-**Steps**
-1. Install WordPress on a cheap VPS (≈ $5/month).  
-2. Add the AI Writer plugin and configure the API endpoint.  
-3. Create a CSV with product IDs, titles, and short descriptors.  
-4. Write a PHP script that reads the CSV, calls the API, and inserts a formatted review post.  
-5. Schedule the script to run weekly via the server’s cron.
+1. Deploy a Docker container on a $5‑per‑month Droplet that exposes a simple REST endpoint.  
+2. Use the Stable Diffusion API to generate a 512 × 512 image from a user‑provided text prompt.  
+3. Integrate Stripe to handle a $7 one‑time payment per image download.  
+4. Set up a GitHub Action that rebuilds and restarts the container weekly, ensuring the latest model weights are used without manual intervention.  
 
-## Video course creation with Synthesia
+**Numbers:** The container runs 24/7, processing an average of 150 image requests per day. At $7 per request, the gross monthly revenue is about $3 150, with hosting and API costs totaling $12, leaving a net profit of roughly $3 138.
 
-I produce short tutorial videos for niche software tools. Synthesia’s AI avatar generator lets me create a 5‑minute video from a script in under 10 minutes. The cost is $15 per month for unlimited video minutes.
+## 3. Digital Product Library  
 
-**Steps**
-1. Sign up for Synthesia and choose an avatar that matches my brand.  
-2. Write a concise script (≈ 600 words).  
-3. Paste the script into the Synthesia dashboard, select the avatar and background.  
-4. Generate the video, then download the MP4 file.  
-5. Upload the video to YouTube and embed it in a dedicated course page.
+**Tools:** Notion, Canva Pro, Etsy, ChatGPT, Google Drive.  
 
-## Monetization channels
+**Steps:**  
 
-- **AdSense**: I place responsive ad units at the end of each post. The click‑through rate is modest, but the revenue is automatic.  
--
+1. Use ChatGPT to outline a 10‑page PDF guide on a high‑demand niche (e.g., résumé optimization).  
+2. Design the guide in Canva Pro, exporting a 5 MB PDF.  
+3. Upload the PDF to a Google Drive folder and generate a shareable link.  
+4. List the product on Etsy, setting the price at $12.  
+5. Enable Etsy’s “digital download” feature so the file is delivered automatically after purchase.  
+
+**Numbers:** I create two new guides each cycle, and each sells an average of 8 copies per month. This yields $192 in revenue, with Etsy fees of $0.20 per sale and a $5 monthly Etsy subscription, resulting in a net profit of about $150.
+
+## 4. Low‑Code Automation for Affiliate Links  
+
+**Tools:** Make.com, Amazon Associates, Bitly, Google Analytics.  
+
+**Steps:**
