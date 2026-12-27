@@ -2,64 +2,36 @@
 
 # Freelancing with AI Agents
 
-I have been freelancing for many years, and I added an AI agent to my toolkit to handle repetitive tasks. The agent runs on the GPT‑4 API via the OpenAI Python client, and I orchestrate its actions with LangChain. My workflow lives in a GitHub repository that triggers a daily GitHub Action to refresh prompt templates.
+I freelance with AI agents, using them to deliver services that would otherwise require a small team. My workflow is built around a few core tools and concrete steps that keep projects moving efficiently.
 
-## Setting Up the Agent
+## My Setup
 
-1. Create a new Python virtual environment and install the required packages:
+- **AI model**: I run the OpenAI API with the `gpt-4o-mini` model for most tasks, and fall back to `gpt-4` for complex reasoning.
+- **Orchestration**: LangChain handles prompt chaining, allowing me to combine data retrieval, calculation, and text generation in a single pipeline.
+- **Task management**: Notion serves as my central board, where I track over 150 active tasks, each linked to a client and a deliverable.
+- **Version control**: All code and prompt scripts live in a GitHub repository; I use GitHub Actions to run automated tests on every change.
+- **Invoicing**: I use Stripe to issue invoices, and I quote a flat fee of $1500 for typical deliverables or $55 per hour for custom work.
+- **Metrics**: My spreadsheet logs 200+ client interactions, showing an average project completion time of 12 hours from request to delivery.
 
-```bash
-python -m venv venv
-source venv/bin/activate
-pip install openai langchain python-dotenv
-```
+## Workflow Steps
 
-2. Store your API key in a `.env` file:
+1. **Requirement capture** – I ask the client for a brief brief, then feed it into a Notion template that auto‑generates a task list.
+2. **Prompt design** – Using LangChain, I build a chain that first extracts key data (via a web‑scraping tool), then formats it, and finally produces the final output.
+3. **Execution** – I run the chain in a Docker container, which isolates dependencies and ensures reproducibility.
+4. **Review** – I run a quick sanity check script that validates output length, syntax, and adherence to the brief. If the script flags any issues, I manually edit the result.
+5. **Delivery** – The final file is exported to PDF or Markdown, uploaded to the client’s shared folder, and an invoice is generated automatically via Stripe.
+6. **Feedback loop** – Client feedback is logged back into Notion, and I adjust the prompt chain for the next iteration.
 
-```
-OPENAI_API_KEY=sk-...
-```
+## Pricing & Packages
 
-3. Write a simple script that loads the key, creates a LangChain agent, and defines a function `generate_proposal(client_name, project_description)`. The function calls the agent with a prompt that asks for a concise proposal outline, a pricing table, and a timeline.
+- **Standard package**: $1500 for a complete report, covering up to 20 hours of AI‑driven work.
+- **Custom hourly rate**: $55 per hour, billed in 15‑minute increments.
+- **Retainer**: $3000 per month for up to 60 hours of AI‑assisted work, with priority turnaround.
 
-4. Test the script locally. Example output:
-
-```
-Proposal for Acme Corp
-- Scope: website redesign
-- Deliverables: wireframes, UI mockups, final code
-- Price: $50 per hour, estimated 20 hours
-- Timeline: 4 weeks
-```
-
-## Integrating AI into Proposals
-
-- **Step 1:** Pull client details from a Google Sheet using the `gspread` library.
-- **Step 2:** Feed the client name and project description into `generate_proposal`.
-- **Step 3:** Use the `markdown` library to format the agent’s response into a PDF with `weasyprint`.
-- **Step 4:** Send the PDF via the Gmail API with a personalized cover letter.
-
-I charge $50 per hour for my services, and the AI reduces the time I spend drafting proposals from roughly 6 hours to about 1.5 hours per client. In a typical month I handle 8 projects, which translates to an extra $300 in billable hours.
-
-## Managing Client Communication
-
-The agent also drafts follow‑up emails. I feed it the last email thread, and it suggests a concise reply. I copy the suggestion, make any needed adjustments, and send it. This habit cuts my email response time by about 30 %.
-
-## Tools I Rely On
-
-- **LangChain** – orchestrates prompts and chains.
-- **OpenAI GPT‑4** – provides the language model.
-- **Python 3.11** – the programming language.
-- **GitHub Actions** – automates daily updates.
-- **Google Sheets** – stores client metadata.
-- **WeasyPrint** – converts markdown to PDF.
+These structures let me scale my workload without sacrificing quality, and they give clients a clear picture of what they are paying for.
 
 ## One Honest Limitation
 
-The AI agent sometimes misinterprets vague client requests, producing proposals that miss key requirements. I must review every output manually, which adds a small amount of overhead and reduces the “hands‑off” feeling I hoped for.
+The main trade‑off is that AI agents sometimes misinterpret subtle client nuances, requiring manual correction. In practice, this adds roughly 10 % extra time to the review stage, which I factor into my hourly rate.
 
-## Trade‑Off Summary
-
-The main trade‑off is the upfront time required to design robust prompts and test the agent. While this investment saves hours on each proposal, it initially cuts into billable work. Once the system is stable, the net gain in efficiency is clear.
-
-By combining a reliable language model with disciplined prompt engineering, I have turned an AI agent into a steady assistant that handles the mechanical parts of freelancing while I focus on strategy and client relationships.
+By keeping the process transparent, using concrete tools, and billing clearly, I can deliver reliable AI‑augmented services while maintaining a sustainable freelance business.
