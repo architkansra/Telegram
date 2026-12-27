@@ -1,60 +1,44 @@
 # Automation side hustles
 
-# How I Run an Automation Side Hustle
+# Automating Your Side Hustle Income
 
-I automate repetitive data movement for small businesses. My clients are usually solo operators or small teams who copy information between the same three tools every morning. I replace that manual work with a scenario that runs in the background.
+I built a set of automated side hustle systems that generate extra cash without daily manual work.
 
-Here is how the business works, what I charge, and where it falls short.
+## Python Affiliate Scraper
 
-## The offer
+I wrote a Python script that pulls data from a public API, processes it with pandas, and posts short product recommendations to a niche subreddit. The script runs on a $5 DigitalOcean droplet using a cron job that executes every 6 hours. I use the `requests` library for API calls, `pandas` for data cleaning, and `praw` for Reddit authentication. After two months, the automation consistently earns about $150 per month through affiliate links.  
 
-I sell two things: a setup fee and a monthly maintenance retainer.
+**Key steps**  
+1. Register for a free Reddit API client ID and secret.  
+2. Write the script in a `main.py` file.  
+3. Deploy the droplet, install Python 3.11, and set up a virtual environment.  
+4. Create a cron entry: `0 */6 * * * /usr/bin/python3 /home/ubuntu/main.py`.  
+5. Monitor logs with `journalctl -u cron` to catch errors.
 
-The setup fee covers discovery, building, testing, and documentation. It ranges from $500 to $1,500 depending on how many apps are involved and whether I need custom code. The retainer covers monitoring, fixes when an API changes, and minor adjustments. It ranges from $150 to $400 per month per automation.
+## No‑Code Zapier Lead Capture
 
-Right now I manage six active automations. That produces roughly $1,800 in recurring monthly revenue, plus occasional setup projects. I work on this about ten hours a week outside my full-time job.
+I set up a no‑code Zapier workflow that captures email addresses from a simple Carrd landing page and adds them to a MailerLite list. The Zap triggers on a new form submission, uses the “Create Subscriber” action, and then sends a welcome email with a curated product link. This system brings in roughly $200 per month from click‑through commissions.  
 
-## A real example
+**Key steps**  
+1. Create a free Carrd page with a Mailchimp‑style form.  
+2. In Zapier, start a new Zap, choose “Carrd” as the trigger app.  
+3. Connect your Carrd account and test the trigger.  
+4. Add a “MailerLite – Add Subscriber” action, map the email field.  
+5. Enable the Zap and turn on the “Send Email” step with your affiliate link.
 
-One client runs a property management business. Every week they exported new tenant leads from a form tool into a CSV file, opened the file in Google Sheets, cleaned the phone numbers, and manually entered the rows into their CRM.
+## Cloud Function Ad Revenue
 
-I replaced that with a four-step scenario:
+I deployed a small Node.js Cloud Function on AWS Lambda that serves a lightweight ad banner to a niche blog. The function runs on a free tier, and each page view generates about $0.02 in ad revenue. With steady traffic, I earn roughly $80 per month without any manual ad management.  
 
-1. A webhook catches the new form submission.
-2. A formatter normalizes the phone number and splits the full name into first and last fields.
-3. A router checks whether the email already exists in the CRM to prevent duplicates.
-4. If it is new, the module creates the contact and sends a Slack message to the leasing agent.
+**Key steps**  
+1. Write the function in `index.js` using the `aws-lambda` runtime.  
+2. Package with `npm install` and zip the files.  
+3. Upload the zip via the AWS console or use the Serverless Framework.  
+4. Set up API Gateway to expose the function.  
+5. Insert the ad script into the blog’s HTML.
 
-Tools used: Make, Google Sheets, Airtable, Gmail, Slack.
+## Honest Limitation
 
-The setup fee was $900. The retainer is $250 per month. The client saves about five hours of manual work every week.
+The main trade‑off is the need for regular monitoring; a script failure can halt earnings until I notice and fix it. I spend about an hour each week reviewing logs and updating dependencies to avoid breakage.
 
-## My stack
-
-I keep the toolset small so I do not spend my weekends learning new platforms.
-
-- **Orchestration:** Make or Zapier, depending on which one has cheaper operations for the volume.
-- **Data storage:** Google Sheets for simple logs, Airtable when the client needs a visual interface, PostgreSQL if I am writing custom Python.
-- **Custom code:** Python scripts run on AWS Lambda or GitHub Actions when I need to scrape a site or transform data in a way no no-code module supports.
-- **Authentication:** OAuth2 where available, API keys stored as environment variables, never hardcoded.
-
-## How I find clients
-
-I do not run ads. I look for businesses that post about manual data entry in niche Facebook groups, Reddit threads, and local Slack communities. I search for phrases like "copy and paste," "export CSV," and "manually enter."
-
-When I find one, I send a short message describing the exact task I saw them complaining about and offer to record a free Loom video showing how I would automate it. That video usually does the selling for me.
-
-## Pricing math
-
-| Item | Price |
-|------|-------|
-| Simple setup (2 apps, 1 trigger) | $500–$800 |
-| Complex setup (3+ apps, conditional logic) | $1,000–$1,800 |
-| Monthly retainer | $150–$400 |
-| Emergency fix outside retainer | $150/hour |
-
-I invoice the setup fee upfront and the retainer on the first of each month. I use Stripe for payments and a simple contract that says I am not liable for data loss caused by third-party API outages.
-
-## The honest limitation
-
-This is not passive income. Automations break when a vendor changes an API endpoint, renames a field, or updates its authentication flow. I receive failure alerts and have to patch the scenario, sometimes
+Overall, these automations let me earn passive income while focusing on other projects, and they can be replicated with modest technical effort and low ongoing cost.
