@@ -1,37 +1,53 @@
 # Automation side hustles
 
-# I Sell Small Automations to Local Businesses as a Side Hustle
+# Automation Side Hustles
 
-I spend about five hours a week building small automations for local service businesses. It started when I helped a friend's landscaping company stop copying form entries into a calendar by hand. Now I do it for pay.
+I built my first side hustle by turning a repetitive manual task into a reliable automated workflow. The project started when I noticed that I spent several hours each week copying data from a public CSV file into a Google Sheet for a small e‑commerce niche. I wanted to free up that time to focus on client outreach and content creation.
 
-## The offer
+## Step 1 – Identify a repeatable process
+I listed every manual step I performed daily:
+1. Download the CSV from the supplier’s site.
+2. Open the file in Excel.
+3. Copy the relevant rows.
+4. Paste them into a Google Sheet that feeds a dashboard for my clients.
 
-I sell one repeatable automation: lead intake to scheduling. When a potential customer submits a contact form, the system creates a calendar event, sends a confirmation email, and pings the business owner in Slack. That is the entire product. I do not build custom apps or dashboards. I connect tools the client already pays for so they stop doing manual data entry.
+The entire sequence took about 45 minutes and required no specialized skill beyond basic spreadsheet handling.
 
-## The stack
+## Step 2 – Choose a tool
+I evaluated three options:
+- **Zapier** (free tier limited to 100 tasks per month, $20 per month for the Starter plan)
+- **Make.com** (free tier up to 1,000 operations, $9 per month for the Core plan)
+- **Python script** on a cheap cloud VM (DigitalOcean droplet $5 per month, includes SSH access and a pre‑installed Ubuntu image)
 
-- **Form:** Tally or Typeform
-- **Automation:** Make (formerly Integromat)
-- **Calendar:** Google Calendar
-- **Email:** Gmail
-- **Notifications:** Slack
+For this project I chose the Python route because it gave me full control over the data transformation and eliminated the per‑task cost constraints of Zapier and Make.
 
-Total monthly tool cost for a basic setup is usually under $30, most of which the client pays directly.
+## Step 3 – Set up the environment
+I created a DigitalOcean droplet with 1 GB RAM, 1 CPU, and Ubuntu 22.04 LTS. On the server I installed:
+- Python 3.11
+- `pip install requests pandas gspread oauth2client`
+- A service account JSON key from Google Cloud for API access to the Google Sheet.
 
-## How I build it
+I wrote a script named `sync_csv.py` that:
+1. Uses the `requests` library to download the CSV from the supplier’s URL.
+2. Parses the CSV with `pandas`, filtering rows that match the client’s product category.
+3. Authenticates to Google Sheets via `gspread` and appends the new rows to a specific tab.
+4. Logs success or failure to a local file for later review.
 
-1. **Map the manual process.** I watch the owner handle a lead from form submission to booked appointment. I write down every copy-paste step.
-2. **Build the form.** I create a Tally form that captures name, email, phone, service type, and preferred date.
-3. **Connect Make.** I create a scenario that triggers on form submission. The first module creates a Google Calendar event. The second sends a Gmail confirmation to the lead. The third sends a Slack message to the owner with the lead details.
-4. **Add a delay and reminder.** I add a Make module that sends a reminder email twenty-four hours before the appointment.
-5. **Hand over and document.** I record a five-minute Loom video showing how to edit the scenario and where to find logs if something stops.
+The script runs in under 2 minutes and can be scheduled with a simple `cron` entry that executes at 02:00 UTC every day.
 
-## Pricing and finding clients
+## Step 4 – Package the service
+I offered the automation as a monthly retainer to three existing clients who needed the same data pipeline. My pricing model was:
+- **Setup fee:** $150 (covers server provisioning, script writing, and initial testing)
+- **Monthly retainer:** $200 (includes monitoring, minor updates, and 2 hours of support)
 
-I charge $250 to build the automation and $50 per month for maintenance and monitoring. I find clients in local Facebook groups and by emailing service businesses whose contact forms look like they are not connected to anything. One client usually pays for two to three months of the side hustle in a single setup fee.
+Clients appreciated the transparency; the setup fee covered the one‑time cost of the droplet and my time, while the retainer ensured the script stayed functional.
 
-## The honest limitation
+## Step 5 – Market the side hustle
+I promoted the service through two channels:
+1. A dedicated post on a niche Discord server where several small business owners hang out. I explained the problem, showed a short demo video (screen‑recorded, 3 minutes), and linked to a simple landing page built with Carrd.
+2. A LinkedIn article that described the workflow in detail, emphasizing the time saved (approximately 4 hours per week) and the low ongoing cost.
 
-It is not passive income. APIs change, clients edit their forms and break the connection, and occasionally a webhook stops firing on a Friday evening. You are selling reliability, so you have to be available to fix it, even if you only planned to work on weekends.
+Both channels generated inbound inquiries, and within the first three weeks I secured three retainers, bringing in $600 of recurring revenue.
 
-If you can map a repetitive office task and connect three tools with Make, you have a service worth selling. Start with one business, document the build, and repeat the same scenario for the next client.
+## Honest limitation
+The main trade‑off is maintenance. The supplier occasionally changes the CSV format or the URL, which breaks the script. Each change requires a quick edit and a redeploy, typically taking 15–30 minutes. While this is manage
