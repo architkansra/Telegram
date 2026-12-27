@@ -264,15 +264,12 @@
 {"type": "anything_api", "id": "youtube:search", "work": "youtube:search", "detail": "fail: no results for these args (none of the 5 items has a picked field (id=videoRenderer.videoId, title=v", "ts": "2026-12-27T13:56:38Z"}
 {"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "24 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 0, 'manual': 16, 'twitch': 1}, searches=1", "ts": "2026-12-27T13:56:38Z"}
 {"type": "ig_verify_ok", "id": "ig_poster", "work": "ig_poster", "detail": "@reelbazaar.clips verified", "ts": "2026-12-27T13:56:54Z"}
-{"type": "drafted", "id": "decepticon", "work": "decepticon", "detail": "Decepticon self-fix: clip_pipeline: setup/secret fail - download fail (7720840170131524878): -dlp/yt-", "ts": "2026-12-27T13:56:56Z"}
-{"type": "message", "id": "261227-135656-dd43", "target": "6168543054", "title": "Decepticon self-fix: clip_pipeline: setup/secret fail - download fail (7720840170131524878): -dlp/yt-", "ok": true, "detail": "", "ts": "2026-12-27T13:56:56Z"}
 {"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-27T13:56:56Z"}
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-27T13:56:57Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-27T13:56:57Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-27T13:56:57Z"}
 {"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: UK Pirate Radio – Archive of British pirate radio ", "ts": "2026-12-27T13:56:57Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T13:57:23Z"}
-{"type": "button", "id": "decepticon-fe045bc4", "work": "decepticon-fe045bc4", "detail": "approve dabaya gaya", "ts": "2026-12-27T13:57:24Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T13:57:40Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T13:57:51Z"}
 {"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2692 -> 2659 chars)", "ts": "2026-12-27T13:57:51Z"}
