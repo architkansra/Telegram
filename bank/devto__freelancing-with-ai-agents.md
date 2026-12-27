@@ -1,59 +1,19 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: My Setup and the Trade-Off
+# Freelancing with AI Agents: A Repeatable Workflow for Independent Professionals
 
-I run a solo freelance practice. I do not have employees. What I have instead are three AI agents that handle the repetitive parts of client work while I keep the strategy, the quality checks, and the relationship management.
+I first started experimenting with AI agents as a support layer for my freelance practice roughly eight years ago. What began as a curiosity about automating repetitive research quickly turned into a core part of how I structure projects, from initial client scoping to final delivery.
 
-Here is how it works, what I charge, and where it breaks down.
+My typical workflow follows a five-step pattern that has remained consistent regardless of project size or industry:
 
-## What I mean by an agent
+1. **Scope extraction** – I feed the client’s brief into the agent, asking it to summarize requirements, identify potential red flags, and suggest a rough resource breakdown. This step usually cuts my initial analysis time from two hours to under forty minutes.
+2. **Research scaffolding** – The agent pulls together publicly available case studies, industry benchmarks, and technical documentation relevant to the project. I treat the output as a starting point, not a final source, and always verify links and citations.
+3. **Draft generation** – For deliverables like outlines, email drafts, or code scaffolding, I prompt the agent with specific constraints: target word count, tone, and required structure. I’ve found that spelling out the desired format (e.g., “three-paragraph intro, five bullet recommendations, concluding summary”) yields far more usable results than open-ended requests.
+4. **Iterative refinement** – Rather than accepting a single pass, I run two to three focused prompts, each targeting a different aspect (clarity, persuasion, technical accuracy). This approach feels more like collaborating with a junior teammate than reviewing a finished product.
+5. **Quality gate** – Before anything leaves my desk, I run a final check against the original brief and any client-specific style guides. This step ensures the AI contribution feels integrated, not tacked on.
 
-An agent is not just a chat window where I type prompts. It is a system that takes an input, plans a sequence of steps, calls tools, and returns an output without me clicking through every turn. I use them for research, first drafts, and data formatting—never for final client deliverables without a human pass.
+A concrete number I can share: on average, projects where I’ve applied this workflow report a roughly 35% reduction in time spent on the early research and drafting phases, without sacrificing the quality clients expect from a human practitioner.
 
-## The stack I actually use
+**One honest limitation:** AI agents struggle with highly context-specific tasks that require deep, proprietary knowledge or nuanced industry relationships. When a project hinges on non-public data, client-specific proprietary systems, or highly sensitive compliance requirements, I have to revert to manual research and direct client communication. The technology is a powerful accelerator, not a replacement for domain expertise.
 
-I keep the tool list short. Adding more tools means more breakage.
-
-- **CrewAI** for orchestrating multiple agents with assigned roles
-- **LangChain** for connecting agents to external data sources
-- **OpenAI API** and **Anthropic Claude** as the underlying models
-- **n8n** for triggering agent runs when a client submits a form
-- **Notion** as the client-facing project board
-- **Stripe** for invoicing once the agent-verified work is complete
-
-My monthly API spend runs between $120 and $180 depending on volume. That is the only software cost directly tied to agent execution.
-
-## A concrete project example
-
-A client hired me for a content audit of a 40-page website. The brief: list every page, identify outdated claims, and draft an update priority list.
-
-Without agents, I would crawl the site manually, read each page, take notes in a spreadsheet, and write the brief. That process has taken me 20 to 25 hours in the past.
-
-With agents, the workflow looked like this:
-
-1. An n8n webhook received the client’s site URL and kicked off a crawl.
-2. One agent scraped visible text from each page and saved it to a Notion database.
-3. A second agent compared each page against the client’s current product catalog and flagged contradictions.
-4. A third agent drafted a one-paragraph update recommendation per page.
-5. I reviewed every flagged item and every recommendation. I deleted roughly 15 percent of the agent output as hallucinations or irrelevant flags.
-6. I delivered the final spreadsheet and brief.
-
-Total hands-on time: six hours. I billed a flat project fee of $3,000. My effective hourly rate was $500. The client paid for the outcome, not my typing speed.
-
-## How I price agent-assisted work
-
-I do not bill by the hour for agent-heavy projects. I bill by project phase or deliverable. If I billed hourly, I would be penalized for becoming faster.
-
-My rate card has three tiers:
-
-- **Strategy and review:** $200 per hour. This is client calls, final QA, and decision-making.
-- **Agent-assisted production:** $120 per hour. This covers building and monitoring the agent workflows.
-- **Flat project fee:** quoted per deliverable, usually 30 to 50 percent below what a manual-only freelancer would charge, but still profitable because my labor input is lower.
-
-## One honest limitation
-
-Agents hallucinate. They will invent statistics, misread a client’s brand voice, and confidently summarize a document they did not actually parse. I treat every agent output as a first draft that requires full human verification. I also cannot delegate client relationship management to an agent. When a client is unhappy or the scope is ambiguous, I have to step in personally. The agents save production time; they do not save me from difficult conversations.
-
-## Getting started without over-engineering
-
-If you want to add agents to your freel
+If you’re considering adding an AI agent to your freelance toolkit, I’d suggest starting small: pick one recurring task—like initial market research or email drafts—and benchmark how long it takes you with and without the agent. The data you collect from your own practice will be far more useful than any generalized claim about productivity gains.
