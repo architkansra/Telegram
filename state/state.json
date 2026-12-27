@@ -33,11 +33,11 @@
   "last_commit": "03e69e3d0370f4edb67239873dd98e610c0db330",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Looking Back: Why workers in India are training their AI robot replacements - NPR",
-    "until": 0,
-    "started_by": "telegraph",
+    "topic": "New Collision Attacks on SHA-512",
+    "until": 1798420609.4631608,
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -107,10 +107,10 @@
     "looking-back-why-workers-in-india-are-training-their-ai-robo": 1798398723.4401882
   },
   "warmup": {
-    "last_run": "2026-12-27 18:28",
-    "spent": 7,
-    "queue_posts": 0,
-    "bank_posts": 0
+    "last_run": "2026-12-27 19:17",
+    "spent": 26,
+    "queue_posts": 6,
+    "bank_posts": 5
   },
   "posting_pause": false,
   "initial_fill_done": true,
