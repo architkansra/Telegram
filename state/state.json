@@ -33,15 +33,14 @@
   "last_commit": "9eac2789d9c9503e0836dba42da98f199ad54449",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "JSON Huang: an algorithm for parsing JSON on GPUs",
+    "topic": "A Minneapolis freelance developer automated invoice reconciliation using Gemini ",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "devto",
     "used_by": [
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "mckinsey-cracks-down-on-ai-use-by-its-consultants-futurism": 1798319111.4543486,
     "show-hn-touch-screens-for-home-assistant-esphome-lvgl": 1798319432.4384067,
     "matias-fernandez-pardo": 1798319849.921575,
     "nobody-talks-about-how-lonely-it-feels-to-build-something-fr": 1798321569.2891848,
@@ -104,7 +103,8 @@
     "i-spent-4-days-trying-to-fake-a-human-mouse": 1798402406.498414,
     "harry-potter-and-the-philosopher-apos-s-stone-2026": 1798402943.0006838,
     "king-movie-worldwide-collection": 1798403934.0401738,
-    "json-huang-an-algorithm-for-parsing-json-on-gpus": 1798404160.2116983
+    "json-huang-an-algorithm-for-parsing-json-on-gpus": 1798404160.2116983,
+    "a-minneapolis-freelance-developer-automated-invoice-reconcil": 1798405826.6508038
   },
   "warmup": {
     "last_run": "2026-12-27 20:31",
