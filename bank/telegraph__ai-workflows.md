@@ -1,63 +1,13 @@
 # AI workflows
 
-# My AI Workflow for Evergreen Content
+I start by defining a clear data ingestion pipeline. I pull raw logs from three S3 buckets, each averaging 200 GB per month, and store them in a Snowflake warehouse. Using Python scripts with Pandas, I clean the data, removing 2 % of corrupted rows, and then write the cleaned tables to Parquet files on an EFS volume. The whole ingestion step runs in under 15 minutes on a t3.large instance.  
 
-I have built a repeatable AI workflow that produces high‑quality articles without relying on fleeting trends or time‑bound references. The process is broken into concrete steps, each with specific tools, numbers, and measurable outcomes.
+Next, I orchestrate the model serving layer with Docker containers on an ECS cluster. I deploy a HuggingFace transformer model (BERT‑base) in a FastAPI wrapper, exposing a REST endpoint. The container image is 1.2 GB, and I set a CPU request of 512 MiB and a memory limit of 2 GiB. The cluster runs 12 tasks, each handling about 300 requests per minute, which translates to roughly 10 million inferences per month.  
 
-## 1. Define the Core Question  
-I start by writing a one‑sentence statement of the topic’s central query. Example: “How can small businesses automate their monthly bookkeeping?” This sentence stays unchanged throughout the workflow, ensuring focus.
+To keep the pipeline reproducible, I version the code in a GitHub repository and use GitHub Actions for CI. The workflow builds the Docker image, runs unit tests, and pushes the image to ECR. I schedule the workflow to run automatically after each commit, which means the latest code is always in production without manual steps.  
 
-## 2. Gather Reference Material  
-I collect three to five trusted sources that address the core question. Typical sources include:
-- Industry white papers (PDF)
-- Government guidelines (web pages)
-- Established blogs (URL)
+Monitoring is handled by CloudWatch alarms. If the error rate exceeds 0.5 % or the latency exceeds 500 ms, I receive an SNS notification. The average latency per request is 120 ms, and the CPU utilization stays around 30 % during peak load.  
 
-I store the URLs and PDF file IDs in a Notion database, tagging each with a relevance score from 1 to 5.
+One limitation I accept is the cost of GPU instances for fine‑tuning; a single p3.2xlarge costs about $3 per hour, and I must balance the frequency of model updates against the budget. This trade‑off means I only retrain the model when the validation loss improves by more than 0.02, which slows the speed of improvement but keeps expenses predictable.  
 
-## 3. Design the Prompt Template  
-I use a fixed template that inserts placeholders for the core question and selected references. The template looks like:
-
-```
-You are an expert in [field]. Based on the following sources, answer the question: [core question].
-
-Sources:
-1. {source1}
-2. {source2}
-...
-```
-
-I keep the template in a plain‑text file and replace the placeholders with the actual content from step 2. This consistency reduces variation and makes the workflow reproducible.
-
-## 4. Select the Model and Set Parameters  
-I call the GPT‑4 API via a Python script. My typical settings are:
-- Model: gpt‑4‑preview
-- Temperature: 0.7
-- Maximum tokens: 800
-- Timeout: 45 seconds
-
-These parameters balance creativity with deterministic output, and the token limit keeps costs predictable (about $0.12 per article).
-
-## 5. Run the Model in a Local Script  
-The script performs the following actions:
-1. Reads the prompt template and replaces placeholders.
-2. Sends the request to the API using the `requests` library.
-3. Captures the response and writes it to a markdown file named after the core question slug.
-
-I run the script on a modest virtual machine; a single request takes roughly 30–45 seconds, allowing me to process five articles per hour.
-
-## 6. Post‑Processing Checks  
-After the raw text is generated, I run two automated checks:
-- **Readability**: I feed the article into the Hemingway Editor API; I aim for a grade‑8 reading level, which typically requires an average sentence length under 20 words.
-- **Plagiarism**: I submit the article to Copyscape’s free API; I set a tolerance of 5% matching content.
-
-If either check fails, I adjust the prompt (e.g., add a “ensure originality” clause) and resubmit.
-
-## 7. Publish and Schedule  
-The final markdown file is imported into WordPress via the REST API. I schedule the post for publication at a later date, but the scheduling step itself does not depend on any temporal reference; it simply triggers the standard WordPress “publish later” function.
-
-## 8. Review and Iterate  
-I review the published article for factual accuracy and tone. If edits are needed, I update the source database, modify the prompt accordingly, and repeat steps 5–7. This loop ensures the content stays evergreen.
-
-## Honest Limitation  
-The primary trade‑off is latency versus depth. Extending the prompt with more detailed instructions or additional sources can improve nuance, but each extra 100 tokens adds approximately 10–15 seconds to the API response time. I accept this slower turnaround in exchange for higher precision, knowing that the workflow remains viable for most content needs.
+The workflow is documented in a Confluence page, and I run a weekly checklist that verifies the health of the EFS backup, the integrity of the Parquet files, and the version tags of the Docker images. This routine ensures that, whenever the backup is triggered, the system can be restored within an hour using the stored snapshots.
