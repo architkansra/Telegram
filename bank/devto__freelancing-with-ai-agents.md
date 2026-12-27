@@ -1,33 +1,25 @@
 # Freelancing with AI agents
 
-## Freelancing with AI Agents
+# Freelancing with AI Agents
 
-I offer a service that lets clients outsource repetitive knowledge‑work to AI agents I build and manage. My typical engagement starts with a clear scope: for example, I design an agent that reads incoming support tickets, extracts the issue type, and drafts a response for the client’s team to review.
+I started freelancing with AI agents after realizing that repetitive client tasks ate up most of my day. My workflow now looks like this:
 
-**Step 1 – Define the task**  
-I ask the client to describe the exact output they need (e.g., a 150‑word product summary, a data‑entry checklist, or a code comment block). The deliverable is quantifiable, which makes pricing straightforward.
+1. **Define the service** – I focus on copywriting for SaaS landing pages. I set a clear scope: 1,000‑word article, SEO keywords, and a call‑to‑action. This specificity lets the AI generate a draft without back‑and‑forth.  
+2. **Build a prompt library** – I keep a Notion page with 30‑plus prompt templates. Each template includes placeholders for client name, product name, and target audience. For example, the “Landing Page Intro” prompt reads: “Write a 150‑word introductory paragraph for a SaaS product named {product_name} aimed at {target_audience}, highlighting the problem it solves and the main benefit.”  
+3. **Automate client intake** – I use Zapier to connect my Typeform intake form to Airtable. When a client submits a brief, Zapier creates a new record in Airtable, assigns a unique ID, and triggers a Slack notification. This step eliminates manual data entry and cuts onboarding time by roughly 40 %.  
+4. **Generate the draft** – I call the OpenAI API with a LangChain script that pulls the relevant prompt from Notion, fills in the placeholders, and returns the draft. I typically spend 2 hours per article, compared with 5 hours when I wrote everything from scratch.  
+5. **Edit and quality‑check** – I run the draft through Grammarly and a custom readability script. I also perform a quick sanity check to verify that the AI captured the client’s unique voice. This final review takes about 30 minutes.  
+6. **Deliver and invoice** – I upload the final file to the client’s Google Drive folder, then use QuickBooks to generate an invoice. My rate is $60 per hour, and the average project nets me $300 after the AI‑assisted time savings.  
 
-**Step 2 – Choose the model**  
-I use the OpenAI GPT‑4 API because it balances quality and cost. I set a per‑token budget of $0.0005 and monitor usage through the dashboard to keep expenses predictable.
+**Tools I rely on**  
+- OpenAI API (GPT‑4) for text generation  
+- LangChain for chaining prompts and API calls  
+- Notion for prompt storage and version control  
+- Zapier for workflow automation  
+- Airtable for client tracking  
+- Grammarly for grammar polishing  
+- QuickBooks for invoicing  
 
-**Step 3 – Build the prompt framework**  
-I create a reusable prompt template with LangChain, inserting placeholders for context (such as the ticket text) and for style instructions (tone, length). The template is version‑controlled in a GitHub repository.
+**One honest limitation** – The trade‑off is that AI can misinterpret ambiguous briefs, especially when the client’s tone or niche is unfamiliar. In those cases I must spend extra time re‑writing sections, which erodes the time advantage. To mitigate this, I always ask at least two clarifying questions before the AI starts, and I schedule a brief review call for complex projects.  
 
-**Step 4 – Add context storage**  
-For tasks that require memory of prior interactions, I connect the agent to a Pinecone vector store. I pre‑load relevant documents (e.g., product specs) and retrieve the top‑5 vectors before each request, which improves accuracy by about 12 % in my tests.
-
-**Step 5 – Automate testing**  
-I write a suite of unit tests using pytest that sends sample inputs to the agent and checks the output against expected patterns. The CI pipeline on GitHub Actions runs these tests on every push, ensuring reliability before I bill a client.
-
-**Step 6 – Deliver and iterate**  
-The final product is a lightweight webhook endpoint hosted on Render. Clients call the endpoint with a JSON payload, and the agent returns the completed text. I provide a short hand‑off document that explains how to adjust the prompt or add new context files.
-
-### Pricing and workflow
-
-I charge $80 per hour for the setup phase and $1,200 for a standard deliverable that includes the agent, prompt, and a one‑hour training session. For ongoing work, I offer a retainer of $1,500 per month, which covers up to 200 API calls and two small tweaks per week.
-
-### Honest limitation
-
-The biggest trade‑off is the cost of API calls. Each additional query adds to my bill, so I limit the number of requests per project to keep the client’s budget stable. If the workload spikes, the API expense can quickly exceed the retainer, forcing me to either raise the price or reduce the agent’s complexity.
-
-Overall, freelancing with AI agents lets me package expertise into repeatable, scalable services while maintaining control over quality and cost. The combination of a well‑crafted prompt, reliable context retrieval, and automated testing makes the process robust enough to deliver consistent results month after month.
+By structuring my work this way, I can handle multiple clients simultaneously, maintain consistent quality, and keep my earnings stable without sacrificing the human touch that keeps relationships strong. The system scales: adding a new prompt template or automating a new step takes only a few hours, and the core process remains unchanged. This approach lets me freelance confidently, knowing the AI handles the heavy lifting while I focus on strategy, creativity, and client communication.
