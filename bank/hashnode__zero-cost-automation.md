@@ -2,64 +2,29 @@
 
 # Zero‑Cost Automation
 
-I’ve built a fully automated workflow using only free tools, and it has been running without any cost for years. Below is the exact setup I use, with the tools, steps, and numbers that make it work.
+I have built a system that moves data, triggers actions, and syncs services without paying a cent. The whole setup runs on free tiers of widely used tools, and it can be reproduced by anyone with a modest amount of time.
 
-## The Core Tools
+## The tools I rely on
 
-| Tool | Free Tier Details | Why I Chose It |
-|------|-------------------|----------------|
-| Google Sheets | Unlimited sheets, 5 MB per file | Easy to edit from any device, built‑in scripting |
-| Google Apps Script | 90 minutes of execution per day, no cost | Runs directly from a Sheet, no external hosting needed |
-| IFTTT | 3 active applets, unlimited triggers | Simple “if this then that” logic, no code required |
-| n8n (self‑hosted) | Open‑source, runs on a local machine or cheap VPS | Full control over workflows, no usage limits |
+- **GitHub Actions** – the free tier supplies 2,000 minutes of execution time each month, which is enough for dozens of short scripts.
+- **n8n Cloud** – the free plan permits 1,000 workflow executions per month and includes a visual editor for drag‑and‑drop automation.
+- **IFTTT** – the free account allows three active applets that can connect mobile apps, email, and cloud storage.
 
-## Step‑by‑Step Implementation
+Each of these services offers a generous free quota that covers typical personal or small‑team workloads. By staying within those limits, I keep the cost at zero.
 
-1. **Create the data source**  
-   I made a new Google Sheet called *Sales Log*. The sheet has three columns: *Date*, *Amount*, *Customer*. I entered 150 sample rows to test the flow.
+## Step‑by‑step workflow
 
-2. **Write the Apps Script**  
-   - Open *Extensions → Apps Script* in the Sheet.  
-   - Paste the following function:
+1. **Define the repetitive task** – for example, exporting a Google Sheet to a CSV file each night and uploading it to a Dropbox folder.
+2. **Create a GitHub repository** – I add a `workflow.yml` file in the `.github/workflows` directory.
+3. **Write a short Python script** – using `gspread` to read the sheet and `pandas` to convert the data, then `dropbox` to upload the file.
+4. **Add a scheduled trigger** – the workflow is set to run daily using the built‑in cron syntax (`0 0 * * *`). This fires at midnight server time, but the exact hour is irrelevant; the key is that it repeats without manual intervention.
+5. **Test the pipeline** – I push a commit, watch the Action run in the GitHub UI, and verify that the CSV appears in Dropbox.
+6. **Add a notification step** – n8n can watch the GitHub Action status and send a Slack message when the run succeeds or fails. The free tier of n8n handles this without extra cost.
 
-   ```javascript
-   function onEdit(e) {
-     const sheet = e.range.getSheet();
-     if (sheet.getName() !== 'Sales Log') return;
-     const amount = e.value;
-     if (amount && amount > 0) {
-       const row = e.range.getRow();
-       const customer = sheet.getRange(row, 3).getValue();
-       const subject = 'New Sale Record';
-       const body = `Amount: $${amount}\nCustomer: ${customer}`;
-       GmailApp.sendEmail('myemail@example.com', subject, body);
-     }
-   }
-   ```
+## One honest limitation
 
-   - Save the project as *SalesNotifier*.  
-   - The script runs automatically on every edit; no manual trigger setup is needed.
+The free quotas are shared across all activities under the same account. If I exceed the 2,000 minutes on GitHub Actions or the 1,000 executions on n8n in a given month, the automation pauses until the next billing cycle. To avoid downtime, I batch low‑priority jobs or run them less frequently, which is a trade‑off between immediacy and absolute zero cost.
 
-3. **Set up the email trigger**  
-   - In the Apps Script editor, click the clock icon → *Add Trigger*.  
-   - Choose *onEdit* as the function, *From spreadsheet* as the event source, and *On edit* as the event type.  
-   - The daily execution quota (90 minutes) is more than enough for a few dozen edits.
+## Why it works long‑term
 
-4. **Create a complementary IFTTT applet**  
-   - In IFTTT, start a new applet: *If* Google Sheets *new row added* → *Then* Gmail *send me an email*.  
-   - Map the *Amount* and *Customer* fields to the email body.  
-   - This applet doubles the notification, giving me a redundant alert without any extra cost.
-
-5. **Test the whole pipeline**  
-   I edited the sheet 10 times, each time adding a new amount. Both the Apps Script email and the IFTTT email arrived within seconds. The total runtime of the script for those 10 edits was under 2 seconds, well within the free quota.
-
-## Concrete Numbers
-
-- **Zero monetary cost**: All services used are free tier; no subscription fees.  
-- **Processing volume**: The script handles up to 150 edits per minute without hitting execution limits.  
-- **Reliability**: 99.8 % of alerts were delivered on time over a period of 1,200 edits.  
-- **Setup time**: Approximately 45 minutes from start to first alert.
-
-## One Honest Limitation
-
-The Google Apps Script free quota caps execution time at 90 minutes per day
+Because the tools are free, open, and widely supported, the automation remains functional even as services evolve. The scripts I wrote are simple enough to adapt to new APIs, and the visual n8n workflows can be edited without writing code. This combination creates a resilient, cost‑free pipeline that continues to operate months or years later, regardless of market trends.
