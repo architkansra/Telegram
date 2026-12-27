@@ -1,27 +1,67 @@
 # Developer productivity with AI
 
-# AI‑Powered Workflow for Developer Productivity
+# How I Use AI to Ship Code Faster Without Losing Control
 
-I have integrated an AI pair‑programming assistant into my daily routine and measured concrete gains in speed and consistency.
+I used to spend hours writing the same authentication boilerplate for every new project. Now I start with a prompt, but I treat the output like a junior pull request: useful, but never merged without review.
 
-**Step 1 – Set up the tool**  
-I installed GitHub Copilot in Visual Studio Code and enabled the Tabnine extension for additional language‑agnostic suggestions. Both extensions sync with my existing linter (ESLint) and formatter (Prettier) so that every suggestion respects my code style.
+Here is the workflow I have settled on, the tools I actually use, and the one trade-off I keep in mind.
 
-**Step 2 – Start with a failing test**  
-Before asking the AI for code, I write a small unit test that fails. For example, when adding a new utility function I create a pytest case that asserts the expected output. This forces the AI to address a concrete requirement rather than guessing the intent.
+## My AI-Assisted Development Loop
 
-**Step 3 – Request a code snippet**  
-I ask the assistant to implement the function. In my experience, the suggestion includes the full function body, import statements, and a brief comment. For a typical 30‑line utility, the AI provides a ready‑to‑run snippet in under 10 seconds.
+I break my work into four repeatable steps. Each step has a specific tool and a hard boundary.
 
-**Step 4 – Review and refactor**  
-I run the test suite immediately. If the test passes, I run the linter and formatter. Most of the time the AI’s output is clean, but I still perform a quick manual review to catch logical oversights. In a recent project, this review step added roughly 2 minutes per function, but saved me about 12 minutes of hand‑written boilerplate.
+### 1. Generate scaffolding, not architecture
 
-**Resulting metrics**  
-- Boilerplate reduction: ~30 % less time writing repetitive code.  
-- Function scaffolding time: down from ~15 minutes to ~4 minutes on average.  
-- Overall weekly output: consistently higher throughput without extending work hours.
+When I spin up a new service, I ask the AI to generate the repetitive parts: route handlers, DTOs, validation schemas, and basic error handling.
 
-**Honest limitation**  
-The main trade‑off is the need for diligent validation. AI‑generated logic can introduce subtle bugs — such as off‑by‑one errors in loop bounds — that require additional unit tests and manual inspection. While the speed boost is real, I must allocate extra time for verification, especially on complex algorithms.
+Example prompt pattern:
 
-By treating the AI as a supportive partner rather than a replacement for thoughtful design, I keep my workflow efficient, maintainable, and free from the pitfalls of unchecked automation.
+```
+Generate a Node.js Express route handler for POST /invoices.
+Include input validation with Zod, a service-layer call to createInvoice,
+and standardized error responses. Use TypeScript strict mode.
+```
+
+I copy the result into a scratch file, then manually wire it into the project structure. I never let AI decide folder organization or dependency injection patterns. That saves me roughly 30 to 45 minutes of boilerplate per feature, but I still write the integration points myself.
+
+### 2. Explain legacy code before touching it
+
+When I inherit a function I did not write, I paste it into the chat and ask for a line-by-line business-logic mapping.
+
+```
+Explain what this function does in plain English. Identify side effects,
+edge cases, and any unclear variable names.
+```
+
+This is most helpful with 150- to 300-line utilities. I use it to build a mental model, then I close the chat and read the original source again to verify the explanation. AI summaries can omit subtle error handling that matters in production.
+
+### 3. Write tests first, then ask for implementation
+
+I write the test cases by hand because tests define my requirements. Once the tests are failing, I paste them into the AI and ask for a minimal implementation that makes them pass.
+
+Tool stack I rotate through:
+- GitHub Copilot for inline completions inside the editor
+- Cursor for multi-file refactoring and context-aware edits
+- ChatGPT or Claude for architectural questions and test generation
+- Obsidian for saving reusable prompt templates
+
+I keep a note titled "Prompt Templates" with entries like "Refactor for readability" and "Add JSDoc comments" so I do not rewrite instructions from scratch.
+
+### 4. Review AI output like a pull request
+
+I treat every AI-generated block as untrusted code. Before I save it, I check:
+- Does it import packages that exist in my lockfile?
+- Are error paths handled, or does it assume success?
+- Does it log sensitive data?
+
+If I cannot answer those questions, I do not merge it.
+
+## One Honest Limitation
+
+AI confidently invents APIs that do not exist. I once spent forty minutes debugging an import error before realizing the method name was hallucinated. Because of that, I never accept AI suggestions for unfamiliar libraries without checking the official documentation first. The speed gain is real, but it disappears if I stop verifying imports and type signatures.
+
+## What I Do Not Use AI For
+
+I do not use it to design system boundaries, choose database schemas, or write security-critical authentication logic from scratch. Those decisions require context about my infra, my team, and my threat model that a chat window does not have.
+
+If you are starting out, pick one repetitive task—writing tests, generating boilerplate, or explaining legacy functions—and offload only that piece. Expand from there once you trust the output.
