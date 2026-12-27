@@ -33,11 +33,11 @@
   "last_commit": "409be0dd274a8cd8fe15f9f54023f3b58b13573a",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "70-something bosses using AI to extend careers beyond retirement",
+    "topic": "North Korea\u2019s Hackers Used American AI to Steal Faces, Files and Crypto - WSJ",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -111,7 +111,8 @@
     "ios-27-3-is-here-apple-says-it-makes-siri-ai-more-useful-mas": 1798410878.0447452,
     "ai-powered-microlearning-platform-that-pays-gig-workers-5-pe": 1798411464.3117945,
     "trump-says-he-will-not-sign-bill-that-puts-tight-limits-on-a": 1798411688.8601835,
-    "70-something-bosses-using-ai-to-extend-careers-beyond-retire": 1798411971.5743415
+    "70-something-bosses-using-ai-to-extend-careers-beyond-retire": 1798411971.5743415,
+    "north-korea-s-hackers-used-american-ai-to-steal-faces-files-": 1798412232.3463495
   },
   "warmup": {
     "last_run": "2026-12-27 22:38",
