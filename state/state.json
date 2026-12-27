@@ -32,12 +32,11 @@
   "last_commit": "d4980c6224f1acedf22f63f433f38a7749df9d94",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI-driven cyberattacks in India cut across sectors in 2026 - BusinessLine",
-    "until": 0,
-    "started_by": "devto",
+    "topic": "AI-powered hack hits over 50 Chinese payment firms, Caixin reports - ET Enterprise AI",
+    "until": 1798384636.583714,
+    "started_by": "telegraph",
     "used_by": [
-      "devto",
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
