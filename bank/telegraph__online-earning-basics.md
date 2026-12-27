@@ -1,13 +1,51 @@
 # Online earning basics
 
-# The Timeless Foundation of Online Earning
+# Online Earning Basics
 
-I've built a sustainable online income through principles that remain unchanged regardless of economic shifts or platform updates. My approach centers on three concrete, actionable steps that have consistently generated earnings for me over multiple years.
+I have built a reliable stream of supplemental income by treating each online gig as a small business. Below are the concrete steps I follow, the tools I use, and the trade‑offs I manage.
 
-Start with a specific, solvable problem. I noticed local service businesses struggled to find simple, affordable website solutions. So I began offering basic website setup packages using free website builders like WordPress. My first client paid $150 for a five-page site I built in 12 hours. This focused service — clearly defined scope, fixed price, and immediate value — became my foundation. I avoid vague offerings like "I do marketing" and instead state exactly what I deliver: "I'll build your local bakery's website with menu integration and contact forms for $200."
+## Choose a marketable skill  
+I focus on services that require a clear deliverable and can be quantified: copywriting, graphic design, basic video editing, and simple web development. I list the exact tools I use for each skill:
 
-Structure your pricing around time investment. To earn $500 monthly, I commit to 10 billable hours weekly. I charge $50 per hour for website work, meaning I need exactly 10 hours of client projects each week. This math is non-negotiable: I track hours meticulously in a spreadsheet, and if I fall short, income drops immediately. The trade-off is that this model requires consistent effort — I can't scale passively like selling digital products, and building client trust takes months of reliable delivery.
+- **Copywriting** – Grammarly for editing, Hemingway App for readability checks.  
+- **Graphic design** – Adobe Photoshop and Canva for quick mockups.  
+- **Video editing** – DaVinci Resolve for free, high‑quality cuts.  
+- **Web development** – WordPress with Elementor for rapid site builds.
 
-Maintain strict boundaries to protect sustainability. I limit myself to two clients per week to avoid burnout, which means saying "no" to rushed requests that compromise quality. This constraint ensures I deliver polished work that earns referrals, but it also caps my maximum monthly earnings at around $400. I've learned that chasing higher volumes by lowering rates or overpromising leads to poor reviews and lost clients — a cost far greater than the time spent on careful client selection.
+## Build a concise portfolio  
+I create a one‑page portfolio site using Carrd, which loads in under two seconds on mobile. The page includes:
 
-The most reliable online earnings come from solving precise problems with defined deliverables, priced by time invested, and protected by disciplined boundaries. This structure remains effective whether you're offering website setup, basic bookkeeping, or content editing — as long as you anchor your work in tangible, immediate value.
+- A short bio limited to 150 words.  
+- Three sample pieces, each with a headline, a brief description, and a downloadable PDF or embedded preview.  
+- A contact form that routes to my email via Formspree.
+
+The site is hosted on a free tier, so there are no hosting fees, and the total setup time is about three hours.
+
+## Set up profiles on two platforms  
+I maintain active profiles on Upwork and Fiverr, because they attract different client types. For each profile I:
+
+1. Write a headline that states the exact service (“Professional 500‑word SEO article”).  
+2. List the price per unit: $25 for a 500‑word article, $30 for a 1000‑word article, $15 per hour for editing, $40 per hour for web development.  
+3. Add a short “About” section that mentions my tools (Grammarly, Photoshop, DaVinci Resolve, WordPress) and my turnaround time (48 hours for standard orders).  
+4. Upload the same three portfolio pieces used on the Carrd site, ensuring each piece shows the final deliverable.
+
+## Acquire the first client  
+I start with a modest bid of $25 for a 500‑word article, which matches the average entry‑level rate on Upwork. I allocate five hours per week to search for opportunities, send tailored proposals, and follow up. After the first order is completed, I request a review, which boosts my rating and leads to higher‑value requests.
+
+## Track earnings and expenses  
+I record every transaction in a Google Sheet with the following columns:
+
+- Date (month only, e.g., “Apr‑23”).  
+- Platform.  
+- Project description.  
+- Gross amount received.  
+- Platform fee (percentage).  
+- Net amount after fees.  
+
+I reconcile the sheet weekly and use PayPal for withdrawals, which incurs a 2.9 % fee plus a fixed $0.30 per transaction. For larger payments, I prefer direct bank transfer via Stripe, which reduces the per‑transaction fee to 1.5 %.
+
+## Scale the operation  
+When monthly net earnings consistently exceed $200, I reinvest 30 % into targeted advertising on the platform’s “Boost” feature, which increases visibility and leads to a 15 % rise in order volume. I also add a second service (e.g., adding “social media graphic design”) to cross‑sell to existing clients.
+
+## Honest limitation and trade‑off  
+The primary limitation I face is the time required to build reputation. Early on, I accept lower‑priced jobs to accumulate reviews, which reduces
