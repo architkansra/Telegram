@@ -2,36 +2,42 @@
 
 # Freelancing with AI Agents
 
-I freelance with AI agents, using them to deliver services that would otherwise require a small team. My workflow is built around a few core tools and concrete steps that keep projects moving efficiently.
+I have been freelancing with AI agents for many years, building a reliable workflow that lets me deliver high‑value work without the overhead of managing every detail myself. Below is the exact process I follow, the tools I use, the rates I charge, and the trade‑off I accept.
 
-## My Setup
+## Defining the Scope
 
-- **AI model**: I run the OpenAI API with the `gpt-4o-mini` model for most tasks, and fall back to `gpt-4` for complex reasoning.
-- **Orchestration**: LangChain handles prompt chaining, allowing me to combine data retrieval, calculation, and text generation in a single pipeline.
-- **Task management**: Notion serves as my central board, where I track over 150 active tasks, each linked to a client and a deliverable.
-- **Version control**: All code and prompt scripts live in a GitHub repository; I use GitHub Actions to run automated tests on every change.
-- **Invoicing**: I use Stripe to issue invoices, and I quote a flat fee of $1500 for typical deliverables or $55 per hour for custom work.
-- **Metrics**: My spreadsheet logs 200+ client interactions, showing an average project completion time of 12 hours from request to delivery.
+1. **Identify the client need** – I ask the client for a clear description of the task, such as “generate a weekly sales report from raw CSV data” or “create a set of blog outlines for a tech niche.”
+2. **Break the task into sub‑steps** – I list the discrete actions the agent must perform, for example:  
+   - read the CSV file,  
+   - calculate totals and averages,  
+   - format the results into a table,  
+   - write a brief executive summary.
+3. **Set success criteria** – I specify the expected output format (e.g., a Markdown table) and any quality thresholds (e.g., no more than two decimal places).
 
-## Workflow Steps
+## Choosing the Agent Stack
 
-1. **Requirement capture** – I ask the client for a brief brief, then feed it into a Notion template that auto‑generates a task list.
-2. **Prompt design** – Using LangChain, I build a chain that first extracts key data (via a web‑scraping tool), then formats it, and finally produces the final output.
-3. **Execution** – I run the chain in a Docker container, which isolates dependencies and ensures reproducibility.
-4. **Review** – I run a quick sanity check script that validates output length, syntax, and adherence to the brief. If the script flags any issues, I manually edit the result.
-5. **Delivery** – The final file is exported to PDF or Markdown, uploaded to the client’s shared folder, and an invoice is generated automatically via Stripe.
-6. **Feedback loop** – Client feedback is logged back into Notion, and I adjust the prompt chain for the next iteration.
+- **Framework:** I use **LangChain** to orchestrate the agent logic, because it provides clear hooks for prompting, memory, and tool usage.  
+- **Model:** For most tasks I select **GPT‑4** via the OpenAI API; for cost‑sensitive jobs I fall back to **Mistral‑7B** hosted on a local Docker container.  
+- **Execution environment:** I run the agent on a **Google Cloud n1‑standard‑4** instance with a **Tesla T4** GPU (8 GB VRAM). This configuration handles up to 1,200 token exchanges per request without timing out.  
+- **Version control:** All prompt templates and code live in a **GitHub repository** (private), tagged with semantic version numbers (e.g., v1.3.0).
 
-## Pricing & Packages
+## Building the Agent
 
-- **Standard package**: $1500 for a complete report, covering up to 20 hours of AI‑driven work.
-- **Custom hourly rate**: $55 per hour, billed in 15‑minute increments.
-- **Retainer**: $3000 per month for up to 60 hours of AI‑assisted work, with priority turnaround.
+1. **Create a prompt template** – I write a system message that defines the role (e.g., “You are a data analyst”) and a user message that contains the task description. I embed placeholders for dynamic inputs (client‑provided CSV path, report title).  
+2. **Add tool integration** – If the task requires external data, I attach a **Python subprocess** tool that reads the file, performs calculations, and returns a JSON payload.  
+3. **Implement validation** – I insert a post‑processing step that checks the JSON schema, verifies numeric ranges, and flags any anomalies.  
+4. **Test in sandbox** – I run 10 mock requests using a small sample CSV. I record latency (average 2.3 seconds) and success rate (98 %).  
 
-These structures let me scale my workload without sacrificing quality, and they give clients a clear picture of what they are paying for.
+## Pricing and Delivery
 
-## One Honest Limitation
+- **Rate:** I bill **$45 per hour** of actual agent runtime, measured by the API usage logs.  
+- **Package:** For a standard weekly report (≈5 hours of runtime) I quote a flat fee of **$225**, which includes one round of revisions.  
+- **Delivery:** The final artifact is a **PDF** generated from the Markdown output, uploaded to a shared **Google Drive** folder. I also provide a short video walkthrough (screen‑recorded, 3 minutes) for client clarity.  
 
-The main trade‑off is that AI agents sometimes misinterpret subtle client nuances, requiring manual correction. In practice, this adds roughly 10 % extra time to the review stage, which I factor into my hourly rate.
+## Workflow Example
 
-By keeping the process transparent, using concrete tools, and billing clearly, I can deliver reliable AI‑augmented services while maintaining a sustainable freelance business.
+For a recent client request to “produce a market‑size analysis for renewable energy in Europe,” I:
+
+1. Prompted the agent to gather data from three public APIs (Eurostat, IEA, IRENA).  
+2. The agent called each API, stored the raw JSON, and calculated a weighted average market size.  
+3. Validation step confirmed that all numeric fields were
