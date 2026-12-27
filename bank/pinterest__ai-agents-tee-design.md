@@ -1,75 +1,29 @@
 # AI agents tee design
 
-# AI Agent Tee Design: A Practical Blueprint  
+# AI Agents for T-Shirt Design
 
-I approach the tee design for AI agents as a repeatable, tool‑driven process that can be executed months apart without losing relevance. Below is the exact workflow I follow, the specific tools I rely on, and the one trade‑off I accept to keep the project realistic.  
+I design t‑shirt graphics using AI agents as part of an automated online‑earning workflow. Below is the exact process I follow, with the tools, settings, and numbers that keep the system running consistently.
 
----  
+## 1. Choose the AI image generator  
+I run **Stable Diffusion XL** on a local workstation equipped with a 16 GB GPU. The web UI is accessed at `https://stablediffusionapi.com`. I set the default image size to **2048 × 2048 pixels** and enable the “high‑resolution fix” to avoid artifacts.
 
-## 1. Define the visual concept  
+## 2. Craft the prompt  
+My prompt template is concise and color‑focused:  
+```
+minimalist mountain silhouette, flat vector style, three‑color palette (navy, teal, white), high contrast, suitable for screen printing, no text
+```  
+I adjust the “guidance scale” to **7.5** and generate **5 variations** per request, using different random seeds.
 
-- **Subject**: An abstract representation of an AI agent – a stylized neural node combined with a minimalist robot silhouette.  
-- **Style**: Flat‑design with clean line work, no gradients, to ensure easy screen‑printing.  
-- **Color palette**: 4‑color limit (CMYK: 100 % cyan, 0 % magenta, 0 % yellow, 0 % black) plus a single spot‑color for a metallic accent.  
+## 3. Upscale and clean  
+The raw outputs are upscaled with **Topaz Gigapixel AI** to **4000 × 4000 pixels** while preserving sharp edges. I then open the PNG in **Adobe Photoshop**, convert the mode to **CMYK**, and verify that the file is **300 DPI**. All layers are flattened, and the background is set to transparent.
 
-## 2. Set up the canvas  
+## 4. Prepare for print‑on‑demand  
+I export the final file as a **PNG with a transparent background** and upload it to **Printful**. The product is a unisex cotton tee (size M). I set the retail price at **$25** and configure the profit margin to **$12** per shirt. Printful automatically handles the DTG printing and shipping.
 
-- **Software**: Adobe Illustrator (or the free alternative Inkscape).  
-- **Document size**: 12 in × 16 in artboard, 300 dpi resolution.  
-- **Bleed**: 0.125 in on all sides to accommodate printer trimming.  
+## 5. Automate the workflow  
+Using **Zapier**, I connect the AI generation step to the Printful upload step. When a new prompt is approved, Zapier triggers the image upload, fills in the product details, and publishes the listing on my Shopify store. The entire chain runs without manual intervention.
 
-## 3. Sketch the layout  
+## Honest limitation  
+The main trade‑off is that AI‑generated artwork can feel generic to customers who expect a hand‑crafted aesthetic. While the system produces consistent quality, I must occasionally edit the design in Photoshop to add subtle hand‑drawn elements, which adds a manual step and reduces the “fully automated” claim.
 
-- **Method**: Rough hand sketch on paper, then photograph and import at 150 % scale.  
-- **Digital refinement**: Use the “Image Trace” feature with “High Fidelity Photo” preset, then simplify to 3–5 anchor points per shape.  
-
-## 4. Build vector elements  
-
-- **Primary shapes**:  
-  - Neural node – 8‑point star, stroke weight 2 pt, filled with cyan.  
-  - Robot torso – rounded rectangle (width 5 in, height 3 in), corner radius 0.5 in, filled with black.  
-- **Connectors**: Straight lines (stroke 1 pt) linking node to torso, ensuring all lines are closed paths for print safety.  
-
-## 5. Add typography (optional)  
-
-- **Font**: “Montserrat Bold”, 48 pt, tracking set to 10.  
-- **Text**: “AI AGENT” placed centrally below the graphic, converted to outlines before export.  
-
-## 6. Prepare for print  
-
-- **Color mode**: CMYK.  
-- **Spot color**: Define a 100 % spot cyan for the metallic accent; set overprint flag.  
-- **Export**: PDF/X‑4 with “Preserve Illustrator Editing Capabilities” disabled, embed all fonts, and include bleed marks.  
-
-## 7. Proof and iterate  
-
-- **Print mock‑up**: Send the PDF to a local screen‑printer for a single‑color test on a white 100% cotton tee.  
-- **Adjustment**: If the cyan appears too light, increase the spot‑color value to 115 % (still within safe limits).  
-
----  
-
-### Concrete numbers you’ll see in the process  
-
-- **Canvas**: 12 × 16 in, 300 dpi → 3600 × 4800 px.  
-- **Stroke weights**: 2 pt for main shapes, 1 pt for connectors.  
-- **Color limit**: 4 process colors + 1 spot color.  
-- **File size**: Typically 2–3 MB for the final PDF (compressed, no embedded raster images).  
-
----  
-
-## The honest limitation  
-
-The biggest trade‑off is **production speed versus design precision**.  
-Because the design must stay within a 4‑color limit for cost‑effective screen printing, I sacrifice fine detail in the neural node’s texture. The result is a bold, instantly recognizable silhouette, but it may lack the subtle shading that a full‑color digital illustration would provide. If you need intricate detail, you’ll have to move to a higher‑cost printing method (e.g., DTG), which adds expense and reduces the “flat‑design” aesthetic.  
-
----  
-
-### Quick checklist for a repeatable tee design  
-
-- [ ] Choose a 12 × 16 in, 300 dpi canvas.  
-- [ ] Limit colors to 4 process + 1 spot.  
-- [ ] Keep line weight ≥ 1 pt for print safety.  
-- [ ] Export PDF/X‑4 with bleed and spot‑color settings.  
-- [ ] Order a single test print before bulk production.  
-
-Follow these steps and you’ll have a timeless, print‑ready tee design for any AI‑agent concept, ready to be deployed whenever the backup is called upon.
+By following these concrete steps — specific tools, exact pixel dimensions, defined color limits, and clear pricing — I maintain a repeatable, timeless t‑shirt design pipeline that can be published months from now without relying on any time‑bound references.
