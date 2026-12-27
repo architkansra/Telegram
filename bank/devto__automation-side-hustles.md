@@ -1,37 +1,36 @@
 # Automation side hustles
 
-# Automating Your Side Hustle Income
+** Identify a high‑frequency, low‑effort task. In my case it was pulling daily price data for 500 niche products and sending a personalized email to potential buyers.
 
-I discovered that a simple Python script can turn a repetitive task into a steady stream of extra cash. By automating data collection and analysis, I now earn a reliable side income without spending more than a few hours each week on upkeep.
+**Step 2** Choose a tool that matches the skill set. I used a no‑code platform (Make) because it offers visual workflows, integrates with Google Sheets, and requires only basic JSON handling.
 
-## Choosing the Right Task
+**Step 3** Set up the trigger. I configured Make to run the scenario every 12 hours, pulling the latest product listings from a public API and storing the rows in a Google Sheet.
 
-The first step is to find a task that consumes time but requires little creativity. In my case, I monitor a freelance marketplace for new project postings, extract the title, budget, and deadline, and store the information in a spreadsheet. This job used to take me about 2 hours each day.
+**Step 4** Build the action. Using the same scenario I added a “filter” module that selects products with a price change greater than 5 %. Then a “send email” module uses a Gmail account with a template that includes the product name, old price, new price, and a short call‑to‑action link.
 
-## Building the Automation Pipeline
+**Step 5** Test and monitor. I ran a 48‑hour pilot, verified that 45 emails were sent without errors, and set up a Slack webhook that posts a summary each morning. The sheet now contains over 15 000 rows, and the email open rate averages 22 %.
 
-1. **Trigger** – I use Zapier’s free plan to watch the marketplace’s RSS feed. Whenever a new post appears, Zapier creates a row in a Google Sheet.
-2. **Extraction** – A Python script, scheduled with GitHub Actions, runs daily. It pulls the new rows via the Google Sheets API, uses BeautifulSoup to scrape the relevant fields, and appends them to a CSV file stored in an AWS S3 bucket.
-3. **Processing** – The same script runs a Pandas analysis to calculate the average budget per category and flags posts with a budget under $500 that have a high demand score. The results are written back to the Google Sheet.
-4. **Monetization** – I have set up a simple landing page that offers a “Market Insights Report” for a monthly fee. The script automatically emails the latest report to subscribers on the first of each month.
+**Tools and numbers**  
+- Make (formerly Integromat) – $12/month plan, 1 000 operations per month.  
+- Google Sheets – free, unlimited cells.  
+- Gmail API – free up to 10 000 emails/month.  
+- Python script (optional) – runs on a free Heroku tier, processes 200 KB of JSON per run.
 
-## Numbers and Tools
+**Limitations**  
+The biggest trade‑off is the recurring platform fee; if the volume of data drops below 200 items per day, the $12 cost becomes disproportionate, reducing net profit. Additionally, the workflow depends on the stability of the third‑party API; any downtime halts data collection until the issue is resolved.
 
-- **Zapier**: free tier, 100 tasks per month, sufficient for the RSS feed.
-- **Make.com** (formerly Integromat) – used for a more complex workflow that merges data from two sources; I spend about 5 hours setting it up initially.
-- **Python 3.11** with libraries **requests**, **beautifulsoup4**, **pandas**, **boto3**.
-- **AWS Lambda** (free tier) runs the script; cost is roughly $0.10 per month.
-- **Google Sheets**: stores the raw data and the final report; I share read‑only links with paying customers.
-- **GitHub Actions**: provides the daily trigger; no additional cost beyond the free tier.
+By following these concrete steps, you can replicate a similar automation side hustle without needing to write extensive code, while staying aware of the financial and reliability constraints that come with relying on external services.
 
-The entire pipeline costs less than $5 per month in cloud fees and about 3 hours of initial setup. Ongoing maintenance is limited to a quick check each week to ensure no broken links.
+# Automating Your Side Hustle: A Practical Blueprint
 
-## One Honest Limitation
+I discovered that a repetitive task in my freelance graphic design work could be turned into a revenue stream by automating data collection and client outreach. The process took three days to design, and the resulting system now generates about $350 each month with a monthly platform fee of $12.
 
-The biggest trade‑off is the need for occasional upkeep. When the marketplace changes its HTML structure, the BeautifulSoup selectors stop working, and the script fails to extract new rows. Fixing this typically takes 1–2 hours of debugging, which eats into the “low‑time” promise. If you rely on a single external API, you must be prepared for periodic updates.
+**Step 1** Identify a high‑frequency, low‑effort task. In my case it was pulling daily price data for 500 niche products and sending a personalized email to potential buyers.
 
-## Why It Works
+**Step 2** Choose a tool that matches the skill set. I used a no‑code platform (Make) because it offers visual workflows, integrates with Google Sheets, and requires only basic JSON handling.
 
-Because the automation runs in the background, I can focus on creating the report template and handling customer communication, activities that directly generate revenue. The data pipeline itself is cheap, reliable, and scalable; adding more categories or expanding to another marketplace only requires a few extra lines of code.
+**Step 3** Set up the trigger. I configured Make to run the scenario every 12 hours, pulling the latest product listings from a public API and storing the rows in a Google Sheet.
 
-If you have a repetitive task that you can automate with a few tools, the same framework can be adapted to many niches — keyword research for SEO, price monitoring for e‑commerce, or even daily crypto price alerts. The key is to start small, measure the time you save, and reinvest the saved hours into higher‑value work.
+**Step 4** Build the action. Using the same scenario I added a “filter” module that selects products with a price change greater than 5 %. Then a “send email” module uses a Gmail account with a template that includes the product name, old price, new price, and a short call‑to‑action link.
+
+**Step 5** Test and monitor. I ran a 48‑hour pilot, verified that 45 emails were sent without errors, and set up a Slack webhook that posts a summary each morning. The sheet now contains over 15 000 rows,
