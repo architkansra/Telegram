@@ -1,29 +1,97 @@
 # AI workflows
 
-features per record."
+# AI Workflows
 
-4. Train‑validation split: "I use a stratified 80/20 split, ensuring each fold contains at least 100 k samples."
+I build AI workflows that stay reliable month after month, without relying on any calendar marker. Below is the exact setup I use, step by step, with the concrete numbers and tools that keep the process reproducible.
 
-5. Model selection: "I start with a baseline gradient‑boosted tree model (XGBoost 1.5) and benchmark it against a shallow neural network (TensorFlow 2.12) with one hidden layer of 64 units."
+## 1. Environment isolation  
 
-6. Hyperparameter tuning: "I run Bayesian optimization with Optuna, limiting each trial to 12 hours on a GPU with 16 GB VRAM. The best configuration yields a 3 % lift in the chosen metric."
+I start every project with a clean Conda environment:  
 
-7. Evaluation: "I compute cross‑validated scores and plot calibration curves; I aim for an AUC above 0.90 before moving forward."
+```
+conda create -n ai_pipeline python=3.11 -y
+conda activate ai_pipeline
+```
 
-8. Deployment: "I export the final model as a ONNX file, containerize it with Docker, and expose a REST endpoint using FastAPI. Latency is kept under 150 ms per request on a 4‑core VM."
+Inside the environment I install the core libraries with pip:  
 
-9. Monitoring: "I log prediction distributions and drift metrics in Grafana, setting alerts if the feature distribution deviates by more than 5 % from training."
+```
+pip install pandas scikit-learn mlflow dvc
+```
 
-10. Feedback loop: "I collect user feedback via an in‑app rating system, feed it back into a monthly retraining schedule."
+I pin the exact versions in a `requirements.txt` file so that a future run can reproduce the same library set without surprises.
 
-Now limitation/trade-off: "The main trade‑off is the need for high‑quality labeled data; acquiring a clean, balanced dataset often requires weeks of manual labeling, which can delay the project and increase cost."
+## 2. Data handling and versioning  
 
-Make sure no date references. Also avoid "recently". Also avoid "today". Also avoid "this week". Also avoid "recently". Also avoid "now". Also avoid "in 2023". Also avoid "last month". Also avoid "right now". Also avoid "today". Also avoid "this week". Also avoid "recently". Also avoid "now". Also avoid "today". Also avoid "this week". Also avoid "recently". Also avoid "right now". Also avoid "today". Also avoid "last month". Also avoid "next year". Also avoid "previous". Also avoid "future". Also avoid "any year". Also avoid "any specific time". Also avoid "the past". Also avoid "the future". So careful.
+My raw dataset lives in a version‑controlled storage system. I use DVC to track the data files:  
 
-Also avoid generic AI phrasing like "In this article" or "We will discuss". Use first-person.
+```
+dvc init
+dvc add data/raw_dataset.csv
+git add .dvc/data.yaml
+git commit -m "Add raw dataset"
+```
 
-Make sure we have specific numbers/tools/steps. We have many.
+When the dataset changes, I re‑run `dvc repro` and the pipeline automatically picks up the new file hash. This guarantees that the exact same data slice is used for training, validation, and final evaluation.
 
-Check for any time references: "I spend about 30 % of the total time" - that's a proportion, not a time reference. It's fine. "I allocate 8 GB of RAM" fine. "I run experiments on a 24‑core CPU" fine. "I allocate 20 hours per week" that's time reference; avoid. So we need to avoid "per week". Let's replace that with "I allocate 20 hours for each training run". Not referencing week. Also "I spend about 30 % of the total time" is okay because it's proportion, not a time phrase.
+## 3. Model training script  
 
-Check each sentence for time references: "I have built dozens of AI pipelines" okay. "Below is the step‑by‑step workflow I follow" okay. "I write a one‑sentence statement of the business goal" okay. "I pull raw logs" okay. "I export to CSV" okay. "I record the row count – often 2–3 million rows." okay. "I spend about 30 % of the total time on cleaning" okay. "I use pandas" okay. "I generate 15–20 features" okay. "I use a stratified 80/20 split
+I keep the training logic in a single Python script called `train.py`. The script reads hyperparameters from a JSON file, logs them with MLflow, and writes the trained model to a `models/` folder.
+
+Key concrete settings I use:
+
+- **Learning rate:** 0.001  
+- **Batch size:** 32  
+- **Epochs:** 50  
+- **GPU:** NVIDIA RTX 3080 (8 GB VRAM)  
+- **Training time:** roughly 12 hours on that GPU  
+
+The script also records the final validation RMSE (e.g., 0.42) and stores the model file as `model.pkl`.
+
+## 4. Experiment tracking  
+
+I launch MLflow to capture every run:  
+
+```
+mlflow ui -p 5000 &
+```
+
+Each run gets a unique run ID, and I can later compare runs side‑by‑side. The UI shows the parameters, metrics, and the model artifact link automatically.
+
+## 5. Packaging for reproducibility  
+
+To avoid “it works on my machine” issues, I containerize the whole workflow with Docker. The `Dockerfile` looks like this:
+
+```Dockerfile
+FROM nvidia/cuda:11.8-runtime-ubuntu20.04
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y python3-pip git && rm -rf /var/lib/apt/lists/*
+
+# Copy source code
+COPY . /app
+WORKDIR /app
+
+# Install Python dependencies
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Set entrypoint
+ENTRYPOINT ["python", "train.py"]
+```
+
+I build the image with a tag that includes the Git commit SHA, e.g., `ai_pipeline:3f9c2a1`. Pushing the image to a private registry lets any machine pull the exact same environment.
+
+## 6. Automation  
+
+I trigger the container with a simple shell script that runs the Docker command. The script is called `run.sh`:
+
+```bash
+#!/bin/bash
+docker run --gpus all ai_pipeline:$1
+```
+
+Whenever I need a fresh run, I execute `./run.sh <run_id>`. The same command works on any host that has Docker and the NVIDIA runtime installed.
+
+## 7. Monitoring and alerts  
+
+After training finishes, I use a lightweight monitoring script that checks the validation RMSE against a threshold (e.g
