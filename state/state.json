@@ -50,11 +50,11 @@
   "last_commit": "4c0650e0dcd96f34f0693e4f5be4e309a9699ffb",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "A SpaceX Odyssey: Hacking the Starlink User Terminal",
+    "topic": "once upon a time in hollywood",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -130,7 +130,8 @@
     "scientists-found-the-missing-nutrients-bees-need-boosting-co": 1798489621.6270883,
     "draft-law-sets-out-ai-growth-provisions-china-daily": 1798490322.8571513,
     "major-breach-of-ansible-s-official-registry": 1798490603.5425951,
-    "a-spacex-odyssey-hacking-the-starlink-user-terminal": 1798490879.8280241
+    "a-spacex-odyssey-hacking-the-starlink-user-terminal": 1798490879.8280241,
+    "once-upon-a-time-in-hollywood": 1798491167.6516623
   },
   "warmup": {
     "last_run": "2026-12-28 20:29",
