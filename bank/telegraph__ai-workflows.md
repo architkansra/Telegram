@@ -1,31 +1,50 @@
 # AI workflows
 
-# How I Automated Invoice Processing With an AI Workflow
+# How I Built a Hands-Off AI Workkit That Runs While I Sleep
 
-I used to spend two hours every Monday morning copying invoice details from emails into a spreadsheet. It was repetitive, and I kept missing due dates. I built a workflow that now handles most of it without me touching the inbox.
+I used to spend my mornings moving text from emails into a spreadsheet, then rewriting each row into a draft post. It was repetitive, and I kept missing messages because my inbox was too noisy. I decided to build a pipeline that handles the intake and first draft automatically, leaving me only the editing and publishing steps.
 
-Here is the setup I use.
+Here is the exact setup I run, with the tools and numbers I use.
 
-## The tools
+## The workflow in seven steps
 
-- Gmail for incoming mail
-- Make as the automation platform
-- OpenAI's API for reading and extracting data
-- Notion for storing the records
-- Slack for alerts
+**Step 1: Capture the source.**  
+I use a dedicated Gmail label called `AI-Draft`. When a useful email arrives, I apply that label manually or with a Gmail filter. The label is the trigger for everything downstream.
 
-## The workflow, step by step
+**Step 2: Watch for new labels.**  
+I run a scenario in Make that monitors that Gmail label. The scenario checks for new matches every 15 minutes. When it finds one, it pulls the sender, subject line, and body text into variables.
 
-1. **Capture.** Gmail watches for any new message labeled "Invoices." When one arrives, Make triggers immediately.
-2. **Extract.** Make sends the email body and attachments to OpenAI with a prompt that asks for four fields: vendor name, invoice number, amount due, and payment date. I ask the model to return plain JSON so the next step can parse it reliably.
-3. **Validate.** I set a confidence threshold. If the model is confident enough, the data moves forward. If not, Make applies a "Needs Review" label in Gmail and stops.
-4. **Record.** When extraction passes, Make creates a row in a Notion database with the vendor, amount, and due date.
-5. **Notify.** Make sends a Slack message to a channel I check daily, listing the new invoice and linking to the Notion row.
+**Step 3: Clean the input.**  
+Before sending anything to an AI model, I run the body text through a simple text formatter in Make that strips email signatures, quoted reply chains, and HTML tags. I only want the core message.
 
-## What it actually does
+**Step 4: Generate the first draft.**  
+The cleaned text goes to the OpenAI API with this system prompt:
 
-This workflow processes about forty invoices a month for me. Roughly nine out of ten are extracted and logged without any manual input. The remaining ten percent land in the review label because the email was formatted oddly or the PDF was a scanned image. I spend about fifteen minutes clearing those, which saves me roughly five hours a month compared to manual entry.
+> You are an assistant that turns raw notes into newsletter drafts.  
+> Write a 150-word draft in a conversational tone.  
+> Do not include greetings or sign-offs.  
+> Output only the draft text.
 
-## The honest trade-off
+The model returns a draft that usually needs only light editing.
 
-The system breaks when a vendor changes their invoice layout. A new logo placement or a shifted table can confuse the extraction step, so I have to update the prompt occasionally. I accepted that maintenance cost because the time saved on routine invoices is worth more than the occasional tweak.
+**Step 5: Store it for review.**  
+I push the draft, the original sender, and the source subject into an Airtable base called `Drafts`. Each record gets a status field set to `Pending Review`. Airtable gives me a single queue to scan instead of hunting through emails.
+
+**Step 6: Alert me.**  
+Make sends a Slack message to my workspace with a link to the new Airtable record. The message says: `New draft ready: [subject]`. I click the link, open Airtable, and read the draft.
+
+**Step 7: Edit and publish.**  
+I spend about five minutes per draft adjusting tone, adding a headline, and moving it to my publishing calendar. Then I copy it into my CMS and hit schedule.
+
+## The numbers behind it
+
+- **Make scenario runs:** roughly 60 times per week, depending on volume.
+- **OpenAI cost:** about $0.004 per email processed, mostly from input and output tokens.
+- **Time saved:** approximately five hours per week that I used to spend on manual transcription and first-draft writing.
+- **Setup time:** I built the first version in one afternoon and fixed the edge cases over the following weekend.
+
+## The honest limitation
+
+The biggest trade-off is quality control at scale. If I let the pipeline run without reviewing the Airtable queue, the drafts start to sound generic and occasionally misrepresent the original sender’s intent. The automation handles the mechanical work, but it does not replace editorial judgment. I still have to read every record before it goes live, which means the system saves time on production but not on oversight.
+
+If you want to replicate this, start with one trigger and one destination. Add the AI step only after you confirm the data is moving correctly. A broken automation that sends bad drafts to your publishing queue creates more work than it saves.

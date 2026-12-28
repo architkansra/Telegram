@@ -1,40 +1,49 @@
 # Creator economy
 
-# Sustaining a Creator Economy Business  
+# How I Run a Creator Economy System Without Chasing Trends
 
-I have built a creator business that generates multiple income streams, and I share the exact tactics that keep it alive.  
+I treat my creative work as an online-earning system. My goal is not to go viral. It is to build a small, repeatable machine that turns specific knowledge into digital products and email revenue without requiring me to post daily forever.
 
-## Defining the Niche  
-I focus on personal finance education for early‑career professionals. My niche is specific enough to attract a dedicated audience yet broad enough to support varied content formats.  
+Here is how I built it, the tools I use, and the trade-off I accept.
 
-## Building the Audience  
-- **Platform presence**: I maintain a YouTube channel, a Substack newsletter, and an Instagram profile.  
-- **Follower counts**: The YouTube channel has 18,000 subscribers, the Instagram profile 7,500 followers, and the Substack list 4,200 subscribers.  
-- **Engagement metrics**: Average video view duration is 6 minutes, email open rate sits at 12%, and Instagram likes per post average 350.  
+## The Math That Guides My Work
 
-## Monetization Streams  
-1. **Patreon tier** – $12 per month, currently supporting 200 patrons, which contributes $2,400 monthly.  
-2. **Sponsored posts** – I charge $150 per Instagram Reel, and I secure an average of 8 sponsored deals each month, adding $1,200.  
-3. **Digital products** – I sell a $49 “Budget Mastery” workbook; 30 copies sold each month generate $1,470.  
-4. **Affiliate revenue** – Using a 5% commission on a $200 financial tool, I earn roughly $150 per month.  
+I do not aim for millions of followers. I aim for 400 to 600 email subscribers who trust a specific topic. At that size, a $29 digital product with a 3 percent conversion rate generates roughly $348 per month from one email. Add a $9 monthly membership with 50 members, and the baseline is about $800 per month before affiliates.
 
-## Tools and Workflow  
-- **Recording** – Sony ZV‑1 camera, Rode NT‑USB microphone.  
-- **Editing** – DaVinci Resolve (free) for video, Affinity Publisher for PDFs.  
-- **Scheduling** – Buffer (free plan) for Instagram and YouTube publishing.  
-- **Email automation** – ConvertKit (Starter plan, $29/month) handles welcome sequences and product launches.  
-- **Payments** – Stripe connects to Patreon and my own checkout page, processing transactions without fees beyond the platform cut.  
+Those numbers are not aspirational. They are what my current system produces after the initial setup was complete. I track three metrics: subscriber count, open rate, and revenue per subscriber. If revenue per subscriber drops, I fix the offer, not the posting frequency.
 
-## Concrete Steps I Follow  
-1. **Research audience pain points** – I run a monthly poll on Instagram Stories, collecting at least 150 responses.  
-2. **Create a content calendar** – I allocate 3 video topics per week, 1 newsletter deep‑dive, and 2 Instagram carousel posts.  
-3. **Produce lead magnet** – I write a 10‑page checklist, embed a sign‑up form in the video description, and promote it in every piece of content.  
-4. **Launch email sequence** – After a subscriber joins, I send a 5‑email series over 7 days, each containing a single call‑to‑action.  
-5. **Monetize through tiered access** – Patreon members receive monthly live Q&A sessions, early product releases, and a private Discord channel.  
+## My Stack
 
-## Honest Limitation  
-The primary trade‑off is time. I devote roughly 12 hours each week to content creation, editing, and community management, which reduces the hours I can allocate to my full‑time job. This schedule forces me to prioritize tasks rigorously, and I must occasionally decline new sponsorship opportunities to protect my workload.  
+I keep the tool list short so maintenance stays low.
 
-## Maintaining Longevity  
-- **Diversify platforms** – Relying on a single channel is risky; having YouTube, a newsletter, and social media spreads risk and audience reach.  
-- **Reinvest earnings** – I allocate 20% of monthly revenue back into better
+- **Website:** WordPress with a lightweight theme. I host evergreen articles and product landing pages here because I own the domain and the data.
+- **Email:** ConvertKit. I run a welcome sequence of five emails delivered over seven days. The final email pitches the core digital product.
+- **Payments:** Gumroad for digital downloads and Stripe for membership recurring billing.
+- **Automation:** Zapier to move new subscribers from WordPress forms to ConvertKit, and to tag buyers so they do not receive sales emails after purchase.
+- **Content creation:** Descript for editing video and audio, Canva for thumbnails and PDF worksheets.
+
+Total monthly software cost is under $90.
+
+## The Content Funnel
+
+I create one core asset every quarter. It is usually a 40- to 60-minute video workshop or a 25-page guide on a narrow problem—for example, "how to price freelance writing services" or "setting up a home recording space under $300."
+
+That core asset becomes the center of a funnel:
+
+1. **Free lead magnet:** A one-page checklist derived from the core asset. Visitors trade an email address for it.
+2. **Email sequence:** Five automated emails. The first three deliver value. The fourth shares a case study. The fifth offers the paid product at a limited discount.
+3. **Paid product:** The full workshop or guide, priced between $29 and $79.
+4. **Order bump and upsell:** On the checkout page, I offer a template pack or a 30-minute audit as an order bump. About 18 percent of buyers take it.
+5. **Evergreen traffic:** I repurpose the workshop into three short videos and one long article. The article lives on WordPress and targets search traffic. The short videos link to the lead magnet.
+
+I do not create new content every day. I maintain three distribution channels: the WordPress blog, one email newsletter sent every other week, and short-form video posted twice per week. Everything else is repurposed.
+
+## The Steps I Follow
+
+If I were starting this system today, I would do it in this order:
+
+1. Pick one problem I have already solved for someone else. If I have not solved it for a real person, I do not teach it.
+2. Write the lead magnet. It must solve a small piece of the problem in under five minutes of reading.
+3. Build the landing page in WordPress. No custom coding. A headline, a bullet list of what the reader gets, and an email capture form.
+4. Set up the five-email sequence in ConvertKit. Write all five emails before connecting automation.
+5. Record the

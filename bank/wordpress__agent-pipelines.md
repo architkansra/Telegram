@@ -1,25 +1,35 @@
 # Agent pipelines
 
-# How I Build Agent Pipelines for Automated Online Earning
+# How I Built an Agent Pipeline That Runs My Online Earnings
 
-I started building agent pipelines after I got tired of manually copying leads from one spreadsheet to another, then writing follow-up emails by hand. An agent pipeline is a sequence of automated steps where an AI agent handles a specific task, passes its output to the next step, and moves a project forward without me touching it every time.
+I stopped manually qualifying leads and built an agent pipeline instead. It is a chain of four connected agents that takes raw input from a website form, enriches it, scores it, and either books a call or sends a rejection email—all without me touching it.
 
-My pipeline runs on n8n for orchestration, connected to a language model API, a vector database for context, and Stripe for payments. I use Make.com as a backup when I need to move data between apps that don’t have native webhooks. The whole thing costs me roughly $40 to $80 per month in tool fees and API usage, depending on volume.
+Here is the exact pipeline I run.
 
-Here is the pipeline I use for a lead-generation and outreach offer:
+## Stage 1: Intake
 
-**Step 1: Intake.** A prospect fills out a Typeform. The submission triggers a webhook in n8n that captures name, email, website, and budget range.
+A webhook catches submissions from a Typeform. The payload hits an n8n workflow that writes the name, email, and business URL into a Google Sheet row. I use Google Sheets as the source of truth because it is easy to audit when something breaks.
 
-**Step 2: Qualification agent.** An LLM receives the form data and scores the lead from 1 to 10 based on budget, industry fit, and how clearly they describe their problem. If the score is below 6, the pipeline sends a polite auto-reply and stops. If it is 6 or higher, it moves forward.
+## Stage 2: Enrichment
 
-**Step 3: Enrichment agent.** The pipeline pulls the prospect’s website, scans the homepage and pricing page, and summarizes what they sell and who their customers are. I store this summary in Supabase so the next agent can reference it.
+A Python agent reads the new row, visits the business URL, and pulls the company description, estimated employee count, and tech stack. I use the Serper API for search and BeautifulSoup for scraping. If the site is unreachable, the agent marks the row "insufficient data" and stops. This keeps bad data from polluting the next stage.
 
-**Step 4: Drafting agent.** Using the qualification score and the enrichment summary, a second LLM writes a three-sentence outreach email. It references one specific thing from the prospect’s site so it does not look like a template. The draft lands in my Gmail drafts folder, not sent automatically.
+## Stage 3: Scoring
 
-**Step 5: Human gate.** I open the draft, make one small edit if needed, and hit send. This takes me about 30 seconds per lead. I do not let the agent send unsupervised because a wrong name or a hallucinated detail costs more trust than it saves time.
+A second agent, prompted with my ideal customer profile, scores the enriched data from 1 to 100. I weigh three factors: industry fit (40 points), company size (30 points), and tech stack compatibility (30 points). Anything above 70 moves forward. Anything below 40 gets an automated rejection email through the Gmail API. The middle range gets a follow-up question sequence.
 
-**Step 6: Follow-up agent.** If there is no reply after four days, the pipeline sends a short nudge email. If there is still no reply after eight days, it moves the lead to a long-term nurture list and stops contacting them.
+## Stage 4: Handoff
 
-One honest limitation: pipelines break when APIs change or when a website updates its structure and the enrichment step scrapes the wrong element. I spend about one hour per week fixing broken steps and updating prompts. The automation saves me roughly ten hours of manual work weekly, but it is not a set-it-and-forget-it system. It is more like a machine that needs occasional oiling.
+Qualified leads trigger a Calendly booking link and a Slack message to my phone. The Slack message includes the lead's score, company name, and a one-sentence summary written by the agent. I have 24 hours to confirm the call. If I do not respond, the pipeline sends a second email and moves the lead to a "cold" tab in the sheet.
 
-If you are building your first pipeline, start with only two steps: intake and one AI task. Add more steps only after the first two run cleanly for a month.
+## The Numbers
+
+I process about 300 submissions per month through this pipeline. Roughly 18 percent score above 70. Of those, about 12 percent book a call. Before the pipeline, I spent six hours a week sorting emails and copying data into spreadsheets. Now I spend about 20 minutes a week reviewing the Slack log and adjusting scoring weights.
+
+My monthly stack costs $89: n8n self-hosted on a small VPS, Serper API credits, and Gmail API usage. That is less than one hour of my time at my billing rate.
+
+## The Limitation
+
+The pipeline works only as well as the weakest input source. If a lead enters a fake URL or a website changes its structure, the enrichment agent returns blank fields, and the scoring agent guesses based on incomplete data. I check the "insufficient data" tab daily to catch these failures, but I cannot fully automate away bad inputs.
+
+If you are building one, start with two stages, not four. Prove the data flow works before you add scoring and handoff logic. A broken pipeline costs more time than manual work.
