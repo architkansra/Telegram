@@ -1,17 +1,18 @@
 # AI agents
 
-# AI Agents
+# I Let an AI Agent Handle One Repetitive Task
 
-I design AI agents that autonomously perform tasks across the web. My typical workflow starts with a Python script that imports LangChain, defines a prompt template, and connects to an LLM via the OpenAI API. I set the temperature to 0.7 and the max tokens to 500, which balances creativity with relevance. For memory, I use a SQLite database to store short-term context; each entry contains a token count, but I omit any temporal markers to keep the process timeless.
+I use an AI agent to turn saved articles into Bluesky post drafts. The job is narrow: read a source, pull out one useful idea, and draft a short post in my voice. I review and publish every post myself.
 
-**Steps I follow**
+My workflow is simple:
 
-1. **Goal definition** – I write a concise objective, such as “Extract the pricing table from the SaaS provider’s website.”  
-2. **Tool selection** – I equip the agent with the `requests` library for page retrieval, `BeautifulSoup` for HTML parsing, and a summarization chain that invokes the LLM.  
-3. **Execution loop** – I code a while‑loop that (a) fetches the target page, (b) parses the pricing table, (c) sends the extracted text to the LLM with the prompt, (d) stores the response in the SQLite buffer, and (e) evaluates a confidence score of 0.85 before proceeding to the next task.  
-4. **Validation** – I run a quick sanity check using a deterministic regex pattern to confirm the table structure matches the expected columns; if the check fails, the loop retries up to three times.  
-5. **Output** – Finally, I write the summarized result to a markdown file, naming it with a static identifier like `pricing_summary.md` to avoid any date‑based naming.
+1. I save a source link and a few notes in a spreadsheet.
+2. The agent reads the notes and drafts two versions, each under 300 characters.
+3. It checks that the drafts don’t invent facts or include a call to action I didn’t ask for.
+4. I edit the better draft, verify it against the source, and post it manually.
 
-**Limitation**
+I keep the agent’s instructions specific. For example: “Use plain language, preserve the source’s meaning, avoid hype, and flag any claim you can’t verify.” I also give it three examples of posts I’ve written. That produces more consistent drafts than asking it to “write in my style.”
 
-The main trade‑off I face is latency versus accuracy: when I increase the LLM’s max tokens to 1000 to improve detail, the average response time rises to roughly 650 ms per request, which can bottleneck high‑volume workflows. Reducing the token limit speeds things up but may sacrifice nuance, so I balance the two based on the specific task requirements.
+The biggest improvement is not that the agent writes perfect posts. It’s that I start with two rough options instead of a blank box. A batch of ten sources might take me about 20 minutes to review, depending on how much checking each one needs.
+
+I don’t let the agent publish on its own. It can misunderstand context, flatten a nuanced point, or turn a qualified claim into a confident one. Keeping a human review step costs a little time, but it protects accuracy and voice.
