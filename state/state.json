@@ -50,11 +50,11 @@
   "last_commit": "c5fcd9b76303bb54e31a1d87511731ddb2c7c579",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Can a word-guessing game keep AI under control? - TechCrunch",
+    "topic": "Check if Claude's trojan ran on your device",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -121,7 +121,8 @@
     "the-third-cup-uneventful-days-discuss": 1798497254.4283516,
     "us-ai-compute-to-more-than-quintuple-by-2028-the-daily-spark": 1798498913.1454287,
     "how-ai-personalizes-memory-games-for-dementia-care-ey": 1798499161.3126476,
-    "can-a-word-guessing-game-keep-ai-under-control-techcrunch": 1798499588.11792
+    "can-a-word-guessing-game-keep-ai-under-control-techcrunch": 1798499588.11792,
+    "check-if-claude-s-trojan-ran-on-your-device": 1798499717.8669786
   },
   "warmup": {
     "last_run": "2026-12-28 23:10",
