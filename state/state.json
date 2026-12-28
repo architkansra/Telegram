@@ -22,7 +22,7 @@
     "star_subscriptions": 1798342362.0475028,
     "suggested_posts": 1797632563.9139946,
     "ads_revenue": 1797632563.9139946,
-    "teepublic": 1798342362.0475028,
+    "teepublic": 1798429752.242445,
     "itchio": 1798349344.0963023,
     "apify": 1797635381.6259906,
     "rapidapi": 1797635381.6259906,
@@ -30,7 +30,7 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798386129.777095
   },
-  "last_commit": "3dad8175905ec37f6b853c425268af604c3a1591",
+  "last_commit": "475f794ac279731f26aa32fa0e3ffb0c3de4cff0",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "AI has made building cheap. So why are startups still failing? - YourStory.com",
@@ -39,7 +39,8 @@
     "used_by": [
       "telegraph",
       "devto",
-      "hashnode"
+      "hashnode",
+      "star_subscriptions"
     ]
   },
   "topic_blocklist": {
@@ -216,7 +217,11 @@
       "4cb0d4d4c6d66a40",
       "38aad73bd084975a",
       "9d1f9362904f3094",
-      "3931fbc86fde87bd"
+      "3931fbc86fde87bd",
+      "800fe380309e206d",
+      "62a326b9413face9",
+      "fef96ff16f8c4052",
+      "91e02146b8c76ca6"
     ],
     "affiliate_deals": [
       "69e4d3a79c581f00",
@@ -308,7 +313,11 @@
       "a-teepublic-print-on-demand-store-that-uses-ai-to-generate-n",
       "an-automated-system-that-monitors-teepublic-sales-data-to-id",
       "a-tool-that-helps-creators-analyze-teepublic-market-trends-b",
-      "an-ai-powered-workflow-that-integrates-teepublic-with-social"
+      "an-ai-powered-workflow-that-integrates-teepublic-with-social",
+      "cyber-sleuths-in-bengaluru-track-ai-powered-attacks-on-finte",
+      "ai-has-made-building-cheap-so-why-are-startups-still-failing",
+      "india-s-decade-long-stock-winning-run-at-risk-as-ai-hedge-fa",
+      "ai-powered-hack-hits-over-50-chinese-payment-firms-caixin-re"
     ],
     "affiliate_deals": [
       "everyone-is-a-target-now-ai-enabled-hacks-leave-cybersecurit",
@@ -363,19 +372,23 @@
   "today": {
     "date": "2026-12-28",
     "counts": {
-      "article": 1
+      "article": 1,
+      "teepublic": 1
     },
     "posted": {
       "article": 1
     },
     "failed": {},
-    "draft": {},
+    "draft": {
+      "teepublic": 1
+    },
     "last_link": {},
     "last_result_ts": {
-      "article": "2026-12-28T02:39:57Z"
+      "article": "2026-12-28T02:39:57Z",
+      "teepublic": "2026-12-28T03:49:12Z"
     }
   },
-  "heartbeat": 1798425218.6847317,
+  "heartbeat": 1798428767.6775548,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798426422.2390897,
@@ -385,6 +398,8 @@
     "telegram_channel": 1798257903.694978,
     "hashnode": 1798294955.276434,
     "affiliate_deals": 1798295375.2897444,
-    "devto": 1798416692.7976503
+    "devto": 1798416692.7976503,
+    "social": 1798429532.182566,
+    "star_subscriptions": 1798430038.414029
   }
 }
