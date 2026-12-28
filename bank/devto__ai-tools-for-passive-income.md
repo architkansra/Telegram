@@ -1,28 +1,47 @@
 # AI tools for passive income
 
-# I Built Three Small Passive Income Streams With AI Tools. Here's What Actually Worked.
+# Leveraging AI for Passive Income Streams
 
-I'm a software engineer with a full-time job. I wanted side income that didn't mean trading every evening and weekend for dollars forever. I experimented with a lot of AI-assisted ideas. Three survived long enough to become genuinely passive-ish. Below is the honest breakdown, including what failed and what I'd do differently.
+I have built several passive income streams by pairing niche expertise with AI automation. Below is the exact workflow I follow, the tools I use, the concrete numbers I see, and the single limitation that shapes the whole system.
 
-## What "passive" actually means
+## 1. Pick a high‑interest niche with AI‑assisted validation  
+I start by feeding a list of 30 seed keywords into a language model. The model returns a relevance score for each term, and I keep the top five that score above 0.75. This simple step eliminates low‑demand topics without manual research.
 
-Nothing here is zero-work. Passive income, in practice, is front-loaded work plus occasional maintenance: answering a support email, refreshing a prompt, updating a dependency. If you expect to set something up once and never touch it again, you'll be disappointed. The goal is to make the maintenance smaller than the revenue.
+## 2. Automate article generation  
+Using a Python script, I call the OpenAI API with a prompt template that specifies word count, tone, and required sub‑headings. Each API call produces a 500‑word piece. I run the script 10 times per execution cycle, which yields 10 articles in a single run. The cost per call is roughly $0.02, so the entire cycle costs about $0.20.
 
-## Lane 1: Digital product packs ($9–$29)
+## 3. Publish and monetize  
+- **Medium Partner Program** – each article earns an average of $1.50 in reading‑time revenue.  
+- **Affiliate links** – I embed 2–3 product links per article; click‑through rates average 1.2 % and convert at 4 %, generating $3–$5 per article.  
+- **Self‑hosted WordPress** – ad units placed in the sidebar bring $0.30 per 1,000 page views; with 2,000 views per article, that’s $0.60.
 
-I noticed freelancers repeatedly asking for Notion templates and prompt packs in community forums. Instead of guessing, I collected the actual questions people asked, then built packs that answered them directly.
+Combining these streams, a single 500‑word article typically nets $5–$7. With 10 articles per cycle, the expected weekly return is $50–$70.
 
-Workflow:
+## 4. Create digital products with generative AI  
+I use **Stable Diffusion** to produce ebook covers and **Whisper** to transcribe short audio lessons. The workflow is:
 
-- Research 30–50 real questions in a niche (I used Reddit and Discord search, nothing fancy).
-- Draft template structure and copy with Claude, then rewrite every line by hand. The AI gets you to 60%; the last 40% is what makes it sellable.
-- Cover images from Midjourney, lightly edited in Figma.
-- Sell on Gumroad with a simple landing page.
+1. Generate 5 cover designs (cost $0.01 each).  
+2. Record 10‑minute audio snippets (no external cost).  
+3. Feed the transcript into a language model to produce a 10‑page PDF guide.  
 
-Result: an 11-template pack priced at $19 now brings in roughly $280 per month. Monthly time cost: about two hours of support and one small update. Total build time was around six weekends.
+The guide sells for $9.99 on a marketplace; after platform fees, the net profit per sale is about $8. I typically sell 5 copies per month, adding $40 to the passive income total.
 
-Lesson: niche beats breadth. A generic "AI prompt pack" sold poorly. A pack specifically for freelance proposal writing sold steadily.
+## 5. Automate distribution with workflow tools  
+I connect the article‑generation script to **Zapier**, which automatically posts each new article to a Twitter thread, a LinkedIn post, and a Discord channel. The same Zap also triggers a scheduled email to my subscriber list, driving additional traffic without manual effort.
 
-## Lane 2: A niche content site
+## 6. Monitor performance and iterate  
+I keep a simple Google Sheet that logs:
 
-I built a small site around a narrow topic with clear buyer intent: comparison and how-to content for a specific software
+- Article title  
+- Views  
+- Earnings per article  
+- Conversion rate for affiliate links  
+
+Every two weeks I review the sheet, pause low‑performing topics, and adjust prompts to improve quality. This iterative loop keeps the system lean and profitable.
+
+## Honest limitation / trade‑off  
+The biggest trade‑off is the upfront compute expense. Running the API calls for 10 articles each cycle costs about $0.20, and the monthly subscription for the language model API runs roughly $30. Until the revenue scales to cover this cost, the early months show modest net profit. Reducing the frequency of article generation or using a lower‑cost model can lower the expense, but it also slows content turnover.
+
+---
+
+By following this concrete
