@@ -1,63 +1,37 @@
 # AI agents tee design
 
-## AI Agents Tee Design
+# How I Use AI Agents to Design T-Shirts for Print-on-Demand
 
-I design AI‑generated tee graphics for an automated online‑earning system. Below is the full workflow I follow, written as a ready‑to‑publish guide.
+I run my tee design pipeline through a chain of AI agents instead of sketching every graphic by hand. One agent scans for underserved niches, another generates the base image, and a third formats the file for print. I then push the finished designs to a print-on-demand shop and drive traffic with Pinterest pins. Here is the exact workflow I use, with the tools and numbers I rely on.
 
-### 1. Define the Concept  
-I start by writing a short brief that specifies the theme, target audience, and core visual elements. Example brief: “Minimalist mountain silhouette with a bold teal accent, aimed at outdoor enthusiasts.”
+## Step 1: Pick a Niche With Clear Buyer Intent
 
-### 2. Craft the Prompt  
-I build a detailed prompt that includes style, color palette, and composition. A typical prompt looks like:
+I start by searching Pinterest and Etsy for specific phrases rather than broad categories. Instead of "funny t-shirts," I look for things like "gardeners who love coffee" or "weekend mechanics." I save ten pins that show strong engagement and note the exact words in the titles. That keyword list becomes the seed for the next agent.
 
-```
-minimalist mountain silhouette, bold teal accent, flat vector style, high contrast, clean lines, no background, suitable for screen printing on a black cotton tee
-```
+## Step 2: Generate the Design Concept
 
-I keep the prompt under 25 words to stay focused and avoid ambiguous terms.
+I feed the niche keywords into an image-generation agent. I use Midjourney for illustrated graphics and Ideogram when the design needs legible text. A typical prompt looks like this:
 
-### 3. Choose the AI Agent  
-I use **Stable Diffusion XL** via the **Automatic1111** web UI. The model runs on a dedicated GPU instance with 16 GB VRAM. For faster turnaround I enable the “Turbo” sampler, which completes a 512×512 generation in about 22 seconds.
+> Minimalist line-art t-shirt graphic, coffee cup with garden trowel handle, white background, thick outlines, no shading, vector style, --ar 4:5 --v 6
 
-### 4. Set Canvas Size and Resolution  
-The printable area on most POD platforms is 10 × 10 inches at 300 DPI. I calculate the pixel dimensions:
+I generate twenty variations per niche and keep the three that have clean separation between the subject and the background. I avoid complex gradients because they do not print well on direct-to-garment machines.
 
-```
-10 in × 300 DPI = 3000 px
-```
+## Step 3: Prep the File for Production
 
-I therefore set the generation size to 3000 × 3000 px, which gives enough detail for scaling without pixelation.
+I export the chosen image at 4500 x 5400 pixels at 300 DPI. That is the standard resolution most print providers accept for adult-sized tees. I run the file through a background remover to isolate the graphic, then open it in Affinity Designer to check that all lines are closed and colors are separated. If the design has text, I convert it to outlines so fonts do not shift during printing.
 
-### 5. Generate the Image  
-I run the prompt with these settings:
+## Step 4: Build the Pinterest Pin
 
-- Sampler: Euler a  
-- Steps: 30  
-- CFG scale: 7  
-- Seed: 123456 (fixed for reproducibility)
+Pinterest rewards vertical images, so I design each pin at 1000 x 1500 pixels. I place the tee mockup on the left third of the pin and add a short text overlay on the right using the same niche keyword I researched earlier. I use Canva for the layout, export as a PNG under 2 MB, and upload it to a board dedicated to that design style. I write the pin description using the exact phrase buyers would type into the search bar.
 
-The output is a 3000 × 3000 px PNG with a transparent background.
+## Step 5: Publish and List
 
-### 6. Upscale if Needed  
-If the initial output shows jagged edges, I upscale it using **Topaz Gigapixel AI** with a 2× factor. This adds roughly 0.5 seconds per image and preserves edge sharpness.
+I upload the final graphic to my print-on-demand provider, set the product to a unisex cotton tee, and price it between $24 and $28 depending on the base cost. I copy the pin link into the product description so Pinterest traffic lands directly on the listing.
 
-### 7. Post‑Processing in Photoshop  
-I open the upscaled PNG in **Adobe Photoshop**:
+## One Limitation
 
-- Convert the color mode from RGB to **CMYK** to preview print colors accurately.  
-- Adjust the teal accent using a selective color layer to ensure it stays within the printable gamut.  
-- Remove any stray pixels or unintended artifacts with the clone stamp tool.  
+The agent chain saves time, but it struggles with typography. Image models often misspell words or place letters awkwardly on apparel, so I still proof every text-based design by hand before it goes live. That manual check is the trade-off for speed.
 
-This step typically takes 3–5 minutes per design.
+## What This Looks Like Over Time
 
-### 8. Export for POD  
-I export the final file as a **PNG‑24** with a transparent background, named `<design‑name>.png`. The file size stays under 2 MB, which meets the upload limits of most POD services.
-
-### 9. Upload and Mockup  
-I upload the PNG to the **Printful** dashboard, select a black 100% cotton tee, and generate a mockup. The mockup preview confirms placement and size before I publish the listing.
-
-### 10. Pricing and Royalty  
-I set the base cost at $8.00 per tee and aim for a $12.00 retail price, yielding a $4.00 profit per sale. The AI‑generation cost is roughly $0.02 per image when using the GPU instance, so the overall margin remains healthy.
-
-### Honest Limitation  
-The AI sometimes introduces subtle color shifts
+Once the agent workflow is set, I can move from niche research to a live listing in about ninety minutes per design. The Pinterest pins keep working after I publish them, so older designs continue to collect saves and clicks without new effort. The system is repeatable across any niche, as long as I start with specific buyer keywords instead of generic ideas.
