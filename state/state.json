@@ -30,7 +30,7 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798386129.777095
   },
-  "last_commit": "8038fefa6a9293b51644e9541b4a46e41b7763b3",
+  "last_commit": "e5297a28e27b9fbbe1484edca2c1b8e7680a0f1d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Autonomous technology putting AI in real world - China Daily",
@@ -39,7 +39,8 @@
     "used_by": [
       "hashnode",
       "devto",
-      "telegraph"
+      "telegraph",
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -376,18 +377,18 @@
       "article": "2026-12-28T02:39:57Z"
     }
   },
-  "heartbeat": 1798445468.9635994,
+  "heartbeat": 1798448720.1908848,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798426422.2390897,
     "telegraph": 1798348328.7807722,
     "stars_paid_media": 1798213378.7358007,
-    "bluesky": 1798417112.8035438,
+    "bluesky": 1798450557.0044909,
     "telegram_channel": 1798257903.694978,
     "hashnode": 1798294955.276434,
     "affiliate_deals": 1798295375.2897444,
-    "devto": 1798416692.7976503,
-    "social": 1798446240.1779096,
-    "article": 1798446660.249931
+    "devto": 1798450514.674362,
+    "social": 1798449477.0002267,
+    "article": 1798450094.6657581
   }
 }
