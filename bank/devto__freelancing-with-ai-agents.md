@@ -1,65 +1,64 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# Freelancing with AI Agents: How I Ship Client Work Without a Team
 
-I have built a reliable freelance practice by pairing AI agents with traditional client services. The workflow is repeatable, the tools are concrete, and the numbers are measurable, which makes the model easy to explain to new prospects.
+I built a lead-scoring agent for a SaaS client that replaced three manual research tasks. The client had been paying an assistant to scrape LinkedIn, enrich company data, and score prospects in a spreadsheet. I replaced that workflow with connected AI agents, and now the same output arrives in their Slack channel every Monday morning without anyone touching it.
 
-## 1. Define the repeatable task  
-I start by listing client work that consumes at least 5 hours per week and can be broken into clear inputs and outputs. Typical examples include:
+That is the shift. Freelancing with AI agents means you stop selling hours and start selling outcomes delivered by systems you configure. You are not just using a chatbot to draft emails. You are orchestrating agents that trigger, research, decide, format, and deliver work on a schedule.
 
-* Generating SEO‑friendly blog outlines from a keyword list  
-* Summarizing weekly sales reports from raw CSV files  
-* Drafting email responses based on a set of client‑provided templates  
+Here is how I do it, and what it costs.
 
-When the task has a deterministic structure, an agent can be trained to handle the bulk of the effort.
+## Pick one repeatable client task
 
-## 2. Choose the agent framework  
-I use **LangChain** with the **AgentExecutor** class because it lets me swap out the underlying language model without rewriting the logic. The stack includes:
+Agents fail when the scope is vague. I start by finding a task the client already pays for that follows the same steps every time. Good candidates:
 
-| Component | Tool | Reason |
-|-----------|------|--------|
-| Language model | OpenAI **gpt‑4o** (or equivalent) | Strong reasoning, low latency |
-| Memory | **Pinecone** vector store | Persistent context across sessions |
-| Data ingestion | **LlamaIndex** | Easy ingestion of PDFs, CSVs, and web pages |
-| Deployment | **Docker** + **GitHub Actions** | Reproducible environment, CI/CD for updates |
-| Billing | **Stripe** + **Notion** | Transparent invoicing and project tracking |
+- Weekly competitor pricing reports
+- Inbound lead enrichment and scoring
+- Invoice parsing and categorization
+- Content brief generation from keyword lists
+- Job board scraping and filtering
 
-## 3. Build the prompt template  
-I keep the prompt under 150 tokens to stay within cost limits and to reduce latency. A typical outline prompt looks like this:
+For my first agent project, I chose competitor monitoring. The client wanted to know when three rivals changed their pricing pages, updated features, or published case studies. Previously, a person checked those sites manually. That is a perfect agent loop: trigger on a schedule, visit pages, extract changes, summarize, and deliver.
 
-```
-You are a freelance writer. Given the following keyword list and target word count, produce a structured outline with H1, H2, and H3 headings. Keep the tone professional and SEO‑focused.
-Keywords: {keyword_list}
-Word count: {word_count}
-```
+## Map the agent loop before touching tools
 
-The template is stored in a **Notion** page and version‑controlled in **GitHub**.
+I draw the workflow on paper first:
 
-## 4. Test and iterate  
-I run a quick sanity check on a sample dataset (10 items) and measure:
+1. Trigger: timer or webhook
+2. Research: browse target pages or search APIs
+3. Reason: compare new content against previous versions
+4. Format: write a short summary in the client’s house style
+5. Deliver: post to Slack, email, or a Google Sheet
 
-* **Accuracy** – percentage of generated headings that match a manually curated reference (target > 90 %)  
-* **Latency** – average response time (target < 1.5 seconds)  
-* **Cost** – token usage per request (target < 120 tokens)
+If any step requires human judgment I cannot codify, I either narrow the scope or add an approval gate where the client reviews before publication.
 
-If any metric falls short, I adjust the temperature, add few‑shot examples, or refine the keyword list.
+## My agent stack
 
-## 5. Integrate with client workflow  
-I deliver the agent’s output as a **Google Sheet** that the client can edit directly, or as a **Markdown** file that feeds into their CMS. The integration step is a simple API call:
+I do not build everything from scratch. I use tools I can hand off to a client without requiring them to hire an engineer.
 
-```python
-response = agent.run(prompt.format(keyword_list=keywords, word_count=800))
-write_to_sheet(response)
-```
+- **n8n** for orchestration and visual workflow logic
+- **Serper.dev** for Google search results
+- **Browserbase** or **Puppeteer** for page scraping when sites block simple requests
+- **Anthropic Claude** via API for summarization and comparison
+- **Supabase** with pgvector for storing previous page versions and detecting changes
+- **Slack webhooks** for delivery
 
-Clients receive a clear deliverable without needing to interact with the AI directly.
+Total monthly tool cost for a typical client setup runs between $80 and $200, depending on API volume. I bill that separately or bake it into a retainer.
 
-## 6. Price and scale  
-My hourly rate for AI‑augmented work is **$45**. Because the agent handles roughly **30 %** of the labor, I can quote a 20 % discount compared with a purely manual estimate while still maintaining a healthy margin.
+## Build the first agent in one day
 
-## 7. Honest limitation  
-The main trade‑off is the need for **human review**. AI agents can hallucinate details or misinterpret nuanced briefs, which means I must spend additional time verifying the output. For time‑critical projects, this extra oversight can offset the speed gains, so I always disclose the review step in the proposal.
+I scope the first agent to a single source and a single output. For the competitor project:
 
----
+- Source: three pricing pages
+- Output: a Slack message with changed lines highlighted and a one-sentence business impact
 
-By following these concrete steps
+I spend the morning wiring the scraper to n8n, the afternoon writing the prompt that tells the model what counts as a real change versus formatting noise, and the end of the day testing against last month’s cached pages. If the agent flags changes that do not matter, I tighten the prompt and rerun.
+
+Once the logic works, I set the schedule—usually daily or weekly—and connect the client’s Slack workspace.
+
+## Price by outcome, not hour
+
+This is where the money changes. If I charged hourly, building the agent might take eight hours at $100 per hour, and the client would pay $800 once. Instead, I charge:
+
+- **Setup fee:** $2,000 to $4,000 per agent, depending on source complexity
+- **Maintenance retainer:** $500 to $1,000
