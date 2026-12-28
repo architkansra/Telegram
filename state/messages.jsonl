@@ -1,52 +1,3 @@
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $3,733 bacha, 1/1k, instagram,tiktok,x,youtube", "ts": "2026-12-27T22:38:32Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "20 campaigns live, 2 naye, 15 bade-budget", "ts": "2026-12-27T22:38:32Z"}
-{"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-27T22:38:41Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "25 sources, 1 naye videos ready, kind={'youtube': 0, 'kick': 0, 'manual': 17, 'twitch': 1, 'tiktok': 1}, searches=1", "ts": "2026-12-27T22:38:51Z"}
-{"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; embed-video-dl https://skills.sh/bearmancer/skills/e", "ts": "2026-12-27T22:39:06Z"}
-{"type": "ig_verify_ok", "id": "ig_poster", "work": "ig_poster", "detail": "@reelbazaar.clips verified", "ts": "2026-12-27T22:39:08Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-27T22:43:11Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-27T22:43:11Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-27T22:43:11Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-27T22:43:12Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-27T22:43:21Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-27T22:43:21Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-27T22:43:21Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-27T22:43:22Z"}
-{"type": "offline_prewarm", "id": "llama_cpp", "work": "llama_cpp", "detail": "llama3.2-3b gguf cached", "ts": "2026-12-27T22:43:27Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T22:43:34Z"}
-{"type": "brain_topic_gen", "id": "devto", "work": "devto", "detail": "brain ne bilkul naye topics bane: AI-powered microlearning platform that pays gig wo", "ts": "2026-12-27T22:43:34Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: AI-powered microlearning platform that pays gig wo - 6h window, sab content works isko use karenge", "ts": "2026-12-27T22:43:34Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T22:44:03Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T22:44:24Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3299 -> 3506 chars)", "ts": "2026-12-27T22:44:24Z"}
-{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: AI-powered microlearning platform that pays gig workers $5 p) - post BLOCK", "ts": "2026-12-27T22:44:24Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI-powered microlearning platform that pays gig wo", "ts": "2026-12-27T22:44:24Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI-powered microlearning platform that pays gig wo", "ts": "2026-12-27T22:44:24Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T22:44:49Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-27T22:44:49Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T22:45:12Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-27T22:45:12Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T22:45:37Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-27T22:45:37Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T22:45:59Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-27T22:45:59Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T22:46:47Z"}
-{"type": "survival_bake_reject", "id": "devto", "work": "devto", "detail": "hard-gate fail: cut-off lagta hai - sentence adhura khatam hua, poora content remake karo", "ts": "2026-12-27T22:46:47Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-27T22:46:47Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-27T22:46:47Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-27T22:46:47Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-27T22:46:47Z"}
-{"type": "topic_refetch", "id": "hashnode", "work": "hashnode", "detail": "radar cache-bypass se bilkul naye topics liye", "ts": "2026-12-27T22:46:48Z"}
-{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: Trump says he will not sign bill that puts tight l - 6h window, sab content works isko use karenge", "ts": "2026-12-27T22:46:48Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T22:47:30Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T22:47:52Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4322 -> 4658 chars)", "ts": "2026-12-27T22:47:52Z"}
-{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: Trump says he will not sign bill that puts tight limits on A) - post BLOCK", "ts": "2026-12-27T22:48:08Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Trump says he will not sign bill that puts tight l", "ts": "2026-12-27T22:48:08Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Trump says he will not sign bill that puts tight l", "ts": "2026-12-27T22:48:08Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T22:48:22Z"}
-{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-27T22:48:22Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T22:48:43Z"}
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-27T22:48:43Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-27T22:49:02Z"}
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-27T22:49:02Z"}
@@ -397,4 +348,53 @@
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-28T00:16:47Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-28T00:17:42Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-28T00:19:13Z"}
+{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation side hustles", "ts": "2026-12-28T00:20:23Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-28T00:20:23Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-28T00:20:23Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-28T00:20:23Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-28T00:20:23Z"}
+{"type": "brain_topic_gen", "id": "hashnode", "work": "hashnode", "detail": "brain ne bilkul naye topics bane: How a single Hashnode post about AI agents attract", "ts": "2026-12-28T00:20:39Z"}
+{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: How a single Hashnode post about AI agents attract - 6h window, sab content works isko use karenge", "ts": "2026-12-28T00:20:39Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4653 -> 4574 chars)", "ts": "2026-12-28T00:21:44Z"}
+{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: How a single Hashnode post about AI agents attracted 10,000 ) - post BLOCK", "ts": "2026-12-28T00:21:44Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: How a single Hashnode post about AI agents attract", "ts": "2026-12-28T00:21:44Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): How a single Hashnode post about AI agents attract", "ts": "2026-12-28T00:21:44Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-28T00:22:13Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-28T00:22:47Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation", "ts": "2026-12-28T00:23:20Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-28T00:23:46Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-28T00:24:23Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation", "ts": "2026-12-28T00:25:06Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-28T00:25:41Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-28T00:26:40Z"}
+{"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agents tee design", "ts": "2026-12-28T00:28:05Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-28T00:28:05Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-28T00:28:06Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-28T00:28:06Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-28T00:28:06Z"}
+{"type": "evergreen_topic", "id": "telegraph", "work": "telegraph", "detail": "work ke evergreen topics me se naya: Passive income systems", "ts": "2026-12-28T00:28:06Z"}
+{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: Passive income systems - 6h window, sab content works isko use karenge", "ts": "2026-12-28T00:28:06Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4045 -> 4111 chars)", "ts": "2026-12-28T00:30:37Z"}
+{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: Passive income systems) - post BLOCK", "ts": "2026-12-28T00:30:51Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Passive income systems", "ts": "2026-12-28T00:30:51Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Passive income systems", "ts": "2026-12-28T00:30:51Z"}
+{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Online earning basics", "ts": "2026-12-28T00:31:38Z"}
+{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Passive income systems", "ts": "2026-12-28T00:32:05Z"}
+{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Online earning basics", "ts": "2026-12-28T00:32:29Z"}
+{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Online earning basics", "ts": "2026-12-28T00:32:44Z"}
+{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI workflows", "ts": "2026-12-28T00:32:51Z"}
+{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Passive income systems", "ts": "2026-12-28T00:32:56Z"}
+{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Passive income systems", "ts": "2026-12-28T00:33:01Z"}
+{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Passive income systems", "ts": "2026-12-28T00:33:06Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-28T00:33:09Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-28T00:33:10Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-28T00:33:10Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-28T00:33:10Z"}
+{"type": "evergreen_topic", "id": "wordpress", "work": "wordpress", "detail": "work ke evergreen topics me se naya: Content automation", "ts": "2026-12-28T00:33:10Z"}
+{"type": "campaign_start", "id": "wordpress", "work": "wordpress", "detail": "topic: Content automation - 6h window, sab content works isko use karenge", "ts": "2026-12-28T00:33:10Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (6238 -> 5942 chars)", "ts": "2026-12-28T00:33:49Z"}
+{"type": "gate_reject", "id": "wordpress", "work": "wordpress", "detail": "final gate reject (topic: Content automation) - post BLOCK", "ts": "2026-12-28T00:33:49Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Content automation", "ts": "2026-12-28T00:33:49Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Content automation", "ts": "2026-12-28T00:33:49Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 24/40, queue total 6, bank total 5", "ts": "2026-12-28T00:34:13Z"}
 {"type": "poster_tick", "id": "devto", "work": "devto", "detail": "poster tick 1/6", "ts": "2026-12-28T00:34:46Z"}

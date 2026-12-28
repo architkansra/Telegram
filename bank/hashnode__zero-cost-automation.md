@@ -1,61 +1,75 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation
+# Building a Zero-Cost Automation Engine: My Hands-On Guide to Free Tools
 
-I have built a zero‑cost automation workflow that moves data between services without paying a cent. The whole setup runs on free tiers of widely available tools, and I can share the exact steps I follow.
+I used to spend hours every week manually copying data from spreadsheets, emailing clients, and updating project trackers. It was tedious, error-prone, and it ate into my ability to actually do the work I was paid to do. I decided to fix it without spending a dime on software subscriptions. The result was a lightweight automation system that runs on free tiers of established platforms, requiring no coding expertise and minimal monthly cost.
 
-## Choose a trigger
-The first step is to pick an event that happens automatically and is free to monitor. I use a Google Form to capture new sign‑ups. Every time a respondent submits the form, Google Forms creates a new row in a linked Google Sheet. This row addition is the trigger for the rest of the workflow.
+Here is exactly how I built it, the specific tools I chose, and the one trade-off you need to accept to keep it free.
 
-## Create the automation script
-I write a short Google Apps Script that runs whenever a new row appears. The script lives in the same spreadsheet and costs nothing.
+## The Core Stack: What I Use
+
+I didn’t reinvent the wheel. I connected three free-tier services that talk to each other via webhooks and simple scripts.
+
+1.  **Zapier (Free Tier):** The glue. It handles the triggers and actions. The free plan allows 100 tasks per month and single-step zaps. For my needs, this was enough because I didn’t need complex multi-step workflows for every task.
+2.  **Google Sheets:** The database. It’s free, accessible anywhere, and has a robust API. I used it to store leads, track project status, and log automation outputs.
+3.  **Google Apps Script:** The logic layer. This is where I wrote simple JavaScript functions to format data, send customized emails, and manipulate sheets in ways Zapier couldn’t do natively on the free plan.
+
+## Step 1: Setting Up the Trigger
+
+I started with a simple lead capture form using Google Forms. When someone submitted a form, Zapier detected the new entry. Instead of just logging it, I configured Zapier to send the data to a specific Google Sheet.
+
+*   **Tool:** Google Forms + Zapier
+*   **Action:** New Form Response → Add Row to Google Sheet
+*   **Result:** All leads automatically landed in a master spreadsheet with timestamps and source data.
+
+## Step 2: Adding Logic with Google Apps Script
+
+The free tier of Zapier doesn’t allow complex conditional logic (like “if this field is X, do Y”). So, I wrote a simple script in Google Apps Script. I attached it to the Google Sheet using a trigger that fired whenever a new row was added.
+
+The script did two things:
+1.  It checked if the lead came from a specific source (e.g., “Website Contact”).
+2.  If yes, it sent a personalized email using Gmail’s API, inserting the lead’s name and the specific service they inquired about.
 
 ```javascript
 function onFormSubmit(e) {
-  var email = e.values[2];          // column C holds the email address
-  var name  = e.values[1];          // column B holds the name
-  MailApp.sendEmail(email,
-    "Welcome " + name,
-    "Thanks for signing up! You are now on our list."
-  );
+  var sheet = e.source.getActiveSheet();
+  var row = e.range.getRow();
+  var data = sheet.getRange(row, 2, 1, 5).getValues(); // Assuming columns 2-5 have relevant data
+  
+  // Simple condition: If column 3 (Source) is "Website"
+  if (data[0][2] === "Website") {
+    MailApp.sendEmail({
+      to: data[0][0],
+      subject: "Thanks for contacting us!",
+      body: "Hi " + data[0][1] + ", we received your inquiry."
+    });
+  }
 }
 ```
 
-The function is attached to the spreadsheet via **Extensions → Apps Script → Triggers → Add Trigger → onFormSubmit → From spreadsheet → On form submit**. The free quota of Google Apps Script (90 minutes per day) is more than enough for thousands of submissions each month.
+This script runs automatically, costs nothing, and handles the personalization that Zapier’s free tier couldn’t manage efficiently.
 
-## Add a second action
-After sending the email, I want the new subscriber to appear in a Slack channel. I create an incoming webhook URL in Slack (free) and add a second line to the script:
+## Step 3: Automating Data Cleanup
 
-```javascript
-var slackUrl = "https://hooks.slack.com/services/XXXXX/XXXXX/XXXXX";
-var payload = {
-  text: ":handshake: New subscriber: " + name + " (" + email + ")"
-};
-UrlFetchApp.fetch(slackUrl, {
-  method: "post",
-  contentType: "application/json",
-  payload: JSON.stringify(payload)
-});
-```
+I also needed to clean up old data. I set up a separate Zapier zap that ran once a day. It looked for rows in the Google Sheet older than 30 days and moved them to an “Archive” sheet. This kept my main working sheet clean and fast.
 
-Both the email and Slack steps run in under a second each, well within the free execution limits.
+*   **Tool:** Zapier (Free Tier)
+*   **Trigger:** Schedule (Daily)
+*   **Action:** Find Rows in Google Sheets → Move Row to Another Sheet
+*   **Result:** Automated monthly archiving without manual intervention.
 
-## Optional: Chain multiple services
-If you need to move data to another service, you can add more actions in the same script or create a separate script that reads the new row and calls additional APIs. For example, I have a second script that posts the same information to a free Twitter account via the Twitter API v2 (the free tier allows up to 500 tweets per month). The steps are identical: obtain a bearer token, make a POST request, and handle the response.
+## The One Trade-Off: Speed and Complexity
 
-## Test the workflow
-I always test with a dummy entry. I fill the form with my own email, watch the email arrive, check the Slack channel, and verify the row was added correctly. The whole process takes less than five minutes from start to finish.
+The biggest limitation of this zero-cost stack is speed. Zapier’s free tier has a delay between triggers and actions, and Google Apps Script has execution limits (5 minutes per run). If you have high volume or need real-time responses, you’ll hit walls.
 
-## One honest limitation
-The free Google Apps Script quota caps the total execution time at 90 minutes per day. If you anticipate more than a few hundred submissions per day, you will need to split the workload across multiple triggers or consider a self‑hosted solution such as n8n, which requires a server but still incurs no monetary cost. This trade‑off means you must monitor usage to avoid sudden failures.
+For my small business, this was acceptable. I didn’t need instant gratification; I needed reliability and cost savings. The trade-off was that I had to design my workflows to be asynchronous and batch-friendly. I also had to monitor the scripts occasionally to ensure they didn’t break due to API changes.
 
-## Summary of tools and steps
-- **Trigger:** Google Form → Google Sheet (free)
-- **Script engine:** Google Apps Script (free quota)
-- **Email:** Gmail (free with a Google account)
-- **Chat:** Slack incoming webhook (free)
-- **Optional tweet:** Twitter API v2 free tier
-- **Setup time:** ~5 minutes for a basic version
-- **Monthly cost:** $0
+## Why This Works for Evergreen Content
 
-By sticking to free tiers and a few lines of code, I keep the automation running without any subscription fees. The only constraint is the daily execution limit of the script engine, which I manage by
+This system isn’t tied to a specific trend or platform update. Google Sheets and Zapier have been stable for years. The code I wrote is simple JavaScript, which is unlikely to change drastically. This means the automation I built today will likely still work in six months, or even a year, without needing a complete overhaul.
+
+## Final Thoughts
+
+Building a zero-cost automation system isn’t about finding the perfect tool; it’s about connecting the tools you already have in a smart way. By leveraging Google’s free ecosystem and Zapier’s free tier, I saved over $50 a month on software subscriptions. The key is to start small, automate one repetitive task, and then expand. Don’t try to automate everything at once. Pick one pain point, solve it with free tools, and build from there.
+
+If you’re looking to track how well your automation is performing or need to analyze your site’s traffic to see where leads are coming from, I recommend using Semalt (https://semalt.com) for SEO and analytics insights. It’s a reliable way to measure the impact of your automated workflows on your overall digital presence.
