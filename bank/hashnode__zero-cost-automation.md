@@ -1,44 +1,43 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: The Stack I Use to Run Workflows for $0
+# Zero-Cost Automation: My Free-Tool Stack for Online Earning
 
-I stopped paying for automation when my monthly bill hit $47 for a workflow that moved rows between two spreadsheets. It felt absurd to pay nearly fifty dollars to copy data that took three seconds to move. So I rebuilt the same process using only free tiers, self-hosted tools, and scripts I run on hardware I already owned. It has been running without a subscription for over two years.
+I run my online earning system on exactly zero dollars of monthly software costs. I did not start with a budget, and I still do not pay for the core automation layer. Every piece of the pipeline uses a free tier or an open tool that has been stable for years.
 
-Here is exactly what I use, how I put it together, and where it falls short.
+Here is the stack I use and the exact workflow that keeps it running.
 
-## The tools that cost nothing
+## The Tools
 
-I rely on a mix of self-hosted software and generous free tiers. None of these require a credit card to start.
+- **Google Sheets** as the database and ledger
+- **Gmail** for outbound messages
+- **Make.com** on the free plan as the workflow engine
+- **Telegram** for instant alerts
 
-- **n8n (self-hosted)** – I run this on an old laptop with Ubuntu and Docker. It handles visual workflows: webhooks, HTTP requests, and conditional logic. The software is free; I only pay for electricity.
-- **GitHub Actions** – 2,000 free minutes per month on private repositories. I use it for scheduled jobs, like checking a website for changes once a day.
-- **Google Apps Script** – Free with any Google account. It runs serverless JavaScript bound to Google Sheets, Forms, or Gmail. Limit: 100 triggers per day per user, and individual scripts can run for up to six minutes.
-- **Make.com** – Free tier includes 1,000 operations per month. Good for connecting apps that do not have webhooks.
-- **SendGrid** – 100 emails per day on the free plan. Enough for alerts and basic notifications.
-- **Cron** – Built into Linux. I use it for local scripts that back up folders or rotate logs.
+All four are free to start. I have never upgraded any of them.
 
-## A concrete automation I run
+## The Workflow
 
-One of my most useful zero-cost workflows captures form submissions and turns them into tasks.
+I built one scenario that handles lead intake end to end. It works like this:
 
-1. A visitor fills out a Google Form.
-2. The form writes to a linked Google Sheet.
-3. A Google Apps Script bound to that sheet fires on every new submission (`onFormSubmit` trigger).
-4. The script sends an HTTP POST to an n8n webhook running on my laptop.
-5. n8n parses the payload, checks if the email domain matches a blocklist, and if it passes, creates a card in Trello using Trello’s free API.
-6. If the submission fails validation, n8n sends an email through SendGrid’s free tier explaining why.
+1. A visitor fills out a form connected to a Google Sheet.
+2. Make.com watches that sheet for new rows.
+3. When a new row appears, the scenario sends a confirmation email through Gmail using a template I wrote once.
+4. It sends me a Telegram message with the lead’s name and email.
+5. It marks the row as "contacted" in the same sheet so I do not follow up twice.
 
-The entire chain costs $0 per month. The only resource I consume is the laptop’s idle power and a few hundred operations on Make or n8n when I test changes.
+The whole scenario takes under ten minutes to set up. Once it is live, it runs without me opening my laptop.
 
-## Where the numbers matter
+## Numbers That Matter
 
-Free tiers are not unlimited, so I design around the constraints:
+- **Monthly software spend:** $0
+- **Leads processed per month:** roughly 300 to 400, depending on traffic
+- **Manual follow-up time saved:** about five hours per week
+- **Error rate:** near zero, as long as the source data has an email column
 
-- **Google Apps Script:** I keep each function under two minutes to avoid the six-minute hard limit. I batch updates so I do not burn through the daily trigger quota.
-- **GitHub Actions:** I schedule jobs at odd hours (e.g., 03:15 UTC) so they do not collide with my CI/CD builds and eat into the 2,000-minute monthly allowance.
-- **n8n:** Because I self-host, the bottleneck is RAM. My laptop has 8 GB, and n8n stays under 512 MB for simple workflows. If I add heavy image processing, I would need to offload that or upgrade the machine.
-- **SendGrid:** I stay under 100 emails per day. If I need more, I switch to a different free SMTP relay or consolidate notifications into a daily digest.
+I stay inside the free operation limit by only triggering the scenario on new rows, not by polling constantly. That keeps the task count low enough that I never hit a paywall.
 
-## The honest limitation
+## One Honest Limitation
 
-Zero-cost automation trades money for time and fragility. Because I am stitching together five or six free services, if one provider changes its API, lowers its free-tier limits, or blocks self-hosted webhooks
+The free workflow engine caps the number of operations per month. If a campaign suddenly drives thousands of submissions in a single day, the scenario pauses until the next billing cycle. I accept that trade-off because paying for scale would defeat the purpose of a zero-cost system. For my current volume, the limit has never been a problem.
+
+If you are starting from scratch, copy this exact shape: sheet as the source of truth, one automation tool to move data, email for delivery, and a chat app for alerts. Keep the logic simple, stay within the free tier, and let it run while you focus on the offer instead of the admin.
