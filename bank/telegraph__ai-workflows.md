@@ -1,37 +1,51 @@
 # AI workflows
 
-# My AI Workflow for Automated Online Earnings
+# My AI Workflow for Automated Online Earning
 
-I used to spend Sunday afternoons copying product details from supplier websites into a spreadsheet, then rewriting each description by hand for my store. It took four hours, and I still missed typos. Now the same batch takes twenty minutes, and I never touch the first draft.
+The first workflow I built took three hours to set up and earned $14 in its first month. It was not perfect, but it proved the model: a repeatable sequence that turns raw input into published content with minimal manual effort.
 
-Here is the exact workflow I run, with the tools and numbers I use.
+Here is the exact stack I use and the steps I follow.
 
-## Step 1: Capture the source data
+## The Tools
 
-I maintain a simple table in Airtable with three columns: Product URL, Supplier Name, and Status. When I find a new item to sell, I paste the URL and set the status to "Pending." That table is the trigger for everything else.
+- **Google Forms** for intake
+- **Make.com** (formerly Integromat) as the automation glue
+- **OpenAI API** for text generation
+- **Airtable** for queuing and review
+- **WordPress** for publishing
 
-I use an automation platform—specifically Make—to watch that table. Whenever a row is marked "Pending," the scenario starts automatically. I process about fifty products per batch, and the platform costs me $29 per month at the tier I use.
+Total monthly cost for this setup runs between $12 and $30 depending on volume.
 
-## Step 2: Extract the facts
+## The Four-Step Workflow
 
-The automation sends the product URL to a scraping module that pulls the page text. I then feed that text into a large-language-model API with a prompt that asks for only the structured facts: dimensions, materials, weight, warranty terms, and compatibility notes. I tell it to return clean bullet points and to mark anything it cannot confirm as "unverified."
+**Step 1: Capture the input.**  
+I use a Google Form with three fields: topic, target audience, and desired format (email, blog post, or social thread). Each submission creates a new row in a Google Sheet.
 
-This costs roughly $0.02 per product in API fees. For fifty products, that is about one dollar.
+**Step 2: Send to the AI.**  
+Make.com watches the sheet. When a new row appears, it sends a prompt to the OpenAI API. The prompt follows a fixed structure:
 
-## Step 3: Rewrite in my brand voice
+> Role: You are a direct-response copywriter.  
+> Task: Write a 400-word [format] about [topic] for [audience].  
+> Constraints: Use short paragraphs. No bullet lists. Include one specific example. End with a single call to action.
 
-Next, I send those extracted facts to a second AI prompt. The instructions are specific: write a 150-word product description, lead with the primary benefit, use short paragraphs, avoid hype words like "revolutionary," and include a one-sentence call to action. I also paste examples of three descriptions I wrote myself so the model matches my tone.
+The API returns the draft in under ten seconds. Cost per generation is roughly $0.01 to $0.03.
 
-The output lands back in Airtable in a field called "AI Draft."
+**Step 3: Review in Airtable.**  
+The draft lands in an Airtable base with a status field set to "Pending." I open the record, read the output, and either approve it, edit it, or reject it. About 75 percent of drafts need only light edits before approval.
 
-## Step 4: Review and publish
+**Step 4: Publish.**  
+Once I flip the status to "Approved," Make.com pushes the text to WordPress as a draft post. I log in once per day, add an image, and hit publish.
 
-I do not let the AI publish directly. I open Airtable once a day, scan the queue, and make edits. Most drafts need only small changes—usually fixing a measurement or tightening a sentence. Once I approve a row, the automation pushes the final text to my store’s content management system and updates the status to "Published."
+## The Numbers That Matter
 
-## The numbers behind it
+- Setup time: three to five hours for the first version
+- Time per published piece after setup: eight to twelve minutes
+- Average output length: 350 to 500 words
+- Rejection rate: roughly one in four drafts
+- Break-even point: reached after approximately 40 published pieces at my current service rates
 
-Before this workflow, I spent four hours every week on copy. Now I spend about twenty minutes reviewing drafts, plus the initial two minutes it takes to paste a URL into Airtable. Over a month, that is roughly fifteen hours saved. My store now adds ten to fifteen new listings per week without me writing them from scratch.
+## The Limitation
 
-## The honest limitation
+The honest trade-off is that the AI occasionally invents statistics or misstates product details. I cannot publish anything without fact-checking claims and verifying links. The workflow saves me drafting time, but it does not remove editorial responsibility. If you are not willing to review every output, the automation will eventually publish an error.
 
-The trade-off is that I still have to read every description before it goes live. The AI sometimes invents a feature or misses an important compatibility note, and I am the one responsible if a customer buys something based on a wrong detail. Automation handles the volume, but it does not remove my accountability.
+This system works because it treats AI as a draftsman, not a publisher. The machine handles the blank page; I handle the judgment.
