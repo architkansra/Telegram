@@ -11,8 +11,8 @@
     "hashnode": 1798422623.5911863,
     "mastodon": 1798420695.99223,
     "nostr": 1798427427.579878,
-    "pinterest": 1798418302.1680615,
-    "medium": 1798418302.1680615,
+    "pinterest": 1798437733.3646107,
+    "medium": 1798437733.368001,
     "telegram_channel": 1798422623.5911863,
     "affiliate_deals": 1798422623.5911863,
     "telegraph": 1798420695.99223,
@@ -30,16 +30,16 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798386129.777095
   },
-  "last_commit": "3dad8175905ec37f6b853c425268af604c3a1591",
+  "last_commit": "0e7dd0f417e3454359492c533e232d9cb8e11e76",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Autonomous technology putting AI in real world - China Daily",
-    "until": 1798452438.1746886,
-    "started_by": "hashnode",
+    "topic": "The Bizarre Wedding Where AI Agents Kissed, Danced and Got Back to Work - WSJ",
+    "until": 1798459263.4304016,
+    "started_by": "mastodon",
     "used_by": [
-      "hashnode",
-      "devto",
-      "telegraph"
+      "mastodon",
+      "wordpress",
+      "buttondown"
     ]
   },
   "topic_blocklist": {
@@ -115,7 +115,8 @@
     "warriors-vs-timberwolves": 1798423683.7343593,
     "avengers-doomsday-day-11-earnings": 1798424636.7383697,
     "adalat-ai-nyaay-ai-indian-courts-have-more-than-50-million-p": 1798426773.7628736,
-    "ai-has-made-building-cheap-so-why-are-startups-still-failing": 1798430584.098321
+    "ai-has-made-building-cheap-so-why-are-startups-still-failing": 1798430584.098321,
+    "autonomous-technology-putting-ai-in-real-world-china-daily": 1798437663.161115
   },
   "warmup": {
     "last_run": "2026-12-28 05:47",
@@ -363,7 +364,9 @@
   "today": {
     "date": "2026-12-28",
     "counts": {
-      "article": 1
+      "article": 1,
+      "pinterest": 1,
+      "medium": 1
     },
     "posted": {
       "article": 1
@@ -375,7 +378,7 @@
       "article": "2026-12-28T02:39:57Z"
     }
   },
-  "heartbeat": 1798425218.6847317,
+  "heartbeat": 1798436851.328428,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798426422.2390897,
@@ -385,6 +388,10 @@
     "telegram_channel": 1798257903.694978,
     "hashnode": 1798294955.276434,
     "affiliate_deals": 1798295375.2897444,
-    "devto": 1798416692.7976503
+    "devto": 1798416692.7976503,
+    "social": 1798437613.3571417,
+    "mastodon": 1798438033.361091,
+    "wordpress": 1798438453.3976917,
+    "buttondown": 1798438693.359934
   }
 }
