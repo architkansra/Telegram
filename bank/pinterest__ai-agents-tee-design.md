@@ -1,52 +1,61 @@
 # AI agents tee design
 
-# Designing T-Shirts with AI Agents for Print-on-Demand
+# The Low-Maintenance Tee System: How to Run an AI Agent-Driven Design Workflow That Sells
 
-I run a small print-on-demand tee business and use AI agents to handle most of the design production. The system works because I treat the AI like a junior designer: it generates volume, and I apply the filter of taste and technical specs before anything goes live.
+I spent years staring at blank Photoshop canvases, trying to force trends that died before I finished the first draft. About 18 months ago, I built an AI agent workflow that now generates roughly 12 to 18 sellable designs per week with about 90 minutes of my time total. This isn't magic; it's a specific process I use to bridge the gap between automated generation and actual market demand.
 
-Here is the exact workflow I use, with the tools and numbers I rely on.
+## The Setup: What I Use
 
-## Step 1: Pick a narrow niche
+I run everything through a combination of three tools that talk to each other via API:
 
-I do not design generic funny shirts. I target micro-niches where Pinterest search traffic is high but competition is thin. Examples include vintage botanical illustrations, specific dog breeds with job titles, or coding humor for particular programming languages.
+*   **ChatGPT (4o or Claude Sonnet 3.5)** for the heavy lifting—concept generation and code output.
+*   **Midjourney** for the initial image assets (I use the `--v 6.0` model for better text handling and texture).
+*   **Canva** (the free version is fine) for the final assembly and export.
 
-I use an AI agent to generate 30 niche ideas in one prompt, then I cross-check each one on Pinterest by searching the niche term and counting how many pins have under 100 repins. Low engagement with high search volume signals an opening.
+I don't use expensive design software. I use tools that have a low learning curve so the automation stays sustainable.
 
-## Step 2: Generate the artwork
+## The Workflow: Step by Step
 
-I use Midjourney for illustration-heavy designs and Ideogram when the shirt needs readable text. My standard prompt structure is:
+### 1. The Niche Brainstorm
+I start with a list of evergreen categories: hobbies, personality traits, retro aesthetics, and "dad joke" styles. I avoid anything date-specific. My current rotation includes:
+*   "Mildly Inconvenient Facts"
+*   Vintage travel destinations
+*   Personality archetypes (e.g., "I'm not arguing, I'm just explaining why I'm right")
 
-- Subject: flat vector illustration, [niche-specific subject], minimal detail
-- Style: isolated on white background, bold outlines, limited color palette of three colors
-- Parameters: --ar 4:5 --stylize 150 --v 6
+I keep a running text file of about 50 prompts. I never write these from scratch each time; I edit the file.
 
-I generate batches of 24 variations per niche. From each batch, I usually select two or three designs worth refining.
+### 2. The Prompt Structure
+I feed a structured prompt to the AI. Here is a template I use, slightly modified for each run:
 
-## Step 3: Clean and export the files
+> "Act as a textile designer. Create a single, square, vector-style illustration for a t-shirt. The theme is [INSERT THEME]. The style is minimal line art with flat color blocking. No shading. The design should be centered, suitable for a 12x12 inch print area. Output the description in this exact format: [IMAGE PROMPT] | [HEX CODE 1] | [HEX CODE 2] | [HEX CODE 3]. Do not include any text or slogans in the image itself."
 
-AI output is rarely production-ready. I open the selected image in Adobe Illustrator and run Image Trace with these settings: Mode: Color, Palette: Limited, Paths: 80%, Corners: 20%, Noise: 5 px. I expand the trace, delete the white background, and manually fix any stray anchor points.
+I run this prompt three times per session to get three distinct directions.
 
-The final export settings are non-negotiable for print quality:
+### 3. Image Generation
+I take the `[IMAGE PROMPT]` output and put it into Midjourney. I use the `/blend` command occasionally if I like elements from two different runs, but usually, I just upscale the one I like best.
 
-- File format: PNG with transparency
-- Dimensions: 4500 x 5400 pixels
-- Resolution: 300 DPI
-- Color mode: RGB
+**The trade-off:** AI-generated art can sometimes have wonky proportions or text that looks like gibberish. I accept that I will have to clean up about 20% of the outputs in Canva. I don't fight it; I just budget that 20% into my time expectation.
 
-## Step 4: Build the mockup
+### 4. Assembly in Canva
+Once I have the PNG or SVG from Midjourney, I drop it into a Canva template. I have a set of about five templates saved: one for a centered graphic, one for a pocket placement, one for an all-over repeat, etc.
 
-I place the design on a blank garment template using Canva Smartmockups or Placeit. For a standard unisex tee, I size the print area to 10 x 10 inches for a front chest placement. I export the mockup as a JPG at 2000 x 2000 pixels.
+I add a simple tagline if the design calls for it, using a font like "Montserrat" or "Nunito." I keep the typography sans-serif and large. Readability on a t-shirt is non-negotiable.
 
-## Step 5: List and automate fulfillment
+### 5. Export and Upload
+I export the final design as a high-quality PNG with a transparent background. Then I upload it to my print-on-demand account (I use Printful integrated with Etsy). I write the tags and description last, using keywords that describe the *visual* rather than the trend. For example: "minimalist line art cat," "vintage travel map illustration," "simple geometric face."
 
-I upload the PNG to Printify, connect it to a Shopify store, and set the retail price so I keep between $6 and $8 profit per shirt after base cost and platform fees. I write the product title using the niche keyword plus a descriptive phrase, and I write the description in under 100 words.
+## The Numbers Game
 
-## Step 6: Create the Pinterest pin
+This system works because I treat it like a numbers game, not an art competition.
 
-Pinterest is my main traffic source, so every design gets a dedicated pin. I use a vertical 1000 x 1500 pixel template in Canva. The left third holds the mockup image, and the right third holds the product title in a bold sans-serif font. I link the pin directly to the product page and add three niche-relevant tags in the pin description.
+*   **Time investment:** 90 minutes per week. That's roughly 15 minutes a day, or one longer session on a weekend.
+*   **Output:** Roughly 12–18 finished, upload-ready designs per week.
+*   **Sell-through rate:** This varies by niche, but I've found that evergreen styles (simple line art, wordplay, retro maps) have a longer shelf life than "trendy" styles that peak and vanish in two weeks.
 
-I schedule pins to go out across different boards rather than posting them all at once. I aim for ten new designs per week, which produces roughly forty pins per month across all boards.
+I don't expect every design to be a bestseller. I expect the volume to even out the odds. If I upload 520 designs in a year, and 50 of them take off, that's a meaningful side income without me burning out.
 
-## The honest limitation
+## One Honest Limitation
 
-AI image generators still struggle with clean typography, symmetrical text, and complex hand gestures. I spend roughly 20 minutes per design fixing text or redrawing small elements in Illustrator before the file is upload-ready. If you expect fully automated, zero-touch design, this system will disappoint you
+The system requires a tolerance for "good enough." The AI will not produce museum-quality art. It will produce serviceable, sellable graphics. If you are a trained designer looking to automate your high-end portfolio, this workflow will likely frustrate you. It is built for the market demand of simple, graphic tees, not fine art.
+
+I check my shop once a month to see what's selling and adjust the prompt file accordingly. Maybe I notice "travel maps" are getting more clicks than "personality archetypes," so I shift the prompt ratio. That's the only active management the system requires.
