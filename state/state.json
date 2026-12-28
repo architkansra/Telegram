@@ -30,7 +30,7 @@
     "nostr": 1798492961.365476,
     "pinterest": 1798495427.1882043,
     "medium": 1798495427.1882043,
-    "telegram_channel": 1798480497.6529803,
+    "telegram_channel": 1798498118.2586405,
     "affiliate_deals": 1798480497.6529803,
     "telegraph": 1798486627.404597,
     "stars_paid_media": 1798486627.404597,
@@ -50,14 +50,15 @@
   "last_commit": "cfc20b23416dda736b314ec6ef9f1fb7639e9a06",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Can a word-guessing game keep AI under control? - TechCrunch",
-    "until": 1798519665.0067828,
-    "started_by": "wordpress",
+    "topic": "The Third Cup: Uneventful Days [discuss]",
+    "until": 0,
+    "started_by": "hashnode",
     "used_by": [
-      "wordpress"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
+    "ios-27-3-is-here-apple-says-it-makes-siri-ai-more-useful-mas": 1798410878.0447452,
     "ai-powered-microlearning-platform-that-pays-gig-workers-5-pe": 1798411464.3117945,
     "trump-says-he-will-not-sign-bill-that-puts-tight-limits-on-a": 1798411688.8601835,
     "70-something-bosses-using-ai-to-extend-careers-beyond-retire": 1798411971.5743415,
@@ -125,14 +126,13 @@
     "the-bizarre-wedding-where-ai-agents-kissed-danced-and-got-ba": 1798496303.030634,
     "when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-": 1798496578.4226038,
     "linux-man-pages-are-no-longer-maintained-due-to-lack-of-fund": 1798496936.1633577,
-    "the-third-cup-uneventful-days-discuss": 1798497254.4283516,
-    "passive-income-systems": 1798497596.2618535
+    "the-third-cup-uneventful-days-discuss": 1798497254.4283516
   },
   "warmup": {
-    "last_run": "2026-12-28 22:48",
-    "spent": 28,
-    "queue_posts": 6,
-    "bank_posts": 5
+    "last_run": "2026-12-28 22:26",
+    "spent": 16,
+    "queue_posts": 1,
+    "bank_posts": 0
   },
   "posting_pause": false,
   "initial_fill_done": true,
