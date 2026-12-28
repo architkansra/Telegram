@@ -1,35 +1,51 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design T-Shirts That Sell
+# Building a T-Shirt Design System With AI Agents
 
-I run a small print-on-demand tee shop. For two years I drew every shirt myself or paid illustrators $40 to $80 per design. That ate my margin. Now I use AI agents to generate concepts, clean up files, and prep mockups, then I push the finished designs to a fulfillment partner.
+I run a print-on-demand tee shop that feeds almost entirely from Pinterest traffic. I do not hire designers, and I do not keep inventory. Instead, I use AI agents to generate the artwork, format the listings, and schedule the pins. The system runs on a repeatable loop rather than one-off inspiration.
 
-Here is the exact workflow I use.
+Here is how I build it, with the exact tools and numbers I use.
 
-## The tool stack
-- Midjourney for initial image concepts
-- Adobe Illustrator for vector tracing and cleanup
-- remove.bg for background removal
-- Printify for print-on-demand fulfillment
-- Canva for Pinterest pin mockups
+## Step 1: Search for design angles before generating anything
 
-## Step 1: Pick a narrow niche
-I do not design "funny t-shirts." I design for micro-niches like vintage trail-map hiking, minimalist fishing knots, or 1970s-style houseplant illustrations. A narrow niche makes the AI prompts easier to control and the Pinterest pins easier to target.
+I open Pinterest and type broad phrases into the search bar, such as "minimalist hiking tee" or "vintage cat graphic shirt." I look at the autocomplete suggestions and save the pins that have high save counts. I write down three to five keyword phrases that appear repeatedly. This tells me what buyers are already saving, so I am not guessing at demand.
 
-## Step 2: Generate concepts with an image agent
-I write prompts that specify style, color count, and composition. Example: "Minimalist line art of a pine tree inside a circle, black ink on white background, flat vector style, no shading, high contrast --ar 4:5." I generate 40 to 60 variations per niche, then save the 8 to 10 that print cleanly on fabric.
+I keep a spreadsheet with columns for keyword, niche, and target audience. I aim for 20 to 30 keyword rows per batch before I open any design tool.
 
-## Step 3: Remove the background and vectorize
-I run the selected PNG through remove.bg to strip the background, then import the result into Illustrator. I use Image Trace to convert the raster to vector, expand the paths, and delete stray anchor points. A clean vector file scales to any tee size without pixelation.
+## Step 2: Generate the base artwork with AI agents
 
-## Step 4: Build the mockup
-I place the vector on a blank tee template in Canva. I add a simple background color that matches the shirt fabric so the design pops. I export two versions: a product mockup for the store and a vertical pin image sized 1000 by 1500 pixels for Pinterest.
+I use Midjourney for the initial image generation. My standard prompt structure is:
 
-## Step 5: Publish and link
-I upload the design to Printify, set the retail price at $24.99 for a standard unisex tee, and keep roughly $8 to $10 per sale after production and shipping costs. I pin the vertical image to a Pinterest board dedicated to that niche, linking directly to the product page.
+```
+/imagine prompt: [subject], [style], flat vector, white background, no text, no watermark, --ar 4:5 --v 6
+```
 
-## Numbers that hold
-I spend about three hours per week on this system. I publish 10 to 12 new designs per month. A single design typically sells between two and five units in its first 90 days. My best-performing tee has sold consistently for over a year without any ad spend.
+Example: `retro camping tent, sunset gradient, flat vector, white background, no text, no watermark, --ar 4:5 --v 6`
 
-## The honest limitation
-AI agents still struggle with text and fine details. I have received designs with misspelled words, extra fingers on illustrated hands, or muddy color gradients that look fine on screen but print poorly on cotton. I manually review every file before upload, which means the process is semi-automated, not fully hands-off.
+I generate four variations per prompt and select the one with the cleanest lines. I upscale the chosen image using the tool’s built-in upscaler, then export it at maximum resolution.
+
+For text-heavy designs, I switch to Ideogram because it renders typography more reliably than image-only models.
+
+## Step 3: Convert to production-ready files
+
+A tee printer needs a vector or a high-resolution transparent PNG, not a compressed web image. I run the upscaled AI output through Vectorizer AI to convert it to SVG. If the lines are too complex, I open the file in Adobe Illustrator and simplify the paths manually.
+
+I set the artboard to 4500 by 5400 pixels at 300 DPI. This is the standard sweet spot for direct-to-garment printing across most print-on-demand platforms. I export a transparent PNG and an SVG file for each design.
+
+## Step 4: Build mockups and Pinterest pins
+
+I place the design on a blank tee mockup using Canva or Smartmockups. I use a neutral background so the shirt stands out in a feed.
+
+For the Pinterest pin, I create a 1000 by 1500 pixel vertical image. I place the mockup on the left two-thirds and a short text overlay on the right third. The text uses a bold sans-serif font and stays under six words. I export the pin as a PNG at 2x resolution so it stays crisp on mobile screens.
+
+## Step 5: Connect to print-on-demand and schedule
+
+I upload the design files to Printful and link it to my store. I set the retail price so that after base cost and platform fees, I keep between $8 and $12 per shirt.
+
+Once the product is live, I create a pin in Tailwind pointing directly to the product page. I schedule the pin to publish during high-traffic windows and add it to three relevant boards. I repeat this process for every new design.
+
+I batch this workflow: one session generates ten designs, ten mockups, ten pins, and ten scheduled posts. That keeps the shop stocked without daily manual work.
+
+## The limitation
+
+AI agents handle image generation and layout quickly, but they do not check for trademarks or copyright conflicts. I still have to manually search
