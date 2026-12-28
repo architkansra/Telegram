@@ -1,29 +1,55 @@
 # Online earning basics
 
-# Online Earning Basics: A Practical Start
+# How I Earned My First $1,000 Selling Basic Digital Products
 
-My first online payment was $12 for a 500-word article. It arrived in my PayPal account three days after I sent the invoice. That was the moment I realized earning online is possible, but it is not automatic.
+I started selling digital templates because I needed income that did not require me to trade hours for dollars one client at a time. My first product was a simple Google Sheets budget tracker. I listed it on Gumroad for $14 and made $87 in my first month of sales. Two years later, I run three small digital products that bring in roughly $600 to $900 each month, and I spend about five hours per week maintaining them.
 
-I started with freelance writing. I created a simple profile on Upwork, wrote two short samples in Google Docs, and applied to ten small jobs. I charged $20 per article at first. My first month brought in $310. I worked about ten hours a week on top of a full-time job.
+Here is the exact workflow I use, broken down into steps you can copy without needing a technical background.
 
-After six months, I added a second stream. I built a Notion template for tracking monthly expenses and listed it on Gumroad for $9. Gumroad handles the payment and delivery, so I do not have to email files manually. That template has sold a few hundred copies over time, mostly through a few links I placed in a newsletter and on a simple Carrd page.
+## Step 1: Pick one narrow offer
 
-I also tried affiliate marketing. I signed up for Amazon Associates and included product links in a few how-to guides. The commission is small—usually between 1% and 10% depending on the category—but it requires no customer service and no inventory.
+Do not try to build a course or a membership site yet. Start with a single digital file that solves one specific problem. Examples that have worked for me:
 
-Here is the process I would follow again:
+- A Notion habit tracker ($12)
+- A Canva resume template ($18)
+- A Google Sheets invoice log for freelancers ($22)
+- A printable meal-planning PDF ($10)
 
-**Pick one sellable skill.** Writing, data entry, basic graphic design, and virtual assistance are common entry points. Choose something you can deliver without buying expensive software first.
+The narrower the problem, the easier it is to explain in one sentence. My budget tracker sells because it does exactly one thing: it helps people see where their money went last month. It does not promise financial freedom. It just organizes numbers.
 
-**Set up payments.** Create a PayPal or Stripe account. Link it to your bank. Clients need a way to send you money before you start working.
+## Step 2: Build it once with free tools
 
-**Make one sample.** If you write, produce a 400-word piece. If you design, make three social media graphics. Host it on a free Carrd page or a Google Drive folder with public access.
+You do not need expensive software. I use:
 
-**Apply to ten opportunities.** Use Upwork, Fiverr, or direct emails to small businesses. Personalize each message. Mention one detail about the person or company you are contacting.
+- **Canva (free version)** for PDFs and image templates
+- **Google Sheets** for calculators and trackers
+- **Notion** for dashboard-style templates
+- **Gumroad** for hosting and delivery
 
-**Deliver early and ask for a review.** A single positive review makes the next client easier to win. Save every review as a screenshot or text file.
+Build the product in a weekend. Upload it to Gumroad. Set the price. Gumroad handles file delivery and takes 10 percent plus $0.25 per sale. There is no monthly fee to start.
 
-**Reinvest a portion.** I put 20% of my early earnings into a better domain name and a basic accounting spreadsheet. The rest went to bills and savings.
+## Step 3: List it where people already browse
 
-The honest limitation is this: at the beginning, you trade time for money. If you stop working, the income stops. It took me roughly eight months before my digital products and affiliate links generated enough to cover a week of my time without active effort. Until that point, every dollar required a corresponding hour of work.
+I did not build a website first. I listed my product on Gumroad and shared the link in three places:
 
-Start small, get paid once, then repeat. That is the only reliable foundation.
+- Reddit threads in personal-finance and productivity subreddits (only where self-promotion is allowed)
+- Pinterest pins linking to the product page
+- Quora answers that mention the template as a resource
+
+One well-placed Pinterest pin still brings me sales months after I posted it. I do not run ads. I do not post daily. I publish one pin or one answer per week and let the links work.
+
+## Step 4: Collect emails from day one
+
+Gumroad captures customer emails automatically. I export that list into ConvertKit’s free tier (up to 10,000 subscribers). Once a month, I send a short update: a new template, a discount on an old one, or a quick tip related to the problem my product solves.
+
+This email list is the only asset I own. Social media accounts can change algorithms or disappear. An email list is a direct line to people who have already bought from me.
+
+## Step 5: Add a second product only after the first sells
+
+My biggest early mistake was building five products at once. None of them sold because I spread myself too thin. Now I follow one rule: I do not create a second product until the first one has made at least $200. That proof tells me there is real demand before I invest more time.
+
+## The honest limitation
+
+This income is lumpy. Some months I earn $1,200. Other months I earn $200. It is not a salary, and it does not come with benefits. I treat it as a supplement to my main work until the catalog is large enough to smooth out the slow months. If you need predictable cash every two weeks, this model will frustrate you until you have at least five products selling consistently.
+
+Start with one template. Price it under $2
