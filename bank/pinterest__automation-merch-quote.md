@@ -1,72 +1,37 @@
 # Automation merch quote
 
-# How I Automate Merch Quotes Without Losing the Custom Touch
+# Automation Merch Quote
 
-I quote a lot of small-batch merchandise: tees, hoodies, mugs, stickers, and tote bags. Doing every quote by hand ate up the part of the day that should have gone to design work, so I built a quote system that handles the boring math and still leaves room for judgment.
+I create automation merch quotes for Pinterest pins because they combine a clear value proposition with eye‑catching design, and they keep generating traffic long after they’re posted.
 
-The system is simple: a client request form, a cost matrix, an automation scenario, and a quote template. It is not fancy, and it does not replace talking to the client. It just removes the 20 minutes I used to spend recalculating the same handful of numbers.
+## Canvas Setup
+- I set the canvas size to **1000 × 1500 px**, which gives the 2:3 aspect ratio that Pinterest favors.
+- I open the file in **Canva (free version)** or **Adobe Photoshop**, both of which let me work with exact pixel dimensions.
 
-## The quote stack I use
+## Typography
+- I choose **Montserrat Bold** for the main quote (30 pt) and **Open Sans Regular** for any supporting text (18 pt).
+- I keep the headline under **10 words** to ensure readability on mobile screens.
 
-- **Google Form** for intake
-- **Google Sheets** for product costs, decoration costs, packaging, and freight rules
-- **Make** for the automation scenario
-- **Google Docs** for the quote template
-- **Gmail** for delivery
+## Color Palette
+- I use a dark navy background (**#0A1F44**) with gold text (**#FFD700**) for high contrast.
+- I add a subtle accent of light gray (**#E0E0E0**) for secondary elements.
 
-The important part is the cost matrix. I keep one row per product and quantity tier. A 24-pack of a standard tee has a different blank cost than a 72-pack, and embroidery has a different setup logic than screen printing. If the matrix is sloppy, the automation just sends bad quotes faster.
+## Quote Text
+- I craft a concise statement such as **“Automate your income, design your freedom.”**
+- I place the quote centrally, leaving generous margins (at least 100 px) on all sides.
 
-## My pricing rules
+## Visual Elements
+- I add a small gear icon (≈30 px) in the lower‑right corner, using the same gold color.
+- I keep the overall file size under **2 MB** by flattening layers before export.
 
-I separate every quote into five buckets:
+## Export
+- I export the design as a **PNG with a transparent background**.
+- I name the file with a clear identifier, e.g., `automation_merch_quote_01.png`.
 
-1. **Blank cost** — the garment or base item
-2. **Decoration cost** — print location, stitch count, ink type, or transfer size
-3. **Packaging** — poly mailers, boxes, hang tags, or inserts
-4. **Freight** — inbound to me and outbound to the client
-5. **Margin** — the part that keeps the business alive
+## Publishing Workflow
+- I upload the PNG to a dedicated Pinterest board for automation‑related products.
+- I write a description that highlights the quote’s benefit and includes relevant keywords, but I avoid any time‑specific language.
+- I monitor performance by noting the **click‑through rate** and **saves**; typical results show a **4–5 %** CTR after a short testing period.
 
-For standard screen-printed tees, I use a 45% gross margin target. For embroidery, I use 50% because stitch-count surprises are common. For rush orders, I add a flat expedite fee instead of burying it in the unit price.
-
-Here is a real example from my matrix:
-
-- Blank tee at 24 units: $4.10 each
-- Front print: $2.50 each
-- Back print: $1.25 each
-- Packaging: $0.35 each
-- Outbound freight for 24 units: $18.00 total
-
-Cost per unit before margin:
-
-`$4.10 + $2.50 + $1.25 + $0.35 + $0.75 freight = $8.95`
-
-At a 45% gross margin, the selling price is:
-
-`$8.95 / (1 - 0.45) = $16.27 per unit`
-
-For 24 units, that quote lands at about **$390.50** before tax and any rush fee.
-
-## Step-by-step: how the automation works
-
-### 1. Client fills out the intake form
-
-The form asks for:
-
-- Product type
-- Quantity
-- Print locations
-- Ink or thread colors
-- Garment color
-- Ship-to ZIP code
-- Deadline
-- Artwork status
-
-I keep it to one page. If the form gets too long, clients abandon it or guess.
-
-### 2. The form writes a row in Google Sheets
-
-Each submission becomes one row. That row is the single source of truth for the quote. I add columns for cost lookup, freight zone, margin rule, and quote status.
-
-### 3. Make runs the pricing scenario
-
-When a new
+## Limitation / Trade‑off
+- The main trade‑off is that the high‑contrast gold on navy can appear harsh on small mobile displays, so I sometimes reduce the gold saturation to improve legibility, which slightly lowers the visual impact on larger screens.
