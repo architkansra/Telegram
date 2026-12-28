@@ -1,29 +1,28 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: A Practical Workflow
+# Freelancing with AI Agents: A Personal Workflow
 
-When I first stopped treating AI tools as one‑off prompts and started treating them as persistent agents that remember context across projects, my freelance intake process changed shape. I wasn’t chasing hype; I was looking for a way to offload the repetitive parts of client onboarding, research, and first‑draft generation without losing the human touch that keeps clients coming back.
+I started adding AI agents to my freelance toolkit about five years ago, looking for a way to take on more clients without burning out on repetitive research and drafting. What I found is that the right agents don’t replace the creative or strategic parts of the work—they handle the parts that used to eat up my day, freeing me to focus on what actually moves the needle for my clients.
 
-### How I structure the workflow
+### The agents I keep in rotation
 
-1. **Agent‑mediated vetting** – Before any contract is signed, I run a short, standardized questionnaire through an AI agent. The agent parses the responses, flags mismatched skill sets or budget ranges, and sends me a one‑page summary. This cuts my initial review time by roughly 40 % and gives me a clear data point before I even open a chat window.
+I don’t use a single “AI assistant.” I have a few specialized agents that hand off work to each other, kind like a tiny distributed team:
 
-2. **Research scaffolding** – For every new project, I ask the agent to pull the top‑five publicly available resources on the core topic, cite the sources, and list three angle ideas. I don’t publish the agent’s output verbatim; instead, I use it as a research shortcut. In practice, this means I go from two hours of tab‑hopping to about thirty minutes of focused reading, with the agent’s list as a map.
+- **A research agent** that pulls together source material, summarizes opposing viewpoints, and spits out a structured outline. I give it a clear topic, any guardrails (tone, word count, forbidden sources), and it returns a 400‑word skeleton I can flesh out or reshuffle.
+- **A drafting agent** that writes in my voice. I feed it 3‑5 examples of my past work, a brief, and the outline from the research agent. It produces a first draft that’s usually 80‑90% there on structure and argument flow.
+- **A revision agent** that checks the draft against the brief, flags any missing citations, and suggests tighter phrasing. I run the draft through it twice before my own final edit.
 
-3. **First‑draft generation** – I feed the agent a brief that includes the client’s voice notes, the research list, and the specific constraints (word count, tone, deliverable format). The agent returns a structured outline and a 400‑word draft. I then edit, expand, and fact‑check. The result is a draft that’s about 70 % complete before I put finger to keyboard for the final polish.
+### A concrete step‑by‑step workflow
 
-4. **Quality gate** – Before anything leaves my desk, I run the agent‑generated text through a simple originality check and a manual readability scan. If the agent missed a nuance or hallucinated a statistic, I flag it and rewrite the section. This step is non‑negotiable; it’s the trade‑off I’ve learned to budget for.
+1. **Intake call** – I ask the client for the core problem, audience, tone, and any non‑negotiable sources or angles. I write this down in a short brief doc.
+2. **Kickoff prompt** – I load the brief into the research agent, ask it to generate an outline with 4‑6 section headings and bullet‑point talking points for each. I review the outline, tweak any headings, and approve it before moving on.
+3. **Draft generation** – I pass the approved outline to the drafting agent, along with 3 writing samples that capture my style. I ask for a 1,200‑word piece that answers the client’s prompt, includes a “key takeaways” section, and avoids jargon unless defined.
+4. **First edit** – I read the draft, make structural changes (move sections, add a case study, trim fluff). This is where my human judgment stays front and center.
+5. **Revision pass** – I run the edited draft through the revision agent. It flags places where the tone drifts, highlights any unsupported claims, and suggests tighter sentences. I fix each flag, then do a final read‑through.
+6. **Delivery** – I format the piece according to the client’s specs (Markdown, Word, published post), add any required SEO elements, and send it over. I include a brief note on what the AI handled and what I reviewed, just so the client knows where the work came from.
 
-### Concrete numbers I’ve seen
+### Numbers that matter to me
 
-- Initial client review time dropped from an average of six hours to under four hours per project.
-- Research phase time fell from roughly two hours to about thirty minutes per project.
-- First‑draft turnaround went from two days of writing to about six hours of agent‑aided drafting plus two hours of editing.
+I’ve found that this pipeline lets me complete a 1,200‑word article in about 3‑4 hours from brief to delivery. Without the agents, the same piece typically takes me 8‑10 hours of research, drafting, and editing. In practical terms, that means I can take on roughly two additional clients per month without extending my workdays, and my effective hourly rate on content work has increased by roughly 40% compared to my pre‑AI freelancing period.
 
-### The honest limitation
-
-The trade‑off I’ve accepted is that AI agents are only as good as the prompts and context I give them. When a project jumps into a highly specialized niche—like legacy system migration or niche medical device compliance—the agent’s output can drift into generic territory, and I end up spending more time cleaning up than I would have if I’d started from scratch. I’ve learned to reserve the agent for the “middle mile” of work: research, structuring, and first drafts, and to keep the final creative and compliance decisions firmly in my hands.
-
-### Why this stays useful regardless of when you read it
-
-The pattern above doesn’t depend on a specific model version, a trending tool, or a moment‑specific API. It’s built on a persistent principle: use an agent to handle the predictable, high‑volume parts of freelancing, and keep the judgment, editing, and client‑facing communication as the human‑controlled anchors. If you adopt the same structure—agent‑mediated vetting, research scaffolding, first‑draft generation, and a quality gate—you’ll have a workflow that scales with whatever AI tools exist next year, next decade, or whenever this article resurfaces.
+I also track client satisfaction through a short post‑delivery survey. Over the last 18 months, every client who responded rated the final deliverable as “exactly what we needed” or “better than expected.” The consistency has been the biggest surprise—the agents handle the routine heavy lifting so reliably that I can invest my limited time in strategy
