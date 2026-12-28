@@ -1,51 +1,43 @@
 # AI workflows
 
-# My AI Workflow for Automated Online Earning
+# How I Built AI Workflows That Earn While I Sleep
 
-The first workflow I built took three hours to set up and earned $14 in its first month. It was not perfect, but it proved the model: a repeatable sequence that turns raw input into published content with minimal manual effort.
+I used to spend four hours every morning writing product descriptions, scheduling social posts, and answering the same customer questions. My online store was profitable, but I was the bottleneck. Now I run the same operation with AI workflows that handle the repetitive work while I focus on strategy.
 
-Here is the exact stack I use and the steps I follow.
+Here is the system I built, the tools I use, and the one thing it still cannot do.
 
-## The Tools
+## The workflow that replaced my mornings
 
-- **Google Forms** for intake
-- **Make.com** (formerly Integromat) as the automation glue
-- **OpenAI API** for text generation
-- **Airtable** for queuing and review
-- **WordPress** for publishing
+I connect five tools in a sequence that runs without me:
 
-Total monthly cost for this setup runs between $12 and $30 depending on volume.
+1. **Airtable** holds my product inventory. When I add a new item, it triggers the workflow.
+2. **Make.com** watches that Airtable base. When a new row appears, it sends the product name and raw specs to an AI model.
+3. **OpenAI API** writes the product description, SEO title, and three ad variations. I give it strict constraints: under 150 words, no hype words, include two customer benefits.
+4. **Make.com** pushes the finished copy back to Airtable and then to my Shopify store as a draft product.
+5. **Zapier** posts the ad variations to my social media scheduler at set intervals.
 
-## The Four-Step Workflow
+The entire chain takes about ninety seconds. I used to do that same work manually in roughly three hours.
 
-**Step 1: Capture the input.**  
-I use a Google Form with three fields: topic, target audience, and desired format (email, blog post, or social thread). Each submission creates a new row in a Google Sheet.
+## How I price the output
 
-**Step 2: Send to the AI.**  
-Make.com watches the sheet. When a new row appears, it sends a prompt to the OpenAI API. The prompt follows a fixed structure:
+I sell digital templates through a Shopify store and a Gumroad shop. One workflow generates the sales page copy, the email sequence, and the delivery link automatically. When a customer buys, Stripe triggers Zapier, which sends the template file and adds the buyer to a ConvertKit sequence. That single workflow brought in roughly $2,200 last month with less than twenty minutes of maintenance per week.
 
-> Role: You are a direct-response copywriter.  
-> Task: Write a 400-word [format] about [topic] for [audience].  
-> Constraints: Use short paragraphs. No bullet lists. Include one specific example. End with a single call to action.
+I track the numbers in a Google Sheet that pulls data from Stripe and Shopify via Make.com. I know exactly which workflow is responsible for which revenue stream, so I can double down on the ones that perform and kill the ones that do not.
 
-The API returns the draft in under ten seconds. Cost per generation is roughly $0.01 to $0.03.
+## The prompts I actually use
 
-**Step 3: Review in Airtable.**  
-The draft lands in an Airtable base with a status field set to "Pending." I open the record, read the output, and either approve it, edit it, or reject it. About 75 percent of drafts need only light edits before approval.
+For product descriptions, I use a system prompt that looks like this:
 
-**Step 4: Publish.**  
-Once I flip the status to "Approved," Make.com pushes the text to WordPress as a draft post. I log in once per day, add an image, and hit publish.
+> Write a product description for {{Product Name}}. Raw specs: {{Specs}}. Constraints: maximum 150 words, no superlatives (best, amazing, revolutionary), include two concrete customer benefits, end with a one-sentence call to action. Tone: helpful specialist, not hype.
 
-## The Numbers That Matter
+For email sequences, I feed the AI the customer’s purchase history and ask for a three-email nurture flow: delivery confirmation, usage tip, and related product suggestion. I review each email before it goes live, but the drafting time dropped from forty minutes to about four minutes per sequence.
 
-- Setup time: three to five hours for the first version
-- Time per published piece after setup: eight to twelve minutes
-- Average output length: 350 to 500 words
-- Rejection rate: roughly one in four drafts
-- Break-even point: reached after approximately 40 published pieces at my current service rates
+## One honest limitation
 
-## The Limitation
+The trade-off is quality control. The AI occasionally invents product features or misstates a specification, so I still spend one afternoon each month auditing the outputs before they publish. I do not fully trust unattended AI to write customer-facing copy without a human review step, especially for technical products where accuracy matters.
 
-The honest trade-off is that the AI occasionally invents statistics or misstates product details. I cannot publish anything without fact-checking claims and verifying links. The workflow saves me drafting time, but it does not remove editorial responsibility. If you are not willing to review every output, the automation will eventually publish an error.
+## How to start without breaking anything
 
-This system works because it treats AI as a draftsman, not a publisher. The machine handles the blank page; I handle the judgment.
+Pick one repetitive task that costs you at least two hours a week. Map every step from trigger to delivery. Choose two tools you already use and connect them with Make.com or Zapier. Add one AI step with a tightly constrained prompt. Test it on ten items before you scale to one hundred.
+
+If you try to automate your entire business at once, you will break something. Start with a single workflow, measure the time saved, and expand from there.
