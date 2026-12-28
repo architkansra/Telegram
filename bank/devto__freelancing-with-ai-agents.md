@@ -1,53 +1,55 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: How I Automate Client Work
+# How I Freelance With AI Agents
 
-The first time I handed a client a deliverable built by an AI agent, I felt like I was cheating. The client had asked for a weekly competitor briefing. I used to spend Friday afternoons copying prices, summarizing changelogs, and formatting a slide deck. Now an agent does it in about twenty minutes, and I spend the rest of the afternoon on higher-value work.
+The first client project I handed off to an agent was a lead list for a SaaS founder. I used to do it manually: search, copy, paste, verify. Six hours of clicking. The agent did it in eighteen minutes and returned a spreadsheet with five hundred rows.
 
-I freelance as a technical implementer. My clients are mostly small agencies and e-commerce brands that need repetitive knowledge work offloaded. I do not sell "AI strategy." I sell working systems that run without me.
+I do not call this "prompt engineering." An agent is a system that plans a task, calls tools, checks its own output, and only hands me the result when it meets a threshold I set. My job is to build the system, monitor the edge cases, and bill for the outcome.
 
-Here is how I structure the work, what I charge, and where it falls short.
+## My stack
 
-## What I mean by an AI agent
+I keep the stack boring so I spend time on client work, not infrastructure.
 
-An agent is not just a chatbot. It is a large language model connected to tools, given a goal, and allowed to loop until the task is done. In practice, that means an agent can read a Slack message, search a website, write a draft, save it to Notion, and ping me for approval—all without me clicking a button between steps.
+- **Orchestration:** CrewAI. I define agents with roles—researcher, validator, writer—and let them hand tasks to each other.
+- **Browser automation:** Browserbase. It runs headless browsers with proxy rotation so agents can scrape public company pages without getting blocked.
+- **LLM:** Anthropic Claude via API. I use it for extraction and drafting because it follows long instructions better than the alternatives I tested.
+- **Workflow glue:** n8n. It receives webhooks from clients, triggers the CrewAI flow, and pushes results to a Google Sheet.
+- **Validation:** NeverBounce. Every email the agent finds gets checked before it reaches the client.
+- **Payments:** Stripe. I send a payment link after the client approves the sample.
 
-I typically build with LangChain or CrewAI for the agent logic, Make.com or Zapier for the glue between apps, and Pinecone or Weaviate when the client needs the agent to reference a private knowledge base. I keep the model choice flexible. The specific provider matters less than the prompt structure and the tool definitions.
+Monthly tool cost runs between $80 and $160 depending on volume. I bill clients per project, not per hour.
 
-## My standard workflow
+## A repeatable workflow: prospect research
 
-Every client engagement follows the same five steps. Skipping one usually leads to an agent that looks great in a demo and fails in production.
+Here is the exact flow I run for outbound lead generation.
 
-**Step 1: Map the manual process**
-I record myself doing the task once while talking through my decisions. I write down every tool I open, every piece of data I copy, and every judgment call I make. If I cannot explain the process in five bullet points, it is too complex to automate yet.
+**Step 1: Intake.** The client fills out a Typeform with their ideal customer profile: industry, employee count, location, and the technologies their prospects use. Typeform sends the data to n8n via webhook.
 
-**Step 2: Choose the trigger**
-The agent needs a starting event. Common triggers I use:
-- A new row added to a Google Sheet
-- A message posted to a specific Slack channel
-- A form submission from Typeform or Tally
-- An email arriving in a shared inbox
+**Step 2: Discovery.** The researcher agent searches for companies matching the profile. It opens company websites and LinkedIn pages through Browserbase, looking for contact pages and team listings.
 
-**Step 3: Build the agent crew**
-I rarely give one agent the whole job. I split the work into roles:
-- Researcher: browses the web or queries the internal database
-- Writer: drafts the deliverable based on the research
-- Reviewer: checks for hallucinations, missing citations, or brand violations
+**Step 3: Extraction.** A second agent pulls names, job titles, and email patterns from the pages it finds. It outputs raw rows to a temporary sheet.
 
-Each agent gets its own system prompt and a narrow set of tools. The reviewer agent, for example, only has access to a checklist and a reject/approve tool.
+**Step 4: Validation.** n8n sends the email list to NeverBounce. Anything marked invalid or risky gets deleted.
 
-**Step 4: Add a human-in-the-loop gate**
-The agent drafts. I approve or edit. The approved version goes to the client. This gate is non-negotiable. Clients pay me because the output is reliable, not because it is fully autonomous.
+**Step 5: Personalization.** A writer agent reads the company’s blog or recent press release and drafts a one-sentence opener for each lead. It attaches that opener to the row.
 
-**Step 5: Deploy and document**
-I hand the client a short runbook: what triggers the agent, where the outputs live, and how to pause it if something breaks. I also set up a logging channel in Slack so I can see when an agent fails and why.
+**Step 6: Delivery.** The final sheet lands in a Google Sheet shared with the client. n8n pings me on Slack when the job is done.
 
-## Pricing and packaging
+I typically deliver five hundred verified leads with openers in under four hours of agent runtime. My active involvement is about forty-five minutes: reviewing the intake, checking a sample of ten rows, and sending the link.
 
-I price by outcome, not by hour. A typical engagement looks like this:
+## Pricing and positioning
 
-- Discovery and process mapping: $500 flat
-- Agent build and two weeks of testing: $1,500 to $3,000
-- Ongoing maintenance and monitoring: $250 to $500 per month
+I stopped charging hourly the moment I started using agents. If I bill by the hour, I get paid less as the system gets faster. That is a bad trade.
 
-Most clients break even within two months. If a task used to take a freelancer or employee eight hours a week at $75 per hour, that is $2,400
+I price per outcome. A batch of five hundred validated, enriched leads with custom first lines is a fixed package. I quote $1,200. The client pays for the list, not for my clicks. If the agent finishes in twenty minutes or four hours, the price is the same.
+
+I only take on tasks that are:
+- Rules-based enough to describe in a prompt
+- Repetitive enough that a human would burn out
+- Verifiable enough that I can check a sample quickly
+
+I do not use agents for strategy, high-stakes negotiation, or anything that requires a legal signature.
+
+## The honest limitation
+
+Agents break when websites change their layout
