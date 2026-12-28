@@ -1,50 +1,58 @@
 # Automation side hustles
 
-# I Run a One-Person Automation Side Hustle — Here’s What Actually Works
+# Automation Side Hustles: What Actually Works When You're Already Working Full Time
 
-The first automation I sold moved Typeform entries into Airtable and sent Slack alerts. I charged $300 for it. It took six hours to build and two hours to explain to the client. Since then, I’ve sold twenty more setups ranging from $250 to $1,200 each. None of them required a computer science degree.
+I sell small automations to local businesses. Not AI agents or complex enterprise workflows—just boring, repetitive tasks that someone is currently doing by hand. I do this on evenings and weekends, and it brings in more than my monthly car payment.
 
-An automation side hustle means finding a task a business does manually every day—copying form submissions into a spreadsheet, emailing invoices, posting the same update to three channels—and building a system that does it without human intervention. The businesses don’t need a full-time developer. They need someone who can connect the tools they already own.
+Here is how I do it, what I charge, and where it breaks down.
 
-## The Stack I Use
+## The offer I actually sell
 
-I keep my toolbox small. Everything I sell runs on this combination:
+Most small business owners do not want to learn Make or Zapier. They want a problem gone. I frame everything as an outcome: "Leads from your contact form go straight into your spreadsheet," or "New property listings appear in your CRM without you copying and pasting."
 
-- **Make.com** (formerly Integromat) for the workflow logic. I prefer it over Zapier for multi-step scenarios because the visual builder makes it easier to show a client exactly where data is going.
-- **Airtable** as the lightweight database when a Google Sheet gets too messy.
-- **Google Sheets** for simple lists and client-facing dashboards.
-- **Gmail** and **Slack** for notifications and outgoing messages.
-- **Typeform** or **Tally** for intake forms.
-- **Stripe** for payment triggers when the automation needs to know someone paid.
+The specific automation I have sold most often is a lead-capture pipeline. A business gets inquiries through a website form, Facebook Messenger, or email. Someone on their team manually copies the name, phone number, and address into a Google Sheet or Airtable. Then they send a follow-up text.
 
-I do not write custom Python scripts unless a client specifically needs PDF manipulation, and even then I try to find a no-code module first. The less custom code I ship, the less I have to maintain.
+I replace that manual copy-paste with a scenario that:
 
-## A Real Workflow Example
+1. Watches the source (webhook, RSS feed, or email inbox)
+2. Parses the name, phone, and address
+3. Creates a row in Airtable or Google Sheets
+4. Sends a Slack or SMS alert to the owner
 
-Here is one setup I have sold three times to different clients:
+## Tools I use
 
-**Scenario:** A service business receives client intake through a web form. Someone manually copies the submission into a spreadsheet, then sends a welcome email, then notifies the team in Slack.
+- **Make.com** for most workflows. It handles multi-step logic better than Zapier for my use cases, and the free tier is enough to build and demo before the client pays.
+- **Airtable** as a lightweight database when the client does not have a CRM.
+- **Google Sheets** when the client already lives in spreadsheets and refuses to learn anything new.
+- **Python with BeautifulSoup** for the occasional website scrape when there is no API and no reliable RSS feed.
+- **Loom** for handoff videos. I record a 5-minute walkthrough so the client can see exactly where the data lands.
 
-**The build:**
-1. The client publishes a Typeform.
-2. A Make scenario watches for new Typeform entries.
-3. When one arrives, Make creates a record in Airtable with the client name, email, service type, and submission date.
-4. Make sends a Gmail template to the client with their next steps.
-5. Make posts a summary message to a private Slack channel.
-6. If the Airtable record is marked “urgent,” Make sends a second Slack message to the owner’s direct messages.
+I do not build custom software. I connect tools the client already pays for, or free tools they can keep using after I am gone.
 
-**Time to build:** Four hours, including testing with dummy submissions.
-**Price charged:** $450 flat.
-**Ongoing maintenance:** None, unless the client changes their form fields.
+## A real example
 
-## What I Charge and What It Costs
+A landscaping company was receiving 15 to 20 inquiries a week through Facebook Messenger. The owner was opening each conversation, copying the details, and pasting them into a sheet. He estimated it took him 45 minutes every morning.
 
-I price by the project, not by the hour. A simple two-app sync starts at $250. A multi-step scenario with conditional logic and error handling runs $600 to $1,200. I do not offer hourly support unless the client asks for it.
+I built a Make scenario that monitors the page, pulls the message text, extracts the phone number with a regex pattern, and adds a row to Airtable. It also sends a Slack message to his phone.
 
-My monthly overhead is roughly $90: Make’s core plan, Airtable Plus, and a domain for a landing page that explains what I do. I keep three to four active clients at a time. More than that and I spend all my time fixing things instead of building new ones.
+Build time: about 6 hours across two evenings.  
+Charge: $500 setup.  
+Optional ongoing fee: $50 per month for monitoring and minor fixes. He declined the monthly fee, which was fine.
 
-When I hand off a build, I record a ten-minute Loom video walking the client through the scenario. I also write down which fields they are allowed to edit and which ones will break the automation if touched.
+I have done similar setups for a real estate agent (new listings into a CRM) and a boutique gym (trial sign-ups into a welcome email sequence). Those went for $800 and $400 respectively.
 
-## How to Start Without Quitting Your Job
+## How I find clients
 
-Pick one boring task you have done yourself, or one you’ve watched a friend do at work. Map it out on paper: trigger, action, result. Build it in Make using free-tier accounts. Show it to the person who does the task manually. If they say “this would save me time,” you
+I do not run ads. I look for businesses with a visible manual process and send a short, specific message.
+
+Example outreach:
+
+> Hi [Name], I noticed you're copying new inquiry details from your website into a spreadsheet by hand. I built a small automation that does that automatically and sends you a Slack alert. I can have it running for you this week. No long-term contract.
+
+I charge per project, not per hour. If a setup takes me four hours or ten hours, the price is the same because I am selling the result, not my time.
+
+I cap myself at three active clients at once. Any more, and the support requests start eating my weekends.
+
+## The honest limitation
+
+Automations break when the other side changes. If a client updates their website form, changes their
