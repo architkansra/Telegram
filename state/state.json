@@ -33,11 +33,11 @@
   "last_commit": "3b6729e445d0750b3dba56e58c21977b7d89ccf1",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "L&T, NVIDIA join hands to build gigawatt-scale AI factory in India - The Hindu",
-    "until": 0,
-    "started_by": "devto",
+    "topic": "Bakers bemoan impossible cake designs inspired by AI - The Guardian",
+    "until": 1798491486.2598436,
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -120,10 +120,10 @@
     "l-t-nvidia-join-hands-to-build-gigawatt-scale-ai-factory-in-": 1798469583.9731994
   },
   "warmup": {
-    "last_run": "2026-12-28 14:36",
-    "spent": 17,
-    "queue_posts": 6,
-    "bank_posts": 3
+    "last_run": "2026-12-28 14:59",
+    "spent": 8,
+    "queue_posts": 1,
+    "bank_posts": 0
   },
   "posting_pause": false,
   "initial_fill_done": true,
