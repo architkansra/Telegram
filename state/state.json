@@ -5,7 +5,7 @@
   "last_run": {
     "report": 1797733484.4035747,
     "social": 1798415972.776938,
-    "article": 1798403697.9964492,
+    "article": 1798422572.8842452,
     "devto": 1798418086.9323905,
     "bluesky": 1798418086.9323905,
     "hashnode": 1798405112.2858655,
@@ -30,7 +30,7 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798386129.777095
   },
-  "last_commit": "fc04c3ba50479e7c6d890f73ac4d8805b7351fa2",
+  "last_commit": "baee033d04a8e5ce9f0dda1aee3307f7957389b7",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "AI Is Moving Faster Than Marketers Can Measure, Alexander Group - Infosys",
@@ -223,8 +223,6 @@
       "537403ed0237d1b9"
     ],
     "article": [
-      "a39cfbf903e582a2",
-      "c13a5bc42f9da940",
       "926a389fda95267e",
       "b050f350a39e945a",
       "7da5ee48725f8a70",
@@ -242,7 +240,9 @@
       "22e6854c7bc27239",
       "73a1b302646f44bd",
       "074d1c82bdab9846",
-      "475da42904c62635"
+      "475da42904c62635",
+      "367481f67da0ea85",
+      "c83955ebea56956b"
     ],
     "social": [
       "6c521ef2ac985d63",
@@ -361,24 +361,21 @@
     "telegram_channel": []
   },
   "today": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "counts": {
-      "article": 3,
-      "social": 5,
-      "decepticon": 2,
-      "mastodon": 1
+      "article": 1
     },
     "posted": {
-      "article": 3
+      "article": 1
     },
     "failed": {},
     "draft": {},
     "last_link": {},
     "last_result_ts": {
-      "article": "2026-12-27T20:34:57Z"
+      "article": "2026-12-28T01:49:32Z"
     }
   },
-  "heartbeat": 1798415916.5277832,
+  "heartbeat": 1798422117.3308604,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798380536.8807578,
