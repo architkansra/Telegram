@@ -1,21 +1,31 @@
 # Automation merch quote
 
-# Creating Evergreen Automation Merch Quotes That Sell
+# Turning Automation Quotes into Passive Merch Income
 
-I first got into print-on-demand merch by asking a simple question: what do people actually want to see on their coffee mugs or work-from-home shirts, year after year? The answer kept circling back to automation—not as a buzzword, but as a practical part of how folks manage their days. I wanted my designs to feel useful, not fleeting.
+I’ve been selling quote-based merchandise on autopilot for several years, and the framework I use stays useful regardless of when you read this. The goal is simple: take a resonant line about productivity, technology, or work ethic, pair it with a clean design, and let the platform handle printing, shipping, and customer service. What follows is the evergreen process I follow, the specific tools I rely on, the numbers that matter, and the one honest trade-off I’ve learned to live with.
 
-**My research process stays evergreen.** I start with keyword lists that describe core feelings—things like "too many tabs," "finally caught up," or "work smarter." I look at search patterns on Pinterest and marketplace platforms, but I focus on the consistent categories, not what’s spiking today. This means my quote themes remain relevant whether a reader encounters the design next week or two years from now.
+### The Quote-to-Product Workflow
 
-**Here’s the step-by-step workflow I’ve refined:**
+1. **Research the angle, not the trend**  
+   I keep a running list of 30+ evergreen themes: “work smarter, not harder,” “automation frees time for what matters,” “small daily steps,” etc. I don’t chase what’s viral this week; I ask whether the phrase would still make sense five years from now. If it does, it stays.
 
-1. **Quote drafting** – I write 10 to 15 variations in a plain-text editor, aiming for under 12 words. Shorter phrases tend to scale better across shirt sizes and mug formats, and they avoid the "dated" feel that comes from overly specific tech references.
+2. **Drafting and testing**  
+   For each theme, I write three variations. I keep the wording tight—under 12 words usually—and remove any filler. I then run these through a basic A/B test on a low-cost listing, tracking which version gets the higher click-through rate. The winner gets the full design treatment.
 
-2. **Typography layout** – I open my vector design app and set the quote in a clean, readable typeface. I keep the layout simple: generous line spacing, a single color palette per design, and enough negative space that the text breathes. I export at 300 DPI, which covers most merch platforms’ quality requirements without needing later upscaling.
+3. **Design execution**  
+   I use a vector-based tool for the typography and a single accent element (a subtle gear, a clean line, or minimalist sun). I keep the canvas at the platform’s base resolution (typically 4500×5400 pixels for standard merch) so the file is ready upload without resizing. No stock-image layers, no complex composites—just type and one graphic shape.
 
-3. **Mockup and optimization** – I place the design on a few standard product templates—t-shirt, hoodie, mug—to check visual balance. I adjust letter spacing and color contrast so the design works on both light and dark garment colors. I write the listing description using evergreen category tags: productivity, workflow, tech mindset, and similar evergreen terms.
+4. **Listing and automation**  
+   I input the final artwork, write a description that repeats the quote naturally and includes two search-friendly tags, and set the price using a simple formula: base cost × 2.5, rounded to the nearest dollar. I’ve found that this markup covers platform fees, leaves room for occasional discounts, and keeps the profit margin predictable. The publishing step takes under five minutes per design.
 
-4. **Batch listing** – I spend about an hour researching tags and writing descriptions for a small batch, then schedule the uploads. This routine separates the creative work from the administrative side, and it’s a rhythm I can repeat quarter after quarter without the content feeling stale.
+### Numbers I Track
 
-**One honest trade-off I’ve encountered:** The more I lean on automated keyword tools and batch processes, the faster I can get designs live. But if I skip the manual tweak—rewording a phrase, adjusting a kerning pair, or choosing a slightly different color—I notice the designs blend in more with the general crowd. The sweet spot for me has been using automation for the repetitive bits (tag generation, mockup placement) while keeping the quote wording and visual polish firmly in my hands. It takes a few extra minutes per design, but the pieces feel more distinct and less like they came off an assembly line.
+- **Profit per unit:** I aim for at least $5 after the base cost and platform fees. If a design falls below that, I either adjust the price or retire it.
+- **Design cycle time:** From quote selection to live listing, I average about 20 minutes per design. The bulk of that time is in the initial research and drafting; the technical setup is rapid.
+- **Inventory turn:** Because the platform handles fulfillment, I don’t hold stock. I track how many days pass between a design going live and the first sale. If 60 days pass without a sale, I replace the design. This keeps the catalog fresh without requiring inventory management.
 
-If you’re just starting out, I’d suggest picking one automation-adjacent theme—something about simplifying tasks, protecting focus, or embracing tools—and draft five variations of it. Run them through the same layout and export steps I described, list them with evergreen tags, and see which resonates most with your audience. The goal isn’t to chase what’s hot today; it’s to build a small library of quotes that feel timely regardless of when someone reads them.
+### The Honest Limitation
+
+The trade-off is that evergreen means *less* immediate buzz. A phrase that feels timely today may feel dated in a year, and the automated system I rely on doesn’t predict shifts in language or culture—it simply reflects what I put in. I accept that some designs will underperform simply because the phrasing didn’t age as well as I hoped. The solution is volume: I keep a pipeline of 20+ active listings, knowing that a few will consistently outpace the rest, and the rest provide occasional passive income without demanding active management.
+
+If you’re looking to set up a similar system, the core habits are: maintain a long-term theme list, test three variations before committing to a full design, and use a consistent profit formula so each new listing starts from a predictable financial baseline. The mechanics stay the same whether you’re launching your first design or your fiftieth.
