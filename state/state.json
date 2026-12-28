@@ -33,12 +33,10 @@
   "last_commit": "3dad8175905ec37f6b853c425268af604c3a1591",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI has made building cheap. So why are startups still failing? - YourStory.com",
-    "until": 0,
-    "started_by": "telegraph",
+    "topic": "Autonomous technology putting AI in real world - China Daily",
+    "until": 1798452438.1746886,
+    "started_by": "hashnode",
     "used_by": [
-      "telegraph",
-      "devto",
       "hashnode"
     ]
   },
