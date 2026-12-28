@@ -50,11 +50,11 @@
   "last_commit": "c5fcd9b76303bb54e31a1d87511731ddb2c7c579",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Beyond Simple Tutorials: Applying React to Real Engineering Problems - EV Charging Dashboard (Intro) [buildinpublic]",
+    "topic": "Finding a fair caf\u00e9 to meet at on Sofia's transit [python]",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "bluesky",
     "used_by": [
-      "wordpress"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -122,7 +122,8 @@
     "can-a-word-guessing-game-keep-ai-under-control-techcrunch": 1798499588.11792,
     "check-if-claude-s-trojan-ran-on-your-device": 1798499717.8669786,
     "cm": 1798500160.5904124,
-    "beyond-simple-tutorials-applying-react-to-real-engineering-p": 1798500326.7983704
+    "beyond-simple-tutorials-applying-react-to-real-engineering-p": 1798500326.7983704,
+    "finding-a-fair-caf-to-meet-at-on-sofia-s-transit-python": 1798500600.8905954
   },
   "warmup": {
     "last_run": "2026-12-28 23:10",
