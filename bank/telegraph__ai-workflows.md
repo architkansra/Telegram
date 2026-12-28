@@ -1,36 +1,36 @@
 # AI workflows
 
-# The AI Workflow I Use to Automate Client Outreach
+# The AI Workflow I Use to Automate Online Earnings
 
-I run a small service business that depends on consistent outreach. For a long time, I wrote every introduction email by hand. It worked, but it capped how many conversations I could start each week. I eventually replaced that manual grind with an AI workflow that captures leads, researches them, drafts messages, and logs everything—without me typing a single line of the first draft.
-
-Here is exactly how it is built, what tools I use, and where it still needs me.
+I built an AI workflow to handle the repetitive parts of my online earning system. It does not write everything for me, but it removes the blank-page problem and cuts production time by roughly 75 percent. Here is exactly how it is put together, what tools I use, and where it still falls short.
 
 ## The workflow in five steps
 
-**Step 1: Capture.**  
-A prospect fills out a short form on my site. The submission hits a webhook in Make (formerly Integromat), which triggers the scenario. I map the name, email, company, and website into variables. If any field is blank, the scenario stops and sends me a Telegram alert instead of pushing bad data downstream.
+**Step 1: Capture the topic**  
+I keep a Google Sheet with three columns: target keyword, product name, and affiliate program. When I add a row, a Make.com scenario watches that sheet and triggers the rest of the chain. I usually load ten to fifteen rows at the start of a month.
 
-**Step 2: Enrich.**  
-Make sends the company domain to Perplexity’s API with a strict prompt: return the company’s industry, approximate size, and one recent public initiative, in JSON format. I limit the response to 600 tokens so I do not pay for noise. If Perplexity returns an error or incomplete JSON, Make retries once, then flags the row in Airtable for manual research.
+**Step 2: Research the product**  
+The scenario sends the product name to Perplexity through its API with a prompt that asks for five verifiable facts: price, warranty terms, main specifications, common complaints, and where to buy. Perplexity returns citations, which I keep in a separate tab for later verification.
 
-**Step 3: Draft.**  
-The enriched data and the prospect’s form answers go into Anthropic’s Claude via API. I use a temperature of 0.3 and a system prompt that forces a short, plain-English email—no marketing fluff, no exclamation points, and a single question at the end. Claude returns a subject line and body. I cap output at 1,200 tokens to control cost.
+**Step 3: Draft the article**  
+The research output goes into an OpenAI assistant with a custom prompt. I ask for an 800- to 1,000-word article structured as a buying guide: introduction, three comparison criteria, a short pros-and-cons list, and a conclusion with a call to action. The prompt specifies a tone that is direct and helpful, not hype-driven. Output is usually around 900 words.
 
-**Step 4: Review.**  
-The draft lands in a dedicated Slack channel with two buttons: Approve and Reject. I look at it for about thirty seconds. If it looks right, I click Approve. If not, I click Reject and the scenario pauses. I rarely rewrite from scratch; I usually tweak one sentence.
+**Step 4: Format for publishing**  
+A second LLM pass converts the draft into HTML suitable for WordPress. It adds H2 tags, writes a meta description under 160 characters, and inserts placeholder image alt text. Make.com then pushes the result to WordPress as a draft post.
 
-**Step 5: Send and log.**  
-After approval, Make sends the email through my Gmail SMTP connection and creates a record in Airtable with the prospect’s details, the email text, the send time, and a status of “Sent.” If the email bounces, Airtable flags it automatically.
+**Step 5: Human review and publish**  
+I open the draft, read it aloud once, check the affiliate link, and hit publish. This review takes me eight to twelve minutes per article.
 
 ## Numbers I track
 
-I process roughly forty to sixty prospects through this workflow in a typical week. Before automation, I could personally write and send about eight to twelve quality outreach emails in the same time. The workflow cuts the time from first contact to sent email from roughly forty minutes per lead to under ninety seconds, most of which is my review click.
+- Articles produced per month: 12  
+- Average editing time per article: 10 minutes  
+- API cost per article: approximately $0.40 to $0.70  
+- Total monthly tool cost: under $25  
+- Time saved compared to writing from scratch: about 2.5 hours per piece
 
-The API cost per lead is small—usually under twenty cents when you combine Perplexity, Claude, and the orchestration steps. The real saving is attention, not money.
+## The honest limitation
 
-## The honest trade-off
+The AI occasionally invents product specifications or confuses two similar model numbers. I never publish without checking the manufacturer’s website for price and key features. That verification step is non-negotiable, and it is the main reason the workflow remains semi-automated rather than fully hands-off.
 
-I do not let the workflow send automatically. If I remove the human review step and let Claude hit send, the error rate climbs to roughly one in twenty messages—wrong names, hallucinated company details, or tone that sounds too stiff. That damage costs more than the time I would save. Keeping a human in the loop means the workflow cannot run completely unattended, but it keeps the outreach credible.
-
-If you are building something similar, start with one step only—probably the draft—and add enrichment only after you trust the output. Automating bad research faster just means sending bad emails at scale.
+If you are building something similar, start with one product category you already know well. It is much easier to spot AI hallucinations when you are familiar with the subject matter.
