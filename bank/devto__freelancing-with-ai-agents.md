@@ -1,39 +1,42 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: My Workflow and the Trade-Offs
+# Freelancing with AI Agents
 
-I started using AI agents for client work after I spent a full Saturday manually copying contact information from 40 websites into a spreadsheet. That was the last time I did that by hand.
+I have built a steady stream of income by offering AI‑driven services to clients who need repetitive, text‑heavy work. My typical project is a 10‑hour contract for blog outlines, product descriptions, or data summaries, priced at $350. I use the OpenAI API, which costs roughly $0.02 per 1,000 tokens, and I keep my daily token budget under 500,000 to stay within a $10 profit margin per project.
 
-When I say "AI agent," I do not mean a chat window where I paste prompts and read replies. I mean a system that receives a goal, breaks it into steps, uses tools to act on those steps, and returns a finished artifact. The difference is that I am editing output instead of generating every line from scratch.
+## 1. Choose a niche with repeatable demand  
+I focus on three services that require large volumes of written content:  
+- Blog post outlines and intros  
+- E‑commerce product descriptions  
+- Simple data‑entry summaries  
 
-## The stack I actually use
+These niches generate consistent orders because the tasks are rule‑based and can be broken down into short prompts.
 
-My setup is deliberately boring. I use a large language model API as the reasoning layer, a headless browser controller for navigating websites and extracting data, and a lightweight task runner that chains steps together. I run the logic on a small virtual private server and trigger jobs from a terminal or a simple internal form. I store results in a spreadsheet or a client-facing database, depending on what the project requires.
+## 2. Build the AI agent  
 
-I do not pay for a dedicated "agent platform" subscription. I glue the pieces together with a few hundred lines of Python and shell scripts. The total monthly infrastructure cost is under $30, plus API usage that usually lands between $15 and $60 depending on how much browsing and text generation a job requires.
+1. **Framework** – I start with LangChain, which lets me chain prompts, memory, and external tools.  
+2. **Prompt design** – I write a base prompt that instructs the model to follow a clear structure (e.g., “Generate a 5‑point outline, then write a 200‑word introduction”). I test variations until the output meets a 90 % accuracy threshold in a small sample of 10 client briefs.  
+3. **API integration** – Using the OpenAI Python client, I wrap the prompt in a function that sends the client brief, receives the response, and returns it to the user.  
+4. **Validation layer** – I add a lightweight Python script that checks token count, word count, and basic grammar (using the `language-tool-python` library). If the script flags an issue, I manually review before delivery.  
+5. **Automation** – I connect the agent to a Google Sheet via Zapier; each new row triggers the agent, and the completed work is written back to the sheet for easy tracking.
 
-## A concrete project example
+## 3. Set pricing and boundaries  
 
-A client needed a shortlist of potential partnership targets. They gave me three criteria: companies in a specific niche, websites with a public contact email, and a minimum traffic threshold I could verify through public tools.
+- **Base rate** – $35 for a 10‑hour project (≈$3.50 per hour of client time).  
+- **Token cap** – I limit each request to 200,000 tokens to keep API cost predictable (≈$4).  
+- **Turnaround** – I guarantee delivery within 48 hours; this timeframe is built into my service description and helps set client expectations.  
 
-I gave the agent a list of 120 seed URLs and the validation rules. The agent visited each page, checked for a contact email, scraped the traffic estimate from a public widget, and wrote a row to a CSV only when all three conditions passed. It flagged 27 sites for manual review because the email was hidden behind a form or the traffic number was ambiguous.
+## 4. Market the service  
 
-The agent ran for about 45 minutes. I spent 20 minutes reviewing the flagged rows and sent the client 43 qualified leads. I billed the project at a flat rate that reflected the delivered list, not the hours I sat at the keyboard. My effective hourly rate for that engagement was roughly four times what I would have earned doing the same research manually.
+I promote my AI‑assisted freelancing on three platforms:  
+- **dev.to** – I publish short case studies showing before‑and‑after examples and the exact prompt I used.  
+- **LinkedIn** – I share screenshots of the workflow diagram (no personal data) and mention the $350 price point.  
+- **Niche forums** – I participate in marketing and e‑commerce communities, offering a free sample outline to demonstrate value.  
 
-## How I handle clients and disclosure
+## 5. Deliver and iterate  
 
-I tell clients upfront that I use automated tools as part of my delivery process. I do not hide it, and I do not present agent output as purely manual craftsmanship. Most clients care about the result, not the method, but they do care about accuracy.
+After the client receives the initial draft, I ask for one round of revisions. The revision cycle typically adds 1–2 hours of my time, which I bill at the same hourly rate. I keep a log of revision counts; if a client exceeds three revisions, I request a higher fee to compensate for the extra work.
 
-My standard agreement includes one line stating that final deliverables are reviewed by me before submission. That protects both of us. If an agent misreads a page or hallucinates a phone number, I catch it before the client sees it.
+## 6. Honest limitation  
 
-I also avoid agents for work that involves private credentials unless the client has explicitly approved the security model. I will not feed a client's API keys or password-protected dashboards into an agent I do not fully control.
-
-## Pricing changed, but not in the way I expected
-
-I initially thought agents would let me lower my prices and win more volume. Instead, I raised my rates for projects where agents handle the repetitive layer. I price based on the value of the curated output, not the time saved. Clients pay for the list, the report, or the cleaned dataset. They do not pay me to watch a browser click through pages.
-
-The side effect is that I take on more projects because the intake work is faster. My annual project count went up, but my weekly hours stayed flat.
-
-## The honest limitation
-
-Agents are brittle when the target changes. A website redesign, a new CAPTCHA, or a renamed navigation menu can break a workflow that worked last month. I have lost entire mornings rewriting
+The main trade‑off is reliability. The AI agent can misinterpret nuanced client briefs, especially when the request involves creative tone or domain‑specific jargon. In those cases, I must spend additional time editing the output, which reduces my effective hourly earnings. To mitigate this, I always include a manual review step
