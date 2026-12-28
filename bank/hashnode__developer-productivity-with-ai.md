@@ -1,31 +1,41 @@
 # Developer productivity with AI
 
-# Developer Productivity with AI
+# AI in My Daily Coding Workflow
 
-## My Workflow
+I started using AI coding assistants because I was tired of writing the same boilerplate for every new API endpoint. I did not want to replace my judgment; I wanted to stop typing the same imports, error handlers, and test scaffolding ten times a day.
 
-I work primarily in a Node.js and React stack, using VS Code as my editor. I have installed GitHub Copilot, which suggests whole functions when I type a few characters. In my typical day, I spend about 2 hours writing new features and another 30 minutes refactoring existing code. By enabling Copilot's "suggest completions" feature, I estimate a 40% reduction in the time spent typing boilerplate code. For example, when I need a utility function to format dates, I type `formatDate(` and Copilot instantly proposes a full implementation using `date-fns`, saving roughly 5 minutes per function.
+## The tools I actually use
 
-I also use Tabnine for inline code completions in Python scripts. When I write a list comprehension, Tabnine often finishes the entire expression, cutting down my editing time by about 3 seconds per line. Over a 500‑line file, that adds up to several minutes saved per day.
+I run three tools, each with a fixed role.
 
-## Concrete Steps I Follow
+- **GitHub Copilot** inside VS Code for inline completions while I write a function.
+- **Cursor** for refactoring across multiple files and for asking questions about a codebase I did not write.
+- **Ollama** with the **Continue** extension when I need to keep sensitive code on my own machine instead of sending it to a cloud API.
 
-1. **Enable AI suggestions in the editor** – I turn on Copilot and Tabnine, then configure them to show suggestions only for language constructs I commonly use (functions, imports, variable declarations). This reduces false positives and keeps the workflow smooth.
+I do not bounce between them constantly. Copilot handles the typing. Cursor handles the architecture. Ollama handles the private stuff.
 
-2. **Create a reusable prompt library** – I keep a markdown file with common prompts such as “generate a unit test for function X” or “write a React hook that fetches data”. When I need a new test, I copy the prompt, replace the function name, and let the AI output a skeleton. I then review and adjust the generated code, which typically takes 2–3 minutes instead of 10–15 minutes writing from scratch.
+## A concrete workflow
 
-3. **Automate repetitive boilerplate** – For projects that require configuration files (e.g., `docker-compose.yml`, `webpack.config.js`), I script a small AI‑driven helper that reads a JSON description of the desired settings and outputs the file content. Running this helper once per project saves about 10 minutes of manual typing.
+Here is how I build a new REST endpoint today.
 
-4. **Integrate AI into the test cycle** – I use an AI plugin for Jest that can generate test cases based on function signatures. After the AI provides the skeleton, I run the tests; if they fail, I refine the AI output, which usually takes less than 5 minutes per test suite.
+**Step 1: Scaffolding.** I write a comment describing the route, the expected payload, and the error cases. Copilot suggests the route handler, the validation middleware, and the response shape. I accept about one in four suggestions verbatim. The rest I edit or reject.
 
-## Measurable Impact
+**Step 2: Data access.** I paste the schema into Cursor and ask it to generate the repository layer. It usually produces the query and the mapping logic in under a minute. I check the SQL against our migration files before I run anything.
 
-Across a 4‑week period, I tracked the time spent on coding tasks before and after AI integration. Before, I logged an average of 3.2 hours per day on feature development and 1.1 hours on refactoring. After enabling the AI tools, those figures dropped to 2.0 hours and 0.7 hours respectively. The net time saving amounted to roughly 1.5 hours per day, which translates to about 7.5 hours per week.
+**Step 3: Tests.** I ask the assistant to write unit tests for the happy path and two failure paths. It generates a test file with mocked dependencies. I run the suite, fix the mocks that do not match our actual service interfaces, and add edge cases the assistant missed.
 
-## Honest Limitation
+**Step 4: Documentation.** I highlight the finished handler and ask for a one-paragraph summary plus an example curl command. I paste that into the README and move on.
 
-The primary trade‑off is the need for careful review. AI‑generated code can contain subtle errors, such as incorrect import paths or mismatched function signatures. In my experience, about 15% of the suggestions require manual correction, which adds a review overhead. If I skip this step, the code may introduce bugs that cost more time later in debugging.
+## What changed in practice
 
-## Conclusion
+Before I used these tools, a standard CRUD endpoint with tests took me roughly 90 minutes. Now the same work takes about 35 to 45 minutes. The time savings come mostly from not typing imports, not hunting down the exact argument order for a library function, and not writing the first draft of repetitive test cases.
 
-Integrating AI into my daily development routine has consistently boosted my output without requiring me to learn new languages or frameworks. By focusing on concrete steps — enabling editor plugins, maintaining a prompt library, automating boilerplate, and reviewing AI output — I have achieved measurable time savings while keeping code quality high. The main caveat is the extra diligence needed to validate AI‑generated code, but the net productivity gain makes the effort worthwhile.
+I accept roughly 25 percent of inline completions. The rest are wrong, outdated, or stylistically off. I treat every suggestion as a draft written by a junior developer who knows the syntax but not the business rules.
+
+## The honest trade-off
+
+I spend more time reading code than writing it, and that creates a blind spot. AI-generated code often looks correct at a glance, which means I have caught myself approving a subtle logic error because the indentation and variable names looked familiar. I now force myself to step through at least one critical path in the debugger before I merge anything AI-assisted.
+
+## Where I draw the line
+
+I do not use AI for security-critical code, for proprietary algorithms, or for anything I cannot explain in a code review. If I cannot trace where a piece of logic came from, I rewrite it myself. The assistant writes the draft; I am still responsible for the merge.
