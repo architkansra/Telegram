@@ -29,7 +29,7 @@
     "mastodon": 1798486627.404597,
     "nostr": 1798492961.365476,
     "pinterest": 1798495427.1882043,
-    "medium": 1798477584.1983128,
+    "medium": 1798495427.1882043,
     "telegram_channel": 1798480497.6529803,
     "affiliate_deals": 1798480497.6529803,
     "telegraph": 1798486627.404597,
@@ -50,14 +50,18 @@
   "last_commit": "4c0650e0dcd96f34f0693e4f5be4e309a9699ffb",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Linux man-pages are no longer maintained due to lack of funding",
-    "until": 1798516967.586028,
+    "topic": "Trying to Get Hired While AI Writes the Code? [codenewbie]",
+    "until": 0,
     "started_by": "telegraph",
     "used_by": [
       "telegraph"
     ]
   },
   "topic_blocklist": {
+    "minneapolis-biotech-startup-used-ai-to-slash-fda-filing-time": 1798406596.246683,
+    "indian-idol-winner-legends-return": 1798406857.6567194,
+    "online-earning-basics": 1798407406.832864,
+    "agent-pipelines": 1798407688.502913,
     "infosys-enterprise-ai-world-tour-canada-infosys": 1798409000.9468718,
     "ai-debt-insurance-cost-surges-to-record-level-financial-time": 1798409235.2064118,
     "my-ai-wrote-a-tutorial-i-trashed-it-and-started-over-ai": 1798409804.9206276,
@@ -127,13 +131,11 @@
     "a-spacex-odyssey-hacking-the-starlink-user-terminal": 1798490879.8280241,
     "once-upon-a-time-in-hollywood": 1798491167.6516623,
     "over-400-comments-fixed-my-ai-audit-record-ai": 1798492267.946067,
-    "trying-to-get-hired-while-ai-writes-the-code-codenewbie": 1798492812.8264928,
-    "microsoft-s-satya-nadella-warns-ai-era-could-mirror-the-rena": 1798494266.1655257,
-    "when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-": 1798494670.5796385
+    "trying-to-get-hired-while-ai-writes-the-code-codenewbie": 1798492812.8264928
   },
   "warmup": {
-    "last_run": "2026-12-28 22:03",
-    "spent": 22,
+    "last_run": "2026-12-28 21:22",
+    "spent": 29,
     "queue_posts": 6,
     "bank_posts": 3
   },
