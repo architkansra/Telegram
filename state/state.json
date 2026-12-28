@@ -26,7 +26,7 @@
     "devto": 1798495427.1882043,
     "bluesky": 1798495427.1882043,
     "hashnode": 1798498118.2586405,
-    "mastodon": 1798486627.404597,
+    "mastodon": 1798502290.8068094,
     "nostr": 1798492961.365476,
     "pinterest": 1798495427.1882043,
     "medium": 1798495427.1882043,
@@ -47,18 +47,17 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798483110.749613
   },
-  "last_commit": "c5fcd9b76303bb54e31a1d87511731ddb2c7c579",
+  "last_commit": "d5ae0a780a8f190326a0da8a3d024423a501e0d9",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Passive income systems",
+    "topic": "A Reddit-to-Gumroad automation that scrapes top product complaint threads, uses ",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "mastodon",
     "used_by": [
-      "telegraph"
+      "mastodon"
     ]
   },
   "topic_blocklist": {
-    "ai-powered-microlearning-modules-for-freelance-skill-monetiz": 1798415650.4415145,
     "a-toronto-based-saas-founder-used-gemini-agents-to-auto-gene": 1798416119.0873094,
     "how-to-launch-a-micro-subscription-ai-art-generator-on-etsy-": 1798416689.326737,
     "how-a-solo-shopify-seller-used-a-gemini-agent-to-auto-write-": 1798416901.909373,
@@ -125,7 +124,12 @@
     "finding-a-fair-caf-to-meet-at-on-sofia-s-transit-python": 1798500600.8905954,
     "sony-takes-down-demon-slayer-ai-generated-fan-movie-due-to-c": 1798501498.4492185,
     "one-120-approval-two-refunds-tracing-the-retry-in-sentry-dev": 1798501632.7388983,
-    "passive-income-systems": 1798501994.310008
+    "passive-income-systems": 1798501994.310008,
+    "ai-agents": 1798502130.6973171,
+    "automation-tips": 1798502157.5599377,
+    "earning-online": 1798502188.300529,
+    "selling-ai-generated-meal-plan-pdfs-to-busy-corporate-employ": 1798502243.8494582,
+    "a-reddit-to-gumroad-automation-that-scrapes-top-product-comp": 1798502290.804922
   },
   "warmup": {
     "last_run": "2026-12-28 23:54",
@@ -379,7 +383,8 @@
       "medium": 1,
       "telegraph": 1,
       "stars_paid_media": 1,
-      "decepticon": 1
+      "decepticon": 1,
+      "mastodon": 1
     },
     "posted": {
       "article": 4
@@ -391,7 +396,7 @@
       "article": "2026-12-28T20:33:07Z"
     }
   },
-  "heartbeat": 1798499453.663388,
+  "heartbeat": 1798502046.011245,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798426422.2390897,
@@ -399,7 +404,6 @@
     "telegram_channel": 1798257903.694978,
     "hashnode": 1798294955.276434,
     "affiliate_deals": 1798295375.2897444,
-    "devto": 1798416692.7976503,
-    "mastodon": 1798471103.1087003
+    "devto": 1798416692.7976503
   }
 }
