@@ -1,52 +1,83 @@
 # Automation side hustles
 
-# I Sell Small Automations to Local Businesses
+# How I Built a $1,200/Month Automation Side Hustle With Zapier and Google Sheets
 
-The first automation I sold was a 20-line Google Apps Script that copied form responses into a spreadsheet and sent a Slack alert. I charged $150. It took me three hours to build, including the back-and-forth emails. That was the moment I realized people will pay to remove repetitive manual work, even when the fix is simple.
+I started this as a way to stop doing the same copy-paste task at my day job. Eight months later, it was paying me more than the job did. Here's the exact system, the mistakes, and the one trade-off nobody mentions.
 
-I run this as a side hustle. I do not build enterprise workflows or AI agents. I find small businesses that move data between two tools by hand, and I build a bridge between them.
+## The Starting Point
 
-## What the work actually looks like
+I was spending roughly 45 minutes every morning reconciling leads from a contact form into a CRM, sending a welcome email, and tagging the contact by source. It was mechanical. I automated it with Zapier in an afternoon, showed my boss, and he said, "Can you do this for the other three departments?"
 
-A typical client is a service business—a cleaning company, a landscaping crew, or a solo accountant. They receive inquiries through a website contact form. Someone copies the name and email into a spreadsheet, then sends a Gmail reply, then adds a follow-up task to a calendar. That is three manual steps for every lead.
+That question is where the side hustle actually began.
 
-I replace that chain with one automation. When a form is submitted, the data lands in Airtable. From there, it triggers a templated Gmail response and creates a calendar event for the owner. The business owner never touches the spreadsheet unless they want to.
+## The Offer
 
-My standard stack for these jobs:
+I don't sell "automation." Nobody buys that. I sell a specific outcome: "I'll take this repetitive task that eats 5 hours a week and turn it into something that runs while you sleep."
 
-- **Make.com** (scenario builder, connects the apps)
-- **Airtable** (lightweight database for the client’s records)
-- **Gmail** or **Outlook** (templated outbound emails)
-- **Google Calendar** (appointment creation)
-- **Google Apps Script** (when I need a custom calculation or formatting step)
+My current pricing:
 
-Make has a free tier that handles a surprising volume of tasks. Airtable’s free tier works for most small clients. I tell clients the tooling costs them almost nothing upfront.
+- **Discovery + audit:** $150 fixed. I map their process, find the bottlenecks, and deliver a written plan.
+- **Build:** $400–$1,200 depending on complexity. Most land around $700.
+- **Maintenance retainer:** $99/month. Covers broken Zaps, field changes, and quarterly reviews.
 
-## How I price it
+The retainer is where the real money is. Eight clients on retainer at $99 is $792/month recurring, and I spend maybe three hours total per month on all of them combined.
 
-I charge a flat build fee plus a monthly maintenance retainer.
+## The Stack
 
-- Build fee: $300 to $800, depending on how many apps are involved and whether I need custom code.
-- Maintenance: $50 to $150 per month. This covers monitoring, fixing broken connections, and minor tweaks.
+I keep it deliberately boring. Boring means reliable, and reliable means fewer 2 AM Slack messages.
 
-If I spend five hours building a $500 automation, my effective rate is $100 per hour. The retainer turns that into recurring revenue. With four clients on retainer, I have a predictable monthly floor before I build anything new.
+- **Zapier** for the glue. I know Make is cheaper per task, but Zapier's error handling and logging have saved me dozens of times when a client changes a form field without telling me.
+- **Google Sheets** as the lightweight database. Clients already understand it. When a Zap breaks, I can show them the sheet and they immediately see what happened.
+- **Airtable** when the data model gets relational — anything with linked records, statuses, or attachments.
+- **Notion** for client documentation. Every automation gets a one-page doc: what it does, what triggers it, where the data lives, and how to pause it.
+- **Calendly** for booking discovery calls. Free tier is fine.
 
-## How I find clients
+I avoid custom code unless there's no other way. Code means I'm the only person who can fix it, and that's a maintenance liability.
 
-I do not run ads. I look for businesses with visible friction. A contact form that says “we will get back to you” but no visible booking system is a signal. A Facebook page where the owner manually replies “DM us for pricing” to every comment is another signal.
+## My Actual Workflow
 
-My outreach is short. I record a two-minute Loom video showing their current manual process and a side-by-side of what the automation would do. I send the link with a one-paragraph email: “I noticed you’re copying form entries into a spreadsheet by hand. Here is a 90-second demo of how that can run itself.”
+Here's how a build goes from first call to handoff.
 
-If they reply, I offer a free 15-minute audit. I map out the trigger, the action, and the failure points. Then I send a fixed-price quote.
+**1. Discovery call (30 minutes).** I don't ask "what do you want automated." I ask them to screen-share and do the task in front of me while narrating. I record it. The recording becomes my spec.
 
-## A starter project you can build this weekend
+**2. Audit doc (same day).** I write up the steps, identify the failure points, and list what I'd need access to. I send this before any money changes hands. It filters out clients who expect magic and builds trust with clients who respect process.
 
-Pick one repetitive task you or someone you know does weekly. Common examples:
+**3. Build in a sandbox.** I replicate their setup with test data. I never build against a client's live system until I've run it 50 times on fake data. This sounds excessive. It has prevented one catastrophic email blast to 4,000 contacts. I'm not exaggerating.
 
-- Moving new leads from Typeform to a Google Sheet
-- Saving email attachments to Dropbox and renaming them by date
-- Posting new blog entries to Twitter and LinkedIn
+**4. Shadow mode.** The automation runs live but only logs — it doesn't send emails or update records yet. For one week, the client manually does the task while the Zap runs in parallel. We compare outputs. If they match, we flip the switch.
 
-Build it in Make first. Use the free tier. Connect two apps, test it with dummy data, and record a video of it running. Show that video to one person who does that task manually. Ask if they would pay to never do it again.
+**5. Handoff doc + 30-minute walkthrough.** I record a Loom video showing them how to pause it, where the data goes, and what "normal" looks like in the logs. I make them watch it. Nobody watches it. I accept this.
 
-If yes, quote them a build fee and a monthly maintenance rate. If no, you lost
+**6. Retainer offer.** I pitch the $99/month maintenance at the end of the handoff call, while they're still relieved that the thing works. Conversion rate is about 60%.
+
+## Finding Clients
+
+I've tried a few channels. Honest ranking:
+
+- **Referrals from existing clients** — best by far. One happy client produced three more.
+- **LinkedIn, posted consistently** — second best. I post twice a week. Short case studies: "Client was manually copying 200 rows a day. Here's what I built. Here's the time saved." No guru energy. Just screenshots of before/after.
+- **Cold outreach to small business owners** — mediocre. Reply rate around 4%. When it works, it works, but it's a grind.
+- **Upwork** — I tried it for two months. The race-to-the-bottom pricing made me miserable. I left.
+
+I don't run ads. The unit economics don't make sense at my price point.
+
+## The Numbers
+
+Last quarter: 11 discovery calls, 7 builds, 4 retainers won, $6,800 in project revenue, $396 in retainer revenue. Total hours worked: roughly 55. That's not a fortune, but it's real money for work I mostly do in the evenings, and the retainers are trending up every month.
+
+## The Honest Limitation
+
+Here's the part I wish someone had told me earlier: **Zapier tasks scale with volume, and Zapier bills per task.** A client who grows from 100 leads a month to 10,000 leads a month will see their Zapier bill explode, and they will blame you, the automation person, even though it's technically their infrastructure.
+
+I now put a clause in my proposal: "Automation tooling costs (Zapier, Airtable, etc.) are billed to you directly at the vendor's rate. I will flag any projected cost increase above $50/month before it happens." This one sentence has prevented two angry phone calls.
+
+The other trade-off: I'm the single point of failure. If I get sick or take a vacation, things break and clients panic. I've started documenting everything obsessively and training a part-time contractor on the simpler builds, but I'm not there yet. If you're considering this, build the documentation habit from day one. It's the thing you'll regret skipping.
+
+## Where I'd Start If I Were Beginning Again
+
+1. Automate your own most annoying task first. You'll learn the tools and have a case study.
+2. Offer the audit ($150) to one person you already know. Do the build for free if they're a friend. Get the testimonial.
+3. Raise prices on the second client. Nobody respects $200 automations.
+4. Don't quit your day job until retainers cover your rent for three consecutive months.
+
+The barrier to entry is low. The barrier to doing it well
