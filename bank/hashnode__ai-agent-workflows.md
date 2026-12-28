@@ -1,47 +1,82 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: My Stack and Process
+# Building AI Agent Workflows That Run Unattended
 
-I stopped treating large language models as chatbots and started treating them as workers. The difference is a workflow: a sequence of calls with checks, retries, and handoffs between agents instead of a single prompt and a prayer.
+I stopped treating large language models as chatbots and started treating them as operators. That shift changed everything about how I automate repetitive work. Instead of asking a model to write an email once, I give it a set of tools, a goal, and a loop. It decides what to do, calls a tool, reads the result, and decides again until the task is done.
 
-Here is how I build them, what breaks, and what I would do if I were starting over.
+Here is the pattern I use, with the exact pieces I have found reliable enough to leave running without watching them.
 
-## The tools I use
+## The core loop
 
-My stack is intentionally boring so I can debug it at 2 a.m. without guessing.
+Every agent I build follows the same four-part structure:
 
-- **Orchestration:** LangGraph or CrewAI, depending on whether I need rigid state machines (LangGraph) or role-based collaboration (CrewAI).
-- **Language models:** I route tasks by cost and capability. Classification and extraction go to a smaller, cheaper model. Synthesis and reasoning go to a larger model.
-- **Vector storage:** PostgreSQL with pgvector for document retrieval, because I already operate Postgres for other services and do not want another database to patch.
-- **Triggers and scheduling:** n8n self-hosted. It handles webhooks, cron triggers, and the glue between my agents and external APIs.
-- **Observability:** LangSmith or LangFuse for tracing token usage, latency, and failures across agent hops.
+1. **Model** – A chat-completion model that can output structured text, usually JSON.
+2. **Tools** – Python functions the model can call by name, with arguments it supplies.
+3. **State** – A database or file that remembers what happened in previous steps.
+4. **Controller** – A loop that feeds tool results back to the model and stops when a condition is met.
 
-## A concrete workflow: research, draft, review, publish
+Without all four, you have a script, not an agent.
 
-I run a content pipeline that moves from a raw topic to a reviewed draft without me writing the first paragraph. It looks like this:
+## A concrete example: triaging support tickets
 
-1. **Ingestion agent.** Receives a topic and a target audience. It searches my internal knowledge base using vector similarity and pulls the five most relevant documents. If similarity scores fall below 0.7, it flags the topic as low-confidence and stops.
-2. **Outline agent.** Reads the retrieved documents and produces a structured outline with section headings and required citations. Temperature is set to 0.2. Max tokens: 1,500.
-3. **Draft agent.** Writes section by section, not all at once. It references the outline and pulls fresh context for each section. I cap this at 4,000 tokens per section to prevent context drift.
-4. **Review agent.** Checks the draft against three rules: no unsupported claims, no placeholder text, and citation format matches my style guide. It returns a pass/fail score and a list of fixes.
-5. **Revision agent.** If the review agent fails, the revision agent rewrites only the flagged sections. I allow a maximum of three revision loops. After that, the workflow pauses for human review.
+I run this workflow on a queue of customer support emails. The goal is to classify each ticket, pull the customer’s history, draft a reply, and save it for review—without a human reading every incoming message first.
 
-Total cost per article runs between $0.12 and $0.45 depending on length and model routing. Total wall-clock time is usually under eight minutes.
+### Step 1: Define the tools
 
-## State management and memory
+I write plain Python functions and describe them to the model in JSON schema. Three tools cover most of the work:
 
-Agents forget unless you give them memory. I persist state in a SQLite database for local development and PostgreSQL in production. Each workflow run gets a unique run ID. Every agent call writes its input, output, token count, and timestamp to that run record.
+- `classify_ticket(subject: str, body: str) -> str` – Returns one of: `billing`, `technical`, `account`, `spam`.
+- `get_customer_history(email: str) -> list[dict]` – Queries a SQLite database and returns the last five tickets for that address.
+- `save_draft(ticket_id: int, draft: str) -> bool` – Writes the proposed reply to a `drafts` table and returns whether the write succeeded.
 
-This matters because agent workflows are non-deterministic. The same input can produce a different outline on Tuesday than it did on Monday. Without persisted state, you cannot reproduce a failure or audit why an agent made a specific decision.
+I keep the tool descriptions short. The model needs to know what the function does and what arguments to pass, not how the SQL query is written.
 
-I also use checkpoints. If the draft agent times out after two minutes, the workflow resumes from the last successful step instead of restarting from ingestion.
+### Step 2: Write the system prompt
 
-## Human-in-the-loop gates
+The prompt tells the model how to behave inside the loop. Mine looks like this:
 
-Full automation is a trap for anything customer-facing. I build approval gates into critical workflows:
+```
+You are a support triage agent. Your goal is to process one ticket at a time.
+Available tools: classify_ticket, get_customer_history, save_draft.
 
-- The review agent must pass before the draft moves to publishing.
-- Any financial action (sending an invoice, charging a card) requires a manual approval button in my dashboard.
-- If an agent hits the same error three times in a row, the workflow pauses and sends me an alert instead of retrying forever.
+Rules:
+- Always classify the ticket before looking up history.
+- Never draft a reply for spam tickets.
+- Save every draft using save_draft before finishing.
+- Stop after at most 5 tool calls per ticket.
+- If a tool returns an error, retry once with the same arguments, then stop.
+```
 
-These gates add
+I set temperature to `0.2` so the model picks tools consistently, and I cap the output at `1000` tokens to keep responses short.
+
+### Step 3: Run the loop
+
+The controller in Python looks roughly like this:
+
+```python
+import json
+from openai import OpenAI
+
+client = OpenAI()
+MAX_STEPS = 5
+
+def run_agent(ticket):
+    messages = [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": f"Subject: {ticket['subject']}\nBody: {ticket['body']}"},
+    ]
+    
+    for step in range(MAX_STEPS):
+        response = client.chat.completions.create(
+            model="gpt-4",
+            messages=messages,
+            tools=TOOL_DEFINITIONS,
+            tool_choice="required",
+            temperature=0.2,
+        )
+        
+        message = response.choices[0].message
+        
+        if message.tool_calls:
+            for tool_call in message.tool_calls:
+                name =
