@@ -1,68 +1,31 @@
 # Freelancing with AI agents
 
-# Freelancing With AI Agents: What Actually Works After 14 Months
+# I Run a Freelance Business With AI Agents Doing 60% of the Work
 
-I started using AI agents in my freelance workflow fourteen months ago. Not to replace myself. To handle the parts of the job I was bad at: triaging incoming messages, drafting follow-ups, scraping and cleaning client data, and generating first-pass boilerplate for repeatable deliverables.
+Six months ago I stopped pretending I could do every part of my freelance practice by hand. I'm a solo developer who builds internal tools and automations for small businesses. My bottleneck was never the code — it was everything around it: proposals, research, follow-ups, documentation, QA, and the endless context-switching between four clients. I now have five AI agents handling roughly 60% of my weekly hours, and my revenue went up 40% without me working more. Here's the actual setup, what each agent does, and the one trade-off nobody mentions.
 
-Here's what I learned, what broke, and what I'd do differently.
+## The five agents and what they own
 
-## What "AI agent" means in this context
+I don't use one "assistant." I use five narrow agents, each with a single job and a written spec. Narrow beats general every time.
 
-I'm not talking about autonomous AGI. I mean small, scoped automations built on top of LLM APIs: a script that reads my inbox, classifies emails into "urgent client", "lead", "vendor", "ignore", and drafts a reply in my tone. A Playwright bot that logs into a client's admin panel, exports a CSV, and drops it into a Google Sheet. A local model that turns a client's half-finished spec into a structured task list.
+**1. Proposal agent.** It reads a client brief (pasted from email) plus my past 12 proposals stored in a markdown folder. It drafts a scoped proposal with line-item estimates, three risk bullets, and a "what I need from you" section. I review and send. Time per proposal dropped from 90 minutes to about 12.
 
-Each agent does one job. The value came from chaining them, not from any single one being brilliant.
+**2. Research agent.** Before any project, it produces a one-page brief: competitor tools, pricing benchmarks, likely integration gotchas for the stack the client named. I used to skip this and pay for it later. Now it's automatic.
 
-## The stack
+**3. QA agent.** After I write code, I paste the diff plus the acceptance criteria. It generates edge-case tests I wouldn't have thought of — especially around empty states and permission boundaries. It catches maybe two real bugs per project. That alone justified the whole experiment.
 
-- **Orchestration**: n8n (self-hosted, $20/month VPS). I moved off Zapier after hitting task limits at ~$80/month.
-- **Models**: Claude 3.5 Sonnet for drafting and reasoning, GPT-4o-mini for classification (cheap, fast), Llama 3.1 8B local via Ollama for anything involving client PII.
-- **Scraping**: Playwright with residential proxies (~$15/month). Headless Chromium on a $10 VPS.
-- **Storage**: Postgres for job state, Redis for queue. Not fancy. Reliable.
-- **Voice**: A fine-tuned prompt file with 40 examples of my actual sent emails. This matters more than the model choice.
+**4. Documentation agent.** It turns my messy Loom transcripts into clean README sections and changelog entries. Clients actually read these now because they're shorter than what I used to write.
 
-Total monthly cost: roughly $75. I charge it as a "tooling retainer" line on invoices. No client has objected.
+**5. Follow-up agent.** Every Friday it drafts check-in emails for clients with open invoices or stalled projects. I approve or edit. This one quietly recovered about 15% of revenue I was previously leaving on the table through forgetfulness.
 
-## Agent 1: Inbox triage
+## The stack I actually use
 
-This one paid for the whole stack. Before: 45 minutes every morning sorting email. After: 8 minutes reviewing drafts.
+Nothing exotic. A chat interface for ad-hoc work, a code editor with inline agent support for the QA and documentation work, and a simple automation tool (I use n8n, but Zapier or Make work) to chain the weekly follow-up. Total tooling cost: under $60/month. The agents are only as good as the context I feed them — a folder of past work, a style guide, and explicit "don'ts."
 
-The flow: IMAP pull every 5 minutes → classify with GPT-4o-mini into four buckets → for "lead" and "urgent client", draft a reply using Claude with my tone file → push to Gmail drafts folder → Slack notification.
+## The honest limitation
 
-Accuracy after three weeks of tuning: ~91% on classification, ~70% on drafts needing only light editing. The drafts that fail are usually ones where the client is angry or the context spans multiple threads. I review those manually, always.
-
-## Agent 2: Data pulls for recurring reports
-
-Three clients pay me monthly to compile dashboards. Previously 4 hours each. Now 35 minutes, mostly verifying output.
-
-Playwright logs into their systems (stored credentials in Bitwarden, injected at runtime), exports the data, a Python script cleans it, and a template renders the final report. The agent doesn't decide what the report means. It fetches and formats. I still write the commentary.
-
-This is the one clients actually care about. They don't pay for the report. They pay for the interpretation. The agent just removes the part I was resenting.
-
-## Agent 3: Spec-to-task breakdown
-
-When a client sends a messy brief, I run it through a structured prompt that outputs: user stories, acceptance criteria, estimated hours, and open questions. I review, adjust, send back as a proposal.
-
-Time saved: roughly 2 hours per proposal. More importantly, the quality of my proposals went up because I stopped skipping the "open questions" section.
-
-## What broke
-
-**Hallucinated client data.** Early on, an agent invented a metric in a report. A client caught it. I now have a hard rule: no agent writes a number that isn't directly sourced from an extracted field. Everything else is flagged `[VERIFY]`.
-
-**Over-automation of communication.** I tried letting an agent send follow-up emails automatically. One went out with the wrong client's name. Never again. All outbound client communication goes through drafts + my review. No exceptions.
-
-**Context rot.** Long-running agents accumulate stale state. A "lead nurture" agent kept referencing a project I'd finished. I added a 14-day TTL on context and a weekly manual audit. Boring, essential.
-
-## The trade-off I won't pretend away
-
-The honest limitation: I spend about 6 hours a week maintaining these systems. Bug fixes, selector updates when clients redesign their admin panels, re-tuning prompts when models change behavior. That's real time. If I were billing those hours at my rate, the agents would be a net loss on a purely hourly basis.
-
-They're not a loss because they convert my time from low-value (data entry, sorting) to high-value (strategy, client conversations, scoping). But if you're expecting "set it and forget it," you'll be disappointed. Agents are junior employees who never stop needing supervision.
+Here's the trade-off: **my output now sounds like me less often than I'd like.** The proposal agent writes cleaner than I do, but it writes "cleaner than everyone." Three clients in a row complimented my "professional tone" — and I realized that's a problem. Distinctive voice is part of why they hired a person. I've started editing the first paragraph of every agent draft by hand, just to put my own fingerprints back in. The agents handle the scaffolding; I own the voice and the decisions. If you let them write the whole thing, you become interchangeable with the next freelancer who bought the same prompts.
 
 ## What I'd tell someone starting
 
-1. Pick one painful, repetitive task. Automate only that. Don't build a platform.
-2. Keep the human in the loop on anything client-facing for at least 90 days.
-3. Log everything. When an agent fails, you'll want the trace.
-4. Budget 20% of the time you save for maintenance. If you can't afford that, don't build it.
-
-The freelancers I know who failed with agents all made the same mistake: they tried to automate their judgment. Automate your typing instead.
+Don't automate the parts you're bad at first — automate the parts you're bored by. Boredom is where agents shine and where your quality was already dropping. Start with one agent, one job, one written spec. Measure it for two weeks before adding a second. And keep a folder of your own writing samples — the agents need them more than they need your instructions.
