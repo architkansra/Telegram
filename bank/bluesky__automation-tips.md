@@ -1,38 +1,17 @@
 # Automation tips
 
-# Automation Tips for Evergreen Systems
+# Automation Tips That Actually Pay
 
-I’ve built a reliable automation pipeline that eliminates repetitive manual steps for my online‑earning workflow. Below are the concrete actions I take, the tools I use, and the trade‑off I accept.
+I run three small online products, and I only touch them when something breaks. The rest is handled by a chain of tools I set up once and rarely log into.
 
-## 1. Capture new submissions with a no‑code connector  
-- **Tool:** Zapier (free tier)  
-- **Trigger:** New entry in Google Forms  
-- **Action:** “Formatter” step to standardize date‑free fields, then “Google Sheets” action to append a row.  
-- **Result:** The sheet receives up to 200 entries per hour without any manual copy‑paste.
+Here is the setup I use, with exact numbers.
 
-## 2. Clean and enrich data with a lightweight script  
-- **Language:** Python 3.9  
-- **Libraries:** `requests` for API calls, `pandas` for transformation, `gspread` for sheet updates.  
-- **Steps:**  
-  1. Pull JSON data from the provider’s API (`https://api.example.com/records`).  
-  2. Filter out incomplete records (require at least three non‑empty fields).  
-  3. Convert numeric strings to proper numbers, and map categorical values to internal codes.  
-  4. Write the cleaned dataframe to the same Google Sheet using `gspread`.  
-- **Performance:** The script processes 500 records in under 30 seconds on a modest virtual machine.
+**Step 1: Capture the sale.** I connect Gumroad to Make using a webhook. When a purchase completes, Make adds a row to a Google Sheet with the buyer's email, product name, and amount. Setup took me 14 minutes. I check that sheet once a week to spot failed payments.
 
-## 3. Schedule the script to run automatically  
-- **Method:** Cron‑style job on a cloud VM (e.g., AWS Lambda with a CloudWatch event).  
-- **Frequency:** Every 6 hours (adjustable).  
-- **Outcome:** New data is refreshed without any manual trigger, keeping the sheet current.
+**Step 2: Deliver the product.** The same Make scenario tags the buyer in ConvertKit. That tag starts a four-email sequence spaced two days apart. I wrote the sequence one time. It now runs for every new customer without me opening my inbox.
 
-## 4. Monitor and alert on failures  
-- **Tool:** Sentry (free tier) integrated via a small Python wrapper.  
-- **Action:** If the script raises an exception, Sentry sends an email to my inbox and logs the error in a dedicated “automation‑log” sheet.  
-- **Benefit:** I catch API changes or credential expirations early, preventing data gaps.
+**Step 3: Filter the noise.** I built a Zapier step that only sends me a Slack notification when a sale exceeds $50. Before that filter, I got a ping for every $4 ebook. Now I get maybe two messages a month, and they are actually worth reading.
 
-## 5. Keep the workflow resilient  
-- **Limitation:** The automation is only as stable as the source API. When the provider updates its endpoint or changes authentication, the script breaks and requires manual re‑configuration. This trade‑off means I must allocate time each month for maintenance, but the time saved on daily manual entry far outweighs the occasional upkeep.
+**Step 4: Keep the data clean.** Once a month, I export the Google Sheet to CSV and reconcile it against Stripe. It takes eight minutes. If I skip it, refunds and chargebacks pile up unnoticed.
 
----
-
-By combining a no‑code connector for rapid capture, a focused Python script for data hygiene, scheduled execution, and proactive monitoring, I maintain a hands‑off system that reliably feeds my learning platform. The single downside — periodic API‑related maintenance — is a manageable cost for the efficiency gains achieved.
+The honest limitation: automation handles delivery, not trust. If the product disappoints, an automated email sequence just processes refunds faster. You still need something worth buying before you automate the sale.
