@@ -1,57 +1,44 @@
 # AI tools for passive income
 
-# Building Passive Income with AI Tools: What Actually Worked for Me
+# Building a Hands-Off Content Pipeline With AI Tools
 
-I spent about two years chasing passive income before I realized most of it isn't passive at the start. It's front-loaded work that pays out later, if you build the right assets. I use AI tools to speed up the creation part, but I still handle the strategy, quality control, and maintenance myself.
+I started using AI tools to build passive income after I realized I was trading too many hours for dollars. The setup I run now is not fully automated—nothing with AI ever is—but it requires about two hours of maintenance per month while generating a small, recurring revenue stream from digital products.
 
-Here is the breakdown of what I actually run, the tools I use, and the numbers I see.
+## The system I actually run
 
-## 1. Niche Content Sites with AI-Assisted Articles
+I operate a niche content site that reviews budget-friendly tools for freelance writers. The site monetizes through a single digital product: a $19 Notion workspace template that helps writers track pitches, invoices, and deadlines.
 
-I run a small network of niche informational sites. My process looks like this:
+Traffic comes almost entirely from search. I write comparison articles and "best of" lists targeting low-competition keywords. Each article contains one contextual link to the template and one email capture form offering a free editing checklist.
 
-1. Pick a narrow topic with commercial intent (for example, specific power tools or home organization products).
-2. Use a keyword research tool to find low-competition questions people are asking.
-3. Draft articles using a large-language-model API. I feed it an outline, not just a topic, and I always rewrite the introduction and at least half of the body paragraphs.
-4. Add original images taken with my phone or licensed stock photos. AI-generated hero images get flagged by some ad networks, so I limit their use.
-5. Publish on WordPress and insert affiliate links from one or two merchant programs.
-6. Set up internal linking so older articles pass authority to newer ones.
+## The tool stack
 
-One site I built this way publishes three articles per week. It took roughly eighty articles before it earned its first dollar. After crossing that threshold, it settled into a range of $120 to $220 per month from affiliate commissions and display ads. The traffic is search-dependent, so a single algorithm update can cut it in half. That is the trade-off: you do not own the audience, and you do not control the platform.
+These are the specific tools in my stack and what they handle:
 
-## 2. Digital Printables Using AI Art
+- **Claude**: Drafts article outlines and first drafts. I paste in my keyword research and audience pain points, then ask for a 1,200-word structure with H2s and H3s.
+- **Midjourney**: Generates header images and small illustrations for articles. I use consistent style prompts so the visuals look like they belong to the same brand.
+- **Gumroad**: Hosts the template and handles payments, file delivery, and VAT.
+- **ConvertKit**: Captures emails and runs a five-email welcome sequence that introduces the template.
+- **Zapier**: Moves new subscribers from ConvertKit to a Google Sheet where I track which lead magnet they signed up for.
 
-I sell printable planners, wall art, and organizational templates on a marketplace that handles digital delivery automatically.
+I do not use AI to build the entire site from scratch. I use it to accelerate content production and keep the publishing cadence consistent.
 
-My workflow:
+## My publishing workflow
 
-1. Generate base illustrations in Midjourney using detailed prompts about style, aspect ratio, and color palette.
-2. Upscale the images with an external upscaler to hit 300 DPI for printing.
-3. Bring the assets into Canva or Affinity Publisher to build the actual template pages.
-4. Export as PDF, upload to the marketplace, and write the listing description.
-5. Use the marketplace's built-in delivery so the buyer gets the file immediately after purchase.
+This is the repeatable process I follow:
 
-I have about forty active listings. Most sell between $3 and $8. The best month brought in roughly $400; slower months are closer to $90. New listings need fresh thumbnails and seasonal keywords to keep selling, so this is not a set-it-and-forget-it system. It is more accurate to call it semi-passive with monthly upkeep.
+1. **Keyword selection**: I pick a topic with search intent and low domain-authority competition. Example: "best budget mechanical keyboards under $60."
+2. **AI outline**: I prompt Claude to generate an outline that includes a pros/cons table, a buying checklist, and a section where I naturally mention my template as an organizational tool for writers who also review gear.
+3. **Draft and edit**: Claude writes the first draft. I rewrite the introduction, add personal examples, verify every product claim, and cut any generic AI transitions like "in today's fast-paced world." This editing step takes roughly 45 minutes per article.
+4. **Image generation**: I generate one header image and two inline illustrations in Midjourney. I avoid using AI images for product screenshots; those are real photos I take myself.
+5. **Publish and link**: I publish on WordPress, insert the Gumroad product link, and add the email capture form at the end of the article.
+6. **Email sequence**: New subscribers receive a welcome email immediately, followed by four spaced-out emails over two weeks. The final email contains a limited-time discount code for the template.
 
-## 3. A Small API Wrapper for a Specific Workflow
+## Real numbers from my setup
 
-I built one tiny web tool that solves a single problem: converting rough meeting notes into formatted email summaries using a specific tone.
+I publish two AI-assisted articles per month. Each article takes about 90 minutes from outline to publish. My site receives roughly 8,000 visitors per month. About 3 percent of those visitors join the email list, and roughly 1.2 percent of subscribers purchase the $19 template within 60 days.
 
-The stack is simple:
+That works out to approximately $180 per month in passive revenue. The monthly cost for the tools listed above is around $65. It is not replace-your-day-job money, but it covers hosting, software, and a few evenings out.
 
-- Python with FastAPI on the backend.
-- OpenAI API for the text generation.
-- Stripe for payments and subscription handling.
-- Vercel for hosting.
+## The honest limitation
 
-Users paste their notes, pick a tone, and get a cleaned-up email draft. I charge $8 per month. It took two weekends to build the MVP and another three weeks to fix edge cases where the AI invented names or dates. It currently has twelve paying subscribers, which covers the API costs and leaves a small margin.
-
-The honest limitation here is customer support. Even a simple tool generates questions, bug reports, and refund requests. If I disappear for two weeks, the inbox piles up and churn ticks upward.
-
-## 4. Faceless Video Content
-
-I experimented with a faceless channel that uses AI voiceovers and stock footage to explain technical topics.
-
-Steps:
-
-1. Write the script myself or heavily edit an AI
+AI-generated content tends to drift toward the average. If you publish raw AI output without heavy editing, your articles will sound like every other site in the niche, and readers will bounce. I spend nearly as much time rewriting and fact-checking as I
