@@ -1,6 +1,3 @@
-{"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-27T03:20:19Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (D9JUkLtrHxs): i/Extractors#exporting-youtube-cookies .\nERROR: [youtube] D9JUkLtrHxs: Video unavailable. This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T03:30:26Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (q6rbMy4LRmg): i/Extractors#exporting-youtube-cookies .\nERROR: [youtube] q6rbMy4LRmg: Video unavailable. This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T03:30:29Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (YvBcvhrO6Nc): i/Extractors#exporting-youtube-cookies .\nERROR: [youtube] YvBcvhrO6Nc: Video unavailable. This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T03:30:32Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (nHXjs8V3O2Q): i/Extractors#exporting-youtube-cookies .\nERROR: [youtube] nHXjs8V3O2Q: Video unavailable. This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T03:30:35Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (9nehP0MMuwM): i/Extractors#exporting-youtube-cookies .\nERROR: [youtube] 9nehP0MMuwM: Video unavailable. This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T03:30:36Z"}
@@ -398,3 +395,6 @@
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: I'm 13 and I Just Bought My First .com: akhourisystems.com 🥹) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T07:08:09Z"}
 {"type": "error", "work": "affiliate_deals", "detail": "brains ne approve nahi kiya (topic: trending tool: alma — AI agent harness and the GUI client fo) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T07:23:00Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:ReadTimeout", "heal": "", "ts": "2026-12-28T07:24:44Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-28T07:39:37Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-28T07:39:38Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-28T07:39:56Z"}
