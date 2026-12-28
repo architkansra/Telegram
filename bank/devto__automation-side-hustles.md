@@ -1,47 +1,61 @@
 # Automation side hustles
 
-# How I Turned Boring Admin Work Into a $1,200/Month Automation Side Hustle
+# I Sell Small Automations as a Side Hustle—Here Is My Exact Setup
 
-I charge small businesses to make their repetitive tasks disappear. Not AI chatbots, not fancy machine learning—just glue between the apps they already use. The pitch is simple: "You're copying data from email to spreadsheet to CRM by hand. I'll make that happen automatically, and you'll pay me once for the build and a small fee to keep it running."
+The first automation I sold cost me six hours to build and earned me $400. The client paid because I connected their Typeform leads directly to their Google Sheet and Slack, removing a manual copy-paste task they ran every morning. That single workflow taught me the core lesson of this side hustle: businesses do not pay for automation itself. They pay for the hours they stop spending on repetitive work.
 
-This post is the playbook I wish I had when I started: what I actually build, what I charge, the tools I use, and the one trade-off that almost made me quit.
+Here is how I find, build, and price these projects without quitting my day job.
 
-## The Three Workflows That Pay the Bills
+## The stack I use
 
-I don't take every automation request. I stick to three templates that I can build fast and support easily.
+I keep the toolbox small so I do not spend more time learning software than delivering value.
 
-**1. Lead capture → CRM → follow-up email.** A form submission (Typeform or a plain Google Form) triggers a Make scenario that creates a contact in HubSpot (or Notion, for smaller clients), tags it by source, and sends a templated welcome email via Gmail. Build time: about 90 minutes. I charge $600.
+- **Make.com** for the automation engine. It handles multi-step logic better than Zapier for complex scenarios, and the free tier is enough to build and test before a client pays.
+- **Google Sheets** as the lightweight database for most clients. It is familiar, easy to debug, and requires no separate login training.
+- **Airtable** when a client needs linked records or a simple client-facing portal.
+- **Gmail** and **Slack** for notifications and outgoing messages.
+- **Typeform** or **Calendly** as common intake triggers.
 
-**2. Invoice + payment reminder loop.** When a Stripe payment succeeds, a webhook fires n8n, which generates a PDF invoice from a template, uploads it to Google Drive, logs the row in Airtable, and schedules a follow-up email 14 days later if a second payment is due. Build time: 2-3 hours. I charge $900.
+I do not build custom code unless a client specifically requests it. No-code tools let me ship a working prototype in a day or two.
 
-**3. Weekly reporting digest.** Every Monday at 7 AM, a scheduled n8n workflow pulls metrics from Google Analytics, Stripe, and a support inbox, formats them into a Markdown summary, and emails it to the owner. Build time: 3 hours. I charge $750 plus $50/month to maintain.
+## How I find the right tasks
 
-That $50/month retainer is the real income. Ten clients on retainers is $500 recurring with almost no work beyond occasionally fixing a broken API token.
+I look for work that meets three rules:
 
-## My Tool Stack (and Why I Stopped Using Zapier)
+1. It happens on a schedule or after a repeatable trigger.
+2. It moves data between two or more apps.
+3. A human is currently doing it by hand, usually with copy and paste.
 
-- **n8n (self-hosted on a $6/month VPS):** My default for anything with sensitive data or more than 5 steps. No per-task pricing, so a client workflow that runs 10,000 times a month costs me nothing extra.
-- **Make:** I use this when a client wants to own the scenario themselves. The visual builder is friendly enough that a non-technical owner can poke at it without breaking things.
-- **Zapier:** I stopped using it for new builds. Task-based pricing made my margins unpredictable, and a single client's busy month could eat my profit.
-- **Google Sheets + Apps Script:** Still the fastest way to prototype. Half my clients never graduate past a Sheet with a script attached, and that's fine.
-- **Playwright (Python):** For the ugly jobs where there's no API—scraping a vendor portal, downloading a report that only exists behind a login. I charge a premium ($1,200+) for these because they break more often.
+Common examples I have sold:
+- New form submissions get added to a sheet, tagged by priority, and posted to a Slack channel.
+- Completed Calendly bookings create a folder in Google Drive and send a welcome email.
+- Invoice reminders trigger when a row in Airtable hits a certain due date.
+- E-commerce orders from one platform get logged into a separate accounting sheet.
 
-## How I Find Clients (Without Cold Email)
+To validate an idea, I ask the client to record a five-minute Loom video of themselves doing the task. If the video shows the same clicks every time, I know there is an automation there.
 
-I don't do cold outreach. Every client comes from one of two places.
+## My build process
 
-**Local service businesses with obvious manual processes.** Dentists, landscapers, bookkeepers, real estate agents. I sit in their office for 20 minutes, watch them work, and say "I can remove that step." One landscaper was re-typing job notes from a paper notebook into QuickBooks every Friday. I built the form-to-QuickBooks flow in an afternoon and charged $500.
+Once a client agrees to move forward, I follow the same steps every time.
 
-**Upwork, filtered ruthlessly.** I only respond to posts that mention a specific tool ("Zapier", "Make", "Google Sheets automation") and a specific pain point. Generic "I need an automation expert" posts waste hours. I also ignore anything under $300—those clients become support nightmares.
+**Step 1: Map the trigger and actions.**  
+I write out the workflow in plain language. Example: "When a new row is added to Airtable, wait four hours, send a Gmail, then post a message to Slack #sales."
 
-## Pricing Rules I Live By
+**Step 2: Build in Make.com using dummy data.**  
+I create test records so I do not touch the client's real information until the scenario works. I check error handling, such as what happens if an email address is missing.
 
-- **Never hourly.** Clients anchor on hours and haggle. I quote fixed prices per workflow and add 20% buffer for the inevitable "can you also..." requests.
-- **Charge for the build, then charge to keep it alive.** $50-$150/month retainer covers monitoring, token refreshes, and minor tweaks. Clients who won't pay a retainer get a documented handoff and no support.
-- **Scope creep gets a new quote.** The moment a request adds a new integration or a new trigger, I send a one-line email: "That's a new workflow—$400, or we can bundle it into your retainer upgrade."
+**Step 3: Record a handoff video.**  
+I use Loom to walk the client through the scenario, showing where to find logs if something breaks and how to turn the automation off.
 
-## The Honest Trade-Off
+**Step 4: Hand over access.**  
+I transfer ownership of the Make scenario or add them as a collaborator, depending on the tool. I leave behind a one-page document with the trigger name, app connections, and support contact.
 
-Here's the part nobody mentions: **you are now on call for other people's broken processes.** An API changes, a client renames a Google Sheet column, a webhook silently fails on a Saturday night, and you get the angry email Monday morning. Retainers help, but they don't eliminate the cognitive load of owning 15 fragile glue-code pipelines across 15 different businesses.
+## How I price the work
 
-I capped myself at 12 active clients because past that number, support ate my weekends. If you want truly passive income, this isn't it. It's leveraged, well-paid, semi-passive work—and for me, that's been worth it.
+I charge flat project fees, not hourly rates. Hourly pricing penalizes me for getting faster.
+
+- Simple two-app automation: $250 to $500
+- Multi-step workflow with conditions and filters: $500 to $1,200
+- Setup plus one month of monitoring: add $100 to $200
+
+I also offer an optional maintenance plan at $50 per month. This covers fixing broken connections when an app updates its API or when the client changes a form

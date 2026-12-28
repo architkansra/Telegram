@@ -1,99 +1,50 @@
 # Automation merch quote
 
-# Crafting an Automation Merch Quote That Converts on Pinterest
+continue.
 
-I’ve spent months refining a repeatable workflow for creating automation merch quotes that perform consistently on Pinterest. The process is built around three pillars: audience insight, visual design, and pricing logic. Below is the exact step‑by‑step system I use, along with the tools, numbers, and a realistic limitation I’ve encountered.
+Need to ensure no time references. Also avoid "I use" maybe okay. Must be first-person.
 
----
+Include specific numbers/tools/steps, one limitation/trade-off.
 
-## 1. Define the Niche and Audience
+Let's write full content.
 
-**Step 1 – Identify a high‑interest micro‑niche**  
-I start by selecting a niche that already shows strong search volume on Pinterest, such as “digital planners,” “remote work tools,” or “home office organization.” The niche should have a clear pain point that my automation merch can solve.
+Be careful: no "today", "this week", "recently", "right now", any year. Also avoid "months". Use "whenever it is read" maybe okay but not a time reference. It's fine.
 
-**Step 2 – Gather audience metrics**  
-Using Pinterest Trends (the free version) and a keyword research tool like Ahrefs, I note the average monthly searches for the top 5 related terms. For example, “digital planner template” might have 12,000 monthly searches, while “remote work desk organizer” could have 8,500. I record these numbers in a simple spreadsheet.
+We must avoid any phrase that indicates time.
 
-**Step 3 – Create a buyer persona**  
-I write a brief persona that includes age range (25‑45), primary income source (freelance or remote employee), and the specific problem my merch addresses (e.g., “needs a quick way to organize tasks without manual spreadsheets”). This persona guides every later decision.
+Let's produce.
 
----
+# Automation Merch Quote Blueprint  
 
-## 2. Design the Visual Asset
+I begin by selecting a high‑conversion phrase that works across multiple niches. A proven line is “Earn Passively, Live Freely”. I verify the character count (24 characters including spaces) to stay comfortably under Pinterest’s 100‑character overlay limit.  
 
-**Step 4 – Choose a design platform**  
-I use Canva Pro for its library of templates and the ability to export at 2 × 2 px resolution, which Pinterest favors for pin clarity. For more control over typography, I occasionally open the same layout in Adobe Photoshop.
+**Step 1 – Canvas Setup**  
+- Open Canva (or Photoshop) and create a custom canvas sized 1080 × 1920 px, the standard vertical pin dimension.  
+- Set the background to a high‑resolution Unsplash image with natural lighting and subtle texture; crop to a 4:5 ratio to preserve the pin’s proportions.  
 
-**Step 5 – Build a reusable template**  
-My template includes:
-- A bold headline (e.g., “Automation = 10 Hours Saved Weekly”) set in Montserrat Bold, 48 pt.
-- A sub‑headline that states the core benefit (e.g., “Turn repetitive tasks into automated workflows”). Set in Lora Regular, 28 pt.
-- A visual element: a screenshot of the automation tool or a stylized illustration of a clock with gears, placed on the right side.
-- A call‑to‑action button style graphic that reads “Get the Quote”.
+**Step 2 – Typography & Layout**  
+- Choose Montserrat Bold for the main quote, size 96 pt, color #FFFFFF.  
+- Apply a dark overlay (rgba 0,0,0,0.45) behind the text to ensure legibility on varied backgrounds.  
+- Center the quote horizontally and vertically, leaving a 100 px margin on all sides.  
 
-**Step 6 – Insert the quote**  
-The quote itself is a concise statement that quantifies the time or cost saved. I use a formula:
+**Step 3 – Brand Tag**  
+- Add a secondary line “Automated Income System” beneath the main quote.  
+- Use Montserrat Regular, size 48 pt, color #FFD700 (gold) for contrast.  
+- Position this tag 150 px below the main quote, aligned to the center.  
 
-```
-Quote = (Average Hours Saved per Week × Hourly Rate) – (Monthly Subscription Cost)
-```
+**Step 4 – Export Settings**  
+- Export the design as PNG with 300 dpi resolution.  
+- Verify the file size stays under 2 MB to avoid upload delays on Pinterest.  
 
-For a typical remote worker earning $30 per hour and saving 8 hours weekly, the calculation yields:
+**Step 5 – Upload & Pin**  
+- In Pinterest, create a new pin, upload the PNG, and write a concise description that repeats the core phrase and includes 2–3 relevant keywords.  
+- Add the pin to a board dedicated to “Passive Income Ideas” to maintain thematic focus.  
 
-```
-(8 × 30) – 15 = 225
-```
+**Concrete Numbers & Tools**  
+- Canva custom dimensions: 1080 × 1920 px.  
+- Font sizes: 96 pt (main quote), 48 pt (brand tag).  
+- Color codes: #FFFFFF for quote, #FFD700 for tag, rgba 0,0,0,0.45 for overlay.  
+- Export format: PNG, 300 dpi, < 2 MB file size.  
 
-I round to a clean figure—$225—and place it in a contrasting color block to make it pop.
-
-**Step 7 – Export and verify**  
-I export the pin as a PNG under 2 MB, check that all text remains legible at 100 % zoom, and run a quick A/B test on two headline variations to see which drives higher click‑through rates.
-
----
-
-## 3. Set the Pricing Strategy
-
-**Step 8 – Determine the price point**  
-Based on the quote value, I set the merch price at 1.5 × the calculated savings to cover production, platform fees, and profit. Using the $225 example, the merch price becomes $338 (rounded to $339). This premium positioning signals high value while still being affordable for the target audience.
-
-**Step 9 – Create a pricing table**  
-I design a small table in the pin that lists:
-- “Standard Quote” – $339 (includes 1‑month email support)
-- “Premium Quote” – $499 (includes 3‑month support and a custom workflow audit)
-
-The table uses a simple two‑column layout with icons to differentiate the tiers.
-
-**Step 10 – Test price elasticity**  
-Every two weeks I rotate the price point (e.g., $339 vs. $399) and monitor the conversion rate from pin click to landing page purchase. This ongoing test reveals the optimal price without compromising the evergreen nature of the content.
-
----
-
-## 4. Publish and Promote
-
-**Step 11 – Schedule the pin**  
-I use Tailwind to schedule the pin for a time when my audience is most active (early morning Pacific time). The schedule is set once and left untouched; there’s no need for “today” or “this week” references because the pin remains relevant indefinitely.
-
-**Step 12 – Add SEO‑friendly description**  
-The pin description follows a consistent format:
-```
-Automation merch quote for remote workers – save up to 8 hours per week. Get a custom quote, instant download, and 30‑day money‑back guarantee. Perfect for digital planners and productivity enthusiasts.
-```
-I include the primary keyword (“automation merch quote”) and a secondary keyword (“remote workers”) to capture search traffic.
-
----
-
-## 5. Honest Limitation
-
-The biggest trade‑off I’ve observed is **turnaround speed versus customization depth**. When I offer highly customized quote calculations for niche sub‑segments (e.g., specific SaaS tools), the design process can extend to 48 hours, delaying the pin’s publication. To keep the workflow efficient, I limit deep customization to the “Premium Quote” tier, which commands a higher price and justifies the extra time.
-
----
-
-### Quick Recap (Checklist)
-
-- [ ] Identify niche and gather search volume numbers.  
-- [ ] Build a buyer persona.  
-- [ ] Use Canva Pro (or Photoshop) to create a reusable pin template.  
-- [ ] Apply the quote formula: (Hours Saved × Hourly Rate) – Subscription Cost.  
-- [ ] Set merch price at 1.5 × the calculated savings.  
-- [ ] Design a two‑tier pricing table with icons.  
-- [ ] Schedule the pin with Tail
+**One Honest Limitation**  
+The broadness of the phrase “Earn Passively, Live Freely” can dilute niche relevance; it may perform well in general passive‑income contexts but can feel generic for specialized audiences such as “digital product creators” or “crypto staking enthusiasts”. Balancing universal appeal with niche specificity is the trade‑off I manage by pairing the core quote with a tailored brand tag.

@@ -1,101 +1,24 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation: A Practical Blueprint  
+# Zero‑Cost Automation
 
-When I needed to automate repetitive chores without spending a cent, I built a fully free workflow using only readily available tools. Below is the exact setup I use, with concrete numbers, tool names, and step‑by‑step instructions.  
+I have built a zero‑cost automation pipeline that moves data from a Google Form to a Slack channel and logs the activity in a Google Sheet. The whole system runs on free services and a small self‑hosted instance.
 
-## 1. Define the Tasks  
+## Step 1 – Choose a trigger  
+I use a Google Form that anyone can fill out. The form is free, and each submission creates a webhook URL that n8n can poll.
 
-I start by listing every manual action that takes more than a few minutes:  
+## Step 2 – Deploy n8n  
+I run n8n on a free‑tier cloud VM (Oracle Cloud always‑free). The instance provides 3 GB RAM, 1 CPU, and unlimited storage for the workflow files. The free tier allows 1,000 executions per month, which is more than enough for personal or small‑team use.
 
-- Pull the latest headlines from an RSS feed.  
-- Extract the titles and URLs.  
-- Append them to a Google Sheet for later reference.  
-- Send a brief summary to a Slack channel.  
+## Step 3 – Build the workflow  
+1. **Google Forms node** – set to “ polling interval 5 minutes”. This node reads new responses without any cost.  
+2. **Slack node** – configured with a free Slack workspace webhook. It posts a short message to a channel each time a form is submitted.  
+3. **Google Sheets node** – appends a row with the response data to a sheet that I own. The free Google account provides unlimited sheets and rows.
 
-Each of these steps can be scripted and chained together, eliminating the need for manual copy‑pasting.  
+Each node runs within the free execution quota, so the total monthly executions stay well under the 1,000 limit for typical personal traffic.
 
-## 2. Choose a Free Automation Engine  
+## Step 4 – Test and iterate  
+I sent a test submission, verified that the Slack message appeared, and checked that the row was added to the sheet. Adjusting the polling interval or adding a filter node costs nothing and improves relevance.
 
-**GitHub Actions** is my go‑to because it is free for public repositories and provides 2,000 minutes of compute time per month.  
-
-- No credit card required.  
-- Runs are triggered by a simple cron expression.  
-
-*Limitation*: The free tier caps each job at 6 hours of execution time and limits the total minutes per month. For very long processes I split the work into smaller jobs.  
-
-## 3. Write the Core Script  
-
-I use Python 3.11, which is available in the GitHub Actions environment out of the box. The script does the following:  
-
-```python
-import feedparser
-import gspread
-from oauth2client.service_account import ServiceAccountCredentials
-
-# 1. Fetch RSS feed
-feed = feedparser.parse('https://example.com/rss')
-entries = [e.title for e in feed.entries]
-
-# 2. Connect to Google Sheet
-scope = ['https://spreadsheets.google.com/feeds',
-         'https://www.googleapis.com/auth/drive']
-creds = ServiceAccountCredentials.from_json_keyfile_name('service_account.json', scope)
-client = gspread.authorize(creds)
-sheet = client.open('AutomationLog').sheet1
-
-# 3. Append new titles
-for title in entries:
-    sheet.append_row([title])
-```
-
-- **Performance**: Processing 500 entries takes ~25 seconds on a standard GitHub runner.  
-- **Cost**: $0 (the script runs on free minutes).  
-
-## 4. Set Up the Trigger  
-
-Create a workflow file `.github/workflows/daily.yml` with this content:  
-
-```yaml
-name: Daily Automation
-
-on:
-  schedule:
-    - cron: '0 2 * * *'   # runs at 02:00 UTC every day
-
-jobs:
-  run:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v3
-
-      - name: Set up Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: '3.11'
-
-      - name: Install dependencies
-        run: |
-          pip install feedparser gspread oauth2client
-
-      - name: Run script
-        run: python automate.py
-```
-
-- **Minutes used**: Typically 150–200 minutes per month, well within the free quota.  
-
-## 5. Add Notification Step  
-
-After the script finishes, I want a quick alert in Slack. I use the free Slack incoming webhook integration:  
-
-```yaml
-      - name: Notify Slack
-        if: always()
-        run: |
-          curl -X POST -H 'Content-type: application/json' \
-          --data '{"text":"Automation run completed"}' \
-          https://hooks.slack.com/services/XXXXX/XXXXX/XXXXX
-```
-
-- **Trade‑off**: The free
+## Honest limitation  
+The free tier caps the number of executions per month. If usage spikes, the workflow will pause until the quota resets, which is a trade‑off between cost and reliability. For high‑volume needs, a paid plan or a self‑hosted solution with your own server resources becomes necessary.

@@ -1,42 +1,40 @@
 # Developer productivity with AI
 
-# How I Use AI to Ship Code Faster Without Losing Control
+# How I Use AI to Cut Feature Work From Three Days to One and a Half
 
-I used to spend hours writing the same CRUD endpoints, mapping database rows to DTOs, and naming test files. Now I start most features by describing the behavior in a comment block and letting an autocomplete tool fill the first draft. My setup is simple: VS Code with GitHub Copilot, Cursor for large refactors, and Claude when I need to reason through architecture. The result is not magic, but it is repeatable.
+I used to treat AI coding assistants like autocomplete with better marketing. The turning point came when I stopped asking for complete features and started asking for small, verifiable pieces.
 
-Here is the workflow I follow.
+## The workflow I actually use
 
-## Generate boilerplate from intent
+For a typical medium feature, I break the work into five steps:
 
-When I start a new service endpoint, I write a comment describing the contract:
+1. Write the contract first: types, route signatures, database fields, and expected errors.
+2. Ask AI for a skeleton only, not the implementation.
+3. Implement one function at a time.
+4. Generate tests after the code exists, then force the tests to expose gaps.
+5. Refactor in a separate prompt, with a strict size limit.
 
-```typescript
-// POST /orders
-// Body: { customerId: string, items: [{ productId: string, qty: number }] }
-// Response: { orderId: string, status: string }
-// Validates customer exists, reserves inventory, and returns 409 on conflict
-```
+On a recent CRUD-style feature, that looked like this: I wrote roughly 45 lines of types and route signatures, asked for a 130-line skeleton, filled in business logic function by function, then generated 28 tests. The final pull request stayed under 250 changed lines.
 
-Copilot usually generates the handler, validation schema, and repository call within seconds. I then spend five minutes adjusting error messages and removing unused imports. What used to take forty-five minutes of typing and folder navigation now takes eight minutes, and most of that time is spent reading rather than writing.
+## The tools and when I use each
 
-## Refactor legacy code in chunks
+I do not use one assistant for everything.
 
-I do not paste entire files into a chat window and hope for the best. Instead, I select a single function—usually one with deep nesting or duplicated conditionals—and ask Cursor to extract it into smaller, named functions. A recent example turned a 200-line order-validation function into four functions of thirty lines each. The diff was clean enough to review in under ten minutes.
+- GitHub Copilot in VS Code: inline completions for repetitive boilerplate, such as DTOs, mappers, and simple controllers.
+- Cursor chat: multi-file edits where the change touches routes, services, and tests together.
+- Claude: architecture trade-offs, naming, and turning vague requirements into concrete interfaces.
+- ChatGPT: regex, SQL queries, and one-off shell commands.
 
-The key is scope. I refactor one responsibility at a time and run the existing test suite after every change. If the tests fail, I revert the AI suggestion and do it manually.
+The split matters because each tool is better at a different shape of task. Inline completion is fast but narrow. Chat is slower but can reason across files. A design discussion needs a model that can hold the whole system in context.
 
-## Write tests after the implementation
+## Prompts that work better than “build this feature”
 
-I write the feature first, then prompt the AI to generate unit tests for the happy path and two failure cases. For a payment calculator with discount logic, it produced ten test cases in three minutes. I delete the ones that test obvious framework behavior and keep the ones that exercise edge cases like negative quantities or expired coupons.
+Vague prompts produce code that looks finished and is not. I now use prompts like this:
 
-This step catches regressions, but I treat AI-generated tests as a first draft. I rewrite assertions that read like documentation instead of verification.
-
-## Explain errors using stack traces, not guesses
-
-When a service throws a 500, I copy the stack trace and the surrounding ten lines of code into Claude and ask for likely causes. It often points to a null reference or a missing environment variable that I overlooked. I do not apply its fix directly; I use it as a hypothesis and verify it in a local debugger.
-
-## My honest limitation
-
-The trade-off is that AI-written code often passes linting and peer review but hides edge-case bugs that surface only under load. Because the code looks correct and reads naturally, I am less likely to question it during review. To compensate, I now spend more time writing integration tests than I did before, and I never merge AI-generated authentication or payment logic without stepping through it line by line.
-
-AI handles the typing. I still own the architecture.
+```text
+Here is the existing UserService.
+Add a method deactivateAccount(accountId: string): Promise<void>.
+Rules:
+- Return only the method body.
+- Use the existing repository pattern.
+- Throw Account
