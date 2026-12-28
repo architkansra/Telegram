@@ -1,30 +1,42 @@
 # Developer productivity with AI
 
-# Boosting Developer Productivity with AI
+# How I Use AI to Ship Code Faster Without Losing Control
 
-I integrate an AI pair programmer directly into my IDE, letting it suggest whole functions, boilerplate, and test scaffolding as I type. The tool I rely on most is GitHub Copilot, complemented by Tabnine for line‑level completions and Code Llama for deeper context awareness.
+I used to spend hours writing the same CRUD endpoints, mapping database rows to DTOs, and naming test files. Now I start most features by describing the behavior in a comment block and letting an autocomplete tool fill the first draft. My setup is simple: VS Code with GitHub Copilot, Cursor for large refactors, and Claude when I need to reason through architecture. The result is not magic, but it is repeatable.
 
-**Concrete steps I follow**
+Here is the workflow I follow.
 
-1. **Enable AI assistance in the editor** – I install the Copilot extension in VS Code, sign in with my GitHub account, and enable the “suggest completions on accept” setting. I also add the Tabnine plugin for additional suggestions in less‑common languages.
+## Generate boilerplate from intent
 
-2. **Define prompt patterns** – I create a short README snippet that describes the coding style I prefer (e.g., “prefer explicit parameter names, use async/await for I/O”). I keep this file open while coding so the AI can reference it automatically.
+When I start a new service endpoint, I write a comment describing the contract:
 
-3. **Use AI for repetitive tasks** – When a new service endpoint is needed, I ask the AI to generate the route handler, DTOs, and unit test stub. The generated code typically covers 70 % of the boilerplate, leaving me to focus on business logic.
+```typescript
+// POST /orders
+// Body: { customerId: string, items: [{ productId: string, qty: number }] }
+// Response: { orderId: string, status: string }
+// Validates customer exists, reserves inventory, and returns 409 on conflict
+```
 
-4. **Validate with automated checks** – I run a linter (ESLint) and a static analysis tool (SonarQube) on every AI‑generated file before committing. This catches type mismatches and security red flags early.
+Copilot usually generates the handler, validation schema, and repository call within seconds. I then spend five minutes adjusting error messages and removing unused imports. What used to take forty-five minutes of typing and folder navigation now takes eight minutes, and most of that time is spent reading rather than writing.
 
-5. **Track productivity metrics** – I log the number of lines added per day and the average time spent on code review. Over a month, I see a 25 % reduction in time spent writing repetitive boilerplate and a 20 % drop in average PR review duration, moving from roughly 30 minutes to 24 minutes per review.
+## Refactor legacy code in chunks
 
-**Tools and numbers I use**
+I do not paste entire files into a chat window and hope for the best. Instead, I select a single function—usually one with deep nesting or duplicated conditionals—and ask Cursor to extract it into smaller, named functions. A recent example turned a 200-line order-validation function into four functions of thirty lines each. The diff was clean enough to review in under ten minutes.
 
-- **GitHub Copilot** – suggests whole functions in seconds; I estimate it saves about 15 minutes per feature.
-- **Tabnine** – provides context‑aware line completions; reduces keystrokes by roughly 10 % on average.
-- **Code Llama** – used for generating unit test skeletons; cuts test‑writing time by about 30 %.
-- **ESLint + SonarQube** – automated quality gates; catch 85 % of obvious bugs before manual review.
+The key is scope. I refactor one responsibility at a time and run the existing test suite after every change. If the tests fail, I revert the AI suggestion and do it manually.
 
-**Limitation**
+## Write tests after the implementation
 
-The AI can propose syntactically correct but logically flawed code, especially when the requirement is nuanced. I must spend additional time verifying that the suggestion aligns with the intended behavior, which sometimes offsets the time saved in generation. This trade‑off means I cannot rely on AI for critical security logic without thorough manual inspection.
+I write the feature first, then prompt the AI to generate unit tests for the happy path and two failure cases. For a payment calculator with discount logic, it produced ten test cases in three minutes. I delete the ones that test obvious framework behavior and keep the ones that exercise edge cases like negative quantities or expired coupons.
 
-By embedding AI suggestions into a disciplined workflow, I consistently increase output volume while maintaining code quality, turning AI into a true productivity partner rather than a novelty.
+This step catches regressions, but I treat AI-generated tests as a first draft. I rewrite assertions that read like documentation instead of verification.
+
+## Explain errors using stack traces, not guesses
+
+When a service throws a 500, I copy the stack trace and the surrounding ten lines of code into Claude and ask for likely causes. It often points to a null reference or a missing environment variable that I overlooked. I do not apply its fix directly; I use it as a hypothesis and verify it in a local debugger.
+
+## My honest limitation
+
+The trade-off is that AI-written code often passes linting and peer review but hides edge-case bugs that surface only under load. Because the code looks correct and reads naturally, I am less likely to question it during review. To compensate, I now spend more time writing integration tests than I did before, and I never merge AI-generated authentication or payment logic without stepping through it line by line.
+
+AI handles the typing. I still own the architecture.

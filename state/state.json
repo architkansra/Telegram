@@ -33,13 +33,11 @@
   "last_commit": "8038fefa6a9293b51644e9541b4a46e41b7763b3",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Autonomous technology putting AI in real world - China Daily",
-    "until": 1798452438.1746886,
+    "topic": "AI Agents and Non-Human Identities: How to Regulate Their Autonomy and Cybersecurity - Telef\u00f3nica",
+    "until": 1798474165.827132,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode",
-      "devto",
-      "telegraph"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
