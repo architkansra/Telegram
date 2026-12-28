@@ -1,63 +1,79 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: My Free-Stack Setup for Recurring Tasks
+# Zero-Cost Automation: How I Run Scheduled Tasks Without Paying for Software
 
-I used to pay a monthly subscription for an automation platform. After the third price increase, I rebuilt the same workflows using only free tools and have not paid for automation since. The setup below is what I actually run. It costs zero dollars per month, requires no credit card, and handles everything from scheduled scraping to notification routing.
+Last month, my Downloads folder held 847 files. I stopped sorting them by hand after I wrote a 52-line Python script that now renames and files everything while I sleep. It has not cost me a cent, and it runs on a machine I already own.
 
-## The stack
+Here is exactly how I built it, what I use, and where it falls short.
 
-I use four tools. None of them require a paid plan for the volume I process.
+## The zero-cost rule
 
-- **GitHub Actions** — scheduled jobs and container runs. The free tier includes 2,000 minutes per month on Linux runners for private repositories, and unlimited minutes for public repositories. I use it for tasks that need to run on a clock.
-- **n8n** — self-hosted workflow engine. I run it in a Docker container on an old laptop connected to my home network. The desktop application is also free for local use. It connects to over 300 services without writing glue code.
-- **Google Apps Script** — free with a Google account. I use it for spreadsheet cleanup, email parsing, and triggering actions from Gmail or Sheets. It runs on Google's servers, so there is nothing to maintain locally.
-- **Discord webhooks** — free incoming webhooks for notifications. I send alerts to a private server so I can see automation output without checking logs.
+I only automate with tools that are already on my computer or freely available with no account required. That means no monthly SaaS subscriptions, no "free trial" that converts to paid, and no credit card on file.
 
-## A concrete example: price monitor
+My stack looks like this:
 
-I track price changes on a product page and get alerted when the price drops below a threshold. Here is the exact flow.
+- **Python 3** (pre-installed on macOS and most Linux distributions; a free download on Windows)
+- **cron** on macOS/Linux or **Task Scheduler** on Windows (built into the operating system)
+- **curl** and **jq** (pre-installed on most Unix-like systems; portable binaries exist for Windows)
+- **Git** (for version control; free and open source)
 
-1. **Schedule:** GitHub Actions triggers a workflow every 30 minutes using a cron expression (`*/30 * * * *`).
-2. **Fetch:** A Python script requests the page with `requests` and parses the price with `BeautifulSoup`.
-3. **Compare:** The script reads the last known price from a small JSON file stored in the repository. If the new price is lower and under my threshold, it proceeds.
-4. **Notify:** The script sends a POST request to a Discord webhook URL with the product name, old price, new price, and product link.
-5. **Store:** If the check succeeds, the script updates the JSON file and commits it back to the repository so the next run has the latest baseline.
+If a tool asks me to upgrade to unlock scheduling, I do not use it.
 
-The workflow file looks like this:
+## A concrete example: the Downloads janitor
 
-```yaml
-name: Price Check
-on:
-  schedule:
-    - cron: '*/30 * * * *'
-  workflow_dispatch:
+I wanted files in `~/Downloads` to stop piling up. The script checks for files older than seven days and moves them into subfolders by type: `Images`, `Documents`, `Installers`, and `Archives`.
 
-jobs:
-  check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Install dependencies
-        run: pip install requests beautifulsoup4
-      - name: Run monitor
-        env:
-          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
-          TARGET_URL: ${{ secrets.TARGET_URL }}
-          MAX_PRICE: '99.00'
-        run: python monitor.py
+Here is the core logic:
+
+```python
+import os
+import shutil
+from datetime import datetime, timedelta
+
+DOWNLOADS = os.path.expanduser("~/Downloads")
+CUTOFF = datetime.now() - timedelta(days=7)
+
+FOLDERS = {
+    "Images": [".jpg", ".jpeg", ".png", ".gif", ".webp"],
+    "Documents": [".pdf", ".doc", ".docx", ".txt", ".md"],
+    "Installers": [".dmg", ".pkg", ".exe", ".msi"],
+    "Archives": [".zip", ".tar", ".gz", ".rar"],
+}
+
+def organize():
+    moved = 0
+    for name in os.listdir(DOWNLOADS):
+        path = os.path.join(DOWNLOADS, name)
+        if not os.path.isfile(path):
+            continue
+        if datetime.fromtimestamp(os.path.getmtime(path)) > CUTOFF:
+            continue
+        ext = os.path.splitext(name)[1].lower()
+        for folder, extensions in FOLDERS.items():
+            if ext in extensions:
+                target = os.path.join(DOWNLOADS, folder, name)
+                os.makedirs(os.path.join(DOWNLOADS, folder), exist_ok=True)
+                shutil.move(path, target)
+                moved += 1
+                break
+    print(f"Moved {moved} files")
+
+if __name__ == "__main__":
+    organize()
 ```
 
-I store secrets in GitHub repository settings under Secrets and variables. The script never touches my primary email or personal accounts.
+I saved this as `janitor.py` in `~/scripts/`.
 
-## A second example: spreadsheet cleanup
+## Scheduling it for free
 
-Every Monday morning, a Google Apps Script opens a shared Sheet, deletes empty rows, highlights cells with values above 10,000, and sends a summary email to three addresses. The script is bound to the spreadsheet, so it runs under my Google account quota. Apps Script gives free consumer accounts 90 minutes of total execution time per day and 20,000 inbound SMS or email triggers depending on the service, which is more than enough for a weekly cleanup.
+On macOS or Linux, I edit my crontab with `crontab -e` and add:
 
-To deploy it:
+```
+0 2 * * * /usr/bin/python3 /Users/yourname/scripts/janitor.py >> /Users/yourname/scripts/janitor.log 2>&1
+```
 
-1. Open the Google Sheet.
-2. Click Ext
+This runs the script every night at 2:00 AM and appends output to a log file so I can verify it worked.
+
+On Windows, I open Task Scheduler, create a basic task, set it to run daily at 2:00 AM, and point the action to `python.exe` with the argument `C:\Users\yourname\scripts\janitor.py`.
+
+After one month of running, the script had moved
