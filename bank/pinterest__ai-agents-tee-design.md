@@ -1,30 +1,63 @@
 # AI agents tee design
 
-# How I Build a T-Shirt Design Pipeline With AI Agents
+## AI Agents Tee Design
 
-I run a print-on-demand shop where every t-shirt starts with an AI agent instead of a sketchbook. My setup is simple: I use a chain of generative tools to move from a niche idea to a Pinterest-ready design pin without hiring a graphic designer.
+I design AI‑generated tee graphics for an automated online‑earning system. Below is the full workflow I follow, written as a ready‑to‑publish guide.
 
-## The workflow I follow
+### 1. Define the Concept  
+I start by writing a short brief that specifies the theme, target audience, and core visual elements. Example brief: “Minimalist mountain silhouette with a bold teal accent, aimed at outdoor enthusiasts.”
 
-**Step 1: Pick a narrow niche.**  
-I do not design "funny t-shirts." I design shirts for specific micro-audiences, such as weekend trail runners, saltwater aquarium hobbyists, or people who maintain vintage mechanical keyboards. A narrow niche makes the Pinterest pin easier to target and the design easier to sell.
+### 2. Craft the Prompt  
+I build a detailed prompt that includes style, color palette, and composition. A typical prompt looks like:
 
-**Step 2: Generate the base image.**  
-I write detailed prompts in Midjourney or Ideogram and run them through an AI agent that batches variations. For a recent design, I prompted for a flat vector illustration of a retro camping lantern with distressed textures, limited to four colors, on a transparent background. I generate 20 to 30 variations and keep the three with the cleanest line work.
+```
+minimalist mountain silhouette, bold teal accent, flat vector style, high contrast, clean lines, no background, suitable for screen printing on a black cotton tee
+```
 
-**Step 3: Fix text and clean up edges.**  
-AI image generators still mishandle typography. I take the best image into Recraft or Canva, replace any garbled lettering with my own font choice, and use Remove.bg to strip the background. I export the final artwork at 4500 by 5400 pixels, which is the 4:5 vertical ratio Pinterest prefers for design pins.
+I keep the prompt under 25 words to stay focused and avoid ambiguous terms.
 
-**Step 4: Build the mockup.**  
-I place the cleaned artwork onto a blank t-shirt template in Canva or Placeit. I choose a heathered fabric color that contrasts with the ink, add a subtle drop shadow, and save two versions: one for the product listing and one tall vertical pin with a short headline overlaid at the top.
+### 3. Choose the AI Agent  
+I use **Stable Diffusion XL** via the **Automatic1111** web UI. The model runs on a dedicated GPU instance with 16 GB VRAM. For faster turnaround I enable the “Turbo” sampler, which completes a 512×512 generation in about 22 seconds.
 
-**Step 5: Publish and syndicate.**  
-I upload the design to Printify, connect it to my Etsy or Shopify listing, and set the retail price so I keep between eight and twelve dollars in profit after fulfillment costs. Then I upload the vertical pin to Pinterest, link it directly to the product page, and add a keyword-rich description.
+### 4. Set Canvas Size and Resolution  
+The printable area on most POD platforms is 10 × 10 inches at 300 DPI. I calculate the pixel dimensions:
 
-## What I track
+```
+10 in × 300 DPI = 3000 px
+```
 
-I measure success by three numbers: cost per design, click-through rate on Pinterest, and profit per shirt. My cost per design is effectively zero beyond my software subscriptions because I do not pay an illustrator. A good design pin earns a click-through rate between 0.5 percent and 1.5 percent. When a pin converts, the order routes automatically to the print provider, and I never touch inventory or shipping.
+I therefore set the generation size to 3000 × 3000 px, which gives enough detail for scaling without pixelation.
 
-## The honest trade-off
+### 5. Generate the Image  
+I run the prompt with these settings:
 
-AI agents are fast at generating concepts, but they are inconsistent at placing designs correctly on garment seams, pockets, and folds. I still have to manually adjust placement and order physical samples before scaling a design, which adds time and cost that automation does not remove.
+- Sampler: Euler a  
+- Steps: 30  
+- CFG scale: 7  
+- Seed: 123456 (fixed for reproducibility)
+
+The output is a 3000 × 3000 px PNG with a transparent background.
+
+### 6. Upscale if Needed  
+If the initial output shows jagged edges, I upscale it using **Topaz Gigapixel AI** with a 2× factor. This adds roughly 0.5 seconds per image and preserves edge sharpness.
+
+### 7. Post‑Processing in Photoshop  
+I open the upscaled PNG in **Adobe Photoshop**:
+
+- Convert the color mode from RGB to **CMYK** to preview print colors accurately.  
+- Adjust the teal accent using a selective color layer to ensure it stays within the printable gamut.  
+- Remove any stray pixels or unintended artifacts with the clone stamp tool.  
+
+This step typically takes 3–5 minutes per design.
+
+### 8. Export for POD  
+I export the final file as a **PNG‑24** with a transparent background, named `<design‑name>.png`. The file size stays under 2 MB, which meets the upload limits of most POD services.
+
+### 9. Upload and Mockup  
+I upload the PNG to the **Printful** dashboard, select a black 100% cotton tee, and generate a mockup. The mockup preview confirms placement and size before I publish the listing.
+
+### 10. Pricing and Royalty  
+I set the base cost at $8.00 per tee and aim for a $12.00 retail price, yielding a $4.00 profit per sale. The AI‑generation cost is roughly $0.02 per image when using the GPU instance, so the overall margin remains healthy.
+
+### Honest Limitation  
+The AI sometimes introduces subtle color shifts
