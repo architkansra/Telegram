@@ -1,90 +1,61 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: How I Run Scheduled Tasks Without Paying for a Server
+# Zero-Cost Automation: My Free-Tool Stack
 
-I stopped paying for automation tools years ago. Not because I couldn't afford them, but because most of my recurring tasks don't need a commercial platform. I run them on hardware I already own, using free tiers and open-source tools that cost nothing to operate.
+I stopped paying for automation tools after my monthly SaaS bill hit $47 for three simple workflows. I rebuilt the same logic using only free tiers, open-source software, and hardware I already owned. Here is the exact stack I use, with the numbers and steps attached.
 
-Here is the stack I use and one complete workflow I have running.
+## The tools that cost nothing
 
-## The stack
+**GitHub Actions**  
+Free for public repositories. Private repositories get 2,000 build minutes per month on the free plan. I use it for scheduled jobs that run on GitHub’s infrastructure, so I never provision a server.
 
-- **Linux** (Debian or Ubuntu) on an old laptop that stays plugged in at my desk
-- **cron** for scheduling
-- **Python 3** for scripting
-- **rclone** for syncing files to cloud storage
-- **GitHub Actions** for cloud-based triggers that my home machine cannot reach
-- **Gmail SMTP** with an app password for email notifications
+**n8n (self-hosted)**  
+The fair-code version is free to run on your own hardware. I run it on a Raspberry Pi 4 with 4 GB of RAM. It handles visual workflow building, webhooks, and HTTP requests without a monthly subscription.
 
-None of these require a subscription. The only recurring cost is electricity, which I would pay anyway.
+**Google Apps Script**  
+Completely free with a Google account. It runs JavaScript in Google’s cloud and can trigger on a timer or from a Google Sheet, Gmail, or Form. I use it to move data between spreadsheets and send webhook notifications.
 
-## A concrete workflow: daily log archiving
+**Cron + Bash on an old laptop**  
+A repurposed ThinkPad running Linux handles file synchronization. `rsync` copies folders to an external drive every six hours, and a seven-day rotation keeps older versions.
 
-I have a folder where applications dump text logs. Every night I want to compress logs older than seven days, move the archive to cloud storage, and delete the local copies. I also want an email if something fails.
+## A concrete zero-cost workflow
 
-### Step 1: Write the script
+I cross-post new blog entries to a Discord channel without using Zapier or IFTTT. Here is the step-by-step version:
 
-I saved this as `/home/user/bin/archive_logs.py`:
+1. Create a private GitHub repository called `blog-crosspost`.
+2. Add the RSS feed URL as a repository secret named `RSS_URL`.
+3. Add a Discord webhook URL as a secret named `DISCORD_WEBHOOK`.
+4. Create `.github/workflows/crosspost.yml` with this schedule:
 
-```python
-import os
-import subprocess
-from datetime import datetime, timedelta
+```yaml
+name: RSS Crosspost
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
 
-LOG_DIR = "/home/user/logs"
-ARCHIVE_DIR = "/home/user/logs/archive"
-CUTOFF = datetime.now() - timedelta(days=7)
-
-os.makedirs(ARCHIVE_DIR, exist_ok=True)
-
-def run(cmd):
-    result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-    if result.returncode != 0:
-        raise RuntimeError(f"Command failed: {cmd}\n{result.stderr}")
-
-files = [f for f in os.listdir(LOG_DIR) if f.endswith(".log")]
-if not files:
-    print("No logs to archive.")
-    raise SystemExit(0)
-
-archive_name = f"logs-{datetime.now().strftime('%Y%m%d')}.tar.gz"
-archive_path = os.path.join(ARCHIVE_DIR, archive_name)
-
-with open(os.devnull, 'w') as devnull:
-    run(f"tar -czf {archive_path} -C {LOG_DIR} " + " ".join(files))
-
-for f in files:
-    os.remove(os.path.join(LOG_DIR, f))
-
-run(f"rclone copy {archive_path} remote:backups/logs/")
-os.remove(archive_path)
-
-print(f"Archived {len(files)} log files.")
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and post
+        env:
+          RSS_URL: ${{ secrets.RSS_URL }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: |
+          LATEST=$(curl -s "$RSS_URL" | grep -m1 '<title>' | sed 's/<[^>]*>//g')
+          curl -H "Content-Type: application/json" \
+            -d "{\"content\":\"New post: $LATEST\"}" \
+            "$DISCORD_WEBHOOK"
 ```
 
-This script handles about 50 log files totaling roughly 15 MB. It runs in under 30 seconds.
+5. Commit and push. The action runs every six hours at zero cost.
 
-### Step 2: Schedule it with cron
+For more complex logic, I use n8n. A typical workflow reads a Google Sheet row, checks if the "status" column equals "ready," sends an HTTP POST to an invoice API, and updates the sheet. Running it locally means no workflow execution limits, but I am responsible for keeping the Pi powered and updated.
 
-I edited my crontab with `crontab -e` and added:
+## The honest trade-off
 
-```
-0 2 * * * /usr/bin/python3 /home/user/bin/archive_logs.py >> /home/user/logs/archive/cron.log 2>&1
-```
+Zero-cost automation trades money for time. A paid tool might handle authentication retries, rate limits, and uptime monitoring out of the box. With the free stack, I spend roughly four to six hours per month debugging failed cron jobs, refreshing expired OAuth tokens, and restarting services after a power outage. The automation is free, but it is not maintenance-free.
 
-This runs every day at 2:00 AM. Both standard output and errors go to a log file so I can inspect failures later.
-
-### Step 3: Handle notifications
-
-If the Python script raises an exception, cron sends local mail. I forwarded local mail to my external address by editing `/etc/aliases`:
-
-```
-root: myname@gmail.com
-```
-
-Then I ran `newaliases`. Now if the archive fails, I get an email with the traceback.
-
-## Cloud automation for tasks my home machine cannot do
-
-Some jobs need a public IP or need to run when my laptop is asleep. For those, I use GitHub Actions on a private repository. The free plan includes 2,000 minutes per month, which is more than enough for my needs.
-
-I have a workflow that
+If you are comfortable reading logs and fixing broken scripts, the free stack works indefinitely. If your time is worth more than the subscription fee, pay for the tool.
