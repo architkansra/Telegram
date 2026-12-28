@@ -4,8 +4,8 @@
   "pending": [],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798415972.776938,
-    "article": 1798425599.0923471,
+    "social": 1798453237.5144522,
+    "article": 1798453375.274511,
     "devto": 1798450293.4480102,
     "bluesky": 1798450293.4480102,
     "hashnode": 1798442751.263887,
@@ -30,20 +30,17 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798386129.777095
   },
-  "last_commit": "8038fefa6a9293b51644e9541b4a46e41b7763b3",
+  "last_commit": "bb29ee6c3248f95964ac091ee23733698376b651",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI Agents and Non-Human Identities: How to Regulate Their Autonomy and Cybersecurity - Telef\u00f3nica",
-    "until": 1798474165.827132,
-    "started_by": "hashnode",
+    "topic": "L&T\u2019s Vyoma.AI unveils LTN Compute (LTN) with NVIDIA - Larsen & Toubro",
+    "until": 1798475385.175286,
+    "started_by": "mastodon",
     "used_by": [
-      "hashnode"
+      "mastodon"
     ]
   },
   "topic_blocklist": {
-    "ai-driven-cyberattacks-in-india-cut-across-sectors-in-2026-b": 1798366090.057257,
-    "union-education-minister-pitches-lifelong-learning-as-ai-pos": 1798366343.880409,
-    "filling-arbitrary-shapes-with-non-overlapping-procedural-flo": 1798367119.8861926,
     "best-ai-code-review-tools-in-2026-cubic-copilot-coderabbit-q": 1798370511.5026102,
     "law-firms-embrace-ai-powered-shared-workspaces-for-client-co": 1798370912.850824,
     "pebble-mosaic-found-at-the-school-where-aristotle-taught-ale": 1798371267.9968328,
@@ -114,7 +111,10 @@
     "adalat-ai-nyaay-ai-indian-courts-have-more-than-50-million-p": 1798426773.7628736,
     "ai-has-made-building-cheap-so-why-are-startups-still-failing": 1798430584.098321,
     "uae-leads-middle-east-push-to-develop-ai-in-africa-global-fi": 1798440103.1350832,
-    "ai-powered-hack-hits-over-50-chinese-payment-firms-caixin-re": 1798451563.7163815
+    "ai-powered-hack-hits-over-50-chinese-payment-firms-caixin-re": 1798451563.7163815,
+    "ai-agents-and-non-human-identities-how-to-regulate-their-aut": 1798453423.5180633,
+    "india-s-decade-long-stock-winning-run-at-risk-as-ai-hedge-fa": 1798453533.31743,
+    "ai-compliance-governance-privacy-and-risk-management-guide-l": 1798453785.173078
   },
   "warmup": {
     "last_run": "2026-12-28 10:14",
@@ -222,8 +222,6 @@
       "537403ed0237d1b9"
     ],
     "article": [
-      "926a389fda95267e",
-      "b050f350a39e945a",
       "7da5ee48725f8a70",
       "7b6429f3b2c18e51",
       "bc4327cadb6f8718",
@@ -241,7 +239,9 @@
       "074d1c82bdab9846",
       "475da42904c62635",
       "b80d09b91d3a82a3",
-      "1c1df8fd87262891"
+      "1c1df8fd87262891",
+      "716a7f2637ff9f9a",
+      "80a5b51cc4743ae9"
     ],
     "social": [
       "6c521ef2ac985d63",
@@ -362,19 +362,20 @@
   "today": {
     "date": "2026-12-28",
     "counts": {
-      "article": 1
+      "article": 2,
+      "social": 1
     },
     "posted": {
-      "article": 1
+      "article": 2
     },
     "failed": {},
     "draft": {},
     "last_link": {},
     "last_result_ts": {
-      "article": "2026-12-28T02:39:57Z"
+      "article": "2026-12-28T10:22:54Z"
     }
   },
-  "heartbeat": 1798445468.9635994,
+  "heartbeat": 1798452874.2609506,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798426422.2390897,
@@ -385,7 +386,6 @@
     "hashnode": 1798294955.276434,
     "affiliate_deals": 1798295375.2897444,
     "devto": 1798416692.7976503,
-    "social": 1798446240.1779096,
-    "article": 1798446660.249931
+    "mastodon": 1798454095.2873554
   }
 }

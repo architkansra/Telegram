@@ -1,45 +1,3 @@
-{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 1/3): {\"verdict\": \"reject\", \"issues\": [\"The draft is too short and lacks substance for", "ts": "2026-12-28T05:52:20Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-28T05:52:34Z"}
-{"type": "runs", "id": "tick budget se kata (420s): social — 299s retry backoff", "work": "tick budget se kata (420s): social — 299s retry backoff", "detail": "", "ts": "2026-12-28T05:55:13Z"}
-{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: Autonomous technology putting AI in real world - C", "ts": "2026-12-28T05:55:13Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-28T05:55:36Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-28T05:56:02Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2774 -> 2743 chars)", "ts": "2026-12-28T05:56:02Z"}
-{"type": "gate_reject", "id": "mastodon", "work": "mastodon", "detail": "final gate reject (topic: Autonomous technology putting AI in real world - China Daily) - post BLOCK", "ts": "2026-12-28T06:01:03Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Autonomous technology putting AI in real world - C", "ts": "2026-12-28T06:01:03Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Autonomous technology putting AI in real world - C", "ts": "2026-12-28T06:01:03Z"}
-{"type": "gate_bridge", "id": "mastodon", "work": "mastodon", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-28T06:01:03Z"}
-{"type": "campaign_start", "id": "mastodon", "work": "mastodon", "detail": "topic: The Bizarre Wedding Where AI Agents Kissed, Danced - 6h window, sab content works isko use karenge", "ts": "2026-12-28T06:01:03Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-28T06:01:21Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-28T06:02:12Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (876 -> 697 chars)", "ts": "2026-12-28T06:02:12Z"}
-{"type": "runs", "id": "tick budget se kata (420s): mastodon — 299s retry backoff", "work": "tick budget se kata (420s): mastodon — 299s retry backoff", "detail": "", "ts": "2026-12-28T06:02:13Z"}
-{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-28T06:02:13Z"}
-{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-28T06:02:13Z"}
-{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: The Bizarre Wedding Where AI Agents Kissed, Danced", "ts": "2026-12-28T06:02:13Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-28T06:02:42Z"}
-{"type": "runs", "id": "tick budget se kata (420s): wordpress — 299s retry backoff", "work": "tick budget se kata (420s): wordpress — 299s retry backoff", "detail": "", "ts": "2026-12-28T06:09:13Z"}
-{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: The Bizarre Wedding Where AI Agents Kissed, Danced", "ts": "2026-12-28T06:09:13Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-28T06:09:35Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-28T06:10:01Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3136 -> 3074 chars)", "ts": "2026-12-28T06:10:01Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-28T06:11:40Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-28T06:12:37Z"}
-{"type": "runs", "id": "tick budget se kata (420s): buttondown — 299s retry backoff", "work": "tick budget se kata (420s): buttondown — 299s retry backoff", "detail": "", "ts": "2026-12-28T06:13:13Z"}
-{"type": "runs", "id": "cycle budget khatam (1500s) — 1 due agents agli cycle me (overdue-order pehle chale)", "work": "cycle budget khatam (1500s) — 1 due agents agli cycle me (overdue-order pehle chale)", "detail": "", "ts": "2026-12-28T06:13:13Z"}
-{"type": "poster_tick", "id": "mastodon", "work": "mastodon", "detail": "poster tick 1/6", "ts": "2026-12-28T06:13:54Z"}
-{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-28T06:14:34Z"}
-{"type": "poster_tick", "id": "pinterest", "work": "pinterest", "detail": "poster tick 2/6", "ts": "2026-12-28T06:14:34Z"}
-{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-28T06:14:38Z"}
-{"type": "poster_tick", "id": "medium", "work": "medium", "detail": "poster tick 3/6", "ts": "2026-12-28T06:14:38Z"}
-{"type": "poster_tick", "id": "wordpress", "work": "wordpress", "detail": "poster tick 4/6", "ts": "2026-12-28T06:14:42Z"}
-{"type": "poster_tick", "id": "buttondown", "work": "buttondown", "detail": "poster tick 5/6", "ts": "2026-12-28T06:14:46Z"}
-{"type": "poster_tick", "id": "itchio", "work": "itchio", "detail": "poster tick 6/6", "ts": "2026-12-28T06:14:50Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-28T06:27:06Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-28T06:27:06Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-28T06:27:06Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-28T06:27:06Z"}
-{"type": "offline_prewarm", "id": "llama_cpp", "work": "llama_cpp", "detail": "llama3.2-3b gguf cached", "ts": "2026-12-28T06:27:43Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-28T06:27:59Z"}
 {"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4398 -> 3020 chars)", "ts": "2026-12-28T06:27:59Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-28T06:32:27Z"}
@@ -398,3 +356,45 @@
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-28T10:14:29Z"}
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation", "ts": "2026-12-28T10:14:29Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 3/30, queue total 1, bank total 0", "ts": "2026-12-28T10:14:32Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "20 campaigns live, 0 naye, 16 bade-budget", "ts": "2026-12-28T10:14:40Z"}
+{"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-28T10:14:44Z"}
+{"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-28T10:14:46Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "27 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 0, 'manual': 18, 'twitch': 1}, searches=1", "ts": "2026-12-28T10:14:55Z"}
+{"type": "ig_verify_ok", "id": "ig_poster", "work": "ig_poster", "detail": "@reelbazaar.clips verified", "ts": "2026-12-28T10:15:12Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-28T10:15:13Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-28T10:15:14Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-28T10:15:14Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-28T10:15:14Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-28T10:15:37Z"}
+{"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; embed-video-dl https://skills.sh/bearmancer/skills/e", "ts": "2026-12-28T10:20:31Z"}
+{"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; embed-video-dl https://skills.sh/bearmancer/skills/e", "ts": "2026-12-28T10:20:32Z"}
+{"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; embed-video-dl https://skills.sh/bearmancer/skills/e", "ts": "2026-12-28T10:20:33Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-28T10:22:53Z"}
+{"type": "drafted", "id": "article", "work": "article", "detail": "Publish article: AI Agents and Non-Human Identities: How to Regulate Their Autonomy and Cybersecurity - Telefónica", "ts": "2026-12-28T10:22:53Z"}
+{"type": "message", "id": "261228-102254-16bd", "target": "6168543054", "title": "✅ Posted: Publish article: AI Agents and Non-Human Identities: How to Regulate Their Autonomy and Cybersecurity - Telefó", "ok": true, "detail": "", "ts": "2026-12-28T10:22:55Z"}
+{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: AI Agents and Non-Human Identities: How to Regulat", "ts": "2026-12-28T10:22:55Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-28T10:23:19Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-28T10:23:43Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2893 -> 2710 chars)", "ts": "2026-12-28T10:23:43Z"}
+{"type": "gate_reject", "id": "mastodon", "work": "mastodon", "detail": "final gate reject (topic: AI Agents and Non-Human Identities: How to Regulate Their Au) - post BLOCK", "ts": "2026-12-28T10:23:43Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI Agents and Non-Human Identities: How to Regulat", "ts": "2026-12-28T10:23:43Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI Agents and Non-Human Identities: How to Regulat", "ts": "2026-12-28T10:23:43Z"}
+{"type": "gate_bridge", "id": "mastodon", "work": "mastodon", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-28T10:23:43Z"}
+{"type": "campaign_start", "id": "mastodon", "work": "mastodon", "detail": "topic: India’s Decade-Long Stock Winning Run at Risk as A - 6h window, sab content works isko use karenge", "ts": "2026-12-28T10:23:43Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-28T10:25:12Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-28T10:25:33Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2621 -> 2484 chars)", "ts": "2026-12-28T10:25:33Z"}
+{"type": "gate_reject", "id": "mastodon", "work": "mastodon", "detail": "final gate reject (topic: India’s Decade-Long Stock Winning Run at Risk as AI Hedge Fa) - post BLOCK", "ts": "2026-12-28T10:25:33Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: India’s Decade-Long Stock Winning Run at Risk as A", "ts": "2026-12-28T10:25:33Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): India’s Decade-Long Stock Winning Run at Risk as A", "ts": "2026-12-28T10:25:33Z"}
+{"type": "gate_bridge", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-28T10:25:33Z"}
+{"type": "campaign_start", "id": "mastodon", "work": "mastodon", "detail": "topic: AI compliance: Governance, privacy and risk manage - 6h window, sab content works isko use karenge", "ts": "2026-12-28T10:25:33Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-28T10:26:44Z"}
+{"type": "offline_brain_used", "id": "extractive_brain", "work": "extractive_brain", "detail": "neural offline layers fail - extractive (TF-IDF) brain ne bacha liya", "ts": "2026-12-28T10:29:45Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-28T10:29:45Z"}
+{"type": "gate_reject", "id": "mastodon", "work": "mastodon", "detail": "final gate reject (topic: AI compliance: Governance, privacy and risk management guide) - post BLOCK", "ts": "2026-12-28T10:29:45Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI compliance: Governance, privacy and risk manage", "ts": "2026-12-28T10:29:45Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI compliance: Governance, privacy and risk manage", "ts": "2026-12-28T10:29:45Z"}
+{"type": "gate_bridge", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-28T10:29:45Z"}
+{"type": "campaign_start", "id": "mastodon", "work": "mastodon", "detail": "topic: L&T’s Vyoma.AI unveils LTN Compute (LTN) with NVID - 6h window, sab content works isko use karenge", "ts": "2026-12-28T10:29:45Z"}
+{"type": "runs", "id": "tick budget se kata (420s): mastodon — 299s retry backoff", "work": "tick budget se kata (420s): mastodon — 299s retry backoff", "detail": "", "ts": "2026-12-28T10:29:55Z"}
