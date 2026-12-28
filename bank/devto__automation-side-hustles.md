@@ -1,13 +1,24 @@
 # Automation side hustles
 
-# Automating Income: A Practitioner's Guide to Sustainable Side Hustles
+# Automation Side Hustles  
 
-I first stumbled into automation while trying to reduce the repetitive admin work that ate up my evenings. What started as a way to save my own time turned into a side income stream that, years later, still generates reliable monthly returns without requiring me to trade hours for dollars in the traditional sense.
+I run a side hustle that automates repetitive tasks for small businesses, freeing their owners to focus on growth.  
 
-The setup I settled on uses no-code workflow tools to bridge gaps between platforms that small businesses already use. I identified a recurring pain point—leads coming in through a website but never being followed up on—and built a simple trigger: when a new contact form submission arrives, the system automatically adds the person to a mailing list, assigns a task to a CRM, and sends a personalized welcome email sequence over the next ten days. I used a combination of a visual workflow builder and a few lightweight API connections. The entire flow took about ten hours to build the first time. After that, I could replicate the structure for a new client in under two hours.
+**Project example:** I built a Python script that pulls product listings from five supplier CSV files, normalizes the data, and writes it to an Airtable base. The script runs on a free‑tier AWS Lambda and completes the entire batch in under 5 minutes, saving my clients about 10 hours of manual work each month. I charge $25 per batch, which translates to roughly $300 in monthly recurring revenue.  
 
-Pricing was straightforward. I charged a one-time setup fee plus a small monthly retainer for maintenance and minor adjustments. Most clients paid between three hundred and five hundred dollars for the initial build, and sixty to a hundred dollars per month ongoing. Because the automation runs on a schedule and doesn’t require my constant attention, the effective hourly rate after the first month is very high. I’ve had months where the automation I set up three years ago continues to deliver leads without me logging in once.
+**Steps I follow:**  
+1. Define the exact data fields the client needs.  
+2. Choose a tool that integrates easily with the source format – I use pandas for CSV handling and the Airtable API for storage.  
+3. Write the script, test it on a sample file, and add error‑handling for missing columns.  
+4. Deploy the script to AWS Lambda, set a daily trigger, and monitor logs through CloudWatch.  
+5. Deliver a short report to the client showing the time saved and the data in their Airtable base.  
 
-**One honest limitation:** The automations are only as reliable as the platforms they connect to. API changes, rate limits, or platform upgrades can break a flow, and when that happens, someone needs to notice and fix it. I’ve learned to build in basic monitoring—sometimes just a daily email summary of submissions—and to charge a retainer specifically for that upkeep. It’s a trade-off: the less hands-on maintenance you build in, the more likely something will silently stop working until you notice the drop in results.
+**Tools and numbers:**  
+- Python 3.11 with pandas and requests libraries.  
+- Airtable API, which I access via the `airtable-python-wrapper` package.  
+- AWS Lambda (free tier) for hosting, costing $0.  
+- I bill clients based on the number of source files processed – $25 per file, with a minimum of two files per month.  
 
-If you’re comfortable poking around API docs or experimenting with visual workflow builders, this is one of the few side hustles where the bulk of the work happens upfront, and the ongoing time commitment can be minimal. The key is picking a pain point that repeats monthly for your target clients, building a solution that handles it without daily oversight, and pricing it so the client sees clear value and you’re compensated for the initial build time.
+**Limitation:** The biggest trade‑off is the initial learning curve; I spent around 30 hours mastering the API integrations and debugging edge cases before the first client payment arrived, which delayed my first payout. This upfront time investment is a necessary cost for reliability.  
+
+By keeping the workflow scripted and using free cloud services, I maintain a low overhead while delivering consistent value, making this automation side hustle sustainable over the long term.
