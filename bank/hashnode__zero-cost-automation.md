@@ -1,80 +1,50 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: My $0 Stack
+# Zero-Cost Automation: My Free-Tool Stack for Online Earnings
 
-I used to pay $29 a month for a workflow tool that moved form submissions into a spreadsheet and sent a Slack message. I canceled it after I rebuilt the same pipeline for zero dollars using tools I already had access to. The replacement has run for over a year without a missed trigger.
+I automate parts of my online earning system using only free tools. I have not paid for a subscription to run these workflows. The setup relies on combining services with generous free tiers so that data moves between them without manual copying.
 
-Here is how I approach zero-cost automation, the specific stack I use, and where it breaks down.
+Here is the stack I use and the exact workflow I built with it.
 
-## The rule I follow
+## The tools
 
-Before I automate anything for free, I ask one question: does this task run on a schedule or react to an event? 
+- **Google Forms** — intake form with unlimited submissions.
+- **Google Sheets** — destination for form responses; acts as the database.
+- **Google Apps Script** — free serverless scripting environment attached to the sheet.
+- **Airtable free plan** — stores up to 1,000 records per base; used as a lightweight CRM.
+- **GitHub Actions free tier** — runs scheduled jobs on public repositories within the monthly compute allowance.
+- **Make free tier** — connects apps with up to 1,000 operations per month.
 
-- **Scheduled tasks** (run every day, every hour, every Monday) fit well in cron-based tools.
-- **Event-based tasks** (new email, new spreadsheet row, new GitHub issue) fit well in trigger-based tools.
+None of these require a credit card to start.
 
-If the task does not happen at least once a week, I do not automate it. The setup time costs more than the manual work.
+## The workflow: form lead to outreach task
 
-## My zero-cost stack
+I use this to capture inbound interest and turn it into a follow-up task without touching the data twice.
 
-I combine three layers depending on what the job needs.
+**Step 1: Build the intake.**  
+Create a Google Form with fields for name, email, website, and budget range. Set the response destination to a new Google Sheet. Every submission lands as a new row.
 
-### 1. GitHub Actions for scheduled scripts
+**Step 2: Add the watcher script.**  
+Open the sheet, go to Extensions > Apps Script, and paste a script that triggers on form submit. The script reads the new row, formats a short message, and sends a POST request to Airtable’s API to create a record in a leads base. It also sends an email notification to me using GmailApp. The entire script is under 60 lines and runs on Google’s servers for free.
 
-GitHub Actions gives 2,000 free minutes per month for private repositories. That is enough for a small Python script to run daily or hourly without touching a credit card.
+**Step 3: Schedule the cleanup.**  
+I use a GitHub Actions workflow file that runs once daily. It checks the Airtable base for records older than seven days with no status update and moves them to a "cold" view. This keeps the active base under the 1,000-record free limit.
 
-I keep a private repo called `automation-scripts`. Inside, there is a `.github/workflows/` folder with a YAML file that looks like this:
+**Step 4: Route approved leads.**  
+When I change a record’s status to "approved" in Airtable, a Make scenario watches for that change. It sends the lead’s details to my email drafts folder and logs the handoff in a separate sheet. I review and send the outreach manually.
 
-```yaml
-name: Daily Report
-on:
-  schedule:
-    - cron: '0 9 * * *'
-jobs:
-  run:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      - name: Set up Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: '3.11'
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-      - name: Execute script
-        run: python send_reminder.py
-        env:
-          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
-```
+## Numbers I track
 
-The script reads a CSV of unpaid invoices, filters anything older than 14 days, and sends an email through an SMTP server. GitHub handles the server, the uptime, and the scheduling. My only cost is the time I spent writing the script.
+- Form submissions: unlimited on the free tier.
+- Airtable records: capped at 1,000 per base, which is why the daily cleanup matters.
+- Make operations: 1,000 per month on the free plan; my scenario uses roughly 40 per month.
+- Apps Script execution time: stays well under the daily free quota because each trigger processes one row.
+- Setup time: about two hours the first time; under ten minutes to duplicate for a new offer.
 
-### 2. n8n self-hosted for visual workflows
+## The honest limitation
 
-When I need a visual builder instead of code, I run n8n in Docker on an old laptop that sits on my home network. The community edition is free and open source.
+Free tiers mean you do not get priority support, and if a service changes its free limits or bans your account, the automation breaks with no recourse. I keep a manual spreadsheet backup of all leads so a single platform change cannot erase the pipeline.
 
-One workflow I run watches a Google Sheet for new rows. When a row appears, n8n:
-1. Reads the customer name and email.
-2. Checks if the email domain matches a blocklist.
-3. Sends a welcome email through an SMTP node.
-4. Adds a row to a second Google Sheet marked "processed."
+## How to start
 
-Because it is self-hosted, there are no execution limits. The trade-off is that if the laptop loses power or the Docker container crashes, the workflow stops until I restart it.
-
-### 3. Google Apps Script for in-app triggers
-
-For tasks that live entirely inside Google Workspace, I use Google Apps Script. It runs on Google's servers and is triggered by events inside Sheets, Forms, or Calendar.
-
-I have a script bound to a Google Form that captures support requests. On form submit, the script:
-- Reads the form response.
-- Creates a folder in Google Drive named after the requester.
-- Saves any file attachments to that folder.
-- Sends a confirmation email using `MailApp.sendEmail()`.
-
-The entire setup took one afternoon and costs nothing beyond a standard Google account.
-
-## A concrete example: invoice follow-up
-
-This is the exact flow I run every Monday morning:
-
-1. A Python script connects to a shared Google Sheet via
+Pick one repetitive task in your earning system—form intake, link tracking, or social posting—and map the data movement between two free tools. Build the trigger first, test it with one submission, then add the second tool. Expand only after the first connection runs without errors for a full cycle.
