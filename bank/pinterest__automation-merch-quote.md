@@ -1,31 +1,19 @@
 # Automation merch quote
 
-# Turning Automation Quotes into Passive Merch Income
+# Automation Merch Quote: Crafting a Timeless Message for Your Brand
 
-I’ve been selling quote-based merchandise on autopilot for several years, and the framework I use stays useful regardless of when you read this. The goal is simple: take a resonant line about productivity, technology, or work ethic, pair it with a clean design, and let the platform handle printing, shipping, and customer service. What follows is the evergreen process I follow, the specific tools I rely on, the numbers that matter, and the one honest trade-off I’ve learned to live with.
+I begin by distilling the core benefit of my automation system into a short, memorable phrase. I aim for eight words or fewer, each word no longer than five characters, so the text stays crisp on a 12‑inch garment. Examples I have used include “Work smarter, not harder” and “Automation that saves time and money.”  
 
-### The Quote-to-Product Workflow
+Next, I select a typeface that remains clear at small sizes. I open Adobe Illustrator and create a new document sized 12 × 12 inches at 300 dpi. I set the text height to 24 pt using Montserrat Bold, which provides strong legibility even when the print area shrinks to 8 inches wide.  
 
-1. **Research the angle, not the trend**  
-   I keep a running list of 30+ evergreen themes: “work smarter, not harder,” “automation frees time for what matters,” “small daily steps,” etc. I don’t chase what’s viral this week; I ask whether the phrase would still make sense five years from now. If it does, it stays.
+I then test contrast by pairing a pure white background (#FFFFFF) with black text (#000000). The resulting contrast ratio is 21:1, comfortably above the WCAG AA minimum, ensuring the quote reads well on both light and dark fabrics.  
 
-2. **Drafting and testing**  
-   For each theme, I write three variations. I keep the wording tight—under 12 words usually—and remove any filler. I then run these through a basic A/B test on a low-cost listing, tracking which version gets the higher click-through rate. The winner gets the full design treatment.
+After the typography is locked, I generate a mockup. I set the canvas to 14 × 14 inches, add a 0.5‑inch bleed, and center the text both horizontally and vertically. I place the quote within a 10‑inch square to preserve margin space for stitching.  
 
-3. **Design execution**  
-   I use a vector-based tool for the typography and a single accent element (a subtle gear, a clean line, or minimalist sun). I keep the canvas at the platform’s base resolution (typically 4500×5400 pixels for standard merch) so the file is ready upload without resizing. No stock-image layers, no complex composites—just type and one graphic shape.
+For export, I save the design as a PNG at 300 dpi for print‑on‑demand services such as Printful, and as an SVG for vector‑cutting platforms like Cricut. The file size stays under 5 MB, which keeps upload times short while preserving sharp edges.  
 
-4. **Listing and automation**  
-   I input the final artwork, write a description that repeats the quote naturally and includes two search-friendly tags, and set the price using a simple formula: base cost × 2.5, rounded to the nearest dollar. I’ve found that this markup covers platform fees, leaves room for occasional discounts, and keeps the profit margin predictable. The publishing step takes under five minutes per design.
+My workflow also includes a quick readability check: I print a 4 × 4 inch sample on standard printer paper, hold it at arm’s length, and verify that each word is distinct. If any letter blurs, I reduce the kerning by 5 % or increase the font size by 2 pt.  
 
-### Numbers I Track
+**Limitation or trade‑off**: Using a high‑contrast black‑on‑white scheme limits the color palette, which can make it harder to match the quote with existing brand colors without sacrificing readability. I mitigate this by creating a secondary version with a muted background shade (e.g., #F5F5F5) and a dark gray text (#333333), but this reduces the contrast ratio to 13:1, still acceptable for most applications.  
 
-- **Profit per unit:** I aim for at least $5 after the base cost and platform fees. If a design falls below that, I either adjust the price or retire it.
-- **Design cycle time:** From quote selection to live listing, I average about 20 minutes per design. The bulk of that time is in the initial research and drafting; the technical setup is rapid.
-- **Inventory turn:** Because the platform handles fulfillment, I don’t hold stock. I track how many days pass between a design going live and the first sale. If 60 days pass without a sale, I replace the design. This keeps the catalog fresh without requiring inventory management.
-
-### The Honest Limitation
-
-The trade-off is that evergreen means *less* immediate buzz. A phrase that feels timely today may feel dated in a year, and the automated system I rely on doesn’t predict shifts in language or culture—it simply reflects what I put in. I accept that some designs will underperform simply because the phrasing didn’t age as well as I hoped. The solution is volume: I keep a pipeline of 20+ active listings, knowing that a few will consistently outpace the rest, and the rest provide occasional passive income without demanding active management.
-
-If you’re looking to set up a similar system, the core habits are: maintain a long-term theme list, test three variations before committing to a full design, and use a consistent profit formula so each new listing starts from a predictable financial baseline. The mechanics stay the same whether you’re launching your first design or your fiftieth.
+By following these concrete steps—defining a concise message, choosing a legible font at 24 pt, ensuring a contrast ratio above 21:1, setting a 14‑inch canvas with 0.5‑inch bleed, and exporting PNG (300 dpi) or SVG—I produce a timeless automation merch quote that works consistently across print‑on‑demand and vector‑cutting channels.
