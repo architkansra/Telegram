@@ -1,53 +1,51 @@
 # AI agent workflows
 
-# Building AI Agent Workflows That Run Without Babysitting
+# Building Reliable AI Agent Workflows: My Step-by-Step Approach
 
-The first agent I built sent the same email to a client three times in one hour. It had no memory of what it had already done, no cap on retries, and no way for me to stop it mid-loop. I learned that an agent is not just a prompt with a fancy name. It is a state machine that happens to use a language model for decision-making.
+I stopped treating LLMs as chatbots and started treating them as workers on an assembly line. The first agent I built had access to a customer database and a refund API. It processed a return correctly once, then issued a full refund for a damaged item because the customer used the word "broken" in a subject line. That taught me the difference between a prompt and a workflow.
 
-Here is how I structure agent workflows now, the tools I use, and where they still break down.
+An agent workflow is not a single model call. It is a sequence of discrete steps where one agent's output becomes another agent's input, with guardrails, retries, and sometimes a human in the middle. Here is how I build them, the stack I use, and where they break down.
 
-## What I mean by an agent workflow
+## The anatomy I follow
 
-To me, an agent workflow is a loop with four parts:
+Every agent workflow I ship follows the same loop:
 
-1. **Plan**: The model decides what to do next based on the current state.
-2. **Act**: It calls a tool—search, database write, email send, code execution.
-3. **Observe**: It reads the tool output and updates its memory.
-4. **Reflect**: It decides whether the goal is met, whether to try a different tool, or whether to hand off to a human.
+1. **Trigger** – An event starts the process: a webhook, a scheduled job, or a message in a queue.
+2. **Classifier** – A small model routes the input to the correct path. It does not solve the problem; it only decides which specialist handles it.
+3. **Specialist agents** – Each agent has one job: extract entities, search a knowledge base, draft a response, or call an external API.
+4. **Reviewer** – A separate agent checks the output for policy violations, hallucinations, or missing data before anything is sent to a user.
+5. **Sink** – The final result is delivered: an email, a database row, a Slack message, or a task assigned to a person.
 
-If any of those steps is missing, you do not have an agent. You have a script that occasionally hallucinates.
+If any step fails, the workflow retries up to three times with exponential backoff. On the fourth failure, it escalates to a human queue.
 
-## The stack I use
+## My actual stack
 
-I keep the stack boring so I can debug it at 2 a.m.
+I use Python as the orchestration layer. For agent coordination I use LangGraph because it lets me define cycles and conditional edges explicitly rather than hoping a model figures out the order on its own.
 
-- **Orchestration**: LangGraph or CrewAI. I prefer LangGraph when I need explicit control over state transitions and cycles. CrewAI works well when I want role-based agents with less boilerplate.
-- **LLM access**: A provider with function-calling and structured output. I set `temperature` to `0` for tool-selection steps and `0.7` only for creative writing steps.
-- **Memory**: A vector store (Pinecone or pgvector) for long-term context, plus a simple SQLite table for short-term conversation state.
-- **Scheduling and triggers**: n8n or Temporal. I use n8n for webhook-triggered workflows and Temporal when I need durable execution across retries and timeouts.
-- **Observability**: LangSmith or Helicone. I trace every tool call so I can see exactly where the agent went off the rails.
+- **LLM provider:** OpenAI API (GPT-4o for complex reasoning, GPT-4o-mini for classification)
+- **Vector memory:** Pinecone, with 1536-dimensional embeddings from `text-embedding-3-small`
+- **Task queue:** Redis with RQ for retries and visibility
+- **Notifications:** Slack incoming webhooks and SendGrid for email
+- **Observability:** LangSmith for tracing each agent's input, output, and token usage
 
-## A concrete workflow: research and draft
+Typical parameters I set:
+- Temperature: `0.2` for extraction and review agents, `0.7` for drafting agents
+- Max tokens: `4000` for drafting, `500` for classification
+- Retry limit: `3`
+- Timeout per agent call: `30` seconds
 
-This is a workflow I run weekly. It takes a topic, finds source material, summarizes it, and drafts a newsletter outline.
+## A concrete workflow: support ticket triage
 
-**Step 1: Parse the request**
-Input: a topic string. Output: a structured plan with three sub-queries. I limit this step to one LLM call with a hard token cap of 500.
+This is the workflow I run in production for a SaaS product. It handles inbound support emails.
 
-**Step 2: Search and retrieve**
-For each sub-query, the agent calls a search tool. I run these in parallel but cap concurrency at three to avoid rate limits. Each search returns the top five results. I store URLs and snippets in the vector store.
+**Step 1: Ingest.**  
+An inbound email hits a webhook. The parser strips signatures and quoted replies, leaving only the customer's message. I store the raw text and metadata in PostgreSQL.
 
-**Step 3: Read and extract**
-The agent opens the three most promising pages (based on a relevance score from the vector store) and extracts key facts. I use a headless browser tool with a 15-second timeout per page. If a page does not load, the agent skips it and logs a warning rather than crashing.
+**Step 2: Classify.**  
+A `GPT-4o-mini` agent reads the message and returns JSON with `category` (billing, technical, feature-request, spam), `priority` (low, medium, high), and `sentiment` (positive, neutral, angry). If confidence is below 0.8, it goes straight to a human.
 
-**Step 4: Draft and critique**
-One agent writes the outline. A second agent, prompted as an editor, reviews it and returns a list of required changes. If the editor finds more than two issues, the writer revises. I cap revision cycles at three. After that, the workflow pauses for human review.
+**Step 3: Retrieve.**  
+A retrieval agent searches Pinecone for the three most relevant help-document chunks based on the ticket text. It appends those chunks to the context window for the next agent.
 
-**Step 5: Publish**
-The final draft goes to a content management system via API. I require a manual approval click before the API call fires.
-
-Total cost per run: roughly $0.40 to $0.80 in LLM tokens, depending on source length. Total runtime: four to eight minutes.
-
-## Guardrails I never skip
-
-- **
+**Step 4: Draft.**  
+A drafting agent writes a response using the retrieved documents as source material. It
