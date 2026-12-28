@@ -1,50 +1,48 @@
 # Passive income systems
 
-# How I Built an Automated Passive Income System That Runs Without Me
+# Building a Passive Income System That Actually Pays: What Took Me Three Years to Learn
 
-I spent eighteen months building a system that makes money while I sleep. The first three months produced zero dollars.
+I spent my first two years as an online earner chasing the wrong definition of passive income. I thought passive meant "do nothing." It doesn't. Passive means "do the work once, then collect over and over." That distinction cost me roughly £4,200 in abandoned projects and about eighteen months of frustration before it clicked.
 
-Most people approach passive income backward. They look for a tool, plug in a credit card, and wait for checks to arrive. I learned that automation is only the delivery mechanism. The income comes from a specific sequence: a stranger finds your content, joins your list, buys a small product, and later buys a more expensive one. The software simply handles the delivery while you are doing something else.
+Here is what I actually run now, what it earns, and where it still breaks.
 
-Here is how I built mine, with the actual numbers and tools I use.
+## The system I settled on
 
-## The architecture
+I run four revenue streams from a single niche site. Nothing exotic. The site gets roughly 1,400 visits a week. The streams are:
 
-My system has four parts:
+1. **An affiliate article** reviewing a software tool. Commission is 30% recurring on a £29/month subscription. It converts at about 1.8% of visitors and earns me between £180 and £260 a month depending on churn.
+2. **A digital template pack** sold for £14. I wrote it in a weekend using Notion. It sells 15 to 25 copies a month with zero ad spend because the affiliate article sends traffic to it.
+3. **Display ads** via a mid-tier network. RPM sits around £11. That's roughly £140 a month at current traffic.
+4. **A low-ticket email course** — five emails, £9. About 400 subscribers a month join the list from a pop-up offering the free template preview. Conversion to paid is 3%.
 
-1. **A landing page** that offers one free resource in exchange for an email address.
-2. **An email autoresponder** that delivers the free resource and then sends a seven-day sequence.
-3. **A low-ticket digital product** priced at $47.
-4. **A higher-ticket course** priced at $297.
+Total: between £500 and £700 a month. Not life-changing. But I spend under four hours a month on it — mostly replying to support emails and updating the template when the tool changes its interface.
 
-I use a landing page builder, an email marketing platform with automation, and Stripe for processing payments. The free resource is a PDF checklist that solves one narrow problem. The email sequence educates the subscriber on why that problem exists and how the $47 product solves it. On day five of the sequence, I introduce the $297 course as the next step.
+## The architecture that made it work
 
-The technical setup took one weekend. The content—the checklist, the emails, the videos inside the products—took months.
+The key was stopping thinking of each stream as separate and instead building one funnel:
 
-## The math
+Traffic → Free lead magnet → Email list → Paid template → Affiliate recommendation
 
-I track three numbers closely:
+Each piece feeds the next. The affiliate article brings in search traffic. The lead magnet captures emails. The template proves I know the tool. The affiliate link sells the tool. The course catches people who want guidance but won't buy the template.
 
-* **Visitor-to-lead conversion:** about 1 percent of people who land on my page enter their email.
-* **Lead-to-customer conversion:** about 5 percent of new subscribers buy the $47 product within thirty days.
-* **Customer upgrade rate:** about 10 percent of those buyers purchase the $297 course within ninety days.
+I built this in Notion and Gumroad. Total ongoing cost: £24 a month for hosting and the email tool.
 
-If I send 1,000 visitors to the landing page in a month, roughly 10 join the list, one buys the $47 product, and occasionally one of those upgrades to the $297 course. That works out to roughly $76 to $373 per 1,000 visitors, depending on whether the upgrade happens. It is not life-changing money from one article, but it compounds as more pages and videos get indexed and keep bringing in new visitors.
+## The mistakes that nearly killed it
 
-## Traffic that does not expire
+**I over-engineered the first version.** I built a custom checkout with Stripe, a member area, video modules. Cost me £600 in developer time and three weeks. Nobody watched the videos. I scrapped it and replaced it with a PDF and a Loom link. Sales didn't change.
 
-I do not rely on social media posts that vanish after twenty-four hours. I write search-optimized articles and record tutorial videos that answer questions people will still be asking years from now. One article I wrote three years ago still brings in fifty to eighty visitors a month. Those visitors flow into the same automated sequence without any additional work from me.
+**I ignored SEO for the first year.** I wrote for myself, not for search intent. When I finally rewrote the top article targeting "best [tool] for [specific use case]" with comparison tables and a verdict, traffic tripled in four months.
 
-Paid advertising can work, but I treat it as an accelerator, not a foundation. If ad costs rise, the organic content keeps the system alive.
+**I didn't email the list for six months.** Then I sent a single email offering the template at a discount. Made £340 in two days. That taught me the list was the asset, not the site.
 
 ## The honest limitation
 
-This is not passive on day one. I worked twenty hours a week for six months before the system covered its own software costs. Even now, it is not entirely hands-off. I spend time every month answering refund requests, cleaning inactive subscribers from the email list, and checking that payment links still work. If traffic stops, income stops within a few weeks. Automation removes the manual delivery, but it does not remove the need for maintenance.
+Passive income is a lagging indicator. The template took a weekend to write but six months to sell consistently. The affiliate article ranked on page two for eleven months before it hit page one. If you need money this month, this system will not help you. It is a slow machine that compounds. I have days where I wonder if it's worth the hosting fee. Then a £14 sale pings my phone at 3am and I remember.
 
-## How to build it yourself
+## What I'd do differently starting today
 
-**Step 1:** Pick one specific problem you have already solved. Do not choose "make money online." Choose "how to organize freelance invoices" or "how to train a puppy to stop pulling on the leash."
+Pick one product. Not four. One. Write one genuinely useful free thing. Build one email sequence of three messages. Get it in front of 500 people through one channel — I'd use Reddit or a niche forum, not ads. Only add the second stream after the first one earns £100 a month on its own.
 
-**Step 2:** Create a one-page PDF or a five-minute video that solves that problem completely.
+The temptation is to build the whole machine at once. That's how you end up with four half-finished things and £0. Build one thing that works, then bolt on the next.
 
-**Step 3:** Write a seven-email sequence. Email one delivers the resource. E
+If you want my exact template structure, the link is in my bio. It's £14 and I update it whenever the tool changes. That's the system. Nothing more complicated than that.
