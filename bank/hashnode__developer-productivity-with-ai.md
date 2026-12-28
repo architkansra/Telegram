@@ -1,45 +1,60 @@
 # Developer productivity with AI
 
-# My AI-Assisted Developer Workflow
+# How I Use AI to Ship Code Faster Without Losing Context
 
-I keep three panes open on my screen: my editor, a terminal, and an AI chat window. The chat window is not there to write my code for me. It is there to remove the friction between an idea and a working implementation.
+I used to spend the first hour of every coding session writing boilerplate: setting up interfaces, mocking API responses, and wiring up dependency injection. That changed when I stopped treating AI as a code generator and started treating it as a pair programmer with a very fast typing speed.
 
-Here is how I use it, what I have measured, and where it falls short.
+Here is the workflow I have used across three different codebases.
 
-## 1. Boilerplate and scaffolding
+## 1. I describe the interface before I write the implementation
 
-When I start a new feature, I used to spend the first thirty minutes copying files, renaming components, and wiring up imports. Now I describe the structure I want and let the AI generate the skeleton.
+Before I open a new file, I write a short spec in a comment block:
 
-Example: I needed a React form with client-side validation, a loading state, and an error boundary. Instead of writing the wrapper code by hand, I prompted the AI with the exact props and validation rules. It produced a component in about forty seconds. I then spent ten minutes cleaning up the naming and removing unused imports.
+```typescript
+// Input: user ID, date range
+// Output: filtered transaction list sorted by date
+// Error: throw NotFoundError if user does not exist
+```
 
-I track this loosely. A standard CRUD endpoint that used to take me forty minutes from empty file to first successful request now takes me roughly eight to twelve minutes. The time I save goes into thinking about edge cases instead of typing the same imports for the tenth time this week.
+I feed that comment to GitHub Copilot and ask it to generate the function signature and JSDoc. This takes about 30 seconds. The important part is that I edit the signature myself before accepting any implementation. If the AI suggests a parameter name that does not match our domain language, I change it. This keeps the codebase consistent and prevents me from blindly accepting naming conventions that clash with existing code.
 
-Tools I use for this: GitHub Copilot for inline completion inside the editor, and Cursor for multi-file edits where I need the AI to touch three files at once.
+## 2. I use AI for test scaffolding, not test logic
 
-## 2. Decoding error messages
+Writing tests used to feel like a tax on feature work. Now I write the happy-path test by hand, then ask the AI to generate edge cases:
 
-Stack traces are still the fastest way to waste an afternoon. When I hit an obscure error—say, a `ModuleNotFoundError` inside a Docker container or a CORS mismatch in a production build—I paste the full trace into the AI chat along with the relevant file paths.
+- empty input array
+- null values in nested objects
+- rate-limit response from upstream API
 
-I do not ask it to fix the code yet. I ask it to explain what the error means in the context of my stack. Once I understand the mechanism, I ask for two or three possible fixes and pick the one that matches my architecture.
+I review every generated test case. About one in five contains an incorrect assertion or imports a mock that does not exist in our project. I delete those and keep the rest. This step typically saves me 15 to 20 minutes per feature.
 
-This cut my average debugging time on unfamiliar errors from about two hours down to twenty minutes. The key is that I never copy-paste the suggested fix directly into production. I use it as a hypothesis, then verify it against the official documentation.
+## 3. I refactor with multi-file context
 
-## 3. Writing tests I would otherwise skip
+When I need to rename a service across five files, I open Cursor with the relevant folder indexed. I type:
 
-I am honest: I used to skip writing tests for utility functions because setting up the mocks felt tedious. Now I paste the function into the AI and ask it to generate five test cases, including one happy path and four edge cases.
+```
+Rename PaymentProcessor to TransactionHandler and update all imports, constructor calls, and test mocks.
+```
 
-For a date-formatting utility, it suggested cases for invalid timezones, leap years, null inputs, and strings that look like dates but are not. I reviewed them, adjusted two that did not match my business rules, and added them to my Jest suite.
+The tool proposes changes across 12 files. I review the diff file by file. I accept the import changes immediately, but I manually verify constructor calls because AI sometimes misses indirect instantiation through dependency injection containers. A refactor that used to take two hours now takes 25 minutes.
 
-The result is a test file I would not have written otherwise, and it caught a real bug during the next refactor when I changed how nulls were handled upstream.
+## 4. I keep a project context file
 
-## 4. Refactoring legacy code
+I maintain a single `AI_CONTEXT.md` file in the repository root. It contains:
 
-I inherited a module with deeply nested callbacks and no type safety. I asked the AI to convert it to async/await and add TypeScript interfaces. It produced a first pass that was about 80 percent correct.
+- Tech stack and version numbers
+- Common patterns (error handling, logging, validation)
+- Internal API endpoints and their response shapes
+- Naming conventions for variables, constants, and events
 
-The remaining 20 percent required my attention: it missed one error handler, renamed a variable inconsistently, and left an unused import. I reviewed every change in the diff before accepting it. The refactor took me ninety minutes instead of the four hours I estimated doing it manually.
+When I start a new chat session, I paste this file as context. This reduces hallucinated library names and prevents the AI from suggesting patterns that contradict our architecture. I update the file whenever we adopt a new library or deprecate an old one.
 
-My rule for refactoring with AI is simple: if I cannot explain what a changed block does, I do not merge it.
+## 5. I verify every suggestion against documentation
 
-## 5. Documentation and commit messages
+AI tools are confident about outdated API signatures. I have seen Copilot suggest a method that existed in a library two major versions ago but was removed in the current release. I never paste AI-generated code into a production branch without checking the official documentation for the exact version we use. This verification step adds about five minutes per complex suggestion, but it prevents debugging sessions that last hours.
 
-Writing good commit messages takes mental energy I would rather spend on code. I feed the AI a summary of the changes—files touched, behavior changed, tests added—and ask it to draft a conventional commit message. I edit it for tone and accuracy, but it saves me from
+## The honest trade-off
+
+Using AI this way makes me faster at writing code, but it also makes me slower at reading it. When I return to a file three months later, I sometimes struggle to remember why a particular helper function exists because I did not write every line myself. I mitigate this by writing detailed commit messages and keeping the `AI_CONTEXT.md` file current, but the cognitive gap remains.
+
+If you adopt this workflow, start with one file type—tests or boilerplate—and expand only after you trust the review process. The goal is not to let AI write your code. It

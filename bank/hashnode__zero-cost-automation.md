@@ -1,89 +1,56 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Running an Online Earning System on Free Tools
+# Zero-Cost Automation: How I Run Workflows Without Paying for SaaS
 
-I built my first automated income pipeline with exactly zero dollars in software costs. The only resource I spent was time, and the constraint forced me to learn how each piece actually works instead of relying on a polished dashboard.
+I started automating because I was tired of copying rows between spreadsheets by hand every Monday morning. I did not have a budget for subscription automation platforms, so I built a stack that costs exactly zero dollars per month and still runs while I sleep.
 
-Here is the stack I use, the specific workflow I run, and the trade-off you should accept before starting.
+## The Core Stack
 
-## The Free Stack
+I use four tools that require no credit card:
 
-I combine four tools that all have permanent free tiers:
+- **n8n** (self-hosted): A visual workflow engine I run inside Docker. It handles the logic, branching, and integrations.
+- **Python**: For anything n8n cannot do natively, such as parsing messy HTML or manipulating files.
+- **GitHub Actions**: For scheduled tasks that need to run in the cloud without a dedicated server. The free tier covers more minutes than I will ever use.
+- **Telegram Bot API**: For instant notifications. A bot token is free, and messages cost nothing.
 
-- **GitHub Actions**: 2,000 free minutes per month for public repositories. This is my scheduler and compute engine.
-- **Python 3**: Runs inside the Actions runner. I use `requests` for HTTP calls and `beautifulsoup4` for parsing HTML.
-- **Telegram Bot API**: Completely free. I use it as a notification channel because it delivers messages instantly and requires no email backend.
-- **Google Sheets**: Acts as a lightweight database and log. I append rows via the Sheets API so I have a history of what the automation found.
+## A Concrete Example: Price Monitor
 
-None of these require a credit card to start, and none of them expire after a trial period.
+Here is the exact workflow I use to watch a product page and alert me when the price drops below a threshold.
 
-## The Workflow: A Price-Drop Monitor
+### Step 1: Set up the host
+I run n8n on an old laptop that stays plugged in at home. I installed Docker, then launched n8n with a single `docker-compose.yml` file. The container maps port 5678 to my local network, and I access the editor through `http://localhost:5678`.
 
-I run a script that checks a product page every six hours and messages me on Telegram when the price falls below a threshold I set. This is useful for sourcing inventory, grabbing affiliate deals, or monitoring service costs.
+### Step 2: Create the workflow
+In the n8n editor, I built this sequence:
 
-### Step 1: Create the Telegram bot
+1. **Cron Trigger** – Fires every 30 minutes.
+2. **HTTP Request** – Fetches the target product page.
+3. **Code node** (JavaScript) – Extracts the price string using a regular expression and converts it to a number.
+4. **IF node** – Compares the extracted price against my threshold.
+5. **Telegram node** – Sends a message to my private chat if the condition is true.
 
-Message BotFather on Telegram, create a new bot, and save the API token. Then message your bot once so it knows your chat ID. You can retrieve the chat ID by calling `https://api.telegram.org/bot<TOKEN>/getUpdates` in a browser and looking for the `"chat":{"id":...}` field.
+The entire workflow took about twenty minutes to assemble. I did not write a backend server or manage API keys beyond the Telegram bot token.
 
-### Step 2: Set up the repository
+### Step 3: Get the Telegram token
+I messaged @BotFather on Telegram, created a new bot, and copied the API token into n8n’s credentials panel. I then started a chat with my bot so it had my chat ID. That is the only external account required.
 
-Create a private GitHub repository. Add a file named `monitor.py`:
+### Step 4: Test and leave it
+I triggered the workflow manually once to confirm the message arrived. Then I left the cron trigger active. It has run thousands of times without intervention.
 
-```python
-import os
-import requests
-from bs4 import BeautifulSoup
+## Numbers That Matter
 
-URL = os.environ["TARGET_URL"]
-THRESHOLD = float(os.environ["PRICE_THRESHOLD"])
-BOT_TOKEN = os.environ["TELEGRAM_TOKEN"]
-CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
+- **Monthly cost**: $0.00
+- **Check frequency**: Every 30 minutes
+- **Setup time**: Under one hour for the first workflow
+- **Maintenance time**: Roughly fifteen minutes per month, mostly updating Docker images
+- **Notification delay**: Usually under two seconds after the page changes
 
-def check_price():
-    headers = {"User-Agent": "Mozilla/5.0"}
-    response = requests.get(URL, headers=headers, timeout=30)
-    response.raise_for_status()
+## The Honest Limitation
 
-    soup = BeautifulSoup(response.text, "html.parser")
-    # Adjust the selector to match the site you are monitoring
-    price_element = soup.select_one(".price")
-    if not price_element:
-        send_telegram("Could not find price selector.")
-        return
+Because I host everything myself on hardware I own, I am the system administrator. If the laptop loses power, the home internet drops, or Docker stops, the automation stops too. There is no support ticket to file and no redundant server to fail over to. For personal projects, that trade-off is acceptable; for anything where a missed run costs money, I would not rely solely on a single home machine.
 
-    price_text = price_element.get_text(strip=True).replace("$", "").replace(",", "")
-    price = float(price_text)
+## Why This Scales
 
-    if price <= THRESHOLD:
-        message = f"Price alert: ${price} (target: ${THRESHOLD})\n{URL}"
-        send_telegram(message)
-    else:
-        print(f"Current price ${price} is above threshold.")
+Once the first workflow exists, adding another is mostly copy-and-paste. I use the same stack to back up files, sync contact lists, and archive web pages. The tools do not charge per task, so there is no penalty for running ten workflows instead of one. The only real constraint is my own time and the uptime of the machine running them.
 
-def send_telegram(text):
-    api_url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
-    payload = {"chat_id": CHAT_ID, "text": text}
-    requests.post(api_url, json=payload, timeout=30)
-
-if __name__ == "__main__":
-    check_price()
-```
-
-### Step 3: Configure the schedule
-
-Create `.github/workflows/monitor.yml`:
-
-```yaml
-name: Price Monitor
-on:
-  schedule:
-    - cron: '0 */6 * * *'
-  workflow_dispatch:
-
-jobs:
-  run:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Set up Python
-        uses
+If you want automation without a monthly bill, the path is straightforward: host a free

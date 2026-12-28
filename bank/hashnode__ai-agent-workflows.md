@@ -1,59 +1,79 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows
+# How I Build AI Agent Workflows That Run Without Babysitting
 
-I built my first autonomous agent workflow because I was tired of copying data between dashboards. The setup was simple on paper: a language model, a few tools, and a loop. In practice, it spent forty-five minutes spinning in circles before I added guardrails. After running these systems for internal tools, I have settled on a repeatable pattern that balances flexibility with control.
+I started using AI agents to automate a research digest. The first version crashed halfway through every run. The second version cost more than the writer I was trying to replace. After a few broken executions, I settled on a pattern that works.
 
-## What an agent workflow is
+Here is the framework I use, with the exact pieces I plug in and the one trade-off I accept.
 
-An agent workflow is not just a prompt chain. It is a system where a language model decides which tools to call, interprets the results, and decides whether to continue or stop. I separate this from static pipelines by one rule: the model can change the execution path based on output it has not seen before.
+## What I mean by an agent workflow
 
-## My standard architecture
+An agent workflow is not a single prompt. It is a loop where a model decides the next step, calls a tool, reads the result, and decides again until the goal is met or a limit is hit.
 
-I use three roles in every workflow:
+I separate the system into four layers:
 
-1. **Planner** – breaks the goal into discrete steps and assigns tools to each step.
-2. **Executor** – calls the tools and returns raw output without interpreting it.
-3. **Verifier** – checks the output against constraints before accepting it as complete.
+1. **Orchestrator** — the model that plans and routes.
+2. **Workers** — smaller prompts that do one job each, such as search, summarize, or format.
+3. **Memory** — a place to store context so the agent does not forget what it already did.
+4. **Guardrails** — hard limits on steps, cost, and time so a run cannot spiral.
 
-The loop runs until the verifier returns a pass signal or a step limit is reached.
+## My four-step build process
 
-### Tools I use
+### Step 1: Define the goal and the stop condition
 
-- **Language**: Python 3.11+
-- **Model API**: OpenAI or Anthropic, accessed through their official SDKs
-- **Orchestration**: LangChain or LangGraph for state management
-- **Vector memory**: Chroma or Weaviate for document retrieval
-- **Short-term state**: Redis for conversation history and intermediate results
-- **Deployment**: Docker containers behind a simple API gateway
+Before I write any code, I write down the exact output and the exact moment the agent should stop.
 
-## A concrete example
+Bad goal: "Research this topic."
+Good goal: "Find three recent sources on the topic, summarize each in under 100 words, and output a markdown table with title, URL, and one-sentence takeaway. Stop after five search attempts or after three successful summaries."
 
-Here is a workflow I use for processing unstructured customer requests into structured tickets.
+I also set a maximum number of loop iterations. I usually cap it at ten. Without this, an agent can keep refining forever and burn through tokens.
 
-**Step 1: Define the schema.**  
-I specify the output fields upfront: ticket ID, category, priority, and summary. The verifier rejects any response missing these fields.
+### Step 2: Pick the tools
 
-**Step 2: Set model parameters.**  
-- Planner: temperature 0.3, max tokens 1024  
-- Executor: temperature 0.0, max tokens 2048  
-- Verifier: temperature 0.1, max tokens 512
+I use a small, repeatable stack:
 
-**Step 3: Limit the loop.**  
-I set a hard cap of ten iterations. If the verifier does not pass by then, the workflow escalates to a human queue. This prevents infinite loops and runaway API costs.
+- **Orchestration:** LangChain or CrewAI, depending on whether I need fine-grained control (LangChain) or a faster role-based setup (CrewAI).
+- **Search:** Serper or Tavily for web results.
+- **Memory:** Supabase or a simple JSON file for short-term context.
+- **Runner:** A Python script executed by a cron job or a lightweight serverless function.
 
-**Step 4: Add tool descriptions.**  
-Each tool gets a strict JSON schema and a one-sentence description. Vague descriptions cause the model to guess parameters; exact schemas reduce failed calls by roughly 60 percent in my experience.
+I keep the stack boring. The more moving parts, the more places for an agent to get stuck.
 
-**Step 5: Log every turn.**  
-I write planner output, tool calls, raw results, and verifier decisions to a structured log. When a ticket comes out wrong, the log usually shows exactly which step introduced the error.
+### Step 3: Build the plan-act-observe loop
 
-A single run typically takes 18 to 45 seconds and costs between $0.08 and $0.15 in API tokens, depending on document length.
+Every agent I build follows the same loop:
 
-## The honest limitation
+1. **Plan:** The orchestrator reads the goal and memory, then picks the next worker.
+2. **Act:** The worker runs a tool, such as a search API or a summarization prompt.
+3. **Observe:** The result goes back into memory.
+4. **Decide:** The orchestrator checks if the goal is met. If not, it returns to step 1.
 
-Agent workflows are non-deterministic. The same input can produce different tool sequences on different runs, which makes debugging and regression testing harder than with traditional code. I mitigate this with strict schemas and iteration caps, but I cannot eliminate variance entirely. If your use case requires byte-for-byte identical output every time, a deterministic script is the better choice.
+Here is a simplified version of the loop I write:
 
-## What to start with
+```python
+max_steps = 10
+step = 0
+memory = []
 
-If you are building your first agent workflow, start with one tool and one verifier. Add a planner only after the loop works reliably. More agents mean more failure modes, not more intelligence.
+while step < max_steps:
+    next_action = orchestrator.decide(goal, memory)
+    
+    if next_action == "FINISH":
+        break
+    
+    result = worker.execute(next_action)
+    memory.append(result)
+    step += 1
+
+return format_output(memory)
+```
+
+I add a try/except block around every tool call. If a search API fails, the agent logs the error and tries a different worker instead of hanging.
+
+### Step 4: Add guardrails before you deploy
+
+I never let an agent run unattended without three limits:
+
+- **Step cap:** Ten iterations maximum.
+- **Cost cap:** I track token usage per run and kill the job if it passes a dollar threshold I set in advance.
+- **Human gate:** For anything that sends email, writes to a database, or publishes content, I require an approval step. The agent drafts
