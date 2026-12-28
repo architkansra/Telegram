@@ -1,4 +1,3 @@
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-28T03:22:45Z"}
 {"type": "campaign_join", "id": "devto", "work": "devto", "detail": "campaign topic: AI has made building cheap. So why are startups st", "ts": "2026-12-28T03:22:55Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-28T03:23:24Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-28T03:23:50Z"}
@@ -398,3 +397,4 @@
 {"type": "ready_slot_stale", "id": "hashnode", "work": "hashnode", "detail": "slot content purana ho chuka - discard, fresh generate: Free Coffee for Anyone Who Doesn't Ask [discuss]", "ts": "2026-12-28T07:25:51Z"}
 {"type": "poster_tick", "id": "hashnode", "work": "hashnode", "detail": "poster tick 1/6", "ts": "2026-12-28T07:25:51Z"}
 {"type": "poster_tick", "id": "telegram_channel", "work": "telegram_channel", "detail": "poster tick 2/6", "ts": "2026-12-28T07:26:30Z"}
+{"type": "poster_tick", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "poster tick 3/6", "ts": "2026-12-28T07:26:34Z"}
