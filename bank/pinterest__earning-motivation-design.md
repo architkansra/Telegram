@@ -1,52 +1,66 @@
 # Earning motivation design
 
-# Designing Earning Motivation: What Keeps People Coming Back to Make Money
+# Designing Earning Motivation That Actually Keeps You Showing Up
 
-I've built three small earning dashboards over the past few years — a freelance gig tracker, a content site with contributor payouts, and a micro-task marketplace. The first two failed to retain earners. The third still runs. The difference wasn't the pay rate. It was how the motivation was designed into the interface.
+I run three small income streams alongside my day job: a print-on-demand shop, a Notion template store, and a niche blog with affiliate links. The combined monthly revenue is modest but real, and the single biggest reason any of them survived past month three was not a better strategy or a new tool. It was a motivation design I borrowed from habit research and adapted for money work.
 
-Here's what actually worked.
+Here is what I built and what I would tell anyone starting from zero.
 
-## The Problem With Pay-Per-Task Interfaces
+## The core problem with earning motivation
 
-Most earning platforms show one number: your balance. You do work, the number goes up slowly, and you stare at it. That's it. No progress cues, no milestones, no reason to return tomorrow beyond raw money.
+Most people treat motivation as a feeling. They wait to feel inspired, then work, then feel nothing, then stop. I did this for two years. The fix was to stop chasing feelings and instead design a system where the next action is always obvious and slightly rewarding.
 
-I tracked this on my first dashboard. Users who logged in three days in a row had a 71% chance of coming back on day four. Users who logged in once, saw their balance, and left had a 12% chance. The gap wasn't pay — it was whether the interface gave them a reason to care about the next session.
+The system has three layers: a visible scoreboard, a tiny daily floor, and a weekly review with a specific format.
 
-## Four Motivation Layers That Actually Retained Earners
+## Layer one: the visible scoreboard
 
-**1. Visible Progress Toward a Threshold**
+I keep a single A4 paper on the wall above my desk. It has four numbers written in marker:
 
-Instead of "you earned $3.40," show "you're $1.60 away from your first $5 payout." The threshold matters more than the total. I used $5, $25, and $100 tiers. Each unlock changed the color of the progress bar and triggered a short animation. Retention in the $5-to-$25 window jumped 34% after I added this.
+- Monthly revenue target
+- Current month revenue
+- Number of pieces of content or products shipped this month
+- Days in a row I have done the daily floor
 
-The honest trade-off: thresholds create a cliff. Users who hit $5 and then stall often churn harder than users who never reach it. I now cap the first threshold low ($3 for micro-tasks) so almost everyone clears it on day one.
+That is it. No dashboard, no app, no Notion database for motivation. The reason is friction. A wall chart takes one glance. An app takes opening, loading, remembering a password. I tried a spreadsheet for six months and checked it maybe twice a week. The wall chart gets seen every time I sit down.
 
-**2. Streaks With Real Stakes**
+I update revenue every Friday morning. The streak counter updates daily. When a streak breaks, I do not reset to zero with shame. I write the new number next to the old one and circle it. The old number stays visible as proof I once did it.
 
-A "5-day streak" badge is decoration. A streak that unlocks a 10% earnings bonus after 7 days is a reason to return. I tested both. Badge-only streaks increased logins 8%. Bonus-backed streaks increased logins 41%, but cost me 6% in margin. That was worth it — the lifetime value of retained earners more than covered it.
+## Layer two: the tiny daily floor
 
-Keep streaks forgiving. I give one "freeze" per week so a missed day doesn't wipe progress. Without freezes, streak loss caused a 22% churn spike.
+The floor is the non-negotiable minimum. For me it is fifteen minutes of one specific action tied to one stream. Monday, Wednesday, Friday: write or design one new pin or product listing. Tuesday, Thursday: respond to comments and messages, plus one outreach email. Saturday: review numbers. Sunday: off.
 
-**3. Milestone Celebrations, Not Just Notifications**
+Fifteen minutes sounds insulting until you do it for thirty days. The point is not output. The point is identity. After a month, "I am someone who ships earning work daily" becomes true in a way that waiting for inspiration never achieves.
 
-When someone hits $25 lifetime, send them a screen that says "You've earned $25" with a breakdown of how long it took and what they did. Don't auto-dismiss it. Make them tap to continue. I added a shareable badge image to these screens — not for social pressure, but so earners could screenshot and feel the accomplishment. About 14% of earners shared theirs.
+The floor must be small enough to do on your worst day. If you are tired, sick, or travelling, fifteen minutes is still possible. Two hours is not.
 
-**4. Weekly Digest, Not Real-Time Noise**
+## Layer three: the weekly review
 
-Real-time notifications ("You earned $0.12!") trained users to ignore all notifications. I switched to a single weekly summary email with three numbers: earned this week, total, and next milestone. Open rates went from 9% to 41%.
+Every Saturday I spend twenty minutes with a notebook. Three questions only:
 
-## The One Thing I'd Do Differently
+1. What shipped this week?
+2. What earned money, and from where?
+3. What is the one thing that, if done next week, would move the number most?
 
-I underestimated how much earners hate uncertainty about payout timing. I originally said "payouts processed weekly." Users who finished work on Monday and waited until Friday felt abandoned. I changed to "payouts process within 48 hours of reaching threshold" and satisfaction scores doubled. The actual cost difference was negligible — it was purely about setting the right expectation.
+Question three is the important one. It forces a single priority instead of a to-do list of twelve items. I write the answer on a sticky note and put it on my monitor for the week.
 
-## Tools I Used
+## The trade-off I am honest about
 
-- Progress bars: a simple SVG component, no library needed
-- Streak logic: stored in Postgres with a daily cron job checking last_active_date
-- Email digests: Resend with a weekly scheduled function
-- Animations: CSS transitions only, no Framer Motion — kept bundle small
+This system is boring. It is not exciting, it is not glamorous, and it will not give you a dopamine hit the way a new course or a new tool does. The honest limitation: if your personality genuinely needs novelty and variety to stay engaged, a fixed routine may feel like a cage rather than a scaffold. I have a friend who works better with rotating weekly themes. She cycles between creation week, promotion week, and learning week. Her numbers are similar to mine. The principle underneath is the same: predictable structure, visible progress, one clear next action. The wrapper can change.
 
-## Honest Limitation
+## Numbers that matter
 
-Motivation design works best when the underlying pay is already fair. I once tried to design around low rates using streaks and thresholds. It worked for two weeks, then earners left anyway because the math didn't justify their time. Motivation layers amplify good economics; they don't fix bad ones. If your pay rate can't pass the "is this worth my hour" test, no interface will save it.
+I track exactly five metrics monthly:
 
-If you're building an earning platform, start with the threshold progress bar. It's the cheapest change and it moved my retention more than any other single feature.
+- Revenue per stream
+- Pieces shipped
+- Hours spent
+- Revenue per hour spent
+- Streak days completed
+
+Revenue per hour is the metric most people ignore and the one that saved me. My template store earns less total revenue than the blog but more per hour. Knowing that changed where I put my fifteen minutes.
+
+## What to do this week
+
+If you want to try this, do not build the whole system at once. Start with one wall chart and one fifteen-minute floor. Run it for two weeks. Add the weekly review only after the floor feels automatic. Adding structure before the habit exists is how people quit in week one.
+
+The goal is not to feel motivated. The goal is to have a system that works when you are not.
