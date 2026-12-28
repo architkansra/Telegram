@@ -1,16 +1,31 @@
 # AI agents tee design
 
-# Designing T-Shirts with AI Agents: A Repeatable Workflow
+I started using automated workflows for tee design because repeat clients and seasonal campaigns were eating up hours that could be better spent on strategy and client communication. The goal wasn't to replace creative decision-making, but to eliminate the grunt work that kept me from scaling.
 
-I first started using AI agents to generate tee designs when I needed to scale a small print-on-demand shop without burning out on repetitive concept work. What drew me in was the ability to push a prompt through several iterations and pull out usable graphics without starting from scratch every time.
+### A Repeatable Workflow in Four Steps
 
-My typical workflow goes like this:
+1. **Concept generation with structured prompts**  
+   I feed a short, consistent prompt structure into a generative tool, focusing on composition, style cues, and garment type. The prompt always includes placeholders for color palette, motif, and target aesthetic, which lets me swap variables without rethinking the whole prompt from scratch.
 
-- **Prompt matrix setup**: I build a base prompt that includes garment type, style tags (e.g., "minimalist line art," "retro typography," "botanical motif"), and constraints like "single-color separable vector." I run this through an agent that can iterate on variants without losing the core concept.
-- **Batch generation**: In a single two-hour session, I typically generate 8 to 12 strong concepts. I keep the agent's temperature low enough to maintain consistency but high enough to explore visual variation.
-- **Vector cleanup**: Most agents output raster or semi-structured SVG. I import those into a vector editor, trace or refine the paths, and export clean separations ready for screen printing or DTG.
-- **Quality filter**: I run each final file through a quick checklist: line weight minimums for print durability, color count for cost targets, and file size limits for upload platforms.
+2. **Vector cleanup and separation prep**  
+   Raw AI output rarely comes export-ready for screen printing or DTG. I use a vector-tracing step—either through a dedicated app or a manual path-tool pass—to convert the raster concept into clean lines. This step is where the most time is saved compared to starting from a blank canvas.
 
-One concrete result I track: per-design time dropped from roughly four hours of manual sketching and layout to under thirty minutes of agent iteration plus vector cleanup. The trade-off is that the agent excels at composition and style experimentation, but precise Pantone matching and fine-detail adjustments still require manual oversight. I've learned to treat the agent as a fast conceptual partner rather than a fully autonomous production tool.
+3. **Color palette and garment simulation**  
+   I apply a fixed palette of inks or DTG-compatible colors, then preview the design on a few base shirt colors. This avoids the "surprise factor" when the design hits production and lets me lock in colors before the client sign-off.
 
-If you're setting up a similar pipeline, I'd recommend starting with a narrow prompt structure, iterating in batches, and reserving the final hour for vector refinement. The speed gain is real, but the human touch on the back end is what keeps the output production-ready.
+4. **Batch export and folder organization**  
+   Once a design passes cleanup, I export three file types (vector AI/EPS, high-res PNG with transparent background, and a mockup JPEG for preview) into a single client/collection folder. A simple naming convention—`[client]-[design#]-[variant].filetype`—keeps everything searchable months later.
+
+### Concrete Numbers from My Workflow
+
+- **Design cycle:** Going from a brief to a production-ready set of 8–12 variants now averages under 4 hours, compared to roughly 3 full days when I was hand-drawing every concept.
+- **Revision turnaround:** Clients typically receive their first full mockup set within 24 hours of signing off on the brief, because the heavy lifting (concept generation + initial cleanup) is already done.
+- **Variant volume:** One active prompt structure can reliably produce 10+ visually distinct designs in a single session, each with different motif arrangements or color treatments.
+
+### One Honest Limitation
+
+The automation is only as good as the prompt structure and the cleanup step. I’ve found that AI-generated line art, especially for intricate illustrative styles, often requires manual refinement to achieve clean separations for screen printing. If I skip the vector-tracing pass, the final output ends up needing more cleanup than if I’d just started with a sketch. The trade-off is that the upfront prompt-engineering and cleanup time is front-loaded, but it pays off across multiple projects and clients.
+
+### Why This Stays Useful Months (or Years) From Now
+
+The workflow doesn’t rely on any single model’s capabilities or a specific platform’s featureset. It’s built on repeatable processes—prompt structure, vector preparation, color mapping, and file organization—that remain valid regardless of which generative tool is current. That’s the whole point of writing it as a backup: it should read just as clearly six months from now as it does today.
