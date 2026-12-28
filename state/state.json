@@ -34,10 +34,11 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "How a solo Shopify seller used a Gemini agent to auto-write product descriptions",
-    "until": 1798438323.0956025,
+    "until": 0,
     "started_by": "bluesky",
     "used_by": [
-      "bluesky"
+      "bluesky",
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -113,7 +114,8 @@
     "yes-december-has-32-days-no-javascript-isn-t-broken-javascri": 1798415380.364592,
     "ai-powered-microlearning-modules-for-freelance-skill-monetiz": 1798415650.4415145,
     "a-toronto-based-saas-founder-used-gemini-agents-to-auto-gene": 1798416119.0873094,
-    "how-to-launch-a-micro-subscription-ai-art-generator-on-etsy-": 1798416689.326737
+    "how-to-launch-a-micro-subscription-ai-art-generator-on-etsy-": 1798416689.326737,
+    "how-a-solo-shopify-seller-used-a-gemini-agent-to-auto-write-": 1798416901.909373
   },
   "warmup": {
     "last_run": "2026-12-27 23:58",
