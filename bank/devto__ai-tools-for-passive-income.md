@@ -1,58 +1,59 @@
 # AI tools for passive income
 
-# Building a Semi-Passive Income Stream with AI Tools
+# How I Use AI Tools to Build Passive Income Streams (And Where They Actually Fail)
 
-The first passive income product I built with AI earned $42 in its first month. It was a set of Python scripts for cleaning e-commerce CSV files, packaged with a landing page and a three-email onboarding sequence. I still sell variations of that same system today, and it now brings in between $900 and $1,300 per month with roughly five hours of maintenance per week.
+I've been running small side projects online for a few years, and over the last couple of years I've folded AI tools into almost every step. The result isn't the "make money while you sleep" fantasy you see on YouTube. It's smaller, slower, and more mechanical than that. But it is real, and it compounds.
 
-Here is how I put it together, what I pay for it, and where it breaks down.
+Here's the honest breakdown of what I actually do, what it pays, and the part that doesn't get talked about.
 
-## The tool stack I actually use
+## First, "Passive" Is a Lie by Degree
 
-I do not chase every new AI release. I use a small set of tools that have stable APIs and clear pricing.
+Nothing here is truly passive. What I mean by passive is: I do the work in bursts, publish, and then the thing earns while I'm not touching it. A blog post I wrote six months ago still brings in affiliate clicks. A Notion template I built once still sells on Gumroad. But "set it and forget it" only works if you built it right the first time, and most of them need a refresh eventually.
 
-- **Writing and copy:** A large language model accessed through an API for drafting product descriptions, email sequences, and help documentation. I pay for a mid-tier plan that costs about $20 per month.
-- **Images and icons:** An image generation model for product thumbnails and blog headers. Roughly $10 per month depending on volume.
-- **Voiceover:** A text-to-speech API for short explainer videos. About $5 to $25 per month based on character count.
-- **Automation glue:** Make.com (formerly Integromat) to connect form submissions, email, and payment processing without writing custom backend code. $9 per month for the plan I use.
-- **Payments and delivery:** Gumroad for hosting digital files and handling checkout. They take a percentage of each sale rather than charging a monthly fee.
-- **Traffic:** A personal website on a static host plus SEO-focused articles generated with AI and edited by hand.
+My realistic expectation: three to six months of consistent work before a stream produces its first dollar, and a year before it's genuinely hands-off.
 
-Total fixed cost: under $50 per month before sales.
+## The Stack I Actually Use
 
-## The workflow, step by step
+I'll name specific tools because vague advice is useless:
 
-**1. Pick a narrow problem**
+- **Writing and research:** Claude for drafting and outlining, ChatGPT for brainstorming angles, Perplexity for fact-checking claims before I publish them.
+- **SEO:** Ahrefs for keyword research, Surfer SEO for on-page optimization. I don't use AI to "write for SEO" — I use it to speed up the human writing process.
+- **Images:** Midjourney for blog headers and product covers, DALL-E as a backup when Midjourney's style doesn't fit.
+- **Products:** Notion for templates, Canva for polish, Gumroad and Etsy for distribution.
+- **Print-on-demand:** Printify connected to an Etsy shop, with Midjourney generating the designs.
 
-I do not build general "make money online" products. I build tools for specific workflows: CSV cleaning for Shopify stores, Notion templates for freelance bookkeepers, regex snippets for log analysis. Narrow products convert better because the buyer knows exactly what problem they solve.
+Monthly tool cost: roughly $80–$120 depending on how many tiers I keep active. That number matters. If your stream earns less than that, you're paying to work.
 
-**2. Generate the first draft**
+## Stream 1: A Niche Content Site
 
-I prompt the language model to write:
-- A landing page headline and subheadline
-- A feature list
-- Three email sequences: welcome, usage tips, and a soft upsell
-- A short FAQ section
+This is the most reliable of the three. I run a small site in a narrow niche — think "home office ergonomics" rather than "health." Narrow niches have less competition and more specific buyer intent.
 
-I then rewrite everything. Raw AI output reads like AI output, and buyers bounce when they smell it. I spend about one hour editing per product.
+The workflow:
 
-**3. Build the delivery mechanism**
+1. Use Ahrefs to find keywords with 200–2,000 monthly searches and low keyword difficulty.
+2. Outline in Claude: I give it the target keyword, the search intent, and three or four competitor URLs. It returns a structure. I rewrite the structure myself.
+3. Draft in Claude, section by section. I never publish a raw draft. Every paragraph gets a pass where I add the specifics AI can't know — my actual desk setup, the chair I returned, measurements.
+4. Optimize in Surfer, then publish.
+5. Add affiliate links where they fit naturally. I'm selective. One or two relevant products per post, not a link farm.
 
-I upload the digital file (PDF, ZIP of scripts, or Notion template link) to Gumroad. I connect Gumroad to Make.com so that when someone buys, an automatic email delivers the file and adds them to a mailing list. No manual fulfillment.
+Revenue for this site: around $300–$600 per month from Amazon Associates and a couple of direct affiliate programs. It took about five months to hit the first hundred dollars. Traffic is roughly 4,000–6,000 monthly visitors.
 
-**4. Publish supporting content**
+The AI's job here is speed. A post that used to take me a full weekend now takes an evening. The judgment — what to write, what to link, how to frame it — is still mine.
 
-I write one search-optimized article per product using AI for structure and research, then I add my own screenshots, code examples, and personal notes. I publish it on my site and link to the Gumroad page. This content keeps working months after I write it.
+## Stream 2: Digital Products on Gumroad and Etsy
 
-**5. Measure and prune**
+Templates, prompt packs, and small guides. The margins are close to 100% after platform fees.
 
-I check the dashboard once a week. If a product has not sold in sixty days, I either rewrite the landing page or retire it. I keep the catalog small—usually five to seven active products—so maintenance stays manageable.
+What actually sells: specific, narrow products. "Notion template for freelance writers tracking invoices and clients" sells. "Ultimate productivity Notion template" does not. The more specific the buyer, the better the conversion.
 
-## What the numbers look like
+My process: I find a problem I've actually had, build the solution, write the listing copy with Claude, generate a cover image in Midjourney, and list it. Price range: $9 to $29. I've found $14 is the sweet spot for impulse buys.
 
-Across my current catalog, I see roughly:
+One product — a prompt library for a specific content workflow — has made about $1,100 total over roughly a year. Another flopped completely. The difference was distribution: the winner got mentioned in a newsletter I run; the loser just sat on Gumroad with no traffic source.
 
-- **Traffic:** 4,000 to 7,000 monthly visitors to the landing pages
-- **Conversion rate:** 1.8% to 3.2% from visitor to purchase
-- **Average order value:** $12 to $35
-- **Monthly revenue:** $900 to $1,300
-- **Time spent:** Four to six hours
+That's the part people skip. AI can build the product in a weekend. It cannot build the audience.
+
+## Stream 3: Print-on-Demand
+
+Midjourney designs, uploaded to Printify, sold on Etsy. This is the most "passive" once it's running, and also the most saturated.
+
+I

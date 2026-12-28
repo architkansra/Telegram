@@ -50,11 +50,11 @@
   "last_commit": "4c0650e0dcd96f34f0693e4f5be4e309a9699ffb",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "once upon a time in hollywood",
-    "until": 0,
-    "started_by": "wordpress",
+    "topic": "Over 400 comments fixed my AI audit record [ai]",
+    "until": 1798513342.8558364,
+    "started_by": "devto",
     "used_by": [
-      "wordpress"
+      "devto"
     ]
   },
   "topic_blocklist": {
