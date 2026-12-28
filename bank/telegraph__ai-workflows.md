@@ -1,29 +1,58 @@
 # AI workflows
 
-# Building a Reliable AI Workflow: A Practitioner's Guide
+# Building a Repeatable AI Workflow That Runs Without Me
 
-I start by writing a clear problem statement. My first concrete step is to outline the business objective in a single sentence, then break it into measurable sub‑tasks. For example, I need to predict customer churn with at least 85 % accuracy while keeping false‑positive rates below 10 %.
+I started using AI to handle client intake and content drafting because I was spending too much time copying details from emails into spreadsheets, then rewriting the same information into project briefs. I built a workflow that moves information from one tool to another with almost no manual typing.
 
-Data collection is the foundation. I pull raw logs from our relational database using SQL queries that return 2.4 million rows of interaction events. After extracting the data, I run a Python script that:
+Here is the system I use, the tools I pay for, and the one trade-off I accept.
 
-- Removes duplicate rows (identifying 12 k duplicates),
-- Converts timestamps to UTC (a step that avoids hidden timezone drift),
-- Encodes categorical variables with target encoding (reducing cardinality from 154 to 28 categories).
+## The tools in my stack
 
-I then split the dataset using a stratified 80/10/10 train‑validation‑test split, guaranteeing that each fold preserves the churn prevalence of 22 %.
+I run the workflow with four main pieces:
 
-Next, I prototype models in a Jupyter notebook. I experiment with three families:
+- **Make** (or Zapier): the automation layer that watches for new input and pushes data between apps.
+- **OpenAI API**: the model that drafts text based on my templates.
+- **Airtable**: the database where client details, project status, and drafts live.
+- **Notion**: where I review AI output before it goes to a client.
 
-1. Gradient‑boosted trees (XGBoost 1.6) – max depth 6, learning rate 0.05, 500 estimators.
-2. A shallow neural network (PyTorch 2.2) – two hidden layers of 64 and 32 units, ReLU activation, dropout 0.3.
-3. A transformer‑based tabular model (TabNet 1.0) – batch size 32, 20 epochs.
+The combined monthly cost stays under one hundred dollars, which I offset with just one saved hour of billable work.
 
-For each model I run a 5‑fold cross‑validation grid search over learning rate (0.01, 0.05, 0.1) and max depth (4‑8). The best‑performing model achieves a mean AUC of 0.91 across folds, with a training time of roughly 12 minutes on a single NVIDIA RTX 3080 GPU.
+## How the workflow works, step by step
 
-Deployment follows validation. I package the final model with Docker (version 24.0.5), creating an image that includes Python 3.11, the trained XGBoost model, and a Flask API (2.2). The container is pushed to our private registry and then launched on an AWS SageMaker endpoint (ml.m5.large instance type). I set up auto‑scaling limits: minimum 2 instances, maximum 10, based on observed request latency of 250 ms.
+**Step 1: Trigger.**  
+A potential client fills out an intake form on my website. Make watches that form and captures the submission the moment it arrives.
 
-Monitoring is built into the pipeline. I log prediction distributions to CloudWatch and trigger a Lambda function that recomputes the data drift metric (KL divergence) daily. If drift exceeds a threshold of 0.05, an alert is sent to Slack, prompting a retraining cycle.
+**Step 2: Parse.**  
+Make pulls out the name, email, project type, budget range, and deadline. It writes those values into a new row in Airtable.
 
-The workflow I describe delivers reproducible results, but it does have a trade‑off. The deep learning approach yields higher accuracy on complex patterns, yet it sacrifices interpretability; debugging model decisions often requires manual inspection of feature importance plots rather than a simple coefficient list. This limitation means I must balance model performance against the team’s ability to explain outcomes to stakeholders.
+**Step 3: Draft.**  
+Make sends the parsed details to the OpenAI API with a prompt I wrote once and saved. The prompt tells the model to write a one-page project brief in a friendly but professional tone, using the client’s budget and timeline as constraints. The model returns a draft.
 
-Overall, the process I follow — clear problem definition, rigorous data handling, systematic model selection with cross‑validation, containerized deployment, and automated monitoring — creates an AI workflow that remains effective regardless of when it is accessed."
+**Step 4: Review.**  
+The draft lands in a Notion page linked to that client’s Airtable record. I read it, change a sentence or two if needed, and check a box marked “Approved.”
+
+**Step 5: Deliver.**  
+Once I check the box, Make sends the brief to the client by email and adds an invoice line item to my accounting sheet. The whole sequence takes about ninety seconds from form submission to delivery.
+
+## The prompt I use
+
+I keep the prompt short so the output stays consistent:
+
+> Write a one-page project brief in a friendly but professional tone. Include a summary of the client’s needs, a suggested scope, a timeline based on the stated deadline, and a budget note based on the stated range. Do not invent features the client did not request.
+
+I paste this into the OpenAI module in Make and map the form fields into the variables. Because the prompt never changes, the briefs sound like they came from the same person every time.
+
+## Numbers that matter
+
+- Time spent on intake per client: about two minutes, down from twenty-five minutes.
+- Drafts generated per month: roughly forty, depending on lead volume.
+- Manual edits required: usually one or two sentences per brief.
+- Operations used in Make: under one thousand per month, which fits on the free tier for my volume.
+
+## The honest limitation
+
+The biggest trade-off is that AI sometimes misses nuance. If a client writes “I need something like what my competitor has” without naming the competitor, the model will guess, and I have to catch that guess before the brief goes out. I never let a draft reach a client without reading it first. Automation handles the logistics; I still handle the judgment.
+
+## Why this is worth maintaining
+
+Once the workflow is built, it runs whether I am at my desk or not. New submissions get logged, drafted, and queued for review while I sleep. The system does not replace my expertise; it removes the copying and pasting that used to eat my morning.
