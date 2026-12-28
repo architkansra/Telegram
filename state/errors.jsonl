@@ -1,7 +1,3 @@
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (ZHUtRxkZp18): m/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies .\nERROR: [youtube] ZHUtRxkZp18: This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T06:53:41Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (D9JUkLtrHxs): p/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T06:55:45Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (q6rbMy4LRmg): m/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies .\nERROR: [youtube] q6rbMy4LRmg: This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T06:55:48Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (ESi-EfblXIY): m/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies .\nERROR: [youtube] ESi-EfblXIY: This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T06:55:53Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (nHXjs8V3O2Q): m/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies .\nERROR: [youtube] nHXjs8V3O2Q: This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T06:56:03Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (4ZgTdoBNNjU): m/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies .\nERROR: [youtube] 4ZgTdoBNNjU: This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T06:56:10Z"}
 {"type": "error", "work": "brain", "detail": "pollinations: HTTP 413", "heal": "", "ts": "2026-12-27T06:56:11Z"}
@@ -398,3 +394,7 @@
 {"type": "error", "work": "brain", "detail": "sarvam: HTTP 402", "heal": "", "ts": "2026-12-28T12:51:38Z"}
 {"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-28T12:51:39Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Forget the Magnificent Seven. Wall Street Crowns AI Giants a) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T12:52:45Z"}
+{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-28T12:55:25Z"}
+{"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-28T12:55:25Z"}
+{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-28T12:55:25Z"}
+{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-28T12:55:44Z"}
