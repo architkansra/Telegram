@@ -1,46 +1,62 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# Freelancing With AI Agents: What Actually Works After 18 Months
 
-I work as a freelance AI specialist, helping businesses automate repetitive tasks and extract insight from data. Over the past few years I have built a repeatable process that blends prompt engineering, tool integration, and client management. Below is the exact workflow I use, the tools that keep everything running smoothly, and the single trade‑off I accept to maintain quality.
+I started offering "AI-assisted development" as a line item on proposals about eighteen months ago. Not because I had a grand strategy, but because a client asked if I could deliver a migration twice as fast. I said yes, then spent three weekends figuring out how to not embarrass myself. Here's what survived.
 
-## 1. Define the Agent’s Scope
+## The short version
 
-1. **Identify the task** – I ask the client for a clear description of the output they need (e.g., “generate a weekly sales summary from raw CSV data”).
-2. **Break it into steps** – I list the discrete actions the agent must perform: data ingestion, cleaning, analysis, formatting, and delivery.
-3. **Set success criteria** – I write concrete metrics (e.g., “report must contain a table with at least 5 rows and 3 columns”) so the agent can self‑validate.
+AI agents are good at the boring 60% of a freelance project. They are bad at the 20% that clients actually pay premium rates for. If you price and scope around that split, you can take on more work without burning out. If you pretend the split doesn't exist, you will deliver slop and lose a client.
 
-## 2. Build the Agent with LangChain
+## Where agents actually save me time
 
-1. **Select the language model** – I use the OpenAI GPT‑4 API (model identifier `gpt-4`) because it offers reliable reasoning and tool use.
-2. **Create a chain** – With LangChain I connect the LLM to a Python script that reads the CSV, cleans the data with pandas, and writes the summary to a markdown file.
-3. **Add tool integration** – I expose the pandas functions as tools so the agent can call them directly instead of writing the code itself.
-4. **Prompt design** – I craft a system prompt that tells the agent to “think step‑by‑step” and to “cite the pandas function used for each transformation”. I test the prompt with 10 sample inputs and adjust until the output meets the success criteria in 9 out of 10 cases.
+I use a combination of a coding assistant with agent mode, a terminal-based agent for refactors, and a separate tool for generating tests. I'm deliberately not naming them because the landscape rotates every quarter and you should pick whatever your editor supports natively.
 
-## 3. Pricing and Project Management
+Concrete wins:
 
-- **Rate** – I charge $80 per hour of client‑facing work.
-- **Estimation** – For a typical summary task I allocate 4 hours of development (building the chain, testing) plus 1 hour of client review, totaling 5 billable hours.
-- **Invoice** – I use the “Invoice Ninja” SaaS to generate PDF invoices automatically; the integration runs via Zapier, which triggers when the client marks the project as “complete” in Notion.
-- **Client communication** – I schedule a 30‑minute video call at the start and a 15‑minute check‑in after the first draft, using Calendly for booking and Zoom for the call.
+- **Scaffolding migrations.** Moving 40 React components from one styling approach to another. Agent does the mechanical find-and-replace, I review the diff. Four hours of work becomes ninety minutes.
+- **Test generation for pure functions.** Give it the function, ask for edge cases, review. Saves roughly 30% of test-writing time. The generated tests are shallow, but they catch regressions, which is the point.
+- **Boilerplate for integrations.** Stripe webhook handlers, OAuth callbacks, CRUD endpoints. The agent knows the patterns. I still rewrite the error handling because agents default to "log and continue," which is wrong for money paths.
+- **Documentation drafts.** First pass of a README from the codebase. I rewrite the "why" sections. Saves about an hour per project.
 
-## 4. Tools and Numbers
+## Where I stopped using them
 
-| Purpose | Tool | Specific Detail |
-|---------|------|-----------------|
-| Workflow orchestration | LangChain | Version 0.2.15 |
-| Language model | OpenAI GPT‑4 API | `gpt-4` with temperature 0.2 |
-| Data processing | pandas | Version 2.2.0 |
-| Task tracking | Notion | Database with status tags: “Ideation”, “Development”, “Review”, “Done” |
-| Invoicing | Invoice Ninja | Auto‑PDF, 5% discount for recurring clients |
-| Automation | Zapier | Connects Notion “Done” tag to Invoice Ninja |
-| Scheduling | Calendly | 30‑minute default slot |
-| Video calls | Zoom | 15‑minute meeting link embedded in calendar invite |
+This is the list that cost me the most tuition:
 
-## 5. Honest Limitation
+- **Architecture decisions.** An agent will confidently propose a microservice split for a 200-user app. The first time I followed that advice, the client paid for infrastructure they didn't need for two years.
+- **Security-sensitive code.** Auth flows, permission checks, anything touching user data. I write these by hand and review with a checklist. Agents miss subtle authorization bugs because they optimize for "works in the happy path."
+- **Anything where the client's business logic has edge cases they haven't documented.** Agents fill gaps with plausible fiction. I once shipped a pricing calculation that rounded differently than the client's accounting system. Three weeks of reconciliation.
+- **Final code review.** I read every diff. Not skimming. Reading. If I can't explain a line to the client on a call, it doesn't ship.
 
-The biggest trade‑off is the need for **continuous human oversight**. Even though the agent can generate code and run pandas transformations, it occasionally hallucinates function names or produces off‑by‑one errors in data aggregation. I must review every output before delivering it to the client, which adds roughly 20 % to the total time spent on a project. This supervision step is essential to maintain credibility, but it reduces the speed advantage that pure automation promises.
+## Pricing
 
-## 6. Why It Works
+I used to charge hourly. I stopped. AI agents make hourly billing adversarial — the faster I get, the less I earn, and the incentive to use agents is to reduce my own income.
 
-- **
+I moved to fixed-price per deliverable, scoped in writing. The scope document lists: what ships, what doesn't, what counts as a change request. The agent time is invisible to the client. They pay for the outcome, the judgment, and the accountability.
+
+A typical small project: a landing page with a contact form, basic CMS, and deployment. Fixed price, two-week delivery, one revision round included. Before agents, I quoted three weeks. The difference is margin, not speed — I use the freed time for review and for taking another project.
+
+## The client conversation
+
+I do not hide that I use AI. I also do not lead with it. When asked, I say something like: "I use AI tools for scaffolding and repetitive work, the same way I use a linter or a framework. Every line is reviewed before it ships, and I'm accountable for the result." That sentence has never lost me a client. Leading with "I can do it 5x faster with AI" has.
+
+The reason: clients don't buy speed. They buy "this will work and someone will fix it if it doesn't." Your job as a freelancer is to be that someone. The agent cannot be accountable. You can.
+
+## Quality control routine
+
+Every project follows the same loop, no exceptions:
+
+1. Agent generates a first pass.
+2. I read the diff in full, in my editor, not in a chat window.
+3. I run the test suite. If coverage dropped, I add tests before continuing.
+4. I run a linter and a type checker with strict settings.
+5. I deploy to a staging environment and click through the flows manually.
+6. I write a short changelog entry in my own words explaining what changed and why.
+
+Step six is the one most people skip. It forces me to understand what the agent did. If I can't write the changelog entry, I don't understand the change, and that's a stop signal.
+
+## The honest trade-off
+
+The honest trade-off is this: AI agents raise the floor and lower the ceiling of your work, at least in the short term. The floor rises because the boring parts get done faster and more consistently. The ceiling lowers because it's easier to ship code you don't fully understand, and that debt compounds quietly until a client calls you at 11pm about a bug you can't reproduce.
+
+The way out is discipline, not a better model. Read the diffs. Write the changelogs. Scope in writing. Price the outcome, not the hours. The agents are a tool. The accountability is still yours. That hasn't changed, and I don't think it will.
