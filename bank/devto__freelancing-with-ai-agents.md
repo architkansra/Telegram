@@ -2,19 +2,37 @@
 
 # Freelancing with AI Agents
 
-I have built a freelance practice around AI agents, treating them as collaborators rather than shortcuts. In my workflow I start each engagement by drafting a concise brief in a Google Doc that specifies the client’s goals, required deliverables, and any domain constraints. I then create a reusable prompt template in Notion that defines the output format, preferred libraries, and quality checkpoints.
+When I first started offering AI‑driven services, I quickly realized that the core of my work is still the same: understanding the client’s problem, designing a solution, and delivering value. The difference is that I now let an autonomous agent handle repetitive parts of the workflow while I focus on strategy and quality control.
 
-For code generation I call the OpenAI gpt‑4o model through the official API, setting a token ceiling of 2048 tokens per response and a temperature of 0.2 to keep outputs deterministic. I run the model on an AWS t3a.large instance (2 vCPU, 8 GB RAM) that costs roughly $0.015 per hour. My standard billing rate is $65 per hour, and I typically allocate 4–6 hours to a deliverable, yielding a gross margin of about 45 % after computing expenses.
+## Choosing a narrow use case  
+I specialize in automating data extraction from PDFs and web pages for small businesses. The scope is limited enough to keep the agent’s prompts simple, yet broad enough to justify a premium rate.
 
-My tool stack includes:
-- Python 3.11 with the LangChain library for chaining prompts and external tools
-- GitHub Copilot for pair‑programming and quick scaffold generation
-- Postman for testing REST endpoints returned by the agent
-- AWS Lambda for serverless execution of small utilities
-- Docker to containerize the agent environment, ensuring reproducible deployments
+## Building the agent  
+1. **Framework** – I use LangChain (Python 3.11) to chain together prompt templates, external tools, and memory.  
+2. **Model** – The primary LLM is OpenAI’s GPT‑4 API; I also experiment with Claude for cost‑sensitive jobs.  
+3. **Tools** – For PDF parsing I call the `pymupdf` library; for web scraping I integrate Apify’s actor endpoints.  
+4. **Prompt design** – I write a system prompt that defines the agent’s role (“You are a reliable data extraction assistant”) and a task prompt that describes the exact format of the output (e.g., JSON array of key‑value pairs).  
+5. **Testing** – I run a sandbox dataset of 200 documents, record success rates, and adjust the temperature setting (0.2 for deterministic output).  
 
-A typical engagement proceeds in three phases. In the planning phase I spend about 30 minutes writing the prompt template and listing required APIs. During the execution phase I let the agent iterate, reviewing each output against a checklist that covers correctness, style compliance, and security. I usually spend 2–3 hours per iteration, depending on complexity. In the delivery phase I package the final files, run a quick linting pass with flake8, and upload the artifact to the client’s repository.
+## Pricing and workflow  
+I bill $80 per billable hour. A typical project consists of:  
 
-One honest limitation I have encountered is the need for substantial manual verification. While the agent can produce functional code in minutes, I must spend additional time testing edge cases and correcting subtle hallucinations, which can extend the billable hours and reduce the effective hourly rate. This trade‑off between speed and reliability means I must budget extra review time for each project, especially when the deliverable involves financial or safety‑critical logic.
+- 4 hours to configure the agent and run initial tests  
+- 6 hours of execution (the agent processes the files)  
+- 2 hours of client review and revisions  
 
-Overall, freelancing with AI agents lets me take on more clients without expanding my team, and the deterministic prompt design combined with clear quality gates keeps the work reliable enough for professional standards. The key to success is treating the agent as a powerful assistant that requires continuous oversight, clear scope definition, and disciplined billing practices.
+That adds up to 12 hours, which translates to $960 per engagement. Because the agent can work continuously while I sleep, my effective hourly productivity is higher than a traditional manual process, where I would need to spend 20 hours on the same volume of work.
+
+## Tools and metrics I track  
+- **LangChain** for pipeline orchestration  
+- **OpenAI GPT‑4** (cost ≈ $0.03 per 1,000 tokens)  
+- **PostgreSQL** for logging each request and its outcome  
+- **GitHub Actions** for automated testing of the pipeline  
+
+I monitor three key metrics: success rate (target > 95 %), average turnaround time (goal < 24 hours), and net profit after API costs (aim for > $800 per job).
+
+## Honest limitation  
+The biggest trade‑off is the need for manual verification. Even with a low temperature setting, the agent occasionally hallucinates field names or extracts incorrect values, requiring me to spend roughly 15 % of the total hours double‑checking the output. This verification step reduces my billable efficiency but is essential to maintain client trust.
+
+## Final thoughts  
+Freelancing with AI agents lets me deliver faster, more consistent results while keeping my service differentiated through human oversight. By tightly scoping the work, selecting a reliable framework, and pricing the engagement around clear, measurable deliverables, I can sustain a profitable practice without relying on fleeting market trends.
