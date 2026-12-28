@@ -1,39 +1,37 @@
 # Automation side hustles
 
-# How I Earn From Automating Boring Tasks for Small Businesses
+# Automation Side Hustles: A Practical Guide
 
-I am a developer by day, and for a long time my side income came from the usual places: freelance React work, a WordPress site here and there, the occasional bug-fix gig. The work paid fine, but it was all billed by the hour, and every project started from zero.
+I have built several automation side hustles that generate steady extra income, and I want to share the exact steps I follow.
 
-The shift happened when a friend who runs a small plumbing company complained that he was spending two hours every morning copying new leads from his website form into a spreadsheet, then into his CRM, then into a Google Calendar block. I offered to wire it together for $300. It took me an hour and forty minutes. He has been paying me $75 a month to keep it running ever since, and he refers me to other tradespeople constantly.
+## Choose a repeatable task
+I look for activities that take at least an hour each week and involve manual data movement, template filling, or routine notifications. One of my first gigs was cleaning product listings for online sellers. The task required copying product titles from a supplier site, formatting them, and pasting them into a Shopify store.
 
-That is the shape of the automation side hustle: you are not writing software from scratch, you are removing manual steps that a business owner already hates. Here is how I run it.
+## Set up the automation pipeline
+I use a combination of free and low‑cost tools to keep the barrier low.
 
-## What Counts as an Automation Gig
+1. **Python script** – I write a script with the `requests` library to pull JSON data from the supplier API and `pandas` to reshape the DataFrame. The script runs on my laptop and can be scheduled with Windows Task Scheduler.
+2. **Google Sheets API** – The cleaned DataFrame is written to a Google Sheet using the `gspread` library and a service‑account key. This gives me a cloud‑based view that the seller can access instantly.
+3. **Zapier** – I create a Zap that triggers when a new row appears in the Google Sheet. The Zap posts a formatted product title to a Discord channel where the seller can review it before import.
 
-The work splits into three buckets, and each has a different price ceiling.
+## Validate and iterate
+After the first run, I compare the script output with the manual version I performed a week earlier. The error rate dropped from 12 % to under 1 % after adding a validation step that checks for missing SKUs. I also set up a simple Slack webhook that notifies me when the script fails, so I can address issues within minutes.
 
-**Workflow glue (Zapier, Make, n8n).** Connect two SaaS tools that do not talk to each other. Example: new Typeform submission creates a HubSpot contact, sends a Slack message to the sales channel, and adds a row to a Google Sheet. Build time: 30 minutes to 2 hours. Price range: $150 to $400.
+## Pricing and delivery
+I charge a flat fee of $250 for a batch of up to 500 product entries. The delivery includes the completed Google Sheet link and a short video walkthrough that shows the seller how to import the data into their store. The entire process from request to delivery takes about three hours, which translates to an effective hourly rate of roughly $80.
 
-**Browser automation (Playwright or Selenium).** When a tool has no API, you script the UI. I have built flows that log into a supplier portal every morning, download a CSV of inventory, and email it to the buyer. Build time: 3 to 6 hours. Price range: $400 to $900. These break more often, so I only quote them when the client confirms the supplier changes the UI rarely.
+## One honest limitation
+The biggest trade‑off is the initial time investment. Building a reliable script and testing the Zap can take 10–15 hours before the first client payment arrives, which delays cash flow. I mitigate this by offering a small “setup” discount for the first three clients, but the upfront effort remains a barrier for newcomers.
 
-**Data cleanup and reporting (Python + pandas).** A bookkeeper sends me a folder of messy CSV exports from three different POS systems. I write a script that normalizes columns, deduplicates, and outputs one clean Excel file with a summary tab. Build time: 2 to 4 hours. Price range: $250 to $600, and clients usually want it scheduled weekly.
+## Scaling the hustle
+Once the core pipeline works, I duplicate the script for other niches such as real‑estate listing syncs and invoice automation. Each new niche only requires a few hours of parameter tweaking, allowing me to add a new client every two weeks without additional tooling costs.
 
-The common thread is that none of this requires a custom app. The client keeps using the tools they already pay for. You are just the person who makes them stop doing copy-paste work.
+## Tools I rely on
+- Python 3.11 with `requests`, `pandas`, `gspread`
+- Google Sheets API with service‑account credentials
+- Zapier free tier for up to 100 tasks per month
+- Discord webhook for client notifications
+- Slack webhook for failure alerts
 
-## The Stack I Actually Use
-
-I keep the tool count small so I can debug fast at 10 p.m.
-
-- **Make (formerly Integromat)** for most SaaS glue. The visual canvas makes it easy to show a client what the flow does, and the error handling is better than Zapier for my taste.
-- **n8n** when a client wants the workflow self-hosted for data-privacy reasons, or when the task count on Make would get expensive. I run it on a $6 VPS.
-- **Playwright** for browser automation. It is faster and more stable than Selenium for the sites I hit, and the trace viewer saves me hours when a selector breaks.
-- **Python with pandas and openpyxl** for the cleanup jobs. I wrap each script in a small CLI with argparse so the client (or their VA) can rerun it without me.
-- **Uptime Kuma** on the same VPS to ping my critical workflows. If a daily run fails, I get a push notification before the client notices.
-
-I deliberately avoid building custom UIs. The moment you ship a dashboard, you have signed up for frontend maintenance forever. Keep the deliverable to a working flow plus a one-page doc.
-
-## How I Price and How I Land Clients
-
-I stopped quoting hourly after the first three jobs. Hourly punishes me for being fast, and clients anchor on the number instead of the outcome. Now I quote flat: a workflow is $300, a browser bot is $600, a reporting script is $400. If it takes me 90 minutes, great. If it takes five hours because their API docs are wrong, that is on me, but it also means the next similar job is faster.
-
-For finding work, I do two things.
+## Final thoughts
+Automation side hustles thrive on picking a repetitive chore, wiring it together with a few scripts and integration platforms, and charging a clear flat fee. The main challenge is the upfront development time, which can eat into early earnings, but the scalability once the system is stable makes the effort worthwhile.
