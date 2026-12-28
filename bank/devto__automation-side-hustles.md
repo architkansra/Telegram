@@ -1,68 +1,56 @@
 # Automation side hustles
 
-# Building a Passive Income Engine: How I Automated My Side Hustle
+# Three Automation Side Hustles That Actually Generate Revenue (Not Just Hype)
 
-I used to think "passive income" was a lie sold by gurus in rented Lamborghinis. I was wrong, but not for the reason you might think. It’s not a lie; it’s just a misnomer. Nothing is truly passive, especially not at the start. It’s more accurate to call it *front-loaded* income. You do the heavy lifting once, or set up the system once, and then the machine runs while you sleep.
+I've spent the better part of two years building small automation businesses on the side of my main engineering job. Not the "start a faceless YouTube channel with AI scripts" kind of side hustle — actual systems that solve specific problems for specific people and charge money for the solution. Here's what has worked, what the numbers look like, and where the cracks are.
 
-For the past three years, I’ve been running an automated digital product store. I don’t dropship physical goods. I don’t manage a team of VA’s. I sell digital templates—Notion dashboards, Excel financial trackers, and Canva social media kits.
+## The Lead Scraper + Enrichment Pipeline
 
-Here is exactly how I built it, the tools I use, and the one major trade-off that keeps me up at night.
+The first one started because a local marketing agency kept complaining that their VAs spent six hours a day manually finding prospects on LinkedIn and filling Google Sheets with contact info. I built them a script that does the following:
 
-## The Core Strategy: Digital Assets, Zero Inventory
+- Pulls businesses matching specific SIC codes from Google Maps API (costs roughly $0.025 per result)
+- Enriches each record with an email lookup via Hunter.io ($0.04 per credit on their starter plan)
+- Filters out duplicates and invalid domains using a simple Python pipeline
+- Delivers the output as a formatted CSV pushed directly into their CRM via Zapier webhook
 
-The beauty of digital products is that the marginal cost of replication is zero. I create a file once. I can sell it 10 times or 10,000 times, and my costs remain the same.
+Total infrastructure cost: about $35/month across API subscriptions and a $5/month DigitalOcean droplet to run the scraper on a cron schedule. I charge the agency $400/month for the service. Their VAs now handle 15 minutes of quality review instead of six hours of data entry.
 
-I started with **Notion**. I’m not a designer. I’m a project manager who loves organization. I built a "Life OS" dashboard for myself to track habits, finances, and goals. It was messy, but it worked. I cleaned it up, removed my personal data, and turned it into a product.
+The honest limitation: Google Maps scraping sits in a legal gray zone depending on your jurisdiction and how aggressively you hit their API. I use the official Places API with proper key management, but if you're tempted to reverse-engineer their front-end endpoints, expect to get blocked and potentially receive a cease-and-desist. Stick to official APIs and accept the higher per-request cost.
 
-## The Tech Stack: Keeping It Lean
+## Automated Content Repurposing for Podcasters
 
-I don’t use Shopify. It’s too expensive for low-ticket items. I use a combination of three tools to keep my overhead near zero.
+Podcasters are great at recording and terrible at distribution. I built a pipeline that takes a single 45-minute episode and produces:
 
-1.  **Gumroad**: This is my storefront. It handles the payment processing, file delivery, and email collection. It takes a 10% fee per sale, which is steep, but it removes the technical headache of setting up Stripe webhooks. For a beginner, this is worth the fee.
-2.  **Canva**: I design the marketing assets here. I created a template pack for Instagram posts that matches the aesthetic of my Notion dashboard. Consistency is key.
-3.  **Twitter (X) & LinkedIn**: These are my traffic sources. I don’t pay for ads. I write threads about productivity and show screenshots of my dashboard in action.
+1. A transcript (using Whisper API — about $0.006 per minute of audio)
+2. Five pull-quotes formatted as social media graphics (Pillow library in Python for image generation, or the Canva API for nicer templates)
+3. A newsletter draft with episode summary and timestamps (GPT-4 API call, roughly $0.03 per episode)
+4. Audiogram clips for the three best moments (ffmpeg for waveform generation, moviepy for the final render)
 
-## The Step-by-Step Build
+I run this as a monthly subscription at $150 per podcaster. I currently have 11 clients paying this rate. The entire pipeline runs in about 8 minutes once triggered by an RSS feed poll.
 
-### Step 1: Identify a Micro-Problem
-I didn’t try to solve "life organization." That’s too broad. I solved "tracking monthly subscriptions." I built a simple spreadsheet that highlights recurring charges and upcoming renewals. It was simple, but people were struggling with it.
+The trade-off here is margin compression. Every time I improve the output quality — better templates, smarter summarization, cleaner audiograms — my API costs creep up. I'm currently spending about $18 per client per month in API costs, so my net margin is roughly 88%. Not bad, but it means I can't afford to serve clients who demand unlimited revisions. I cap it at one revision round.
 
-### Step 2: Create the MVP (Minimum Viable Product)
-I spent one weekend building the template. I made it clean, documented the instructions inside the file, and added a "How to Use" PDF. I didn’t over-engineer it. If it works, it sells.
+## E-commerce Inventory Monitor with Alert Actions
 
-### Step 3: Set Up the Automation
-This is the crucial part. I connected Gumroad to **Zapier** (free tier).
-*   **Trigger:** New payment received.
-*   **Action:** Send a personalized email via Gmail thanking the customer and asking for a review.
-*   **Action:** Add the customer’s email to a **Mailchimp** list for a weekly newsletter featuring new templates.
+This one came from a weird angle. I was buying and reselling vintage tools on eBay and wanted to track when specific categories got underpriced listings. I generalized it into a product I now sell to three small e-commerce stores.
 
-This means I don’t have to manually send receipts or follow up. The system does it.
+The system:
 
-### Step 4: Drive Traffic
-I post one thread a week on Twitter. I don’t sell hard. I share value. For example: "Here’s how I track my net worth in 5 minutes a week. [Link to template]."
+- Monitors competitor product pages every 15 minutes using a headless Chrome instance (Playwright, not Selenium — faster and less likely to get flagged)
+- Detects price drops, stock changes, and new listing patterns via DOM diffing and structured data extraction
+- Fires alerts through Slack webhooks for immediate human review
+- Optionally triggers repricing actions through the store's Shopify or WooCommerce API
 
-I also use **Pinterest**. I create pins linking to my Gumroad page. Pinterest has a long shelf life. A pin I posted six months ago can still drive traffic today. This is true evergreen traffic.
+I charge $200/month per store. The monitoring server runs on a $20/month Hetzner VPS. My cost per client is about $3/month in compute. Three clients equals $600/month recurring for roughly 4 hours of maintenance work per month.
 
-## The Honest Limitation: The "Leaky Bucket"
+Where it breaks: anti-bot systems. Amazon, Walmart, and Target actively fight scrapers. I've had to maintain a rotating proxy pool (about $30/month for 1,000 residential IPs) and periodically rewrite my scraping logic when sites change their DOM structure. For clients targeting those specific retailers, I charge a $75/month premium to cover the maintenance overhead.
 
-Here’s the trade-off I haven’t seen many people talk about: **Churn and Support.**
+## What I'd Tell Someone Starting Out
 
-Because I use Gumroad, I don’t own the customer relationship deeply. If Gumroad changes its fees or policy, I’m vulnerable. Also, digital products often require support. People download the template, get confused, and email me.
+Don't build a product first. Find one person — one business owner, one freelancer, one agency lead — who has a task they describe as "painful and repetitive." Ask them what they currently spend doing it. Then automate that specific thing and charge less than what they currently lose by doing it manually.
 
-I automated the initial response, but I still spend about 5 hours a week answering questions. To fix this, I added a "Frequently Asked Questions" video (hosted on YouTube, embedded in the email). This reduced support tickets by 40%. But it’s still not fully passive. You have to maintain the content. If your template becomes outdated, your refunds will spike.
+The pricing math is simple: if a task costs someone $800/month in labor or opportunity cost, and your automation costs you $35/month to run, you can charge $300–$400 and still feel obviously valuable to them.
 
-## Why This Works Long-Term
+Start with one client. Get them paying before you write a single line of code for version two. The temptation to over-engineer is real — I've lost months to building "scalable" architectures for businesses that had exactly one user. Ship the ugly script. Charge the money. Improve later only if the revenue justifies it.
 
-1.  **Scalability:** I can add new templates without changing the infrastructure.
-2.  **Low Risk:** If a template doesn’t sell, I lost only the time I spent building it. No inventory cost.
-3.  **Compound Effect:** My email list grows. Every new template is promoted to the same list. Over time, the same marketing effort yields more sales.
-
-## Getting Started Today
-
-1.  Pick a tool you already use (Notion, Excel, Canva, Trello).
-2.  Find a problem you solved for yourself.
-3.  Package it cleanly.
-4.  List it on Gumroad.
-5.  Promote it on one social platform consistently for 30 days.
-
-Don’t wait for the perfect product. Launch the imperfect one. You can always update it. The automation comes after the first sale, not before.
+Three side hustles, each generating $400–$600/month, is a combined $1,500–$1,800 in recurring revenue that requires maybe 10–15 hours of total monthly maintenance. That's not a get-rich-quick number. But it's real, it compounds through word-of-mouth referrals, and it doesn't require me to be available at any specific hour of the day.
