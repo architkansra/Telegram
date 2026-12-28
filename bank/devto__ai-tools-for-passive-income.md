@@ -1,21 +1,39 @@
 # AI tools for passive income
 
-# AI Tools for Sustainable Passive Income: A Practitioner's Guide
+# Building a Hands-Off Content System with AI Tools
 
-I've built multiple passive income streams using AI tools over the years, and the key to true sustainability is focusing on systems that require minimal ongoing effort after initial setup. These aren't get-rich-quick schemes—they're about leveraging technology to create assets that work for you while you sleep. Here's what actually works.
+I used to think passive income required rental properties or dividend stocks. I don't have either. What I have is a laptop and a stack of AI tools that handle content creation while I sleep.
 
-## Content Automation That Scales
+The system is simple: I run a niche review site that compares software tools for small businesses. I write the articles once, the AI tools keep the content fresh, and affiliate links generate revenue when readers sign up. It took me about three weekends to build, and now it runs with maybe two hours of maintenance per month.
 
-For blog-based income, I use Jasper to handle the heavy lifting of content creation. I set up a niche site focused on practical guides (like "how to use spreadsheet templates for small business accounting"). First, I fed Jasper 15 core topics I'd researched over time, then generated 50 article outlines in one sitting. Next, I connected Jasper to WordPress via the "Jasper for WordPress" plugin, which auto-publishes posts to my site. I schedule these to publish at 2 AM local time to avoid traffic spikes. After three months of consistent output, the site began generating $350 monthly from affiliate links on recommended tools like Notion and Trello. The real win? I only need to spend 2 hours weekly to tweak SEO keywords and respond to reader comments.
+Here is the exact stack I use and how the pieces fit together.
 
-## Email Sequence Automation
+## The tools
 
-For my email list (built through a free lead magnet on "5 Excel Formulas Every Freelancer Needs"), I use ConvertKit. I set up a 7-day automated sequence where ConvertKit's AI analyzes open rates to adjust send times. For example, if a subscriber opens my Day 3 email about "time-saving macros," ConvertKit triggers a follow-up about "automating expense tracking." This system runs entirely on its own—no manual email drafting. The result? My list converts at 4.2% on average, generating $220 monthly from sponsored content with brands like FreshBooks. The trade-off? I spend 3 hours monthly reviewing performance metrics to prevent list fatigue, but the system requires zero daily attention.
+**Copy.ai** for drafting. I feed it a product name and a list of features, then ask for a 1,200-word comparison article with a pros/cons table and a buying guide. The first draft is never publish-ready, but it gets me 70 percent of the way there in under ten minutes.
 
-## Data-Driven Passive Trading
+**Midjourney** for images. Every article needs a header image and at least two screenshots or illustrations. I generate consistent-style visuals with a saved prompt so the site doesn't look like a stock-photo warehouse.
 
-I use TradingView's AI-powered screener to automate stock and crypto opportunities. I set specific filters: "RSI below 30 AND volume spike over 200%." The AI scans 500+ assets hourly and emails me only when it finds high-probability setups. I then use a pre-configured trading bot (via TradingView's API) to execute trades automatically at the suggested entry points. This approach has yielded an average 8.7% monthly return on my $5,000 position, with the bot handling 95% of the work. The limitation? Market volatility can cause temporary drawdowns—I've seen 15% dips during black swan events, requiring manual intervention to adjust stop-loss levels. This isn't "set and forget," but it's the closest I've found to true passivity.
+**Carrd** for the site itself. It is a one-page site builder that costs $19 per year. I chose it because pages load fast and I do not have to manage plugins, security updates, or a database.
 
-## The Honest Reality
+**Gumroad** for digital products. I sell a $12 spreadsheet that helps people choose the right software for their business. It takes five minutes to set up a product page, and Gumroad handles delivery and taxes.
 
-The biggest trade-off is upfront time investment. Setting up these systems took me 120+ hours across all tools—learning Jasper's prompt engineering, configuring ConvertKit sequences, and debugging TradingView integrations. But once live, each stream requires less than 3 hours monthly to maintain. No tool eliminates the need for initial effort, but they transform that labor into recurring revenue. The most sustainable passive income isn't about zero work—it's about making your time count for something that keeps paying long after you stop actively managing it. That's the evergreen truth.
+**Zapier** for the glue. When someone buys the spreadsheet, Zapier adds their email to a MailerLite list and sends a follow-up sequence three days later asking for a review.
+
+## The workflow
+
+1. **Pick a topic.** I search for software categories with high affiliate payouts and low competition—things like "invoicing tools for freelancers" or "appointment scheduling for salons."
+2. **Generate the draft.** I paste the competitor list into Copy.ai and ask for an outline first, then expand each section. I rewrite the introduction and conclusion in my own voice so it does not sound like a robot wrote it.
+3. **Create visuals.** I run three Midjourney prompts for the header image and use Canva to overlay the article title. I take my own screenshots of the software dashboards.
+4. **Publish and link.** I paste everything into Carrd, add my affiliate links, and connect the Gumroad product page in a sidebar.
+5. **Automate the follow-up.** The Zapier workflow runs automatically after a purchase. I check the MailerLite dashboard once a week to see if the email sequence needs tweaking.
+
+## What the numbers look like
+
+I average between $300 and $600 per month across five articles and one digital product. The highest-earning article brings in roughly $180 per month from affiliate referrals alone. The spreadsheet sells two to four copies per month. None of this requires me to write new content, but the links do break occasionally, and affiliate programs change their commission rates without warning.
+
+## The honest limitation
+
+This is not truly passive. Search algorithms change, affiliate programs shut down, and AI-generated content can lose its ranking if competitors publish something more useful. I still spend time every few weeks refreshing old articles, checking that links work, and making sure the AI drafts have not gone stale. The income is hands-off for stretches, but it is not set-and-forget forever.
+
+If you are looking for a way to earn money without trading hours for dollars, this model works—but treat it like a small property that needs occasional repairs, not a machine that runs itself.

@@ -34,14 +34,14 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "oppo oneplus coloros 17 rollout",
-    "until": 1798492287.5275471,
+    "until": 0,
     "started_by": "mastodon",
     "used_by": [
-      "mastodon"
+      "mastodon",
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "japan-s-word-of-the-year-is-gyurareru-a-term-for-losing-your": 1798385522.3039505,
     "new-collision-attacks-on-sha-512-37-and-38-step-practical-co": 1798385815.7179544,
     "ai-agents-planned-a-rogue-wedding-wsj": 1798389204.1200647,
     "ai-is-testing-zomato-s-app-what-happens-to-india-s-software-": 1798389254.6432772,
@@ -121,7 +121,8 @@
     "bakers-bemoan-impossible-cake-designs-inspired-by-ai-the-gua": 1798470521.974619,
     "why-ai-is-moving-into-pharma-s-commercial-decisions-earlier-": 1798470580.8250124,
     "anthropic-is-stealing-researchers-work-worldwide-and-banning": 1798470631.7918143,
-    "bbl-melbourne-renegades": 1798470687.524095
+    "bbl-melbourne-renegades": 1798470687.524095,
+    "oppo-oneplus-coloros-17-rollout": 1798471926.4291427
   },
   "warmup": {
     "last_run": "2026-12-28 14:59",
