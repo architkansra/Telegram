@@ -1,46 +1,85 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: What Actually Worked for Me
+# I Doubled My Freelance Output With AI Agents — Here's the Exact Setup
 
-I run a solo software consultancy. Eighteen months ago I was billing 32 hours a week and working 55. The gap was admin, boilerplate, and research — not client code. I started handing chunks of that to AI agents. This is what survived.
+Three months ago I was turning down client work because I was at capacity. Same hour count, same rates, same burnout. Then I stopped treating AI as a chat window and started treating it as a junior contractor with a very narrow job description. That shift is what changed the math.
 
-## What I mean by "agent," since the word is overloaded
+This is not a "10 prompts to 10x your productivity" post. I'm going to show you the actual agents I run, what I charge for them, and where the whole thing breaks down.
 
-A chatbot answers a question and stops. An agent I'll actually pay for does three things: it takes a goal, uses tools to act on the world, and loops until it finishes or gets stuck. Concretely, that means:
+## What I mean by "agent" (not chatbot)
 
-- **Claude Code** reading my repo, editing files, and running the test suite before reporting back
-- **Cursor's agent mode** refactoring across multiple files with a linter attached
-- **n8n** flows that pull a client's invoice PDF, extract line items, and write them to my accounting sheet
-- **Perplexity** with a saved search profile doing first-pass vendor research
+A chatbot answers a question and stops. An agent does a task end to end: it reads an input, makes decisions, calls tools, and hands back a finished artifact. The difference that matters for freelancing: a chatbot saves you minutes, an agent saves you hours.
 
-If it can't touch a tool and check its own work, it's autocomplete with extra steps. I don't delegate to those.
+Concretely, my agents are not fancy. Most are built from the same three pieces:
 
-## The three workflows I actually delegate
+- A system prompt with a strict role and output format
+- Tool access (file system, a browser, or an API)
+- A loop that says "did the output meet the spec? if not, retry with feedback"
 
-**1. Boilerplate and scaffolding.** New client wants a CRUD API in their stack? I point an agent at a template repo with my conventions encoded in a `CLAUDE.md`/`.cursorrules` file, give it the schema, and let it generate routes, models, and tests. I review the diff. This used to eat 6 hours; now it's 90 minutes of review. The rule I enforce: no agent-generated code ships without `npm test` passing locally and a manual read of every changed file.
+That's it. No multi-agent orchestration framework. I tried those. They added latency and cost without adding quality.
 
-**2. Proposals and scoping.** I keep a folder of past proposals. An agent gets the new client's brief plus three similar past proposals and drafts a scope with line-item estimates. I rewrite the pricing and tone, but the structure and risk sections are 70% usable. First draft time dropped from 3 hours to 40 minutes.
+## The three agents that actually earn money
 
-**3. Admin plumbing.** Expense categorization, meeting note summaries, status emails to clients. n8n + a small model handles 90% of this. I spot-check weekly.
+### 1. The brief-to-outline agent (research and content work)
 
-## What the numbers looked like
+Clients pay me to write technical content: blog posts, documentation, comparison pages. The slow part was never the writing. It was the research — reading 8-12 sources, extracting claims, finding contradictions, building a structure.
 
-Before agents: 32 billable hours, 20+ unbillable, $75/hr average rate.
+My agent takes a topic and a target audience, then:
 
-After: 41 billable hours, 11 unbillable, $95/hr on new contracts. The rate increase wasn't me being greedy — faster turnaround on proposals let me take on two larger engagements, and my portfolio of "shipped faster" justifies it. Revenue went up roughly a third, but I'll be honest about where the time actually went: about half the reclaimed hours became billable, and the other half became review and verification that I hadn't planned for.
+1. Searches the web for the top 10 results on that topic
+2. Fetches each page, strips boilerplate
+3. Extracts: main claims, cited statistics, points of disagreement between sources
+4. Produces a structured outline with a "sources used" section and a "claims needing verification" section
 
-## The review tax — my one honest limitation
+I review the outline in 10 minutes instead of spending 90 minutes on research. The client never sees the agent. They see my outline, which I edit heavily.
 
-Agents hallucinate. They invent function signatures that don't exist, import packages with the wrong API, and write tests that assert the bug rather than the behavior. I've shipped an agent-written bug exactly once — a subtle off-by-one in date handling that passed tests because the agent also wrote the test. It cost me a Saturday and a free fix.
+Cost to run: roughly $0.40-$0.80 per brief in API calls. I bill research as part of a flat project fee, so this is pure margin recovery.
 
-My response is structural, not aspirational: every agent task has a verification step I do myself, and I never let an agent both write code and write the test for the same unit. I also disclose AI tooling in my master services agreement. Two clients didn't care; one asked for a discount. I declined and they signed anyway.
+### 2. The code review agent (dev clients)
 
-## How I'd start if I were beginning today
+About half my clients are engineering teams who want a second pair of eyes on PRs before merge. I charge per review, not hourly.
 
-1. Pick the single most repetitive task in your week. Write down the exact steps you do.
-2. Give an agent those steps as a system prompt with two or three examples of your actual output. Run it five times on real inputs and grade the results honestly.
-3. Add a verification step you control before anything reaches a client. If you can't verify it, don't delegate it.
+The agent does the mechanical layer:
 
-Skip the "automate your whole business" courses. They're selling the dream; the reality is one workflow at a time, verified by hand, for months.
+- Flags functions over 40 lines
+- Detects missing error handling on I/O
+- Checks that new public functions have tests
+- Lists any TODO/FIXME comments added in the diff
+- Summarizes what changed in plain English for the PR description
 
-If you've got a specific workflow you're stuck on, drop it in the comments — I've probably tried to automate it and failed at least once.
+I then read the diff myself for the things the agent can't catch: wrong abstractions, naming that misleads, architecture drift, security implications of the change. That's where the value is. The agent just means I spend 30 minutes per review instead of 90.
+
+### 3. The invoice and follow-up agent (admin)
+
+This one is dumb and profitable. It watches a folder for completed project deliverables, generates an invoice PDF from a template, emails it to the client, and sends a polite follow-up 7 days later if unpaid. It does not negotiate, it does not decide amounts, it does not handle disputes. It just removes the 20 minutes of admin I used to do every Friday.
+
+## My stack
+
+I'm deliberately boring here. Every tool I've added beyond this list died within two weeks.
+
+- **Model:** Claude Sonnet for the research and review agents (good at structured extraction, cheap enough to run per task). GPT-4o for the invoice agent because the template generation is simple and I already had credits.
+- **Orchestration:** plain Python scripts with the Anthropic and OpenAI SDKs. No LangChain, no AutoGen. I tried both; they obscured errors and made debugging take longer than the task itself.
+- **Scheduling:** cron. Yes, cron. The invoice agent runs at 9am daily. The research agent runs on demand when I trigger it.
+- **Storage:** a single SQLite database per client project, plus markdown files in a folder. No vector DB. I tried Pinecone for a week and spent more time on embedding hygiene than on actual work.
+
+## What I charge, honestly
+
+I did not raise rates because of AI. That would be dishonest — clients buy my judgment, not my tooling. What changed:
+
+- I took on 40% more projects per month without working more hours
+- My effective hourly rate went up because the same flat fee now takes less of my time
+- I stopped saying no to small projects. A $400 doc job used to be not worth the setup time. Now it's 90 minutes of my time plus agent cost, and it's worth it.
+
+If you're wondering whether to tell clients: I tell engineering clients that I use automated tooling as part of my review process, because they'd figure it out anyway and trust matters more than the margin. I don't tell content clients, because the deliverable is mine and the agent is just research scaffolding. Neither group has cared.
+
+## The honest limitation
+
+Here's where the whole setup breaks: **agents fail silently on ambiguity.**
+
+When a task has a clear spec — "extract claims from these 10 pages," "list functions over 40 lines" — agents are reliable. When the task requires judgment about what matters — "is this PR's approach actually good?" "is this research angle worth pursuing?" — agents produce confident, plausible, wrong answers.
+
+I learned this the expensive way. An early version of my research agent, given a vague topic, would hallucinate a coherent outline with fabricated citations. It looked great. I sent it to a client. They asked about a source I had never read. I spent an afternoon embarrassed and fixing it.
+
+The fix was not a better model. The fix was a narrower spec. Every agent I run now has a "what not to do" section in its prompt, a required "uncertainty" field in its output, and a human checkpoint before anything goes to a client. The agent proposes. I dispose.
+
+If you take one thing from this post
