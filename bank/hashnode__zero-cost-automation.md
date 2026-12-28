@@ -1,55 +1,48 @@
 # Zero-cost automation
 
-# Building Zero-Cost Automations That Actually Run
+# Zero-Cost Automation: My Free-Tier Stack
 
-I started automating because I was tired of copying rows between spreadsheets by hand. The catch: almost every automation tool asked for a credit card before I could save ten minutes a week. I learned to build workflows that cost exactly zero dollars and keep running without a subscription trap.
+I built my first automated earning pipeline with zero monthly software costs. It runs on a combination of free tiers, self-hosted open-source tools, and a few scripting tricks I picked up while breaking things. Below is the exact setup I use, the numbers that matter, and the trade-off I accept every month.
 
-Here is the system I use, the tools I trust, and one honest trade-off you should know before you start.
+## The stack I actually run
 
-## The zero-cost rule
+I do not pay for automation software. My stack costs $0 per month, and it is held together by four layers:
 
-I follow one rule: never enter a credit card for a "free trial." If a tool requires payment details to start, I skip it. I only use two categories of software:
+**1. GitHub Actions**  
+I use this as the scheduler and compute engine. The free tier gives 2,000 minutes per month for public repositories. I write small Python or Bash scripts that run on a schedule, pull data from APIs, and push results to a Google Sheet or a Telegram bot. I keep the scripts under 100 lines so they finish well within the six-hour job timeout.
 
-1. Tools with a permanent free tier that does not expire.
-2. Open-source software I can host myself on hardware I already own.
+**2. Google Apps Script**  
+This acts as lightweight glue between Google Sheets, Gmail, and external webhooks. A single script can monitor a spreadsheet for new rows and fire a POST request to n8n whenever a value changes. The execution quota is generous enough for personal use—I rarely come close to the daily limit.
 
-That keeps the bill at zero indefinitely, not just for the first month.
+**3. Self-hosted n8n**  
+I run n8n in a Docker container on hardware I already own. It handles the visual workflow logic: receiving webhooks, transforming JSON, filtering rows, and sending notifications. Because I host it myself, there are no per-workflow fees. The only cost is electricity and the occasional restart when a container hangs.
 
-## My zero-cost stack
+**4. Telegram Bot API**  
+All alerts go through a private Telegram bot I created via BotFather. It is free, has no message limits for personal bots, and gives me instant mobile notifications when a workflow succeeds or fails.
 
-These are the tools I actually use, with their concrete free limits:
+## A concrete workflow example
 
-- **GitHub Actions**: 2,000 free minutes per month for public repositories. Enough to run scheduled checks, scrape pages, or move files on a cron schedule.
-- **Google Apps Script**: Free with a Google account. It can read and write Google Sheets, send Gmail, and run time-driven triggers without a server.
-- **n8n**: Self-hosted. I run it on an old laptop connected to my home network. The visual workflow builder connects HTTP requests, emails, and databases without writing glue code.
-- **Python + cron**: If I have a machine that stays on, I write a Python script and let the system cron handle the schedule. No cloud required.
+Here is one automation I run end-to-end for $0:
 
-## A concrete automation: page-change monitor
+1. A Google Form collects input and writes responses to a Google Sheet.
+2. Google Apps Script watches that sheet. When a new row appears, it sends a webhook to my self-hosted n8n instance.
+3. n8n validates the payload, checks a second sheet for duplicate entries, and enriches the data with a public API.
+4. If the data passes validation, n8n sends a formatted message to my Telegram bot and logs the result back to the sheet.
+5. A separate GitHub Action runs once per day to clean old rows and back up the sheet to a GitHub repository as CSV files.
 
-I use this to watch a pricing page and get an email when the content changes. It runs entirely on Google Apps Script.
+The entire chain triggers in under thirty seconds. I track roughly 200 to 400 events per month across all workflows, which stays comfortably inside the free quotas of every tool listed above.
 
-1. Go to script.google.com and create a new project.
-2. Paste a script that fetches the target URL, computes an MD5 hash of the HTML, and compares it to a value stored in a Google Sheet.
-3. If the hash differs, the script updates the sheet and sends an email through GmailApp.
-4. Open the Triggers menu and add a time-driven trigger. I set mine to run once every six hours.
+## Specific limits I watch
 
-The whole setup took about forty minutes. It has run for months without me touching it, and it has never cost a cent.
+Free tiers are not unlimited. I keep a running list of hard stops so nothing breaks silently:
 
-## Scaling without spending
+- GitHub Actions: 2,000 minutes/month for public repos; 500 MB storage for artifacts.
+- Google Apps Script: 100 triggers per day per script; 90 minutes maximum execution time per run.
+- Make.com (if I use it as a backup): 1,000 operations/month on the free plan.
+- Telegram Bot API: no hard message cap for personal bots, but rate limits apply if I broadcast to groups.
 
-When I need more than Google Apps Script can handle, I move the logic to GitHub Actions. I create a repository, add a Python script, and create a workflow file in `.github/workflows/`. A `schedule` event with cron syntax runs the job on GitHub's servers. I use the repository itself as a small database by committing a JSON file with the latest state.
+I log every run to a private GitHub repository. If a workflow fails, the action creates an issue automatically so I can fix it before data piles up.
 
-This works well for:
-- Downloading a daily report and saving it to cloud storage.
-- Checking an API and posting a message to a free webhook.
-- Renaming and organizing files in a repository on a weekly schedule.
+## The honest trade-off
 
-## The honest limitation
-
-Zero-cost automation is not free in time. The free tiers have stricter limits, and self-hosted tools break when your home internet goes down or your laptop updates overnight. I spend roughly one hour every few weeks fixing failed triggers, expired tokens, or scripts that stopped working because a website changed its HTML structure. You trade money for maintenance.
-
-## When to stop automating
-
-I only automate a task if I do it at least once a week and it takes more than five minutes. If a task happens once a month, doing it by hand is usually cheaper than debugging an automation at 11 p.m.
-
-Start with one repetitive task. Pick a free tool. Build it, break it, fix it, and let it run.
+The biggest limitation is maintenance. Because nothing is managed for me, I am the support team. When Docker updates break a container image, when Google changes an API scope, or when a free tier silently changes its quota, I have to diagnose and fix it myself. Zero-cost automation trades

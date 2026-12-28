@@ -1,34 +1,66 @@
 # Automation merch quote
 
-# The "Done-For-You" Quote Business: How I Built an Automated Merch System
+# How I Automate Quote Merch Designs for Pinterest Traffic
 
-I first encountered the idea of automated merchandise while scrolling through a design forum late one night. The concept was simple: create a system that could generate, list, and manage products without constant manual input. I had dabbled in print-on-demand before, but the idea of true automation—where the machine handles the repetitive grind while I focus on strategy—was irresistible.
+I used to design every merch quote by hand. Open the editor, pick a font, center the text, export, upload, write the pin description. It took twenty minutes per design. At that speed I could never build enough inventory to matter.
 
-## The Workflow I Built
+Now I run a batch system that turns a spreadsheet of quotes into ready-to-list merch and Pinterest pins in a single afternoon. Here is exactly how it works, what I use, and where it falls short.
 
-My setup rests on three core pillars: design generation, listing automation, and order fulfillment.
+## The tools in my stack
 
-**Design Generation**
-I use a combination of vector graphic software and a script that pulls random motivational phrases from a curated database. The script formats the text into a few standard sizes—typically 11x17 inches for posters and smaller formats for apparel. I’ve found that sticking to a limited set of fonts and color palettes keeps the output cohesive, even when the phrases change. The script outputs SVG files, which I can then upload directly to my production platforms.
+- **Google Sheets** — holds the quote library
+- **Canva Pro** — Bulk Create feature turns spreadsheet rows into finished images
+- **Printify** — print-on-demand provider that handles fulfillment and shipping
+- **Tailwind** — schedules pins to Pinterest boards
+- **A 1000 × 1500 px master template** — vertical Pinterest dimension that also works as a product mockup
 
-**Listing Automation**
-Once the designs are ready, I use a scheduling tool that interfaces with my storefront APIs. I set up templates for titles, tags, and descriptions. The tool pulls the design file, applies my pre-written copy blocks, and pushes the product live. I can queue up a month’s worth of designs in a single afternoon. The system handles the SEO metadata, though I still review the tags occasionally to ensure they align with current search trends—though “current” is a relative term here; I aim for evergreen phrases that won’t feel dated in six months.
+Total monthly cost stays under $20. I do not pay designers or virtual assistants.
 
-**Fulfillment**
-The beauty of the print-on-demand model is that I never touch the inventory. When a customer orders a hoodie or a mug, the provider prints and ships it. My role is to monitor the dashboard for any fulfillment errors and to engage with customers if a question arises. It’s a hands-off approach, but it isn’t zero-maintenance.
+## Step 1: Build the quote spreadsheet
 
-## The Honest Trade-Off
+I keep one sheet with four columns:
 
-There is a limitation I’ve learned to live with: the lack of true creative control in the moment of generation. Because the designs are algorithmic, I can’t spontaneously capitalize on a cultural moment or a sudden surge of interest in a specific style. The system is great for consistent output, but it can’t “feel” the zeitgeist. I’ve had to accept that some quarters will underperform simply because the algorithm didn’t guess right, and I’ve learned to buffer those dips with evergreen content that performs steadily over time.
+| Quote | Author | Category | Design Style |
+|-------|--------|----------|--------------|
+| "Discipline equals freedom." | Jocko Willink | Fitness | Bold sans-serif |
+| "Done is better than perfect." | Sheryl Sandberg | Productivity | Handwritten script |
 
-## Getting Started
+I source quotes from public-domain material or write original short lines. I never use lyrics, movie lines, or trademarked phrases because automation cannot catch a copyright strike, and one takedown can freeze an entire store.
 
-If you’re looking to set something similar up, here’s the skeleton I’d recommend:
+A batch usually holds 50 to 100 quotes. That is enough to keep a merch store stocked for a month without touching the design file again.
 
-1.  **Database:** Create a spreadsheet of 50 to 100 phrases. Keep them positive, short, and versatile.
-2.  **Template:** Design one master template in your graphic tool of choice. Leave placeholders for the text and maybe a small graphic element.
-3.  **Script:** Learn the basics of a scripting language (Python or even advanced Excel macros can work) to swap the text into the template automatically.
-4.  **Platform:** Choose a print-on-demand service that offers an API or easy upload process.
-5.  **Scheduler:** Set up a simple automation (Zapier or a custom cron job) to push the finished files to your store.
+## Step 2: Create the master template
 
-It takes a weekend to get the first cycle running, and then the maintenance is mostly checking analytics and refreshing the phrase list every few months. It won’t make you rich overnight, but it’s a reliable way to generate passive income streams that don’t require you to be glued to a computer screen every day.
+In Canva, I build one layout with:
+
+- A background color or subtle texture
+- Two text boxes: one for the quote, one for the attribution
+- My brand hex codes locked in the brand kit
+- A placeholder area at the bottom where the product mockup will sit
+
+I set the page size to 1000 × 1500 pixels. This vertical ratio performs well on Pinterest and transfers cleanly to t-shirt, tote, and poster mockups.
+
+## Step 3: Bulk-generate the images
+
+Canva’s Bulk Create tool lets me connect the Google Sheet to the template. I map the Quote column to the quote text box and the Author column to the attribution box. Clicking generate produces 50 individual PNG files in under two minutes.
+
+I review the output quickly. Long quotes sometimes wrap awkwardly, so I shorten anything over 60 characters before running the batch. That editing step takes about ten minutes per 50 designs.
+
+## Step 4: Upload to print-on-demand
+
+I export the PNGs and upload them to Printify using their CSV importer. Each design gets assigned to three products:
+
+- Unisex cotton t-shirt
+- Canvas tote bag
+- Matte poster
+
+I set a 30 percent markup on base cost. For example, if a shirt costs $12.50 to produce, I list it at $16.25. That margin covers ad spend if I ever run promoted pins, but I rely on organic Pinterest traffic first.
+
+## Step 5: Turn designs into Pinterest pins
+
+I take the same 1000 × 1500 images and use them as pin assets. In Tailwind, I create a board per category—Fitness, Productivity, Minimalism—and schedule three pins per design across different boards.
+
+Each pin description follows this format:
+
+- First sentence: the quote in quotation marks
+- Second sentence: who said it

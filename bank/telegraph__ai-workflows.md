@@ -1,50 +1,36 @@
 # AI workflows
 
-# How I Built a Hands-Off AI Workkit That Runs While I Sleep
+# The AI Workflow I Use to Automate Client Outreach
 
-I used to spend my mornings moving text from emails into a spreadsheet, then rewriting each row into a draft post. It was repetitive, and I kept missing messages because my inbox was too noisy. I decided to build a pipeline that handles the intake and first draft automatically, leaving me only the editing and publishing steps.
+I run a small service business that depends on consistent outreach. For a long time, I wrote every introduction email by hand. It worked, but it capped how many conversations I could start each week. I eventually replaced that manual grind with an AI workflow that captures leads, researches them, drafts messages, and logs everything—without me typing a single line of the first draft.
 
-Here is the exact setup I run, with the tools and numbers I use.
+Here is exactly how it is built, what tools I use, and where it still needs me.
 
-## The workflow in seven steps
+## The workflow in five steps
 
-**Step 1: Capture the source.**  
-I use a dedicated Gmail label called `AI-Draft`. When a useful email arrives, I apply that label manually or with a Gmail filter. The label is the trigger for everything downstream.
+**Step 1: Capture.**  
+A prospect fills out a short form on my site. The submission hits a webhook in Make (formerly Integromat), which triggers the scenario. I map the name, email, company, and website into variables. If any field is blank, the scenario stops and sends me a Telegram alert instead of pushing bad data downstream.
 
-**Step 2: Watch for new labels.**  
-I run a scenario in Make that monitors that Gmail label. The scenario checks for new matches every 15 minutes. When it finds one, it pulls the sender, subject line, and body text into variables.
+**Step 2: Enrich.**  
+Make sends the company domain to Perplexity’s API with a strict prompt: return the company’s industry, approximate size, and one recent public initiative, in JSON format. I limit the response to 600 tokens so I do not pay for noise. If Perplexity returns an error or incomplete JSON, Make retries once, then flags the row in Airtable for manual research.
 
-**Step 3: Clean the input.**  
-Before sending anything to an AI model, I run the body text through a simple text formatter in Make that strips email signatures, quoted reply chains, and HTML tags. I only want the core message.
+**Step 3: Draft.**  
+The enriched data and the prospect’s form answers go into Anthropic’s Claude via API. I use a temperature of 0.3 and a system prompt that forces a short, plain-English email—no marketing fluff, no exclamation points, and a single question at the end. Claude returns a subject line and body. I cap output at 1,200 tokens to control cost.
 
-**Step 4: Generate the first draft.**  
-The cleaned text goes to the OpenAI API with this system prompt:
+**Step 4: Review.**  
+The draft lands in a dedicated Slack channel with two buttons: Approve and Reject. I look at it for about thirty seconds. If it looks right, I click Approve. If not, I click Reject and the scenario pauses. I rarely rewrite from scratch; I usually tweak one sentence.
 
-> You are an assistant that turns raw notes into newsletter drafts.  
-> Write a 150-word draft in a conversational tone.  
-> Do not include greetings or sign-offs.  
-> Output only the draft text.
+**Step 5: Send and log.**  
+After approval, Make sends the email through my Gmail SMTP connection and creates a record in Airtable with the prospect’s details, the email text, the send time, and a status of “Sent.” If the email bounces, Airtable flags it automatically.
 
-The model returns a draft that usually needs only light editing.
+## Numbers I track
 
-**Step 5: Store it for review.**  
-I push the draft, the original sender, and the source subject into an Airtable base called `Drafts`. Each record gets a status field set to `Pending Review`. Airtable gives me a single queue to scan instead of hunting through emails.
+I process roughly forty to sixty prospects through this workflow in a typical week. Before automation, I could personally write and send about eight to twelve quality outreach emails in the same time. The workflow cuts the time from first contact to sent email from roughly forty minutes per lead to under ninety seconds, most of which is my review click.
 
-**Step 6: Alert me.**  
-Make sends a Slack message to my workspace with a link to the new Airtable record. The message says: `New draft ready: [subject]`. I click the link, open Airtable, and read the draft.
+The API cost per lead is small—usually under twenty cents when you combine Perplexity, Claude, and the orchestration steps. The real saving is attention, not money.
 
-**Step 7: Edit and publish.**  
-I spend about five minutes per draft adjusting tone, adding a headline, and moving it to my publishing calendar. Then I copy it into my CMS and hit schedule.
+## The honest trade-off
 
-## The numbers behind it
+I do not let the workflow send automatically. If I remove the human review step and let Claude hit send, the error rate climbs to roughly one in twenty messages—wrong names, hallucinated company details, or tone that sounds too stiff. That damage costs more than the time I would save. Keeping a human in the loop means the workflow cannot run completely unattended, but it keeps the outreach credible.
 
-- **Make scenario runs:** roughly 60 times per week, depending on volume.
-- **OpenAI cost:** about $0.004 per email processed, mostly from input and output tokens.
-- **Time saved:** approximately five hours per week that I used to spend on manual transcription and first-draft writing.
-- **Setup time:** I built the first version in one afternoon and fixed the edge cases over the following weekend.
-
-## The honest limitation
-
-The biggest trade-off is quality control at scale. If I let the pipeline run without reviewing the Airtable queue, the drafts start to sound generic and occasionally misrepresent the original sender’s intent. The automation handles the mechanical work, but it does not replace editorial judgment. I still have to read every record before it goes live, which means the system saves time on production but not on oversight.
-
-If you want to replicate this, start with one trigger and one destination. Add the AI step only after you confirm the data is moving correctly. A broken automation that sends bad drafts to your publishing queue creates more work than it saves.
+If you are building something similar, start with one step only—probably the draft—and add enrichment only after you trust the output. Automating bad research faster just means sending bad emails at scale.
