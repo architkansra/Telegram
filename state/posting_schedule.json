@@ -1,115 +1,21 @@
 {
-  "day": "2026-12-28",
+  "day": "2026-12-29",
   "batch": [],
   "slots_posted": 0,
   "posted_today": {},
-  "pointer": 7,
+  "pointer": 9,
   "queue_len": 15,
   "failed_campaigns": {
     "d19077f3-1249-4292-8cd8-efd0a01542bd": {
       "brand": "Global Southing Podcast",
       "reason": "clip ready nahi tha",
-      "ts": "2026-12-28T00:26:22.288048+05:30"
-    },
-    "222867c0-d182-4a4a-bfc9-9d30c13b3079": {
-      "brand": "Clip Farm",
-      "reason": "clip ready nahi tha",
-      "ts": "2026-12-28T01:04:04.834514+05:30"
-    },
-    "d193a618-beb1-4add-867d-f458979e9f14": {
-      "brand": "The Clip Ship",
-      "reason": "clip ready nahi tha",
-      "ts": "2026-12-28T01:18:53.376267+05:30"
-    },
-    "aa0b3e29-0080-42c8-9e0d-a1cce1d3a738": {
-      "brand": "Clipping Culture",
-      "reason": "clip ready nahi tha",
-      "ts": "2026-12-28T01:47:51.838028+05:30"
-    },
-    "2b32d783-7b45-40ac-b7aa-127f000e09fa": {
-      "brand": "Clipping Culture",
-      "reason": "clip ready nahi tha",
-      "ts": "2026-12-28T02:06:10.964402+05:30"
-    },
-    "97fc912b-9c74-4b32-91cf-6e944f87f878": {
-      "brand": "Eclipse",
-      "reason": "clip ready nahi tha",
-      "ts": "2026-12-28T02:28:59.099854+05:30"
-    },
-    "2f60ac08-22f0-4143-ac1d-6c63083eb2d0": {
-      "brand": "Clip Farm",
-      "reason": "clip ready nahi tha",
-      "ts": "2026-12-28T02:29:50.135386+05:30"
+      "ts": "2026-12-29T00:08:23.036949+05:30"
     }
   },
   "attempted_today": [
-    "d19077f3-1249-4292-8cd8-efd0a01542bd",
-    "222867c0-d182-4a4a-bfc9-9d30c13b3079",
-    "d193a618-beb1-4add-867d-f458979e9f14",
-    "aa0b3e29-0080-42c8-9e0d-a1cce1d3a738",
-    "2b32d783-7b45-40ac-b7aa-127f000e09fa",
-    "97fc912b-9c74-4b32-91cf-6e944f87f878",
-    "2f60ac08-22f0-4143-ac1d-6c63083eb2d0"
+    "d19077f3-1249-4292-8cd8-efd0a01542bd"
   ],
-  "pending_approval": {
-    "id": "clip-0a735fd776",
-    "campaign_key": "b0614c84-a926-4237-bf28-6ba7f768d436",
-    "campaign": "Reach",
-    "campaign_data": {
-      "id": "b0614c84-a926-4237-bf28-6ba7f768d436",
-      "ts": "2026-12-20T00:40:00.021597+00:00",
-      "status": "joined",
-      "brand": "Reach",
-      "title": "$15,000 CORE GAMING Campaign",
-      "rate": "1",
-      "budget_left": 3159.84,
-      "join_url": "https://contentrewards.com/c/campaigns/b0614c84-a926-4237-bf28-6ba7f768d436",
-      "sources": [
-        "https://reachclipping.com/COREGAMING"
-      ],
-      "rules": "Content must be sourced from Adapt, Silky or Jasontheween's new Fortnite Chapter 8 streams on Dec 6th (stream links under resources). |  | Rules & Requirements: https://reachclipping.com/COREGAMING",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "x",
-        "youtube"
-      ],
-      "needs_application": false,
-      "score": 4.5,
-      "verdict": "\ud83d\udfe0 WEAK"
-    },
-    "clip": {
-      "campaign": "Reach",
-      "brand_title": "$15,000 CORE GAMING Campaign",
-      "video_id": "7722011972086123789",
-      "title": "I taught an AI how to play Fortnite\ud83d\ude33\ud83d\udd25 #fyp #viral #lacy #fortnite ",
-      "url": "https://www.tiktok.com/@lacy/video/7722011972086123789",
-      "join_url": "https://contentrewards.com/c/campaigns/b0614c84-a926-4237-bf28-6ba7f768d436",
-      "sources": [
-        "https://reachclipping.com/COREGAMING"
-      ],
-      "rules": "Content must be sourced from Adapt, Silky or Jasontheween's new Fortnite Chapter 8 streams on Dec 6th (stream links under resources). |  | Rules & Requirements: https://reachclipping.com/COREGAMING",
-      "description": "",
-      "rate": "1",
-      "score": 4.5,
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "x",
-        "youtube"
-      ],
-      "tags": [],
-      "warnings": [],
-      "out": "drafts/clips/reach/7722011972086123789.mp4",
-      "caption": "drafts/clips/reach/7722011972086123789.txt",
-      "status": "ready_to_post",
-      "took_s": 92.9,
-      "ts": "2026-12-23T01:23:43.117233+00:00"
-    },
-    "created_at": "2026-12-28T02:50:00.993968+05:30",
-    "card_sent": true,
-    "approved": false
-  },
+  "pending_approval": null,
   "pending_yt": null,
   "pending_ig": null
 }
