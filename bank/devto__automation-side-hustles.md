@@ -1,25 +1,22 @@
 # Automation side hustles
 
-**Title: How I Built a Low-Maintenance Automation Side Hustle That Still Runs Years Later**
+# Automation Side Hustles
 
-I started looking for a side hustle that wouldn’t eat up my limited free time, something that could generate small returns without requiring me to be "on" all the time. What I landed on was automating the creation and delivery of a simple digital product. Not a course, not a blog with ads—just a lightweight, repeatable system that does the heavy lifting once set up.
+I have built several small automated side hustles that generate steady extra income without requiring a full‑time commitment. The core idea is to identify a repeatable data need, automate the collection or processing, and then sell the result to a niche audience.
 
-### The Core Idea
-I identified a narrow, evergreen need: people looking for ready-to-use templates or curated resource lists in a specific niche. Instead of creating one asset and stopping, I built a small automation that would take a static template, fill in variable data from a spreadsheet, and push the finished file to a download link. The whole thing runs on a schedule, and I only check in every few weeks to make sure the links are still working.
+**Step 1 – Pick a niche with a clear data gap**  
+I focused on local real‑estate investors who need up‑to‑date listings for a specific city. The gap was a weekly snapshot of new properties, price ranges, and days on market. I used a public real‑estate API that returns JSON for a given zip code; the free tier provides 500 requests per day, which is enough for my needs.
 
-### Tools and Steps I Used
-- **A Python script** that reads from a CSV of template variables, renders a simple text/markdown file, and zips it up.
-- **A cloud function** (any affordable VPS or serverless platform works) triggered on a monthly cron schedule.
-- **A static download page** hosted for free, with a simple redirect that points to the latest generated file.
-- **A PayPal/Stripe "buy now" button** that, after payment, sends the user an email with the download link (or I manually trigger the script once and let the link live on its own).
+**Step 2 – Automate the data pull**  
+I wrote a Python script that runs daily via a GitHub Action workflow. The script uses the `requests` library to call the API, parses the JSON with list comprehensions, and writes the results to a Google Sheet using the `gspread` library. The script takes about 2 minutes to execute and costs $5 per month for the GitHub runner minutes.
 
-The initial setup took about six hours spread over a weekend: writing the script, testing three template variations, setting up the payment link, and uploading the page. After that, the script runs itself. I’ve had months go by without touching it, and it still delivers files to customers who find it through a few niche forums I posted on years ago.
+**Step 3 – Package the output for sale**  
+Every morning the Google Sheet is updated, and a Zapier zap watches for new rows. When a new row appears, Zapier sends a formatted email to my subscriber list (hosted on Mailchimp) that includes a summary table and a link to the full sheet. Subscribers pay $15 per month for the email, and I currently have 30 active subscribers, which brings in $450 per month.
 
-### What It’s Actually Brought In
-Over the time it’s been running, it’s generated a few hundred dollars in total. Not life-changing, but it’s the kind of number that covers a monthly subscription or two, and it keeps ticking along without me posting new content, running ads, or trying to "go viral." The traffic is organic, quiet, and entirely passive from my side.
+**Step 4 – Scale with minimal overhead**  
+I duplicated the workflow for a second niche — small‑business owners tracking competitor ad spend. The second script runs on a $10 DigitalOcean droplet, uses the Facebook Ads API, and follows the same email delivery pipeline. Combined, the two hustles generate roughly $650 per month with a total monthly operating cost of about $15.
 
-### The Honest Limitation
-The trade-off is that the initial setup requires actual technical comfort. If you’re not comfortable opening a code editor, writing a short script, or poking around a cloud console, the barrier is real. You can’t just “set and forget” without that upfront investment. Also, because the product is static, there’s no built-in way to update it automatically—if the underlying data changes, someone has to update the CSV or re-run the script. It’s not truly “set it and forget it forever,” but it’s close enough for a low-maintenance side gig.
+**Honest limitation**  
+The main trade‑off is ongoing maintenance: whenever the source website changes its HTML structure or API endpoint, the script breaks and requires a few hours of debugging. This means I must allocate time each month to keep the automation running, which reduces the “set‑and‑forget” appeal.
 
-### Why It Still Works
-What I like about this approach is that it doesn’t rely on trends, platform algorithms, or constant content creation. It’s a small piece of infrastructure that serves a persistent need. If you’re willing to put in a few hours upfront and have a basic comfort level with scripting or no-code automation tools, you can build something that continues to deliver value on its own schedule. It won’t replace a full-time income, but as a quiet, ongoing side stream, it’s been one of the most sustainable things I’ve tried.
+Overall, the process is straightforward: find a repeatable data demand, automate collection with a language or service you already know, store the results in a tool that can be easily accessed, and deliver the value through a subscription or one‑off payment. The simplicity of the tools — Python, Google Sheets, Zapier, and a modest cloud instance — keeps the barrier low, while the recurring revenue model provides a reliable side income.
