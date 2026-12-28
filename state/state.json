@@ -134,10 +134,10 @@
     "once-upon-a-time-in-hollywood": 1798491167.6516623
   },
   "warmup": {
-    "last_run": "2026-12-28 20:29",
-    "spent": 8,
-    "queue_posts": 1,
-    "bank_posts": 0
+    "last_run": "2026-12-28 20:58",
+    "spent": 39,
+    "queue_posts": 6,
+    "bank_posts": 5
   },
   "posting_pause": false,
   "initial_fill_done": true,
