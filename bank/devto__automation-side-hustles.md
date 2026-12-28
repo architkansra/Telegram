@@ -1,47 +1,64 @@
 # Automation side hustles
 
-# Automating Small Business Tasks: My Side Hustle Setup
+# How I Built a $400/Month Automation Side Hustle With No-Code Tools
 
-I charge $450 to move data from Typeform to Airtable and send a Slack alert. That single automation takes me about two hours to build once I have the client’s credentials, and it runs without me touching it again unless something breaks. That is the core of my side hustle: I find repetitive digital tasks small business owners do by hand, and I build them a machine that does it instead.
+I started selling simple automations after I got tired of manually copying form submissions into spreadsheets for a friend's landscaping business. He was losing leads because inquiries sat in his inbox overnight. I connected his contact form to his customer list and a Slack channel so he got a phone notification the second someone submitted a request. He paid me $350 to build it and $60 a month to keep it running. I now have three clients on that same model.
 
-Here is how I run it, what I charge, and where it falls short.
+Here is the exact stack and process I use.
 
-## The services I actually sell
+## The stack
 
-I do not sell “digital transformation.” I sell three specific fixes that come up over and over:
+I use only tools with free tiers or low monthly costs so the side hustle stays profitable.
 
-1. **Lead intake to CRM.** A website contact form or Typeform submission gets logged in Airtable, the owner gets a Slack DM, and an auto-reply email goes to the lead.
-2. **Invoice processing.** Emails with PDF attachments get parsed, the line items go into Google Sheets, and a summary is posted to a bookkeeping channel.
-3. **Content cross-posting.** A new row in Airtable triggers a caption to Buffer, a tweet to Twitter, and a story draft to Instagram.
+- **Trigger:** Google Forms or Typeform
+- **Automation engine:** Make.com
+- **Database:** Airtable
+- **Notifications:** Slack or Gmail
+- **Handoff:** Loom for screen recordings
 
-Each of these is a 2–5 step workflow. I do not build custom software. I connect tools the client already pays for.
+Total monthly tool cost across all clients is under $40. I charge a one-time build fee between $250 and $500 depending on complexity, plus a monthly maintenance fee of $50 to $80.
 
-## My stack and what it costs
+## The build process
 
-- **Make** (formerly Integromat) for anything with logic, filters, or multiple apps. $9/month for the core plan covers most of my client automations.
-- **Zapier** only for dead-simple two-step zaps when the client already has it and does not want another login.
-- **Airtable** as the database layer. Free tier works for most small clients; I upgrade to Plus if they need more records.
-- **Gmail** and **Outlook** as triggers via IMAP or native connectors.
-- **Python with BeautifulSoup** when a client needs data scraped from a site with no API. I run the script on a $5/month DigitalOcean droplet with a cron job.
+### Step 1: Pick a repetitive manual task
+I only take on work that meets three conditions: it happens at least once a week, it involves copying data between two apps, and a mistake costs the client money or time. Common examples are new lead intake, invoice logging, and appointment confirmations.
 
-Total monthly tool cost for me is under $30. I bill the client for any premium accounts they need on their end.
+### Step 2: Map the trigger and the destination
+I draw the workflow on paper before opening any software. A typical map looks like this:
 
-## How I get clients without a portfolio
+New form submission → Create record in Airtable → Send Slack message to owner → Send confirmation email to customer
 
-I do not run ads. I do not post on LinkedIn every day. I go where small business owners complain about manual work.
+If the map has more than five steps, I simplify it or charge more.
 
-Once a week, I spend about 90 minutes searching Reddit for threads where someone says “I hate copying and pasting orders” or “I spend all Friday doing data entry.” I reply with a specific observation, not a pitch: “It sounds like your Shopify orders could go straight into Google Sheets. I build that kind of automation. Happy to look at your setup if you want.”
+### Step 3: Build the scenario in Make.com
+I create a new scenario and add modules in this order:
 
-I also message Shopify store owners directly. My hit rate is roughly one closed client for every 15 initial messages. Those clients usually pay $600–$1,200 for the initial build and $100–$250 per month for maintenance.
+1. Watch responses from the form app
+2. Create a record in Airtable
+3. Send a message to a Slack channel
+4. Send an email through Gmail
 
-## A real example
+I map fields directly from the form submission so names, phone numbers, and project details land in the right cells without retyping.
 
-A candle shop owner was manually copying every Shopify order into a shipping spreadsheet, then emailing tracking numbers to customers. It took her about 10 hours a week.
+### Step 4: Add error handling
+Automations break. I add a router after the first module so that if Airtable rejects a record, the scenario stops and sends me an email instead of silently failing. This prevents ghost leads that never reach the client.
 
-I built a Shopify webhook that sent order data to Make, which wrote a row to Google Sheets and triggered a Gmail with the tracking number once she marked it fulfilled in Shopify. The build took six hours spread across two days.
+### Step 5: Document and hand off
+I record a five-minute Loom video showing the client where their data lives and how to turn the scenario off if they need to pause it. I include 14 days of email support after handoff. After that, the monthly fee covers monitoring and minor fixes.
 
-I charged $700 upfront and $150/month for maintenance and minor changes. She saved roughly 40 hours a month. I made $1,000 in the first month and $150 every month after with almost no work.
+## Honest limitation
 
-## Pricing structure
+The biggest trade-off is platform dependency. No-code tools change their pricing, module names, or API limits without warning. I once had to rebuild a client's entire automation after the database tool changed how it handles large tables, and the original scenario started timing out. I now tell clients upfront that the monthly fee covers repairs when the underlying tools shift, but I cannot guarantee a workflow will run forever without updates.
 
-- **One-time build:** $400–
+## Pricing math that works
+
+For one client:
+
+- Build fee: $350
+- Monthly maintenance: $60
+- Time to build: about 4 hours
+- Ongoing time: roughly 30 minutes per month per client
+
+At three clients, that is $180 in monthly recurring revenue for under two hours of work. The build fees cover the initial setup time, and the retainers turn the automation into actual passive income.
+
+If you are looking for a side hustle that does not require trading hours for dollars indefinitely, start with one manual task you already
