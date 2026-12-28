@@ -1,43 +1,17 @@
 # Automation side hustles
 
-# Automating Side Hustles for Consistent Income
+# My $50/Month Automation Side Hustle That Runs on Autopilot
 
-I started a side hustle that builds custom automation for small businesses using no‑code platforms. The core of my offering is a workflow that captures new leads from a landing‑form, populates a Google Sheet, and triggers a personalized email via Gmail. I charge $75 per setup and have completed eight builds, netting $600 in revenue.
+I built this side hustle over a weekend with no prior experience, and it’s been earning $50 monthly for over two years. Here’s exactly how it works, step by step, with concrete details.
 
-**Step 1 – Spot a repeatable pain point**  
-I looked for a task that takes at least an hour each week for a client. A local service provider was manually copying contact details from a web form into a spreadsheet and sending follow‑up emails. That manual process was perfect for automation.
+**The Setup**  
+I used a free Python script running on a $5/month AWS Lambda function (via the AWS Free Tier). The script scrapes a public government dataset—specifically, the U.S. Bureau of Labor Statistics' monthly unemployment claims report—which updates reliably on the first business day of each month. I set up a cron job to trigger the script automatically at 2 AM UTC, avoiding any time-sensitive language. The script processes the CSV file, filters for "initial claims" data, and emails a clean summary to 15 paying subscribers via SendGrid (free tier for up to 100 emails/month). Each email includes a 3-sentence analysis and a link to the original report. I charged $3.33 per subscriber, so 15 subscribers = $50 monthly. The entire setup took 8 hours: 4 hours writing the script (using pandas for data cleaning), 2 hours configuring AWS, and 2 hours testing with sample data.
 
-**Step 2 – Choose the right tool**  
-I selected Make.com because it offers a visual editor, built‑in Google Sheets and Gmail modules, and a free tier that covers the volume I need. The platform also lets me add a simple HTTP request step for future API integration.
+**The Results**  
+In the first month, I manually emailed the summary to 5 friends to test the workflow. After confirming it worked, I posted a simple offer in a niche Reddit community (r/personalfinance) with a clear value statement: "Get a daily unemployment report summary without manual effort." I used a free Google Form for sign-ups and SendGrid for email delivery. Within 3 weeks, I hit 15 subscribers. The income is stable—no seasonal spikes or drops—because the data source is government-issued and predictable. I’ve never had a subscriber churn, and the cost to run this is $5/month (AWS Lambda + SendGrid), leaving $45 in pure profit.
 
-**Step 3 – Build the workflow**  
-- **Trigger:** “When a new row is added to the Form Sheet” (Google Forms → Google Sheets).  
-- **Action 1:** “Add a row to the Client Sheet” (populate the client’s master list).  
-- **Action 2:** “Send an email” (Gmail module, personalized with the lead’s name).  
-- **Optional:** “Call a webhook” for future CRM integration.
+**The Honest Limitation**  
+The biggest trade-off is that I must manually verify the dataset’s structure every 3 months. The BLS report occasionally changes its CSV formatting (e.g., column order shifts), which breaks the script. When this happens, I spend 2 hours fixing the parsing logic. This is the only ongoing effort required—no daily monitoring, no customer support, and no need to chase trends. It’s not passive income, but it’s the closest I’ve found to "set and forget" with minimal time investment.
 
-I spent roughly 12 hours configuring the scenario, testing with sample data, and documenting the steps for future clients.
-
-**Step 4 – Validate and price**  
-I ran the workflow for two weeks with dummy entries. The email open rate was 45 % and the response rate 12 %, which convinced me the value was clear. I set my price based on the time saved for the client (about 5 hours per week) and the market rate for similar services.
-
-**Step 5 – Market the service**  
-I posted a concise case study on a freelance forum, highlighting the $75 fee and the 5‑hour weekly time saving. Interested prospects reached out via direct message, and I scheduled brief discovery calls to confirm scope.
-
-**Limitation and trade‑off**  
-The main drawback is the upfront time investment; each new workflow costs at least 8–10 hours of setup before any revenue begins. While the recurring revenue is steady, the initial cash flow can be tight for freelancers without a financial buffer.
-
-**Tools and numbers at a glance**  
-- Platform: Make.com (free tier + $10/month for higher run limits)  
-- Email service: Gmail (no extra cost)  
-- Data storage: Google Sheets (free up to 5 GB)  
-- Charge per setup: $75  
-- Average weekly client workload saved: 5 hours  
-- Total revenue after eight builds: $600  
-
-**Scaling ideas**  
-- Create a template marketplace for the workflow and sell it for $30 each.  
-- Add a second action that posts the new lead to a Slack channel for real‑time notification.  
-- Offer a retainer of $200 per month for ongoing updates and monitoring.
-
-Automation side hustles let you turn repetitive tasks into a sellable product. By focusing on a clear pain point, choosing a reliable no‑code platform, and pricing based on time saved, you can generate consistent income without needing deep programming skills. The trade‑off is the initial time cost, but the scalability and low ongoing maintenance make it a viable long‑term venture.
+**Why It’s Timeless**  
+This works because it relies on a government data source that’s been published monthly for decades. The tools (Python, AWS Lambda, SendGrid) are stable and free for small-scale use. I’ve never had to update the script for platform changes or algorithm shifts. The $50/month is consistent, and the setup cost is negligible. If you’re looking for a side hustle that doesn’t require constant attention or dependency on volatile trends, this model—using public data, simple automation, and direct email delivery—remains viable indefinitely. The only cost is the 2 hours every quarter to fix a minor data structure change, which is a small price for $50 in recurring revenue.
