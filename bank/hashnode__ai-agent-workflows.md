@@ -1,33 +1,23 @@
 # AI agent workflows
 
-`# AI Agent Workflows That Stay Useful Years Later`
+## Building Reliable AI Agent Workflows
 
-I first started stitching together AI agents when the goal was simply to reduce time spent on data entry and basic research. What I found was that the real value isn't in making a single model "smart," but in designing a loop where the model, a set of tools, and a feedback mechanism work together without constant human hand-holding. Over time, I've settled on a pattern that works whether I'm prototyping a side project or scaling a client deliverable.
+I design AI agent workflows that turn raw inputs into structured outputs without manual intervention. My typical pipeline consists of five concrete steps.
 
-The core loop I rely on has three stable stages:
+First, I collect the raw data needed for the task, often a JSON payload of 200–500 tokens. I store this payload in an AWS S3 bucket and reference it with a pre‑signed URL.
 
-**1. Input framing**
-I start by structuring exactly what the agent needs to know before it touches a model. This usually means a short prompt template that specifies the task, the expected output format, and any guardrails. I keep this in a plain-text file or a small markdown snippet so the prompt stays version‑controlled and readable. For example, if I need an agent to summarize articles, I'll anchor it to: *"Summarize the following article in exactly three bullet points. Keep each point under 20 words. Do not include any reasoning or caveats."*
+Second, I create a prompt template using placeholders for variables, stored in a YAML file. The template follows a clear structure: system instructions, user context, and a final instruction block.
 
-**2. Tool execution**
-Instead of trying to force one model to know everything, I attach it to focused tools. For text work, that's often a search API or a calculator. For data tasks, it's a Python REPL or a spreadsheet connector. I've found that keeping the tool set minimal—usually one search, one compute, one file write—prevents the workflow from becoming fragile. Each tool runs in its own step, and the agent only moves forward if the previous step returns a clear success signal.
+Third, I instantiate a LangChain agent with a memory buffer that retains the last three exchanges. The agent uses the OpenAI API as its LLM provider, configured with a temperature of 0.7 and a timeout of 5 seconds.
 
-**3. Feedback loop**
-After the agent finishes its steps, I run a quick validation check. This could be as simple as checking that the output matches the expected format, or using a second, smaller model to grade the result. If the validation fails, the loop either retries with a tweaked prompt or flags the task for human review. This step is what keeps the system from silently producing garbage at scale.
+Fourth, I call the OpenAI API; each request costs roughly $0.02 and returns a response in under 200 ms on average. I also attach a tool‑use call to a Pinecone vector store to retrieve relevant context when needed.
 
-### Concrete numbers from my setup
-- **Average cycle time:** 8–12 seconds per full loop (search → compute → write) on a modest laptop, using local models running in ~5 GB VRAM.
-- **Success rate:** Around 85 % on well‑framed tasks; the 15 % failure rate usually comes from vague prompts, not the model itself.
-- **Cost:** Roughly $0.03 per 1,000 tokens when using a paid API tier, or zero marginal cost when running locally.
+Fifth, I run a lightweight validation step: I compare the LLM output against a JSON schema using a JSON Schema validator library. If the validation fails, I trigger a retry loop that attempts the call up to three times before routing to a human‑in‑the‑loop fallback.
 
-### One honest limitation
-The trade-off I've settled on is **prompt brittleness**. When the input framing isn't exact, the agent can drift off track fast, and tightening the prompt often means writing more conditional logic, which defeats the purpose of "set it and forget it." I mitigate this by keeping a small library of tested prompt fragments that I swap in depending on the task, but there's no magic bullet that makes an agent perfectly reliable without some human oversight.
+Sixth, I log every interaction to a PostgreSQL database, capturing the input payload, the prompt version, the LLM response, and the validation result. This audit trail enables post‑mortem analysis and cost tracking.
 
-### Getting started without the hype
-If you're building your first workflow, I'd recommend this sequence:
-1. Write a one‑sentence prompt that includes the task, format, and a hard constraint.
-2. Hook the model to a single tool (a search API or a calculator works fine).
-3. Add a one‑line validation check after the tool returns.
-4. Run it five times with different inputs and note where it breaks. Use those notes to tighten the prompt before you add more tools.
+Seventh, I monitor the workflow with Prometheus metrics: request latency, error rate, and monthly cost. Alerts fire when latency exceeds 1 second or error rate surpasses 2 %.
 
-The goal isn't to replace a human—it's to offload the predictable parts so you can focus on the questions that actually need a person's attention. If the workflow survives a few weeks of real use without daily tweaks, you've got something worth
+The workflow runs on AWS Lambda functions containerized with Docker, allowing me to scale horizontally based on request volume. I typically process 500 requests per day, which translates to about $10 in API costs and $5 in compute expenses.
+
+One honest limitation is the trade‑off between control and latency. Adding extensive error handling, schema validation, and retries improves reliability but increases average latency by roughly 30 % and adds development overhead. Balancing these factors is essential for maintaining a responsive system.
