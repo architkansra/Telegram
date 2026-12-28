@@ -50,11 +50,11 @@
   "last_commit": "cfc20b23416dda736b314ec6ef9f1fb7639e9a06",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027 - TechCrunch",
+    "topic": "Linux man-pages are no longer maintained due to lack of funding",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "devto",
     "used_by": [
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -125,7 +125,8 @@
     "over-400-comments-fixed-my-ai-audit-record-ai": 1798492267.946067,
     "trying-to-get-hired-while-ai-writes-the-code-codenewbie": 1798492812.8264928,
     "the-bizarre-wedding-where-ai-agents-kissed-danced-and-got-ba": 1798496303.030634,
-    "when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-": 1798496578.4226038
+    "when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-": 1798496578.4226038,
+    "linux-man-pages-are-no-longer-maintained-due-to-lack-of-fund": 1798496936.1633577
   },
   "warmup": {
     "last_run": "2026-12-28 22:26",
