@@ -5,7 +5,7 @@
   "last_run": {
     "report": 1797733484.4035747,
     "social": 1798464381.7525396,
-    "article": 1798453375.274511,
+    "article": 1798470383.0985851,
     "devto": 1798465981.8636467,
     "bluesky": 1798465981.8636467,
     "hashnode": 1798460380.704178,
@@ -30,14 +30,14 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798386129.777095
   },
-  "last_commit": "3b6729e445d0750b3dba56e58c21977b7d89ccf1",
+  "last_commit": "0945f62f5dfbab75a0f4f12f6bae8526beaf4170",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Bakers bemoan impossible cake designs inspired by AI - The Guardian",
-    "until": 1798491486.2598436,
-    "started_by": "hashnode",
+    "topic": "oppo oneplus coloros 17 rollout",
+    "until": 1798492287.5275471,
+    "started_by": "mastodon",
     "used_by": [
-      "hashnode"
+      "mastodon"
     ]
   },
   "topic_blocklist": {
@@ -117,7 +117,11 @@
     "gold-price-forecast-2027": 1798464653.9229407,
     "motilal-oswal-2027-stock-picks": 1798464706.4674716,
     "help-i-m-in-love-with-an-ai-song-the-atlantic": 1798468610.8871045,
-    "l-t-nvidia-join-hands-to-build-gigawatt-scale-ai-factory-in-": 1798469583.9731994
+    "l-t-nvidia-join-hands-to-build-gigawatt-scale-ai-factory-in-": 1798469583.9731994,
+    "bakers-bemoan-impossible-cake-designs-inspired-by-ai-the-gua": 1798470521.974619,
+    "why-ai-is-moving-into-pharma-s-commercial-decisions-earlier-": 1798470580.8250124,
+    "anthropic-is-stealing-researchers-work-worldwide-and-banning": 1798470631.7918143,
+    "bbl-melbourne-renegades": 1798470687.524095
   },
   "warmup": {
     "last_run": "2026-12-28 14:59",
@@ -225,8 +229,6 @@
       "537403ed0237d1b9"
     ],
     "article": [
-      "7da5ee48725f8a70",
-      "7b6429f3b2c18e51",
       "bc4327cadb6f8718",
       "f10fbb3277f5e0ab",
       "c67bca3892801229",
@@ -244,7 +246,9 @@
       "b80d09b91d3a82a3",
       "1c1df8fd87262891",
       "716a7f2637ff9f9a",
-      "80a5b51cc4743ae9"
+      "80a5b51cc4743ae9",
+      "2c5f3eac063a7205",
+      "2a144690d96e4fa1"
     ],
     "social": [
       "6c521ef2ac985d63",
@@ -365,7 +369,7 @@
   "today": {
     "date": "2026-12-28",
     "counts": {
-      "article": 2,
+      "article": 3,
       "social": 2,
       "pinterest": 1,
       "medium": 1,
@@ -373,16 +377,16 @@
       "stars_paid_media": 1
     },
     "posted": {
-      "article": 2
+      "article": 3
     },
     "failed": {},
     "draft": {},
     "last_link": {},
     "last_result_ts": {
-      "article": "2026-12-28T10:22:54Z"
+      "article": "2026-12-28T15:06:22Z"
     }
   },
-  "heartbeat": 1798467315.862851,
+  "heartbeat": 1798469956.3093238,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798426422.2390897,
@@ -391,6 +395,6 @@
     "hashnode": 1798294955.276434,
     "affiliate_deals": 1798295375.2897444,
     "devto": 1798416692.7976503,
-    "mastodon": 1798454095.2873554
+    "mastodon": 1798471103.1087003
   }
 }
