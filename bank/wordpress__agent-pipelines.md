@@ -1,55 +1,50 @@
 # Agent pipelines
 
-# Building Agent Pipelines for Automated WordPress Earnings
+# Building Agent Pipelines for Automated Online Earning
 
-I stopped writing every WordPress post by hand after my first agent pipeline paid for itself in ten days. Not because I discovered some magic prompt, but because I chained three agents together so they handed work off like an assembly line. The first agent researched keywords, the second drafted the article, and the third formatted and published it to WordPress. I only stepped in to approve the final draft.
+I stopped manually chasing leads and started building agent pipelines instead. A pipeline is not one chatbot. It is a sequence of agents, each with a single job, passing structured data to the next step until a task completes or money moves. I run mine to handle prospecting, qualification, outreach, and delivery for a digital product funnel. Here is how I built it, what it costs, and where it breaks.
 
-Here is how I build these pipelines, what tools I use, and where they break.
+## The pipeline architecture
 
-## What an agent pipeline actually is
+My pipeline has four agents. Each agent is a small script or automation block with a narrow instruction set and a defined output format. They do not chat with users. They process records.
 
-An agent pipeline is not a single chatbot. It is a sequence of autonomous agents, each with one job and one set of tools. The output of Agent A becomes the input of Agent B. If Agent A finds a low-competition keyword, Agent B receives that keyword and writes an outline. Agent C receives the outline and writes the post. Agent D publishes it. None of them know the full picture; they only know their station.
+**Agent 1: Intake.**  
+This agent pulls new rows from a Google Sheet where I paste raw prospect data—usually website URLs and business names. It outputs a clean list with domain, contact form URL, and industry tag. I cap it at 200 records per run so I do not burn through API credits or trigger rate limits.
 
-I run mine on n8n for orchestration, OpenAI’s API for the language models, Serper.dev for search results, Google Sheets for the queue, and the WordPress REST API for publishing. I keep a Make.com scenario as a cold backup if n8n goes down.
+**Agent 2: Enrichment.**  
+This agent visits each domain, looks for a contact page or email pattern, and validates the address against an email verification API. It throws out anything invalid. From 200 raw inputs, I typically keep about 110 verified contacts. It writes the result back to the sheet with a status column: `verified`, `invalid`, or `no_contact_found`.
 
-## The pipeline I use for WordPress content
+**Agent 3: Outreach drafting.**  
+This agent takes verified contacts and writes a first-contact message. It uses a template with three variables: business name, a specific observation from the website, and the product I am offering. It is instructed to keep messages under 60 words and to avoid hype language. The output lives in a draft column. I review a random sample of ten messages per batch before enabling sending.
 
-I build pipelines around content that earns through affiliate links and display ads. The goal is to move from a raw keyword to a published, monetized post without touching the WordPress editor.
+**Agent 4: Delivery and logging.**  
+This agent sends the drafted messages through an SMTP relay, waits three days, checks for a reply using IMAP, and logs the outcome. If there is a reply, it flags the row for manual follow-up. If there is no reply, it sends one automated follow-up after four days. It records sent, bounced, replied, and unsubscribed counts in a separate summary sheet.
 
-### Step 1: The intake queue
-I maintain a Google Sheet with three columns: keyword, target domain authority, and status. When I set a row to "ready," n8n triggers the pipeline. I usually queue twenty to thirty keywords per batch.
+## Numbers I track
 
-### Step 2: Research agent
-This agent takes the keyword, runs a search through Serper.dev, and pulls the top five results. It extracts the headings, word counts, and main angles from each page. It outputs a brief in Markdown:
+I run the pipeline twice per week. Here is what a typical batch looks like:
 
-- Primary keyword
-- Search intent
-- Top three competing headlines
-- Recommended word count range
-- Gaps the competition missed
+- Raw inputs: 200 prospects  
+- Verified contacts: 110  
+- Messages sent: 105 (5 skipped due to missing data)  
+- Replies received: 13  
+- Sales calls booked: 3  
+- Closed sales: 1  
+- Product price: $89  
+- Revenue per batch: $89  
+- Tool costs per batch: roughly $4 in API and verification fees
 
-I set a hard limit of 2,000 tokens for this step. Longer research briefs waste money without improving the draft.
+That is not passive income in the sense of zero work. It is automated income with a maintenance tax. The pipeline runs while I sleep, but I still spend about 30 minutes per batch reviewing drafts and handling replies that the agent cannot resolve.
 
-### Step 3: Outline agent
-The outline agent receives the research brief and builds an H2/H3 structure. It must include the primary keyword in the first H2, at least one FAQ section, and a "Best Alternatives" section where I can insert affiliate links. It outputs JSON so the next agent can parse it reliably.
+## Tools I actually use
 
-### Step 4: Draft agent
-This agent writes the article section by section, not all at once. It reads each heading from the outline and generates 300 to 500 words per section. Section-by-section writing keeps the tone consistent and prevents the model from losing the thread in a 2,000-word post.
+I do not recommend buying a proprietary "agent platform." I glue together tools I already pay for:
 
-I instruct it to:
-- Write at an eighth-grade reading level
-- Avoid passive voice where possible
-- Include one concrete example per major section
-- Leave bracketed placeholders like `[INSERT AFFILIATE LINK HERE]`
+- **n8n** or **Make** for orchestrating the sequence and scheduling runs  
+- **Google Sheets** as the database and queue  
+- **OpenAI API** or **Anthropic API** for message drafting  
+- **Hunter.io** or **NeverBounce** for email verification  
+- **Postmark** or **SendGrid** for SMTP delivery  
+- **Stripe** for payment collection after a sale is closed
 
-### Step 5: Edit and monetize agent
-Before publication, a fourth agent scans the draft for:
-- Missing meta description (writes one if absent, under 160 characters)
-- Missing alt text on image placeholders
-- Affiliate link placeholders (it flags them but does not insert actual links; I do that manually to stay compliant with affiliate program terms)
-- Readability flags (sentences over twenty-five words get split)
-
-This agent returns a cleaned Markdown file and a checklist of manual tasks. Usually, that checklist has two or three items.
-
-### Step 6: Publish agent
-The final agent pushes the
+If you prefer code, you can replace the orchestration layer with a Python script using LangChain or CrewAI, but the logic stays the same:
