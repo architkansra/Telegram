@@ -1,14 +1,3 @@
-{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: AI agents) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-27T01:32:50Z"}
-{"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: ऑस्ट्रेलिया बनाम न्यूजीलैंड) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-27T01:33:43Z"}
-{"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: ऑस्ट्रेलिया बनाम न्यूजीलैंड) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-27T01:40:36Z"}
-{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: AI-Powered Financial Coaches: Personal Wealth Building Throu) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-27T01:48:41Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (D9JUkLtrHxs): m/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies .\nERROR: [youtube] D9JUkLtrHxs: This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T01:55:16Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (q6rbMy4LRmg): m/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies .\nERROR: [youtube] q6rbMy4LRmg: This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T01:55:19Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (YvBcvhrO6Nc): m/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies .\nERROR: [youtube] YvBcvhrO6Nc: This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T01:55:22Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (nHXjs8V3O2Q): m/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies .\nERROR: [youtube] nHXjs8V3O2Q: This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T01:55:26Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (9nehP0MMuwM): m/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies .\nERROR: [youtube] 9nehP0MMuwM: This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T01:55:26Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (tdTyiQ2MxTQ): m/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies .\nERROR: [youtube] tdTyiQ2MxTQ: This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T01:55:27Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (CgsTDYW3xCs): m/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies .\nERROR: [youtube] CgsTDYW3xCs: This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T01:55:29Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (pZ7YlY0sx-E): m/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies .\nERROR: [youtube] pZ7YlY0sx-E: This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T01:55:30Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (yxNvw4J80Q8): m/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies .\nERROR: [youtube] yxNvw4J80Q8: This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T01:55:50Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:HTTP429;inkling-2-sma", "heal": "", "ts": "2026-12-27T01:57:16Z"}
@@ -398,3 +387,14 @@
 {"type": "error", "work": "brain", "detail": "dream: HTTP 404", "heal": "", "ts": "2026-12-28T06:09:36Z"}
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-28T06:27:37Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: UAE Leads Middle East Push to Develop AI in Africa - Global ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T06:41:43Z"}
+{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-28T06:49:34Z"}
+{"type": "error", "work": "brain", "detail": "nim: HTTP 404", "heal": "", "ts": "2026-12-28T06:49:34Z"}
+{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-28T06:49:34Z"}
+{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-28T06:49:34Z"}
+{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-28T06:49:34Z"}
+{"type": "error", "work": "brain", "detail": "sarvam: HTTP 402", "heal": "", "ts": "2026-12-28T06:49:35Z"}
+{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-28T06:49:36Z"}
+{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-28T06:53:27Z"}
+{"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-28T06:53:27Z"}
+{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-28T06:53:27Z"}
+{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-28T06:53:28Z"}
