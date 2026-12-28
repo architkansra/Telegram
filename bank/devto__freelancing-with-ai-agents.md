@@ -1,51 +1,62 @@
 # Freelancing with AI agents
 
-# Freelancing With AI Agents: My Client Workflow
+# How I Freelance Using AI Agents
 
-I use AI agents to handle the repetitive parts of freelance projects so I can focus on the work clients actually pay me for. My setup is not a fully autonomous business. It is a collection of deterministic scripts and LLM calls that I trigger manually, review at every step, and sign off on before delivery.
+The first client I billed for agent work paid me $600 to build a lead-qualification workflow. It read incoming form submissions, searched the company website, and wrote a short summary with a recommended next step. I spent about six hours on it, and the client still uses it months later.
 
-Here is the exact workflow I run, the tools I use, and the numbers behind it.
+That project changed how I price freelance work. Instead of selling hours, I sell outcomes handled by an agent I configure once and maintain occasionally.
 
-## The stack
+## What I mean by an agent
 
-- **n8n** for workflow orchestration. I self-host it on a small VPS.
-- **OpenAI API** for the language models. I use a cheaper model for research and summarization, and a more capable model for drafting and editing.
-- **Serper API** for web search results that feed into the research agent.
-- **Google Docs API** to write the final draft directly into a client-facing document.
-- **Slack** for notifications when an agent finishes a step or hits an error.
-- **Trello** as the intake board. A new card creates the trigger.
+I do not mean a chatbot that greets visitors on a website. I mean a workflow that takes an input, reasons through steps, calls external tools, and delivers a result without me clicking buttons in between.
 
-Total monthly tool cost: roughly $60 to $90, depending on API usage volume.
+A typical agent I build follows this pattern:
 
-## How a project moves through the system
+1. Trigger: webhook, email, or scheduled check
+2. Reasoning: an LLM decides what to do next
+3. Action: search, database write, API call, or document generation
+4. Review: a human approves or the result goes straight to the client
+5. Output: Slack message, email draft, CRM entry, or PDF
 
-### Step 1: Intake
-The client fills out a Typeform linked to a Trello card. The form captures the project type, word count, target audience, tone notes, and any URLs they want me to reference. When the card moves to "In Progress," n8n pulls the form data and starts the first agent.
+## My stack
 
-### Step 2: Research agent
-The first agent takes the client’s brief and the reference URLs. It searches the web using Serper, pulls the top results, and summarizes them into a structured research memo: key claims, statistics, competitor angles, and source links. I read this memo before anything else is generated. If the research is thin, I add more URLs and rerun it.
+I keep the toolbox small so I do not spend more time maintaining infrastructure than building for clients.
 
-### Step 3: Drafting agent
-A second agent receives the research memo and the original brief. It writes a first draft in Markdown, aiming for about 80 percent of the final word count. The prompt instructs it to cite sources inline and avoid inventing statistics. Output lands in a Google Doc that I own, shared with the client only after my review.
+- **n8n**: workflow orchestration, self-hosted on a $6 per month VPS
+- **OpenAI API**: GPT-4o-mini for cheap classification, GPT-4o for complex reasoning
+- **Serper.dev**: web search inside agent steps
+- **Supabase**: memory and state storage between runs
+- **Typeform or Google Forms**: intake triggers
+- **Slack or Gmail**: delivery channels
 
-### Step 4: Editor agent
-A third agent reads the draft and the research memo side by side. It flags:
-- Claims without a source
-- Tone mismatches (for example, overly casual language for a B2B client)
-- Repetitive phrases
-- Missing sections from the brief
+Total monthly infrastructure cost for my own setup is under $30. Client-specific API usage is billed separately or baked into the monthly retainer.
 
-It returns a list of suggested edits, not a rewritten document. I apply or reject each one manually.
+## A concrete example
 
-### Step 5: Human review and delivery
-I spend roughly 30 to 45 minutes cleaning up the document, adding my own examples, and rewriting the introduction and conclusion. Then I share the Google Doc with the client and archive the Trello card.
+A marketing consultant receives about 60 inbound inquiries per month. A virtual assistant was spending five hours weekly copying details into a spreadsheet, checking the prospect’s website, and drafting a first email.
 
-## The numbers
+I built an agent that:
 
-Before this setup, a standard 1,500-word article or white-paper section took me about six to eight hours from brief to delivery. With the agent workflow, my hands-on time is about two to three hours per project.
+1. Watches the form submission webhook
+2. Extracts name, company, and budget range
+3. Searches the company domain via Serper.dev
+4. Writes a personalized outreach draft based on what it finds
+5. Posts the draft to a Slack channel for human approval
+6. Logs the lead and outcome to Supabase
 
-I charge flat project fees, not hourly rates. For this type of work, my range is $500 to $1,400 depending on length and complexity. Because my production time dropped while my rates stayed the same, my effective hourly rate increased significantly. I currently run three to five of these projects per month through the agent pipeline, alongside custom work that does not fit the template.
+The client paid $1,200 upfront for the build and $300 per month for maintenance and prompt tuning. My build time was roughly 18 hours over two weeks. The effective build rate was about $66 per hour, plus recurring revenue that requires only an hour or two of attention each month.
 
-## The honest limitation
+## Steps to get started
 
-Agents are confident about things that are wrong. The research agent will occasionally summarize a page incorrectly, or the drafting agent will cite a source that says the opposite of what it claims. I treat every agent output as a first
+1. **Pick one repetitive task** with clear inputs and outputs. Lead qualification, invoice parsing, and content summarization are good starting points.
+2. **Map it as a flowchart**: trigger, think, act, review, output. Write down where a human must approve and where the agent can act alone.
+3. **Build the reasoning step first**. Use a single prompt saved in a version-controlled text file. Test it with 10 real examples before connecting any tools.
+4. **Add one tool at a time**. Search, then database, then email. Do not wire everything together on day one.
+5. **Set a hard cost ceiling**. I tell clients that agent runs cost roughly $0.02 to $0.15 per execution in API fees, depending on volume and model choice. That prevents surprise bills.
+
+## Pricing and packaging
+
+I offer three packages:
+
+- **Starter build**: $800–$1,500 for a single-agent workflow with one trigger and one output channel.
+- **Multi-step
