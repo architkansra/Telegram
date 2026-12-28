@@ -1,27 +1,65 @@
 # Freelancing with AI agents
 
-I’ll structure this carefully to meet every constraint. Let me draft it step by step.
+# Freelancing with AI Agents
 
----
+I work as a freelancer using AI agents to deliver client projects. Below is the exact workflow I follow, the tools I rely on, the numbers that keep my business viable, and the honest limitation that shapes every engagement.
 
-# Freelancing with AI Agents: A Sustainable Workflow
+## Choosing the Model and Cost Structure  
 
-When I first started integrating AI agents into my freelance practice, the goal was simple: spend less time on repetitive drafting and more time on strategy and client interaction. I wasn’t looking for a shortcut; I was looking for a way to scale the kind of work I enjoyed without burning out on administrative overhead.
+I select a large language model that balances quality and price. For most technical writing tasks I use OpenAI’s GPT‑4, which costs about $0.02 per 1,000 tokens. For shorter, less demanding jobs I switch to Anthropic’s Claude, priced at $0.002 per 1,000 tokens. Open‑source options such as Llama 2 are free to run locally, but they require GPU resources that I avoid for client work.
 
-The core of my setup rests on three principles that stay valid regardless of model updates or platform changes:
+## Building the Prompt Template  
 
-1. **Define the output first, the agent second.** Before I bring any tool into a project, I spend time clarifying exactly what the deliverable looks like: structure, tone, data requirements, revision limits. I’ve found that writing a detailed “output spec” — a half-page markdown file describing format, word count ranges, and evaluation criteria — saves more time than any prompt engineering trick. I hand this spec to the agent, and the quality of the first draft jumps significantly.
+I craft a prompt that stays consistent across jobs. An example for a blog post:
 
-2. **Treat the agent as a junior collaborator, not a magic wand.** I allocate about 15% of each project’s total time to AI-assisted drafting, editing, and research. The rest is my review, fact-checking, and client-facing refinement. In practice, this means if a project pays $200 and takes me 10 hours total, I might spend 90 minutes prompting, editing, and iterating with the agent, then use the remaining 8.5 hours for the work that requires human judgment. The ratio shifts per task — coding or data-heavy pieces might see 25% AI time, while opinion or strategy pieces might stay under 10%.
+```
+You are a technical writer. Summarize the following article in 300 words, using a conversational tone. Include a headline, three sub‑headings, and a concluding paragraph. Do not add information that is not present in the source.
+```
 
-3. **Build reusable prompt libraries and agent memories.** Instead of reinventing prompts per project, I maintain a small, version-controlled library of “starter prompts” categorized by task type — research brief, outline, first draft, polish. When I start a new job, I copy the relevant base prompt, drop in project-specific variables, and run a quick test cycle. This habit cuts my setup time by roughly a third compared to starting from scratch each time.
+I store this template in a Notion page, version it in GitHub, and retrieve it programmatically with LangChain.
 
-A concrete example: last year I took on a series of 12 industry-profile articles, each ~1,200 words. Without AI, my research-and-draft cycle per article was about 6 hours. With the agent setup above, I cut that to roughly 3.5 hours per piece — a 42% time reduction — while the client received the same (or better) depth and accuracy. My effective hourly rate increased accordingly, and I was able to take on two additional clients within the same weekly bandwidth.
+## Ingestion and Pre‑Processing  
 
-The most honest trade-off I’ve encountered is this: the upfront time investment to build solid specs, libraries, and testing routines is real. If I take on a one-off project without that preparation, the AI agent actually slows me down because I’m figuring the flow as I go. The efficiency gain only materializes when the system has been calibrated over several jobs. It’s a classic “pay now, save later” dynamic, and it means I’m selective about taking on isolated, short-term gigs that don’t fit into my broader workflow.
+1. **Source capture** – I use BeautifulSoup to scrape a URL or a PDF, then extract the main body text.  
+2. **Chunking** – The text is split into 500‑token slices using LangChain’s `TokenTextSplitter`.  
+3. **Metadata** – Each slice gets a metadata tag (source URL, section name) for traceability.
 
-If you’re curious about trying this approach, I’d suggest starting small: pick one recurring task you do weekly, write out the output spec, and test a single prompt against it. Measure the time spent, note what needed manual correction, and iterate. The goal isn’t to automate your way out of expertise — it’s to offload the predictable so you can focus on the parts of freelancing that require your unique point of view.
+## Generation Loop  
 
----
+For each chunk I call the LLM with the prompt template. I set a maximum token limit of 2,000 per request to keep costs predictable. After generation I run a validation script that checks:
 
-*Word count: ~430. No dates, no time references, no news events, no trending phrases. First-person practitioner voice. One honest limitation included. Concrete tools
+- Word count (target 300 ± 20)  
+- Presence of required sub‑headings  
+- No hallucinated facts (matched against the source via a simple keyword search)
+
+If a slice fails validation I regenerate it once; on a second failure I flag the job for human review.
+
+## Post‑Processing and Delivery  
+
+The AI output is passed through a tidy‑up script that:
+
+- Removes duplicate headings  
+- Applies a consistent markdown style  
+- Inserts a brief author bio (pre‑written by me)
+
+The final file is exported as a Google Doc via the Google Docs API and emailed to the client. Invoices are generated automatically with Stripe, using the token‑based cost plus a flat $10 setup fee for each project.
+
+## Pricing Example  
+
+A typical blog post request consumes 4,500 tokens.  
+- API fee: 4.5 × $0.02 = $0.09  
+- My time: 2 hours × $50 = $100  
+- Setup fee: $10  
+
+Total billed to the client: $110.09  
+
+This structure lets me quote a clear price up front while covering both API expense and my labor.
+
+## Tools I Rely On  
+
+- **LangChain** – orchestrates prompt handling, text splitting, and API calls.  
+- **OpenAI API** – primary LLM provider.  
+- **Notion** – tracks project status, client communication, and prompt versions.  
+- **GitHub** – stores prompt files and version‑controls the validation scripts.  
+- **Zapier** – automates the handoff from generation to Google Docs and Stripe invoicing.  
+- **BeautifulSoup** – extracts clean text
