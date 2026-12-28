@@ -1,31 +1,38 @@
 # Passive income systems
 
-# Building a Passive Income System That Actually Runs Without Me
+# How I Built a Small Automated Income System
 
-I spend about four hours a month maintaining my online income streams. The rest of the time, they collect payments and deliver products while I do other work. It took me eighteen months to get here, and the first six months produced less than $100 total.
+I spent six months testing automated income setups before one actually kept running without daily attention. The system I use now sells a single digital product, captures emails, and delivers the file without me touching it after a sale. Here is exactly how I built it, what it costs, and where it falls short.
 
-## Start with one asset, not five
+## The product
 
-I began with a single niche website reviewing budget audio equipment. Before publishing anything, I wrote thirty articles. Each article targeted a specific search phrase with under 500 monthly searches but clear buying intent—phrases like "best wired headphones under $50" rather than generic terms like "headphones."
+I started with one narrow offer: a $27 checklist for freelance writers who want to land retainer clients. It is a PDF, about eight pages, that I wrote once and have never rewritten. Narrow pricing matters because it keeps the purchase decision fast. Anything under $50 rarely needs a sales call, which means the transaction can happen while I sleep.
 
-I built the site on WordPress with a lightweight theme and hosted it on a shared plan that cost $6 per month. I did not redesign the theme. I did not hire a writer. I published one article every three days until I had a library, then I stopped adding new content and focused on traffic.
+## The stack
 
-## Build a conversion path that works while you sleep
+I use four tools, none of which require custom code:
 
-Traffic lands on an article. At the end, there is a link to a comparison table I made in Google Sheets and exported as a PDF. To download it, a visitor enters an email address. I use ConvertKit to capture that email and deliver the file automatically.
+- **Landing page:** Carrd. One page, simple headline, bullet points, and a buy button. Cost: $19 per year for Pro.
+- **Email list:** ConvertKit free plan. Captures names and addresses before delivery. Free up to 1,000 subscribers.
+- **Payments and delivery:** Gumroad. Hosts the PDF, processes the card, and emails the download link automatically. Gumroad takes 10 percent plus $0.25 per sale.
+- **Analytics:** Google Analytics. Tracks where visitors come from and which page they leave on.
 
-From that list, I run one automated sequence of five emails spaced over two weeks. Each email recommends one product with an affiliate link. Amazon Associates pays roughly 3% on qualifying purchases; specialized audio affiliate programs pay closer to 8%. Across all my lists, I average $2.10 per email subscriber per year. That number is not impressive on its own, but it compounds because the articles keep drawing search traffic long after I wrote them.
+Total monthly tool cost: under $2, plus the annual domain fee.
 
-## Automate delivery and payments
+## The setup steps
 
-After six months of affiliate income, I added a digital product: a 22-page guide to setting up a home recording space under $300. I host it on Gumroad. Gumroad handles checkout, tax collection, and file delivery. I pay 10% per sale plus standard processing fees. I do not touch individual orders. When someone buys, Gumroad sends the PDF and I receive a notification. I check the dashboard once a week to confirm nothing is broken.
+1. **Write the product in one weekend.** I drafted the checklist in Google Docs, exported it as a PDF, and uploaded it to Gumroad.
+2. **Build the page.** I wrote one headline, three benefit bullets, and an FAQ section addressing the two objections I heard most: “Is this for beginners?” and “Does it work outside the U.S.?”
+3. **Connect the email form.** Anyone who enters an email gets a two-email sequence: the download link on day one, and a short case study on day three.
+4. **Publish three evergreen articles.** I wrote articles targeting specific search phrases related to freelance writing retainers. Each article links to the landing page. I do not publish new articles weekly; I update each one once per quarter.
+5. **Set up a redirect.** Gumroad handles the checkout page, so my landing page button points directly to the Gumroad URL.
 
-I also set up a simple uptime monitor that emails me if the website goes down. That costs $5 per month. Without it, I would not know until sales stopped.
+## The numbers
+
+The first 30 days produced $86 in revenue. By month six, the average was $412 per month. Right now it averages roughly $380 monthly with about two hours of maintenance per week—mostly checking that links still work and answering one or two customer emails. Conversion from landing page visitor to buyer sits around 2.3 percent.
 
 ## The honest limitation
 
-This system is passive only after it is built. The upfront work—writing thirty articles, building the email sequence, creating the product, and configuring the automation—took roughly 300 hours before I saw meaningful revenue. There is no point where you can walk away forever; search rankings drift, affiliate programs change commission rates, and software updates break integrations. I treat it like a rental property: mostly hands-off, but not maintenance-free.
+“Passive” is misleading. The first 90 days required active labor: writing the product, building the page, and publishing the traffic articles. If the search algorithm changes or a competitor publishes a free version of the same checklist, revenue drops. You trade upfront labor for later leverage, not for zero labor. The system needs occasional upkeep, and it will not scale without adding new products or traffic sources.
 
-## What I would do first today
-
-If I were starting over, I would pick one narrow topic, write twenty pieces of evergreen content before launching, and set up a single email capture form tied to one automated sequence. I would not add ads, sponsors, or a second product until the first sequence generated consistent revenue for three months. Passive income is real, but it is the end result of active systems built one piece at a time.
+If you want to replicate this, start with one product you can finish in a weekend, put it behind a simple page, and drive traffic with content you only have to update occasionally. Do not expect it to run itself from day one.
