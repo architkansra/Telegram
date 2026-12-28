@@ -1,43 +1,36 @@
 # AI tools for passive income
 
-# Building Passive Income with AI Tools: My Setup
+# Building a Semi-Passive Income Stream with AI Tools
 
-I started using AI tools to remove the blank-page problem from my side projects. What I did not expect was that the same tools could handle the repetitive parts of running a small digital product business: drafting product descriptions, resizing images, writing email sequences, and generating variations of ad copy. I now run three low-maintenance income streams that together cover my monthly hosting and software bills with room left over.
+I run a small developer-focused content site that earns money through affiliate links and a paid Notion template. I did not build it by writing every word myself. I built it by treating AI as a production line: one tool drafts, another designs, another handles delivery, and I only step in for quality control.
 
-Here is how I put it together, what I actually use, and where the limits are.
+Here is the exact stack I use and how the pieces fit together.
 
-## The Stack I Use
+## The Stack
 
-I keep the tool list short. Adding more services means more subscriptions to track and more integration points to break.
+- **Writing:** OpenAI API (GPT-4) via a custom Python script
+- **Images:** Midjourney for header and social images
+- **Publishing:** Hugo static site hosted on Netlify
+- **Payments:** Gumroad for the digital product
+- **Automation:** Make (formerly Integromat) to move drafts from Notion to Hugo
+- **Analytics:** Plausible (lightweight, no cookies)
 
-- **Writing and structuring:** A large language model for drafting outlines, sales pages, and email sequences. I never publish raw output; I treat it as a first draft that I rewrite heavily.
-- **Images:** An image generation tool for product mockups, blog headers, and social graphics. I use it to create consistent visuals without hiring a designer for every small asset.
-- **Automation:** A no-code automation platform that connects my store to my email list. When someone buys a template, the automation adds them to a welcome sequence and sends the download link.
-- **Payments and delivery:** A digital storefront that handles file delivery and tax calculation. I link it directly to my bank account.
-- **Organization:** A notes and database app where I track product ideas, customer feedback, and performance numbers.
-
-The total monthly cost for this stack sits between $50 and $90 depending on usage, which is low enough that a single product sale can cover it for the month.
-
-## What I Build
-
-I focus on digital products because they have zero marginal cost after creation. AI helps me get to the first sellable version faster.
-
-**Template packs**  
-I create spreadsheet templates, Notion setups, and Figma files for specific workflows. For example, I built a content planning template for freelance writers. I used AI to draft the instructional copy inside the template, generate the FAQ section, and write the product listing. I spent about two weekends assembling the first version. It is priced at $19.
-
-**Short guides**  
-I write 20- to 30-page PDF guides on narrow topics. AI helps me expand an outline into full sections, but I rewrite every chapter to match my voice and check every fact. A typical guide sells for $12 to $25.
-
-**Niche content sites**  
-I run a small site that reviews software tools in one industry. I use AI to write meta descriptions, suggest related keywords, and refresh old articles when product features change. The site earns through affiliate links and display ads. A single article can take 90 minutes from outline to publish when I use AI for the rough draft, compared to three or four hours when I write from scratch.
+Total monthly tool cost: about $47.
 
 ## The Workflow
 
-For each product, I follow the same sequence:
+I pick one narrow topic per week—something like "self-hosted monitoring for small teams" or "API rate-limit strategies." The topic comes from actual questions I see in developer forums, not from keyword tools.
 
-1. **Pick a narrow problem.** Broad topics like "productivity" are too crowded. I aim for something specific, such as "onboarding checklists for remote design teams."
-2. **Draft with AI.** I prompt the model to create an outline, then expand each section. I paste the output into my editor and rewrite it until it sounds like me.
-3. **Create visuals.** I generate product images and cover graphics in batches so the whole product line looks consistent.
-4. **Build the sales page.** I write the headline, bullet points, and pricing table myself. I use AI only to generate five variations of the call-to-action button text, then I choose the strongest one.
-5. **Set up automation.** I connect the store to the email automation. The sequence delivers the product, asks for feedback after seven days, and offers a related product after fourteen days.
-6. **Publish
+1. **Drafting:** I feed a structured prompt into my Python script. It asks for an outline, then section-by-section drafts with code examples. The output lands in a Notion database.
+2. **Editing:** I rewrite the introduction, verify every code block, and cut fluff. I never publish raw AI output.
+3. **Visuals:** I generate one header image in Midjourney and one Open Graph image in Canva.
+4. **Publishing:** Make watches the Notion database. When I change a status to "Ready," it pulls the Markdown, commits it to the Hugo repo, and Netlify rebuilds the site.
+5. **Monetization:** Each article includes one or two affiliate links to developer tools I actually use. At the end of high-traffic articles, I link to a $29 Notion template I sell on Gumroad.
+
+## Numbers
+
+After the system was running, the site settled into roughly 12,000 monthly page views. It earns between $600 and $1,200 per month, split roughly 60/40 between affiliate commissions and template sales. I spend about five hours a week on maintenance—mostly editing and answering support emails for the template.
+
+## The Honest Limitation
+
+The biggest trade-off is voice. AI drafts are grammatically correct but often sound like every other tech blog. If I do not spend significant time editing, the content blends in and stops converting. Passive income from this setup is only passive after the editorial work is done; the automation handles publishing, not trust.
