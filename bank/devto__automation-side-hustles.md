@@ -1,58 +1,39 @@
 # Automation side hustles
 
-# Automation Side Hustles: What Actually Works When You're Already Working Full Time
+# Automation Side Hustles: A Practitioner's Playbook
 
-I sell small automations to local businesses. Not AI agents or complex enterprise workflows—just boring, repetitive tasks that someone is currently doing by hand. I do this on evenings and weekends, and it brings in more than my monthly car payment.
+I built my first paid automation because a friend ran a small e-commerce shop and spent every Monday copying order details from Gmail into a Google Sheet. It took her about three hours. I wrote a Python script that parsed the emails, pulled the order numbers and totals, and appended them to the sheet in under a minute. She paid me $350. That was the moment I realized people will pay to remove repetitive manual work from their week, even if the saving is only a few hours.
 
-Here is how I do it, what I charge, and where it breaks down.
+Since then, I have run several small automation side hustles while keeping a full-time job. None of them required venture capital, a fancy office, or a large team. They required one thing: finding a task someone does by hand, building a reliable way to do it without hands, and charging for the time saved.
 
-## The offer I actually sell
+## The stack I actually use
 
-Most small business owners do not want to learn Make or Zapier. They want a problem gone. I frame everything as an outcome: "Leads from your contact form go straight into your spreadsheet," or "New property listings appear in your CRM without you copying and pasting."
+I do not chase new frameworks. I use tools that are boring, stable, and easy to hand off if a client ever wants to take over.
 
-The specific automation I have sold most often is a lead-capture pipeline. A business gets inquiries through a website form, Facebook Messenger, or email. Someone on their team manually copies the name, phone number, and address into a Google Sheet or Airtable. Then they send a follow-up text.
+- **Python 3** with `pandas`, `BeautifulSoup`, and `Playwright` for web scraping and data transformation.
+- **Google Apps Script** for lightweight automations inside Google Workspace.
+- **Make.com** or **Zapier** when the client needs a visual workflow they can tweak themselves.
+- **Airtable** as a lightweight database when a spreadsheet is not enough but a SQL database is overkill.
+- **AWS Lambda** or a $5-per-month VPS for scripts that need to run on a schedule without my laptop being open.
+- **Stripe** for invoicing and one-time or recurring payments.
 
-I replace that manual copy-paste with a scenario that:
+The total monthly infrastructure cost for most of my side-hustle automations is under $20, and many run on free tiers.
 
-1. Watches the source (webhook, RSS feed, or email inbox)
-2. Parses the name, phone, and address
-3. Creates a row in Airtable or Google Sheets
-4. Sends a Slack or SMS alert to the owner
+## Three repeatable patterns
 
-## Tools I use
+I keep coming back to the same three automation templates because they solve common problems across industries.
 
-- **Make.com** for most workflows. It handles multi-step logic better than Zapier for my use cases, and the free tier is enough to build and demo before the client pays.
-- **Airtable** as a lightweight database when the client does not have a CRM.
-- **Google Sheets** when the client already lives in spreadsheets and refuses to learn anything new.
-- **Python with BeautifulSoup** for the occasional website scrape when there is no API and no reliable RSS feed.
-- **Loom** for handoff videos. I record a 5-minute walkthrough so the client can see exactly where the data lands.
+### 1. Lead enrichment and CRM entry
+A service business receives inquiries through a website contact form. Someone manually copies the name, email, and project details into a CRM or spreadsheet. I built a workflow that watches the form submissions, enriches the lead with public company data, creates a record in Airtable, and sends a Slack notification to the owner. I charge between $400 and $700 for setup, plus $50 to $100 per month for monitoring.
 
-I do not build custom software. I connect tools the client already pays for, or free tools they can keep using after I am gone.
+### 2. Invoice reconciliation
+A freelancer or small agency downloads PDF invoices from a portal, opens each one, and types the amounts into accounting software. I wrote a script that watches a specific folder or email inbox, extracts line items from the PDFs, and exports a CSV ready for import into QuickBooks or Xero. Setup is typically $500 to $900 depending on how many invoice formats need support.
 
-## A real example
+### 3. Content cross-posting
+A creator publishes long-form articles and wants them shared across multiple platforms with platform-specific formatting. I built a pipeline that takes an RSS feed, rewrites the headline and summary for each destination using templates, and posts via API. I charge $300 to $600 for the initial build and $75 per month to keep the connections alive.
 
-A landscaping company was receiving 15 to 20 inquiries a week through Facebook Messenger. The owner was opening each conversation, copying the details, and pasting them into a sheet. He estimated it took him 45 minutes every morning.
+## Pricing and scoping
 
-I built a Make scenario that monitors the page, pulls the message text, extracts the phone number with a regex pattern, and adds a row to Airtable. It also sends a Slack message to his phone.
+I price by project, not by hour, because the client is buying an outcome, not my typing speed. A small automation that saves five hours per week usually lands between $300 and $800. I add a monthly maintenance fee of 10 to 15 percent of the build price if the automation touches external websites or APIs that change without notice.
 
-Build time: about 6 hours across two evenings.  
-Charge: $500 setup.  
-Optional ongoing fee: $50 per month for monitoring and minor fixes. He declined the monthly fee, which was fine.
-
-I have done similar setups for a real estate agent (new listings into a CRM) and a boutique gym (trial sign-ups into a welcome email sequence). Those went for $800 and $400 respectively.
-
-## How I find clients
-
-I do not run ads. I look for businesses with a visible manual process and send a short, specific message.
-
-Example outreach:
-
-> Hi [Name], I noticed you're copying new inquiry details from your website into a spreadsheet by hand. I built a small automation that does that automatically and sends you a Slack alert. I can have it running for you this week. No long-term contract.
-
-I charge per project, not per hour. If a setup takes me four hours or ten hours, the price is the same because I am selling the result, not my time.
-
-I cap myself at three active clients at once. Any more, and the support requests start eating my weekends.
-
-## The honest limitation
-
-Automations break when the other side changes. If a client updates their website form, changes their
+Before I write code, I ask for a screen recording of the person doing the task manually. I time it. If it takes less than 30 minutes per week, it is probably not worth automating
