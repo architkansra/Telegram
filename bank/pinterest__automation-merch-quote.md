@@ -1,37 +1,72 @@
 # Automation merch quote
 
-# Automating Quote Merch for Pinterest Design Pins
+# How I Automate Quote Merch Designs for Pinterest Pins
 
-I sell quote-based merchandise through print-on-demand, and most of my traffic comes from Pinterest design pins. Instead of designing each shirt or mug by hand, I run a repeatable system that turns a single quote into a product listing and a vertical pin in under ten minutes.
+I run a print-on-demand shop that sells quote-based apparel and accessories. Most of my traffic comes from Pinterest design pins, so I built a system to produce merch art and matching pins without designing everything by hand.
 
-Here is the exact workflow I use.
+Here is the exact workflow I use, including the tools, numbers, and steps.
 
-## 1. Build a quote master list
+## Step 1: Build a quote library
 
-I keep a spreadsheet with three columns: quote text, attribution, and niche category. I work in batches of 50 quotes at a time. Staying inside one category—fitness, writing, or parenthood, for example—keeps the visual style consistent across the pin board and the product catalog.
+I keep a spreadsheet with 200 to 300 short quotes. Each entry has three columns: the quote text, the author, and the niche category. I source quotes from public-domain material and original copy I write myself. I avoid anything trademarked or tied to a specific event.
 
-## 2. Create one master template
+A quote works for merch when it is under 12 words and fits on one line of a product mockup.
 
-I design a single base layout in Canva at 1000 by 1500 pixels, which is the 2:3 vertical ratio Pinterest prefers for design pins. I lock the background color, font pairing, and placement zones, leaving only the quote text as a variable. I use two fonts maximum: one bold display font for the quote and one clean sans-serif for the attribution.
+## Step 2: Create the design template
 
-## 3. Bulk-generate the designs
+I use one master template in Canva set to 1000 by 1500 pixels, which is the standard vertical Pinterest pin size. The template has:
 
-Using Canva’s bulk create feature, I upload my spreadsheet and map the quote column to the text element. The tool spits out 50 finished designs at once. I export them as PNG files at 300 DPI so they work for both apparel and pin previews.
+- A locked background layer
+- Two text boxes: one for the quote, one for the attribution
+- A placeholder rectangle where the product mockup goes
 
-## 4. Push to print-on-demand
+I save this as a template and duplicate it for every new quote.
 
-I upload the designs to my print-on-demand provider—Printful is the one I use—and map each design to three products: a unisex tee, a mug, and a poster. I set a flat markup. On a tee with a $14 base cost, I price it at $22, leaving about $8 profit per sale after the platform fee. I do not adjust prices per design; keeping the math identical across the batch prevents pricing errors.
+## Step 3: Bulk-generate the designs
 
-## 5. Build the Pinterest pin
+I use Canva’s Bulk Create feature. I upload a CSV file with two columns: Quote and Author. Canva maps those columns to the text boxes in my template and generates 50 designs in one batch.
 
-For every product, I create one Pinterest design pin using the matching PNG. I upload the image, write a short description that includes the quote and the product type, and set the destination link directly to the product page. I save each pin to a topic-specific board rather than a generic “merch” board. A board dedicated to “Minimalist Writing Quotes” performs better than a mixed collection.
+For each batch, I:
+- Pick one font pairing (usually a bold sans-serif for the quote and a light serif for the author)
+- Choose two color palettes per niche
+- Export the results as PNG files at 300 DPI
 
-## 6. Repeat on a schedule
+This takes about 20 minutes per 50 designs once the CSV is ready.
 
-I run this batch process once per month. Fifty quotes become 50 products and 50 pins. Because the designs are evergreen quotes, the pins continue to surface in Pinterest search long after I upload them.
+## Step 4: Make product mockups
 
-## One honest limitation
+I take the exported designs into Placeit or Smartmockups and apply them to five product types:
 
-Automation flattens nuance. A quote that reads well on a black tee can look cramped on a mug or get lost in a busy Pinterest feed. I always spot-check the mockups before publishing, and I manually adjust line spacing for any quote longer than 12 words. The time I save in bulk creation gets spent fixing those edge cases.
+- Unisex T-shirt
+- Crewneck sweatshirt
+- Ceramic mug
+- Tote bag
+- Phone case
 
-If you are starting from zero, begin with 10 quotes, one product type, and one board. Prove the link between pin click and product sale before you scale to 50.
+I export each mockup at 2000 by 2000 pixels for product listings and at 1000 by 1500 pixels for Pinterest pins.
+
+## Step 5: Upload to print-on-demand
+
+I connect my shop to Printful. For every design, I create five product listings using the mockups from Step 4. I set prices so the profit after production and shipping is between $8 and $12 per item.
+
+I write titles like “Minimalist [Niche] Quote T-Shirt” and include the quote text in the description so the listing is searchable.
+
+## Step 6: Publish Pinterest design pins
+
+I schedule pins through Tailwind. For each design, I create three pins:
+
+1. The product mockup with the quote overlaid
+2. A lifestyle mockup showing the product in a room setting
+3. A text-only pin with the quote on a branded background
+
+Every pin links directly to the product page. I use board names that match the niche, not generic board names like “My Pins.”
+
+I schedule 10 to 15 pins per week across all active designs.
+
+## The honest limitation
+
+Automation produces volume, not uniqueness. If I run the same template and font pairing across hundreds of quotes, the shop starts to look like every other print-on-demand store. I have to hand-edit the top 10 percent of designs—changing layouts, adding illustrations, or adjusting colors—or the conversion rate drops because shoppers scroll past repetitive visuals.
+
+## What to expect
+
+A batch of 50 quote designs takes me about three hours from spreadsheet to live listings. From there
