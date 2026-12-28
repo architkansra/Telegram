@@ -1,60 +1,50 @@
 # Automation side hustles
 
-# How I Run Automation Side Hustles Without Quitting My Day Job
+# I Run a One-Person Automation Side Hustle — Here’s What Actually Works
 
-I charge between $400 and $900 to build a single automation for small businesses. I do this on evenings and weekends while working a full-time job. Over the last few years, I have delivered roughly forty of these projects, mostly for service businesses, e-commerce shops, and solo consultants.
+The first automation I sold moved Typeform entries into Airtable and sent Slack alerts. I charged $300 for it. It took six hours to build and two hours to explain to the client. Since then, I’ve sold twenty more setups ranging from $250 to $1,200 each. None of them required a computer science degree.
 
-Here is how I structure the work, which tools I use, and where the model breaks down.
+An automation side hustle means finding a task a business does manually every day—copying form submissions into a spreadsheet, emailing invoices, posting the same update to three channels—and building a system that does it without human intervention. The businesses don’t need a full-time developer. They need someone who can connect the tools they already own.
 
-## The Services I Sell
+## The Stack I Use
 
-I do not sell "digital transformation." I sell one narrow outcome: a repetitive manual task stops happening by hand.
+I keep my toolbox small. Everything I sell runs on this combination:
 
-The three automations I build most often are:
+- **Make.com** (formerly Integromat) for the workflow logic. I prefer it over Zapier for multi-step scenarios because the visual builder makes it easier to show a client exactly where data is going.
+- **Airtable** as the lightweight database when a Google Sheet gets too messy.
+- **Google Sheets** for simple lists and client-facing dashboards.
+- **Gmail** and **Slack** for notifications and outgoing messages.
+- **Typeform** or **Tally** for intake forms.
+- **Stripe** for payment triggers when the automation needs to know someone paid.
 
-- **Lead intake to CRM.** A website contact form submission creates a record in Airtable, sends a Slack message to the owner, and adds the lead to a Google Sheet for tracking.
-- **E-commerce order sync.** New orders from a store are pushed into an accounting spreadsheet and trigger a shipping notification email.
-- **Invoice parsing.** PDF invoices emailed to a shared inbox are parsed for vendor name, amount, and due date, then logged into a payment tracker.
+I do not write custom Python scripts unless a client specifically needs PDF manipulation, and even then I try to find a no-code module first. The less custom code I ship, the less I have to maintain.
 
-Each build takes me between four and ten hours, depending on how messy the client's current process is.
+## A Real Workflow Example
 
-## My Tool Stack
+Here is one setup I have sold three times to different clients:
 
-I keep the stack small so I do not spend my side-hustle time learning new platforms.
+**Scenario:** A service business receives client intake through a web form. Someone manually copies the submission into a spreadsheet, then sends a welcome email, then notifies the team in Slack.
 
-- **Make.com** for visual workflow automation. I use it for most client work because the error handling is visible and the free tier is enough to prototype.
-- **Airtable** as a lightweight database when the client does not have a CRM.
-- **Google Sheets** when the client wants something they can edit themselves.
-- **Gmail API** via a small Python script for inbox parsing when no native integration exists.
-- **Stripe** for collecting deposits and final payments.
-- **Typeform** for client intake forms so I gather requirements before a call.
+**The build:**
+1. The client publishes a Typeform.
+2. A Make scenario watches for new Typeform entries.
+3. When one arrives, Make creates a record in Airtable with the client name, email, service type, and submission date.
+4. Make sends a Gmail template to the client with their next steps.
+5. Make posts a summary message to a private Slack channel.
+6. If the Airtable record is marked “urgent,” Make sends a second Slack message to the owner’s direct messages.
 
-I avoid custom-coded backends unless the task truly requires it. Maintenance kills side hustles faster than scope creep.
+**Time to build:** Four hours, including testing with dummy submissions.
+**Price charged:** $450 flat.
+**Ongoing maintenance:** None, unless the client changes their form fields.
 
-## How I Find Clients
+## What I Charge and What It Costs
 
-I do not run ads. I rely on three channels that work regardless of the platform algorithm:
+I price by the project, not by the hour. A simple two-app sync starts at $250. A multi-step scenario with conditional logic and error handling runs $600 to $1,200. I do not offer hourly support unless the client asks for it.
 
-1. **Local business directories.** I look for businesses with websites that clearly have manual contact forms or basic online booking but no visible backend automation.
-2. **Accountants and bookkeepers.** They see clients struggling with data entry and refer me when they need a bridge between two systems.
-3. **Direct outreach to operations managers.** I send a short message pointing out one specific manual task I noticed on their website and offer to fix it for a fixed price.
+My monthly overhead is roughly $90: Make’s core plan, Airtable Plus, and a domain for a landing page that explains what I do. I keep three to four active clients at a time. More than that and I spend all my time fixing things instead of building new ones.
 
-My outreach message follows a template: identify the manual task, explain the automation in one sentence, and list a flat price. I do not offer free audits.
+When I hand off a build, I record a ten-minute Loom video walking the client through the scenario. I also write down which fields they are allowed to edit and which ones will break the automation if touched.
 
-## Pricing Model
+## How to Start Without Quitting Your Job
 
-I charge a flat build fee plus an optional monthly maintenance fee.
-
-- **Build fee:** $500 to $900 per automation, paid 50% upfront and 50% on delivery.
-- **Maintenance:** $50 per month to monitor workflow runs and fix broken connections.
-
-Most clients pay the build fee and skip maintenance. That is fine. The maintenance revenue is what covers the time I spend fixing things when an API changes.
-
-## One Honest Limitation
-
-Automations break. When a vendor changes a webhook format or updates their authentication flow, the workflow stops. I spend roughly 20 percent of my side-hustle time repairing existing integrations instead of building new ones. If you are not comfortable troubleshooting API errors at 9 p.m., this model will frustrate you.
-
-## How to Start
-
-1. Pick one repetitive task you or someone you know does manually at least twice a week.
-2. Record every click and copy-paste in a document. If it takes more than fifteen minutes and follows clear rules, it is a candidate
+Pick one boring task you have done yourself, or one you’ve watched a friend do at work. Map it out on paper: trigger, action, result. Build it in Make using free-tier accounts. Show it to the person who does the task manually. If they say “this would save me time,” you
