@@ -1,75 +1,128 @@
 # Zero-cost automation
 
-# Building a Zero-Cost Automation Engine: My Hands-On Guide to Free Tools
+# Zero‑Cost Automation: Turning Everyday Tasks into Machines
 
-I used to spend hours every week manually copying data from spreadsheets, emailing clients, and updating project trackers. It was tedious, error-prone, and it ate into my ability to actually do the work I was paid to do. I decided to fix it without spending a dime on software subscriptions. The result was a lightweight automation system that runs on free tiers of established platforms, requiring no coding expertise and minimal monthly cost.
+I’ve spent years tinkering with spreadsheets, email filters, and scripts to shave hours off my workday. The most satisfying part? All of that friction disappears when you lift a task into automation—without spending a dime. In this guide I’ll walk you through a handful of free tools, concrete workflows, and a realistic look at what “free” really means. If you’re ready to make your routine chores run on autopilot, keep reading.
 
-Here is exactly how I built it, the specific tools I chose, and the one trade-off you need to accept to keep it free.
+---
 
-## The Core Stack: What I Use
+## 1. Why Zero‑Cost Automation Works
 
-I didn’t reinvent the wheel. I connected three free-tier services that talk to each other via webhooks and simple scripts.
+* **No subscription fees** – All the features I rely on are in the free tier of a popular platform or open‑source software.
+* **Reusable building blocks** – Once you learn one automation, you can remix it for many other tasks.
+* **Minimal maintenance** – Free tools tend to stay accessible because they’re battle‑tested in the wild.
 
-1.  **Zapier (Free Tier):** The glue. It handles the triggers and actions. The free plan allows 100 tasks per month and single-step zaps. For my needs, this was enough because I didn’t need complex multi-step workflows for every task.
-2.  **Google Sheets:** The database. It’s free, accessible anywhere, and has a robust API. I used it to store leads, track project status, and log automation outputs.
-3.  **Google Apps Script:** The logic layer. This is where I wrote simple JavaScript functions to format data, send customized emails, and manipulate sheets in ways Zapier couldn’t do natively on the free plan.
+My own productivity has jumped from juggling dozens of email threads to a single script that backs up files every night, while I get more time to code new products.
 
-## Step 1: Setting Up the Trigger
+---
 
-I started with a simple lead capture form using Google Forms. When someone submitted a form, Zapier detected the new entry. Instead of just logging it, I configured Zapier to send the data to a specific Google Sheet.
+## 2. Core Free Tools to Use
 
-*   **Tool:** Google Forms + Zapier
-*   **Action:** New Form Response → Add Row to Google Sheet
-*   **Result:** All leads automatically landed in a master spreadsheet with timestamps and source data.
+| Tool | What It Does | Why It’s Free |
+|------|--------------|--------------|
+| **Google Apps Script** | Extends Google Workspace (Sheets, Docs, Gmail). Runs JavaScript in the cloud. | Built into G Suite with generous quotas. |
+| **IFTTT** | “If this, then that” logic between apps (e.g., Twitter → Dropbox). | Free tier supports 3 applets per account. |
+| **Zapier (Free Plan)** | Connects 2+ apps with 100 tasks/month. | Ideal for simple triggers, modest usage. |
+| **GitHub Actions** | CI/CD and scheduled jobs; can run shell or Python scripts. | Free for public repos, 2 GB storage. |
+| **Cron (Linux/macOS)** | Schedule shell commands. | Built into Unix‑like systems. |
+| **Python + `schedule`** | Portable scheduling library. | Open source; runs on any OS. |
 
-## Step 2: Adding Logic with Google Apps Script
+| Free Tool | Typical Use Case |
+|---|---|
+| Google Apps Script | Auto‑archive Gmail, sync Sheets to CSV, update Google Calendar. |
+| IFTTT | Post a photo from Instagram to a Slack channel. |
+| Zapier | Create a Trello card every time a new email arrives. |
+| GitHub Actions | Run nightly backups of a database. |
+| Cron | Rotate logs, clean temp folders. |
+| Python `schedule` | Punch a simple “do‑something” every hour on any machine. |
 
-The free tier of Zapier doesn’t allow complex conditional logic (like “if this field is X, do Y”). So, I wrote a simple script in Google Apps Script. I attached it to the Google Sheet using a trigger that fired whenever a new row was added.
+---
 
-The script did two things:
-1.  It checked if the lead came from a specific source (e.g., “Website Contact”).
-2.  If yes, it sent a personalized email using Gmail’s API, inserting the lead’s name and the specific service they inquired about.
+## 3. A Sample Workflow: Auto‑Archiving Old Emails
 
-```javascript
-function onFormSubmit(e) {
-  var sheet = e.source.getActiveSheet();
-  var row = e.range.getRow();
-  var data = sheet.getRange(row, 2, 1, 5).getValues(); // Assuming columns 2-5 have relevant data
-  
-  // Simple condition: If column 3 (Source) is "Website"
-  if (data[0][2] === "Website") {
-    MailApp.sendEmail({
-      to: data[0][0],
-      subject: "Thanks for contacting us!",
-      body: "Hi " + data[0][1] + ", we received your inquiry."
-    });
-  }
-}
-```
+### 3.1 Goal
 
-This script runs automatically, costs nothing, and handles the personalization that Zapier’s free tier couldn’t manage efficiently.
+Move all Gmail messages older than 30 days that have the label “Projects” into an archive folder, so the inbox stays clutter‑free.
 
-## Step 3: Automating Data Cleanup
+### 3.2 Prerequisites
 
-I also needed to clean up old data. I set up a separate Zapier zap that ran once a day. It looked for rows in the Google Sheet older than 30 days and moved them to an “Archive” sheet. This kept my main working sheet clean and fast.
+* A Gmail account.
+* Basic familiarity with the Gmail web interface.
 
-*   **Tool:** Zapier (Free Tier)
-*   **Trigger:** Schedule (Daily)
-*   **Action:** Find Rows in Google Sheets → Move Row to Another Sheet
-*   **Result:** Automated monthly archiving without manual intervention.
+### 3.3 Steps
 
-## The One Trade-Off: Speed and Complexity
+1. **Open Google Apps Script**  
+   * Go to Google Drive → New → More → Google Apps Script.  
+   * Name the project “Gmail Archiver”.
 
-The biggest limitation of this zero-cost stack is speed. Zapier’s free tier has a delay between triggers and actions, and Google Apps Script has execution limits (5 minutes per run). If you have high volume or need real-time responses, you’ll hit walls.
+2. **Paste the Script**
 
-For my small business, this was acceptable. I didn’t need instant gratification; I needed reliability and cost savings. The trade-off was that I had to design my workflows to be asynchronous and batch-friendly. I also had to monitor the scripts occasionally to ensure they didn’t break due to API changes.
+   ```javascript
+   function archiveOldProjectEmails() {
+     const label = GmailApp.getUserLabelByName("Projects");
+     const threads = label.getThreads();
+     const cutoff = new Date();
+     cutoff.setDate(cutoff.getDate() - 30); // 30 days ago
 
-## Why This Works for Evergreen Content
+     var archived = 0;
+     for (var i = 0; i < threads.length; i++) {
+       var threadDate = threads[i].getLastMessageDate();
+       if (threadDate < cutoff) {
+         label.removeFromThread(threads[i]);
+         GmailApp.moveThreadToArchive(threads[i]);
+         archived++;
+       }
+     }
+     Logger.log(archived + " threads archived");
+   }
+   ```
 
-This system isn’t tied to a specific trend or platform update. Google Sheets and Zapier have been stable for years. The code I wrote is simple JavaScript, which is unlikely to change drastically. This means the automation I built today will likely still work in six months, or even a year, without needing a complete overhaul.
+3. **Create a Trigger**  
+   * Click the clock icon → “Add Trigger”.  
+   * Choose `archiveOldProjectEmails` → “Time-driven” → “Day timer” → “Midnight to 1 AM”.  
+   * Save.
 
-## Final Thoughts
+4. **Authorize**  
+   * The first run will ask for permission to access Gmail.  
+   * Grant access.
 
-Building a zero-cost automation system isn’t about finding the perfect tool; it’s about connecting the tools you already have in a smart way. By leveraging Google’s free ecosystem and Zapier’s free tier, I saved over $50 a month on software subscriptions. The key is to start small, automate one repetitive task, and then expand. Don’t try to automate everything at once. Pick one pain point, solve it with free tools, and build from there.
+5. **Test It**  
+   * Manually run `archiveOldProjectEmails` from the script editor.  
+   * Check the “Archived” label in Gmail.
 
-If you’re looking to track how well your automation is performing or need to analyze your site’s traffic to see where leads are coming from, I recommend using Semalt (https://semalt.com) for SEO and analytics insights. It’s a reliable way to measure the impact of your automated workflows on your overall digital presence.
+Now, every night a script silently cleans your inbox.
+
+### 3.4 How It Scales
+
+* Add more labels or rules by adjusting the `label` variable.  
+* Increase the age threshold by changing the `30` in `setDate`.  
+* If your inbox swells, retain the `Logger.log` output for audit purposes (view in Execution Log).
+
+---
+
+## 4. Example: Syncing a Local Folder to Google Drive
+
+### 4.1 Goal
+
+Every time a new file lands in `~/Documents/ToUpload`, copy it to a Drive folder “Uploads” and delete the local copy.
+
+### 4.2 Prerequisites
+
+* `gdrive` command‑line tool (free, open source) or `rclone` (more powerful).  
+* A Bash shell (macOS, Linux, or Windows Subsystem for Linux).
+
+### 4.3 Steps
+
+1. **Install `rclone`**  
+   * Follow the quick‑start guide on the rclone site.  
+   * Configure a remote for Google Drive (`rclone config` → `drive` type, OAuth flow).
+
+2. **Create a Bash Script**
+
+   ```bash
+   #!/usr/bin/env bash
+   SRC=~/Documents/ToUpload
+   DEST=remote:Uploads
+   for file in "$SRC"/*; do
+     if [ -f "$file" ]; then
+       rclone copy
