@@ -1,20 +1,65 @@
 # Zero-cost automation
 
-# Zero-Cost Automation
+# Building Zero-Cost Automation That Actually Runs
 
-I have built a fully automated workflow that runs without spending a cent. The system handles data collection, formatting, and posting to multiple platforms.
+I stopped paying for automation when I realized a $19 monthly subscription was costing me $228 a year just to move data between two spreadsheets. I rebuilt the same workflow for zero dollars using tools already installed on my laptop. It has run without interruption through more cycles than I bother to count.
 
-## Set up a free trigger
-I use a public RSS feed as the source of new content. A GitHub Action is configured with a `schedule` event that fires every hour (`0 * * * *`). The Action runs a lightweight Python script that fetches the feed, extracts the latest entry, and stores the URL in a text file within the repository. This step costs nothing and runs on GitHub’s free tier.
+## The stack I actually use
 
-## Process the data
-The script parses the article title and content, then writes a markdown file to a dedicated `posts` folder. I use the `markdown` library to clean HTML tags and the `python‑rss‑feed` package to parse the RSS. The file includes front‑matter with tags such as `title`, `url`, and `date`. All operations run in under 0.2 seconds and use less than 5 MB of RAM.
+You do not need a paid SaaS platform to automate repetitive work. My zero-cost stack consists of four pieces:
 
-## Automate posting
-I deploy a second GitHub Action that triggers on a `push` event to the `posts` folder. The Action runs a Node.js script hosted on a free Railway instance. The script reads the markdown file, extracts the title and URL, and calls the APIs of three platforms (Medium, Dev.to, and a personal blog) using their respective REST endpoints. Each API call consumes fewer than 1000 requests per month on the free tier, so the total monthly quota remains well below the limit.
+1. **Python 3** — free, preinstalled on most Linux and macOS systems, and a single download on Windows.
+2. **cron** (Linux/macOS) or **Task Scheduler** (Windows) — the built-in job schedulers that come with the operating system.
+3. **GitHub Actions** — free for public repositories and generous enough for private ones to handle nightly or weekly jobs without a credit card.
+4. **Google Apps Script** — free with any Google account, useful for pushing data into Sheets or sending email without managing a server.
 
-## Monitor and maintain
-A simple health check is added to the first Action: it pings a free UptimeRobot endpoint after each run. If the ping fails, I receive an email alert. The monitoring service runs on a free tier with a 5‑minute check interval, costing nothing.
+If you want a visual workflow builder, self-hosting **n8n** through Docker keeps the cost at zero, though you still need a machine to run it.
 
-## One honest limitation
-The trade‑off is that the free hosting tier for the Node.js script caps the number of concurrent executions at 1000 per month. If I exceed that limit, new posts are delayed until the next month’s quota resets. To mitigate this, I batch posts when the feed provides multiple entries, ensuring the total number of API calls stays within the free allowance.
+## A concrete example: price monitor
+
+I built a script that checks a product page once every 30 minutes and emails me when the price drops below a threshold. The entire script is about 60 lines.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+import smtplib
+import json
+
+URL = "https://example-store.com/product-page"
+THRESHOLD_FILE = "price_threshold.json"
+SMTP_SERVER = "smtp.gmail.com"
+SMTP_PORT = 587
+
+with open(THRESHOLD_FILE) as f:
+    config = json.load(f)
+
+response = requests.get(URL, headers={"User-Agent": "Mozilla/5.0"})
+soup = BeautifulSoup(response.text, "html.parser")
+price_element = soup.select_one(".price")
+current_price = float(price_element.text.replace("$", "").replace(",", ""))
+
+if current_price <= config["target_price"]:
+    with smtplib.SMTP(SMTP_SERVER, SMTP_PORT) as server:
+        server.starttls()
+        server.login(config["email"], config["app_password"])
+        message = f"Subject: Price Alert\n\nThe price is now ${current_price}."
+        server.sendmail(config["email"], config["alert_email"], message)
+```
+
+To run it on a schedule, I added this line to my crontab:
+
+```
+*/30 * * * * /usr/bin/python3 /home/user/price_monitor.py >> /home/user/monitor.log 2>&1
+```
+
+The `>>` part appends every run’s output and errors to a log file, so if something breaks I can see exactly when and why.
+
+## Moving data between Google Sheets
+
+For workflows that live inside Google Workspace, Apps Script removes the need for a separate server. I wrote a function that pulls rows from one spreadsheet, filters them by status, and copies matching rows to a second spreadsheet. The trigger is set inside the Apps Script editor to run hourly. It costs nothing, and the execution logs are visible directly in the editor.
+
+If you need to trigger the script from outside Google, you can deploy it as a web app and call the URL from a GitHub Action or a cron job on your machine.
+
+## The honest limitation
+
+Zero-cost automation means you own the uptime. If your laptop is closed, asleep, or turned off, a local cron job will not run. GitHub Actions solves the always-on problem, but it is designed for discrete jobs triggered by events or schedules, not for continuous polling. If you need a script to run every minute around the clock, you need a dedicated device such
