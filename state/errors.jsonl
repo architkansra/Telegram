@@ -1,8 +1,3 @@
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (VM2Rj2W0JVg): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T05:00:14Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (ESi-EfblXIY): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T05:00:32Z"}
-{"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-27T05:01:46Z"}
-{"type": "error", "work": "brain", "detail": "moondream: HTTP 401", "heal": "", "ts": "2026-12-27T05:02:42Z"}
-{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-27T05:44:37Z"}
 {"type": "error", "work": "brain", "detail": "nim: HTTP 404", "heal": "", "ts": "2026-12-27T05:44:37Z"}
 {"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-27T05:44:37Z"}
 {"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-27T05:44:38Z"}
@@ -398,3 +393,8 @@
 {"type": "error", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: AI Agents and Non-Human Identities: How to Regulate Their Au) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T10:23:43Z"}
 {"type": "error", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: India’s Decade-Long Stock Winning Run at Risk as AI Hedge Fa) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T10:25:33Z"}
 {"type": "error", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: AI compliance: Governance, privacy and risk management guide) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T10:29:45Z"}
+{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: L&T’s Vyoma.AI unveils LTN Compute (LTN) with NVIDIA - Larse) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T10:32:14Z"}
+{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: M4 Max on Linux: up to 2.8× the battery life) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T10:43:21Z"}
+{"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: hdfc merchant services disruption news) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T10:45:14Z"}
+{"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: high court of jammu and kashmir, srinagar) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T10:47:43Z"}
+{"type": "error", "work": "medium", "detail": "brains ne approve nahi kiya (topic: Satya Nadella Admits He Sometimes Wonders If AI Will Leave U) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T10:50:30Z"}
