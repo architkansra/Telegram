@@ -33,11 +33,11 @@
   "last_commit": "fc04c3ba50479e7c6d890f73ac4d8805b7351fa2",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Adalat AI, Nyaay AI: Indian courts have more than 50 million pending cases - can AI help? - BBC",
+    "topic": "AI Is Moving Faster Than Marketers Can Measure, Alexander Group - Infosys",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -114,11 +114,12 @@
     "how-to-launch-a-micro-subscription-ai-art-generator-on-etsy-": 1798416689.326737,
     "how-a-solo-shopify-seller-used-a-gemini-agent-to-auto-write-": 1798416901.909373,
     "turning-gemini-driven-onboarding-bots-into-a-250-monthly-rec": 1798419271.1115038,
-    "adalat-ai-nyaay-ai-indian-courts-have-more-than-50-million-p": 1798421607.4054897
+    "adalat-ai-nyaay-ai-indian-courts-have-more-than-50-million-p": 1798421607.4054897,
+    "ai-is-moving-faster-than-marketers-can-measure-alexander-gro": 1798422093.3649201
   },
   "warmup": {
-    "last_run": "2026-12-28 00:56",
-    "spent": 7,
+    "last_run": "2026-12-28 01:41",
+    "spent": 8,
     "queue_posts": 1,
     "bank_posts": 0
   },
