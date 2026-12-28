@@ -33,13 +33,11 @@
   "last_commit": "3b6729e445d0750b3dba56e58c21977b7d89ccf1",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Help! I\u2019m in Love With an AI Song - The Atlantic",
+    "topic": "L&T, NVIDIA join hands to build gigawatt-scale AI factory in India - The Hindu",
     "until": 0,
     "started_by": "devto",
     "used_by": [
-      "devto",
-      "hashnode",
-      "telegraph"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -118,7 +116,8 @@
     "u-s-has-launched-military-strike-on-cuba": 1798464616.1998298,
     "gold-price-forecast-2027": 1798464653.9229407,
     "motilal-oswal-2027-stock-picks": 1798464706.4674716,
-    "help-i-m-in-love-with-an-ai-song-the-atlantic": 1798468610.8871045
+    "help-i-m-in-love-with-an-ai-song-the-atlantic": 1798468610.8871045,
+    "l-t-nvidia-join-hands-to-build-gigawatt-scale-ai-factory-in-": 1798469583.9731994
   },
   "warmup": {
     "last_run": "2026-12-28 14:36",
