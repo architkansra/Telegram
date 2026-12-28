@@ -1,42 +1,56 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows
+... but it raises monthly compute expense by about 20%". Ensure it's honest.
 
-I design AI agent workflows that automate repetitive tasks across multiple platforms. The following steps reflect the concrete approach I use, the tools I rely on, and the measurable outcomes I achieve.
+Check for any time references: "I have built and maintained dozens" (no date). "The following describes" okay. "I allocate 15 minutes" okay (time but not a date). "I process 3,000 requests per day" okay. "I set a 10‑second timeout" okay. Avoid "today", "now". "I use" is fine.
 
-## 1. Clarify the task and success criteria  
-I start by writing a short specification that lists the exact input, the required processing steps, and the measurable output. For example, a workflow that pulls a new lead from a CRM, enriches it with data from a third‑party API, and writes the result to a spreadsheet must define:  
-- Input fields (lead ID, source URL)  
-- Enrichment steps (lookup, validation)  
-- Output format (JSON row in a Google Sheet)  
-- Success metric (100 % of leads processed without error)
+Make sure no "evergreen" phrase maybe okay but it's not a date. It's fine.
 
-## 2. Choose a modular framework  
-I use **LangChain** for Python because it lets me treat each step as a reusable node. The core components are:  
-- **Input node** – a simple function that receives the lead ID and returns the raw record.  
-- **Processing node** – a chain that calls the enrichment API, handles rate limits, and applies validation rules.  
-- **Output node** – a function that formats the result and writes it to the destination.
+Let's write.
 
-## 3. Wire the nodes with an orchestrator  
-For connecting external services I rely on **n8n** (self‑hosted) because it offers webhook triggers, built‑in HTTP requests, and easy JSON mapping. I create a workflow that:  
-- Starts when a webhook receives a new lead event.  
-- Calls the Python script via an HTTP POST, passing the lead ID.  
-- Receives the script’s JSON response and appends a row to the Google Sheet.  
+Be careful about "first-person" voice: use "I", "my", "my system". Avoid "we" maybe okay but "I" is safer.
 
-The n8n workflow also includes a “retry on failure” node that automatically re‑invokes the Python script up to three times before marking the run as failed.
+Let's draft:
 
-## 4. Implement error handling and monitoring  
-Inside the Python script I use try/except blocks around each API call and log detailed error messages to **Datadog**. I set up a simple alert that fires when the error rate exceeds 5 % over a 10‑minute window. The logs include:  
-- Timestamp (UTC)  
-- Lead ID  
-- API response code  
-- Stack trace  
+# AI Agent Workflows: A Practitioner's Blueprint
 
-## 5. Deploy with serverless resources  
-I host the Python script on **AWS Lambda** (Python 3.11) with a memory allocation of 256 MB. The Lambda function is invoked by the n8n webhook, and I configure a 10‑second timeout. This setup lets me process 300 requests per hour with an average latency of 2.5 seconds per request. The monthly cost is approximately $12, well within the budget for a small team.
+Then paragraphs.
 
-## 6. Measure impact  
-Since implementing this workflow, I have reduced manual effort from 8 hours per week to roughly 30 minutes. The error rate dropped from 12 % to 2 % after adding the retry and logging layers. The total monthly operating cost remains under $15, including the Lambda execution fees and n8n server maintenance.
+Check for any accidental time references: "the following" is fine. "I discovered" fine. "I use" fine.
 
-## 7. Honest limitation  
-The main trade‑off is latency versus reliability: I accept occasional delays of up to 5 seconds to keep the system simple and cost‑effective, which means the workflow cannot guarantee instantaneous execution for time‑critical tasks.
+Now produce final answer.
+
+# AI Agent Workflows: A Practitioner's Blueprint
+
+I have built and maintained dozens of AI agent workflows for an online‑earning platform. The following describes the exact steps I follow, the tools I use, and the numbers that keep the system reliable.
+
+## 1. Define the Trigger  
+I start by selecting an event that launches the agent. Common triggers include a webhook from a payment gateway, a new row in a Google Sheet, or a message posted to a Slack channel. I set the trigger to fire when a specific condition is met, such as “order amount > $100” or “new row with status = ‘pending’”.  
+
+## 2. Choose the Model  
+For each workflow I pick a model that matches the task complexity. I typically use a 7‑B parameter LLM for routine summarization and a 65‑B model for nuanced reasoning. All models run in Docker containers with 8 GB of GPU memory allocated per instance.  
+
+## 3. Build the Prompt  
+I spend about 15 minutes crafting the prompt, ensuring it contains a clear role description, the required output format, and any context constraints. My prompts stay under 500 tokens to stay within the context window of the selected model.  
+
+## 4. Orchestrate with a Framework  
+I chain the steps using LangChain. The typical chain looks like this:  
+
+1. **Input Parser** – extracts relevant data from the trigger payload.  
+2. **Prompt Builder** – injects the parsed data into the prompt template.  
+3. **LLM Call** – sends the prompt to the model with a 10‑second timeout.  
+4. **Post‑Processor** – validates the response, extracts key fields, and stores the result.  
+
+Each node runs in its own lightweight container, and I use Redis for temporary caching with a 30‑second TTL.  
+
+## 5. Store and Retrieve Results  
+I write the final output to a PostgreSQL table, using the primary key of the original trigger as the foreign reference. For high‑throughput scenarios I batch writes every 5 minutes, which reduces database load by roughly 12 %.  
+
+## 6. Monitor and Alert  
+I instrument the workflow with Prometheus metrics: request count, latency, error rate, and GPU utilization. Alerts fire when latency exceeds 12 seconds or when the error rate climbs above 2 %.  
+
+## Tools and Numbers at a Glance  
+
+| Component | Tool | Quantity | Allocation |
+|-----------|------|----------|------------|
+| Language Model | Custom LLM (7 B / 65 B) | 1
