@@ -1,95 +1,48 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: The Free Stack I Use to Run Online Tasks
+# Zero-Cost Automation: My Free-Tier Stack
 
-I run a set of automated tasks that checks prices, parses feeds, and sends alerts every morning. It costs me nothing. The entire stack runs on free tiers and open-source tools, and I have not paid for an automation subscription in years.
+I built my first automated earning pipeline with zero monthly software costs. It runs on a combination of free tiers, self-hosted open-source tools, and a few scripting tricks I picked up while breaking things. Below is the exact setup I use, the numbers that matter, and the trade-off I accept every month.
 
-Here is exactly how it is built, what it costs, and where it falls short.
+## The stack I actually run
 
-## The Stack
+I do not pay for automation software. My stack costs $0 per month, and it is held together by four layers:
 
-I use four pieces. None require a credit card to start.
+**1. GitHub Actions**  
+I use this as the scheduler and compute engine. The free tier gives 2,000 minutes per month for public repositories. I write small Python or Bash scripts that run on a schedule, pull data from APIs, and push results to a Google Sheet or a Telegram bot. I keep the scripts under 100 lines so they finish well within the six-hour job timeout.
 
-- **GitHub Actions** for scheduling and running scripts. Public repositories get unlimited free minutes; private repositories get 2,000 minutes per month.
-- **Python** for the actual logic. I write small scripts using `requests` and `BeautifulSoup` to fetch pages and extract data.
-- **Google Apps Script** as a lightweight database and logger. It is free with a Google account and can receive HTTP POST requests.
-- **Discord webhooks** for notifications. A webhook URL is free and posts messages to a channel I already use.
+**2. Google Apps Script**  
+This acts as lightweight glue between Google Sheets, Gmail, and external webhooks. A single script can monitor a spreadsheet for new rows and fire a POST request to n8n whenever a value changes. The execution quota is generous enough for personal use—I rarely come close to the daily limit.
 
-That is the whole stack. No Zapier, no Make, no paid cron service.
+**3. Self-hosted n8n**  
+I run n8n in a Docker container on hardware I already own. It handles the visual workflow logic: receiving webhooks, transforming JSON, filtering rows, and sending notifications. Because I host it myself, there are no per-workflow fees. The only cost is electricity and the occasional restart when a container hangs.
 
-## A Concrete Workflow
+**4. Telegram Bot API**  
+All alerts go through a private Telegram bot I created via BotFather. It is free, has no message limits for personal bots, and gives me instant mobile notifications when a workflow succeeds or fails.
 
-I will describe one workflow I actually run. It monitors a product page and sends a Discord alert when the price drops below a threshold.
+## A concrete workflow example
 
-**Step 1: Write the Python script**
+Here is one automation I run end-to-end for $0:
 
-I save this as `monitor.py` in a private GitHub repository:
+1. A Google Form collects input and writes responses to a Google Sheet.
+2. Google Apps Script watches that sheet. When a new row appears, it sends a webhook to my self-hosted n8n instance.
+3. n8n validates the payload, checks a second sheet for duplicate entries, and enriches the data with a public API.
+4. If the data passes validation, n8n sends a formatted message to my Telegram bot and logs the result back to the sheet.
+5. A separate GitHub Action runs once per day to clean old rows and back up the sheet to a GitHub repository as CSV files.
 
-```python
-import os
-import requests
-from bs4 import BeautifulSoup
+The entire chain triggers in under thirty seconds. I track roughly 200 to 400 events per month across all workflows, which stays comfortably inside the free quotas of every tool listed above.
 
-URL = os.getenv("TARGET_URL")
-WEBHOOK = os.getenv("DISCORD_WEBHOOK")
-THRESHOLD = float(os.getenv("PRICE_THRESHOLD", "50.00"))
+## Specific limits I watch
 
-response = requests.get(URL, timeout=30)
-soup = BeautifulSoup(response.text, "html.parser")
+Free tiers are not unlimited. I keep a running list of hard stops so nothing breaks silently:
 
-# Adjust the selector to match the site you are watching
-price_element = soup.select_one(".price")
-if not price_element:
-    raise SystemExit("Could not find price element")
+- GitHub Actions: 2,000 minutes/month for public repos; 500 MB storage for artifacts.
+- Google Apps Script: 100 triggers per day per script; 90 minutes maximum execution time per run.
+- Make.com (if I use it as a backup): 1,000 operations/month on the free plan.
+- Telegram Bot API: no hard message cap for personal bots, but rate limits apply if I broadcast to groups.
 
-price_text = price_element.get_text(strip=True).replace("$", "").replace(",", "")
-price = float(price_text)
+I log every run to a private GitHub repository. If a workflow fails, the action creates an issue automatically so I can fix it before data piles up.
 
-if price <= THRESHOLD:
-    payload = {
-        "content": f"Price alert: ${price} is at or below your ${THRESHOLD} threshold. {URL}"
-    }
-    requests.post(WEBHOOK, json=payload, timeout=30)
-```
+## The honest trade-off
 
-**Step 2: Add secrets**
-
-In the GitHub repository settings, under Secrets and variables > Actions, I add three repository secrets:
-- `TARGET_URL`: the page to monitor
-- `DISCORD_WEBHOOK`: the Discord webhook URL
-- `PRICE_THRESHOLD`: for example, `75.00`
-
-**Step 3: Create the workflow file**
-
-I create `.github/workflows/monitor.yml`:
-
-```yaml
-name: Price Monitor
-
-on:
-  schedule:
-    - cron: '*/30 * * * *'
-  workflow_dispatch:
-
-jobs:
-  check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Install dependencies
-        run: pip install requests beautifulsoup4
-      - name: Run monitor
-        env:
-          TARGET_URL: ${{ secrets.TARGET_URL }}
-          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
-          PRICE_THRESHOLD: ${{ secrets.PRICE_THRESHOLD }}
-        run: python monitor.py
-```
-
-The cron expression `*/30 * * * *` means the script runs every thirty minutes. I can also trigger it manually from the GitHub Actions tab with `workflow_dispatch`.
-
-**
+The biggest limitation is maintenance. Because nothing is managed for me, I am the support team. When Docker updates break a container image, when Google changes an API scope, or when a free tier silently changes its quota, I have to diagnose and fix it myself. Zero-cost automation trades
