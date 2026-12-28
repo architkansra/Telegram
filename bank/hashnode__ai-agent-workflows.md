@@ -1,82 +1,47 @@
 # AI agent workflows
 
-# Building AI Agent Workflows That Run Unattended
+# Building Reliable AI Agent Workflows: A Practitioner's Guide
 
-I stopped treating large language models as chatbots and started treating them as operators. That shift changed everything about how I automate repetitive work. Instead of asking a model to write an email once, I give it a set of tools, a goal, and a loop. It decides what to do, calls a tool, reads the result, and decides again until the task is done.
+I built my first AI agent workflow to qualify inbound sales leads. It replaced a manual process that took my team about twenty minutes per lead. The agent now handles the research, scoring, and CRM update in under a minute, and it only escalates to a human when its confidence score falls below 0.85.
 
-Here is the pattern I use, with the exact pieces I have found reliable enough to leave running without watching them.
+Here is how I think about agent workflows, the stack I use, and the trade-off you should accept before deploying one.
 
-## The core loop
+## What an agent workflow actually is
 
-Every agent I build follows the same four-part structure:
+A standard LLM prompt is stateless: you send input, you get output. An agent workflow adds a loop. The model can call tools, observe the results, decide whether it has enough information, and either call another tool or produce a final answer.
 
-1. **Model** – A chat-completion model that can output structured text, usually JSON.
-2. **Tools** – Python functions the model can call by name, with arguments it supplies.
-3. **State** – A database or file that remembers what happened in previous steps.
-4. **Controller** – A loop that feeds tool results back to the model and stops when a condition is met.
+I treat an agent workflow as a directed graph with four recurring nodes:
 
-Without all four, you have a script, not an agent.
+1. **Planner** – The LLM decides what to do next based on the goal and current state.
+2. **Tool executor** – The system runs an API call, database query, or web search.
+3. **Observer** – A separate step (or the same LLM with a different prompt) evaluates the tool output.
+4. **Router** – Based on the observation, the workflow either loops back to the planner, proceeds to the final answer, or hands off to a human.
 
-## A concrete example: triaging support tickets
+Without this loop, you just have a fancy completion. With it, you have a system that can recover from missing information and multi-step ambiguity.
 
-I run this workflow on a queue of customer support emails. The goal is to classify each ticket, pull the customer’s history, draft a reply, and save it for review—without a human reading every incoming message first.
+## A concrete workflow I run in production
 
-### Step 1: Define the tools
+The lead qualification agent follows this exact sequence every time a new form submission hits our webhook:
 
-I write plain Python functions and describe them to the model in JSON schema. Three tools cover most of the work:
+**Step 1: Parse and enrich**
+The workflow receives the lead's name, email, and company. It passes the company domain to a search tool (I use Serper.dev) and a scraping tool (Apify) to pull the company's "About" page and recent blog headlines.
 
-- `classify_ticket(subject: str, body: str) -> str` – Returns one of: `billing`, `technical`, `account`, `spam`.
-- `get_customer_history(email: str) -> list[dict]` – Queries a SQLite database and returns the last five tickets for that address.
-- `save_draft(ticket_id: int, draft: str) -> bool` – Writes the proposed reply to a `drafts` table and returns whether the write succeeded.
+**Step 2: Score the lead**
+An LLM receives the raw enrichment data and the ideal customer profile. It outputs a JSON object with three fields: `fit_score` (0–100), `reasoning` (one sentence), and `recommended_action` (nurture, sales_outreach, or discard).
 
-I keep the tool descriptions short. The model needs to know what the function does and what arguments to pass, not how the SQL query is written.
+**Step 3: Confidence gate**
+If `fit_score` is above 80 and `recommended_action` is sales_outreach, the agent drafts a personalized email using the scraped blog headline as an icebreaker. If the score is between 40 and 80, it writes a Slack message to the sales channel asking for a quick review. If below 40, it logs the lead as low-priority in the CRM and stops.
 
-### Step 2: Write the system prompt
+**Step 4: Write back**
+The agent updates a PostgreSQL record with the score and reasoning. If an email was drafted, it creates a draft in Gmail via the Gmail API but does not send it. A human must click send.
 
-The prompt tells the model how to behave inside the loop. Mine looks like this:
+The whole run costs roughly $0.12 in API tokens and takes about 45 seconds. Manually, the same research took a sales rep 18 to 22 minutes.
 
-```
-You are a support triage agent. Your goal is to process one ticket at a time.
-Available tools: classify_ticket, get_customer_history, save_draft.
+## The stack I use
 
-Rules:
-- Always classify the ticket before looking up history.
-- Never draft a reply for spam tickets.
-- Save every draft using save_draft before finishing.
-- Stop after at most 5 tool calls per ticket.
-- If a tool returns an error, retry once with the same arguments, then stop.
-```
+I keep the stack boring so debugging stays manageable:
 
-I set temperature to `0.2` so the model picks tools consistently, and I cap the output at `1000` tokens to keep responses short.
-
-### Step 3: Run the loop
-
-The controller in Python looks roughly like this:
-
-```python
-import json
-from openai import OpenAI
-
-client = OpenAI()
-MAX_STEPS = 5
-
-def run_agent(ticket):
-    messages = [
-        {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": f"Subject: {ticket['subject']}\nBody: {ticket['body']}"},
-    ]
-    
-    for step in range(MAX_STEPS):
-        response = client.chat.completions.create(
-            model="gpt-4",
-            messages=messages,
-            tools=TOOL_DEFINITIONS,
-            tool_choice="required",
-            temperature=0.2,
-        )
-        
-        message = response.choices[0].message
-        
-        if message.tool_calls:
-            for tool_call in message.tool_calls:
-                name =
+- **Orchestration:** LangGraph (Python). It lets me define the workflow as a state machine with explicit edges, which makes it easy to see where an agent got stuck.
+- **LLM:** OpenAI GPT-4 for planning and reasoning; GPT-3.5 for simple formatting tasks where cost matters more than nuance.
+- **Memory:** Redis for short-term conversation state within a single run; PostgreSQL for long-term lead records.
+- **Tools:** Serper.dev for search, Apify for website scraping, Gmail API for drafts, Slack webhook
