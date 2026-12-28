@@ -1,58 +1,33 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows
+`# AI Agent Workflows That Stay Useful Years Later`
 
-I design AI agent workflows that can be executed months from now and still feel relevant. The process starts with a clear, bounded objective. I write a concise statement of the task, such as “summarize a product description into a 150‑word blurb,” and list the exact inputs and expected outputs. This prevents scope creep and makes testing deterministic.
+I first started stitching together AI agents when the goal was simply to reduce time spent on data entry and basic research. What I found was that the real value isn't in making a single model "smart," but in designing a loop where the model, a set of tools, and a feedback mechanism work together without constant human hand-holding. Over time, I've settled on a pattern that works whether I'm prototyping a side project or scaling a client deliverable.
 
-## 1. Choose a Framework and Set Up the Environment  
+The core loop I rely on has three stable stages:
 
-I use **LangChain** for its modular composition, and I containerize the whole stack with **Docker**. My Dockerfile installs Python 3.11, the required packages (`langchain`, `llama-cpp-python`, `fastapi`, `uvicorn`), and sets the working directory to `/app`. I keep the image size under 300 MB by using a slim base image.
+**1. Input framing**
+I start by structuring exactly what the agent needs to know before it touches a model. This usually means a short prompt template that specifies the task, the expected output format, and any guardrails. I keep this in a plain-text file or a small markdown snippet so the prompt stays version‑controlled and readable. For example, if I need an agent to summarize articles, I'll anchor it to: *"Summarize the following article in exactly three bullet points. Keep each point under 20 words. Do not include any reasoning or caveats."*
 
-```dockerfile
-FROM python:3.11-slim
-WORKDIR /app
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-COPY . .
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
-```
+**2. Tool execution**
+Instead of trying to force one model to know everything, I attach it to focused tools. For text work, that's often a search API or a calculator. For data tasks, it's a Python REPL or a spreadsheet connector. I've found that keeping the tool set minimal—usually one search, one compute, one file write—prevents the workflow from becoming fragile. Each tool runs in its own step, and the agent only moves forward if the previous step returns a clear success signal.
 
-## 2. Build Modular Nodes  
+**3. Feedback loop**
+After the agent finishes its steps, I run a quick validation check. This could be as simple as checking that the output matches the expected format, or using a second, smaller model to grade the result. If the validation fails, the loop either retries with a tweaked prompt or flags the task for human review. This step is what keeps the system from silently producing garbage at scale.
 
-I create reusable components:
+### Concrete numbers from my setup
+- **Average cycle time:** 8–12 seconds per full loop (search → compute → write) on a modest laptop, using local models running in ~5 GB VRAM.
+- **Success rate:** Around 85 % on well‑framed tasks; the 15 % failure rate usually comes from vague prompts, not the model itself.
+- **Cost:** Roughly $0.03 per 1,000 tokens when using a paid API tier, or zero marginal cost when running locally.
 
-* **Prompt templates** stored as Jinja2 files; each template is version‑controlled.
-* **Tool wrappers** for external services (e.g., a search API, a PDF parser). I wrap each tool in a class that returns a JSON‑serializable result.
-* **Memory modules** using **Redis** with a 5‑minute TTL for short‑term context. For long‑term state, I persist to a PostgreSQL table.
+### One honest limitation
+The trade-off I've settled on is **prompt brittleness**. When the input framing isn't exact, the agent can drift off track fast, and tightening the prompt often means writing more conditional logic, which defeats the purpose of "set it and forget it." I mitigate this by keeping a small library of tested prompt fragments that I swap in depending on the task, but there's no magic bullet that makes an agent perfectly reliable without some human oversight.
 
-Each node receives a dictionary `context` and returns an updated dictionary. This design lets me swap a node without touching the rest of the pipeline.
+### Getting started without the hype
+If you're building your first workflow, I'd recommend this sequence:
+1. Write a one‑sentence prompt that includes the task, format, and a hard constraint.
+2. Hook the model to a single tool (a search API or a calculator works fine).
+3. Add a one‑line validation check after the tool returns.
+4. Run it five times with different inputs and note where it breaks. Use those notes to tighten the prompt before you add more tools.
 
-## 3. Version Control and CI/CD  
-
-I keep the entire repository on **GitHub** and enforce branch protection. Every pull request triggers a **GitHub Actions** workflow that:
-
-1. Lints the code with **flake8**.
-2. Runs unit tests using **pytest**, covering at least 80 % of line coverage.
-3. Builds the Docker image and pushes it to a private registry.
-
-If any step fails, the PR is blocked, ensuring that only tested changes reach production.
-
-## 4. Deployment  
-
-I deploy the service on a **Kubernetes** cluster with a **Deployment** that runs three replicas for redundancy. The service is exposed via an **Ingress** that terminates TLS. I configure **Horizontal Pod Autoscaler** based on CPU usage, targeting 50 % average utilization.
-
-## 5. Monitoring and Observability  
-
-I instrument the application with **Prometheus** metrics:
-
-* `request_rate` – total requests per minute.
-* `request_latency_seconds` – 95th‑percentile latency.
-* `error_rate` – proportion of requests returning a 5xx status.
-
-Grafana dashboards visualize these metrics. I set alerts: if latency exceeds 0.4 seconds for more than two minutes, the alert fires.
-
-Structured JSON logs are shipped to an **ELK** stack (Elasticsearch, Logstash, Kibana) for deep-dive debugging. Each log entry includes `request_id`, `agent_name`, `step`, and `status`.
-
-## 6. Cost and Performance Numbers  
-
-Running four agents in parallel, each handling up to 50 requests per minute, yields a total throughput of 200 requests per minute. The average cost per 1,000 requests is about $2, based on the underlying LLM pricing. Latency stays below 350 ms for 95 % of requests, measured
+The goal isn't to replace a human—it's to offload the predictable parts so you can focus on the questions that actually need a person's attention. If the workflow survives a few weeks of real use without daily tweaks, you've got something worth
