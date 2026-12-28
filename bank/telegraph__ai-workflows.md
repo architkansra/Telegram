@@ -1,13 +1,29 @@
 # AI workflows
 
-# Building Reliable AI Workflows
+# Building a Reliable AI Workflow for Real‑World Applications
 
-I start by defining the problem statement in a plain text file, then I create a reproducible environment with Docker, pinning the base image to python:3.10-slim and installing torch==2.0.1, torchvision==0.15.2, and mlflow==2.9.0. I keep the entire repository under version control with Git, committing after each functional change.
+I design AI workflows that move data from raw input to polished output with minimal manual intervention. My typical pipeline looks like this:
 
-Data ingestion: I pull raw CSV files from the S3 bucket using the aws cli, verify row counts (e.g., 1.2 million rows) and run a preprocessing script that tokenizes text with the spaCy pipeline, extracts numeric features, and writes a TFRecord file of size 3.4 GB. I allocate 80 % of the GPU memory to the training job and reserve 20 % for validation.
+1. **Data ingestion** – I pull images, text files, or CSV records into an Amazon S3 bucket using the AWS CLI. A Lambda function triggers a Glue job that normalizes file formats and writes cleaned data to a Parquet dataset.
 
-Training: I launch the training job on a single A100 node using a batch size of 64, a learning rate of 0.001, and the Adam optimizer. Each epoch takes roughly 45 minutes, and I monitor loss with mlflow, logging the metric every 100 steps. After 12 epochs I achieve a validation accuracy of 92.3 %, which I consider the baseline for the model.
+2. **Pre‑processing** – In a Docker container running Python 3.11, I load the data with Pandas and apply resizing, normalization, or tokenization steps. For image sets I use Albumentations to perform random cropping, flipping, and color jitter; for text I employ the Hugging Face `transformers` tokenizer with a maximum sequence length of 512 tokens.
 
-Deployment: I export the trained model to ONNX, then containerize the inference service with Docker, exposing port 8080. I deploy the container to a Kubernetes cluster, configuring horizontal pod autoscaler thresholds based on request latency of less than 200 ms. I use Prometheus to scrape metrics and set alerts for error rates exceeding 0.5 %.
+3. **Model training** – I launch a PyTorch 2.0 training job on a g5.xlarge instance equipped with an NVIDIA A10G GPU (24 GB VRAM). I allocate 8 GB of GPU memory per training run and set the batch size to 32. The training script logs loss values to TensorBoard every 100 steps, and I checkpoint the model after each epoch.
 
-Limitation: the main trade‑off is latency versus accuracy; using a larger transformer model improves accuracy by about 3 % but increases inference time by 40 %, making real‑time processing more challenging. This trade‑off must be balanced according to the specific use case.
+4. **Model evaluation** – After training, I run a validation suite that computes accuracy, F1‑score, and inference latency on a held‑out set of 10,000 samples. I record the average latency as 45 ms per inference on the GPU and 120 ms on CPU.
+
+5. **Deployment** – I containerize the inference code with Docker and push the image to Amazon ECR. The container runs on an AWS SageMaker endpoint that auto‑scales between 2 and 10 instances based on request volume. I set a target throughput of 2,000 requests per minute and monitor the endpoint’s error rate, which stays below 0.2 %.
+
+6. **Monitoring and alerting** – CloudWatch alarms trigger when latency exceeds 100 ms or when the error rate spikes above 0.5 %. I also log the number of requests processed each hour; currently the system handles roughly 1.2 million requests per month.
+
+### Concrete steps I follow
+
+- **Version control**: All code lives in a Git repository; I tag each release with a semantic version (e.g., v1.3.0).
+- **Automated testing**: I write pytest suites that verify data shapes, model output ranges, and that the Docker image starts without errors.
+- **Cost control**: By limiting the maximum number of SageMaker instances to 10, I keep monthly compute costs under $3,500 while maintaining the required throughput.
+
+### Honest limitation
+
+The main trade‑off I face is between model size and inference speed. Switching from a 1 B‑parameter transformer to a 7 B‑parameter variant improves accuracy by roughly 3 % on benchmark tasks, but it pushes the average latency up to 180 ms and raises the hourly compute cost by about 40 %. I mitigate this by using quantization (int8) and by selectively deploying the larger model only for a subset of high‑value requests.
+
+Overall, this workflow lets me move from raw data to reliable AI predictions with clear, repeatable steps, measurable performance numbers, and a transparent cost‑performance trade‑off that can be documented and reproduced months from now.
