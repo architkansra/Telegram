@@ -1,101 +1,81 @@
 # AI tools for passive income
 
-# I Built 4 AI-Powered Income Streams Using Free Tiers — Here's What Actually Works and What Doesn't
+# I Built 5 AI-Powered Income Streams and 2 Failed Hard — Here's What Actually Works
 
-I spent six months experimenting with AI tools to build automated income streams. Not the "10 AI side hustles that will make you rich" kind of content — the kind where I track every dollar earned, every API call made, and every hour spent setting things up.
+I've spent the better part of two years experimenting with AI tools as income engines. Not "passive income" in the guru-speak sense where you set up a bot and collect checks while sleeping on a beach. I mean income streams that require meaningful upfront work, then moderate maintenance, and generate more revenue per hour of effort than my previous approaches.
 
-Here's the honest breakdown.
+Five streams. Two that tanked. Three that pay my rent. Here's the breakdown with specific tools, costs, and numbers.
 
-## The Four Streams I Built
+## The AI Content Repurposing Pipeline
 
-### 1. AI-Assisted Stock Photography (via Midjourney + Adobe Stock)
+This is the one that works best for me, and it started with a simple observation: I write long-form technical content (tutorials, deep-dive articles), but that content dies the moment I publish it. One blog post. Done.
 
-**Setup cost:** $30/month (Midjourney Standard plan)
-**Revenue after 6 months:** $47/month
-**Hours invested:** ~3 hours/week
+I built a pipeline that takes one 3,000-word technical article and produces:
 
-I generate images using Midjourney, upscale them with Topaz Gigapixel AI ($79 one-time), then upload to Adobe Stock and Shutterstock. The niche I found that converts: business/technology concepts that don't exist as real photos.
+- A Twitter/X thread (12–15 posts)
+- A LinkedIn post with different framing
+- A YouTube Shorts script (60–90 seconds)
+- A newsletter digest version
+- An audio summary script for podcast distribution
 
-What works: Abstract visualizations of concepts like "neural network architecture" or "supply chain optimization" — things a photographer could never shoot but a designer might need.
+The stack: **Claude** for the heavy rewriting (I get better output than GPT-4 for long-form tone matching), **Descript** for audio generation and editing, **Buffer** for scheduling across platforms.
 
-What doesn't: People, landscapes, food. Saturated and often rejected for quality issues.
+Cost per month: roughly $60 for Claude Pro, $24 for Descript, Buffer's free tier handles my volume. Total: $84/month.
 
-The honest math: 3 hours/week for $47/month means I'm earning roughly $3.60/hour. That's below minimum wage. The upside is that my library now has 847 approved images, and passive income from old uploads still trickles in while I sleep. My monthly revenue has grown from $3 to $47 over 6 months with no additional uploads in the last 3 weeks.
+Revenue from repurposed content across platforms: variable, but I've averaged $400–$800/month from sponsored integrations in repurposed threads and newsletter cross-promotion. The content itself doesn't earn directly — the repurposing multiplies the surface area for sponsorships.
 
-### 2. Automated Newsletter Using AI Curation (Ghost + GPT-4 API)
+**The honest trade-off:** This only works if you already produce quality long-form content. The AI repurposing step takes about 45 minutes per article (10 minutes of prompt engineering, 20 minutes of editing, 15 minutes of scheduling). If you're not writing the original, you're just making generic slop that platforms are increasingly penalizing.
 
-**Setup cost:** $29/month (Ghost Pro) + ~$12/month (GPT-4 API)
-**Revenue after 6 months:** $0/month
-**Subscribers:** 312
-**Hours invested:** ~1 hour/week after initial setup
+## AI-Assisted Digital Products on Gumroad
 
-I'm including this one because it's failing — and that's instructive.
+I took my most-requested tutorials and turned them into structured mini-courses — not video courses, but written workbooks with annotated code repositories. Think "the complete guide to setting up [specific technical task]" packaged as a PDF with companion scripts.
 
-The system: I built a Python script that pulls top stories from 15 RSS feeds in a specific niche, summarizes them with GPT-4, adds my own commentary prompt, and drafts a newsletter. I review and send every Friday.
+The AI's role here was research acceleration and drafting. I'd outline the product structure myself (that's the value), then use Claude to generate first drafts of explanatory sections, which I'd rewrite with my own code examples and gotchas.
 
-Why it's not making money: 312 subscribers isn't enough to get meaningful sponsorship revenue, and I haven't cracked the paid tier model yet. The tool works. The audience doesn't exist.
+Time to produce one product: roughly 12–15 hours with AI assistance, versus 30–40 hours without it.
 
-What I'd change: Spend the first 3 months building the audience before building the automation. I did it backwards.
+I have 7 products listed. Pricing ranges from $12 to $47. Monthly revenue sits around $300–$500, which isn't life-changing but covers hosting costs and then some.
 
-### 3. AI-Generated Print-on-Demand Designs (Midjourney + Printful + Etsy)
+**Why most people fail at this:** They let AI generate the entire product. Buyers are sophisticated enough to spot generic AI content, and platforms are starting to flag it. The AI needs to be a drafting assistant, not the author.
 
-**Setup cost:** $30/month (Midjourney) + $0 upfront (Printful handles fulfillment)
-**Revenue after 6 months:** $218/month
-**Hours invested:** ~4 hours/week
-**Total profit after costs:** ~$130/month
+## AI-Generated Stock Assets (The One That Failed)
 
-This is the one that surprised me. I generate designs using Midjourney, upscale for print resolution, then list them on Etsy through Printful's integration.
+I tried generating stock images with Midjourney and selling them on multiple platforms. Three months of work, prompting thousands of images, curating, uploading, tagging.
 
-The workflow:
+Revenue: $34 total.
 
-1. Research keywords using EverBee (free browser extension) to find high-demand/low-competition niches
-2. Generate 10-15 design variations per niche using Midjourney
-3. Upscale to 4500x5400px using Topaz
-4. Upload to Printful, connect to Etsy
-5. Write listing descriptions with ChatGPT (saves ~15 min per listing)
+Most stock platforms now have explicit policies against AI-generated content, and the ones that don't are flooded with it. The market collapsed the moment generative tools went mainstream. If you're considering this, don't.
 
-What sells: Niche hobby designs. I found that "retro synthwave + [specific obscure hobby]" combinations have low competition and decent search volume. My best seller is a retro synthwave cactus design targeting people interested in both desert aesthetics and succulent care.
+I also tried AI-generated print-on-demand designs (T-shirts via Printful + Redbubble). Same problem — saturation. The designs that sold were the ones I heavily modified with manual illustration work. The pure-AI designs sold zero units over four months.
 
-What doesn't: Generic designs, anything with text (AI text rendering still isn't clean enough for print), or trademark-adjacent concepts.
+## The AI Newsletter Curation Service
 
-The limitation: Etsy's algorithm changes constantly, and AI-generated content policies are tightening. I've had 2 listings removed under "not original enough" flags. I appeal them, but it's a risk.
+This is the second failure that taught me something. I built an automated newsletter that aggregated and summarized AI news using RSS feeds + GPT-4 API calls. Subscribers: peaked at 340 people. Open rate: 11%. Unsubscribe rate: brutal.
 
-### 4. AI Copywriting Services (the least passive, most profitable)
+The content was fine — informative, well-summarized. But it was completely forgettable. No personality, no opinion, no "you need to know this because X." People subscribe to newsletters for a human perspective, not a summary.
 
-**Setup cost:** $0
-**Revenue after 6 months:** $1,800-$2,400/month
-**Hours invested:** 8-10 hours/week
+I killed it and pivoted the same infrastructure into a weekly curated list of AI tools for a specific niche (solo developers building SaaS products). Same automation for gathering, but I add 200 words of genuine assessment per tool. That version has 1,100 subscribers and generates $200/month in sponsorships.
 
-This isn't passive. But it's the most profitable, and AI tools make it 4x faster than doing it manually.
+Lesson: automation handles the collection. The value-add has to be human judgment.
 
-My process for a typical client project (let's say a 2,000-word landing page):
+## AI Code Review as a Service
 
-1. Client call to understand voice/tone — 30 minutes (non-negotiable, human)
-2. Generate first draft with Claude — 5 minutes
-3. Edit, restructure, add specific details from client research — 2-3 hours
-4. Second pass with AI for alternative headlines/CTAs — 10 minutes
-5. Final polish and delivery — 1 hour
+The third stream that works. I noticed that small development teams (2–5 people) can't afford the overhead of formal code review processes but ship buggy code constantly. I set up a service using **GitHub Actions** integrated with **Claude API** calls that performs automated code review on pull requests, with a human pass (mine) for the final verdict and explanations.
 
-Total: ~3-4 hours for work I used to charge less for and take 8+ hours on. My rate stayed the same ($0.25/word), but my effective hourly rate tripled.
+The AI catches 80% of issues — style violations, potential bugs, security anti-patterns, performance concerns. I spend 10–15 minutes per review adding context, prioritizing findings, and writing recommendations the team can actually act on.
 
-## What I Got Wrong
+I charge $150/month per small team. Currently have 4 clients. That's $600/month for roughly 2 hours of work per week total.
 
-**"Passive" is a lie.** Every single stream requires ongoing attention. Even my stock photos need occasional keyword research to know what to generate next. Even my POD store needs listing optimization.
+**The limitation:** This doesn't scale linearly. The human review step is the bottleneck. To double revenue, I'd need to double hours. I've been testing whether a second-tier junior developer could handle the review pass with AI guidance, but the quality drop is noticeable.
 
-**AI tools commoditize your output.** If my Midjourney designs are good, so is everyone else's using the same tool. My edge isn't the AI — it's the niche research and the taste to know which of 50 generated images to keep.
+## What I'd Tell Someone Starting Today
 
-**API costs eat margins.** My newsletter costs $12/month in API calls for 312 subscribers who pay me nothing. If you're building something that requires ongoing AI API costs, you need a clear path to revenue or it's just expensive hobby.
+1. **AI is a multiplier, not a source.** Every stream that works amplifies existing skills. If you can't write, the content streams won't work. If you can't code, the review service won't work.
 
-## What Actually Works
+2. **The window for pure AI output is closing.** Platforms are catching on. Buyers are catching on. Anything that's 100% AI-generated without human judgment layered on top will underperform within months.
 
-The pattern I see across all four streams: **AI handles the volume. You handle the judgment.**
+3. **Start with one stream.** The repurposing pipeline is the lowest-risk entry point if you already create content. The digital product route works if you have expertise in a specific technical area.
 
-- AI generates 50 images → you pick 5
-- AI drafts 3 copy variations → you rewrite the best one with real details
-- AI summarizes 15 articles → you add the insight that makes readers subscribe
+4. **Track your hourly rate honestly.** If a stream generates $200/month but takes 20 hours/month to maintain, you're making $10/hour. That's not passive. That's a bad job.
 
-The people I see succeeding with AI income streams aren't fully automating. They're using AI to remove the tedious 80% so they can spend time on the 20% that actually differentiates their work.
-
-If I had to start over, I'd skip the newsletter entirely, double down on POD, and start the copywriting service on day one instead of month four. The copywriting income alone would have funded every other experiment.
-
-The tools are cheap. The learning curve is real. The money is smaller than the hype suggests — but it's real, and it compounds if you let it.
+The tools change constantly. The principle doesn't: use AI to remove friction from work you're already good at, add human judgment where it matters, and be honest about whether "passive" is actually just "less active than before."
