@@ -1,66 +1,55 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Running Workflows Without Paying for SaaS
+# Building Zero-Cost Automation: My Stack and What Actually Breaks
 
-I built my first automation on a repurposed laptop and a free GitHub account. It has been moving data between spreadsheets and email for years without charging me a cent. Zero-cost automation does not mean signing up for a "free trial" that converts to a paid plan after fourteen days. It means choosing tools with no mandatory subscription and hosting them on hardware you already own or on platforms that offer permanent free tiers.
+I stopped paying for automation tools after my monthly bill reached $89 for workflows that mostly moved rows between spreadsheets. I rebuilt the same system for zero dollars using tools that do not require a credit card to start. Here is exactly how I did it, what I run, and where it still falls short.
 
-Here is the stack I actually use, the exact workflow I run, and the one trade-off you should accept before you start.
+## The zero-cost stack I actually use
 
-## The stack
+I run everything on hardware I already own: an old laptop sitting on a shelf, plus accounts I already had for other reasons. No cloud subscriptions, no trial periods that expire, and no "free for three months" traps.
 
-I self-host everything on a single machine running Ubuntu Server with 4 GB of RAM. The machine sits on my home network and draws about 15 watts at idle. If you do not have spare hardware, a Raspberry Pi works just as well.
+**Core tools:**
+- **n8n** (self-hosted via Docker): The workflow engine. I run it in a container on the old laptop.
+- **GitHub Actions**: Scheduled triggers for scripts that need to run when my laptop is asleep.
+- **Google Apps Script**: Glue code that writes to Sheets and sends email without a server.
+- **Python 3 + cron**: Lightweight scraping and file manipulation on the laptop.
+- **SQLite**: Zero-configuration database for storing state between runs.
 
-- **n8n** (self-hosted via Docker) for workflow orchestration. I allocate 512 MB of RAM to the container.
-- **Python 3.11** for custom logic where n8n nodes fall short.
-- **SQLite** for local state. No managed database fees.
-- **GitHub Actions** for scheduled triggers that do not require a server to stay awake 24/7.
-- **SMTP** through a free email account for outbound notifications. Most providers cap this at around 500 messages per day.
+## A concrete automation I run every day
 
-To start n8n, I run:
+I monitor a public listing page for changes and get notified when something new appears. Here is the exact flow:
 
-```bash
-docker run -it --rm \
-  -p 5678:5678 \
-  -v n8n_data:/home/node/.n8n \
-  n8nio/n8n
-```
+1. **Trigger**: A GitHub Action cron job wakes up at 06:00 UTC and runs a Python script.
+2. **Fetch**: The script requests the target HTML page and extracts three fields using BeautifulSoup: title, price, and timestamp.
+3. **Compare**: It compares the extracted fields against a row in a local SQLite database. If any field is different, it flags the record as new.
+4. **Notify**: The script sends an HTTP POST to my self-hosted n8n instance. n8n receives the payload, formats a message, and sends it to my email through an SMTP node.
+5. **Archive**: Google Apps Script appends the same data to a spreadsheet I use for long-term tracking.
 
-The data volume persists workflows and credentials across container restarts.
+Numbers from my setup:
+- The Python script runs in roughly 12 seconds.
+- n8n handles about 300 workflow executions per week on this hardware without slowing down.
+- Google Apps Script writes up to 100 rows per day before hitting its daily quota, which is enough for my use case.
+- The old laptop idles at around 15 watts, so the electricity cost is effectively part of my existing household bill.
 
-## A concrete workflow: invoice ingestion
+## How to start your own zero-cost system
 
-This is the automation I run weekly. It processes PDF invoices dropped into a watched folder and logs them to a spreadsheet.
+If you want to replicate this, start here:
 
-**Step 1: Watch the folder.**  
-A Python script polls `/home/user/invoices/incoming` every 30 seconds using `watchdog`. When a new `.pdf` appears, it passes the filename to n8n via a webhook.
+**Step 1: Pick one repetitive task.**  
+Choose something you do manually at least twice a week. Examples: copying form submissions into a spreadsheet, checking a website for updates, or resizing images after upload.
 
-**Step 2: Extract text.**  
-The Python script calls `pdftotext` (from `poppler-utils`) to convert the PDF to plain text. I process files in batches of 100 rows to avoid memory spikes on the low-RAM host.
+**Step 2: Choose the cheapest trigger.**  
+If your computer is always on, use cron or Task Scheduler. If it sleeps, use GitHub Actions or a similar free scheduled runner. Do not buy a VPS just to run a timer.
 
-**Step 3: Parse line items.**  
-An n8n workflow receives the text and runs a Function node with regex patterns for invoice numbers, dates, and totals. If a pattern fails to match, the workflow routes the item to a "review" queue instead of crashing.
+**Step 3: Move data between free tools.**  
+Use n8n if you want a visual workflow builder. Use Google Apps Script if you already live in Google Workspace. Use plain Python if you prefer code over drag-and-drop nodes.
 
-**Step 4: Write to a spreadsheet.**  
-n8n appends the parsed row to a Google Sheet using the Google Sheets API. A free Google account is sufficient; I stay under the daily quota by limiting runs to once per day.
+**Step 4: Store state somewhere persistent.**  
+Automation breaks when it forgets what it did last time. SQLite is free, serverless, and fits in a single file. A Google Sheet works too, but it is slower for frequent reads.
 
-**Step 5: Notify and archive.**  
-The workflow sends an email through SMTP confirming the import, then moves the PDF to `/home/user/invoices/processed`. The entire chain takes about 45 seconds per file.
+**Step 5: Add one notification channel.**  
+Email is the simplest. Slack and Discord have free webhooks. Telegram bots are free to create. Pick one and hardcode it so you do not have to decide every time.
 
-## Scheduling without a paid cron service
+## The honest limitation
 
-I use GitHub Actions for triggers that must fire on a calendar schedule, such as a nightly data sync. The workflow file looks like this:
-
-```yaml
-name: Nightly Sync
-on:
-  schedule:
-    - cron: '0 2 * * *'
-jobs:
-  run:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Trigger n8n webhook
-        run: curl -X POST https://your-domain/webhook/nightly-sync
-```
-
-This costs nothing and runs on GitHub's infrastructure. The only requirement is that your
+Zero-cost automation
