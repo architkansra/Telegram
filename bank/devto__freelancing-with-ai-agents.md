@@ -1,52 +1,53 @@
 # Freelancing with AI agents
 
-# How I Freelance Using AI Agents
+# Freelancing with AI Agents: How I Automate Client Work
 
-I built my first AI agent to handle client intake because I was tired of spending Monday mornings copying form responses into a spreadsheet. That was three years ago, and I have since replaced most of my freelance admin work with a small stack of agents that draft proposals, schedule follow-ups, and generate project briefs. I still do the creative work myself, but the agents handle the repetitive coordination that used to eat half my week.
+The first time I handed a client a deliverable built by an AI agent, I felt like I was cheating. The client had asked for a weekly competitor briefing. I used to spend Friday afternoons copying prices, summarizing changelogs, and formatting a slide deck. Now an agent does it in about twenty minutes, and I spend the rest of the afternoon on higher-value work.
+
+I freelance as a technical implementer. My clients are mostly small agencies and e-commerce brands that need repetitive knowledge work offloaded. I do not sell "AI strategy." I sell working systems that run without me.
+
+Here is how I structure the work, what I charge, and where it falls short.
 
 ## What I mean by an AI agent
 
-I do not mean a chatbot that answers questions. I mean a system that receives an input, decides on a sequence of steps, and executes them across different tools without me clicking through each one. For example, when a new client submits a project form, my agent reads the brief, extracts the scope and budget, drafts a proposal based on my templates, creates a folder in Google Drive, adds a row to my tracking sheet, and sends me a Slack message asking for approval before anything goes to the client.
+An agent is not just a chatbot. It is a large language model connected to tools, given a goal, and allowed to loop until the task is done. In practice, that means an agent can read a Slack message, search a website, write a draft, save it to Notion, and ping me for approval—all without me clicking a button between steps.
 
-## My current stack
+I typically build with LangChain or CrewAI for the agent logic, Make.com or Zapier for the glue between apps, and Pinecone or Weaviate when the client needs the agent to reference a private knowledge base. I keep the model choice flexible. The specific provider matters less than the prompt structure and the tool definitions.
 
-These are the specific tools I use together. The brands may change, but the pattern stays the same.
+## My standard workflow
 
-- **n8n** for workflow automation and connecting apps
-- **OpenAI API** for language generation and structured extraction
-- **CrewAI** for defining agent roles and task sequences
-- **Airtable** as a lightweight client database
-- **Stripe** for invoicing and payment links
-- **Slack** for internal notifications and approvals
+Every client engagement follows the same five steps. Skipping one usually leads to an agent that looks great in a demo and fails in production.
 
-I run the workflow on a small VPS that costs about $20 per month. The API usage adds another $40 to $80 per month depending on volume.
+**Step 1: Map the manual process**
+I record myself doing the task once while talking through my decisions. I write down every tool I open, every piece of data I copy, and every judgment call I make. If I cannot explain the process in five bullet points, it is too complex to automate yet.
 
-## A typical client onboarding flow
+**Step 2: Choose the trigger**
+The agent needs a starting event. Common triggers I use:
+- A new row added to a Google Sheet
+- A message posted to a specific Slack channel
+- A form submission from Typeform or Tally
+- An email arriving in a shared inbox
 
-Here is the exact sequence I follow now:
+**Step 3: Build the agent crew**
+I rarely give one agent the whole job. I split the work into roles:
+- Researcher: browses the web or queries the internal database
+- Writer: drafts the deliverable based on the research
+- Reviewer: checks for hallucinations, missing citations, or brand violations
 
-1. A client fills out a Typeform with their project details, timeline, and budget.
-2. Typeform sends the submission to n8n via webhook.
-3. An agent parses the response and classifies the project type: copywriting, web development, or consulting.
-4. Based on the classification, the agent pulls the correct proposal template from Airtable and fills in the client-specific details.
-5. The agent generates a Stripe payment link for the deposit amount.
-6. Everything lands in a Slack channel where I review the draft proposal and the deposit link.
-7. If I approve, the agent sends the proposal email from my address and creates the project folder. If I reject, it flags the submission for manual rewrite.
+Each agent gets its own system prompt and a narrow set of tools. The reviewer agent, for example, only has access to a checklist and a reject/approve tool.
 
-This process takes me about ten minutes per client, including review time. It used to take me two hours.
+**Step 4: Add a human-in-the-loop gate**
+The agent drafts. I approve or edit. The approved version goes to the client. This gate is non-negotiable. Clients pay me because the output is reliable, not because it is fully autonomous.
 
-## Numbers from my practice
+**Step 5: Deploy and document**
+I hand the client a short runbook: what triggers the agent, where the outputs live, and how to pause it if something breaks. I also set up a logging channel in Slack so I can see when an agent fails and why.
 
-- I manage eight to twelve active clients at a time.
-- My project fees range from $1,200 to $4,500 depending on scope.
-- Before agents, I spent roughly six hours per week on admin. Now I spend about forty-five minutes.
-- My proposal turnaround time dropped from two business days to under four hours.
-- The initial setup of the agent workflow took me about forty hours of trial and error.
+## Pricing and packaging
 
-## One honest limitation
+I price by outcome, not by hour. A typical engagement looks like this:
 
-The biggest trade-off is that I never let an agent send client-facing messages without my review. Agents draft quickly, but they can invent deliverables I never agreed to or misquote a client’s budget. I have caught an agent promising a two-week turnaround when my actual capacity was four weeks. Because of that, every email, proposal, and invoice still passes through my inbox before it leaves my system. The agent saves me time, but it does not remove my responsibility for accuracy.
+- Discovery and process mapping: $500 flat
+- Agent build and two weeks of testing: $1,500 to $3,000
+- Ongoing maintenance and monitoring: $250 to $500 per month
 
-## Why this works for freelancing
-
-Freelancing is a service business, which means reputation and speed matter. Clients do not care whether a human or an agent drafted the initial scope document, as long as the final work is good and the communication is clear. Using agents lets me take on more
+Most clients break even within two months. If a task used to take a freelancer or employee eight hours a week at $75 per hour, that is $2,400
