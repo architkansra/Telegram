@@ -1,47 +1,48 @@
 # AI agents tee design
 
-# AI Agent Tee Design: My Automated Workflow for Pinterest-Ready Shirts
+# My AI Agent Workflow for T-Shirt Design and Pinterest Traffic
 
-I used to spend four hours on a single t-shirt design: sketching concepts, fighting with vector tools, and building mockups by hand. Most of them sat unsold. Now I run an AI agent workflow that takes a niche idea from research to Pinterest-ready pin in about twenty minutes, and I can queue up twenty designs before lunch.
+I run a print-on-demand tee shop where the design work is handled by a chain of AI agents, and Pinterest is the top traffic source. I do not draw the shirts myself. I set up the agents, review the output, and publish the listings. Here is the exact process I use, including the tools, file specs, and numbers I track.
 
-Here is the exact system I use, the tools I rely on, and the one trade-off you need to know before you start.
+## Step 1: Pick a narrow niche before opening any AI tool
 
-## What I mean by "AI agents"
+I start with a micro-niche instead of a broad category. "Funny shirts" is too crowded. I look for intersections like "weekend vegetable gardening" or "black coffee drinkers who own greyhounds." I validate the niche by searching Pinterest and Etsy for similar designs and checking if the top pins have repins in the thousands. If I see repeat visual themes—specific color palettes, typography styles, or joke formats—I note them as design constraints.
 
-I do not mean a single chatbot that spits out a slogan. I mean a chain of automated steps where one output feeds the next. For tee design, my agents handle four jobs: niche research, concept generation, image production, and Pinterest pin assembly. I trigger the chain, review the output, and upload. The agents do the repetitive labor.
+## Step 2: Use AI agents to generate concepts and prompts
 
-## My tool stack
+I use a large language model to write image prompts. I give it the niche, the shirt color, and the mood, then ask for 20 prompt variations. I run those prompts through an image generator such as Midjourney or Ideogram. For designs that include words, I prefer Ideogram because it handles text rendering better than most other image models. I generate at least 40 variations per niche, then shortlist 5 to 8 that look print-ready.
 
-- **Research:** Perplexity or a custom scraping script for trending niche keywords (dog breeds, hobby phrases, local pride statements).
-- **Image generation:** Midjourney, Stable Diffusion, or DALL-E. I keep prompts saved in a Notion database so I can reuse winning styles.
-- **Vector cleanup:** Adobe Illustrator or Inkscape for converting raster AI output into print-ready files.
-- **Mockups:** Placeit or Canva Smartmockups for lifestyle shirt shots.
-- **Automation glue:** Make (formerly Integromat) or Zapier to move data between a Google Sheet of ideas and my image generation prompts.
-- **Pinterest pins:** Canva for bulk template design.
+Key settings I use:
+- Aspect ratio: 4:5 or 1:1 for the design file
+- Style: flat vector, minimal shading, limited color count
+- Background: transparent or solid white for easy removal
 
-If you are just starting, you only need three things: an image generator, a mockup tool, and a spreadsheet.
+## Step 3: Clean and prepare the print file
 
-## The step-by-step workflow
+Raw AI output is not production-ready. I upscale the image to at least 4500 x 5400 pixels at 300 DPI, which is the standard for most print-on-demand providers. I remove the background using a vectorizer or background remover tool, then open the file in Canva or Illustrator to fix stray pixels and check color contrast. I save the final file as a PNG with a transparent background.
 
-### Step 1: Pick a micro-niche
-I do not design "funny shirts." I design "funny shirts for left-handed guitarists" or "minimalist trail markers for Pacific Northwest hikers." I keep a running list of fifty micro-niches in a Google Sheet. Each row has: niche name, target audience size estimate, and three keyword phrases.
+I keep a master folder with these files for every design:
+- Original AI generation
+- Upscaled PNG
+- Transparent PNG
+- Mockup JPG
 
-### Step 2: Generate the concept
-I feed the niche keywords into an image generator with a saved prompt template. Example structure:
+## Step 4: Build product mockups
 
-> "Vector t-shirt graphic, [subject], [style], limited color palette, white background, no text, flat design, high contrast, suitable for screen printing --ar 4:5 --no photorealistic, shading, gradients"
+I create mockups using Canva’s smart mockups or Placeit. I place the design on a unisex heather tee, a women’s fitted tee, and a long-sleeve option. I export three mockup images per design so I can rotate them in Pinterest pins and product listings. I do not use the default mockups that come with the POD platform; custom mockups perform better on Pinterest.
 
-I generate four variations per niche. I look for clean lines and a maximum of four colors. More colors mean higher production costs and more complicated separations.
+## Step 5: List on a print-on-demand shop
 
-### Step 3: Clean and vectorize
-AI output is usually raster. I trace the best result in Illustrator or Inkscape, expand the paths, and save as both PNG (transparent background) and SVG. I check that the smallest line weight is at least 1 point so it survives printing on fabric.
+I upload the design to Printful or Printify, connect the product to my Etsy or Shopify store, and set the retail price. My typical math looks like this:
 
-### Step 4: Build the mockup
-I place the vector on a blank tee mockup. I use a front-view flat lay for the product listing and a lifestyle model shot for social. I export the flat lay at 2000 x 2000 pixels and the lifestyle shot at 1500 x 1500 pixels.
+- Base cost for a standard tee: $10 to $13
+- Retail price: $24 to $28
+- Estimated profit per sale before ads: $8 to $12
 
-### Step 5: Assemble the Pinterest pin
-Pinterest performs best with vertical images. I design every pin at 1000 x 1500 pixels (2:3 aspect ratio). The layout is consistent:
+I write titles and tags that match the Pinterest search terms I found in Step 1. I include the niche keywords in the first 40 characters of the title because that is what shows in search results.
 
-- Top third: lifestyle mockup of the tee.
-- Middle third: bold, sans-serif text with the niche phrase (e.g., "Left-Handed Guitarist Club").
-- Bottom third: small brand
+## Step 6: Create and schedule Pinterest pins
+
+For every tee design, I make three vertical pins in Canva at 1000 x 1500 pixels:
+1. Product mockup with a short headline
+2. Lifestyle mockup (tee folded or worn)
