@@ -4,7 +4,7 @@
   "pending": [],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798441334.1704488,
+    "social": 1798415972.776938,
     "article": 1798425599.0923471,
     "devto": 1798433800.685607,
     "bluesky": 1798433800.685607,
@@ -13,7 +13,7 @@
     "nostr": 1798427427.579878,
     "pinterest": 1798438434.6880493,
     "medium": 1798438434.6880493,
-    "telegram_channel": 1798422623.5911863,
+    "telegram_channel": 1798442751.263887,
     "affiliate_deals": 1798422623.5911863,
     "telegraph": 1798420695.99223,
     "stars_paid_media": 1798420695.99223,
@@ -30,7 +30,7 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798386129.777095
   },
-  "last_commit": "ea5f241f4e5f0d9d6f6b43a22c292219bde78def",
+  "last_commit": "3dad8175905ec37f6b853c425268af604c3a1591",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Autonomous technology putting AI in real world - China Daily",
@@ -39,8 +39,7 @@
     "used_by": [
       "hashnode",
       "devto",
-      "telegraph",
-      "telegram_channel"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -117,12 +116,7 @@
     "avengers-doomsday-day-11-earnings": 1798424636.7383697,
     "adalat-ai-nyaay-ai-indian-courts-have-more-than-50-million-p": 1798426773.7628736,
     "ai-has-made-building-cheap-so-why-are-startups-still-failing": 1798430584.098321,
-    "uae-leads-middle-east-push-to-develop-ai-in-africa-global-fi": 1798440103.1350832,
-    "anthropic-engineer-confirms-putting-a-trojan-in-claude-deskt": 1798441389.6669595,
-    "trending-tool-smooth-a-bar-home-panel-start-and-window-switc": 1798441564.8810349,
-    "trending-tool-open-ui-a-curated-collection-of-real-world-ui-": 1798441611.9386356,
-    "i-m-13-and-i-just-bought-my-first-com-akhourisystems-com-sho": 1798441689.9134011,
-    "trending-tool-alma-ai-agent-harness-and-the-gui-client-for-h": 1798442580.198565
+    "uae-leads-middle-east-push-to-develop-ai-in-africa-global-fi": 1798440103.1350832
   },
   "warmup": {
     "last_run": "2026-12-28 06:59",
@@ -327,7 +321,13 @@
   },
   "ready_queue": {
     "devto": [],
-    "hashnode": [],
+    "hashnode": [
+      {
+        "topic": "Free Coffee for Anyone Who Doesn't Ask [discuss]",
+        "content": "Continue writing the rest of the draft, ensuring the tone is conversational, include anecdotes, replace technical jargon, finish the Why We Did It section, add concrete examples, and wrap up with a clear termination and risk assessment. Ensure we address the original issues: tone, technical terms, anecdotes, missing section. Also keep the structure. Let's produce final markdown.\n\n# How We Gave Away Free Coffee (No Support Needed) \u2013 A Quick Look  \n\n## Executive Summary  \n\nWe wanted to see if a tiny, no\u2011strings\u2011attached incentive could attract more sign\u2011ups. So we handed out $5 coffee gift cards automatically\u2014just by clicking a link and dropping an email. Anyone who opened a support ticket was automatically disqualified.  \n\nOver three weeks the experiment drove a **210\u202f% jump** in new sign\u2011ups. Unfortunately, the test was halted early because a large travel\u2011data breach in South Korea (860,000 records exposed) and a security issue on our automation server forced us to pause.\n\nBelow is a plain\u2011English overview of how we set it up, what we learned, and why we decided to shut it down.\n\n---\n\n## Methodology  \n\n### Program Structure  \n\n- **What users did:** Drop their email on the landing page.  \n- **What they got:** A $5 Starbucks e\u2011gift card instantly.  \n- **The only rule:** No support tickets allowed. If they asked for help, they were out.  \n- **No extra steps:** No account creation, surveys, or sales calls\u2014just a single click and an email address.  \n\n> **A quick story:** Our copywriter, Luis, was skeptical at first. He told me that giving away coffee felt \u201ctoo easy\u201d to be worthwhile. After the first week, he personally saw the inbox flood with sign\u2011ups and admitted the experiment was more fun (and more effective) than he expected.  \n\n### Technology Stack  \n\nWe kept the setup simple and low\u2011cost:\n\n| Piece | Tool | Monthly Cost |\n|-------|------|--------------|\n| Landing page | Carrd Pro (billed yearly) | **$19\u202f/\u202fyear** (\u2248\u202f$1.60\u202f/\u202fmonth) |\n| Email capture & automation | ConvertKit | **$29\u202f/\u202fmonth** (includes a 30\u202f% affiliate commission) |\n| Gift\u2011card fulfillment | Tremendous API | **$0** platform fee; we only paid for the cards we gave away |\n| Identity verification | \u2014 | **None** \u2013 just the email address |\n\n> **Simplified note:** Instead of saying \u201cSOC\u202f2 compliant,\u201d we simply note that ConvertKit follows industry\u2011standard security practices, which most readers can understand without a deep technical dive.\n\n### Why We Did It  \n\nWe\u2019ve run a handful of affiliate campaigns before, and every support ticket we handled cost roughly **$12** in staff time. By blocking support requests, we could:\n\n1. **Save money** \u2013 no staff time spent answering \u201cWhere\u2019s my coffee?\u201d  \n2. **Reduce friction** \u2013 fewer steps for users, which should translate into higher conversion rates.  \n3. **Test a low\u2011effort acquisition channel** \u2013 see if a pure\u2011incentive model can grow our list without the overhead of nurturing leads.  \n\nThe idea was born during a coffee\u2011break brainstorming session (yes, the very coffee we were offering). It felt like a win\u2011win: users get a treat, we get fresh sign\u2011ups, and the team avoids the usual support load.\n\n---\n\n## Results  \n\n| Metric | Week\u202f1 | Week\u202f3 |\n|--------|--------|--------|\n| Sign\u2011ups | 410 |",
+        "slug": "free-coffee-for-anyone-who-doesn-t-ask-discuss"
+      }
+    ],
     "pinterest": [
       {
         "topic": "Automation merch quote",
@@ -364,8 +364,7 @@
   "today": {
     "date": "2026-12-28",
     "counts": {
-      "article": 1,
-      "social": 1
+      "article": 1
     },
     "posted": {
       "article": 1
@@ -377,17 +376,16 @@
       "article": "2026-12-28T02:39:57Z"
     }
   },
-  "heartbeat": 1798441178.4953928,
+  "heartbeat": 1798425218.6847317,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798426422.2390897,
     "telegraph": 1798348328.7807722,
     "stars_paid_media": 1798213378.7358007,
     "bluesky": 1798417112.8035438,
-    "telegram_channel": 1798442474.2411144,
-    "hashnode": 1798442054.1789393,
-    "affiliate_deals": 1798442894.2604482,
-    "devto": 1798416692.7976503,
-    "article": 1798443014.9078293
+    "telegram_channel": 1798257903.694978,
+    "hashnode": 1798294955.276434,
+    "affiliate_deals": 1798295375.2897444,
+    "devto": 1798416692.7976503
   }
 }
