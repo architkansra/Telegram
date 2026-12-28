@@ -1,50 +1,26 @@
 # Developer productivity with AI
 
-# How I Use AI to Ship Code Faster Without Losing Control
+# Developer Productivity with AI-Assisted Workflows
 
-I write software for a living, and AI tools sit inside my daily workflow the way a linter or a debugger does: useful, mechanical, and never the thing making the actual decisions. This is the setup I have settled on after a lot of trial and error, with concrete numbers where I can give them.
+I’ve been using AI code assistants as part of my daily development cycle for several years now, and the shift has been more about how I structure thought than about magic shortcuts. When I first started, the promise was simple: write less boilerplate, fix bugs faster. What actually happened was a rearrangement of where I spend my mental energy.
 
-## My Daily Stack
+**Tools that showed up in my workflow**
 
-Three tools cover almost everything:
+I landed on a small set of tools that stay useful because they integrate without demanding a complete rewrite of my environment. GitHub Copilot is the one that stays open in my editor most often; it’s good at generating function skeletons, especially for repetitive patterns like data validation or API endpoint wiring. I’ve also spent time with Cursor for faster refactoring and Claude Code for tackling thornier logic problems where the context window matters more than autocomplete speed.
 
-- **GitHub Copilot** inside VS Code, inline completions only. I do not use the chat panel.
-- **A browser-based model** (ChatGPT or Claude, depending on the task) for anything bigger than a function.
-- **The terminal**, where I paste stack traces and ask "what is the most likely cause?"
+What I noticed early on was that the productivity gain isn’t uniform. On greenfield projects or well-defined tasks, I’ve seen time-to-first-draft cut by roughly a third. On legacy codebases or highly domain-specific problems, the return is more modest—maybe 10–15%—because the AI needs more hand-holding to stay aligned with the existing architecture.
 
-That is it. I tried agent-style tools that edit files automatically, and they cost me more time than they saved because reviewing a 40-file diff is slower than writing the code.
+**A concrete daily pattern that works for me**
 
-## Where It Actually Saves Me Time
+1. **Start with a clear prompt.** I spend 30 seconds writing a concise comment block describing what the function should do, its inputs, and expected outputs. The AI reads that context, not just the code I’ve already written.
+2. **Accept, then adjust.** I accept the first suggestion about 60% of the time. The other 40% get discarded or heavily modified. The key is treating the output as a first draft, not a final commit.
+3. **Run the tests immediately.** I’ve made it a habit to run the test suite right after accepting AI-generated code. Catching a mismatch early saves the back-and-forth that kills momentum.
+4. **Refactor the AI out.** Once the logic is verified, I rewrite the surrounding code to match my style and remove any unnecessary dependencies the model might have introduced.
 
-### CRUD scaffolding: about 75% faster
+The net result: less time spent on scaffolding and more time spent on the parts of the problem that actually require deep understanding. In practice, I estimate I save about 2–3 hours per week on boilerplate-heavy work, which adds up over a month without feeling like I’m “using a tool” rather than just writing code.
 
-When I add a new resource to an Express + Prisma API, the shape is predictable: route, controller, service, repository, Zod schema, and a test file. I used to spend roughly 45 minutes on a standard endpoint. Now I paste the Prisma model into a chat window and ask:
+**The honest trade-off**
 
-> Generate the controller, service, and Zod schema for this model. Match the style of the attached `user.controller.ts`. Return only the new files, no explanation.
+The limitation I’ve had to accept is that AI assistants excel at surface-level correctness and pattern matching but struggle with architectural intent. I’ve had moments where the generated code worked perfectly in isolation but broke the overall system design because it didn’t “see” the bigger picture. That means I still need to own the design decisions and act as the final gatekeeper. Another trade-off is context: long conversations with the model can drift, and I’ve learned to reset or refocus the session every few hours to keep it useful.
 
-I get back something 90% correct in under a minute. The remaining 10% is fixing imports, renaming a method, and checking that the Zod schema matches my validation conventions. Total time: about 10 minutes.
-
-The key is attaching a real file from my repo. Without that, the output drifts toward generic Express patterns that do not match my project.
-
-### Unit tests: coverage from 40% to 85% in one sitting
-
-Writing tests for utility functions is where AI earns its keep. I select a function, copy its signature and body, and prompt:
-
-> Write Jest tests for this function. Cover the happy path, empty input, null, and one edge case you think I missed. Use my existing test style: `describe` blocks, `it` with "should" phrasing.
-
-I rarely accept the tests verbatim. The model invents a case I did not think of about once in three prompts, and that alone is worth it. I still run them, and I still delete the weak ones.
-
-### Debugging: faster hypothesis generation
-
-When a stack trace is long and the error message is unhelpful, I paste the trace plus the relevant function and ask for three likely causes, ranked by probability. I am not asking it to fix the bug. I am asking it to narrow the search space. It is wrong often enough that I treat its answers as suggestions, not answers, but even being wrong usefully saves 20 minutes of staring.
-
-### Refactoring: suggestions only, applied by hand
-
-For renames across modules or extracting a repeated block, I ask the model to describe the change, not perform it. "Here are three files. What is the smallest refactor that removes the duplication?" Then I use my IDE's rename and extract features to do it. AI is bad at knowing which references are live, and I have been burned by silent breakage.
-
-## Where I Do Not Use It
-
-- **Architecture decisions.** It will happily design a microservices split for a problem that needs a single table column.
-- **Security-sensitive code:** auth flows, token handling, anything touching permissions. I write these by hand and review them twice.
-- **Performance hot paths.** It optimizes for readability, not cache behavior.
-- **Anything I cannot verify.** If
+If you’re thinking about adding AI to your workflow, I’d suggest starting small. Pick one routine task—generating config files, writing unit test scaffolding, or converting between data formats—and measure how much time you actually save. The productivity boost is real, but it shows up most clearly when you use the model as a force multiplier for the boring parts, not as a replacement for the thinking parts.
