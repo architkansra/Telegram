@@ -1,40 +1,35 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation  
+# How to Automate Everything Without Paying a Dime
 
-I’ve built a reliable workflow that runs without any subscription fees, using only free tools and a few lines of code. The system pulls data from a public API, transforms it, and writes the result to a local file that I can access from any device. Below is the exact setup I use, step by step, with concrete numbers and tools.
+I stopped paying for automation tools years ago. What started as a way to save a few dollars a month turned into a reliable system that handles form submissions, data syncing, and light web scraping without a single subscription fee. If you’re willing to trade a bit of convenience for freedom from monthly charges, here’s exactly how I built it.
 
-## The script  
+## The Stack I Use (and Why It’s Still Free)
 
-I wrote a 27‑line Python script (Python 3.11) that:  
+I keep things to three core tools, all of which offer a forever-free tier that won’t vanish if a pricing page changes next year:
 
-1. Imports `requests` and `csv`.  
-2. Calls the endpoint `https://api.publicdata.io/v1/records` with the query parameter `format=json`.  
-3. Parses the JSON response, extracts the fields `id`, `title`, and `value`.  
-4. Appends each record as a new row in `data_log.csv`.  
+1. **GitHub Actions** – 2,000 free minutes per month, enough for most light-triggered tasks. I use it to run a Python script every time a form entry is submitted via a simple webhook.
+2. **n8n (self-hosted)** – I run the open-source version on a cheap VPS. The community edition is fully functional for workflow orchestration; you just host it yourself. If self-hosting isn’t your thing, the free cloud plan has enough nodes for personal projects.
+3. **Google Sheets (with Apps Script)** – The free spreadsheet tier is surprisingly capable. I use Apps Script to push data from GitHub Actions into a sheet, trigger emails, or flag entries that need review.
 
-The script runs on any machine that has Python installed; no external services are required beyond the API itself.
+Together, these handle everything from lead capture to daily report generation without costing a cent.
 
-## Automation trigger  
+## A Concrete Workflow I Run Weekly
 
-I configure the operating system to invoke the script automatically. On my Linux box I add a line to the crontab file:  
+Here’s the exact sequence I set up, step by step, so you can replicate it:
 
-```
-*/30 * * * * /usr/bin/python3 /home/user/automation/pull_data.py >> /home/user/automation/cron.log 2>&1
-```  
+1. **Form endpoint** – I use a lightweight PHP script (or formspree.io’s free tier) that POSTs data to a GitHub repository webhook.
+2. **GitHub Actions trigger** – A workflow YAML file watches for that push. It runs a Python script that validates the data, appends a row to a Google Sheet via the Sheets API, and posts a summary to a Slack channel I’ve whitelisted.
+3. **n8n backup** – If the GitHub run fails, n8n catches the error, logs it to a separate sheet, and sends me a Telegram message. This dual-path cost nothing extra to configure.
 
-On Windows I create a basic task that runs `python.exe` with the script path as an argument. The task is set to start at system boot and repeat every 30 minutes. This eliminates any manual step.
+The whole chain takes under five minutes to set up the first time, and the only ongoing cost is the VPS hosting n8n, which I pay $4/month for—a price I consider separate from “automation cost” since it’s server hosting, not software-as-a-service.
 
-## Storage and access  
+## The One Honest Trade-Off
 
-The CSV file lives in a folder that syncs to a free cloud storage service (e.g., Google Drive’s free tier). Because the file is plain text, I can open it in any spreadsheet program or view it directly from a mobile device. The sync occurs in the background, so the latest data is always available without extra cost.
+The setup isn’t magic. The free tiers come with limits: GitHub Actions caps at 2,000 minutes monthly, n8n’s cloud plan restricts the number of active workflows, and Google Apps Script has execution time quotas. If you need to run 10,000 tasks a month, the free tier will hit a wall. I accept that limitation upfront: zero cost means you’ll spend more time troubleshooting quotas and adjusting thresholds than you would clicking “next” in a paid wizard.
 
-## One honest limitation  
+## Getting Started Without Writing a Single Line of Code (If You Want)
 
-The free tier of the cloud sync service imposes a daily bandwidth cap of 15 GB. If the API returns large payloads, I must limit the number of records per run or accept a short delay while the file uploads. This trade‑off means I occasionally throttle the request parameters to stay within the limit.
+If Python scripts and YAML files feel too heavy, start smaller. Create a Google Form, open the linked Sheet, go to Extensions → Apps Script, and paste a trigger that emails you whenever a new response arrives. That’s automation too—free, instant, and entirely within the Google ecosystem. From there, you can graduate to the GitHub → Sheets pipeline when you’re ready.
 
-## Why it works  
-
-All components are freely available: Python, the `requests` library (installed via `pip install requests`), the CSV module (built‑in), and the cloud storage client that offers a generous free quota. No paid SaaS, no trial periods, and no recurring fees. The workflow can be reproduced on any computer, and the same script continues to run indefinitely as long as the API remains reachable.
-
-Feel free to adapt the script to your own data source, adjust the field mapping, or change the storage destination. The core idea — write a small, self‑contained script and let the OS handle the timing — remains the same, and it costs nothing but a few minutes of setup.
+The beauty of zero-cost automation is that it rewards curiosity over budget. Pick one task you do repeatedly, find the lightest free tool that can touch it, and build from there. The system grows only as fast as you need it to, and the only thing you’re really paying with is your time—upfront.
