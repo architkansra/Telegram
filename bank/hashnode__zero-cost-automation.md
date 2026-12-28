@@ -1,47 +1,80 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: How I Run Workflows Without Paying for Software
+# Zero-Cost Automation: My $0 Stack
 
-I run my side projects on a $0 monthly software budget. That means no paid Zapier plans, no Make subscriptions, and no automation SaaS that asks for a credit card before the trial ends. Instead, I stitch together free tiers, open-source self-hosting, and scripts that run on hardware I already own.
+I used to pay $29 a month for a workflow tool that moved form submissions into a spreadsheet and sent a Slack message. I canceled it after I rebuilt the same pipeline for zero dollars using tools I already had access to. The replacement has run for over a year without a missed trigger.
 
-Here is the stack I use, the exact workflow I rely on, and the one trade-off I accept.
+Here is how I approach zero-cost automation, the specific stack I use, and where it breaks down.
 
-## The zero-cost stack
+## The rule I follow
 
-I do not look for “automation platforms.” I look for free execution environments with generous enough limits for personal workloads.
+Before I automate anything for free, I ask one question: does this task run on a schedule or react to an event? 
 
-**GitHub Actions**  
-Free for public repositories: 2,000 minutes per month of compute time and 500 MB of artifact storage. I use it for scheduled tasks that need internet access, such as pulling an RSS feed and committing new items to a Markdown file. Private repositories get fewer minutes, but for public project maintenance it is effectively unlimited for my needs.
+- **Scheduled tasks** (run every day, every hour, every Monday) fit well in cron-based tools.
+- **Event-based tasks** (new email, new spreadsheet row, new GitHub issue) fit well in trigger-based tools.
 
-**Google Apps Script**  
-Free with any Google account. It runs serverless JavaScript tied to Gmail, Drive, Sheets, and Calendar. Limits include 100 triggers per day and 90 minutes of total execution time per day for consumer accounts. That is enough to process a daily inbox scan or append rows to a spreadsheet.
+If the task does not happen at least once a week, I do not automate it. The setup time costs more than the manual work.
 
-**n8n self-hosted**  
-n8n is fair-code workflow software. I run it on a Raspberry Pi I already use for other home services, so the marginal cost is electricity I was already paying. It gives me a visual drag-and-drop editor without monthly per-task fees. The trade-off is that I manage updates, backups, and uptime myself.
+## My zero-cost stack
 
-**Cron + Bash/Python on existing hardware**  
-For local file organization, I use cron on a Linux machine. A Python script renames and sorts downloads every night. Zero cloud limits, zero API keys, zero dollars.
+I combine three layers depending on what the job needs.
 
-## The workflow I actually run
+### 1. GitHub Actions for scheduled scripts
 
-Every morning, I need a backup of specific email attachments from a shared inbox into a Google Drive folder, plus a one-line summary in a Google Sheet. Previously I would have paid for a middleware connector. Here is the zero-cost version I built.
+GitHub Actions gives 2,000 free minutes per month for private repositories. That is enough for a small Python script to run daily or hourly without touching a credit card.
 
-**Step 1: Label the mail**  
-In Gmail, I created a filter that applies the label `auto-ingest` to any message from a specific sender with the word `report` in the subject.
+I keep a private repo called `automation-scripts`. Inside, there is a `.github/workflows/` folder with a YAML file that looks like this:
 
-**Step 2: Apps Script to move attachments**  
-I wrote a Google Apps Script bound to a spreadsheet. It does the following:
-- Searches Gmail for `label:auto-ingest is:unread`
-- For each thread, saves attachments to a Drive folder named `ingest/YYYY-MM` using `DriveApp.createFolder`
-- Appends a row to the sheet with timestamp, sender, subject, and file URL
-- Marks the thread as read
+```yaml
+name: Daily Report
+on:
+  schedule:
+    - cron: '0 9 * * *'
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Execute script
+        run: python send_reminder.py
+        env:
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+```
 
-The script is about 60 lines. It runs once per hour via an Apps Script time-driven trigger. That is 24 runs per day, well under the 100-trigger daily limit.
+The script reads a CSV of unpaid invoices, filters anything older than 14 days, and sends an email through an SMTP server. GitHub handles the server, the uptime, and the scheduling. My only cost is the time I spent writing the script.
 
-**Step 3: Failure alert**  
-If the script throws an error, Apps Script sends me an email. I do not pay for monitoring. I check the execution log in the Apps Script dashboard once a week.
+### 2. n8n self-hosted for visual workflows
 
-**Step 4: Archive old data**  
-A separate GitHub Actions workflow runs on the first day of each month. It clones a private repo that contains a Python archive script, connects to the Drive API using a service account JSON stored as a GitHub secret, and moves files older than 90 days into a cold-storage folder. It costs 5 minutes of Actions compute per month.
+When I need a visual builder instead of code, I run n8n in Docker on an old laptop that sits on my home network. The community edition is free and open source.
 
-Total monthly cost: $0. Total setup time: about three hours across
+One workflow I run watches a Google Sheet for new rows. When a row appears, n8n:
+1. Reads the customer name and email.
+2. Checks if the email domain matches a blocklist.
+3. Sends a welcome email through an SMTP node.
+4. Adds a row to a second Google Sheet marked "processed."
+
+Because it is self-hosted, there are no execution limits. The trade-off is that if the laptop loses power or the Docker container crashes, the workflow stops until I restart it.
+
+### 3. Google Apps Script for in-app triggers
+
+For tasks that live entirely inside Google Workspace, I use Google Apps Script. It runs on Google's servers and is triggered by events inside Sheets, Forms, or Calendar.
+
+I have a script bound to a Google Form that captures support requests. On form submit, the script:
+- Reads the form response.
+- Creates a folder in Google Drive named after the requester.
+- Saves any file attachments to that folder.
+- Sends a confirmation email using `MailApp.sendEmail()`.
+
+The entire setup took one afternoon and costs nothing beyond a standard Google account.
+
+## A concrete example: invoice follow-up
+
+This is the exact flow I run every Monday morning:
+
+1. A Python script connects to a shared Google Sheet via
