@@ -1,50 +1,55 @@
 # AI workflows
 
-# How I Built a Hands-Off AI Workkit That Runs While I Sleep
+# My AI Workflow for Hands-Off Online Earnings
 
-I used to spend my mornings moving text from emails into a spreadsheet, then rewriting each row into a draft post. It was repetitive, and I kept missing messages because my inbox was too noisy. I decided to build a pipeline that handles the intake and first draft automatically, leaving me only the editing and publishing steps.
+I used to spend Sunday nights rewriting product descriptions until 2 a.m., then wonder why I had no energy left for actual strategy. I built a workflow that now handles the production side of my content sites, and it runs whether I am at my desk or not.
 
-Here is the exact setup I run, with the tools and numbers I use.
+Here is exactly how it is put together, what it costs, and where it still needs me.
 
-## The workflow in seven steps
+## The setup
 
-**Step 1: Capture the source.**  
-I use a dedicated Gmail label called `AI-Draft`. When a useful email arrives, I apply that label manually or with a Gmail filter. The label is the trigger for everything downstream.
+I use four main pieces: Airtable as the database, Make as the automation glue, an LLM API for writing, and WordPress as the publishing endpoint. My monthly spend on these tools is roughly $47, not including hosting.
 
-**Step 2: Watch for new labels.**  
-I run a scenario in Make that monitors that Gmail label. The scenario checks for new matches every 15 minutes. When it finds one, it pulls the sender, subject line, and body text into variables.
+The workflow starts with a simple form where I drop a topic and a target keyword. That form creates a record in Airtable with these fields:
 
-**Step 3: Clean the input.**  
-Before sending anything to an AI model, I run the body text through a simple text formatter in Make that strips email signatures, quoted reply chains, and HTML tags. I only want the core message.
+- Topic
+- Primary keyword
+- Target word count
+- Status (Idea, Researching, Drafting, Ready, Published)
+- Affiliate links to include
 
-**Step 4: Generate the first draft.**  
-The cleaned text goes to the OpenAI API with this system prompt:
+## Step 1: Research without rabbit holes
 
-> You are an assistant that turns raw notes into newsletter drafts.  
-> Write a 150-word draft in a conversational tone.  
-> Do not include greetings or sign-offs.  
-> Output only the draft text.
+When I move a record to "Researching," a Make scenario fires. It sends the keyword to Perplexity through an API connection and asks for three verified source URLs, two statistics, and one counterintuitive angle most competitors miss.
 
-The model returns a draft that usually needs only light editing.
+The output lands back in Airtable as a notes block. I scan it for 90 seconds. If the stats look stale or the sources are thin, I kill the record and pick a different keyword. This step keeps me from publishing generic fluff.
 
-**Step 5: Store it for review.**  
-I push the draft, the original sender, and the source subject into an Airtable base called `Drafts`. Each record gets a status field set to `Pending Review`. Airtable gives me a single queue to scan instead of hunting through emails.
+## Step 2: Drafting with a strict system prompt
 
-**Step 6: Alert me.**  
-Make sends a Slack message to my workspace with a link to the new Airtable record. The message says: `New draft ready: [subject]`. I click the link, open Airtable, and read the draft.
+Once research is approved, I flip the status to "Drafting." That triggers another Make scenario that pulls the notes and sends them to an LLM with this system prompt:
 
-**Step 7: Edit and publish.**  
-I spend about five minutes per draft adjusting tone, adding a headline, and moving it to my publishing calendar. Then I copy it into my CMS and hit schedule.
+> You write affiliate-focused product guides for readers who are ready to buy. Tone is direct and slightly skeptical. Never use the phrases "in conclusion," "it is important to note," or "in today's digital age." Include a short pros/cons table. End with a buying checklist.
 
-## The numbers behind it
+The model returns a 1,200-word draft in under two minutes. I have it output directly into a Google Doc, which keeps a version history I can revert to if the AI goes off the rails.
 
-- **Make scenario runs:** roughly 60 times per week, depending on volume.
-- **OpenAI cost:** about $0.004 per email processed, mostly from input and output tokens.
-- **Time saved:** approximately five hours per week that I used to spend on manual transcription and first-draft writing.
-- **Setup time:** I built the first version in one afternoon and fixed the edge cases over the following weekend.
+## Step 3: My 15-minute human pass
+
+I do not publish raw AI output. I spend about 15 minutes on each draft doing three things:
+
+1. Verify every statistic against the source links from Step 1.
+2. Insert my own affiliate links in the specific places the workflow marks with `[LINK HERE]`.
+3. Rewrite the introduction so it sounds like a person talking, not a brochure.
+
+This is the only part I cannot delegate without losing trust with readers.
+
+## Step 4: Publish and schedule
+
+When the draft is ready, I change the Airtable status to "Ready." A final scenario pushes the text to WordPress as a draft post, sets the category, and schedules it for the next available Tuesday or Thursday morning slot. I batch eight articles per month this way.
+
+## The numbers
+
+Before this workflow, one article took me about four hours from idea to publish. Now it takes me roughly 20 minutes of actual work. I publish eight articles monthly across two niche sites. Each article earns between $200 and $400 over its first six months through a mix of affiliate commissions and display ads. The workflow itself has been running for over a year without a major break.
 
 ## The honest limitation
 
-The biggest trade-off is quality control at scale. If I let the pipeline run without reviewing the Airtable queue, the drafts start to sound generic and occasionally misrepresent the original sender’s intent. The automation handles the mechanical work, but it does not replace editorial judgment. I still have to read every record before it goes live, which means the system saves time on production but not on oversight.
-
-If you want to replicate this, start with one trigger and one destination. Add the AI step only after you confirm the data is moving correctly. A broken automation that sends bad drafts to your publishing queue creates more work than it saves.
+The biggest trade-off is that the AI occasionally invents statistics or attributes a quote to the wrong source. Because of that, full automation is not an option. I still have to fact-check every number before anything goes live. If you are looking for a "set it and forget it" system that requires zero human oversight, this is not it. The time savings are
