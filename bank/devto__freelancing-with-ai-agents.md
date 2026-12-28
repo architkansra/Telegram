@@ -1,55 +1,48 @@
 # Freelancing with AI agents
 
-# I Freelance with AI Agents. Here’s What Actually Works.
+# Freelancing with AI Agents: My Client Delivery Workflow
 
-I started using AI agents after I missed a follow-up email and lost a $2,000 project. The client had replied to my initial pitch, my inbox got noisy, and I never wrote back. That mistake cost me more than any software subscription ever would.
+I started using AI agents for freelance client work after I missed a deadline on a content project. I was spending four hours on research and first drafts for every $500 article. Now an agent cluster handles the intake, research, and drafting while I focus on strategy and final edits. I still do the work, but I no longer do the repetitive parts manually.
 
-For the last few years, I’ve run my freelance business with a small team of AI agents. They don’t replace me. They handle the repetitive parts of client work so I can spend more time on the actual deliverables.
+## What I mean by an agent
 
-Here is how I set it up, what it costs, and where it still falls short.
+An agent is not a chatbot. A chatbot answers one question and stops. An agent takes a goal, picks a tool, checks its own output, and loops until it meets a threshold or runs out of attempts. I trigger mine with a webhook when a client submits a brief, and they run without me watching every step.
 
-## What I mean by “agent”
+## My stack
 
-I don’t mean a chat window where I type prompts all day. An agent, in my setup, is a system that watches for a trigger, makes a decision, and takes an action across one of my tools without me clicking a button.
+I use four layers. The exact brands matter less than the pattern, but here is what runs in my production workflow:
 
-My stack is simple:
-- **n8n** for workflow automation
-- **OpenAI API** for reasoning and drafting
-- **Gmail** for client communication
-- **Notion** for project tracking
-- **Stripe** for invoices and payment tracking
+- **Orchestration:** n8n or Make to move data between apps
+- **Agent framework:** LangChain or CrewAI to manage the loops and tool use
+- **Language model:** Any model with function calling and a large context window
+- **Memory:** pgvector or Pinecone to store client style guides and past work
+- **Delivery:** Google Drive API or Dropbox to drop finished drafts into client folders
 
-I pay roughly $40 to $60 per month in API and tool fees. That is less than one hour of my billing rate.
+## The workflow I run for every project
 
-## My actual workflow
+### Step 1: Intake
+The client fills out a form with the project goal, target audience, word count, and examples of previous work they like. The form sends a webhook to my automation platform, which creates a folder in Drive and logs the job in a spreadsheet.
 
-I run three main agents.
+### Step 2: Research agent
+One agent reads the client’s website, downloads the attached style guide, and summarizes the brand voice into a one-page brief. It cross-references the brief against three competitor URLs the client provided and flags any gaps.
 
-**1. Lead qualification**
-When a new inquiry hits my contact form, the agent reads the message, checks if it matches my services, and scores it from 1 to 5. If it’s a 4 or 5, the agent drafts a reply in Gmail and moves the lead into my Notion pipeline. I review the draft and hit send. If it’s a 1 or 2, the agent sends a polite decline and archives the thread.
+### Step 3: Drafting agent
+A second agent receives the brief and writes the first draft. It is instructed to cite sources where applicable and to match the word count within 10 percent. If the draft is too short or too long, the agent rewrites it automatically before passing it forward.
 
-I handle about 15 inbound inquiries per month. The agent filters out roughly half before I ever open them.
+### Step 4: Review agent
+A third agent checks the draft against the client’s style guide. It looks for banned words, tone violations, and formatting errors. It returns a pass/fail score with specific line numbers for fixes.
 
-**2. Project scoping**
-Once a client agrees to work together, I paste their brief into a Notion page. My agent reads it, proposes a deliverable list, estimates hours, and suggests a timeline. It also flags anything vague, like “a few social posts,” and asks me to clarify before I quote a price.
+### Step 5: Human edit and delivery
+I open the document, make the final calls, and upload it to the client folder. Total hands-on time for me is usually 30 to 45 minutes per project instead of three to four hours.
 
-This step used to take me 30 to 45 minutes per client. Now it takes five minutes of review.
+## How I price it
 
-**3. Invoice follow-up**
-Every Monday, the agent checks Stripe for unpaid invoices older than 14 days. It drafts a reminder email in Gmail with the invoice link attached. I review and send. I have not had a payment go past 30 days since I started this.
+I stopped billing by the hour for these projects. I charge a flat project fee based on value to the client, and I deliver in one to two days instead of one to two weeks. My effective hourly rate went from roughly $60 to between $180 and $220, depending on the project complexity. The client gets faster turnaround, and I keep the margin from the automation.
 
-## How I built the first one
+## The honest trade-off
 
-If you want to copy this, start with one task. Do not try to automate your whole business at once.
+Agents hallucinate. A research agent once invented a statistic and cited a URL that returned a 404. Because I deliver under my own name, I verify every factual claim before the client sees it. Automation handles the volume; I still carry the liability.
 
-1. Pick one repetitive admin task. Mine was following up on unpaid invoices.
-2. Choose a trigger. For me, it was “invoice unpaid for 14 days” in Stripe.
-3. Connect that trigger to an AI step. I send the invoice details to the OpenAI API with a prompt to write a short, polite reminder.
-4. Connect the output to your email tool as a draft, not a sent message. Always keep a human in the loop.
-5. Run it for one week and check every draft before sending. Adjust the prompt based on what sounds like you.
+## Getting started
 
-## The honest limitation
-
-Agents are bad at nuance. I once had an agent decline a lead because the client used the word “cheap” in their inquiry. That client turned out to have a large budget and just wanted a fixed-price project. The agent saw a red flag where there was none.
-
-Now I set my agents to draft, never to send automatically on the first
+Pick one repeatable task in your freelance workflow—research summaries, first drafts, or meeting notes—and build a single agent for it. Connect a form, an LLM, and a document output. Run it on five real projects, review every output, and expand from there. The goal is not to replace your judgment. It is to stop doing the parts that a machine can do faster, so
