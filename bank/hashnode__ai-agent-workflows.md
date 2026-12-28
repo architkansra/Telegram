@@ -1,49 +1,55 @@
 # AI agent workflows
 
-# AI Agent Workflows for Automated Online Earnings
+# Building AI Agent Workflows That Actually Run Unattended
 
-The first time I deployed an agent workflow to handle lead outreach, it sent a pitch to a competitor because the research agent confused two companies with similar names. That mistake cost me one conversation, but it taught me how to build guardrails. Since then, I have run agent workflows that handle hundreds of leads per month with minimal manual intervention.
+I stopped manually moving data between my CRM, my documentation site, and my invoice generator after I built an agent workflow that handles the handoffs for me. The difference between a chatbot and an agent workflow is that a chatbot answers once and stops. An agent workflow plans, acts, checks its own work, and only stops when a defined condition is met.
 
-An AI agent workflow is a sequence where large language models take actions, not just generate text. Unlike a static prompt, an agent can decide which tool to call, when to stop, and whether to retry. For online earning, I use this to move prospects from a web form to a qualified conversation without touching each record individually.
+Here is how I build them, what I use, and where they break down.
+
+## What I mean by an agent workflow
+
+To me, an agent workflow is a directed graph of language-model calls separated by deterministic code. The model does not run free-form forever. It executes inside guardrails I write in Python.
+
+My standard design uses three node types:
+
+1. **Planner** – Reads the goal and available tools, then outputs the next single action as structured JSON.
+2. **Executor** – Runs that action through an API, database query, or shell command.
+3. **Verifier** – Checks the result against success criteria. If it fails, it routes back to the planner with an error message; if it passes, it moves to the next step or terminates.
+
+I cap the loop at ten iterations. Without a hard cap, a misconfigured agent will call the same failing tool repeatedly until the budget is gone.
+
+## A concrete example: processing support tickets
+
+I run this workflow on a queue of inbound support tickets. The goal is to categorize each ticket, pull relevant context from our knowledge base, draft a reply, and save it for review.
+
+**Step 1: Intent classification**
+The planner receives the ticket text and returns one of five categories plus a confidence score. If confidence is below 0.8, the ticket is routed to a human queue instead of continuing.
+
+**Step 2: Context retrieval**
+A second node queries a vector store for documentation chunks matching the ticket category. I limit retrieval to three chunks and keep the total context under 4,000 tokens to control cost.
+
+**Step 3: Draft generation**
+An executor node generates a reply using the ticket text and retrieved chunks. I use a temperature of 0.2 here because I want consistency, not creativity.
+
+**Step 4: Verification**
+A verifier checks that the draft does not contain promises outside our service terms and that it answers the specific question asked. If it fails, the planner revises the draft once. If it fails twice, the ticket goes to a human.
+
+**Step 5: Output**
+Approved drafts are written to a drafts folder in our help desk system. Rejected tickets are logged with the failure reason.
+
+The full run takes roughly eight seconds per ticket and costs under two cents in API fees at current token pricing. I process about 120 tickets per day through this pipeline without manual intervention.
 
 ## The stack I use
 
-I keep the stack small so it stays maintainable.
+I write the orchestration in Python. For the graph itself, I have used LangGraph and CrewAI interchangeably; both let me define nodes and edges explicitly rather than hoping the model figures out the sequence. For the model layer, I call the OpenAI and Anthropic APIs directly. I store embeddings in Chroma because it runs locally during development and scales to a managed instance later without changing the query code.
 
-- **Orchestration:** n8n or Make for the visual workflow builder and webhook triggers
-- **Agents:** CrewAI or LangGraph for multi-agent reasoning
-- **LLM:** OpenAI GPT-4o or Claude 3 Sonnet, depending on whether I need stronger reasoning or lower cost
-- **Search:** Serper API or Tavily for web research
-- **Storage:** Google Sheets or Airtable as the source of truth for leads and outputs
-- **Delivery:** SendGrid or Gmail API for sending messages
+Each agent node gets its own system prompt. I keep prompts under 600 tokens and version them in a YAML file so I can roll back if a change increases failure rates.
 
-The total API cost per completed workflow run is usually between $0.06 and $0.12. At volume, that adds up, so I only route high-intent leads through the full agent chain.
-
-## A concrete workflow: automated outreach
-
-Here is the exact flow I run for service-based lead generation.
-
-**Step 1: Trigger.** A visitor submits a contact form on my site. n8n captures the name, email, company, and message.
-
-**Step 2: Research agent.** The workflow calls a research agent with the company domain. The agent uses Serper API to find the company’s recent blog posts, hiring page, and tech stack. It returns a three-bullet summary in under 30 seconds.
-
-**Step 3: Writer agent.** A second agent receives the lead details and the research summary. It drafts a cold email under 120 words that references one specific detail from the research. It is instructed not to use spam-trigger phrases like “guaranteed results” or “act now.”
-
-**Step 4: Review agent.** A third agent checks the draft against a ruleset: no hallucinated pricing, no false claims, maximum two sentences per paragraph. If it fails, the workflow loops back to the writer once. If it fails twice, the lead is flagged for manual review.
-
-**Step 5: Log and send.** If approved, the email is logged to Airtable with the draft, the research summary, and a timestamp. I review the queue once per day and hit send, or I let SendGrid send automatically for low-risk segments.
+For secrets, I never hardcode API keys. I load them from environment variables at runtime and run the worker inside a Docker container with a read-only filesystem except for a single logs volume.
 
 ## Numbers I track
 
-Over a sample of 400 leads processed this way:
+I monitor three metrics for every workflow deployment:
 
-- **Reply rate:** 11 percent, compared to 4 percent when I sent generic templates manually
-- **Time per lead:** About 45 seconds of agent processing; about 10 seconds of my time to approve
-- **False positive rate:** Roughly 6 percent of drafts required manual editing before sending
-- **Cost per qualified reply:** Approximately $0.90 in API and tool fees
-
-These numbers are not guaranteed. They depend on your niche, offer quality, and how tightly you constrain the agents.
-
-## One honest limitation
-
-Agents are non-deterministic. Give the same input twice and you can get two different outputs. That means a workflow that works perfectly in testing can still hallucinate a phone number or invent a feature your product does not have in production. I never let an agent send to a cold list without
+- **Loop depth**: Average number of planner-executor-verifier cycles per run. If this creeps above three, a prompt is usually too vague.
+- **
