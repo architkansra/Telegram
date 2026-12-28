@@ -1,56 +1,30 @@
 # AI workflows
 
-# My AI Workflow for Publishing Content While I Sleep
+# How I Run AI Workflows to Earn Online Without Spending All Day at the Keyboard
 
-The first time I let an AI workflow publish an article without me touching it, I made $47 while I was asleep. It was not a life-changing sum, but it proved the system could run without me. I run three niche content sites that earn through affiliate links and display ads. For years, I wrote every article myself. It took four hours per piece: keyword research, outlining, drafting, editing, formatting. I was stuck at two articles a week.
+I use AI to handle the repetitive parts of my online work, but I do not let it run unattended. My system earns money through affiliate content and niche site updates, and the workflow is built around four tools I pay for monthly: Google Sheets, Make, the OpenAI API, and WordPress. I keep a human in the loop at two specific points, and that is what keeps the income steady.
 
-Now I use an AI workflow that gets a piece from idea to published in about forty-five minutes. I still publish four articles a week across the sites, and my direct writing time dropped to roughly three hours total. Here is exactly how it is built.
+## The workflow I run every week
 
-## Step 1: Idea capture in Airtable
+I start with a Google Sheet that contains three columns: product name, affiliate link, and target keyword. I add rows whenever I find a product worth writing about. There is no limit to how many rows I keep; the sheet currently holds a few hundred entries, but I only process a batch of ten at a time.
 
-I keep a single Airtable base with four columns: topic, source, search volume estimate, and status. Whenever I see a question on Reddit, a forum, or a customer support email that signals real intent, I drop it in. I do not use trending tools. I look for questions people keep asking that have no good answer on the first page of search results.
+Make watches that sheet. When I mark a row as "ready," Make sends the product name and keyword to the OpenAI API with a prompt I wrote myself. The prompt asks for an 800-word product roundup with a short introduction, three use cases, a comparison table, and a buying recommendation. I specify a tone that sounds like a practical buyer, not a salesperson, and I include a rule to never invent prices or specifications.
 
-I aim for a backlog of twenty ideas at all times. If the base drops below ten, I spend one afternoon mining forums and support tickets to refill it.
+The API returns the draft, and Make pushes it to WordPress as a pending post. I do not publish it immediately. I open the draft, read it once, fix any awkward phrasing, insert my affiliate links where the prompt left placeholders, and hit publish. From row to published article, the active work takes me about fifteen minutes per piece.
 
-## Step 2: Research with Perplexity
+## The numbers behind it
 
-For each article, I run the topic through Perplexity with a saved prompt that asks it to:
+- I produce ten articles per week using this method.
+- Without AI, the same output would take me roughly four hours per article. With the workflow, my total weekly time is about two and a half hours, mostly spent reviewing and formatting.
+- Each article costs me roughly thirty cents in API fees and automation operations.
+- A single article that ranks and converts typically earns between $15 and $60 per month in affiliate commissions, depending on the niche and product price.
 
-- List the five most common sub-questions readers ask about the topic
-- Find three statistics or facts I can verify
-- Identify two competing articles and their weaknesses
+The math only works because I am not rewriting from scratch. I am editing a generated draft that is already 80 percent complete.
 
-I copy the output into a Google Doc. I verify every statistic myself before it stays in the brief. AI hallucinates numbers, and I have published one wrong figure in the past. It cost me a correction email and a lost affiliate partnership. I do not skip verification anymore.
+## The honest limitation
 
-## Step 3: Outline generation in Claude
+AI drafts occasionally hallucinate details or miss the specific angle I want. If I publish without reading, the tone drifts toward generic marketing language and readers notice. That trade-off means I cannot fully automate the publishing step. I have to review every article before it goes live, which caps how much volume I can handle alone.
 
-I paste the verified research into Claude with a prompt that tells it to act as an editor for a niche publication. The output is a header structure with word-count targets per section and a note on which affiliate products to mention naturally.
+## How to start without overcomplicating it
 
-I rewrite the introduction myself. AI intros tend to start with broad, empty statements like "In the modern world..." I replace them with a specific scenario or a direct answer to the reader's question.
-
-## Step 4: Drafting via Make.com
-
-I use Make.com to connect Airtable, Claude, and WordPress. When I move an Airtable record to "Drafting," the scenario:
-
-1. Pulls the outline from Google Docs
-2. Sends section-by-section prompts to Claude so the model does not lose context halfway through
-3. Assembles the full draft in a Google Doc
-4. Creates a WordPress post in draft status
-
-Each section prompt includes a constraint: "Write in short paragraphs. No bullet points longer than one line. No transitional fluff." This keeps the output readable and reduces editing time.
-
-## Step 5: Human edit
-
-I read the draft aloud. I cut any sentence that sounds like it was written by a committee. I add one specific example from my own experience or from a product I have actually tested. I insert internal links to two older articles on the same site. I set the featured image and write the meta description.
-
-This edit takes fifteen to twenty minutes per article.
-
-## Step 6: Publishing and distribution
-
-Once the WordPress post is scheduled, a second Make scenario sends the URL and headline to a Google Sheet that feeds my social media buffer. I write one variation of the social post by hand. The workflow handles the rest.
-
-## The numbers
-
-- Setup time: two weekends
-- Articles per week: four
-- Time per article: forty-five minutes total, of which I spend about
+Pick one repeatable content type you already write, such as product comparisons or service roundups. Build a sheet with the inputs you need, connect it to Make or Zapier, and send one row to an AI model with a tight prompt. Publish the first five manually and measure how much editing each one requires. If the edits take longer than writing from scratch, adjust the prompt before scaling. Once the workflow is stable, add a second content type, but never remove the final human review.
