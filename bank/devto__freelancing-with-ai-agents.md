@@ -1,31 +1,37 @@
 # Freelancing with AI agents
 
-# I Run a Freelance Business With AI Agents Doing 60% of the Work
+# How I Freelance with AI Agents (and What I Charge)
 
-Six months ago I stopped pretending I could do every part of my freelance practice by hand. I'm a solo developer who builds internal tools and automations for small businesses. My bottleneck was never the code — it was everything around it: proposals, research, follow-ups, documentation, QA, and the endless context-switching between four clients. I now have five AI agents handling roughly 60% of my weekly hours, and my revenue went up 40% without me working more. Here's the actual setup, what each agent does, and the one trade-off nobody mentions.
+Most freelancers I talk to fall into one of two camps. Either they refuse to use coding agents at all, calling it cheating, or they let the agent drive and ship whatever it produces. I sit in the middle, and that middle is where the money is. The agent drafts. I own the architecture, the constraints, and the review. The client pays for an outcome, not for keystrokes.
 
-## The five agents and what they own
+Here is the workflow I actually bill around, the numbers I charge, and the one trade-off I have not been able to engineer away.
 
-I don't use one "assistant." I use five narrow agents, each with a single job and a written spec. Narrow beats general every time.
+## The stack I bill around
 
-**1. Proposal agent.** It reads a client brief (pasted from email) plus my past 12 proposals stored in a markdown folder. It drafts a scoped proposal with line-item estimates, three risk bullets, and a "what I need from you" section. I review and send. Time per proposal dropped from 90 minutes to about 12.
+I keep the toolset small so I can switch between projects without relearning anything.
 
-**2. Research agent.** Before any project, it produces a one-page brief: competitor tools, pricing benchmarks, likely integration gotchas for the stack the client named. I used to skip this and pay for it later. Now it's automatic.
+- **Cursor** for interactive editing inside a familiar IDE. Good for small features, bug fixes, and anything where I want to see the diff as it happens.
+- **Claude Code** for multi-file refactors, scaffolding a new service, or turning a written spec into a working skeleton across a repository.
+- **Aider** for fast command-line patches when I am already in a terminal and do not want to leave it.
 
-**3. QA agent.** After I write code, I paste the diff plus the acceptance criteria. It generates edge-case tests I wouldn't have thought of — especially around empty states and permission boundaries. It catches maybe two real bugs per project. That alone justified the whole experiment.
+I do not mention "AI" in proposals. Clients are paying for a working product, a deadline, and someone accountable when it breaks. The tooling is my business, not theirs. If a client asks, I answer honestly, but I have never had a proposal rejected for using an agent, and I have never had one accepted because I advertised one.
 
-**4. Documentation agent.** It turns my messy Loom transcripts into clean README sections and changelog entries. Clients actually read these now because they're shorter than what I used to write.
+## A typical engagement
 
-**5. Follow-up agent.** Every Friday it drafts check-in emails for clients with open invoices or stalled projects. I approve or edit. This one quietly recovered about 15% of revenue I was previously leaving on the table through forgetfulness.
+A small web app that used to take me two solid weeks of solo work now takes four to five days. The shape of the work changed more than the amount of it.
 
-## The stack I actually use
+1. **Scope and spec, by hand.** I write the spec myself. Routes, data model, edge cases, failure modes. This is the part the agent cannot do well, because it requires understanding what the client actually needs, which is usually not what they asked for.
+2. **Scaffold with the agent.** I feed the spec to Claude Code and let it build the skeleton: project structure, routing, models, a first pass at the UI. I watch the diff, not the screen.
+3. **Tests before features.** I have the agent write the test suite against the spec before it writes more implementation code. This single step catches more hallucinated APIs than anything else.
+4. **Line-by-line review.** Every diff gets read. Not skimmed. Read.
+5. **Deploy and hand over.** I handle deployment, environment variables, and the runbook. The agent never touches production credentials.
 
-Nothing exotic. A chat interface for ad-hoc work, a code editor with inline agent support for the QA and documentation work, and a simple automation tool (I use n8n, but Zapier or Make work) to chain the weekly follow-up. Total tooling cost: under $60/month. The agents are only as good as the context I feed them — a folder of past work, a style guide, and explicit "don'ts."
+I charge flat project fees for this kind of work: typically between two thousand five hundred and six thousand dollars for a small app, depending on integrations and data complexity. Hourly billing and agents do not mix. If the agent makes me faster, hourly billing punishes me for being efficient. Flat fees reward the outcome and keep the incentive aligned.
 
-## The honest limitation
+## Where I refuse to use agents
 
-Here's the trade-off: **my output now sounds like me less often than I'd like.** The proposal agent writes cleaner than I do, but it writes "cleaner than everyone." Three clients in a row complimented my "professional tone" — and I realized that's a problem. Distinctive voice is part of why they hired a person. I've started editing the first paragraph of every agent draft by hand, just to put my own fingerprints back in. The agents handle the scaffolding; I own the voice and the decisions. If you let them write the whole thing, you become interchangeable with the next freelancer who bought the same prompts.
+Three categories stay manual, no exceptions.
 
-## What I'd tell someone starting
-
-Don't automate the parts you're bad at first — automate the parts you're bored by. Boredom is where agents shine and where your quality was already dropping. Start with one agent, one job, one written spec. Measure it for two weeks before adding a second. And keep a folder of your own writing samples — the agents need them more than they need your instructions.
+- **Stateful data migrations.** Moving production data between schemas is irreversible work. An agent can write the migration script, but I write the rollback and run it against a copy of production myself.
+- **Anything touching payments.** Stripe webhooks, PCI-adjacent flows, refund logic. The cost of one hallucinated edge case is a chargeback or worse.
+-
