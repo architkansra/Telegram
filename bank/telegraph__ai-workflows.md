@@ -1,47 +1,56 @@
 # AI workflows
 
-# My AI Workflow for Automated Online Earnings
+# My AI Workflow for Publishing Content While I Sleep
 
-I used to spend Friday afternoons copying lead details from a contact form into a spreadsheet, then writing follow-up emails one by one. Now I do almost none of that.
+The first time I let an AI workflow publish an article without me touching it, I made $47 while I was asleep. It was not a life-changing sum, but it proved the system could run without me. I run three niche content sites that earn through affiliate links and display ads. For years, I wrote every article myself. It took four hours per piece: keyword research, outlining, drafting, editing, formatting. I was stuck at two articles a week.
 
-Here is the workflow I built, the tools I use, and what it actually costs to run.
+Now I use an AI workflow that gets a piece from idea to published in about forty-five minutes. I still publish four articles a week across the sites, and my direct writing time dropped to roughly three hours total. Here is exactly how it is built.
 
-## The setup
+## Step 1: Idea capture in Airtable
 
-I connect four pieces:
+I keep a single Airtable base with four columns: topic, source, search volume estimate, and status. Whenever I see a question on Reddit, a forum, or a customer support email that signals real intent, I drop it in. I do not use trending tools. I look for questions people keep asking that have no good answer on the first page of search results.
 
-1. **A form** where potential clients submit their project details.
-2. **An automation platform** (I use Make; Zapier works the same way) that watches for new submissions.
-3. **A large-language-model API** that reads the submission, scores the lead, and drafts a first response.
-4. **A spreadsheet** where every lead and every AI draft gets logged for my review.
+I aim for a backlog of twenty ideas at all times. If the base drops below ten, I spend one afternoon mining forums and support tickets to refill it.
 
-## The workflow, step by step
+## Step 2: Research with Perplexity
 
-**Step 1: Capture the trigger.**  
-When someone submits the form, the automation platform catches the payload instantly. It pulls the name, email, budget range, project type, and message text.
+For each article, I run the topic through Perplexity with a saved prompt that asks it to:
 
-**Step 2: Send it to the AI.**  
-I pass those fields into a prompt I wrote once and saved as a template. The prompt instructs the model to:
-- Categorize the project (design, writing, development, or other).
-- Score the lead from 1 to 10 based on budget and urgency.
-- Draft a short, personalized first reply in my voice.
+- List the five most common sub-questions readers ask about the topic
+- Find three statistics or facts I can verify
+- Identify two competing articles and their weaknesses
 
-**Step 3: Log everything.**  
-The automation writes a new row to my spreadsheet. Columns include the raw form data, the AI category, the AI score, the AI draft, and a status column I update manually.
+I copy the output into a Google Doc. I verify every statistic myself before it stays in the brief. AI hallucinates numbers, and I have published one wrong figure in the past. It cost me a correction email and a lost affiliate partnership. I do not skip verification anymore.
 
-**Step 4: Review and send.**  
-I check the spreadsheet once a day. If the score is 8 or higher and the draft looks right, I copy it into my email client and send. If the score is lower, I rewrite the reply myself or archive the lead.
+## Step 3: Outline generation in Claude
 
-## Numbers that matter
+I paste the verified research into Claude with a prompt that tells it to act as an editor for a niche publication. The output is a header structure with word-count targets per section and a note on which affiliate products to mention naturally.
 
-I run roughly 30 to 50 leads through this system per month. Before automation, that manual intake and drafting took me about five hours a week. Now it takes me about thirty minutes of review time.
+I rewrite the introduction myself. AI intros tend to start with broad, empty statements like "In the modern world..." I replace them with a specific scenario or a direct answer to the reader's question.
 
-API costs stay under $20 per month. The automation platform’s basic tier covers my volume. The spreadsheet is free.
+## Step 4: Drafting via Make.com
 
-## The honest limitation
+I use Make.com to connect Airtable, Claude, and WordPress. When I move an Airtable record to "Drafting," the scenario:
 
-The model sometimes invents details or misses nuance in a lead’s message. It once quoted a timeline I cannot actually meet. Because of that, I never let the AI send final quotes, contracts, or pricing without my sign-off. It drafts; I decide.
+1. Pulls the outline from Google Docs
+2. Sends section-by-section prompts to Claude so the model does not lose context halfway through
+3. Assembles the full draft in a Google Doc
+4. Creates a WordPress post in draft status
 
-## Why this holds up
+Each section prompt includes a constraint: "Write in short paragraphs. No bullet points longer than one line. No transitional fluff." This keeps the output readable and reduces editing time.
 
-The specific tools may change, but the pattern does not: capture an event, let a model do the first pass of thinking, log the result, and keep a human in the loop for anything that touches money or reputation. That is the workflow I run, and it works the same whether I am writing this in January or July, morning or night.
+## Step 5: Human edit
+
+I read the draft aloud. I cut any sentence that sounds like it was written by a committee. I add one specific example from my own experience or from a product I have actually tested. I insert internal links to two older articles on the same site. I set the featured image and write the meta description.
+
+This edit takes fifteen to twenty minutes per article.
+
+## Step 6: Publishing and distribution
+
+Once the WordPress post is scheduled, a second Make scenario sends the URL and headline to a Google Sheet that feeds my social media buffer. I write one variation of the social post by hand. The workflow handles the rest.
+
+## The numbers
+
+- Setup time: two weekends
+- Articles per week: four
+- Time per article: forty-five minutes total, of which I spend about
