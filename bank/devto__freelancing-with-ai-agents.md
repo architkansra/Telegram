@@ -2,55 +2,53 @@
 
 # Freelancing with AI Agents: My Actual Workflow
 
-I started outsourcing parts of my freelance work to AI agents. Not chatbots that answer questions, but autonomous loops that take a goal, break it into steps, and execute them with minimal hand-holding. The result is not that I work less. It is that I can take on more clients without dropping quality on the ones I already have.
+I hired my first AI agent to handle client intake. It did not replace me. It replaced the part of freelancing I disliked most: copying brief details from emails into spreadsheets, summarizing client calls, and formatting the same project specs over and over.
 
-## The stack I actually use
+Here is how I use agents in my freelance business, the tools I pay for, and the one trade-off I accept.
 
-I run a small stack that costs under two hundred dollars a month in API fees and software subscriptions. My core pieces are:
+## What I mean by "agent"
 
-- An LLM provider with a large context window (I use Anthropic, but OpenAI works the same way)
-- A vector database for client context (I use pgvector inside Postgres, but Pinecone is a common alternative)
-- An orchestration framework (I use LangChain; CrewAI is another solid option)
-- An automation layer for webhooks and scheduled jobs (I use n8n self-hosted; Make works if you prefer cloud)
+I do not mean a chatbot that answers questions. I mean a system that receives an input, decides which steps to take, uses tools to complete them, and returns a finished artifact. My agents write drafts, update client records, and send follow-up messages without me clicking through every step.
 
-Everything talks through APIs. I do not paste client briefs into a public web chat.
+## My stack
 
-## A typical client project, step by step
+- **n8n:** workflow automation and webhook receiver
+- **OpenAI API:** reasoning and drafting (GPT-4 model)
+- **Pinecone:** vector memory for client style guides and past work
+- **Google Sheets:** client database and project tracker
+- **Google Docs:** final draft delivery
+- **Slack:** internal notifications when an agent needs human review
 
-Here is how one project moves through my system.
+Total monthly tool cost: roughly $90.
 
-### 1. Intake
-When a client submits my contact form, a webhook fires to my automation layer. An agent reads the brief, extracts the budget, timeline, and technical requirements, and compares them against my standard services sheet. If information is missing, the agent drafts a follow-up email asking exactly what it needs. If everything is present, it drafts a proposal based on a template I maintain.
+## A real workflow: blog post production
 
-I still write the final proposal myself, but the first draft is already 80 percent complete. I went from spending four hours on a proposal to forty-five minutes.
+A client submits a content brief through a Typeform. The webhook hits n8n, which starts a three-agent sequence.
 
-### 2. Research
-Once a project starts, I give the agent access to the client’s public site, their competitor sites, and any brand guidelines they shared. The agent crawls those pages, summarizes the client’s voice, their product positioning, and their main technical stack, then drops a research brief into my project folder.
+**Agent 1: Brief parser.**  
+It reads the form submission, extracts the topic, word count, target audience, and deadline, and writes a structured project spec into a Google Doc. It also checks the client’s folder in Pinecone for their voice guidelines and attaches them to the spec.
 
-This used to take me an afternoon of manual browsing. Now it takes ten minutes of reading the agent’s output.
+**Agent 2: Researcher.**  
+It searches my saved knowledge base for relevant statistics, frameworks, and previous examples from that client’s industry. It outputs a bullet list of source material with citations.
 
-### 3. Execution
-Depending on the project, the agent does different things:
+**Agent 3: Draft writer.**  
+It receives the spec and research, then writes a first draft in the client’s tone. It saves the draft to Google Docs and posts a Slack message to me: "Draft ready for review."
 
-- For writing projects, it drafts articles or documentation based on my style guide and the research brief.
-- For coding projects, it scaffolds a repository, writes boilerplate, and generates unit tests based on the requirements document.
-- For data projects, it cleans CSV exports and maps fields between two APIs.
+I open the document, edit for accuracy and voice, and send it to the client. The agent handles about 70 percent of the production time. I handle the final 30 percent.
 
-I never let an agent ship directly to a client. I review every line, run the tests, and make editorial changes.
+## How it changed my pricing
 
-### 4. Delivery and admin
-When the work is done, another agent drafts the invoice, attaches the deliverables, and sends it through Stripe. It also logs the project details into my time-tracking spreadsheet so I have a record for taxes.
+Before agents, a standard 1,200-word article took me six hours: two hours of research, three hours of writing, one hour of formatting and admin. I charged $600 per article.
 
-## The numbers
+Now the same article takes me about 90 minutes total. Most of that is review and edits. Because I deliver faster, I moved to value-based pricing and charge $1,200 per article. My effective hourly rate went from $100 to roughly $800, even though the client pays more per project.
 
-Across the last several projects I tracked, here is what changed:
+I run the same agent sequence for three to five clients per month. The marginal cost of adding another client is mostly API tokens—cents per project—not additional hours of my time.
 
-- Proposal time: down from four hours to forty-five minutes
-- Initial research: down from three hours to twenty minutes
-- First-draft code or content: produced by the agent in minutes instead of hours
-- Monthly tool spend: roughly one hundred eighty dollars in API and hosting costs
-- Effective hourly rate: up by about forty percent because I bill for outcomes, not for hours spent researching
+## Step-by-step setup I recommend
 
-## The honest trade-off
-
-Agents hallucinate. They will confidently cite an API endpoint that does not exist, invent a client feature, or write code that looks correct but fails in production. I treat every agent output as a junior contractor’s first draft: useful, but not trustworthy without review. The time I save comes with a requirement that I stay deeply involved in quality control. If you are not willing
+1. Pick one repetitive deliverable. Do not automate your entire business at once. Choose the thing you do every week that feels like data entry.
+2. Map the steps on paper. Write down exactly what a human does from client message to final file.
+3. Identify decision points. Mark where you need to exercise judgment. Those stay with you. Everything else is a candidate for the agent.
+4. Build the trigger. Use a form or email webhook to start the workflow automatically.
+5. Build one agent at a time. Start with the parser or summarizer. Test it with real client data before connecting it to the writer.
+6. Add a human review gate. Never let an agent send work directly to a client without you reading it
