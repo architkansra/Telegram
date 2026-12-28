@@ -1,70 +1,49 @@
 # Automation side hustles
 
-# Three Automation Side Hustles That Actually Pay (And What They Cost You)
+# Five Automation Side Hustles That Actually Pay Consistently
 
-I've spent the better part of two years building small automation systems for local businesses, and the income from them now covers my rent. Not because I'm brilliant at sales or because I found some secret niche. Because I learned to build things that solve boring problems reliably — and boring problems pay better than exciting ones.
+I've been building and selling automated systems for small businesses since 2019. Over that time, I've tried roughly a dozen different automation side hustles. Some generated revenue for years with minimal maintenance. Others collapsed the moment a platform changed their API. Here are the five that have held up, what they actually earn, and the one I'd avoid unless you enjoy debugging at midnight.
 
-Here are three automation side hustles I've personally run, with real numbers, real tools, and the trade-offs nobody mentions in the YouTube ads.
+## 1. Automated Invoice Chasing for Freelancers
 
-## 1. Appointment Reminders for Local Clinics
+Freelancers lose more money to late invoices than to almost anything else. The average freelancer waits 42 days for payment on work that took 20 hours. I built a system using Stripe's API combined with a scheduled n8n workflow that checks invoice status every 48 hours and sends escalating reminder sequences—polite first, firm second, "I'll need to discuss late fees" third.
 
-Dental offices, chiropractors, physiotherapists, and vets lose revenue every day to no-shows. A typical dental practice sees a 12-15% no-show rate. Even one missed appointment at a $300 average visit is real money.
+The setup takes about 6 hours per client. I charge $150 for initial configuration and $30/month to maintain it. Twenty clients puts you at $600/month recurring with maybe 3 hours of monthly maintenance work. The honest limitation: you're dependent on Stripe's API staying stable, and you'll occasionally get clients whose payment processing is on a different platform entirely, which means custom work you didn't price for.
 
-**What I build:** An automated SMS/email reminder chain (3 days out, 1 day out, 2 hours out) plus a one-tap confirm/cancel link. When someone cancels, the system automatically offers the slot to a waitlist via text.
+## 2. RSS-to-Social-Media Pipelines for Niche Publishers
 
-**Tools I use:**
-- Twilio for SMS ($0.0079 per segment outbound in the US)
-- A simple Node.js backend on a $5/month Railway or Render instance
-- Google Calendar or the client's existing practice management software connected via API (Dentrix, Open Dental, or Jane App all have APIs)
-- Stripe for any no-show fees the clinic wants to enforce
+Small publishers in specific niches—agricultural equipment dealers, dental supply companies, local trade associations—have content but no time to distribute it. I use a pipeline that pulls from their RSS feed, passes posts through a summarization step (originally GPT-based, now a local Llama model to cut costs), formats output for LinkedIn and Twitter/X, and queues posts through Buffer's API.
 
-**What I charge:** $500 setup fee, $80/month maintenance. Most clinics I work with see their no-show rate drop from 14% to 6-8% within the first two months. At 40 appointments per week, that's roughly $800-1,200/month in recovered revenue. The math sells itself after the first invoice.
+Each pipeline costs me roughly $4/month in infrastructure (a small VPS plus API calls) and takes about 4 hours to configure. I charge $200/month per client. The margin looks great until you factor in the platform API changes. X's API pricing shifted dramatically, and I had to rebuild the posting layer for three clients in the same month. That's the trade-off—social platform APIs are unstable, and you absorb that instability unless your contracts have explicit change clauses.
 
-**How I find clients:** I walk in. Literally. I call the front desk, ask for the office manager, and say: "I help practices reduce no-shows with automated reminders. Can I show you a 3-minute demo?" I built a Loom video as backup for people who won't take a cold call.
+## 3. Web Scraping as a Service for Price Monitoring
 
-**The honest trade-off:** You're selling to non-technical people who will call you at 7pm because "the texts stopped working." Maintenance isn't optional — it's the product. Budget at least 3-4 hours per client per month for monitoring, handling edge cases, and being the person they trust to pick up the phone. If you can't commit to that, this hustle will burn you out.
+E-commerce sellers need competitive pricing data. I run scrapers using Playwright (headless browser) targeting specific competitor product pages, extract price and stock status, and push alerts or updates into Google Sheets or the client's inventory system.
 
-## 2. Automated Invoice Chasing for Freelancers and Small Agencies
+A typical setup handles 200-500 product URLs per client. I charge based on volume—usually $1-3 per URL monitored per month. A client with 300 products generates $300-900/month. The scraper itself takes a day to build initially, then maybe 2 hours a week when sites change their HTML structure.
 
-Late payments kill small businesses. The average invoice payment time for freelancers is 42 days past due date (based on multiple industry surveys). Freelancers don't want to be the "pushy one" — so they lose money.
+The limitation that matters here: legal ambiguity. Web scraping sits in a grey zone depending on jurisdiction, target site terms of service, and whether authentication is required. I stick strictly to publicly available pages with no login walls, add delays between requests to avoid load, and put explicit disclaimers in my contracts. If your target market includes enterprises, they may require indemnification clauses that make the economics worse.
 
-**What I build:** A system that automatically sends polite escalating payment reminders (day 3 past due, day 10, day 21, day 30) via email, with a payment link embedded. When payment clears, it stops and logs a receipt. If the client pays, a thank-you goes out automatically.
+## 4. Automated Test Report Generation for Agencies
 
-**Tools I use:**
-- Stripe Invoicing or QuickBooks API for invoice data
-- A Python script on a cron job (I use a $3/month DigitalOcean droplet, or GitHub Actions free tier for simpler setups)
-- SendGrid for email delivery (free tier covers 100 emails/day, which is plenty for most freelancers)
-- A simple landing page where clients can report disputes without triggering more reminders
+Digital marketing agencies running paid campaigns spend hours every Monday compiling performance reports for clients. I build pipelines that pull data from Google Ads API, Meta Ads API, and Google Analytics, normalize the metrics into a standard format, generate a PDF report with commentary (templated text with variable fills), and email it automatically.
 
-**What I charge:** $200 setup, $30/month. This is a volume play. I've had 14 clients on this one. That's $420/month recurring from something that took me about 6 hours to build the core system.
+Setup takes 15-20 hours for the first client because each ad platform has its own quirks in how it reports metrics. After that, subsequent clients take 6-8 hours because the core engine is reusable. I charge $500/month per agency, typically covering 10-30 end-client reports. With 5 agencies, that's $2,500/month for maybe 10 hours of total maintenance work.
 
-**The catch:** Freelancers churn. They change accounting tools, they land a corporate client with net-60 terms, they go quiet. Expect 20-30% annual churn. Offset this by keeping setup costs low and onboarding fast — if they leave, the next one takes 90 minutes, not 6 hours.
+The trade-off: Google Ads API has rate limits and requires developer token approval that can take weeks. You need to stay current on API version deprecations. And when a client's campaign structure changes significantly, your parsing logic breaks in ways that aren't obvious until a report goes out with wrong numbers.
 
-## 3. Review Request Automation for Service Businesses
+## 5. Database Cleanup and Deduplication Scripts
 
-Every landscaper, cleaner, tutor, and mechanic knows that reviews drive revenue. Almost none of them systematically ask for reviews after a job. They "remember" to do it, or they don't.
+Every business with a CRM has duplicate contacts. Every e-commerce store has products listed twice under slightly different names. I write Python scripts that use fuzzy string matching (the `thefuzz` library), flag duplicates based on configurable thresholds, and either merge or archive them with human approval before anything gets deleted.
 
-**What I build:** A workflow that triggers 2 hours after a job is marked complete (via their job management tool or a simple form) and sends a text: "Hi [Name], thanks for choosing us today! How was everything? Rate us: [link]." The link goes to a smart landing page — 5 stars gets them a Google review link, 3 or fewer stars routes to a private feedback form so complaints don't become public reviews.
+This isn't recurring revenue by default—it's project work. A typical CRM cleanup project is $1,500-3,000 and takes 2-4 days. But I convert it to recurring by offering quarterly re-cleans at $500/session, because new duplicates accumulate constantly. About 60% of my cleanup clients convert to the quarterly model.
 
-**Tools I use:**
-- Zapier or Make for the no-code version (client-facing, easy for them to modify)
-- Or a custom Airtable + Twilio + Tally form stack for clients who want more control
-- Google Business Profile API to track review velocity
-- A simple dashboard (Google Sheets with a Looker Studio connector) showing review count over time
+The honest limitation: this work is repetitive and doesn't scale well beyond scripting. Each client's data schema is different enough that you're writing custom logic every time. The fuzzy matching thresholds need tuning per dataset. It's profitable but it doesn't compound the way API-based services do.
 
-**What I charge:** $350 setup, $50/month. Landscapers and cleaning companies are the best clients here — high job volume, competitive markets where reviews differentiate, and owners who understand the ROI immediately.
+## What I'd Avoid
 
-**The honest limitation:** This one requires the client to actually mark jobs complete in some system. If their process is entirely mental (they finish a job and... move on), the automation has nothing to trigger from. I've had to teach some clients to use a simple shared Google Form as the "job done" signal. It's not elegant, but it works.
+Automated trading bots. I built one as an experiment. It lost money. The amount of time spent monitoring, adjusting parameters, and handling edge cases far exceeded anything the returns justified. The market is adversarial in a way that client work isn't—your competition is actively trying to outperform you, and they have more capital than you do.
 
-## What This Work Actually Looks Like Week to Week
+## The Common Thread
 
-- **Building new systems:** 4-6 hours per client for the first version. I reuse components — the same Twilio integration, the same payment link generator, the same landing page template.
-- **Maintenance and support:** 3-4 hours per month across all clients. Mostly monitoring error logs and responding to "hey, is this working?" messages.
-- **Sales:** 2-3 hours per week. Walking into businesses, following up, doing demos. This never stops.
-- **Current client count:** 23 across all three offerings. MRR: roughly $2,400.
-
-## The One Thing That Matters Most
-
-Reliability. Not novelty. Not the fanciest tech stack. These clients don't care if you use AI or LangChain or whatever. They care that the thing works every single time without them thinking about it. Build something that runs quietly and correctly for 90 days without a single complaint, and you'll never have to cold-call again — they'll come to you.
-
-Start with one offering. Get three clients. Deliver so reliably that they refer you. That's the entire playbook.
+Every automation side hustle that works shares one property: it removes a recurring, hated task that someone else would otherwise do manually. The businesses paying me aren't buying code. They're buying the absence of a weekly Monday morning chore. Price accordingly, and always build in a maintenance retainer because nothing you automate stays automated forever.
