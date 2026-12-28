@@ -1,64 +1,64 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: How I Ship Client Work Without a Team
+# How I Freelance Using AI Agents
 
-I built a lead-scoring agent for a SaaS client that replaced three manual research tasks. The client had been paying an assistant to scrape LinkedIn, enrich company data, and score prospects in a spreadsheet. I replaced that workflow with connected AI agents, and now the same output arrives in their Slack channel every Monday morning without anyone touching it.
+I stopped bidding on data entry jobs. Not because the work disappeared, but because I stopped doing it manually. Instead, I build small AI agents that handle the repetitive parts of client projects, then I review the output and deliver it as my own.
 
-That is the shift. Freelancing with AI agents means you stop selling hours and start selling outcomes delivered by systems you configure. You are not just using a chatbot to draft emails. You are orchestrating agents that trigger, research, decide, format, and deliver work on a schedule.
+An AI agent, in my practice, is a piece of software that receives a goal, breaks it into steps, and uses tools—APIs, databases, web scrapers, or document parsers—to complete those steps without me clicking every button. I am not selling "AI" to clients. I am selling finished work: research reports, cleaned spreadsheets, draft social campaigns, or code scaffolds. The agent is just how I produce it faster.
 
-Here is how I do it, and what it costs.
+Here is the workflow I use, with the tools and numbers I actually work with.
 
-## Pick one repeatable client task
+## 1. Pick a repeatable task with rigid inputs and outputs
 
-Agents fail when the scope is vague. I start by finding a task the client already pays for that follows the same steps every time. Good candidates:
+I only automate tasks where I can define success clearly. A bad candidate is "write me a brand strategy." A good candidate is "take this list of 200 company domains, find the marketing decision-maker at each, verify their email, and output a CSV."
 
-- Weekly competitor pricing reports
-- Inbound lead enrichment and scoring
-- Invoice parsing and categorization
-- Content brief generation from keyword lists
-- Job board scraping and filtering
+When I started, I chose lead research. Manual work took me about four hours per 50 leads. I built an agent that does the same batch in roughly eight minutes.
 
-For my first agent project, I chose competitor monitoring. The client wanted to know when three rivals changed their pricing pages, updated features, or published case studies. Previously, a person checked those sites manually. That is a perfect agent loop: trigger on a schedule, visit pages, extract changes, summarize, and deliver.
+## 2. Map the manual steps before automating anything
 
-## Map the agent loop before touching tools
+Before I touch code, I write down exactly what I do as a human:
 
-I draw the workflow on paper first:
+- Open the client spreadsheet
+- Visit each company website
+- Find the "About" or "Team" page
+- Identify the marketing lead
+- Search for their email pattern
+- Paste results into a clean sheet
 
-1. Trigger: timer or webhook
-2. Research: browse target pages or search APIs
-3. Reason: compare new content against previous versions
-4. Format: write a short summary in the client’s house style
-5. Deliver: post to Slack, email, or a Google Sheet
+If I cannot write those steps in plain language, I cannot automate them. The agent is just a faster version of that same checklist.
 
-If any step requires human judgment I cannot codify, I either narrow the scope or add an approval gate where the client reviews before publication.
+## 3. Build the agent with a visual orchestration tool
 
-## My agent stack
+I use n8n for most of my agent builds. It lets me connect HTTP requests, AI models, and data transformations without writing a custom backend for every client.
 
-I do not build everything from scratch. I use tools I can hand off to a client without requiring them to hire an engineer.
+My typical stack for a freelance project looks like this:
 
-- **n8n** for orchestration and visual workflow logic
-- **Serper.dev** for Google search results
-- **Browserbase** or **Puppeteer** for page scraping when sites block simple requests
-- **Anthropic Claude** via API for summarization and comparison
-- **Supabase** with pgvector for storing previous page versions and detecting changes
-- **Slack webhooks** for delivery
+- **n8n**: workflow orchestration and scheduling
+- **OpenAI or Anthropic API**: reasoning and drafting
+- **Pinecone or Weaviate**: vector storage if the agent needs to remember client context across jobs
+- **Apify or Browserless**: web scraping when the data is behind a website
+- **Google Sheets or Airtable**: final output delivery
 
-Total monthly tool cost for a typical client setup runs between $80 and $200, depending on API volume. I bill that separately or bake it into a retainer.
+For the lead research agent, the flow is:
 
-## Build the first agent in one day
+1. Read a row from Google Sheets
+2. Scrape the company domain
+3. Send the page text to an LLM with a prompt: "Find the marketing director. Output only name and role."
+4. Use a second LLM call to guess and verify the email format
+5. Write the result back to a new sheet row
+6. Pause and send me a Slack notification for approval
 
-I scope the first agent to a single source and a single output. For the competitor project:
+The whole build took me about six hours the first time. Now I clone the workflow for new clients in under an hour.
 
-- Source: three pricing pages
-- Output: a Slack message with changed lines highlighted and a one-sentence business impact
+## 4. Add a human approval step before delivery
 
-I spend the morning wiring the scraper to n8n, the afternoon writing the prompt that tells the model what counts as a real change versus formatting noise, and the end of the day testing against last month’s cached pages. If the agent flags changes that do not matter, I tighten the prompt and rerun.
+I never let an agent send work directly to a client. Every output lands in a review queue first. I check for hallucinated names, wrong email formats, or scraped data that looks right but is actually from a competitor's site.
 
-Once the logic works, I set the schedule—usually daily or weekly—and connect the client’s Slack workspace.
+This review step takes me 10 to 15 minutes per batch. Without it, I would spend more time fixing mistakes than I saved by automating.
 
-## Price by outcome, not hour
+## 5. Price by outcome, not by hour
 
-This is where the money changes. If I charged hourly, building the agent might take eight hours at $100 per hour, and the client would pay $800 once. Instead, I charge:
+When I charged hourly, automation hurt my income. Finishing in eight minutes that used to take four hours meant less money. Now I price by project.
 
-- **Setup fee:** $2,000 to $4,000 per agent, depending on source complexity
-- **Maintenance retainer:** $500 to $1,000
+- Lead research batch of 50 verified prospects: $300
+- Blog-to-social repurposing agent (one article into five platform
