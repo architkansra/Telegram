@@ -1,51 +1,53 @@
 # AI agents tee design
 
-# Building a T-Shirt Design System With AI Agents
+# AI Agents for T-Shirt Design
 
-I run a print-on-demand tee shop that feeds almost entirely from Pinterest traffic. I do not hire designers, and I do not keep inventory. Instead, I use AI agents to generate the artwork, format the listings, and schedule the pins. The system runs on a repeatable loop rather than one-off inspiration.
+I run my tee design shop through a chain of AI agents rather than drawing every graphic by hand. The system handles concept generation, image production, background removal, and listing prep while I focus on niche selection and Pinterest distribution. Here is the exact workflow I use, including the tools, file specifications, and the one trade-off you should know before starting.
 
-Here is how I build it, with the exact tools and numbers I use.
+## The Core Setup
 
-## Step 1: Search for design angles before generating anything
+I use three main agent roles:
 
-I open Pinterest and type broad phrases into the search bar, such as "minimalist hiking tee" or "vintage cat graphic shirt." I look at the autocomplete suggestions and save the pins that have high save counts. I write down three to five keyword phrases that appear repeatedly. This tells me what buyers are already saving, so I am not guessing at demand.
+1. **Research agent** – scans Pinterest and marketplace search bars for underserved tee niches (dog breeds + occupations, hobby-specific puns, local pride designs). It outputs a spreadsheet with 20–30 keyword phrases and estimated competition levels.
+2. **Design agent** – generates image variations based on those keywords using Midjourney and Ideogram, then upscales and vectorizes the best options.
+3. **Listing agent** – strips backgrounds, creates mockups, writes titles and tags, and pushes files to my print-on-demand provider.
 
-I keep a spreadsheet with columns for keyword, niche, and target audience. I aim for 20 to 30 keyword rows per batch before I open any design tool.
+My print-on-demand provider requires PNG files with transparent backgrounds at 4500 × 5400 pixels, 300 DPI, RGB color mode, and under 200 MB. I stick to those specs for every upload.
 
-## Step 2: Generate the base artwork with AI agents
+## Step-by-Step Process
 
-I use Midjourney for the initial image generation. My standard prompt structure is:
+### 1. Pick a narrow niche
+Broad categories like "funny tees" are oversaturated. I target intersections instead: "gardening nurse," "left-handed guitarist," "vintage bookstore cat." I validate by typing the phrase into Pinterest search and checking whether the top pins have fewer than 50 repins and whether the linked products look like they were made in Canva.
 
-```
-/imagine prompt: [subject], [style], flat vector, white background, no text, no watermark, --ar 4:5 --v 6
-```
+### 2. Generate design concepts
+I run prompts through an image model with these parameters:
+- Style: flat vector, minimal detail, 2–3 colors max
+- Background: none / transparent
+- Subject centered, leaving 20% empty space around the edges for printing
+- No text unless I plan to fix typography manually later
 
-Example: `retro camping tent, sunset gradient, flat vector, white background, no text, no watermark, --ar 4:5 --v 6`
+Example prompt structure: *"Flat vector tee design of a corgi wearing a chef hat, isolated on white background, minimalist, thick outlines, limited color palette, --no shading gradients photorealistic"*
 
-I generate four variations per prompt and select the one with the cleanest lines. I upscale the chosen image using the tool’s built-in upscaler, then export it at maximum resolution.
+I generate 40–60 variations per niche, then shortlist 5–8 that read clearly at thumbnail size.
 
-For text-heavy designs, I switch to Ideogram because it renders typography more reliably than image-only models.
+### 3. Clean and vectorize
+The design agent sends selected images to a background remover (I use Remove.bg or Photoshop’s select-subject tool), then I run them through a vectorizer so they scale without pixelation. I check the edges at 100% zoom to make sure there are no stray pixels or halo effects around the graphic.
 
-## Step 3: Convert to production-ready files
+### 4. Build Pinterest pins
+Pinterest favors vertical images. I design pins at 1000 × 1500 pixels (2:3 ratio). Each pin contains:
+- One hero mockup of the tee on a model
+- A close-up crop of the design detail
+- A short text overlay in a bold sans-serif font (under four words)
+- My shop URL in the pin link field, not in the image
 
-A tee printer needs a vector or a high-resolution transparent PNG, not a compressed web image. I run the upscaled AI output through Vectorizer AI to convert it to SVG. If the lines are too complex, I open the file in Adobe Illustrator and simplify the paths manually.
+I upload pins to a dedicated board named after the niche. I write the board description and pin descriptions using the same keyword phrases from my research spreadsheet.
 
-I set the artboard to 4500 by 5400 pixels at 300 DPI. This is the standard sweet spot for direct-to-garment printing across most print-on-demand platforms. I export a transparent PNG and an SVG file for each design.
+### 5. Publish and monitor
+I sync the approved designs to my print-on-demand store, set the retail price roughly $10–$14 above the base cost, and enable automatic fulfillment. When a Pinterest user clicks through and buys, the order prints and ships without me touching it.
 
-## Step 4: Build mockups and Pinterest pins
+## Numbers I Track
 
-I place the design on a blank tee mockup using Canva or Smartmockups. I use a neutral background so the shirt stands out in a feed.
-
-For the Pinterest pin, I create a 1000 by 1500 pixel vertical image. I place the mockup on the left two-thirds and a short text overlay on the right third. The text uses a bold sans-serif font and stays under six words. I export the pin as a PNG at 2x resolution so it stays crisp on mobile screens.
-
-## Step 5: Connect to print-on-demand and schedule
-
-I upload the design files to Printful and link it to my store. I set the retail price so that after base cost and platform fees, I keep between $8 and $12 per shirt.
-
-Once the product is live, I create a pin in Tailwind pointing directly to the product page. I schedule the pin to publish during high-traffic windows and add it to three relevant boards. I repeat this process for every new design.
-
-I batch this workflow: one session generates ten designs, ten mockups, ten pins, and ten scheduled posts. That keeps the shop stocked without daily manual work.
-
-## The limitation
-
-AI agents handle image generation and layout quickly, but they do not check for trademarks or copyright conflicts. I still have to manually search
+- Designs generated per niche: 40–60
+- Designs shortlisted per niche: 5–8
+- Active listings I maintain per board: 12–20
+-
