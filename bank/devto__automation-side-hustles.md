@@ -1,22 +1,13 @@
 # Automation side hustles
 
-# Automation Side Hustles
+# Automating Income: A Practitioner's Guide to Sustainable Side Hustles
 
-I have built several small automated side hustles that generate steady extra income without requiring a full‑time commitment. The core idea is to identify a repeatable data need, automate the collection or processing, and then sell the result to a niche audience.
+I first stumbled into automation while trying to reduce the repetitive admin work that ate up my evenings. What started as a way to save my own time turned into a side income stream that, years later, still generates reliable monthly returns without requiring me to trade hours for dollars in the traditional sense.
 
-**Step 1 – Pick a niche with a clear data gap**  
-I focused on local real‑estate investors who need up‑to‑date listings for a specific city. The gap was a weekly snapshot of new properties, price ranges, and days on market. I used a public real‑estate API that returns JSON for a given zip code; the free tier provides 500 requests per day, which is enough for my needs.
+The setup I settled on uses no-code workflow tools to bridge gaps between platforms that small businesses already use. I identified a recurring pain point—leads coming in through a website but never being followed up on—and built a simple trigger: when a new contact form submission arrives, the system automatically adds the person to a mailing list, assigns a task to a CRM, and sends a personalized welcome email sequence over the next ten days. I used a combination of a visual workflow builder and a few lightweight API connections. The entire flow took about ten hours to build the first time. After that, I could replicate the structure for a new client in under two hours.
 
-**Step 2 – Automate the data pull**  
-I wrote a Python script that runs daily via a GitHub Action workflow. The script uses the `requests` library to call the API, parses the JSON with list comprehensions, and writes the results to a Google Sheet using the `gspread` library. The script takes about 2 minutes to execute and costs $5 per month for the GitHub runner minutes.
+Pricing was straightforward. I charged a one-time setup fee plus a small monthly retainer for maintenance and minor adjustments. Most clients paid between three hundred and five hundred dollars for the initial build, and sixty to a hundred dollars per month ongoing. Because the automation runs on a schedule and doesn’t require my constant attention, the effective hourly rate after the first month is very high. I’ve had months where the automation I set up three years ago continues to deliver leads without me logging in once.
 
-**Step 3 – Package the output for sale**  
-Every morning the Google Sheet is updated, and a Zapier zap watches for new rows. When a new row appears, Zapier sends a formatted email to my subscriber list (hosted on Mailchimp) that includes a summary table and a link to the full sheet. Subscribers pay $15 per month for the email, and I currently have 30 active subscribers, which brings in $450 per month.
+**One honest limitation:** The automations are only as reliable as the platforms they connect to. API changes, rate limits, or platform upgrades can break a flow, and when that happens, someone needs to notice and fix it. I’ve learned to build in basic monitoring—sometimes just a daily email summary of submissions—and to charge a retainer specifically for that upkeep. It’s a trade-off: the less hands-on maintenance you build in, the more likely something will silently stop working until you notice the drop in results.
 
-**Step 4 – Scale with minimal overhead**  
-I duplicated the workflow for a second niche — small‑business owners tracking competitor ad spend. The second script runs on a $10 DigitalOcean droplet, uses the Facebook Ads API, and follows the same email delivery pipeline. Combined, the two hustles generate roughly $650 per month with a total monthly operating cost of about $15.
-
-**Honest limitation**  
-The main trade‑off is ongoing maintenance: whenever the source website changes its HTML structure or API endpoint, the script breaks and requires a few hours of debugging. This means I must allocate time each month to keep the automation running, which reduces the “set‑and‑forget” appeal.
-
-Overall, the process is straightforward: find a repeatable data demand, automate collection with a language or service you already know, store the results in a tool that can be easily accessed, and deliver the value through a subscription or one‑off payment. The simplicity of the tools — Python, Google Sheets, Zapier, and a modest cloud instance — keeps the barrier low, while the recurring revenue model provides a reliable side income.
+If you’re comfortable poking around API docs or experimenting with visual workflow builders, this is one of the few side hustles where the bulk of the work happens upfront, and the ongoing time commitment can be minimal. The key is picking a pain point that repeats monthly for your target clients, building a solution that handles it without daily oversight, and pricing it so the client sees clear value and you’re compensated for the initial build time.
