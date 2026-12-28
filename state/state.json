@@ -42,7 +42,6 @@
     ]
   },
   "topic_blocklist": {
-    "mistral-crash-dynamics-crashtral-physics-foundation-model-mi": 1798377263.8878956,
     "portfolio-museum-night-portfolio": 1798377597.1830027,
     "build-a-rust-gpu-driver-and-serve-gemma-4-on-an-rtx-3050-ste": 1798377868.4126928,
     "openai-releases-ai-agent-wedding-photos-and-investigation-fi": 1798378129.9844987,
@@ -117,7 +116,8 @@
     "high-court-of-jammu-and-kashmir-srinagar": 1798454863.2195344,
     "satya-nadella-admits-he-sometimes-wonders-if-ai-will-leave-u": 1798455030.295707,
     "measuring-ai-pilot-roi-in-pharma-marketing-with-kellen-winte": 1798456684.0092354,
-    "forget-the-magnificent-seven-wall-street-crowns-ai-giants-as": 1798462365.9027135
+    "forget-the-magnificent-seven-wall-street-crowns-ai-giants-as": 1798462365.9027135,
+    "social-media-platforms-must-disclose-algorithms-ai-companies": 1798463740.5962071
   },
   "warmup": {
     "last_run": "2026-12-28 13:03",
