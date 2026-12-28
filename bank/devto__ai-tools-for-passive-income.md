@@ -1,61 +1,45 @@
 # AI tools for passive income
 
-# Building a Passive Income Stream with AI Tools
+# Building Passive Income Streams with AI Tools: What Actually Worked for Me
 
-I spend about four hours a week maintaining a small network of niche websites and digital products. Together they earn between $800 and $1,200 per month. The drafts are written by AI, but the income is not automatic. It exists because I built a repeatable production line and treated the output like inventory rather than a lottery ticket.
+I run three small income streams that require almost no daily maintenance once they are live. None of them started passive. Each one required a front-loaded burst of work, and AI tools cut that production time roughly in half. Here is the exact stack and workflow I use, plus the one trade-off I wish someone had told me earlier.
 
-Here is the exact stack and process I use.
+## Stream one: niche content sites with AI-assisted writing
 
-## The tool stack
+I build small content sites around narrow topics—specific home-repair problems, pet-care questions for one breed, or software tutorials for a single legacy tool. I do not try to compete with major publishers. I target long-tail questions that get 200 to 800 searches per month and have clear buyer intent.
 
-I rely on five categories of tools. I have swapped specific apps over time, but the functions have stayed the same.
+My workflow:
 
-- **Long-form writing:** A large-language-model writing assistant for blog posts, product descriptions, and email sequences.
-- **Short-form copy:** A copywriting tool for headlines, ad text, and landing-page sections.
-- **Imagery:** An image generator for featured images, product mockups, and social graphics.
-- **Voice:** A text-to-speech tool for turning written guides into audio products.
-- **Sales and delivery:** A simple storefront plus a payment processor that handles file delivery automatically.
+1. **Keyword research.** I use Ahrefs or SurferSEO to find keywords with low domain-authority competition. I look for terms where the top results are forums or outdated guides from five-plus years ago.
+2. **Outline generation.** I paste the keyword into Claude or ChatGPT and ask for an outline that covers the question, common mistakes, a step-by-step fix, and a product recommendation. I always rewrite the outline myself so it does not read like a generic AI listicle.
+3. **Drafting.** I write the introduction and conclusion personally. I use AI to draft the middle sections—usually 600 to 900 words per article—and then I edit every paragraph for flow, accuracy, and voice.
+4. **Monetization.** I add affiliate links to tools or products I have actually used. I also place display ads through Mediavine or AdThrive once traffic crosses their thresholds.
 
-For keyword research, I use a standard SEO tool to find search terms with measurable volume and low competition. I do not target broad topics like "make money online." I target specific problems people are already searching for.
+A single article takes me about 90 minutes from keyword to publish. Without AI, the same article used to take me three to four hours. I publish two articles per week per site. After three to four months, a site usually earns enough to cover its hosting and tool costs.
 
-## The process, step by step
+## Stream two: digital products on marketplaces
 
-### Step 1: Pick a micro-niche with commercial intent
+I sell templates, checklists, and short guides on Gumroad and Lemon Squeezy. The products are small—usually 5 to 15 pages—and priced between $9 and $29.
 
-I look for topics where people spend money to solve a narrow problem. Examples from my own sites include printable budget templates for freelancers, Notion dashboards for remote workers, and care guides for specific houseplants.
+Example product: a "Notion setup for freelance writers" bundle. I used Midjourney to generate the cover image and preview mockups. I used ChatGPT to draft the onboarding copy and the email sequence that delivers the product after purchase. I designed the actual template in Notion myself because AI cannot build a functional workspace yet.
 
-The test is simple: can I create a digital product that costs under $30 and solves one painful task? If yes, I move forward.
+Process:
 
-### Step 2: Validate with search data
+1. Pick a problem I have already solved for myself.
+2. Build the product manually first.
+3. Use AI to write the sales page, FAQ, and three follow-up emails.
+4. Upload to Gumroad or Lemon Squeezy and connect it to a Buy Me a Coffee or custom landing page.
 
-Before writing anything, I check whether people are searching for the topic. I look for keywords with at least a few hundred monthly searches and weak competition on the first page of search results. If the top results are all major brands with thousands of backlinks, I skip it.
+Once the product is listed, it sells while I sleep. I do not run ads for these. I rely on marketplace search and occasional posts on LinkedIn or X. The maintenance is answering customer emails, which takes maybe 10 minutes per week.
 
-### Step 3: Draft the product with AI
+## Stream three: faceless short-form video
 
-I give the writing tool a detailed outline, not a one-sentence prompt. For a template product, I ask it to:
+I run a channel that explains technical topics in under 60 seconds. I do not appear on camera.
 
-- Write the copy that goes inside the template
-- Create a sales-page headline and bullet points
-- Draft an email sequence for buyers
+Workflow per video:
 
-I then edit every paragraph. AI drafts get me to 70 percent completion in minutes; my editing gets the rest to a standard I would put my name on.
-
-### Step 4: Build the asset
-
-For a printable product, I design a simple PDF using a drag-and-drop design tool. I generate cover images with an image generator and refine them until they look consistent with the brand. I record a short audio version using a voice tool when the product is a guide or course.
-
-Total production time for one product is usually between three and six hours.
-
-### Step 5: List and automate delivery
-
-I upload the file to a digital storefront, set a price, and connect it to a payment processor. When someone buys, the system delivers the file and sends a receipt automatically. I do not touch individual orders.
-
-### Step 6: Drive traffic with content
-
-I publish two to four blog posts per month related to the product. Each post targets a long-tail keyword and includes a natural link to the product. I also write a short email to my list whenever I add something new.
-
-The posts continue to bring traffic months after publication. One article I wrote about apartment-friendly plants still sends visitors to a related guide two years later.
-
-## What the numbers actually look like
-
-In the first month after launching my first template shop, I made 12 sales at $14 each, for $168. The setup took about eight hours spread across two weekends
+1. I write a 130-word script based on a common question from Reddit or Stack Overflow.
+2. I generate the voiceover using ElevenLabs. I pick one consistent voice and save the voice settings so every video sounds the same.
+3. I create visuals using a mix of screen recordings, stock footage from Pexels, and AI-generated images from Midjourney or DALL-E.
+4. I edit in CapCut, add captions, and export in vertical format.
+5. I publish
