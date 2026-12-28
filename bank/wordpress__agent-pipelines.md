@@ -1,51 +1,35 @@
 # Agent pipelines
 
-# Agent Pipelines That Run Online Earnings on Autopilot
+# How I Built an Agent Pipeline That Runs My Online Earnings
 
-I use agent pipelines to handle the repetitive parts of my online-earning sites: finding keywords, checking competitor pages, drafting product roundups, and pushing them to affiliate links. A pipeline is just a chain of autonomous steps where one agent's output becomes the next agent's input. The output of the research agent feeds the writing agent, which feeds the publishing agent, which feeds the tracking agent.
+I stopped manually qualifying leads and built an agent pipeline instead. It is a chain of four connected agents that takes raw input from a website form, enriches it, scores it, and either books a call or sends a rejection email—all without me touching it.
 
-Here is how I build and run them.
+Here is the exact pipeline I run.
 
-## The stack I use
+## Stage 1: Intake
 
-I keep the toolbox small so I am not debugging ten different platforms at once.
+A webhook catches submissions from a Typeform. The payload hits an n8n workflow that writes the name, email, and business URL into a Google Sheet row. I use Google Sheets as the source of truth because it is easy to audit when something breaks.
 
-- **Orchestration:** n8n self-hosted on a cheap VPS. It connects the nodes and handles retries when an API times out.
-- **Search and scraping:** Serper.dev for search results, Apify for extracting page content when a site blocks simple requests.
-- **Language models:** I route simple tasks to a cheaper model and complex reasoning to a more expensive one. I do not pay premium rates for keyword extraction.
-- **State storage:** Google Sheets as the database. Each row is one project or one lead. Agents read and write to it directly.
-- **Monetization:** Stripe for payments, plus affiliate network APIs where available.
+## Stage 2: Enrichment
 
-## A pipeline I actually run
+A Python agent reads the new row, visits the business URL, and pulls the company description, estimated employee count, and tech stack. I use the Serper API for search and BeautifulSoup for scraping. If the site is unreachable, the agent marks the row "insufficient data" and stops. This keeps bad data from polluting the next stage.
 
-This is the exact flow for a niche review site that earns through affiliate commissions.
+## Stage 3: Scoring
 
-**Step 1: Opportunity detection.**  
-A trigger runs every morning. It pulls a list of seed keywords from a Sheet, sends them to Serper.dev, and saves the top ten results for each keyword. Cost is roughly $0.001 per search.
+A second agent, prompted with my ideal customer profile, scores the enriched data from 1 to 100. I weigh three factors: industry fit (40 points), company size (30 points), and tech stack compatibility (30 points). Anything above 70 moves forward. Anything below 40 gets an automated rejection email through the Gmail API. The middle range gets a follow-up question sequence.
 
-**Step 2: Competitor analysis.**  
-A second agent takes the saved URLs, scrapes the H1 tags, meta descriptions, and price mentions, and scores each page for thin content. If a page has fewer than 800 words and no comparison table, it gets flagged as an opening.
+## Stage 4: Handoff
 
-**Step 3: Content generation.**  
-For flagged opportunities, a writing agent receives the competitor data and a product brief. It drafts a 1,200-word review with pros, cons, and a buy box. I use a temperature of 0.7 so the tone stays consistent but not robotic.
+Qualified leads trigger a Calendly booking link and a Slack message to my phone. The Slack message includes the lead's score, company name, and a one-sentence summary written by the agent. I have 24 hours to confirm the call. If I do not respond, the pipeline sends a second email and moves the lead to a "cold" tab in the sheet.
 
-**Step 4: Human checkpoint.**  
-The draft lands in a Google Doc. I spend ten minutes reading it, inserting my own affiliate links, and changing one example to a real product I have tested. I do not publish raw agent output without this step.
+## The Numbers
 
-**Step 5: Publish and track.**  
-Once I move the Doc status to "Ready," n8n pushes it to WordPress via the REST API. A final agent logs the post URL, target keyword, and expected commission in the Sheet.
+I process about 300 submissions per month through this pipeline. Roughly 18 percent score above 70. Of those, about 12 percent book a call. Before the pipeline, I spent six hours a week sorting emails and copying data into spreadsheets. Now I spend about 20 minutes a week reviewing the Slack log and adjusting scoring weights.
 
-## Numbers that matter
+My monthly stack costs $89: n8n self-hosted on a small VPS, Serper API credits, and Gmail API usage. That is less than one hour of my time at my billing rate.
 
-- Scraping 50 competitor pages costs about $2.00 through Apify.
-- Drafting one article with a mid-tier model costs between $0.04 and $0.12 in tokens.
-- The full pipeline runs in under twenty minutes per keyword batch.
-- I check the Sheet every three days to see which pages are getting indexed and which affiliate links are earning.
+## The Limitation
 
-## The honest limitation
+The pipeline works only as well as the weakest input source. If a lead enters a fake URL or a website changes its structure, the enrichment agent returns blank fields, and the scoring agent guesses based on incomplete data. I check the "insufficient data" tab daily to catch these failures, but I cannot fully automate away bad inputs.
 
-Agent pipelines break when the target website changes its layout or when a search provider updates its rate limits. A scraper that worked last month can return empty selectors tomorrow. I spend roughly one afternoon per month fixing broken nodes and updating CSS selectors. If you hate maintenance, this system will frustrate you.
-
-## How to start
-
-Pick one repetitive task in your earning workflow. Build a two-agent pipeline: one agent gathers data, the second agent formats it. Run it manually first. Automate the schedule only after you have reviewed fifty outputs and trust the quality. Add more agents only when the first two are boringly reliable.
+If you are building one, start with two stages, not four. Prove the data flow works before you add scoring and handoff logic. A broken pipeline costs more time than manual work.
