@@ -5,7 +5,7 @@
   "last_run": {
     "report": 1797733484.4035747,
     "social": 1798415972.776938,
-    "article": 1798403697.9964492,
+    "article": 1798419791.3273344,
     "devto": 1798418086.9323905,
     "bluesky": 1798418086.9323905,
     "hashnode": 1798405112.2858655,
@@ -16,7 +16,7 @@
     "telegram_channel": 1798405112.2858655,
     "affiliate_deals": 1798405112.2858655,
     "telegraph": 1798397067.9050748,
-    "stars_paid_media": 1798397067.9050748,
+    "stars_paid_media": 1798420243.735877,
     "wordpress": 1798349344.0963023,
     "buttondown": 1798349344.0963023,
     "star_subscriptions": 1798342362.0475028,
@@ -30,15 +30,15 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798386129.777095
   },
-  "last_commit": "fc04c3ba50479e7c6d890f73ac4d8805b7351fa2",
+  "last_commit": "ed86b73f18c93fb9b6fcab7f6efe5d50606eb7de",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Turning Gemini\u2011driven onboarding bots into a $250\u2011monthly recurring revenue stre",
+    "topic": "\u0c2e\u0c48\u0c24\u0c4d\u0c30\u0c40 \u0c30\u0c02\u0c17\u0c3e \u0c21\u0c3e\u0c32\u0c4d\u0c2c\u0c40 \u0c38\u0c3f\u0c28\u0c3f\u0c2e\u0c3e",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "telegraph",
     "used_by": [
-      "devto",
-      "hashnode"
+      "telegraph",
+      "stars_paid_media"
     ]
   },
   "topic_blocklist": {
@@ -362,33 +362,26 @@
     "telegram_channel": []
   },
   "today": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "counts": {
-      "article": 3,
-      "social": 5,
-      "decepticon": 2,
-      "mastodon": 1
+      "article": 1,
+      "stars_paid_media": 1
     },
-    "posted": {
-      "article": 3
-    },
+    "posted": {},
     "failed": {},
     "draft": {},
-    "last_link": {},
-    "last_result_ts": {
-      "article": "2026-12-27T20:34:57Z"
-    }
+    "last_link": {}
   },
-  "heartbeat": 1798415916.5277832,
+  "heartbeat": 1798419414.5667155,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798380536.8807578,
-    "telegraph": 1798348328.7807722,
-    "stars_paid_media": 1798213378.7358007,
+    "telegraph": 1798420511.3527477,
     "bluesky": 1798417112.8035438,
     "telegram_channel": 1798257903.694978,
     "hashnode": 1798294955.276434,
     "affiliate_deals": 1798295375.2897444,
-    "devto": 1798416692.7976503
+    "devto": 1798416692.7976503,
+    "mastodon": 1798420963.7517433
   }
 }
