@@ -1,35 +1,41 @@
 # Automation side hustles
 
-# Automating Your Side Hustle Income
+# Building a Repeatable Automation Side Hustle With Make and Airtable
 
-I discovered that a well‑crafted automation pipeline can turn a modest side project into a steady revenue stream. Below is the exact workflow I built, the tools I use, and the numbers that show it works.
+The first automation I sold was a lead intake system for a local landscaping company. It took me eleven hours to build, and I charged six hundred dollars. The workflow watched their website contact form, pushed each submission into Airtable, sent a Gmail alert to the owner, posted a Slack message to their crew channel, and logged the row in a Google Sheet. The owner stopped manually copying form entries into a spreadsheet, and I had a template I could resell.
 
-## Choosing the Niche  
-I focused on providing automated data collection for local service businesses. My target list includes 15 small companies that need weekly updates on competitor pricing. I reached out with a concise proposal that highlighted the time saved and the accuracy of my scripts.
+I now run this as a side hustle. I build small, bounded automations for service businesses, charge a setup fee plus a monthly maintenance retainer, and keep my day job. Here is how I do it, with the exact tools and numbers I use.
 
-## Building the Pipeline  
+## The stack I actually use
 
-1. **Form Capture** – I created a Google Form that asks each client for the specific data points they need (e.g., product names, URLs). The form feeds directly into a Zapier trigger.  
+- **Make.com** (formerly Integromat): the scenario builder where I connect apps and set logic. I prefer it over Zapier for multi-step workflows because the operations pricing scales better for high-volume automations.
+- **Airtable**: the lightweight database that holds client records, leads, or inventory. Clients can edit it without breaking the automation.
+- **Gmail**: for sending notifications and parsing incoming emails with filters.
+- **Slack**: for real-time alerts to small teams.
+- **Google Sheets**: as a dead-letter queue for failed automation runs and for simple client dashboards.
 
-2. **Scraping Engine** – The Zapier trigger launches a Make.com scenario. Inside Make, a Python script runs on a free‑tier AWS Lambda function. The script pulls the required data from public web pages using the `requests` and `BeautifulSoup` libraries.  
+Total monthly tool cost for my own setup is under fifty dollars. Client costs vary, but most small businesses already pay for Gmail and Slack, so the only new expense is usually Make and Airtable.
 
-3. **Storage & Reporting** – The script writes the results to an Airtable base. A second Zapier step monitors Airtable for new rows and sends a formatted CSV attachment to the client’s email via Gmail.  
+## The service I sell
 
-4. **Billing Automation** – When a new row appears, a Stripe webhook creates an invoice for $200. The client receives the invoice automatically, and the payment status updates in the Airtable record.
+I do not sell "automation consulting." I sell one specific outcome: *stop doing this repetitive task manually.* Common examples I have built:
 
-## Concrete Numbers  
+- New website form submission creates an Airtable lead, notifies the salesperson by email and Slack, and adds a row to a tracking sheet.
+- Completed Stripe payment triggers a welcome email, adds the client to Airtable, and creates a Google Calendar onboarding event.
+- New Google Review posted pulls the text and rating into Airtable and sends it to the client's marketing Slack channel.
 
-- **Processing Speed** – Each Lambda execution completes in under 5 minutes and handles up to 30 data points.  
-- **Cost** – The AWS Lambda free tier covers the first 1 million requests per month; my usage stays well below that, keeping the monthly cloud cost at $5.  
-- **Revenue** – I charge $200 per client per cycle. With 8 active clients, the pipeline generates $1,600 in revenue each cycle.  
-- **Uptime** – The script runs on a schedule that checks for new form submissions every hour, resulting in near‑continuous operation.
+Each build takes me between six and fifteen hours, depending on complexity. I charge a one-time setup fee of four hundred to twelve hundred dollars, plus a monthly maintenance fee of one hundred to two hundred dollars. The retainer covers monitoring failed runs, updating connections when a client changes a form field, and minor tweaks.
 
-## Honest Limitation  
+## My build process
 
-The biggest trade‑off is the upfront time investment. Setting up the Zapier‑Make‑Lambda integration required roughly 10 hours of configuration and debugging before the first invoice could be issued. While the system runs smoothly afterward, any change in the target website layout forces a manual update to the Python selectors, temporarily halting the pipeline.
+Step one: find a boring, repeated digital task. The best candidates happen at least weekly, involve moving data between two or more apps, and do not require human judgment for every record. If a human has to read an email and decide what to do, that is not a good first automation.
 
-## Why It Works  
+Step two: document the manual version. I record my screen doing the task once, then write down every click, copy-paste, and decision point. This becomes the map for the Make scenario.
 
-The automation eliminates manual data entry, reduces error rates to under 2 %, and provides clients with a predictable deliverable. Because the workflow is serverless, I can scale by adding more clients without increasing my own workload; each new client simply adds another form and a corresponding Zap.
+Step three: choose the trigger. Usually it is a new form submission, a new row in a spreadsheet, or an email with a specific subject line. I avoid triggers that depend on a human remembering to click a button.
 
-If you’re ready to implement a similar side hustle, start by mapping the exact data points your potential clients need, then prototype a single Zap that moves that data to a storage service. Once the prototype proves reliable, replicate the pattern for additional clients and let the automation handle the heavy lifting.
+Step four: build the scenario in Make. I start with one app module, test it, then add the next module. I never build a ten-step scenario all at once. If module four fails, I want to know whether modules one through three worked.
+
+Step five: add error handling. Make has break and ignore directives for modules. I route failed runs to a Google Sheet so I can see what broke without digging through execution logs. Clients do not see errors; they see a clean system.
+
+Step six: handoff and document. I record a five-minute Loom-style video showing the client how the automation works and where to find the data.
