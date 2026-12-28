@@ -1,64 +1,79 @@
 # Freelancing with AI agents
 
-# How I Freelance Using AI Agents
+# Freelancing With AI Agents: A Practical System That Keeps Me Accountable
 
-I stopped bidding on data entry jobs. Not because the work disappeared, but because I stopped doing it manually. Instead, I build small AI agents that handle the repetitive parts of client projects, then I review the output and deliver it as my own.
+I run a small freelance practice building automations, site fixes, and data cleanup. AI agents changed my output, but not in the “press a button and get money” way. The useful version is narrower: an agent is a fast junior operator that can read files, call tools, draft changes, and stop for review. My job is to define the task, constrain the environment, verify the result, and own the client conversation.
 
-An AI agent, in my practice, is a piece of software that receives a goal, breaks it into steps, and uses tools—APIs, databases, web scrapers, or document parsers—to complete those steps without me clicking every button. I am not selling "AI" to clients. I am selling finished work: research reports, cleaned spreadsheets, draft social campaigns, or code scaffolds. The agent is just how I produce it faster.
+## What I Actually Sell
 
-Here is the workflow I use, with the tools and numbers I actually work with.
+I do not sell “AI.” I sell finished outcomes with a clear acceptance criteria list. Three offers pay consistently:
 
-## 1. Pick a repeatable task with rigid inputs and outputs
+1. **Website audit and repair package** — $900 to $1,800  
+   Scope: crawl a 15 to 40 page site, identify broken links, slow pages, form failures, accessibility issues, and produce a prioritized fix list. If the client wants fixes, I quote separately.
 
-I only automate tasks where I can define success clearly. A bad candidate is "write me a brand strategy." A good candidate is "take this list of 200 company domains, find the marketing decision-maker at each, verify their email, and output a CSV."
+2. **Data cleanup and migration** — $500 to $2,500  
+   Scope: normalize CSV or spreadsheet exports, remove duplicates, standardize phone numbers and dates, flag suspicious rows, and load into the client’s CRM or database.
 
-When I started, I chose lead research. Manual work took me about four hours per 50 leads. I built an agent that does the same batch in roughly eight minutes.
+3. **Content repurposing** — $300 to $900 per batch  
+   Scope: turn one long article or webinar transcript into 8 to 12 short posts, email snippets, and a FAQ page, all in the client’s voice.
 
-## 2. Map the manual steps before automating anything
+The agent helps with volume. The client pays for judgment.
 
-Before I touch code, I write down exactly what I do as a human:
+## My Operating Rule
 
-- Open the client spreadsheet
-- Visit each company website
-- Find the "About" or "Team" page
-- Identify the marketing lead
-- Search for their email pattern
-- Paste results into a clean sheet
+The agent never touches production directly. It works in a sandbox, returns a diff or draft, and waits for approval. This one rule prevents most expensive mistakes.
 
-If I cannot write those steps in plain language, I cannot automate them. The agent is just a faster version of that same checklist.
+My standard stack:
 
-## 3. Build the agent with a visual orchestration tool
+- A coding agent for repository work
+- Playwright for browser checks and screenshots
+- GitHub for version control and pull requests
+- A test runner for automated checks
+- A spreadsheet tool for data inspection
+- A notes file for client-specific style and constraints
 
-I use n8n for most of my agent builds. It lets me connect HTTP requests, AI models, and data transformations without writing a custom backend for every client.
+I keep a `PROJECT_RULES.md` file in every repo or project folder. It includes:
 
-My typical stack for a freelance project looks like this:
+- Allowed commands
+- Files the agent may edit
+- Files it must not touch
+- Required tests before completion
+- Client tone examples
+- Naming conventions
+- Known pitfalls
 
-- **n8n**: workflow orchestration and scheduling
-- **OpenAI or Anthropic API**: reasoning and drafting
-- **Pinecone or Weaviate**: vector storage if the agent needs to remember client context across jobs
-- **Apify or Browserless**: web scraping when the data is behind a website
-- **Google Sheets or Airtable**: final output delivery
+A vague prompt like “fix the site” creates vague work. A task file with exact scope creates reviewable work.
 
-For the lead research agent, the flow is:
+## Workflow for a Website Audit
 
-1. Read a row from Google Sheets
-2. Scrape the company domain
-3. Send the page text to an LLM with a prompt: "Find the marketing director. Output only name and role."
-4. Use a second LLM call to guess and verify the email format
-5. Write the result back to a new sheet row
-6. Pause and send me a Slack notification for approval
+Here is the process I use for a typical site audit.
 
-The whole build took me about six hours the first time. Now I clone the workflow for new clients in under an hour.
+### 1. Intake and scope lock
 
-## 4. Add a human approval step before delivery
+I ask the client for:
 
-I never let an agent send work directly to a client. Every output lands in a review queue first. I check for hallucinated names, wrong email formats, or scraped data that looks right but is actually from a competitor's site.
+- Primary domain
+- Three most important user journeys
+- Login test account if needed
+- Any pages excluded from review
+- Preferred report format
 
-This review step takes me 10 to 15 minutes per batch. Without it, I would spend more time fixing mistakes than I saved by automating.
+I write the acceptance criteria before touching the site. Example:
 
-## 5. Price by outcome, not by hour
+- Every internal link returns a 2xx or intentional redirect
+- Contact form submits successfully in desktop and mobile views
+- Largest Contentful Paint under 2.5 seconds on the top five landing pages
+- No console errors on the three main user journeys
+- Report includes screenshot evidence for every issue
 
-When I charged hourly, automation hurt my income. Finishing in eight minutes that used to take four hours meant less money. Now I price by project.
+### 2. Agent pass
 
-- Lead research batch of 50 verified prospects: $300
-- Blog-to-social repurposing agent (one article into five platform
+I give the agent a task like:
+
+> Crawl the listed URLs. Check status codes, redirect chains, page weight, console errors, and form behavior. Save screenshots for failures. Do not change any files. Produce `audit.md` with issue, evidence, severity, and recommended fix.
+
+The agent can inspect and document. It cannot deploy.
+
+### 3. Human review
+
+I review the full output, not just
