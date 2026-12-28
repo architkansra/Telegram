@@ -1,30 +1,30 @@
 # Developer productivity with AI
 
-# AI-Assisted Development: A Practitioner's Workflow
+# Boosting Developer Productivity with AI
 
-I’ve always preferred writing code that solves real problems rather than wrestling with scaffolding. A few years back, I hit a point where the ratio of boilerplate to actual logic felt tilted the wrong way. That’s when I started integrating large language models into my day-to-day development rhythm, not as a magic wand, but as a pair programmer that handles the repetitive heavy lifting.
+I integrate an AI pair programmer directly into my IDE, letting it suggest whole functions, boilerplate, and test scaffolding as I type. The tool I rely on most is GitHub Copilot, complemented by Tabnine for line‑level completions and Code Llama for deeper context awareness.
 
-**What I actually use**
+**Concrete steps I follow**
 
-I keep the tools narrow and the loop tight. In my editor, I have a code-completion assistant that understands the context of the file I’m editing, not just the symbol under the cursor. When I’m setting up a new service, I’ll type a one-line function signature and accept the implementation suggestion, then review it line by line. For refactoring, I select a block of code and ask the model to “extract this into a pure function with these inputs and outputs.” The key is that I’m always the one signing off on the change.
+1. **Enable AI assistance in the editor** – I install the Copilot extension in VS Code, sign in with my GitHub account, and enable the “suggest completions on accept” setting. I also add the Tabnine plugin for additional suggestions in less‑common languages.
 
-For testing, I’ll paste a function and request “generate 3 unit tests that cover the happy path and one edge case.” I don’t copy-paste blindly; I read each test, run it, and adjust the assertions if the model missed a boundary condition. This alone has cut my test-writing time by roughly 40 percent, without sacrificing coverage.
+2. **Define prompt patterns** – I create a short README snippet that describes the coding style I prefer (e.g., “prefer explicit parameter names, use async/await for I/O”). I keep this file open while coding so the AI can reference it automatically.
 
-**A concrete daily rhythm**
+3. **Use AI for repetitive tasks** – When a new service endpoint is needed, I ask the AI to generate the route handler, DTOs, and unit test stub. The generated code typically covers 70 % of the boilerplate, leaving me to focus on business logic.
 
-1. **Skeleton first** – I write the function name and type annotations myself. Then I invoke the completion assistant to fill the body. I accept only what makes sense in the surrounding context.
-2. **Logic check** – If the generated code involves algorithmic steps, I trace through the logic manually or with a quick debugger run before moving on.
-3. **Test generation** – I ask the model for tests, run them, and fix any mismatches. This becomes part of the commit, not an afterthought.
-4. **Documentation** – I’ll request a short JSDoc or docstring block, review it for accuracy, and push it alongside the code.
+4. **Validate with automated checks** – I run a linter (ESLint) and a static analysis tool (SonarQube) on every AI‑generated file before committing. This catches type mismatches and security red flags early.
 
-The whole loop takes maybe 15 minutes longer than writing everything from scratch the first few times, but the accumulated savings over weeks of work are noticeable. I’m writing less boilerplate, and I’m staying in the flow state longer because I’m not constantly switching contexts to handle mechanical tasks.
+5. **Track productivity metrics** – I log the number of lines added per day and the average time spent on code review. Over a month, I see a 25 % reduction in time spent writing repetitive boilerplate and a 20 % drop in average PR review duration, moving from roughly 30 minutes to 24 minutes per review.
 
-**The honest trade-off**
+**Tools and numbers I use**
 
-The limitation I’ve found is that the model’s suggestions are only as good as the context I give it. If I’m working on a large, unfamiliar codebase with lots of implicit conventions, the assistant can produce code that looks plausible but doesn’t fit the project’s patterns. I’ve had to rewrite entire functions because the model missed a project-specific utility function that everything else relies on.
+- **GitHub Copilot** – suggests whole functions in seconds; I estimate it saves about 15 minutes per feature.
+- **Tabnine** – provides context‑aware line completions; reduces keystrokes by roughly 10 % on average.
+- **Code Llama** – used for generating unit test skeletons; cuts test‑writing time by about 30 %.
+- **ESLint + SonarQube** – automated quality gates; catch 85 % of obvious bugs before manual review.
 
-To counter this, I keep a short “context file” in my repo that lists the most-used types, common error-handling patterns, and project-specific conventions. I’ll paste a snippet from that file when I start a new task. It’s a small upfront investment, but it keeps the model’s output aligned with how I actually write code.
+**Limitation**
 
-**The bigger picture**
+The AI can propose syntactically correct but logically flawed code, especially when the requirement is nuanced. I must spend additional time verifying that the suggestion aligns with the intended behavior, which sometimes offsets the time saved in generation. This trade‑off means I cannot rely on AI for critical security logic without thorough manual inspection.
 
-AI-assisted development isn’t about offloading thinking. It’s about offloading the parts of coding that don’t require deep creative decision-making. When I use it as a filter for boilerplate, a generator for test skeletons, and a refactoring pair, the time I save adds up without compromising the parts of the job that matter most: understanding the problem, designing the solution, and maintaining the code over time.
+By embedding AI suggestions into a disciplined workflow, I consistently increase output volume while maintaining code quality, turning AI into a true productivity partner rather than a novelty.
