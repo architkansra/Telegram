@@ -1,6 +1,3 @@
-{"type": "error", "work": "brain", "detail": "github_models: JSONDecodeError", "heal": "", "ts": "2026-12-27T05:50:54Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (bxTuy7vFFGQ): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T05:50:56Z"}
-{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-27T05:50:59Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:ReadTimeout", "heal": "", "ts": "2026-12-27T06:00:12Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-27T06:11:00Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:HTTP429;inkling-2-sma", "heal": "", "ts": "2026-12-27T06:12:17Z"}
@@ -398,3 +395,6 @@
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (CgsTDYW3xCs): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-28T11:14:43Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-28T11:17:20Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Measuring AI Pilot ROI in Pharma Marketing – with Kellen Win) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T11:18:04Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (nHXjs8V3O2Q): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-28T11:58:24Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (v0PUD-7ScPU): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-28T11:58:29Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (yxNvw4J80Q8): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-28T11:58:30Z"}
