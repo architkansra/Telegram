@@ -1,54 +1,37 @@
 # Earning motivation design
 
-# How I Design Pinterest Pins That Drive Earning Motivation
+# Designing Pinterest Pins That Sustain Earning Motivation
 
-I design Pinterest pins for an automated online-earning system. The goal of each pin is not to collect likes. It is to make someone believe earning is possible for them, then click through to start.
+I run an automated online-earning system that funnels Pinterest traffic into a landing page and email sequence. For the first six months, my pins got impressions but almost no clicks. I fixed it when I stopped treating design as decoration and started treating it as motivation engineering. A pin for an earning offer has one job: make the viewer believe the result is possible for them, then click before they scroll past.
 
-Here is the exact workflow I use, including the tools, dimensions, and trade-offs I have learned.
+## The Motivation Layer in Pin Design
 
-## The Core Design Principle
+Earning motivation lives in the gap between the viewer’s current situation and the promised outcome. On Pinterest, that gap has to close visually within two seconds. I use three design levers to widen that belief:
 
-Pinterest is a search-and-discovery engine. People arrive with intent, not just boredom. A pin about earning motivation must do three things in under three seconds:
+**Contrast and color.** High-contrast color pairs signal urgency without looking like a clearance ad. My best-performing combinations are navy with yellow, charcoal with orange, and forest green with white. Pastel palettes work for lifestyle niches, but for earning offers they read as low-stakes. I keep the primary action color reserved for the call-to-action button only, so the eye has one place to land.
 
-1. Show a specific financial outcome.
-2. Prove it is attainable.
-3. Tell the viewer what to do next.
+**Typography hierarchy.** The main hook uses a bold, condensed sans-serif at roughly 90 to 110 points on a 1000 x 1500 pin. Supporting benefit text sits at 45 to 60 points in a lighter weight. I never use script fonts for the headline. Legibility on mobile scroll determines whether the design survives the feed.
 
-If any of those three elements is missing, the scroll continues.
+**Imagery that matches the promise.** I use workspace photography—laptop, notebook, coffee cup, clean desk—because it implies the earning activity without showing a fake luxury car. When I include earnings screenshots, I blur account names and transaction IDs but leave the dollar amount visible. Partial proof builds more trust than full exposure, which often looks staged.
 
-## Tools and Specifications I Use
+## My Pin Production Workflow
 
-- **Canvas size:** 1000 × 1500 pixels (2:3 vertical ratio). This is the standard Pinterest pin dimension that performs best in feeds and search results.
-- **Design tool:** Canva Pro for templates and brand kits, remove.bg for isolating product screenshots or dashboard cutouts, and Unsplash or Pexels for background photography.
-- **Fonts:** Montserrat for bold headlines, Lora or Open Sans for supporting text. I never use more than two font families on a single pin.
-- **Color palette:** One dark neutral for body text (#2D3436), one high-contrast accent for call-to-action buttons (#FF6B6B or #06D6A0), and a light background (#FFFFFF or #F7F9FC).
-- **Export:** PNG, compressed to under 1 MB so it uploads quickly and displays clearly on mobile.
+Every pin follows the same steps so I can batch-produce them without losing quality.
 
-## My Step-by-Step Process
+**Step 1: Set the canvas.** I open Canva Pro and create a custom design at 1000 x 1500 pixels. This 2:3 ratio is the Pinterest standard for vertical pins. I also export a 1000 x 1000 square version for idea pins, but the vertical pin is the primary traffic driver.
 
-**Step 1: Pick one earning outcome.**  
-I do not design pins around vague ideas like "make money online." I pick a concrete result, such as "$500 per week with automated emails" or "$100/day from digital templates." Specific numbers create credibility.
+**Step 2: Build the background.** I apply a subtle gradient or a desaturated workspace photo at 30 to 40 percent opacity. The background must not compete with the text. If I use a photo, I run it through Remove.bg to isolate an object—usually a laptop or notebook—and place it off-center to the left or right.
 
-**Step 2: Choose the hero visual.**  
-I use either a clean screenshot of an earnings dashboard, a photo of a laptop workspace, or a simple gradient background with a floating device mockup. I avoid generic stock photos of people shaking hands or holding cash; they look like advertisements and get ignored.
+**Step 3: Lay out the copy block.** I follow a left-aligned or centered block depending on the image weight. The top third holds the hook. The middle holds the primary benefit. The bottom third holds a button-shaped CTA with an arrow. I keep the total word count under twenty-five words. More text kills the scroll-stop.
 
-**Step 3: Write the headline.**  
-The headline sits at the top third of the pin in 60–80 pt type. It leads with the benefit, not the system name.
+**Step 4: Add the trust element.** I place a small earnings snippet or an “income proof” badge near the bottom, above the CTA. It sits at about 30 to 40 points, large enough to read on a phone screen but small enough to stay secondary.
 
-Examples:
-- "Earn $500/Week With Automated Emails"
-- "Build Passive Income While You Sleep"
-- "Make $100/Day Selling Digital Templates"
+**Step 5: Export and upload.** I export as PNG at 2x compression for upload speed. I upload directly to Pinterest through the native scheduler, attach the destination link to the automated landing page, and add five to eight keyword-rich board tags. I never leave the description blank.
 
-**Step 4: Add a trust element.**  
-Below the headline, I place a small badge or line of text such as "Real student results" or "Dashboard screenshot included." This is smaller, around 30–36 pt, and sits in a contrasting color box so it does not compete with the headline.
+## Copy That Drives Clicks
 
-**Step 5: Add the call-to-action button.**  
-I draw a rounded rectangle in the accent color and place white text inside: "Get the System," "See How It Works," or "Start Earning." The button sits in the lower third of the pin where the eye naturally lands.
+Design gets the eye; copy gets the click. My headline formula for earning pins is:
 
-**Step 6: Upload with searchable metadata.**  
-On Pinterest, I write a title and description using evergreen keywords related to automated income, passive earnings, and work-from-home systems. I do not chase seasonal trends; I use terms people search for year-round.
+[Specific dollar amount] + [Source or method] + [Audience qualifier]
 
-## One Honest Limitation
-
-A beautifully designed pin cannot fix a weak offer. If the landing page or automated system does not deliver on the promise shown in the pin, clicks will not convert into earnings.
+Examples
