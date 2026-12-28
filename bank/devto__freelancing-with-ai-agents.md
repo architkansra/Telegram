@@ -1,37 +1,60 @@
 # Freelancing with AI agents
 
-# How I Freelance with AI Agents (and What I Charge)
+# How I Ship Freelance Projects 4x Faster Using AI Agents (Without Losing Clients)
 
-Most freelancers I talk to fall into one of two camps. Either they refuse to use coding agents at all, calling it cheating, or they let the agent drive and ship whatever it produces. I sit in the middle, and that middle is where the money is. The agent drafts. I own the architecture, the constraints, and the review. The client pays for an outcome, not for keystrokes.
+I've been freelancing full-stack web work for about six years. About eighteen months ago I started letting AI agents handle the repetitive mechanical parts of my workflow, and my throughput roughly quadrupled. That sounds like marketing copy, but I have invoices to back it up. Here's what actually changed.
 
-Here is the workflow I actually bill around, the numbers I charge, and the one trade-off I have not been able to engineer away.
+## The Setup: What "AI Agent" Means in My Workflow
 
-## The stack I bill around
+I'm not talking about chatting with a chatbot. I mean agents that can execute multi-step tasks against my codebase: read files, write files, run tests, hit APIs, iterate. Tools like Claude Code, Cursor's agent mode, and Aider fall into this category. The distinction matters because the productivity gain comes from *autonomous execution with verification*, not from getting suggestions I still have to copy-paste.
 
-I keep the toolset small so I can switch between projects without relearning anything.
+My stack: Next.js (App Router), TypeScript, Prisma, PostgreSQL, deployed on Vercel. Most projects are either SaaS dashboards or marketing sites with a CMS backend. I bill hourly at $95/hr, mostly through a mix of direct clients and two agencies that subcontract to me.
 
-- **Cursor** for interactive editing inside a familiar IDE. Good for small features, bug fixes, and anything where I want to see the diff as it happens.
-- **Claude Code** for multi-file refactors, scaffolding a new service, or turning a written spec into a working skeleton across a repository.
-- **Aider** for fast command-line patches when I am already in a terminal and do not want to leave it.
+## Where the 4x Actually Comes From
 
-I do not mention "AI" in proposals. Clients are paying for a working product, a deadline, and someone accountable when it breaks. The tooling is my business, not theirs. If a client asks, I answer honestly, but I have never had a proposal rejected for using an agent, and I have never had one accepted because I advertised one.
+Let me break down a typical 40-hour project before and after.
 
-## A typical engagement
+**Before (March-ish of my transition):** A dashboard with auth, CRUD for 4 resources, a chart page, and a settings page. ~38-42 hours. Roughly: 6 hours scaffolding, 12 hours CRUD, 8 hours UI polish, 6 hours auth/integration, 4 hours bugs, 2 hours deploy.
 
-A small web app that used to take me two solid weeks of solo work now takes four to five days. The shape of the work changed more than the amount of it.
+**After:** Same scope, 9-11 hours. Here's where time went:
 
-1. **Scope and spec, by hand.** I write the spec myself. Routes, data model, edge cases, failure modes. This is the part the agent cannot do well, because it requires understanding what the client actually needs, which is usually not what they asked for.
-2. **Scaffold with the agent.** I feed the spec to Claude Code and let it build the skeleton: project structure, routing, models, a first pass at the UI. I watch the diff, not the screen.
-3. **Tests before features.** I have the agent write the test suite against the spec before it writes more implementation code. This single step catches more hallucinated APIs than anything else.
-4. **Line-by-line review.** Every diff gets read. Not skimmed. Read.
-5. **Deploy and hand over.** I handle deployment, environment variables, and the runbook. The agent never touches production credentials.
+- Scaffolding: 20 min. Agent generates the Next.js structure, Prisma schema from my spec, migration, seed file. I review.
+- CRUD: ~2 hours. I write one resource by hand as the pattern, then prompt the agent: "Replicate the pattern in /app/api/users for /products, /orders, /invoices. Keep validation zod. Match error shapes." It does it. I review diffs.
+- UI polish: 4 hours. This is where I still spend real time because taste can't be delegated.
+- Auth/integration: 1 hour. Clerk setup is mostly config now; agent wires env vars and middleware.
+- Bugs: 1.5 hours. Fewer bugs overall, but the ones that exist are weirder.
+- Deploy: 30 min.
 
-I charge flat project fees for this kind of work: typically between two thousand five hundred and six thousand dollars for a small app, depending on integrations and data complexity. Hourly billing and agents do not mix. If the agent makes me faster, hourly billing punishes me for being efficient. Flat fees reward the outcome and keep the incentive aligned.
+So the win isn't "AI writes code." It's that the 60% of work that was mechanical (scaffolding, replication, boilerplate) collapses, and I spend my hours on the 40% that requires judgment.
 
-## Where I refuse to use agents
+## The Workflow That Keeps Quality High
 
-Three categories stay manual, no exceptions.
+The trap is moving fast and breaking things for clients who are paying for reliability. Three practices kept my bug rate flat or lower:
 
-- **Stateful data migrations.** Moving production data between schemas is irreversible work. An agent can write the migration script, but I write the rollback and run it against a copy of production myself.
-- **Anything touching payments.** Stripe webhooks, PCI-adjacent flows, refund logic. The cost of one hallucinated edge case is a chargeback or worse.
--
+**1. Spec first, code second.** I write a 200-400 word spec in markdown before touching the agent. Endpoints, data shapes, edge cases. "User can archive an order only if status is 'draft'." The agent gets this as context. Vague prompts produce vague code.
+
+**2. One agent, one task.** I don't ask it to "build the settings page." I ask: "Add a PATCH /api/settings endpoint that accepts {theme, notifications, language}, validates with zod, persists via prisma.settings.update, returns the updated row." Then separately: "Build the form in /app/settings/page.tsx consuming that endpoint, with loading and error states." Smaller scope = reviewable diffs.
+
+**3. Tests before merge.** I have the agent write Playwright e2e tests for the happy path and one failure path per feature. If tests pass and I can read the diff in under 3 minutes, I merge. If the diff is longer than ~300 lines, I split the task.
+
+**Tooling specifics:** Claude Code for terminal-driven work, Cursor for in-editor refactors, Aider when I'm offline (local model fallback). I keep a `.cursorrules` / `CLAUDE.md` file per project with conventions: "Use server actions for mutations. Prefer shadcn/ui. Error toasts via sonner. Never use `any`." This file is the single biggest quality lever.
+
+## Pricing: The Honest Part
+
+I kept my hourly rate and took on more clients. I could've raised rates. I didn't, mostly because I wanted volume data first. After 14 months I have enough to say: my effective hourly went up (same rate, fewer hours per project), client satisfaction stayed at 4.9/5, and revision requests dropped about 30%.
+
+The trade-off I promised: **I spend more time reviewing than I used to spend writing.** Reviewing is a different cognitive load. Some days I'd rather just write the code. Also, agent-generated code has a subtle "sameness" — it gravitates toward common patterns, which is fine until a client wants something genuinely unusual, at which point I'm slower than before because I have to fight the agent's defaults.
+
+## Numbers, Concretely
+
+- Avg project size: 35-50 hours of "traditional" estimate
+- Actual hours now: 9-14
+- Monthly revenue: ~$14k (up from ~$6k, same hours worked, more projects)
+- Revision rate: down ~30%
+- One client churned specifically because turnaround was "too fast to trust" — yes, really
+
+## If You're Starting
+
+Don't automate your whole workflow at once. Pick one repetitive task type (for me it was CRUD replication) and agent-ify just that. Measure hours for 3 projects. Then expand. And keep a "what the agent got wrong" log — mine has 40 entries and it's the most valuable doc in my repo.
+
+The leverage is real, but it's leverage on *mechanical* work, not on thinking. Clients still hire me for judgment. That part hasn't changed and probably won't.
