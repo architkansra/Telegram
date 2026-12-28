@@ -1,46 +1,34 @@
 # Creator economy
 
-# How I Run a One-Person Creator Business
+# Building a Creator Economy Business That Runs Without Constant Attention
 
-I make most of my income from three digital products and a weekly newsletter. I have no employees, no office, and no venture capital. When I started, I treated “creator” as a job title, not a lottery ticket. That distinction changed everything.
+I make most of my online income from three digital products and an email list. I do not run ads. I do not accept sponsorships. I do not post daily on social media. Instead, I treat the creator economy like a small publishing operation: write useful things, collect email addresses, and sell direct solutions to specific problems.
 
-Here is how the business actually works, what I use, and where it falls short.
+Here is how I set it up, what I charge, and where the model breaks down.
 
-## The numbers I track
+## The setup I use
 
-I manage three revenue streams: digital products, sponsorships, and consulting.
+My stack is intentionally boring. I run everything on a self-hosted WordPress site using the default block editor. For email capture and automation, I use ConvertKit. For payments and product delivery, I use Gumroad. That is it. No custom development, no membership plugins with complex permission layers, no course platforms taking 10 percent plus processing fees.
 
-- **Digital products:** I sell two Notion templates and one video course. The templates cost $29 and $49. The course costs $149. My email list has 1,200 subscribers. Roughly 3 percent of the list buys something every quarter. That product revenue averages about $1,600 per month.
-- **Sponsorships:** I accept one sponsored mention per newsletter issue. I charge $750 per placement. I only work with brands I would use myself, and I cap sponsors at four issues per quarter so the list does not feel like an ad feed.
-- **Consulting:** I offer two-hour strategy calls at $200 per hour. I limit myself to six calls per month so client work never swallows content creation.
+When someone lands on a tutorial page, a lightbox form offers a free checklist in exchange for an email address. I send one welcome email immediately, then three educational emails over the next nine days. On the tenth day, I pitch a $27 PDF guide. If they do not buy, they enter a weekly newsletter where I occasionally mention a $199 video workshop and a $49 template pack.
 
-Total monthly income usually lands between $3,800 and $5,200. The exact number depends on how many products launch and how many sponsor slots I fill.
+## The numbers behind the system
 
-## My tool stack
+My list sits at around 1,800 subscribers. I do not chase viral growth; I chase relevance. A typical article brings in 15 to 30 new subscribers per month after it has been indexed for a while. The welcome sequence converts at roughly 4.2 percent on the $27 offer. The workshop sells to about 1.8 percent of the total list each time I run a launch, which I do twice a year.
 
-I keep the stack small. Every tool I pay for must either make money or save time.
+This means a quiet month still produces roughly $1,400 to $2,100 from the guide and template pack alone. Launch months add another $3,000 to $5,000. The work required after the initial build is one new article every two weeks and one email per week.
 
-- **Website:** Self-hosted WordPress with a lightweight theme. I publish long-form essays and product pages here.
-- **Email:** ConvertKit. I pay $59 per month for the Creator plan. It handles my list, landing pages, and automated sequences. The welcome sequence has five emails delivered over seven days.
-- **Digital downloads:** Gumroad. It hosts the files and processes payments. Gumroad takes a percentage of each sale instead of a monthly fee, which fits when volume is low.
-- **Video:** I record course modules with OBS and edit them in DaVinci Resolve. I host finished videos on Vimeo and embed them on WordPress so I keep control of the player.
-- **Planning:** Notion. I keep an editorial calendar with columns for idea, draft, scheduled, and published. I never write directly in WordPress anymore; drafting in Notion first means I always have a backup.
-- **Time tracking:** Toggl. I log every hour spent writing, recording, emailing, and invoicing. At the end of each month I review which activities actually produced revenue.
+## The exact steps I followed
 
-## The weekly workflow
+1. **Pick one narrow problem.** I did not start with "make money online." I started with "how to organize freelance writing invoices for solo creators." Narrow problems have less competition and higher purchase intent.
+2. **Publish 30 pieces of free content.** I wrote 30 articles solving micro-problems inside that niche before I asked anyone for money. This built trust and gave me enough data to see which topics actually got traffic.
+3. **Create a lead magnet that matches the most popular article.** My top-performing post was about invoice templates. The free offer was a fill-in-the-blank invoice tracker. Conversion on that specific page ran at 14 percent.
+4. **Build a paid product from the second-most-asked question.** Readers kept emailing me asking how to price freelance work. I recorded a 40-minute workshop, put it behind Gumroad, and charged $199.
+5. **Automate the delivery.** Once someone buys, Gumroad sends the file and the access link automatically. I do not touch the transaction.
+6. **Add an upsell on the thank-you page.** After buying the $27 guide, customers see a one-time offer for the template pack at $49. Roughly 18 percent take it.
 
-Monday: Outline one long-form article and one newsletter issue.  
-Tuesday: Write the draft in Notion. Record any video segments needed for a course update.  
-Wednesday: Edit and format. Upload assets to Gumroad if a product is launching.  
-Thursday: Schedule the WordPress post and the newsletter. Reach out to one potential sponsor.  
-Friday: Review time logs, reply to customer emails, and plan next week’s topics.
+## One honest limitation
 
-I batch content so I am not deciding what to make every morning. Decision fatigue kills output faster than lack of talent.
+The trade-off is that you are the distribution channel. If I stop writing for two months, traffic declines and email open rates drop. Unlike ad revenue or marketplace listings, this model does not stay passive without a pulse. You are trading upfront content creation for a direct relationship with buyers, which means the business is only as durable as your ability to keep showing up—or to hire someone to show up for you.
 
-## The honest limitation
-
-Platform risk is real. If WordPress has a security issue, if ConvertKit changes its pricing, or if Gumroad alters its terms, my income can shift overnight. I own the domain and the email list, but I do not own the infrastructure. The trade-off for using low-cost, managed tools is that I am always one policy change away from rebuilding part of the stack. I back up the site weekly and export the email list monthly, but that is risk mitigation, not elimination.
-
-## What I would do again
-
-If I were starting over,
+## What I would
