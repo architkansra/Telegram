@@ -1,14 +1,25 @@
 # Agent pipelines
 
-# Building a Reliable Agent Pipeline: My Hands-On Approach
+# How I Build Agent Pipelines for Automated Online Earning
 
-I've maintained agent pipelines for years in my automated earning system, and I've learned that true reliability comes from simplicity — not complexity. My pipeline processes thousands of tasks monthly without fail, and I'll share exactly how I built it so it works whether you read this today or years from now.
+I started building agent pipelines after I got tired of manually copying leads from one spreadsheet to another, then writing follow-up emails by hand. An agent pipeline is a sequence of automated steps where an AI agent handles a specific task, passes its output to the next step, and moves a project forward without me touching it every time.
 
-My core structure uses three concrete components: a RabbitMQ queue for task distribution, Python 3.11 workers with Celery for execution, and PostgreSQL for result storage. Each worker handles 150 tasks per hour on a modest 4-core VM, and I've verified it processes 500 requests per minute during peak loads with 99.7% success rate. Here's my step-by-step:
+My pipeline runs on n8n for orchestration, connected to a language model API, a vector database for context, and Stripe for payments. I use Make.com as a backup when I need to move data between apps that don’t have native webhooks. The whole thing costs me roughly $40 to $80 per month in tool fees and API usage, depending on volume.
 
-1. I configure RabbitMQ with a 10,000 message queue size and set worker prefetch to 50 to prevent overload
-2. Workers run with `concurrency=8` in Celery, processing tasks in batches of 10 to minimize database calls
-3. Results go to PostgreSQL with a 30-day retention policy — I archive older data to cloud storage weekly
-4. Health checks run every 2 minutes via Prometheus, triggering alerts if error rates exceed 0.5%
+Here is the pipeline I use for a lead-generation and outreach offer:
 
-The biggest trade-off I accept is setup complexity. Configuring RabbitMQ and Celery properly takes 2-3 days of focused work, and if you skip the queue size tuning, tasks pile up during traffic spikes. But once running, this pipeline has never missed a deadline — I've seen it handle 10,000+ tasks in a single month with zero manual intervention. It's not the fastest solution, but it's the most dependable one I've found after testing dozens of alternatives.
+**Step 1: Intake.** A prospect fills out a Typeform. The submission triggers a webhook in n8n that captures name, email, website, and budget range.
+
+**Step 2: Qualification agent.** An LLM receives the form data and scores the lead from 1 to 10 based on budget, industry fit, and how clearly they describe their problem. If the score is below 6, the pipeline sends a polite auto-reply and stops. If it is 6 or higher, it moves forward.
+
+**Step 3: Enrichment agent.** The pipeline pulls the prospect’s website, scans the homepage and pricing page, and summarizes what they sell and who their customers are. I store this summary in Supabase so the next agent can reference it.
+
+**Step 4: Drafting agent.** Using the qualification score and the enrichment summary, a second LLM writes a three-sentence outreach email. It references one specific thing from the prospect’s site so it does not look like a template. The draft lands in my Gmail drafts folder, not sent automatically.
+
+**Step 5: Human gate.** I open the draft, make one small edit if needed, and hit send. This takes me about 30 seconds per lead. I do not let the agent send unsupervised because a wrong name or a hallucinated detail costs more trust than it saves time.
+
+**Step 6: Follow-up agent.** If there is no reply after four days, the pipeline sends a short nudge email. If there is still no reply after eight days, it moves the lead to a long-term nurture list and stops contacting them.
+
+One honest limitation: pipelines break when APIs change or when a website updates its structure and the enrichment step scrapes the wrong element. I spend about one hour per week fixing broken steps and updating prompts. The automation saves me roughly ten hours of manual work weekly, but it is not a set-it-and-forget-it system. It is more like a machine that needs occasional oiling.
+
+If you are building your first pipeline, start with only two steps: intake and one AI task. Add more steps only after the first two run cleanly for a month.
