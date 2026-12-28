@@ -1,91 +1,68 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: My $0 Stack for Repetitive Tasks
+# Zero-Cost Automation: How I Run Workflows Without Paying a Monthly Fee
 
-I used to pay $29 a month for a workflow tool that connected two apps. After the third price increase, I rebuilt the same automation for zero dollars. It took one weekend and has run unattended ever since.
+I built my first automated workflow because I was tired of checking the same webpage every morning to see if a product was back in stock. I wrote a fifteen-line Python script, set it to run on a schedule, and had it send me a Telegram message when the page changed. It has run for years without me paying for a single automation platform.
 
-Here is the exact stack I use, what it costs, and how to put it together.
+Zero-cost automation means stitching together free tiers, self-hosted tools, and open-source software so that repetitive tasks run on their own. It does not mean using a "free trial" that expires after fourteen days. It means designing the system so the ongoing cost stays at zero.
 
-## The tools I actually run
+## The stack I use
 
-I combine four free services. None require a credit card to start.
+I rely on four categories of tools, and I keep the list short so I do not spend more time managing the automation than the task saves me.
 
-| Tool | What it does for me | Free limit |
-|------|---------------------|------------|
-| GitHub Actions | Runs scripts on a schedule | 2,000 build minutes per month |
-| Python 3 | Parses data and sends requests | Local runtime, no cost |
-| Telegram Bot API | Delivers alerts to my phone | Unlimited messages for personal bots |
-| feedparser | Reads RSS and Atom feeds | Open-source library |
+**Scheduler and compute:** GitHub Actions. A repository can run workflows on a schedule, and the free minutes are more than enough for lightweight scripts that run once or twice a day. For heavier jobs, I run n8n on an old laptop at home and expose it through a local tunnel when I need a webhook.
 
-This setup replaces a paid "if this then that" service. I pay nothing, and I own the logic.
+**Glue between services:** Make.com free tier and Zapier free tier. I use Make.com when I need a visual builder and Zapier when I only need a simple two-step connection, such as sending a form submission to a spreadsheet. Both have monthly operation limits, so I only route high-value events through them.
 
-## Example: A daily digest of twelve feeds
+**Scripting:** Python and Google Apps Script. Python lives in GitHub Actions for anything that needs an HTTP request or file parsing. Google Apps Script lives inside a Google Sheet or Google Doc and is ideal for moving data between Google services without leaving the ecosystem.
 
-I built a bot that checks twelve RSS feeds every six hours, filters for specific keywords, and sends matches to a private Telegram channel. Here is how to reproduce it.
+**Notifications:** Telegram Bot API and email. A Telegram bot is free to create, and sending messages to myself costs nothing. Email works as a fallback when I need a paper trail.
 
-### Step 1: Create the bot
-Open Telegram, search for BotFather, and send `/newbot`. Pick a name and username. BotFather returns an API token. Save it somewhere safe; you will paste it into a script later.
+## A concrete workflow: stock monitoring
 
-### Step 2: Write the Python script
-Create a file named `digest.py`. It reads a list of feed URLs, looks for keywords, and posts matches to Telegram.
+Here is the exact setup I use to monitor a product page and alert myself when the status changes.
+
+**Step 1: Create a Telegram bot.**  
+I message BotFather on Telegram, create a new bot, and save the API token. I then message the bot once so it knows my chat ID, which I retrieve through a simple `getUpdates` call.
+
+**Step 2: Write the checker script.**  
+The script uses Python with the `requests` library. It fetches the target page, looks for a specific string such as "Out of Stock," and compares it to the last known state saved in a small JSON file.
 
 ```python
-import feedparser
 import requests
+import json
 import os
 
-FEEDS = [
-    "https://example.com/feed.xml",
-    "https://anothersite.com/rss",
-]
+URL = "https://example.com/product-page"
+TOKEN = os.environ["TELEGRAM_TOKEN"]
+CHAT_ID = os.environ["CHAT_ID"]
+STATE_FILE = "state.json"
 
-KEYWORDS = ["automation", "python", "productivity"]
-BOT_TOKEN = os.environ["TELEGRAM_TOKEN"]
-CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
+def send_message(text):
+    requests.post(
+        f"https://api.telegram.org/bot{TOKEN}/sendMessage",
+        json={"chat_id": CHAT_ID, "text": text},
+    )
 
 def main():
-    seen = load_seen()
-    for url in FEEDS:
-        feed = feedparser.parse(url)
-        for entry in feed.entries[:10]:
-            text = (entry.title + " " + getattr(entry, "summary", "")).lower()
-            if any(k in text for k in KEYWORDS) and entry.link not in seen:
-                message = f"*{entry.title}*\n{entry.link}"
-                requests.post(
-                    f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
-                    json={"chat_id": CHAT_ID, "text": message, "parse_mode": "Markdown"},
-                )
-                seen.add(entry.link)
-    save_seen(seen)
+    response = requests.get(URL, timeout=10)
+    in_stock = "Out of Stock" not in response.text
+
+    previous = None
+    if os.path.exists(STATE_FILE):
+        with open(STATE_FILE) as f:
+            previous = json.load(f).get("in_stock")
+
+    if previous is None or previous != in_stock:
+        status = "in stock" if in_stock else "out of stock"
+        send_message(f"The product is now {status}.")
+
+    with open(STATE_FILE, "w") as f:
+        json.dump({"in_stock": in_stock}, f)
 
 if __name__ == "__main__":
     main()
 ```
 
-The script stores links it has already sent in a small JSON file so it does not repeat old items.
-
-### Step 3: Store secrets in GitHub
-Push the script to a private GitHub repository. Go to Settings > Secrets and variables > Actions. Add two repository secrets:
-
-- `TELEGRAM_TOKEN` — the token from BotFather
-- `TELEGRAM_CHAT_ID` — your chat ID, which you can get by messaging the bot `@userinfobot`
-
-### Step 4: Schedule it with GitHub Actions
-Create `.github/workflows/digest.yml`:
-
-```yaml
-name: Daily Digest
-on:
-  schedule:
-    - cron: '0 */6 * * *'
-  workflow_dispatch:
-
-jobs:
-  run:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11
+**Step 3: Store secrets.**  
+I add `TELEGRAM
