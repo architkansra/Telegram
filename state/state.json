@@ -5,7 +5,7 @@
   "last_run": {
     "report": 1797733484.4035747,
     "social": 1798415972.776938,
-    "article": 1798403697.9964492,
+    "article": 1798425599.0923471,
     "devto": 1798418086.9323905,
     "bluesky": 1798418086.9323905,
     "hashnode": 1798422623.5911863,
@@ -30,14 +30,15 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798386129.777095
   },
-  "last_commit": "fc04c3ba50479e7c6d890f73ac4d8805b7351fa2",
+  "last_commit": "3dad8175905ec37f6b853c425268af604c3a1591",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Adalat AI, Nyaay AI: Indian courts have more than 50 million pending cases - can AI help? - BBC",
     "until": 1798446643.2836459,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode"
+      "hashnode",
+      "nostr"
     ]
   },
   "topic_blocklist": {
@@ -221,8 +222,6 @@
       "537403ed0237d1b9"
     ],
     "article": [
-      "a39cfbf903e582a2",
-      "c13a5bc42f9da940",
       "926a389fda95267e",
       "b050f350a39e945a",
       "7da5ee48725f8a70",
@@ -240,7 +239,9 @@
       "22e6854c7bc27239",
       "73a1b302646f44bd",
       "074d1c82bdab9846",
-      "475da42904c62635"
+      "475da42904c62635",
+      "b80d09b91d3a82a3",
+      "1c1df8fd87262891"
     ],
     "social": [
       "6c521ef2ac985d63",
@@ -359,27 +360,24 @@
     "telegram_channel": []
   },
   "today": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "counts": {
-      "article": 3,
-      "social": 5,
-      "decepticon": 2,
-      "mastodon": 1
+      "article": 1
     },
     "posted": {
-      "article": 3
+      "article": 1
     },
     "failed": {},
     "draft": {},
     "last_link": {},
     "last_result_ts": {
-      "article": "2026-12-27T20:34:57Z"
+      "article": "2026-12-28T02:39:57Z"
     }
   },
-  "heartbeat": 1798415916.5277832,
+  "heartbeat": 1798425218.6847317,
   "pending_reminders": {},
   "retry_after": {
-    "nostr": 1798380536.8807578,
+    "nostr": 1798426422.2390897,
     "telegraph": 1798348328.7807722,
     "stars_paid_media": 1798213378.7358007,
     "bluesky": 1798417112.8035438,
