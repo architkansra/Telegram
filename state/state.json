@@ -33,11 +33,11 @@
   "last_commit": "0945f62f5dfbab75a0f4f12f6bae8526beaf4170",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "'Am I Doing The Right Thing Here?' Anthropic CEO Asks His Own AI - NDTV",
-    "until": 0,
-    "started_by": "hashnode",
+    "topic": "Can AI Take On Audit Trail Review? - LCGC International",
+    "until": 1798497959.774706,
+    "started_by": "devto",
     "used_by": [
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
