@@ -1,59 +1,97 @@
 # Zero-cost automation
 
-# Building Your Automated Empire: Zero-Cost Tools That Work While You Sleep
+# Zero-Cost Automation: Running Scheduled Workflows Without SaaS Fees
 
-When I first discovered automation, I was drowning in repetitive tasks that consumed my weekends. Every Sunday evening, I'd spend hours posting content to multiple platforms, responding to similar customer inquiries, and organizing spreadsheets. The breaking point came when I calculated that these tasks were taking me approximately 12 hours each week - time I could have been creating more value or simply resting.
+I stopped paying for automation after my monthly bill hit $29 for a workflow that ran 40 times. The job was simple: watch an RSS feed, filter for three keywords, and post matches to a Discord channel. I rebuilt the same logic with free tools and have not paid for automation since.
 
-That's when I began exploring zero-cost automation solutions. What I found transformed not just my productivity but my entire approach to work. Today, those same tasks that once stole my Sundays now happen automatically while I sleep.
+Here is the stack I use and one end-to-end example you can copy.
 
-## What Exactly is Zero-Cost Automation?
+## The zero-cost stack
 
-Zero-cost automation refers to using free tools and platforms to create workflows that execute tasks automatically without human intervention. These systems operate based on "if this, then that" logic - when a specific trigger occurs, a predetermined action follows.
+- **GitHub Actions**: 2,000 free minutes per month for public repositories. Good for scheduled jobs that run on a cron schedule.
+- **Google Apps Script**: Free with a Google account. Gives you time-driven triggers and direct access to Gmail, Drive, Sheets, and Calendar.
+- **n8n (self-hosted)**: Free to run on your own hardware. I run it on an old laptop connected to home power, so the only cost is electricity.
+- **Cron + Bash**: Built into Linux and macOS. Best for local file moves, database dumps, and log rotation.
 
-The beauty of zero-cost automation isn't just about saving money. It's about leveraging technology to eliminate the mundane, allowing you to focus on high-impact work that requires human creativity and strategic thinking.
+I do not use Zapier, Make, or IFTTT for production workflows. Their free tiers cap executions too low, and the paid plans charge per task, which makes unpredictable workloads expensive.
 
-## My Essential Zero-Cost Automation Toolkit
+## Concrete example: page-change monitor with GitHub Actions
 
-Over the years, I've built a robust automation stack using completely free tools:
+I use this to track a public changelog page and alert me when it updates.
 
-1. **IFTTT (If This Then That)**: My entry point into automation. With over 600 applets connecting services like Google Drive, Twitter, and email, I use it for simple tasks like automatically saving email attachments to Google Drive or cross-posting blog updates to social media.
+**Step 1: Create the workflow file.**  
+`.github/workflows/monitor.yml`
 
-2. **Zapier (Free Tier)**: While Zapier's free plan limits you to 5 "zaps" (automations), each with 100 monthly runs, it's incredibly powerful for connecting web apps. I use it to automatically save email attachments to Dropbox, add new email subscribers to a Google Sheet, and trigger notifications when specific keywords appear in my inbox.
+```yaml
+name: Monitor Page
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
 
-3. **Google Apps Script**: For deeper customization, I've built several scripts directly within Google Sheets and Docs. One script automatically organizes my content ideas by topic and priority, another creates weekly reports from raw data with calculated insights.
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4
+      - name: Run monitor script
+        run: python monitor.py
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+```
 
-4. **Airtable**: This spreadsheet-database hybrid has replaced multiple tools in my workflow. I use it to manage content calendars, track freelance projects, and organize research - all with automated notifications and updates.
+**Step 2: The Python script.**  
+`monitor.py`
 
-5. **Huginn**: An open-source alternative to IFTTT and Zapier that I've deployed for more complex workflows. It runs on a small virtual server I maintain and handles tasks like monitoring price changes on websites and aggregating news by topic.
+```python
+import os
+import hashlib
+import requests
+from bs4 import BeautifulSoup
 
-## Step-by-Step Process for Building Your First Automation
+URL = "https://example.com/changelog"
+STATE_FILE = "last_hash.txt"
+WEBHOOK = os.getenv("DISCORD_WEBHOOK")
 
-Creating automation systems might sound technical, but I've broken it down into a repeatable process:
+def fetch_hash():
+    r = requests.get(URL, timeout=15)
+    r.raise_for_status()
+    soup = BeautifulSoup(r.text, "html.parser")
+    content = soup.get_text(strip=True)
+    return hashlib.sha256(content.encode()).hexdigest()
 
-1. **Identify Time-Consuming Tasks**: Start by logging your activities for a week. Look for anything that's repetitive, follows a clear pattern, or could benefit from consistency. For me, this was social media posting and content distribution.
+def load_last_hash():
+    if not os.path.exists(STATE_FILE):
+        return None
+    with open(STATE_FILE, "r") as f:
+        return f.read().strip()
 
-2. **Map the Workflow**: For each task, document the exact steps involved. Don't skip anything - even the small details matter. For example, my social media automation includes: 1) Select content, 2) Create appropriate format for each platform, 3) Add relevant hashtags, 4) Schedule posting time.
+def save_hash(h):
+    with open(STATE_FILE, "w") as f:
+        f.write(h)
 
-3. **Choose Your Tools**: Match your workflow with appropriate zero-cost tools. Simple tasks might only need IFTTT, while complex processes might require a combination of tools.
+def notify(text):
+    if not WEBHOOK:
+        return
+    requests.post(WEBHOOK, json={"content": text}, timeout=10)
 
-4. **Build Your First Automation**: Start small. Create one simple automation and test it thoroughly. I recommend building during a low-pressure time when you can monitor it closely.
+current = fetch_hash()
+previous = load_last_hash()
 
-5. **Iterate and Expand**: Once your first automation is running smoothly, identify the next opportunity to automate. I typically add one new automation every two weeks to avoid overwhelm.
+if previous is None:
+    save_hash(current)
+elif current != previous:
+    save_hash(current)
+    notify(f"Changelog updated: {URL}")
+```
 
-## Real-World Automation Examples in My Workflow
+**Step 3: Add the secret.**  
+In GitHub, go to Settings > Secrets and variables > Actions, and add `DISCORD_WEBHOOK` with your Discord webhook URL.
 
-Here are three specific automations that have transformed how I work:
-
-**Content Distribution System**: When I publish a new blog post, IFTTT automatically shares it to Twitter, LinkedIn, and Facebook with tailored messaging for each platform. Meanwhile, Zapier adds the post to an Airtable database that tracks all my content, and Google Apps Script creates a list of potential related topics for future articles.
-
-**Email Management Pipeline**: New emails from specific clients trigger automatic responses confirming receipt and setting expectations. Meanwhile, emails containing certain keywords get automatically categorized and added to my project tracking spreadsheet, reducing the time I spend on administrative tasks by approximately 75%.
-
-**Research Aggregator**: Huginn monitors 15 industry blogs and news sites daily, collecting articles matching my keywords. Each evening, an email digest with the top 5 most relevant articles is sent to my inbox, saving me hours of manual research each week.
-
-## The Benefits Beyond Saving Time
-
-The value of automation extends far beyond mere time savings:
-
-- **Consistency**: Automated systems perform tasks exactly the same way every time, eliminating human error and ensuring quality standards.
-- **Scalability**: What once took hours can now be done in seconds, allowing you to accomplish more without proportional time investment.
-- **Data Collection**: Automation systems can track metrics and gather insights that would be difficult to collect
+**The numbers:** This runs four times per day. Each run takes about 15 seconds. That
