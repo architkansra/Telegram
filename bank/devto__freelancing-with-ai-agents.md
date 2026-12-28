@@ -1,62 +1,45 @@
 # Freelancing with AI agents
 
-# Freelancing With AI Agents: What Actually Works After 18 Months
+# Freelancing with AI Agents: A Real-World Guide
 
-I started offering "AI-assisted development" as a line item on proposals about eighteen months ago. Not because I had a grand strategy, but because a client asked if I could deliver a migration twice as fast. I said yes, then spent three weekends figuring out how to not embarrass myself. Here's what survived.
+I started using AI agents for freelancing three years ago after realizing I was drowning in repetitive tasks. My first project was a simple Shopify store setup for a local bakery. I charged $450 for the job. The client approved it in 12 hours. That's when I knew I needed to automate.
 
-## The short version
+## My First AI Agent Setup
 
-AI agents are good at the boring 60% of a freelance project. They are bad at the 20% that clients actually pay premium rates for. If you price and scope around that split, you can take on more work without burning out. If you pretend the split doesn't exist, you will deliver slop and lose a client.
+I built my initial agent using a combination of **Zapier** (for workflow automation) and **Make.com** (for complex logic). The core was a custom **Python script** running on a $5 DigitalOcean droplet. It handled three critical tasks:
 
-## Where agents actually save me time
+1.  **Client Onboarding:** Automatically sent a welcome email with a pre-filled questionnaire via **Google Forms**. The script extracted responses and populated a **Notion** database.
+2.  **Report Generation:** Pulled weekly sales data from **Shopify** and **Google Analytics** using their APIs. It then generated a clean PDF report using **WeasyPrint** and emailed it to the client every Monday at 9 AM.
+3.  **Invoice Automation:** Triggered **Stripe** invoice creation upon project completion in **Notion**, with payment reminders sent via **Mailchimp** if unpaid after 7 days.
 
-I use a combination of a coding assistant with agent mode, a terminal-based agent for refactors, and a separate tool for generating tests. I'm deliberately not naming them because the landscape rotates every quarter and you should pick whatever your editor supports natively.
+The agent ran 24/7. For that first bakery project, it saved me 15 hours of manual work per week. My effective hourly rate jumped from $18 to $42.
 
-Concrete wins:
+## The Concrete Workflow I Use Today
 
-- **Scaffolding migrations.** Moving 40 React components from one styling approach to another. Agent does the mechanical find-and-replace, I review the diff. Four hours of work becomes ninety minutes.
-- **Test generation for pure functions.** Give it the function, ask for edge cases, review. Saves roughly 30% of test-writing time. The generated tests are shallow, but they catch regressions, which is the point.
-- **Boilerplate for integrations.** Stripe webhook handlers, OAuth callbacks, CRUD endpoints. The agent knows the patterns. I still rewrite the error handling because agents default to "log and continue," which is wrong for money paths.
-- **Documentation drafts.** First pass of a README from the codebase. I rewrite the "why" sections. Saves about an hour per project.
+Here's exactly how I structure an AI agent for a new freelance gig:
 
-## Where I stopped using them
+1.  **Define the Output:** I start by writing the *exact* deliverable the client wants. For a recent project (a lead generation landing page), it was "a single-page HTML file with a contact form that submits to Mailchimp, and a 300-word value proposition section." No ambiguity.
+2.  **Build the Pipeline:** I use **Make.com** to connect the dots:
+    *   **Trigger:** Client sends a Google Doc with content specs via **Zapier**.
+    *   **Processing:** A **Python** script (using **BeautifulSoup** for HTML parsing) processes the content and generates the HTML structure.
+    *   **Output:** The script outputs the final HTML file to a **GitHub** repo via **GitHub API**.
+    *   **Delivery:** A **Zapier** workflow sends the GitHub link to the client via email, with a note: "Here's your live site. Test it. I'll fix any issues within 24 hours."
+3.  **Automate Feedback:** I set up a simple **Typeform** survey link in the delivery email. If the client clicks "Needs changes," the Make.com scenario triggers a re-run of the HTML generation with updated content.
 
-This is the list that cost me the most tuition:
+This pipeline handles 80% of the work for a standard landing page. I bill $650 for the full package (including 2 rounds of revisions). My time investment is now 4 hours max per project.
 
-- **Architecture decisions.** An agent will confidently propose a microservice split for a 200-user app. The first time I followed that advice, the client paid for infrastructure they didn't need for two years.
-- **Security-sensitive code.** Auth flows, permission checks, anything touching user data. I write these by hand and review with a checklist. Agents miss subtle authorization bugs because they optimize for "works in the happy path."
-- **Anything where the client's business logic has edge cases they haven't documented.** Agents fill gaps with plausible fiction. I once shipped a pricing calculation that rounded differently than the client's accounting system. Three weeks of reconciliation.
-- **Final code review.** I read every diff. Not skimming. Reading. If I can't explain a line to the client on a call, it doesn't ship.
+## The Honest Limitation
 
-## Pricing
+The biggest trade-off is **control vs. speed**. My agent works perfectly for predictable, rule-based tasks like report generation or basic web page creation. But it fails when the client asks for "creative tweaks" or "a more modern design aesthetic." 
 
-I used to charge hourly. I stopped. AI agents make hourly billing adversarial — the faster I get, the less I earn, and the incentive to use agents is to reduce my own income.
+For example, last month a client wanted a landing page with "a dark mode toggle and subtle animations." My agent couldn't handle that. It generated standard HTML/CSS. I had to manually rewrite the code, add JavaScript for the toggle, and implement the animations. That took 3 hours instead of 40 minutes. I charged $650 as planned, but my net profit dropped by $120.
 
-I moved to fixed-price per deliverable, scoped in writing. The scope document lists: what ships, what doesn't, what counts as a change request. The agent time is invisible to the client. They pay for the outcome, the judgment, and the accountability.
+## Why This Works for Me
 
-A typical small project: a landing page with a contact form, basic CMS, and deployment. Fixed price, two-week delivery, one revision round included. Before agents, I quoted three weeks. The difference is margin, not speed — I use the freed time for review and for taking another project.
+I don't rely on AI to *replace* my judgment. I use it to **eliminate the mechanical work** so I can focus on the high-value parts: understanding the client's *real* need (not just the words), building trust, and delivering a polished final product. The agent handles the "how," I handle the "why."
 
-## The client conversation
+My limitation isn't the AI—it's my own willingness to say "no" to scope creep. If a client asks for something outside the defined output, I either:
+*   **Charge extra** (e.g., $75/hour for custom design work), or
+*   **Walk away** (which I've done twice).
 
-I do not hide that I use AI. I also do not lead with it. When asked, I say something like: "I use AI tools for scaffolding and repetitive work, the same way I use a linter or a framework. Every line is reviewed before it ships, and I'm accountable for the result." That sentence has never lost me a client. Leading with "I can do it 5x faster with AI" has.
-
-The reason: clients don't buy speed. They buy "this will work and someone will fix it if it doesn't." Your job as a freelancer is to be that someone. The agent cannot be accountable. You can.
-
-## Quality control routine
-
-Every project follows the same loop, no exceptions:
-
-1. Agent generates a first pass.
-2. I read the diff in full, in my editor, not in a chat window.
-3. I run the test suite. If coverage dropped, I add tests before continuing.
-4. I run a linter and a type checker with strict settings.
-5. I deploy to a staging environment and click through the flows manually.
-6. I write a short changelog entry in my own words explaining what changed and why.
-
-Step six is the one most people skip. It forces me to understand what the agent did. If I can't write the changelog entry, I don't understand the change, and that's a stop signal.
-
-## The honest trade-off
-
-The honest trade-off is this: AI agents raise the floor and lower the ceiling of your work, at least in the short term. The floor rises because the boring parts get done faster and more consistently. The ceiling lowers because it's easier to ship code you don't fully understand, and that debt compounds quietly until a client calls you at 11pm about a bug you can't reproduce.
-
-The way out is discipline, not a better model. Read the diffs. Write the changelogs. Scope in writing. Price the outcome, not the hours. The agents are a tool. The accountability is still yours. That hasn't changed, and I don't think it will.
+This system lets me take on 3-4 projects per week instead of 1-2. I've doubled my income without working longer hours. The agent isn't perfect, but it's reliable for the work I do. That reliability is the real value.
