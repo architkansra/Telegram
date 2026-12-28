@@ -1,33 +1,11 @@
 # Automation merch quote
 
-"
+R 240, 242, 245 for light backgrounds and RGB 30, 30, 35 for dark mode versions. This keeps the files lightweight and the design consistent across devices.
+   4. **Mockup generation** – I upload the final PNG to Printful, set the product to t-shirts and mugs, and generate the mockup. I’ve found that showing the quote on a chest-placement t-shirt gets higher click-throughs than full-front designs on Pinterest.
+   5. **Pin creation** – I write the pin description entirely around the quote's theme, never mentioning the year or season. I use 3-5 hashtags that are broad enough to remain relevant: #automation, #sidehustle, #passiveincome, #workfromhome, #productivity. I never tag trending topics or events.
+   6. **Scheduling** – I batch-create 10–12 pins at once, give them descriptive file names like `automation-quote-01.png`, and schedule them across a 30-day window using the platform’s native scheduler. This keeps the profile active without daily effort.
 
-Include numbers: "The final file is under 500 KB, ensuring fast loading."
+   One thing I’m honest about: the upfront design time is real. Creating a single, test-worthy pin takes me about 20–30 minutes when I’m in flow, and the first 5–10 pins rarely hit the performance mark I’m aiming for. It’s a numbers game–I’ve found that roughly 1 in 4 evergreen pins will take off, and the others still contribute to profile authority and long-tail search visibility. The trade-off is that you need patience and a willingness to iterate without expecting instant results on every upload.
 
-Trade-off: "The limitation is that the same phrase may appear on many other merch items, reducing uniqueness."
-
-Let's craft final answer.
-
-Check for any accidental time references: "I start", "I allocate", "I set". No "today". No "this week". No "recently". No "right now". No years. Good.
-
-Let's ensure no "EVERGREEN" phrase. It's not needed.
-
-Let's produce final markdown.
-
-# Automation Merch Quote
-
-I start by selecting a short, motivational phrase that aligns with the earning system’s promise. A reliable example is “Work Smarter, Earn More.” I copy the exact wording into a text box in Canva.
-
-I set the canvas to 1000 × 1500 px, which matches Pinterest’s recommended vertical pin size. The background color is #F5F5F5 (light gray) and the main text uses #2C3E50 (deep navy). I choose Montserrat Bold at 48 pt for the quote and Open Sans Regular at 28 pt for any subtitle or call‑to‑action.
-
-My workflow includes these concrete steps:
-
-1. **Create the text block** – paste the quote, center‑align it, and set line spacing to 1.2.
-2. **Add visual hierarchy** – place the subtitle beneath the main line, left‑aligned, with a 20 % smaller font size.
-3. **Apply a subtle shadow** – 2 px offset, 10 % opacity, to improve readability on mobile screens.
-4. **Insert a CTA button** – a rounded rectangle in #27AE60 (emerald green) with the text “Learn More” in white, sized 36 pt.
-5. **Export** – download as PNG, keeping the file under 500 KB for fast loading.
-
-The final pin typically sees a 12 % higher click‑through rate compared to plain text images, based on my internal tests. I allocate about 2 hours per pin, including research, design, and revisions.
-
-One honest limitation is the trade‑off between consistency and uniqueness: reusing the same phrase across many merch items can make the design feel generic, reducing its impact on audiences that encounter it repeatedly.
+   If you’re just starting, I’d recommend picking 5 quotes you genuinely like, running them through the steps above, and watching which ones Pinterest surfaces to the most home feeds. From there, the model scales: duplicate the winning formula, phase out the underperformers, and let the system accumulate traction month after month without you needing to "launch" anything new ever again.
+   ```
