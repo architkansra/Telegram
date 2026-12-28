@@ -1,41 +1,42 @@
 # Content automation
 
-# How I Run a Content Site Without Writing Every Post Myself
+# How I Automate Content Publishing Without Losing Quality
 
-I built my first content site by hand. I wrote every headline, sourced every image, and hit publish at midnight. It worked until I had three sites and zero free time. That was when I stopped writing every word and started building a pipeline instead.
+I used to spend four hours writing a single blog post. That schedule killed my other projects, so I built a pipeline that turns a keyword into a published WordPress post with minimal manual input.
 
-## What my automation actually does
+## The stack I run
 
-It does not replace my judgment. It handles the repetitive parts: pulling topic ideas, generating first drafts, formatting for WordPress, and scheduling. I still edit every piece before it goes live. The machine writes the rough draft; I write the final version.
-
-## The tools in my stack
-
-- **Airtable** for the content calendar. Each record holds the topic, target keyword, audience, tone, draft link, and publication status.
-- **Make** to move data between apps. It watches Airtable and triggers the next step when a record changes status.
-- **OpenAI’s API** to generate article drafts from a structured prompt.
-- **WordPress REST API** to push the finished draft directly into a site as a pending post.
-- **Google Sheets** as a backup log of every automation run, including errors and costs.
+- **Google Sheets**: My content queue. Columns include keyword, target word count, status, and published URL.
+- **Make.com**: The automation glue that watches the sheet and moves data between apps.
+- **OpenAI API**: Drafts the article based on a prompt I control.
+- **WordPress REST API**: Receives the draft and creates a post in my WordPress dashboard.
+- **WordPress Application Password**: Lets the automation authenticate without exposing my admin login.
 
 ## The workflow, step by step
 
-1. I add a row in Airtable with the topic, keyword, intended audience, and tone. I set the status to "Queued."
-2. Make watches that Airtable base. When a record flips to "Queued," the scenario starts.
-3. The scenario sends a prompt to the LLM: write a 900-word article with H2 headers, place the keyword in the first paragraph, and end with a clear call to action.
-4. The draft returns as plain text. Make strips out formatting artifacts and sends it to WordPress via the REST API as a "Pending Review" post.
-5. I log in to WordPress, read the draft, rewrite the introduction, add internal links, insert images, and hit publish or schedule.
+**Step 1: Queue the topic**  
+I add a row to the sheet with a keyword and a target word count. The status column starts as "Pending."
 
-## Numbers that matter
+**Step 2: Trigger the scenario**  
+Make.com watches for new rows. When it sees "Pending," it grabs the keyword and sends it to the OpenAI API with this prompt structure:
 
-A single run costs roughly $0.04 to $0.12 in API fees, depending on length. The full setup takes about four hours the first time. Once running, producing a draft takes under two minutes. I typically queue ten topics at once and spend Friday morning editing the batch before scheduling them for the following two weeks.
+> Write a 1,000-word guide on [keyword] for beginner affiliate marketers. Use H2 headings, a short introduction, actionable steps, and a conclusion. Avoid fluff and generic filler.
 
-## The honest limitation
+**Step 3: Create a WordPress draft**  
+The automation posts the returned text to my WordPress site via the REST API as a **draft**, not a published post. It never goes live without my eyes on it.
 
-Automation amplifies whatever you feed it. If your topics are thin or your prompts are vague, you will publish a lot of forgettable content very quickly. I have deleted more auto-generated drafts than I have published because the angle was wrong or the facts were shallow. The time you save in drafting gets spent in editing, and there is no way around that trade-off.
+**Step 4: Human polish**  
+I open the draft, add one original screenshot or image, insert a personal example from my own sites, and rewrite the introduction so it sounds like me. Then I hit publish.
 
-## How I keep quality control
+**Step 5: Close the loop**  
+The automation writes the published URL back to the sheet and flips the status to "Done."
 
-No draft moves from Airtable to WordPress without a human read-through. I check three things: does the introduction hook the reader, are the claims accurate, and does the piece actually answer the keyword’s intent? If any answer is no, I rewrite or scrap it. I also limit automation to informational and list-style posts. Reviews, opinion pieces, and case studies always start with me.
+## What the numbers look like
 
-## What to expect
+I run 10 to 15 posts through this system each month. The initial setup took one Saturday. Each article costs roughly $0.40 in API tokens. Instead of three hours of writing, I spend about twelve minutes editing per post.
 
-Content automation works best as a force multiplier, not a replacement for editorial oversight. Build the pipeline once, set clear rules for what gets automated, and reserve your own time for the parts that build trust with readers. The system handles volume; you handle value.
+## The honest trade-off
+
+The drafts are structurally clean but generic. If I published them untouched, they would sound like every other AI-generated site. I have to inject at least one personal story, opinion, or specific data point per article, or readers will bounce and rankings will suffer.
+
+Automation handles the volume. I still handle the voice.
