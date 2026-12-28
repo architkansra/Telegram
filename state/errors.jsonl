@@ -1,5 +1,3 @@
-{"type": "error", "work": "brain", "detail": "pollinations: HTTP 413", "heal": "", "ts": "2026-12-27T06:56:11Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (9nehP0MMuwM): m/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies .\nERROR: [youtube] 9nehP0MMuwM: This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T06:56:11Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (YvBcvhrO6Nc): m/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies .\nERROR: [youtube] YvBcvhrO6Nc: This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T06:56:11Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (yxNvw4J80Q8): m/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies .\nERROR: [youtube] yxNvw4J80Q8: This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T06:56:16Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-27T07:44:16Z"}
@@ -398,3 +396,5 @@
 {"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-28T12:55:44Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-28T13:03:04Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Social media platforms must disclose algorithms, AI companie) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T13:15:40Z"}
+{"type": "error", "work": "brain", "detail": "apillmfree: HTTP 403", "heal": "", "ts": "2026-12-28T13:16:06Z"}
+{"type": "error", "work": "brain", "detail": "apiaifree: HTTP 403", "heal": "", "ts": "2026-12-28T13:16:07Z"}
