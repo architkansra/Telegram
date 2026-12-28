@@ -1,30 +1,62 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: My Workflow, Stack, and One Trade-Off
+# Freelancing With AI Agents: How I Priced and Delivered Client Work
 
-I hire AI agents to handle the repetitive parts of my freelance business. I do not use them to produce final client deliverables without review. Instead, they act as a junior assistant who never sleeps: researching leads, drafting proposals, summarizing intake calls, and writing boilerplate code. I still own the strategy, the client relationships, and the final quality check.
+I stopped charging by the hour for research briefs after I built an agent that scraped three competitor sites, summarized their pricing pages, and drafted a comparison table before I opened my inbox. That shift changed how I estimate projects, how I talk to clients, and which tools I keep in my daily stack.
 
-## What I mean by an AI agent
+Here is how I run freelance engagements with AI agents, the exact tools I use, and the one trade-off I cannot ignore.
 
-An agent is an LLM wrapped in a loop with access to tools. It can look up information, write to a database, send an email, or run code, then decide what to do next based on the result. I orchestrate mine with CrewAI and LangChain, calling OpenAI models through the API. My agent stack connects to Notion for project tracking, my email for outreach, and Slack for notifications.
+## What an agent means in my practice
 
-Monthly cost: roughly $40 to $90 in API tokens, depending on how many proposals and research tasks I run.
+I distinguish between a chatbot and an agent. A chatbot answers a question. An agent takes a goal, breaks it into steps, uses tools to complete those steps, and reports back. For client work, I treat agents as junior researchers who can work overnight but still need a senior editor before anything goes live.
 
-## My weekly workflow
+The types of tasks I delegate to agents:
+- Competitive research and summary tables
+- First drafts of product descriptions or SEO outlines
+- Lead-list enrichment from public directories
+- Code scaffolding for simple landing pages or email templates
 
-### 1. Lead research and outreach
-I give the agent a target industry and a list of domains. It searches for likely decision-makers, pulls public company details, and drafts personalized outreach messages based on what it finds. I review and send them manually.
+I never let an agent send a deliverable directly to a client. My name is on the invoice, so my review is non-negotiable.
 
-This saves me about five hours a week compared to manual research and copy-pasting.
+## The stack I actually use
 
-### 2. Proposal drafting
-After a discovery call, I upload the transcript and my notes. The agent produces a first draft that includes:
-- A restated problem statement
-- Suggested scope with deliverables
-- Three pricing tiers
-- A rough timeline
+I keep the stack small so I do not spend billable time maintaining plumbing.
 
-I edit the draft, adjust the numbers, and send it. Proposal time dropped from three hours to about forty minutes.
+- **n8n**: workflow orchestration between APIs
+- **OpenAI API**: reasoning and drafting
+- **Serper.dev**: web search results
+- **Pinecone**: vector storage for client-specific context
+- **Notion**: where final drafts live before client delivery
+- **GitHub**: version control for any code the agent writes
 
-### 3. Project intake
-When a client fills out my intake form, the agent summarizes the responses into a structured task list in Notion. It flags missing information
+Total monthly tooling cost runs between $80 and $150 depending on API usage. I treat that as overhead and factor it into project pricing.
+
+## A repeatable client workflow
+
+When a client hires me for a content or research project, I follow the same five steps.
+
+**Step 1: Define the output, not the task.**  
+Instead of saying "research competitors," I write: "Deliver a Notion page with five competitor names, their top three pricing tiers, and one differentiator per competitor." The agent needs a concrete destination.
+
+**Step 2: Feed it source material.**  
+I give the agent a list of URLs, a PDF brief, or a CSV of customer reviews. I do not ask it to browse the open web without guardrails; that is where hallucinations multiply.
+
+**Step 3: Run the agent in n8n.**  
+A typical workflow looks like this:
+1. HTTP request to fetch page HTML
+2. Extract text with a readability node
+3. Send text to OpenAI with a structured prompt
+4. Save structured JSON to Pinecone
+5. Write formatted markdown to Notion
+
+**Step 4: Human review pass.**  
+I open the Notion page and check every number, every quote, and every claim. I rewrite introductions and conclusions myself. This usually takes 60 to 90 minutes for a brief that would have taken me four to six hours to produce from scratch.
+
+**Step 5: Deliver and document.**  
+I share the Notion page with the client and keep the n8n execution history for my own reference. If the client asks for revisions, I adjust the prompt and rerun the workflow rather than starting over.
+
+## Pricing math that worked for me
+
+I used to bill $100 per hour. A research brief took roughly five hours, so I quoted $500.
+
+With an agent, the same brief takes me about two hours of setup and review. I now quote $600 flat. The client pays for the outcome, not my keystrokes, and I earn more per hour while delivering faster
