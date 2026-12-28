@@ -1,70 +1,42 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: My Client Workflow
+# How I Freelance Using AI Agents
 
-I use AI agents to handle the repetitive parts of my freelance projects so I can focus on strategy and client relationships. It is not about replacing my judgment; it is about not doing the same data entry, formatting, and first-draft work for every new client.
+I started using AI agents after I lost a client because I spent an entire weekend manually copying data from intake forms into a spreadsheet instead of doing the actual billable work. An agent is different from a simple chatbot: it is a language model connected to tools, given a goal, and allowed to decide which steps to take on its own until the task is done.
 
-Here is how I have structured it, what I charge, and where it breaks down.
+Here is the system I run, the numbers behind it, and the one trade-off I accept.
 
-## What I delegate to agents
+## My agent stack
 
-I split client work into three buckets: agent-only, human-only, and agent-drafted with human review.
+I use n8n for orchestration, an OpenAI-compatible API for reasoning, Serper for web search, and Notion as the output database. I also connect Gmail and Google Calendar through API nodes so the agent can send drafts and schedule calls without me touching the inbox.
 
-**Agent-only tasks:**
-- Summarizing long documents or client briefs into one-page briefs
-- Cleaning and normalizing messy CSV exports
-- Turning meeting transcripts into action-item lists with owners and due dates
-- Drafting standard status emails based on project board updates
+The total monthly cost for API tokens and platform subscriptions stays under $120, depending on volume.
 
-**Human-only tasks:**
-- Final pricing and contract terms
-- Strategic recommendations
-- Delivering bad news or scope changes to clients
-- Signing off on anything that goes directly to a customer
+## A typical freelance workflow
 
-**Agent-drafted, human-reviewed:**
-- Blog outlines and first drafts
-- Code scaffolding for boilerplate features
-- Social media captions from long-form content
-- Proposal sections based on previous winning proposals
+1. A potential client submits a project brief through a Typeform.
+2. n8n receives the submission and triggers the agent.
+3. The agent searches the client’s website and LinkedIn page using the search tool, then summarizes their business model and likely pain points.
+4. It drafts a project proposal in Notion using my standard pricing tiers: $750 for a small audit, $2,200 for a full implementation, and $600 per month for ongoing maintenance.
+5. The agent creates a draft email in Gmail with the proposal attached and a Calendly link for a discovery call.
+6. I review the draft, make edits if needed, and hit send.
 
-## My stack
+Before this setup, I spent about 45 minutes on research and proposal writing per lead. Now I spend five minutes reviewing what the agent produced. I can handle three times as many discovery calls without increasing my work hours.
 
-I keep the toolchain small so I do not spend more time maintaining the automation than doing the work.
+## Pricing for client work
 
-- Language models via API: Anthropic and OpenAI
-- Workflow orchestration: n8n or Make
-- Vector store for client knowledge bases: Pinecone or pgvector
-- Client knowledge storage: Notion or Airtable
-- Notifications and handoffs: Slack and Gmail
+When I sell this as a service to other freelancers or small agencies, I charge a flat setup fee between $1,000 and $2,500 to build the agent workflow, plus $250 to $500 per month for maintenance and prompt tuning. I itemize the API costs separately so the client knows exactly what they are paying for infrastructure versus my labor.
 
-I do not build custom agents from scratch for every client. I clone a base workflow and swap in the client’s brand voice document and data sources.
+## The honest limitation
 
-## Step-by-step workflow for a new client
+Agents hallucinate. They will invent a client’s pricing page, misread a date, or forget a constraint halfway through a multi-step task. I never let an agent send a final message to a client or publish anything without my approval. The trade-off is simple: you gain speed, but you must keep a human in the loop for quality control. If you remove that oversight, you will eventually send something wrong to a paying customer.
 
-**Step 1: Map the process**
-I record a Loom video of myself doing the task once manually. I write down every decision point, every copy-paste, and every place where I have to ask the client for clarification. If the task has fewer than three decision points, it is a candidate for an agent.
+## How to start
 
-**Step 2: Build the knowledge base**
-I create a client-specific folder in Notion or Airtable. I upload their brand guidelines, past work examples, style preferences, and any standard operating procedures they have shared. I connect this folder to a vector store so the agent can retrieve context instead of guessing.
+- Pick one repetitive freelance task that takes you under an hour but happens weekly. Lead research, invoice follow-up, and content reposting are good candidates.
+- Map the task to a trigger (form submission, new email, calendar event) and a destination (spreadsheet, CRM, draft email).
+- Build the agent with a visual workflow tool like n8n or Make, or write a Python script using LangChain if you prefer code.
+- Give it one tool at a time. Start with web search, then add email, then add calendar. Too many tools at once makes debugging harder.
+- Run it in draft mode for two weeks. Review every output before it goes live.
 
-**Step 3: Configure the agent**
-In n8n or Make, I set up a trigger. Common triggers are:
-- A new row added to a client Google Sheet
-- A new email with a specific subject line
-- A file uploaded to a specific Dropbox folder
-
-The agent pulls the input, queries the client knowledge base for relevant context, generates an output using the language model API, and posts the result to a Slack channel for my review.
-
-**Step 4: Set guardrails**
-I add a mandatory human approval step before anything reaches the client. The agent output lands in a “pending review” channel. I edit it, approve it, or reject it with feedback. Rejected outputs go back into the knowledge base as negative examples so the agent does not repeat the mistake.
-
-**Step 5: Handoff to the client**
-Approved work is delivered through the client’s existing channel—email, Slack, or their project management tool. The client never knows an agent was involved unless I tell them.
-
-## How I price it
-
-I stopped charging by the hour for tasks agents handle. Instead, I use project-based pricing with three tiers:
-
-- **Strategy tier:** I do the thinking, planning, and client calls. ($150–$250 per hour)
-- **Production tier:** I use agents for drafts and cleanup, then polish
+Freelancing with agents does not replace your expertise. It removes the administrative drag so you can spend more time on the work clients actually pay for.
