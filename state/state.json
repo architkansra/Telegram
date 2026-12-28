@@ -38,7 +38,8 @@
     "started_by": "telegraph",
     "used_by": [
       "telegraph",
-      "devto"
+      "devto",
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -117,10 +118,10 @@
     "adalat-ai-nyaay-ai-indian-courts-have-more-than-50-million-p": 1798426773.7628736
   },
   "warmup": {
-    "last_run": "2026-12-28 03:09",
-    "spent": 23,
-    "queue_posts": 6,
-    "bank_posts": 3
+    "last_run": "2026-12-28 03:32",
+    "spent": 4,
+    "queue_posts": 1,
+    "bank_posts": 0
   },
   "posting_pause": false,
   "initial_fill_done": true,
