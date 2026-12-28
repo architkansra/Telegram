@@ -4,7 +4,7 @@
   "pending": [],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798403703.8467011,
+    "social": 1798415972.776938,
     "article": 1798403697.9964492,
     "devto": 1798400862.419888,
     "bluesky": 1798400862.419888,
@@ -30,19 +30,17 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798386129.777095
   },
-  "last_commit": "409be0dd274a8cd8fe15f9f54023f3b58b13573a",
+  "last_commit": "fc04c3ba50479e7c6d890f73ac4d8805b7351fa2",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI-powered microlearning modules for freelance skill monetization via bite-sized",
-    "until": 0,
-    "started_by": "hashnode",
+    "topic": "How a solo Shopify seller used a Gemini agent to auto-write product descriptions",
+    "until": 1798438323.0956025,
+    "started_by": "bluesky",
     "used_by": [
-      "hashnode"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
-    "roughly-here-finds-where-you-are-from-network-delay-alone": 1798329336.8987403,
-    "designing-a-streaming-folder-vault-in-python-key-commitment-": 1798329593.445656,
     "intelligence-now-at-a-premium-why-ai-companies-are-reserving": 1798334999.3164263,
     "ai-powered-financial-coaches-personal-wealth-building-throug": 1798336121.0772402,
     "ai-agents": 1798335170.8047636,
@@ -113,7 +111,9 @@
     "amid-ai-use-workers-also-honing-human-value-china-daily-glob": 1798413538.8523865,
     "dev-pet-corner-12-show-us-your-pets-discuss": 1798413781.3293877,
     "yes-december-has-32-days-no-javascript-isn-t-broken-javascri": 1798415380.364592,
-    "ai-powered-microlearning-modules-for-freelance-skill-monetiz": 1798415650.4415145
+    "ai-powered-microlearning-modules-for-freelance-skill-monetiz": 1798415650.4415145,
+    "a-toronto-based-saas-founder-used-gemini-agents-to-auto-gene": 1798416119.0873094,
+    "how-to-launch-a-micro-subscription-ai-art-generator-on-etsy-": 1798416689.326737
   },
   "warmup": {
     "last_run": "2026-12-27 23:58",
@@ -362,7 +362,7 @@
     "date": "2026-12-27",
     "counts": {
       "article": 3,
-      "social": 4,
+      "social": 5,
       "decepticon": 2,
       "mastodon": 1
     },
@@ -376,15 +376,16 @@
       "article": "2026-12-27T20:34:57Z"
     }
   },
-  "heartbeat": 1798411106.9691017,
+  "heartbeat": 1798415916.5277832,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798380536.8807578,
     "telegraph": 1798348328.7807722,
     "stars_paid_media": 1798213378.7358007,
-    "bluesky": 1798216422.0201545,
+    "bluesky": 1798417112.8035438,
     "telegram_channel": 1798257903.694978,
     "hashnode": 1798294955.276434,
-    "affiliate_deals": 1798295375.2897444
+    "affiliate_deals": 1798295375.2897444,
+    "devto": 1798416692.7976503
   }
 }
