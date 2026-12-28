@@ -1,37 +1,51 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: A Practitioner's Guide
+# How I Run a Freelance Practice With AI Agents (Without Losing the Client Relationship)
 
-I recently wrapped up a freelance project writing technical documentation for a blockchain startup. Instead of spending weeks researching consensus mechanisms and drafting repetitive explanations, I deployed an autonomous agent to handle the heavy lifting. Here’s exactly how I structured the workflow and the concrete results I achieved.
+I started treating AI agents as junior contractors about a year into my solo practice, and the honest version of the story is less dramatic than the hype. My revenue did not triple. My client list did not explode. What changed is that I stopped spending twelve hours a week on work that no client was actually paying for, and I started spending that time on the parts of the job that justify my rate.
 
-## Setting Up the Agent Workflow
-I used LangChain to build a custom agent that operated within my existing Notion workspace. The agent had three core functions: research, drafting, and revision. For research, I connected it to a Perplexity API endpoint with these parameters:
-- Query pattern: "Explain [technical concept] for software engineers with 5+ years experience"
-- Depth control: Max 3 sources with publication dates filtered to 2020+
-- Output format: JSON with key concepts and code snippets
+This is the setup I use, the mistakes I made getting here, and the one limitation that still bites me regularly.
 
-For drafting, I integrated the agent with my GitHub repo via a simple Python script. The script:
-1. Pulled the latest PR description from a designated folder
-2. Generated a 300-word outline using this prompt: "Create a concise technical summary that assumes reader knows React and Node.js but needs blockchain context"
-3. Produced Markdown files with specific section headers (## Core Concept, ## Implementation Steps, ## Trade-offs)
+## What "freelancing with AI agents" actually means for me
 
-The revision phase used a self-hosted Llama 3 model via Ollama. I configured it to:
-- Check for jargon density (target: <15% technical terms per paragraph)
-- Flag contradictions against client’s previous documentation
-- Suggest edits with specific line numbers
+I do not run a fully autonomous agency. I am one person with a handful of clients, mostly in software and data work, and I use agents to do the repetitive middle of each project: scaffolding, drafting, refactoring, summarizing, and first-pass QA. The client-facing judgment stays mine. The contract stays mine. The apology when something breaks stays mine.
 
-## Concrete Results and Metrics
-This workflow slashed my delivery time by 65%. Where a typical documentation project would take 3 weeks, I completed this in 11 days. Here’s the breakdown:
-- Research phase: 4 hours (vs. 12+ hours manually)
-- First draft: 8 hours (vs. 24 hours)
-- Revision cycles: 3 iterations (agent caught 78% of contextual inconsistencies)
+Concretely, my stack is boring on purpose:
 
-The client paid $2,800 for the project, and my effective hourly rate increased from $35 to $51 after accounting for time saved. I used this saved capacity to take on two additional small gigs that month, increasing my monthly income by $1,200.
+- A coding agent (I use Cursor and Claude Code interchangeably) for scaffolding, test generation, and refactoring existing repositories.
+- A research agent for turning a messy client brief into a structured spec with open questions flagged.
+- A documentation agent that turns my commit history and notes into a readable changelog and handoff doc.
+- A small automation agent (n8n, self-hosted) that runs nightly jobs: repo backups, dependency scans, draft status reports.
 
-## The Honest Limitation
-The biggest trade-off was contextual nuance. The agent excelled at factual accuracy but struggled with subtle client preferences. For example, when the startup requested "a balance between technical depth and approachability," the agent initially produced overly simplistic explanations that ignored their target audience’s sophistication level. I had to manually rewrite 30% of the content to align with their unspoken expectation that the documentation assume reader familiarity with crypto terminology.
+That is four agents. I tried more and the overhead ate the savings.
 
-## Why This Approach Works Long-Term
-The key was designing the agent as a collaborative tool, not a replacement. I never let it handle client communication directly. Instead, it generated drafts that I then refined while maintaining full creative control. This preserved the human touch critical for freelance relationships while leveraging AI for efficiency.
+## The workflow, step by step
 
-For anyone considering this path: Start small. Pick one repetitive task like data entry or basic research. Track your time before and after implementation. The biggest wins come when you use AI to eliminate your lowest-value activities, not when you try to automate your core creative work. The limitation isn’t the technology — it’s how narrowly you define what "freelancing" means in an AI-augmented world.
+A typical engagement, say a six-week build, runs like this:
+
+1. **Discovery call notes to spec.** I paste my raw notes into the research agent with a prompt that asks for: goals, constraints, unknowns, and a list of questions I owe the client before quoting. It usually surfaces two or three questions I would have missed. I send those to the client before writing a line of code.
+2. **Scaffold.** Once the spec is signed, I hand the coding agent the spec and ask for a repo skeleton: folder structure, CI, linting, a README with setup steps, and one vertical slice of the feature. I review every file before committing. This step used to take a full day. It now takes about ninety minutes.
+3. **Feature work in slices.** I write the feature tests first, by hand, then let the agent implement against them. The tests are the contract. When the agent drifts, the tests fail, and I correct course. I stopped letting agents write both tests and implementation after the third time the tests quietly agreed with a bug.
+4. **Refactor pass.** After the feature works, I run a refactor pass focused only on naming, duplication, and dead code. I do not let it restructure architecture. Architecture decisions are where I earn my rate.
+5. **Handoff doc.** The documentation agent turns the final repo state into a handoff document: how to run it, how to deploy, what is not covered, and a short "gotchas" section. I edit it heavily, but the skeleton saves me a day.
+6. **Status reports.** The automation agent drafts a weekly status email from commit messages and my notes. I rewrite the intro and outro. Clients cannot tell, and I have never had a complaint about tone.
+
+## What I charge and how I frame it
+
+I did not lower my rates when I started using agents. That is the single most important business decision in this whole setup. Clients are paying for judgment, accountability, and a single throat to choke. The agent is my tool, the same way a drill is a carpenter's tool. I charge for the house.
+
+What I did change is scope. Because scaffolding is cheaper for me now, I can include things I used to skip: test coverage, a proper README, a deploy script, a handoff doc. The deliverable is better at the same price, which is what keeps clients from shopping around.
+
+## The honest limitation
+
+Here is the part I would not skip. Agents are confidently wrong about client-specific context. They do not know that the client's production database has a quirk from a 2019 migration. They do not know that the staging environment is actually production with a different DNS record. They do not know that the CTO's "small ask" is a political landmine.
+
+Every time I have let an agent make a decision that depended on something only I knew from working with the client, it has been wrong, and twice it has been wrong in a way that cost me a day of trust repair. So my rule now: agents propose, I dispose, and anything that touches client-specific context goes through me first. That rule is annoying and it is the reason I still have clients.
+
+## If you are starting
+
+Start with one agent and one repetitive task. Do not build a pipeline. Pick the task you resent most, automate it partially, and measure whether you actually got time back or just moved the work around. For me the first win was test scaffolding. It was small, it was repeatable, and it failed safely because tests are easy to verify.
+
+Then add the second agent only when the first one is boring. Boring is the signal that an automation is working. If an agent still surprises you weekly, you are not ready to add another.
+
+The goal is not to remove yourself from the work. The goal is to remove yourself from the parts of the work that were never the point.
