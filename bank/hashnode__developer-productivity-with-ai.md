@@ -1,54 +1,55 @@
 # Developer productivity with AI
 
-# How I Use AI to Ship Code Faster Without Losing Control
+# How I Use AI to Ship Code Faster Without Breaking Things
 
-I used to keep a personal snippet library for everything: database connection strings, middleware boilerplate, test fixtures. I still have the library, but I rarely open it. AI handles the repetitive parts now, and I spend my actual coding time on architecture and edge cases.
+I let an AI write a database migration once. It added the column, skipped the index, and the query slowed to a crawl under load. That mistake taught me the rule I still follow: AI writes the draft, I own the contract.
 
-Here is the setup I use and the specific workflows that changed my daily output.
+Here is the workflow I use every day, the tools I trust, and where I draw the line.
 
-## My stack
+## My setup
 
-- **Editor:** Cursor, with GitHub Copilot disabled to avoid duplicate suggestions
-- **Chat model:** Claude for architecture discussions and complex refactoring plans
-- **Local context:** I paste my `package.json`, `tsconfig.json`, and the relevant interface definitions into the chat window before asking for code
-- **Verification:** A terminal running `npm test` and `tsc --noEmit` in watch mode
+I write code in VS Code with GitHub Copilot enabled for inline completions. For larger refactors that span multiple files, I switch to Cursor because it indexes the whole repository and can reason across folders. When I work on proprietary code that cannot leave my machine, I run a local model through Ollama and connect it to Continue in VS Code.
 
-I do not paste API keys, customer data, or internal authentication logic into any chat window. That boundary is non-negotiable.
+I keep model temperature low—around 0.2—so the output is deterministic. I never let AI commit directly to the main branch. Every suggestion lands in a feature branch first.
 
-## Workflow 1: Scaffolding new features
+## The workflow
 
-When I start a new endpoint, I write the route signature and the response type first, then ask the AI to generate the handler body.
+**Step 1: Define the interface before asking for code.**  
+I write the function signature, the type definitions, or the failing test first. Then I ask the AI to implement the body. This forces me to think about inputs, outputs, and error cases before the AI generates anything.
 
-**Before:** I spent twenty minutes writing validation, error handling, and database query boilerplate by hand.
+**Step 2: Paste context, not just the prompt.**  
+I copy the relevant file, the related interface, and the last three call sites into the chat window. A prompt without context produces plausible-looking code that imports nonexistent methods. With context, the AI matches the project’s naming conventions and error-handling style.
 
-**After:** I describe the input shape and the expected side effects, paste the Prisma schema snippet, and get a first draft in seconds. I then adjust the control flow and run the type checker.
+**Step 3: Review in small chunks.**  
+I accept suggestions in blocks of no more than 40 lines. If I accept a 300-line block without reading it, I miss the one line that mutates a shared object or opens a connection without closing it.
 
-Example prompt pattern I reuse:
+**Step 4: Run the test suite immediately.**  
+If I do not have a test for the code I just accepted, I write one before moving on. AI-generated code often looks correct but handles edge cases poorly—empty arrays, null responses, or concurrent writes.
 
-> Write a TypeScript route handler for POST /invoices. Validate the body with Zod using this schema: [schema pasted]. Use the Prisma client to create the record. Return 409 on duplicate invoice number, 201 on success. Include JSDoc.
+## What I delegate versus what I write myself
 
-The output is rarely production-ready, but it saves me from typing the same `try/catch` blocks and response shapes for the tenth time.
+I let AI handle:
+- Boilerplate: DTOs, validation schemas, repetitive CRUD endpoints
+- Test data: Mock objects and factory functions
+- Regex patterns: I verify them with a few sample strings
+- Documentation: Docstrings and README examples
 
-## Workflow 2: Decoding error messages
+I never let AI write:
+- Authentication and authorization logic
+- Cryptography or secret handling
+- Database schema changes that involve data migration
+- Concurrency primitives or thread-safe structures
 
-I copy the full stack trace and the surrounding source file into the chat. I ask for the three most likely causes and a fix for each.
+For those, I write the code myself and use AI only to review it for obvious mistakes.
 
-This is most valuable with opaque database errors or cryptic frontend hydration mismatches. The AI often spots a missing environment variable or a mismatched prop type faster than I can scan the documentation.
+## The numbers I track
 
-## Workflow 3: Refactoring legacy code
+Before I used AI this way, I spent roughly half my coding time on boilerplate and test scaffolding. Now that portion is closer to 15 percent. The time I save goes into edge-case testing and code review instead.
 
-I select a function that has grown past one hundred lines, paste it with its unit tests, and ask for a version that reduces nesting and extracts pure functions.
+I also track review time. AI-written code takes me longer to review than code I wrote from scratch because I have to verify intent, not just syntax. I budget an extra 20 percent of review time for AI-assisted pull requests.
 
-I compare the refactored output against the existing test suite. If the tests pass and the cyclomatic complexity drops, I commit. If the AI introduces a library method I do not recognize, I reject it and write the version myself.
+## The trade-off
 
-A concrete example: a report-generation function that mutated a global accumulator got rewritten into a chain of `map`, `filter`, and `reduce` calls. The line count dropped from 94 to 31, and the test file stayed green.
+The biggest risk is skill atrophy. When I accept too many suggestions without typing the code myself, I stop remembering the standard library functions and language patterns I used to know by heart. I counteract this by writing one feature per week completely without AI assistance, just to keep my fundamentals sharp.
 
-## Workflow 4: Writing tests I would otherwise skip
-
-I write the happy-path test myself, then ask the AI to generate edge cases: empty arrays, null values, concurrent requests, invalid UUIDs.
-
-I review each generated test before adding it. Some are nonsense. Others catch bugs I would have missed. The rule is simple: if I cannot explain why a test asserts what it asserts, it does not get committed.
-
-## The honest limitation
-
-AI writes code that looks correct but ignores your business context. It does not know that your staging database allows nulls while production does not, or that your payment provider retries idempotency keys differently than the documentation suggests. I have shipped AI-suggested code that passed local tests and failed in staging because it assumed a behavior specific to a different environment. I now treat every AI suggestion as an untrusted pull
+AI is a force multiplier for speed, but it is not a replacement for judgment. The code still runs on my name, so the review stays mine.
