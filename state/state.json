@@ -134,10 +134,10 @@
     "marketing-technology-is-ready-for-agents-marketing-organizat": 1798488916.081745
   },
   "warmup": {
-    "last_run": "2026-12-28 19:26",
-    "spent": 10,
-    "queue_posts": 1,
-    "bank_posts": 0
+    "last_run": "2026-12-28 20:17",
+    "spent": 21,
+    "queue_posts": 6,
+    "bank_posts": 5
   },
   "posting_pause": false,
   "initial_fill_done": true,
