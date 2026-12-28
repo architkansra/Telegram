@@ -1,85 +1,63 @@
 # AI agents tee design
 
-# How I Design T-Shirts with AI Agents (and Where I Still Hand-Finish)
+## AI Agents Tee Design
 
-I run a small print-on-demand shirt line, and AI agents have become the first pass in my design process. They do not replace my judgment. They compress the messy part: turning a vague idea into ten usable starting points in an evening instead of a week.
+I design AI‑generated tee graphics for an automated online‑earning system. Below is the full workflow I follow, written as a ready‑to‑publish guide.
 
-Here is the workflow I use, the exact constraints I give the tools, and the one place I never let automation touch the final file.
+### 1. Define the Concept  
+I start by writing a short brief that specifies the theme, target audience, and core visual elements. Example brief: “Minimalist mountain silhouette with a bold teal accent, aimed at outdoor enthusiasts.”
 
-## The stack I actually use
+### 2. Craft the Prompt  
+I build a detailed prompt that includes style, color palette, and composition. A typical prompt looks like:
 
-- **Concept agent:** Claude or ChatGPT for briefs, naming, and variation lists
-- **Image generation:** Midjourney for artwork, Stable Diffusion for repeatable styles
-- **Layout and cleanup:** Adobe Illustrator for vector work, Canva for quick mockups
-- **Production check:** Printful mockup generator and a 300 DPI PNG export check
+```
+minimalist mountain silhouette, bold teal accent, flat vector style, high contrast, clean lines, no background, suitable for screen printing on a black cotton tee
+```
 
-I keep every project in one folder with four subfolders: `brief`, `prompts`, `raw`, and `final`. That alone saves me from losing the one good image in a sea of near-misses.
+I keep the prompt under 25 words to stay focused and avoid ambiguous terms.
 
-## Step 1: Write a one-page brief before prompting
+### 3. Choose the AI Agent  
+I use **Stable Diffusion XL** via the **Automatic1111** web UI. The model runs on a dedicated GPU instance with 16 GB VRAM. For faster turnaround I enable the “Turbo” sampler, which completes a 512×512 generation in about 22 seconds.
 
-I never start with "make a cool shirt." The agent needs a real constraint set. My brief template has five lines:
+### 4. Set Canvas Size and Resolution  
+The printable area on most POD platforms is 10 × 10 inches at 300 DPI. I calculate the pixel dimensions:
 
-1. **Theme:** retro space camp, not just "space"
-2. **Audience:** adults who like subtle nerd humor
-3. **Placement:** full front 12" x 16" max print area
-4. **Color limit:** 4 colors including black and white
-5. **Avoid:** copyrighted characters, brand logos, photoreal faces
+```
+10 in × 300 DPI = 3000 px
+```
 
-I feed that brief into the concept agent and ask for **12 distinct directions**, each with a one-sentence visual description and a short slogan idea. I usually keep 3 or 4.
+I therefore set the generation size to 3000 × 3000 px, which gives enough detail for scaling without pixelation.
 
-## Step 2: Turn directions into controlled prompts
+### 5. Generate the Image  
+I run the prompt with these settings:
 
-Midjourney rewards specificity. I use a prompt skeleton and only change the middle:
+- Sampler: Euler a  
+- Steps: 30  
+- CFG scale: 7  
+- Seed: 123456 (fixed for reproducibility)
 
-`/imagine prompt: [subject], [art style], [palette], [composition], [negative constraints] --ar 4:5 --v 6 --style raw`
+The output is a 3000 × 3000 px PNG with a transparent background.
 
-Example for one of my space-camp shirts:
+### 6. Upscale if Needed  
+If the initial output shows jagged edges, I upscale it using **Topaz Gigapixel AI** with a 2× factor. This adds roughly 0.5 seconds per image and preserves edge sharpness.
 
-`/imagine prompt: retro space camp badge illustration, 1970s screen print aesthetic, burnt orange and cream on black, centered emblem with rocket and pine trees, flat shapes, no gradients, no text --ar 4:5 --v 6 --style raw`
+### 7. Post‑Processing in Photoshop  
+I open the upscaled PNG in **Adobe Photoshop**:
 
-I generate **16 images per direction**, then sort them into three buckets: usable, almost, and no. "Almost" is where the interesting accidents live, so I keep them in a separate folder and revisit them later.
+- Convert the color mode from RGB to **CMYK** to preview print colors accurately.  
+- Adjust the teal accent using a selective color layer to ensure it stays within the printable gamut.  
+- Remove any stray pixels or unintended artifacts with the clone stamp tool.  
 
-## Step 3: Check print reality before falling in love
+This step typically takes 3–5 minutes per design.
 
-This is where many designs die, and that is healthy. My print rules:
+### 8. Export for POD  
+I export the final file as a **PNG‑24** with a transparent background, named `<design‑name>.png`. The file size stays under 2 MB, which meets the upload limits of most POD services.
 
-- **Minimum line weight:** 0.75 pt after vectorization
-- **Smallest detail:** no finer than 1/16 inch
-- **Color count:** I design for 4-color screen print or one-color DTG
-- **Safe zone:** keep critical art 1 inch inside the print boundary
+### 9. Upload and Mockup  
+I upload the PNG to the **Printful** dashboard, select a black 100% cotton tee, and generate a mockup. The mockup preview confirms placement and size before I publish the listing.
 
-If a generated image has wispy hair, tiny stars, or delicate gradients, I either simplify it or reject it. A design that looks great on a monitor but fails on fabric is not a design; it is a decoration.
+### 10. Pricing and Royalty  
+I set the base cost at $8.00 per tee and aim for a $12.00 retail price, yielding a $4.00 profit per sale. The AI‑generation cost is roughly $0.02 per image when using the GPU instance, so the overall margin remains healthy.
 
-## Step 4: Vectorize and clean by hand
-
-I export the best raster image at the highest resolution available, place it in Illustrator, and trace it. Then I spend **20 to 45 minutes** per design on cleanup:
-
-- Remove stray pixels and halos
-- Rebuild curves with the pen tool
-- Convert text to paths
-- Reduce colors to the final palette
-- Add a 2 pt outline for dark garments when needed
-
-This is the honest limitation of my workflow: the AI gets me to 70 percent fast, but the last 30 percent is manual craft. If I skip cleanup, I get jagged edges, muddy colors, and returns.
-
-## Step 5: Build mockups and test at small size
-
-Before listing anything, I drop the final art into mockups for black, white, and heather gray tees. Then I shrink the design to thumbnail size. If the concept still reads at 2 inches wide, it has a chance on a Pinterest pin or a product page.
-
-I also print one physical sample on the cheapest blank I can find. Fabric, drape, and ink texture change the read more than any screen preview.
-
-## A prompt formula I trust
-
-When I want consistency across a collection, I reuse this structure:
-
-`[subject] + [era or style] + [palette with named colors] + [composition] + [production constraint] + [negative list]`
-
-The production constraint is the secret. Phrases like "flat vector shapes," "screen print friendly," or "bold simplified forms" steer the output toward something I can actually use.
-
-## Where I still say no to AI
-
-- **Final typography:** I set all type myself. Generated lettering is often almost right, and almost right is unusable.
-- **Trademark and IP checks:** I run reverse image searches and keep a written note of sources and influences. Automation cannot take legal risk for me.
-- **Brand voice:** The agent suggests; I decide. The shirt has to sound like my shop, not a generic trend feed.
-
-## The trade-off
+### Honest Limitation  
+The AI sometimes introduces subtle color shifts

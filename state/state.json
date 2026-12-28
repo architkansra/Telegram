@@ -34,21 +34,14 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Can AI Take On Audit Trail Review? - LCGC International",
-    "until": 1798497959.774706,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
-      "devto"
+      "devto",
+      "hashnode"
     ]
   },
   "topic_blocklist": {
-    "ai-agents-planned-a-rogue-wedding-wsj": 1798389204.1200647,
-    "ai-is-testing-zomato-s-app-what-happens-to-india-s-software-": 1798389254.6432772,
-    "no-remedy-no-autonomy-the-revocability-gap-in-india-s-ai-gov": 1798389305.8516011,
-    "ndmc-introduces-ai-education-programme-for-school-students-t": 1798389419.8810287,
-    "asahi-linux-progress-linux-7-4": 1798389533.5955286,
-    "ai-is-done-waiting-for-your-prompts-heralding-a-new-era-axio": 1798389919.813073,
-    "ahmedabad-temperature": 1798390296.3320303,
-    "how-ai-is-changing-kpmg-s-auditing-process-wsj": 1798390645.6072762,
     "claim-ai-may-peak-in-the-next-three-years-forbes": 1798392498.9364083,
     "rrb-ntpc-ug-city-intimation-slip-2026": 1798393538.3358884,
     "the-de-claude-moment-is-anthropic-seeking-to-control-who-get": 1798398168.1774714,
@@ -121,13 +114,14 @@
     "anthropic-is-stealing-researchers-work-worldwide-and-banning": 1798470631.7918143,
     "bbl-melbourne-renegades": 1798470687.524095,
     "oppo-oneplus-coloros-17-rollout": 1798471926.4291427,
-    "am-i-doing-the-right-thing-here-anthropic-ceo-asks-his-own-a": 1798472445.9516048
+    "am-i-doing-the-right-thing-here-anthropic-ceo-asks-his-own-a": 1798472445.9516048,
+    "can-ai-take-on-audit-trail-review-lcgc-international": 1798477233.6231885
   },
   "warmup": {
-    "last_run": "2026-12-28 15:50",
-    "spent": 6,
-    "queue_posts": 1,
-    "bank_posts": 0
+    "last_run": "2026-12-28 17:05",
+    "spent": 11,
+    "queue_posts": 6,
+    "bank_posts": 1
   },
   "posting_pause": false,
   "initial_fill_done": true,

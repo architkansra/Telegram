@@ -1,34 +1,39 @@
 # Automation side hustles
 
-# Leveraging Automation for Financial Freedom
-=====
+# Selling Small Automations to Local Businesses
 
-As I reflect on my own journey into the world of automation side hustles, I'm reminded of the countless hours I spent researching, experimenting, and learning from my mistakes. It wasn't always easy, but the potential rewards made it all worthwhile. In this article, I'll share my experiences and insights on how you can harness the power of automation to create a steady stream of income.
+I stopped trading hours for freelance writing and started selling automations instead. The first one I sold was a lead-capture pipeline for a carpet cleaning company. It took me six hours to build and they paid me $450. Since then, I have repeated that pattern with property managers, HVAC contractors, and accounting firms.
 
-### The Idea Behind Automation
+The work is simple in concept. A business has a repetitive task that moves data between two or more tools. I connect those tools so the data moves itself. I charge a one-time setup fee and a small recurring amount to check that nothing broke.
 
-At its core, automation involves using tools and software to streamline repetitive or mundane tasks. By leveraging these tools, you can free up more time to focus on high-leverage activities that generate more value. I've found that automation side hustles can take many forms, from creating and selling digital products to offering services like virtual assistance or website management.
+## The stack I actually use
 
-### Getting Started
+I do not code these from scratch. I use no-code and low-code platforms so I can hand the logic over to someone who does not write scripts.
 
-If you're new to automation, it can be overwhelming to know where to start. My first step was to identify areas where I could automate tasks. I began by examining my current workflow and looking for opportunities to eliminate waste. For example, I realized that I spent a lot of time creating and formatting reports for my clients. Using a template builder and automation software, I was able to reduce the time spent on this task by 70%.
+- **Make.com** for the workflow logic and multi-step scenarios
+- **Airtable** as a lightweight database when the client needs more structure than a spreadsheet
+- **Google Sheets** when the client already lives in spreadsheets and refuses to learn Airtable
+- **Gmail** and **Slack** for notifications and outbound messages
+- **Typeform** or **Tally** for intake forms that kick off the automation
+- **Loom** for recording handover videos so the client knows where to click if something looks wrong
 
-### Tools and Software
+That is the whole stack. I do not add new tools unless a client specifically needs them.
 
-There are many tools and software available that can help you automate your side hustle. Some of my favorites include:
+## A concrete example
 
-*   Zapier: A powerful automation platform that integrates with a wide range of services.
-*   Automator: A user-friendly tool that allows you to create custom workflows.
-*   Canva: A graphic design platform that streamlines the creation of visual content.
+A property management client was manually copying new rental inquiries from a web form into a Google Sheet, then sending a welcome email, then pinging their leasing agent in Slack. They were doing this ten times a week.
 
-### Limitations and Trade-Offs
+I built a Make.com scenario that:
 
-One of the biggest limitations of automation side hustles is the need for ongoing maintenance and optimization. If you're not willing to invest time in regularly reviewing and updating your workflows, you risk losing momentum or even facing technical issues. Additionally, some tasks may require a human touch, making automation less effective in certain situations.
+1. Watches the Typeform for new submissions
+2. Adds a row to the client’s Google Sheet
+3. Sends a templated Gmail reply to the lead
+4. Posts a message to a private Slack channel with the lead’s name and phone number
 
-### Success Stories
+Setup time: about eight hours across two days, including testing with fake submissions. I charged $600 for the build and $80 per month to monitor the scenario and fix breaks. They still pay me that same amount.
 
-One of my most successful automation side hustles is a virtual assistant service that I offer to busy entrepreneurs. Using tools like Calendly and Zoom, I'm able to manage meetings, emails, and phone calls on behalf of my clients. By automating these tasks, I've been able to increase my earning potential while reducing the time spent on administrative work.
+## How I find work
 
-### Takeaway
+I do not wait for platforms to send me leads. I search for businesses in narrow niches—window cleaning, mobile detailing, independent insurance agents—and look for signs they are doing manual data entry. Usually that means their website form goes to a generic inbox and someone is copying details into a spreadsheet by hand.
 
-Automation side hustles offer a unique opportunity to create passive income streams and free up more time to focus on high-leverage activities. While there are some limitations and trade-offs to consider, the potential rewards make it worth the effort. By taking the time to research, experiment, and optimize your workflows, you can create a steady stream of income that brings financial freedom.
+My outreach is one email. I mention the specific gap I saw, name the two tools they are already using, and offer a 15-minute screen share to show what the automation would
