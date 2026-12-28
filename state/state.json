@@ -34,7 +34,7 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Can AI Take On Audit Trail Review? - LCGC International",
-    "until": 1798497959.774706,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
       "devto",
@@ -113,7 +113,8 @@
     "bbl-melbourne-renegades": 1798470687.524095,
     "oppo-oneplus-coloros-17-rollout": 1798471926.4291427,
     "am-i-doing-the-right-thing-here-anthropic-ceo-asks-his-own-a": 1798472445.9516048,
-    "ai-and-the-future-of-research-communication-communications-o": 1798480739.4825482
+    "ai-and-the-future-of-research-communication-communications-o": 1798480739.4825482,
+    "can-ai-take-on-audit-trail-review-lcgc-international": 1798481059.5787718
   },
   "warmup": {
     "last_run": "2026-12-28 17:28",
