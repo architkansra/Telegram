@@ -1,44 +1,57 @@
 # AI tools for passive income
 
-# Building a Passive Income System with AI Tools
+# Building Passive Income with AI Tools: What Actually Worked for Me
 
-I set out to build a revenue stream that required less than five hours of maintenance per week. After testing dozens of setups, my current system runs on four AI tools and two sales platforms. Here is the exact stack, the numbers behind it, and the one trade-off I accept.
+I spent about two years chasing passive income before I realized most of it isn't passive at the start. It's front-loaded work that pays out later, if you build the right assets. I use AI tools to speed up the creation part, but I still handle the strategy, quality control, and maintenance myself.
 
-## The Core Stack
+Here is the breakdown of what I actually run, the tools I use, and the numbers I see.
 
-I use AI for content production, not for strategy. The strategy—what to sell and who it is for—comes from me. The tools handle the execution.
+## 1. Niche Content Sites with AI-Assisted Articles
 
-**Writing: AI copy assistant**
-I use an AI writing assistant to draft long-form blog posts and email sequences. I input a detailed outline and target keywords, then generate a first draft in about ten minutes. I spend another fifteen to twenty minutes editing for tone, accuracy, and formatting. This lets me publish eight to twelve articles per month without hiring a freelance writer.
+I run a small network of niche informational sites. My process looks like this:
 
-**Audio: Text-to-speech**
-For my top-performing articles each month, I generate an audio version using a neural text-to-speech tool. I paste the edited text, select a voice, and render an MP3. I embed the audio player at the top of the post. This takes under five minutes per article and creates a product I can list on audio platforms or offer as a premium upgrade.
+1. Pick a narrow topic with commercial intent (for example, specific power tools or home organization products).
+2. Use a keyword research tool to find low-competition questions people are asking.
+3. Draft articles using a large-language-model API. I feed it an outline, not just a topic, and I always rewrite the introduction and at least half of the body paragraphs.
+4. Add original images taken with my phone or licensed stock photos. AI-generated hero images get flagged by some ad networks, so I limit their use.
+5. Publish on WordPress and insert affiliate links from one or two merchant programs.
+6. Set up internal linking so older articles pass authority to newer ones.
 
-**Visuals: AI image generator**
-I generate featured images and social media graphics with an AI image generator. I write a prompt describing the scene, aspect ratio, and style, then iterate two or three times until the image fits the article. Each final image costs roughly two minutes of work.
+One site I built this way publishes three articles per week. It took roughly eighty articles before it earned its first dollar. After crossing that threshold, it settled into a range of $120 to $220 per month from affiliate commissions and display ads. The traffic is search-dependent, so a single algorithm update can cut it in half. That is the trade-off: you do not own the audience, and you do not control the platform.
 
-**Automation: Workflow connector**
-I connect my lead capture form to my email sequence using an automation platform. When someone enters their email, the system sends a welcome sequence, delivers the free lead magnet, and tags the subscriber based on the product they viewed. I built the workflow once; it runs without daily input.
+## 2. Digital Printables Using AI Art
 
-## The Offer
+I sell printable planners, wall art, and organizational templates on a marketplace that handles digital delivery automatically.
 
-I sell two digital products through a checkout platform:
+My workflow:
 
-- A checklist and template bundle priced at $19
-- A detailed implementation guide priced at $49
+1. Generate base illustrations in Midjourney using detailed prompts about style, aspect ratio, and color palette.
+2. Upscale the images with an external upscaler to hit 300 DPI for printing.
+3. Bring the assets into Canva or Affinity Publisher to build the actual template pages.
+4. Export as PDF, upload to the marketplace, and write the listing description.
+5. Use the marketplace's built-in delivery so the buyer gets the file immediately after purchase.
 
-Traffic comes from the blog posts and audio versions. Each article includes a contextual call-to-action pointing to the relevant product. I do not run paid ads; the system relies on search traffic and the evergreen library I have built.
+I have about forty active listings. Most sell between $3 and $8. The best month brought in roughly $400; slower months are closer to $90. New listings need fresh thumbnails and seasonal keywords to keep selling, so this is not a set-it-and-forget-it system. It is more accurate to call it semi-passive with monthly upkeep.
 
-## Typical Monthly Numbers
+## 3. A Small API Wrapper for a Specific Workflow
 
-- Articles published: 10
-- Audio versions produced: 3
-- Time spent on production: roughly 6 hours
-- Time spent on maintenance: roughly 2 hours
-- Revenue range: $800 to $1,200
+I built one tiny web tool that solves a single problem: converting rough meeting notes into formatted email summaries using a specific tone.
 
-These numbers are not guaranteed. They reflect what my specific stack has produced after the initial library was established.
+The stack is simple:
 
-## The Honest Limitation
+- Python with FastAPI on the backend.
+- OpenAI API for the text generation.
+- Stripe for payments and subscription handling.
+- Vercel for hosting.
 
-This is not truly passive income. It is lower-maintenance income. The AI tools still require editing, the automation breaks when an API changes, and the content library needs periodic refreshes to stay relevant. If I stop publishing for three months, revenue declines. The trade-off is that I trade upfront setup time and ongoing light maintenance for a system that does not require me to trade hours for dollars on every sale.
+Users paste their notes, pick a tone, and get a cleaned-up email draft. I charge $8 per month. It took two weekends to build the MVP and another three weeks to fix edge cases where the AI invented names or dates. It currently has twelve paying subscribers, which covers the API costs and leaves a small margin.
+
+The honest limitation here is customer support. Even a simple tool generates questions, bug reports, and refund requests. If I disappear for two weeks, the inbox piles up and churn ticks upward.
+
+## 4. Faceless Video Content
+
+I experimented with a faceless channel that uses AI voiceovers and stock footage to explain technical topics.
+
+Steps:
+
+1. Write the script myself or heavily edit an AI
