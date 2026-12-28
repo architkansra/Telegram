@@ -1,35 +1,43 @@
 # Agent pipelines
 
-# How I Built an Agent Pipeline That Runs My Online Earnings
+# Building Agent Pipelines for Automated Online Earnings
 
-I stopped manually qualifying leads and built an agent pipeline instead. It is a chain of four connected agents that takes raw input from a website form, enriches it, scores it, and either books a call or sends a rejection email—all without me touching it.
+I run three chained agent pipelines that handle topic research, article drafting, and affiliate link insertion for my niche sites. The setup costs roughly $42 per month in API fees and hosting, and it moves content from keyword to published post without me writing a single sentence.
 
-Here is the exact pipeline I run.
+Here is how I built it, what tools I use, and where it breaks.
 
-## Stage 1: Intake
+## What an agent pipeline means here
 
-A webhook catches submissions from a Typeform. The payload hits an n8n workflow that writes the name, email, and business URL into a Google Sheet row. I use Google Sheets as the source of truth because it is easy to audit when something breaks.
+An agent pipeline is a sequence of autonomous steps where the output of one agent becomes the input for the next. I do not use one general assistant. I use specialized agents, each with one job:
 
-## Stage 2: Enrichment
+1. **Intake agent** pulls a keyword list from a spreadsheet and checks search difficulty against a local database.
+2. **Research agent** scrapes the top five search results, extracts headings and frequently asked questions, and saves citations.
+3. **Drafting agent** writes a 1,200-word article using the research notes, inserts my affiliate links in predefined spots, and formats the output as HTML.
+4. **Review agent** reads the draft for broken links, keyword stuffing, and factual claims that need a source.
 
-A Python agent reads the new row, visits the business URL, and pulls the company description, estimated employee count, and tech stack. I use the Serper API for search and BeautifulSoup for scraping. If the site is unreachable, the agent marks the row "insufficient data" and stops. This keeps bad data from polluting the next stage.
+If the review agent flags an issue, the draft returns to the drafting agent for a rewrite. If it passes, the pipeline pushes the post to WordPress via the REST API.
 
-## Stage 3: Scoring
+## The stack I actually use
 
-A second agent, prompted with my ideal customer profile, scores the enriched data from 1 to 100. I weigh three factors: industry fit (40 points), company size (30 points), and tech stack compatibility (30 points). Anything above 70 moves forward. Anything below 40 gets an automated rejection email through the Gmail API. The middle range gets a follow-up question sequence.
+- **Orchestration:** n8n self-hosted on a $6 VPS. It triggers the pipeline on a schedule and passes JSON between agents.
+- **LLM access:** OpenAI API through a paid account. I set a hard monthly cap of $50 so a runaway loop cannot surprise me.
+- **Vector storage:** Weaviate, running in Docker on the same VPS. It stores past high-performing articles so the drafting agent can match tone and structure.
+- **CMS:** WordPress with the REST API enabled. I create posts as "draft" status so I can do a final manual look before publishing.
+- **Spreadsheet:** Google Sheets as the input queue. I drop keywords in column A, and the intake agent reads new rows.
 
-## Stage 4: Handoff
+## Step-by-step build
 
-Qualified leads trigger a Calendly booking link and a Slack message to my phone. The Slack message includes the lead's score, company name, and a one-sentence summary written by the agent. I have 24 hours to confirm the call. If I do not respond, the pipeline sends a second email and moves the lead to a "cold" tab in the sheet.
+**Step 1: Set up the input queue.**  
+Create a Google Sheet with three columns: keyword, target word count, and status. Share it with the service account your n8n instance uses.
 
-## The Numbers
+**Step 2: Build the intake agent.**  
+In n8n, add a "Google Sheets: Get All Rows" node. Filter for rows where status is empty. Pass the keyword to an HTTP request node that calls your keyword difficulty API. Save the difficulty score back to the sheet.
 
-I process about 300 submissions per month through this pipeline. Roughly 18 percent score above 70. Of those, about 12 percent book a call. Before the pipeline, I spent six hours a week sorting emails and copying data into spreadsheets. Now I spend about 20 minutes a week reviewing the Slack log and adjusting scoring weights.
+**Step 3: Build the research agent.**  
+Use a Python code node in n8n to query a search API (I use Serper) for the keyword. Scrape the top results with Cheerio or BeautifulSoup. Extract H2/H3 headings and the "People also ask" section. Save this as a JSON blob in Weaviate with the keyword as the metadata key.
 
-My monthly stack costs $89: n8n self-hosted on a small VPS, Serper API credits, and Gmail API usage. That is less than one hour of my time at my billing rate.
+**Step 4: Build the drafting agent.**  
+Prompt the LLM with a system message that defines your site voice, word count, and affiliate link rules. Feed it the research JSON from Weaviate. Ask for HTML output with specific classes for your theme. Set temperature to 0.7 so the writing stays consistent but not robotic.
 
-## The Limitation
-
-The pipeline works only as well as the weakest input source. If a lead enters a fake URL or a website changes its structure, the enrichment agent returns blank fields, and the scoring agent guesses based on incomplete data. I check the "insufficient data" tab daily to catch these failures, but I cannot fully automate away bad inputs.
-
-If you are building one, start with two stages, not four. Prove the data flow works before you add scoring and handoff logic. A broken pipeline costs more time than manual work.
+**Step 5: Build the review agent.**  
+Pass the HTML draft to a second LLM call with a checklist: no more than two affiliate links per 1,000 words, every health claim needs a citation, all external links open in a new tab. If the review fails, loop back to the drafting agent with the error notes. Limit the loop to three attempts so you do not burn tokens on a bad
