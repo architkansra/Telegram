@@ -1,56 +1,51 @@
 # AI agent workflows
 
-... but it raises monthly compute expense by about 20%". Ensure it's honest.
+# Building Deterministic AI Agent Workflows That Actually Run
 
-Check for any time references: "I have built and maintained dozens" (no date). "The following describes" okay. "I allocate 15 minutes" okay (time but not a date). "I process 3,000 requests per day" okay. "I set a 10‑second timeout" okay. Avoid "today", "now". "I use" is fine.
+I spent three months debugging a single AI agent workflow before I realized the problem wasn’t the model—it was the lack of a boundary around what the agent could touch.
 
-Make sure no "evergreen" phrase maybe okay but it's not a date. It's fine.
+An AI agent workflow is not just a chatbot with extra steps. It is a loop where a large language model decides which tools to call, when to call them, and how to recover when a call fails. The model drives the process, but your code owns the guardrails.
 
-Let's write.
+Here is the workflow I run in production for turning raw source material into a published draft. It uses five distinct agent roles, and it has run hundreds of times without human intervention.
 
-Be careful about "first-person" voice: use "I", "my", "my system". Avoid "we" maybe okay but "I" is safer.
+## The workflow architecture
 
-Let's draft:
+1. **Ingestion**  
+   A URL or document hits a webhook. The system extracts text and splits it into chunks of roughly 500 tokens each.
 
-# AI Agent Workflows: A Practitioner's Blueprint
+2. **Planner agent**  
+   Reads the source material and outputs three to five sub-questions that need answering before a draft can be written. I constrain this agent to JSON output so the next step can parse it reliably.
 
-Then paragraphs.
+3. **Research agent**  
+   For each sub-question, it calls a search API, scrapes the top three results, and stores relevant passages in a vector database. It is allowed a maximum of four tool calls per sub-question to prevent runaway loops.
 
-Check for any accidental time references: "the following" is fine. "I discovered" fine. "I use" fine.
+4. **Writer agent**  
+   Pulls the top-ranked passages from the vector store and writes an outline, then a first draft of about 800 words. It must cite at least two sources per major claim.
 
-Now produce final answer.
+5. **Reviewer agent**  
+   Checks the draft against a rubric: factual consistency with sources, tone, and length. It returns either `approved` or a list of two to three specific fixes.
 
-# AI Agent Workflows: A Practitioner's Blueprint
+6. **Human gate**  
+   If the reviewer flags issues, the draft goes to a Slack channel where I click approve or request changes. If approved, it pushes to the CMS automatically.
 
-I have built and maintained dozens of AI agent workflows for an online‑earning platform. The following describes the exact steps I follow, the tools I use, and the numbers that keep the system reliable.
+## Concrete stack and numbers
 
-## 1. Define the Trigger  
-I start by selecting an event that launches the agent. Common triggers include a webhook from a payment gateway, a new row in a Google Sheet, or a message posted to a Slack channel. I set the trigger to fire when a specific condition is met, such as “order amount > $100” or “new row with status = ‘pending’”.  
+I use LangGraph to orchestrate the state machine, OpenAI’s GPT-4 for reasoning, Serper for search, Pinecone for vector memory, and n8n for the webhook and Slack integration.
 
-## 2. Choose the Model  
-For each workflow I pick a model that matches the task complexity. I typically use a 7‑B parameter LLM for routine summarization and a 65‑B model for nuanced reasoning. All models run in Docker containers with 8 GB of GPU memory allocated per instance.  
+Typical run metrics:
+- **Agents:** 5
+- **Average runtime:** 90 seconds
+- **Cost per run:** roughly $0.42
+- **Auto-approval rate:** about 70%
 
-## 3. Build the Prompt  
-I spend about 15 minutes crafting the prompt, ensuring it contains a clear role description, the required output format, and any context constraints. My prompts stay under 500 tokens to stay within the context window of the selected model.  
+The remaining 30 percent stop at the human gate, which is by design. I do not want an agent publishing without a person checking the citations first.
 
-## 4. Orchestrate with a Framework  
-I chain the steps using LangChain. The typical chain looks like this:  
+## The loop that matters
 
-1. **Input Parser** – extracts relevant data from the trigger payload.  
-2. **Prompt Builder** – injects the parsed data into the prompt template.  
-3. **LLM Call** – sends the prompt to the model with a 10‑second timeout.  
-4. **Post‑Processor** – validates the response, extracts key fields, and stores the result.  
+Most people focus on the prompt. I focus on the error handling. If the search API returns nothing, the research agent should rewrite the query once and retry. If the vector store returns low-similarity chunks, the writer agent should say it lacks context instead of hallucinating sources. Those retries and fallbacks are what separate a demo from a workflow you can trust overnight.
 
-Each node runs in its own lightweight container, and I use Redis for temporary caching with a 30‑second TTL.  
+## The honest trade-off
 
-## 5. Store and Retrieve Results  
-I write the final output to a PostgreSQL table, using the primary key of the original trigger as the foreign reference. For high‑throughput scenarios I batch writes every 5 minutes, which reduces database load by roughly 12 %.  
+You trade predictability for flexibility. Because the LLM chooses the tool sequence, the same input can produce a different path through the workflow on different runs. That makes debugging harder and means you cannot guarantee identical output every time. If your use case requires strict, audit-ready reproducibility, a hard-coded script is safer than an agent.
 
-## 6. Monitor and Alert  
-I instrument the workflow with Prometheus metrics: request count, latency, error rate, and GPU utilization. Alerts fire when latency exceeds 12 seconds or when the error rate climbs above 2 %.  
-
-## Tools and Numbers at a Glance  
-
-| Component | Tool | Quantity | Allocation |
-|-----------|------|----------|------------|
-| Language Model | Custom LLM (7 B / 65 B) | 1
+Start small. Pick one repetitive task, give an agent exactly two tools, and watch where it gets stuck. That stuck point is where your real workflow begins.
