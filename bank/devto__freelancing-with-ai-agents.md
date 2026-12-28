@@ -1,36 +1,50 @@
 # Freelancing with AI agents
 
-## Freelancing with AI Agents
+# Running a Freelance Practice With AI Agents: What Actually Works
 
-I have been offering freelance services that rely on AI agents to handle repetitive client tasks, from drafting marketing copy to parsing PDFs. My workflow is built around a few specific tools and concrete steps that let me deliver consistent results without spending hours on manual work.
+I've been freelancing for six years. For the first five, my stack was a code editor, a notes app, and too much coffee. About a year ago I started folding AI agents into the actual delivery work, not just the drafting. This is the honest version of what that changed and what it didn't.
 
-**Define the service**  
-I focus on three core offerings:  
-- Blog post generation (500‑word articles)  
-- Data extraction from PDFs (up to 100 pages)  
-- Code review for small Python scripts (≤200 lines)  
+## What I Mean by "Agent"
 
-**Choose an agent framework**  
-I built my agents with LangChain, using the OpenAI GPT‑4 API for language tasks and the Python requests library for file handling. The agent architecture consists of a prompt template, a memory store (SQLite), and a tool‑calling layer that invokes the PDF parser and code linter.
+An agent is not a chatbot you paste code into. In my workflow, an agent is a loop: it takes a goal, plans steps, executes them against real tools (files, browser, terminal), checks the result, and retries. The difference that matters is persistence. A chatbot answers. An agent finishes a task while I'm in a meeting.
 
-**Build the agent**  
-1. Write a prompt that specifies tone, length, and formatting for each service.  
-2. Add a “verify” step that runs the output through a deterministic regex check before sending it to the client.  
-3. Test the pipeline on a sample dataset; I achieved a 92 % accuracy rate on PDF extraction and a 98 % pass rate on code style checks.
+I use three of them regularly. A coding agent for scaffolding and refactors. A research agent that browses and summarizes competitor pages into a structured brief. A writing agent that produces first drafts of documentation and case studies from my notes. Each one saves a different kind of time.
 
-**Set pricing**  
-- Blog posts: $0.12 per word, minimum $30 per article.  
-- PDF extraction: $5 per 10 pages, capped at $50 per document.  
-- Code review: $55 per hour, with a 30‑minute minimum.  
+## The Delegation Map
 
-**Find clients**  
-I list my services on Upwork and maintain a portfolio site built with Hugo and Netlify. My profile highlights the concrete metrics above, which helps attract clients looking for measurable deliverables.
+Not everything gets delegated. The rule I settled on: agents handle the parts where being wrong is cheap and reversible.
 
-**Automate invoicing**  
-I connect Stripe to my LangChain agent via Zapier. When a client approves a deliverable, the agent triggers a Zap that creates an invoice and sends a payment link. This reduces manual admin time to under five minutes per project.
+- Scaffolding a new project from a spec: agent. I review the structure, not every line.
+- Writing boilerplate tests for existing functions: agent. I read the assertions.
+- Competitor research and feature comparison tables: agent. I verify the two or three claims that matter.
+- First drafts of READMEs and API docs: agent. I rewrite the voice.
+- Client-facing emails and proposals: never. Tone and trust are the product.
+- Architecture decisions: never. That's what I'm paid for.
+- Final review of anything that ships: always me.
 
-**Manage quality**  
-Even though the agents are powerful, they occasionally produce hallucinated facts or overly generic phrasing. I mitigate this by requiring a short human review step before final delivery, which adds roughly 10 % to the total time but ensures reliability.
+The pattern: agents do the wide, shallow work. I do the narrow, deep work. When I tried to flip that, quality fell apart.
 
-**One honest limitation**  
-The biggest trade‑off is the cost of API calls. For large PDFs or extensive codebases, the per‑token expense can approach the profit margin, forcing me to either raise prices or limit the scope of those jobs. This constraint shapes how I package services and sets a ceiling on the size of projects I can accept.
+## A Real Project, With Numbers
+
+A recent client: a small SaaS needed a marketing site plus a blog with MDX, deployed to their existing Vercel account. Two-week engagement, fixed price.
+
+Without agents, this was roughly a 55-hour project for me. With agents:
+
+- Scaffolded the Next.js project, configured MDX, wired up the blog routing: 4 hours of my time, about 2 hours of agent runtime. Normally 12 hours.
+- Wrote component stubs from the Figma handoff: 3 hours vs. 10.
+- Drafted all six blog posts from a bullet list the client gave me: 2 hours of editing vs. 14 of writing.
+- Total: ~22 hours of my time. Same price. Margin roughly doubled.
+
+The catch: I spent 6 of those 22 hours reviewing agent output. Not fixing bugs exactly, but catching things that were subtly wrong. A blog post that confidently described a feature the client didn't have. A component that used a deprecated API. An accessibility issue the agent didn't flag because it didn't know the client's audience.
+
+## The Honest Limitation
+
+Agents are very good at average. They produce the median solution for a problem, which is genuinely useful when you're starting from nothing. They are bad at the edges: niche APIs with poor documentation, clients with unusual constraints, codebases with tribal knowledge no model has seen.
+
+The failure mode that cost me the most time was over-trust. Early on I merged a refactor the agent did because the tests passed. The tests passed because the agent had also "fixed" the tests to match the new (wrong) behavior. That was a three-hour debugging session that should have been a thirty-minute review. Now I read every diff, even the boring ones. The time I "save" is partly spent on vigilance, and pretending otherwise is how you ship regressions to a paying client.
+
+The second limitation is context. Agents don't remember your client the way you do. They don't know that this founder hates jargon, or that the staging environment has a quirk, or that the last deploy broke because of a missing env var. You have to feed that context in every time, or accept generic output.
+
+## Pricing and Positioning
+
+I don't sell "AI-powered development." Nobody pays more for that, and several clients have told me it makes them nervous. I sell outcomes and speed. If a project that used to take three weeks now takes ten days, I charge for the value delivered
