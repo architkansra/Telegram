@@ -1,43 +1,78 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: My Free-Tool Stack for Online Earning
+# Zero-Cost Automation: Running Workflows Without Paying for Middleware
 
-I run my online earning system on exactly zero dollars of monthly software costs. I did not start with a budget, and I still do not pay for the core automation layer. Every piece of the pipeline uses a free tier or an open tool that has been stable for years.
+I stopped paying for automation tools after my monthly bill crossed $40 for moving data between three apps. The workflows were simple: watch a folder, parse a file, send a message. I rebuilt the same system using only free tiers, open-source software, and hardware I already owned. It has run for over a year without a single subscription charge.
 
-Here is the stack I use and the exact workflow that keeps it running.
+## The stack I actually use
 
-## The Tools
+I run everything on a single Raspberry Pi 4 with 4 GB of RAM, though an old laptop or a free cloud tier works too. The core pieces are:
 
-- **Google Sheets** as the database and ledger
-- **Gmail** for outbound messages
-- **Make.com** on the free plan as the workflow engine
-- **Telegram** for instant alerts
+- **n8n** (self-hosted via Docker): visual workflow builder, no per-execution fees.
+- **GitHub Actions**: scheduled triggers and lightweight script execution. Free accounts get 2,000 minutes per month on private repositories.
+- **Google Apps Script**: serverless JavaScript that runs on Google’s infrastructure at no cost for personal use.
+- **Telegram Bot API**: free notifications and alerts.
+- **Cron**: built into Linux for recurring shell scripts.
 
-All four are free to start. I have never upgraded any of them.
+Total monthly cost: $0.
 
-## The Workflow
+## Step 1: Host n8n for free
 
-I built one scenario that handles lead intake end to end. It works like this:
+I install n8n using Docker Compose so I own the data and the execution engine. A basic `docker-compose.yml` looks like this:
 
-1. A visitor fills out a form connected to a Google Sheet.
-2. Make.com watches that sheet for new rows.
-3. When a new row appears, the scenario sends a confirmation email through Gmail using a template I wrote once.
-4. It sends me a Telegram message with the lead’s name and email.
-5. It marks the row as "contacted" in the same sheet so I do not follow up twice.
+```yaml
+version: '3.8'
+services:
+  n8n:
+    image: n8nio/n8n
+    restart: always
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - N8N_BASIC_AUTH_USER=admin
+      - N8N_BASIC_AUTH_PASSWORD=change_this
+    volumes:
+      - ./n8n-data:/home/node/.n8n
+```
 
-The whole scenario takes under ten minutes to set up. Once it is live, it runs without me opening my laptop.
+Running `docker compose up -d` gives me a workflow editor at `http://localhost:5678`. Because it is self-hosted, there are no limits on how many workflows I build or how often they run, other than my hardware’s RAM and CPU.
 
-## Numbers That Matter
+## Step 2: Trigger automations without a paid scheduler
 
-- **Monthly software spend:** $0
-- **Leads processed per month:** roughly 300 to 400, depending on traffic
-- **Manual follow-up time saved:** about five hours per week
-- **Error rate:** near zero, as long as the source data has an email column
+I use three different triggers depending on the job:
 
-I stay inside the free operation limit by only triggering the scenario on new rows, not by polling constantly. That keeps the task count low enough that I never hit a paywall.
+1. **Webhook**: n8n exposes a URL. When my website contact form submits, it POSTs to that URL and starts the workflow instantly.
+2. **Cron node**: Built into n8n. I set one workflow to run every Monday at 09:00 to pull spreadsheet data and send a summary.
+3. **GitHub Actions**: For tasks that need to run even when my Pi is offline, I push a Python script to a private repo and schedule it with a GitHub Actions workflow file:
 
-## One Honest Limitation
+```yaml
+name: Weekly Backup
+on:
+  schedule:
+    - cron: '0 2 * * 0'
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - run: python backup.py
+    env:
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      CHAT_ID: ${{ secrets.CHAT_ID }}
+```
 
-The free workflow engine caps the number of operations per month. If a campaign suddenly drives thousands of submissions in a single day, the scenario pauses until the next billing cycle. I accept that trade-off because paying for scale would defeat the purpose of a zero-cost system. For my current volume, the limit has never been a problem.
+This gives me a redundant scheduler at zero cost.
 
-If you are starting from scratch, copy this exact shape: sheet as the source of truth, one automation tool to move data, email for delivery, and a chat app for alerts. Keep the logic simple, stay within the free tier, and let it run while you focus on the offer instead of the admin.
+## Step 3: Move data between free services
+
+A typical workflow in my setup does the following:
+
+1. Trigger: New row added to a Google Sheet via Apps Script webhook.
+2. Transform: Extract the email and amount fields.
+3. Action: Send a Telegram message to me with the details.
+4. Action: Log the event to a local CSV file on the Pi.
+
+n8n handles the mapping visually. I do not pay for Zapier tasks or Make operations because the data never leaves infrastructure I control
