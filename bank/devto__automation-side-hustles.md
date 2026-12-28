@@ -1,71 +1,60 @@
 # Automation side hustles
 
-# Building a Sustainable Income Stream with Automated Side Hustles
+# How I Run Automation Side Hustles Without Quitting My Day Job
 
-I used to think "passive income" meant doing nothing and getting paid. I was wrong. True automation isn’t about laziness; it’s about building a system once and letting it run while you sleep. I’ve spent the last two years refining a specific automation workflow that generates consistent revenue without requiring me to be online 24/7.
+I charge between $400 and $900 to build a single automation for small businesses. I do this on evenings and weekends while working a full-time job. Over the last few years, I have delivered roughly forty of these projects, mostly for service businesses, e-commerce shops, and solo consultants.
 
-Here is exactly how I built my primary automation side hustle, the tools I use, and the one major trade-off you need to accept.
+Here is how I structure the work, which tools I use, and where the model breaks down.
 
-## The Core Concept: Digital Product Automation
+## The Services I Sell
 
-My automation side hustle revolves around selling low-cost digital products (like Notion templates, Excel trackers, or simple e-books) through an automated funnel. The key is that the product delivery is 100% automated.
+I do not sell "digital transformation." I sell one narrow outcome: a repetitive manual task stops happening by hand.
 
-### Step 1: Create a Simple, High-Value Digital Product
+The three automations I build most often are:
 
-I didn’t start with a complex course. I started with a single, useful tool. For example, a "Freelancer Invoice Tracker" in Excel or a "Content Calendar" in Notion.
+- **Lead intake to CRM.** A website contact form submission creates a record in Airtable, sends a Slack message to the owner, and adds the lead to a Google Sheet for tracking.
+- **E-commerce order sync.** New orders from a store are pushed into an accounting spreadsheet and trigger a shipping notification email.
+- **Invoice parsing.** PDF invoices emailed to a shared inbox are parsed for vendor name, amount, and due date, then logged into a payment tracker.
 
-*   **Tool:** Notion or Google Sheets.
-*   **Effort:** 10–15 hours to create a clean, well-designed template.
-*   **Price:** $5–$15.
+Each build takes me between four and ten hours, depending on how messy the client's current process is.
 
-The goal is to solve one specific problem for a specific audience. Don’t try to please everyone.
+## My Tool Stack
 
-### Step 2: Set Up an Automated Sales Funnel
+I keep the stack small so I do not spend my side-hustle time learning new platforms.
 
-I use a combination of free and low-cost tools to handle the sales and delivery process.
+- **Make.com** for visual workflow automation. I use it for most client work because the error handling is visible and the free tier is enough to prototype.
+- **Airtable** as a lightweight database when the client does not have a CRM.
+- **Google Sheets** when the client wants something they can edit themselves.
+- **Gmail API** via a small Python script for inbox parsing when no native integration exists.
+- **Stripe** for collecting deposits and final payments.
+- **Typeform** for client intake forms so I gather requirements before a call.
 
-1.  **Gumroad or Lemon Squeezy:** These platforms handle payments, file delivery, and tax compliance. You upload your product, set the price, and get a link.
-2.  **Linktree or Beacons:** I use a simple link-in-bio tool to direct traffic to my Gumroad product page.
-3.  **Email Marketing (Mailchimp or ConvertKit):** I set up a simple automated email sequence. When someone signs up for a free lead magnet (like a mini-guide), they automatically receive a series of emails that eventually promote the paid product.
+I avoid custom-coded backends unless the task truly requires it. Maintenance kills side hustles faster than scope creep.
 
-### Step 3: Drive Traffic with Content Automation
+## How I Find Clients
 
-This is where the real automation happens. I don’t manually post on social media every day. Instead, I create content once and distribute it automatically.
+I do not run ads. I rely on three channels that work regardless of the platform algorithm:
 
-*   **Tool:** Buffer or Hootsuite.
-*   **Strategy:** I write one long-form article or create one video per week. Then, I use Buffer to schedule posts across Twitter, LinkedIn, and Instagram for the entire week.
-*   **Result:** My social media presence is consistent without me needing to be online.
+1. **Local business directories.** I look for businesses with websites that clearly have manual contact forms or basic online booking but no visible backend automation.
+2. **Accountants and bookkeepers.** They see clients struggling with data entry and refer me when they need a bridge between two systems.
+3. **Direct outreach to operations managers.** I send a short message pointing out one specific manual task I noticed on their website and offer to fix it for a fixed price.
 
-### Step 4: Monitor and Optimize
+My outreach message follows a template: identify the manual task, explain the automation in one sentence, and list a flat price. I do not offer free audits.
 
-I check my analytics once a week. I look at:
-*   Conversion rates (visitors to buyers).
-*   Email open rates.
-*   Traffic sources.
+## Pricing Model
 
-If a particular social media post performs well, I replicate that format. If an email subject line gets low opens, I test a new one.
+I charge a flat build fee plus an optional monthly maintenance fee.
 
-## The Tools I Use
+- **Build fee:** $500 to $900 per automation, paid 50% upfront and 50% on delivery.
+- **Maintenance:** $50 per month to monitor workflow runs and fix broken connections.
 
-*   **Product Creation:** Notion, Canva (for cover images).
-*   **Sales Platform:** Gumroad (easy setup, no monthly fee).
-*   **Email Marketing:** ConvertKit (free up to 1,000 subscribers).
-*   **Social Media Scheduling:** Buffer (free plan allows 3 channels).
-*   **Analytics:** Gumroad Analytics, Google Analytics.
+Most clients pay the build fee and skip maintenance. That is fine. The maintenance revenue is what covers the time I spend fixing things when an API changes.
 
-## The Honest Trade-Off
+## One Honest Limitation
 
-The biggest limitation of this automation side hustle is **initial effort**. You have to build the product, set up the funnel, and create the content library *before* you see significant returns. It’s not a "get rich quick" scheme. It’s a "get rich slowly" scheme.
+Automations break. When a vendor changes a webhook format or updates their authentication flow, the workflow stops. I spend roughly 20 percent of my side-hustle time repairing existing integrations instead of building new ones. If you are not comfortable troubleshooting API errors at 9 p.m., this model will frustrate you.
 
-Also, because the barrier to entry is low, competition is high. You must differentiate your product with unique design, better instructions, or a specific niche focus.
+## How to Start
 
-## Getting Started Today
-
-1.  **Choose a niche:** What problem can you solve with a digital file?
-2.  **Create the product:** Spend 10 hours making it useful.
-3.  **Set up Gumroad:** Upload your file and set a price.
-4.  **Create a lead magnet:** A simple PDF that offers value for free.
-5.  **Set up an email sequence:** Use ConvertKit’s free plan to automate follow-ups.
-6.  **Schedule content:** Use Buffer to post about your product for the next week.
-
-Automation isn’t about setting it and forgetting it forever. It’s about creating a system that works while you focus on creating new products or improving existing ones. Start small, automate one part at a time, and scale from there.
+1. Pick one repetitive task you or someone you know does manually at least twice a week.
+2. Record every click and copy-paste in a document. If it takes more than fifteen minutes and follows clear rules, it is a candidate
