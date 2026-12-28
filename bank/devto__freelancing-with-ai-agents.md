@@ -2,44 +2,36 @@
 
 # Freelancing with AI Agents
 
-I have built a freelance practice around AI agents, turning language models into reliable tools for clients. Below is the workflow I follow, the tools I use, the rates I charge, and the trade‑off I manage.
+I have built a steady stream of AI‑driven freelance projects by treating large language model agents as junior collaborators. Below is the workflow I follow, the tools I use, concrete numbers from my own practice, and the key limitation I keep in mind.
 
-## Defining the Service  
-I specialize in automated content creation and data extraction. For example, I deliver blog‑post drafts, product descriptions, or CSV‑to‑JSON pipelines on demand. I start each engagement by clarifying the output format, word count, and any domain‑specific constraints.
+## Setting Up the Agent Stack
 
-## Building Prompt Templates  
-I create reusable prompt templates in plain text and store them in a Git repository. A typical content‑generation template looks like:
+1. **Choose a model** – I work with the OpenAI GPT‑4 API because it offers a reliable balance of reasoning ability and token limits.  
+2. **Wrap the API** – Using LangChain I create a simple agent that can call external tools (e.g., a spreadsheet API, a web‑scraping script). The wrapper lives in a Docker container, which isolates dependencies and makes deployment on any VPS straightforward.  
+3. **Persist context** – I store the conversation history in Pinecone, which lets me keep a 3000‑token context window across multiple client interactions without hitting the API’s rate limits.  
+4. **Version control** – All prompt files, Dockerfiles, and scripts are tracked in a GitHub repository. Tagging a commit with a semantic version (e.g., v1.2) lets me roll back if a change breaks a client’s workflow.
 
-```
-You are a professional copywriter. Write a 300‑word article about {topic} for a {audience}. Use a friendly tone, include two SEO keywords, and end with a call‑to‑action.
-```
+## Pricing and Delivery
 
-I version these templates, test them with sample inputs, and track token consumption. A 300‑word draft usually consumes about 2,000 tokens, which translates to roughly $0.08 in API fees at the current rate.
+- **Rate** – I bill $75 per hour of human oversight. For a typical 5‑hour project (e.g., drafting a marketing outline, generating a data‑visualization script, and polishing the final document) my gross earnings are around $375.  
+- **Turnaround** – The agent can generate a first draft in under 2 minutes for a 1000‑word piece, which translates to roughly 10 hours saved per week compared with manual writing.  
+- **Volume** – In a typical month I complete 30 projects, handling about 1500 client requests. This volume keeps my monthly income stable at roughly $11,250 before expenses.
 
-## Setting Up the API  
-I use the OpenAI API (GPT‑4) for high‑quality text generation and the Anthropic API for code‑focused tasks. I keep API keys in environment variables and call the models via a lightweight Python script that handles retries and rate‑limit back‑off. For local testing, I run a LangChain chain that chains a summarizer, a paraphraser, and a fact‑checker before returning the final output.
+## Concrete Steps for a New Client
 
-## Pricing Model  
-I bill per hour for consulting work and per‑project for deliverables. My standard rate is $60 per hour, and I quote $200 for a 300‑word article, which includes prompt engineering, API costs, and a 24‑hour turnaround. For code generation, I charge $80 per hour and a flat $300 for a fully functional script with unit tests.
+1. **Discovery call** – I ask the client to describe the deliverable in plain language, then I translate that into a list of required actions (research, outline, draft, edit).  
+2. **Prompt design** – I craft a system prompt that defines the agent’s role (“You are a concise, data‑driven marketing writer”) and include few‑shot examples that match the client’s tone.  
+3. **Tool integration** – If the client needs market data, I attach a Python script that pulls from a public API and feeds the results into the agent via a function call.  
+4. **Iterative review** – I review the agent’s output every 30 minutes, correcting any factual errors or style mismatches. This human‑in‑the‑loop step typically consumes 15‑20% of the total project time.  
+5. **Delivery** – The final document is exported as a Google Doc, and I share a read‑only link. I also provide a short video walkthrough (recorded with OBS) to explain the reasoning behind key sections.
 
-## Client Interaction  
-I use a simple web form built with Streamlit to collect client specifications, then automatically generate a proposal PDF. Communication happens over email and a shared Slack channel. I set clear milestones: draft delivery, client feedback, final revision, and payment upon acceptance.
+## Tools and Metrics I Rely On
 
-## Tools and Libraries  
-- **LangChain** for prompt chaining and output filtering  
-- **OpenAI API** (GPT‑4) and **Anthropic API** (Claude) for model access  
-- **GitHub Copilot** for code suggestions during development  
-- **Streamlit** for client‑facing interfaces  
-- **Pandas** and **SpaCy** for data preprocessing in extraction pipelines  
+- **LangChain** – orchestrates prompt chains and tool calls.  
+- **OpenAI GPT‑4** – the core language model.  
+- **Pinecone** – vector store for long‑term context.  
+- **Docker** – containerizes the runtime environment.  
+- **GitHub** – tracks prompt versions and Docker images.  
+- **Stripe** – handles invoicing and payments.  
 
-## Workflow Steps  
-1. **Clarify requirements** – capture scope, format, and deadline in a short brief.  
-2. **Select model** – choose GPT‑4 for prose, Claude for code, or a smaller model for low‑cost tasks.  
-3. **Create prompt** – adapt a template, test with 5‑10 sample inputs, adjust temperature and max tokens.  
-4. **Run prototype** – execute the chain locally, measure token usage, and verify output quality.  
-5. **Quote and contract** – send a proposal with cost breakdown, define milestones, and obtain a signed agreement.  
-6. **Deliver** – generate the final output, run a quick manual review, and deliver the file.  
-7. **Invoice** – issue a payment request via PayPal or bank transfer once the client approves.  
-
-## Honest Limitation  
-The primary trade‑off is the need for continuous prompt
+Key metrics I monitor: average token usage per request (≈ 800 tokens), average cost per request ($0.02), and average client satisfaction score (4.8/5 based
