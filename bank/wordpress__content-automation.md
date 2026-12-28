@@ -1,56 +1,44 @@
 # Content automation
 
-# How I Run a Content Automation Pipeline for Niche Sites
+# My Content Automation System: From Idea to Publish in Under an Hour
 
-I publish roughly 40 articles a month across three niche sites without writing most of the first drafts. My automation stack handles research, drafting, image generation, and WordPress scheduling. I step in for editing and quality control. Here is the exact system I use, the tools involved, and where it falls short.
+I used to spend six hours writing a single blog post. Now I publish three pieces a week and still write the final drafts myself. The difference is not a magic tool; it is a repeatable pipeline that handles the mechanical work so I can focus on editing and voice.
 
-## The Stack
+Here is the exact stack and workflow I run.
 
-I rely on four layers:
+## The tools I use
 
-- **Airtable** for the content calendar and keyword tracking
-- **Make.com** to move data between apps and trigger WordPress actions
-- **An LLM API** to generate article drafts from structured prompts
-- **WordPress REST API** to create posts, assign categories, and set publish dates
+- **Airtable** for the content calendar. Each record tracks the primary keyword, target word count, audience, tone, and status (Idea, Draft, Ready, Published).
+- **Make** to move data between apps without writing custom code.
+- **OpenAI API** for first drafts. I use the API rather than the chat interface because I can set temperature, max tokens, and system instructions consistently.
+- **Unsplash** for feature images, matched by keyword.
+- **WordPress REST API** to push finished drafts directly into my site as draft posts.
+- **Grammarly** for the final readability and grammar pass.
 
-I keep a master keyword list in Airtable with columns for target keyword, search intent, status, and target URL slug. When I change a record status to "Ready to Draft," Make.com pulls that row, sends the keyword to the language model with a saved prompt template, and receives a draft back.
+The monthly cost for this stack sits around fifty dollars, not counting the WordPress hosting I already pay for.
 
-## The Workflow
+## The workflow, step by step
 
-**Step 1: Queue the topic.**  
-I add a keyword to Airtable and select a content template—review, comparison, or how-to. Each template has a fixed outline structure: introduction, three H2 sections, a comparison table where applicable, and a conclusion with a call to action.
+First, I fill out an Airtable row with a keyword and a target word count, usually between eight hundred and twelve hundred words. I leave the status as "Idea."
 
-**Step 2: Generate the draft.**  
-Make.com sends the keyword and template to the LLM API. The prompt instructs the model to write 1,200 to 1,800 words, use short paragraphs, and avoid fluff phrases. The output returns as plain text.
+When I am ready to produce, I change the status to "Draft." Make watches for that change and triggers an OpenAI completion. My system prompt tells the model to act as a subject-matter expert, write in active voice, avoid generic introductions, and structure the piece with H2 headings. I pass in the keyword, the target audience, and the desired word count. Temperature is set to 0.7 so the output is focused but not robotic.
 
-**Step 3: Push to WordPress.**  
-Using the WordPress REST API, Make.com creates a new post with:
-- Title from the keyword
-- Body text from the draft
-- Category and tags based on a lookup table in Airtable
-- Post status set to "Pending Review"
-- A scheduled publish date seven days out
+The draft returns to Airtable as a long-text field. I never publish raw output. I open the record, rewrite the first and last paragraphs, insert one specific example from my own experience, and add internal links to two or three older posts on the same topic. This is where the piece stops sounding like a machine and starts sounding like my site.
 
-**Step 4: Add a feature image.**  
-A separate automation calls an image-generation API with a prompt derived from the article title. The image saves to the WordPress media library and attaches to the post.
+Next, I pull a feature image from Unsplash using the primary keyword as the search term. I resize it to twelve hundred by six hundred thirty pixels, which fits my theme’s featured image area without slowing down page load.
 
-**Step 5: Human edit.**  
-I open the post in WordPress, read it once, and rewrite the introduction and conclusion in my own voice. I add two to three internal links to existing articles on the same site, insert affiliate links where relevant, and check formatting. This takes 20 to 30 minutes per post.
+Finally, Make sends the cleaned HTML, title, meta description, and image URL to the WordPress REST API. The post arrives in my WordPress dashboard as a draft. I log in, assign categories and tags, set the featured image, and click publish.
 
-**Step 6: Publish.**  
-I change the status to "Scheduled." WordPress handles the rest.
+On a production Sunday, I batch eight to ten articles. The automation handles research summaries and first drafts in about twenty minutes total. My editing time averages twenty-five minutes per article. That puts the full cycle from idea to published post under an hour per piece.
 
-## Numbers That Matter
+## Quality control rules I follow
 
-- **Volume:** 30 to 60 posts per month across my sites
-- **Draft cost:** roughly $0.08 to $0.15 per 1,000 words depending on the model I use
-- **My time:** about four hours per week for editing and queue management, down from roughly 30 hours when I wrote everything manually
-- **Lead time:** I schedule posts at least one week ahead, which gives me a buffer to catch errors before they go live
+I have three hard rules that keep the automation from degrading the site:
 
-## The Limitation
+1. **No unsourced claims.** If the draft includes a statistic, I either verify it or delete it.
+2. **No generic conclusions.** I always write the final section myself, usually tying the topic back to a specific problem my readers email me about.
+3. **One personal example per post.** A case study, a mistake I made, or a screenshot from my own dashboard. This is the part readers remember, and it is the part automation cannot invent.
 
-Automated drafts tend to sound generic. If I publish them untouched, the content reads like every other site in the niche and rarely earns trust or backlinks. The trade-off is speed versus originality: I save time on production, but I must spend real editing time adding personal examples, specific product details, and a distinct point of view. Without that edit step, the automation produces volume, not authority.
+## The honest trade-off
 
-## What I Would Not Automate
-
-I do not automate keyword research, final publishing decisions, or affiliate link placement. Those require judgment about whether a topic fits the site’s audience and whether a product is worth
+The biggest limitation is voice drift. Because the first drafts come from a language model, every piece starts with a similar rhythm and sentence structure. If I am not careful during editing, ten articles can start to feel like they were written by the same bland consultant. I have to spend extra time breaking up long paragraphs, varying sentence length, and inserting my own phras
