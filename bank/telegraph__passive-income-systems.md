@@ -1,25 +1,25 @@
 # Passive income systems
 
-# Passive Income Systems: A Practitioner's Guide
+# Building a Hands-Off Income System: What Actually Works
 
-I have built a modest passive income stream by combining a dividend-focused equity portfolio with a high‑yield savings account. The portfolio now generates roughly $150 in monthly dividends, while the savings account adds about $12 in interest each month, for a total of $162 in cash flow without any active trading.
+I spent eighteen months building a system that makes money while I sleep. It is not magic, and it is not zero work.
 
-**Step 1 – Choose a low‑fee broker**  
-I opened an account with a broker that offers automatic dividend reinvestment (DRIP) and no commission on ETF trades. The platform’s interface lets me set a recurring contribution of $200 each payday.
+The setup consists of three parts: a simple content site, an email sequence, and a single digital product. I run the site on WordPress with a basic shared hosting plan. I collect emails through MailerLite. Payments go through Stripe, and the product is delivered automatically through Gumroad. The entire stack costs me less than fifty dollars per month.
 
-**Step 2 – Fund the account**  
-I transferred an initial $5,000 from my checking account. The broker’s “Auto‑Invest” feature then allocated $150 per month to a dividend‑heavy ETF (ticker: VYM) and $50 per month to a total‑stock‑market ETF (ticker: VTI). This split keeps the portfolio balanced while focusing on cash‑generating assets.
+Here is the exact sequence I follow.
 
-**Step 3 – Enable dividend reinvestment**  
-Within the broker’s settings I turned on DRIP for the VYM holding. Each dividend payment is automatically used to purchase additional shares, compounding the income over time. The savings account is linked to an online bank that offers a 4.25 % annual percentage yield and automatically credits interest each month.
+First, I pick a narrow topic with searchable questions. My site focuses on a specific software troubleshooting niche. I wrote thirty articles targeting long-tail search phrases. Each article is between eight hundred and twelve hundred words. I do not publish daily; I publish when an article is finished.
 
-**Tools and numbers**  
-- Broker: M1 Finance (no commission, fractional shares, DRIP)  
-- Dividend ETF: Vanguard High‑Dividend Yield ETF (≈ 3 % yield)  
-- Savings account: Online high‑yield account (4.25 % APY)  
-- Initial capital: $5,000  
-- Monthly contribution: $200  
-- Current annualized return (portfolio + savings): ~6 %  
+Second, I created a lead magnet: a one-page checklist that solves one immediate problem. Visitors exchange their email address for the PDF. The opt-in form sits at the end of every article and in a sidebar widget.
 
-**One honest limitation**  
-The main trade‑off is the need for upfront capital and exposure to market volatility. While the dividend ETF provides a steady cash flow, a prolonged market downturn can reduce the portfolio’s value and temporarily lower dividend payouts. I mitigate this by keeping the savings account as a liquid cushion, but the capital must remain invested to sustain the income stream.
+Third, I set up a five-email welcome sequence. Email one delivers the checklist. Email two tells a short story about a mistake I made in this niche. Email three shares a free tip. Email four introduces the paid product. Email five reminds subscribers that the offer is available. The sequence runs automatically for every new subscriber.
+
+The product itself is a twenty-seven-dollar template pack. I created it once in a weekend. Gumroad handles delivery, so I never send files manually. Stripe deposits the money into my bank account.
+
+My site averages around eight thousand visitors per month from search traffic. My email list has roughly twenty-three hundred subscribers. About one point two percent of list members buy the template pack in any given month. That puts revenue between six hundred and nine hundred dollars monthly. Some months are higher; some are lower. The numbers are not life-changing, but the income arrives without me writing new sales copy or fulfilling orders by hand.
+
+I do not run ads. I do not post on social media daily. I do not host webinars. The system relies on search traffic and the email sequence. When I add a new article, I link to the checklist inside it, which grows the list and feeds the sequence.
+
+One honest limitation: this is not passive from day one. I spent months writing articles before I made my first sale. Even now, the system requires maintenance. Links break. Software updates change the screenshots in my articles. Email lists need cleaning. If I ignore the site for six months, revenue drops. It is passive only after heavy front-loaded work, and only if I am willing to do occasional upkeep.
+
+If you want to replicate this, start with one product and one traffic source. Do not build a course, a membership, and a YouTube channel all at once. Pick one narrow problem, write enough content to rank for it, capture emails, and sell one solution automatically. Everything else is a distraction until that loop works.
