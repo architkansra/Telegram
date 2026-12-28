@@ -1,25 +1,45 @@
 # Agent pipelines
 
-# How I Build Agent Pipelines for Automated Online Earning
+# Building Agent Pipelines for Automated Online Earnings
 
-I started building agent pipelines after I got tired of manually copying leads from one spreadsheet to another, then writing follow-up emails by hand. An agent pipeline is a sequence of automated steps where an AI agent handles a specific task, passes its output to the next step, and moves a project forward without me touching it every time.
+The first time I let an agent pipeline handle my lead qualification, I lost three customers because it hallucinated pricing. That mistake taught me how to build pipelines that actually make money instead of just looking impressive.
 
-My pipeline runs on n8n for orchestration, connected to a language model API, a vector database for context, and Stripe for payments. I use Make.com as a backup when I need to move data between apps that don’t have native webhooks. The whole thing costs me roughly $40 to $80 per month in tool fees and API usage, depending on volume.
+An agent pipeline is a chain of specialized AI agents, each responsible for one narrow job, passing work to the next agent in sequence. I use them to handle the repetitive parts of my online-earning workflow—lead intake, research, outreach, and follow-up—so I only intervene when a deal is ready to close.
 
-Here is the pipeline I use for a lead-generation and outreach offer:
+Here is the exact setup I run, with the tools, steps, and numbers behind it.
 
-**Step 1: Intake.** A prospect fills out a Typeform. The submission triggers a webhook in n8n that captures name, email, website, and budget range.
+## The stack I use
 
-**Step 2: Qualification agent.** An LLM receives the form data and scores the lead from 1 to 10 based on budget, industry fit, and how clearly they describe their problem. If the score is below 6, the pipeline sends a polite auto-reply and stops. If it is 6 or higher, it moves forward.
+I keep the toolbox small so I am not debugging ten different platforms when something breaks.
 
-**Step 3: Enrichment agent.** The pipeline pulls the prospect’s website, scans the homepage and pricing page, and summarizes what they sell and who their customers are. I store this summary in Supabase so the next agent can reference it.
+- **Orchestration:** n8n (self-hosted on a $6/month VPS). It connects triggers, logic, and API calls without writing a custom backend.
+- **Language models:** OpenAI GPT-4o for complex reasoning and writing; GPT-3.5 Turbo for simple classification tasks. Using the cheaper model for triage cuts my API spend by roughly 70 percent.
+- **Memory and state:** Google Sheets. Each row is a lead, each column is a pipeline stage. It is not a fancy database, but it is easy to audit when an agent makes a mistake.
+- **Scraping:** Apify for pulling public data from target websites.
+- **Email:** SendGrid for transactional outreach, connected through n8n HTTP requests.
 
-**Step 4: Drafting agent.** Using the qualification score and the enrichment summary, a second LLM writes a three-sentence outreach email. It references one specific thing from the prospect’s site so it does not look like a template. The draft lands in my Gmail drafts folder, not sent automatically.
+## The pipeline, step by step
 
-**Step 5: Human gate.** I open the draft, make one small edit if needed, and hit send. This takes me about 30 seconds per lead. I do not let the agent send unsupervised because a wrong name or a hallucinated detail costs more trust than it saves time.
+I run this pipeline for service-based lead generation. It processes about 40 inbound leads per week.
 
-**Step 6: Follow-up agent.** If there is no reply after four days, the pipeline sends a short nudge email. If there is still no reply after eight days, it moves the lead to a long-term nurture list and stops contacting them.
+**Step 1: Intake**
+A website form submission triggers a webhook in n8n. The lead’s name, email, website, and budget get written to a new row in Google Sheets with the status “New.”
 
-One honest limitation: pipelines break when APIs change or when a website updates its structure and the enrichment step scrapes the wrong element. I spend about one hour per week fixing broken steps and updating prompts. The automation saves me roughly ten hours of manual work weekly, but it is not a set-it-and-forget-it system. It is more like a machine that needs occasional oiling.
+**Step 2: Qualification agent**
+A classification agent reads the form data and assigns a score from 1 to 10. It checks for three things: whether the website exists, whether the stated budget is above $1,000, and whether the timeline is under 60 days. Anything below a 6 gets auto-rejected with a polite template email. This step costs about $0.004 per lead.
 
-If you are building your first pipeline, start with only two steps: intake and one AI task. Add more steps only after the first two run cleanly for a month.
+**Step 3: Research agent**
+For qualified leads, a second agent scrapes the lead’s website and pulls the homepage text, pricing page, and any visible contact info. It summarizes the business model and identifies one specific pain point (for example, “no clear call-to-action above the fold” or “slow mobile load time”). This takes roughly 45 seconds per lead.
+
+**Step 4: Outreach agent**
+A writing agent drafts a cold email. It is instructed to reference the specific pain point found in Step 3, keep the message under 90 words, and end with one low-friction question. It does not mention pricing. It outputs a subject line and body.
+
+**Step 5: Human-in-the-loop review**
+Before anything is sent, the draft email and lead details are dropped into a private Slack channel. I have 10 minutes to approve, edit, or reject. If I do nothing, the pipeline sends it automatically. This is the step that stopped me from sending hallucinated pricing to customers.
+
+**Step 6: Send and log**
+If approved, SendGrid sends the email. The Google Sheet row updates to “Contacted,” and a follow-up task is scheduled for four days later. If the lead replies, the pipeline pauses and notifies me directly.
+
+## What the numbers look like
+
+Doing this manually, I spent about 12 minutes per lead. With the pipeline, the hands-off portion takes under two minutes, mostly just the Sl
