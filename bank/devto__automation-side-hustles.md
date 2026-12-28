@@ -1,29 +1,29 @@
 # Automation side hustles
 
-# Automating Your Side Hustle Income
+# Automation Side Hustles
 
-I started by picking a niche where repetitive data collection could be turned into a revenue stream. The first step was to locate a public API that supplied the information I needed. I found a product‑listing API that returned JSON objects for each item, and I wrote a small Python 3.11 script that called the endpoint every hour, parsed the JSON with the `requests` library, and filtered out irrelevant fields.
+I discovered a niche where code does the heavy lifting and I capture recurring revenue without a traditional job. My first project started with a simple Python script that scraped product listings from an e‑commerce site and stored the data in a Google Sheet. I used the `requests` library for HTTP calls, `BeautifulSoup` for parsing, and the Google Sheets API via `gspread`. After a weekend of development, the script ran on a $5 per month DigitalOcean droplet, executing a loop every hour via a cron job managed through GitHub Actions.
 
-Next, I needed a place to store the data. I used a Google Sheet as a lightweight database, connecting it to the script via the `gspread` library and a service‑account token. The script appended each new record to the sheet, creating a growing log that could be accessed by anyone with the link.
+To turn the scraped data into income, I set up a Zapier workflow that watches the sheet for new rows, formats a concise summary, and posts it to a private Discord channel where subscribers pay a one‑time $25 access fee. The Zapier trigger uses the "New Row in Google Sheet" event, the "Formatter" step creates a markdown message, and the "Discord" action posts the content. I manage subscriptions through Stripe, which handles the payment flow and delivers the access token to the channel.
 
-To turn the data into income, I set up an affiliate funnel. I used Make (formerly Integromat) to watch the Google Sheet for new rows, then triggered an email campaign through MailerLite that included a short review and a unique affiliate link for each product. The automation flow looked like this:
+The technical stack includes:
 
-1. **Watch Google Sheet** – Make scenario runs every 15 minutes.  
-2. **Create Draft Email** – Populate a MailerLite template with product title, image URL, and affiliate link.  
-3. **Send Email** – Schedule the email to go out to the subscribed list automatically.  
+- **Language**: Python 3.11
+- **Scraping**: `requests`, `BeautifulSoup`
+- **Data storage**: Google Sheets API via `gspread`
+- **Automation**: Zapier, GitHub Actions, cron on a $5 droplet
+- **Payments**: Stripe Checkout
+- **Community**: Private Discord server
 
-With a list of 2,000 subscribers, the click‑through rate settled around 2 %, which translated to roughly $200 per month in affiliate commissions after a few weeks of consistent posting.
+Steps I followed:
 
-I also experimented with a passive‑ad model. By feeding the same Google Sheet into an Airtable base, I could generate a simple HTML table that I embedded on a low‑maintenance WordPress site using a WP‑Automate plugin. The site displayed the latest listings, and each impression generated ad revenue through Google AdSense. That side of the business earned an additional $30 per month with virtually no extra effort.
+1. **Define the data source** – Identify a publicly available list that updates regularly and can be accessed without violating terms of service.  
+2. **Write the scraper** – Build a script that fetches the page, extracts the needed fields, and appends a new row to the sheet. Test it locally before deploying.  
+3. **Set up the server** – Spin up a low‑cost virtual machine, install Python, and configure a scheduled job that runs the script hourly.  
+4. **Create the automation** – In Zapier, connect the sheet trigger to a Discord message action. Add a filter to ensure only rows with a “new” flag are processed.  
+5. **Monetize** – Offer a subscription that grants access to the Discord channel. Use Stripe to collect payments and automatically send the Discord role via a webhook.  
+6. **Monitor and iterate** – Check the logs daily for failures, adjust the scraper when the source layout changes, and tweak the Zapier filters to reduce false positives.
 
-**Concrete steps I followed**
+I have earned a steady recurring revenue stream that covers the droplet cost and yields a profit margin of roughly 80 %. The initial setup required about 15 hours of work, after which the system runs with minimal manual intervention.
 
-- Identify a data source that updates regularly (API, RSS, public database).  
-- Write a script (Python, Node, or Bash) to pull the data on a schedule (cron, GitHub Actions, or a cloud function).  
-- Store the data in a cloud spreadsheet or simple database (Google Sheets, Airtable, Notion).  
-- Build an automation workflow (Zapier, Make) that reacts to new entries and triggers a monetization method (email, ad, product sale).  
-- Test the flow with a small sample, then scale the subscriber or traffic base.  
-
-**Honest limitation**
-
-The biggest trade‑off is the upfront time investment. Setting up the data pipeline, the spreadsheet integration, and the email automation took about 15 hours before any revenue materialized. Once running, the system required only occasional maintenance — like updating API keys or tweaking the email copy — but the initial effort is a real barrier for beginners.
+**Limitation and trade‑off**: The biggest trade‑off is the upfront time investment. While the ongoing maintenance is low, the initial development phase can be demanding, especially if the data source changes frequently. This means the side hustle may not provide immediate cash flow, but the long‑term passive nature makes it worthwhile for those who can allocate the early effort.
