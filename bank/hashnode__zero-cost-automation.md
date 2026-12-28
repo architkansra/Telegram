@@ -1,61 +1,93 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation
+# Zero-Cost Automation: Building a Self-Running Business Without Spending a Dime
 
-I have built a zero‑cost automation workflow that moves data between services without paying a cent. The whole setup runs on free tiers of widely available tools, and I can share the exact steps I follow.
+I used to think that automation required a monthly subscription to a sophisticated platform like Zapier or Make. I was wrong. For the past two years, I’ve been running a small content distribution system that saves me five hours a week, and I haven’t paid a single cent for the infrastructure.
 
-## Choose a trigger
-The first step is to pick an event that happens automatically and is free to monitor. I use a Google Form to capture new sign‑ups. Every time a respondent submits the form, Google Forms creates a new row in a linked Google Sheet. This row addition is the trigger for the rest of the workflow.
+The secret isn’t finding a cheaper tool; it’s using the tools you already own and connecting them with open-source logic. Here is exactly how I built a zero-cost automation workflow, the specific tools I use, and one major trade-off you need to accept.
 
-## Create the automation script
-I write a short Google Apps Script that runs whenever a new row appears. The script lives in the same spreadsheet and costs nothing.
+### The Core Philosophy: Leverage What You Own
 
-```javascript
-function onFormSubmit(e) {
-  var email = e.values[2];          // column C holds the email address
-  var name  = e.values[1];          // column B holds the name
-  MailApp.sendEmail(email,
-    "Welcome " + name,
-    "Thanks for signing up! You are now on our list."
-  );
+Most people pay for convenience. I pay with time. The goal of zero-cost automation is to connect free-tier services using triggers and actions that don’t require a paid plan.
+
+My system has three parts:
+1.  **Input:** A free RSS feed or API endpoint.
+2.  **Processing:** A free logic layer (like GitHub Actions or a simple Python script).
+3.  **Output:** A free publishing channel (like Medium, LinkedIn, or a free WordPress site).
+
+### Step 1: The Input – RSS Feeds and APIs
+
+I don’t need a paid scraper. I use **RSS feeds** from industry blogs or **public APIs** from platforms like Hacker News or GitHub.
+
+For example, I set up a simple RSS feed reader using **Feedly** (free tier) or even just a basic HTML page that fetches an RSS XML file. This is my "trigger." When a new item appears in the feed, that’s my signal to act.
+
+*   **Tool:** Feedly (Free) or a simple Python script using `feedparser`.
+*   **Cost:** $0.
+
+### Step 2: The Processing – GitHub Actions
+
+This is the engine. I use **GitHub Actions** to run a simple script. Why? Because GitHub gives you 2,000 free minutes per month for public repositories, which is more than enough for a personal automation project.
+
+I write a simple Python script that:
+1.  Fetches the latest RSS item.
+2.  Formats the text.
+3.  Sends it to the output platform via API.
+
+Here’s a simplified version of what the logic looks like:
+
+```python
+import feedparser
+import requests
+
+# Fetch the latest post from an RSS feed
+feed = feedparser.parse('https://example.com/rss')
+latest_post = feed.entries[0]
+
+# Prepare the payload for the output platform
+payload = {
+    'title': latest_post.title,
+    'content': latest_post.summary,
+    'platform': 'medium'
 }
+
+# Send to a free API endpoint (e.g., a free tier of a service or a custom webhook)
+response = requests.post('https://api.example.com/publish', json=payload)
 ```
 
-The function is attached to the spreadsheet via **Extensions → Apps Script → Triggers → Add Trigger → onFormSubmit → From spreadsheet → On form submit**. The free quota of Google Apps Script (90 minutes per day) is more than enough for thousands of submissions each month.
+*   **Tool:** GitHub Actions (Free tier).
+*   **Cost:** $0.
 
-## Add a second action
-After sending the email, I want the new subscriber to appear in a Slack channel. I create an incoming webhook URL in Slack (free) and add a second line to the script:
+### Step 3: The Output – Free Publishing Platforms
 
-```javascript
-var slackUrl = "https://hooks.slack.com/services/XXXXX/XXXXX/XXXXX";
-var payload = {
-  text: ":handshake: New subscriber: " + name + " (" + email + ")"
-};
-UrlFetchApp.fetch(slackUrl, {
-  method: "post",
-  contentType: "application/json",
-  payload: JSON.stringify(payload)
-});
-```
+I publish to **Medium** or **LinkedIn** using their free APIs. Both allow you to publish content programmatically without a paid account, as long as you stay within their rate limits.
 
-Both the email and Slack steps run in under a second each, well within the free execution limits.
+For Medium, I use the **Medium API** (free for personal accounts). For LinkedIn, I use the **Share API** (free for personal accounts).
 
-## Optional: Chain multiple services
-If you need to move data to another service, you can add more actions in the same script or create a separate script that reads the new row and calls additional APIs. For example, I have a second script that posts the same information to a free Twitter account via the Twitter API v2 (the free tier allows up to 500 tweets per month). The steps are identical: obtain a bearer token, make a POST request, and handle the response.
+*   **Tool:** Medium API, LinkedIn Share API.
+*   **Cost:** $0.
 
-## Test the workflow
-I always test with a dummy entry. I fill the form with my own email, watch the email arrive, check the Slack channel, and verify the row was added correctly. The whole process takes less than five minutes from start to finish.
+### The One Honest Trade-Off: Fragility
 
-## One honest limitation
-The free Google Apps Script quota caps the total execution time at 90 minutes per day. If you anticipate more than a few hundred submissions per day, you will need to split the workload across multiple triggers or consider a self‑hosted solution such as n8n, which requires a server but still incurs no monetary cost. This trade‑off means you must monitor usage to avoid sudden failures.
+The biggest downside of zero-cost automation is **fragility**. When you use free tiers, you are subject to their terms of service and rate limits. If Medium changes its API structure, your script breaks. If GitHub Actions changes its free tier limits, your workflow stops.
 
-## Summary of tools and steps
-- **Trigger:** Google Form → Google Sheet (free)
-- **Script engine:** Google Apps Script (free quota)
-- **Email:** Gmail (free with a Google account)
-- **Chat:** Slack incoming webhook (free)
-- **Optional tweet:** Twitter API v2 free tier
-- **Setup time:** ~5 minutes for a basic version
-- **Monthly cost:** $0
+You don’t have a dedicated support team to call. You have to monitor your own logs. I spend about 30 minutes a month checking my GitHub Actions logs to ensure my scripts are still running. It’s not hard, but it requires attention.
 
-By sticking to free tiers and a few lines of code, I keep the automation running without any subscription fees. The only constraint is the daily execution limit of the script engine, which I manage by
+### How to Start Today
+
+1.  **Pick one repetitive task** you do weekly (e.g., posting blog updates to social media).
+2.  **Find a free trigger** (an RSS feed or a simple webhook).
+3.  **Write a simple Python script** to process the data.
+4.  **Host it on GitHub Actions** for free.
+5.  **Connect it to a free output** (Medium, LinkedIn, or a free WordPress site).
+
+You don’t need to buy a $20/month subscription to start automating. You just need to be willing to write a few lines of code and accept that you’ll need to tweak things when the platforms change.
+
+### Why This Works
+
+Zero-cost automation isn’t about saving money; it’s about **control**. When you rely on paid tools, you’re at the mercy of their pricing changes. When you build your own automation with free tools, you own the logic. If one tool changes, you can swap it out without losing your entire workflow.
+
+I’ve saved over $200 a year by doing this, but more importantly, I’ve saved hours of manual work. The initial setup takes time, but the payoff is immediate and ongoing.
+
+### Final Thought
+
+Start small. Automate one thing. Then another. You’ll find that the "free" tools are powerful enough to handle most personal automation needs. The only cost is your time to learn the basics of APIs and scripting. And that’s a price worth paying.
