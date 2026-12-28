@@ -1,38 +1,36 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+## Freelancing with AI Agents
 
-When I first started offering AI‑driven services, I quickly realized that the core of my work is still the same: understanding the client’s problem, designing a solution, and delivering value. The difference is that I now let an autonomous agent handle repetitive parts of the workflow while I focus on strategy and quality control.
+I have been offering freelance services that rely on AI agents to handle repetitive client tasks, from drafting marketing copy to parsing PDFs. My workflow is built around a few specific tools and concrete steps that let me deliver consistent results without spending hours on manual work.
 
-## Choosing a narrow use case  
-I specialize in automating data extraction from PDFs and web pages for small businesses. The scope is limited enough to keep the agent’s prompts simple, yet broad enough to justify a premium rate.
+**Define the service**  
+I focus on three core offerings:  
+- Blog post generation (500‑word articles)  
+- Data extraction from PDFs (up to 100 pages)  
+- Code review for small Python scripts (≤200 lines)  
 
-## Building the agent  
-1. **Framework** – I use LangChain (Python 3.11) to chain together prompt templates, external tools, and memory.  
-2. **Model** – The primary LLM is OpenAI’s GPT‑4 API; I also experiment with Claude for cost‑sensitive jobs.  
-3. **Tools** – For PDF parsing I call the `pymupdf` library; for web scraping I integrate Apify’s actor endpoints.  
-4. **Prompt design** – I write a system prompt that defines the agent’s role (“You are a reliable data extraction assistant”) and a task prompt that describes the exact format of the output (e.g., JSON array of key‑value pairs).  
-5. **Testing** – I run a sandbox dataset of 200 documents, record success rates, and adjust the temperature setting (0.2 for deterministic output).  
+**Choose an agent framework**  
+I built my agents with LangChain, using the OpenAI GPT‑4 API for language tasks and the Python requests library for file handling. The agent architecture consists of a prompt template, a memory store (SQLite), and a tool‑calling layer that invokes the PDF parser and code linter.
 
-## Pricing and workflow  
-I bill $80 per billable hour. A typical project consists of:  
+**Build the agent**  
+1. Write a prompt that specifies tone, length, and formatting for each service.  
+2. Add a “verify” step that runs the output through a deterministic regex check before sending it to the client.  
+3. Test the pipeline on a sample dataset; I achieved a 92 % accuracy rate on PDF extraction and a 98 % pass rate on code style checks.
 
-- 4 hours to configure the agent and run initial tests  
-- 6 hours of execution (the agent processes the files)  
-- 2 hours of client review and revisions  
+**Set pricing**  
+- Blog posts: $0.12 per word, minimum $30 per article.  
+- PDF extraction: $5 per 10 pages, capped at $50 per document.  
+- Code review: $55 per hour, with a 30‑minute minimum.  
 
-That adds up to 12 hours, which translates to $960 per engagement. Because the agent can work continuously while I sleep, my effective hourly productivity is higher than a traditional manual process, where I would need to spend 20 hours on the same volume of work.
+**Find clients**  
+I list my services on Upwork and maintain a portfolio site built with Hugo and Netlify. My profile highlights the concrete metrics above, which helps attract clients looking for measurable deliverables.
 
-## Tools and metrics I track  
-- **LangChain** for pipeline orchestration  
-- **OpenAI GPT‑4** (cost ≈ $0.03 per 1,000 tokens)  
-- **PostgreSQL** for logging each request and its outcome  
-- **GitHub Actions** for automated testing of the pipeline  
+**Automate invoicing**  
+I connect Stripe to my LangChain agent via Zapier. When a client approves a deliverable, the agent triggers a Zap that creates an invoice and sends a payment link. This reduces manual admin time to under five minutes per project.
 
-I monitor three key metrics: success rate (target > 95 %), average turnaround time (goal < 24 hours), and net profit after API costs (aim for > $800 per job).
+**Manage quality**  
+Even though the agents are powerful, they occasionally produce hallucinated facts or overly generic phrasing. I mitigate this by requiring a short human review step before final delivery, which adds roughly 10 % to the total time but ensures reliability.
 
-## Honest limitation  
-The biggest trade‑off is the need for manual verification. Even with a low temperature setting, the agent occasionally hallucinates field names or extracts incorrect values, requiring me to spend roughly 15 % of the total hours double‑checking the output. This verification step reduces my billable efficiency but is essential to maintain client trust.
-
-## Final thoughts  
-Freelancing with AI agents lets me deliver faster, more consistent results while keeping my service differentiated through human oversight. By tightly scoping the work, selecting a reliable framework, and pricing the engagement around clear, measurable deliverables, I can sustain a profitable practice without relying on fleeting market trends.
+**One honest limitation**  
+The biggest trade‑off is the cost of API calls. For large PDFs or extensive codebases, the per‑token expense can approach the profit margin, forcing me to either raise prices or limit the scope of those jobs. This constraint shapes how I package services and sets a ceiling on the size of projects I can accept.
