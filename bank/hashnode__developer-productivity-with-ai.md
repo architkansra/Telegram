@@ -1,45 +1,45 @@
 # Developer productivity with AI
 
-# AI as a Pair Programmer: My Daily Workflow
+# My AI-Assisted Developer Workflow
 
-I was staring at a 400-line legacy service written in a language I did not know well. The task was to add a single validation rule and write tests for it. Without help, that would have taken me most of a day: reading code, guessing at idioms, checking documentation, and hoping I did not break existing behavior. With an AI coding assistant, I shipped it in under two hours, including a full test suite.
+I keep three panes open on my screen: my editor, a terminal, and an AI chat window. The chat window is not there to write my code for me. It is there to remove the friction between an idea and a working implementation.
 
-Here is how I actually use AI in my daily development work, the tools I reach for, and where I draw the line.
+Here is how I use it, what I have measured, and where it falls short.
 
-## 1. I start with context, not just a prompt
+## 1. Boilerplate and scaffolding
 
-The biggest mistake I see is treating AI like a search engine. If I paste "write a React component for a user profile" into a chat box, I get generic code that I still have to adapt. Instead, I paste the surrounding files first.
+When I start a new feature, I used to spend the first thirty minutes copying files, renaming components, and wiring up imports. Now I describe the structure I want and let the AI generate the skeleton.
 
-My typical workflow looks like this:
+Example: I needed a React form with client-side validation, a loading state, and an error boundary. Instead of writing the wrapper code by hand, I prompted the AI with the exact props and validation rules. It produced a component in about forty seconds. I then spent ten minutes cleaning up the naming and removing unused imports.
 
-1. Open the file I am working on.
-2. Select the relevant function or component.
-3. Ask the assistant to explain what it does, then ask it to suggest a change.
-4. Paste the assistant's suggestion into a scratch buffer, not directly into the project.
-5. Run the existing test suite against the change before I commit anything.
+I track this loosely. A standard CRUD endpoint that used to take me forty minutes from empty file to first successful request now takes me roughly eight to twelve minutes. The time I save goes into thinking about edge cases instead of typing the same imports for the tenth time this week.
 
-I use GitHub Copilot and Cursor for inline suggestions inside the editor, and I keep a separate chat window (usually Claude or ChatGPT) for architectural questions that span multiple files. The editor tools handle autocomplete and small refactors; the chat tool handles "how should I structure this module?" conversations.
+Tools I use for this: GitHub Copilot for inline completion inside the editor, and Cursor for multi-file edits where I need the AI to touch three files at once.
 
-## 2. Boilerplate is the first thing I delegate
+## 2. Decoding error messages
 
-I do not enjoy writing the same SQL migration, Express route, or Jest setup block for the tenth time. AI is excellent at this.
+Stack traces are still the fastest way to waste an afternoon. When I hit an obscure error—say, a `ModuleNotFoundError` inside a Docker container or a CORS mismatch in a production build—I paste the full trace into the AI chat along with the relevant file paths.
 
-Last month, I needed a Python script that reads a CSV of webhook logs, validates each row against a schema, and inserts valid rows into Postgres. I prompted the assistant with the schema definition and an example CSV row. It returned about 60 lines of working code, including error handling and a context manager for the database connection.
+I do not ask it to fix the code yet. I ask it to explain what the error means in the context of my stack. Once I understand the mechanism, I ask for two or three possible fixes and pick the one that matches my architecture.
 
-I did not copy it verbatim. I changed the connection string to use environment variables, swapped the validation library for the one my team already uses, and added logging. What would have been 45 minutes of typing and looking up `psycopg2` syntax became 8 minutes of review and 12 minutes of testing.
+This cut my average debugging time on unfamiliar errors from about two hours down to twenty minutes. The key is that I never copy-paste the suggested fix directly into production. I use it as a hypothesis, then verify it against the official documentation.
 
-The rule I follow: if I have written the same pattern three times in the last year, I let AI write the fourth time and I review it carefully.
+## 3. Writing tests I would otherwise skip
 
-## 3. I use AI to explain legacy code before I touch it
+I am honest: I used to skip writing tests for utility functions because setting up the mocks felt tedious. Now I paste the function into the AI and ask it to generate five test cases, including one happy path and four edge cases.
 
-Reading someone else's code is slower than writing my own. When I inherit a module with no documentation, I ask the assistant to summarize it.
+For a date-formatting utility, it suggested cases for invalid timezones, leap years, null inputs, and strings that look like dates but are not. I reviewed them, adjusted two that did not match my business rules, and added them to my Jest suite.
 
-I paste a function and ask: "What does this do, what are the edge cases, and what would break if I changed the timeout value?" The assistant often catches things I missed, like an off-by-one error in a loop or a dependency on a global variable that is set elsewhere.
+The result is a test file I would not have written otherwise, and it caught a real bug during the next refactor when I changed how nulls were handled upstream.
 
-This is especially useful for regular expressions. I once spent 20 minutes trying to decipher a validation regex for postal codes across three countries. I pasted it into the chat, asked for an explanation in plain English, and got a breakdown of each capture group. I then asked it to generate test strings that should pass and fail. That saved me from deploying a bug that would have rejected valid addresses.
+## 4. Refactoring legacy code
 
-## 4. Test generation is where I get the most leverage
+I inherited a module with deeply nested callbacks and no type safety. I asked the AI to convert it to async/await and add TypeScript interfaces. It produced a first pass that was about 80 percent correct.
 
-Writing tests is the part of development I am most likely to rush. AI removes the excuse.
+The remaining 20 percent required my attention: it missed one error handler, renamed a variable inconsistently, and left an unused import. I reviewed every change in the diff before accepting it. The refactor took me ninety minutes instead of the four hours I estimated doing it manually.
 
-After I write a function, I ask the assistant to generate unit tests for it. I specify the framework my project uses (for example, pytest for Python or Vitest for JavaScript
+My rule for refactoring with AI is simple: if I cannot explain what a changed block does, I do not merge it.
+
+## 5. Documentation and commit messages
+
+Writing good commit messages takes mental energy I would rather spend on code. I feed the AI a summary of the changes—files touched, behavior changed, tests added—and ask it to draft a conventional commit message. I edit it for tone and accuracy, but it saves me from
