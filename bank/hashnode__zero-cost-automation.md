@@ -1,74 +1,68 @@
 # Zero-cost automation
 
-# How I Run Automations for Zero Dollars
+# Zero-Cost Automation: My $0 Online-Earning Stack
 
-I stopped paying for automation when I realized my monthly subscription was doing something a 20-line Python script could handle. The task was simple: check a webpage for changes and send me a message when something new appeared. I was paying $19 a month for a workflow that ran once a day and took less than ten seconds to execute. That did not make sense.
+I stopped paying for automation tools after my first $47 invoice. At the time, I was running a small side project that monitored freelance job boards and sent me leads. The tool I was using charged by the task, and my bill climbed faster than my earnings. I rebuilt the entire pipeline using only free services, and it has run for months without charging me a cent.
 
-Here is the exact setup I use to run scheduled automations without spending money, including the specific tools, file contents, and numbers I track.
+Here is exactly how I built it, what it costs, and where it breaks.
 
-## The zero-cost stack
+## The Zero-Cost Stack
 
-I use four components. All of them have permanent free tiers or are completely open source.
+I use five tools. None require a credit card to start, and the free tiers handle my actual volume without upgrades.
 
-1. **GitHub Actions** — 2,000 free minutes per month for private repositories, unlimited for public repositories. This is my scheduler and runner.
-2. **Python 3** — Standard library plus `requests` and `beautifulsoup4`. I write the logic locally, then push it to the repository.
-3. **Telegram Bot API** — Free, no credit card required. I use it as the notification channel because it delivers messages instantly and has a generous rate limit.
-4. **GitHub Secrets** — Encrypted environment variables stored in the repository settings. I never hardcode API tokens in the script.
+- **Google Apps Script** — runs scheduled jobs and fetches web data. Free with any Google account.
+- **Google Sheets** — acts as my lightweight database and lead log. Free.
+- **Telegram Bot API** — sends instant alerts to my phone. Free.
+- **Make.com** — connects apps when I need multi-step logic. Free tier allows 1,000 operations per month.
+- **GitHub Actions** — runs code on a schedule for more complex scrapers. Free tier includes 2,000 minutes per month for public repositories.
 
-## A concrete automation: page-change monitor
+I do not pay for proxies, CAPTCHA solvers, or hosted servers. I keep the logic simple enough that public endpoints and free quotas cover everything.
 
-This is the workflow I run every morning at 08:00 UTC. It fetches a target URL, extracts the page title and the first heading, compares them to the last known values, and sends me a Telegram message if anything changed.
+## The Workflow: Job-Lead Monitor
 
-### Step 1: Create the bot
+My most-used automation watches a freelance job board’s RSS feed, filters for specific keywords, logs matches to a spreadsheet, and pings me on Telegram. It runs every 15 minutes and costs $0 per month.
 
-Open Telegram, search for `@BotFather`, and send `/newbot`. Follow the prompts to name your bot. BotFather replies with an API token that looks like `123456789:ABCdefGHIjklMNOpqrsTUVwxyz`.
+### Step 1: Set up the spreadsheet
 
-### Step 2: Get your chat ID
+Create a Google Sheet with these column headers in row one:
 
-Send a message to your new bot. Then open this URL in a browser, replacing `YOUR_TOKEN` with the token from BotFather:
+| Source | Title | Link | Keyword Matched | Status |
+|--------|-------|------|-----------------|--------|
+
+I add one row per lead. The Status column starts as "New" and I manually change it to "Applied" or "Ignored" later.
+
+### Step 2: Create the bot
+
+In Telegram, message @BotFather and run `/newbot`. Choose a name and username. BotFather returns an API token. Save it.
+
+Message your new bot once so it has a chat ID. To find the chat ID, open this URL in a browser, replacing `YOUR_TOKEN` with the token from BotFather:
 
 ```
 https://api.telegram.org/botYOUR_TOKEN/getUpdates
 ```
 
-Look for `"chat":{"id":123456789}`. That number is your chat ID.
+Look for `"chat":{"id":123456789}`. That number is your chat ID. Save it.
 
-### Step 3: Write the Python script
+### Step 3: Write the Google Apps Script
 
-Save this as `monitor.py` in your project folder:
+Open your Google Sheet, click Extensions > Apps Script, and paste this code. Replace `YOUR_TELEGRAM_TOKEN`, `YOUR_CHAT_ID`, and `YOUR_RSS_URL` with your values.
 
-```python
-import os
-import requests
-from bs4 import BeautifulSoup
-
-URL = os.environ.get("TARGET_URL")
-BOT_TOKEN = os.environ.get("BOT_TOKEN")
-CHAT_ID = os.environ.get("CHAT_ID")
-STATE_FILE = "state.txt"
-
-def fetch_page():
-    headers = {"User-Agent": "Mozilla/5.0 (compatible; monitor-bot/1.0)"}
-    response = requests.get(URL, headers=headers, timeout=15)
-    response.raise_for_status()
-    soup = BeautifulSoup(response.text, "html.parser")
-    title = soup.title.string.strip() if soup.title else ""
-    heading = soup.find("h1")
-    heading_text = heading.get_text(strip=True) if heading else ""
-    return f"{title} || {heading_text}"
-
-def load_previous():
-    if not os.path.exists(STATE_FILE):
-        return ""
-    with open(STATE_FILE, "r", encoding="utf-8") as f:
-        return f.read().strip()
-
-def save_current(content):
-    with open(STATE_FILE, "w", encoding="utf-8") as f:
-        f.write(content)
-
-def send_telegram(message):
-    api_url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
-    payload = {
-        "chat_id": CHAT_ID,
-        "text": message
+```javascript
+function checkJobs() {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var url = "YOUR_RSS_URL";
+  var xml = UrlFetchApp.fetch(url).getContentText();
+  var document = XmlService.parse(xml);
+  var root = document.getRootElement();
+  var items = root.getChildren("channel")[0].getChildren("item");
+  
+  var keywords = ["python", "automation", "javascript", "react"];
+  var token = "YOUR_TELEGRAM_TOKEN";
+  var chatId = "YOUR_CHAT_ID";
+  
+  for (var i = 0; i < items.length; i++) {
+    var title = items[i].getChild("title").getText();
+    var link = items[i].getChild("link").getText();
+    var lowerTitle = title.toLowerCase();
+    
+    for (var k
