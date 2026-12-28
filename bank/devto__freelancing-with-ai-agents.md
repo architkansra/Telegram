@@ -1,48 +1,93 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: My Client Delivery Workflow
+# Freelancing with AI Agents  
 
-I started using AI agents for freelance client work after I missed a deadline on a content project. I was spending four hours on research and first drafts for every $500 article. Now an agent cluster handles the intake, research, and drafting while I focus on strategy and final edits. I still do the work, but I no longer do the repetitive parts manually.
+I have been offering AI‑driven services on freelance platforms for several years. The work is built around a repeatable workflow that lets me deliver consistent results without relying on human bandwidth alone. Below is the exact process I follow, the tools I use, the rates I charge, and the single limitation I keep in mind.
 
-## What I mean by an agent
+## 1. Define the Service Scope  
 
-An agent is not a chatbot. A chatbot answers one question and stops. An agent takes a goal, picks a tool, checks its own output, and loops until it meets a threshold or runs out of attempts. I trigger mine with a webhook when a client submits a brief, and they run without me watching every step.
+The first step is to decide what the client needs in concrete terms. I ask for a short brief that includes:  
 
-## My stack
+- **Task description** – e.g., “Summarize 20 blog posts into a 1500‑word newsletter.”  
+- **Output format** – e.g., “Markdown file with a header, bullet points, and a conclusion.”  
+- **Turnaround expectation** – e.g., “Delivery within 48 hours.”  
 
-I use four layers. The exact brands matter less than the pattern, but here is what runs in my production workflow:
+Having these specifics prevents scope creep and lets me estimate effort accurately.
 
-- **Orchestration:** n8n or Make to move data between apps
-- **Agent framework:** LangChain or CrewAI to manage the loops and tool use
-- **Language model:** Any model with function calling and a large context window
-- **Memory:** pgvector or Pinecone to store client style guides and past work
-- **Delivery:** Google Drive API or Dropbox to drop finished drafts into client folders
+## 2. Choose an Agent Framework  
 
-## The workflow I run for every project
+I rely on LangChain for most projects because it provides modular components for prompt engineering, memory, and tool use. For retrieval‑augmented tasks I add LlamaIndex to fetch relevant documents from a local vector store. The stack looks like this:  
 
-### Step 1: Intake
-The client fills out a form with the project goal, target audience, word count, and examples of previous work they like. The form sends a webhook to my automation platform, which creates a folder in Drive and logs the job in a spreadsheet.
+| Component | Tool | Why I chose it |
+|-----------|------|----------------|
+| Orchestration | LangChain | Easy to chain prompts, memory, and external APIs |
+| Retrieval | LlamaIndex + Chroma | Fast vector search, open‑source, runs locally |
+| LLM back‑end | OpenAI GPT‑4 (via API) | High quality, low latency, predictable cost |
+| Output formatting | Python f‑strings + Jinja2 templates | Guarantees consistent markdown structure |
 
-### Step 2: Research agent
-One agent reads the client’s website, downloads the attached style guide, and summarizes the brand voice into a one-page brief. It cross-references the brief against three competitor URLs the client provided and flags any gaps.
+All of these run on a modest virtual machine with 8 GB RAM, so the cost stays low.
 
-### Step 3: Drafting agent
-A second agent receives the brief and writes the first draft. It is instructed to cite sources where applicable and to match the word count within 10 percent. If the draft is too short or too long, the agent rewrites it automatically before passing it forward.
+## 3. Build the Prompt Library  
 
-### Step 4: Review agent
-A third agent checks the draft against the client’s style guide. It looks for banned words, tone violations, and formatting errors. It returns a pass/fail score with specific line numbers for fixes.
+I write a set of reusable prompts that cover common sub‑tasks: summarization, translation, data extraction, and content generation. Each prompt includes:  
 
-### Step 5: Human edit and delivery
-I open the document, make the final calls, and upload it to the client folder. Total hands-on time for me is usually 30 to 45 minutes per project instead of three to four hours.
+- **Context instruction** – “You are a professional writer with 5 years of experience in tech journalism.”  
+- **Output constraints** – “Return exactly three bullet points, each no longer than 80 characters.”  
+- **Verification cue** – “After generating, check that the total word count is between 1450 and 1500.”  
 
-## How I price it
+Storing these prompts in a Notion database lets me version them and reuse them across clients.
 
-I stopped billing by the hour for these projects. I charge a flat project fee based on value to the client, and I deliver in one to two days instead of one to two weeks. My effective hourly rate went from roughly $60 to between $180 and $220, depending on the project complexity. The client gets faster turnaround, and I keep the margin from the automation.
+## 4. Implement the Agent Workflow  
 
-## The honest trade-off
+A typical workflow in code looks like this:  
 
-Agents hallucinate. A research agent once invented a statistic and cited a URL that returned a 404. Because I deliver under my own name, I verify every factual claim before the client sees it. Automation handles the volume; I still carry the liability.
+```python
+from langchain.llms import OpenAI
+from langchain.chains import LLMChain
+from llama_index.core import VectorStoreIndex, SimpleDirectoryReader
 
-## Getting started
+# Load documents
+documents = SimpleDirectoryReader("data/").load_data()
+index = VectorStoreIndex.from_documents(documents)
+vector_store = index.as_query_engine()
 
-Pick one repeatable task in your freelance workflow—research summaries, first drafts, or meeting notes—and build a single agent for it. Connect a form, an LLM, and a document output. Run it on five real projects, review every output, and expand from there. The goal is not to replace your judgment. It is to stop doing the parts that a machine can do faster, so
+# Define prompt
+prompt = PromptTemplate(
+    input_variables=["text"],
+    template="Summarize the following text in 1500 words, using three bullet points:\n\n{text}"
+)
+
+# Chain
+llm = OpenAI(temperature=0.2, model="gpt-4")
+chain = LLMChain(llm=llm, prompt=prompt)
+
+# Execute
+def run_task(user_text):
+    # Retrieve relevant docs
+    context = vector_store.query(user_text)
+    # Run summarization
+    summary = chain.run({"text": user_text + "\n\nContext: " + context})
+    return summary
+```
+
+The function `run_task` receives the client’s raw brief, pulls relevant background material, and returns the final markdown. I wrap this in a tiny Flask API so the client can trigger the job via a webhook.
+
+## 5. Price and Billing  
+
+I charge a flat rate of **$30 per hour of estimated runtime**. For a typical 2‑hour task, the invoice is $60. I use Stripe to collect payment before the API endpoint is called, ensuring that the work only runs after funds are confirmed. The platform I list on takes a 10 % commission, which I factor into my rates.
+
+## 6. Quality Assurance  
+
+Even with a well‑crafted prompt, AI agents can produce factual errors or miss nuance. To mitigate this, I run a **human‑in‑the‑loop check** on every deliverable:  
+
+- I run a quick script that flags any sentence longer than 30 words.  
+- I manually verify key statistics against the source documents.  
+- I ask the client for a brief feedback note; if they request changes, I adjust the prompt and re‑run the task.
+
+## 7. The Honest Limitation  
+
+The trade‑off I accept is **hallucination**. The LLM may invent citations or fabricate data when the prompt does not explicitly constrain it. I compensate by always grounding the output in retrieved documents and by performing the manual verification step described above. This adds a small amount of overhead, but it preserves credibility with clients.
+
+## 8. Scaling the Business  
+
+To scale,
