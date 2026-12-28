@@ -1,55 +1,44 @@
 # Freelancing with AI agents
 
-# How I Use AI Agents to Handle Freelance Client Work
+# How I Freelance Using AI Agents
 
-I used to lose hours every week copying client data between spreadsheets, drafting follow-up emails, and formatting project briefs. That changed when I started building AI agents for my freelance business.
+I run a freelance business building small automation tools for clients. Most of my delivery work now passes through at least one AI agent before I review it. I do not sell "AI strategy" or prompt packs. I sell working systems that handle repetitive client tasks, and I use agents to build them faster.
 
-An AI agent, in my setup, is a small autonomous workflow that takes an input, reasons through a set of steps using a language model, and completes actions in other tools without me clicking every button. I do not use agents to replace client relationships. I use them to remove the administrative drag that makes freelancing feel like unpaid labor.
+Here is the exact workflow I use, with the tools, numbers, and steps I follow.
 
-## The stack I run
+## The services I offer
 
-My current agent stack consists of four pieces:
+I typically scope three types of agent-based projects:
 
-- **n8n** for workflow orchestration (self-hosted on a small VPS)
-- **OpenAI API** (GPT-4o) for reasoning and drafting
-- **Google Sheets** and **Airtable** as lightweight databases
-- **Slack** for notifications and approvals
+1. **Lead qualification.** An agent reads inbound form submissions, enriches them with public data, scores them against my client's ideal customer profile, and drafts a reply. I charge $800 to $1,200 for this.
+2. **Support ticket triage.** An agent categorizes tickets, pulls relevant context from a help desk, and suggests a response. A human agent on my client's team approves before anything is sent. I charge $1,000 to $1,500.
+3. **Content repurposing.** An agent takes a long-form document, extracts key points, and formats them for three different platforms with platform-specific constraints. I charge $600 to $900.
 
-I pay roughly $40 per month in API and hosting costs across all active agents. That is cheaper than hiring a virtual assistant for five hours, and the agents do not take sick days.
+I used to charge $400 to $600 for manual versions of these same setups. The agent layer lets me deliver in 6 to 10 hours of build time instead of 20 to 30 hours of manual configuration.
 
-## Workflow one: client onboarding
+## My stack
 
-Before I had an agent, onboarding a new client took me about ninety minutes. I would read their intake form, summarize their goals, draft a proposal, create a folder structure in Google Drive, and log everything in Airtable.
+I keep the stack boring so I can hand it off without the client needing a machine learning engineer.
 
-Now the flow looks like this:
+- **Orchestration:** CrewAI when I need distinct roles (researcher, writer, reviewer); LangGraph when I need stateful loops and memory.
+- **Database/state:** Supabase for storing conversation history and job queues.
+- **Integrations:** Gmail API, Notion API, Google Sheets API, and Slack webhooks.
+- **Hosting:** Railway or a $6/month VPS running Docker.
+- **Payments and contracts:** Stripe for invoicing, HelloSign for contracts, GitHub for version control.
 
-1. The client submits a Tally form.
-2. n8n catches the webhook and sends the form answers to GPT-4o with a prompt that extracts budget, timeline, and deliverables.
-3. The agent drafts a proposal in Google Docs using my standard template.
-4. It creates a row in Airtable with the client name, project value, and start date.
-5. It posts a summary to my Slack channel with a link to the draft proposal.
+## Step-by-step delivery process
 
-Total hands-on time for me: ten minutes, mostly reviewing the draft before I send it. I have repeated this for over twenty clients without a missed intake detail.
+**Step 1: Pick a task that is repetitive and rules-heavy.**
+I only take on work where the input and output are predictable. If a task requires high-stakes judgment or creative taste, I do not put an agent on it. Good examples: sorting emails, summarizing meeting notes, updating CRM fields. Bad examples: negotiating prices, writing brand voice from scratch, handling angry customers.
 
-## Workflow two: content repurposing
+**Step 2: Define the agent's tools.**
+I list every API the agent is allowed to call. For a lead qualification agent, that might be: `search_company`, `write_to_sheet`, `send_draft_email`. I never give an agent direct write access to production databases or the ability to send emails without a human-in-the-loop checkpoint.
 
-Several of my clients hire me to turn long-form interviews into blog posts, newsletters, and social updates. I built an agent that ingests a transcript and produces a content package.
+**Step 3: Write the system prompt and provide examples.**
+I write a system prompt that defines the agent's role, constraints, and output format. I include three to five few-shot examples of good and bad outputs. If the agent is supposed to draft a Slack message, I show it what a good draft looks like and what a hallucinated one looks like.
 
-Steps:
+**Step 4: Run it in a sandbox with my own data.**
+Before the client sees anything, I run the agent against 20 to 30 historical records from my own accounts. I check for hallucinated API parameters, infinite loops, and off-topic responses. This debugging phase usually takes two to three hours.
 
-1. Upload the transcript to a Dropbox folder.
-2. n8n watches the folder and sends the text to GPT-4o with separate prompts for each channel: a 1,200-word blog post, a 300-word newsletter draft, and five LinkedIn posts.
-3. The agent saves each output as a Google Doc and adds a row to a tracking sheet with due dates.
-
-This saves me roughly four hours per content piece. I still edit everything before it goes live, but the blank-page problem is gone.
-
-## How I price agent-assisted work
-
-I stopped billing hourly for tasks that agents handle. If a project used to take me ten hours and now takes me two because an agent does the first draft, I still charge for the value of the finished work, not for my clock time. I price per project or per deliverable. This means my effective hourly rate goes up as my agents get better.
-
-The trade-off is that agents require maintenance. An API endpoint changes, a prompt starts returning malformed JSON, or a spreadsheet column gets renamed, and the workflow breaks. I spend about two hours a week monitoring and fixing agents. That is time I am not billing directly, but it is cheaper than doing the repetitive work manually every single week.
-
-## How to start without breaking your client work
-
-1. Pick one task you repeat at least three times a month. It should have clear inputs and outputs, such as turning a discovery call into a project brief.
-2. Map every manual step in that task on paper.
+**Step 5: Add a review gate.**
+Every agent output lands in a Notion database or a Slack channel where I (or the client) approve it before it goes live. The agent drafts; a human
