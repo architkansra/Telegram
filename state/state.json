@@ -50,11 +50,11 @@
   "last_commit": "cfc20b23416dda736b314ec6ef9f1fb7639e9a06",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "US AI Compute to More Than Quintuple by 2028 | The Daily Spark - Apollo Global Management",
+    "topic": "How AI personalizes memory games for dementia care - EY",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -121,7 +121,8 @@
     "when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-": 1798496578.4226038,
     "linux-man-pages-are-no-longer-maintained-due-to-lack-of-fund": 1798496936.1633577,
     "the-third-cup-uneventful-days-discuss": 1798497254.4283516,
-    "us-ai-compute-to-more-than-quintuple-by-2028-the-daily-spark": 1798498913.1454287
+    "us-ai-compute-to-more-than-quintuple-by-2028-the-daily-spark": 1798498913.1454287,
+    "how-ai-personalizes-memory-games-for-dementia-care-ey": 1798499161.3126476
   },
   "warmup": {
     "last_run": "2026-12-28 22:26",
