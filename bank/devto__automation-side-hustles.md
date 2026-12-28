@@ -1,56 +1,52 @@
 # Automation side hustles
 
-# Automation Side Hustles
+# I Sell Small Automations to Local Businesses
 
-I have built several automation side hustles that generate steady supplemental income. In this article I describe three that you can replicate, the tools I use, the steps I follow, and the realistic limits you’ll face.
+The first automation I sold was a 20-line Google Apps Script that copied form responses into a spreadsheet and sent a Slack alert. I charged $150. It took me three hours to build, including the back-and-forth emails. That was the moment I realized people will pay to remove repetitive manual work, even when the fix is simple.
 
-## 1. Data Scraping Packages for Niche Markets  
+I run this as a side hustle. I do not build enterprise workflows or AI agents. I find small businesses that move data between two tools by hand, and I build a bridge between them.
 
-**Tools:** Python 3, Scrapy framework, Google Cloud Storage, Gumroad  
+## What the work actually looks like
 
-**Steps:**  
+A typical client is a service business—a cleaning company, a landscaping crew, or a solo accountant. They receive inquiries through a website contact form. Someone copies the name and email into a spreadsheet, then sends a Gmail reply, then adds a follow-up task to a calendar. That is three manual steps for every lead.
 
-1. I create a Scrapy spider that pulls product listings from a public e‑commerce site.  
-2. The spider outputs a CSV file that I upload to a private bucket on Google Cloud Storage.  
-3. I set up a simple web page on Gumroad that sells the CSV for $12 each.  
-4. I automate the upload to Gumroad with a small Python script that runs daily via a cloud function.  
+I replace that chain with one automation. When a form is submitted, the data lands in Airtable. From there, it triggers a templated Gmail response and creates a calendar event for the owner. The business owner never touches the spreadsheet unless they want to.
 
-**Results:** In the last six months I have sold an average of 25 packages per month, which translates to roughly $300 in revenue.  
+My standard stack for these jobs:
 
-**Limitation:** The initial build of the spider can take 10–15 hours, and the data must be refreshed regularly to stay relevant, which adds ongoing maintenance.
+- **Make.com** (scenario builder, connects the apps)
+- **Airtable** (lightweight database for the client’s records)
+- **Gmail** or **Outlook** (templated outbound emails)
+- **Google Calendar** (appointment creation)
+- **Google Apps Script** (when I need a custom calculation or formatting step)
 
-## 2. Social Media Scheduling Service  
+Make has a free tier that handles a surprising volume of tasks. Airtable’s free tier works for most small clients. I tell clients the tooling costs them almost nothing upfront.
 
-**Tools:** Python, Buffer API, Google Sheets, IFTTT  
+## How I price it
 
-**Steps:**  
+I charge a flat build fee plus a monthly maintenance retainer.
 
-1. I maintain a Google Sheet where clients paste their content ideas and desired posting dates.  
-2. A Python script reads the sheet, authenticates with the Buffer API, and schedules posts in batches.  
-3. I charge $15 per client per month for up to 30 scheduled posts.  
-4. I use IFTTT to send a confirmation email after each batch is completed.  
+- Build fee: $300 to $800, depending on how many apps are involved and whether I need custom code.
+- Maintenance: $50 to $150 per month. This covers monitoring, fixing broken connections, and minor tweaks.
 
-**Results:** I currently serve 12 clients, generating about $180 monthly.  
+If I spend five hours building a $500 automation, my effective rate is $100 per hour. The retainer turns that into recurring revenue. With four clients on retainer, I have a predictable monthly floor before I build anything new.
 
-**Trade‑off:** The service requires a reliable internet connection and occasional API rate‑limit adjustments, which can cause brief delays in posting.
+## How I find clients
 
-## 3. Automated Newsletter from RSS Feed  
+I do not run ads. I look for businesses with visible friction. A contact form that says “we will get back to you” but no visible booking system is a signal. A Facebook page where the owner manually replies “DM us for pricing” to every comment is another signal.
 
-**Tools:** Zapier, Mailchimp, RSS feed, Google Docs  
+My outreach is short. I record a two-minute Loom video showing their current manual process and a side-by-side of what the automation would do. I send the link with a one-paragraph email: “I noticed you’re copying form entries into a spreadsheet by hand. Here is a 90-second demo of how that can run itself.”
 
-**Steps:**  
+If they reply, I offer a free 15-minute audit. I map out the trigger, the action, and the failure points. Then I send a fixed-price quote.
 
-1. I create a Zap that triggers when a new item appears in a chosen RSS feed.  
-2. The Zap formats the title and link into a Mailchimp email template.  
-3. I set the email to be sent every Monday to subscribers.  
-4. I charge $5 per subscriber and aim for a list of 200 subscribers, which yields $1,000 per month.  
+## A starter project you can build this weekend
 
-**Results:** My current list has 180 subscribers, providing roughly $900 in monthly income.  
+Pick one repetitive task you or someone you know does weekly. Common examples:
 
-**Honest limitation:** The free tier of Zapier limits the number of tasks per month, so scaling beyond 200 subscribers may require a paid plan, adding cost.
+- Moving new leads from Typeform to a Google Sheet
+- Saving email attachments to Dropbox and renaming them by date
+- Posting new blog entries to Twitter and LinkedIn
 
-## Overall Assessment  
+Build it in Make first. Use the free tier. Connect two apps, test it with dummy data, and record a video of it running. Show that video to one person who does that task manually. Ask if they would pay to never do it again.
 
-Automation side hustles let you turn repetitive digital tasks into revenue streams without needing a full‑time commitment. The key to success is choosing a niche with consistent demand, using reliable tools, and building repeatable processes.  
-
-The main trade‑off is the upfront time investment required to design and maintain the automation, coupled with occasional maintenance overhead that can affect reliability. By focusing on systems that run with minimal manual intervention, you can create a sustainable side income that persists regardless of market fluctuations.
+If yes, quote them a build fee and a monthly maintenance rate. If no, you lost
