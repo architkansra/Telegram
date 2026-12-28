@@ -1,52 +1,64 @@
 # AI tools for passive income
 
-# Building a Passive Income System With AI Tools
+# I Use These AI Tools to Build Passive Income
 
-I started using AI tools to remove the bottleneck in my content business. Writing every article by hand meant I could publish once a week at best, and that pace was too slow to build search traffic or affiliate income. I needed a system that could produce useful content faster without sounding like a robot wrote it.
+My first passive income site generated $17 in revenue. I wrote none of the articles myself. An AI writing tool drafted them, I edited them for accuracy, and display ads handled the monetization. That site now earns between $200 and $400 per month with about two hours of maintenance per week.
 
-Here is the setup I run, the tools I pay for, and the numbers behind it.
+Here is how I actually use AI tools to build and maintain passive income streams, including the specific numbers and trade-offs.
 
-## The tools I actually use
+## 1. Niche content sites with AI-drafted articles
 
-I do not chase every new release. I stick to a small stack and use each tool for a specific job.
+I build small content sites around specific topics—camping gear, home office organization, beginner gardening. My workflow looks like this:
 
-- **Writing assistant:** I use an AI writing tool for first drafts and outlines. It costs about $20 per month. I feed it a keyword and a target audience, then ask for a structured outline with H2 and H3 headings.
-- **Image generation:** For featured images and simple illustrations, I use an AI image generator. It costs around $10 per month. I use it for generic concepts, not for faces or product photography.
-- **Voiceover:** For short video scripts, I use a text-to-speech tool. It runs about $15 per month. I use it for faceless explainers where I do not want to record my own voice.
-- **Publishing:** Notion for tracking the pipeline, WordPress for the site, and ThirstyAffiliates for managing affiliate links.
+1. Find keywords with low competition using a free keyword tool.
+2. Feed the keyword into an AI writing tool with a detailed outline prompt.
+3. Edit the draft myself. I check every product claim, rewrite the introduction, and add original photos where possible.
+4. Publish on WordPress with an ad network and affiliate links.
+5. Update the top-performing articles once per quarter.
 
-Total monthly tool cost: roughly $45.
+I aim for eight articles per month per site. It usually takes four to six months before traffic becomes consistent, and the income is never fully passive in the beginning. The ongoing work is mostly editing and occasional updates.
 
-## The repeatable workflow
+## 2. Digital products sold on marketplaces
 
-I run the same process for every piece of content.
+I create simple digital products—checklists, budget templates, and Notion layouts—and list them on a digital marketplace. AI helps me generate the structure and copy, but I design the final files in Canva.
 
-**Step 1: Pick a topic with search intent.**  
-I look for questions people ask in forums and comment sections. I avoid broad topics like "make money online" and target specific problems like "how to track mileage for freelance taxes."
+For one budget template, I:
 
-**Step 2: Generate an outline.**  
-I paste the topic into the writing assistant and ask for an outline that covers the problem, the solution, and a comparison of two or three tools. I delete anything that sounds generic.
+- Used an AI writing tool to draft the spending categories and instructions.
+- Designed a five-page PDF in Canva.
+- Listed it for $9 on a marketplace.
+- Wrote the product description using AI, then shortened it for readability.
 
-**Step 3: Draft section by section.**  
-I do not paste a full article prompt. I write one section at a time, giving the AI the heading and two bullet points of what I want covered. This keeps the output tighter and easier to fact-check.
+That product has sold between 15 and 30 copies per month for the last year. The marketplace handles delivery and payments, so my only recurring work is answering occasional customer questions.
 
-**Step 4: Edit and add personal context.**  
-Every draft gets a full rewrite by me. I add a specific example from my own work, a screenshot, or a concrete number. Raw AI output rarely ranks well because it lacks evidence.
+## 3. Faceless video content
 
-**Step 5: Publish and link.**  
-I add affiliate links where a tool genuinely fits the advice. I also add an internal link to one older article so readers stay on the site longer.
+I run a channel that publishes short informational videos without showing my face. The pipeline is:
 
-**Step 6: Repurpose.**  
-I turn the article into a short script for a video and a three-post thread for social media. The same research does triple duty.
+1. AI writing tool writes the script based on a high-search question.
+2. AI voiceover tool reads the script.
+3. I assemble stock footage and captions in a video editor.
+4. Upload and monetize through the platform partner program and affiliate links.
 
-## What the numbers look like
+I publish one video per week. Each video takes roughly two hours to produce. A single video can keep earning for years if it ranks in search, though most of the revenue comes from the first three months after upload.
 
-When I first started this system, I published two articles per week. Each article took me about 90 minutes from outline to publish, down from four hours when I wrote from scratch.
+## 4. Automated email funnels
 
-It took 50 articles before I made my first dollar from affiliate links. By article 100, the site was earning enough to cover the tool costs. Traffic grows slowly; search engines need time to trust a new site, so early articles often earn nothing for the first few months.
+I offer a free lead magnet—usually a short PDF guide—and use an email sequence to promote related affiliate products. AI writes the email sequence, and I set it up once in an email marketing tool.
 
-Right now, a single article in this system can earn anywhere from $0 to $200 per month depending on the topic and commission rate. The highest earners are comparison articles where I review three tools and link to each one.
+The sequence has five emails sent over two weeks. I review the open rates monthly and rewrite the subject lines if performance drops. This is the most hands-off system I run, but it only works if I keep driving traffic to the landing page, which requires content or ads.
+
+## Tools I actually use
+
+- **AI writing:** For drafting articles, scripts, and email copy.
+- **AI voiceover:** For narration in videos.
+- **Canva:** For PDFs, thumbnails, and simple graphics.
+- **WordPress:** For content sites.
+- **Gumroad or similar:** For digital product delivery.
+- **Email marketing platform:** For automated sequences.
+
+I do not rely on one tool for everything. If a single AI platform changes its pricing or shuts down, I do not lose my entire income stream.
 
 ## The honest limitation
 
-AI is a force multiplier, not a replacement for judgment. If I publish unedited AI drafts, the content reads flat and readers leave quickly. High bounce rates tell search engines the page
+AI can draft content quickly, but it cannot build trust. Readers and viewers leave when they sense generic, unedited output. I spend at least as much time editing
