@@ -33,11 +33,11 @@
   "last_commit": "bb29ee6c3248f95964ac091ee23733698376b651",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+    "topic": "hdfc merchant services disruption news",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "wordpress",
     "used_by": [
-      "hashnode"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -116,7 +116,9 @@
     "india-s-decade-long-stock-winning-run-at-risk-as-ai-hedge-fa": 1798453533.31743,
     "ai-compliance-governance-privacy-and-risk-management-guide-l": 1798453785.173078,
     "l-t-s-vyoma-ai-unveils-ltn-compute-ltn-with-nvidia-larsen-to": 1798453934.0384698,
-    "anthropic-engineer-confirms-putting-a-trojan-in-claude-deskt": 1798454195.1366878
+    "anthropic-engineer-confirms-putting-a-trojan-in-claude-deskt": 1798454195.1366878,
+    "m4-max-on-linux-up-to-2-8-the-battery-life": 1798454601.5601804,
+    "hdfc-merchant-services-disruption-news": 1798454714.857194
   },
   "warmup": {
     "last_run": "2026-12-28 10:14",
