@@ -1,57 +1,56 @@
 # Automation side hustles
 
-# Automating Your Side Hustle Income
+# I Run a Small Automation Side Hustle—Here's What Actually Pays
 
-I run a small automation side hustle that brings in a steady $350 in additional income, and I’ll walk you through exactly how I set it up.
+The first automation I sold was a two-step workflow that copied new form submissions into a spreadsheet and sent a confirmation email. I charged $250. It took me four hours to build and test. That was the moment I realized people will pay to stop doing the same manual task twice a day.
 
-## 1. Pick a niche with repeatable data
+I run this as a side hustle, not a full agency. I keep the client list small—usually four to six active retainers at a time—and I only take on work that follows a repeatable pattern. Here is how it works, what I charge, and where it falls short.
 
-I focus on price‑comparison alerts for niche e‑commerce products. The market is small enough that a handful of alerts can attract paying users, and the data is publicly available on product listing pages.
+## The services that actually sell
 
-## 2. Build a scraper
+I do not sell "AI transformation" or "digital workflow optimization." I sell boring backend glue. The requests that pay consistently are:
 
-I wrote a Python script using **BeautifulSoup** that runs on a $5‑per‑month DigitalOcean droplet. The script:
+- Lead intake: form submission to CRM, Slack alert, and auto-reply email.
+- Invoice matching: payment processor webhook to accounting spreadsheet, with exception emails for mismatches.
+- Content distribution: new blog post or RSS item to social scheduling tool and email newsletter draft.
+- Appointment follow-up: calendar booking to client onboarding folder and reminder sequence.
 
-- Requests the target product page with **requests**.
-- Parses the HTML to extract the product title, price, and timestamp.
-- Writes the data as a new row in a Google Sheet via the **Google Sheets API** (service‑account key).
+Most of these are internal processes the client already does by hand. They know the steps. They just do not want to do them anymore.
 
-The script runs once every 6 hours via a simple **cron** job, costing virtually nothing beyond the droplet fee.
+## My stack
 
-## 3. Store and monitor the data
+I stick to tools with public APIs and stable pricing models:
 
-All rows land in a Google Sheet titled “Price Alerts”. I set up a **Google Apps Script** that watches for new rows and posts a formatted message to a private **Discord** channel using a webhook URL. The script also adds a column that flags rows where the price has moved more than 5 % since the last check, which triggers an extra notification.
+- **Make.com** (formerly Integromat) as the main orchestration layer. It handles branching logic, filters, and error handling without writing much custom code.
+- **Google Sheets** as a lightweight database for small clients.
+- **Airtable** when the client needs relational data and views.
+- **Gmail API** and **Slack API** for notifications.
+- **Stripe** webhooks for payment-related flows.
+- **Typeform** or **Tally** for intake forms.
+- **Python** with **Playwright** for the occasional scrape or browser-based task that has no API.
 
-## 4. Create the subscription service
+I avoid building on top of platforms that change their terms every quarter or charge unpredictable per-task fees. Predictable costs make it easier to quote a monthly retainer.
 
-I use **Zapier** to connect the Discord webhook to a **Stripe** payment link. When a user clicks the link and completes a $5 payment, Zapier adds the user’s Discord ID to a “Subscribers” sheet. The Zap then tags the user’s rows in the price‑alert sheet so the script knows which alerts they are entitled to receive.
+## A concrete example
 
-## 5. Deliver value
+One client runs a home cleaning business. New booking requests came through a website form. The owner manually copied the details into a spreadsheet, texted the cleaner, and emailed the customer.
 
-Every time a flagged row appears, the Discord bot posts a concise alert:
+I built this flow:
 
-```
-🔔 Price alert: Widget X – $23.45 (↑5 %)
-```
+1. Form submission hits a webhook in Make.
+2. Make creates a row in Google Sheets with customer name, address, date, and service type.
+3. Make sends a Slack message to the owner’s channel with the job details.
+4. Make sends a templated Gmail to the customer confirming the booking.
+5. If the form is missing a phone number, Make routes the record to a "needs review" tab in the sheet and emails the owner.
 
-Subscribers get these alerts instantly on their phones, which justifies the $5 fee.
+Setup fee: $500. Monthly maintenance: $120. The owner said it saved them about six hours per week.
 
-## 6. Numbers and tools recap
+I quote setup as a flat project price and maintenance as a monthly retainer. My typical range is $300 to $800 for setup and $100 to $300 per month for upkeep, depending on how many operations run each month and how many apps are involved.
 
-- **VPS**: DigitalOcean droplet, $5/month
-- **Scripting language**: Python 3.11
-- **HTML parsing**: BeautifulSoup 4.12
-- **Data storage**: Google Sheets (API v4)
-- **Automation platform**: Zapier (Free tier + Stripe integration)
-- **Notification channel**: Discord webhook
-- **Payment processor**: Stripe (2.9 % + 30¢ per transaction)
-- **Subscribers**: 70 active users
-- **Monthly revenue**: $350 (70 × $5)
+## How I price and scope
 
-## 7. Honest limitation
+Before I quote anything, I ask for a screen recording of the client doing the task manually. I watch it, map the steps in a notebook, and count how many times per week they repeat it.
 
-The biggest trade‑off is maintenance. Whenever the target site changes its HTML structure, the BeautifulSoup selectors break, and I must spend several hours updating the script. To keep the workload manageable, I limit the automation to niches where the page layout is stable, and I allocate no more than 4 hours per month to monitoring and fixing breakages.
+If a task takes 30 minutes and happens ten times a week, that is five hours of labor. At the client’s effective hourly rate, that is real money. I price the automation below the annual cost of that labor so the decision is easy.
 
----
-
-By following these concrete steps and using the specific tools listed, you can replicate a reliable automation side hustle that generates recurring income without needing to be online at any particular moment.
+I also set a hard boundary: I build the automation, document it, and hand over
