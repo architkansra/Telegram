@@ -1,42 +1,55 @@
 # Freelancing with AI agents
 
-# How I Freelance Using AI Agents
+# I Freelance with AI Agents. Here’s What Actually Works.
 
-I started using AI agents after I lost a client because I spent an entire weekend manually copying data from intake forms into a spreadsheet instead of doing the actual billable work. An agent is different from a simple chatbot: it is a language model connected to tools, given a goal, and allowed to decide which steps to take on its own until the task is done.
+I started using AI agents after I missed a follow-up email and lost a $2,000 project. The client had replied to my initial pitch, my inbox got noisy, and I never wrote back. That mistake cost me more than any software subscription ever would.
 
-Here is the system I run, the numbers behind it, and the one trade-off I accept.
+For the last few years, I’ve run my freelance business with a small team of AI agents. They don’t replace me. They handle the repetitive parts of client work so I can spend more time on the actual deliverables.
 
-## My agent stack
+Here is how I set it up, what it costs, and where it still falls short.
 
-I use n8n for orchestration, an OpenAI-compatible API for reasoning, Serper for web search, and Notion as the output database. I also connect Gmail and Google Calendar through API nodes so the agent can send drafts and schedule calls without me touching the inbox.
+## What I mean by “agent”
 
-The total monthly cost for API tokens and platform subscriptions stays under $120, depending on volume.
+I don’t mean a chat window where I type prompts all day. An agent, in my setup, is a system that watches for a trigger, makes a decision, and takes an action across one of my tools without me clicking a button.
 
-## A typical freelance workflow
+My stack is simple:
+- **n8n** for workflow automation
+- **OpenAI API** for reasoning and drafting
+- **Gmail** for client communication
+- **Notion** for project tracking
+- **Stripe** for invoices and payment tracking
 
-1. A potential client submits a project brief through a Typeform.
-2. n8n receives the submission and triggers the agent.
-3. The agent searches the client’s website and LinkedIn page using the search tool, then summarizes their business model and likely pain points.
-4. It drafts a project proposal in Notion using my standard pricing tiers: $750 for a small audit, $2,200 for a full implementation, and $600 per month for ongoing maintenance.
-5. The agent creates a draft email in Gmail with the proposal attached and a Calendly link for a discovery call.
-6. I review the draft, make edits if needed, and hit send.
+I pay roughly $40 to $60 per month in API and tool fees. That is less than one hour of my billing rate.
 
-Before this setup, I spent about 45 minutes on research and proposal writing per lead. Now I spend five minutes reviewing what the agent produced. I can handle three times as many discovery calls without increasing my work hours.
+## My actual workflow
 
-## Pricing for client work
+I run three main agents.
 
-When I sell this as a service to other freelancers or small agencies, I charge a flat setup fee between $1,000 and $2,500 to build the agent workflow, plus $250 to $500 per month for maintenance and prompt tuning. I itemize the API costs separately so the client knows exactly what they are paying for infrastructure versus my labor.
+**1. Lead qualification**
+When a new inquiry hits my contact form, the agent reads the message, checks if it matches my services, and scores it from 1 to 5. If it’s a 4 or 5, the agent drafts a reply in Gmail and moves the lead into my Notion pipeline. I review the draft and hit send. If it’s a 1 or 2, the agent sends a polite decline and archives the thread.
+
+I handle about 15 inbound inquiries per month. The agent filters out roughly half before I ever open them.
+
+**2. Project scoping**
+Once a client agrees to work together, I paste their brief into a Notion page. My agent reads it, proposes a deliverable list, estimates hours, and suggests a timeline. It also flags anything vague, like “a few social posts,” and asks me to clarify before I quote a price.
+
+This step used to take me 30 to 45 minutes per client. Now it takes five minutes of review.
+
+**3. Invoice follow-up**
+Every Monday, the agent checks Stripe for unpaid invoices older than 14 days. It drafts a reminder email in Gmail with the invoice link attached. I review and send. I have not had a payment go past 30 days since I started this.
+
+## How I built the first one
+
+If you want to copy this, start with one task. Do not try to automate your whole business at once.
+
+1. Pick one repetitive admin task. Mine was following up on unpaid invoices.
+2. Choose a trigger. For me, it was “invoice unpaid for 14 days” in Stripe.
+3. Connect that trigger to an AI step. I send the invoice details to the OpenAI API with a prompt to write a short, polite reminder.
+4. Connect the output to your email tool as a draft, not a sent message. Always keep a human in the loop.
+5. Run it for one week and check every draft before sending. Adjust the prompt based on what sounds like you.
 
 ## The honest limitation
 
-Agents hallucinate. They will invent a client’s pricing page, misread a date, or forget a constraint halfway through a multi-step task. I never let an agent send a final message to a client or publish anything without my approval. The trade-off is simple: you gain speed, but you must keep a human in the loop for quality control. If you remove that oversight, you will eventually send something wrong to a paying customer.
+Agents are bad at nuance. I once had an agent decline a lead because the client used the word “cheap” in their inquiry. That client turned out to have a large budget and just wanted a fixed-price project. The agent saw a red flag where there was none.
 
-## How to start
-
-- Pick one repetitive freelance task that takes you under an hour but happens weekly. Lead research, invoice follow-up, and content reposting are good candidates.
-- Map the task to a trigger (form submission, new email, calendar event) and a destination (spreadsheet, CRM, draft email).
-- Build the agent with a visual workflow tool like n8n or Make, or write a Python script using LangChain if you prefer code.
-- Give it one tool at a time. Start with web search, then add email, then add calendar. Too many tools at once makes debugging harder.
-- Run it in draft mode for two weeks. Review every output before it goes live.
-
-Freelancing with agents does not replace your expertise. It removes the administrative drag so you can spend more time on the work clients actually pay for.
+Now I set my agents to draft, never to send automatically on the first
