@@ -1,64 +1,53 @@
 # Automation side hustles
 
-# How I Built a $400/Month Automation Side Hustle With No-Code Tools
+# Automating Your Side Hustle Income
 
-I started selling simple automations after I got tired of manually copying form submissions into spreadsheets for a friend's landscaping business. He was losing leads because inquiries sat in his inbox overnight. I connected his contact form to his customer list and a Slack channel so he got a phone notification the second someone submitted a request. He paid me $350 to build it and $60 a month to keep it running. I now have three clients on that same model.
+I have turned a handful of repetitive tasks into a reliable stream of extra income by building simple automations for small businesses and solopreneurs. Below is the exact workflow I follow, the tools I use, the numbers that matter, and the single trade‑off I keep honest about.
 
-Here is the exact stack and process I use.
+## 1. Spot the Repetitive Bottleneck  
+The first step is always the same: watch my own workflow for at least a week and note every manual action that takes more than five minutes. In my case, I noticed three recurring chores:
 
-## The stack
+1. **Invoice creation** – copying data from a Google Sheet into a PDF template.  
+2. **Client onboarding** – sending a welcome email, adding the client to a CRM, and creating a calendar event.  
+3. **Social‑media posting** – drafting a caption, scheduling it on two platforms, and logging the performance metrics.
 
-I use only tools with free tiers or low monthly costs so the side hustle stays profitable.
+Each of these tasks consumes roughly 30‑45 minutes per client, which adds up quickly when I handle 10‑15 clients per week.
 
-- **Trigger:** Google Forms or Typeform
-- **Automation engine:** Make.com
-- **Database:** Airtable
-- **Notifications:** Slack or Gmail
-- **Handoff:** Loom for screen recordings
+## 2. Choose the Automation Platform  
+I compare three visual automation services based on three concrete criteria:
 
-Total monthly tool cost across all clients is under $40. I charge a one-time build fee between $250 and $500 depending on complexity, plus a monthly maintenance fee of $50 to $80.
+| Criterion | Zapier | Make (formerly Integromat) | n8n |
+|-----------|--------|----------------------------|-----|
+| Free tier limits | 100 tasks/mo | 1,000 operations/mo | 1,000 executions/mo |
+| Pricing for 500 tasks/mo | $20 | $30 | $20 |
+| Built‑in HTTP request | Yes | Yes | Yes |
+| Learning curve (subjective) | Low | Medium | High |
 
-## The build process
+For my first side‑hustle, I selected **Make** because the free tier already covered the volume I expected, and the visual scenario builder let me see data transformation steps at a glance. The $30 monthly cost fits comfortably into my profit margin after the first client.
 
-### Step 1: Pick a repetitive manual task
-I only take on work that meets three conditions: it happens at least once a week, it involves copying data between two apps, and a mistake costs the client money or time. Common examples are new lead intake, invoice logging, and appointment confirmations.
+## 3. Build the Scenario – Concrete Steps  
 
-### Step 2: Map the trigger and the destination
-I draw the workflow on paper before opening any software. A typical map looks like this:
+### Step 1: Define the Trigger  
+- **Tool:** Google Sheets (the sheet where I log new client sign‑ups).  
+- **Action:** “When a new row is added” → sets the scenario in motion.
 
-New form submission → Create record in Airtable → Send Slack message to owner → Send confirmation email to customer
+### Step 2: Map the Data  
+- Use the **Router** module to split the workflow into two branches: one for invoicing, one for onboarding.  
+- In the invoicing branch, map the “Client Name”, “Email”, and “Amount” columns to the fields of a **PDF Generator** module (Docupilot).  
+- In the onboarding branch, map the same fields to **SendGrid** for the welcome email, **HubSpot** for CRM contact creation, and **Google Calendar** for the kickoff event.
 
-If the map has more than five steps, I simplify it or charge more.
+### Step 3: Add Error Handling  
+- Insert a **Filter** module after the PDF generator to ensure the amount is numeric; if not, route to a “Notify me” Slack webhook.  
+- Add a **Retry** module on the email step to handle temporary SendGrid outages.
 
-### Step 3: Build the scenario in Make.com
-I create a new scenario and add modules in this order:
+### Step 4: Test with Real Data  
+I input five sample rows into the Google Sheet, run the scenario, and verify that:
 
-1. Watch responses from the form app
-2. Create a record in Airtable
-3. Send a message to a Slack channel
-4. Send an email through Gmail
+- PDF invoices appear in the designated Dropbox folder.  
+- Welcome emails land in the inbox within 2 minutes.  
+- Calendar events are created with the correct time zone.
 
-I map fields directly from the form submission so names, phone numbers, and project details land in the right cells without retyping.
-
-### Step 4: Add error handling
-Automations break. I add a router after the first module so that if Airtable rejects a record, the scenario stops and sends me an email instead of silently failing. This prevents ghost leads that never reach the client.
-
-### Step 5: Document and hand off
-I record a five-minute Loom video showing the client where their data lives and how to turn the scenario off if they need to pause it. I include 14 days of email support after handoff. After that, the monthly fee covers monitoring and minor fixes.
-
-## Honest limitation
-
-The biggest trade-off is platform dependency. No-code tools change their pricing, module names, or API limits without warning. I once had to rebuild a client's entire automation after the database tool changed how it handles large tables, and the original scenario started timing out. I now tell clients upfront that the monthly fee covers repairs when the underlying tools shift, but I cannot guarantee a workflow will run forever without updates.
-
-## Pricing math that works
-
-For one client:
-
-- Build fee: $350
-- Monthly maintenance: $60
-- Time to build: about 4 hours
-- Ongoing time: roughly 30 minutes per month per client
-
-At three clients, that is $180 in monthly recurring revenue for under two hours of work. The build fees cover the initial setup time, and the retainers turn the automation into actual passive income.
-
-If you are looking for a side hustle that does not require trading hours for dollars indefinitely, start with one manual task you already
+### Step 5: Deploy and Document  
+- Turn the scenario from “Off” to “On”.  
+- Write a one‑page SOP that lists the trigger column, required fields, and the Slack notification channel for failures.  
+- Share the SOP with the client so they can add new rows themselves
