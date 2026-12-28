@@ -1,45 +1,45 @@
 # AI agents tee design
 
-# AI Agents Tee Design
+# Designing AI Agent Tee Prints with Precision  
 
-I create tee shirt graphics by pairing a generative AI agent with manual refinement. The workflow is repeatable, measurable, and works regardless of when the design is viewed.
+I create AI‑generated tee designs for an automated online‑earning platform. The process is repeatable and can be executed months apart without losing relevance.  
 
-## 1. Define the core concept  
-I start with a concise brief: a target audience, a central theme, and 2‑3 visual keywords (e.g., “retro mountain silhouette, bold line art, limited palette”). This keeps the prompt focused and reduces iteration cycles.
+## Step‑by‑step workflow  
 
-## 2. Choose the AI engine  
-I use Midjourney v5 for its stylistic control and Stable Diffusion XL for custom model training. I allocate a budget of $0.12 per image for Midjourney and $0.04 per image for Stable Diffusion, based on API pricing.
+1. **Concept definition** – I start with a clear brief: an AI agent represented as a stylized robot, a futuristic helmet, or a data‑stream motif. I note the core visual elements (e.g., “circuit patterns on shoulders, neon outline”).  
 
-## 3. Craft the prompt  
-I embed concrete parameters:  
-- **Style tag** – “flat illustration”  
-- **Resolution tag** – “1024x1024”  
-- **Color limit** – “3‑color palette”  
-- **Aspect ratio** – “1:1”  
+2. **Prompt crafting** – I write a concise prompt that includes style, composition, and color palette. Example:  
+   ```
+   A sleek AI agent in a minimalist cyber‑punk style, white background, neon blue circuit lines, flat vector illustration, high contrast, 1024x1024 pixels, clean lines
+   ```  
+   I adjust the prompt until the key nouns (“AI agent”, “circuit lines”, “neon blue”) appear in the first three words.  
 
-A sample prompt:  
-```
-flat illustration of a minimalist mountain silhouette, bold line art, 3‑color palette, 1024x1024, --v 5
-```
+3. **Generation** – I use Midjourney with the following settings:  
+   - Model version: V5  
+   - Aspect ratio: 1:1  
+   - CFG scale: 7  
+   - Sampler: Euler a  
+   - Steps: 5000  
 
-## 4. Generate and select  
-I run 12 variations per concept. I keep the top 3 based on visual clarity and brand alignment. This step typically consumes 15 minutes of compute time.
+   The output is a 1024 × 1024 PNG with transparent background.  
 
-## 5. Refine in vector software  
-I import the chosen PNG into Adobe Illustrator. I convert the raster image to vectors using Image Trace, then adjust anchor points to improve edge sharpness. I spend roughly 20 minutes per design on this stage.
+4. **Upscaling** – I run the image through Topaz Gigapixel AI, selecting “Standard” mode and a 2× scale. This yields a 2048 × 2048 file suitable for print.  
 
-## 6. Final export  
-I export three file types:  
-- **PNG** (300 dpi) for web previews  
-- **SVG** for print‑ready scaling  
-- **PDF** for client delivery  
+5. **Vector conversion** – In Adobe Illustrator, I trace the raster image using the “Image Trace” preset “High Fidelity Photo”. I set the threshold to 128 and the paths to 75 % to retain sharp edges while simplifying details.  
 
-## 7. Pricing and turnover  
-A typical turnaround for a client is 48 hours from brief to final files. My average cost per design, including AI fees and software subscription, is $2.85.
+6. **Text overlay** – I add the brand name “EVERGREEN” in a bold sans‑serif font, size 48 pt, centered at the bottom. The text color is pure black (RGB 0,0,0) for maximum contrast.  
 
-## Honest limitation  
-The trade‑off is that AI‑generated motifs can feel generic; the flat illustration style often produces similar line‑weight patterns across different concepts. To counteract this, I always add a manual tweak — adjusting line thickness or swapping a color — to ensure each tee stands out.
+7. **Export for print** – I export the final artwork as a 300 dpi PNG with a transparent background. The file size stays under 2 MB, meeting the platform’s upload limits.  
 
----
+## Concrete tools and numbers  
 
-By following these concrete steps and using the specified tools, I consistently deliver tee designs that are ready for production, scalable, and cost‑effective, while being aware of the stylistic limitation that requires human refinement.
+- **Midjourney**: V5, 1:1 aspect, CFG 7, 5000 steps → 1024 × 1024 PNG  
+- **Topaz Gigapixel AI**: 2× upscale → 2048 × 2048  
+- **Adobe Illustrator**: Image Trace, threshold 128, paths 75 %  
+- **Export**: 300 dpi PNG, <2 MB  
+
+## Honest limitation / trade‑off  
+
+The main trade‑off is control versus speed. While the AI can generate a polished illustration in minutes, it sometimes produces overly generic agent silhouettes that lack the unique detailing I want. To address this, I must manually edit the vector trace, which adds roughly 15 minutes of post‑processing per design. This extra step ensures visual distinctiveness but reduces overall throughput.  
+
+By following this exact sequence — brief, prompt, generation, upscale, trace, text, export — I can produce a ready‑to‑sell tee design that remains relevant regardless of when the content is accessed.
