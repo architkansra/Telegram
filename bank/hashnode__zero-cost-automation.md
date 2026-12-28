@@ -1,54 +1,44 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: My No-Budget Stack for Online Earnings
+# Zero-Cost Automation: The Stack I Use to Run Workflows for $0
 
-I run several small online earning projects, and none of them pay for automation. My monthly software bill for workflows is exactly zero dollars. I built this out of necessity when I had no budget, and I kept it because removing cost removed the pressure to generate immediate ROI from every tool.
+I stopped paying for automation when my monthly bill hit $47 for a workflow that moved rows between two spreadsheets. It felt absurd to pay nearly fifty dollars to copy data that took three seconds to move. So I rebuilt the same process using only free tiers, self-hosted tools, and scripts I run on hardware I already owned. It has been running without a subscription for over two years.
 
-Here is the stack I use, the specific workflows it handles, and the trade-off I accept to keep it free.
+Here is exactly what I use, how I put it together, and where it falls short.
 
-## The Free Stack
+## The tools that cost nothing
 
-I rely on four categories of tools, all with permanent free tiers or no cost at all:
+I rely on a mix of self-hosted software and generous free tiers. None of these require a credit card to start.
 
-- **Glue logic:** Make.com (free tier allows a set number of operations per month) and Google Apps Script.
-- **Data storage:** Google Sheets and GitHub (private repositories are free).
-- **Notifications:** Discord webhooks and email via SMTP.
-- **Scheduling:** GitHub Actions free minutes and time-driven triggers in Google Apps Script.
+- **n8n (self-hosted)** – I run this on an old laptop with Ubuntu and Docker. It handles visual workflows: webhooks, HTTP requests, and conditional logic. The software is free; I only pay for electricity.
+- **GitHub Actions** – 2,000 free minutes per month on private repositories. I use it for scheduled jobs, like checking a website for changes once a day.
+- **Google Apps Script** – Free with any Google account. It runs serverless JavaScript bound to Google Sheets, Forms, or Gmail. Limit: 100 triggers per day per user, and individual scripts can run for up to six minutes.
+- **Make.com** – Free tier includes 1,000 operations per month. Good for connecting apps that do not have webhooks.
+- **SendGrid** – 100 emails per day on the free plan. Enough for alerts and basic notifications.
+- **Cron** – Built into Linux. I use it for local scripts that back up folders or rotate logs.
 
-I do not use paid middleware. If a service requires a credit card to start, I do not use it.
+## A concrete automation I run
 
-## Workflow 1: Lead Capture and Logging
+One of my most useful zero-cost workflows captures form submissions and turns them into tasks.
 
-When someone submits a form on one of my landing pages, the submission hits a Google Sheet. A Google Apps Script bound to that sheet watches for new rows. When a new row appears, the script:
+1. A visitor fills out a Google Form.
+2. The form writes to a linked Google Sheet.
+3. A Google Apps Script bound to that sheet fires on every new submission (`onFormSubmit` trigger).
+4. The script sends an HTTP POST to an n8n webhook running on my laptop.
+5. n8n parses the payload, checks if the email domain matches a blocklist, and if it passes, creates a card in Trello using Trello’s free API.
+6. If the submission fails validation, n8n sends an email through SendGrid’s free tier explaining why.
 
-1. Sends me a Discord message with the lead’s name and email.
-2. Adds a timestamp and a status label of "New."
-3. Sends an auto-reply email from a free SMTP relay.
+The entire chain costs $0 per month. The only resource I consume is the laptop’s idle power and a few hundred operations on Make or n8n when I test changes.
 
-This takes about five minutes to configure. It saves me from checking the form manually, which I was doing three times a day. That is roughly ninety minutes of checking reclaimed each month.
+## Where the numbers matter
 
-## Workflow 2: Content Distribution
+Free tiers are not unlimited, so I design around the constraints:
 
-I publish to one primary platform. From there, an RSS feed triggers a Make scenario that:
+- **Google Apps Script:** I keep each function under two minutes to avoid the six-minute hard limit. I batch updates so I do not burn through the daily trigger quota.
+- **GitHub Actions:** I schedule jobs at odd hours (e.g., 03:15 UTC) so they do not collide with my CI/CD builds and eat into the 2,000-minute monthly allowance.
+- **n8n:** Because I self-host, the bottleneck is RAM. My laptop has 8 GB, and n8n stays under 512 MB for simple workflows. If I add heavy image processing, I would need to offload that or upgrade the machine.
+- **SendGrid:** I stay under 100 emails per day. If I need more, I switch to a different free SMTP relay or consolidate notifications into a daily digest.
 
-1. Reads the new item.
-2. Formats a short message.
-3. Posts it to two secondary channels via their webhooks.
+## The honest limitation
 
-The free tier of Make limits operations, so I only syndicate high-value posts. I manually review the output before it goes live. This keeps the operation count low enough to stay within the free allowance.
-
-## Workflow 3: Uptime Monitoring
-
-I have a GitHub Action scheduled to run every fifteen minutes. It pings a few critical URLs. If a response code is not 200, the action sends a Discord alert to a private channel. Because GitHub Actions provides free minutes each month, this monitoring costs nothing.
-
-I do not monitor every page, only the ones that directly affect earnings. Checking five endpoints instead of fifty keeps me well inside the free minute limit.
-
-## One Honest Limitation
-
-The free tiers have hard ceilings. When a workflow breaks at midnight, there is no support team to open a ticket with. I either debug it myself or it stays broken until I have time to look at it. I accept that trade-off because paying for monitoring would cost more than the revenue those specific workflows generate.
-
-## The Rule I Follow
-
-I only automate something after I have done it manually at least twenty times. If I have not done it twenty times, I do not know where the edge cases are, and an automation will break in ways I cannot predict. Once the task is boring and repeatable, I build the zero-cost version.
-
-Automation should buy back time, not create a new expense. Keeping the cost at zero means the time I save is pure profit.
+Zero-cost automation trades money for time and fragility. Because I am stitching together five or six free services, if one provider changes its API, lowers its free-tier limits, or blocks self-hosted webhooks
