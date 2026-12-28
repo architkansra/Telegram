@@ -1,11 +1,42 @@
 # Automation merch quote
 
-# Automation Merch: Turning a Quote Into a Sellable Product
+# Automation Merch Quote Blueprint
 
-I first stumbled into automation merch while looking for a way to scale quote-based designs without spending hours on each listing. What started as a few hand-uploaded shirts became a system I could run with minimal daily input.
+I design automation merch quotes for Pinterest pins using a repeatable workflow that works anytime.
 
-The core of my approach is built around three specific steps. First, I choose a quote that resonates with a broad but focused audience—something about productivity, workflow, or the relationship between humans and machines. I keep a running list in a simple text file, and I test each one by asking myself if it would still feel relevant five years from now. Second, I move the quote into a vector-based design tool. I’ve found that keeping the typography clean and leaving room for a subtle icon—like a gear or a circuit trace—lets the design work across shirt colors and sizes without needing a full redesign each time. Third, I upload the final file to a print-on-demand platform, set a base price that covers the product cost and leaves about a 40 percent margin, and let the automation handle the listing, order fulfillment, and customer service.
+**1. Choose a concise quote**  
+Pick a short, punchy line that conveys the core benefit of automation.  
+Example: “Automation fuels limitless growth.”  
+Keep it under eight words so it remains readable at small sizes.
 
-One tool that’s become essential in my workflow is a small script that pulls quotes from that text file and generates a basic SVG template. I can swap out the text in under a minute, which means I can test new sayings three to four times a week without burning time on manual file creation. The trade-off is that the script doesn’t handle complex layout adjustments or color separation; for those, I still need to open the file in the design app and make minor tweaks. It’s a time-saver for the bulk of the work, but not a fully hands-free solution.
+**2. Set up the canvas**  
+Open Canva (free tier) or Adobe Illustrator.  
+Create a new design with dimensions 1000 × 1500 px, 300 dpi.  
+This size matches the standard Pinterest pin format and scales well for merch printing.
 
-If you’re just starting out, I’d recommend picking a niche phrase, testing it on one product style, and seeing how the margin works before automating the rest. The goal isn’t to remove the creative step entirely, but to push the repetitive parts out of the way so the quotes themselves can speak for the product.
+**3. Select fonts**  
+Use Montserrat Bold for the main quote and Open Sans Regular for any supporting text.  
+Both are available for free in Canva and provide clear hierarchy.
+
+**4. Define colors**  
+Set a dark navy background (#2C3E50) and white text (#FFFFFF).  
+The high contrast ensures readability on both light and dark merchandise.
+
+**5. Add a simple icon**  
+Insert a gear icon from Font Awesome, size about 80 px, placed to the left of the quote.  
+The icon reinforces the automation theme without cluttering the design.
+
+**6. Position elements**  
+Center the quote vertically, leave a 100 px margin at the top and bottom.  
+Align the gear icon 50 px from the left edge, keeping a 20 px gap between icon and text.
+
+**7. Export**  
+Download the final file as PNG with a transparent background.  
+This format preserves quality for both digital posting and physical merch printing.
+
+**8. Publish on Pinterest**  
+Upload the PNG, add a description that includes keywords such as “automation quote,” “merch design,” and “printable art.”  
+No date or time references are needed; the pin remains relevant indefinitely.
+
+**Limitation / Trade‑off**  
+The high‑contrast color scheme limits the palette to dark backgrounds and light text, which may restrict how the design looks on colored apparel. Choosing a free font family keeps costs low but can reduce brand distinctiveness compared to a custom typeface.
