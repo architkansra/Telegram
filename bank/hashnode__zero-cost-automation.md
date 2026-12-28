@@ -1,33 +1,40 @@
 # Zero-cost automation
 
-# Zero-Cost Automation
+# Zero-Cost Automation: A Practitioner's Guide to Workflows That Don’t Ask for a Credit Card
 
-## The Core Idea  
+When I first needed to connect a public form to a notification system, every tutorial I found assumed I’d happily slide a credit card into a payment form. I wasn’t ready to pay for middleware just to move a few rows of data from point A to point B. What followed was a period of trial, error, and eventually, a setup that has run reliably for years without a single subscription fee. If you’re in a similar spot—looking to automate repetitive tasks without opening your wallet—here’s exactly how I built it, the tools I relied on, and the one trade-off I’ve learned to live with.
 
-I design workflows that run without any recurring subscription fees. By chaining free services and open‑source scripts, I keep the entire pipeline operational while spending only the electricity required to keep the devices on.
+### The Stack I Chose (and Why It’s Still Free)
 
-## Tools I Leverage  
+All of the tools below have free tiers that aren’t time-limited “trials.” They’re functional forever, provided you work within their design boundaries.
 
-- **Zapier Free** – 100 tasks per month, each task can call a webhook or run a simple code step.  
-- **IFTTT Free** – 3 active applets, each linking a trigger (e.g., new email) to an action (e.g., create a Google Sheet row).  
-- **GitHub Actions** – 2,000 free minutes per month for public repositories; private repos receive 500 minutes.  
-- **Google Sheets** – unlimited cells, free API access via Apps Script.  
-- **Python on a Raspberry Pi** – runs a nightly script that processes CSV files and posts results to a webhook; the Pi consumes less than 5 W of power.
+1. **Google Forms + Google Sheets** – Capturing input is free, and the spreadsheet acts as both database and trigger source.
+2. **Google Apps Script** – A JavaScript-based environment that runs on Google’s infrastructure. Scripts can be set to run on a timer or on form submission, and the free quota is generous enough for personal-to-small-business workloads.
+3. **n8n.io (self-hosted)** – For workflows that need multiple steps, decision nodes, or API calls that Google’s native tools can’t handle. I run n8n on a cheap $4/month VPS, but the software itself is free, open-source, and can be installed on local hardware if you prefer air-gapped setups.
+4. **GitHub Actions** – If your automation involves code repos, deploying scripts, or interacting with developer APIs, the free tier includes 2,000 minutes of CI/CD time per month, which covers a surprising amount of scheduled tasks.
 
-## Step-by-Step Implementation  
+### A Concrete, Step-by-Step Example
 
-1. **Identify the trigger** – I start with a free email inbox (Gmail) that receives a specific label.  
-2. **Create a webhook** – Using Zapier, I set the label as the trigger and configure a webhook URL that points to a GitHub Action.  
-3. **Write the processing script** – In the GitHub Action, a Python script pulls the email content, extracts key fields, and writes a new row into a Google Sheet via the Sheets API.  
-4. **Add a secondary action** – IFTTT monitors the Google Sheet for a “status” column; when it detects “ready”, it sends a Slack notification to my phone.  
-5. **Schedule nightly cleanup** – The Raspberry Pi runs a cron job at 02:00 that archives processed files to an S3‑compatible bucket (free tier) and deletes local copies.  
+Let’s say you want to receive an email every time someone submits a contact form on a static site, without paying for a service like Mailchimp or Zapier. Here’s how I architected it:
 
-Each step uses only the free tier of the respective service, so the monthly cost remains zero.
+1. **Create a Google Form** with the fields you need (name, email, message). Set it to collect responses in a new Google Sheet.
+2. **Open the linked Sheet**, go to `Extensions > Apps Script`, and delete the default `myFunction` stub. I wrote a script that runs on form submit, formats the response into a readable paragraph, and sends it via Gmail:
 
-## Real-World Example  
+```javascript
+function onFormSubmit(e) {
+  const sheet = e.range.getSheet();
+  const lastRow = sheet.getLastRow();
+  const data = sheet.getRange(lastRow, 1, 1, sheet.getLastColumn()).getValues()[0];
+  const name = data[0] || 'Anonymous';
+  const msg = data[1] || '';
+  MailApp.sendEmail({
+    to: 'your-email@example.com',
+    subject: `New contact form submission from ${name}`,
+    body: `You’ve received a new message:\n\n${msg}\n\nSubmitted by: ${name}`
+  });
+}
+```
 
-I applied this architecture to a small freelance data‑entry project. The Gmail label flags incoming PDF invoices; Zapier forwards the PDF URL to a GitHub Action that runs a OCR script (tesseract) to extract totals. The script writes the extracted amount and invoice number into a Google Sheet. IFTTT watches the sheet; when a row reaches a total of $1,000, it posts a summary to a Discord channel. The entire loop runs on free resources and requires no manual intervention after the initial setup.
+3. **No further configuration is needed.** The script attaches to the form’s trigger menu (`Triggers > Add Trigger > onFormSubmit > Run > onFormSubmit > Save`). Every submission triggers the script instantly, and the email lands in your inbox at zero cost.
 
-## Limitations and Trade-Offs  
-
-The primary trade‑off is reliability versus cost. Free tiers impose usage caps (e.g., 100 Zapier tasks per month) and may experience occasional downtime or delayed execution. If the volume of tasks spikes, the system can pause until the quota resets, which could affect time‑sensitive processes. I mitigate this by monitoring task counts through Zapier’s built‑in usage dashboard and by falling back to a self‑hosted script on the Raspberry Pi for high‑volume periods. This approach keeps costs at zero but requires occasional manual adjustments to stay within limits.
+For more complex branching—like “if the message contains ‘urgent,’ tag it differently”—I migrated the logic into an n8n workflow. A simple n8n flow I built routes form-submitted data into a Trello card, posts to a Slack channel, and logs the entry to a GitHub issue. The entire flow runs on the same V
