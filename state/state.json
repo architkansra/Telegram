@@ -34,10 +34,11 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Bakers bemoan impossible cake designs inspired by AI - The Guardian",
-    "until": 1798486356.6482556,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
-      "devto"
+      "devto",
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -118,7 +119,8 @@
     "exclusive-chinese-banks-to-raise-cybersecurity-spending-in-2": 1798464589.5451274,
     "u-s-has-launched-military-strike-on-cuba": 1798464616.1998298,
     "gold-price-forecast-2027": 1798464653.9229407,
-    "motilal-oswal-2027-stock-picks": 1798464706.4674716
+    "motilal-oswal-2027-stock-picks": 1798464706.4674716,
+    "bakers-bemoan-impossible-cake-designs-inspired-by-ai-the-gua": 1798465278.2598076
   },
   "warmup": {
     "last_run": "2026-12-28 13:25",
