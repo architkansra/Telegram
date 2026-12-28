@@ -1,55 +1,66 @@
 # Zero-cost automation
 
-# Building Zero-Cost Automations That Actually Run
+# Zero-Cost Automation: Running Workflows Without Paying for SaaS
 
-I started automating because I was tired of copying rows between spreadsheets by hand. The catch: almost every automation tool asked for a credit card before I could save ten minutes a week. I learned to build workflows that cost exactly zero dollars and keep running without a subscription trap.
+I built my first automation on a repurposed laptop and a free GitHub account. It has been moving data between spreadsheets and email for years without charging me a cent. Zero-cost automation does not mean signing up for a "free trial" that converts to a paid plan after fourteen days. It means choosing tools with no mandatory subscription and hosting them on hardware you already own or on platforms that offer permanent free tiers.
 
-Here is the system I use, the tools I trust, and one honest trade-off you should know before you start.
+Here is the stack I actually use, the exact workflow I run, and the one trade-off you should accept before you start.
 
-## The zero-cost rule
+## The stack
 
-I follow one rule: never enter a credit card for a "free trial." If a tool requires payment details to start, I skip it. I only use two categories of software:
+I self-host everything on a single machine running Ubuntu Server with 4 GB of RAM. The machine sits on my home network and draws about 15 watts at idle. If you do not have spare hardware, a Raspberry Pi works just as well.
 
-1. Tools with a permanent free tier that does not expire.
-2. Open-source software I can host myself on hardware I already own.
+- **n8n** (self-hosted via Docker) for workflow orchestration. I allocate 512 MB of RAM to the container.
+- **Python 3.11** for custom logic where n8n nodes fall short.
+- **SQLite** for local state. No managed database fees.
+- **GitHub Actions** for scheduled triggers that do not require a server to stay awake 24/7.
+- **SMTP** through a free email account for outbound notifications. Most providers cap this at around 500 messages per day.
 
-That keeps the bill at zero indefinitely, not just for the first month.
+To start n8n, I run:
 
-## My zero-cost stack
+```bash
+docker run -it --rm \
+  -p 5678:5678 \
+  -v n8n_data:/home/node/.n8n \
+  n8nio/n8n
+```
 
-These are the tools I actually use, with their concrete free limits:
+The data volume persists workflows and credentials across container restarts.
 
-- **GitHub Actions**: 2,000 free minutes per month for public repositories. Enough to run scheduled checks, scrape pages, or move files on a cron schedule.
-- **Google Apps Script**: Free with a Google account. It can read and write Google Sheets, send Gmail, and run time-driven triggers without a server.
-- **n8n**: Self-hosted. I run it on an old laptop connected to my home network. The visual workflow builder connects HTTP requests, emails, and databases without writing glue code.
-- **Python + cron**: If I have a machine that stays on, I write a Python script and let the system cron handle the schedule. No cloud required.
+## A concrete workflow: invoice ingestion
 
-## A concrete automation: page-change monitor
+This is the automation I run weekly. It processes PDF invoices dropped into a watched folder and logs them to a spreadsheet.
 
-I use this to watch a pricing page and get an email when the content changes. It runs entirely on Google Apps Script.
+**Step 1: Watch the folder.**  
+A Python script polls `/home/user/invoices/incoming` every 30 seconds using `watchdog`. When a new `.pdf` appears, it passes the filename to n8n via a webhook.
 
-1. Go to script.google.com and create a new project.
-2. Paste a script that fetches the target URL, computes an MD5 hash of the HTML, and compares it to a value stored in a Google Sheet.
-3. If the hash differs, the script updates the sheet and sends an email through GmailApp.
-4. Open the Triggers menu and add a time-driven trigger. I set mine to run once every six hours.
+**Step 2: Extract text.**  
+The Python script calls `pdftotext` (from `poppler-utils`) to convert the PDF to plain text. I process files in batches of 100 rows to avoid memory spikes on the low-RAM host.
 
-The whole setup took about forty minutes. It has run for months without me touching it, and it has never cost a cent.
+**Step 3: Parse line items.**  
+An n8n workflow receives the text and runs a Function node with regex patterns for invoice numbers, dates, and totals. If a pattern fails to match, the workflow routes the item to a "review" queue instead of crashing.
 
-## Scaling without spending
+**Step 4: Write to a spreadsheet.**  
+n8n appends the parsed row to a Google Sheet using the Google Sheets API. A free Google account is sufficient; I stay under the daily quota by limiting runs to once per day.
 
-When I need more than Google Apps Script can handle, I move the logic to GitHub Actions. I create a repository, add a Python script, and create a workflow file in `.github/workflows/`. A `schedule` event with cron syntax runs the job on GitHub's servers. I use the repository itself as a small database by committing a JSON file with the latest state.
+**Step 5: Notify and archive.**  
+The workflow sends an email through SMTP confirming the import, then moves the PDF to `/home/user/invoices/processed`. The entire chain takes about 45 seconds per file.
 
-This works well for:
-- Downloading a daily report and saving it to cloud storage.
-- Checking an API and posting a message to a free webhook.
-- Renaming and organizing files in a repository on a weekly schedule.
+## Scheduling without a paid cron service
 
-## The honest limitation
+I use GitHub Actions for triggers that must fire on a calendar schedule, such as a nightly data sync. The workflow file looks like this:
 
-Zero-cost automation is not free in time. The free tiers have stricter limits, and self-hosted tools break when your home internet goes down or your laptop updates overnight. I spend roughly one hour every few weeks fixing failed triggers, expired tokens, or scripts that stopped working because a website changed its HTML structure. You trade money for maintenance.
+```yaml
+name: Nightly Sync
+on:
+  schedule:
+    - cron: '0 2 * * *'
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger n8n webhook
+        run: curl -X POST https://your-domain/webhook/nightly-sync
+```
 
-## When to stop automating
-
-I only automate a task if I do it at least once a week and it takes more than five minutes. If a task happens once a month, doing it by hand is usually cheaper than debugging an automation at 11 p.m.
-
-Start with one repetitive task. Pick a free tool. Build it, break it, fix it, and let it run.
+This costs nothing and runs on GitHub's infrastructure. The only requirement is that your
