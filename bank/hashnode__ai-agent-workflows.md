@@ -1,66 +1,47 @@
 # AI agent workflows
 
-# How I Build AI Agent Workflows That Actually Finish Tasks
+# Building Reliable AI Agent Workflows: My Stack and Process
 
-I spent four months watching agents stall halfway through real work before I stopped treating them like chatbots with tools bolted on. The difference between a demo and a shipped workflow is not the model. It is the loop around it. Here is the exact structure I use now, with the numbers I measured.
+I stopped treating large language models as chatbots and started treating them as workers. The difference is a workflow: a sequence of calls with checks, retries, and handoffs between agents instead of a single prompt and a prayer.
 
-## What I mean by an agent workflow
+Here is how I build them, what breaks, and what I would do if I were starting over.
 
-A chatbot answers a question and stops. An agent workflow takes a goal, picks actions, observes results, and keeps going until the goal is done or it decides it cannot proceed. In practice that loop is: plan, act, observe, replan. Every failure I have seen traces back to one of those four steps being implicit instead of explicit.
+## The tools I use
 
-## The stack I actually run
+My stack is intentionally boring so I can debug it at 2 a.m. without guessing.
 
-- Planner model: Claude 3.5 Sonnet or GPT-4o, depending on which is cheaper that week
-- Orchestration: LangGraph with a state object, not a freeform agent class
-- Tools: Tavily for search, a Playwright browser, a small SQLite store for memory and run state
-- Output validation: Pydantic schemas on every tool input and final answer
+- **Orchestration:** LangGraph or CrewAI, depending on whether I need rigid state machines (LangGraph) or role-based collaboration (CrewAI).
+- **Language models:** I route tasks by cost and capability. Classification and extraction go to a smaller, cheaper model. Synthesis and reasoning go to a larger model.
+- **Vector storage:** PostgreSQL with pgvector for document retrieval, because I already operate Postgres for other services and do not want another database to patch.
+- **Triggers and scheduling:** n8n self-hosted. It handles webhooks, cron triggers, and the glue between my agents and external APIs.
+- **Observability:** LangSmith or LangFuse for tracing token usage, latency, and failures across agent hops.
 
-LangGraph matters because the state is a dictionary I can inspect mid-run. When something breaks at step nine, I can replay from step seven instead of starting over.
+## A concrete workflow: research, draft, review, publish
 
-## The five steps I never skip
+I run a content pipeline that moves from a raw topic to a reviewed draft without me writing the first paragraph. It looks like this:
 
-### 1. Write the goal as a verifiable sentence
+1. **Ingestion agent.** Receives a topic and a target audience. It searches my internal knowledge base using vector similarity and pulls the five most relevant documents. If similarity scores fall below 0.7, it flags the topic as low-confidence and stops.
+2. **Outline agent.** Reads the retrieved documents and produces a structured outline with section headings and required citations. Temperature is set to 0.2. Max tokens: 1,500.
+3. **Draft agent.** Writes section by section, not all at once. It references the outline and pulls fresh context for each section. I cap this at 4,000 tokens per section to prevent context drift.
+4. **Review agent.** Checks the draft against three rules: no unsupported claims, no placeholder text, and citation format matches my style guide. It returns a pass/fail score and a list of fixes.
+5. **Revision agent.** If the review agent fails, the revision agent rewrites only the flagged sections. I allow a maximum of three revision loops. After that, the workflow pauses for human review.
 
-Bad goal: "research competitors." Good goal: "produce a table of five competitors with pricing, a one-line positioning statement, and a source URL for each, saved as CSV." If I cannot write a pass/fail check for the output, the agent cannot finish. Vague goals produce vague stopping.
+Total cost per article runs between $0.12 and $0.45 depending on length and model routing. Total wall-clock time is usually under eight minutes.
 
-### 2. Define tools with narrow, boring schemas
+## State management and memory
 
-Each tool does one thing. My search tool returns titles, URLs, and snippets. My browser tool returns cleaned text from one URL. I do not write a tool called `do_research`. I write `search_web(query)` and `fetch_page(url)`. Narrow tools fail in predictable ways, and predictable failures are the only kind you can recover from.
+Agents forget unless you give them memory. I persist state in a SQLite database for local development and PostgreSQL in production. Each workflow run gets a unique run ID. Every agent call writes its input, output, token count, and timestamp to that run record.
 
-### 3. Cap the loop before it starts
+This matters because agent workflows are non-deterministic. The same input can produce a different outline on Tuesday than it did on Monday. Without persisted state, you cannot reproduce a failure or audit why an agent made a specific decision.
 
-Three hard limits live in the graph config:
+I also use checkpoints. If the draft agent times out after two minutes, the workflow resumes from the last successful step instead of restarting from ingestion.
 
-- Maximum 12 steps before forcing a human checkpoint
-- Token budget of 40,000 per run, with a warning at 30,000
-- Two retries per tool call, then a recorded failure, not an infinite retry loop
+## Human-in-the-loop gates
 
-Before I added these caps, a single bad search result could burn 200,000 tokens while the agent politely retried forever.
+Full automation is a trap for anything customer-facing. I build approval gates into critical workflows:
 
-### 4. Add a "verify before finish" node
+- The review agent must pass before the draft moves to publishing.
+- Any financial action (sending an invoice, charging a card) requires a manual approval button in my dashboard.
+- If an agent hits the same error three times in a row, the workflow pauses and sends me an alert instead of retrying forever.
 
-This single change moved my task success rate from 34 percent to 71 percent on a fixed set of 20 golden tasks. The node takes the draft final answer, checks it against the original goal sentence, and asks the model one question: "Which requirement is not yet satisfied, if any?" If the answer is anything other than "none," the loop continues. Most agent failures I see are premature termination, not wrong reasoning.
-
-### 5. Gate side effects behind a human approval
-
-Any tool that writes, sends, or purchases pauses the graph and waits for my click. Read-only steps run automatically. This is not a safety lecture. It is economics. One wrong email to a client costs more than the twenty minutes I spend approving runs.
-
-## The numbers from my last eval
-
-- 20 golden tasks, unchanged for six weeks
-- Success rate: 71 percent, up from 34 percent before the verify node
-- Median run length: 4.2 minutes
-- Median cost: 0.18 dollars per run
-- Failure breakdown: 60 percent tool errors, 25 percent bad planning, 15 percent hitting the step cap
-
-The tool-error bucket is why I spend more time on error messages than on prompts. A search tool that returns "no results" with a suggestion of alternate queries beats one that returns an empty array and leaves the model guessing.
-
-## The one honest trade-off
-
-Structure kills autonomy. My workflows finish more often precisely because I removed most of the model's freedom: fixed tool set, fixed step cap, fixed verify question, fixed human gate. A more open agent can handle novel tasks I never anticipated, and mine cannot. I chose reliability over range, and for paid client work that is the right call. If you are building something exploratory, you may want the opposite trade.
-
-## Where I still get stuck
-
-Ambiguous tool failures. When a browser returns a 403 with a JavaScript challenge, the model cannot tell whether to retry, switch tools, or give up. I have not solved this. My current workaround is a fallback rule: after two failed fetches on the same domain, log the URL and stop, then I handle it by hand. It is ugly and it works.
-
-Start with the verify node. It is the cheapest change and it carries most of the value.
+These gates add
