@@ -1,50 +1,89 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: My Free-Tool Stack for Online Earnings
+# Zero-Cost Automation: Running an Online Earning System on Free Tools
 
-I automate parts of my online earning system using only free tools. I have not paid for a subscription to run these workflows. The setup relies on combining services with generous free tiers so that data moves between them without manual copying.
+I built my first automated income pipeline with exactly zero dollars in software costs. The only resource I spent was time, and the constraint forced me to learn how each piece actually works instead of relying on a polished dashboard.
 
-Here is the stack I use and the exact workflow I built with it.
+Here is the stack I use, the specific workflow I run, and the trade-off you should accept before starting.
 
-## The tools
+## The Free Stack
 
-- **Google Forms** — intake form with unlimited submissions.
-- **Google Sheets** — destination for form responses; acts as the database.
-- **Google Apps Script** — free serverless scripting environment attached to the sheet.
-- **Airtable free plan** — stores up to 1,000 records per base; used as a lightweight CRM.
-- **GitHub Actions free tier** — runs scheduled jobs on public repositories within the monthly compute allowance.
-- **Make free tier** — connects apps with up to 1,000 operations per month.
+I combine four tools that all have permanent free tiers:
 
-None of these require a credit card to start.
+- **GitHub Actions**: 2,000 free minutes per month for public repositories. This is my scheduler and compute engine.
+- **Python 3**: Runs inside the Actions runner. I use `requests` for HTTP calls and `beautifulsoup4` for parsing HTML.
+- **Telegram Bot API**: Completely free. I use it as a notification channel because it delivers messages instantly and requires no email backend.
+- **Google Sheets**: Acts as a lightweight database and log. I append rows via the Sheets API so I have a history of what the automation found.
 
-## The workflow: form lead to outreach task
+None of these require a credit card to start, and none of them expire after a trial period.
 
-I use this to capture inbound interest and turn it into a follow-up task without touching the data twice.
+## The Workflow: A Price-Drop Monitor
 
-**Step 1: Build the intake.**  
-Create a Google Form with fields for name, email, website, and budget range. Set the response destination to a new Google Sheet. Every submission lands as a new row.
+I run a script that checks a product page every six hours and messages me on Telegram when the price falls below a threshold I set. This is useful for sourcing inventory, grabbing affiliate deals, or monitoring service costs.
 
-**Step 2: Add the watcher script.**  
-Open the sheet, go to Extensions > Apps Script, and paste a script that triggers on form submit. The script reads the new row, formats a short message, and sends a POST request to Airtable’s API to create a record in a leads base. It also sends an email notification to me using GmailApp. The entire script is under 60 lines and runs on Google’s servers for free.
+### Step 1: Create the Telegram bot
 
-**Step 3: Schedule the cleanup.**  
-I use a GitHub Actions workflow file that runs once daily. It checks the Airtable base for records older than seven days with no status update and moves them to a "cold" view. This keeps the active base under the 1,000-record free limit.
+Message BotFather on Telegram, create a new bot, and save the API token. Then message your bot once so it knows your chat ID. You can retrieve the chat ID by calling `https://api.telegram.org/bot<TOKEN>/getUpdates` in a browser and looking for the `"chat":{"id":...}` field.
 
-**Step 4: Route approved leads.**  
-When I change a record’s status to "approved" in Airtable, a Make scenario watches for that change. It sends the lead’s details to my email drafts folder and logs the handoff in a separate sheet. I review and send the outreach manually.
+### Step 2: Set up the repository
 
-## Numbers I track
+Create a private GitHub repository. Add a file named `monitor.py`:
 
-- Form submissions: unlimited on the free tier.
-- Airtable records: capped at 1,000 per base, which is why the daily cleanup matters.
-- Make operations: 1,000 per month on the free plan; my scenario uses roughly 40 per month.
-- Apps Script execution time: stays well under the daily free quota because each trigger processes one row.
-- Setup time: about two hours the first time; under ten minutes to duplicate for a new offer.
+```python
+import os
+import requests
+from bs4 import BeautifulSoup
 
-## The honest limitation
+URL = os.environ["TARGET_URL"]
+THRESHOLD = float(os.environ["PRICE_THRESHOLD"])
+BOT_TOKEN = os.environ["TELEGRAM_TOKEN"]
+CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 
-Free tiers mean you do not get priority support, and if a service changes its free limits or bans your account, the automation breaks with no recourse. I keep a manual spreadsheet backup of all leads so a single platform change cannot erase the pipeline.
+def check_price():
+    headers = {"User-Agent": "Mozilla/5.0"}
+    response = requests.get(URL, headers=headers, timeout=30)
+    response.raise_for_status()
 
-## How to start
+    soup = BeautifulSoup(response.text, "html.parser")
+    # Adjust the selector to match the site you are monitoring
+    price_element = soup.select_one(".price")
+    if not price_element:
+        send_telegram("Could not find price selector.")
+        return
 
-Pick one repetitive task in your earning system—form intake, link tracking, or social posting—and map the data movement between two free tools. Build the trigger first, test it with one submission, then add the second tool. Expand only after the first connection runs without errors for a full cycle.
+    price_text = price_element.get_text(strip=True).replace("$", "").replace(",", "")
+    price = float(price_text)
+
+    if price <= THRESHOLD:
+        message = f"Price alert: ${price} (target: ${THRESHOLD})\n{URL}"
+        send_telegram(message)
+    else:
+        print(f"Current price ${price} is above threshold.")
+
+def send_telegram(text):
+    api_url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
+    payload = {"chat_id": CHAT_ID, "text": text}
+    requests.post(api_url, json=payload, timeout=30)
+
+if __name__ == "__main__":
+    check_price()
+```
+
+### Step 3: Configure the schedule
+
+Create `.github/workflows/monitor.yml`:
+
+```yaml
+name: Price Monitor
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses
