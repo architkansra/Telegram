@@ -1,22 +1,18 @@
 # Earning online
 
-# How I Run a Small Automated Online-Earning System
+# How I Automate $200 a Week With One Landing Page
 
-I run a micro-automation that earns between $400 and $900 per month. It is not passive income in the "set and forget" sense. It is maintenance income.
+I run a simple automated funnel that earns roughly $200 per week without me touching it daily.
 
-My stack:
-- Static site built with Hugo, hosted on Netlify free tier
-- Three affiliate programs: one web host, one email tool, one niche software
-- Newsletter on ConvertKit free plan
-- Zapier automation that pushes new posts to Bluesky and Twitter
+The setup:
 
-The process:
-1. Write one 800-word guide per week about a tool I actually use
-2. Place an affiliate link in the first paragraph and a comparison table at the end
-3. Schedule the post for Tuesday morning
-4. Let the automation share it to social channels
-5. Spend Sunday answering emails and checking for broken links
+1. A static landing page built in Carrd ($19 per year).
+2. A lead magnet: a five-page PDF checklist I wrote in Google Docs.
+3. Email automation via ConvertKit (free plan up to 1,000 subscribers).
+4. A $17 digital product sold through Gumroad.
 
-Average numbers: about 1.2% of traffic clicks an affiliate link; roughly 8% of those complete a signup. Payouts arrive on the 15th and last day of each month.
+Traffic comes from Pinterest pins I schedule once a month in Tailwind. Each pin links to the landing page. When someone opts in, they receive a three-email sequence over five days. The third email links to the Gumroad product.
 
-The honest trade-off: I spend roughly five hours a week on this, and if I stop publishing, earnings drop by half within two months because search traffic decays without fresh content.
+I spend about 90 minutes a month maintaining it. The rest runs on its own.
+
+The trade-off: it took four months to reach $200 per week, and if I stop publishing pins, income drops by about 60% within six weeks.
