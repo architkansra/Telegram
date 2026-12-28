@@ -51,14 +51,14 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Over 400 comments fixed my AI audit record [ai]",
-    "until": 1798513342.8558364,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
-      "devto"
+      "devto",
+      "hashnode"
     ]
   },
   "topic_blocklist": {
-    "a-minneapolis-freelance-developer-automated-invoice-reconcil": 1798405826.6508038,
     "the-startup-caf-weekly-edition-3-the-holiday-table-community": 1798406155.0441363,
     "minneapolis-biotech-startup-used-ai-to-slash-fda-filing-time": 1798406596.246683,
     "indian-idol-winner-legends-return": 1798406857.6567194,
@@ -131,7 +131,8 @@
     "draft-law-sets-out-ai-growth-provisions-china-daily": 1798490322.8571513,
     "major-breach-of-ansible-s-official-registry": 1798490603.5425951,
     "a-spacex-odyssey-hacking-the-starlink-user-terminal": 1798490879.8280241,
-    "once-upon-a-time-in-hollywood": 1798491167.6516623
+    "once-upon-a-time-in-hollywood": 1798491167.6516623,
+    "over-400-comments-fixed-my-ai-audit-record-ai": 1798492267.946067
   },
   "warmup": {
     "last_run": "2026-12-28 20:58",
