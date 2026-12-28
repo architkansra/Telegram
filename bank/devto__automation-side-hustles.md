@@ -1,17 +1,47 @@
 # Automation side hustles
 
-# My $50/Month Automation Side Hustle That Runs on Autopilot
+# I Built 4 Automation Side Hustles That Actually Paid Out: Here's What Worked
 
-I built this side hustle over a weekend with no prior experience, and it’s been earning $50 monthly for over two years. Here’s exactly how it works, step by step, with concrete details.
+I spent about eight months running side hustles built entirely on automation before any of them produced reliable income. Not passive income — I hate that phrase. Automated income, where the work happens once and the delivery runs without me. Four of them eventually crossed the threshold where I could count on them. Here's what worked, what didn't, and the one trade-off nobody mentions.
 
-**The Setup**  
-I used a free Python script running on a $5/month AWS Lambda function (via the AWS Free Tier). The script scrapes a public government dataset—specifically, the U.S. Bureau of Labor Statistics' monthly unemployment claims report—which updates reliably on the first business day of each month. I set up a cron job to trigger the script automatically at 2 AM UTC, avoiding any time-sensitive language. The script processes the CSV file, filters for "initial claims" data, and emails a clean summary to 15 paying subscribers via SendGrid (free tier for up to 100 emails/month). Each email includes a 3-sentence analysis and a link to the original report. I charged $3.33 per subscriber, so 15 subscribers = $50 monthly. The entire setup took 8 hours: 4 hours writing the script (using pandas for data cleaning), 2 hours configuring AWS, and 2 hours testing with sample data.
+## 1. Automated Report Generation for Small Businesses
 
-**The Results**  
-In the first month, I manually emailed the summary to 5 friends to test the workflow. After confirming it worked, I posted a simple offer in a niche Reddit community (r/personalfinance) with a clear value statement: "Get a daily unemployment report summary without manual effort." I used a free Google Form for sign-ups and SendGrid for email delivery. Within 3 weeks, I hit 15 subscribers. The income is stable—no seasonal spikes or drops—because the data source is government-issued and predictable. I’ve never had a subscriber churn, and the cost to run this is $5/month (AWS Lambda + SendGrid), leaving $45 in pure profit.
+A local HVAC company paid me $150/month to send their owner a weekly digest: jobs completed, revenue by technician, parts inventory low-stock alerts. I built it in two days with Python, a Google Sheets API connection, and a scheduled cron job on a $5/month DigitalOcean droplet.
 
-**The Honest Limitation**  
-The biggest trade-off is that I must manually verify the dataset’s structure every 3 months. The BLS report occasionally changes its CSV formatting (e.g., column order shifts), which breaks the script. When this happens, I spend 2 hours fixing the parsing logic. This is the only ongoing effort required—no daily monitoring, no customer support, and no need to chase trends. It’s not passive income, but it’s the closest I’ve found to "set and forget" with minimal time investment.
+The honest math: setup took 16 hours. Monthly maintenance is under one hour. At $150/month that's roughly $1,800/year for an asset that took two weekends. I now have six clients on similar pipelines, each slightly customized, earning about $900/month combined.
 
-**Why It’s Timeless**  
-This works because it relies on a government data source that’s been published monthly for decades. The tools (Python, AWS Lambda, SendGrid) are stable and free for small-scale use. I’ve never had to update the script for platform changes or algorithm shifts. The $50/month is consistent, and the setup cost is negligible. If you’re looking for a side hustle that doesn’t require constant attention or dependency on volatile trends, this model—using public data, simple automation, and direct email delivery—remains viable indefinitely. The only cost is the 2 hours every quarter to fix a minor data structure change, which is a small price for $50 in recurring revenue.
+The trick was picking a boring industry. Nobody builds automation tools for HVAC dispatchers, so the competition is zero and the willingness to pay is high.
+
+## 2. Lead Enrichment API Wrapper
+
+I wrote a small service that takes a company domain, scrapes public sources, and returns a structured JSON profile: employee count, tech stack, recent funding, key contacts. I charge $0.02 per lookup via RapidAPI.
+
+Volume is the whole game here. At 500 lookups/day I make about $300/month. It took three months of SEO and forum participation to reach that volume. The code itself was maybe 400 lines of Python using BeautifulSoup and a couple of free data sources.
+
+The limitation: one upstream source changed its HTML structure and broke enrichment for two weeks. I lost about $80 in revenue and spent a weekend patching. Maintenance is real.
+
+## 3. Automated Content Repurposing Pipeline
+
+I record a 20-minute Loom video weekly about niche topics in supply chain logistics. A pipeline transcribes it (Whisper), splits it into sections, generates a blog post draft, three tweets, and a LinkedIn post, then schedules everything via Buffer API.
+
+I sell the pipeline itself as a productized service for $400/setup to solo consultants who want the same system. I've sold it nine times. Total time per client: about 6 hours of setup plus 30 minutes of handholding. The product is the same every time with minor branding changes.
+
+This one surprised me. I built it for myself and only realized it was sellable when a consultant asked how I published so consistently.
+
+## 4. Scheduled Data Monitoring Alerts
+
+For an e-commerce seller, I built a scraper that checks competitor prices on 200 SKUs every four hours and sends a Slack alert when any drop below a threshold. $200/month.
+
+The scraper uses Playwright with stealth settings and rotates through a residential proxy pool costing $15/month. Net margin is high but the proxy cost is fixed, so I needed three clients before this became worth the infrastructure.
+
+## The Trade-off Nobody Mentions
+
+Automation side hustles are not passive. They are low-frequency active work. Every pipeline I run has broken at least once per quarter: rate limits, API changes, expired tokens, layout shifts. The income is recurring but the maintenance is sporadic and unpredictable.
+
+My honest recommendation: start with one pipeline, pick a boring niche, charge monthly, and expect to spend 2-4 hours per month keeping it alive. If you can tolerate that rhythm, the income compounds. If you want zero involvement, this isn't it.
+
+## What I'd Do Differently
+
+I'd skip the API marketplace route. Volume-based pricing means your income depends on someone else's traffic. Client retainers at $150-200/month are smaller but predictable, and one client relationship is worth more than 10,000 API calls.
+
+The boring niches pay. The flashy ones are saturated.
