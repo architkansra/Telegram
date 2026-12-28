@@ -1,33 +1,47 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# How I Use AI Agents to Run a One-Person Freelance Business
 
-Writing code that behaves like a teammate has become a core part of my freelance practice. I start by defining a clear scope for the client, then I select an agent framework that matches the complexity of the task.  
+I bill about $6,400 a month as a solo freelancer. I do not have a VA, an editor, or a junior developer. What I have is a small stack of AI agents wired into my workflow, and a very clear rule about what I will and will not let them touch.
 
-## Choosing the right stack  
+This is not a post about replacing yourself. It is about buying back the hours you currently spend on work that nobody pays you for.
 
-- **Programming language:** Python 3.11 (stable, widely supported)  
-- **Agent framework:** LangChain (modular, easy to compose chains)  
-- **Large‑language model:** OpenAI GPT‑4 API (high quality, low latency)  
-- **Auxiliary services:** GitHub Copilot for pair‑programming, Zapier for workflow automation, Notion for project tracking  
+## What I Actually Mean by "Agent"
 
-I typically charge $60 per hour, and most projects fall in the 8‑12 hour range, which translates to a $500‑$720 fee. The client receives a deliverable that can be run on any machine with the required API key.
+A chatbot answers a question. An agent takes a task with a goal, uses tools, and loops until the goal is met or it gets stuck.
 
-## Building the agent  
+In practice that means: I give it a brief and a set of allowed actions (read files, run tests, call a search API, write to a drafts folder), and it works until the success condition is satisfied. If it cannot satisfy it, it stops and asks. That last part is the whole game.
 
-1. **Prompt design** – I write a concise system prompt that outlines the agent’s role, tone, and safety constraints. For example: “You are a Python script writer who follows best practices and never assumes missing imports.”  
-2. **Chain construction** – Using LangChain, I link a prompt template, a GPT‑4 call, and a post‑processing step that validates the output against a set of unit tests.  
-3. **Testing** – I run the chain on a sandbox dataset (e.g., 20 sample prompts) and record the pass rate. In my recent work, the pass rate was 92 %.  
-4. **Iteration** – If the pass rate falls below 90 %, I refine the prompt or add a verification sub‑chain before delivering to the client.  
+## The Three Agents I Run
 
-## Delivering value  
+**1. Intake agent (lead qualification).** New inquiries land in a Gmail label. The agent reads the thread, checks the sender's domain against my past clients, pulls a rough budget signal from the message, and drafts a reply in my voice with three things: a clarifying question, a price range, and a link to my intake form. I review every draft before it sends. It takes me about 90 seconds instead of 12 minutes.
 
-- **Documentation** – I embed inline comments and a short README that explains how to set the API key and run the script.  
-- **Version control** – All code lives in a private GitHub repository; I share read‑only access with the client.  
-- **Support window** – I include a 48‑hour support period during which I answer questions or tweak the agent without extra charge.  
+**2. Delivery agent (code tasks).** For a scoped ticket — "add Stripe webhook handler for invoice.paid, write tests, open PR" — I hand the agent the repo, the ticket, and the test command. It branches, implements, runs the suite, and opens a draft PR with a summary. I review the diff. Average ticket: 4 hours of my old time, now 45 minutes of review.
 
-## Honest limitation  
+**3. Reporting agent (weekly status).** Every Friday it pulls merged PRs, closed tickets, and time-logged entries, and writes a status update per active client in their preferred format. I skim and send. This used to eat a full hour; now it is five minutes.
 
-The trade‑off is that AI agents can hallucinate details, especially when asked about niche libraries or recent API changes. To mitigate this, I always pair the generated code with automated tests and a manual review step. This adds roughly 15 % to the total effort but dramatically reduces the risk of downstream bugs.  
+## The Setup That Made It Work
 
-By following these concrete steps and maintaining transparent communication, I can offer a reliable, repeatable service that leverages AI agents without compromising quality.
+Three things mattered more than the model choice:
+
+- **Scoped permissions.** Each agent gets exactly the tools it needs and nothing else. The intake agent cannot touch my repo. The delivery agent cannot send email. This is boring and unglamorous and it is the only reason I sleep.
+- **Written success criteria.** "Done" must be checkable. "Tests pass and PR opened" is checkable. "Make it good" is not. When I skipped this, agents would confidently declare victory on half-finished work.
+- **A human gate on money and clients.** Anything that touches a contract, an invoice, or a client relationship stops for my approval. No exceptions. I lost one afternoon early on when an agent drafted a reply that quietly discounted a retainer; that rule exists because of that afternoon.
+
+## Numbers
+
+- Time on intake: 12 min → 1.5 min per lead
+- Time on a scoped ticket: ~4 hr → ~45 min review
+- Time on weekly reporting: ~60 min → ~5 min
+- Model + tooling cost: roughly $140/month across all three agents
+- Net effect: I took on two extra retainers without adding hours to my week
+
+## The Limitation I Will Not Pretend Away
+
+Agents are excellent at executing a spec and terrible at knowing when the spec is wrong. Every serious bug I have shipped in the last year traced back to a task where the brief was ambiguous and I let the agent fill in the gap. The fix is not a better prompt. The fix is that I now write a one-paragraph "definition of done" before I hand anything over, and if I cannot write that paragraph, the task is not ready to be delegated.
+
+## If You Are Starting
+
+Pick one repeating task that has a checkable outcome and a clear input. Wire up an agent with the minimum tools needed. Review its output for two weeks before you let it run unattended. Then add the next task. Do not try to automate your whole business in a weekend — I did, and I spent a week undoing it.
+
+The leverage is real. The guardrails are the product.
