@@ -1,89 +1,47 @@
 # Automation side hustles
 
-# Five Automation Side Hustles That Actually Generate Income (And the One I'd Avoid)
+# Automating Small Business Tasks: My Side Hustle Setup
 
-I've been building automated income streams for three years. Some worked immediately. One cost me four months of weekends and earned back $340 total. Here's what separated the winners from the dead weight, with the actual numbers and tools I used for each.
+I charge $450 to move data from Typeform to Airtable and send a Slack alert. That single automation takes me about two hours to build once I have the client’s credentials, and it runs without me touching it again unless something breaks. That is the core of my side hustle: I find repetitive digital tasks small business owners do by hand, and I build them a machine that does it instead.
 
-## 1. Automated Social Media Content Repurposing
+Here is how I run it, what I charge, and where it falls short.
 
-This is the easiest one to start because clients already understand the value. You take a client's long-form content (podcasts, blog posts, YouTube videos) and automatically chop it into social snippets.
+## The services I actually sell
 
-**The stack I use:**
+I do not sell “digital transformation.” I sell three specific fixes that come up over and over:
 
-- **Descript** ($24/month) for transcription and clip identification
-- **Zapier** (free tier handles 100 tasks/month, paid starts at $20/month) to connect intake forms to editing queues
-- **Buffer** ($6/month per channel) for scheduled posting
-- **Airtable** (free tier) as the client dashboard
+1. **Lead intake to CRM.** A website contact form or Typeform submission gets logged in Airtable, the owner gets a Slack DM, and an auto-reply email goes to the lead.
+2. **Invoice processing.** Emails with PDF attachments get parsed, the line items go into Google Sheets, and a summary is posted to a bookkeeping channel.
+3. **Content cross-posting.** A new row in Airtable triggers a caption to Buffer, a tweet to Twitter, and a story draft to Instagram.
 
-**The workflow:** Client fills out a Google Form with a link to their content and selects which platforms they want clips posted to. Zapier triggers Descript's API to pull the transcript, identifies 5-8 quotable segments (I trained a simple GPT prompt to do this in under 30 seconds per piece), renders clips through a templated CapCut project via desktop automation, and queues everything in Buffer for approval.
+Each of these is a 2–5 step workflow. I do not build custom software. I connect tools the client already pays for.
 
-**What I charge:** $150/month per client for 4 pieces of long-form content repurposed into 20+ social posts. I currently have 7 clients on this. That's $1,050/month for roughly 6 hours of active work per month (the rest runs itself once a client submits new content).
+## My stack and what it costs
 
-**The catch:** You're selling "automated" but you can't fully automate quality judgment. A clip that starts mid-sentence or cuts off a punchline will tank a client's engagement, and they'll notice. I spend 20-30 minutes per client reviewing the output before it goes live. Call it semi-automation.
+- **Make** (formerly Integromat) for anything with logic, filters, or multiple apps. $9/month for the core plan covers most of my client automations.
+- **Zapier** only for dead-simple two-step zaps when the client already has it and does not want another login.
+- **Airtable** as the database layer. Free tier works for most small clients; I upgrade to Plus if they need more records.
+- **Gmail** and **Outlook** as triggers via IMAP or native connectors.
+- **Python with BeautifulSoup** when a client needs data scraped from a site with no API. I run the script on a $5/month DigitalOcean droplet with a cron job.
 
-## 2. Niche Job Board With Programmatic Listings
+Total monthly tool cost for me is under $30. I bill the client for any premium accounts they need on their end.
 
-I run a job board for one specific industry — remote customer success roles. Not a general board. One niche.
+## How I get clients without a portfolio
 
-**How it works:**
+I do not run ads. I do not post on LinkedIn every day. I go where small business owners complain about manual work.
 
-- **Astro** (static site generator, free) for the frontend — loads in under 1 second
-- **Airtable** as the database backend
-- **Make.com** (free tier: 1,000 operations/month) to scrape and normalize job listings from 12 sources daily
-- **Stripe** ($0.25 + 2.9% per transaction) for employers to pay $49 to feature a listing
+Once a week, I spend about 90 minutes searching Reddit for threads where someone says “I hate copying and pasting orders” or “I spend all Friday doing data entry.” I reply with a specific observation, not a pitch: “It sounds like your Shopify orders could go straight into Google Sheets. I build that kind of automation. Happy to look at your setup if you want.”
 
-**The automation:** Make.com scenarios run at 6 AM and 2 PM daily. They pull from company career pages, LinkedIn (via the free job postings API workaround), and niche boards. Deduplication is handled by matching on company name + role title. Listings auto-publish if they meet criteria (salary range listed, remote-friendly tags present). I review maybe 10 flagged edge cases per week.
+I also message Shopify store owners directly. My hit rate is roughly one closed client for every 15 initial messages. Those clients usually pay $600–$1,200 for the initial build and $100–$250 per month for maintenance.
 
-**Revenue after 14 months:** $2,800/month average. Roughly 40% comes from featured listing fees, 60% from a $12/month newsletter subscription that sends subscribers a curated digest every Monday (also fully automated via Mailchimp + the same Airtable base).
+## A real example
 
-**The honest limitation:** Traffic. I spent the first 8 months with under 200 visitors/day and barely any revenue. Growth came from SEO — I generated 300 programmatic pages targeting "[job type] + remote + [specific tool]" combinations. That took patience. If you need income in 60 days, skip this one.
+A candle shop owner was manually copying every Shopify order into a shipping spreadsheet, then emailing tracking numbers to customers. It took her about 10 hours a week.
 
-## 3. Automated SEO Brief Generator for Agencies
+I built a Shopify webhook that sent order data to Make, which wrote a row to Google Sheets and triggered a Gmail with the tracking number once she marked it fulfilled in Shopify. The build took six hours spread across two days.
 
-Content agencies need SEO content briefs. They're tedious to write manually — keyword research, competitor analysis, suggested headings, word count targets, internal linking suggestions.
+I charged $700 upfront and $150/month for maintenance and minor changes. She saved roughly 40 hours a month. I made $1,000 in the first month and $150 every month after with almost no work.
 
-I built a tool that does it in 4 minutes.
+## Pricing structure
 
-**The stack:**
-
-- **Python script** hosted on a $5/month DigitalOcean droplet
-- **DataForSEO API** ($0.01-$0.02 per SERP call) for keyword data
-- **OpenAI API** (GPT-4, roughly $0.08 per brief) for structural recommendations
-- **Stripe payment link** for one-off purchases
-- **Simple React frontend** on Vercel (free tier)
-
-**What it produces:** Given a target keyword, the tool pulls the top 10 SERP results, analyzes heading structures and word counts, identifies common entities and topics covered, then generates a brief with recommended H2/H3 structure, target word count range, questions to answer, and internal linking opportunities.
-
-**Pricing model:** I sell briefs to freelance writers and small agencies at $12 each. The API costs me roughly $0.15 per brief. Margin is about 95%.
-
-**Volume:** I'm averaging 3-4 briefs per day through passive discovery (people find the tool via Google searching "seo content brief generator"). That's roughly $1,300/month with almost zero ongoing effort. The script runs 24/7 and I haven't touched it in 5 months.
-
-**The trade-off:** It's a commodity. Someone with API access and a weekend can replicate this. My moat is that I ranked on page 1 for the search term before competitors noticed, and I haven't bothered to update the landing page since launch. That won't hold forever.
-
-## 4. Scheduled Email Sequences for Local Businesses
-
-Local service businesses (plumbers, landscapers, dentists) lose customers because they don't follow up. I build automated email and SMS sequences that do it for them.
-
-**The setup per client:**
-
-- **Mailchimp** (free up to 500 contacts, then $13/month) for email sequences
-- **EZ Texting** ($29/month) for SMS follow-ups
-- **Zapier** to connect their booking system (usually Calendly or Acuity) to the sequence triggers
-- **Google Sheets** (free) as the client-facing report dashboard
-
-**The sequences I build:**
-
-1. Post-appointment thank you (2 hours after)
-2. Review request with direct Google review link (2 days after)
-3. Re-engagement offer (45 days of no booking)
-4. Birthday/anniversary discount (automated from their CRM data)
-
-**What I charge:** $500 setup fee plus $75/month maintenance. I have 4 clients on this. That's $300/month recurring plus $2,000 in setup fees per batch of 4 new clients.
-
-**Where the automation lives:** Once the sequences are built, maintenance means checking deliverability scores monthly and updating copy if the client changes pricing or services. Maybe 45 minutes per client per month.
-
-**The honest limitation:** Client acquisition is the slow part. I'm not selling automation — I'm selling "never lose another customer to silence." Local business owners don't search for "automated email sequences." They search for "how to get more reviews." I have to meet them where their problem already lives, which means cold outreach or local networking. The tech is simple; the sales are not.
-
-## 5. What I'd Avoid: AI-Generated Blog Networks
-
-I tried this for four months. The idea: build a network of niche blogs that publish AI-written articles
+- **One-time build:** $400–
