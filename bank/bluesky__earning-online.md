@@ -1,17 +1,22 @@
 # Earning online
 
-# My Automated Online Earning Setup
+# How I Run a Small Automated Online-Earning System
 
-I run a small automated system that brings in roughly $600 to $1,100 per month with about two hours of maintenance per week. It sells a $29 digital guide through Gumroad, delivers it automatically, and follows up with a three-email sequence in ConvertKit. Traffic comes from one long-form article I publish each week and syndicate to three platforms.
+I run a micro-automation that earns between $400 and $900 per month. It is not passive income in the "set and forget" sense. It is maintenance income.
 
-Here is the exact setup:
+My stack:
+- Static site built with Hugo, hosted on Netlify free tier
+- Three affiliate programs: one web host, one email tool, one niche software
+- Newsletter on ConvertKit free plan
+- Zapier automation that pushes new posts to Bluesky and Twitter
 
-1. **Product.** One PDF guide, 22 pages, built in Google Docs and exported as PDF. Price: $29.
-2. **Storefront.** Gumroad product page. Handles payments, file delivery, and VAT.
-3. **Email list.** ConvertKit free tier. A three-email sequence sends immediately after purchase, then again at day three and day seven.
-4. **Traffic.** One 1,200-word article per week. I post the full text to one blog, then share shortened versions on two social platforms with a link back to the Gumroad page.
-5. **Math.** At 1,000 monthly visitors and a 2.5 percent conversion rate, that is 25 sales times $29, minus about 10 percent in platform fees, for roughly $650 net per month.
+The process:
+1. Write one 800-word guide per week about a tool I actually use
+2. Place an affiliate link in the first paragraph and a comparison table at the end
+3. Schedule the post for Tuesday morning
+4. Let the automation share it to social channels
+5. Spend Sunday answering emails and checking for broken links
 
-The honest trade-off is that the system is only as stable as its traffic sources. If one platform changes how it ranks or displays links, revenue can drop by half overnight with no warning, and rebuilding that flow takes weeks of new content.
+Average numbers: about 1.2% of traffic clicks an affiliate link; roughly 8% of those complete a signup. Payouts arrive on the 15th and last day of each month.
 
-The setup cost me about $0 to launch besides time, and I spend most of my weekly maintenance on writing and formatting rather than technical work.
+The honest trade-off: I spend roughly five hours a week on this, and if I stop publishing, earnings drop by half within two months because search traffic decays without fresh content.
