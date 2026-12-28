@@ -1,39 +1,62 @@
 # Automation merch quote
 
-# The Art of the Automated Merch Quote: Turning Data into Design
+# How I Automated Merch Quote Generation (And Cut Response Time From 2 Days to 4 Minutes)
 
-I used to spend hours manually calculating margins, checking print-on-demand costs, and guessing which designs would actually sell. It was tedious, error-prone, and it killed my creative momentum. Then I built an automation system for merch quotes that changed everything. Now, I don’t just guess; I know exactly what my profit looks like before I even hit "publish."
+I run a small custom merchandise operation — mostly event apparel, branded drinkware, and the occasional bulk order of tote bags. For the first two years, every quote was a manual affair: open the inquiry email, look up blank costs, calculate decoration charges, factor shipping, and reply. Each one took 12 to 18 minutes. Worse, I'd often lose the customer during that gap because a competitor replied faster.
 
-Here is how I structure my automated merch quote system, the specific tools I use, and the one trade-off I had to accept to make it work.
+Here's the system I built to automate 90% of it, the exact tools involved, and where it still breaks.
 
-### Why Manual Quotes Fail
+## The Problem With Manual Merch Quotes
 
-When you’re selling on platforms like Redbubble, Teespring, or Printful, your margin depends on three variables: base cost, platform fee, and your desired profit. If you change a design’s color or size, those numbers shift. Doing this manually for 50 designs is a recipe for burnout. I needed a system that could recalculate these numbers instantly when I updated a product.
+A merch quote has six moving parts:
 
-### The Tools I Use
+1. Blank garment or product cost (varies by supplier, size, color)
+2. Decoration method (screen print, embroidery, DTF, laser engraving)
+3. Setup fees (screens, digitizing)
+4. Quantity breaks
+5. Shipping (often the hardest part to estimate)
+6. Turnaround surcharge (rush vs standard)
 
-I built my workflow using **Zapier** connected to a **Google Sheets** dashboard and my **Printful** account. Here’s the stack:
+Multiply those variables across 40+ products and the mental math becomes exhausting. I was quoting $1,200 orders while still wearing my morning coffee.
 
-1.  **Google Sheets (The Brain):** I created a master sheet with columns for Product ID, Base Cost, Platform Fee, and Target Margin. I used simple formulas like `=(Selling Price - Base Cost - Fee) / Base Cost` to calculate my profit percentage in real-time.
-2.  **Zapier (The Connector):** I set up a Zap that triggers whenever I update a product in Printful. It pulls the new base cost and pushes it into my Google Sheet. This ensures my data is always current.
-3.  **Printful (The Fulfillment):** I use Printful because their API is robust and their base costs are transparent. This transparency is crucial for accurate quoting.
+## The Stack I Chose
 
-### Step-by-Step Workflow
+I didn't build anything from scratch. I stitched together three tools:
 
-1.  **Set Your Base Costs:** In Printful, note the base cost for each product (e.g., a white t-shirt might cost $8.50).
-2.  **Define Your Fees:** Add a fixed fee for platform transactions (usually 10-15% depending on the platform).
-3.  **Create the Formula:** In Google Sheets, create a formula that subtracts the base cost and fees from your selling price.
-4.  **Automate the Update:** Use Zapier to monitor your Printful product updates. When a price changes, Zapier updates the corresponding row in your Google Sheet.
-5.  **Generate the Quote:** Use a simple script or a tool like **Supermetrics** to pull this data into a dashboard where you can see your potential profit for each design.
+- **Google Sheets** as the pricing database — one tab per supplier, columns for SKU, base cost, color, size, and minimums
+- **Make.com** (formerly Integromat) as the automation engine — reads the inquiry, looks up costs, calculates, drafts the reply
+- **Stripe** for payment links once the quote is approved
 
-### The One Honest Limitation
+Total monthly cost: about $29 for Make.com's starter plan. Sheets and Stripe are free at my volume.
 
-The biggest trade-off with this system is **static data**. Your automated quote is only as good as the base costs you input. If Printful raises their prices, your system won’t know until you manually update the base cost in your sheet or Zapier. I have to check my base costs once a month to ensure my quotes remain accurate. It’s a small task, but it’s essential.
+## How the Automation Actually Works
 
-### Why This Works for Pinterest Design Pins
+**Step 1: Inquiry capture.** I use a simple form on my site (Tally, free tier) that collects product type, quantity, decoration method, zip code, and deadline. Every submission writes a row to a Google Sheet called "Quote Inbox."
 
-When you create design pins for merch, you’re not just selling a product; you’re selling a vibe. By automating your quotes, you free up mental energy to focus on design trends and aesthetics. You can experiment with more colors and styles without worrying about the math. This allows you to produce more content, which is key to growing your Pinterest presence.
+**Step 2: Trigger.** Make.com watches that sheet. When a new row appears, it fires a scenario.
 
-### Final Thoughts
+**Step 3: Cost lookup.** The scenario uses a Google Sheets "Search Rows" module to find the matching blank product in my supplier database. If the customer wants 200 navy Gildan 5000 tees, it pulls the base cost per unit at that quantity tier.
 
-Automating your merch quotes isn’t just about saving time; it’s about gaining clarity. You know exactly what you’re earning, which allows you to make smarter business decisions. Start small, use the tools I mentioned, and watch your efficiency soar. The key is consistency. Update your data regularly, and let the automation handle the rest.
+**Step 4: Decoration calculation.** This is where I had to hardcode logic. A screen print on 200 shirts at 1-color front is $0.85 per unit plus a $25 screen setup. DTF is $2.10 per unit flat. Embroidery is $3.50 per 10,000 stitches. I built a lookup table in Sheets with formulas, and Make.com reads the result based on the decoration method the customer selected.
+
+**Step 5: Shipping estimate.** I use a rough formula: weight per unit × quantity × $0.45 per pound + $8 handling. It's not exact, but it's within 5% of actual FedEx rates 90% of the time. I add a small buffer line item labeled "shipping estimate" so the customer understands it may adjust.
+
+**Step 6: Margin.** I apply a flat 40% markup on total cost. That's my number — yours will differ based on your market and overhead.
+
+**Step 7: Output.** Make.com generates a Google Doc quote using a template, fills in all the line items, and emails it to the customer from my address. It also sends me a Slack notification with the total so I can glance at it before it goes out.
+
+## The Results
+
+- Average quote turnaround: **4 minutes** (mostly waiting for Make.com's polling interval)
+- Manual quotes I still send: roughly 10% — rush orders with custom decoration not in my lookup table, and orders over 1,000 units where I negotiate with suppliers
+- Hours saved per week: about 6, which I reinvested into design work
+
+## The Honest Limitation
+
+The system breaks on edge cases. Last month a customer wanted 300 shirts with a 6-color design on the front AND back. My automation quoted it as a 1-color front print because the form didn't capture back-print details. I caught it before sending, but only because I glanced at the Slack notification. The fix would be a more sophisticated form with conditional logic — but every added field reduces form completion rates. I'm still deciding whether the trade-off is worth it.
+
+## Where to Start
+
+If you're doing fewer than 15 quotes a month, this system is overkill. Just use a spreadsheet template and reply manually. But past 20 quotes a month, the time savings are immediate and the error rate drops because the math is consistent every single time.
+
+The hardest part isn't the automation — it's building the pricing database accurately. Spend a weekend getting your supplier costs right before you wire anything up. Bad inputs make a very fast machine produce very wrong quotes.
