@@ -34,10 +34,11 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "warriors vs timberwolves",
-    "until": 1798444530.966093,
+    "until": 0,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode"
+      "hashnode",
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -113,7 +114,8 @@
     "how-to-launch-a-micro-subscription-ai-art-generator-on-etsy-": 1798416689.326737,
     "how-a-solo-shopify-seller-used-a-gemini-agent-to-auto-write-": 1798416901.909373,
     "turning-gemini-driven-onboarding-bots-into-a-250-monthly-rec": 1798419271.1115038,
-    "nvidia-s-ai-chips-use-6-9-of-world-euv-capacity-up-from-1-in": 1798422700.5213547
+    "nvidia-s-ai-chips-use-6-9-of-world-euv-capacity-up-from-1-in": 1798422700.5213547,
+    "warriors-vs-timberwolves": 1798423683.7343593
   },
   "warmup": {
     "last_run": "2026-12-28 00:56",
