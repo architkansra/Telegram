@@ -1,79 +1,55 @@
 # Freelancing with AI agents
 
-# Freelancing With AI Agents: A Practical System That Keeps Me Accountable
+# How I Use AI Agents to Handle Freelance Client Work
 
-I run a small freelance practice building automations, site fixes, and data cleanup. AI agents changed my output, but not in the “press a button and get money” way. The useful version is narrower: an agent is a fast junior operator that can read files, call tools, draft changes, and stop for review. My job is to define the task, constrain the environment, verify the result, and own the client conversation.
+I used to lose hours every week copying client data between spreadsheets, drafting follow-up emails, and formatting project briefs. That changed when I started building AI agents for my freelance business.
 
-## What I Actually Sell
+An AI agent, in my setup, is a small autonomous workflow that takes an input, reasons through a set of steps using a language model, and completes actions in other tools without me clicking every button. I do not use agents to replace client relationships. I use them to remove the administrative drag that makes freelancing feel like unpaid labor.
 
-I do not sell “AI.” I sell finished outcomes with a clear acceptance criteria list. Three offers pay consistently:
+## The stack I run
 
-1. **Website audit and repair package** — $900 to $1,800  
-   Scope: crawl a 15 to 40 page site, identify broken links, slow pages, form failures, accessibility issues, and produce a prioritized fix list. If the client wants fixes, I quote separately.
+My current agent stack consists of four pieces:
 
-2. **Data cleanup and migration** — $500 to $2,500  
-   Scope: normalize CSV or spreadsheet exports, remove duplicates, standardize phone numbers and dates, flag suspicious rows, and load into the client’s CRM or database.
+- **n8n** for workflow orchestration (self-hosted on a small VPS)
+- **OpenAI API** (GPT-4o) for reasoning and drafting
+- **Google Sheets** and **Airtable** as lightweight databases
+- **Slack** for notifications and approvals
 
-3. **Content repurposing** — $300 to $900 per batch  
-   Scope: turn one long article or webinar transcript into 8 to 12 short posts, email snippets, and a FAQ page, all in the client’s voice.
+I pay roughly $40 per month in API and hosting costs across all active agents. That is cheaper than hiring a virtual assistant for five hours, and the agents do not take sick days.
 
-The agent helps with volume. The client pays for judgment.
+## Workflow one: client onboarding
 
-## My Operating Rule
+Before I had an agent, onboarding a new client took me about ninety minutes. I would read their intake form, summarize their goals, draft a proposal, create a folder structure in Google Drive, and log everything in Airtable.
 
-The agent never touches production directly. It works in a sandbox, returns a diff or draft, and waits for approval. This one rule prevents most expensive mistakes.
+Now the flow looks like this:
 
-My standard stack:
+1. The client submits a Tally form.
+2. n8n catches the webhook and sends the form answers to GPT-4o with a prompt that extracts budget, timeline, and deliverables.
+3. The agent drafts a proposal in Google Docs using my standard template.
+4. It creates a row in Airtable with the client name, project value, and start date.
+5. It posts a summary to my Slack channel with a link to the draft proposal.
 
-- A coding agent for repository work
-- Playwright for browser checks and screenshots
-- GitHub for version control and pull requests
-- A test runner for automated checks
-- A spreadsheet tool for data inspection
-- A notes file for client-specific style and constraints
+Total hands-on time for me: ten minutes, mostly reviewing the draft before I send it. I have repeated this for over twenty clients without a missed intake detail.
 
-I keep a `PROJECT_RULES.md` file in every repo or project folder. It includes:
+## Workflow two: content repurposing
 
-- Allowed commands
-- Files the agent may edit
-- Files it must not touch
-- Required tests before completion
-- Client tone examples
-- Naming conventions
-- Known pitfalls
+Several of my clients hire me to turn long-form interviews into blog posts, newsletters, and social updates. I built an agent that ingests a transcript and produces a content package.
 
-A vague prompt like “fix the site” creates vague work. A task file with exact scope creates reviewable work.
+Steps:
 
-## Workflow for a Website Audit
+1. Upload the transcript to a Dropbox folder.
+2. n8n watches the folder and sends the text to GPT-4o with separate prompts for each channel: a 1,200-word blog post, a 300-word newsletter draft, and five LinkedIn posts.
+3. The agent saves each output as a Google Doc and adds a row to a tracking sheet with due dates.
 
-Here is the process I use for a typical site audit.
+This saves me roughly four hours per content piece. I still edit everything before it goes live, but the blank-page problem is gone.
 
-### 1. Intake and scope lock
+## How I price agent-assisted work
 
-I ask the client for:
+I stopped billing hourly for tasks that agents handle. If a project used to take me ten hours and now takes me two because an agent does the first draft, I still charge for the value of the finished work, not for my clock time. I price per project or per deliverable. This means my effective hourly rate goes up as my agents get better.
 
-- Primary domain
-- Three most important user journeys
-- Login test account if needed
-- Any pages excluded from review
-- Preferred report format
+The trade-off is that agents require maintenance. An API endpoint changes, a prompt starts returning malformed JSON, or a spreadsheet column gets renamed, and the workflow breaks. I spend about two hours a week monitoring and fixing agents. That is time I am not billing directly, but it is cheaper than doing the repetitive work manually every single week.
 
-I write the acceptance criteria before touching the site. Example:
+## How to start without breaking your client work
 
-- Every internal link returns a 2xx or intentional redirect
-- Contact form submits successfully in desktop and mobile views
-- Largest Contentful Paint under 2.5 seconds on the top five landing pages
-- No console errors on the three main user journeys
-- Report includes screenshot evidence for every issue
-
-### 2. Agent pass
-
-I give the agent a task like:
-
-> Crawl the listed URLs. Check status codes, redirect chains, page weight, console errors, and form behavior. Save screenshots for failures. Do not change any files. Produce `audit.md` with issue, evidence, severity, and recommended fix.
-
-The agent can inspect and document. It cannot deploy.
-
-### 3. Human review
-
-I review the full output, not just
+1. Pick one task you repeat at least three times a month. It should have clear inputs and outputs, such as turning a discovery call into a project brief.
+2. Map every manual step in that task on paper.

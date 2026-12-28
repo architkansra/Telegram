@@ -50,11 +50,11 @@
   "last_commit": "c5fcd9b76303bb54e31a1d87511731ddb2c7c579",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Finding a fair caf\u00e9 to meet at on Sofia's transit [python]",
+    "topic": "Sony Takes Down \u2018Demon Slayer\u2019 AI-Generated Fan Movie Due to Copyright Infringement - Variety",
     "until": 0,
-    "started_by": "bluesky",
+    "started_by": "devto",
     "used_by": [
-      "bluesky"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -123,7 +123,8 @@
     "check-if-claude-s-trojan-ran-on-your-device": 1798499717.8669786,
     "cm": 1798500160.5904124,
     "beyond-simple-tutorials-applying-react-to-real-engineering-p": 1798500326.7983704,
-    "finding-a-fair-caf-to-meet-at-on-sofia-s-transit-python": 1798500600.8905954
+    "finding-a-fair-caf-to-meet-at-on-sofia-s-transit-python": 1798500600.8905954,
+    "sony-takes-down-demon-slayer-ai-generated-fan-movie-due-to-c": 1798501498.4492185
   },
   "warmup": {
     "last_run": "2026-12-28 23:32",
