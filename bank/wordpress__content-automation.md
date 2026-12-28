@@ -1,32 +1,58 @@
 # Content automation
 
-# How I Automate Content Publishing Without Losing Quality
+# Building a Content Automation System for WordPress
 
-I used to spend Tuesday mornings copying drafts from a spreadsheet into WordPress, formatting headlines, and scheduling social posts. It took four hours every week, and half that time was just moving text between boxes. I built a system that handles the mechanical work while I keep the editorial decisions. Here is exactly how it works, what it costs, and where it falls short.
+I run three niche sites that publish between 40 and 60 articles per month. I do not write every draft by hand anymore, but I also do not let an AI publish unsupervised. The system below is the one I use to move a topic from idea to scheduled post without spending my entire week at the keyboard.
 
-## The setup
+## What I Automate and What I Keep Manual
 
-I run the whole pipeline from a Google Sheet. The sheet has six columns: topic, target keyword, word count, tone, status, and published URL. When I change a row's status to "Ready," a Make scenario watches for that change and starts the automation.
+Automation works best when it handles repetition, not judgment. I automate the mechanical parts and reserve the editorial parts for myself.
 
-The scenario sends the topic and keyword to a large-language-model API with a system prompt I wrote once and saved as a template. I set temperature to 0.7 and max output to 1,800 tokens, which usually lands around 700 to 900 words. The API returns a draft, which the automation writes into a second tab of the same sheet labeled "Drafts."
+**Automated:**
+- Keyword intake and sorting
+- Outline generation from a target keyword
+- First draft production (rough, 600 to 900 words)
+- Meta description and slug creation
+- Featured image sourcing via API
+- Scheduling into WordPress
 
-I open that tab, read the draft, and make three kinds of edits: I cut repetitive transitions, add one specific example from my own work, and write the final headline. That review takes me about twelve minutes per article. When I mark the row "Approved," the same Make scenario pushes the post to WordPress through the REST API. It creates the post as a draft, assigns the category I selected in the sheet, and sets a featured image by pulling a URL from Unsplash based on the keyword.
+**Manual:**
+- Final fact-checking
+- Adding personal examples or case studies
+- Internal linking to older posts on the same domain
+- Tone and voice editing
+- Final publish approval
 
-Finally, the automation takes the featured image and a 280-character summary I pre-wrote in the sheet, and sends them to Twitter and LinkedIn via their APIs. The WordPress post is scheduled for the next morning at 8:00 local time.
+Before I built this pipeline, I spent roughly 18 hours per week writing and formatting. Now I spend about 6 hours editing and 2 hours managing the automation. The output volume stayed the same; the labor shifted from creation to curation.
 
-## The numbers
+## The Tools in My Stack
 
-- **Setup time:** about eight hours total, mostly debugging API connections and writing the prompt template.
-- **Monthly tool cost:** under $30 for Make, the AI API usage at my volume, and image lookups.
-- **Time spent per article:** roughly fifteen minutes, down from forty-five minutes manually.
-- **Weekly output:** I queue ten articles at a time and let the system drip them out over two weeks.
+I use a small set of tools that talk to each other through APIs and webhooks. You can swap brands, but the logic stays the same.
 
-## One honest limitation
+- **Airtable:** A content calendar with columns for keyword, search volume, difficulty, status, outline, draft, and publish date.
+- **Make.com:** The automation layer that watches Airtable for status changes and moves data between apps.
+- **WordPress REST API:** The endpoint that receives finished posts and creates them as drafts or scheduled posts.
+- **A large language model API:** Used to generate outlines and first drafts from structured prompts.
+- **Unsplash source URL:** Pulled automatically based on the article topic for the featured image.
 
-The biggest trade-off is voice drift. The AI writes clean, grammatically correct prose, but it tends to sand down the rough edges that make writing feel human. If I do not personally add a specific example or a strong opinion in the review step, the published piece reads like competent generic content. I treat the automation as a first-draft engine, not a replacement for my judgment. Without that manual review pass, the time savings disappear because I spend twice as long fixing bland posts after they go live.
+Total monthly cost for this stack runs between $40 and $90, depending on API usage volume.
 
-## What I would do differently if I started over
+## The Workflow Step by Step
 
-I would buy a custom domain for the webhook endpoints instead of using the default Make URLs, because I had to rebuild one scenario after a platform update changed the endpoint structure. I would also start with only one social channel instead of two; debugging duplicate posts across Twitter and LinkedIn cost me an entire afternoon.
+Step 1: I add a new row to Airtable with a target keyword and a target publish date. I set the status to "Queued."
 
-If you want to copy this, start with a single sheet, one scenario, and one destination. Add the second social network only after the first article publishes without errors. The automation is only as good as the prompt and the review you are willing to do yourself.
+Step 2: Make.com watches the Airtable base. When a row switches to "Ready for Outline," it sends the keyword to the language model API with a prompt that asks for an H1, five H2 sections, and a word-count target.
+
+Step 3: The outline lands back in Airtable. I read it. If it makes sense, I change the status to "Approved for Draft." If not, I edit the outline manually or reject the row.
+
+Step 4: Once approved, the automation sends the approved outline to the language model API again, this time asking for a full first draft. The draft returns to Airtable.
+
+Step 5: I open the draft, add my own examples, fix any factual errors, insert internal links, and write a one-sentence intro in my own voice.
+
+Step 6: I set the status to "Ready for WordPress." Make.com pushes the title, body, meta description, slug, and featured image to the WordPress REST API. The post appears as a draft or a scheduled post, depending on the date field.
+
+Step 7: I log into WordPress, preview the post, and hit publish.
+
+## The Honest Limitation
+
+The biggest trade-off is voice drift. Automation produces clean, grammatically correct prose, but it tends to flatten personality. If I publish too many unedited drafts, the site starts to sound generic and readers stop clicking through to affiliate links or ads. I now treat every automated draft as a rough sketch that requires a human finish. The time I save on writing gets spent
