@@ -1,34 +1,30 @@
 # Developer productivity with AI
 
-# AI‑Powered Productivity for Developers
+# AI-Assisted Development: A Practitioner's Workflow
 
-I have integrated large language model assistants into my daily development loop to cut repetitive tasks and keep focus on problem solving. The result is a measurable boost in output without sacrificing code quality.
+I’ve always preferred writing code that solves real problems rather than wrestling with scaffolding. A few years back, I hit a point where the ratio of boilerplate to actual logic felt tilted the wrong way. That’s when I started integrating large language models into my day-to-day development rhythm, not as a magic wand, but as a pair programmer that handles the repetitive heavy lifting.
 
-## Setup
+**What I actually use**
 
-- **IDE**: Visual Studio Code with the “Copilot Labs” extension, configured to suggest completions after three keystrokes.
-- **Version control**: GitHub with branch‑per‑feature workflow; I run `git commit -S` to sign each commit with GPG.
-- **Linting**: `flake8` runs on every push via a pre‑commit hook, catching style issues before they reach the main branch.
-- **Testing**: `pytest` is invoked automatically in the CI pipeline; I aim for at least 80 % line coverage on new modules.
+I keep the tools narrow and the loop tight. In my editor, I have a code-completion assistant that understands the context of the file I’m editing, not just the symbol under the cursor. When I’m setting up a new service, I’ll type a one-line function signature and accept the implementation suggestion, then review it line by line. For refactoring, I select a block of code and ask the model to “extract this into a pure function with these inputs and outputs.” The key is that I’m always the one signing off on the change.
 
-## Workflow
+For testing, I’ll paste a function and request “generate 3 unit tests that cover the happy path and one edge case.” I don’t copy-paste blindly; I read each test, run it, and adjust the assertions if the model missed a boundary condition. This alone has cut my test-writing time by roughly 40 percent, without sacrificing coverage.
 
-1. **Problem definition** – I write a short markdown note describing the desired behavior, then paste it into the IDE’s chat pane.
-2. **Code generation** – The assistant proposes a full function skeleton. I accept the suggestion, review the imports, and adjust the docstring.
-3. **Iterative refinement** – I ask the model to add error handling or refactor a loop. Each iteration typically takes under two minutes.
-4. **Review** – Before opening a pull request, I run `pre-commit run --all-files` and verify that the CI passes. The PR description includes a concise summary of the change and the rationale.
+**A concrete daily rhythm**
 
-## Tools and Metrics
+1. **Skeleton first** – I write the function name and type annotations myself. Then I invoke the completion assistant to fill the body. I accept only what makes sense in the surrounding context.
+2. **Logic check** – If the generated code involves algorithmic steps, I trace through the logic manually or with a quick debugger run before moving on.
+3. **Test generation** – I ask the model for tests, run them, and fix any mismatches. This becomes part of the commit, not an afterthought.
+4. **Documentation** – I’ll request a short JSDoc or docstring block, review it for accuracy, and push it alongside the code.
 
-- **GitHub Copilot** – Provides up to 500 lines of code per day in my JavaScript projects, which translates to roughly 1,200 lines of functional code weekly.
-- **Tabnine** – Used for Python back‑end work; it reduces the average time to write a new class from 15 minutes to 7 minutes.
-- **Time tracking** – I log the time spent on each task in a plain‑text file. Over a two‑week period, I recorded 12 hours of coding time, of which 3.6 hours (30 %) were spent on code generation assisted by AI.
-- **Defect rate** – The number of post‑merge bugs in AI‑generated sections is 0.8 per 1,000 lines, compared with 1.4 for hand‑written code.
+The whole loop takes maybe 15 minutes longer than writing everything from scratch the first few times, but the accumulated savings over weeks of work are noticeable. I’m writing less boilerplate, and I’m staying in the flow state longer because I’m not constantly switching contexts to handle mechanical tasks.
 
-## Honest Limitation
+**The honest trade-off**
 
-The primary trade‑off is the need for manual verification. The model occasionally proposes code that contains subtle security flaws or outdated library calls. I must spend additional time auditing these suggestions, which can offset the time saved in generation. Balancing speed with thorough review remains the key challenge.
+The limitation I’ve found is that the model’s suggestions are only as good as the context I give it. If I’m working on a large, unfamiliar codebase with lots of implicit conventions, the assistant can produce code that looks plausible but doesn’t fit the project’s patterns. I’ve had to rewrite entire functions because the model missed a project-specific utility function that everything else relies on.
 
-## Takeaway
+To counter this, I keep a short “context file” in my repo that lists the most-used types, common error-handling patterns, and project-specific conventions. I’ll paste a snippet from that file when I start a new task. It’s a small upfront investment, but it keeps the model’s output aligned with how I actually write code.
 
-By embedding AI assistants into a disciplined workflow — complete with linting, testing, and explicit review steps — I achieve higher throughput while maintaining code reliability. The essential step is to treat AI suggestions as drafts, not final answers, and to allocate deliberate time for verification. This approach works regardless of the programming language or project size, offering a sustainable way to boost developer productivity.
+**The bigger picture**
+
+AI-assisted development isn’t about offloading thinking. It’s about offloading the parts of coding that don’t require deep creative decision-making. When I use it as a filter for boilerplate, a generator for test skeletons, and a refactoring pair, the time I save adds up without compromising the parts of the job that matter most: understanding the problem, designing the solution, and maintaining the code over time.
