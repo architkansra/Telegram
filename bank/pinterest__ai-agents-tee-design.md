@@ -1,44 +1,86 @@
 # AI agents tee design
 
-# AI Agents Tee Design  
+# How I Design AI Agent Tees That Actually Sell on Print-on-Demand
 
-I create tee designs by pairing a generative AI agent with my own visual refinement process. The workflow is built around three core stages: prompt engineering, iterative rendering, and production preparation. Each stage includes concrete tools, measurable parameters, and a clear step‑by‑step routine that can be reproduced months from now without relying on any fleeting trends.  
+I spent four months last year running a small print-on-demand shop that sold only AI-agent-themed t-shirts. Nothing else. The shop did $2,400 in its best month and $340 in its worst, and the difference between those two months came down to one thing: whether the design read as a real product or as a meme screenshot. This is the workflow I settled on after burning through about $180 in test prints.
 
-## Prompt Engineering  
+## The Design Rule I Wish I'd Known First
 
-1. **Define the visual concept** – I start with a single noun phrase that captures the core idea, such as “retro mountain sunrise” or “minimalist geometric fox.”  
-2. **Select a style reference** – I choose a style anchor from a curated list of artists or design movements, for example “mid‑century modern illustration” or “low‑poly vector art.”  
-3. **Set quantitative parameters** – I specify dimensions, color count, and detail level. Typical values are:  
-   - Canvas size: 3000 × 3000 px (ensures high‑resolution output)  
-   - Color palette: 8‑color limit (to keep printing costs low)  
-   - Detail level: “high” for intricate subjects, “medium” for simpler forms  
-4. **Craft the prompt** – I combine the noun, style, and parameters into a concise prompt. Example:  
+Every shirt that sold had one trait in common: it looked intentional at arm's length. The shirts that flopped looked like a sticker someone slapped on a blank. That sounds obvious, but it's the single filter I apply before anything else. I hold the mockup at phone-screen distance and squint. If I can still tell what the design is, it ships. If it turns into noise, it goes back.
 
-   ```
-   retro mountain sunrise, mid‑century modern illustration, 8‑color palette, high detail, 3000×3000 px
-   ```  
+The reason this matters specifically for AI agent themes is that most of them lean on tiny UI elements — terminal prompts, code snippets, chat bubbles. Those shrink to nothing on fabric. My fix is to treat the agent's *icon* or *name* as the hero element and let the code-like details be background texture only.
 
-   I keep the prompt under 25 words to avoid ambiguity.  
+## My Tool Stack
 
-5. **Choose the AI agent** – I use Stable Diffusion XL (SDXL) via the Automatic1111 web UI because it offers fine‑grained control over sampling steps and CFG scale.  
+- **Midjourney v6** for base imagery. I generate at 2:3 aspect ratio, upscaled.
+- **Photoshop** for cleanup, halftoning, and color reduction.
+- **Printify** for fulfillment, using the Bella+Canvas 3001 as the default blank.
+- **Placeit** for mockups, though I've started using free Canva mockups for testing.
 
-## Iterative Rendering  
+I tried Canva's AI image generator for a week and abandoned it. The outputs were fine for social posts but the resolution artifacts showed up on the 12x16 print area. Not worth it.
 
-1. **Generate the base image** – I run the prompt with 50 sampling steps and a CFG scale of 7.5. The initial output often contains minor compositional flaws.  
-2. **Analyze and edit** – I import the PNG into Affinity Photo. Using the “Crop” tool, I trim excess whitespace to a 4:5 ratio, which matches standard tee printable area.  
-3. **Refine details** – I apply a layer mask to isolate the main subject and use the “Clone Stamp” at 30 % opacity to correct texture inconsistencies.  
-4. **Color harmony check** – I run the image through Adobe Color Thrive to verify that the 8‑color palette stays within the CMYK gamut required by most print‑on‑demand services.  
-5. **Export** – I save a lossless PNG at 300 dpi and a separate transparent PNG for the final upload.  
+## The Prompt Structure That Works
 
-## Production Preparation  
+I don't use vague prompts like "cool robot shirt design." I use a template that forces structure:
 
-1. **Select a print‑on‑demand platform** – I use Printful because it supports direct PNG uploads and provides real‑time mockup previews.  
-2. **Upload the transparent PNG** – I choose the “All‑Over Print” option for a full‑bleed design, or the “Centered Print” option for a chest‑size graphic.  
-3. **Set product parameters** – I pick a unisex cotton tee (weight 180 gsm) and configure the print size to 10 × 12 inches, which aligns with the 4:5 crop I performed earlier.  
-4. **Preview and order a sample** – I generate a mockup, inspect the placement, and order a single sample to verify color fidelity.  
+> [subject], [art style], [color palette limited to 3 colors], [background treatment], t-shirt graphic design, centered composition, clean edges, high contrast, no text
 
-## Honest Limitation  
+Example that produced my best seller:
 
-The trade‑off I accept is that AI‑generated artwork can sometimes lack the subtle hand‑crafted imperfections that give a design a distinct, authentic feel. While the algorithm excels at rapid iteration, it may produce overly perfect gradients or repetitive patterns that feel generic. To mitigate this, I always perform at least two manual editing passes and verify the final print against the on‑screen mockup.  
+> friendly anthropomorphic AI assistant robot, flat vector illustration, teal and charcoal on cream, subtle grid pattern background, t-shirt graphic design, centered composition, clean edges, high contrast, no text
 
-By adhering to this structured, tool‑specific process — prompt engineering with quantified parameters, disciplined iteration using professional editing software, and precise production setup — I create tee designs that remain viable and appealing regardless of when the content is accessed.
+The "no text" at the end is doing real work. AI image generators love adding nonsense lettering, and printing nonsense lettering is how you get returns.
+
+## Color Palette Rules
+
+I limit every design to three colors, and one of those three is always the shirt color itself. So a black shirt gets a design with two ink colors. This keeps print costs down and prevents the muddy look that happens when you throw six colors at a DTG printer.
+
+My current rotation:
+- Charcoal shirt + sage green + off-white
+- Cream shirt + navy + rust
+- Black shirt + electric teal + gray
+
+I avoid pure white ink on dark shirts now. It cracks after about ten washes and generates negative reviews. Off-white holds up better and looks softer in person.
+
+## Typography (When I Use It)
+
+Text is where most AI agent tees fail. I only use text when it's short and human-readable: a single word, a short phrase, or a recognizable command. "Hello World" works. "Initialize consciousness" sounds like a motivational poster.
+
+Font rules I follow:
+- Sans-serif only. I use Inter or Space Grotesk.
+- Minimum 1.5 inch letter height for the main text.
+- Kerning tightened by about 30 from default.
+- Text goes above or below the graphic, never overlapping it.
+
+I once printed "sudo make me a sandwich" and it sold twelve units in a month. Simple joke, clear execution, no pretension.
+
+## Halftoning and Print Prep
+
+DTG printing handles gradients poorly. I convert everything to halftone dots in Photoshop using Filter > Pixelate > Color Halftone with a screen angle of 45 degrees and a maximum radius of 8. This gives me that vintage print feel and also hides the AI artifacts that sometimes sneak into Midjourney outputs.
+
+Before uploading to Printify, I check:
+- Resolution at 300 DPI minimum at final print size
+- Transparent background, no white box
+- PNG format, under 25MB
+- Design fits within the safe zone (I keep a 1-inch margin from all edges)
+
+## What I'd Do Differently
+
+I spent two months designing without validating. I made thirty designs before I ran a single ad or posted to a community. When I finally posted mockups to a Reddit server about AI tools, three designs got immediate interest and the rest got nothing. I should have posted mockups after making five designs, not thirty. The feedback would have saved me about $90 in wasted test prints.
+
+## The Honest Limitation
+
+DTG print quality varies by print provider, and I cannot control this. The same design printed by two different Printify providers comes out noticeably different in color saturation. I now order a single test print from every new provider before listing anything. That's $14 per test, which eats into margins but prevents the one-star reviews that kill a listing's ranking.
+
+## A Starting Workflow for This Week
+
+If I were starting today, here's the sequence:
+
+1. Pick one color palette from the three above.
+2. Generate ten Midjourney images using the prompt template.
+3. Halftone and clean up the best three.
+4. Post mockups to one relevant community before printing anything.
+5. Order one test print of the winner.
+6. List it.
+
+That's roughly three hours of work spread across a weekend, plus $14 and the wait time for the test print. The designs that survive this filter are the ones that sell. The ones I fall in love with at the generation stage usually flop. Trust the community feedback over your own taste.
