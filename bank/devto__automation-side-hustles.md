@@ -1,48 +1,47 @@
 # Automation side hustles
 
-# Automation Side Hustles: Turning Repetitive Tasks Into Recurring Revenue
+# I Run Three Small Automation Side Hustles. Here's What Actually Makes Money
 
-The first automation I sold was a Google Sheets script that pulled competitor pricing into a dashboard and sent a weekly email summary. I charged $120 up front and $30 per month for upkeep. It took me six hours to build. That was the moment I realized people will pay to stop doing manual work they dislike.
+I built my first automation side hustle because I was tired of manually copying data from Typeform submissions into a Google Sheet every Monday morning. It took forty minutes, and I kept forgetting to do it until Tuesday. I connected Typeform to Google Sheets with a five-minute Zap, then spent an hour showing the client how it worked. They paid me $300 for the setup and $50 a month to keep it running. That was the moment I realized people will pay for the removal of boring manual work, not just for the software itself.
 
-I have since built a handful of these small automations as side projects. None required venture capital or a large audience. They required one thing: finding a repetitive digital task that someone already pays an employee or freelancer to do by hand.
+I now run three small automation side hustles. Together they bring in roughly $1,200 per month, and after the initial build, maintenance takes about six hours a month total. Here is how they work, what I charge, and where the friction actually lives.
 
-## What makes a good automation side hustle
+## Hustle one: Lead intake and follow-up
 
-A good candidate has four traits:
+A local cleaning service was receiving inquiries through a website form and manually emailing each lead to confirm availability. I set up a chain: form submission triggers a row in Google Sheets, which triggers a Gmail draft to the client with the lead details, and a Slack notification to the owner so nothing sits unread overnight.
 
-1. **It is repetitive.** The same clicks, copy-pastes, or data entries happen daily or weekly.
-2. **It is rules-based.** If a human follows the same decision tree every time, a machine can probably follow it too.
-3. **The data lives in tools with APIs or export options.** Google Sheets, Airtable, Shopify, Gmail, and Typeform are common sources.
-4. **The pain is expensive enough.** If a business spends five hours a week on a task at $50 per hour, that is $1,000 per month in labor cost. Saving even half of that is worth paying for.
+Tools: Typeform, Google Sheets, Zapier, Gmail, Slack.
 
-## Three automations I have actually shipped
+Pricing: $350 setup, $60 per month retainer.
 
-**Lead enrichment for a real estate agent**  
-I connected a Typeform intake to Airtable, then used a no-code tool to look up property records and push completed profiles into a CRM. Setup took one weekend. I charged $500 for implementation and $75 per month for monitoring. The agent saved roughly four hours per week.
+The client saves about five hours a week. I spend roughly thirty minutes a month checking that the Zap hasn't errored out.
 
-**Invoice reconciliation for an e-commerce seller**  
-The seller exported CSV files from two platforms and matched them by hand in Excel. I wrote a Python script that parsed both files, flagged mismatches, and output a clean reconciliation sheet. I charged $350 for the script and $50 per month to handle edge cases and platform updates.
+## Hustle two: Invoice reminders
 
-**Social media cross-posting for a creator**  
-I built a Make scenario that watched a Notion database, formatted the text for three platforms, and queued posts through their respective APIs. I charged $400 for setup and $100 per month. The creator cut posting time from two hours to fifteen minutes per week.
+A freelance designer was forgetting to follow up on unpaid invoices. I connected Stripe to Airtable, then used Make to watch for invoices older than fourteen days with no payment. When one hits that threshold, Make creates a Gmail draft with a polite reminder. The designer reviews and sends it manually, which keeps a human in the loop while removing the tracking burden.
 
-## A simple framework to start
+Tools: Stripe, Airtable, Make, Gmail.
 
-**Step 1: Audit your own work**  
-Look at tasks you do repeatedly in spreadsheets, email, or dashboards. If you find yourself thinking "I should record a macro for this," that is a signal.
+Pricing: $500 flat setup, no monthly retainer. I offered one month of free support, then handed it over.
 
-**Step 2: Validate with one conversation**  
-Show the manual process to a business owner or freelancer in that niche. Ask how many hours they spend on it and what they would pay to reclaim that time. Do not build until someone confirms the pain is real.
+This was a one-time payment, but it took under four hours to build and test.
 
-**Step 3: Build an MVP, not a platform**  
-Use the simplest stack that works. My go-to combination is Google Sheets plus Apps Script for simple logic, or Make plus Airtable when multiple apps need to talk. Only move to custom Python or Node.js if the no-code tool hits a hard limit.
+## Hustle three: Content cross-posting
 
-**Step 4: Price for outcomes, not hours**  
-If you save a client ten hours per month, do not charge ten hours of your time. Charge a portion of the value you create. A flat setup fee plus a monthly retainer is the model that has worked best for me.
+A consultant publishes a blog post once a week and wanted it shared on Twitter and LinkedIn without logging into both platforms. I set up an RSS feed trigger in Make that watches the blog's XML feed. When a new item appears, Make formats the text and posts to both social accounts with a slight delay between them so the posts don't look identical.
 
-**Step 5: Document the handoff**  
-Record a Loom video showing how the automation runs and what to do if it breaks. This reduces support requests and makes the handoff feel professional.
+Tools: WordPress RSS, Make, Twitter API, LinkedIn API.
 
-## Tools I rely on
+Pricing: $250 setup, $75 per month.
 
-- **Make** or **Zapier
+The monthly fee covers monitoring and occasional reconnection when social media API tokens expire.
+
+## How I find clients
+
+I do not advertise. I look for small service businesses—cleaners, designers, bookkeepers, consultants—and ask one question: "What is the most repetitive computer task you do every week?" If the answer involves copying data between two apps or checking the same dashboard for changes, there is an automation there.
+
+I start with a free fifteen-minute screen share. I watch them do the task once, then I quote a setup fee and a monthly maintenance fee. I never build anything before the setup fee is paid.
+
+## The honest limitation
+
+Automations break when APIs change, when a client renames a column in their spreadsheet, or when a third-party service updates its authentication flow. You are on the hook for fixes, even if the issue is outside your code. The monthly retainer is not profit; it is insurance for your future self. If you hate troubleshooting other people's broken workflows at odd hours, this side hustle will wear you out faster than the manual work
