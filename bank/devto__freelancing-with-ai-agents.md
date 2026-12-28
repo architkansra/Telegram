@@ -1,59 +1,138 @@
 # Freelancing with AI agents
 
-# How I Use AI Agents to Freelance Without Burning Out
+# Freelancing With AI Agents Without Selling the Hype
 
-I used to think "freelancing with AI" meant writing blog posts or generating images. It’s more than that now. It’s about building systems that work while you sleep.
+I use AI agents as part of a freelance workflow, not as a substitute for judgment. They’re most useful when a project has repeatable steps: reviewing a set of documents, turning a brief into a checklist, or preparing a first draft for human editing.
 
-I started by treating AI not as a writer, but as a junior developer. The shift changed everything.
+The distinction matters. Clients pay for a reliable result, not for the number of agents in a workflow. If an agent saves time but introduces errors I can’t catch, it hasn’t improved my service.
 
-## The Setup
+## Start with a narrow service
 
-I don’t use one tool. I use a stack.
+“AI automation” is too broad to be a useful offer. I’d rather describe a specific outcome, such as:
 
-1.  **Notion** for project management.
-2.  **Zapier** to connect apps.
-3.  **OpenAI API** for custom logic.
-4.  **Make.com** for complex workflows.
+- Turning interview transcripts into edited, searchable notes
+- Extracting key fields from invoices into a spreadsheet
+- Drafting support responses from an approved knowledge base
+- Converting long product descriptions into a consistent catalog format
 
-I don’t pay for expensive all-in-one platforms. I pay for API calls. It costs me about $5 a month for a small client base.
+A narrow offer makes it easier to estimate the work, explain the process, and decide where human review is necessary.
 
-## My First Agent: The Client Onboarding Bot
+For example, a transcript-cleanup service could take an audio transcript and deliver:
 
-I built a simple agent that handles the first 48 hours of a new client.
+1. Corrected speaker labels
+2. A concise summary
+3. A list of decisions and action items
+4. A searchable document with timestamps
 
-**Step 1:** The client fills out a Typeform.
-**Step 2:** Zapier sends the data to my Make.com scenario.
-**Step 3:** The agent reads the brief and generates a project plan in Notion.
-**Step 4:** It sends a personalized email with the plan and an invoice.
+That is clearer than promising to “build an AI agent.”
 
-I reviewed the output once. It was 90% correct. I fixed the tone. Then I let it run.
+## Treat the agent like a junior assistant
 
-## The Trade-Off
+An agent can follow instructions, use tools, and handle multiple steps. That does not make it a dependable employee. I give it a bounded task, limited access, and a way to report uncertainty.
 
-The trade-off is trust. You have to trust the AI to get the basics right. You don’t have to micromanage every email. But you must check the output. If you don’t, you’ll send a generic proposal to a high-value client.
+A basic workflow might look like this:
 
-I spend 20 minutes a day reviewing agents. I used to spend 4 hours a day on admin.
+1. **Receive the source material.** Check file type, size, and whether the client has permission to share it.
+2. **Prepare the input.** Remove unnecessary personal information and split long documents into manageable sections.
+3. **Run the agent.** Ask it to produce a structured result, such as JSON with named fields.
+4. **Validate the output.** Check required fields, totals, citations, and any claims that affect the client’s decisions.
+5. **Review the content.** Read the result against the source material rather than assuming fluent writing means accurate writing.
+6. **Deliver with a clear note.** Explain what was checked and identify anything that still needs client confirmation.
 
-## How to Start
+For an invoice-extraction task, I might request `vendor`, `invoice_number`, `invoice_date`, `currency`, and `total`. I would then validate that the total is present, dates follow the agreed format, and the extracted amount matches the source. A neatly formatted wrong number is still wrong.
 
-1.  Pick one repetitive task.
-2.  Write down the steps.
-3.  Build a simple automation.
-4.  Add AI to handle the unstructured data.
+## Build a small, inspectable stack
 
-Don’t try to automate everything. Start small.
+A solo freelancer does not need a complicated multi-agent platform to get started. A practical setup can be as simple as:
 
-## Tools I Use
+- A model API or reputable chat interface for text generation
+- A small Python script for file handling and validation
+- A spreadsheet or database for tracking jobs
+- Version-controlled prompts and code
+- A private folder with restricted access for client files
 
-*   **Zapier:** For simple triggers.
-*   **Make.com:** For complex logic.
-*   **OpenAI API:** For custom responses.
-*   **Notion:** For storage.
+I prefer ordinary code for predictable rules. If a filename must follow a pattern, I use a script. If a paragraph needs to be summarized, a language model may help. Keeping those jobs separate makes failures easier to find.
 
-I don’t need a team. I need a good system.
+For instance, a script can reject an output that lacks a required field before it reaches my review queue:
 
-## Final Thought
+```python
+required_fields = {
+    "vendor",
+    "invoice_number",
+    "invoice_date",
+    "currency",
+    "total",
+}
 
-AI doesn’t replace freelancers. It replaces busywork. Use it to buy back your time.
+missing = required_fields - set(result)
 
-That’s how I work.
+if missing:
+    raise ValueError(f"Missing required fields: {sorted(missing)}")
+```
+
+That check does not prove the extracted data is correct. It only catches an incomplete response. I still compare important values with the original document.
+
+## Price the result, not the token count
+
+Clients usually care about the deliverable, turnaround, and risk—not how many model calls I made. I scope work around the number and complexity of inputs, the format of the output, and the level of review.
+
+A simple project estimate can account for:
+
+- Setup and testing
+- Processing each item
+- Human quality checks
+- Revisions
+- Secure handling and deletion of client data
+
+I also define what is outside the scope. For example, invoice extraction does not automatically include accounting advice, correcting the client’s records, or manually repairing every unreadable scan.
+
+A fixed-price pilot can be useful when the workflow is new. I might test it on 10 representative documents, record how many required manual corrections, and use that information to estimate a larger batch. I would not promise a high accuracy rate based on a small or unusually clean sample.
+
+## Protect client information
+
+Before using an external model or agent, I check what data the client is comfortable sharing and what the tool’s settings and terms allow. I avoid sending sensitive details unless they are necessary and the client has approved the handling process.
+
+Useful safeguards include:
+
+- Collecting only the data needed for the task
+- Redacting names or identifiers when possible
+- Restricting access to client folders
+- Avoiding secrets in prompts, logs, and code repositories
+- Agreeing on a deletion or retention policy
+- Confirming whether a third-party service may store or use submitted data
+
+I put relevant limits in writing. If a client cannot approve the data path, I either redesign the workflow to use less sensitive information or decline that part of the job.
+
+## Make evaluation part of the offer
+
+Before automating a workflow, I gather examples of acceptable and unacceptable outputs. I turn those into a small test set and use it whenever I change the prompt, model, or code.
+
+For a support-response assistant, my test set might include:
+
+- A straightforward question with a documented answer
+- A question with missing information
+- A request the business does not support
+- A message containing a false assumption
+- A request involving a refund or other sensitive decision
+
+The agent should not invent policy just to complete a response. In uncertain cases, I prefer an explicit handoff such as “needs staff review” over a confident guess.
+
+I also track failure types, not just a single accuracy score. Missing fields, incorrect numbers, unsupported claims, and formatting mistakes have different costs and need different fixes.
+
+## Be clear about what is automated
+
+I tell clients which steps use automation and which steps receive human review. I do not describe a workflow as fully automated if I am checking every result. I also avoid implying that human review catches every possible error.
+
+A useful delivery note might say:
+
+> I extracted the requested fields and checked each total against the source document. Two dates were unclear in the scans, so I marked them for confirmation rather than guessing.
+
+That kind of transparency builds more trust than calling a workflow autonomous.
+
+## One trade-off worth accepting
+
+Human review reduces the amount of work an agent can process without interruption. It also adds cost. For low-risk tasks, a client may prefer lighter review and a lower price. For financial, legal, medical, or reputation-sensitive material, that trade-off may not be acceptable.
+
+I do not try to hide this limitation. I explain the options, document the agreed review level, and recommend a smaller pilot when the risk is unclear.
+
+The strongest freelance work with AI agents is usually not the most elaborate. It is a carefully scoped service with sensible safeguards, measurable checks, and a deliverable the client can use.
