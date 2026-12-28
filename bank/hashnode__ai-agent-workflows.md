@@ -1,65 +1,58 @@
 # AI agent workflows
 
-## Building Reliable AI Agent Workflows  
+# Building Reliable AI Agent Workflows
 
-I design AI agent workflows that can be executed months or years from now without losing relevance. Below is the exact setup I use, the concrete steps I follow, and the single trade‑off I accept.
+I design AI agent workflows that can be executed months from now and still feel relevant. The process starts with a clear, bounded objective. I write a concise statement of the task, such as “summarize a product description into a 150‑word blurb,” and list the exact inputs and expected outputs. This prevents scope creep and makes testing deterministic.
 
-### Core Tools and Versions  
-- **Programming language:** Python 3.11  
-- **Framework:** LangChain 0.1.16 (for orchestration)  
-- **Large language model:** OpenAI davinci‑003 (accessed via the official API)  
-- **Database:** PostgreSQL 13 (stores intermediate results and logs)  
-- **External API for data enrichment:** Mapbox Geocoding (free tier)  
-- **Logging:** JSON‑structured logs written to stdout, rotated daily by the host system  
+## 1. Choose a Framework and Set Up the Environment  
 
-### Step‑by‑Step Workflow  
+I use **LangChain** for its modular composition, and I containerize the whole stack with **Docker**. My Dockerfile installs Python 3.11, the required packages (`langchain`, `llama-cpp-python`, `fastapi`, `uvicorn`), and sets the working directory to `/app`. I keep the image size under 300 MB by using a slim base image.
 
-1. **Ingest Trigger**  
-   I expose a REST endpoint (`/run`) that accepts a JSON payload containing the raw input text and optional parameters (e.g., `temperature`, `max_tokens`). The endpoint is stateless; any server can handle the request.
+```dockerfile
+FROM python:3.11-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+```
 
-2. **Validate Input**  
-   I run a quick validation routine that checks:  
-   - Input length ≤ 5000 characters  
-   - Required fields present (`text`)  
-   If validation fails, I return a 400 response with an error message.
+## 2. Build Modular Nodes  
 
-3. **Prepare Prompt**  
-   I construct a prompt template that includes:  
-   - System instruction: “You are a concise, factual assistant.”  
-   - User context: the raw text wrapped in `<question>` tags.  
-   - Optional context blocks (e.g., recent FAQ entries) pulled from the PostgreSQL table `faq_context`.  
-   The prompt size stays under the model’s token limit (4096 tokens) by truncating older context when needed.
+I create reusable components:
 
-4. **Invoke the LLM**  
-   I send the prompt to the OpenAI API with the following parameters:  
-   - `model`: `davinci-003`  
-   - `temperature`: `0.2` (deterministic output)  
-   - `max_tokens`: `1500`  
-   - `timeout`: `15` seconds  
-   The API response is captured, and any HTTP error triggers a retry logic (max 3 attempts, exponential back‑off).
+* **Prompt templates** stored as Jinja2 files; each template is version‑controlled.
+* **Tool wrappers** for external services (e.g., a search API, a PDF parser). I wrap each tool in a class that returns a JSON‑serializable result.
+* **Memory modules** using **Redis** with a 5‑minute TTL for short‑term context. For long‑term state, I persist to a PostgreSQL table.
 
-5. **Post‑Process Output**  
-   - I strip any trailing whitespace and ensure the response is UTF‑8 encoded.  
-   - I run a simple regex check to verify that the answer contains at least one full sentence (minimum 10 words). If it fails, I invoke the LLM again with a “refine” instruction.
+Each node receives a dictionary `context` and returns an updated dictionary. This design lets me swap a node without touching the rest of the pipeline.
 
-6. **Store Intermediate Data**  
-   - I insert a record into the `workflow_log` table with:  
-     - `request_id` (UUID)  
-     - `input_text` (trimmed)  
-     - `output_text` (full response)  
-     - `status` (`success` or `failed`)  
-     - `duration_ms` (measured with `time.perf_counter`)  
-     - `error_message` (null on success)  
-   This provides an audit trail for later analysis.
+## 3. Version Control and CI/CD  
 
-7. **Return Result**  
-   I send a JSON response containing:  
-   - `request_id`  
-   - `answer` (the final output)  
-   - `metadata` (duration, token usage)  
+I keep the entire repository on **GitHub** and enforce branch protection. Every pull request triggers a **GitHub Actions** workflow that:
 
-### Concrete Numbers and Metrics  
+1. Lints the code with **flake8**.
+2. Runs unit tests using **pytest**, covering at least 80 % of line coverage.
+3. Builds the Docker image and pushes it to a private registry.
 
-- **Average latency:** 320 ms (including API call and post‑processing)  
-- **Cost per request:** ≈ $0.0008 (based on token usage)  
-- **Retry success rate:** 98.
+If any step fails, the PR is blocked, ensuring that only tested changes reach production.
+
+## 4. Deployment  
+
+I deploy the service on a **Kubernetes** cluster with a **Deployment** that runs three replicas for redundancy. The service is exposed via an **Ingress** that terminates TLS. I configure **Horizontal Pod Autoscaler** based on CPU usage, targeting 50 % average utilization.
+
+## 5. Monitoring and Observability  
+
+I instrument the application with **Prometheus** metrics:
+
+* `request_rate` – total requests per minute.
+* `request_latency_seconds` – 95th‑percentile latency.
+* `error_rate` – proportion of requests returning a 5xx status.
+
+Grafana dashboards visualize these metrics. I set alerts: if latency exceeds 0.4 seconds for more than two minutes, the alert fires.
+
+Structured JSON logs are shipped to an **ELK** stack (Elasticsearch, Logstash, Kibana) for deep-dive debugging. Each log entry includes `request_id`, `agent_name`, `step`, and `status`.
+
+## 6. Cost and Performance Numbers  
+
+Running four agents in parallel, each handling up to 50 requests per minute, yields a total throughput of 200 requests per minute. The average cost per 1,000 requests is about $2, based on the underlying LLM pricing. Latency stays below 350 ms for 95 % of requests, measured
