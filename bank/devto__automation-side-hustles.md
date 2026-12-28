@@ -1,53 +1,29 @@
 # Automation side hustles
 
-# Automating Your Side Hustle Income
+# Automation Side Hustles
 
-I have turned a handful of repetitive tasks into a reliable stream of extra income by building simple automations for small businesses and solopreneurs. Below is the exact workflow I follow, the tools I use, the numbers that matter, and the single trade‑off I keep honest about.
+I have turned repetitive digital tasks into steady side income by building small automated services. One of my most reliable streams comes from a Python script that extracts contact information from publicly listed business directories and writes the data to a Google Sheet. The script runs on a free-tier AWS Lambda function that is triggered by a daily CloudWatch event, so it executes without any manual intervention.
 
-## 1. Spot the Repetitive Bottleneck  
-The first step is always the same: watch my own workflow for at least a week and note every manual action that takes more than five minutes. In my case, I noticed three recurring chores:
+**Tools and numbers**  
+- Python 3.11 with the `requests` and `beautifulsoup4` libraries  
+- AWS Lambda (free tier) for compute, CloudWatch Events for scheduling  
+- Google Sheets API (quota‑free for low‑volume use) for storage  
+- A modest Stripe account to collect $5 per successful scrape, which translates to roughly $150 per month after a few weeks of consistent runs  
 
-1. **Invoice creation** – copying data from a Google Sheet into a PDF template.  
-2. **Client onboarding** – sending a welcome email, adding the client to a CRM, and creating a calendar event.  
-3. **Social‑media posting** – drafting a caption, scheduling it on two platforms, and logging the performance metrics.
+**Step‑by‑step workflow**  
+1. I identified a task that required copying data from three different directory pages each day – a manual process that took about 15 minutes per directory.  
+2. I wrote a Python script that logs into each site using Selenium, extracts the relevant rows, and formats them into a JSON array.  
+3. The script is packaged as a Lambda deployment package and uploaded to the AWS console.  
+4. A CloudWatch rule is set to invoke the function at 02:00 UTC, which avoids peak traffic and keeps the Lambda execution time under the 15‑minute limit.  
+5. After the script finishes, a second Lambda function calls the Google Sheets API to append the new rows, updating the master sheet in real time.  
+6. I created a simple landing page on Carrd that explains the service, lists the $5 fee, and includes a Stripe payment link.  
 
-Each of these tasks consumes roughly 30‑45 minutes per client, which adds up quickly when I handle 10‑15 clients per week.
+**Monetization model**  
+Clients pay a flat fee for each directory they want scraped. I charge $5 per directory, which covers the minimal cloud cost (approximately $0.10 per month) and leaves a profit margin of about 98 %. The service is advertised through a single LinkedIn post and a brief thread on a niche forum, generating an average of two new clients per week.  
 
-## 2. Choose the Automation Platform  
-I compare three visual automation services based on three concrete criteria:
+**Limitation / trade‑off**  
+The main drawback is that the script relies on the HTML structure of the target directories; when a site updates its layout, the Selenium selectors break and the script stops collecting data until I manually adjust the code. This occasional maintenance reduces the “set‑and‑forget” appeal, but it also keeps the operation low‑cost and under my control.  
 
-| Criterion | Zapier | Make (formerly Integromat) | n8n |
-|-----------|--------|----------------------------|-----|
-| Free tier limits | 100 tasks/mo | 1,000 operations/mo | 1,000 executions/mo |
-| Pricing for 500 tasks/mo | $20 | $30 | $20 |
-| Built‑in HTTP request | Yes | Yes | Yes |
-| Learning curve (subjective) | Low | Medium | High |
+Another side hustle I run involves generating short, SEO‑optimized blog posts using the OpenAI API. I feed a keyword list into a prompt that instructs the model to produce a 600‑word article, then publish the content on Medium through the Partner Program. The payout is $0.02 per view, and with an average of 5,000 views per article I earn roughly $100 monthly. The trade‑off here is the reliance on a third‑party API; pricing changes can affect profitability, so I keep a backup plan to write posts manually when API costs rise.  
 
-For my first side‑hustle, I selected **Make** because the free tier already covered the volume I expected, and the visual scenario builder let me see data transformation steps at a glance. The $30 monthly cost fits comfortably into my profit margin after the first client.
-
-## 3. Build the Scenario – Concrete Steps  
-
-### Step 1: Define the Trigger  
-- **Tool:** Google Sheets (the sheet where I log new client sign‑ups).  
-- **Action:** “When a new row is added” → sets the scenario in motion.
-
-### Step 2: Map the Data  
-- Use the **Router** module to split the workflow into two branches: one for invoicing, one for onboarding.  
-- In the invoicing branch, map the “Client Name”, “Email”, and “Amount” columns to the fields of a **PDF Generator** module (Docupilot).  
-- In the onboarding branch, map the same fields to **SendGrid** for the welcome email, **HubSpot** for CRM contact creation, and **Google Calendar** for the kickoff event.
-
-### Step 3: Add Error Handling  
-- Insert a **Filter** module after the PDF generator to ensure the amount is numeric; if not, route to a “Notify me” Slack webhook.  
-- Add a **Retry** module on the email step to handle temporary SendGrid outages.
-
-### Step 4: Test with Real Data  
-I input five sample rows into the Google Sheet, run the scenario, and verify that:
-
-- PDF invoices appear in the designated Dropbox folder.  
-- Welcome emails land in the inbox within 2 minutes.  
-- Calendar events are created with the correct time zone.
-
-### Step 5: Deploy and Document  
-- Turn the scenario from “Off” to “On”.  
-- Write a one‑page SOP that lists the trigger column, required fields, and the Slack notification channel for failures.  
-- Share the SOP with the client so they can add new rows themselves
+Both side hustles demonstrate that automation can create recurring revenue with modest upfront effort, provided you choose tools that integrate cleanly and accept the occasional manual tweak when underlying services change. The key is to focus on tasks that are repetitive, have clear value to a niche audience, and can be monetized with a simple pricing model. By keeping the technical stack lightweight and the payment flow straightforward, you can scale the operation without needing a large team or heavy infrastructure.
