@@ -1,68 +1,91 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: My $0 Online-Earning Stack
+# Zero-Cost Automation: My $0 Stack for Repetitive Tasks
 
-I stopped paying for automation tools after my first $47 invoice. At the time, I was running a small side project that monitored freelance job boards and sent me leads. The tool I was using charged by the task, and my bill climbed faster than my earnings. I rebuilt the entire pipeline using only free services, and it has run for months without charging me a cent.
+I used to pay $29 a month for a workflow tool that connected two apps. After the third price increase, I rebuilt the same automation for zero dollars. It took one weekend and has run unattended ever since.
 
-Here is exactly how I built it, what it costs, and where it breaks.
+Here is the exact stack I use, what it costs, and how to put it together.
 
-## The Zero-Cost Stack
+## The tools I actually run
 
-I use five tools. None require a credit card to start, and the free tiers handle my actual volume without upgrades.
+I combine four free services. None require a credit card to start.
 
-- **Google Apps Script** — runs scheduled jobs and fetches web data. Free with any Google account.
-- **Google Sheets** — acts as my lightweight database and lead log. Free.
-- **Telegram Bot API** — sends instant alerts to my phone. Free.
-- **Make.com** — connects apps when I need multi-step logic. Free tier allows 1,000 operations per month.
-- **GitHub Actions** — runs code on a schedule for more complex scrapers. Free tier includes 2,000 minutes per month for public repositories.
+| Tool | What it does for me | Free limit |
+|------|---------------------|------------|
+| GitHub Actions | Runs scripts on a schedule | 2,000 build minutes per month |
+| Python 3 | Parses data and sends requests | Local runtime, no cost |
+| Telegram Bot API | Delivers alerts to my phone | Unlimited messages for personal bots |
+| feedparser | Reads RSS and Atom feeds | Open-source library |
 
-I do not pay for proxies, CAPTCHA solvers, or hosted servers. I keep the logic simple enough that public endpoints and free quotas cover everything.
+This setup replaces a paid "if this then that" service. I pay nothing, and I own the logic.
 
-## The Workflow: Job-Lead Monitor
+## Example: A daily digest of twelve feeds
 
-My most-used automation watches a freelance job board’s RSS feed, filters for specific keywords, logs matches to a spreadsheet, and pings me on Telegram. It runs every 15 minutes and costs $0 per month.
+I built a bot that checks twelve RSS feeds every six hours, filters for specific keywords, and sends matches to a private Telegram channel. Here is how to reproduce it.
 
-### Step 1: Set up the spreadsheet
+### Step 1: Create the bot
+Open Telegram, search for BotFather, and send `/newbot`. Pick a name and username. BotFather returns an API token. Save it somewhere safe; you will paste it into a script later.
 
-Create a Google Sheet with these column headers in row one:
+### Step 2: Write the Python script
+Create a file named `digest.py`. It reads a list of feed URLs, looks for keywords, and posts matches to Telegram.
 
-| Source | Title | Link | Keyword Matched | Status |
-|--------|-------|------|-----------------|--------|
+```python
+import feedparser
+import requests
+import os
 
-I add one row per lead. The Status column starts as "New" and I manually change it to "Applied" or "Ignored" later.
+FEEDS = [
+    "https://example.com/feed.xml",
+    "https://anothersite.com/rss",
+]
 
-### Step 2: Create the bot
+KEYWORDS = ["automation", "python", "productivity"]
+BOT_TOKEN = os.environ["TELEGRAM_TOKEN"]
+CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 
-In Telegram, message @BotFather and run `/newbot`. Choose a name and username. BotFather returns an API token. Save it.
+def main():
+    seen = load_seen()
+    for url in FEEDS:
+        feed = feedparser.parse(url)
+        for entry in feed.entries[:10]:
+            text = (entry.title + " " + getattr(entry, "summary", "")).lower()
+            if any(k in text for k in KEYWORDS) and entry.link not in seen:
+                message = f"*{entry.title}*\n{entry.link}"
+                requests.post(
+                    f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
+                    json={"chat_id": CHAT_ID, "text": message, "parse_mode": "Markdown"},
+                )
+                seen.add(entry.link)
+    save_seen(seen)
 
-Message your new bot once so it has a chat ID. To find the chat ID, open this URL in a browser, replacing `YOUR_TOKEN` with the token from BotFather:
-
+if __name__ == "__main__":
+    main()
 ```
-https://api.telegram.org/botYOUR_TOKEN/getUpdates
-```
 
-Look for `"chat":{"id":123456789}`. That number is your chat ID. Save it.
+The script stores links it has already sent in a small JSON file so it does not repeat old items.
 
-### Step 3: Write the Google Apps Script
+### Step 3: Store secrets in GitHub
+Push the script to a private GitHub repository. Go to Settings > Secrets and variables > Actions. Add two repository secrets:
 
-Open your Google Sheet, click Extensions > Apps Script, and paste this code. Replace `YOUR_TELEGRAM_TOKEN`, `YOUR_CHAT_ID`, and `YOUR_RSS_URL` with your values.
+- `TELEGRAM_TOKEN` — the token from BotFather
+- `TELEGRAM_CHAT_ID` — your chat ID, which you can get by messaging the bot `@userinfobot`
 
-```javascript
-function checkJobs() {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  var url = "YOUR_RSS_URL";
-  var xml = UrlFetchApp.fetch(url).getContentText();
-  var document = XmlService.parse(xml);
-  var root = document.getRootElement();
-  var items = root.getChildren("channel")[0].getChildren("item");
-  
-  var keywords = ["python", "automation", "javascript", "react"];
-  var token = "YOUR_TELEGRAM_TOKEN";
-  var chatId = "YOUR_CHAT_ID";
-  
-  for (var i = 0; i < items.length; i++) {
-    var title = items[i].getChild("title").getText();
-    var link = items[i].getChild("link").getText();
-    var lowerTitle = title.toLowerCase();
-    
-    for (var k
+### Step 4: Schedule it with GitHub Actions
+Create `.github/workflows/digest.yml`:
+
+```yaml
+name: Daily Digest
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11
