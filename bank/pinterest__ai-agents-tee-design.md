@@ -1,18 +1,47 @@
 # AI agents tee design
 
-## AI Agents Tee Design
+# AI Agents Tee Design: A Field Guide From Someone Who's Printed 200+ Shirts
 
-I begin by defining the target audience and the core visual theme. I write a brief brief that lists the key attributes: gender, age range, style preference, and color palette. This brief guides every subsequent prompt.
+I started putting AI agent motifs on tees in 2024 as a side experiment. Two hundred-plus prints later, I've got a repeatable process, a few expensive mistakes, and a strong opinion about what actually sells versus what just looks cool on a monitor.
 
-I select a prompt‑generation framework that runs on Python and calls the OpenAI API. I set the temperature to 0.7 to balance creativity with consistency. I allocate 200‑300 seconds per prompt run, which gives enough time for the model to render details without excessive waiting.
+## What "AI Agent" Even Means on a Shirt
 
-The first prompt I craft is concise yet specific: “A minimalist line‑art illustration of a rising sun over a calm sea, flat design, limited to three colors, suitable for a unisex T‑shirt, high contrast, clean edges.” I feed this prompt to the API and receive a 1024 × 1024 pixel image. I then use the Automatic1111 Stable Diffusion XL interface to upscale the image to 3000 × 3000 pixels, applying a 2× Gigapixel AI upscaler to retain edge sharpness.
+An AI agent on apparel isn't a robot face. That reads as costume. What works is *symbolism of autonomy*: a small cursor arrow with a trail, a single gear meshing with a neural-node cluster, a "delegated task" iconography (clipboard with a checkmark and a subtle spark). People buy the *idea* of offloading work, not the tech itself.
 
-I iterate the process five to seven times, each time tweaking one element: I replace “rising sun” with “abstract wave”, adjust the color count from three to four, or change the style tag from “flat design” to “line art”. Each variation yields a new file named sequentially (e.g., design_01.png, design_02.png). I keep a spreadsheet that logs the prompt text, the tool version, the resolution, and the final file size.
+The best sellers in my shop are minimalist. One graphic, left chest or center. Black ink on heather grey, or single-color white on black. Three colors max, and usually one.
 
-Once I have a set of candidate images, I import the chosen file into Inkscape. I convert the raster image to a vector path using the “Trace Bitmap” function, setting the threshold to 0.45 to capture fine details while preserving simplicity. I manually clean the vector nodes, reducing the node count to under 200 for a lightweight file. The vector file is exported as SVG, then rasterized at 300 DPI in Adobe Photoshop for the final print‑ready PNG.
+## The Stack I Actually Use
 
-I test the design on a 12‑inch sample shirt using a local screen‑printing service. The printed colors match the on‑screen palette within a 2 % delta‑E, and the line weight remains crisp after washing. I note that the sample cost is $8 per shirt, which I factor into my pricing model.
+- **Ideation**: Claude or ChatGPT to generate 20 concept phrases ("autonomous workflow," "agent loop," "tool caller"). I pick 3.
+- **Sketching**: Figma, vector from the start. No raster until final.
+- **Generation assist**: Midjourney for texture reference only — never final art. I trace over it.
+- **Print prep**: Affinity Designer, 300 DPI, 16" max width, transparent PNG.
+- **Fulfillment**: Printful for samples, a local screen-printer for runs over 24 units (unit cost drops from ~$14 to ~$6.50).
 
-**Limitation and trade‑off**  
-The primary trade‑off is originality versus speed. While AI agents can generate dozens of concepts in minutes, the resulting artwork often lacks the subtle hand‑drawn nuances that a human illustrator can embed through years of practice. I must invest additional time in manual cleanup and color tuning to achieve a brand‑ready look, which reduces the overall speed advantage.
+## My 7-Step Process
+
+1. **Pick the verb, not the noun.** "Automate" sells. "Agent" alone doesn't.
+2. **Sketch 6 thumbnails in 10 minutes.** No perfectionism.
+3. **Convert to vector, simplify to 2 tones.**
+4. **Mock up on 3 garment colors** before committing.
+5. **Order 1 sample.** Always. Screen and DTG render differently.
+6. **Photograph on a real person**, not a flat mockup.
+7. **List with the phrase in the title** (e.g., "Autonomous Workflow Tee") for search.
+
+## The Honest Trade-off
+
+DTG (direct-to-garment) is fast and great for testing, but prints fade after ~25 washes and can look muddy on dark heathers. Screen printing has a 24-unit minimum and setup fees (~$45/color), so a 3-color design on a 24-run costs real money upfront. I use DTG to validate, screen to scale. Skipping the sample step once cost me a 48-shirt run with cracked ink on the first wash. Don't.
+
+## Sizing and Placement Notes
+
+- Left-chest graphic: 3.5" wide, 3" from collar seam.
+- Center graphic: 11" wide max for adult M; scale down 15% for S.
+- Sleeve prints add ~$2.50/unit and sell well only on agent-themed *crewnecks* in my data — skip on tees.
+
+## Pricing That Moves
+
+$28–$34 retail for a single-color DTG tee. $38–$44 for screen-printed 2-color. Anything above $48 needs a story (limited run, artist collab) or it stalls.
+
+## One Limitation
+
+The "AI agent" framing ages fast. Six months from now "agent" may read as jargon. I hedge by making the *graphic* timeless (icon + verb) and keeping the tech-specific word in the listing title only, not on the shirt. The shirt should still make sense to someone who's never heard of an LLM. If it doesn't, it's a novelty item with a short shelf life — and novelty tees are a treadmill I'd rather not run.
