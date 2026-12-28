@@ -1,55 +1,39 @@
 # Automation side hustles
 
-# How I Built Three Automation Side Hustles That Actually Pay
+# How I Earn From Automating Boring Tasks for Small Businesses
 
-I started selling automation services after spending six months manually doing the exact tasks I was selling to automate. That sounds backwards, but it's the reason my offers worked: I already knew where the pain was.
+I am a developer by day, and for a long time my side income came from the usual places: freelance React work, a WordPress site here and there, the occasional bug-fix gig. The work paid fine, but it was all billed by the hour, and every project started from zero.
 
-This isn't a "make money while you sleep" post. It's a breakdown of three specific automation side hustles I've run, the tools involved, the realistic income ranges, and where each one breaks down.
+The shift happened when a friend who runs a small plumbing company complained that he was spending two hours every morning copying new leads from his website form into a spreadsheet, then into his CRM, then into a Google Calendar block. I offered to wire it together for $300. It took me an hour and forty minutes. He has been paying me $75 a month to keep it running ever since, and he refers me to other tradespeople constantly.
 
-## Hustle 1: Zapier/Make workflow builds for small businesses ($500–$2,500 per project)
+That is the shape of the automation side hustle: you are not writing software from scratch, you are removing manual steps that a business owner already hates. Here is how I run it.
 
-Small businesses drown in copy-paste work. A real estate agent who manually moves new leads from a web form into a CRM, then sends a welcome text, then creates a calendar invite — that's 15 minutes per lead, times 30 leads a week, times 52 weeks. My first client saved roughly 30 hours a month from a single three-zap workflow.
+## What Counts as an Automation Gig
 
-**What I actually sell:** A fixed-scope "automation audit + build." I charge $500 for a simple two-step integration (form → CRM), and $1,500–$2,500 for multi-step workflows with conditional logic, error handling, and a documented handoff.
+The work splits into three buckets, and each has a different price ceiling.
 
-**My stack:** Make.com for anything with branching logic or data transformation. Zapier for clients who want to self-maintain afterward, since the UI is less intimidating. I prototype in Make, then sometimes rebuild in Zapier if the client will own it.
+**Workflow glue (Zapier, Make, n8n).** Connect two SaaS tools that do not talk to each other. Example: new Typeform submission creates a HubSpot contact, sends a Slack message to the sales channel, and adds a row to a Google Sheet. Build time: 30 minutes to 2 hours. Price range: $150 to $400.
 
-**The honest part:** Scope creep is the killer. A client says "while you're in there, can you also..." and suddenly a $500 job is 12 hours. I now write a one-page scope doc with explicit out-of-scope items before taking payment. That single change took my effective hourly rate from about $25 to roughly $60.
+**Browser automation (Playwright or Selenium).** When a tool has no API, you script the UI. I have built flows that log into a supplier portal every morning, download a CSV of inventory, and email it to the buyer. Build time: 3 to 6 hours. Price range: $400 to $900. These break more often, so I only quote them when the client confirms the supplier changes the UI rarely.
 
-## Hustle 2: Data entry and scraping gigs ($200–$800 per month per client)
+**Data cleanup and reporting (Python + pandas).** A bookkeeper sends me a folder of messy CSV exports from three different POS systems. I write a script that normalizes columns, deduplicates, and outputs one clean Excel file with a summary tab. Build time: 2 to 4 hours. Price range: $250 to $600, and clients usually want it scheduled weekly.
 
-This is the least glamorous and the most reliable. Local businesses, recruiters, and researchers need clean data pulled from directories, job boards, or competitor sites, deduplicated, and delivered in a specific format.
+The common thread is that none of this requires a custom app. The client keeps using the tools they already pay for. You are just the person who makes them stop doing copy-paste work.
 
-I use Python with BeautifulSoup and Playwright, outputting to Google Sheets or Airtable. I charge per record: $0.10–$0.30 per clean, verified row. A typical job is 2,000–5,000 rows, so $200–$800.
+## The Stack I Actually Use
 
-**The catch that nobody mentions:** Websites change. A scraper that works on Tuesday breaks on Wednesday when the target site updates its markup. I build in a 30% buffer on every quote for maintenance, and I tell clients upfront that the first breakage fix is free, subsequent ones bill at $40/hour. Clients respect that more than pretending it's "set it and forget it."
+I keep the tool count small so I can debug fast at 10 p.m.
 
-## Hustle 3: Internal tool builds with no-code platforms ($1,000–$4,000 per project)
+- **Make (formerly Integromat)** for most SaaS glue. The visual canvas makes it easy to show a client what the flow does, and the error handling is better than Zapier for my taste.
+- **n8n** when a client wants the workflow self-hosted for data-privacy reasons, or when the task count on Make would get expensive. I run it on a $6 VPS.
+- **Playwright** for browser automation. It is faster and more stable than Selenium for the sites I hit, and the trace viewer saves me hours when a selector breaks.
+- **Python with pandas and openpyxl** for the cleanup jobs. I wrap each script in a small CLI with argparse so the client (or their VA) can rerun it without me.
+- **Uptime Kuma** on the same VPS to ping my critical workflows. If a daily run fails, I get a push notification before the client notices.
 
-This is the highest ceiling. A small agency needs a custom client onboarding portal. A gym needs a member check-in system with automated follow-up emails. These aren't full SaaS products — they're internal tools that would otherwise require a $15k agency build.
+I deliberately avoid building custom UIs. The moment you ship a dashboard, you have signed up for frontend maintenance forever. Keep the deliverable to a working flow plus a one-page doc.
 
-I work mostly in Softr + Airtable, or Bubble for anything needing custom logic. Softr's Airtable integration means I can ship a functional portal in a weekend. Pricing is fixed: $1,000 for a simple directory/portal, $4,000 for multi-role apps with automations attached.
+## How I Price and How I Land Clients
 
-**The trade-off:** No-code platforms have ceilings. I've hit a wall twice — once trying to build a scheduling system with complex conflict resolution in Bubble (ended up rebuilding in a small custom React app, which ate the margin), and once when Airtable's API rate limits broke a client's real-time dashboard. I now scope a "platform feasibility check" before quoting, and I decline projects where the platform can't handle the load.
+I stopped quoting hourly after the first three jobs. Hourly punishes me for being fast, and clients anchor on the number instead of the outcome. Now I quote flat: a workflow is $300, a browser bot is $600, a reporting script is $400. If it takes me 90 minutes, great. If it takes five hours because their API docs are wrong, that is on me, but it also means the next similar job is faster.
 
-## Finding clients
-
-I've never run ads. My pipeline is three channels:
-
-1. **Upwork and Contra** — competitive, but filtering for "automation" or "workflow" jobs gets less saturated than generic dev work. I apply only to jobs where I can name the exact tool I'd use in the first sentence.
-2. **Local businesses via cold email** — I target businesses with 5–20 employees. Larger than that and they have IT; smaller and they can't afford it. A simple email: "I noticed your contact form sends to a general inbox — I can route those automatically to the right person based on subject. Takes 2 hours, costs $300. Want me to show you a 60-second demo?"
-3. **Referrals from past clients** — once you deliver one workflow that saves someone hours, they mention you to other business owners. Roughly 60% of my work now comes this way.
-
-## The honest limitation
-
-Automation side hustles have a fundamental tension: the better you are at your job, the less recurring revenue you generate. A perfectly automated system needs you once. I've tried retainer models ($200/month for monitoring and small tweaks), and they work, but only because things genuinely break. You're essentially selling insurance against your own work failing. That's a weird business, and I've made peace with it by pairing one-off builds with the monthly scraping retainers, which are recurring by nature.
-
-## Getting started this month
-
-If you're starting from zero, I'd skip the scraping work initially — it has the lowest margins and the highest maintenance burden. Build one genuinely useful Zapier or Make workflow for a problem you personally have. Document it. Then offer to rebuild it for three local businesses for $250 each, with the explicit condition that you can use the result as a case study. Three case studies and a clear offer description is enough to start charging real rates.
-
-The tooling is cheap. Make has a free tier. Zapier's free tier is limited but usable. Airtable is free for small bases. Your real investment is the 20–30 hours it takes to stop being a beginner at these tools. That's the actual price of entry, and it's the part most people aren't willing to pay.
-
----
-
-*If you've built automations for clients, I'm curious what your most common "while you're in there" scope creep request is. Mine is always "can you also make it update my spreadsheet."*
+For finding work, I do two things.
