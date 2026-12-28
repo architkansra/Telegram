@@ -1,89 +1,63 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Running an Online Earning System on Free Tools
+# Zero-Cost Automation: My Free-Stack Setup for Recurring Tasks
 
-I built my first automated income pipeline with exactly zero dollars in software costs. The only resource I spent was time, and the constraint forced me to learn how each piece actually works instead of relying on a polished dashboard.
+I used to pay a monthly subscription for an automation platform. After the third price increase, I rebuilt the same workflows using only free tools and have not paid for automation since. The setup below is what I actually run. It costs zero dollars per month, requires no credit card, and handles everything from scheduled scraping to notification routing.
 
-Here is the stack I use, the specific workflow I run, and the trade-off you should accept before starting.
+## The stack
 
-## The Free Stack
+I use four tools. None of them require a paid plan for the volume I process.
 
-I combine four tools that all have permanent free tiers:
+- **GitHub Actions** — scheduled jobs and container runs. The free tier includes 2,000 minutes per month on Linux runners for private repositories, and unlimited minutes for public repositories. I use it for tasks that need to run on a clock.
+- **n8n** — self-hosted workflow engine. I run it in a Docker container on an old laptop connected to my home network. The desktop application is also free for local use. It connects to over 300 services without writing glue code.
+- **Google Apps Script** — free with a Google account. I use it for spreadsheet cleanup, email parsing, and triggering actions from Gmail or Sheets. It runs on Google's servers, so there is nothing to maintain locally.
+- **Discord webhooks** — free incoming webhooks for notifications. I send alerts to a private server so I can see automation output without checking logs.
 
-- **GitHub Actions**: 2,000 free minutes per month for public repositories. This is my scheduler and compute engine.
-- **Python 3**: Runs inside the Actions runner. I use `requests` for HTTP calls and `beautifulsoup4` for parsing HTML.
-- **Telegram Bot API**: Completely free. I use it as a notification channel because it delivers messages instantly and requires no email backend.
-- **Google Sheets**: Acts as a lightweight database and log. I append rows via the Sheets API so I have a history of what the automation found.
+## A concrete example: price monitor
 
-None of these require a credit card to start, and none of them expire after a trial period.
+I track price changes on a product page and get alerted when the price drops below a threshold. Here is the exact flow.
 
-## The Workflow: A Price-Drop Monitor
+1. **Schedule:** GitHub Actions triggers a workflow every 30 minutes using a cron expression (`*/30 * * * *`).
+2. **Fetch:** A Python script requests the page with `requests` and parses the price with `BeautifulSoup`.
+3. **Compare:** The script reads the last known price from a small JSON file stored in the repository. If the new price is lower and under my threshold, it proceeds.
+4. **Notify:** The script sends a POST request to a Discord webhook URL with the product name, old price, new price, and product link.
+5. **Store:** If the check succeeds, the script updates the JSON file and commits it back to the repository so the next run has the latest baseline.
 
-I run a script that checks a product page every six hours and messages me on Telegram when the price falls below a threshold I set. This is useful for sourcing inventory, grabbing affiliate deals, or monitoring service costs.
-
-### Step 1: Create the Telegram bot
-
-Message BotFather on Telegram, create a new bot, and save the API token. Then message your bot once so it knows your chat ID. You can retrieve the chat ID by calling `https://api.telegram.org/bot<TOKEN>/getUpdates` in a browser and looking for the `"chat":{"id":...}` field.
-
-### Step 2: Set up the repository
-
-Create a private GitHub repository. Add a file named `monitor.py`:
-
-```python
-import os
-import requests
-from bs4 import BeautifulSoup
-
-URL = os.environ["TARGET_URL"]
-THRESHOLD = float(os.environ["PRICE_THRESHOLD"])
-BOT_TOKEN = os.environ["TELEGRAM_TOKEN"]
-CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
-
-def check_price():
-    headers = {"User-Agent": "Mozilla/5.0"}
-    response = requests.get(URL, headers=headers, timeout=30)
-    response.raise_for_status()
-
-    soup = BeautifulSoup(response.text, "html.parser")
-    # Adjust the selector to match the site you are monitoring
-    price_element = soup.select_one(".price")
-    if not price_element:
-        send_telegram("Could not find price selector.")
-        return
-
-    price_text = price_element.get_text(strip=True).replace("$", "").replace(",", "")
-    price = float(price_text)
-
-    if price <= THRESHOLD:
-        message = f"Price alert: ${price} (target: ${THRESHOLD})\n{URL}"
-        send_telegram(message)
-    else:
-        print(f"Current price ${price} is above threshold.")
-
-def send_telegram(text):
-    api_url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
-    payload = {"chat_id": CHAT_ID, "text": text}
-    requests.post(api_url, json=payload, timeout=30)
-
-if __name__ == "__main__":
-    check_price()
-```
-
-### Step 3: Configure the schedule
-
-Create `.github/workflows/monitor.yml`:
+The workflow file looks like this:
 
 ```yaml
-name: Price Monitor
+name: Price Check
 on:
   schedule:
-    - cron: '0 */6 * * *'
+    - cron: '*/30 * * * *'
   workflow_dispatch:
 
 jobs:
-  run:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Set up Python
-        uses
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4
+      - name: Run monitor
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          TARGET_URL: ${{ secrets.TARGET_URL }}
+          MAX_PRICE: '99.00'
+        run: python monitor.py
+```
+
+I store secrets in GitHub repository settings under Secrets and variables. The script never touches my primary email or personal accounts.
+
+## A second example: spreadsheet cleanup
+
+Every Monday morning, a Google Apps Script opens a shared Sheet, deletes empty rows, highlights cells with values above 10,000, and sends a summary email to three addresses. The script is bound to the spreadsheet, so it runs under my Google account quota. Apps Script gives free consumer accounts 90 minutes of total execution time per day and 20,000 inbound SMS or email triggers depending on the service, which is more than enough for a weekly cleanup.
+
+To deploy it:
+
+1. Open the Google Sheet.
+2. Click Ext
