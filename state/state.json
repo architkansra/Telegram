@@ -55,7 +55,8 @@
     "started_by": "telegraph",
     "used_by": [
       "telegraph",
-      "devto"
+      "devto",
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -134,9 +135,9 @@
     "can-ai-take-on-audit-trail-review-lcgc-international": 1798481059.5787718
   },
   "warmup": {
-    "last_run": "2026-12-28 18:37",
-    "spent": 3,
-    "queue_posts": 0,
+    "last_run": "2026-12-28 19:04",
+    "spent": 5,
+    "queue_posts": 1,
     "bank_posts": 0
   },
   "posting_pause": false,

@@ -1,36 +1,74 @@
 # Zero-cost automation
 
-# The Power of Zero-Cost Automation: Unlocking Efficiency Without Breaking the Bank
+# How I Run Automations for Zero Dollars
 
-As I reflect on my journey to automate various aspects of my life, I've come to realize the immense potential of zero-cost automation. The concept of automating tasks without incurring any financial costs is often met with skepticism, but I'm here to share my experiences and insights on how to harness this power to boost efficiency and productivity.
+I stopped paying for automation when I realized my monthly subscription was doing something a 20-line Python script could handle. The task was simple: check a webpage for changes and send me a message when something new appeared. I was paying $19 a month for a workflow that ran once a day and took less than ten seconds to execute. That did not make sense.
 
-## What is Zero-Cost Automation?
+Here is the exact setup I use to run scheduled automations without spending money, including the specific tools, file contents, and numbers I track.
 
-Zero-cost automation refers to the use of automated tools, software, or services that eliminate the need for human intervention, thereby saving time, effort, and resources. The beauty of this approach lies in its accessibility, as it can be achieved without breaking the bank. No subscription fees, no upfront costs, and no additional expenses – just pure efficiency.
+## The zero-cost stack
 
-## Benefits of Zero-Cost Automation
+I use four components. All of them have permanent free tiers or are completely open source.
 
-By embracing zero-cost automation, individuals and businesses can enjoy numerous benefits, including:
+1. **GitHub Actions** — 2,000 free minutes per month for private repositories, unlimited for public repositories. This is my scheduler and runner.
+2. **Python 3** — Standard library plus `requests` and `beautifulsoup4`. I write the logic locally, then push it to the repository.
+3. **Telegram Bot API** — Free, no credit card required. I use it as the notification channel because it delivers messages instantly and has a generous rate limit.
+4. **GitHub Secrets** — Encrypted environment variables stored in the repository settings. I never hardcode API tokens in the script.
 
-* **Increased Productivity**: Automated tasks can be completed faster and with greater accuracy, allowing you to focus on high-value tasks that drive growth and innovation.
-* **Cost Savings**: By automating repetitive or mundane tasks, you can reduce labor costs, minimize waste, and optimize resources.
-* **Improved Consistency**: Automated processes ensure consistency and reliability, reducing the risk of human error and improving overall quality.
+## A concrete automation: page-change monitor
 
-## Tools and Strategies for Zero-Cost Automation
+This is the workflow I run every morning at 08:00 UTC. It fetches a target URL, extracts the page title and the first heading, compares them to the last known values, and sends me a Telegram message if anything changed.
 
-So, how can you get started with zero-cost automation? Here are some tools and strategies to consider:
+### Step 1: Create the bot
 
-* **Automate Repetitive Tasks**: Use tools like Zapier or IFTTT to automate tasks, such as data entry, email notifications, or social media posting.
-* **Leverage Open-Source Software**: Utilize open-source software like LibreOffice or GIMP to streamline your workflow and reduce costs.
-* **Use Browser Extensions**: Browser extensions like Grammarly or Honey can help you streamline tasks, like grammar checking or price comparison.
+Open Telegram, search for `@BotFather`, and send `/newbot`. Follow the prompts to name your bot. BotFather replies with an API token that looks like `123456789:ABCdefGHIjklMNOpqrsTUVwxyz`.
 
-## Limitation and Trade-Off
+### Step 2: Get your chat ID
 
-While zero-cost automation offers numerous benefits, there are some limitations and trade-offs to consider:
+Send a message to your new bot. Then open this URL in a browser, replacing `YOUR_TOKEN` with the token from BotFather:
 
-* **Learning Curve**: Automating tasks requires some technical knowledge and experimentation, which can be time-consuming and frustrating for beginners.
-* **Quality and Customization**: Automated tools and software may not offer the same level of customization and quality as human intervention.
+```
+https://api.telegram.org/botYOUR_TOKEN/getUpdates
+```
 
-## Conclusion
+Look for `"chat":{"id":123456789}`. That number is your chat ID.
 
-Zero-cost automation has the potential to revolutionize the way we work and live our lives. By embracing this approach, we can unlock efficiency, productivity, and cost savings without breaking the bank. While there are some limitations and trade-offs, the benefits of zero-cost automation far outweigh the costs. So, take the first step today, and start automating your way to a more efficient and productive life.
+### Step 3: Write the Python script
+
+Save this as `monitor.py` in your project folder:
+
+```python
+import os
+import requests
+from bs4 import BeautifulSoup
+
+URL = os.environ.get("TARGET_URL")
+BOT_TOKEN = os.environ.get("BOT_TOKEN")
+CHAT_ID = os.environ.get("CHAT_ID")
+STATE_FILE = "state.txt"
+
+def fetch_page():
+    headers = {"User-Agent": "Mozilla/5.0 (compatible; monitor-bot/1.0)"}
+    response = requests.get(URL, headers=headers, timeout=15)
+    response.raise_for_status()
+    soup = BeautifulSoup(response.text, "html.parser")
+    title = soup.title.string.strip() if soup.title else ""
+    heading = soup.find("h1")
+    heading_text = heading.get_text(strip=True) if heading else ""
+    return f"{title} || {heading_text}"
+
+def load_previous():
+    if not os.path.exists(STATE_FILE):
+        return ""
+    with open(STATE_FILE, "r", encoding="utf-8") as f:
+        return f.read().strip()
+
+def save_current(content):
+    with open(STATE_FILE, "w", encoding="utf-8") as f:
+        f.write(content)
+
+def send_telegram(message):
+    api_url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
+    payload = {
+        "chat_id": CHAT_ID,
+        "text": message
