@@ -1,40 +1,37 @@
 # AI agents tee design
 
-## AI Agents Tee Design
+# My AI Agent T-Shirt Design Workflow
 
-I begin by defining the core concept for the tee, focusing on a single visual theme that can be expressed in a clean, repeatable style. My workflow relies on a combination of prompt engineering, generative models, and manual refinement.
+I started using AI agents to handle the repetitive side of my t-shirt design business after I realized I was spending more time resizing images and uploading mockups than actually creating graphics. The system I built runs the design pipeline from concept to print-ready file without me touching every step manually.
 
-**Step 1 – Concept Mapping**  
-I write a concise brief that specifies subject, color palette, and intended mood. For example, “minimalist mountain silhouette in teal and charcoal, negative space for branding.” This brief guides every subsequent prompt.
+## The tools I use
 
-**Step 2 – Prompt Generation**  
-Using a Python script, I generate 40 prompt variations. Each prompt includes:
-- A descriptive clause (e.g., “flat vector illustration”)
-- Style modifiers (e.g., “minimalist, line art, high contrast”)
-- Size specifications (e.g., “1024x1024 pixels”)
+- **Midjourney v6** for base illustration generation
+- **Ideogram** when the design needs readable typography
+- **Remove.bg** or Photoshop for background isolation
+- **Upscayl** for upscaling to print resolution
+- **Canva** for mockup composition
+- **Printful** or **Printify** for fulfillment and store connection
 
-**Step 3 – Model Execution**  
-I feed the prompts into a Stable Diffusion XL model running on a local RTX 4090 GPU. The batch size is set to 4, and I run 5 iterations per prompt to capture subtle variations. This yields roughly 2,000 candidate images.
+My target output is a PNG file at 4500 x 5400 pixels, 300 DPI, with a transparent background and a file size under 25 MB. That is the sweet spot for most print-on-demand platforms.
 
-**Step 4 – Selection & Curation**  
-I review the outputs in a custom PyTorch‑based viewer, rating each on a 1‑5 scale for clarity, brand fit, and visual impact. I keep the top 10% (about 200 images) for further processing.
+## How the agent fits into the process
 
-**Step 5 – Vector Conversion**  
-For the highest‑rated images, I employ Adobe Illustrator’s Image Trace feature, converting raster results to vector paths. I set the threshold to 0.45 and the path simplification to 0.2 mm, which preserves detail while reducing file size to under 500 KB per design.
+I set up the agent to manage the loop between idea and production. Here is the sequence:
 
-**Step 6 – Final Adjustments**  
-I manually tweak color values in Illustrator, ensuring the palette matches the brand’s HEX codes (#006D77 and #2B2D42). I also add a 2 mm bleed margin as required for print production.
+1. **Niche input.** I give the agent a category, such as "vintage hiking patches" or "minimalist line art for coffee lovers."
+2. **Prompt generation.** The agent writes five distinct image prompts based on style references I saved earlier. It specifies aspect ratios, color palettes, and excluded keywords to avoid trademarked terms.
+3. **Batch generation.** The agent sends the prompts to the image generator and collects the outputs.
+4. **Selection and cleanup.** I review the grid, pick the strongest three, and run them through background removal and upscaling.
+5. **Mockup creation.** The agent places the final graphics onto blank tee templates in Canva and exports front-and-back preview images.
+6. **Listing draft.** It writes a title and tags using the niche keywords, then pushes the design to my print-on-demand partner.
 
-**Step 7 – Export & Testing**  
-The final files are exported as SVG and PNG at 300 dpi. I upload each to a test print service, confirming that the colors remain consistent and the line weight stays legible on both light and dark fabrics.
+I usually produce 20 to 30 designs per niche before deciding whether to scale that theme or move to a new one.
 
-### Tools & Numbers Summary
-- **Scripting:** Python 3.11, 40 prompt variations
-- **GPU:** RTX 4090, batch size 4, 5 iterations per prompt
-- **Image size:** 1024×1024 → 2048×2048 for high‑res output
-- **Vector conversion:** Illustrator Image Trace, threshold 0.45, simplification 0.2 mm
-- **File size:** < 500 KB per design
-- **Time per iteration:** ~2 hours (including rendering and review)
+## One honest limitation
 
-### Honest Limitation / Trade‑off
-The primary trade‑off is the time required for iterative rendering and manual curation; each full design cycle can take 12–16 hours, which may slow down rapid production compared to purely automated pipelines. Balancing speed with the high‑quality vector output is essential for maintaining brand integrity.
+AI image generators still struggle with consistent text placement and small details. If a design relies on a specific slogan or intricate hand-drawn element, I often have to redraw that portion manually or generate twenty versions before one is usable. The agent speeds up volume, but it does not remove the need for a human quality check before a design goes live.
+
+## What makes this sustainable
+
+The workflow works because it separates idea generation from execution. I spend my time on curation and niche research, while the agent handles the production steps that used to eat up my afternoons. As long as I keep the print specifications fixed and review the final output, the system runs the same way regardless of when I use it.
