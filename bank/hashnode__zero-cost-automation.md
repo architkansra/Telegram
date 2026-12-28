@@ -1,40 +1,40 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: A Practitioner's Guide to Workflows That Don’t Ask for a Credit Card
+# Zero‑Cost Automation  
 
-When I first needed to connect a public form to a notification system, every tutorial I found assumed I’d happily slide a credit card into a payment form. I wasn’t ready to pay for middleware just to move a few rows of data from point A to point B. What followed was a period of trial, error, and eventually, a setup that has run reliably for years without a single subscription fee. If you’re in a similar spot—looking to automate repetitive tasks without opening your wallet—here’s exactly how I built it, the tools I relied on, and the one trade-off I’ve learned to live with.
+I’ve built a reliable workflow that runs without any subscription fees, using only free tools and a few lines of code. The system pulls data from a public API, transforms it, and writes the result to a local file that I can access from any device. Below is the exact setup I use, step by step, with concrete numbers and tools.
 
-### The Stack I Chose (and Why It’s Still Free)
+## The script  
 
-All of the tools below have free tiers that aren’t time-limited “trials.” They’re functional forever, provided you work within their design boundaries.
+I wrote a 27‑line Python script (Python 3.11) that:  
 
-1. **Google Forms + Google Sheets** – Capturing input is free, and the spreadsheet acts as both database and trigger source.
-2. **Google Apps Script** – A JavaScript-based environment that runs on Google’s infrastructure. Scripts can be set to run on a timer or on form submission, and the free quota is generous enough for personal-to-small-business workloads.
-3. **n8n.io (self-hosted)** – For workflows that need multiple steps, decision nodes, or API calls that Google’s native tools can’t handle. I run n8n on a cheap $4/month VPS, but the software itself is free, open-source, and can be installed on local hardware if you prefer air-gapped setups.
-4. **GitHub Actions** – If your automation involves code repos, deploying scripts, or interacting with developer APIs, the free tier includes 2,000 minutes of CI/CD time per month, which covers a surprising amount of scheduled tasks.
+1. Imports `requests` and `csv`.  
+2. Calls the endpoint `https://api.publicdata.io/v1/records` with the query parameter `format=json`.  
+3. Parses the JSON response, extracts the fields `id`, `title`, and `value`.  
+4. Appends each record as a new row in `data_log.csv`.  
 
-### A Concrete, Step-by-Step Example
+The script runs on any machine that has Python installed; no external services are required beyond the API itself.
 
-Let’s say you want to receive an email every time someone submits a contact form on a static site, without paying for a service like Mailchimp or Zapier. Here’s how I architected it:
+## Automation trigger  
 
-1. **Create a Google Form** with the fields you need (name, email, message). Set it to collect responses in a new Google Sheet.
-2. **Open the linked Sheet**, go to `Extensions > Apps Script`, and delete the default `myFunction` stub. I wrote a script that runs on form submit, formats the response into a readable paragraph, and sends it via Gmail:
+I configure the operating system to invoke the script automatically. On my Linux box I add a line to the crontab file:  
 
-```javascript
-function onFormSubmit(e) {
-  const sheet = e.range.getSheet();
-  const lastRow = sheet.getLastRow();
-  const data = sheet.getRange(lastRow, 1, 1, sheet.getLastColumn()).getValues()[0];
-  const name = data[0] || 'Anonymous';
-  const msg = data[1] || '';
-  MailApp.sendEmail({
-    to: 'your-email@example.com',
-    subject: `New contact form submission from ${name}`,
-    body: `You’ve received a new message:\n\n${msg}\n\nSubmitted by: ${name}`
-  });
-}
 ```
+*/30 * * * * /usr/bin/python3 /home/user/automation/pull_data.py >> /home/user/automation/cron.log 2>&1
+```  
 
-3. **No further configuration is needed.** The script attaches to the form’s trigger menu (`Triggers > Add Trigger > onFormSubmit > Run > onFormSubmit > Save`). Every submission triggers the script instantly, and the email lands in your inbox at zero cost.
+On Windows I create a basic task that runs `python.exe` with the script path as an argument. The task is set to start at system boot and repeat every 30 minutes. This eliminates any manual step.
 
-For more complex branching—like “if the message contains ‘urgent,’ tag it differently”—I migrated the logic into an n8n workflow. A simple n8n flow I built routes form-submitted data into a Trello card, posts to a Slack channel, and logs the entry to a GitHub issue. The entire flow runs on the same V
+## Storage and access  
+
+The CSV file lives in a folder that syncs to a free cloud storage service (e.g., Google Drive’s free tier). Because the file is plain text, I can open it in any spreadsheet program or view it directly from a mobile device. The sync occurs in the background, so the latest data is always available without extra cost.
+
+## One honest limitation  
+
+The free tier of the cloud sync service imposes a daily bandwidth cap of 15 GB. If the API returns large payloads, I must limit the number of records per run or accept a short delay while the file uploads. This trade‑off means I occasionally throttle the request parameters to stay within the limit.
+
+## Why it works  
+
+All components are freely available: Python, the `requests` library (installed via `pip install requests`), the CSV module (built‑in), and the cloud storage client that offers a generous free quota. No paid SaaS, no trial periods, and no recurring fees. The workflow can be reproduced on any computer, and the same script continues to run indefinitely as long as the API remains reachable.
+
+Feel free to adapt the script to your own data source, adjust the field mapping, or change the storage destination. The core idea — write a small, self‑contained script and let the OS handle the timing — remains the same, and it costs nothing but a few minutes of setup.
