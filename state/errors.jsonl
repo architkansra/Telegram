@@ -1,9 +1,3 @@
-{"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-27T18:36:00Z"}
-{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-27T18:36:00Z"}
-{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-27T18:36:16Z"}
-{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-27T18:36:16Z"}
-{"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-27T18:37:17Z"}
-{"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-27T18:37:19Z"}
 {"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-27T18:37:20Z"}
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: The de-Claude moment: Is Anthropic seeking to control who ge) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-27T18:42:53Z"}
 {"type": "error", "work": "stars_paid_media", "detail": "brains ne approve nahi kiya (topic: I spent 4 days trying to fake a human mouse) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-27T18:43:51Z"}
@@ -398,3 +392,9 @@
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (Mc8jYBwBT0g): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-28T20:33:52Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Draft law sets out AI growth provisions - China Daily) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T20:38:42Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Major breach of Ansible's official registry) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T20:43:23Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (sT6ZuZmU8Bo): p/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-28T20:59:32Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (0BFTIXJ_SxY): p/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-28T21:00:13Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (D9JUkLtrHxs): p/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-28T21:00:48Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (hd5_OXpPJNU): p/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-28T21:01:27Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (nHXjs8V3O2Q): p/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-28T21:01:29Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (8Vfmb_7tGQk): p/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-28T21:01:29Z"}
