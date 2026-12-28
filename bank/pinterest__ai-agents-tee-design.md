@@ -1,85 +1,30 @@
 # AI agents tee design
 
-# How I Design T-Shirts with AI Agents (and Where I Still Hand-Finish)
+# How I Build a T-Shirt Design Pipeline With AI Agents
 
-I run a small print-on-demand shirt line, and AI agents have become the first pass in my design process. They do not replace my judgment. They compress the messy part: turning a vague idea into ten usable starting points in an evening instead of a week.
+I run a print-on-demand shop where every t-shirt starts with an AI agent instead of a sketchbook. My setup is simple: I use a chain of generative tools to move from a niche idea to a Pinterest-ready design pin without hiring a graphic designer.
 
-Here is the workflow I use, the exact constraints I give the tools, and the one place I never let automation touch the final file.
+## The workflow I follow
 
-## The stack I actually use
+**Step 1: Pick a narrow niche.**  
+I do not design "funny t-shirts." I design shirts for specific micro-audiences, such as weekend trail runners, saltwater aquarium hobbyists, or people who maintain vintage mechanical keyboards. A narrow niche makes the Pinterest pin easier to target and the design easier to sell.
 
-- **Concept agent:** Claude or ChatGPT for briefs, naming, and variation lists
-- **Image generation:** Midjourney for artwork, Stable Diffusion for repeatable styles
-- **Layout and cleanup:** Adobe Illustrator for vector work, Canva for quick mockups
-- **Production check:** Printful mockup generator and a 300 DPI PNG export check
+**Step 2: Generate the base image.**  
+I write detailed prompts in Midjourney or Ideogram and run them through an AI agent that batches variations. For a recent design, I prompted for a flat vector illustration of a retro camping lantern with distressed textures, limited to four colors, on a transparent background. I generate 20 to 30 variations and keep the three with the cleanest line work.
 
-I keep every project in one folder with four subfolders: `brief`, `prompts`, `raw`, and `final`. That alone saves me from losing the one good image in a sea of near-misses.
+**Step 3: Fix text and clean up edges.**  
+AI image generators still mishandle typography. I take the best image into Recraft or Canva, replace any garbled lettering with my own font choice, and use Remove.bg to strip the background. I export the final artwork at 4500 by 5400 pixels, which is the 4:5 vertical ratio Pinterest prefers for design pins.
 
-## Step 1: Write a one-page brief before prompting
+**Step 4: Build the mockup.**  
+I place the cleaned artwork onto a blank t-shirt template in Canva or Placeit. I choose a heathered fabric color that contrasts with the ink, add a subtle drop shadow, and save two versions: one for the product listing and one tall vertical pin with a short headline overlaid at the top.
 
-I never start with "make a cool shirt." The agent needs a real constraint set. My brief template has five lines:
+**Step 5: Publish and syndicate.**  
+I upload the design to Printify, connect it to my Etsy or Shopify listing, and set the retail price so I keep between eight and twelve dollars in profit after fulfillment costs. Then I upload the vertical pin to Pinterest, link it directly to the product page, and add a keyword-rich description.
 
-1. **Theme:** retro space camp, not just "space"
-2. **Audience:** adults who like subtle nerd humor
-3. **Placement:** full front 12" x 16" max print area
-4. **Color limit:** 4 colors including black and white
-5. **Avoid:** copyrighted characters, brand logos, photoreal faces
+## What I track
 
-I feed that brief into the concept agent and ask for **12 distinct directions**, each with a one-sentence visual description and a short slogan idea. I usually keep 3 or 4.
+I measure success by three numbers: cost per design, click-through rate on Pinterest, and profit per shirt. My cost per design is effectively zero beyond my software subscriptions because I do not pay an illustrator. A good design pin earns a click-through rate between 0.5 percent and 1.5 percent. When a pin converts, the order routes automatically to the print provider, and I never touch inventory or shipping.
 
-## Step 2: Turn directions into controlled prompts
+## The honest trade-off
 
-Midjourney rewards specificity. I use a prompt skeleton and only change the middle:
-
-`/imagine prompt: [subject], [art style], [palette], [composition], [negative constraints] --ar 4:5 --v 6 --style raw`
-
-Example for one of my space-camp shirts:
-
-`/imagine prompt: retro space camp badge illustration, 1970s screen print aesthetic, burnt orange and cream on black, centered emblem with rocket and pine trees, flat shapes, no gradients, no text --ar 4:5 --v 6 --style raw`
-
-I generate **16 images per direction**, then sort them into three buckets: usable, almost, and no. "Almost" is where the interesting accidents live, so I keep them in a separate folder and revisit them later.
-
-## Step 3: Check print reality before falling in love
-
-This is where many designs die, and that is healthy. My print rules:
-
-- **Minimum line weight:** 0.75 pt after vectorization
-- **Smallest detail:** no finer than 1/16 inch
-- **Color count:** I design for 4-color screen print or one-color DTG
-- **Safe zone:** keep critical art 1 inch inside the print boundary
-
-If a generated image has wispy hair, tiny stars, or delicate gradients, I either simplify it or reject it. A design that looks great on a monitor but fails on fabric is not a design; it is a decoration.
-
-## Step 4: Vectorize and clean by hand
-
-I export the best raster image at the highest resolution available, place it in Illustrator, and trace it. Then I spend **20 to 45 minutes** per design on cleanup:
-
-- Remove stray pixels and halos
-- Rebuild curves with the pen tool
-- Convert text to paths
-- Reduce colors to the final palette
-- Add a 2 pt outline for dark garments when needed
-
-This is the honest limitation of my workflow: the AI gets me to 70 percent fast, but the last 30 percent is manual craft. If I skip cleanup, I get jagged edges, muddy colors, and returns.
-
-## Step 5: Build mockups and test at small size
-
-Before listing anything, I drop the final art into mockups for black, white, and heather gray tees. Then I shrink the design to thumbnail size. If the concept still reads at 2 inches wide, it has a chance on a Pinterest pin or a product page.
-
-I also print one physical sample on the cheapest blank I can find. Fabric, drape, and ink texture change the read more than any screen preview.
-
-## A prompt formula I trust
-
-When I want consistency across a collection, I reuse this structure:
-
-`[subject] + [era or style] + [palette with named colors] + [composition] + [production constraint] + [negative list]`
-
-The production constraint is the secret. Phrases like "flat vector shapes," "screen print friendly," or "bold simplified forms" steer the output toward something I can actually use.
-
-## Where I still say no to AI
-
-- **Final typography:** I set all type myself. Generated lettering is often almost right, and almost right is unusable.
-- **Trademark and IP checks:** I run reverse image searches and keep a written note of sources and influences. Automation cannot take legal risk for me.
-- **Brand voice:** The agent suggests; I decide. The shirt has to sound like my shop, not a generic trend feed.
-
-## The trade-off
+AI agents are fast at generating concepts, but they are inconsistent at placing designs correctly on garment seams, pockets, and folds. I still have to manually adjust placement and order physical samples before scaling a design, which adds time and cost that automation does not remove.
