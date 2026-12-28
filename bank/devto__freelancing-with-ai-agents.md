@@ -1,67 +1,62 @@
 # Freelancing with AI agents
 
-# How I Use AI Agents to Run a Freelancing Business (Without Burning Out)
+# How I Freelance Using AI Agents
 
-I used to think "AI" meant writing blog posts or generating images. Then I started treating AI not as a tool, but as a team of junior employees.
+The first client I billed for agent work paid me $600 to build a lead-qualification workflow. It read incoming form submissions, searched the company website, and wrote a short summary with a recommended next step. I spent about six hours on it, and the client still uses it months later.
 
-Here is how I structure my freelance workflow using AI agents, what tools I use, and where the process actually breaks down.
+That project changed how I price freelance work. Instead of selling hours, I sell outcomes handled by an agent I configure once and maintain occasionally.
 
-## The Setup: Treating AI as Staff, Not a Search Bar
+## What I mean by an agent
 
-The biggest mistake freelancers make is asking AI to "write the whole project." That produces generic, soulless work. Instead, I break my service into distinct roles and assign each to a specific prompt structure.
+I do not mean a chatbot that greets visitors on a website. I mean a workflow that takes an input, reasons through steps, calls external tools, and delivers a result without me clicking buttons in between.
 
-I don’t use a single chat window. I use a stack of specialized prompts that act as agents.
+A typical agent I build follows this pattern:
 
-### 1. The Research Agent
-Before I write a single word or code a single line, I need context. I feed my AI agent a raw dump of client data, competitor URLs, or industry reports.
+1. Trigger: webhook, email, or scheduled check
+2. Reasoning: an LLM decides what to do next
+3. Action: search, database write, API call, or document generation
+4. Review: a human approves or the result goes straight to the client
+5. Output: Slack message, email draft, CRM entry, or PDF
 
-**My Prompt Structure:**
-> "Act as a senior market researcher. Analyze the following data. Identify the top 3 pain points for the target audience. Summarize them in bullet points. Highlight any contradictions in the data."
+## My stack
 
-**Why this works:** It forces the AI to synthesize, not just summarize. I get a strategic brief in 30 seconds that would take me an hour of reading.
+I keep the toolbox small so I do not spend more time maintaining infrastructure than building for clients.
 
-### 2. The Drafting Agent
-This is where most people fail. They ask for a "blog post." I ask for a "first draft with specific constraints."
+- **n8n**: workflow orchestration, self-hosted on a $6 per month VPS
+- **OpenAI API**: GPT-4o-mini for cheap classification, GPT-4o for complex reasoning
+- **Serper.dev**: web search inside agent steps
+- **Supabase**: memory and state storage between runs
+- **Typeform or Google Forms**: intake triggers
+- **Slack or Gmail**: delivery channels
 
-**My Prompt Structure:**
-> "Act as a copywriter with a conversational tone. Write a 1,000-word guide on [Topic]. Use short paragraphs. Include one personal anecdote placeholder. Avoid jargon. Use active voice."
+Total monthly infrastructure cost for my own setup is under $30. Client-specific API usage is billed separately or baked into the monthly retainer.
 
-**The Limitation:** The AI doesn’t know your brand voice yet. I always add a "Style Reference" section to the prompt, pasting three examples of my previous work. Without this, the output sounds like a textbook.
+## A concrete example
 
-### 3. The Critic Agent
-This is the most important step. I don’t edit the AI’s work immediately. I feed the draft back into a new chat window with a different persona.
+A marketing consultant receives about 60 inbound inquiries per month. A virtual assistant was spending five hours weekly copying details into a spreadsheet, checking the prospect’s website, and drafting a first email.
 
-**My Prompt Structure:**
-> "Act as a harsh editor. Critique the following text. Point out logical gaps, repetitive phrases, and weak verbs. Suggest three specific improvements for each section."
+I built an agent that:
 
-I then apply these suggestions manually. This two-step process (Draft -> Critique -> Revise) creates content that feels human because it has been stress-tested.
+1. Watches the form submission webhook
+2. Extracts name, company, and budget range
+3. Searches the company domain via Serper.dev
+4. Writes a personalized outreach draft based on what it finds
+5. Posts the draft to a Slack channel for human approval
+6. Logs the lead and outcome to Supabase
 
-## The Tools I Use
+The client paid $1,200 upfront for the build and $300 per month for maintenance and prompt tuning. My build time was roughly 18 hours over two weeks. The effective build rate was about $66 per hour, plus recurring revenue that requires only an hour or two of attention each month.
 
-I don’t need expensive enterprise software. I use a combination of:
+## Steps to get started
 
-*   **Chat Interfaces:** For structured prompting (I use separate windows for Research, Drafting, and Critiquing to maintain context).
-*   **Notion:** To store my "Prompt Library" and client-specific style guides.
-*   **Grammarly:** For final polish. AI gets the structure right; Grammarly catches the subtle grammar errors AI misses.
+1. **Pick one repetitive task** with clear inputs and outputs. Lead qualification, invoice parsing, and content summarization are good starting points.
+2. **Map it as a flowchart**: trigger, think, act, review, output. Write down where a human must approve and where the agent can act alone.
+3. **Build the reasoning step first**. Use a single prompt saved in a version-controlled text file. Test it with 10 real examples before connecting any tools.
+4. **Add one tool at a time**. Search, then database, then email. Do not wire everything together on day one.
+5. **Set a hard cost ceiling**. I tell clients that agent runs cost roughly $0.02 to $0.15 per execution in API fees, depending on volume and model choice. That prevents surprise bills.
 
-## Where It Breaks: The "Uncanny Valley" of Content
+## Pricing and packaging
 
-AI agents are great at structure, but terrible at nuance.
+I offer three packages:
 
-**The Trade-off:** You lose control over tone. An AI agent will always default to a safe, neutral, slightly boring tone. If your brand is edgy, sarcastic, or highly technical, you must inject that manually.
-
-I’ve learned to never publish AI output directly. I always read it aloud. If it sounds like a robot read it, I rewrite the sentence. If it sounds like me, I keep it.
-
-## My Weekly Workflow
-
-1.  **Monday:** Research Agent analyzes client data. I review the insights.
-2.  **Tuesday:** Drafting Agent creates first passes. I add my voice.
-3.  **Wednesday:** Critic Agent reviews. I make final edits.
-4.  **Thursday:** Final polish and formatting.
-5.  **Friday:** Client delivery.
-
-This system allows me to take on 3x the workload of my previous self. But it requires discipline. You are no longer the writer; you are the editor-in-chief.
-
-## Final Thought
-
-AI agents don’t replace freelancers. They replace the boring parts of freelancing. The value you add is your judgment, your taste, and your ability to connect with humans. Don’t try to automate everything. Automate the drudgery, and keep the soul.
+- **Starter build**: $800–$1,500 for a single-agent workflow with one trigger and one output channel.
+- **Multi-step

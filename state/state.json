@@ -22,7 +22,7 @@
   "last_run": {
     "report": 1797733484.4035747,
     "social": 1798483443.791257,
-    "article": 1798470383.0985851,
+    "article": 1798489987.9781997,
     "devto": 1798480497.6529803,
     "bluesky": 1798480497.6529803,
     "hashnode": 1798480497.6529803,
@@ -47,21 +47,17 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798483110.749613
   },
-  "last_commit": "bf5d1c62d88cb8e47fcbc7bd6c1c3bf8bcc2d732",
+  "last_commit": "4c0650e0dcd96f34f0693e4f5be4e309a9699ffb",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Marketing Technology Is Ready for Agents; Marketing Organizations Are Not: Closing Tech Marketing's AI Maturity Gap - IDC | Trusted Tech Intelligence",
+    "topic": "Scientists found the missing nutrients bees need, boosting colonies up to 15x",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "hashnode",
     "used_by": [
-      "telegraph",
-      "devto",
-      "hashnode",
-      "wordpress"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
-    "harry-potter-and-the-philosopher-apos-s-stone-2026": 1798402943.0006838,
     "king-movie-worldwide-collection": 1798403934.0401738,
     "json-huang-an-algorithm-for-parsing-json-on-gpus": 1798404160.2116983,
     "a-minneapolis-freelance-developer-automated-invoice-reconcil": 1798405826.6508038,
@@ -130,14 +126,16 @@
     "being-honest-to-ai-the-hindu": 1798485805.9221547,
     "what-we-now-do-with-ai-forbes": 1798487965.2072945,
     "anthropic-is-stealing-researchers-work-and-banning-their-acc": 1798488237.2786183,
+    "ai-is-making-recruiters-return-to-old-talent-hunting-ways-th": 1798489238.8601236,
     "us-launches-airstrikes-on-cuba": 1798488585.7540624,
-    "marketing-technology-is-ready-for-agents-marketing-organizat": 1798488916.081745
+    "marketing-technology-is-ready-for-agents-marketing-organizat": 1798488916.081745,
+    "scientists-found-the-missing-nutrients-bees-need-boosting-co": 1798489621.6270883
   },
   "warmup": {
-    "last_run": "2026-12-28 20:17",
-    "spent": 21,
-    "queue_posts": 6,
-    "bank_posts": 5
+    "last_run": "2026-12-28 20:29",
+    "spent": 8,
+    "queue_posts": 1,
+    "bank_posts": 0
   },
   "posting_pause": false,
   "initial_fill_done": true,
@@ -239,8 +237,6 @@
       "537403ed0237d1b9"
     ],
     "article": [
-      "bc4327cadb6f8718",
-      "f10fbb3277f5e0ab",
       "c67bca3892801229",
       "9a6a4504ce4dd8b7",
       "61aff9404225b2b2",
@@ -258,7 +254,9 @@
       "716a7f2637ff9f9a",
       "80a5b51cc4743ae9",
       "2c5f3eac063a7205",
-      "2a144690d96e4fa1"
+      "2a144690d96e4fa1",
+      "f953858de95c25b1",
+      "f84f151f59950b93"
     ],
     "social": [
       "6c521ef2ac985d63",
@@ -379,7 +377,7 @@
   "today": {
     "date": "2026-12-28",
     "counts": {
-      "article": 3,
+      "article": 4,
       "social": 3,
       "pinterest": 1,
       "medium": 1,
@@ -388,16 +386,16 @@
       "decepticon": 1
     },
     "posted": {
-      "article": 3
+      "article": 4
     },
     "failed": {},
     "draft": {},
     "last_link": {},
     "last_result_ts": {
-      "article": "2026-12-28T15:06:22Z"
+      "article": "2026-12-28T20:33:07Z"
     }
   },
-  "heartbeat": 1798483050.0470288,
+  "heartbeat": 1798489801.4979503,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798426422.2390897,
