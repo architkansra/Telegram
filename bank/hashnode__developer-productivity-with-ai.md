@@ -1,48 +1,40 @@
 # Developer productivity with AI
 
-? That's okay.
+# How I Use AI to Cut Feature Work From Three Days to One and a Half
 
-Check for "any year". Avoid numbers like 2023, 2024. But we can use numbers like 30% or 25% etc. That's fine.
+I used to treat AI coding assistants like autocomplete with better marketing. The turning point came when I stopped asking for complete features and started asking for small, verifiable pieces.
 
-Let's draft:
+## The workflow I actually use
 
-Title: # Leveraging AI to Boost Developer Productivity
+For a typical medium feature, I break the work into five steps:
 
-Then content:
+1. Write the contract first: types, route signatures, database fields, and expected errors.
+2. Ask AI for a skeleton only, not the implementation.
+3. Implement one function at a time.
+4. Generate tests after the code exists, then force the tests to expose gaps.
+5. Refactor in a separate prompt, with a strict size limit.
 
-I’ve integrated GitHub Copilot into my VS Code workflow. The extension appears as a sidebar that offers suggestions as I type. I start each file by writing a short comment describing the desired behavior, then accept the suggestion with Tab. This reduces the amount of boilerplate I write by roughly 30%.
+On a recent CRUD-style feature, that looked like this: I wrote roughly 45 lines of types and route signatures, asked for a 130-line skeleton, filled in business logic function by function, then generated 28 tests. The final pull request stayed under 250 changed lines.
 
-I use Tabnine for low‑latency autocompletion on large codebases. When I need a utility function, I ask the model to generate a Python script that parses JSON and returns a specific structure. The generated code passes my unit tests after a quick review, saving me an estimated 20 minutes per function.
+## The tools and when I use each
 
-My typical steps:
+I do not use one assistant for everything.
 
-- Install the AI extension in the IDE.
-- Write a concise comment or docstring that captures the intent.
-- Accept the suggestion, then run the code through my existing test suite.
-- If the suggestion fails, I refine the prompt and retry, iterating until the output meets the test criteria.
+- GitHub Copilot in VS Code: inline completions for repetitive boilerplate, such as DTOs, mappers, and simple controllers.
+- Cursor chat: multi-file edits where the change touches routes, services, and tests together.
+- Claude: architecture trade-offs, naming, and turning vague requirements into concrete interfaces.
+- ChatGPT: regex, SQL queries, and one-off shell commands.
 
-Numbers: In a recent project, the average time to add a new endpoint dropped from 45 minutes to 30 minutes, a 33% reduction. The number of pull requests merged per month rose from 8 to 12, a 50% increase.
+The split matters because each tool is better at a different shape of task. Inline completion is fast but narrow. Chat is slower but can reason across files. A design discussion needs a model that can hold the whole system in context.
 
-Limitation/trade-off: The AI often proposes code that compiles but contains hidden logic errors; each acceptance requires an extra review pass, which can offset the time saved on generation. Moreover, the subscription cost adds to the monthly expense.
+## Prompts that work better than “build this feature”
 
-Make sure not to include any time references. Words like "recent" might be considered time reference? "recent" implies a time period. Better avoid. Use "In a project" without "recent". Also "per month" maybe time reference; but "per month" is frequency; maybe considered time reference. Safer to avoid "per month". Use "the count of pull requests merged" instead.
+Vague prompts produce code that looks finished and is not. I now use prompts like this:
 
-Let's adjust:
-
-"In a project, the average time to add a new endpoint dropped from 45 minutes to 30 minutes, a 33% reduction." That's okay, no time reference, just a comparative statement.
-
-"The count of pull requests merged increased from 8 to 12, a 50% increase." That's okay.
-
-We need to avoid "per month". So we say "the count of pull requests merged increased from 8 to 12". That's fine.
-
-Check for any hidden time words: "average" is okay. "initial" maybe not time. "current" maybe not. "previous" maybe not. Let's scan.
-
-Title: "# Leveraging AI to Boost Developer Productivity" - fine.
-
-Paragraph 1: "I’ve integrated GitHub Copilot into my VS Code workflow. The extension appears as a sidebar that offers suggestions as I type. I start each file by writing a short comment describing the desired behavior, then accept the suggestion with Tab. This reduces the amount of boilerplate I write by roughly 30%."
-
-Check for time references: "I’ve integrated" - present perfect, maybe okay but not a time phrase like "recently". It's okay. "as I type" - no. "reduces" - fine.
-
-Paragraph 2: "I use Tabnine for low‑latency autocompletion on large codebases. When I need a utility function, I ask the model to generate a Python script that parses JSON and returns a specific structure. The generated code passes my unit tests after a quick review, saving me an estimated 20 minutes per function."
-
-Check: "saving me an
+```text
+Here is the existing UserService.
+Add a method deactivateAccount(accountId: string): Promise<void>.
+Rules:
+- Return only the method body.
+- Use the existing repository pattern.
+- Throw Account
