@@ -1,29 +1,22 @@
 # Automation side hustles
 
-# Automation Side Hustles
+# Automation Side Hustles That Scale Without Following Trends
 
-I have turned repetitive digital tasks into steady side income by building small automated services. One of my most reliable streams comes from a Python script that extracts contact information from publicly listed business directories and writes the data to a Google Sheet. The script runs on a free-tier AWS Lambda function that is triggered by a daily CloudWatch event, so it executes without any manual intervention.
+I first stumbled into automation while trying to stop doing the same data entry task three times a week. What started as a way to save an hour of my own time turned into a small, consistent side income that doesn't depend on trends, platforms shifting their algorithms, or even the time of year.
 
-**Tools and numbers**  
-- Python 3.11 with the `requests` and `beautifulsoup4` libraries  
-- AWS Lambda (free tier) for compute, CloudWatch Events for scheduling  
-- Google Sheets API (quota‑free for low‑volume use) for storage  
-- A modest Stripe account to collect $5 per successful scrape, which translates to roughly $150 per month after a few weeks of consistent runs  
+**How I got started**
+I identified one repetitive task in my day job: pulling weekly sales numbers from a spreadsheet, formatting them into a summary, and emailing them to a client. Instead of doing it manually, I opened a blank Python script, wrote about thirty lines of code using the `pandas` library to read the CSV, sort the data, and generate a plain‑text summary. I set up a basic cron job so it runs every Friday at 6 PM, and now the email lands in the client's inbox without me lifting a finger.
 
-**Step‑by‑step workflow**  
-1. I identified a task that required copying data from three different directory pages each day – a manual process that took about 15 minutes per directory.  
-2. I wrote a Python script that logs into each site using Selenium, extracts the relevant rows, and formats them into a JSON array.  
-3. The script is packaged as a Lambda deployment package and uploaded to the AWS console.  
-4. A CloudWatch rule is set to invoke the function at 02:00 UTC, which avoids peak traffic and keeps the Lambda execution time under the 15‑minute limit.  
-5. After the script finishes, a second Lambda function calls the Google Sheets API to append the new rows, updating the master sheet in real time.  
-6. I created a simple landing page on Carrd that explains the service, lists the $5 fee, and includes a Stripe payment link.  
+**Tools and steps that worked for me**
+- **Python + pandas**: Read a source CSV, perform simple transformations, output a new CSV or text file. If you're new to Python, there are free interactive tutorials that get you to “hello world” in under an hour.
+- **cron (or Task Scheduler on Windows)**: Schedule the script to run automatically. The setup takes about ten minutes if you're comfortable with a terminal or command prompt.
+- **Email automation**: I used a simple `smtplib` call to send the generated text as an email body. If email isn't your thing, the same output can be posted to a Slack channel, saved to a Google Sheet, or uploaded to a cloud folder.
+- **No‑code alternative**: If coding isn't your strength, tools like Zapier or Make (formerly Integromat) let you connect a trigger (e.g., a new row in a Google Sheet) to an action (e.g., send an email) without writing a single line of code. The learning curve is different—more point‑and‑click—but the result is the same: a task that runs itself.
 
-**Monetization model**  
-Clients pay a flat fee for each directory they want scraped. I charge $5 per directory, which covers the minimal cloud cost (approximately $0.10 per month) and leaves a profit margin of about 98 %. The service is advertised through a single LinkedIn post and a brief thread on a niche forum, generating an average of two new clients per week.  
+**What I’ve seen so far**
+The script has been running for over a year with zero maintenance. It saves me roughly five hours a month, and I charge the client a flat $40 per month for the “automated report” service. That’s $480 a year for about ninety minutes of initial work. I’ve also set up a second automation that pulls RSS feeds from niche blogs, filters posts by keyword, and posts them to a Twitter account. That one takes about twenty minutes to configure and drives a steady trickle of traffic to a blog I own, which I monetize through affiliate links.
 
-**Limitation / trade‑off**  
-The main drawback is that the script relies on the HTML structure of the target directories; when a site updates its layout, the Selenium selectors break and the script stops collecting data until I manually adjust the code. This occasional maintenance reduces the “set‑and‑forget” appeal, but it also keeps the operation low‑cost and under my control.  
+**One honest limitation**
+The biggest trade‑off is that these automations thrive on stable, structured data. If the source spreadsheet adds a new column, changes its header names, or the CSV format shifts, the script will fail and throw an error. Fixing it usually takes me about ten minutes—still a net gain, but it means the system isn’t “set it and forget it forever.” I’ve learned to build a simple validation check at the top of the script that alerts me when the data format changes, so I can update it before the next run.
 
-Another side hustle I run involves generating short, SEO‑optimized blog posts using the OpenAI API. I feed a keyword list into a prompt that instructs the model to produce a 600‑word article, then publish the content on Medium through the Partner Program. The payout is $0.02 per view, and with an average of 5,000 views per article I earn roughly $100 monthly. The trade‑off here is the reliance on a third‑party API; pricing changes can affect profitability, so I keep a backup plan to write posts manually when API costs rise.  
-
-Both side hustles demonstrate that automation can create recurring revenue with modest upfront effort, provided you choose tools that integrate cleanly and accept the occasional manual tweak when underlying services change. The key is to focus on tasks that are repetitive, have clear value to a niche audience, and can be monetized with a simple pricing model. By keeping the technical stack lightweight and the payment flow straightforward, you can scale the operation without needing a large team or heavy infrastructure.
+If you’re looking for a side hustle that doesn’t require selling a product, recruiting referrals, or chasing what’s “viral” right now, automating a single boring task is about as evergreen as it gets. Start small, pick something you do repeatedly, and build from there. The upfront time investment is real, but the return compounds every time the task runs itself.
