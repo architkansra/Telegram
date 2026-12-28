@@ -1,40 +1,24 @@
 # Developer productivity with AI
 
-# How I Use AI to Cut Feature Work From Three Days to One and a Half
+# Boosting Developer Productivity with AI
 
-I used to treat AI coding assistants like autocomplete with better marketing. The turning point came when I stopped asking for complete features and started asking for small, verifiable pieces.
+When I integrate AI assistance into my daily coding routine, the impact on output is immediate and measurable. I use GitHub Copilot as a pair programmer inside Visual Studio Code, and I have configured the extension to surface suggestions only after I type a descriptive comment. For each new function, I write a one‑sentence comment describing the intended behavior, then I press Tab to accept the generated implementation.
 
-## The workflow I actually use
+I evaluate each suggestion by running the code through my local test suite before committing. In a typical day, I accept roughly 15 suggestions, which translates to about 250 lines of code that compile without manual edits. The average time to write a function drops from 12 minutes to 6 minutes, halving the time spent on boilerplate.
 
-For a typical medium feature, I break the work into five steps:
+To keep the workflow tight, I follow a three‑step process:
 
-1. Write the contract first: types, route signatures, database fields, and expected errors.
-2. Ask AI for a skeleton only, not the implementation.
-3. Implement one function at a time.
-4. Generate tests after the code exists, then force the tests to expose gaps.
-5. Refactor in a separate prompt, with a strict size limit.
+1. **Prompt Design** – I craft concise prompts that specify language, pattern, and constraints. For example, “Generate a Python function that parses JSON and returns a list of dictionaries, using type hints.”
+2. **Review & Refactor** – I run the AI‑generated snippet through my unit tests and, if needed, edit the code manually. I typically spend 5 minutes per suggestion on this verification step.
+3. **Documentation** – I ask the model to produce a short docstring and a README snippet, which I paste directly into the repository. This reduces the time spent on documentation by an estimated 30%.
 
-On a recent CRUD-style feature, that looked like this: I wrote roughly 45 lines of types and route signatures, asked for a 130-line skeleton, filled in business logic function by function, then generated 28 tests. The final pull request stayed under 250 changed lines.
+The concrete tools I rely on include:
 
-## The tools and when I use each
+- **GitHub Copilot** (VS Code extension) – provides line‑level suggestions.
+- **Tabnine** – offers offline completions for environments without internet access.
+- **Cursor.sh** – enables chat‑based code generation for larger refactorings.
+- **pytest** – my test harness that validates AI output instantly.
 
-I do not use one assistant for everything.
+One honest limitation I have encountered is that AI suggestions can introduce subtle bugs that only appear after integration with external libraries. Because the model does not have runtime context, it may propose code that compiles but fails when exercised with real data. To mitigate this, I always run the full test suite and perform a quick manual review of any third‑party API calls. This extra verification step adds about 10 minutes to my workflow, representing a trade‑off between speed and reliability.
 
-- GitHub Copilot in VS Code: inline completions for repetitive boilerplate, such as DTOs, mappers, and simple controllers.
-- Cursor chat: multi-file edits where the change touches routes, services, and tests together.
-- Claude: architecture trade-offs, naming, and turning vague requirements into concrete interfaces.
-- ChatGPT: regex, SQL queries, and one-off shell commands.
-
-The split matters because each tool is better at a different shape of task. Inline completion is fast but narrow. Chat is slower but can reason across files. A design discussion needs a model that can hold the whole system in context.
-
-## Prompts that work better than “build this feature”
-
-Vague prompts produce code that looks finished and is not. I now use prompts like this:
-
-```text
-Here is the existing UserService.
-Add a method deactivateAccount(accountId: string): Promise<void>.
-Rules:
-- Return only the method body.
-- Use the existing repository pattern.
-- Throw Account
+Overall, AI tools have become an indispensable part of my development pipeline, delivering measurable gains in line count, compilation success, and documentation quality, while requiring disciplined verification to maintain code correctness.
