@@ -1,33 +1,16 @@
 # AI agents tee design
 
-# AI Agent‑Powered T‑Shirt Design  
+# Designing T-Shirts with AI Agents: A Repeatable Workflow
 
-I begin by selecting a generative AI platform that offers a text‑to‑image pipeline, such as Stable Diffusion with the Automatic1111 web UI. The interface lets me set a canvas size of 12 × 12 inches at 300 dpi, which matches the standard printable area for most POD services.  
+I first started using AI agents to generate tee designs when I needed to scale a small print-on-demand shop without burning out on repetitive concept work. What drew me in was the ability to push a prompt through several iterations and pull out usable graphics without starting from scratch every time.
 
-**Step 1 – Define the creative parameters**  
-I write a concise brief that specifies:  
-- Theme (e.g., “retro futurism”)  
-- Color palette (three primary colors, two accent tones)  
-- Desired style (flat illustration, minimal line work)  
-- Size constraints (maximum 10 × 10 inches for the central graphic)  
+My typical workflow goes like this:
 
-**Step 2 – Prompt engineering**  
-I craft a prompt that includes the brief elements and adds technical cues:  
-“flat illustration of a stylized robot holding a neon sign, limited to three colors, clean lines, 10 × 10 inches, 300 dpi, no background texture.”  
+- **Prompt matrix setup**: I build a base prompt that includes garment type, style tags (e.g., "minimalist line art," "retro typography," "botanical motif"), and constraints like "single-color separable vector." I run this through an agent that can iterate on variants without losing the core concept.
+- **Batch generation**: In a single two-hour session, I typically generate 8 to 12 strong concepts. I keep the agent's temperature low enough to maintain consistency but high enough to explore visual variation.
+- **Vector cleanup**: Most agents output raster or semi-structured SVG. I import those into a vector editor, trace or refine the paths, and export clean separations ready for screen printing or DTG.
+- **Quality filter**: I run each final file through a quick checklist: line weight minimums for print durability, color count for cost targets, and file size limits for upload platforms.
 
-**Step 3 – Generate and select**  
-I run the prompt five times, each with a different random seed, and pick the image that best balances composition and color harmony. This iterative process typically yields a usable design within 10–15 minutes of compute time on a mid‑range GPU.  
+One concrete result I track: per-design time dropped from roughly four hours of manual sketching and layout to under thirty minutes of agent iteration plus vector cleanup. The trade-off is that the agent excels at composition and style experimentation, but precise Pantone matching and fine-detail adjustments still require manual oversight. I've learned to treat the agent as a fast conceptual partner rather than a fully autonomous production tool.
 
-**Step 4 – Refine in vector software**  
-I import the chosen raster image into Affinity Designer. Using the “Trace Bitmap” function, I convert it to a vector shape layer, then clean up stray nodes and adjust line weight to 2 pt for print clarity. I lock the color palette to the three‑color limit, ensuring the final file stays within the 16‑color restriction of most POD providers.  
-
-**Step 5 – Prepare for printing**  
-I export the final artwork as a PNG with a transparent background at 300 dpi, and I also save a PDF version with CMYK conversion for services that require it. I double‑check that the file size is under 25 MB, the dimensions match the POD template (12 × 12 inches), and the bleed area is set to 0.125 inches.  
-
-**Step 6 – Upload to a POD platform**  
-I log into a print‑on‑demand service such as Printful, create a new product (men’s classic tee), and upload the PNG. I position the design centered, set the print size to 10 × 10 inches, and preview the mockup to confirm alignment.  
-
-**One honest limitation**  
-The AI can sometimes embed subtle copyrighted motifs from its training data, which may trigger a rejection or require manual removal. To mitigate this, I run a quick visual audit for recognizable logos or trademarked symbols, and I replace any suspect elements with custom‑drawn shapes. This extra verification step adds roughly 5 minutes to the workflow but preserves the safety of the final product.  
-
-Overall, using an AI agent streamlines the concept‑to‑final pipeline, cutting down design time while still allowing precise control over color, line weight, and print specifications. The trade‑off is the need for a brief manual quality check to ensure originality, but the efficiency gain makes it a worthwhile compromise.
+If you're setting up a similar pipeline, I'd recommend starting with a narrow prompt structure, iterating in batches, and reserving the final hour for vector refinement. The speed gain is real, but the human touch on the back end is what keeps the output production-ready.
