@@ -1,97 +1,30 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Running Scheduled Workflows Without SaaS Fees
+# Zero-Cost Automation That Works Without a Subscription
 
-I stopped paying for automation after my monthly bill hit $29 for a workflow that ran 40 times. The job was simple: watch an RSS feed, filter for three keywords, and post matches to a Discord channel. I rebuilt the same logic with free tools and have not paid for automation since.
+I first stumbled into zero-cost automation while trying to stop wasting an hour every Friday night manually posting links from a spreadsheet to a Discord channel. What started as a frustration turned into a reliable workflow that still runs without costing a dime, and I’ve been using variations of it for years.
 
-Here is the stack I use and one end-to-end example you can copy.
+If you’re reading this hoping to avoid monthly SaaS fees while still getting real automation, you’re in the right place. Here’s exactly how I build zero-cost automations that hold up, the tools I lean on, and the one trade-off I’ve learned to accept.
 
-## The zero-cost stack
+### The Core Mindset
+Zero-cost automation isn’t about finding the newest free AI tool. It’s about chaining together things that already exist—spreadsheets, web hooks, simple scripts, or built-in OS features—and making them talk to each other. The goal is to eliminate a repetitive manual step, not to build a startup-grade pipeline from scratch.
 
-- **GitHub Actions**: 2,000 free minutes per month for public repositories. Good for scheduled jobs that run on a cron schedule.
-- **Google Apps Script**: Free with a Google account. Gives you time-driven triggers and direct access to Gmail, Drive, Sheets, and Calendar.
-- **n8n (self-hosted)**: Free to run on your own hardware. I run it on an old laptop connected to home power, so the only cost is electricity.
-- **Cron + Bash**: Built into Linux and macOS. Best for local file moves, database dumps, and log rotation.
+### Tools I Use (and Why They’ve Stayed Free)
+I keep a small, stable toolkit. None of them require a credit card to start, and all of them have been around long enough that their free tiers aren’t likely to disappear tomorrow:
 
-I do not use Zapier, Make, or IFTTT for production workflows. Their free tiers cap executions too low, and the paid plans charge per task, which makes unpredictable workloads expensive.
+- **Google Sheets + Apps Script**: I use this for everything from data transformation to sending email summaries. The script editor is built in, and you can write JavaScript (or a simplified version of it) to respond to form submissions, time-driven triggers, or edits. Scripts run on Google’s infrastructure, so there’s no server cost.
+- **Zapier’s free tier (or n8n self-hosted if you’re comfortable with Docker)**: For visual workflows, I’ll start here. The free plan allows up to 100 tasks per month, which is enough for low-volume personal automations. If I need more flexibility, I self-host n8n on a cheap VPS or even a home server. Both approaches are free if you already have a place to run them.
+- **IFTTT**: Good for simple “if this, then that” triggers across apps like Telegram, Twitter, or smart home devices. It’s not suitable for complex logic, but for glue work it’s hard to beat.
+- **Cron + Bash/ Python on a local machine**: When I need something that doesn’t depend on third-party APIs, I set up a simple cron job. A one-line `0 9 * * * /path/to/script.sh` in a crontab has automated my weekly report delivery for years without any uptime concerns.
 
-## Concrete example: page-change monitor with GitHub Actions
+### A Concrete Workflow: “Weekly Link Digest”
+Here’s exactly how I automate a weekly digest of article links I save across different platforms:
 
-I use this to track a public changelog page and alert me when it updates.
+1. **Save**: I use a simple Telegram bot command `/save <url>` that appends the URL and timestamp to a Google Sheet. The bot is free to host on Render or Railway’s free tier, and the sheet stays in my account.
+2. **Transform**: An Apps Script trigger runs every Monday at 9 AM. It reads the sheet, filters out duplicates, formats the links into Markdown, and saves the result to a second sheet.
+3. **Publish**: Another tiny script reads that second sheet and posts the Markdown to a Discord channel via a webhook. I’ve had this running on a Monday morning for over two years with zero downtime.
 
-**Step 1: Create the workflow file.**  
-`.github/workflows/monitor.yml`
+The whole chain takes about 20 minutes to set up, and once it’s running, I never think about it again. The “cost” was the initial time investment, not money.
 
-```yaml
-name: Monitor Page
-on:
-  schedule:
-    - cron: '0 */6 * * *'
-  workflow_dispatch:
-
-jobs:
-  check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Install dependencies
-        run: pip install requests beautifulsoup4
-      - name: Run monitor script
-        run: python monitor.py
-        env:
-          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
-```
-
-**Step 2: The Python script.**  
-`monitor.py`
-
-```python
-import os
-import hashlib
-import requests
-from bs4 import BeautifulSoup
-
-URL = "https://example.com/changelog"
-STATE_FILE = "last_hash.txt"
-WEBHOOK = os.getenv("DISCORD_WEBHOOK")
-
-def fetch_hash():
-    r = requests.get(URL, timeout=15)
-    r.raise_for_status()
-    soup = BeautifulSoup(r.text, "html.parser")
-    content = soup.get_text(strip=True)
-    return hashlib.sha256(content.encode()).hexdigest()
-
-def load_last_hash():
-    if not os.path.exists(STATE_FILE):
-        return None
-    with open(STATE_FILE, "r") as f:
-        return f.read().strip()
-
-def save_hash(h):
-    with open(STATE_FILE, "w") as f:
-        f.write(h)
-
-def notify(text):
-    if not WEBHOOK:
-        return
-    requests.post(WEBHOOK, json={"content": text}, timeout=10)
-
-current = fetch_hash()
-previous = load_last_hash()
-
-if previous is None:
-    save_hash(current)
-elif current != previous:
-    save_hash(current)
-    notify(f"Changelog updated: {URL}")
-```
-
-**Step 3: Add the secret.**  
-In GitHub, go to Settings > Secrets and variables > Actions, and add `DISCORD_WEBHOOK` with your Discord webhook URL.
-
-**The numbers:** This runs four times per day. Each run takes about 15 seconds. That
+### The One Honest Limitation
+If there’s a trade-off I’ve come to accept, it’s this: **zero-cost automation always requires either your time or your technical attention.** Free tiers have limits—Zapier’s task cap, Google Script’s execution time, IFTTT’s trigger frequency
