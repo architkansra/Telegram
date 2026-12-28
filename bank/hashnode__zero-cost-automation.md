@@ -1,65 +1,54 @@
 # Zero-cost automation
 
-# Building Zero-Cost Automation That Actually Runs
+# Zero-Cost Automation: My No-Budget Stack for Online Earnings
 
-I stopped paying for automation when I realized a $19 monthly subscription was costing me $228 a year just to move data between two spreadsheets. I rebuilt the same workflow for zero dollars using tools already installed on my laptop. It has run without interruption through more cycles than I bother to count.
+I run several small online earning projects, and none of them pay for automation. My monthly software bill for workflows is exactly zero dollars. I built this out of necessity when I had no budget, and I kept it because removing cost removed the pressure to generate immediate ROI from every tool.
 
-## The stack I actually use
+Here is the stack I use, the specific workflows it handles, and the trade-off I accept to keep it free.
 
-You do not need a paid SaaS platform to automate repetitive work. My zero-cost stack consists of four pieces:
+## The Free Stack
 
-1. **Python 3** — free, preinstalled on most Linux and macOS systems, and a single download on Windows.
-2. **cron** (Linux/macOS) or **Task Scheduler** (Windows) — the built-in job schedulers that come with the operating system.
-3. **GitHub Actions** — free for public repositories and generous enough for private ones to handle nightly or weekly jobs without a credit card.
-4. **Google Apps Script** — free with any Google account, useful for pushing data into Sheets or sending email without managing a server.
+I rely on four categories of tools, all with permanent free tiers or no cost at all:
 
-If you want a visual workflow builder, self-hosting **n8n** through Docker keeps the cost at zero, though you still need a machine to run it.
+- **Glue logic:** Make.com (free tier allows a set number of operations per month) and Google Apps Script.
+- **Data storage:** Google Sheets and GitHub (private repositories are free).
+- **Notifications:** Discord webhooks and email via SMTP.
+- **Scheduling:** GitHub Actions free minutes and time-driven triggers in Google Apps Script.
 
-## A concrete example: price monitor
+I do not use paid middleware. If a service requires a credit card to start, I do not use it.
 
-I built a script that checks a product page once every 30 minutes and emails me when the price drops below a threshold. The entire script is about 60 lines.
+## Workflow 1: Lead Capture and Logging
 
-```python
-import requests
-from bs4 import BeautifulSoup
-import smtplib
-import json
+When someone submits a form on one of my landing pages, the submission hits a Google Sheet. A Google Apps Script bound to that sheet watches for new rows. When a new row appears, the script:
 
-URL = "https://example-store.com/product-page"
-THRESHOLD_FILE = "price_threshold.json"
-SMTP_SERVER = "smtp.gmail.com"
-SMTP_PORT = 587
+1. Sends me a Discord message with the lead’s name and email.
+2. Adds a timestamp and a status label of "New."
+3. Sends an auto-reply email from a free SMTP relay.
 
-with open(THRESHOLD_FILE) as f:
-    config = json.load(f)
+This takes about five minutes to configure. It saves me from checking the form manually, which I was doing three times a day. That is roughly ninety minutes of checking reclaimed each month.
 
-response = requests.get(URL, headers={"User-Agent": "Mozilla/5.0"})
-soup = BeautifulSoup(response.text, "html.parser")
-price_element = soup.select_one(".price")
-current_price = float(price_element.text.replace("$", "").replace(",", ""))
+## Workflow 2: Content Distribution
 
-if current_price <= config["target_price"]:
-    with smtplib.SMTP(SMTP_SERVER, SMTP_PORT) as server:
-        server.starttls()
-        server.login(config["email"], config["app_password"])
-        message = f"Subject: Price Alert\n\nThe price is now ${current_price}."
-        server.sendmail(config["email"], config["alert_email"], message)
-```
+I publish to one primary platform. From there, an RSS feed triggers a Make scenario that:
 
-To run it on a schedule, I added this line to my crontab:
+1. Reads the new item.
+2. Formats a short message.
+3. Posts it to two secondary channels via their webhooks.
 
-```
-*/30 * * * * /usr/bin/python3 /home/user/price_monitor.py >> /home/user/monitor.log 2>&1
-```
+The free tier of Make limits operations, so I only syndicate high-value posts. I manually review the output before it goes live. This keeps the operation count low enough to stay within the free allowance.
 
-The `>>` part appends every run’s output and errors to a log file, so if something breaks I can see exactly when and why.
+## Workflow 3: Uptime Monitoring
 
-## Moving data between Google Sheets
+I have a GitHub Action scheduled to run every fifteen minutes. It pings a few critical URLs. If a response code is not 200, the action sends a Discord alert to a private channel. Because GitHub Actions provides free minutes each month, this monitoring costs nothing.
 
-For workflows that live inside Google Workspace, Apps Script removes the need for a separate server. I wrote a function that pulls rows from one spreadsheet, filters them by status, and copies matching rows to a second spreadsheet. The trigger is set inside the Apps Script editor to run hourly. It costs nothing, and the execution logs are visible directly in the editor.
+I do not monitor every page, only the ones that directly affect earnings. Checking five endpoints instead of fifty keeps me well inside the free minute limit.
 
-If you need to trigger the script from outside Google, you can deploy it as a web app and call the URL from a GitHub Action or a cron job on your machine.
+## One Honest Limitation
 
-## The honest limitation
+The free tiers have hard ceilings. When a workflow breaks at midnight, there is no support team to open a ticket with. I either debug it myself or it stays broken until I have time to look at it. I accept that trade-off because paying for monitoring would cost more than the revenue those specific workflows generate.
 
-Zero-cost automation means you own the uptime. If your laptop is closed, asleep, or turned off, a local cron job will not run. GitHub Actions solves the always-on problem, but it is designed for discrete jobs triggered by events or schedules, not for continuous polling. If you need a script to run every minute around the clock, you need a dedicated device such
+## The Rule I Follow
+
+I only automate something after I have done it manually at least twenty times. If I have not done it twenty times, I do not know where the edge cases are, and an automation will break in ways I cannot predict. Once the task is boring and repeatable, I build the zero-cost version.
+
+Automation should buy back time, not create a new expense. Keeping the cost at zero means the time I save is pure profit.
