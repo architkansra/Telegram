@@ -1,47 +1,77 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: A Practitioner's Guide
+# Building Reliable AI Agent Workflows: A Practical Framework
 
-I built my first AI agent workflow to qualify inbound sales leads. It replaced a manual process that took my team about twenty minutes per lead. The agent now handles the research, scoring, and CRM update in under a minute, and it only escalates to a human when its confidence score falls below 0.85.
+I spent three months debugging an agent that kept rewriting the same paragraph. It had access to web search, a document database, and a writing model, but without a fixed workflow, it looped between search and draft until it hit the token limit. That taught me the difference between an LLM chat and an agent workflow: the workflow is the guardrail, not the model.
 
-Here is how I think about agent workflows, the stack I use, and the trade-off you should accept before deploying one.
+An AI agent workflow is a directed graph where an LLM decides which tools to call, in what order, and when to stop. I build them with four non-negotiable parts: a trigger, a planner, executors, and a validator.
 
-## What an agent workflow actually is
+## The four parts I use in every agent workflow
 
-A standard LLM prompt is stateless: you send input, you get output. An agent workflow adds a loop. The model can call tools, observe the results, decide whether it has enough information, and either call another tool or produce a final answer.
+**Trigger.** The entry point. I use webhooks for user-initiated runs and cron schedules for background jobs. Manual triggers live in a simple admin panel with a text input and a "Run" button.
 
-I treat an agent workflow as a directed graph with four recurring nodes:
+**Planner.** An LLM node that receives the user goal and outputs a structured plan, not a freeform answer. I limit it to four steps max. If it proposes more, I reject the plan and ask for a simpler one.
 
-1. **Planner** – The LLM decides what to do next based on the goal and current state.
-2. **Tool executor** – The system runs an API call, database query, or web search.
-3. **Observer** – A separate step (or the same LLM with a different prompt) evaluates the tool output.
-4. **Router** – Based on the observation, the workflow either loops back to the planner, proceeds to the final answer, or hands off to a human.
+**Executors.** Tool-wrapped functions that do one thing: search the web, query a database, send an email, or parse a PDF. Each executor has a hard 30-second timeout. If it exceeds that, the workflow marks it failed and moves to the next step or halts.
 
-Without this loop, you just have a fancy completion. With it, you have a system that can recover from missing information and multi-step ambiguity.
+**Validator.** A deterministic check before state passes forward. It verifies JSON schema, confirms required fields exist, and ensures no empty strings slipped through. If validation fails, the workflow retries the previous step once before escalating.
 
-## A concrete workflow I run in production
+## A concrete example: research-to-draft agent
 
-The lead qualification agent follows this exact sequence every time a new form submission hits our webhook:
+I built a workflow that takes a topic, researches it, and returns a short briefing document. Here is the stack I use:
 
-**Step 1: Parse and enrich**
-The workflow receives the lead's name, email, and company. It passes the company domain to a search tool (I use Serper.dev) and a scraping tool (Apify) to pull the company's "About" page and recent blog headlines.
+- **Orchestration:** LangGraph (Python)
+- **Model:** A 128k context chat model with tool-calling enabled
+- **Search tool:** Serper.dev API
+- **Memory:** PostgreSQL with checkpoints saved after every node
+- **Observability:** LangSmith for tracing runs
+- **Alerts:** Slack webhook for failed runs
 
-**Step 2: Score the lead**
-An LLM receives the raw enrichment data and the ideal customer profile. It outputs a JSON object with three fields: `fit_score` (0–100), `reasoning` (one sentence), and `recommended_action` (nurture, sales_outreach, or discard).
+### Step 1: Define the state schema
 
-**Step 3: Confidence gate**
-If `fit_score` is above 80 and `recommended_action` is sales_outreach, the agent drafts a personalized email using the scraped blog headline as an icebreaker. If the score is between 40 and 80, it writes a Slack message to the sales channel asking for a quick review. If below 40, it logs the lead as low-priority in the CRM and stops.
+I track everything in a shared state object that passes between nodes:
 
-**Step 4: Write back**
-The agent updates a PostgreSQL record with the score and reasoning. If an email was drafted, it creates a draft in Gmail via the Gmail API but does not send it. A human must click send.
+```python
+class AgentState(TypedDict):
+    messages: list
+    topic: str
+    research_notes: list
+    draft: str
+    step: int
+    error_count: int
+```
 
-The whole run costs roughly $0.12 in API tokens and takes about 45 seconds. Manually, the same research took a sales rep 18 to 22 minutes.
+The `step` counter prevents infinite loops. I cap it at eight. Once it hits eight, the workflow ends regardless of completion.
 
-## The stack I use
+### Step 2: Build the planner node
 
-I keep the stack boring so debugging stays manageable:
+The planner receives the topic and returns a list of sub-tasks. My system prompt looks like this:
 
-- **Orchestration:** LangGraph (Python). It lets me define the workflow as a state machine with explicit edges, which makes it easy to see where an agent got stuck.
-- **LLM:** OpenAI GPT-4 for planning and reasoning; GPT-3.5 for simple formatting tasks where cost matters more than nuance.
-- **Memory:** Redis for short-term conversation state within a single run; PostgreSQL for long-term lead records.
-- **Tools:** Serper.dev for search, Apify for website scraping, Gmail API for drafts, Slack webhook
+> You are a research coordinator. Break the user's topic into at most four discrete research tasks. Output valid JSON only. Do not write the final answer.
+
+Example output:
+
+```json
+{
+  "tasks": [
+    "Find recent market size for vertical SaaS in healthcare",
+    "Identify three major competitors and their pricing models",
+    "Summarize common customer complaints from review sites"
+  ]
+}
+```
+
+If the model returns invalid JSON, the validator catches it and the planner retries once with a stricter prompt.
+
+### Step 3: Build executor nodes
+
+Each task routes to a search executor. The executor calls the search API, fetches the top three results, and saves snippets to `research_notes`. I enforce these limits:
+
+- Maximum 8 tool calls per full run
+- 30-second timeout per tool call
+- 2 automatic retries on network failure
+- 1 human escalation if retries exhaust
+
+### Step 4: Add conditional edges
+
+After
