@@ -1,59 +1,63 @@
 # Zero-cost automation
 
-# Building Your Automated Empire: Zero-Cost Tools That Work While You Sleep
+# Zero-Cost Automation: The Stack I Actually Run for Free
 
-When I first discovered automation, I was drowning in repetitive tasks that consumed my weekends. Every Sunday evening, I'd spend hours posting content to multiple platforms, responding to similar customer inquiries, and organizing spreadsheets. The breaking point came when I calculated that these tasks were taking me approximately 12 hours each week - time I could have been creating more value or simply resting.
+I spent an embarrassing amount of money on Zapier before I admitted that 90% of what I was paying for could be replaced by free tiers and a single VPS I already had. This is the honest write-up of the automation stack I run now, what it costs (nothing, in cash), and the one trade-off I genuinely dislike.
 
-That's when I began exploring zero-cost automation solutions. What I found transformed not just my productivity but my entire approach to work. Today, those same tasks that once stole my Sundays now happen automatically while I sleep.
+## The Rule I Set for Myself
 
-## What Exactly is Zero-Cost Automation?
+No paid automation tool unless a free tier literally cannot do the job. "Cannot" means a hard technical limit, not "I'd have to write 20 lines of Python." Writing 20 lines of Python is free. Paying $29/month to avoid it is not.
 
-Zero-cost automation refers to using free tools and platforms to create workflows that execute tasks automatically without human intervention. These systems operate based on "if this, then that" logic - when a specific trigger occurs, a predetermined action follows.
+## The Actual Stack
 
-The beauty of zero-cost automation isn't just about saving money. It's about leveraging technology to eliminate the mundane, allowing you to focus on high-impact work that requires human creativity and strategic thinking.
+**Google Apps Script** — for anything touching Google Sheets, Gmail, or Drive. I have a script that runs every morning, pulls new rows from a form, and sends a templated email. Total lines: about 40. Cost: zero. Runs on Google's infrastructure. The only annoyance is the 6-minute execution limit, which has never bitten me.
 
-## My Essential Zero-Cost Automation Toolkit
+**GitHub Actions** — for scheduled jobs and anything that needs a real runtime. Free tier gives 2000 minutes/month for private repos, unlimited for public. I run a Python script weekly that scrapes a few pages, dedupes against a CSV, and commits the result back to the repo. The CSV lives in the repo itself. No database. No hosting. The repo *is* the database.
 
-Over the years, I've built a robust automation stack using completely free tools:
+**n8n (self-hosted)** — the heavy lifter. I run it in a Docker container on a $5/month VPS I already pay for anyway. That $5 is for other things; n8n piggybacks. It handles webhook-triggered flows: form submissions, payment notifications, routing to Slack channels. The UI is clunky but functional.
 
-1. **IFTTT (If This Then That)**: My entry point into automation. With over 600 applets connecting services like Google Drive, Twitter, and email, I use it for simple tasks like automatically saving email attachments to Google Drive or cross-posting blog updates to social media.
+**Make (free tier)** — 1,000 operations/month. I use it only for the integrations n8n doesn't have built-in. Specifically, one scenario that posts to a particular social platform's API. When I hit the 1,000 limit mid-month, the scenario just pauses. I've learned to check on the 25th.
 
-2. **Zapier (Free Tier)**: While Zapier's free plan limits you to 5 "zaps" (automations), each with 100 monthly runs, it's incredibly powerful for connecting web apps. I use it to automatically save email attachments to Dropbox, add new email subscribers to a Google Sheet, and trigger notifications when specific keywords appear in my inbox.
+**cron on the VPS** — for the scripts that don't belong anywhere else. A bash script pulls a backup, tarballs it, and pushes to a private bucket. Five lines.
 
-3. **Google Apps Script**: For deeper customization, I've built several scripts directly within Google Sheets and Docs. One script automatically organizes my content ideas by topic and priority, another creates weekly reports from raw data with calculated insights.
+## A Concrete Example: Lead Routing
 
-4. **Airtable**: This spreadsheet-database hybrid has replaced multiple tools in my workflow. I use it to manage content calendars, track freelance projects, and organize research - all with automated notifications and updates.
+Here's the flow that saves me the most time, end to end.
 
-5. **Huginn**: An open-source alternative to IFTTT and Zapier that I've deployed for more complex workflows. It runs on a small virtual server I maintain and handles tasks like monitoring price changes on websites and aggregating news by topic.
+1. Someone fills out a contact form (Formspree, free tier).
+2. Formspree sends a webhook to n8n.
+3. n8n checks the email domain against a blocklist I keep in a Google Sheet (via the Google Sheets node).
+4. If blocked, it logs to a "rejected" sheet and stops.
+5. If allowed, it creates a row in my main tracker sheet, sends me a Slack message with the details, and adds the person to a mailing list via the Mailchimp API.
+6. n8n also fires a delayed webhook (30 minutes later) that sends a follow-up "did you mean to contact us?" only if I haven't replied.
 
-## Step-by-Step Process for Building Your First Automation
+Total monthly cost of this flow: $0. It runs maybe 80 times a month. n8n self-hosted handles it without breaking a sweat. The 30-minute delay is just a Wait node. No queueing service. No Redis. Just n8n's internal scheduler.
 
-Creating automation systems might sound technical, but I've broken it down into a repeatable process:
+## The Numbers
 
-1. **Identify Time-Consuming Tasks**: Start by logging your activities for a week. Look for anything that's repetitive, follows a clear pattern, or could benefit from consistency. For me, this was social media posting and content distribution.
+- Forms processed: ~80/month
+- Emails sent via Apps Script: ~120/month
+- GitHub Actions minutes used: ~40/month out of 2000
+- Make operations: ~600/month out of 1000
+- n8n scenarios: 7 active
+- Time spent maintaining all of this: roughly 2 hours per month, mostly when an API changes its auth flow
 
-2. **Map the Workflow**: For each task, document the exact steps involved. Don't skip anything - even the small details matter. For example, my social media automation includes: 1) Select content, 2) Create appropriate format for each platform, 3) Add relevant hashtags, 4) Schedule posting time.
+## What I Gave Up
 
-3. **Choose Your Tools**: Match your workflow with appropriate zero-cost tools. Simple tasks might only need IFTTT, while complex processes might require a combination of tools.
+Zapier's UX is better. Genuinely. Building a flow in Zapier takes half the time of building it in n8n. The branching logic is cleaner, the error handling is more visible, and the logs are readable by humans. n8n's error messages sometimes look like stack traces from a different dimension.
 
-4. **Build Your First Automation**: Start small. Create one simple automation and test it thoroughly. I recommend building during a low-pressure time when you can monitor it closely.
+I also gave up reliability in one specific sense: when n8n goes down, nothing runs, and I find out because a form submission sits unanswered. Zapier has a status page and retry logic that just works. With n8n, I had to build my own: a healthcheck cron that pings a URL every 5 minutes and Slacks me if it fails. That's another 10 lines of bash and a free UptimeRobot monitor. It works, but I'm maintaining infrastructure now, not just flows.
 
-5. **Iterate and Expand**: Once your first automation is running smoothly, identify the next opportunity to automate. I typically add one new automation every two weeks to avoid overwhelm.
+## The One Trade-Off I Actually Dislike
 
-## Real-World Automation Examples in My Workflow
+Debugging. When a flow breaks in a paid tool, there's usually a "replay this failed run" button. In n8n, replaying means re-triggering the webhook manually, which means either waiting for a real event or constructing a fake payload. I keep a folder of sample JSON payloads for exactly this reason. It's not elegant. It works.
 
-Here are three specific automations that have transformed how I work:
+## What I'd Tell Someone Starting Out
 
-**Content Distribution System**: When I publish a new blog post, IFTTT automatically shares it to Twitter, LinkedIn, and Facebook with tailored messaging for each platform. Meanwhile, Zapier adds the post to an Airtable database that tracks all my content, and Google Apps Script creates a list of potential related topics for future articles.
+Pick one tool and learn it deeply before adding a second. I started with three tools simultaneously and spent more time context-switching than building. Start with Google Apps Script if your life is in Google Workspace. Start with GitHub Actions if you already write Python. Start with n8n if you want a visual builder and don't mind Docker.
 
-**Email Management Pipeline**: New emails from specific clients trigger automatic responses confirming receipt and setting expectations. Meanwhile, emails containing certain keywords get automatically categorized and added to my project tracking spreadsheet, reducing the time I spend on administrative tasks by approximately 75%.
+The biggest trap in zero-cost automation is the word "free." Free tools cost time. Paid tools cost money. The honest comparison isn't price, it's which currency you have more of this month. For me, right now, it's time. So I write the 20 lines of Python.
 
-**Research Aggregator**: Huginn monitors 15 industry blogs and news sites daily, collecting articles matching my keywords. Each evening, an email digest with the top 5 most relevant articles is sent to my inbox, saving me hours of manual research each week.
+## Closing
 
-## The Benefits Beyond Saving Time
-
-The value of automation extends far beyond mere time savings:
-
-- **Consistency**: Automated systems perform tasks exactly the same way every time, eliminating human error and ensuring quality standards.
-- **Scalability**: What once took hours can now be done in seconds, allowing you to accomplish more without proportional time investment.
-- **Data Collection**: Automation systems can track metrics and gather insights that would be difficult to collect
+I'm not anti-paid. I pay for things that earn their keep. But automation specifically has a strange property: the work
