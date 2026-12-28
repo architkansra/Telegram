@@ -1,58 +1,54 @@
 # AI agent workflows
 
-# My Rules for Building AI Agent Workflows That Run Without Supervision
+# Building Reliable AI Agent Workflows: A Practical Framework
 
-The first agent I deployed to process support tickets refunded a customer three times for the same order. It had access to a refund tool, a customer database, and a policy document. The logic looked correct on paper, but in practice the agent kept re-evaluating the ticket after each tool call, concluded the refund hadn't gone through, and fired the tool again. I learned that an agent workflow is not just a prompt with tools attached. It is a controlled loop with hard boundaries, or it is a liability.
+I spent three months debugging a workflow that kept looping between two tools because the LLM couldn't decide when to stop. That failure taught me what actually matters in AI agent workflows: not the model you pick, but the guardrails around it.
 
-Here is how I build agent workflows now, the specific tools I use, and where they still break down.
+Here is the framework I use to build agent workflows that run without constant supervision.
 
 ## What I mean by an agent workflow
 
-To me, an agent workflow is a loop where a model decides which function to call, executes that function, reads the output, and decides again until a goal state is reached or a limit is hit. It differs from a standard chain because the model, not a hardcoded script, determines the order of operations.
+An agent workflow is a sequence where a large language model decides which tools to call, in what order, and whether the result is good enough to finish. Unlike a static script, the path changes based on the input. Unlike a fully autonomous bot, it operates inside hard boundaries I set.
 
-I run these workflows for lead enrichment, invoice reconciliation, and support ticket triage. In each case, the agent has read access to some systems and write access to others, but it never decides write access on its own.
+## The four blocks I always include
 
-## The stack I use
+Every agent workflow I build has these four components:
 
-I write these in Python. My core dependencies are:
+1. **Input parser** – Cleans and validates the trigger before it reaches the model.
+2. **Reasoning loop** – The LLM selects a tool, executes it, reads the output, and decides the next step.
+3. **Output validator** – Checks the final result against a schema or confidence threshold before passing it downstream.
+4. **Memory store** – Saves context so the agent can reference previous steps without re-reading everything.
 
-- **OpenAI or Anthropic API** for the model layer
-- **Pydantic** for strict input/output schemas on every tool
-- **Redis** for short-term state between loop iterations
-- **PostgreSQL** for audit logs of every tool call and decision
-- **LangGraph or CrewAI** for orchestration, though I have also built the loop from scratch when the abstraction hid too much failure detail
+## A concrete example: research brief generator
 
-I set the model temperature to 0.1 for tool selection and 0.7 for drafting text. I cap each workflow at five tool-calling iterations. I set a hard dollar cap per run so a runaway loop cannot burn through the account balance.
+I built a workflow that takes a topic, researches it, and produces a short brief with citations. Here are the exact steps:
 
-## The structure I follow
+1. **Trigger**: A new row appears in a spreadsheet with a topic and a deadline.
+2. **Decomposition**: The LLM breaks the topic into exactly three sub-questions.
+3. **Search**: For each sub-question, the agent calls a web search tool. I cap this at three tool calls per sub-question to prevent runaway loops.
+4. **Extraction**: The agent scrapes the top two results and pulls out claims with URLs.
+5. **Validation**: A separate checker verifies that each claim has a URL and that no claim appears without a source. If confidence is below 0.8, the agent retries the search once.
+6. **Synthesis**: The LLM writes a 200-word brief and appends citations.
+7. **Delivery**: The brief is saved to a database and an email is drafted—but not sent—until I click approve.
 
-### Step 1: Define the goal state, not just the task
+I set a 45-second timeout per tool call and a maximum of five reasoning loops. If the agent hits either limit, it stops and flags the item for manual review.
 
-Before writing code, I write down what "done" looks like in machine-checkable terms. For a support ticket, done means either a refund was issued with a transaction ID, or a rejection reason was saved to the ticket, or the ticket was escalated to a human with a summary attached. If I cannot express the goal as a boolean or a structured object, I do not build the agent.
+## Tools in my stack
 
-### Step 2: Wrap every tool in a strict schema
+- **Orchestration**: LangChain or CrewAI, depending on whether I need sequential or hierarchical task flow.
+- **Vector storage**: Pinecone for storing retrieved documents so the agent can reference them across loops.
+- **Model**: A large language model with function-calling support.
+- **Triggers and glue**: n8n for connecting spreadsheets, email, and databases without writing custom webhooks for every integration.
+- **Validation**: Pydantic schemas to enforce output structure.
 
-Every tool the agent can call gets a Pydantic model. A refund tool might look like this:
+## Error handling and human-in-the-loop
 
-```python
-class RefundInput(BaseModel):
-    order_id: str
-    amount: float
-    reason: str
-    idempotency_key: str
-```
+Agents fail in predictable ways: they hallucinate tool arguments, get stuck in loops, or return output that looks right but is empty. I handle this with three rules:
 
-The idempotency key prevents duplicate charges if the agent retries. I never pass raw strings to a tool that writes to a database. The model must output valid JSON that matches the schema, or the loop catches the validation error and asks the model to try again.
+- **Max retries**: No tool is called more than three times for the same sub-task.
+- **Schema enforcement**: If the LLM output does not match the expected JSON schema, the workflow routes to a fallback handler instead of crashing.
+- **Manual approval**: Any action that sends email, writes to a production database, or charges a payment requires a human click before execution.
 
-### Step 3: Build the observe-decide-act loop
+## The honest trade-off
 
-The core loop looks like this in pseudocode:
-
-1. Load conversation history and current state from Redis.
-2. Ask the model: given the goal and available tools, what is the next action?
-3. Parse the model's response into a tool call or a final answer.
-4. If it is a tool call, validate arguments, execute the tool, and record the result.
-5. Append the tool result to the context and return to step 2.
-6. Stop when the goal is met, when the iteration limit is reached, or when the model returns a final answer.
-
-I add a 30-second timeout per tool call. If a tool hangs, the agent fails that iteration
+The biggest limitation is cost and latency. Every reasoning step calls the model, and every tool call adds seconds. A complex research task can cost several dollars and take minutes to complete. I only use agent workflows for tasks where a deterministic script would fail because the steps are not
