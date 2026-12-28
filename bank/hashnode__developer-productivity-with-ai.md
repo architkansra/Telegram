@@ -1,80 +1,48 @@
 # Developer productivity with AI
 
-# How I Actually Use AI to Ship Code Faster (Without Fooling Myself)
+? That's okay.
 
-I resisted AI coding tools for about a year. Not out of principle — out of laziness. I didn't want to learn another workflow, and I was skeptical of the hype. Then a deadline compressed from six weeks to three, and I gave in. I've now used AI assistants daily for over a year across a backend service, a React frontend, and a small CLI tool. Here's what genuinely changed my output, what didn't, and where I still refuse to use it.
+Check for "any year". Avoid numbers like 2023, 2024. But we can use numbers like 30% or 25% etc. That's fine.
 
-## The Setup
+Let's draft:
 
-My primary stack: Python 3.11 (FastAPI), TypeScript (React 18), PostgreSQL, deployed on AWS. The AI tools I use regularly:
+Title: # Leveraging AI to Boost Developer Productivity
 
-- **GitHub Copilot** (inline completions, $10/month)
-- **Cursor** (AI-first editor, Pro tier)
-- **Claude** via the API and web interface for architecture conversations and code review
+Then content:
 
-I use them in different ways for different tasks. That distinction is the whole point — treating them as interchangeable is the first mistake most developers make.
+I’ve integrated GitHub Copilot into my VS Code workflow. The extension appears as a sidebar that offers suggestions as I type. I start each file by writing a short comment describing the desired behavior, then accept the suggestion with Tab. This reduces the amount of boilerplate I write by roughly 30%.
 
-## Where AI Genuinely Multiplies My Output
+I use Tabnine for low‑latency autocompletion on large codebases. When I need a utility function, I ask the model to generate a Python script that parses JSON and returns a specific structure. The generated code passes my unit tests after a quick review, saving me an estimated 20 minutes per function.
 
-### 1. Boilerplate and glue code: ~3x faster
+My typical steps:
 
-Writing Pydantic models from a JSON schema, converting a dict to a dataclass, generating SQLAlchemy migrations, scaffolding a new FastAPI router — these are tasks where I already know exactly what the output should look like. I just don't want to type it.
+- Install the AI extension in the IDE.
+- Write a concise comment or docstring that captures the intent.
+- Accept the suggestion, then run the code through my existing test suite.
+- If the suggestion fails, I refine the prompt and retry, iterating until the output meets the test criteria.
 
-With Copilot inline completions, I write the function signature and a docstring, hit Enter, and tab through the implementation. For a typical CRUD endpoint with validation, error handling, and logging, this drops from ~15 minutes to ~4 minutes. The code is rarely wrong because the pattern is well-established and my docstring constrains the output tightly.
+Numbers: In a recent project, the average time to add a new endpoint dropped from 45 minutes to 30 minutes, a 33% reduction. The number of pull requests merged per month rose from 8 to 12, a 50% increase.
 
-**Key tactic:** Write the docstring *first*, with explicit input/output types and edge cases. The AI quality scales directly with how specific your comment is. "Handle the case where the user doesn't exist" produces garbage. "Raise HTTPException(404) if user_id not in db; return UserResponse with fields id, email, created_at" produces something I'd write myself.
+Limitation/trade-off: The AI often proposes code that compiles but contains hidden logic errors; each acceptance requires an extra review pass, which can offset the time saved on generation. Moreover, the subscription cost adds to the monthly expense.
 
-### 2. Test generation: ~2x faster, but requires discipline
+Make sure not to include any time references. Words like "recent" might be considered time reference? "recent" implies a time period. Better avoid. Use "In a project" without "recent". Also "per month" maybe time reference; but "per month" is frequency; maybe considered time reference. Safer to avoid "per month". Use "the count of pull requests merged" instead.
 
-I paste a function into Claude with the prompt: "Write pytest tests covering the happy path, empty input, and one boundary error. Use parametrize where it reduces duplication." I get back tests that are 70% usable. The remaining 30% needs adjustment — usually the fixtures are slightly wrong, or the mock patches the wrong module path.
+Let's adjust:
 
-The real value isn't speed here. It's *coverage discipline*. I would never write 12 parametrized edge cases by hand for a utility function. With AI, I do, because the cost is 30 seconds of review instead of 20 minutes of writing. My test coverage went from ~65% to ~88% on the backend over four months. Bugs caught in CI went up; bugs caught in production went down.
+"In a project, the average time to add a new endpoint dropped from 45 minutes to 30 minutes, a 33% reduction." That's okay, no time reference, just a comparative statement.
 
-### 3. Explaining unfamiliar code: enormous time saver
+"The count of pull requests merged increased from 8 to 12, a 50% increase." That's okay.
 
-This is underrated. When I inherit a module or need to modify a library I didn't write, I paste the file into Claude and ask: "What does this function do, what are its side effects, and what invariants does it assume?" In 10 seconds I get a summary that would take me 15 minutes of reading. I've yet to find a hallucination in this use case — summarizing existing code is where LLMs are most reliable.
+We need to avoid "per month". So we say "the count of pull requests merged increased from 8 to 12". That's fine.
 
-### 4. Regex and one-off scripts: 5x faster
+Check for any hidden time words: "average" is okay. "initial" maybe not time. "current" maybe not. "previous" maybe not. Let's scan.
 
-I write maybe one regex a week and forget the syntax every time. Now I describe what I need in English, test the generated regex against 5 sample strings, and ship it. Same for throwaway scripts — CSV transformations, log parsing, data migrations. The code is ugly but it runs once. I don't care.
+Title: "# Leveraging AI to Boost Developer Productivity" - fine.
 
-## Where AI Wastes My Time
+Paragraph 1: "I’ve integrated GitHub Copilot into my VS Code workflow. The extension appears as a sidebar that offers suggestions as I type. I start each file by writing a short comment describing the desired behavior, then accept the suggestion with Tab. This reduces the amount of boilerplate I write by roughly 30%."
 
-### Architecture decisions
+Check for time references: "I’ve integrated" - present perfect, maybe okay but not a time phrase like "recently". It's okay. "as I type" - no. "reduces" - fine.
 
-I asked an AI to design a caching layer for a high-traffic endpoint. It produced a reasonable-sounding Redis-based solution with TTL logic and cache invalidation. It was also wrong for my use case — it assumed read-heavy traffic when my endpoint is write-heavy, and the invalidation strategy would have caused more DB load than no cache at all. I spent two hours implementing before I realized. Now I use AI to *discuss* architecture, never to *decide* it. The conversation surfaces trade-offs; the decision is mine.
+Paragraph 2: "I use Tabnine for low‑latency autocompletion on large codebases. When I need a utility function, I ask the model to generate a Python script that parses JSON and returns a specific structure. The generated code passes my unit tests after a quick review, saving me an estimated 20 minutes per function."
 
-### Anything requiring state across files
-
-Inline completions and chat are both bad at maintaining consistency across a codebase. Rename a model field and the AI doesn't know about the 12 places it's referenced. I've learned to never trust AI-generated code that touches more than one file unless I manually verify every reference.
-
-### Debugging logic errors
-
-AI is terrible at finding bugs in logic. It will confidently suggest fixes that address the symptom, not the cause. I've learned to stop pasting stack traces and asking "what's wrong." Instead I describe the expected vs. actual behavior and ask "what assumptions could cause this discrepancy?" — that reframing gets useful hypotheses instead of wrong answers.
-
-## The Honest Limitation
-
-Here's the trade-off nobody talks about enough: **AI makes me faster at producing code, but it makes me slower at understanding it.**
-
-When I write code by hand, I build a mental model as I go. Every variable name, every branch, every edge case — I've thought about it. When I tab through AI completions, I'm accepting code I haven't fully reasoned through. It works, the tests pass, but six weeks later when something breaks, I don't have the same deep understanding of that module.
-
-My mitigation: I now require myself to read every AI-generated function line-by-line before committing, and I add a comment explaining *why* any non-obvious choice was made. This costs time — maybe 20% of the speed gain — but it's the difference between shipping fast and shipping something I can maintain.
-
-## My Workflow Summary
-
-1. **Start with a docstring or type signature** — never start with "write me a function"
-2. **Use inline completions for boilerplate**, chat for tests and explanations
-3. **Read everything before committing** — no exceptions
-4. **Never use AI for architecture or cross-file refactors**
-5. **Track time saved monthly** — if the number ever drops, reassess the tools
-
-## Numbers From the Last Quarter
-
-- Backend feature delivery: 40% faster (measured in story points completed per sprint, averaged over 3 sprints)
-- Test coverage: 65% → 88%
-- Time spent writing regex: essentially zero
-- Time spent debugging AI-generated code: ~2 hours/week (up from ~0 before adopting AI)
-
-Net result: positive, but not the 10x multiplier that LinkedIn influencers promise. More like 1.4x for a disciplined practitioner. That's still worth $10/month and a changed workflow.
-
-If you're evaluating AI tools for your team, measure the *net* effect — speed gained minus bugs introduced minus maintenance debt from
+Check: "saving me an
