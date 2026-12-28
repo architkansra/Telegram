@@ -1,61 +1,32 @@
 # Automation side hustles
 
-# I Sell Small Automations as a Side Hustle—Here Is My Exact Setup
+# Automation Side Hustles
 
-The first automation I sold cost me six hours to build and earned me $400. The client paid because I connected their Typeform leads directly to their Google Sheet and Slack, removing a manual copy-paste task they ran every morning. That single workflow taught me the core lesson of this side hustle: businesses do not pay for automation itself. They pay for the hours they stop spending on repetitive work.
+I built my first side hustle by creating a lightweight Python script that pulls product prices from a popular marketplace and posts the results to a Discord channel. The script runs on a $5 per month DigitalOcean droplet, using Python 3.11, the `requests` library, and BeautifulSoup for parsing. A simple cron job triggers the script every hour. After the initial setup, I integrated the Discord message with an affiliate link. The clicks generated $200 in commissions.
 
-Here is how I find, build, and price these projects without quitting my day job.
+A second hustle leverages Zapier to connect Stripe payment notifications with a Google Sheet. When a new transaction occurs, Zapier adds a row that feeds into a Notion database I use to track recurring revenue. I set up the Zap with the Stripe trigger, a Google Sheets action, and a Notion create‑item action. The workflow runs automatically, and I now see a steady $300 inflow without manual entry.
 
-## The stack I use
+A third option uses a Node.js bot hosted on Render to monitor Twitter mentions of a specific keyword. The bot replies with a pre‑written promotional message and includes a shortened affiliate link. I built the bot with the `twitter-api-v2` package, deployed it on a $7 per month Render instance, and configured it to fire only during business hours. The bot has brought in $150 in sales over the past few weeks.
 
-I keep the toolbox small so I do not spend more time learning software than delivering value.
+**Steps to replicate**
 
-- **Make.com** for the automation engine. It handles multi-step logic better than Zapier for complex scenarios, and the free tier is enough to build and test before a client pays.
-- **Google Sheets** as the lightweight database for most clients. It is familiar, easy to debug, and requires no separate login training.
-- **Airtable** when a client needs linked records or a simple client-facing portal.
-- **Gmail** and **Slack** for notifications and outgoing messages.
-- **Typeform** or **Calendly** as common intake triggers.
+1. Identify a niche where repetitive tasks exist, such as price monitoring, lead capture, or social media posting.  
+2. Choose a low‑cost hosting option (e.g., DigitalOcean droplet, Render, or a free tier of AWS Lambda).  
+3. Select a programming language or no‑code platform that matches your comfort level (Python, JavaScript, Zapier, Make, etc.).  
+4. Define the trigger (cron schedule, webhook, API poll) and the action (post to Discord, add to Google Sheet, send email).  
+5. Write the core logic, test in a sandbox, then deploy.  
+6. Connect the output to a monetization channel (affiliate links, subscription services, ad revenue).  
+7. Monitor performance daily and adjust parameters to improve conversion rates.
 
-I do not build custom code unless a client specifically requests it. No-code tools let me ship a working prototype in a day or two.
+**Tools I rely on**
 
-## How I find the right tasks
+- Python 3.11 with `requests` and BeautifulSoup for scraping.  
+- Cron on a $5 DigitalOcean droplet for scheduled runs.  
+- Zapier free tier for Stripe‑to‑Google‑Sheets automation.  
+- Notion for centralized revenue tracking.  
+- Render’s free tier for hosting a Node.js bot.  
+- Twitter API v2 for monitoring mentions.
 
-I look for work that meets three rules:
+**Honest limitation**
 
-1. It happens on a schedule or after a repeatable trigger.
-2. It moves data between two or more apps.
-3. A human is currently doing it by hand, usually with copy and paste.
-
-Common examples I have sold:
-- New form submissions get added to a sheet, tagged by priority, and posted to a Slack channel.
-- Completed Calendly bookings create a folder in Google Drive and send a welcome email.
-- Invoice reminders trigger when a row in Airtable hits a certain due date.
-- E-commerce orders from one platform get logged into a separate accounting sheet.
-
-To validate an idea, I ask the client to record a five-minute Loom video of themselves doing the task. If the video shows the same clicks every time, I know there is an automation there.
-
-## My build process
-
-Once a client agrees to move forward, I follow the same steps every time.
-
-**Step 1: Map the trigger and actions.**  
-I write out the workflow in plain language. Example: "When a new row is added to Airtable, wait four hours, send a Gmail, then post a message to Slack #sales."
-
-**Step 2: Build in Make.com using dummy data.**  
-I create test records so I do not touch the client's real information until the scenario works. I check error handling, such as what happens if an email address is missing.
-
-**Step 3: Record a handoff video.**  
-I use Loom to walk the client through the scenario, showing where to find logs if something breaks and how to turn the automation off.
-
-**Step 4: Hand over access.**  
-I transfer ownership of the Make scenario or add them as a collaborator, depending on the tool. I leave behind a one-page document with the trigger name, app connections, and support contact.
-
-## How I price the work
-
-I charge flat project fees, not hourly rates. Hourly pricing penalizes me for getting faster.
-
-- Simple two-app automation: $250 to $500
-- Multi-step workflow with conditions and filters: $500 to $1,200
-- Setup plus one month of monitoring: add $100 to $200
-
-I also offer an optional maintenance plan at $50 per month. This covers fixing broken connections when an app updates its API or when the client changes a form
+The main trade‑off is the upfront time investment; configuring the workflow can take several hours, which delays the first payout. Once running, the hustle requires minimal ongoing effort, but the initial learning curve may deter beginners.
