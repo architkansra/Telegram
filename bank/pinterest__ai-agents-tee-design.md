@@ -1,63 +1,33 @@
 # AI agents tee design
 
-# AI Agents Tee Design
+# AI Agent‑Powered T‑Shirt Design  
 
-I designed an AI‑driven tee design system that generates custom graphics on demand. Below is the full workflow, the tools I used, and the concrete numbers that make it reliable.
+I begin by selecting a generative AI platform that offers a text‑to‑image pipeline, such as Stable Diffusion with the Automatic1111 web UI. The interface lets me set a canvas size of 12 × 12 inches at 300 dpi, which matches the standard printable area for most POD services.  
 
-## Overview of the Architecture
-- **Three agents**: a Prompt Engineer, a Style Selector, and a Renderer.  
-- **Prompt Engineer** receives a textual brief (e.g., “retro mountain landscape with bold typography”) and expands it into a structured prompt.  
-- **Style Selector** pulls visual style parameters from a pre‑defined palette (color palette size: 120 hex codes, pattern library size: 45 patterns).  
-- **Renderer** calls the OpenAI API (model: text‑davinci‑003) with temperature set to 0.6, then passes the generated SVG to Inkscape for vector cleanup.
+**Step 1 – Define the creative parameters**  
+I write a concise brief that specifies:  
+- Theme (e.g., “retro futurism”)  
+- Color palette (three primary colors, two accent tones)  
+- Desired style (flat illustration, minimal line work)  
+- Size constraints (maximum 10 × 10 inches for the central graphic)  
 
-## Step‑by‑Step Implementation
+**Step 2 – Prompt engineering**  
+I craft a prompt that includes the brief elements and adds technical cues:  
+“flat illustration of a stylized robot holding a neon sign, limited to three colors, clean lines, 10 × 10 inches, 300 dpi, no background texture.”  
 
-### Step 1 – Set Up the Development Environment
-- Installed Python 3.11, created a virtual environment with `pip install langchain==0.1.13 openai==1.28.0 inkscape==1.2`.
-- Configured API keys for OpenAI and Pinecone (vector store).
+**Step 3 – Generate and select**  
+I run the prompt five times, each with a different random seed, and pick the image that best balances composition and color harmony. This iterative process typically yields a usable design within 10–15 minutes of compute time on a mid‑range GPU.  
 
-### Step 2 – Build the Prompt Engineer Agent
-- Defined a prompt template:  
-  ```
-  {brief}
-  Convert this brief into a concise description for an image generation model, emphasizing composition, color, and typography.
-  ```
-- Used LangChain’s `PromptTemplate` and `LLMChain`.  
-- Output length capped at 150 characters to keep the request lightweight.
+**Step 4 – Refine in vector software**  
+I import the chosen raster image into Affinity Designer. Using the “Trace Bitmap” function, I convert it to a vector shape layer, then clean up stray nodes and adjust line weight to 2 pt for print clarity. I lock the color palette to the three‑color limit, ensuring the final file stays within the 16‑color restriction of most POD providers.  
 
-### Step 3 – Implement the Style Selector Agent
-- Created a dictionary mapping style tags (e.g., “retro”, “minimalist”, “vintage”) to corresponding style objects.  
-- Each style object contains:  
-  - Primary color (hex code)  
-  - Secondary color (hex code)  
-  - Pattern ID (from a catalog of 45 patterns)  
-- The agent selects a style based on a simple rule: match the dominant keyword in the brief to the style dictionary.
+**Step 5 – Prepare for printing**  
+I export the final artwork as a PNG with a transparent background at 300 dpi, and I also save a PDF version with CMYK conversion for services that require it. I double‑check that the file size is under 25 MB, the dimensions match the POD template (12 × 12 inches), and the bleed area is set to 0.125 inches.  
 
-### Step 4 – Configure the Renderer Agent
-- Set the OpenAI API call:  
-  ```python
-  response = openai.Completion.create(
-      engine="text-davinci-003",
-      prompt=prompt,
-      temperature=0.6,
-      max_tokens=1000,
-      top_p=0.9
-  )
-  ```
-- Extracted the SVG markup from the response, then ran Inkscape’s CLI:  
-  `inkscape input.svg --export-type=png --export-filename=output.png --export-width=1024`
+**Step 6 – Upload to a POD platform**  
+I log into a print‑on‑demand service such as Printful, create a new product (men’s classic tee), and upload the PNG. I position the design centered, set the print size to 10 × 10 inches, and preview the mockup to confirm alignment.  
 
-### Step 5 – Vector Storage and Retrieval
-- Stored embeddings of 1 million past design briefs in Pinecone (dimension 768).  
-- Used a similarity search (cosine distance) to fetch relevant historical designs when the brief is ambiguous.
+**One honest limitation**  
+The AI can sometimes embed subtle copyrighted motifs from its training data, which may trigger a rejection or require manual removal. To mitigate this, I run a quick visual audit for recognizable logos or trademarked symbols, and I replace any suspect elements with custom‑drawn shapes. This extra verification step adds roughly 5 minutes to the workflow but preserves the safety of the final product.  
 
-## Concrete Numbers and Metrics
-- **Processing time**: average 1.8 seconds per tee from brief to PNG, measured over 5 000 runs.  
-- **GPU usage**: 12 GB of VRAM on an NVIDIA RTX 3080, with 70 % utilization during rendering.  
-- **Cost**: OpenAI token cost averaged $0.02 per design; Pinecone storage cost $0.001 per 1 000 embeddings.
-
-## Honest Limitation / Trade‑Off
-The system depends on a constant internet connection for the LLM API calls, which adds roughly 200 ms of latency per request. In offline scenarios, the pipeline stalls, reducing throughput by about 30 %. This trade‑off between real‑time responsiveness and full autonomy must be considered when deploying the solution at scale.
-
-## Summary
-I built a modular AI‑agents tee design pipeline that combines prompt expansion, style selection, and vector rendering. By quantifying each component — agent count, token limits, GPU memory, and latency — I achieved a repeatable, high‑quality output that can be invoked on demand. The only notable drawback is the reliance on live API access, which introduces a latency penalty and limits offline operation. This design remains viable for any
+Overall, using an AI agent streamlines the concept‑to‑final pipeline, cutting down design time while still allowing precise control over color, line weight, and print specifications. The trade‑off is the need for a brief manual quality check to ensure originality, but the efficiency gain makes it a worthwhile compromise.
