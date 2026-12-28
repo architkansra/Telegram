@@ -11,8 +11,8 @@
     "hashnode": 1798442751.263887,
     "mastodon": 1798455076.7361732,
     "nostr": 1798442751.263887,
-    "pinterest": 1798438434.6880493,
-    "medium": 1798438434.6880493,
+    "pinterest": 1798456481.4698455,
+    "medium": 1798456481.4724398,
     "telegram_channel": 1798442751.263887,
     "affiliate_deals": 1798442751.263887,
     "telegraph": 1798442751.263887,
@@ -30,7 +30,7 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798386129.777095
   },
-  "last_commit": "bb29ee6c3248f95964ac091ee23733698376b651",
+  "last_commit": "82b3e474da5ba94b3a6c7c98b9428db79f9bbb8d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Guns, Gold, Land: Why Are The People Building AI Reportedly Stocking Up? - NDTV",
@@ -370,7 +370,9 @@
     "date": "2026-12-28",
     "counts": {
       "article": 2,
-      "social": 1
+      "social": 1,
+      "pinterest": 1,
+      "medium": 1
     },
     "posted": {
       "article": 2
@@ -382,7 +384,7 @@
       "article": "2026-12-28T10:22:54Z"
     }
   },
-  "heartbeat": 1798452874.2609506,
+  "heartbeat": 1798456438.655652,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798426422.2390897,
