@@ -1,13 +1,3 @@
-{"type": "error", "work": "campaign_radar", "detail": "digest send fail (-1005736439307): BadRequest: Can't parse inlinekeyboardbutton: text buttons are not allowed in the inline key", "heal": "agle run me dobara try hoga", "ts": "2026-12-27T08:44:49Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (q6rbMy4LRmg): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T08:45:16Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (YvBcvhrO6Nc): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T08:45:20Z"}
-{"type": "error", "work": "yt_poster", "detail": "verify fail: YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN missing ya invalid", "heal": "refresh token/client creds re-check — agli run me dobara", "ts": "2026-12-27T08:45:25Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (9nehP0MMuwM): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T08:45:25Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (fblvd3WSYOI): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T08:45:26Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (yxNvw4J80Q8): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T08:45:29Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (S81meXbQ-OY): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T08:45:30Z"}
-{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-27T08:50:48Z"}
-{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-27T08:55:06Z"}
 {"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-27T09:08:40Z"}
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-27T09:13:17Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: AI-driven cyberattacks in India cut across sectors in 2026 -) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-27T09:13:17Z"}
@@ -398,3 +388,13 @@
 {"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-28T13:20:02Z"}
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-28T13:23:30Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-28T13:24:22Z"}
+{"type": "error", "work": "yt_poster", "detail": "verify fail: YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN missing ya invalid", "heal": "refresh token/client creds re-check — agli run me dobara", "ts": "2026-12-28T13:26:01Z"}
+{"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-28T13:26:54Z"}
+{"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-28T13:26:56Z"}
+{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: Guns, Gold, Land: Why Are The People Building AI Reportedly ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T13:28:16Z"}
+{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: Tecnotree Named in the 2026 Gartner® Magic Quadrant™ for CSP) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T13:28:49Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-28T13:29:37Z"}
+{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: EXCLUSIVE: Chinese banks to raise cybersecurity spending in ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T13:29:49Z"}
+{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: U.S. Has Launched Military Strike on Cuba) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T13:30:16Z"}
+{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: gold price forecast 2027) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T13:30:53Z"}
+{"type": "error", "work": "stars_paid_media", "detail": "brains ne approve nahi kiya (topic: motilal oswal 2027 stock picks) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T13:31:46Z"}

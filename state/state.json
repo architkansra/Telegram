@@ -4,7 +4,7 @@
   "pending": [],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798453237.5144522,
+    "social": 1798464381.7525396,
     "article": 1798453375.274511,
     "devto": 1798450293.4480102,
     "bluesky": 1798450293.4480102,
@@ -15,8 +15,8 @@
     "medium": 1798456481.4724398,
     "telegram_channel": 1798460380.704178,
     "affiliate_deals": 1798460380.704178,
-    "telegraph": 1798442751.263887,
-    "stars_paid_media": 1798442751.263887,
+    "telegraph": 1798464653.9259691,
+    "stars_paid_media": 1798464706.4701571,
     "wordpress": 1798438434.6880493,
     "buttondown": 1798438434.6880493,
     "star_subscriptions": 1798429790.8426487,
@@ -30,22 +30,17 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798386129.777095
   },
-  "last_commit": "a7e13ded74e8b27f29816c1a9dfaa576002df924",
+  "last_commit": "799a98970a40f0239a858c1ea0cb2f4ac5925a35",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Guns, Gold, Land: Why Are The People Building AI Reportedly Stocking Up? - NDTV",
-    "until": 1798477443.4536304,
-    "started_by": "devto",
+    "topic": "motilal oswal 2027 stock picks",
+    "until": 0,
+    "started_by": "stars_paid_media",
     "used_by": [
-      "devto",
-      "hashnode"
+      "stars_paid_media"
     ]
   },
   "topic_blocklist": {
-    "portfolio-museum-night-portfolio": 1798377597.1830027,
-    "build-a-rust-gpu-driver-and-serve-gemma-4-on-an-rtx-3050-ste": 1798377868.4126928,
-    "openai-releases-ai-agent-wedding-photos-and-investigation-fi": 1798378129.9844987,
-    "godfather-of-ai-warns-world-risks-a-very-bleak-future-if-ai-": 1798378276.9747677,
     "uk-pirate-radio-archive-of-british-pirate-radio-stations": 1798380185.798372,
     "undrr-newsletter-ai-early-warning-and-resilient-cities-dkkv": 1798381601.2046854,
     "multimodal-ai-is-emerging-as-an-important-technology-says-ex": 1798382011.4510536,
@@ -117,7 +112,13 @@
     "satya-nadella-admits-he-sometimes-wonders-if-ai-will-leave-u": 1798455030.295707,
     "measuring-ai-pilot-roi-in-pharma-marketing-with-kellen-winte": 1798456684.0092354,
     "forget-the-magnificent-seven-wall-street-crowns-ai-giants-as": 1798462365.9027135,
-    "social-media-platforms-must-disclose-algorithms-ai-companies": 1798463740.5962071
+    "social-media-platforms-must-disclose-algorithms-ai-companies": 1798463740.5962071,
+    "guns-gold-land-why-are-the-people-building-ai-reportedly-sto": 1798464496.1337986,
+    "tecnotree-named-in-the-2026-gartner-magic-quadrant-for-csp-a": 1798464529.5246458,
+    "exclusive-chinese-banks-to-raise-cybersecurity-spending-in-2": 1798464589.5451274,
+    "u-s-has-launched-military-strike-on-cuba": 1798464616.1998298,
+    "gold-price-forecast-2027": 1798464653.9229407,
+    "motilal-oswal-2027-stock-picks": 1798464706.4674716
   },
   "warmup": {
     "last_run": "2026-12-28 13:25",
@@ -366,9 +367,11 @@
     "date": "2026-12-28",
     "counts": {
       "article": 2,
-      "social": 1,
+      "social": 2,
       "pinterest": 1,
-      "medium": 1
+      "medium": 1,
+      "telegraph": 1,
+      "stars_paid_media": 1
     },
     "posted": {
       "article": 2
@@ -380,12 +383,10 @@
       "article": "2026-12-28T10:22:54Z"
     }
   },
-  "heartbeat": 1798461720.9355261,
+  "heartbeat": 1798464319.9718263,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798426422.2390897,
-    "telegraph": 1798348328.7807722,
-    "stars_paid_media": 1798213378.7358007,
     "bluesky": 1798417112.8035438,
     "telegram_channel": 1798257903.694978,
     "hashnode": 1798294955.276434,
