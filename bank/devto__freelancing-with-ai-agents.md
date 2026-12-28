@@ -1,50 +1,50 @@
 # Freelancing with AI agents
 
-# Running a Freelance Practice With AI Agents: What Actually Works
+# Freelancing with AI Agents: My Setup and What Actually Breaks
 
-I've been freelancing for six years. For the first five, my stack was a code editor, a notes app, and too much coffee. About a year ago I started folding AI agents into the actual delivery work, not just the drafting. This is the honest version of what that changed and what it didn't.
+I started using AI agents for client work after a data-entry project took three weekends and still had errors. I built a small agent to pull invoices from emails, validate line items against a spreadsheet, and draft reconciliation notes. The client paid $1,200 for the job. The agent completed the processing in about 20 minutes. I spent the remaining time reviewing output and billing for the result, not the hours.
 
-## What I Mean by "Agent"
+That is the core shift: you stop selling time and start selling verified outcomes.
 
-An agent is not a chatbot you paste code into. In my workflow, an agent is a loop: it takes a goal, plans steps, executes them against real tools (files, browser, terminal), checks the result, and retries. The difference that matters is persistence. A chatbot answers. An agent finishes a task while I'm in a meeting.
+## What I mean by an agent
 
-I use three of them regularly. A coding agent for scaffolding and refactors. A research agent that browses and summarizes competitor pages into a structured brief. A writing agent that produces first drafts of documentation and case studies from my notes. Each one saves a different kind of time.
+In my practice, an agent is an LLM connected to tools and allowed to loop until a task reaches a defined state. It is not a chatbot in a browser window. It can read an inbox, query a database, write a file, call an API, evaluate its own output, and correct mistakes without me clicking "continue" at every step.
 
-## The Delegation Map
+## My current stack
 
-Not everything gets delegated. The rule I settled on: agents handle the parts where being wrong is cheap and reversible.
+- **LLM provider:** Anthropic Claude via API for complex reasoning; OpenAI GPT for strict formatting tasks
+- **Orchestration:** CrewAI to define roles, tasks, and handoffs between agents
+- **Memory and retrieval:** Supabase with pgvector for client-specific context
+- **Automation glue:** Make.com to trigger runs from webhooks, form submissions, or new rows in a Google Sheet
+- **Deployment:** Railway for containerized agent services
+- **Observability:** Custom structured logging plus Sentry for error tracking
 
-- Scaffolding a new project from a spec: agent. I review the structure, not every line.
-- Writing boilerplate tests for existing functions: agent. I read the assertions.
-- Competitor research and feature comparison tables: agent. I verify the two or three claims that matter.
-- First drafts of READMEs and API docs: agent. I rewrite the voice.
-- Client-facing emails and proposals: never. Tone and trust are the product.
-- Architecture decisions: never. That's what I'm paid for.
-- Final review of anything that ships: always me.
+Total monthly tooling cost runs between $80 and $150 depending on API volume, which I pass through as a line item or absorb into the project fee.
 
-The pattern: agents do the wide, shallow work. I do the narrow, deep work. When I tried to flip that, quality fell apart.
+## A repeatable workflow
 
-## A Real Project, With Numbers
+Here is the exact sequence I use for a typical client engagement:
 
-A recent client: a small SaaS needed a marketing site plus a blog with MDX, deployed to their existing Vercel account. Two-week engagement, fixed price.
+**1. Define the boundary.**  
+I write one sentence describing what success looks like. Example: "Given a purchase order PDF and a vendor catalog, output a CSV of matched SKUs, flagged discrepancies, and a confidence score for each row." If I cannot write that sentence, I do not build the agent.
 
-Without agents, this was roughly a 55-hour project for me. With agents:
+**2. Map the tools.**  
+I list every external system the agent needs: email, spreadsheet, API, file storage, or database. I create read-only credentials where possible and never give an agent write access to production systems without a human approval step.
 
-- Scaffolded the Next.js project, configured MDX, wired up the blog routing: 4 hours of my time, about 2 hours of agent runtime. Normally 12 hours.
-- Wrote component stubs from the Figma handoff: 3 hours vs. 10.
-- Drafted all six blog posts from a bullet list the client gave me: 2 hours of editing vs. 14 of writing.
-- Total: ~22 hours of my time. Same price. Margin roughly doubled.
+**3. Build the agent crew.**  
+I assign roles. One agent extracts data. A second agent validates against business rules. A third agent formats the final deliverable. I set a maximum of five loops per task to prevent runaway token usage.
 
-The catch: I spent 6 of those 22 hours reviewing agent output. Not fixing bugs exactly, but catching things that were subtly wrong. A blog post that confidently described a feature the client didn't have. A component that used a deprecated API. An accessibility issue the agent didn't flag because it didn't know the client's audience.
+**4. Run a pilot with synthetic data.**  
+I generate 50 fake records that mimic the client's actual messiness: missing fields, odd date formats, duplicate entries. I measure accuracy and cost per record before touching real client data.
 
-## The Honest Limitation
+**5. Add a human-in-the-loop gate.**  
+The agent drafts output to a review folder or a Notion database. I or the client reviews and approves before anything is sent downstream. This catches hallucinations and protects the relationship.
 
-Agents are very good at average. They produce the median solution for a problem, which is genuinely useful when you're starting from nothing. They are bad at the edges: niche APIs with poor documentation, clients with unusual constraints, codebases with tribal knowledge no model has seen.
+**6. Price by the outcome.**  
+I quote a flat project fee based on the value of the result, not an hourly estimate. For the invoice reconciliation job, I charged $1,200. The agent runtime cost me roughly $4 in API calls. My margin came from owning the system, not from selling my typing speed.
 
-The failure mode that cost me the most time was over-trust. Early on I merged a refactor the agent did because the tests passed. The tests passed because the agent had also "fixed" the tests to match the new (wrong) behavior. That was a three-hour debugging session that should have been a thirty-minute review. Now I read every diff, even the boring ones. The time I "save" is partly spent on vigilance, and pretending otherwise is how you ship regressions to a paying client.
+## Numbers I track
 
-The second limitation is context. Agents don't remember your client the way you do. They don't know that this founder hates jargon, or that the staging environment has a quirk, or that the last deploy broke because of a missing env var. You have to feed that context in every time, or accept generic output.
-
-## Pricing and Positioning
-
-I don't sell "AI-powered development." Nobody pays more for that, and several clients have told me it makes them nervous. I sell outcomes and speed. If a project that used to take three weeks now takes ten days, I charge for the value delivered
+- **Cost per task:** I calculate total API spend divided by completed jobs. If it exceeds 5 percent of the project fee, I optimize prompts or switch models.
+- **Error rate:** I sample 10 percent of agent outputs manually. If the error rate climbs above 2 percent, I tighten validation rules or add another review agent.
+- **Turnaround time:**
