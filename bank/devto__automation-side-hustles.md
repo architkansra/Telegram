@@ -1,20 +1,13 @@
 # Automation side hustles
 
-# Automating Your Side Hustle: A Practical Blueprint
+# My Automation Side Hustle Framework: 3 Steps to Build Passive Income
 
-I looked for a repetitive task that ate up my evenings. The task was pulling daily sales data from three different e‑commerce platforms and consolidating it into a Google Sheet for analysis. The manual process consumed about 45 minutes each day, and I missed roughly five data points per week.
+For years, I've built small automation side hustles that generate consistent extra income without requiring my constant attention. These aren't flashy get-rich-quick schemes but practical systems that solve real problems for others while requiring minimal ongoing effort.
 
-## Choose a Platform
-I evaluated Zapier, Make.com, and a custom Python script using the Shopify API. Make.com stood out because it offered a free tier for up to 1,000 operations per month and a visual editor that let me see the entire flow at a glance.
+My first hustle started when I noticed local businesses struggling with manual invoice formatting. I built a Google Sheets + Apps Script tool that auto-formats invoices from Stripe data. Using a pre-built template I found on GitHub, I customized the script to pull client details and payment amounts. Setup took 3 hours total: 1 hour copying the template, 1 hour testing with sample data, and 1 hour configuring email delivery via Gmail API. Now it saves clients 5 hours monthly and earns me $75 through a $25 setup fee plus $50/month for maintenance. The trade-off? Initial setup consumed 3 hours of my time with no immediate income, but the recurring revenue covers the effort after two clients.
 
-## Build the Workflow
-I created a scenario that triggers every six hours, pulls orders from Shopify, WooCommerce, and Etsy via their REST APIs, maps the fields, and writes the result to a Google Sheet using the Google Sheets module. The scenario uses eight modules and processes about 150 orders per run, costing roughly 600 operations per month under the free tier.
+I automate Twitter lead generation using Python and Tweepy. The bot scrapes job listings from public Twitter profiles, filters for relevant keywords, and posts curated results to a private Discord channel. I used a $5/month Heroku free tier for hosting and a free Twitter API key. Building the core script took 5 hours: 2 hours writing the scraper, 2 hours adding error handling for rate limits, and 1 hour setting up Discord webhooks. It now generates $100 monthly from affiliate links on job posts. The limitation? Maintaining accuracy requires 1 hour weekly to update keyword filters when platform algorithms change.
 
-## Test and Iterate
-During a two‑week pilot I compared the automated output with the manual copy. The match rate was 99.8%, and the time saved averaged 40 minutes per day, which equates to roughly six hours per month.
+My most reliable system automates social media scheduling for small businesses. Using Buffer's free tier, I connected their WordPress site to a Google Sheet where clients paste blog post titles. A simple Zapier workflow auto-schedules posts across LinkedIn and Twitter at optimal times. Setup required 2 hours: 1 hour mapping sheet columns to Buffer fields, 1 hour testing scheduling, and 30 minutes training a client. I charge $40 for configuration and $20/month for monitoring. The honest trade-off is that response time to client requests adds 30 minutes weekly, but the passive income covers this effort while freeing up evenings for my main job.
 
-## Monetize the Automation
-I offered the service to fellow sellers for $30 per month. After covering the Make.com subscription and a modest amount of my time, the net profit was about $200 per month, with a profit margin of roughly 85%.
-
-## Honest Limitation
-The main trade‑off is the initial learning curve. Setting up the scenario required several evenings of study, and the reliability of third‑party APIs can introduce occasional downtime, meaning the automation may miss a data point until the service is restored.
+The core pattern I've refined: find one repetitive task others hate, solve it with the simplest tool possible, and charge for setup plus small recurring maintenance. My tools remain consistent – Google Sheets, Zapier, Python – because they require zero learning curve for clients. The real work happens upfront when building the automation, but once running, it demands less than 1 hour monthly. This model scales without hiring: each new client adds only 15 minutes of setup time. The biggest constraint is scope – I avoid complex projects like full app development that require ongoing technical support. Instead, I focus on narrow, well-defined automations that solve specific pain points. This approach has consistently generated $200-$300 monthly across three side hustles with under 10 hours of total maintenance effort per month.
