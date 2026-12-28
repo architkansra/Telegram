@@ -1,97 +1,47 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: How I Run Online Tasks Without Paying for Software
+# Zero-Cost Automation: How I Run Workflows Without Paying for Software
 
-I built my first automation because I was tired of checking the same three websites every morning for updates. It cost me nothing to set up, and it still runs without me touching it.
+I run my side projects on a $0 monthly software budget. That means no paid Zapier plans, no Make subscriptions, and no automation SaaS that asks for a credit card before the trial ends. Instead, I stitch together free tiers, open-source self-hosting, and scripts that run on hardware I already own.
 
-Here is the stack I use, the exact workflow I follow, and the one trade-off I accept.
+Here is the stack I use, the exact workflow I rely on, and the one trade-off I accept.
 
-## The stack I actually use
+## The zero-cost stack
 
-I do not pay for SaaS subscriptions. Every tool in this list has a free tier that is sufficient for personal automation, or it is completely open source.
+I do not look for “automation platforms.” I look for free execution environments with generous enough limits for personal workloads.
 
-- **Python 3** for writing the logic. It is pre-installed on most Linux systems and takes minutes to set up on Windows or macOS.
-- **GitHub Actions** for scheduling. A public repository gets 2,000 free minutes of compute time per month, which is more than enough for a task that runs once or twice a day.
-- **Telegram Bot API** for notifications. Creating a bot through BotFather is free, and sending messages to yourself costs nothing.
-- **SQLite** for local data storage. It requires no server and stores everything in a single file.
-- **Google Apps Script** as a free spreadsheet backend when I need to log results somewhere I can open in a browser.
+**GitHub Actions**  
+Free for public repositories: 2,000 minutes per month of compute time and 500 MB of artifact storage. I use it for scheduled tasks that need internet access, such as pulling an RSS feed and committing new items to a Markdown file. Private repositories get fewer minutes, but for public project maintenance it is effectively unlimited for my needs.
 
-## A concrete example: the change monitor
+**Google Apps Script**  
+Free with any Google account. It runs serverless JavaScript tied to Gmail, Drive, Sheets, and Calendar. Limits include 100 triggers per day and 90 minutes of total execution time per day for consumer accounts. That is enough to process a daily inbox scan or append rows to a spreadsheet.
 
-I run a script that checks a public page for changes, compares the current HTML hash against the last known hash, and sends me a Telegram message only when something actually changed.
+**n8n self-hosted**  
+n8n is fair-code workflow software. I run it on a Raspberry Pi I already use for other home services, so the marginal cost is electricity I was already paying. It gives me a visual drag-and-drop editor without monthly per-task fees. The trade-off is that I manage updates, backups, and uptime myself.
 
-The script looks like this:
+**Cron + Bash/Python on existing hardware**  
+For local file organization, I use cron on a Linux machine. A Python script renames and sorts downloads every night. Zero cloud limits, zero API keys, zero dollars.
 
-```python
-import hashlib
-import os
-import requests
-import sqlite3
+## The workflow I actually run
 
-URL = "https://example.com/page-to-watch"
-DB = "state.db"
-BOT_TOKEN = os.environ["BOT_TOKEN"]
-CHAT_ID = os.environ["CHAT_ID"]
+Every morning, I need a backup of specific email attachments from a shared inbox into a Google Drive folder, plus a one-line summary in a Google Sheet. Previously I would have paid for a middleware connector. Here is the zero-cost version I built.
 
-def get_hash():
-    response = requests.get(URL, timeout=30)
-    return hashlib.sha256(response.content).hexdigest()
+**Step 1: Label the mail**  
+In Gmail, I created a filter that applies the label `auto-ingest` to any message from a specific sender with the word `report` in the subject.
 
-def main():
-    conn = sqlite3.connect(DB)
-    conn.execute("CREATE TABLE IF NOT EXISTS state (key TEXT PRIMARY KEY, value TEXT)")
-    row = conn.execute("SELECT value FROM state WHERE key='last_hash'").fetchone()
-    old_hash = row[0] if row else None
+**Step 2: Apps Script to move attachments**  
+I wrote a Google Apps Script bound to a spreadsheet. It does the following:
+- Searches Gmail for `label:auto-ingest is:unread`
+- For each thread, saves attachments to a Drive folder named `ingest/YYYY-MM` using `DriveApp.createFolder`
+- Appends a row to the sheet with timestamp, sender, subject, and file URL
+- Marks the thread as read
 
-    new_hash = get_hash()
+The script is about 60 lines. It runs once per hour via an Apps Script time-driven trigger. That is 24 runs per day, well under the 100-trigger daily limit.
 
-    if new_hash != old_hash:
-        message = f"Change detected on {URL}"
-        requests.post(
-            f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
-            data={"chat_id": CHAT_ID, "text": message},
-            timeout=30,
-        )
-        conn.execute(
-            "INSERT OR REPLACE INTO state (key, value) VALUES ('last_hash', ?)",
-            (new_hash,),
-        )
+**Step 3: Failure alert**  
+If the script throws an error, Apps Script sends me an email. I do not pay for monitoring. I check the execution log in the Apps Script dashboard once a week.
 
-    conn.commit()
-    conn.close()
+**Step 4: Archive old data**  
+A separate GitHub Actions workflow runs on the first day of each month. It clones a private repo that contains a Python archive script, connects to the Drive API using a service account JSON stored as a GitHub secret, and moves files older than 90 days into a cold-storage folder. It costs 5 minutes of Actions compute per month.
 
-if __name__ == "__main__":
-    main()
-```
-
-## How I deploy it for zero cost
-
-Step 1: Create a private or public GitHub repository and add the script above as `monitor.py`.
-
-Step 2: Add `requirements.txt` with a single line: `requests`.
-
-Step 3: Store `BOT_TOKEN` and `CHAT_ID` as GitHub repository secrets. Never commit them to the code.
-
-Step 4: Add a workflow file at `.github/workflows/monitor.yml`:
-
-```yaml
-name: Monitor
-on:
-  schedule:
-    - cron: '0 8,20 * * *'
-  workflow_dispatch:
-
-jobs:
-  run:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.x'
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-      - name: Run monitor
-        env:
-          B
+Total monthly cost: $0. Total setup time: about three hours across
