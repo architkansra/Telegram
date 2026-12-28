@@ -1,47 +1,41 @@
 # AI agent workflows
 
-# I Build AI Agent Workflows That Run Unattended
+# How I Build AI Agent Workflows That Don't Break
 
-The first agent I built cost me $87 in API fees and never finished its job. It was supposed to scrape a directory, summarize each page, and write a CSV. Instead, it looped through the same three URLs for two hours because the summary step kept failing validation. I learned that an agent is not a smarter script. It is a nondeterministic loop that needs guardrails, or it will burn through your budget while accomplishing nothing.
+The first agent I put into production cost me $47 in API calls before it completed a single task. It kept calling the same search tool, getting the same result, and deciding it needed more information. I had forgotten to set a recursion limit. That mistake taught me that an AI agent is not a chatbot with extra steps. It is a state machine with a language model at the center, and if you do not design the transitions carefully, it will run in circles until your budget runs out.
 
-## What I mean by agent workflow
+I define an agent workflow as three layers: an orchestrator that decides what happens next, a set of tools the agent can call, and a state store that remembers what already happened. Without all three, you do not have a workflow. You have a script that occasionally hallucinates.
 
-To me, an agent workflow is an LLM wrapped in a loop with tools, memory, and a stopping condition. The model proposes an action, the system executes it, the result is fed back, and the model decides what to do next. That loop repeats until the task is marked complete or a hard limit is hit.
+Here is the pattern I use, the stack I rely on, and the one trade-off I accept every time.
 
-A typical run looks like this:
+## The stack I actually use
 
-1. **Plan** – The agent breaks the goal into steps.
-2. **Act** – It calls a tool: search a database, fetch a URL, run a calculation, or send an email.
-3. **Observe** – The tool output is appended to the context.
-4. **Reflect** – The model decides whether the step succeeded or if it needs a different approach.
-5. **Revise** – It adjusts the plan and acts again.
+For orchestration, I use LangGraph. It lets me model the workflow as a graph with nodes and edges, and it persists state between steps so a crash does not wipe progress. For language models, I switch between OpenAI and Anthropic depending on whether I need stronger reasoning or tighter instruction following. For long-term memory, I use Pinecone, though Weaviate works just as well. For triggering the workflow from external events, I use n8n. All the custom logic lives in Python.
 
-Without step 5, you just have a prompt chain. With it, you have an agent.
+I do not chase the newest framework. I pick tools that expose explicit state and let me set hard limits on tool calls, token usage, and execution time.
 
-## The stack I use
+## A concrete workflow: support ticket triage
 
-I keep the stack boring so I can debug it at 3 a.m.
+I built this workflow to handle incoming support tickets. It runs entirely without human intervention until the final send step.
 
-- **Language:** Python
-- **Orchestration:** LangGraph or CrewAI, depending on whether I need fine-grained control over state (LangGraph) or a faster role-based setup (CrewAI)
-- **LLM access:** Direct API calls to a foundation model; I do not rely on a single vendor’s hosted agent platform
-- **Short-term memory:** The conversation context window, trimmed to the last 10 turns to control cost
-- **Long-term memory:** PostgreSQL with pgvector for storing document embeddings and past outcomes
-- **Tools:** Python `requests` for HTTP, `psycopg2` for database queries, and `smtplib` for email
-- **Logging:** JSON lines written to disk, plus a simple SQLite table that logs every tool call, token count, and exit status
+**Step 1: Ingest.** A ticket arrives through a webhook in n8n. The payload includes the subject, body, customer tier, and timestamp. I push this into the graph state as the initial message.
 
-I run the whole thing inside a Docker container so the environment is identical whether I am testing locally or deploying to a server.
+**Step 2: Classify.** A classifier LLM reads the ticket and returns one of four labels: billing, technical, feature-request, or spam. I constrain the output to a JSON schema so the next node can parse it without guessing. If the classifier returns anything outside the schema, the workflow retries up to three times before routing to a human queue.
 
-## A concrete workflow I run regularly
+**Step 3: Retrieve.** If the ticket is technical or billing-related, the agent queries Pinecone for the five most similar resolved tickets from the past. I use a cosine similarity threshold of 0.75. This gives the drafting model real examples instead of generic advice.
 
-I use this pattern to process inbound lead forms. The goal is: receive a lead, enrich it with public company data, score it, and draft a personalized outreach email.
+**Step 4: Draft.** A drafting LLM writes a response. It is instructed to cite the retrieved ticket IDs and never invent policy details. I cap this step at 1,000 output tokens to prevent runaway costs.
 
-Here is the actual flow:
+**Step 5: Review gate.** For enterprise customers, the draft pauses for human approval. For standard customers, it sends automatically if a confidence score from the classifier is above 0.9.
 
-1. **Ingest** – A webhook drops a JSON payload into a PostgreSQL table. Fields: name, email, company, website, message.
-2. **Enrich** – The agent calls a search tool with the company name and website. It looks for industry, approximate headcount, and recent funding signals. I cap this at three search queries per lead to avoid runaway costs.
-3. **Score** – The agent assigns a score from 1 to 100 based on firmographic fit and message intent. I prompt it to output only a JSON object: `{"score": 72, "reason": "mid-market SaaS, mentioned integration pain"}`.
-4. **Draft** – If the score is above 60, the agent writes a 150-word email using the enriched context. If below 60, it logs a rejection reason and stops.
-5. **Review** – The draft email is saved to a `pending_review` table. A human reads it and clicks send. The agent never sends email automatically.
+**Step 6: Send or log.** The approved draft goes back through n8n to the help desk platform. If rejected, the workflow loops back to Step 4 with the reviewer's notes appended to the state.
 
-Numbers from
+## Hard limits I set
+
+Every agent workflow I build gets these constraints:
+
+- Maximum five tool calls per execution. If the agent needs more, it stops and asks for help.
+- Ten-second timeout per LLM call. Slow models block the whole graph.
+- Three retries on tool failure, then escalate.
+- State checkpointing after every node. If the process dies at Step 4, it resumes at Step 4, not Step 1.
+- Cost ceiling per run. I calculate the expected token cost before deployment and kill the workflow if it approaches twice that amount.
