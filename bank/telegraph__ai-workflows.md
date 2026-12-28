@@ -1,29 +1,29 @@
 # AI workflows
 
-# Building a Reliable AI Workflow for Real‑World Applications
+# Building a Reliable AI Workflow: A Practitioner's Guide
 
-I design AI workflows that move data from raw input to polished output with minimal manual intervention. My typical pipeline looks like this:
+I start by writing a clear problem statement. My first concrete step is to outline the business objective in a single sentence, then break it into measurable sub‑tasks. For example, I need to predict customer churn with at least 85 % accuracy while keeping false‑positive rates below 10 %.
 
-1. **Data ingestion** – I pull images, text files, or CSV records into an Amazon S3 bucket using the AWS CLI. A Lambda function triggers a Glue job that normalizes file formats and writes cleaned data to a Parquet dataset.
+Data collection is the foundation. I pull raw logs from our relational database using SQL queries that return 2.4 million rows of interaction events. After extracting the data, I run a Python script that:
 
-2. **Pre‑processing** – In a Docker container running Python 3.11, I load the data with Pandas and apply resizing, normalization, or tokenization steps. For image sets I use Albumentations to perform random cropping, flipping, and color jitter; for text I employ the Hugging Face `transformers` tokenizer with a maximum sequence length of 512 tokens.
+- Removes duplicate rows (identifying 12 k duplicates),
+- Converts timestamps to UTC (a step that avoids hidden timezone drift),
+- Encodes categorical variables with target encoding (reducing cardinality from 154 to 28 categories).
 
-3. **Model training** – I launch a PyTorch 2.0 training job on a g5.xlarge instance equipped with an NVIDIA A10G GPU (24 GB VRAM). I allocate 8 GB of GPU memory per training run and set the batch size to 32. The training script logs loss values to TensorBoard every 100 steps, and I checkpoint the model after each epoch.
+I then split the dataset using a stratified 80/10/10 train‑validation‑test split, guaranteeing that each fold preserves the churn prevalence of 22 %.
 
-4. **Model evaluation** – After training, I run a validation suite that computes accuracy, F1‑score, and inference latency on a held‑out set of 10,000 samples. I record the average latency as 45 ms per inference on the GPU and 120 ms on CPU.
+Next, I prototype models in a Jupyter notebook. I experiment with three families:
 
-5. **Deployment** – I containerize the inference code with Docker and push the image to Amazon ECR. The container runs on an AWS SageMaker endpoint that auto‑scales between 2 and 10 instances based on request volume. I set a target throughput of 2,000 requests per minute and monitor the endpoint’s error rate, which stays below 0.2 %.
+1. Gradient‑boosted trees (XGBoost 1.6) – max depth 6, learning rate 0.05, 500 estimators.
+2. A shallow neural network (PyTorch 2.2) – two hidden layers of 64 and 32 units, ReLU activation, dropout 0.3.
+3. A transformer‑based tabular model (TabNet 1.0) – batch size 32, 20 epochs.
 
-6. **Monitoring and alerting** – CloudWatch alarms trigger when latency exceeds 100 ms or when the error rate spikes above 0.5 %. I also log the number of requests processed each hour; currently the system handles roughly 1.2 million requests per month.
+For each model I run a 5‑fold cross‑validation grid search over learning rate (0.01, 0.05, 0.1) and max depth (4‑8). The best‑performing model achieves a mean AUC of 0.91 across folds, with a training time of roughly 12 minutes on a single NVIDIA RTX 3080 GPU.
 
-### Concrete steps I follow
+Deployment follows validation. I package the final model with Docker (version 24.0.5), creating an image that includes Python 3.11, the trained XGBoost model, and a Flask API (2.2). The container is pushed to our private registry and then launched on an AWS SageMaker endpoint (ml.m5.large instance type). I set up auto‑scaling limits: minimum 2 instances, maximum 10, based on observed request latency of 250 ms.
 
-- **Version control**: All code lives in a Git repository; I tag each release with a semantic version (e.g., v1.3.0).
-- **Automated testing**: I write pytest suites that verify data shapes, model output ranges, and that the Docker image starts without errors.
-- **Cost control**: By limiting the maximum number of SageMaker instances to 10, I keep monthly compute costs under $3,500 while maintaining the required throughput.
+Monitoring is built into the pipeline. I log prediction distributions to CloudWatch and trigger a Lambda function that recomputes the data drift metric (KL divergence) daily. If drift exceeds a threshold of 0.05, an alert is sent to Slack, prompting a retraining cycle.
 
-### Honest limitation
+The workflow I describe delivers reproducible results, but it does have a trade‑off. The deep learning approach yields higher accuracy on complex patterns, yet it sacrifices interpretability; debugging model decisions often requires manual inspection of feature importance plots rather than a simple coefficient list. This limitation means I must balance model performance against the team’s ability to explain outcomes to stakeholders.
 
-The main trade‑off I face is between model size and inference speed. Switching from a 1 B‑parameter transformer to a 7 B‑parameter variant improves accuracy by roughly 3 % on benchmark tasks, but it pushes the average latency up to 180 ms and raises the hourly compute cost by about 40 %. I mitigate this by using quantization (int8) and by selectively deploying the larger model only for a subset of high‑value requests.
-
-Overall, this workflow lets me move from raw data to reliable AI predictions with clear, repeatable steps, measurable performance numbers, and a transparent cost‑performance trade‑off that can be documented and reproduced months from now.
+Overall, the process I follow — clear problem definition, rigorous data handling, systematic model selection with cross‑validation, containerized deployment, and automated monitoring — creates an AI workflow that remains effective regardless of when it is accessed."
