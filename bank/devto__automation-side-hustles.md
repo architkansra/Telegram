@@ -1,49 +1,66 @@
 # Automation side hustles
 
-# Selling Small Automations as a Side Hustle
+# Automation Side Hustles: What Actually Works
 
-I started building paid automations for small businesses after I automated my own invoicing and realized other owners had the same problem. The first client paid me $350 to connect their website contact form to a Google Sheet, send a Slack alert, and generate a PDF invoice. It took me four hours to build and test. I have repeated that pattern with four more clients since then.
+I sold my first automation for $75. It was a Python script that watched a Gmail inbox for invoices, pulled the totals into a Google Sheet, and emailed a summary to the client every Monday. The client paid me because they were spending four hours a week doing it by hand. I spent about six hours building it. That math got my attention.
 
-## The Offer That Sells
+Since then, I have run automation side hustles for small businesses, freelancers, and e-commerce owners. The work is repeatable, the tools are stable, and the barrier to entry is lower than most people think. Here is how I approach it.
 
-I do not sell "automation" as a vague concept. I sell one specific outcome: manual data entry disappears. The easiest entry point is moving information between two tools a business already uses.
+## The Core Idea
 
-Common examples I have built:
+An automation side hustle is simple: find a digital task that someone does manually, build a system that does it without them, and charge for the result. You do not need to sell software. You sell time saved.
 
-* Typeform lead intake into Airtable, then a Slack message to the sales owner
-* Gmail attachments saved to Google Drive, then logged in a spreadsheet
-* New Shopify orders added to a Google Sheet, then a text message sent to the fulfillment team
+The best candidates meet three criteria:
 
-Each project follows the same shape: trigger, action, notification, and record. I charge a flat setup fee plus a small monthly maintenance retainer. My current pricing is $300 to $600 for setup and $50 per month for upkeep, depending on how many steps are involved.
+1. The task happens on a schedule or trigger.
+2. The task moves data between two or more tools.
+3. The person doing it complains about it.
 
-## My Stack
+If all three are true, you have a product.
 
-I keep the tool list short so I do not spend time learning new platforms for every client.
+## Specific Automations I Have Built
 
-* **Make** (formerly Integromat) for multi-step workflows with conditional logic
-* **Zapier** for simple two-app connections when the client already has an account
-* **Airtable** as a lightweight database when the client needs more structure than a spreadsheet
-* **Google Sheets** when the client wants something they can open and edit themselves
-* **PDF.co** or **Documint** for generating invoices and contracts from form data
+### Invoice Collection and Reconciliation
+A freelance designer was downloading invoices from PayPal, opening them in Excel, and matching them to a client list in Airtable. I wrote a script that pulled payment data from PayPal’s API, matched it to Airtable records, and flagged missing payments in Slack.
 
-I rarely write custom code. If I need something the no-code tools cannot handle, I use a short Python script with Selenium, but that is the exception.
+Tools: Python, PayPal API, Airtable API, Slack webhooks  
+Setup time: About two days  
+Charge: $400 flat fee plus $50 per month for monitoring
 
-## A Typical Build
+### Lead List Enrichment
+A sales consultant needed names, websites, and email addresses for 1,000 local businesses. I built a scraper that visited business directories, extracted contact pages, and verified email formats before exporting a CSV.
 
-Here is the exact workflow I use for a lead-intake automation:
+Tools: Playwright, Python, CSV  
+Setup time: One day  
+Charge: $250 per 1,000 records
 
-1. **Discovery call.** I ask the client to show me exactly what they do when a new lead arrives. I write down every click, copy-paste, and notification.
-2. **Map the flow.** I draw the steps on paper: form submission -> spreadsheet row -> Slack message -> email confirmation.
-3. **Build in Make.** I connect the trigger module (webhook or form app), add the spreadsheet module, then add the notification module. I test with dummy data.
-4. **Client handoff.** I record a five-minute Loom video showing how to turn it off and who to contact if it breaks.
-5. **Maintenance.** I check the execution history once a week. If a module errors out, I fix it within one business day as part of the retainer.
+### Social Media Post Scheduling from Airtable
+A content creator wrote captions in Airtable but copied them manually into a scheduling tool. I connected Airtable to Make, which watched for new rows and pushed them to the social media API as draft posts.
 
-One recent build had six modules and took three hours. The client pays $75 per month so I monitor it and fix broken connections when their form provider changes an API field.
+Tools: Airtable, Make, social media APIs  
+Setup time: Half a day  
+Charge: $300 setup plus $40 per month for maintenance
 
-## Honest Limitation
+## Tools I Actually Use
 
-The biggest downside is that I am responsible for other people's processes. If a client changes their intake form, switches email providers, or adds a new approval step, the automation breaks. Those repairs are often unpaid because they fall outside the original scope, and they can eat up an evening that I planned for client work or rest. I mitigate this by writing very tight contracts that define exactly which apps and fields are covered, but breakage still happens.
+I do not chase new platforms. I use tools that have APIs and change slowly.
 
-## Getting Started
+- **Python** for custom scripts and API work
+- **Playwright** or **Selenium** for browser automation when there is no API
+- **Make** for visual workflows between apps
+- **Zapier** only when a client already pays for it and wants to edit the workflow themselves
+- **Airtable** and **Google Sheets** as lightweight databases
+- **Gmail API** and **Slack webhooks** for notifications
 
-Pick one repetitive task you or someone you know does every week. Build it for free first. Document the time saved. Then offer the same thing to a local business for a flat fee. You do not need a certification, a large following, or a technical degree. You need one working example and the willingness to show it to someone who
+## Pricing and Packaging
+
+I separate the build from the upkeep. Clients pay more when they understand they are buying two things: the system, and the assurance that it keeps running.
+
+- **Build fee**: One-time charge based on complexity. My range is $200 to $800 for most small business automations.
+- **Maintenance fee**: Monthly retainer for monitoring, fixing broken API connections, and updating credentials. I charge $40 to $100 per month depending on how many workflows are involved.
+
+I never price by the hour for the build. If I price by the hour, I get punished for getting faster. I price by the problem solved.
+
+## Getting the First Client
+
+I do not run ads. I
