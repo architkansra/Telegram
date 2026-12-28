@@ -1,50 +1,47 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design and Sell T-Shirts on Pinterest
+# AI Agent Tee Design: My Automated Workflow for Pinterest-Ready Shirts
 
-I design T-shirts with AI agents, schedule the pins to Pinterest, and route buyers to a print-on-demand store. The system runs without me creating every image by hand, but it still requires a repeatable workflow and honest expectations about margins.
+I used to spend four hours on a single t-shirt design: sketching concepts, fighting with vector tools, and building mockups by hand. Most of them sat unsold. Now I run an AI agent workflow that takes a niche idea from research to Pinterest-ready pin in about twenty minutes, and I can queue up twenty designs before lunch.
 
-Here is the exact process I use, including the tools, file specifications, and the one trade-off I accept.
+Here is the exact system I use, the tools I rely on, and the one trade-off you need to know before you start.
+
+## What I mean by "AI agents"
+
+I do not mean a single chatbot that spits out a slogan. I mean a chain of automated steps where one output feeds the next. For tee design, my agents handle four jobs: niche research, concept generation, image production, and Pinterest pin assembly. I trigger the chain, review the output, and upload. The agents do the repetitive labor.
 
 ## My tool stack
 
-I keep the stack small so the automation does not break when one service changes its pricing.
+- **Research:** Perplexity or a custom scraping script for trending niche keywords (dog breeds, hobby phrases, local pride statements).
+- **Image generation:** Midjourney, Stable Diffusion, or DALL-E. I keep prompts saved in a Notion database so I can reuse winning styles.
+- **Vector cleanup:** Adobe Illustrator or Inkscape for converting raster AI output into print-ready files.
+- **Mockups:** Placeit or Canva Smartmockups for lifestyle shirt shots.
+- **Automation glue:** Make (formerly Integromat) or Zapier to move data between a Google Sheet of ideas and my image generation prompts.
+- **Pinterest pins:** Canva for bulk template design.
 
-- **Image generation:** Midjourney for the base artwork. I prompt for flat vector-style graphics, isolated on white, with no text.
-- **Background cleanup:** Canva or Adobe Photoshop to remove the background and save a transparent PNG.
-- **Print-on-demand:** Printify connected to an Etsy shop. Printful works the same way; I use Printify because the mockup generator handles apparel colors well.
-- **Pinterest distribution:** Tailwind for scheduling, though Pinterest’s native scheduler also works.
-- **Workflow glue:** Zapier to move new Etsy orders to Printify automatically, though I still verify the first ten orders manually.
+If you are just starting, you only need three things: an image generator, a mockup tool, and a spreadsheet.
 
-## Design specifications I never skip
+## The step-by-step workflow
 
-Pinterest is a visual search engine, so the pin and the product file must meet specific technical standards or they get ignored.
+### Step 1: Pick a micro-niche
+I do not design "funny shirts." I design "funny shirts for left-handed guitarists" or "minimalist trail markers for Pacific Northwest hikers." I keep a running list of fifty micro-niches in a Google Sheet. Each row has: niche name, target audience size estimate, and three keyword phrases.
 
-**Tee design file:**
-- Format: PNG with transparent background
-- Resolution: 300 DPI
-- Dimensions: 4500 x 5400 pixels for standard adult sizing
-- Color mode: RGB
-- Max file size: under 100 MB for most POD upload portals
+### Step 2: Generate the concept
+I feed the niche keywords into an image generator with a saved prompt template. Example structure:
 
-**Pinterest pin file:**
-- Format: JPG or PNG
-- Aspect ratio: 2:3 (1000 x 1500 pixels is my default)
-- Text overlay: short, high-contrast, readable at mobile thumbnail size
-- No more than two fonts per pin
+> "Vector t-shirt graphic, [subject], [style], limited color palette, white background, no text, flat design, high contrast, suitable for screen printing --ar 4:5 --no photorealistic, shading, gradients"
 
-## Step-by-step workflow
+I generate four variations per niche. I look for clean lines and a maximum of four colors. More colors mean higher production costs and more complicated separations.
 
-1. **Generate the base design.** I run a Midjourney prompt like: `minimalist mountain line art, white background, vector style, flat colors, no text, no shading --ar 4:5 --v 6`. I generate 20 variations per batch and keep the best 5.
+### Step 3: Clean and vectorize
+AI output is usually raster. I trace the best result in Illustrator or Inkscape, expand the paths, and save as both PNG (transparent background) and SVG. I check that the smallest line weight is at least 1 point so it survives printing on fabric.
 
-2. **Clean and vectorize.** I upload the selected image to Canva, use the background remover, and export as a transparent PNG. If the edges look jagged, I trace it in Illustrator or use a free vectorizer before sizing up to 4500 x 5400 pixels.
+### Step 4: Build the mockup
+I place the vector on a blank tee mockup. I use a front-view flat lay for the product listing and a lifestyle model shot for social. I export the flat lay at 2000 x 2000 pixels and the lifestyle shot at 1500 x 1500 pixels.
 
-3. **Create the product mockup.** I upload the PNG to Printify’s mockup generator, select a unisex cotton tee, and position the design 3 inches below the collar. I save the mockup images that Printify produces.
+### Step 5: Assemble the Pinterest pin
+Pinterest performs best with vertical images. I design every pin at 1000 x 1500 pixels (2:3 aspect ratio). The layout is consistent:
 
-4. **List on Etsy.** I write a title with the design niche plus “T-shirt,” fill in 13 tags, and set the price so I keep at least $8 to $12 profit after Printify’s base cost and Etsy fees. For a $24.99 tee, my typical take-home is around $9.50.
-
-5. **Build the Pinterest pin.** I take the best mockup, add a simple text overlay in Canva (for example, “Minimalist Mountain Tee”), and export at 1000 x 1500 pixels.
-
-6. **Schedule to Pinterest.** I upload the pin to a relevant board, write a description that includes the design style and apparel type, and set the destination link to the Etsy listing. I schedule 3 pins per design across different boards and different days.
-
-7. **Automate fulfillment.** When
+- Top third: lifestyle mockup of the tee.
+- Middle third: bold, sans-serif text with the niche phrase (e.g., "Left-Handed Guitarist Club").
+- Bottom third: small brand

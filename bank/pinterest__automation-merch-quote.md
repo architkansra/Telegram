@@ -1,66 +1,51 @@
 # Automation merch quote
 
-# How I Automate Quote Merch Designs for Pinterest Traffic
+# How I Build Automated Merch Quote Pins for Pinterest
 
-I used to design every merch quote by hand. Open the editor, pick a font, center the text, export, upload, write the pin description. It took twenty minutes per design. At that speed I could never build enough inventory to matter.
+I make most of my automated merch quote sales from a single Pinterest pin design I created once and never touched again. The pin links to a print-on-demand product page, and when someone clicks and buys, the order prints and ships without me handling inventory. That loop is the whole system. Here is how I build it so it keeps working months after I publish it.
 
-Now I run a batch system that turns a spreadsheet of quotes into ready-to-list merch and Pinterest pins in a single afternoon. Here is exactly how it works, what I use, and where it falls short.
+## Pick quotes that do not expire
 
-## The tools in my stack
+I only use quotes that will still make sense two years from now. That means no holiday jokes, no event-specific references, and no slang that dates quickly. I stick to categories like focus, quiet discipline, solo work, and simple motivation.
 
-- **Google Sheets** — holds the quote library
-- **Canva Pro** — Bulk Create feature turns spreadsheet rows into finished images
-- **Printify** — print-on-demand provider that handles fulfillment and shipping
-- **Tailwind** — schedules pins to Pinterest boards
-- **A 1000 × 1500 px master template** — vertical Pinterest dimension that also works as a product mockup
+Examples I have used:
+- "Done is better than perfect."
+- "Build in public."
+- "Deep work beats shallow noise."
 
-Total monthly cost stays under $20. I do not pay designers or virtual assistants.
+I keep a running spreadsheet of quote candidates. Before I design anything, I check that the phrase is not trademarked and that it fits on a product without needing a disclaimer. I aim for 8 to 12 words maximum. Longer quotes get cramped on mobile screens and hurt click-through rates.
 
-## Step 1: Build the quote spreadsheet
+## Design the pin at Pinterest dimensions
 
-I keep one sheet with four columns:
+Pinterest favors vertical images. I design every pin at 1000 by 1500 pixels, which is a 2:3 aspect ratio. I also export a square version at 1000 by 1000 pixels for board covers, but the vertical pin is the one that drives traffic.
 
-| Quote | Author | Category | Design Style |
-|-------|--------|----------|--------------|
-| "Discipline equals freedom." | Jocko Willink | Fitness | Bold sans-serif |
-| "Done is better than perfect." | Sheryl Sandberg | Productivity | Handwritten script |
+My layout is always the same:
+- Top third: the quote in a bold, readable font. I use one font family only so the design does not look cluttered.
+- Middle third: empty space or a subtle texture. This keeps the quote from competing with the product image below.
+- Bottom third: a product mockup showing the quote on a t-shirt, mug, or poster.
 
-I source quotes from public-domain material or write original short lines. I never use lyrics, movie lines, or trademarked phrases because automation cannot catch a copyright strike, and one takedown can freeze an entire store.
+I use Canva for the layout because I can save the file as a template and swap the quote text in under five minutes. For mockups, I use Placeit or the free mockup generator inside my print-on-demand account. I never use a plain white background for the product shot; it blends into Pinterest's white interface and gets scrolled past.
 
-A batch usually holds 50 to 100 quotes. That is enough to keep a merch store stocked for a month without touching the design file again.
+## Connect the pin to automated fulfillment
 
-## Step 2: Create the master template
+I use print-on-demand so I never stock shirts or mugs. My setup is:
 
-In Canva, I build one layout with:
+1. Design uploaded to Printful or Printify.
+2. Product listed on Etsy or Shopify with a 20 to 30 percent markup over base cost.
+3. Pinterest pin created with the direct product link as the destination URL.
+4. Pin saved to a relevant board with a keyword-rich description.
 
-- A background color or subtle texture
-- Two text boxes: one for the quote, one for the attribution
-- My brand hex codes locked in the brand kit
-- A placeholder area at the bottom where the product mockup will sit
+When someone clicks the pin, they land on the product page. If they buy, the print provider handles printing, shipping, and returns. I only intervene if a customer messages me about a sizing issue.
 
-I set the page size to 1000 × 1500 pixels. This vertical ratio performs well on Pinterest and transfers cleanly to t-shirt, tote, and poster mockups.
+## Numbers I track
 
-## Step 3: Bulk-generate the images
+I look at three metrics to decide if a quote design is worth scaling:
+- Pin click-through rate: I want at least 0.5 percent. Below that, I change the quote or the mockup image.
+- Product page conversion: I expect 2 to 4 percent of pin visitors to buy. If it is lower, the price is too high or the mockup does not match the pin.
+- Profit per sale: I target $12 to $18 net profit per item after base cost and platform fees.
 
-Canva’s Bulk Create tool lets me connect the Google Sheet to the template. I map the Quote column to the quote text box and the Author column to the attribution box. Clicking generate produces 50 individual PNG files in under two minutes.
+I batch-create pins in groups of ten. I save them as drafts, then schedule them to go out over the next few weeks so I am not uploading manually every day.
 
-I review the output quickly. Long quotes sometimes wrap awkwardly, so I shorten anything over 60 characters before running the batch. That editing step takes about ten minutes per 50 designs.
+## One honest limitation
 
-## Step 4: Upload to print-on-demand
-
-I export the PNGs and upload them to Printify using their CSV importer. Each design gets assigned to three products:
-
-- Unisex cotton t-shirt
-- Canvas tote bag
-- Matte poster
-
-I set a 30 percent markup on base cost. For example, if a shirt costs $12.50 to produce, I list it at $16.25. That margin covers ad spend if I ever run promoted pins, but I rely on organic Pinterest traffic first.
-
-## Step 5: Turn designs into Pinterest pins
-
-I take the same 1000 × 1500 images and use them as pin assets. In Tailwind, I create a board per category—Fitness, Productivity, Minimalism—and schedule three pins per design across different boards.
-
-Each pin description follows this format:
-
-- First sentence: the quote in quotation marks
-- Second sentence: who said it
+The trade-off is margin. Because print-on-demand handles fulfillment, I keep only a small slice of each sale. I make money on volume, not on high per-item profit, so I need consistent Pinterest

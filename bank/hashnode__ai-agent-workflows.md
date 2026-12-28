@@ -1,54 +1,44 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: A Practical Framework
+# Building AI Agent Workflows That Run Without Supervision
 
-I spent three months debugging a workflow that kept looping between two tools because the LLM couldn't decide when to stop. That failure taught me what actually matters in AI agent workflows: not the model you pick, but the guardrails around it.
+The first agent I built ran for forty minutes and burned through twenty dollars in API credits before I manually killed the process. It was supposed to summarize three research papers and email me the key findings. Instead, it kept re-reading the same PDF, hallucinating citation numbers, and spawning new sub-tasks with no exit condition. I learned that an agent without a rigid workflow is just an expensive loop.
 
-Here is the framework I use to build agent workflows that run without constant supervision.
+Over the years I have moved away from treating agents as autonomous geniuses and started treating them as state machines with language models as the decision nodes. Here is the pattern I use, the tools I wire together, and the one trade-off I accept every time.
 
 ## What I mean by an agent workflow
 
-An agent workflow is a sequence where a large language model decides which tools to call, in what order, and whether the result is good enough to finish. Unlike a static script, the path changes based on the input. Unlike a fully autonomous bot, it operates inside hard boundaries I set.
+A single prompt is a request. A workflow is a sequence of bounded requests where each step can read the output of the previous step, decide whether to continue, and write to shared memory. I build workflows, not free-roaming agents, because workflows have start conditions, end conditions, and failure modes I can test.
 
-## The four blocks I always include
+My standard pattern has four nodes:
 
-Every agent workflow I build has these four components:
+1. **Classifier** — Reads the input and assigns it a category. Temperature set to 0. Max 200 tokens.
+2. **Planner** — Breaks the category into a numbered list of tool calls. Max 5 steps.
+3. **Executor** — Runs the tools one at a time. Each tool has a 30-second timeout and a maximum of 2 retries.
+4. **Validator** — Checks the final result against a hard rule set. If it fails, the workflow routes back to the planner with the error message appended.
 
-1. **Input parser** – Cleans and validates the trigger before it reaches the model.
-2. **Reasoning loop** – The LLM selects a tool, executes it, reads the output, and decides the next step.
-3. **Output validator** – Checks the final result against a schema or confidence threshold before passing it downstream.
-4. **Memory store** – Saves context so the agent can reference previous steps without re-reading everything.
+If the validator passes, the workflow writes to a database or sends an email. If it fails after three total loops, it escalates to a human inbox.
 
-## A concrete example: research brief generator
+## A concrete example: invoice triage
 
-I built a workflow that takes a topic, researches it, and produces a short brief with citations. Here are the exact steps:
+I run this workflow to process incoming vendor invoices. It replaces a manual copy-paste job that used to take about fifteen minutes per document.
 
-1. **Trigger**: A new row appears in a spreadsheet with a topic and a deadline.
-2. **Decomposition**: The LLM breaks the topic into exactly three sub-questions.
-3. **Search**: For each sub-question, the agent calls a web search tool. I cap this at three tool calls per sub-question to prevent runaway loops.
-4. **Extraction**: The agent scrapes the top two results and pulls out claims with URLs.
-5. **Validation**: A separate checker verifies that each claim has a URL and that no claim appears without a source. If confidence is below 0.8, the agent retries the search once.
-6. **Synthesis**: The LLM writes a 200-word brief and appends citations.
-7. **Delivery**: The brief is saved to a database and an email is drafted—but not sent—until I click approve.
+**Step 1: Ingest.** A PDF lands in a cloud storage bucket. A trigger extracts the raw text using a PDF parser and drops it into a Redis key with a 24-hour TTL.
 
-I set a 45-second timeout per tool call and a maximum of five reasoning loops. If the agent hits either limit, it stops and flags the item for manual review.
+**Step 2: Classify.** The classifier reads the first 2,000 characters and outputs one of: `utility`, `software`, `contractor`, or `unclear`.
 
-## Tools in my stack
+**Step 3: Extract.** Based on the class, the planner selects a specific extraction prompt. For `software` invoices, it asks for vendor name, license count, renewal date, and total amount. For `contractor` invoices, it asks for hours worked, rate, and project code.
 
-- **Orchestration**: LangChain or CrewAI, depending on whether I need sequential or hierarchical task flow.
-- **Vector storage**: Pinecone for storing retrieved documents so the agent can reference them across loops.
-- **Model**: A large language model with function-calling support.
-- **Triggers and glue**: n8n for connecting spreadsheets, email, and databases without writing custom webhooks for every integration.
-- **Validation**: Pydantic schemas to enforce output structure.
+**Step 4: Match.** The executor queries an internal PostgreSQL table of approved vendors and open purchase orders. If the vendor is not in the table, it flags the record for manual review instead of guessing.
 
-## Error handling and human-in-the-loop
+**Step 5: Draft.** If the match succeeds, the executor drafts an email to the accounts payable mailbox with the extracted fields pre-filled. The validator checks that the total amount matches the purchase order within a 2 percent tolerance. If it does not, the workflow pauses and sends a Slack notification to the finance lead.
 
-Agents fail in predictable ways: they hallucinate tool arguments, get stuck in loops, or return output that looks right but is empty. I handle this with three rules:
+The whole thing usually completes in under 90 seconds and costs roughly eight to twelve cents in API tokens per invoice.
 
-- **Max retries**: No tool is called more than three times for the same sub-task.
-- **Schema enforcement**: If the LLM output does not match the expected JSON schema, the workflow routes to a fallback handler instead of crashing.
-- **Manual approval**: Any action that sends email, writes to a production database, or charges a payment requires a human click before execution.
+## The stack I actually use
 
-## The honest trade-off
+I do not chase the newest framework. I use tools with observable state and retry logic.
 
-The biggest limitation is cost and latency. Every reasoning step calls the model, and every tool call adds seconds. A complex research task can cost several dollars and take minutes to complete. I only use agent workflows for tasks where a deterministic script would fail because the steps are not
+- **Orchestration:** LangGraph or CrewAI when I need Python control; n8n when I want a visual trigger from email or webhooks.
+- **Models:** One small, cheap model for classification (temperature 0), one larger model for extraction and drafting (temperature 0.3).
+- **Memory:** Redis for short-term workflow state; a
