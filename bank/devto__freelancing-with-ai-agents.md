@@ -2,61 +2,51 @@
 
 # How I Freelance Using AI Agents
 
-The first client I billed for agent work paid me $600 to build a lead-qualification workflow. It read incoming form submissions, searched the company website, and wrote a short summary with a recommended next step. I spent about six hours on it, and the client still uses it months later.
+I built my first AI agent to handle client intake because I was tired of spending Monday mornings copying form responses into a spreadsheet. That was three years ago, and I have since replaced most of my freelance admin work with a small stack of agents that draft proposals, schedule follow-ups, and generate project briefs. I still do the creative work myself, but the agents handle the repetitive coordination that used to eat half my week.
 
-That project changed how I price freelance work. Instead of selling hours, I sell outcomes handled by an agent I configure once and maintain occasionally.
+## What I mean by an AI agent
 
-## What I mean by an agent
+I do not mean a chatbot that answers questions. I mean a system that receives an input, decides on a sequence of steps, and executes them across different tools without me clicking through each one. For example, when a new client submits a project form, my agent reads the brief, extracts the scope and budget, drafts a proposal based on my templates, creates a folder in Google Drive, adds a row to my tracking sheet, and sends me a Slack message asking for approval before anything goes to the client.
 
-I do not mean a chatbot that greets visitors on a website. I mean a workflow that takes an input, reasons through steps, calls external tools, and delivers a result without me clicking buttons in between.
+## My current stack
 
-A typical agent I build follows this pattern:
+These are the specific tools I use together. The brands may change, but the pattern stays the same.
 
-1. Trigger: webhook, email, or scheduled check
-2. Reasoning: an LLM decides what to do next
-3. Action: search, database write, API call, or document generation
-4. Review: a human approves or the result goes straight to the client
-5. Output: Slack message, email draft, CRM entry, or PDF
+- **n8n** for workflow automation and connecting apps
+- **OpenAI API** for language generation and structured extraction
+- **CrewAI** for defining agent roles and task sequences
+- **Airtable** as a lightweight client database
+- **Stripe** for invoicing and payment links
+- **Slack** for internal notifications and approvals
 
-## My stack
+I run the workflow on a small VPS that costs about $20 per month. The API usage adds another $40 to $80 per month depending on volume.
 
-I keep the toolbox small so I do not spend more time maintaining infrastructure than building for clients.
+## A typical client onboarding flow
 
-- **n8n**: workflow orchestration, self-hosted on a $6 per month VPS
-- **OpenAI API**: GPT-4o-mini for cheap classification, GPT-4o for complex reasoning
-- **Serper.dev**: web search inside agent steps
-- **Supabase**: memory and state storage between runs
-- **Typeform or Google Forms**: intake triggers
-- **Slack or Gmail**: delivery channels
+Here is the exact sequence I follow now:
 
-Total monthly infrastructure cost for my own setup is under $30. Client-specific API usage is billed separately or baked into the monthly retainer.
+1. A client fills out a Typeform with their project details, timeline, and budget.
+2. Typeform sends the submission to n8n via webhook.
+3. An agent parses the response and classifies the project type: copywriting, web development, or consulting.
+4. Based on the classification, the agent pulls the correct proposal template from Airtable and fills in the client-specific details.
+5. The agent generates a Stripe payment link for the deposit amount.
+6. Everything lands in a Slack channel where I review the draft proposal and the deposit link.
+7. If I approve, the agent sends the proposal email from my address and creates the project folder. If I reject, it flags the submission for manual rewrite.
 
-## A concrete example
+This process takes me about ten minutes per client, including review time. It used to take me two hours.
 
-A marketing consultant receives about 60 inbound inquiries per month. A virtual assistant was spending five hours weekly copying details into a spreadsheet, checking the prospect’s website, and drafting a first email.
+## Numbers from my practice
 
-I built an agent that:
+- I manage eight to twelve active clients at a time.
+- My project fees range from $1,200 to $4,500 depending on scope.
+- Before agents, I spent roughly six hours per week on admin. Now I spend about forty-five minutes.
+- My proposal turnaround time dropped from two business days to under four hours.
+- The initial setup of the agent workflow took me about forty hours of trial and error.
 
-1. Watches the form submission webhook
-2. Extracts name, company, and budget range
-3. Searches the company domain via Serper.dev
-4. Writes a personalized outreach draft based on what it finds
-5. Posts the draft to a Slack channel for human approval
-6. Logs the lead and outcome to Supabase
+## One honest limitation
 
-The client paid $1,200 upfront for the build and $300 per month for maintenance and prompt tuning. My build time was roughly 18 hours over two weeks. The effective build rate was about $66 per hour, plus recurring revenue that requires only an hour or two of attention each month.
+The biggest trade-off is that I never let an agent send client-facing messages without my review. Agents draft quickly, but they can invent deliverables I never agreed to or misquote a client’s budget. I have caught an agent promising a two-week turnaround when my actual capacity was four weeks. Because of that, every email, proposal, and invoice still passes through my inbox before it leaves my system. The agent saves me time, but it does not remove my responsibility for accuracy.
 
-## Steps to get started
+## Why this works for freelancing
 
-1. **Pick one repetitive task** with clear inputs and outputs. Lead qualification, invoice parsing, and content summarization are good starting points.
-2. **Map it as a flowchart**: trigger, think, act, review, output. Write down where a human must approve and where the agent can act alone.
-3. **Build the reasoning step first**. Use a single prompt saved in a version-controlled text file. Test it with 10 real examples before connecting any tools.
-4. **Add one tool at a time**. Search, then database, then email. Do not wire everything together on day one.
-5. **Set a hard cost ceiling**. I tell clients that agent runs cost roughly $0.02 to $0.15 per execution in API fees, depending on volume and model choice. That prevents surprise bills.
-
-## Pricing and packaging
-
-I offer three packages:
-
-- **Starter build**: $800–$1,500 for a single-agent workflow with one trigger and one output channel.
-- **Multi-step
+Freelancing is a service business, which means reputation and speed matter. Clients do not care whether a human or an agent drafted the initial scope document, as long as the final work is good and the communication is clear. Using agents lets me take on more

@@ -50,11 +50,11 @@
   "last_commit": "4c0650e0dcd96f34f0693e4f5be4e309a9699ffb",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Scientists found the missing nutrients bees need, boosting colonies up to 15x",
+    "topic": "Draft law sets out AI growth provisions - China Daily",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "devto",
     "used_by": [
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -129,7 +129,8 @@
     "ai-is-making-recruiters-return-to-old-talent-hunting-ways-th": 1798489238.8601236,
     "us-launches-airstrikes-on-cuba": 1798488585.7540624,
     "marketing-technology-is-ready-for-agents-marketing-organizat": 1798488916.081745,
-    "scientists-found-the-missing-nutrients-bees-need-boosting-co": 1798489621.6270883
+    "scientists-found-the-missing-nutrients-bees-need-boosting-co": 1798489621.6270883,
+    "draft-law-sets-out-ai-growth-provisions-china-daily": 1798490322.8571513
   },
   "warmup": {
     "last_run": "2026-12-28 20:29",
