@@ -1,31 +1,76 @@
 # Developer productivity with AI
 
-# How I Use AI to Ship Code Faster
+# AI in My Daily Developer Workflow: What Actually Saves Time
 
-I stare at a blank service file and type the same boilerplate I have written a dozen times: imports, interface definitions, error handling wrappers, and response types. It is tedious, and I know I am not the only developer who resents it.
+I used to spend forty minutes writing unit tests for a new API endpoint. Now I spend ten. The difference isn't magic; it's a repeatable process for handing off the right chunks of work to an AI coding assistant while keeping final approval in my own hands.
 
-I started using AI coding assistants to remove that friction. My current setup pairs a local IDE extension with a chat-based model for larger architecture questions. I do not treat either one as an autopilot. I treat them as a very fast junior developer who needs constant supervision.
+Here is the setup I use, the specific steps I follow, and the one trade-off I accept.
 
-Here is the workflow that actually moves the needle for me.
+## The tools I keep open
 
-## 1. Boilerplate and scaffolding
+I run three tools side by side during a normal workday:
 
-When I spin up a new API endpoint, I describe the contract in plain English and ask the assistant to generate the handler, the validation schema, and the database query. I used to spend twenty minutes wiring up the same folder structure and type definitions. Now I spend two minutes reviewing what the AI produced and tweaking the field names to match our domain language.
+- **GitHub Copilot** for inline completions in my editor
+- **Cursor** for multi-file refactoring and chat-based exploration
+- **Ollama** running a local code model when I need to paste proprietary logic I don't want leaving my machine
 
-## 2. Regular expressions and string parsing
+I do not use every tool for every task. Copilot handles the small stuff; Cursor handles structural changes; Ollama handles sensitive code.
 
-I stopped memorizing regex syntax. I paste a sample string into the chat window, describe the pattern I need, and ask for a regex with an explanation. A task that used to take me fifteen minutes of trial and error now takes about sixty seconds, plus another minute to verify the matches.
+## Step 1: Reduce autocomplete noise
 
-## 3. Unit tests for edge cases
+Inline suggestions can break concentration if they fire constantly. I changed my editor setting so completions only appear after I stop typing for 300 milliseconds. That small delay cut my accidental tab-accepts by roughly half and forced me to read each suggestion before accepting it.
 
-I write the happy path myself. Then I paste my function into the chat and ask for test cases covering null inputs, empty arrays, invalid types, and boundary values. I copy the generated tests into my test file, run them, and fix the ones that fail because of assumptions the AI made about my environment. This has helped me add test coverage to modules that had gone untouched for months.
+When I do accept a block, I read it line by line. AI-generated code often looks correct at a glance but imports a library I do not use or catches the wrong exception type.
 
-## 4. Explaining legacy code
+## Step 2: Write boilerplate with a template, not a blank chat
 
-When I inherit a file with no comments and unclear variable names, I paste the function into the chat and ask for a plain-language summary of what it does, what it returns, and where it might fail. I do not trust the summary blindly, but it gives me a starting point for reading the actual code more critically.
+For a new feature, I start with a prompt I save in a snippet manager:
 
-## The trade-off
+```
+Create a [framework] route handler for POST /[resource].
+Requirements:
+- Validate request body against this schema: [paste schema]
+- Return 400 with field-specific errors on validation failure
+- Call service layer function [name]
+- Return 201 with the created resource ID
+- Add JSDoc comments
+```
 
-The code an AI writes looks correct until it runs in production. It often handles the obvious cases and misses the subtle ones—off-by-one errors, unhandled promise rejections, or security assumptions that do not match our infrastructure. I have merged AI-generated snippets that passed local tests but broke under load because the assistant did not know our database connection pool limits. I now treat every AI suggestion as code I wrote myself and am personally responsible for, which means I still read it, test it, and refactor it before it ships.
+Pasting the schema into the prompt matters. Without it, the AI invents field names and I spend more time fixing its assumptions than writing the code from scratch.
 
-If you are already using version control and writing tests, adding AI to the loop can cut routine implementation time by roughly a third. If you are not doing those things, AI will only help you ship broken code faster.
+The output usually gives me 30 to 40 lines of usable code. I paste it into a new file, run the linter, and adjust variable names to match my project's conventions.
+
+## Step 3: Refactor legacy functions in small bites
+
+I do not ask the AI to refactor an entire 600-line file at once. The context window fills up, and the output starts dropping lines or hallucinating function signatures.
+
+Instead, I isolate one function, copy it into the chat, and ask:
+
+```
+Extract the input validation from this function into a standalone function named validateInput.
+Keep all existing error messages exactly the same.
+Do not change the public API of the original function.
+Return only the refactored code and a short diff summary.
+```
+
+I review the returned diff, run the existing tests for that module, and only then replace the original code. If the function has side effects, I write a failing test first, refactor, then confirm the test still fails in the expected way before I consider the refactor complete.
+
+## Step 4: Generate tests after the feature works
+
+I write the feature code first, then ask the AI to generate tests. This prevents the AI from designing my API for me based on test assumptions.
+
+My standard test prompt:
+
+```
+Write unit tests for the function [name] in [file].
+Cover these cases:
+1. Valid input returns expected output
+2. Missing required field returns error
+3. Invalid data type returns error
+4. Boundary value at minimum limit
+5. Boundary value at maximum limit
+
+Use [testing framework] and [mocking library if applicable].
+```
+
+The AI typically produces five to eight test cases. I run them, delete any that test behavior I do not actually want, and keep the rest.
