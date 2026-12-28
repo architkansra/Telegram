@@ -1,50 +1,44 @@
 # AI agent workflows
 
-**Designing Efficient AI Agent Workflows**
-=====
+# Building AI Agent Workflows That Run Without Supervision
 
-As I've delved deeper into the world of artificial intelligence, I've come to realize the significance of designing efficient workflows for AI agents. A well-crafted workflow can significantly enhance an AI agent's performance, reliability, and scalability. In this article, I'll share my experiences and insights on creating effective AI agent workflows, highlighting best practices, tools, and trade-offs.
+The first agent I built ran for forty minutes and burned through twenty dollars in API credits before I manually killed the process. It was supposed to summarize three research papers and email me the key findings. Instead, it kept re-reading the same PDF, hallucinating citation numbers, and spawning new sub-tasks with no exit condition. I learned that an agent without a rigid workflow is just an expensive loop.
 
-**Understanding AI Agent Workflows**
------------------------------------
+Over the years I have moved away from treating agents as autonomous geniuses and started treating them as state machines with language models as the decision nodes. Here is the pattern I use, the tools I wire together, and the one trade-off I accept every time.
 
-An AI agent workflow consists of a series of tasks, processes, and decision-making mechanisms. The workflow enables the AI agent to collect data, perform computations, and take actions based on its objectives and constraints. A well-designed workflow should balance complexity with simplicity, ensuring the AI agent can efficiently process data and adapt to changing environments.
+## What I mean by an agent workflow
 
-**Components of an AI Agent Workflow**
---------------------------------------
+A single prompt is a request. A workflow is a sequence of bounded requests where each step can read the output of the previous step, decide whether to continue, and write to shared memory. I build workflows, not free-roaming agents, because workflows have start conditions, end conditions, and failure modes I can test.
 
-A typical AI agent workflow includes the following components:
+My standard pattern has four nodes:
 
-1. **Data Ingestion**: Collecting and processing data from various sources, such as sensors, APIs, or databases.
-2. **Data Preprocessing**: Cleaning, transforming, and preparing data for further analysis or processing.
-3. **Model Training**: Training machine learning models on preprocessed data to enable prediction or classification.
-4. **Model Deployment**: Deploying trained models in production environments, such as containers or serverless functions.
-5. **Monitoring and Maintenance**: Continuously monitoring and updating the AI agent workflow to ensure optimal performance and adapt to changing environments.
+1. **Classifier** — Reads the input and assigns it a category. Temperature set to 0. Max 200 tokens.
+2. **Planner** — Breaks the category into a numbered list of tool calls. Max 5 steps.
+3. **Executor** — Runs the tools one at a time. Each tool has a 30-second timeout and a maximum of 2 retries.
+4. **Validator** — Checks the final result against a hard rule set. If it fails, the workflow routes back to the planner with the error message appended.
 
-**Tools for Building AI Agent Workflows**
------------------------------------------
+If the validator passes, the workflow writes to a database or sends an email. If it fails after three total loops, it escalates to a human inbox.
 
-Several tools and frameworks can help you design and implement efficient AI agent workflows. Some popular options include:
+## A concrete example: invoice triage
 
-1. **Apache Airflow**: A workflow management platform that enables users to design, schedule, and monitor workflows.
-2. **AWS Step Functions**: A serverless workflow service that allows developers to build and manage complex workflows.
-3. **Google Cloud Dataflow**: A fully managed service for building and managing data pipelines and workflows.
+I run this workflow to process incoming vendor invoices. It replaces a manual copy-paste job that used to take about fifteen minutes per document.
 
-**Best Practices for Designing AI Agent Workflows**
---
+**Step 1: Ingest.** A PDF lands in a cloud storage bucket. A trigger extracts the raw text using a PDF parser and drops it into a Redis key with a 24-hour TTL.
 
-To create efficient AI agent workflows, consider the following best practices:
+**Step 2: Classify.** The classifier reads the first 2,000 characters and outputs one of: `utility`, `software`, `contractor`, or `unclear`.
 
-1. **Keep it Simple**: Avoid over-engineering workflows; focus on simplicity and maintainability.
-2. **Use Modular Design**: Break down complex workflows into smaller, modular components for easier maintenance and updates.
-3. **Monitor and Optimize**: Continuously monitor and optimize workflows to ensure optimal performance and adapt to changing environments.
+**Step 3: Extract.** Based on the class, the planner selects a specific extraction prompt. For `software` invoices, it asks for vendor name, license count, renewal date, and total amount. For `contractor` invoices, it asks for hours worked, rate, and project code.
 
-**Limitation and Trade-off**
----------------------------
+**Step 4: Match.** The executor queries an internal PostgreSQL table of approved vendors and open purchase orders. If the vendor is not in the table, it flags the record for manual review instead of guessing.
 
-While designing efficient AI agent workflows is crucial, there's a trade-off between complexity and simplicity. As workflows become more complex, they can become harder to maintain and understand. To mitigate this, use modular design, automate testing and deployment, and prioritize simplicity.
+**Step 5: Draft.** If the match succeeds, the executor drafts an email to the accounts payable mailbox with the extracted fields pre-filled. The validator checks that the total amount matches the purchase order within a 2 percent tolerance. If it does not, the workflow pauses and sends a Slack notification to the finance lead.
 
-**Conclusion**
-----------
+The whole thing usually completes in under 90 seconds and costs roughly eight to twelve cents in API tokens per invoice.
 
-Designing efficient AI agent workflows is essential for optimizing performance, reliability, and scalability. By understanding the components of a workflow, using the right tools, and following best practices, you can create workflows that can adapt to changing environments and deliver optimal results. Remember to strike a balance between complexity and simplicity, and don't be afraid to revisit and refine your workflow as needed.
+## The stack I actually use
+
+I do not chase the newest framework. I use tools with observable state and retry logic.
+
+- **Orchestration:** LangGraph or CrewAI when I need Python control; n8n when I want a visual trigger from email or webhooks.
+- **Models:** One small, cheap model for classification (temperature 0), one larger model for extraction and drafting (temperature 0.3).
+- **Memory:** Redis for short-term workflow state; a
