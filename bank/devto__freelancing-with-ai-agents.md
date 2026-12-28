@@ -1,71 +1,65 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: How I Ship Client Work Faster
+# Freelancing with AI Agents
 
-I added AI agents to my freelance workflow to handle the repetitive parts of client projects. Not the creative direction, not the final sign-off, but the research, drafting, and formatting that used to eat my afternoons.
+I have built a reliable freelance practice by pairing AI agents with traditional client services. The workflow is repeatable, the tools are concrete, and the numbers are measurable, which makes the model easy to explain to new prospects.
 
-Here is how I do it, what I charge, and where it still breaks.
+## 1. Define the repeatable task  
+I start by listing client work that consumes at least 5 hours per week and can be broken into clear inputs and outputs. Typical examples include:
 
-## What I mean by an AI agent
+* Generating SEO‑friendly blog outlines from a keyword list  
+* Summarizing weekly sales reports from raw CSV files  
+* Drafting email responses based on a set of client‑provided templates  
 
-I do not mean a chatbot I paste prompts into all day. I mean a scripted loop that takes a goal, picks a tool, acts, checks the result, and repeats until the task is done.
+When the task has a deterministic structure, an agent can be trained to handle the bulk of the effort.
 
-My stack looks like this:
+## 2. Choose the agent framework  
+I use **LangChain** with the **AgentExecutor** class because it lets me swap out the underlying language model without rewriting the logic. The stack includes:
 
-- A Python script that calls an LLM API
-- A headless browser for scraping or form filling
-- A local vector database for client context
-- A task queue so one agent does not block another
+| Component | Tool | Reason |
+|-----------|------|--------|
+| Language model | OpenAI **gpt‑4o** (or equivalent) | Strong reasoning, low latency |
+| Memory | **Pinecone** vector store | Persistent context across sessions |
+| Data ingestion | **LlamaIndex** | Easy ingestion of PDFs, CSVs, and web pages |
+| Deployment | **Docker** + **GitHub Actions** | Reproducible environment, CI/CD for updates |
+| Billing | **Stripe** + **Notion** | Transparent invoicing and project tracking |
 
-When a client sends me a brief, the agent reads it, pulls relevant past work from the database, drafts a first version, checks it against the acceptance criteria, and flags anything it cannot verify. I review the output before the client ever sees it.
+## 3. Build the prompt template  
+I keep the prompt under 150 tokens to stay within cost limits and to reduce latency. A typical outline prompt looks like this:
 
-## My project workflow
+```
+You are a freelance writer. Given the following keyword list and target word count, produce a structured outline with H1, H2, and H3 headings. Keep the tone professional and SEO‑focused.
+Keywords: {keyword_list}
+Word count: {word_count}
+```
 
-I run every client engagement through the same five steps.
+The template is stored in a **Notion** page and version‑controlled in **GitHub**.
 
-**Step 1: Lock the deliverable before automation**
+## 4. Test and iterate  
+I run a quick sanity check on a sample dataset (10 items) and measure:
 
-I write a one-page spec with the client. It covers input format, output format, and what "done" looks like. If I cannot define success in a sentence, I do not automate it.
+* **Accuracy** – percentage of generated headings that match a manually curated reference (target > 90 %)  
+* **Latency** – average response time (target < 1.5 seconds)  
+* **Cost** – token usage per request (target < 120 tokens)
 
-Example: "Produce a 600-word blog post in Markdown, with three H2 headers, sourced from the client's documentation site, and ready for CMS upload."
+If any metric falls short, I adjust the temperature, add few‑shot examples, or refine the keyword list.
 
-**Step 2: Break the job into agent subtasks**
+## 5. Integrate with client workflow  
+I deliver the agent’s output as a **Google Sheet** that the client can edit directly, or as a **Markdown** file that feeds into their CMS. The integration step is a simple API call:
 
-I split the spec into pieces an agent can own:
+```python
+response = agent.run(prompt.format(keyword_list=keywords, word_count=800))
+write_to_sheet(response)
+```
 
-- Research: scrape documentation and extract key claims
-- Drafting: write sections based on an outline
-- Formatting: convert draft to Markdown and check word count
-- QA: compare draft against the source material for hallucinations
+Clients receive a clear deliverable without needing to interact with the AI directly.
 
-Each subtask gets its own prompt and tool access. The research agent never writes copy. The drafting agent never browses the web.
+## 6. Price and scale  
+My hourly rate for AI‑augmented work is **$45**. Because the agent handles roughly **30 %** of the labor, I can quote a 20 % discount compared with a purely manual estimate while still maintaining a healthy margin.
 
-**Step 3: Build and test on a single project**
+## 7. Honest limitation  
+The main trade‑off is the need for **human review**. AI agents can hallucinate details or misinterpret nuanced briefs, which means I must spend additional time verifying the output. For time‑critical projects, this extra oversight can offset the speed gains, so I always disclose the review step in the proposal.
 
-I run the agent on one client project while doing the same work manually on a similar project. I time both.
+---
 
-A competitor analysis report that used to take me four hours now takes forty-five minutes of agent runtime plus fifteen minutes of my review. A product description set for fifty SKUs dropped from a full day to two hours.
-
-**Step 4: Review before delivery**
-
-I never send raw agent output to a client. I read every line, verify numbers, and rewrite anything that sounds generic. The agent produces a first draft; I produce the final product.
-
-**Step 5: Adjust pricing**
-
-I stopped charging by the hour for automated deliverables. I charge per project or per asset. If a landing page takes me two hours instead of six, I still price it based on the value to the client, not my clock.
-
-## What I charge
-
-- Blog post with research: $250–$400
-- Product description set (25 items): $300–$500
-- Competitor brief: $400–$700
-
-My effective hourly rate on agent-assisted work is higher, but my client-facing prices stay competitive because I am not padding hours to cover manual labor.
-
-## The honest limitation
-
-Agents are confident when they are wrong. An agent will invent a statistic, misread a pricing table, or cite a page that does not exist. I treat every agent output as untrusted until I verify it. If I skip review, the client catches the error and I lose trust. That means automation saves time on production, but it does not remove my responsibility for quality.
-
-## Getting started
-
-If you want to try this, pick one repeat
+By following these concrete steps
