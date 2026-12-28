@@ -50,16 +50,14 @@
   "last_commit": "c5fcd9b76303bb54e31a1d87511731ddb2c7c579",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "How AI personalizes memory games for dementia care - EY",
+    "topic": "Can a word-guessing game keep AI under control? - TechCrunch",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "devto",
     "used_by": [
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "12-000-month-revenue-boost-from-a-2026-gemini-agent-automati": 1798412895.0311837,
-    "amid-ai-use-workers-also-honing-human-value-china-daily": 1798413002.0663023,
     "amid-ai-use-workers-also-honing-human-value-china-daily-glob": 1798413538.8523865,
     "dev-pet-corner-12-show-us-your-pets-discuss": 1798413781.3293877,
     "yes-december-has-32-days-no-javascript-isn-t-broken-javascri": 1798415380.364592,
@@ -122,7 +120,8 @@
     "linux-man-pages-are-no-longer-maintained-due-to-lack-of-fund": 1798496936.1633577,
     "the-third-cup-uneventful-days-discuss": 1798497254.4283516,
     "us-ai-compute-to-more-than-quintuple-by-2028-the-daily-spark": 1798498913.1454287,
-    "how-ai-personalizes-memory-games-for-dementia-care-ey": 1798499161.3126476
+    "how-ai-personalizes-memory-games-for-dementia-care-ey": 1798499161.3126476,
+    "can-a-word-guessing-game-keep-ai-under-control-techcrunch": 1798499588.11792
   },
   "warmup": {
     "last_run": "2026-12-28 23:10",
