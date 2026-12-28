@@ -1,5 +1,3 @@
-{"type": "gate_reject", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "final gate reject (topic: Trying to Get Hired While AI Writes the Code? [codenewbie]) - post BLOCK", "ts": "2026-12-28T17:52:23Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Trying to Get Hired While AI Writes the Code? [cod", "ts": "2026-12-28T17:52:23Z"}
 {"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-28T17:52:23Z"}
 {"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-28T17:52:23Z"}
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-28T17:52:23Z"}
@@ -398,3 +396,5 @@
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-28T21:08:38Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-28T21:09:06Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-28T21:09:06Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-28T21:09:37Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-28T21:09:37Z"}

@@ -1,15 +1,56 @@
 # AI tools for passive income
 
-# AI Tools That Build Passive Income Streams
+# How I Use AI Tools to Build Passive Income Streams
 
-I've built three passive income streams using AI tools that require minimal ongoing effort after initial setup. These aren't get-rich-quick schemes but sustainable systems that generate consistent revenue with under 5 hours of weekly maintenance.
+I run a small portfolio of digital products and content sites that generate revenue while I sleep. None of it happened overnight, and none of it is fully automatic. What changed for me was adding specific AI tools to a repeatable production workflow. Below is exactly what I use, how I price it, and where the system breaks down.
 
-My first stream uses Jasper for automated blog content. I feed it 10 seed keywords (like "sustainable gardening tips") and it generates 500-word articles. I then use SurferSEO to optimize each piece for search rankings. This combo creates affiliate revenue through display ads and product links. Monthly earnings hover around $800, with the only recurring task being 2 hours to review content quality and adjust keywords.
+## 1. Niche content sites with AI-assisted writing
 
-For digital products, I leverage Pictory to transform blog posts into short-form video content. I take one 1,500-word article and generate 8 social media clips using its AI script-to-video feature. These clips drive traffic to a Gumroad store where I sell $47 "quick start" guides. The system runs autonomously: Pictory handles video creation, Gumroad processes payments, and I only spend 3 hours monthly to monitor conversion rates. This stream earns $320 monthly with near-zero active work.
+I operate two niche blogs in the home-organization and personal-finance spaces. I do not publish raw AI output. My process looks like this:
 
-My third income source involves Descript for automated podcast transcription. I upload raw audio recordings, and its Overdub feature creates clean transcripts that I repurpose into 500-word summaries. These summaries get distributed via Amazon KDP as low-content books. I've published 12 titles with minimal marketing, generating $190 monthly in royalties. The trade-off? Initial setup took 15 hours to configure workflows, and I must manually verify transcript accuracy for niche topics like "retro computer repair" where AI sometimes mishears technical terms.
+- I research keywords using Ahrefs and look for terms with at least 500 monthly searches and a keyword difficulty under 25.
+- I draft an outline in Notion, then feed it to an LLM to generate a 1,200-word first draft.
+- I rewrite every paragraph, add my own product screenshots, and insert affiliate links where relevant.
+- I publish one article per week per site.
 
-All three streams share a critical limitation: they require upfront content creation. Generating the initial 10 blog posts or 12 book summaries demanded 40+ hours of work. But once live, each system operates independently with less than 5 hours of weekly oversight. The real passive income comes from compounding - as older content ranks higher in search results or books accumulate reviews, earnings grow without additional effort.
+Each site earns through affiliate commissions and display ads. Combined, they bring in roughly $600 to $900 per month. The articles I wrote twelve months ago still earn money, which is the passive part. The active part is the editing and promotion I do before publishing.
 
-These tools work because they handle repetitive tasks: keyword research, transcript processing, and basic optimization. But they can't replace human judgment for nuanced topics. If you're willing to invest the initial time, AI transforms content creation from a time sink into a scalable asset. The quietest passive income streams aren't magic - they're built on disciplined automation.
+## 2. Digital templates sold on marketplaces
+
+I sell Notion templates and Canva social-media kits on Gumroad and Etsy. AI helps me build the assets faster, but I design the structure myself.
+
+- I use Midjourney to generate cover images and mockups, then refine them in Canva.
+- I use an LLM to write the copy inside the templates (goal trackers, budget planners, caption libraries).
+- I price each template between $12 and $29.
+- I list 12 products across both platforms.
+
+My best-selling template is a quarterly budget planner. It sells about 30 copies per month with no additional promotion after the initial listing. Once a product is uploaded, the marketplace handles delivery and payments.
+
+## 3. Faceless video content
+
+I run a YouTube channel that explains software tutorials using stock footage and AI voiceovers. I do not appear on camera.
+
+- I write the script in Google Docs, then clean it up with an LLM for pacing and clarity.
+- I generate the voiceover using ElevenLabs.
+- I edit the video in Descript, cutting filler words and syncing captions.
+- I publish one video every two weeks.
+
+Monetization comes from YouTube AdSense and affiliate links in the description. A video about automating expense tracking continues to earn $40 to $70 per month six months after upload. The library effect means older videos keep paying as long as they remain relevant.
+
+## 4. The automation glue
+
+I connect these pieces with Zapier and Make so I do not move data manually.
+
+- When a customer buys a template on Gumroad, Zapier adds them to my email list in MailerLite and sends a welcome sequence.
+- New blog posts are automatically shared to Twitter and LinkedIn via Make.
+- I use a simple Python script that calls the OpenAI API to summarize long-form articles into social-media captions.
+
+This setup saves me roughly five hours per week of manual copying and posting.
+
+## Honest limitation
+
+The biggest trade-off is that AI-generated content is not truly passive at the start. I spent roughly 200 hours building templates, writing drafts, and configuring automations before the system earned its first dollar. AI speeds up production, but it does not remove the need for quality control, audience research, or ongoing maintenance. If you treat it as a set-and-forget system, revenue will decline as content ages and competition increases.
+
+## What I would do differently
+
+If I were starting over, I would pick one traffic channel
