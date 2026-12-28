@@ -50,15 +50,14 @@
   "last_commit": "4c0650e0dcd96f34f0693e4f5be4e309a9699ffb",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "The Bizarre Wedding Where AI Agents Kissed, Danced and Got Back to Work - WSJ",
+    "topic": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027 - TechCrunch",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
-    "how-i-made-47-000-in-one-week-selling-ai-powered-invoice-tem": 1798410016.294111,
     "automation-tips": 1798410556.3690865,
     "ios-27-3-is-here-apple-says-it-makes-siri-ai-more-useful-mas": 1798410878.0447452,
     "ai-powered-microlearning-platform-that-pays-gig-workers-5-pe": 1798411464.3117945,
@@ -125,7 +124,8 @@
     "once-upon-a-time-in-hollywood": 1798491167.6516623,
     "over-400-comments-fixed-my-ai-audit-record-ai": 1798492267.946067,
     "trying-to-get-hired-while-ai-writes-the-code-codenewbie": 1798492812.8264928,
-    "the-bizarre-wedding-where-ai-agents-kissed-danced-and-got-ba": 1798496303.030634
+    "the-bizarre-wedding-where-ai-agents-kissed-danced-and-got-ba": 1798496303.030634,
+    "when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-": 1798496578.4226038
   },
   "warmup": {
     "last_run": "2026-12-28 21:22",

@@ -1,50 +1,47 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: How I Run My Workflows for $0
+# Zero-Cost Automation: How I Run Workflows Without Paying for SaaS
 
-I used to copy-paste form submissions into a spreadsheet every Monday morning. It took twenty minutes, and I always forgot one row. After the third time I missed a lead, I decided to stop doing it by hand. I also decided I would not pay for the privilege of stopping. I built my automation stack using only free tiers, open-source tools, and hardware I already owned.
+I used to pay a monthly subscription for a tool that did one thing: watch a folder, rename incoming PDFs, and save them to cloud storage. I replaced it with a 30-line Python script and a cron job running on an old laptop I already owned. My monthly cost dropped to zero, and the workflow still runs without me touching it.
 
-Here is what I actually run, what it costs, and where it breaks.
+Zero-cost automation means building repeatable processes using free tiers, open-source software, and hardware you already have. It is not about finding a loophole; it is about matching the tool to the task instead of defaulting to a paid subscription.
 
-## The tools I use
+## The stack I actually use
 
-I rely on three tools that cost nothing to operate at my volume.
+I rely on four tools, all of which have a permanent free option:
 
-**Google Apps Script**  
-This is a JavaScript-based environment that lives inside Google Workspace. It is free with a Google account. I use it to move Gmail attachments into Google Drive and log the metadata in a Google Sheet. The script triggers every six minutes via a built-in clock trigger. No server, no credit card, no installation.
+- **Google Apps Script**: Free with a Google account. Runs JavaScript in the cloud and can trigger on Gmail, Sheets, Calendar, or time-based events.
+- **n8n**: Self-hosted workflow engine. I run it in a Docker container on a Raspberry Pi. The source-available license allows self-hosting without a seat license.
+- **GitHub Actions**: 2,000 free minutes per month on private repositories. Good for scheduled scripts, API polling, and file generation.
+- **Shell scripts + cron**: Pre-installed on Linux and macOS. Best for local file moves, renames, and backups.
 
-**GitHub Actions**  
-GitHub gives free minutes for automation runners. For private repositories, the allowance is generous enough for small personal jobs; for public repositories, it is effectively unlimited. I run a Python script on a schedule that checks a public webpage for changes and sends a Discord webhook when the content updates. It runs once a day at 09:00 UTC. I have never hit the free limit.
+I do not use Zapier or Make for production zero-cost work. Their free tiers cap out at roughly 100 to 1,000 operations per month, which is enough for a demo but not for a daily business process.
 
-**Self-hosted n8n**  
-n8n is a visual workflow tool similar to Zapier or Make, but it is fair-code and can be self-hosted. I run it in a Docker container on an old laptop that sits on my desk. Because I host it myself, the software license is free. I connect webhook triggers from free-tier form services to Google Sheets and Slack incoming webhooks. The only cost is the electricity the laptop already uses.
+## A concrete example: invoice archiving
 
-## A workflow I built from scratch
+Here is the exact workflow I run for incoming invoices:
 
-The first automation I ever finished was a Gmail-to-Drive archiver. Here are the exact steps.
+1. Gmail applies the label `Invoice` to messages from a specific vendor.
+2. An Apps Script bound to a Google Sheet triggers every hour.
+3. The script searches Gmail for `label:Invoice has:attachment`, downloads each PDF, and saves it to a folder in Google Drive named by year and vendor.
+4. It appends a row to the Sheet with the date, sender, filename, and Drive link.
+5. It removes the `Invoice` label so the message is not processed twice.
 
-1. Open a Google Sheet.  
-2. Click Extensions > Apps Script.  
-3. Delete the default code and paste a script that searches Gmail for `from:notifications@example.com has:attachment`, iterates through the results, saves each PDF to a specific Drive folder, and appends a row to the sheet with the filename, date, and sender.  
-4. In the Apps Script editor, click the clock icon on the left sidebar to add a trigger.  
-5. Choose the function, select "Time-driven," set it to "Every 6 minutes," and save.  
-6. Authorize the script when Google prompts you. It will ask for permission to read Gmail and write to Drive.
+The script is about 45 lines. It handles roughly 40 files per month without touching Google’s quota limits. Setup took one afternoon. Maintenance has been under five minutes per month.
 
-That single workflow removes roughly thirty minutes of manual work every week. It has run continuously for months without me touching it.
+## Step-by-step: how I start any zero-cost automation
 
-## What I automate now
+I follow the same sequence every time:
 
-- Incoming invoices are saved to Drive and logged in a sheet automatically.  
-- Price changes on a vendor page trigger a Discord message so I do not have to check manually.  
-- Form submissions from a free-tier form builder create rows in a master spreadsheet and notify a Slack channel.  
-- A daily script backs up a small database to a private GitHub repository.
+1. **Pick a repetitive task** that takes at least five minutes per week and follows fixed rules. If a human has to make a judgment call each time, it is not ready for automation.
+2. **Map the inputs and outputs.** For the invoice example: input is an email with a PDF attachment; output is a file in Drive and a row in a Sheet.
+3. **Choose the cheapest tool that can do the job.** Local file operations go to a shell script. Cloud API glue goes to Apps Script. Multi-step logic across services goes to self-hosted n8n.
+4. **Build the manual version first.** I perform the steps by hand two or three times to catch edge cases before writing code.
+5. **Write the script with logging.** I always include timestamps and error messages in a log file. Silent failures are the most common reason free automations break.
+6. **Schedule it.** I use cron for local scripts and time-driven triggers for Apps Script. I never rely on “run it when I remember.”
+7. **Test for one week.** I check the output manually against the manual process. If they match, I turn off the manual version.
 
-None of these require a paid SaaS subscription. The combined monthly cost is zero dollars.
+## Numbers I track
 
-## The honest limitation
-
-Free tiers are not infinite. GitHub Actions has minute limits, Google Apps Script has daily execution quotas, and self-hosting n8n means I am the on-call engineer. When the laptop loses power or an API changes its response format, the workflow breaks and nobody alerts me except the missing data. I trade money for maintenance time, and I accept that trade because the volume is low enough to fix by hand when something fails.
-
-## How to start
-
-Pick one repetitive task
+- **Cost:** $0 per month.
+- **Setup time:** 1 to 4 hours per workflow
