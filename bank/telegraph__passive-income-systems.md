@@ -1,41 +1,59 @@
 # Passive income systems
 
-# A Passive Income System That Runs Without Me
+# How I Built Three Automated Income Streams (And What Actually Broke)
 
-I spent roughly 60 hours building a system that now deposits money into my bank account while I sleep. It did not start that way. The first version took two weekends and earned $14 in its first month. The current version earns between $800 and $1,200 per month with about two hours of maintenance per week.
+I remember the first month I made money while asleep. It wasn't magic. It was a landing page, a five-email sequence, and a $27 PDF I had written over two weekends. After I connected the pieces, the system collected payments and delivered the file without me touching it. That was the moment I stopped trading hours for dollars and started building assets instead.
 
-Here is exactly how I built it, the tools I use, and the one trade-off you should accept before starting.
+Here is how I set up three systems that still run with minimal daily involvement, the exact tools I used, and the one trade-off most people won't tell you about.
 
-## The product
+## System One: Digital Product Plus Email Funnel
 
-I sell one digital product: a Notion template plus a short PDF guide that helps freelance designers track project hours and invoice clients. I chose this niche because I already solved the problem for myself, so I did not have to guess what people wanted.
+I created a short guide on a specific technical skill and priced it at $27. I hosted it on Gumroad and connected it to ConvertKit for email delivery.
 
-The product is priced at $29. It is hosted on Gumroad, which handles payment processing, file delivery, and EU VAT. Gumroad takes 5 percent plus $0.25 per sale. For a $29 sale, I net about $27.20.
+The funnel works like this:
 
-## The traffic system
+- A visitor lands on a simple page with a headline, three bullet points, and a buy button.
+- After purchase, they receive an immediate download link.
+- Over the next seven days, they get five automated emails: one welcome message, two usage tips, one case study, and one offer for a related product at $97.
 
-I do not run ads. I rely on evergreen content that keeps working after I publish it.
+Numbers from a typical month:
+- Traffic to the page: roughly 1,200 visitors
+- Purchase conversion: about 2.1 percent
+- Email follow-up conversion on the $97 offer: roughly 4 percent of buyers
+- Monthly revenue from this single product: between $700 and $1,100
 
-I write short, practical articles on Medium and a personal WordPress site. Each article solves one specific problem—for example, “How to Track Billable Hours Without Losing Afternoons.” At the end of every article, I link to a free checklist: “The Freelancer’s Invoicing Checklist.”
+Setup time was about 16 hours total: eight hours writing the product, four hours building the page, and four hours writing the email sequence.
 
-To deliver that checklist, I use ConvertKit. Visitors enter their email address, receive the checklist automatically, and enter a five-email automated sequence. The sequence runs over two weeks. Emails one through three share additional tips. Email four introduces the paid template. Email five is a final reminder with a direct purchase link.
+## System Two: Evergreen Content With Affiliate Links
 
-## The numbers
+I write one long-form article per quarter targeting a problem people search for constantly. I host it on WordPress and manage affiliate links with ThirstyAffiliates.
 
-Here is what the funnel looks like in practice:
+One article I published years ago still brings in roughly 800 visitors per month from search. About 4 percent of those readers click an affiliate link, and 3 percent of those clicks convert. The average commission is $18. That single article generates approximately $43 per month with zero new promotion.
 
-- **Article traffic:** About 120 visitors per day across my published articles.
-- **Checklist conversion:** Roughly 8 percent of article visitors opt in for the free checklist.
-- **Email sequence conversion:** Roughly 2 percent of checklist subscribers buy the $29 template within 30 days.
-- **Monthly math:** 120 visitors × 30 days × 8 percent opt-in × 2 percent purchase ≈ 5.8 sales per month. At $27.20 net per sale, that is approximately $158 per month from evergreen articles alone.
+My process for each article:
 
-The rest of the income comes from repeat buyers, direct links in my email newsletter, and occasional referrals. Total monthly income usually lands between $800 and $1,200.
+1. Find a keyword with steady search volume and low competition using Ahrefs.
+2. Write a 1,500- to 2,000-word guide that solves the problem completely.
+3. Insert three to five affiliate links to tools I actually use.
+4. Add a table of contents and internal links to related articles.
+5. Review the post once per year to update outdated screenshots or broken links.
 
-## The steps I followed
+The key is picking topics that do not expire. A tutorial on "how to set up a basic spreadsheet budget" will still be useful in ten years. A post about "the best software deal this month" will not.
 
-1. **Pick a narrow problem.** Do not build a course on “productivity.” Build a tool for “invoicing for freelance illustrators.” Narrow problems are easier to rank for and easier to sell.
-2. **Build the asset once.** I created the Notion template and wrote the PDF in one weekend. I recorded a five-minute Loom video showing how to duplicate the template into a workspace. That video is the entire product tutorial.
-3. **Set up the store.** I connected Gumroad to my bank account, uploaded the PDF and Notion share link, and set the price at $29. Gumroad generates the download page automatically.
-4. **Create the lead magnet.** I made a one-page checklist in Canva and connected it to a ConvertKit landing page. The landing page is free on ConvertKit’s starter plan up to 1,000 subscribers.
-5. **Write the automation.** I wrote five plain-text emails. No images, no heavy design. I scheduled them to send automatically after someone joins the list.
-6. **Publish evergreen content.** I wrote ten articles targeting search queries like “freelance
+## System Three: Evergreen Video Tutorials
+
+I record screen tutorials using OBS and edit them in DaVinci Resolve. I upload them to YouTube and enable monetization once the channel meets the platform's thresholds.
+
+One tutorial from two years ago still earns between $60 and $110 per month in ad revenue. The CPM for this niche typically ranges from $8 to $14. Because the video solves a timeless technical problem, people keep finding it through search and suggested videos.
+
+My workflow:
+
+1. Record a 10- to 15-minute step-by-step tutorial.
+2. Edit out dead air and add on-screen text for key steps.
+3. Create a thumbnail with high contrast and minimal text.
+4. Write a description with timestamps and a link to a related free resource.
+5. Pin a comment with a correction or update if something changes in the software.
+
+## The Honest Limitation
+
+"Passive" is a misn
