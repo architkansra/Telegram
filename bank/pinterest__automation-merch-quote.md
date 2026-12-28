@@ -1,31 +1,23 @@
 # Automation merch quote
 
-# How I Automate Quote Merchandise for Pinterest Traffic
+# How I Automate Merch Quote Pins for Pinterest
 
-I run a print-on-demand shop that sells quote-based merchandise, and most of my sales come from Pinterest design pins. The system below is the exact workflow I use to create designs once and let them earn without manual fulfillment.
+I run a print-on-demand shop where most traffic comes from Pinterest pins featuring short quotes on merch. Instead of designing each pin by hand, I built a batch workflow that turns one quote into a full pin campaign in under an hour.
 
-## Step 1: Pick quotes that fit a product
+**Step 1: Source the quote**
+I keep a spreadsheet of public-domain quotes and original one-liners under ten words. Before I use anything, I run a quick trademark search so I do not build a product around a phrase someone else owns. Generic motivation quotes get lost; niche-specific phrases perform better.
 
-I keep a spreadsheet of short phrases—usually three to six words. Long quotes get lost on small Pinterest thumbnails, so I stick to high-contrast lines like "Less noise" or "Start before ready." I only use original copy or public-domain text to avoid copyright strikes.
+**Step 2: Generate the design batch**
+I use Canva Pro’s Bulk Create feature. I set up a single pin template at 1000 x 1500 pixels (the 2:3 vertical ratio Pinterest favors), upload a CSV with 20 to 30 quote variations, and let the tool populate the text layer across all frames. I use two fonts maximum—one bold display font for the quote and one clean sans-serif for attribution—and I lock the color palette to three hex codes so every pin looks like it belongs to the same brand.
 
-## Step 2: Build one master template
+**Step 3: Add the merch mockup**
+I drop the finished quote graphic onto a product mockup—usually a ceramic mug, tote bag, or poster—using Placeit or Canva’s mockup library. I export the batch as PNG files at 72 DPI, which keeps file size under 2 MB per pin.
 
-I design in Canva using a 1000 x 1500 pixel pin layout, which is the standard vertical Pinterest size. I choose a bold sans-serif font, set high contrast between text and background, and leave room at the bottom for a product mockup. Once the template is saved, I duplicate it and swap in a new quote. Each design takes me about fifteen minutes.
+**Step 4: Schedule and link**
+I upload the pins to Tailwind and set them to publish across three to five relevant boards. Each pin links directly to the product page on my shop, not to a blog post or landing page. I write the pin title as a search-friendly phrase (for example, “funny accountant coffee mug”) and add two to three descriptive sentences in the pin description.
 
-## Step 3: Create product mockups
+**Numbers I track**
+I batch 60 pins per month. The upfront setup takes about four hours, after which the queue runs on its own. My average order sits between $22 and $35, and after platform and fulfillment fees I keep roughly 30 percent of the sale. Pins typically start earning saves and outbound clicks after six to eight weeks.
 
-I place the quote on a mockup—typically an unisex cotton tee, a canvas tote, or a white ceramic mug. I use flat-lay mockups with neutral backgrounds so the quote stays the focus. I export the mockup as both a Pinterest pin and a product listing image.
-
-## Step 4: Connect to print-on-demand fulfillment
-
-I link the design to Printful (or Printify) and sync it to my Etsy or Shopify store. When a customer buys, the printer handles production, packing, and shipping. I never hold inventory or visit a post office. I set the retail price so I keep roughly $8 to $14 per item after base cost and platform fees.
-
-## Step 5: Batch and schedule Pinterest pins
-
-For every design, I make ten to fifteen pins using the same mockup with different text overlays or background colors. I pin them to niche boards such as "Minimalist Quote Tees" or "Coffee Mug Quotes." I write board-specific descriptions with searchable keywords, then schedule them in batches so the shop keeps surfacing in Pinterest search without daily manual work.
-
-## Honest limitation
-
-The trade-off is control. Because production and shipping are outsourced, I cannot speed up delivery times or add branded packaging. Customers who expect fast, customized unboxing will notice the difference, and I absorb the platform fees that cut into each sale.
-
-This setup runs on evergreen search traffic. A pin designed months ago can still drive sales as long as the quote stays relevant and the product remains listed.
+**The honest limitation**
+The trade-off is saturation. Quote merch is a crowded category, and if your designs look like thousands of other pins, Pinterest will not distribute them. You need a narrow niche—specific professions, hobbies, or humor styles—or the automation only helps you publish invisible content faster.
