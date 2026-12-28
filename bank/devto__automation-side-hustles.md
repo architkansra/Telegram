@@ -1,40 +1,49 @@
 # Automation side hustles
 
-# How I Run an Automation Side Hustle Without Quitting My Job
+# Selling Small Automations as a Side Hustle
 
-I build small automations for businesses that do not have an engineering team. My side hustle is not a course, not an agency, and not a software product. It is me, a laptop, and a handful of connectors between tools my clients already pay for.
+I started building paid automations for small businesses after I automated my own invoicing and realized other owners had the same problem. The first client paid me $350 to connect their website contact form to a Google Sheet, send a Slack alert, and generate a PDF invoice. It took me four hours to build and test. I have repeated that pattern with four more clients since then.
 
-I charge between $400 and $900 per automation, plus a monthly maintenance fee of $150 to $300. Most of my clients are service businesses: landscaping companies, accounting firms, and e-commerce shops. They all have the same problem. Someone manually copies data from one place to another every morning.
+## The Offer That Sells
 
-Here is how I do it.
+I do not sell "automation" as a vague concept. I sell one specific outcome: manual data entry disappears. The easiest entry point is moving information between two tools a business already uses.
 
-## The Stack
+Common examples I have built:
 
-I use Make as the central hub because it handles complex logic and error handling better than Zapier for the price. I pair it with Airtable or Google Sheets as the database, Gmail or Outlook for email, and Typeform or Google Forms for intake. For PDFs, I use PDF.co. When a task is too weird for no-code, I write a small Python script using BeautifulSoup or Selenium and run it on a $5 DigitalOcean droplet.
+* Typeform lead intake into Airtable, then a Slack message to the sales owner
+* Gmail attachments saved to Google Drive, then logged in a spreadsheet
+* New Shopify orders added to a Google Sheet, then a text message sent to the fulfillment team
+
+Each project follows the same shape: trigger, action, notification, and record. I charge a flat setup fee plus a small monthly maintenance retainer. My current pricing is $300 to $600 for setup and $50 per month for upkeep, depending on how many steps are involved.
+
+## My Stack
+
+I keep the tool list short so I do not spend time learning new platforms for every client.
+
+* **Make** (formerly Integromat) for multi-step workflows with conditional logic
+* **Zapier** for simple two-app connections when the client already has an account
+* **Airtable** as a lightweight database when the client needs more structure than a spreadsheet
+* **Google Sheets** when the client wants something they can open and edit themselves
+* **PDF.co** or **Documint** for generating invoices and contracts from form data
+
+I rarely write custom code. If I need something the no-code tools cannot handle, I use a short Python script with Selenium, but that is the exception.
 
 ## A Typical Build
 
-One client ran a property management business. Every time a new lease was signed, their assistant copied the tenant's name, move-in date, and rent amount from a Typeform into a Google Sheet, then sent a welcome email and created a folder in Google Drive.
+Here is the exact workflow I use for a lead-intake automation:
 
-I replaced that with this flow:
+1. **Discovery call.** I ask the client to show me exactly what they do when a new lead arrives. I write down every click, copy-paste, and notification.
+2. **Map the flow.** I draw the steps on paper: form submission -> spreadsheet row -> Slack message -> email confirmation.
+3. **Build in Make.** I connect the trigger module (webhook or form app), add the spreadsheet module, then add the notification module. I test with dummy data.
+4. **Client handoff.** I record a five-minute Loom video showing how to turn it off and who to contact if it breaks.
+5. **Maintenance.** I check the execution history once a week. If a module errors out, I fix it within one business day as part of the retainer.
 
-1. Typeform submission triggers a Make scenario.
-2. Make looks up the property address in Airtable to assign the correct manager.
-3. Make creates a row in Google Sheets.
-4. Make sends a templated Gmail to the tenant with the lease PDF attached.
-5. Make creates a folder in Google Drive named after the tenant.
-6. Make posts a Slack message to the client's operations channel.
+One recent build had six modules and took three hours. The client pays $75 per month so I monitor it and fix broken connections when their form provider changes an API field.
 
-I built it in about eight hours. The client now saves roughly five hours per week, and I charge a $220 monthly retainer to keep it running.
+## Honest Limitation
 
-## How I Find Work
+The biggest downside is that I am responsible for other people's processes. If a client changes their intake form, switches email providers, or adds a new approval step, the automation breaks. Those repairs are often unpaid because they fall outside the original scope, and they can eat up an evening that I planned for client work or rest. I mitigate this by writing very tight contracts that define exactly which apps and fields are covered, but breakage still happens.
 
-I do not bid on generic freelance marketplaces. I search for local businesses with job postings for "administrative assistant" or "data entry clerk." Those postings tell me exactly where the manual pain is. I send a short email pointing out one specific repetitive task on their website or in their public process, and I offer to record a free Loom video showing how it could be automated.
+## Getting Started
 
-If they reply, I charge a flat discovery fee of $100 to map the workflow and write a fixed-price proposal. Most projects close between $600 and $1,200 total.
-
-## The Honest Limitation
-
-Automations break. A client changes a column name in their spreadsheet, a form provider updates its API, or an email template gets flagged as spam. I spend about twenty percent of my side-hustle hours fixing existing workflows instead of building new ones. I price my retainers to cover that maintenance, but it means the income is not fully passive.
-
-If you want to start, pick one repetitive task you can document in a ten-minute video, build it in Make with dummy data, and show it to a business that does that task manually. Specifics sell better than promises.
+Pick one repetitive task you or someone you know does every week. Build it for free first. Document the time saved. Then offer the same thing to a local business for a flat fee. You do not need a certification, a large following, or a technical degree. You need one working example and the willingness to show it to someone who
