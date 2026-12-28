@@ -1,41 +1,68 @@
 # AI agent workflows
 
-# How I Build AI Agent Workflows That Don't Break
+# How I Design AI Agent Workflows for Unattended Execution
 
-The first agent I put into production cost me $47 in API calls before it completed a single task. It kept calling the same search tool, getting the same result, and deciding it needed more information. I had forgotten to set a recursion limit. That mistake taught me that an AI agent is not a chatbot with extra steps. It is a state machine with a language model at the center, and if you do not design the transitions carefully, it will run in circles until your budget runs out.
+The first agent I deployed to process support tickets spent four hours in a loop, re-reading the same email and appending duplicate tags until I killed the process. It had no iteration cap, no tool timeout, and no way to signal that it was stuck. Since then, I have rebuilt my agent workflows around one principle: the LLM makes decisions, but the system enforces boundaries.
 
-I define an agent workflow as three layers: an orchestrator that decides what happens next, a set of tools the agent can call, and a state store that remembers what already happened. Without all three, you do not have a workflow. You have a script that occasionally hallucinates.
+An agent workflow is a loop where a model selects a tool, executes it, observes the result, and decides what to do next. Unlike a standard prompt chain, the path is not fixed. That flexibility is also where most production failures happen.
 
-Here is the pattern I use, the stack I rely on, and the one trade-off I accept every time.
+Here is how I build them, step by step.
 
-## The stack I actually use
+## Step 1: Separate deterministic logic from probabilistic decisions
 
-For orchestration, I use LangGraph. It lets me model the workflow as a graph with nodes and edges, and it persists state between steps so a crash does not wipe progress. For language models, I switch between OpenAI and Anthropic depending on whether I need stronger reasoning or tighter instruction following. For long-term memory, I use Pinecone, though Weaviate works just as well. For triggering the workflow from external events, I use n8n. All the custom logic lives in Python.
+I start by drawing a hard line between what must always happen the same way and what benefits from model reasoning.
 
-I do not chase the newest framework. I pick tools that expose explicit state and let me set hard limits on tool calls, token usage, and execution time.
+Deterministic parts:
+- Input validation
+- API authentication
+- Database writes
+- Final output formatting
 
-## A concrete workflow: support ticket triage
+Probabilistic parts:
+- Choosing which tool to call
+- Summarizing unstructured text
+- Deciding whether a result is good enough to finish
 
-I built this workflow to handle incoming support tickets. It runs entirely without human intervention until the final send step.
+If a step does not require reasoning, I do not put it inside the agent loop. I wrap it in a regular function and call it from the agent only when needed.
 
-**Step 1: Ingest.** A ticket arrives through a webhook in n8n. The payload includes the subject, body, customer tier, and timestamp. I push this into the graph state as the initial message.
+## Step 2: Choose an orchestration layer
 
-**Step 2: Classify.** A classifier LLM reads the ticket and returns one of four labels: billing, technical, feature-request, or spam. I constrain the output to a JSON schema so the next node can parse it without guessing. If the classifier returns anything outside the schema, the workflow retries up to three times before routing to a human queue.
+I have used three stacks depending on the complexity:
 
-**Step 3: Retrieve.** If the ticket is technical or billing-related, the agent queries Pinecone for the five most similar resolved tickets from the past. I use a cosine similarity threshold of 0.75. This gives the drafting model real examples instead of generic advice.
+- **LangGraph** when I need explicit state machines and conditional edges. It forces me to define the graph nodes and transitions up front, which prevents hidden loops.
+- **CrewAI** when the workflow maps naturally to roles—for example, a researcher agent, a writer agent, and a reviewer agent passing a shared state.
+- **OpenAI Assistants API** when I need built-in retrieval and code execution without managing my own vector database.
 
-**Step 4: Draft.** A drafting LLM writes a response. It is instructed to cite the retrieved ticket IDs and never invent policy details. I cap this step at 1,000 output tokens to prevent runaway costs.
+For most of my work, I default to LangGraph because the state is explicit and I can inspect every transition.
 
-**Step 5: Review gate.** For enterprise customers, the draft pauses for human approval. For standard customers, it sends automatically if a confidence score from the classifier is above 0.9.
+## Step 3: Define tools as strict functions
 
-**Step 6: Send or log.** The approved draft goes back through n8n to the help desk platform. If rejected, the workflow loops back to Step 4 with the reviewer's notes appended to the state.
+Every tool the agent can call gets a JSON schema with required fields and type constraints. I do not pass free-form text into a tool and hope the model parses it correctly.
 
-## Hard limits I set
+Example of a tool contract I use:
 
-Every agent workflow I build gets these constraints:
+```
+name: create_support_ticket
+parameters:
+  - customer_email: string (required, email format)
+  - issue_category: enum [billing, technical, access]
+  - priority: enum [low, medium, high]
+```
 
-- Maximum five tool calls per execution. If the agent needs more, it stops and asks for help.
-- Ten-second timeout per LLM call. Slow models block the whole graph.
-- Three retries on tool failure, then escalate.
-- State checkpointing after every node. If the process dies at Step 4, it resumes at Step 4, not Step 1.
-- Cost ceiling per run. I calculate the expected token cost before deployment and kill the workflow if it approaches twice that amount.
+If the model omits a required field, the orchestrator returns a structured error rather than guessing. I keep the tool list small—usually between four and seven tools. More tools increase the chance of the model picking the wrong one.
+
+## Step 4: Set hard boundaries
+
+This is where my first deployment failed. I now enforce three limits on every agent run:
+
+1. **Maximum iterations:** 8. If the agent has not reached a terminal state after eight tool-calling rounds, it stops and returns the best partial result.
+2. **Tool timeout:** 25 seconds per call. If an external API does not respond, the workflow fails fast instead of hanging indefinitely.
+3. **Token budget:** I track input and output tokens per run and abort if the estimated cost exceeds a preset threshold.
+
+I also set temperature to 0.1 for tool-selection steps and 0.7 for drafting or summarization steps. Low temperature reduces erratic tool choices; higher temperature is reserved for creative text generation.
+
+## Step 5: Add a reflection step
+
+Before the agent finishes, I include a dedicated critic node. Its only job is to review the accumulated state and answer one question: is the output complete and correct based on the evidence gathered?
+
+If the critic says no, the workflow routes back to the previous step with a specific instruction on what to fix. If the critic says yes
