@@ -1,50 +1,41 @@
 # AI agents tee design
 
-# Building an AI Agent Workflow for T-Shirt Design
+# How I Use AI Agents to Design T-Shirts for Pinterest-Driven Print-on-Demand
 
-I run a print-on-demand tee shop, and I use AI agents to handle the design portion of my workflow. Instead of sketching concepts by hand or hiring a freelancer for every new idea, I have a system that generates, filters, and prepares shirt-ready artwork. Here is how it works, step by step.
+I start every design session with a spreadsheet of keywords, not a blank canvas. My system pulls search terms from Pinterest’s autocomplete, checks them against low-competition niches, and feeds them into an image-generation agent. The agent returns concept art, text layouts, and mockup-ready files in about fifteen minutes. From there, I do the final quality check and push the design to a print-on-demand supplier.
 
-## Step 1: Pick a Niche With Search Volume
+Here is the exact workflow I run.
 
-I start with a keyword, not an image. Good niches are specific enough to target a buyer but broad enough to support multiple designs. Examples include "vintage hiking," "minimalist cat owner," or "retro gym rat."
+## Step 1: Keyword and niche filtering
 
-I validate the idea by searching Pinterest and looking at repin counts on top pins. If the top five pins for a keyword each have thousands of saves, the visual style has proven appeal. I save five reference images to a mood board folder.
+I keep a running list of evergreen tee niches—dog breeds, hobby-specific phrases, minimal geometric statements, and local pride designs. Before anything gets generated, I verify search volume on Pinterest by typing a seed phrase into the search bar and noting the suggested completions. I only move forward with terms that show a clear visual pattern in existing pins but have fewer than a few thousand direct results for that exact phrase.
 
-## Step 2: Run the AI Agent Loop
+## Step 2: AI image generation
 
-My agent takes the niche keyword and does the following automatically:
+I use Midjourney for the base artwork and Ideogram when the design needs legible typography. A typical prompt structure looks like this:
 
-1. Writes 24 image prompts based on the mood board references.
-2. Sends those prompts to an image-generation model.
-3. Scores each result for composition, contrast, and edge clarity.
-4. Keeps the top six images and discards the rest.
+`minimalist t-shirt graphic, [niche keyword], flat vector, white background, no shading, bold outlines, --ar 4:5 --v 6 --stylize 250`
 
-I use Midjourney for image generation and a lightweight Python wrapper to handle the prompt batching and scoring. If you do not code, you can replicate the loop manually: generate 24 variations in your image tool of choice, then pick the six with the cleanest silhouettes and the most negative space around the central graphic.
+I generate four variations per keyword. If the design requires words—like “Weekend Vibes” or a breed name—I run the same concept through Ideogram because it handles text rendering more reliably than most image models. I save the best result at 1024 x 1024 pixels minimum.
 
-## Step 3: Clean and Format the Artwork
+## Step 3: Cleanup and file prep
 
-AI images rarely come out print-ready. I take the six selected images into Photoshop and do three things:
+Raw AI output is rarely print-ready. I import the selected image into Canva on a 4500 x 5400 pixel artboard at 300 DPI. That dimension covers most print-on-demand suppliers’ maximum print area. I remove the background using Remove.bg, then refine edges manually if the AI left halos around fine lines. I export the final artwork as a transparent PNG.
 
-- Remove the background using a one-click selection tool.
-- Convert the file to a transparent PNG at 4500 x 5400 pixels and 300 DPI. This is the standard print-on-demand canvas size for most fulfillment partners.
-- Check the design at 100 percent zoom for stray pixels, smudges, or weird AI artifacts around the edges.
+If the design includes text, I set the typography inside Canva rather than relying on the image generator. This lets me adjust kerning and swap fonts without regenerating the whole graphic.
 
-I only upload the single strongest design from the batch. The other five go into an archive folder for future seasons.
+## Step 4: Mockup generation
 
-## Step 4: Build the Mockup
+Before uploading to a supplier, I create a lifestyle mockup. I use Canva’s Smartmockups or Placeit to drop the transparent PNG onto a blank tee. I choose a neutral garment color that contrasts with the ink—usually heather gray, navy, or white—and save the mockup as a 1000 x 1500 pixel JPEG. That 2:3 aspect ratio matches Pinterest’s preferred pin dimensions.
 
-A plain PNG does not sell on Pinterest. I place the design on a blank tee mockup in Canva. I use a front-view unisex cotton tee in a neutral color like heather gray or black, then add a subtle drop shadow so the graphic pops against the fabric.
+## Step 5: Pin assembly
 
-I export two versions:
-- A square pin at 1000 x 1500 pixels for the main Pinterest pin.
-- A vertical lifestyle pin at 1000 x 2000 pixels showing the tee folded or on a hanger.
+I build the actual Pinterest pin in Canva using the same 1000 x 1500 pixel canvas. The mockup fills most of the frame. I add a short headline in a bold sans-serif font, keep the word count under ten words, and include my shop URL in the pin description, not on the image itself. I save two versions: one with a white border for feed visibility, and one borderless for board aesthetics.
 
-## Step 5: Publish to Print-on-Demand and Pin
+## Step 6: Upload and automation
 
-I upload the PNG to Printful and connect it to my Shopify store. I set the retail price at $28, which leaves roughly $8 in profit after base cost and transaction fees.
+I connect my print-on-demand account—Printful or Printify, depending on the garment catalog—to my shop platform. Once the design is live, I schedule the pin through Tailwind or Pin Generator. I set it to publish to a niche-specific board and cross-post to a broader “tee designs” board. The pin links directly to the product page, so a click can convert to an order without me touching the transaction.
 
-Then I create a Pinterest pin using the square mockup. The pin description includes the niche keyword and two related terms, for example: "minimalist cat owner tee, funny cat lover gift, simple cat graphic shirt." I link the pin directly to the product page.
+## Honest limitation
 
-One honest limitation: the AI agent can generate fifty designs in an afternoon, but only one or two will actually sell. You still need human judgment to pick the niche, edit the final file, and write the pin description. The agent handles volume; you handle taste.
-
-If you want to scale this, repeat the loop with a new niche every week and keep a spreadsheet of which designs convert. Over time, you will see which visual styles
+The biggest trade-off is consistency at
