@@ -1,9 +1,3 @@
-{"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-27T09:08:40Z"}
-{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-27T09:13:17Z"}
-{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: AI-driven cyberattacks in India cut across sectors in 2026 -) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-27T09:13:17Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (ZHUtRxkZp18): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T09:42:56Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (4ZgTdoBNNjU): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T09:43:27Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (tdTyiQ2MxTQ): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T09:43:29Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (ESi-EfblXIY): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T09:43:31Z"}
 {"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: AI-driven cyberattacks in India cut across sectors in 2026 -) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-27T09:47:59Z"}
 {"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: Law firms embrace AI-powered shared workspaces for client co) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-27T09:49:14Z"}
@@ -398,3 +392,9 @@
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: U.S. Has Launched Military Strike on Cuba) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T13:30:16Z"}
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: gold price forecast 2027) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T13:30:53Z"}
 {"type": "error", "work": "stars_paid_media", "detail": "brains ne approve nahi kiya (topic: motilal oswal 2027 stock picks) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T13:31:46Z"}
+{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Bakers bemoan impossible cake designs inspired by AI - The G) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T13:41:18Z"}
+{"type": "error", "work": "brain", "detail": "pollinations: HTTP 413", "heal": "", "ts": "2026-12-28T13:44:20Z"}
+{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: न्यू झीलंड राष्ट्रीय क्रिकेट संघ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T13:44:49Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-28T13:46:00Z"}
+{"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: न्यू झीलंड राष्ट्रीय क्रिकेट संघ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T13:46:23Z"}
+{"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: न्यू झीलंड राष्ट्रीय क्रिकेट संघ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T13:48:53Z"}

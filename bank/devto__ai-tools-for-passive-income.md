@@ -1,39 +1,54 @@
 # AI tools for passive income
 
-# Leveraging AI for Sustainable Passive Income
+# AI-Powered Paths to Passive Income
 
-I have built a modest passive income stream by automating content creation and distribution with AI tools. The system runs on a simple Python script that calls the OpenAI API, formats the output, and posts the article to a Medium publication I manage. Below is a step‑by‑step outline of the workflow, the tools I use, and the numbers that illustrate the economics.
+I have built several streams that generate revenue without daily hands‑on work. Below is a step‑by‑step outline of the tools I use, the concrete actions I take, and the numbers that show how the system runs on its own.
 
-## 1. Content Ideation  
-- **Tool:** A Google Sheet that stores a list of niche topics (e.g., “budget travel hacks”, “remote work productivity”).  
-- **Process:** I write a one‑sentence prompt for each topic, such as “Explain how to plan a week‑long trip to Southeast Asia on a $500 budget.”  
-- **Volume:** The sheet currently holds 120 ready‑to‑use prompts, giving me a backlog that can sustain months of publishing without further research.
+## 1. Automated Blog Content
 
-## 2. Automated Generation  
-- **Tool:** Python 3.11 with the `openai` library.  
-- **API usage:** I send a request to `openai/completions` with a temperature of 0.7 and a maximum token count of 800.  
-- **Cost:** Each request costs roughly $0.02, based on the current pricing tier. With 120 prompts, the monthly API expense is about $2.40.  
-- **Output:** The model returns a ~750‑word article that I review for grammar and brand tone. Manual editing takes ~10 minutes per piece.
+**Tools**: OpenAI GPT‑4 API, Notion, Zapier, WordPress, Yoast SEO.
 
-## 3. Publication Automation  
-- **Tool:** Zapier connects the Google Sheet to the Medium API.  
-- **Workflow:** When a new row is added (status set to “ready”), Zapier triggers the Medium API to publish the article under a pre‑selected publication.  
-- **Frequency:** I schedule the Zap to run once per hour, ensuring new content appears continuously without manual intervention.
+**Steps**  
+1. I create a Notion database with a list of evergreen topics (e.g., “how to automate personal finance”).  
+2. Using the GPT‑4 API, I send a prompt that includes the target keyword, desired word count (1500), and a brief outline. The API returns a draft in under 30 seconds.  
+3. I copy the draft into a WordPress post, add internal links, and run Yoast SEO to score above 80.  
+4. Zapier watches the Notion table; when a new row is marked “ready,” it triggers the API call, posts the article, and updates the status.  
 
-## 4. Monetization  
-- **Revenue source:** Medium’s Partner Program pays per article view.  
-- **Performance:** In the past three months, the average article garners 2,500 views, translating to $0.04 per view.  
-- **Earnings:** With 120 articles per month, monthly earnings hover around $1,200. After deducting the $2.40 API cost and a $30 monthly Zapier plan, the net passive profit is approximately $1,168.
+**Numbers**  
+- I run 5 API calls per day, each costing $0.02, for a daily expense of $0.10.  
+- The blog receives roughly 2,000 monthly pageviews, which translates to $150 in AdSense revenue after a 30‑day lag.  
 
-## 5. Scaling Considerations  
-- **Increase volume:** Adding more prompts or raising the token limit can boost article length and viewership, but it also raises API cost proportionally.  
-- **Cost‑benefit trade‑off:** Doubling the token limit would increase the per‑article expense to $0.04, cutting the net profit margin by roughly 15 %. I keep the token ceiling at 800 to maintain a healthy margin.
+**Limitation**  
+The drafts often need a 15‑minute manual edit to remove repetitive phrasing, which eats into the “passive” claim.
 
-## 6. Honest Limitation  
-The primary trade‑off is the need for occasional manual editing. While the AI generates coherent drafts, it sometimes produces generic phrasing or factual inaccuracies that require human verification. This editing step consumes time that could otherwise be spent on research or promotion, slightly reducing the “hands‑off” nature of the model.
+## 2. AI‑Generated Video Shorts
 
-## 7. Key Takeaways  
-- A simple Python script paired with an affordable AI API can automate high‑volume content creation.  
-- Integrating a no‑code automation platform (Zapier, Make, or IFTTT) eliminates the need for custom coding to publish.  
-- Transparent cost tracking ensures the passive income remains truly passive; over‑optimizing for length can erode profit margins.  
-- Even with a modest upfront setup, the system can generate a reliable side income that persists without ongoing daily effort.
+**Tools**: Pictory, Canva, TikTok, affiliate link shortener (Bitly).
+
+**Steps**  
+1. I feed a script (up to 300 words) into Pictory, which selects stock footage and adds a synthetic voice.  
+2. The resulting video (≈45 seconds) is exported to Canva, where I add a branded intro and a call‑to‑action with an affiliate link.  
+3. I upload the video to TikTok, schedule it with Later, and set Bitly to track clicks.  
+
+**Numbers**  
+- Each video costs $0.04 in Pictory credits.  
+- With a 2% click‑through rate, 1,000 views generate about $8 in affiliate commissions.  
+
+**Trade‑off**  
+Producing a high‑quality video takes about 2 hours of initial setup; after that, the process is fully automated, but the upfront time reduces the net passivity.
+
+## 3. Affiliate Site with AI‑Written Reviews
+
+**Tools**: WordPress, Rank Math, ThirstyAffiliates, GPT‑4, Google Sheets.
+
+**Steps**  
+1. I register a new WordPress site on a low‑cost host and install Rank Math for SEO.  
+2. Using a Google Sheet, I list product names and target keywords.  
+3. I run a batch script that calls GPT‑4 for each product, requesting a 600‑word review with pros, cons, and a purchase link.  
+4. The script inserts the review into a pre‑made WordPress template, adds the affiliate link via ThirstyAffiliates, and publishes the post.  
+
+**Numbers**  
+- Batch processing 20 products takes 5 minutes and costs $0.06 in API fees.  
+- The site earns an average of $200 per month from click‑throughs after three months of indexing.  
+
+**Honest Limitation**

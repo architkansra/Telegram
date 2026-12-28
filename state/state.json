@@ -33,11 +33,11 @@
   "last_commit": "799a98970a40f0239a858c1ea0cb2f4ac5925a35",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "motilal oswal 2027 stock picks",
+    "topic": "\u0928\u094d\u092f\u0942 \u091d\u0940\u0932\u0902\u0921 \u0930\u093e\u0937\u094d\u091f\u094d\u0930\u0940\u092f \u0915\u094d\u0930\u093f\u0915\u0947\u091f \u0938\u0902\u0918",
     "until": 0,
-    "started_by": "stars_paid_media",
+    "started_by": "telegraph",
     "used_by": [
-      "stars_paid_media"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -118,13 +118,14 @@
     "exclusive-chinese-banks-to-raise-cybersecurity-spending-in-2": 1798464589.5451274,
     "u-s-has-launched-military-strike-on-cuba": 1798464616.1998298,
     "gold-price-forecast-2027": 1798464653.9229407,
-    "motilal-oswal-2027-stock-picks": 1798464706.4674716
+    "motilal-oswal-2027-stock-picks": 1798464706.4674716,
+    "bakers-bemoan-impossible-cake-designs-inspired-by-ai-the-gua": 1798465278.2598076
   },
   "warmup": {
-    "last_run": "2026-12-28 13:25",
-    "spent": 10,
+    "last_run": "2026-12-28 13:52",
+    "spent": 17,
     "queue_posts": 6,
-    "bank_posts": 1
+    "bank_posts": 8
   },
   "posting_pause": false,
   "initial_fill_done": true,
