@@ -33,11 +33,11 @@
   "last_commit": "bb29ee6c3248f95964ac091ee23733698376b651",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "high court of jammu and kashmir, srinagar",
+    "topic": "Satya Nadella Admits He Sometimes Wonders If AI Will Leave Us Better Off - NDTV",
     "until": 0,
-    "started_by": "bluesky",
+    "started_by": "medium",
     "used_by": [
-      "bluesky"
+      "medium"
     ]
   },
   "topic_blocklist": {
@@ -119,13 +119,14 @@
     "anthropic-engineer-confirms-putting-a-trojan-in-claude-deskt": 1798454195.1366878,
     "m4-max-on-linux-up-to-2-8-the-battery-life": 1798454601.5601804,
     "hdfc-merchant-services-disruption-news": 1798454714.857194,
-    "high-court-of-jammu-and-kashmir-srinagar": 1798454863.2195344
+    "high-court-of-jammu-and-kashmir-srinagar": 1798454863.2195344,
+    "satya-nadella-admits-he-sometimes-wonders-if-ai-will-leave-u": 1798455030.295707
   },
   "warmup": {
-    "last_run": "2026-12-28 10:14",
-    "spent": 3,
-    "queue_posts": 1,
-    "bank_posts": 0
+    "last_run": "2026-12-28 10:50",
+    "spent": 11,
+    "queue_posts": 6,
+    "bank_posts": 11
   },
   "posting_pause": false,
   "initial_fill_done": true,
