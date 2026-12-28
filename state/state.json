@@ -50,21 +50,14 @@
   "last_commit": "4c0650e0dcd96f34f0693e4f5be4e309a9699ffb",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Trying to Get Hired While AI Writes the Code? [codenewbie]",
+    "topic": "The Bizarre Wedding Where AI Agents Kissed, Danced and Got Back to Work - WSJ",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "devto",
     "used_by": [
-      "telegraph"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "minneapolis-biotech-startup-used-ai-to-slash-fda-filing-time": 1798406596.246683,
-    "indian-idol-winner-legends-return": 1798406857.6567194,
-    "online-earning-basics": 1798407406.832864,
-    "agent-pipelines": 1798407688.502913,
-    "infosys-enterprise-ai-world-tour-canada-infosys": 1798409000.9468718,
-    "ai-debt-insurance-cost-surges-to-record-level-financial-time": 1798409235.2064118,
-    "my-ai-wrote-a-tutorial-i-trashed-it-and-started-over-ai": 1798409804.9206276,
     "how-i-made-47-000-in-one-week-selling-ai-powered-invoice-tem": 1798410016.294111,
     "automation-tips": 1798410556.3690865,
     "ios-27-3-is-here-apple-says-it-makes-siri-ai-more-useful-mas": 1798410878.0447452,
@@ -131,7 +124,8 @@
     "a-spacex-odyssey-hacking-the-starlink-user-terminal": 1798490879.8280241,
     "once-upon-a-time-in-hollywood": 1798491167.6516623,
     "over-400-comments-fixed-my-ai-audit-record-ai": 1798492267.946067,
-    "trying-to-get-hired-while-ai-writes-the-code-codenewbie": 1798492812.8264928
+    "trying-to-get-hired-while-ai-writes-the-code-codenewbie": 1798492812.8264928,
+    "the-bizarre-wedding-where-ai-agents-kissed-danced-and-got-ba": 1798496303.030634
   },
   "warmup": {
     "last_run": "2026-12-28 21:22",
