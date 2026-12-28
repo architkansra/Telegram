@@ -1,67 +1,51 @@
 # Freelancing with AI agents
 
-# How I Use AI Agents to Run a Freelancing Business (Without Burning Out)
+# Freelancing With AI Agents: My Client Workflow
 
-I used to think "AI" meant writing blog posts or generating images. Then I started treating AI not as a tool, but as a team of junior employees.
+I use AI agents to handle the repetitive parts of freelance projects so I can focus on the work clients actually pay me for. My setup is not a fully autonomous business. It is a collection of deterministic scripts and LLM calls that I trigger manually, review at every step, and sign off on before delivery.
 
-Here is how I structure my freelance workflow using AI agents, what tools I use, and where the process actually breaks down.
+Here is the exact workflow I run, the tools I use, and the numbers behind it.
 
-## The Setup: Treating AI as Staff, Not a Search Bar
+## The stack
 
-The biggest mistake freelancers make is asking AI to "write the whole project." That produces generic, soulless work. Instead, I break my service into distinct roles and assign each to a specific prompt structure.
+- **n8n** for workflow orchestration. I self-host it on a small VPS.
+- **OpenAI API** for the language models. I use a cheaper model for research and summarization, and a more capable model for drafting and editing.
+- **Serper API** for web search results that feed into the research agent.
+- **Google Docs API** to write the final draft directly into a client-facing document.
+- **Slack** for notifications when an agent finishes a step or hits an error.
+- **Trello** as the intake board. A new card creates the trigger.
 
-I don’t use a single chat window. I use a stack of specialized prompts that act as agents.
+Total monthly tool cost: roughly $60 to $90, depending on API usage volume.
 
-### 1. The Research Agent
-Before I write a single word or code a single line, I need context. I feed my AI agent a raw dump of client data, competitor URLs, or industry reports.
+## How a project moves through the system
 
-**My Prompt Structure:**
-> "Act as a senior market researcher. Analyze the following data. Identify the top 3 pain points for the target audience. Summarize them in bullet points. Highlight any contradictions in the data."
+### Step 1: Intake
+The client fills out a Typeform linked to a Trello card. The form captures the project type, word count, target audience, tone notes, and any URLs they want me to reference. When the card moves to "In Progress," n8n pulls the form data and starts the first agent.
 
-**Why this works:** It forces the AI to synthesize, not just summarize. I get a strategic brief in 30 seconds that would take me an hour of reading.
+### Step 2: Research agent
+The first agent takes the client’s brief and the reference URLs. It searches the web using Serper, pulls the top results, and summarizes them into a structured research memo: key claims, statistics, competitor angles, and source links. I read this memo before anything else is generated. If the research is thin, I add more URLs and rerun it.
 
-### 2. The Drafting Agent
-This is where most people fail. They ask for a "blog post." I ask for a "first draft with specific constraints."
+### Step 3: Drafting agent
+A second agent receives the research memo and the original brief. It writes a first draft in Markdown, aiming for about 80 percent of the final word count. The prompt instructs it to cite sources inline and avoid inventing statistics. Output lands in a Google Doc that I own, shared with the client only after my review.
 
-**My Prompt Structure:**
-> "Act as a copywriter with a conversational tone. Write a 1,000-word guide on [Topic]. Use short paragraphs. Include one personal anecdote placeholder. Avoid jargon. Use active voice."
+### Step 4: Editor agent
+A third agent reads the draft and the research memo side by side. It flags:
+- Claims without a source
+- Tone mismatches (for example, overly casual language for a B2B client)
+- Repetitive phrases
+- Missing sections from the brief
 
-**The Limitation:** The AI doesn’t know your brand voice yet. I always add a "Style Reference" section to the prompt, pasting three examples of my previous work. Without this, the output sounds like a textbook.
+It returns a list of suggested edits, not a rewritten document. I apply or reject each one manually.
 
-### 3. The Critic Agent
-This is the most important step. I don’t edit the AI’s work immediately. I feed the draft back into a new chat window with a different persona.
+### Step 5: Human review and delivery
+I spend roughly 30 to 45 minutes cleaning up the document, adding my own examples, and rewriting the introduction and conclusion. Then I share the Google Doc with the client and archive the Trello card.
 
-**My Prompt Structure:**
-> "Act as a harsh editor. Critique the following text. Point out logical gaps, repetitive phrases, and weak verbs. Suggest three specific improvements for each section."
+## The numbers
 
-I then apply these suggestions manually. This two-step process (Draft -> Critique -> Revise) creates content that feels human because it has been stress-tested.
+Before this setup, a standard 1,500-word article or white-paper section took me about six to eight hours from brief to delivery. With the agent workflow, my hands-on time is about two to three hours per project.
 
-## The Tools I Use
+I charge flat project fees, not hourly rates. For this type of work, my range is $500 to $1,400 depending on length and complexity. Because my production time dropped while my rates stayed the same, my effective hourly rate increased significantly. I currently run three to five of these projects per month through the agent pipeline, alongside custom work that does not fit the template.
 
-I don’t need expensive enterprise software. I use a combination of:
+## The honest limitation
 
-*   **Chat Interfaces:** For structured prompting (I use separate windows for Research, Drafting, and Critiquing to maintain context).
-*   **Notion:** To store my "Prompt Library" and client-specific style guides.
-*   **Grammarly:** For final polish. AI gets the structure right; Grammarly catches the subtle grammar errors AI misses.
-
-## Where It Breaks: The "Uncanny Valley" of Content
-
-AI agents are great at structure, but terrible at nuance.
-
-**The Trade-off:** You lose control over tone. An AI agent will always default to a safe, neutral, slightly boring tone. If your brand is edgy, sarcastic, or highly technical, you must inject that manually.
-
-I’ve learned to never publish AI output directly. I always read it aloud. If it sounds like a robot read it, I rewrite the sentence. If it sounds like me, I keep it.
-
-## My Weekly Workflow
-
-1.  **Monday:** Research Agent analyzes client data. I review the insights.
-2.  **Tuesday:** Drafting Agent creates first passes. I add my voice.
-3.  **Wednesday:** Critic Agent reviews. I make final edits.
-4.  **Thursday:** Final polish and formatting.
-5.  **Friday:** Client delivery.
-
-This system allows me to take on 3x the workload of my previous self. But it requires discipline. You are no longer the writer; you are the editor-in-chief.
-
-## Final Thought
-
-AI agents don’t replace freelancers. They replace the boring parts of freelancing. The value you add is your judgment, your taste, and your ability to connect with humans. Don’t try to automate everything. Automate the drudgery, and keep the soul.
+Agents are confident about things that are wrong. The research agent will occasionally summarize a page incorrectly, or the drafting agent will cite a source that says the opposite of what it claims. I treat every agent output as a first
