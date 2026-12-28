@@ -1,56 +1,57 @@
 # Automation side hustles
 
-# Three Automation Side Hustles That Actually Generate Revenue (Not Just Hype)
+# Automating Your Side Hustle Income
 
-I've spent the better part of two years building small automation businesses on the side of my main engineering job. Not the "start a faceless YouTube channel with AI scripts" kind of side hustle — actual systems that solve specific problems for specific people and charge money for the solution. Here's what has worked, what the numbers look like, and where the cracks are.
+I run a small automation side hustle that brings in a steady $350 in additional income, and I’ll walk you through exactly how I set it up.
 
-## The Lead Scraper + Enrichment Pipeline
+## 1. Pick a niche with repeatable data
 
-The first one started because a local marketing agency kept complaining that their VAs spent six hours a day manually finding prospects on LinkedIn and filling Google Sheets with contact info. I built them a script that does the following:
+I focus on price‑comparison alerts for niche e‑commerce products. The market is small enough that a handful of alerts can attract paying users, and the data is publicly available on product listing pages.
 
-- Pulls businesses matching specific SIC codes from Google Maps API (costs roughly $0.025 per result)
-- Enriches each record with an email lookup via Hunter.io ($0.04 per credit on their starter plan)
-- Filters out duplicates and invalid domains using a simple Python pipeline
-- Delivers the output as a formatted CSV pushed directly into their CRM via Zapier webhook
+## 2. Build a scraper
 
-Total infrastructure cost: about $35/month across API subscriptions and a $5/month DigitalOcean droplet to run the scraper on a cron schedule. I charge the agency $400/month for the service. Their VAs now handle 15 minutes of quality review instead of six hours of data entry.
+I wrote a Python script using **BeautifulSoup** that runs on a $5‑per‑month DigitalOcean droplet. The script:
 
-The honest limitation: Google Maps scraping sits in a legal gray zone depending on your jurisdiction and how aggressively you hit their API. I use the official Places API with proper key management, but if you're tempted to reverse-engineer their front-end endpoints, expect to get blocked and potentially receive a cease-and-desist. Stick to official APIs and accept the higher per-request cost.
+- Requests the target product page with **requests**.
+- Parses the HTML to extract the product title, price, and timestamp.
+- Writes the data as a new row in a Google Sheet via the **Google Sheets API** (service‑account key).
 
-## Automated Content Repurposing for Podcasters
+The script runs once every 6 hours via a simple **cron** job, costing virtually nothing beyond the droplet fee.
 
-Podcasters are great at recording and terrible at distribution. I built a pipeline that takes a single 45-minute episode and produces:
+## 3. Store and monitor the data
 
-1. A transcript (using Whisper API — about $0.006 per minute of audio)
-2. Five pull-quotes formatted as social media graphics (Pillow library in Python for image generation, or the Canva API for nicer templates)
-3. A newsletter draft with episode summary and timestamps (GPT-4 API call, roughly $0.03 per episode)
-4. Audiogram clips for the three best moments (ffmpeg for waveform generation, moviepy for the final render)
+All rows land in a Google Sheet titled “Price Alerts”. I set up a **Google Apps Script** that watches for new rows and posts a formatted message to a private **Discord** channel using a webhook URL. The script also adds a column that flags rows where the price has moved more than 5 % since the last check, which triggers an extra notification.
 
-I run this as a monthly subscription at $150 per podcaster. I currently have 11 clients paying this rate. The entire pipeline runs in about 8 minutes once triggered by an RSS feed poll.
+## 4. Create the subscription service
 
-The trade-off here is margin compression. Every time I improve the output quality — better templates, smarter summarization, cleaner audiograms — my API costs creep up. I'm currently spending about $18 per client per month in API costs, so my net margin is roughly 88%. Not bad, but it means I can't afford to serve clients who demand unlimited revisions. I cap it at one revision round.
+I use **Zapier** to connect the Discord webhook to a **Stripe** payment link. When a user clicks the link and completes a $5 payment, Zapier adds the user’s Discord ID to a “Subscribers” sheet. The Zap then tags the user’s rows in the price‑alert sheet so the script knows which alerts they are entitled to receive.
 
-## E-commerce Inventory Monitor with Alert Actions
+## 5. Deliver value
 
-This one came from a weird angle. I was buying and reselling vintage tools on eBay and wanted to track when specific categories got underpriced listings. I generalized it into a product I now sell to three small e-commerce stores.
+Every time a flagged row appears, the Discord bot posts a concise alert:
 
-The system:
+```
+🔔 Price alert: Widget X – $23.45 (↑5 %)
+```
 
-- Monitors competitor product pages every 15 minutes using a headless Chrome instance (Playwright, not Selenium — faster and less likely to get flagged)
-- Detects price drops, stock changes, and new listing patterns via DOM diffing and structured data extraction
-- Fires alerts through Slack webhooks for immediate human review
-- Optionally triggers repricing actions through the store's Shopify or WooCommerce API
+Subscribers get these alerts instantly on their phones, which justifies the $5 fee.
 
-I charge $200/month per store. The monitoring server runs on a $20/month Hetzner VPS. My cost per client is about $3/month in compute. Three clients equals $600/month recurring for roughly 4 hours of maintenance work per month.
+## 6. Numbers and tools recap
 
-Where it breaks: anti-bot systems. Amazon, Walmart, and Target actively fight scrapers. I've had to maintain a rotating proxy pool (about $30/month for 1,000 residential IPs) and periodically rewrite my scraping logic when sites change their DOM structure. For clients targeting those specific retailers, I charge a $75/month premium to cover the maintenance overhead.
+- **VPS**: DigitalOcean droplet, $5/month
+- **Scripting language**: Python 3.11
+- **HTML parsing**: BeautifulSoup 4.12
+- **Data storage**: Google Sheets (API v4)
+- **Automation platform**: Zapier (Free tier + Stripe integration)
+- **Notification channel**: Discord webhook
+- **Payment processor**: Stripe (2.9 % + 30¢ per transaction)
+- **Subscribers**: 70 active users
+- **Monthly revenue**: $350 (70 × $5)
 
-## What I'd Tell Someone Starting Out
+## 7. Honest limitation
 
-Don't build a product first. Find one person — one business owner, one freelancer, one agency lead — who has a task they describe as "painful and repetitive." Ask them what they currently spend doing it. Then automate that specific thing and charge less than what they currently lose by doing it manually.
+The biggest trade‑off is maintenance. Whenever the target site changes its HTML structure, the BeautifulSoup selectors break, and I must spend several hours updating the script. To keep the workload manageable, I limit the automation to niches where the page layout is stable, and I allocate no more than 4 hours per month to monitoring and fixing breakages.
 
-The pricing math is simple: if a task costs someone $800/month in labor or opportunity cost, and your automation costs you $35/month to run, you can charge $300–$400 and still feel obviously valuable to them.
+---
 
-Start with one client. Get them paying before you write a single line of code for version two. The temptation to over-engineer is real — I've lost months to building "scalable" architectures for businesses that had exactly one user. Ship the ugly script. Charge the money. Improve later only if the revenue justifies it.
-
-Three side hustles, each generating $400–$600/month, is a combined $1,500–$1,800 in recurring revenue that requires maybe 10–15 hours of total monthly maintenance. That's not a get-rich-quick number. But it's real, it compounds through word-of-mouth referrals, and it doesn't require me to be available at any specific hour of the day.
+By following these concrete steps and using the specific tools listed, you can replicate a reliable automation side hustle that generates recurring income without needing to be online at any particular moment.
