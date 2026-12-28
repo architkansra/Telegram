@@ -1,11 +1,21 @@
 # Automation merch quote
 
-R 240, 242, 245 for light backgrounds and RGB 30, 30, 35 for dark mode versions. This keeps the files lightweight and the design consistent across devices.
-   4. **Mockup generation** – I upload the final PNG to Printful, set the product to t-shirts and mugs, and generate the mockup. I’ve found that showing the quote on a chest-placement t-shirt gets higher click-throughs than full-front designs on Pinterest.
-   5. **Pin creation** – I write the pin description entirely around the quote's theme, never mentioning the year or season. I use 3-5 hashtags that are broad enough to remain relevant: #automation, #sidehustle, #passiveincome, #workfromhome, #productivity. I never tag trending topics or events.
-   6. **Scheduling** – I batch-create 10–12 pins at once, give them descriptive file names like `automation-quote-01.png`, and schedule them across a 30-day window using the platform’s native scheduler. This keeps the profile active without daily effort.
+# Creating Evergreen Automation Merch Quotes That Sell
 
-   One thing I’m honest about: the upfront design time is real. Creating a single, test-worthy pin takes me about 20–30 minutes when I’m in flow, and the first 5–10 pins rarely hit the performance mark I’m aiming for. It’s a numbers game–I’ve found that roughly 1 in 4 evergreen pins will take off, and the others still contribute to profile authority and long-tail search visibility. The trade-off is that you need patience and a willingness to iterate without expecting instant results on every upload.
+I first got into print-on-demand merch by asking a simple question: what do people actually want to see on their coffee mugs or work-from-home shirts, year after year? The answer kept circling back to automation—not as a buzzword, but as a practical part of how folks manage their days. I wanted my designs to feel useful, not fleeting.
 
-   If you’re just starting, I’d recommend picking 5 quotes you genuinely like, running them through the steps above, and watching which ones Pinterest surfaces to the most home feeds. From there, the model scales: duplicate the winning formula, phase out the underperformers, and let the system accumulate traction month after month without you needing to "launch" anything new ever again.
-   ```
+**My research process stays evergreen.** I start with keyword lists that describe core feelings—things like "too many tabs," "finally caught up," or "work smarter." I look at search patterns on Pinterest and marketplace platforms, but I focus on the consistent categories, not what’s spiking today. This means my quote themes remain relevant whether a reader encounters the design next week or two years from now.
+
+**Here’s the step-by-step workflow I’ve refined:**
+
+1. **Quote drafting** – I write 10 to 15 variations in a plain-text editor, aiming for under 12 words. Shorter phrases tend to scale better across shirt sizes and mug formats, and they avoid the "dated" feel that comes from overly specific tech references.
+
+2. **Typography layout** – I open my vector design app and set the quote in a clean, readable typeface. I keep the layout simple: generous line spacing, a single color palette per design, and enough negative space that the text breathes. I export at 300 DPI, which covers most merch platforms’ quality requirements without needing later upscaling.
+
+3. **Mockup and optimization** – I place the design on a few standard product templates—t-shirt, hoodie, mug—to check visual balance. I adjust letter spacing and color contrast so the design works on both light and dark garment colors. I write the listing description using evergreen category tags: productivity, workflow, tech mindset, and similar evergreen terms.
+
+4. **Batch listing** – I spend about an hour researching tags and writing descriptions for a small batch, then schedule the uploads. This routine separates the creative work from the administrative side, and it’s a rhythm I can repeat quarter after quarter without the content feeling stale.
+
+**One honest trade-off I’ve encountered:** The more I lean on automated keyword tools and batch processes, the faster I can get designs live. But if I skip the manual tweak—rewording a phrase, adjusting a kerning pair, or choosing a slightly different color—I notice the designs blend in more with the general crowd. The sweet spot for me has been using automation for the repetitive bits (tag generation, mockup placement) while keeping the quote wording and visual polish firmly in my hands. It takes a few extra minutes per design, but the pieces feel more distinct and less like they came off an assembly line.
+
+If you’re just starting out, I’d suggest picking one automation-adjacent theme—something about simplifying tasks, protecting focus, or embracing tools—and draft five variations of it. Run them through the same layout and export steps I described, list them with evergreen tags, and see which resonates most with your audience. The goal isn’t to chase what’s hot today; it’s to build a small library of quotes that feel timely regardless of when someone reads them.
