@@ -1,55 +1,70 @@
 # Freelancing with AI agents
 
-# How I Freelance With AI Agents
+# Freelancing with AI Agents: My Client Workflow
 
-The first client project I handed off to an agent was a lead list for a SaaS founder. I used to do it manually: search, copy, paste, verify. Six hours of clicking. The agent did it in eighteen minutes and returned a spreadsheet with five hundred rows.
+I use AI agents to handle the repetitive parts of my freelance projects so I can focus on strategy and client relationships. It is not about replacing my judgment; it is about not doing the same data entry, formatting, and first-draft work for every new client.
 
-I do not call this "prompt engineering." An agent is a system that plans a task, calls tools, checks its own output, and only hands me the result when it meets a threshold I set. My job is to build the system, monitor the edge cases, and bill for the outcome.
+Here is how I have structured it, what I charge, and where it breaks down.
+
+## What I delegate to agents
+
+I split client work into three buckets: agent-only, human-only, and agent-drafted with human review.
+
+**Agent-only tasks:**
+- Summarizing long documents or client briefs into one-page briefs
+- Cleaning and normalizing messy CSV exports
+- Turning meeting transcripts into action-item lists with owners and due dates
+- Drafting standard status emails based on project board updates
+
+**Human-only tasks:**
+- Final pricing and contract terms
+- Strategic recommendations
+- Delivering bad news or scope changes to clients
+- Signing off on anything that goes directly to a customer
+
+**Agent-drafted, human-reviewed:**
+- Blog outlines and first drafts
+- Code scaffolding for boilerplate features
+- Social media captions from long-form content
+- Proposal sections based on previous winning proposals
 
 ## My stack
 
-I keep the stack boring so I spend time on client work, not infrastructure.
+I keep the toolchain small so I do not spend more time maintaining the automation than doing the work.
 
-- **Orchestration:** CrewAI. I define agents with roles—researcher, validator, writer—and let them hand tasks to each other.
-- **Browser automation:** Browserbase. It runs headless browsers with proxy rotation so agents can scrape public company pages without getting blocked.
-- **LLM:** Anthropic Claude via API. I use it for extraction and drafting because it follows long instructions better than the alternatives I tested.
-- **Workflow glue:** n8n. It receives webhooks from clients, triggers the CrewAI flow, and pushes results to a Google Sheet.
-- **Validation:** NeverBounce. Every email the agent finds gets checked before it reaches the client.
-- **Payments:** Stripe. I send a payment link after the client approves the sample.
+- Language models via API: Anthropic and OpenAI
+- Workflow orchestration: n8n or Make
+- Vector store for client knowledge bases: Pinecone or pgvector
+- Client knowledge storage: Notion or Airtable
+- Notifications and handoffs: Slack and Gmail
 
-Monthly tool cost runs between $80 and $160 depending on volume. I bill clients per project, not per hour.
+I do not build custom agents from scratch for every client. I clone a base workflow and swap in the client’s brand voice document and data sources.
 
-## A repeatable workflow: prospect research
+## Step-by-step workflow for a new client
 
-Here is the exact flow I run for outbound lead generation.
+**Step 1: Map the process**
+I record a Loom video of myself doing the task once manually. I write down every decision point, every copy-paste, and every place where I have to ask the client for clarification. If the task has fewer than three decision points, it is a candidate for an agent.
 
-**Step 1: Intake.** The client fills out a Typeform with their ideal customer profile: industry, employee count, location, and the technologies their prospects use. Typeform sends the data to n8n via webhook.
+**Step 2: Build the knowledge base**
+I create a client-specific folder in Notion or Airtable. I upload their brand guidelines, past work examples, style preferences, and any standard operating procedures they have shared. I connect this folder to a vector store so the agent can retrieve context instead of guessing.
 
-**Step 2: Discovery.** The researcher agent searches for companies matching the profile. It opens company websites and LinkedIn pages through Browserbase, looking for contact pages and team listings.
+**Step 3: Configure the agent**
+In n8n or Make, I set up a trigger. Common triggers are:
+- A new row added to a client Google Sheet
+- A new email with a specific subject line
+- A file uploaded to a specific Dropbox folder
 
-**Step 3: Extraction.** A second agent pulls names, job titles, and email patterns from the pages it finds. It outputs raw rows to a temporary sheet.
+The agent pulls the input, queries the client knowledge base for relevant context, generates an output using the language model API, and posts the result to a Slack channel for my review.
 
-**Step 4: Validation.** n8n sends the email list to NeverBounce. Anything marked invalid or risky gets deleted.
+**Step 4: Set guardrails**
+I add a mandatory human approval step before anything reaches the client. The agent output lands in a “pending review” channel. I edit it, approve it, or reject it with feedback. Rejected outputs go back into the knowledge base as negative examples so the agent does not repeat the mistake.
 
-**Step 5: Personalization.** A writer agent reads the company’s blog or recent press release and drafts a one-sentence opener for each lead. It attaches that opener to the row.
+**Step 5: Handoff to the client**
+Approved work is delivered through the client’s existing channel—email, Slack, or their project management tool. The client never knows an agent was involved unless I tell them.
 
-**Step 6: Delivery.** The final sheet lands in a Google Sheet shared with the client. n8n pings me on Slack when the job is done.
+## How I price it
 
-I typically deliver five hundred verified leads with openers in under four hours of agent runtime. My active involvement is about forty-five minutes: reviewing the intake, checking a sample of ten rows, and sending the link.
+I stopped charging by the hour for tasks agents handle. Instead, I use project-based pricing with three tiers:
 
-## Pricing and positioning
-
-I stopped charging hourly the moment I started using agents. If I bill by the hour, I get paid less as the system gets faster. That is a bad trade.
-
-I price per outcome. A batch of five hundred validated, enriched leads with custom first lines is a fixed package. I quote $1,200. The client pays for the list, not for my clicks. If the agent finishes in twenty minutes or four hours, the price is the same.
-
-I only take on tasks that are:
-- Rules-based enough to describe in a prompt
-- Repetitive enough that a human would burn out
-- Verifiable enough that I can check a sample quickly
-
-I do not use agents for strategy, high-stakes negotiation, or anything that requires a legal signature.
-
-## The honest limitation
-
-Agents break when websites change their layout
+- **Strategy tier:** I do the thinking, planning, and client calls. ($150–$250 per hour)
+- **Production tier:** I use agents for drafts and cleanup, then polish
