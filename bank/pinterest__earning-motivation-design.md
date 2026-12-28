@@ -1,57 +1,43 @@
 # Earning motivation design
 
-# Designing Pinterest Pins That Sustain Earning Motivation
+# Designing Pinterest Pins That Motivate Earnings
 
-I design Pinterest pins for automated online-earning systems. Most creators treat pin design as decoration. I treat it as motivation architecture. When someone scrolls past a pin in their feed, the visual has to do two jobs at once: stop the scroll and remind them why earning online matters to them personally.
+I design Pinterest pins for one reason: to send traffic to an automated online-earning system. A pretty pin that no one clicks is useless. I have spent more time than I care to admit testing colors, fonts, and layouts, and I have settled on a repeatable design system that treats every pin as a motivation device rather than a decoration.
 
-Here is the system I use, with the exact tools, dimensions, and steps I follow.
+## Start With the Click, Not the Picture
 
-## Start With the Human Motive, Not the Dollar Amount
+Most people open Canva and pick a template. I start with the destination. If the pin links to a landing page about passive income, the pin itself must promise a specific outcome before the user ever reads the headline. I write the click motivation first: what the visitor gains, how fast they get it, and what they avoid by clicking.
 
-A pin that says “Make $5,000” usually blends into the background. I have tested this repeatedly. The pins that earn clicks are the ones that connect money to a specific, tangible outcome.
+That sentence becomes the anchor for everything else. The image, the font, and the color palette exist only to support that one promise.
 
-I write headlines around concrete results rather than abstract wealth. Examples:
+## The Visual Hierarchy I Use
 
-* “Covers one mortgage payment every month”
-* “Pays for a family vacation without touching savings”
-* “Replaces a single paycheck”
+Pinterest is a vertical discovery engine. I design every pin at 1000 by 1500 pixels with a 2:3 aspect ratio. Anything wider gets buried in the feed; anything taller gets cropped awkwardly on mobile.
 
-The image shows the outcome, not a stack of cash. A clean home office. A passport on a kitchen table. A calendar with one blocked-off afternoon. The viewer should see themselves in the result, not just envy a number.
+I follow a strict visual order:
 
-## The Pin Layout I Repeat Every Time
+1. **Face or result image (top 40 percent).** Human faces outperform objects by a wide margin in my tests. If I am not using a face, I use a close-up of the end result—money, a dashboard, a laptop setup—so the viewer immediately understands the payoff.
+2. **Headline overlay (middle 40 percent).** I use one bold headline, never more than six words. I choose a heavy sans-serif font at roughly 100 to 120 points so it remains readable on a phone screen.
+3. **Subtext or benefit strip (bottom 20 percent).** A single line of supporting text in a smaller weight, such as “Free setup guide” or “No tech skills required.”
 
-I work at 1000 x 1500 pixels, which is the 2:3 ratio Pinterest displays most reliably in the feed. I use Canva for the base layout and export as a PNG at 2x resolution so text stays sharp on mobile screens.
+I limit myself to two fonts per pin and three colors total. More than that creates visual noise, and noise kills motivation.
 
-My layout is always the same:
+## The Motivation Formula
 
-1. **Top third:** One bold headline in a heavy sans-serif font, at least 60 points. No more than eight words.
-2. **Middle third:** The photograph or illustration. One focal point only. No collages.
-3. **Bottom third:** A benefit statement in smaller type, plus a small logo or URL in the corner.
+Every pin I publish follows a three-part formula: problem, promise, proof.
 
-Total word count on the pin stays under twenty words. Pinterest is a visual search engine, not a billboard. If the viewer has to read a paragraph, they scroll.
+- **Problem:** A pain point the viewer already feels, stated in four words or fewer.
+- **Promise:** The specific result they get after clicking.
+- **Proof:** A visual or textual cue that the result is real, such as a screenshot, a dollar amount, or a simple “Step-by-step” badge.
 
-## Color and Contrast Rules
+Example: “Stop trading hours for dollars” is the problem. “$50/day system” is the promise. A screenshot of the dashboard is the proof. That combination performs better than generic inspirational quotes because it gives the viewer a reason to act immediately.
 
-I limit every pin to three colors: one neutral background, one dark text color, and one accent color. I use orange or teal as the accent. I avoid bright red for calls to action; on Pinterest, red reads like ad-spam and gets ignored.
+## Tools and Workflow
 
-The accent color appears only on the button or the most important word in the headline. Everything else recedes. This forces the eye to the motivation statement first.
+I use Canva Pro for layout, Remove.bg for cutting out backgrounds, and Tailwind for scheduling pins to multiple boards. I batch design in blocks: twenty pins in roughly ninety minutes. I duplicate a master template, swap the image and headline, change the accent color, and export as PNG at 72 dpi.
 
-## The Copy Formula
+For color psychology, I rely on high-contrast combinations that stand out against Pinterest’s white background: navy with yellow, forest green with white, or black with orange. I avoid pastels for earning-related pins because they blend into the feed and receive fewer saves.
 
-I use this exact structure:
+## One Honest Limitation
 
-**[Specific result] + [Who it’s for] + [One action]**
-
-Example: “Earn extra income for stay-at-home parents. Save this pin to start.”
-
-The verb at the end matters. “Save this pin” performs better than “Click here” because it matches Pinterest behavior. Users save ideas for later; they do not always click immediately. Designing for the save means the pin keeps working in their boards weeks after they first see it.
-
-## Testing and Numbers
-
-I run batches of ten pins per offer. I track outbound clicks and saves over a thirty-day window. Typically, two or three pins in a batch carry most of the traffic. I archive the rest and duplicate the visual structure of the winners, changing only the headline and image.
-
-When a pin wins, I create three variations with different background photos but the same headline and color placement. This lets me test whether the motivation comes from the words or the image without changing too many variables at once.
-
-## The Honest Limitation
-
-The trade-off is that motivation design cannot fix a weak offer. A beautiful pin that promises financial freedom will still fail if the landing page asks for a credit card before explaining what the system does. Good design earns the click; it does not earn the trust. If the automated system behind the pin is confusing
+Design cannot fix a broken offer. I have published pins with perfect click-through rates that earned nothing because the landing page confused visitors or the product did not match the promise. A beautiful pin gets the click; the earning system has to deliver the result. I also accept that batching pins in templates makes some of them look similar to other creators’ work. The trade-off is speed and consistency versus total uniqueness, and I choose consistency
