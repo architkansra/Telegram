@@ -1,79 +1,56 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: How I Run Scheduled Tasks Without Paying for Software
+# Zero-Cost Automation: How I Run Workflows Without Paying for SaaS
 
-Last month, my Downloads folder held 847 files. I stopped sorting them by hand after I wrote a 52-line Python script that now renames and files everything while I sleep. It has not cost me a cent, and it runs on a machine I already own.
+I started automating because I was tired of copying rows between spreadsheets by hand every Monday morning. I did not have a budget for subscription automation platforms, so I built a stack that costs exactly zero dollars per month and still runs while I sleep.
 
-Here is exactly how I built it, what I use, and where it falls short.
+## The Core Stack
 
-## The zero-cost rule
+I use four tools that require no credit card:
 
-I only automate with tools that are already on my computer or freely available with no account required. That means no monthly SaaS subscriptions, no "free trial" that converts to paid, and no credit card on file.
+- **n8n** (self-hosted): A visual workflow engine I run inside Docker. It handles the logic, branching, and integrations.
+- **Python**: For anything n8n cannot do natively, such as parsing messy HTML or manipulating files.
+- **GitHub Actions**: For scheduled tasks that need to run in the cloud without a dedicated server. The free tier covers more minutes than I will ever use.
+- **Telegram Bot API**: For instant notifications. A bot token is free, and messages cost nothing.
 
-My stack looks like this:
+## A Concrete Example: Price Monitor
 
-- **Python 3** (pre-installed on macOS and most Linux distributions; a free download on Windows)
-- **cron** on macOS/Linux or **Task Scheduler** on Windows (built into the operating system)
-- **curl** and **jq** (pre-installed on most Unix-like systems; portable binaries exist for Windows)
-- **Git** (for version control; free and open source)
+Here is the exact workflow I use to watch a product page and alert me when the price drops below a threshold.
 
-If a tool asks me to upgrade to unlock scheduling, I do not use it.
+### Step 1: Set up the host
+I run n8n on an old laptop that stays plugged in at home. I installed Docker, then launched n8n with a single `docker-compose.yml` file. The container maps port 5678 to my local network, and I access the editor through `http://localhost:5678`.
 
-## A concrete example: the Downloads janitor
+### Step 2: Create the workflow
+In the n8n editor, I built this sequence:
 
-I wanted files in `~/Downloads` to stop piling up. The script checks for files older than seven days and moves them into subfolders by type: `Images`, `Documents`, `Installers`, and `Archives`.
+1. **Cron Trigger** – Fires every 30 minutes.
+2. **HTTP Request** – Fetches the target product page.
+3. **Code node** (JavaScript) – Extracts the price string using a regular expression and converts it to a number.
+4. **IF node** – Compares the extracted price against my threshold.
+5. **Telegram node** – Sends a message to my private chat if the condition is true.
 
-Here is the core logic:
+The entire workflow took about twenty minutes to assemble. I did not write a backend server or manage API keys beyond the Telegram bot token.
 
-```python
-import os
-import shutil
-from datetime import datetime, timedelta
+### Step 3: Get the Telegram token
+I messaged @BotFather on Telegram, created a new bot, and copied the API token into n8n’s credentials panel. I then started a chat with my bot so it had my chat ID. That is the only external account required.
 
-DOWNLOADS = os.path.expanduser("~/Downloads")
-CUTOFF = datetime.now() - timedelta(days=7)
+### Step 4: Test and leave it
+I triggered the workflow manually once to confirm the message arrived. Then I left the cron trigger active. It has run thousands of times without intervention.
 
-FOLDERS = {
-    "Images": [".jpg", ".jpeg", ".png", ".gif", ".webp"],
-    "Documents": [".pdf", ".doc", ".docx", ".txt", ".md"],
-    "Installers": [".dmg", ".pkg", ".exe", ".msi"],
-    "Archives": [".zip", ".tar", ".gz", ".rar"],
-}
+## Numbers That Matter
 
-def organize():
-    moved = 0
-    for name in os.listdir(DOWNLOADS):
-        path = os.path.join(DOWNLOADS, name)
-        if not os.path.isfile(path):
-            continue
-        if datetime.fromtimestamp(os.path.getmtime(path)) > CUTOFF:
-            continue
-        ext = os.path.splitext(name)[1].lower()
-        for folder, extensions in FOLDERS.items():
-            if ext in extensions:
-                target = os.path.join(DOWNLOADS, folder, name)
-                os.makedirs(os.path.join(DOWNLOADS, folder), exist_ok=True)
-                shutil.move(path, target)
-                moved += 1
-                break
-    print(f"Moved {moved} files")
+- **Monthly cost**: $0.00
+- **Check frequency**: Every 30 minutes
+- **Setup time**: Under one hour for the first workflow
+- **Maintenance time**: Roughly fifteen minutes per month, mostly updating Docker images
+- **Notification delay**: Usually under two seconds after the page changes
 
-if __name__ == "__main__":
-    organize()
-```
+## The Honest Limitation
 
-I saved this as `janitor.py` in `~/scripts/`.
+Because I host everything myself on hardware I own, I am the system administrator. If the laptop loses power, the home internet drops, or Docker stops, the automation stops too. There is no support ticket to file and no redundant server to fail over to. For personal projects, that trade-off is acceptable; for anything where a missed run costs money, I would not rely solely on a single home machine.
 
-## Scheduling it for free
+## Why This Scales
 
-On macOS or Linux, I edit my crontab with `crontab -e` and add:
+Once the first workflow exists, adding another is mostly copy-and-paste. I use the same stack to back up files, sync contact lists, and archive web pages. The tools do not charge per task, so there is no penalty for running ten workflows instead of one. The only real constraint is my own time and the uptime of the machine running them.
 
-```
-0 2 * * * /usr/bin/python3 /Users/yourname/scripts/janitor.py >> /Users/yourname/scripts/janitor.log 2>&1
-```
-
-This runs the script every night at 2:00 AM and appends output to a log file so I can verify it worked.
-
-On Windows, I open Task Scheduler, create a basic task, set it to run daily at 2:00 AM, and point the action to `python.exe` with the argument `C:\Users\yourname\scripts\janitor.py`.
-
-After one month of running, the script had moved
+If you want automation without a monthly bill, the path is straightforward: host a free
