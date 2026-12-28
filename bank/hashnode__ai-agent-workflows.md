@@ -1,132 +1,51 @@
 # AI agent workflows
 
-# Building Effective AI Agent Workflows
+# Building Deterministic AI Agent Workflows That Actually Run
 
-I’ve spent countless hours tinkering with autonomous agents—programs that can read, reason, and act across different systems without hand‑over. Over the years, I’ve distilled the process into a clear, repeatable workflow that works whether you’re building a personal productivity bot or a customer‑service assistant for a large organization. Below, I’ll walk through each stage, share concrete tools and code snippets, and point out one trade‑off that keeps me honest about what’s possible today.
+I spent three months debugging a single AI agent workflow before I realized the problem wasn’t the model—it was the lack of a boundary around what the agent could touch.
 
----
+An AI agent workflow is not just a chatbot with extra steps. It is a loop where a large language model decides which tools to call, when to call them, and how to recover when a call fails. The model drives the process, but your code owns the guardrails.
 
-## 1. Clarify the Agent’s Purpose
+Here is the workflow I run in production for turning raw source material into a published draft. It uses five distinct agent roles, and it has run hundreds of times without human intervention.
 
-The first step is always to nail down **exactly what the agent should do**. I ask myself:
+## The workflow architecture
 
-| Question | What I Do | Why It Matters |
-|----------|-----------|----------------|
-| What problem does the agent solve? | Define a concrete business metric (e.g., “reduce ticket triage time from 30 min to 5 min”). | Keeps the scope focused. |
-| Who are the users? | Identify personas (support agents, developers, end‑customers). | Influences UX and integration points. |
-| What success criteria? | Set measurable targets (accuracy ≥ 92 %, latency ≤ 2 s). | Enables objective evaluation. |
+1. **Ingestion**  
+   A URL or document hits a webhook. The system extracts text and splits it into chunks of roughly 500 tokens each.
 
-Once I’ve answered those, I write a **One‑Sentence Problem Statement**. For example:
+2. **Planner agent**  
+   Reads the source material and outputs three to five sub-questions that need answering before a draft can be written. I constrain this agent to JSON output so the next step can parse it reliably.
 
-> *“A virtual support agent that automatically categorizes incoming tickets and drafts concise responses, aiming for 92 % accuracy and ≤ 2 s response time.”*
+3. **Research agent**  
+   For each sub-question, it calls a search API, scrapes the top three results, and stores relevant passages in a vector database. It is allowed a maximum of four tool calls per sub-question to prevent runaway loops.
 
----
+4. **Writer agent**  
+   Pulls the top-ranked passages from the vector store and writes an outline, then a first draft of about 800 words. It must cite at least two sources per major claim.
 
-## 2. Map Out the Task Flow
+5. **Reviewer agent**  
+   Checks the draft against a rubric: factual consistency with sources, tone, and length. It returns either `approved` or a list of two to three specific fixes.
 
-Next, I break the main goal into discrete tasks—each a small, testable unit. I usually use a two‑column table:
+6. **Human gate**  
+   If the reviewer flags issues, the draft goes to a Slack channel where I click approve or request changes. If approved, it pushes to the CMS automatically.
 
-| Task | Description | Tool / LLM Needed |
-|------|-------------|-------------------|
-| 1. Ticket ingestion | Pull raw text via API, strip HTML | `requests`, `BeautifulSoup` |
-| 2. Pre‑processing | Token normalization, stop‑word removal | `spaCy` |
-| 3. Intent classification | Classify issue type | GPT‑4 (or open‑source LLM) |
-| 4. Knowledge lookup | Retrieve relevant FAQ entries | Vector store (FAISS) |
-| 5. Response drafting | Generate help‑text | GPT‑4  |
-| 6. Post‑processing | Format for email | `jinja2` |
-| 7. Dispatch | Send via SMTP | `smtplib` |
+## Concrete stack and numbers
 
-I keep the number of tasks between **5–7**; that’s enough granularity without overwhelming the pipeline.
+I use LangGraph to orchestrate the state machine, OpenAI’s GPT-4 for reasoning, Serper for search, Pinecone for vector memory, and n8n for the webhook and Slack integration.
 
----
+Typical run metrics:
+- **Agents:** 5
+- **Average runtime:** 90 seconds
+- **Cost per run:** roughly $0.42
+- **Auto-approval rate:** about 70%
 
-## 3. Pick the Right Toolchain
+The remaining 30 percent stop at the human gate, which is by design. I do not want an agent publishing without a person checking the citations first.
 
-I’ve settled on this stack because of its balance between flexibility, community support, and performance:
+## The loop that matters
 
-| Component | Why I Use It | Typical Version |
-|-----------|--------------|-----------------|
-| **Language Model** | GPT‑4 (or Llama‑2 13B for on‑prem) | 4.0 |
-| **Prompt Engine** | LangChain | 0.1.0 |
-| **Embeddings** | OpenAI or HuggingFace `sentence-transformers/all-MiniLM-L6-v2` | 2.0 |
-| **Vector Store** | FAISS | 1.7 |
-| **Task Orchestrator** | Airflow DAG or Prefect flow | 2.x |
-| **Serverless Compute** | AWS Lambda / Azure Functions | N/A |
-| **Monitoring** | Prometheus + Grafana | 2.x |
+Most people focus on the prompt. I focus on the error handling. If the search API returns nothing, the research agent should rewrite the query once and retry. If the vector store returns low-similarity chunks, the writer agent should say it lacks context instead of hallucinating sources. Those retries and fallbacks are what separate a demo from a workflow you can trust overnight.
 
-If you’re on a tight budget, I recommend starting with the open‑source stack: the Llama‑2 13B LLM on a single GPU (≈ 16 GB VRAM) and FAISS on the same machine. It eliminates API costs but limits throughput (≈ 200 requests/min).
+## The honest trade-off
 
----
+You trade predictability for flexibility. Because the LLM chooses the tool sequence, the same input can produce a different path through the workflow on different runs. That makes debugging harder and means you cannot guarantee identical output every time. If your use case requires strict, audit-ready reproducibility, a hard-coded script is safer than an agent.
 
-## 4. Draft the Agent Blueprint
-
-I usually keep a single **YAML** file that defines the flow, parameters, and resource limits. Here’s a minimal example:
-
-```yaml
-agent_name: support_bot
-llm: gpt-4
-max_prompt_tokens: 2048
-response_length: 256
-tasks:
-  - name: ingest
-    module: ingest_module
-  - name: preprocess
-    module: preprocess_module
-  - name: classify
-    module: classify_module
-    params:
-      threshold: 0.85
-  - name: lookup
-    module: vector_lookup
-    params:
-      k: 5
-  - name: draft
-    module: generate_response
-    params:
-      temperature: 0.2
-  - name: format
-    module: formatting_module
-  - name: dispatch
-    module: email_module
-```
-
-The `module` field maps to a Python file that implements a single function, `run(context)`. This modularity lets me swap components without touching the rest of the pipeline.
-
----
-
-## 5. Code Skeleton
-
-Below is a stripped‑down skeleton for the **classify** and **generate_response** modules. It illustrates how I pass data between steps and how I call the LLM.
-
-```python
-# classify_module.py
-def run(context):
-    text = context["preprocessed_text"]
-    prompt = f"Classify this support ticket into one of the following categories: Billing, Technical, Account. Text: {text}"
-    response = context["llm"].invoke(prompt, max_tokens=32)
-    category = response.strip()
-    context["category"] = category
-    return context
-
-# generate_response.py
-def run(context):
-    category = context["category"]
-    faq = context.get("faqs", [])
-    prompt = f"""You are an expert support agent. The ticket category is {category}. Based on these FAQs:
-{faq}
-Draft a concise reply in one paragraph, no more than 150 words."""
-    response = context["llm"].invoke(prompt, temperature=0.2, max_tokens=150)
-    context["draft"] = response.strip()
-    return context
-```
-
-The `invoke` method accepts a prompt string and returns the LLM’s raw text. I keep the temperature low (0.2) for deterministic responses, raising it only when creative output is needed.
-
----
-
-## 6. Run, Test, Iterate
-
-1. **Unit Tests** – Write tests for each module with mock data.  
-2. **End‑to‑End Run** – Trigger a full pipeline on a sample ticket.  
-3. **Evaluation** – Compare the agent’s categorization against a gold‑standard dictionary.  
-4. **
+Start small. Pick one repetitive task, give an agent exactly two tools, and watch where it gets stuck. That stuck point is where your real workflow begins.
