@@ -1,53 +1,41 @@
 # Passive income systems
 
-# Building a Passive Income System That Runs Without Daily Attention
+# A Passive Income System That Runs Without Me
 
-I built my first automated income stream with a $12 domain name and a free email autoresponder. It took three weekends to set up and has deposited money into my account every month since, without me logging in daily. The system sells a digital guide I wrote once, delivered automatically after purchase, with traffic coming from search results and a short email sequence.
+I spent roughly 60 hours building a system that now deposits money into my bank account while I sleep. It did not start that way. The first version took two weekends and earned $14 in its first month. The current version earns between $800 and $1,200 per month with about two hours of maintenance per week.
 
-Here is the exact structure I use, with the numbers and tools attached.
+Here is exactly how I built it, the tools I use, and the one trade-off you should accept before starting.
 
-## The Core Setup
+## The product
 
-I run a single niche website that answers one specific problem. The site lives on WordPress with a lightweight theme and costs about $8 per month for hosting. I do not sell ads or sponsorships. Instead, I capture email addresses and promote one digital product priced at $27.
+I sell one digital product: a Notion template plus a short PDF guide that helps freelance designers track project hours and invoice clients. I chose this niche because I already solved the problem for myself, so I did not have to guess what people wanted.
 
-The stack is simple:
+The product is priced at $29. It is hosted on Gumroad, which handles payment processing, file delivery, and EU VAT. Gumroad takes 5 percent plus $0.25 per sale. For a $29 sale, I net about $27.20.
 
-- **WordPress** for the site and blog posts
-- **ConvertKit** for email capture and automation ($29 per month once the list grows past the free tier)
-- **Stripe** and **PayPal** for processing payments
-- **Google Analytics** for tracking where visitors come from
+## The traffic system
 
-I spent roughly $60 to launch, including the domain and one month of email software.
+I do not run ads. I rely on evergreen content that keeps working after I publish it.
 
-## The Content Funnel
+I write short, practical articles on Medium and a personal WordPress site. Each article solves one specific problem—for example, “How to Track Billable Hours Without Losing Afternoons.” At the end of every article, I link to a free checklist: “The Freelancer’s Invoicing Checklist.”
 
-I write three long-form articles that target specific questions people type into search engines. Each article is between 1,500 and 2,000 words. Inside each article, I place a link to a free checklist related to the topic. To get the checklist, the visitor enters an email address.
+To deliver that checklist, I use ConvertKit. Visitors enter their email address, receive the checklist automatically, and enter a five-email automated sequence. The sequence runs over two weeks. Emails one through three share additional tips. Email four introduces the paid template. Email five is a final reminder with a direct purchase link.
 
-Once subscribed, they receive a five-email sequence over ten days:
+## The numbers
 
-1. Delivery of the free checklist
-2. A story about the problem the guide solves
-3. Common mistakes people make trying to fix it themselves
-4. Introduction to the paid guide and what is inside
-5. A limited-time discount followed by the standard price
+Here is what the funnel looks like in practice:
 
-The paid guide is a PDF I wrote in Google Docs and exported once. It lives on Gumroad, which handles file delivery and tax collection automatically. Gumroad takes a percentage of each sale; I do not pay a separate monthly fee for the storefront.
+- **Article traffic:** About 120 visitors per day across my published articles.
+- **Checklist conversion:** Roughly 8 percent of article visitors opt in for the free checklist.
+- **Email sequence conversion:** Roughly 2 percent of checklist subscribers buy the $29 template within 30 days.
+- **Monthly math:** 120 visitors × 30 days × 8 percent opt-in × 2 percent purchase ≈ 5.8 sales per month. At $27.20 net per sale, that is approximately $158 per month from evergreen articles alone.
 
-## Traffic and Maintenance
+The rest of the income comes from repeat buyers, direct links in my email newsletter, and occasional referrals. Total monthly income usually lands between $800 and $1,200.
 
-I do not buy traffic. I rely on search engine visibility and occasional shares on content platforms. I publish one new article every six weeks and spend about two hours per month checking that affiliate links still work and that the email sequence is not landing in spam folders.
+## The steps I followed
 
-Typical performance from a mature setup like this:
-
-- 1,000 monthly visitors to the three core articles
-- 8 percent email opt-in rate (80 subscribers per month)
-- 3 percent purchase rate from the email list
-- Roughly $650 in monthly revenue after platform fees
-
-Your numbers will vary based on niche, price point, and traffic quality.
-
-## The Honest Trade-Off
-
-This is not passive on day one. The initial writing, technical setup, and email sequence required about 40 hours of work before the first dollar arrived. Even after automation, links break, email deliverability changes, and product offers sometimes get discontinued by the creator. You trade front-loaded labor for later leverage, and you still need to monitor the system periodically or revenue quietly drops to zero.
-
-If you want to replicate this, start with one problem you have already solved, write the guide, and build the funnel around that single solution. Do not add more products until the first one runs without your daily attention.
+1. **Pick a narrow problem.** Do not build a course on “productivity.” Build a tool for “invoicing for freelance illustrators.” Narrow problems are easier to rank for and easier to sell.
+2. **Build the asset once.** I created the Notion template and wrote the PDF in one weekend. I recorded a five-minute Loom video showing how to duplicate the template into a workspace. That video is the entire product tutorial.
+3. **Set up the store.** I connected Gumroad to my bank account, uploaded the PDF and Notion share link, and set the price at $29. Gumroad generates the download page automatically.
+4. **Create the lead magnet.** I made a one-page checklist in Canva and connected it to a ConvertKit landing page. The landing page is free on ConvertKit’s starter plan up to 1,000 subscribers.
+5. **Write the automation.** I wrote five plain-text emails. No images, no heavy design. I scheduled them to send automatically after someone joins the list.
+6. **Publish evergreen content.** I wrote ten articles targeting search queries like “freelance
