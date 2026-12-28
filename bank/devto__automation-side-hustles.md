@@ -1,65 +1,47 @@
 # Automation side hustles
 
-# How I Turned Small Business Chaos Into $400 Automation Gigs
+# How I Turned Boring Admin Work Into a $1,200/Month Automation Side Hustle
 
-The first automation I ever sold wasn't impressive. A plumber had a Google Sheet where his dispatcher copy-pasted lead info from a contact form, then manually texted the customer a confirmation. Three steps, ten minutes per lead, fifteen leads a day. I replaced it with a Zapier flow that took one afternoon to build. He paid me $350. That was three years ago, and I've since done roughly forty of these for small businesses.
+I charge small businesses to make their repetitive tasks disappear. Not AI chatbots, not fancy machine learning—just glue between the apps they already use. The pitch is simple: "You're copying data from email to spreadsheet to CRM by hand. I'll make that happen automatically, and you'll pay me once for the build and a small fee to keep it running."
 
-Here's the thing nobody tells you about automation side hustles: the money isn't in complex systems. It's in boring, repetitive, three-step workflows that owners do by hand because they don't know Zapier exists.
+This post is the playbook I wish I had when I started: what I actually build, what I charge, the tools I use, and the one trade-off that almost made me quit.
 
-## What actually sells
+## The Three Workflows That Pay the Bills
 
-Small businesses don't buy "automation." They buy back their evenings. The gigs that close fast are ones where I can point at a specific painful task and say "I'll make that disappear by Friday."
+I don't take every automation request. I stick to three templates that I can build fast and support easily.
 
-The patterns I've sold repeatedly:
+**1. Lead capture → CRM → follow-up email.** A form submission (Typeform or a plain Google Form) triggers a Make scenario that creates a contact in HubSpot (or Notion, for smaller clients), tags it by source, and sends a templated welcome email via Gmail. Build time: about 90 minutes. I charge $600.
 
-- **Lead routing**: form submission → CRM entry → owner gets a Slack ping with the lead's phone number formatted as a click-to-call link
-- **Invoice chasing**: X days after invoice sent with no payment → automated reminder email → second reminder → owner notification
-- **Review requests**: job marked complete in field service software → SMS to customer 24 hours later with Google review link
-- **Appointment confirmations**: calendar booking → text reminder 24h before → no-show follow-up
-- **Report generation**: weekly data pull from three sources → formatted PDF → email to stakeholders Monday 7am
+**2. Invoice + payment reminder loop.** When a Stripe payment succeeds, a webhook fires n8n, which generates a PDF invoice from a template, uploads it to Google Drive, logs the row in Airtable, and schedules a follow-up email 14 days later if a second payment is due. Build time: 2-3 hours. I charge $900.
 
-None of these are technically hard. The value is that I understood which pain points were worth fixing and which were noise.
+**3. Weekly reporting digest.** Every Monday at 7 AM, a scheduled n8n workflow pulls metrics from Google Analytics, Stripe, and a support inbox, formats them into a Markdown summary, and emails it to the owner. Build time: 3 hours. I charge $750 plus $50/month to maintain.
 
-## The stack I actually use
+That $50/month retainer is the real income. Ten clients on retainers is $500 recurring with almost no work beyond occasionally fixing a broken API token.
 
-I keep it deliberately boring:
+## My Tool Stack (and Why I Stopped Using Zapier)
 
-- **Zapier** for 80% of work. Multi-step Zaps, filters, formatter steps. Pro plan at $29/month. I've found Make.com slightly cheaper for high-volume clients but Zapier's UI wins with non-technical owners who want to peek at what I built.
-- **Make.com** when a client needs branching logic or large data volumes. Scenarios with routers and iterators handle things Zapier mangles.
-- **Google Sheets + Apps Script** for clients who live in Sheets. I've written scripts that pull from APIs and drop cleaned data into tabs. Zero hosting cost.
-- **Python on a $5 VPS** (DigitalOcean droplet) only when nothing else fits. Cron jobs, custom scraping, webhook handlers. I charge 3x for these because of ongoing maintenance.
-- **Airtable** as a cheap database + automation layer. Automations built in, views for the client, no SQL needed.
+- **n8n (self-hosted on a $6/month VPS):** My default for anything with sensitive data or more than 5 steps. No per-task pricing, so a client workflow that runs 10,000 times a month costs me nothing extra.
+- **Make:** I use this when a client wants to own the scenario themselves. The visual builder is friendly enough that a non-technical owner can poke at it without breaking things.
+- **Zapier:** I stopped using it for new builds. Task-based pricing made my margins unpredictable, and a single client's busy month could eat my profit.
+- **Google Sheets + Apps Script:** Still the fastest way to prototype. Half my clients never graduate past a Sheet with a script attached, and that's fine.
+- **Playwright (Python):** For the ugly jobs where there's no API—scraping a vendor portal, downloading a report that only exists behind a login. I charge a premium ($1,200+) for these because they break more often.
 
-I avoid custom code for simple gigs. Every line of Python I write becomes my maintenance problem later. If Zapier can do it, Zapier does it.
+## How I Find Clients (Without Cold Email)
 
-## Finding clients
+I don't do cold outreach. Every client comes from one of two places.
 
-My pipeline has never been cold email. It's three channels:
+**Local service businesses with obvious manual processes.** Dentists, landscapers, bookkeepers, real estate agents. I sit in their office for 20 minutes, watch them work, and say "I can remove that step." One landscaper was re-typing job notes from a paper notebook into QuickBooks every Friday. I built the form-to-QuickBooks flow in an afternoon and charged $500.
 
-1. **Local service businesses** (plumbers, HVAC, landscapers, cleaners). I find them on Google Maps, check their contact form, and look for friction: forms that email a generic inbox, no confirmation messages, manual scheduling. I reach out with a 90-second Loom showing their specific broken flow and a fix. Reply rate around 8%. Close rate on replies around 40%.
+**Upwork, filtered ruthlessly.** I only respond to posts that mention a specific tool ("Zapier", "Make", "Google Sheets automation") and a specific pain point. Generic "I need an automation expert" posts waste hours. I also ignore anything under $300—those clients become support nightmares.
 
-2. **Freelance platforms**. Upwork searches for "Zapier," "Make.com," "automation." I bid only on jobs where the client has described a specific workflow, not "automate my business." Those become endless scope debates. Specific jobs close at $300-600.
+## Pricing Rules I Live By
 
-3. **Referrals from existing clients**. Once I fix one thing, owners ask "what else can you automate?" I do a free 30-minute audit of their processes and usually find two more billable items. This is where most revenue comes from after month three.
+- **Never hourly.** Clients anchor on hours and haggle. I quote fixed prices per workflow and add 20% buffer for the inevitable "can you also..." requests.
+- **Charge for the build, then charge to keep it alive.** $50-$150/month retainer covers monitoring, token refreshes, and minor tweaks. Clients who won't pay a retainer get a documented handoff and no support.
+- **Scope creep gets a new quote.** The moment a request adds a new integration or a new trigger, I send a one-line email: "That's a new workflow—$400, or we can bundle it into your retainer upgrade."
 
-## Pricing
+## The Honest Trade-Off
 
-I charge flat project fees, never hourly. Clients hate hourly because they can't predict the bill. My tiers:
+Here's the part nobody mentions: **you are now on call for other people's broken processes.** An API changes, a client renames a Google Sheet column, a webhook silently fails on a Saturday night, and you get the angry email Monday morning. Retainers help, but they don't eliminate the cognitive load of owning 15 fragile glue-code pipelines across 15 different businesses.
 
-- **Simple single-flow automation**: $200-350. One trigger, one or two actions, no logic. Two to four hours of work.
-- **Multi-step with conditions**: $400-700. Filters, formatting, branching. Half to full day.
-- **System build**: $900-1500. Multiple connected flows, Airtable base, documentation, training. Two to three days plus a follow-up session.
-
-I include 30 days of fixes free. After that, support is $75/month retainer or $50 per incident. About a third of clients take the retainer. That recurring revenue is what makes this a real business instead of a string of one-off gigs.
-
-## The honest trade-off
-
-Here's the part that doesn't fit the "passive income" narrative. Automations break. APIs change field names. Zapier has outages. A client updates their form and suddenly every lead stops flowing. I've been woken up at 6am by a panic text because a booking confirmation stopped sending and the owner had three no-shows.
-
-The fix is monitoring. I set up error notifications on every Zap, a weekly test run on each client's flows, and I tell clients upfront: "This will need a checkup every few months. Budget two hours a year." Some still call me at midnight. I charge $100/hour for emergency calls outside business hours, which I state in the contract. That clause alone filters out clients who want free 24/7 support.
-
-If you want truly passive income, this isn't it. It's a low-hours, high-leverage service business. I average 12 billable hours a week and clear roughly $3,200/month. But I'm on call in a real sense, and I've lost weekends to broken integrations before.
-
-## What I'd do differently starting over
-
-I'd niche down immediately. My first year I built automations for everyone: e-commerce stores, coaches, real estate agents, nonprofits. Context-switching between industries ate my time. Now I focus on home services (HVAC, plumbing, landscaping, cleaning
+I capped myself at 12 active clients because past that number, support ate my weekends. If you want truly passive income, this isn't it. It's leveraged, well-paid, semi-passive work—and for me, that's been worth it.
