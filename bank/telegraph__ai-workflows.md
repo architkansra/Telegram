@@ -1,36 +1,47 @@
 # AI workflows
 
-# The AI Workflow I Use to Automate Online Earnings
+# My AI Workflow for Automated Online Earnings
 
-I built an AI workflow to handle the repetitive parts of my online earning system. It does not write everything for me, but it removes the blank-page problem and cuts production time by roughly 75 percent. Here is exactly how it is put together, what tools I use, and where it still falls short.
+I used to spend Friday afternoons copying lead details from a contact form into a spreadsheet, then writing follow-up emails one by one. Now I do almost none of that.
 
-## The workflow in five steps
+Here is the workflow I built, the tools I use, and what it actually costs to run.
 
-**Step 1: Capture the topic**  
-I keep a Google Sheet with three columns: target keyword, product name, and affiliate program. When I add a row, a Make.com scenario watches that sheet and triggers the rest of the chain. I usually load ten to fifteen rows at the start of a month.
+## The setup
 
-**Step 2: Research the product**  
-The scenario sends the product name to Perplexity through its API with a prompt that asks for five verifiable facts: price, warranty terms, main specifications, common complaints, and where to buy. Perplexity returns citations, which I keep in a separate tab for later verification.
+I connect four pieces:
 
-**Step 3: Draft the article**  
-The research output goes into an OpenAI assistant with a custom prompt. I ask for an 800- to 1,000-word article structured as a buying guide: introduction, three comparison criteria, a short pros-and-cons list, and a conclusion with a call to action. The prompt specifies a tone that is direct and helpful, not hype-driven. Output is usually around 900 words.
+1. **A form** where potential clients submit their project details.
+2. **An automation platform** (I use Make; Zapier works the same way) that watches for new submissions.
+3. **A large-language-model API** that reads the submission, scores the lead, and drafts a first response.
+4. **A spreadsheet** where every lead and every AI draft gets logged for my review.
 
-**Step 4: Format for publishing**  
-A second LLM pass converts the draft into HTML suitable for WordPress. It adds H2 tags, writes a meta description under 160 characters, and inserts placeholder image alt text. Make.com then pushes the result to WordPress as a draft post.
+## The workflow, step by step
 
-**Step 5: Human review and publish**  
-I open the draft, read it aloud once, check the affiliate link, and hit publish. This review takes me eight to twelve minutes per article.
+**Step 1: Capture the trigger.**  
+When someone submits the form, the automation platform catches the payload instantly. It pulls the name, email, budget range, project type, and message text.
 
-## Numbers I track
+**Step 2: Send it to the AI.**  
+I pass those fields into a prompt I wrote once and saved as a template. The prompt instructs the model to:
+- Categorize the project (design, writing, development, or other).
+- Score the lead from 1 to 10 based on budget and urgency.
+- Draft a short, personalized first reply in my voice.
 
-- Articles produced per month: 12  
-- Average editing time per article: 10 minutes  
-- API cost per article: approximately $0.40 to $0.70  
-- Total monthly tool cost: under $25  
-- Time saved compared to writing from scratch: about 2.5 hours per piece
+**Step 3: Log everything.**  
+The automation writes a new row to my spreadsheet. Columns include the raw form data, the AI category, the AI score, the AI draft, and a status column I update manually.
+
+**Step 4: Review and send.**  
+I check the spreadsheet once a day. If the score is 8 or higher and the draft looks right, I copy it into my email client and send. If the score is lower, I rewrite the reply myself or archive the lead.
+
+## Numbers that matter
+
+I run roughly 30 to 50 leads through this system per month. Before automation, that manual intake and drafting took me about five hours a week. Now it takes me about thirty minutes of review time.
+
+API costs stay under $20 per month. The automation platform’s basic tier covers my volume. The spreadsheet is free.
 
 ## The honest limitation
 
-The AI occasionally invents product specifications or confuses two similar model numbers. I never publish without checking the manufacturer’s website for price and key features. That verification step is non-negotiable, and it is the main reason the workflow remains semi-automated rather than fully hands-off.
+The model sometimes invents details or misses nuance in a lead’s message. It once quoted a timeline I cannot actually meet. Because of that, I never let the AI send final quotes, contracts, or pricing without my sign-off. It drafts; I decide.
 
-If you are building something similar, start with one product category you already know well. It is much easier to spot AI hallucinations when you are familiar with the subject matter.
+## Why this holds up
+
+The specific tools may change, but the pattern does not: capture an event, let a model do the first pass of thinking, log the result, and keep a human in the loop for anything that touches money or reputation. That is the workflow I run, and it works the same whether I am writing this in January or July, morning or night.
