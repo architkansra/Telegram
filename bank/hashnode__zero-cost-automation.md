@@ -1,101 +1,83 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation: A Practical Blueprint  
+# Zero-Cost Automation: My $0 Stack for Repetitive Tasks
 
-When I needed to automate repetitive chores without spending a cent, I built a fully free workflow using only readily available tools. Below is the exact setup I use, with concrete numbers, tool names, and step‑by‑step instructions.  
+I automate everything that repeats more than twice a month. Not because I enjoy writing YAML at midnight, but because manual repetition is a tax on attention. Over the last few years I have built a zero-cost automation stack that handles file syncing, website monitoring, and simple data pipelines without a single paid subscription.
 
-## 1. Define the Tasks  
+Here is exactly how I do it, what I use, and where it breaks down.
 
-I start by listing every manual action that takes more than a few minutes:  
+## The Tools I Actually Use
 
-- Pull the latest headlines from an RSS feed.  
-- Extract the titles and URLs.  
-- Append them to a Google Sheet for later reference.  
-- Send a brief summary to a Slack channel.  
+I do not chase new no-code platforms. I stick to tools with generous free tiers and open-source self-hosting options.
 
-Each of these steps can be scripted and chained together, eliminating the need for manual copy‑pasting.  
+**GitHub Actions**
+I run scheduled scripts in public repositories. GitHub Actions provides free compute minutes for public repos, which is enough for lightweight jobs that run a few times per day. I store secrets—API keys, passwords, tokens—in the repository settings under Secrets and variables, never in the code.
 
-## 2. Choose a Free Automation Engine  
+**Python 3**
+Every automation script I write is Python. It reads well, installs everywhere, and has libraries for almost anything. I use `requests` for HTTP calls, `smtplib` for email, and `schedule` or cron syntax for timing.
 
-**GitHub Actions** is my go‑to because it is free for public repositories and provides 2,000 minutes of compute time per month.  
+**n8n (self-hosted)**
+When I need a visual workflow instead of code, I self-host n8n using Docker on a small VPS I already pay for for other projects. The software itself is free under a fair-code license, and I only pay for the server, which I would run anyway. If you do not have a VPS, you can run it locally on a Raspberry Pi or an old laptop.
 
-- No credit card required.  
-- Runs are triggered by a simple cron expression.  
+**Google Apps Script**
+For tasks tied to Google Sheets, Gmail, or Drive, I write Apps Script directly in the browser. It runs on Google's servers, requires no infrastructure, and has a daily quota that covers personal use.
 
-*Limitation*: The free tier caps each job at 6 hours of execution time and limits the total minutes per month. For very long processes I split the work into smaller jobs.  
+## A Concrete Example: Website Change Monitor
 
-## 3. Write the Core Script  
+I monitor a pricing page that updates irregularly. Instead of checking it manually, I run a 42-line Python script every six hours.
 
-I use Python 3.11, which is available in the GitHub Actions environment out of the box. The script does the following:  
+The script does this:
+1. Fetches the target URL with `requests`.
+2. Extracts the price element using `BeautifulSoup`.
+3. Compares the current price to the last saved price in a JSON file.
+4. Sends me an email via SMTP only if the price changed.
+
+Here is the simplified structure:
 
 ```python
-import feedparser
-import gspread
-from oauth2client.service_account import ServiceAccountCredentials
+import requests
+from bs4 import BeautifulSoup
+import smtplib
+import json
+import os
 
-# 1. Fetch RSS feed
-feed = feedparser.parse('https://example.com/rss')
-entries = [e.title for e in feed.entries]
+URL = os.environ["TARGET_URL"]
+EMAIL_USER = os.environ["EMAIL_USER"]
+EMAIL_PASS = os.environ["EMAIL_PASS"]
 
-# 2. Connect to Google Sheet
-scope = ['https://spreadsheets.google.com/feeds',
-         'https://www.googleapis.com/auth/drive']
-creds = ServiceAccountCredentials.from_json_keyfile_name('service_account.json', scope)
-client = gspread.authorize(creds)
-sheet = client.open('AutomationLog').sheet1
+def get_price():
+    response = requests.get(URL, timeout=10)
+    soup = BeautifulSoup(response.text, "html.parser")
+    element = soup.select_one(".price")
+    return element.text.strip() if element else None
 
-# 3. Append new titles
-for title in entries:
-    sheet.append_row([title])
+def send_email(subject, body):
+    with smtplib.SMTP_SSL("smtp.example.com", 465) as server:
+        server.login(EMAIL_USER, EMAIL_PASS)
+        server.sendmail(EMAIL_USER, EMAIL_USER, f"Subject: {subject}\n\n{body}")
+
+def main():
+    try:
+        with open("last_price.json", "r") as f:
+            data = json.load(f)
+    except FileNotFoundError:
+        data = {"price": None}
+
+    current = get_price()
+
+    if current and current != data["price"]:
+        send_email("Price Changed", f"The new price is {current}")
+        with open("last_price.json", "w") as f:
+            json.dump({"price": current}, f)
+
+if __name__ == "__main__":
+    main()
 ```
 
-- **Performance**: Processing 500 entries takes ~25 seconds on a standard GitHub runner.  
-- **Cost**: $0 (the script runs on free minutes).  
-
-## 4. Set Up the Trigger  
-
-Create a workflow file `.github/workflows/daily.yml` with this content:  
+To schedule it, I add a GitHub Actions workflow file:
 
 ```yaml
-name: Daily Automation
-
+name: Price Check
 on:
   schedule:
-    - cron: '0 2 * * *'   # runs at 02:00 UTC every day
-
-jobs:
-  run:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v3
-
-      - name: Set up Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: '3.11'
-
-      - name: Install dependencies
-        run: |
-          pip install feedparser gspread oauth2client
-
-      - name: Run script
-        run: python automate.py
-```
-
-- **Minutes used**: Typically 150–200 minutes per month, well within the free quota.  
-
-## 5. Add Notification Step  
-
-After the script finishes, I want a quick alert in Slack. I use the free Slack incoming webhook integration:  
-
-```yaml
-      - name: Notify Slack
-        if: always()
-        run: |
-          curl -X POST -H 'Content-type: application/json' \
-          --data '{"text":"Automation run completed"}' \
-          https://hooks.slack.com/services/XXXXX/XXXXX/XXXXX
-```
-
-- **Trade‑off**: The free
+    - cron
