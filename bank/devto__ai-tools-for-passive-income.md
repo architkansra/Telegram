@@ -1,64 +1,66 @@
 # AI tools for passive income
 
-# I Built a $340/Month Passive Income Stream With AI Tools — Here's Where It Actually Stalled
+# How I Built a Small Passive Income Stream Using AI Tools (and What Actually Stuck)
 
-I want to be honest up front: the phrase "passive income" is doing a lot of work in the title. What I built earns money while I sleep, but it took roughly six weeks of active work to set up and about four hours a month to maintain. If you're looking for a button you press once and then cash arrives forever, this isn't that post. If you want a realistic, repeatable system built mostly with AI tooling, keep reading.
+I started with a $0 budget and one free weekend. The goal was a single repeatable income stream that did not require me to trade hours for dollars. After testing a dozen setups across three months, only two survived. Here is the exact stack, the real numbers, and the one trade-off nobody mentions.
 
-## What I Actually Built
+## The two setups that actually paid
 
-A small niche site reviewing home-office gear — standing desks, monitor arms, ergonomic chairs. The site has 28 articles, an email list of about 600 people, and earns through Amazon Associates plus two direct affiliate partnerships with smaller manufacturers. Last month it cleared $340. Costs run about $52/month. Net profit roughly $288.
+### 1. Niche template pack
 
-That's not quit-your-job money. It is, however, money that showed up in my account on a Tuesday while I was at my day job, which is the part that matters.
+I built 12 Notion templates for freelancers: client onboarding, invoice tracker, content calendar, proposal generator, and similar. I used ChatGPT to draft the copy blocks and Claude to tighten the structure and catch inconsistencies. The templates themselves were hand-built in Notion, with roughly 20% of the content AI-generated and 80% manual polish.
 
-## The Stack
+I listed them on Gumroad as a bundle at $9. First month: 14 sales, about $126 after fees. Six months later, with zero marketing beyond one post in a Notion-focused community, the bundle still moves 4 to 8 copies per month.
 
-Here's exactly what I pay for:
+Steps I followed:
 
-- **Domain + hosting**: ~$14/month (cheap shared hosting, nothing fancy)
-- **Claude Pro**: $20/month — used for outlines, first drafts, and rewriting
-- **Keyword Surfer** (free Chrome extension) + **Ubersuggest** (free tier) for keyword research
-- **Canva Pro**: $13/month — featured images and Pinterest pins
-- **ConvertKit** free tier up to 1,000 subscribers — I'm at ~600, so $0
-- **Zapier** free tier — automates new-post → email notification
-- **Total**: ~$47/month, plus a few dollars in domain renewal amortized
+1. Pick a niche with clear search intent but low competition. I validated by typing keywords into Etsy search and checking Google Trends for steady, flat demand rather than spikes.
+2. Generate a first draft of each template section with AI, then manually rebuild every formula, relation, and filter so nothing breaks for buyers.
+3. Export as a shareable template link, write a 300-word listing with three screenshots, and price between $7 and $12 to reduce purchase friction.
+4. Add a short FAQ to cut support emails to near zero.
 
-I deliberately avoided expensive tools. Ahrefs at $99/month would have eaten the entire profit margin at this scale. Keyword Surfer plus Ubersuggest's free keyword ideas were enough to find long-tail terms with low competition.
+### 2. Automated niche newsletter
 
-## Step 1: Niche and Keyword Selection
+I wrote a small Python script that pulls five RSS feeds daily, sends each item through the OpenAI API for a one-paragraph summary, and assembles a digest. The digest goes out through Beehiiv. Once the list crossed 500 subscribers, I sold a single sponsor slot per issue.
 
-I picked home-office gear because I'd already bought most of it and had opinions. That matters more than people admit — AI can draft a comparison of standing desks, but it can't tell you that the motor on the FlexiSpot E7 whines at 2 AM. First-hand experience is the moat.
+Numbers: it took about three months to reach 500 subscribers. At 800 subscribers, one sponsor slot sold for $50 per issue. API cost per issue runs around $0.02 using gpt-4o-mini. Hosting is free.
 
-I spent a weekend in Keyword Surfer searching variations: "best standing desk for tall person," "monitor arm for ultrawide," "ergonomic chair under $300." I targeted keywords with estimated search volume under 2,000/month and a difficulty score I could realistically outrank. I made a spreadsheet of 40 target keywords before writing anything.
+Minimal version of the pipeline:
 
-## Step 2: Content Production With AI
+```python
+import feedparser, openai, os
 
-This is where most people waste time. My workflow, refined over a few painful iterations:
+feeds = [
+    "https://example.com/feed.xml",
+    # add up to 5
+]
 
-1. **Outline by hand.** I write a 6-8 bullet outline with the specific points I want covered, including the product quirks I know from experience.
-2. **Feed to Claude** with a prompt like: "Write a 1,200-word product comparison following this outline. Tone: direct, slightly opinionated, like a knowledgeable friend. Include a comparison table. Do not invent specs — flag any spec you're unsure about."
-3. **Rewrite the intro and conclusion myself.** AI intros are reliably flat. The first 100 words and last 100 words are where a real voice lives or dies.
-4. **Fact-check every spec, price, and link.** This step is non-negotiable. I've caught AI hallucinating weight capacities and warranty lengths. Twice.
-5. **Add one original photo** — my actual desk setup. Stock photos tank trust.
+items = []
+for url in feeds:
+    parsed = feedparser.parse(url)
+    for e in parsed.entries[:3]:
+        items.append({"title": e.title, "link": e.link})
 
-A full article takes me about 90 minutes now, down from 4-5 hours when I started. That's the real productivity gain.
+digest = []
+for it in items:
+    r = openai.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[{"role": "user",
+                   "content": f"Summarize in one sentence: {it['title']} {it['link']}"}],
+    )
+    digest.append(r.choices[0].message.content)
 
-## Step 3: Monetization Wiring
+print("\n".join(digest))
+```
 
-Amazon Associates is the default, but the commission rates on office furniture are low — often 2-3%. I added direct affiliate partnerships by emailing manufacturers whose products I already owned. Two said yes. Their programs pay 8-10%. On a $400 chair sale, that's $32-40 versus $8-12 from Amazon. The lesson: direct partnerships beat Amazon on margin, but Amazon wins on conversion rate because people trust the checkout flow. I run both.
+I schedule it with a cron job and pipe the output into Beehiiv's API.
 
-I also added a simple lead magnet — a one-page PDF checklist, "Standing Desk Setup Checklist" — gated behind an email signup. ConvertKit handles delivery. The list grows about 30 subscribers a month organically.
+## What did not work
 
-## Step 4: The "Passive" Automation
+- AI-generated SEO blogs. Traffic flatlined after routine algorithm updates and ad revenue never exceeded a few dollars per month.
+- Print-on-demand with AI art. Margins sat around 15% and return rates ate the rest.
+- Selling prompts as products. The market saturated fast and support load was high relative to price.
 
-This is the part that's actually passive:
+## The honest trade-off
 
-- **Zapier** watches my RSS feed. New post → ConvertKit broadcast to subscribers automatically.
-- **Canva's bulk create** generates 5 Pinterest pins per article from a template. Pinterest still drives real traffic for home-office niches.
-- **A quarterly refresh calendar** (a Google Sheet with dates) reminds me to update prices and re-check links every 90 days. That's the 4 hours/month.
-
-## The Numbers, Honestly
-
-| Month | Articles | Traffic | Revenue |
-|---|---|---|---|
-| 1-2 | 8 | ~400 visits/mo | $12 |
-| 3-4
+Passive income built on AI tools is 90% upfront work and 10% maintenance. The AI speeds up drafting, but it does not replace distribution. You still need one channel you own, whether that is search traffic, a community, or an email list. If you skip
