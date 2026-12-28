@@ -1,48 +1,47 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: A Practical Pattern
+# I Build AI Agent Workflows That Run Unattended
 
-The first time I chained three LLM calls together, the second agent hallucinated a URL and the third agent tried to scrape it. That taught me the difference between a chatbot and a workflow: a chatbot answers; a workflow executes a sequence with checks in between.
+The first agent I built cost me $87 in API fees and never finished its job. It was supposed to scrape a directory, summarize each page, and write a CSV. Instead, it looped through the same three URLs for two hours because the summary step kept failing validation. I learned that an agent is not a smarter script. It is a nondeterministic loop that needs guardrails, or it will burn through your budget while accomplishing nothing.
 
-I define an AI agent workflow as a directed graph where each node is an LLM call with a specific role, and edges are deterministic rules that decide what happens next. Over the last few builds, I have settled on a four-node pattern that works across support ticket triage, content research, and lead qualification.
+## What I mean by agent workflow
 
-## The pattern I use
+To me, an agent workflow is an LLM wrapped in a loop with tools, memory, and a stopping condition. The model proposes an action, the system executes it, the result is fed back, and the model decides what to do next. That loop repeats until the task is marked complete or a hard limit is hit.
 
-1. **Classifier** – Reads the raw input and assigns it a route.  
-   Example: "billing," "technical," or "sales." If confidence is below 0.8, it routes to a human queue instead of an agent.
+A typical run looks like this:
 
-2. **Worker** – Performs the core task using retrieved context.  
-   For a billing ticket, this node pulls the last three invoices from a database and drafts a summary. I limit it to one tool call per run to prevent runaway loops.
+1. **Plan** – The agent breaks the goal into steps.
+2. **Act** – It calls a tool: search a database, fetch a URL, run a calculation, or send an email.
+3. **Observe** – The tool output is appended to the context.
+4. **Reflect** – The model decides whether the step succeeded or if it needs a different approach.
+5. **Revise** – It adjusts the plan and acts again.
 
-3. **Validator** – Checks the worker’s output against a hard constraint.  
-   It does not use an LLM for this. I write a small Python function that verifies the response contains a ticket ID, a dollar amount, or whatever schema the next step expects. If validation fails, the workflow loops back to the worker with the error message appended to the prompt.
+Without step 5, you just have a prompt chain. With it, you have an agent.
 
-4. **Router** – Decides the final destination: send to the user, save to CRM, or escalate.
+## The stack I use
 
-This loop keeps hallucinations from reaching the customer because every generative step is followed by a deterministic gate.
+I keep the stack boring so I can debug it at 3 a.m.
 
-## A concrete example
+- **Language:** Python
+- **Orchestration:** LangGraph or CrewAI, depending on whether I need fine-grained control over state (LangGraph) or a faster role-based setup (CrewAI)
+- **LLM access:** Direct API calls to a foundation model; I do not rely on a single vendor’s hosted agent platform
+- **Short-term memory:** The conversation context window, trimmed to the last 10 turns to control cost
+- **Long-term memory:** PostgreSQL with pgvector for storing document embeddings and past outcomes
+- **Tools:** Python `requests` for HTTP, `psycopg2` for database queries, and `smtplib` for email
+- **Logging:** JSON lines written to disk, plus a simple SQLite table that logs every tool call, token count, and exit status
 
-I built a workflow that processes inbound support emails. Here is the actual flow:
+I run the whole thing inside a Docker container so the environment is identical whether I am testing locally or deploying to a server.
 
-- **Input:** Raw email text and sender address.
-- **Node 1:** Classifier reads the subject line and body. Output: `{"route": "technical", "confidence": 0.92}`.
-- **Node 2:** Worker queries a vector index of past resolved tickets and writes a draft reply.
-- **Node 3:** Validator runs a regex check for a ticket number and a refund policy reference. If either is missing, it returns the draft to Node 2 with the instruction: "Add a ticket number and cite section 4.2 of the refund policy."
-- **Node 4:** If validation passes, the draft is saved to the help desk as an internal note. If it fails after three attempts, the email is flagged for manual review.
+## A concrete workflow I run regularly
 
-In practice, this workflow handles about 70 percent of incoming messages without human intervention. The remaining 30 percent either fail validation three times or fall below the classifier confidence threshold.
+I use this pattern to process inbound lead forms. The goal is: receive a lead, enrich it with public company data, score it, and draft a personalized outreach email.
 
-## Tools and stack
+Here is the actual flow:
 
-- **Orchestration:** LangGraph or CrewAI, depending on whether I need strict control over state transitions (LangGraph) or a more role-based crew setup (CrewAI).
-- **LLM provider:** OpenAI API or Anthropic API. I keep the provider behind an interface so I can swap models without rewriting the graph.
-- **State storage:** PostgreSQL with Supabase for conversation history and retry logs.
-- **Scheduling/triggering:** n8n or a simple cron job that polls an inbox and pushes new messages into the workflow entry point.
-- **Validation:** Plain Python functions. I do not trust an LLM to validate its own output.
+1. **Ingest** – A webhook drops a JSON payload into a PostgreSQL table. Fields: name, email, company, website, message.
+2. **Enrich** – The agent calls a search tool with the company name and website. It looks for industry, approximate headcount, and recent funding signals. I cap this at three search queries per lead to avoid runaway costs.
+3. **Score** – The agent assigns a score from 1 to 100 based on firmographic fit and message intent. I prompt it to output only a JSON object: `{"score": 72, "reason": "mid-market SaaS, mentioned integration pain"}`.
+4. **Draft** – If the score is above 60, the agent writes a 150-word email using the enriched context. If below 60, it logs a rejection reason and stops.
+5. **Review** – The draft email is saved to a `pending_review` table. A human reads it and clicks send. The agent never sends email automatically.
 
-A single run of the support workflow costs roughly $0.15 to $0.30 in tokens, depending on how much context the worker retrieves. End-to-end latency is usually under 15 seconds, including database lookups and validation retries.
-
-## One honest limitation
-
-The biggest trade-off is
+Numbers from
