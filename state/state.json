@@ -7,7 +7,7 @@
     "social": 1798415972.776938,
     "article": 1798403697.9964492,
     "devto": 1798418086.9323905,
-    "bluesky": 1798400862.419888,
+    "bluesky": 1798418086.9323905,
     "hashnode": 1798405112.2858655,
     "mastodon": 1798405112.2858655,
     "nostr": 1798410178.836552,
@@ -33,11 +33,12 @@
   "last_commit": "fc04c3ba50479e7c6d890f73ac4d8805b7351fa2",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Content automation",
+    "topic": "How a solo Shopify seller used a Gemini agent to auto-write product descriptions",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "bluesky",
     "used_by": [
-      "wordpress"
+      "bluesky",
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -114,16 +115,13 @@
     "ai-powered-microlearning-modules-for-freelance-skill-monetiz": 1798415650.4415145,
     "a-toronto-based-saas-founder-used-gemini-agents-to-auto-gene": 1798416119.0873094,
     "how-to-launch-a-micro-subscription-ai-art-generator-on-etsy-": 1798416689.326737,
-    "how-a-solo-shopify-seller-used-a-gemini-agent-to-auto-write-": 1798416901.909373,
-    "how-a-single-hashnode-post-about-ai-agents-attracted-10-000-": 1798417304.095856,
-    "passive-income-systems": 1798417851.5797322,
-    "content-automation": 1798418029.2833393
+    "how-a-solo-shopify-seller-used-a-gemini-agent-to-auto-write-": 1798416901.909373
   },
   "warmup": {
-    "last_run": "2026-12-28 00:34",
-    "spent": 24,
+    "last_run": "2026-12-27 23:58",
+    "spent": 18,
     "queue_posts": 6,
-    "bank_posts": 5
+    "bank_posts": 1
   },
   "posting_pause": false,
   "initial_fill_done": true,
