@@ -1,35 +1,37 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income
+# AI-Powered Passive Income Streams for Developers
 
-I have built several streams of passive income using AI tools. Below is a step‑by‑step outline of the workflow I follow, the tools I use, and the numbers that show the results.
+I’ve built several low‑maintenance revenue streams by pairing my development skills with AI tools. Below is the exact workflow I use, the tools I rely on, the numbers that matter, and the single trade‑off I’ve learned to live with.
 
-## 1. Automated Blog Posts with Language Models
-- **Tool:** Hugging Face Transformers (GPT‑2) running on a $5/month DigitalOcean droplet.  
-- **Process:** I write a short prompt (e.g., “Explain how to budget for freelancers”) and let the model generate a 500‑word article. The script saves the output as a Markdown file and posts it to a WordPress site via the REST API.  
-- **Metrics:** Each run costs about $0.02 in compute and produces 1 article. Over a month I publish roughly 300 articles, generating an average of $0.15 per article from ad revenue, which translates to $45 of passive income per month.
+## 1. Choose a niche and outline the content model  
 
-## 2. AI‑Generated Print‑On‑Demand Designs
-- **Tool:** Midjourney (via Discord) for image creation, and Printful for product fulfillment.  
-- **Process:** I feed a theme (“retro travel posters”) to Midjourney, select the best image, and upload it to Printful. Printful handles production and shipping; I earn a $5 commission per sale.  
-- **Metrics:** I create 20 designs per week. With an average of 2 sales per design per month, I earn roughly $200 monthly with minimal ongoing effort.
+- **Niche selection**: I focus on technical topics that attract developers and tech enthusiasts – for example, “automation scripts for AWS Lambda” or “building simple APIs with FastAPI”.  
+- **Content pillars**: I decide whether the stream will be an affiliate blog, a digital product (e‑book or template), or a service that sells a recurring subscription (e.g., a chatbot).  
 
-## 3. AI‑Curated Investment Insights
-- **Tool:** Bloomberg Terminal API combined with a Python scraper that extracts earnings summaries and feeds them into a GPT‑4 summarizer.  
-- **Process:** The scraper runs nightly, extracts the top 10 earnings releases, and the summarizer produces a 200‑word note for each. I publish these notes on a niche newsletter using Substack.  
-- **Metrics:** The newsletter has 1,200 subscribers; average open rate is 35%, and each subscriber contributes $0.10 per month via a voluntary tip. This yields about $45 in passive monthly income.
+## 2. Set up the AI writing pipeline  
 
-## 4. AI‑Powered Course Sales
-- **Tool:** Teachable platform integrated with a GPT‑4 content generator.  
-- **Process:** I outline a course topic (e.g., “Intro to Data Visualization”), let GPT‑4 draft video scripts, record short clips, and upload them. The platform handles hosting and payments.  
-- **Metrics:** The course is priced at $30. With a conversion rate of 2% from site visitors (≈200 monthly visitors), I generate roughly $120 per month after the initial setup.
+| Step | Tool | Concrete detail |
+|------|------|-----------------|
+| API access | OpenAI GPT‑4 (or Claude 2) | $0.03 per 1,000 tokens; I allocate a $10 monthly budget which yields roughly 330,000 tokens. |
+| Prompt library | Notion + custom templates | I keep a Notion page with 10‑sentence prompts that include target keyword, desired word count (800‑1,200 words), and a brief outline. |
+| Generation script | Python + OpenAI API | A simple script loops through the prompt list, retrieves the response, and writes a markdown file to a local folder. |
+| Automation | Zapier → WordPress | Zapier watches the folder for new markdown files and triggers a WP‑CLI command to publish the post, set the featured image, and assign tags. |
 
-## 5. AI‑Assisted Affiliate Blog
-- **Tool:** WordPress with a GPT‑4 plugin that auto‑generates SEO‑optimized posts.  
-- **Process:** I input target keywords (“best wireless earbuds 2024”) and the plugin creates a 1,200‑word review with affiliate links.  
-- **Metrics:** Each post earns an average of $0.25 through Amazon affiliate links. Publishing 80 posts per month results in $20 of passive income.
+**Example numbers**: A 1,000‑word article costs about $0.03. If I publish 4 articles per month, the content cost is $0.12. With an average affiliate conversion rate of 2 % and a $50 commission per sale, each article can generate $1–$2 of passive income, translating to roughly $4–$8 per month after the API expense.
 
-### One Honest Limitation
-The main trade‑off is the need for occasional manual editing. AI‑generated content can contain factual errors or repetitive phrasing, which requires a few minutes of review before publishing. This adds a small ongoing time commitment that reduces the “truly passive” aspect of the streams.  
+## 3. Create visual assets automatically  
 
-By balancing automation with brief quality checks, the income streams remain viable
+- **Image generation**: Midjourney (or Stable Diffusion via the Hugging Face API). I spend $5 per month for 200 image credits, enough for a featured image per post.  
+- **Infographic generation**: Canva’s AI text‑to‑image feature (free tier) is used for quick diagrams that accompany the article.  
+
+## 4. Optimize for search without manual outreach  
+
+- **SEO plugin**: Rank Math (free version). I configure it once to auto‑generate meta titles and descriptions from the article headline and first 150 words.  
+- **Internal linking**: A small Python script scans existing posts and adds two relevant internal links per new article, keeping the site’s link equity flowing.  
+
+## 5. Monetization mechanisms  
+
+1. **Affiliate links** – I embed product links (e.g., AWS services, IDE tools) at natural points in the article. The click‑through rate averages 1.5 % for a 10 % commission on $50 purchases.  
+2. **Digital product**: I compile a set of code snippets into a downloadable PDF using a tool like LaTeX‑AI. Pricing it at $15 yields roughly $30 per month after the first 2 sales.  
+3. **Subscription chatbot**: By feeding the same GPT‑4 model into a Dialogflow agent, I offer a “code‑review as a service” that charges $10 per month per user. With 5 active users
