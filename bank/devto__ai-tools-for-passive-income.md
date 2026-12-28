@@ -1,46 +1,64 @@
 # AI tools for passive income
 
-# I Built Three Small Passive Income Streams with AI Tools — Here's What Actually Worked
+# I Built a $340/Month Passive Income Stream With AI Tools — Here's Where It Actually Stalled
 
-I want to be upfront: none of these made me rich, and none of them are truly passive on day one. What they are is small, compounding, and mostly automated after a boring setup phase. I'll give you the exact tools, the rough numbers, and the one thing I wish someone had told me before I started.
+I want to be honest up front: the phrase "passive income" is doing a lot of work in the title. What I built earns money while I sleep, but it took roughly six weeks of active work to set up and about four hours a month to maintain. If you're looking for a button you press once and then cash arrives forever, this isn't that post. If you want a realistic, repeatable system built mostly with AI tooling, keep reading.
 
-## Stream 1: Notion Templates on Gumroad
+## What I Actually Built
 
-I built a small set of Notion templates for freelancers — a client tracker, a project board, and an invoice log. Total build time was about twelve hours using Notion plus ChatGPT to draft the instructions and a few placeholder entries.
+A small niche site reviewing home-office gear — standing desks, monitor arms, ergonomic chairs. The site has 28 articles, an email list of about 600 people, and earns through Amazon Associates plus two direct affiliate partnerships with smaller manufacturers. Last month it cleared $340. Costs run about $52/month. Net profit roughly $288.
 
-- **Tool stack:** Notion, ChatGPT (for copy and instructions), Gumroad for checkout and delivery
-- **Price:** $9 to $19 per template, plus a $29 bundle
-- **Rough monthly revenue:** $280 to $420
-- **Maintenance:** about two hours a month updating screenshots and answering emails
+That's not quit-your-job money. It is, however, money that showed up in my account on a Tuesday while I was at my day job, which is the part that matters.
 
-The trick was specificity. Generic "productivity template" listings die. "Freelance client tracker with automated invoice status" sells because the buyer can picture their exact problem disappearing.
+## The Stack
 
-## Stream 2: Print-on-Demand with AI Art
+Here's exactly what I pay for:
 
-I generated abstract wall art in Midjourney, cleaned up the files in Photoshop, and uploaded them to a print-on-demand provider connected to an Etsy shop. No inventory, no shipping.
+- **Domain + hosting**: ~$14/month (cheap shared hosting, nothing fancy)
+- **Claude Pro**: $20/month — used for outlines, first drafts, and rewriting
+- **Keyword Surfer** (free Chrome extension) + **Ubersuggest** (free tier) for keyword research
+- **Canva Pro**: $13/month — featured images and Pinterest pins
+- **ConvertKit** free tier up to 1,000 subscribers — I'm at ~600, so $0
+- **Zapier** free tier — automates new-post → email notification
+- **Total**: ~$47/month, plus a few dollars in domain renewal amortized
 
-- **Tool stack:** Midjourney, Photoshop, a print-on-demand provider, Etsy
-- **Price:** $24 to $38 per print
-- **Rough monthly revenue:** $120 to $200 after platform fees
-- **Maintenance:** new designs roughly once a month, plus replying to reviews
+I deliberately avoided expensive tools. Ahrefs at $99/month would have eaten the entire profit margin at this scale. Keyword Surfer plus Ubersuggest's free keyword ideas were enough to find long-tail terms with low competition.
 
-Two lessons. First, AI art alone rarely ranks — I had to write SEO-heavy titles and tags by hand. Second, trending aesthetics plateau fast, so I leaned into evergreen styles like minimalist line art and neutral palettes instead of chasing fads.
+## Step 1: Niche and Keyword Selection
 
-## Stream 3: A Niche Blog with AI-Assisted Drafts
+I picked home-office gear because I'd already bought most of it and had opinions. That matters more than people admit — AI can draft a comparison of standing desks, but it can't tell you that the motor on the FlexiSpot E7 whines at 2 AM. First-hand experience is the moat.
 
-I run a small site about a narrow topic — home espresso troubleshooting. I use AI to produce first drafts, then rewrite heavily, add photos, and test every claim on my own machine before publishing.
+I spent a weekend in Keyword Surfer searching variations: "best standing desk for tall person," "monitor arm for ultrawide," "ergonomic chair under $300." I targeted keywords with estimated search volume under 2,000/month and a difficulty score I could realistically outrank. I made a spreadsheet of 40 target keywords before writing anything.
 
-- **Tool stack:** a static site generator, ChatGPT or Claude for outlines and drafts, Google Search Console for keyword gaps
-- **Monetization:** affiliate links to grinders and accessories
-- **Rough monthly revenue:** $60 to $140
-- **Maintenance:** one to two posts a month, plus updating old posts when products change
+## Step 2: Content Production With AI
 
-This is the slowest stream and the most durable. Traffic compounds instead of spiking, and the affiliate commissions arrive on a delay, so early months look disappointing.
+This is where most people waste time. My workflow, refined over a few painful iterations:
 
-## The Honest Limitation
+1. **Outline by hand.** I write a 6-8 bullet outline with the specific points I want covered, including the product quirks I know from experience.
+2. **Feed to Claude** with a prompt like: "Write a 1,200-word product comparison following this outline. Tone: direct, slightly opinionated, like a knowledgeable friend. Include a comparison table. Do not invent specs — flag any spec you're unsure about."
+3. **Rewrite the intro and conclusion myself.** AI intros are reliably flat. The first 100 words and last 100 words are where a real voice lives or dies.
+4. **Fact-check every spec, price, and link.** This step is non-negotiable. I've caught AI hallucinating weight capacities and warranty lengths. Twice.
+5. **Add one original photo** — my actual desk setup. Stock photos tank trust.
 
-Here is the part most threads skip: every one of these streams needed real, unglamorous work up front, and all three still need attention. AI compresses the production time, but it does not compress the judgment time. Writing good listings, choosing keywords, testing recipes on a real espresso machine, replying to a customer who got a damaged print — that is still human work, and it is the work that separates something that earns from something that quietly dies.
+A full article takes me about 90 minutes now, down from 4-5 hours when I started. That's the real productivity gain.
 
-If you are picking one to start, I would pick the template route. Lowest barrier, fastest feedback loop, and the skills you build — positioning, copy, delivery — transfer directly to the other two. Start with one product, price it honestly, and only add a second stream once the first one is boring.
+## Step 3: Monetization Wiring
 
-That is the whole secret. Make it boring, then make it automatic.
+Amazon Associates is the default, but the commission rates on office furniture are low — often 2-3%. I added direct affiliate partnerships by emailing manufacturers whose products I already owned. Two said yes. Their programs pay 8-10%. On a $400 chair sale, that's $32-40 versus $8-12 from Amazon. The lesson: direct partnerships beat Amazon on margin, but Amazon wins on conversion rate because people trust the checkout flow. I run both.
+
+I also added a simple lead magnet — a one-page PDF checklist, "Standing Desk Setup Checklist" — gated behind an email signup. ConvertKit handles delivery. The list grows about 30 subscribers a month organically.
+
+## Step 4: The "Passive" Automation
+
+This is the part that's actually passive:
+
+- **Zapier** watches my RSS feed. New post → ConvertKit broadcast to subscribers automatically.
+- **Canva's bulk create** generates 5 Pinterest pins per article from a template. Pinterest still drives real traffic for home-office niches.
+- **A quarterly refresh calendar** (a Google Sheet with dates) reminds me to update prices and re-check links every 90 days. That's the 4 hours/month.
+
+## The Numbers, Honestly
+
+| Month | Articles | Traffic | Revenue |
+|---|---|---|---|
+| 1-2 | 8 | ~400 visits/mo | $12 |
+| 3-4
