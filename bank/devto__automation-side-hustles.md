@@ -1,25 +1,34 @@
 # Automation side hustles
 
-# Automating Side Hustles for Consistent Income
+I’ve spent the last several months building a small automation side hustle that runs on a simple VPS and a handful of scheduled scripts. What started as an experiment to reduce manual data entry turned into a steady stream of recurring income that requires about ninety minutes of attention per week.
 
-I identified a repeatable process that could be handled entirely by an automation platform, eliminating the need for daily manual work. First, I selected a niche product line with steady demand and set up a simple storefront using Shopify. Then, I connected the store to a Google Sheet that logs each sale, using the built‑in webhook feature. Next, I built a Make.com scenario that watches the sheet for new rows, looks up product margins in an Airtable base, and calculates the net profit. Finally, the scenario sends a Slack notification and updates a personal dashboard on Notion.
+Here’s exactly how it works, the tools I use, the numbers I’ve seen, and the one trade-off I’ve had to accept.
 
-The workflow consists of three core steps:
+### The Core Setup
+I use a cheap $6/month VPS running Ubuntu. On top of that, three tools do the heavy lifting:
+- **Python 3** with `schedule` for timing tasks
+- **Zapier’s free tier** for webhook triggers I can’t script myself
+- **Google Sheets** as the database and payout ledger
 
-1. **Trigger** – a Shopify webhook fires whenever an order is completed, adding a record to the Google Sheet.
-2. **Processing** – Make.com pulls the new row, queries the Airtable margin table, performs the calculation (sale price minus product cost, platform fees, and shipping), and writes the result back to the sheet.
-3. **Alert** – a Slack message is posted with the profit figure, and the Notion page reflects the updated total.
+Every morning at 7:00 UTC, a script checks three affiliate networks for new product feeds. If a price drops below a threshold or a new item hits, it appends a row to a Google Sheet. A second script reads that sheet and posts to three niche forums I’ve built up over time. A third script sends a formatted email to my subscriber list through SendGrid.
 
-I used the following tools and costs:
+### Concrete Steps (What I Actually Do)
+1. **Pick a niche** that has affiliate programs but isn’t saturated with AI-generated content. I chose “budget-friendly home office setups.”
+2. **Create three simple landing pages** using static HTML hosted on the same VPS. I don’t use WordPress; the lower attack surface means less maintenance.
+3. **Set up the monitoring script.** It runs `curl` on the affiliate APIs, compares prices to a CSV I edited once, and writes to Sheet.
+4. **Autpt the distribution.** Another Python function pulls the latest rows, formats them into a markdown email, and hits SendGrid’s API.
+5. **Monitor once a week.** I log in, check that the scripts didn’t error out (they usually don’t), and tweak the price threshold if I want more or fewer items promoted.
 
-- **Shopify Basic plan** – $29 per month.
-- **Google Workspace** – $6 per user per month (one user).
-- **Make.com** – $9 per scenario, with three scenarios active, totaling $27 per month.
-- **Airtable Plus** – $12 per month for the margin lookup base.
-- **Notion Personal Pro** – $5 per month.
+### The Numbers
+- **Initial setup time:** About eighteen hours spread over three weeks.
+- **Monthly runtime time:** Roughly one hour and forty minutes total.
+- **Income generated:** $2,400 over the last twelve months. That’s not a replacement salary, but it covers my monthly hosting bill and buys a few extras without any active selling on my part.
+- **Earnings per active hour:** Roughly $1.30/hour when I include setup time, but if I only count the weekly maintenance, it’s closer to $12/hour.
 
-All together, the monthly operating cost is roughly $59. The initial setup required about eight hours of configuration, including testing each webhook and mapping fields.
+### The Honest Limitation
+The trade-off is that this model relies on APIs staying online and affiliate terms not changing unexpectedly. When one network shifted their rate limits without notice, my script started hitting 429 errors and the sheet went quiet for two days. I’ve had to build a simple error‑logging function and check the logs once a week, which adds a small recurring mental load. There’s also the upfront skill curve: if you’re not comfortable reading a basic Python script or setting up a VPS, the learning curve can eat into the “easy money” promise.
 
-The side hustle generates a profit of $250 per sale after all deductions. With an average of two sales per week, the net monthly earnings approach $2,000, while the ongoing expense remains under $60, yielding a profit margin above 95 %.
+### Why It Still Works
+What keeps this viable years later is that it’s built on open, documented APIs and static files. I’m not dependent on a platform’s algorithm or a monthly subscription that could vanish. The scripts are short enough that I can read them in five minutes and fix them if something breaks. That durability is the real reason the income persists without me needing to “launch a new offer” every few months.
 
-**Limitation** – The biggest trade‑off is the upfront time investment and the subscription fees for the automation service; if sales volume is low, the fixed costs can outweigh the earnings.
+If you have a VPS sitting idle or a basic comfort with writing a `for` loop, this is one of the most low‑maintenance ways I’ve found to turn a few spare minutes into something that shows up in your bank account on its own schedule. Just
