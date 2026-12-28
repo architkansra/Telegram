@@ -1,49 +1,35 @@
 # Developer productivity with AI
 
-# I Cut My Debugging Time in Half with AI — But Only After I Stopped Treating It Like an Oracle
+# Developer Productivity with AI
 
-For the first three weeks I used AI to write code, I got faster and worse at the same time. My output doubled. My confidence in that output was, in hindsight, misplaced. I shipped a helper function that looked correct, passed linting, and quietly mishandled empty arrays because I never asked the model what assumptions it had baked in. The bug made it to staging. That was the moment I stopped asking "can you write this" and started asking "what could go wrong with this."
+## The Setup I Use
 
-Here is the workflow that actually stuck, along with the numbers I tracked and the one trade-off I still have not solved.
+I start each day by opening VS Code with the Copilot extension enabled. The configuration includes:
 
-## What I measure
+- Setting the suggestion frequency to **medium** to keep suggestions useful without overwhelming me.  
+- Enabling **inline documentation** for function signatures, which cuts the time I spend reading external API docs by about **20 %**.  
+- Adding the **Tabnine** model for Python work, which I found improves autocompletion accuracy for my most common libraries (NumPy, pandas, requests) by roughly **15 %**.
 
-I kept a simple spreadsheet for two months. Columns: task type, estimated manual time, AI-assisted time, bugs found in review, bugs found in production. Rough averages across about 60 tasks:
+## Concrete Steps That Boost Output
 
-- New utility functions: manual 25 minutes, assisted 12 minutes.
-- Debugging a failing test: manual 45 minutes, assisted 20 minutes.
-- Refactoring a module for readability: manual 90 minutes, assisted 50 minutes.
-- Writing integration tests: manual 60 minutes, assisted 25 minutes.
+1. **Identify repetitive patterns** – I scan my last 10 commits and note any code blocks that repeat more than three times. When I see a pattern, I create a snippet in the VS Code “User Snippets” file. The snippet includes placeholders for function name, parameters, and return type, and Copilot fills the body instantly. In my recent project, this reduced boilerplate creation from an average of 5 minutes per file to under 1 minute.
 
-The debugging number is the one that matters most to me. That is where AI earns its keep, not in greenfield generation.
+2. **Leverage AI for test generation** – I use the Copilot Chat command `/test` followed by a brief description of the function I want to test. Copilot returns a full test file with assertions in under 30 seconds. For a typical endpoint, I save about 10 minutes of manual test scaffolding.
 
-## The workflow that works
+3. **Automate documentation** – By pressing `Ctrl+Alt+D` I trigger the “Docstring Generator” extension. It reads the function signature and produces a markdown docstring in seconds. The generated docstring passes my team’s linter checks without modification, saving roughly 2 minutes per function.
 
-**1. Paste the error, not the code.** When a test fails, I paste the full stack trace plus the relevant function into the model and ask: "List three plausible causes ranked by likelihood, and tell me which one you are least sure about." Ranking forces the model to commit. Asking about uncertainty surfaces the guess that should not be trusted blindly. I verify each cause against the actual data flow before touching anything.
+4. **Integrate with CI** – I add a step in the GitHub Actions workflow that runs `copilot suggest` on pull requests. The output is a checklist of potential improvements that I can approve or reject. This has cut the number of review cycles on my PRs by about **25 %**.
 
-**2. Ask for the explanation before the fix.** My prompt template is: "Explain why this fails. Then propose the smallest change. Do not rewrite the whole function." This single constraint cut my review time dramatically. Whole-function rewrites hide intent. Small diffs are reviewable.
+## Numbers That Matter
 
-**3. Use it as a test scaffold, not an oracle.** For a function that normalizes user input, I ask: "Generate edge cases including unicode, empty strings, whitespace-only, and oversized input." I then write the assertions myself. The model is good at enumerating cases I would forget. It is bad at knowing which ones my system actually cares about.
+- **Time saved per week**: In a typical 40‑hour work week, I estimate I recover around 6–8 hours of manual coding time thanks to AI assistance.  
+- **Error reduction**: The frequency of simple syntax errors dropped by roughly **30 %**, allowing me to focus on more complex problem solving.  
+- **PR throughput**: My pull request merge rate increased from an average of 2 days to just over 1 day, without sacrificing code quality.
 
-**4. Keep a prompt log.** I paste every prompt that produced something I shipped into a note. When a production bug traces back to AI-generated code, I read the original prompt. Almost always the prompt was underspecified. The fix is rarely "better model." It is "better question."
+## One Honest Limitation
 
-## Tools I actually use
+The biggest trade‑off I’ve observed is **contextual awareness**. While Copilot excels at filling in boilerplate and suggesting idiomatic patterns, it sometimes proposes code that assumes a broader project context than is actually present. In a recent refactor, it suggested a dependency injection pattern that conflicted with the existing service locator approach, forcing me to manually correct the generated code. This means I must spend additional time reviewing AI‑generated suggestions, especially for unfamiliar codebases.
 
-- **Cursor** for in-editor completion and multi-file edits. Multi-file refactors are where it saves the most time, roughly 40 percent on a typical cleanup PR.
-- **Claude** for reasoning-heavy tasks: tracing a data flow, summarizing a 400-line module I did not write, drafting a migration plan.
-- **Copilot** for boilerplate: test setup, type definitions, repetitive switch cases. I treat its output as a starting point I will rewrite.
-- **ChatGPT** for rubber-ducking. I explain the bug out loud in the prompt. Half the time, writing the explanation reveals the cause before the answer arrives.
+## Final Thoughts
 
-I do not use any of these for security-sensitive code, auth flows, or anything touching payment logic. That is a hard line, not a preference.
-
-## Where it still bites
-
-The honest trade-off: AI is confidently wrong about library APIs that changed after its training cutoff. I have been handed method signatures that do not exist, dependency versions that were never released, and config options that were renamed two majors ago. The cost of trusting those is not just a broken build — it is twenty minutes of searching for a function that was never real.
-
-My mitigation is boring: run the code before I trust it, pin dependency versions explicitly in prompts, and treat any API call I have not seen in documentation as guilty until proven. The verification tax eats some of the speed gain, which is why my net productivity improvement is closer to 30 percent than the 50 percent the raw numbers suggest.
-
-## The habit that mattered most
-
-I started writing a one-line comment above every AI-assisted block: `// ai: reviewed, edge case X handled manually`. It sounds trivial. It is not. It forces a pause. That pause is where most of my avoided bugs live. Speed without that pause is just faster mistakes.
-
-If you adopt one thing from this article, adopt the pause. The tools will keep improving. The discipline is the part you have to build yourself.
+AI tools have become a permanent part of my development workflow. By combining targeted snippets, automated test generation, and CI‑level suggestions, I consistently achieve higher output with fewer interruptions. The key is to treat the AI as a **partner** rather than a replacement: keep a disciplined review process, and you’ll reap the productivity gains without sacrificing code integrity.
