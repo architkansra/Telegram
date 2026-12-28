@@ -1,51 +1,54 @@
 # Automation merch quote
 
-# How I Build Automated Merch Quote Pins for Pinterest
+# How I Automate Quote Merch Designs for Pinterest Traffic
 
-I make most of my automated merch quote sales from a single Pinterest pin design I created once and never touched again. The pin links to a print-on-demand product page, and when someone clicks and buys, the order prints and ships without me handling inventory. That loop is the whole system. Here is how I build it so it keeps working months after I publish it.
+I run a print-on-demand shop that sells quote-based apparel and mugs, and Pinterest is my primary traffic source. The system works because I do not design one pin at a time. I build quote merch in batches, automate the visual production, and schedule the pins so the shop keeps getting impressions while I focus on product selection.
 
-## Pick quotes that do not expire
+Here is the exact workflow I use.
 
-I only use quotes that will still make sense two years from now. That means no holiday jokes, no event-specific references, and no slang that dates quickly. I stick to categories like focus, quiet discipline, solo work, and simple motivation.
+## 1. Pull quotes from a fixed list of evergreen themes
 
-Examples I have used:
-- "Done is better than perfect."
-- "Build in public."
-- "Deep work beats shallow noise."
+I keep a spreadsheet with 200 quote categories that do not expire. Examples include morning discipline, solo travel, quiet boundaries, and niche hobby humor. For each category, I write ten short quotes under twelve words. Short text reads better on mobile pins and fits cleanly on product mockups.
 
-I keep a running spreadsheet of quote candidates. Before I design anything, I check that the phrase is not trademarked and that it fits on a product without needing a disclaimer. I aim for 8 to 12 words maximum. Longer quotes get cramped on mobile screens and hurt click-through rates.
+I avoid quotes tied to news, holidays, or pop-culture moments. If a quote references a specific year or event, it does not go on the list.
 
-## Design the pin at Pinterest dimensions
+## 2. Design pins at Pinterest dimensions
 
-Pinterest favors vertical images. I design every pin at 1000 by 1500 pixels, which is a 2:3 aspect ratio. I also export a square version at 1000 by 1000 pixels for board covers, but the vertical pin is the one that drives traffic.
+Every design goes into Canva at 1000 x 1500 pixels. That is the standard 2:3 Pinterest pin ratio, and the same canvas doubles as a product mockup background for my shop listings.
 
-My layout is always the same:
-- Top third: the quote in a bold, readable font. I use one font family only so the design does not look cluttered.
-- Middle third: empty space or a subtle texture. This keeps the quote from competing with the product image below.
-- Bottom third: a product mockup showing the quote on a t-shirt, mug, or poster.
+My template stack:
+- One bold sans-serif font for the quote
+- One smaller serif font for the attribution
+- A solid background or subtle texture only
+- No more than two colors plus white
 
-I use Canva for the layout because I can save the file as a template and swap the quote text in under five minutes. For mockups, I use Placeit or the free mockup generator inside my print-on-demand account. I never use a plain white background for the product shot; it blends into Pinterest's white interface and gets scrolled past.
+I duplicate the template, paste the quote, adjust line breaks so no word wraps awkwardly, and export as PNG at 300 DPI.
 
-## Connect the pin to automated fulfillment
+## 3. Generate product mockups automatically
 
-I use print-on-demand so I never stock shirts or mugs. My setup is:
+I connect my shop to Printify and use their free mockup generator. I upload the exported quote PNG to a unisex tee, a mug, and a tote bag. I download the three mockup images for each design.
 
-1. Design uploaded to Printful or Printify.
-2. Product listed on Etsy or Shopify with a 20 to 30 percent markup over base cost.
-3. Pinterest pin created with the direct product link as the destination URL.
-4. Pin saved to a relevant board with a keyword-rich description.
+I do not photograph products. I do not hire models. The mockup generator handles the lighting and folds, which lets me publish twenty products in an afternoon instead of a week.
 
-When someone clicks the pin, they land on the product page. If they buy, the print provider handles printing, shipping, and returns. I only intervene if a customer messages me about a sizing issue.
+## 4. Publish to the shop and Pinterest in batches
 
-## Numbers I track
+I list each product on Etsy with the mockup as the primary photo and the quote text in the title and tags. Then I create a matching Pinterest pin using the same design file.
 
-I look at three metrics to decide if a quote design is worth scaling:
-- Pin click-through rate: I want at least 0.5 percent. Below that, I change the quote or the mockup image.
-- Product page conversion: I expect 2 to 4 percent of pin visitors to buy. If it is lower, the price is too high or the mockup does not match the pin.
-- Profit per sale: I target $12 to $18 net profit per item after base cost and platform fees.
+I link the pin directly to the product listing. I save it to three boards:
+- One broad board for the niche (for example, "Minimalist Wardrobe")
+- One quote-specific board (for example, "Short Work Quotes")
+- One mixed inspiration board that includes other creators' pins plus my own
 
-I batch-create pins in groups of ten. I save them as drafts, then schedule them to go out over the next few weeks so I am not uploading manually every day.
+I schedule pins in groups of fifty. I space them so no board gets more than five of my pins in a single day. This keeps the account from looking spammy and gives each pin room to gain saves.
+
+## 5. The pricing math I actually use
+
+A standard unisex tee costs me about $12.50 to produce and ship through the print provider. I list it at $24.99. After platform fees and payment processing, I net roughly $5.50 to $7.00 per sale.
+
+Mugs cost about $8.00 to produce. I list them at $16.99 and net about $4.00.
+
+I only scale a design to more products if the pin earns at least fifteen saves within its first cycle. If a quote gets saves but no clicks, I rewrite the call-to-action in the pin description. If it gets neither, I retire the design and replace it with a new quote from the spreadsheet.
 
 ## One honest limitation
 
-The trade-off is margin. Because print-on-demand handles fulfillment, I keep only a small slice of each sale. I make money on volume, not on high per-item profit, so I need consistent Pinterest
+Automation removes the design bottleneck, but it does not remove customer service. Print providers miss shipments, customers request size exchanges, and Pinterest traffic converts slower than paid ads. I still spend roughly two hours
