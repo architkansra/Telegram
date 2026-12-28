@@ -1,53 +1,46 @@
 # AI tools for passive income
 
-# Leveraging AI for Passive Income: A Hands-On Guide
+# I Built Three Small Passive Income Streams with AI Tools — Here's What Actually Worked
 
-I’ve been experimenting with AI tools to create streams of passive income that keep running even when I’m not actively tweaking them. Below is the exact workflow I use, the tools involved, the numbers I’ve observed, and the single limitation I’ve run into.
+I want to be upfront: none of these made me rich, and none of them are truly passive on day one. What they are is small, compounding, and mostly automated after a boring setup phase. I'll give you the exact tools, the rough numbers, and the one thing I wish someone had told me before I started.
 
-## 1. Automated Blog Posts with the OpenAI API  
+## Stream 1: Notion Templates on Gumroad
 
-**Tool:** OpenAI’s GPT‑4 (text‑davinci‑003) via the official API.  
+I built a small set of Notion templates for freelancers — a client tracker, a project board, and an invoice log. Total build time was about twelve hours using Notion plus ChatGPT to draft the instructions and a few placeholder entries.
 
-**Steps:**  
-1. Sign up for an API key on the OpenAI platform.  
-2. Write a short Python script that reads a CSV of target keywords (e.g., “budget travel”, “home office ergonomics”).  
-3. For each keyword, call the API with a prompt like:  
+- **Tool stack:** Notion, ChatGPT (for copy and instructions), Gumroad for checkout and delivery
+- **Price:** $9 to $19 per template, plus a $29 bundle
+- **Rough monthly revenue:** $280 to $420
+- **Maintenance:** about two hours a month updating screenshots and answering emails
 
-   ```
-   Write a 600‑word SEO‑friendly blog post about {keyword}. Include an introduction, three subsections, and a conclusion. Use natural language and avoid keyword stuffing.
-   ```  
+The trick was specificity. Generic "productivity template" listings die. "Freelance client tracker with automated invoice status" sells because the buyer can picture their exact problem disappearing.
 
-4. Save the response to a markdown file in a GitHub repository.  
-5. Set up a GitHub Action that runs the script nightly, commits the new files, and triggers a static site generator (e.g., Hugo) to rebuild the site.  
+## Stream 2: Print-on-Demand with AI Art
 
-**Numbers & Details:**  
-- I allocate $120 per month for API usage (≈ 4 M tokens).  
-- Each post costs about $0.45 in tokens, so I can publish roughly 25 posts per month.  
-- After the site gains traction, affiliate links embedded in the articles generate about $2,500 in revenue each month.  
+I generated abstract wall art in Midjourney, cleaned up the files in Photoshop, and uploaded them to a print-on-demand provider connected to an Etsy shop. No inventory, no shipping.
 
-**Limitation:** The upfront work of crafting high‑quality prompts and curating a reliable keyword list is time‑intensive; without it, the generated articles can feel generic and attract less traffic.
+- **Tool stack:** Midjourney, Photoshop, a print-on-demand provider, Etsy
+- **Price:** $24 to $38 per print
+- **Rough monthly revenue:** $120 to $200 after platform fees
+- **Maintenance:** new designs roughly once a month, plus replying to reviews
 
-## 2. Print‑On‑Demand Merchandise with Stable Diffusion  
+Two lessons. First, AI art alone rarely ranks — I had to write SEO-heavy titles and tags by hand. Second, trending aesthetics plateau fast, so I leaned into evergreen styles like minimalist line art and neutral palettes instead of chasing fads.
 
-**Tool:** Stable Diffusion 2.1 running in a Docker container on a modest VM (2 CPU, 8 GB RAM).  
+## Stream 3: A Niche Blog with AI-Assisted Drafts
 
-**Steps:**  
-1. Pull the official Docker image and start the service.  
-2. Create a spreadsheet of niche ideas (e.g “retro sci‑fi cat”, “minimalist mountain”).  
-3. Write a Python script that loops through the ideas, generates a 1024×1024 image per prompt, and uploads the file to a print‑on‑demand API (e.g., Printful).  
-4. Link the product to an Etsy shop; the platform handles fulfillment and customer service.  
+I run a small site about a narrow topic — home espresso troubleshooting. I use AI to produce first drafts, then rewrite heavily, add photos, and test every claim on my own machine before publishing.
 
-**Numbers & Details:**  
-- Initial VM cost: $30 per month.  
-- Each image costs about $0.10 in compute; I generate 500 images per month, totaling $50.  
-- Average profit per sold shirt: $8. With a 2 % conversion rate on the 500 listings, I see roughly $800 in net profit each month.  
+- **Tool stack:** a static site generator, ChatGPT or Claude for outlines and drafts, Google Search Console for keyword gaps
+- **Monetization:** affiliate links to grinders and accessories
+- **Rough monthly revenue:** $60 to $140
+- **Maintenance:** one to two posts a month, plus updating old posts when products change
 
-**Limitation:** The model sometimes produces inconsistent quality; I must manually review and re‑prompt a fraction of the outputs, which adds a small maintenance overhead.
+This is the slowest stream and the most durable. Traffic compounds instead of spiking, and the affiliate commissions arrive on a delay, so early months look disappointing.
 
-## 3. Content Aggregation and Summary Bots with Make.com  
+## The Honest Limitation
 
-**Tool:** Make.com (formerly Integromat) combined with the OpenAI API.  
+Here is the part most threads skip: every one of these streams needed real, unglamorous work up front, and all three still need attention. AI compresses the production time, but it does not compress the judgment time. Writing good listings, choosing keywords, testing recipes on a real espresso machine, replying to a customer who got a damaged print — that is still human work, and it is the work that separates something that earns from something that quietly dies.
 
-**Steps:**  
-1. Build a scenario that watches an RSS feed of industry news (e.g., TechCrunch).  
-2. Use the “Webhook” module to send each article URL to an OpenAI request that extracts a 150‑word summary.
+If you are picking one to start, I would pick the template route. Lowest barrier, fastest feedback loop, and the skills you build — positioning, copy, delivery — transfer directly to the other two. Start with one product, price it honestly, and only add a second stream once the first one is boring.
+
+That is the whole secret. Make it boring, then make it automatic.
