@@ -1,53 +1,41 @@
 # Automation merch quote
 
-# How I Automate Merch Quote Pins for Passive Sales
+## Automation Merch Quote
 
-I sell quote-based merchandise through Pinterest, and I stopped designing every pin by hand years ago. Instead, I run a batch system that turns one short phrase into a full product line and a set of pinned images that keep working after I log off.
+I create automation merch quotes for an online‑earning system that sells digital products through print‑on‑demand platforms. Below is the exact workflow I follow, with the tools, numbers, and steps that make the process repeatable.
 
-Here is the exact workflow I use.
+### 1. Define the product and niche  
+- Choose a single product type (t‑shirt, mug, tote) to keep the quote simple.  
+- Identify a niche with steady demand, such as “remote work tools” or “digital nomad lifestyle.”  
+- Example: a 100% cotton t‑shirt for remote‑work enthusiasts.
 
-## 1. Build a quote inventory
+### 2. Calculate base cost and target margin  
+- Printful’s base cost for a white t‑shirt (size M) is $12.00.  
+- I aim for a 40 % profit margin, which means the selling price should be $20.00 (cost ÷ (1‑margin) = $12 ÷ 0.60).  
+- This gives a $8.00 gross profit per sale after platform fees.
 
-I keep a running list of short phrases in a Google Sheet. Each quote is under ten words, works on a t-shirt or poster, and fits a specific board theme like fitness, minimalism, or dry humor. I aim for 30 quotes per batch. I only use original copy or public-domain text to avoid copyright strikes.
+### 3. Design the graphic  
+- I use **Canva Pro** (or Adobe Photoshop) to create a 300 dpi PNG with a transparent background.  
+- Canvas size: 4500 × 5400 px (standard for POD).  
+- Add a bold headline (e.g., “Automation = Freedom”) and a simple icon.  
+- Keep text under 30 characters to ensure readability on small products.
 
-## 2. Design templates once, reuse forever
+### 4. Build the mockup for the pin  
+- Open a new 1000 × 1000 px canvas in Canva.  
+- Place the t‑shirt mockup (downloaded from Printful’s media library) as the background.  
+- Overlay the PNG design centered on the chest area.  
+- Add a short call‑to‑action line: “Earn while you sleep – link in bio.”  
+- Export as a PNG for the Pinterest pin.
 
-I create three master templates in Canva at 1000 x 1500 pixels, which is the standard vertical Pinterest pin size. Each template has:
+### 5. Write the quote copy  
+- Keep the copy under 150 characters for the pin description.  
+- Example: “Automation merch that pays you back. $20 t‑shirt, $12 cost, 40 % profit. Perfect for creators who want passive income.”  
+- Include the exact profit numbers to attract sellers looking for clear earnings.
 
-- A locked background color or texture
-- One font pairing for the quote
-- One smaller font for attribution or brand name
-- A transparent placeholder for a product mockup
+### 6. Publish and track  
+- Upload the pin to a dedicated Pinterest board for “automation income ideas.”  
+- Use the “Pin it” button on the product page to drive traffic directly to the store.  
+- Monitor clicks with Pinterest analytics; a 2 % click‑through rate is typical for this niche.
 
-I duplicate the template, swap in the quote, and export 30 PNG files in about 90 minutes.
-
-## 3. Connect designs to print-on-demand
-
-I upload the finished quote files to a print-on-demand provider such as Printful or Printify. I assign each design to one product—usually a unisex cotton tee and a matte poster—and set a retail price that leaves me $8 to $12 profit per unit after production and shipping costs.
-
-The store generates a product URL for every item. I copy those URLs into the same Google Sheet next to the matching quote.
-
-## 4. Schedule pins in batches
-
-I build the Pinterest pins directly from the product mockups. Each pin image shows the merch in context—folded on a shelf, hanging on a wall, or worn in a flat lay—with the quote text overlaid in the corner. I write a one-sentence description that includes the quote topic, not a sales pitch.
-
-I upload 10 to 15 pins at a time to a Pinterest scheduler and spread them across two or three boards. Each pin links straight to the product page. I do not pin the same image to more than three boards, and I space the pins at least two days apart.
-
-## 5. Let the data decide the next batch
-
-After 30 to 60 days, I check which pins have the highest outbound click rate. If a quote about morning routines gets double the clicks of a quote about coffee, I make five more variations on that theme and retire the underperformers. I never delete old pins; they keep circulating even after I stop promoting them.
-
-## Tools and numbers I actually use
-
-- **Canva Pro:** template creation and batch export
-- **Printful or Printify:** print-on-demand fulfillment
-- **Pinterest scheduler or Tailwind:** pin scheduling
-- **Google Sheets:** quote and URL tracking
-- **Time per batch:** roughly 90 minutes for 30 designs
-- **Profit target:** $8–$12 per product sold
-
-## The honest limitation
-
-Automation rewards volume over uniqueness. Because I use reusable templates, my pins can start to look similar to other sellers in the same niche. If too many shops use the same font and layout style, click-through rates drop, and I have to refresh the visual system more often than I would like.
-
-This system does not replace a brand. It is a backend engine that keeps product listings and pins live while I focus on the quotes that actually convert.
+### Honest limitation / trade‑off  
+The biggest trade‑off is the upfront design time. Creating a high‑quality PNG and mockup takes roughly 2–3 hours per product, which can slow the launch pace if you need many variations. Balancing design quality with speed is the key constraint I manage daily.
