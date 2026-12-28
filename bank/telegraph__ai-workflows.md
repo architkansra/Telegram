@@ -1,43 +1,50 @@
 # AI workflows
 
-# How I Built AI Workflows That Earn While I Sleep
+# How I Built a Hands-Off AI Workkit That Runs While I Sleep
 
-I used to spend four hours every morning writing product descriptions, scheduling social posts, and answering the same customer questions. My online store was profitable, but I was the bottleneck. Now I run the same operation with AI workflows that handle the repetitive work while I focus on strategy.
+I used to spend my mornings moving text from emails into a spreadsheet, then rewriting each row into a draft post. It was repetitive, and I kept missing messages because my inbox was too noisy. I decided to build a pipeline that handles the intake and first draft automatically, leaving me only the editing and publishing steps.
 
-Here is the system I built, the tools I use, and the one thing it still cannot do.
+Here is the exact setup I run, with the tools and numbers I use.
 
-## The workflow that replaced my mornings
+## The workflow in seven steps
 
-I connect five tools in a sequence that runs without me:
+**Step 1: Capture the source.**  
+I use a dedicated Gmail label called `AI-Draft`. When a useful email arrives, I apply that label manually or with a Gmail filter. The label is the trigger for everything downstream.
 
-1. **Airtable** holds my product inventory. When I add a new item, it triggers the workflow.
-2. **Make.com** watches that Airtable base. When a new row appears, it sends the product name and raw specs to an AI model.
-3. **OpenAI API** writes the product description, SEO title, and three ad variations. I give it strict constraints: under 150 words, no hype words, include two customer benefits.
-4. **Make.com** pushes the finished copy back to Airtable and then to my Shopify store as a draft product.
-5. **Zapier** posts the ad variations to my social media scheduler at set intervals.
+**Step 2: Watch for new labels.**  
+I run a scenario in Make that monitors that Gmail label. The scenario checks for new matches every 15 minutes. When it finds one, it pulls the sender, subject line, and body text into variables.
 
-The entire chain takes about ninety seconds. I used to do that same work manually in roughly three hours.
+**Step 3: Clean the input.**  
+Before sending anything to an AI model, I run the body text through a simple text formatter in Make that strips email signatures, quoted reply chains, and HTML tags. I only want the core message.
 
-## How I price the output
+**Step 4: Generate the first draft.**  
+The cleaned text goes to the OpenAI API with this system prompt:
 
-I sell digital templates through a Shopify store and a Gumroad shop. One workflow generates the sales page copy, the email sequence, and the delivery link automatically. When a customer buys, Stripe triggers Zapier, which sends the template file and adds the buyer to a ConvertKit sequence. That single workflow brought in roughly $2,200 last month with less than twenty minutes of maintenance per week.
+> You are an assistant that turns raw notes into newsletter drafts.  
+> Write a 150-word draft in a conversational tone.  
+> Do not include greetings or sign-offs.  
+> Output only the draft text.
 
-I track the numbers in a Google Sheet that pulls data from Stripe and Shopify via Make.com. I know exactly which workflow is responsible for which revenue stream, so I can double down on the ones that perform and kill the ones that do not.
+The model returns a draft that usually needs only light editing.
 
-## The prompts I actually use
+**Step 5: Store it for review.**  
+I push the draft, the original sender, and the source subject into an Airtable base called `Drafts`. Each record gets a status field set to `Pending Review`. Airtable gives me a single queue to scan instead of hunting through emails.
 
-For product descriptions, I use a system prompt that looks like this:
+**Step 6: Alert me.**  
+Make sends a Slack message to my workspace with a link to the new Airtable record. The message says: `New draft ready: [subject]`. I click the link, open Airtable, and read the draft.
 
-> Write a product description for {{Product Name}}. Raw specs: {{Specs}}. Constraints: maximum 150 words, no superlatives (best, amazing, revolutionary), include two concrete customer benefits, end with a one-sentence call to action. Tone: helpful specialist, not hype.
+**Step 7: Edit and publish.**  
+I spend about five minutes per draft adjusting tone, adding a headline, and moving it to my publishing calendar. Then I copy it into my CMS and hit schedule.
 
-For email sequences, I feed the AI the customer’s purchase history and ask for a three-email nurture flow: delivery confirmation, usage tip, and related product suggestion. I review each email before it goes live, but the drafting time dropped from forty minutes to about four minutes per sequence.
+## The numbers behind it
 
-## One honest limitation
+- **Make scenario runs:** roughly 60 times per week, depending on volume.
+- **OpenAI cost:** about $0.004 per email processed, mostly from input and output tokens.
+- **Time saved:** approximately five hours per week that I used to spend on manual transcription and first-draft writing.
+- **Setup time:** I built the first version in one afternoon and fixed the edge cases over the following weekend.
 
-The trade-off is quality control. The AI occasionally invents product features or misstates a specification, so I still spend one afternoon each month auditing the outputs before they publish. I do not fully trust unattended AI to write customer-facing copy without a human review step, especially for technical products where accuracy matters.
+## The honest limitation
 
-## How to start without breaking anything
+The biggest trade-off is quality control at scale. If I let the pipeline run without reviewing the Airtable queue, the drafts start to sound generic and occasionally misrepresent the original sender’s intent. The automation handles the mechanical work, but it does not replace editorial judgment. I still have to read every record before it goes live, which means the system saves time on production but not on oversight.
 
-Pick one repetitive task that costs you at least two hours a week. Map every step from trigger to delivery. Choose two tools you already use and connect them with Make.com or Zapier. Add one AI step with a tightly constrained prompt. Test it on ten items before you scale to one hundred.
-
-If you try to automate your entire business at once, you will break something. Start with a single workflow, measure the time saved, and expand from there.
+If you want to replicate this, start with one trigger and one destination. Add the AI step only after you confirm the data is moving correctly. A broken automation that sends bad drafts to your publishing queue creates more work than it saves.
