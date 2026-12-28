@@ -47,7 +47,7 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798483110.749613
   },
-  "last_commit": "cfc20b23416dda736b314ec6ef9f1fb7639e9a06",
+  "last_commit": "c5fcd9b76303bb54e31a1d87511731ddb2c7c579",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "How AI personalizes memory games for dementia care - EY",
@@ -388,7 +388,7 @@
       "article": "2026-12-28T20:33:07Z"
     }
   },
-  "heartbeat": 1798496794.8403766,
+  "heartbeat": 1798499453.663388,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798426422.2390897,
