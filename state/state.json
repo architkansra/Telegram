@@ -34,7 +34,7 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Adalat AI, Nyaay AI: Indian courts have more than 50 million pending cases - can AI help? - BBC",
-    "until": 1798446643.2836459,
+    "until": 0,
     "started_by": "hashnode",
     "used_by": [
       "hashnode",
@@ -43,7 +43,6 @@
     ]
   },
   "topic_blocklist": {
-    "how-spotting-mistakes-in-an-ai-answer-could-be-a-new-study-h": 1798339183.9648,
     "apos": 1798341612.360492,
     "cmg-to-unveil-new-ai-technologies-for-media-and-broadcasting": 1798359947.628802,
     "ai-driven-cyberattacks-in-india-cut-across-sectors-in-2026-b": 1798366090.057257,
@@ -115,7 +114,8 @@
     "turning-gemini-driven-onboarding-bots-into-a-250-monthly-rec": 1798419271.1115038,
     "nvidia-s-ai-chips-use-6-9-of-world-euv-capacity-up-from-1-in": 1798422700.5213547,
     "warriors-vs-timberwolves": 1798423683.7343593,
-    "avengers-doomsday-day-11-earnings": 1798424636.7383697
+    "avengers-doomsday-day-11-earnings": 1798424636.7383697,
+    "adalat-ai-nyaay-ai-indian-courts-have-more-than-50-million-p": 1798426773.7628736
   },
   "warmup": {
     "last_run": "2026-12-28 02:33",
