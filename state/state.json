@@ -50,15 +50,14 @@
   "last_commit": "c5fcd9b76303bb54e31a1d87511731ddb2c7c579",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "One $120 approval, two refunds. Tracing the retry in Sentry [devchallenge]",
+    "topic": "Passive income systems",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
-    "yes-december-has-32-days-no-javascript-isn-t-broken-javascri": 1798415380.364592,
     "ai-powered-microlearning-modules-for-freelance-skill-monetiz": 1798415650.4415145,
     "a-toronto-based-saas-founder-used-gemini-agents-to-auto-gene": 1798416119.0873094,
     "how-to-launch-a-micro-subscription-ai-art-generator-on-etsy-": 1798416689.326737,
@@ -125,7 +124,8 @@
     "beyond-simple-tutorials-applying-react-to-real-engineering-p": 1798500326.7983704,
     "finding-a-fair-caf-to-meet-at-on-sofia-s-transit-python": 1798500600.8905954,
     "sony-takes-down-demon-slayer-ai-generated-fan-movie-due-to-c": 1798501498.4492185,
-    "one-120-approval-two-refunds-tracing-the-retry-in-sentry-dev": 1798501632.7388983
+    "one-120-approval-two-refunds-tracing-the-retry-in-sentry-dev": 1798501632.7388983,
+    "passive-income-systems": 1798501994.310008
   },
   "warmup": {
     "last_run": "2026-12-28 23:32",

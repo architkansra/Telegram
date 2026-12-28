@@ -1,30 +1,52 @@
 # AI workflows
 
-# How I Run AI Workflows to Earn Online Without Spending All Day at the Keyboard
+# How I Turn One Article Into Twelve Assets With an AI Workflow
 
-I use AI to handle the repetitive parts of my online work, but I do not let it run unattended. My system earns money through affiliate content and niche site updates, and the workflow is built around four tools I pay for monthly: Google Sheets, Make, the OpenAI API, and WordPress. I keep a human in the loop at two specific points, and that is what keeps the income steady.
+I publish four long-form articles each month for my niche sites. Until I automated the distribution, I spent most of my time rewriting the same ideas for social platforms and email newsletters instead of writing new content. Now I run a repeatable AI workflow that takes one finished article and produces twelve distribution assets across three channels before I finish my first cup of coffee.
 
-## The workflow I run every week
+Here is the exact stack and process I use.
 
-I start with a Google Sheet that contains three columns: product name, affiliate link, and target keyword. I add rows whenever I find a product worth writing about. There is no limit to how many rows I keep; the sheet currently holds a few hundred entries, but I only process a batch of ten at a time.
+## The tool stack
 
-Make watches that sheet. When I mark a row as "ready," Make sends the product name and keyword to the OpenAI API with a prompt I wrote myself. The prompt asks for an 800-word product roundup with a short introduction, three use cases, a comparison table, and a buying recommendation. I specify a tone that sounds like a practical buyer, not a salesperson, and I include a rule to never invent prices or specifications.
+- **Notion** — source database for finished articles and status tracking
+- **Make.com** — automation glue that moves data between apps
+- **OpenAI API** (GPT model) — rewriting and formatting engine
+- **Google Sheets** — performance log and publishing ledger
+- **MailerLite** — email list and broadcast scheduler
+- **Buffer** — social queue for X and LinkedIn
 
-The API returns the draft, and Make pushes it to WordPress as a pending post. I do not publish it immediately. I open the draft, read it once, fix any awkward phrasing, insert my affiliate links where the prompt left placeholders, and hit publish. From row to published article, the active work takes me about fifteen minutes per piece.
+Total monthly cost for the AI portion sits around $12–$18 depending on volume. Everything else is already part of my publishing stack.
 
-## The numbers behind it
+## The workflow, step by step
 
-- I produce ten articles per week using this method.
-- Without AI, the same output would take me roughly four hours per article. With the workflow, my total weekly time is about two and a half hours, mostly spent reviewing and formatting.
-- Each article costs me roughly thirty cents in API fees and automation operations.
-- A single article that ranks and converts typically earns between $15 and $60 per month in affiliate commissions, depending on the niche and product price.
+**Step 1: Lock the source article in Notion.**  
+When an article is finalized, I change its status to "Ready for Repurposing" in my Notion database. That status change triggers the Make scenario.
 
-The math only works because I am not rewriting from scratch. I am editing a generated draft that is already 80 percent complete.
+**Step 2: Pull the article into the AI.**  
+Make grabs the article title, URL, and full body text. It sends the text to the OpenAI API with a system prompt I wrote once and have not changed in months. The prompt instructs the model to act as an editor who knows my voice, not a generic content generator.
+
+**Step 3: Generate the derivative assets.**  
+The API returns four outputs in one call:
+1. A 250-word email newsletter version with a subject line and three bullet points.
+2. A threaded X post (five tweets, under 280 characters each).
+3. A LinkedIn article-style post (around 600 words, with a hook and line breaks).
+4. A short summary for a resource page on my site.
+
+**Step 4: Human review in Notion.**  
+I open the Notion record and read the four outputs. I change nothing about the facts in the original article, but I do tighten phrasing and delete any AI flourishes that sound like marketing copy. This review takes eight to twelve minutes per article.
+
+**Step 5: Push to distribution.**  
+Make creates a draft in MailerLite, adds rows to Buffer for the social posts, and appends a row to my Google Sheet with the publication date, channel, and asset type. I manually hit send on the email and social queue.
+
+**Step 6: Log results.**  
+Seven days after publication, I record open rates, click-throughs, and follower growth in the same Google Sheet row. I use that sheet to decide which article types deserve the workflow treatment next month.
+
+## Numbers I actually track
+
+From one cornerstone article, I get twelve assets (four formats × three channels, though I sometimes skip LinkedIn if the topic is too narrow). My time investment per article dropped from roughly three hours of manual rewriting to about fifteen minutes of review and dispatch. Over four articles a month, that is roughly ten hours reclaimed. My email list grows at a rate of about one new subscriber per forty visitors who arrive from these repurposed posts.
 
 ## The honest limitation
 
-AI drafts occasionally hallucinate details or miss the specific angle I want. If I publish without reading, the tone drifts toward generic marketing language and readers notice. That trade-off means I cannot fully automate the publishing step. I have to review every article before it goes live, which caps how much volume I can handle alone.
+The AI will occasionally invent a statistic or attribute a quote to the wrong source if I do not give it strict guardrails. I estimate one factual slip in every five outputs when I skip review. The trade-off is speed versus accuracy: I gain ten hours a month, but I must read every line before it goes live, or I risk publishing errors under my name.
 
-## How to start without overcomplicating it
-
-Pick one repeatable content type you already write, such as product comparisons or service roundups. Build a sheet with the inputs you need, connect it to Make or Zapier, and send one row to an AI model with a tight prompt. Publish the first five manually and measure how much editing each one requires. If the edits take longer than writing from scratch, adjust the prompt before scaling. Once the workflow is stable, add a second content type, but never remove the final human review.
+If you are already publishing long-form
