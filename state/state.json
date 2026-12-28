@@ -22,7 +22,7 @@
   "last_run": {
     "report": 1797733484.4035747,
     "social": 1798483443.791257,
-    "article": 1798486165.6415155,
+    "article": 1798470383.0985851,
     "devto": 1798480497.6529803,
     "bluesky": 1798480497.6529803,
     "hashnode": 1798480497.6529803,
@@ -32,7 +32,7 @@
     "medium": 1798477584.1983128,
     "telegram_channel": 1798480497.6529803,
     "affiliate_deals": 1798480497.6529803,
-    "telegraph": 1798464653.9259691,
+    "telegraph": 1798486627.404597,
     "stars_paid_media": 1798464706.4701571,
     "wordpress": 1798438434.6880493,
     "buttondown": 1798438434.6880493,
@@ -47,7 +47,7 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798483110.749613
   },
-  "last_commit": "a30b5494a50fa9bc72d68d10fbe4a944ad36993d",
+  "last_commit": "bf5d1c62d88cb8e47fcbc7bd6c1c3bf8bcc2d732",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Marketing Technology Is Ready for Agents; Marketing Organizations Are Not: Closing Tech Marketing's AI Maturity Gap - IDC | Trusted Tech Intelligence",
@@ -56,8 +56,7 @@
     "used_by": [
       "telegraph",
       "devto",
-      "hashnode",
-      "mastodon"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -240,6 +239,8 @@
       "537403ed0237d1b9"
     ],
     "article": [
+      "bc4327cadb6f8718",
+      "f10fbb3277f5e0ab",
       "c67bca3892801229",
       "9a6a4504ce4dd8b7",
       "61aff9404225b2b2",
@@ -257,9 +258,7 @@
       "716a7f2637ff9f9a",
       "80a5b51cc4743ae9",
       "2c5f3eac063a7205",
-      "2a144690d96e4fa1",
-      "c3108a951ab3839d",
-      "72d4c4f44954074d"
+      "2a144690d96e4fa1"
     ],
     "social": [
       "6c521ef2ac985d63",
@@ -380,7 +379,7 @@
   "today": {
     "date": "2026-12-28",
     "counts": {
-      "article": 4,
+      "article": 3,
       "social": 3,
       "pinterest": 1,
       "medium": 1,
@@ -389,16 +388,16 @@
       "decepticon": 1
     },
     "posted": {
-      "article": 4
+      "article": 3
     },
     "failed": {},
     "draft": {},
     "last_link": {},
     "last_result_ts": {
-      "article": "2026-12-28T19:29:25Z"
+      "article": "2026-12-28T15:06:22Z"
     }
   },
-  "heartbeat": 1798485987.3492553,
+  "heartbeat": 1798483050.0470288,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798426422.2390897,
@@ -407,6 +406,6 @@
     "hashnode": 1798294955.276434,
     "affiliate_deals": 1798295375.2897444,
     "devto": 1798416692.7976503,
-    "mastodon": 1798486885.6663687
+    "mastodon": 1798471103.1087003
   }
 }
