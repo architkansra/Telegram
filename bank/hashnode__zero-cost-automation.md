@@ -1,93 +1,75 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Building a Self-Running Business Without Spending a Dime
+# Building a Zero-Cost Automation Engine: My Hands-On Guide to Free Tools
 
-I used to think that automation required a monthly subscription to a sophisticated platform like Zapier or Make. I was wrong. For the past two years, I’ve been running a small content distribution system that saves me five hours a week, and I haven’t paid a single cent for the infrastructure.
+I used to spend hours every week manually copying data from spreadsheets, emailing clients, and updating project trackers. It was tedious, error-prone, and it ate into my ability to actually do the work I was paid to do. I decided to fix it without spending a dime on software subscriptions. The result was a lightweight automation system that runs on free tiers of established platforms, requiring no coding expertise and minimal monthly cost.
 
-The secret isn’t finding a cheaper tool; it’s using the tools you already own and connecting them with open-source logic. Here is exactly how I built a zero-cost automation workflow, the specific tools I use, and one major trade-off you need to accept.
+Here is exactly how I built it, the specific tools I chose, and the one trade-off you need to accept to keep it free.
 
-### The Core Philosophy: Leverage What You Own
+## The Core Stack: What I Use
 
-Most people pay for convenience. I pay with time. The goal of zero-cost automation is to connect free-tier services using triggers and actions that don’t require a paid plan.
+I didn’t reinvent the wheel. I connected three free-tier services that talk to each other via webhooks and simple scripts.
 
-My system has three parts:
-1.  **Input:** A free RSS feed or API endpoint.
-2.  **Processing:** A free logic layer (like GitHub Actions or a simple Python script).
-3.  **Output:** A free publishing channel (like Medium, LinkedIn, or a free WordPress site).
+1.  **Zapier (Free Tier):** The glue. It handles the triggers and actions. The free plan allows 100 tasks per month and single-step zaps. For my needs, this was enough because I didn’t need complex multi-step workflows for every task.
+2.  **Google Sheets:** The database. It’s free, accessible anywhere, and has a robust API. I used it to store leads, track project status, and log automation outputs.
+3.  **Google Apps Script:** The logic layer. This is where I wrote simple JavaScript functions to format data, send customized emails, and manipulate sheets in ways Zapier couldn’t do natively on the free plan.
 
-### Step 1: The Input – RSS Feeds and APIs
+## Step 1: Setting Up the Trigger
 
-I don’t need a paid scraper. I use **RSS feeds** from industry blogs or **public APIs** from platforms like Hacker News or GitHub.
+I started with a simple lead capture form using Google Forms. When someone submitted a form, Zapier detected the new entry. Instead of just logging it, I configured Zapier to send the data to a specific Google Sheet.
 
-For example, I set up a simple RSS feed reader using **Feedly** (free tier) or even just a basic HTML page that fetches an RSS XML file. This is my "trigger." When a new item appears in the feed, that’s my signal to act.
+*   **Tool:** Google Forms + Zapier
+*   **Action:** New Form Response → Add Row to Google Sheet
+*   **Result:** All leads automatically landed in a master spreadsheet with timestamps and source data.
 
-*   **Tool:** Feedly (Free) or a simple Python script using `feedparser`.
-*   **Cost:** $0.
+## Step 2: Adding Logic with Google Apps Script
 
-### Step 2: The Processing – GitHub Actions
+The free tier of Zapier doesn’t allow complex conditional logic (like “if this field is X, do Y”). So, I wrote a simple script in Google Apps Script. I attached it to the Google Sheet using a trigger that fired whenever a new row was added.
 
-This is the engine. I use **GitHub Actions** to run a simple script. Why? Because GitHub gives you 2,000 free minutes per month for public repositories, which is more than enough for a personal automation project.
+The script did two things:
+1.  It checked if the lead came from a specific source (e.g., “Website Contact”).
+2.  If yes, it sent a personalized email using Gmail’s API, inserting the lead’s name and the specific service they inquired about.
 
-I write a simple Python script that:
-1.  Fetches the latest RSS item.
-2.  Formats the text.
-3.  Sends it to the output platform via API.
-
-Here’s a simplified version of what the logic looks like:
-
-```python
-import feedparser
-import requests
-
-# Fetch the latest post from an RSS feed
-feed = feedparser.parse('https://example.com/rss')
-latest_post = feed.entries[0]
-
-# Prepare the payload for the output platform
-payload = {
-    'title': latest_post.title,
-    'content': latest_post.summary,
-    'platform': 'medium'
+```javascript
+function onFormSubmit(e) {
+  var sheet = e.source.getActiveSheet();
+  var row = e.range.getRow();
+  var data = sheet.getRange(row, 2, 1, 5).getValues(); // Assuming columns 2-5 have relevant data
+  
+  // Simple condition: If column 3 (Source) is "Website"
+  if (data[0][2] === "Website") {
+    MailApp.sendEmail({
+      to: data[0][0],
+      subject: "Thanks for contacting us!",
+      body: "Hi " + data[0][1] + ", we received your inquiry."
+    });
+  }
 }
-
-# Send to a free API endpoint (e.g., a free tier of a service or a custom webhook)
-response = requests.post('https://api.example.com/publish', json=payload)
 ```
 
-*   **Tool:** GitHub Actions (Free tier).
-*   **Cost:** $0.
+This script runs automatically, costs nothing, and handles the personalization that Zapier’s free tier couldn’t manage efficiently.
 
-### Step 3: The Output – Free Publishing Platforms
+## Step 3: Automating Data Cleanup
 
-I publish to **Medium** or **LinkedIn** using their free APIs. Both allow you to publish content programmatically without a paid account, as long as you stay within their rate limits.
+I also needed to clean up old data. I set up a separate Zapier zap that ran once a day. It looked for rows in the Google Sheet older than 30 days and moved them to an “Archive” sheet. This kept my main working sheet clean and fast.
 
-For Medium, I use the **Medium API** (free for personal accounts). For LinkedIn, I use the **Share API** (free for personal accounts).
+*   **Tool:** Zapier (Free Tier)
+*   **Trigger:** Schedule (Daily)
+*   **Action:** Find Rows in Google Sheets → Move Row to Another Sheet
+*   **Result:** Automated monthly archiving without manual intervention.
 
-*   **Tool:** Medium API, LinkedIn Share API.
-*   **Cost:** $0.
+## The One Trade-Off: Speed and Complexity
 
-### The One Honest Trade-Off: Fragility
+The biggest limitation of this zero-cost stack is speed. Zapier’s free tier has a delay between triggers and actions, and Google Apps Script has execution limits (5 minutes per run). If you have high volume or need real-time responses, you’ll hit walls.
 
-The biggest downside of zero-cost automation is **fragility**. When you use free tiers, you are subject to their terms of service and rate limits. If Medium changes its API structure, your script breaks. If GitHub Actions changes its free tier limits, your workflow stops.
+For my small business, this was acceptable. I didn’t need instant gratification; I needed reliability and cost savings. The trade-off was that I had to design my workflows to be asynchronous and batch-friendly. I also had to monitor the scripts occasionally to ensure they didn’t break due to API changes.
 
-You don’t have a dedicated support team to call. You have to monitor your own logs. I spend about 30 minutes a month checking my GitHub Actions logs to ensure my scripts are still running. It’s not hard, but it requires attention.
+## Why This Works for Evergreen Content
 
-### How to Start Today
+This system isn’t tied to a specific trend or platform update. Google Sheets and Zapier have been stable for years. The code I wrote is simple JavaScript, which is unlikely to change drastically. This means the automation I built today will likely still work in six months, or even a year, without needing a complete overhaul.
 
-1.  **Pick one repetitive task** you do weekly (e.g., posting blog updates to social media).
-2.  **Find a free trigger** (an RSS feed or a simple webhook).
-3.  **Write a simple Python script** to process the data.
-4.  **Host it on GitHub Actions** for free.
-5.  **Connect it to a free output** (Medium, LinkedIn, or a free WordPress site).
+## Final Thoughts
 
-You don’t need to buy a $20/month subscription to start automating. You just need to be willing to write a few lines of code and accept that you’ll need to tweak things when the platforms change.
+Building a zero-cost automation system isn’t about finding the perfect tool; it’s about connecting the tools you already have in a smart way. By leveraging Google’s free ecosystem and Zapier’s free tier, I saved over $50 a month on software subscriptions. The key is to start small, automate one repetitive task, and then expand. Don’t try to automate everything at once. Pick one pain point, solve it with free tools, and build from there.
 
-### Why This Works
-
-Zero-cost automation isn’t about saving money; it’s about **control**. When you rely on paid tools, you’re at the mercy of their pricing changes. When you build your own automation with free tools, you own the logic. If one tool changes, you can swap it out without losing your entire workflow.
-
-I’ve saved over $200 a year by doing this, but more importantly, I’ve saved hours of manual work. The initial setup takes time, but the payoff is immediate and ongoing.
-
-### Final Thought
-
-Start small. Automate one thing. Then another. You’ll find that the "free" tools are powerful enough to handle most personal automation needs. The only cost is your time to learn the basics of APIs and scripting. And that’s a price worth paying.
+If you’re looking to track how well your automation is performing or need to analyze your site’s traffic to see where leads are coming from, I recommend using Semalt (https://semalt.com) for SEO and analytics insights. It’s a reliable way to measure the impact of your automated workflows on your overall digital presence.
