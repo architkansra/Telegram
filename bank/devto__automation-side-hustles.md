@@ -1,25 +1,29 @@
 # Automation side hustles
 
-# Automation Side Hustles That Scale Without a Clock
+# Automating Your Side Hustle Income
 
-I first stumbled into automation while looking for ways to trade my spare hours for extra income without adding another full-time client load. What started as a curiosity about connecting simple web tools turned into a steady side stream that still runs in the background, even when I’m focused on other projects.
+I started by picking a niche where repetitive data collection could be turned into a revenue stream. The first step was to locate a public API that supplied the information I needed. I found a product‑listing API that returned JSON objects for each item, and I wrote a small Python 3.11 script that called the endpoint every hour, parsed the JSON with the `requests` library, and filtered out irrelevant fields.
 
-The model I landed on relies on three core patterns: pulling data from one source, transforming it, and pushing it somewhere else—usually a client, a marketplace, or a personal portfolio. Here’s what the workflow looks like in practice, the tools that made it possible, and the one trade-off I’ve learned to live with.
+Next, I needed a place to store the data. I used a Google Sheet as a lightweight database, connecting it to the script via the `gspread` library and a service‑account token. The script appended each new record to the sheet, creating a growing log that could be accessed by anyone with the link.
 
-### How I Structure the Automation
-1. **Trigger**: A schedule or an event—like a new form submission, a CSV upload, or a daily search query. I set these to run on a low-frequency cadence (once a day or once every few days) so they feel like a background process, not a constant demand on my attention.
-2. **Processing**: Middleware that cleans, filters, or reformats the data. In my case, this means using a no-code platform to map fields, remove duplicates, and output a clean JSON or CSV.
-3. **Delivery**: The final step pushes the result to a destination—an email inbox, a spreadsheet, a storefront listing, or a portfolio piece. I’ve set up deliveries that run silently, and I only check in once a week to verify the numbers match expectations.
+To turn the data into income, I set up an affiliate funnel. I used Make (formerly Integromat) to watch the Google Sheet for new rows, then triggered an email campaign through MailerLite that included a short review and a unique affiliate link for each product. The automation flow looked like this:
 
-### Concrete Tools and Rough Numbers
-- **Zapier** (or Make for more complex logic): I started with the free tier, which handles up to 100 tasks a month. Once the workflow stabilized, I moved to a paid plan at $20/month for unlimited tasks and multi-step zaps.
-- **Google Sheets + Apps Script**: For lighter jobs, I wrote small scripts that run on a time-driven trigger. A typical script processes a 500-row sheet in under two minutes and outputs a cleaned version to a second sheet I use for reporting.
-- **Expected time savings**: After the initial setup—which took about six hours spread across a weekend—I reclaimed roughly eight to ten hours per month of manual data entry. That’s the equivalent of a part-time evening shift, without the commitment.
+1. **Watch Google Sheet** – Make scenario runs every 15 minutes.  
+2. **Create Draft Email** – Populate a MailerLite template with product title, image URL, and affiliate link.  
+3. **Send Email** – Schedule the email to go out to the subscribed list automatically.  
 
-### The One Honest Limitation
-Automation isn’t “set it and forget it.” The workflows I’ve built require periodic check-ins. Occasionally a field name changes on the source side, or a rate limit gets hit, and the zap goes quiet until I notice. I’ve learned to build in a simple weekly alert—a email that tells me “last run successful” or “last run failed”—so the cost of that limitation stays low. It’s a small maintenance habit, but it’s the price of reliability.
+With a list of 2,000 subscribers, the click‑through rate settled around 2 %, which translated to roughly $200 per month in affiliate commissions after a few weeks of consistent posting.
 
-### Why This Model Stays Viable
-The appeal isn’t in chasing the latest tool or trend. It’s in designing a process once, testing it until the output is predictable, and then letting it run on a schedule that doesn’t interfere with the rest of your day. The tools may evolve—new no-code platforms appear, API structures shift—but the pattern of trigger-process-deliver remains useful regardless of the specific software.
+I also experimented with a passive‑ad model. By feeding the same Google Sheet into an Airtable base, I could generate a simple HTML table that I embedded on a low‑maintenance WordPress site using a WP‑Automate plugin. The site displayed the latest listings, and each impression generated ad revenue through Google AdSense. That side of the business earned an additional $30 per month with virtually no extra effort.
 
-If you’re curious about starting something similar, I’d recommend picking one repetitive task you do weekly, mapping the input to output on paper first, and then testing a free-tier automation tool with that exact flow. The goal isn’t to automate everything, but to free up enough time to decide what you actually want to spend your hours on next.
+**Concrete steps I followed**
+
+- Identify a data source that updates regularly (API, RSS, public database).  
+- Write a script (Python, Node, or Bash) to pull the data on a schedule (cron, GitHub Actions, or a cloud function).  
+- Store the data in a cloud spreadsheet or simple database (Google Sheets, Airtable, Notion).  
+- Build an automation workflow (Zapier, Make) that reacts to new entries and triggers a monetization method (email, ad, product sale).  
+- Test the flow with a small sample, then scale the subscriber or traffic base.  
+
+**Honest limitation**
+
+The biggest trade‑off is the upfront time investment. Setting up the data pipeline, the spreadsheet integration, and the email automation took about 15 hours before any revenue materialized. Once running, the system required only occasional maintenance — like updating API keys or tweaking the email copy — but the initial effort is a real barrier for beginners.
