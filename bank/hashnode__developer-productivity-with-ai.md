@@ -1,141 +1,50 @@
 # Developer productivity with AI
 
-# Boosting Developer Productivity with AI: A Practical Guide
+# How I Use AI to Ship Code Faster Without Losing Control
 
-I’ve spent more than a decade writing code, managing projects, and learning new languages. The one constant in my career has always been the desire to get more done in less time, without sacrificing quality. When AI tools started arriving on the scene, I was skeptical—was it just hype, or could it truly change the way I work? After experimenting with a handful of tools and integrating them into my daily workflow, I can say that AI is a powerful ally for developers who want to accelerate delivery, reduce bugs, and keep their sanity intact.
+I write software for a living, and AI tools sit inside my daily workflow the way a linter or a debugger does: useful, mechanical, and never the thing making the actual decisions. This is the setup I have settled on after a lot of trial and error, with concrete numbers where I can give them.
 
-Below is a concrete, step‑by‑step recipe that you can adopt right away. I’ll walk through the most common use cases, the tools that made the biggest impact for me, and one trade‑off you should keep in mind.
+## My Daily Stack
 
----
+Three tools cover almost everything:
 
-## 1. Set Up a Baseline Workflow
+- **GitHub Copilot** inside VS Code, inline completions only. I do not use the chat panel.
+- **A browser-based model** (ChatGPT or Claude, depending on the task) for anything bigger than a function.
+- **The terminal**, where I paste stack traces and ask "what is the most likely cause?"
 
-Before you inject AI into the mix, make sure you have a clean, reproducible development environment:
+That is it. I tried agent-style tools that edit files automatically, and they cost me more time than they saved because reviewing a 40-file diff is slower than writing the code.
 
-| Task | Tool | Why |
-|------|------|-----|
-| Version control | Git (GitHub, GitLab, or Bitbucket) | Keeps code history and collaboration simple |
-| Package manager | npm or yarn (JavaScript), pip (Python), Cargo (Rust) | Handles dependencies consistently |
-| Linter + formatter | ESLint + Prettier (JS/TS), Black (Python) | Guarantees style and catches basic errors |
-| CI/CD | GitHub Actions or GitLab CI | Automates tests and deployments |
+## Where It Actually Saves Me Time
 
-Once the base is stable, you can start adding AI layers.
+### CRUD scaffolding: about 75% faster
 
----
+When I add a new resource to an Express + Prisma API, the shape is predictable: route, controller, service, repository, Zod schema, and a test file. I used to spend roughly 45 minutes on a standard endpoint. Now I paste the Prisma model into a chat window and ask:
 
-## 2. AI‑Assisted Coding
+> Generate the controller, service, and Zod schema for this model. Match the style of the attached `user.controller.ts`. Return only the new files, no explanation.
 
-### 2.1 Code Completion & Refactoring
+I get back something 90% correct in under a minute. The remaining 10% is fixing imports, renaming a method, and checking that the Zod schema matches my validation conventions. Total time: about 10 minutes.
 
-**Tool:** *GitHub Copilot* (or *TabNine* for a language‑agnostic experience)
+The key is attaching a real file from my repo. Without that, the output drifts toward generic Express patterns that do not match my project.
 
-- **How it helps:** Suggests entire lines or blocks of code based on comments and surrounding context.
-- **Practical steps:**
-  1. Install the VS Code extension.
-  2. Enable “Suggest” mode.
-  3. Write a concise comment: `// fetch user data from API and handle errors`.
-  4. Accept the suggestion, then tweak the parameters (e.g., adjust timeouts).
+### Unit tests: coverage from 40% to 85% in one sitting
 
-**Result:** In my latest micro‑service, I reduced boilerplate code by ~30 % and cut down on copy‑paste errors.
+Writing tests for utility functions is where AI earns its keep. I select a function, copy its signature and body, and prompt:
 
-### 2.2 Auto‑Documentation
+> Write Jest tests for this function. Cover the happy path, empty input, null, and one edge case you think I missed. Use my existing test style: `describe` blocks, `it` with "should" phrasing.
 
-**Tool:** *OpenAI Codex* via the `openai` CLI or *GitHub Copilot’s* inline documentation feature.
+I rarely accept the tests verbatim. The model invents a case I did not think of about once in three prompts, and that alone is worth it. I still run them, and I still delete the weak ones.
 
-- **How it helps:** Generates JSDoc, Python docstrings, or Rust comments automatically.
-- **Practical steps:**
-  1. Highlight a function.
-  2. Trigger the documentation command (`Ctrl+Alt+D` in VS Code).
-  3. Review and edit the generated text.
+### Debugging: faster hypothesis generation
 
-**Result:** My API documentation grew from 60 % coverage to 95 % without extra manual effort.
+When a stack trace is long and the error message is unhelpful, I paste the trace plus the relevant function and ask for three likely causes, ranked by probability. I am not asking it to fix the bug. I am asking it to narrow the search space. It is wrong often enough that I treat its answers as suggestions, not answers, but even being wrong usefully saves 20 minutes of staring.
 
----
+### Refactoring: suggestions only, applied by hand
 
-## 3. AI‑Powered Testing
+For renames across modules or extracting a repeated block, I ask the model to describe the change, not perform it. "Here are three files. What is the smallest refactor that removes the duplication?" Then I use my IDE's rename and extract features to do it. AI is bad at knowing which references are live, and I have been burned by silent breakage.
 
-### 3.1 Test Case Generation
+## Where I Do Not Use It
 
-**Tool:** *UnitTestBot* (GitHub Action) or *Diffblue Cover* for Java.
-
-- **How it helps:** Analyzes code paths and produces unit tests that cover edge cases you might miss.
-- **Practical steps:**
-  1. Commit your code to the repository.
-  2. Enable the action to run on push.
-  3. Review the generated tests in the `tests/` directory.
-
-**Result:** In a recent refactor, I discovered a hidden race condition that had survived 200+ commits—thanks to AI‑generated tests.
-
-### 3.2 Test Maintenance
-
-**Tool:** *Pythia* (Python) or *TestGen* (JavaScript)
-
-- **How it helps:** Detects stale tests that no longer match the current codebase and suggests updates.
-- **Practical steps:**
-  1. Run the tool as part of CI.
-  2. Review the list of affected tests.
-  3. Apply the suggested patches automatically or manually.
-
-**Result:** My test suite stayed robust after major API changes with minimal manual rewrites.
-
----
-
-## 4. AI‑Enhanced Code Review
-
-**Tool:** *ReviewAI* (GitHub App) or *LGTM* (GitHub Marketplace)
-
-- **How it helps:** Scans pull requests for style violations, potential bugs, and security issues before human review.
-- **Practical steps:**
-  1. Install the app to your repo.
-  2. Configure rules (e.g., disallow hard‑coded secrets, enforce naming conventions).
-  3. Merge the PR after the AI approves it.
-
-**Result:** Review time dropped from 45 minutes to 12 minutes on average, freeing reviewers for higher‑level design discussions.
-
----
-
-## 5. AI‑Assisted Debugging
-
-**Tool:** *Sentry AI* or *DeepCode* (now part of Snyk)
-
-- **How it helps:** Provides root‑cause analysis for runtime errors and suggests minimal patches.
-- **Practical steps:**
-  1. Enable the AI integration in your monitoring stack.
-  2. When an exception occurs, click the “Explain” button.
-  3. Review the suggested code snippet and apply it.
-
-**Result:** Mean time to resolution (MTTR) for critical bugs fell from 3 hours to 45 minutes.
-
----
-
-## 6. Knowledge Management & Onboarding
-
-**Tool:** *ChatGPT* (or any LLM) embedded in your documentation site.
-
-- **How it helps:** Generates explanations for complex modules and answers new hires’ questions in real time.
-- **Practical steps:**
-  1. Host an internal knowledge base (e.g., Notion, Confluence).
-  2. Add an AI chat widget that pulls from the knowledge base.
-  3. Train the model on your codebase and docs.
-
-**Result:** New developers cut onboarding time by 2 weeks in my last cohort.
-
----
-
-## 7. One Honest Limitation
-
-While AI tools dramatically speed up routine tasks, they can occasionally hallucinate code that compiles but behaves incorrectly. I’ve seen this most often with advanced type‑inference features in large monorepos. The trade‑off is clear: you save time on writing boilerplate, but you must still perform a final human sanity check, especially for logic that affects production.
-
----
-
-## 8. Wrap‑Up Checklist
-
-1. **Install** the core AI extensions (Copilot, Linter AI, TestGen).
-2. **Configure** CI to run AI tools on every commit.
-3. **Review** AI output for correctness before merging.
-4. **Iterate**: As you collect metrics, fine‑tune the AI’s prompts and rules.
-5. **Educate** teammates: Share short tutorials on how to use the AI features effectively.
-
-By embedding AI into these five pillars—coding, testing, reviewing, debugging, and knowledge—developers can consistently deliver higher quality code faster. The tools and steps outlined above are already battle‑tested in production environments and can be adopted without a steep learning curve. Give them a try; the productivity gains are tangible, and the learning curve is gentle.
-
-Happy coding!
+- **Architecture decisions.** It will happily design a microservices split for a problem that needs a single table column.
+- **Security-sensitive code:** auth flows, token handling, anything touching permissions. I write these by hand and review them twice.
+- **Performance hot paths.** It optimizes for readability, not cache behavior.
+- **Anything I cannot verify.** If
