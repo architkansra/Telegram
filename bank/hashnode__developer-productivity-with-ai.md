@@ -1,63 +1,47 @@
 # Developer productivity with AI
 
-# Coding Smarter, Not Harder: How I Reclaimed 15 Hours a Week with AI Pair Programming
+# Stop Chasing Hype: How I Actually Use AI to Ship Code Faster
 
-I used to spend my Friday afternoons drowning in boilerplate. You know the type: setting up the basic structure for a new React component, writing the same three lines of CSS for a modal, or crafting the JSON schema for an API endpoint. It wasn’t hard work, but it was tedious. It was the "grunt work" that kept me from solving the actual business logic.
+I used to think "AI-assisted coding" meant staring at a chat window while the bot wrote my entire function. I spent hours tweaking prompts, only to get code that looked smart but broke in production. That was a waste of time.
 
-A year ago, I decided to stop fighting the repetition and start using it. I integrated AI pair programming into my daily workflow, not as a magic wand that writes the whole app, but as a highly efficient junior developer who never sleeps and never complains about syntax errors.
+Now, I treat AI like a junior developer who knows everything but understands nothing about *my* specific codebase. I don’t ask it to "write the app." I ask it to explain a confusing error log, generate unit tests for a messy legacy function, or suggest a more efficient algorithm for a specific bottleneck.
 
-Here is exactly how I structured my workflow to save time, the specific tools I use, and the one major trade-off I had to accept.
+Here is the concrete workflow I use daily to boost my productivity without losing my mind.
 
-### The Setup: Context is King
+### 1. The "Explain Like I’m Five" Debugging Step
 
-The biggest mistake developers make is pasting a single function into an AI chat and asking for a fix. That rarely works well because the AI lacks context. My process starts with **context injection**.
+Instead of spending 20 minutes staring at a stack trace, I paste the error and the surrounding 10 lines of code into the AI. I ask: *"What is the most likely cause of this error, and what are the three most common fixes?"*
 
-I use **Cursor** (cursor.sh) as my primary IDE because it indexes my entire codebase. When I ask a question, I don’t just ask; I reference the specific file structure.
+The AI doesn’t just give me one answer. It gives me options. Often, the first option is obvious, but the second or third reveals a subtle bug I missed. This cuts my debugging time by at least 50%.
 
-1.  **Open the relevant file.**
-2.  **Use the `@` symbol** to reference related files (e.g., `@types.ts`, `@api.service.ts`).
-3.  **Ask for specific transformations.** Instead of "Write a login form," I say, "Create a login form using the `User` interface from `@types.ts` and the `login` method from `@api.service.ts`, ensuring it handles the 401 error state."
+**Tool I use:** I use the built-in chat in VS Code (via GitHub Copilot or similar) because it has context of my open files. It knows what I’m working on without me having to copy-paste everything.
 
-This reduces hallucination by 80%. The AI isn’t guessing; it’s reading the same code I am.
+### 2. Generating Boilerplate, Not Logic
 
-### Concrete Tactics for Daily Productivity
+I never ask AI to write the core logic of a new feature from scratch. I ask it to generate the boilerplate.
 
-#### 1. The "Boilerplate Generator"
-I stopped writing standard CRUD operations from scratch. I created a prompt template that I save in my AI’s custom instructions:
+For example, if I’m building a new REST API endpoint in Node.js, I don’t say "Build the API." I say: *"Generate a standard Express.js route handler for a POST request that validates input using Joi, logs the request, and returns a 201 status."*
 
-> "Act as a senior React developer. Generate a functional component named [ComponentName] that fetches data from [Endpoint], handles loading and error states, and maps the data to a table using [UI Library]. Use TypeScript interfaces."
+This gives me a solid foundation. I then fill in the business logic. This ensures consistency across my codebase and saves me from typing the same structure over and over.
 
-This takes me from 0 to a working skeleton in 30 seconds. I then spend 5–10 minutes refining the styling and edge cases.
+### 3. Writing Tests Before You Code
 
-#### 2. Test Generation as a Safety Net
-I used to dread writing unit tests. Now, I write the implementation first, then highlight the function and ask: "Generate Jest tests for this function, covering happy path, null input, and API failure."
+One of the biggest productivity killers is writing code, then realizing you didn’t account for edge cases. Now, I use AI to write tests *before* I write the implementation.
 
-I use **Vitest** with **React Testing Library**. The AI generates the test structure, and I review the assertions. This ensures that when I refactor later, I don’t break existing functionality. I’ve found that AI-generated tests are about 90% correct on the first try, saving me hours of debugging later.
+I paste a function and ask: *"Generate 5 unit tests for this function, including edge cases like null input, empty arrays, and maximum length strings."*
 
-#### 3. Refactoring Legacy Code
-When I inherit a messy file, I don’t read it line by line. I paste the function into the AI and ask: "Identify three potential performance bottlenecks and suggest a refactored version using modern JavaScript patterns."
+I review the tests, make sure they make sense, and then run them. If they fail (which they will, because I haven’t written the code yet), I know exactly what I need to build. This "Test-Driven Development" approach, accelerated by AI, reduces refactoring later.
 
-The AI often spots unused variables, unnecessary re-renders, or inefficient loops that I might have missed. I then apply the suggested changes and run my test suite.
+### The Honest Limitation: Context Window Blindness
 
-### The Tools I Use
+The biggest trade-off is that AI doesn’t know your entire codebase. It only sees what you paste or what’s in its immediate context window. If you have a complex architecture with interdependent modules, the AI might suggest a solution that works in isolation but breaks the bigger picture.
 
-*   **Cursor (cursor.sh):** For IDE-integrated AI. It feels like coding with a partner who can see your whole project.
-*   **GitHub Copilot:** For quick inline suggestions in VS Code when I’m not in Cursor.
-*   **Notion:** To store my custom prompt templates and "cheat sheets" for common AI queries.
+**My fix:** I always review the AI’s output in the context of the whole project. I don’t just copy-paste. I ask, *"How does this fit with the existing authentication middleware?"* or *"Will this conflict with the database schema we discussed yesterday?"*
 
-### The One Honest Limitation: The "Illusion of Competence"
+### Why This Works
 
-The biggest risk with AI coding is over-trusting the output. AI is excellent at writing code that *looks* correct but has subtle logical errors, especially with complex business rules.
+It’s not about replacing the developer. It’s about removing the friction. AI handles the tedious parts—boilerplate, testing, debugging—so I can focus on the architecture and the user experience.
 
-My rule: **Never paste AI code directly into production without reading it.**
+If you’re just starting, don’t try to automate everything. Start with one small task: use AI to explain a confusing error. Once you see how much time that saves, you’ll naturally expand to other areas.
 
-I treat AI output as a draft, not a final product. I always ask myself: "Does this logic match what the user actually needs?" AI doesn’t know your business context unless you tell it. If I don’t review the code, I’ll end up with a fast, elegant solution to the wrong problem.
-
-### How to Start Today
-
-1.  **Pick one repetitive task** you do weekly (e.g., writing API routes, generating CSS utilities).
-2.  **Create a prompt template** for that task.
-3.  **Use it for one week.** Measure how much time you saved.
-4.  **Review the output.** Ensure it fits your codebase’s style guide.
-
-AI won’t replace developers, but developers who use AI will replace those who don’t. The key is not to let the AI write your soul out of the code. Keep your logic, your judgment, and your curiosity. Let the AI handle the syntax.
+**Try this today:** Take your next bug. Paste the error and code into an AI tool. Ask for three possible causes. See how fast you can fix it.
