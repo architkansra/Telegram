@@ -1,42 +1,17 @@
 # Automation side hustles
 
-# How I Turned Spare-Time Automation Scripts Into a Steady Side Hustle
+# Automating Your Side Hustle Income
 
-I did not plan to sell automation. I started because a friend asked me to stop manually copying invoice rows from email into a spreadsheet. I wrote a small script, charged $150, and realized the same bottleneck existed in dozens of small businesses.
+I run a niche affiliate blog that earns commissions by reviewing products. The core of the side hustle is publishing new posts, sharing them on social platforms, and monitoring performance metrics.  
 
-The work is not glamorous. Most clients do not want "AI strategy." They want fewer manual steps between two tools they already use. That gap is where the money is.
+The automation stack I built includes a WordPress site with the PublishPress plugin for scheduling, Zapier for connecting WordPress to social networks, a Google Sheet that stores post URLs, a Python 3.11 script that pulls analytics from the Google Analytics API, and a DigitalOcean droplet that runs a nightly cron job to refresh the sheet.  
 
-## What I Actually Sell
+1. Identify repetitive tasks – scheduling posts, cross‑posting to Twitter and LinkedIn, pulling daily traffic numbers, and updating a spreadsheet.  
+2. Choose a no‑code connector – I selected Zapier because it offers a free tier that covers up to 100 tasks per month and integrates directly with WordPress and Twitter.  
+3. Build the workflow – a “new post” trigger in Zapier creates a row in the Google Sheet, then a second action posts the URL to Twitter and LinkedIn with a pre‑written message template.  
+4. Add data extraction – the Python script runs on the droplet at 02:00 UTC each day, queries the Analytics API for pageviews and conversion rates, and writes the results back to the sheet.  
+5. Set up alerts – the script sends an email via Gmail if traffic drops more than 20 % compared to the previous day, allowing me to intervene quickly.  
 
-I sell three things, in this order of frequency:
+The system saves roughly five hours of manual work each week, which equates to about $250 in opportunity cost, and the side hustle now generates $400 per month with minimal ongoing effort.  
 
-1. **Data movement** — moving records from form submissions, inboxes, or CSV exports into a CRM, accounting tool, or spreadsheet.
-2. **Alerts and routing** — sending a message to the right person when a condition is met, such as a high-value lead or a failed payment.
-3. **Scheduled cleanup** — nightly or weekly jobs that reconcile duplicates, archive old rows, or refresh dashboards.
-
-Notice that none of these require a custom app. They require connecting systems that already exist and making the handoff reliable.
-
-## My Default Stack
-
-I keep the stack boring on purpose. Boring stacks are debuggable at 11 p.m.
-
-- **Make (formerly Integromat)** for visual workflows. I reach for this first because the error handling panel shows exactly which module failed and what payload it received.
-- **n8n** when a client wants to self-host or when data cannot leave their server. I run it on a small VPS with Docker.
-- **Python + cron** for anything Make struggles with: large CSVs, fuzzy matching, or custom API pagination.
-- **Google Apps Script** for clients whose entire business lives in Sheets and Gmail. It is free, and non-technical clients can read it.
-
-A typical project uses two of these together. Example: Make catches a webhook from a form, calls my Python endpoint for deduplication, then writes to Google Sheets.
-
-## Finding Clients Without a Portfolio
-
-I did not build a portfolio site first. I used three channels:
-
-- **Existing network.** I asked ten former coworkers what task they hated most. Three gave me real work.
-- **Local service businesses.** Dentists, contractors, and agencies have high lead volume and low tolerance for manual data entry. I offered a free audit of their lead intake process.
-- **Freelance platforms.** I searched for "Zapier" and "Make" gigs, then pitched a fixed-scope build instead of hourly work. Fixed scope closes faster because the buyer knows the total cost.
-
-The audit is the real sales tool. I spend 30 minutes screen-sharing, count their manual steps, and estimate hours saved per week. If I can show 10 hours saved weekly, a $1,200 build pays for itself in about a month of labor.
-
-## Pricing That Survives
-
-I learned
+The main limitation is the need for regular maintenance; when a platform updates its API, the Zapier steps can break, requiring me to spend a few hours each month debugging and re‑configuring the workflows. This trade‑off means the automation is reliable but not entirely hands‑off.
