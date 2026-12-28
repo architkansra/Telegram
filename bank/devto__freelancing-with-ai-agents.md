@@ -1,50 +1,88 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: My Setup and What Actually Breaks
+# How I Use AI Agents to Scale My Freelancing Business (Without Losing the Human Touch)
 
-I started using AI agents for client work after a data-entry project took three weekends and still had errors. I built a small agent to pull invoices from emails, validate line items against a spreadsheet, and draft reconciliation notes. The client paid $1,200 for the job. The agent completed the processing in about 20 minutes. I spent the remaining time reviewing output and billing for the result, not the hours.
+When I first started freelancing, I was drowning in administrative work. I spent hours chasing invoices, updating project management boards, and replying to the same "Can you give me a status update?" emails. I wasn’t just a designer; I was a project manager, a secretary, and a billing clerk.
 
-That is the core shift: you stop selling time and start selling verified outcomes.
+That changed when I stopped thinking of AI as a chatbot and started treating it as a team of agents.
 
-## What I mean by an agent
+I don’t use one giant AI to do everything. Instead, I build specific, small agents for specific tasks. This approach lets me handle more clients without burning out, while keeping the quality of my work high. Here is exactly how I set up my AI agent workflow, the tools I use, and one major trade-off you need to watch out for.
 
-In my practice, an agent is an LLM connected to tools and allowed to loop until a task reaches a defined state. It is not a chatbot in a browser window. It can read an inbox, query a database, write a file, call an API, evaluate its own output, and correct mistakes without me clicking "continue" at every step.
+## The Core Concept: Agents, Not Just Chat
 
-## My current stack
+Most people use AI like a search engine: they ask a question, get an answer, and move on. That’s useful, but it’s not scalable for freelancing.
 
-- **LLM provider:** Anthropic Claude via API for complex reasoning; OpenAI GPT for strict formatting tasks
-- **Orchestration:** CrewAI to define roles, tasks, and handoffs between agents
-- **Memory and retrieval:** Supabase with pgvector for client-specific context
-- **Automation glue:** Make.com to trigger runs from webhooks, form submissions, or new rows in a Google Sheet
-- **Deployment:** Railway for containerized agent services
-- **Observability:** Custom structured logging plus Sentry for error tracking
+An **agent** is different. An agent has a goal, a set of tools, and the ability to take action. It doesn’t just tell you what to do; it does the work.
 
-Total monthly tooling cost runs between $80 and $150 depending on API volume, which I pass through as a line item or absorb into the project fee.
+For my freelance design and copywriting business, I’ve built three main agents:
 
-## A repeatable workflow
+1.  **The Research Agent:** Gathers market data and competitor analysis.
+2.  **The Drafting Agent:** Creates first-pass content or design briefs.
+3.  **The Admin Agent:** Handles scheduling, invoicing, and follow-ups.
 
-Here is the exact sequence I use for a typical client engagement:
+## Step 1: Setting Up the Research Agent
 
-**1. Define the boundary.**  
-I write one sentence describing what success looks like. Example: "Given a purchase order PDF and a vendor catalog, output a CSV of matched SKUs, flagged discrepancies, and a confidence score for each row." If I cannot write that sentence, I do not build the agent.
+My first client was a SaaS startup looking for a rebrand. Before I drew a single pixel, I needed to understand their market.
 
-**2. Map the tools.**  
-I list every external system the agent needs: email, spreadsheet, API, file storage, or database. I create read-only credentials where possible and never give an agent write access to production systems without a human approval step.
+I used **Notion AI** combined with **Zapier** to create a simple research agent. Here’s how it works:
 
-**3. Build the agent crew.**  
-I assign roles. One agent extracts data. A second agent validates against business rules. A third agent formats the final deliverable. I set a maximum of five loops per task to prevent runaway token usage.
+1.  I feed the agent a list of 10 competitor URLs.
+2.  The agent scrapes the public content from those sites (using a tool like **Apify** or **Browse.ai**).
+3.  It summarizes the key messaging, design trends, and unique selling propositions (USPs) into a structured Notion database.
 
-**4. Run a pilot with synthetic data.**  
-I generate 50 fake records that mimic the client's actual messiness: missing fields, odd date formats, duplicate entries. I measure accuracy and cost per record before touching real client data.
+**Why this works:** Instead of spending 5 hours manually visiting 10 sites, the agent does it in 10 minutes. I then review the output, add my own insights, and present a strategic report to the client.
 
-**5. Add a human-in-the-loop gate.**  
-The agent drafts output to a review folder or a Notion database. I or the client reviews and approves before anything is sent downstream. This catches hallucinations and protects the relationship.
+## Step 2: Automating the Drafting Process
 
-**6. Price by the outcome.**  
-I quote a flat project fee based on the value of the result, not an hourly estimate. For the invoice reconciliation job, I charged $1,200. The agent runtime cost me roughly $4 in API calls. My margin came from owning the system, not from selling my typing speed.
+Once the strategy is set, I need content. I don’t want AI to write the final piece—it lacks my voice. But I need a strong first draft.
 
-## Numbers I track
+I use **Jasper** or **Copy.ai** for this, but I’ve customized the prompts to act as an agent. Instead of "Write a blog post," I use a multi-step prompt:
 
-- **Cost per task:** I calculate total API spend divided by completed jobs. If it exceeds 5 percent of the project fee, I optimize prompts or switch models.
-- **Error rate:** I sample 10 percent of agent outputs manually. If the error rate climbs above 2 percent, I tighten validation rules or add another review agent.
-- **Turnaround time:**
+1.  **Step 1:** Generate 5 headline options based on the target keyword.
+2.  **Step 2:** Choose the best headline and generate an outline with H2 and H3 headers.
+3.  **Step 3:** Write the introduction based on the outline.
+
+I then take this draft and inject my personality, add case studies, and refine the tone. The result is a 80% complete draft that I only need to polish for 20% of the time.
+
+## Step 3: The Admin Agent for Client Communication
+
+This is where the biggest time savings happen. I use **Zapier** to connect my email, calendar, and project management tools (like **Trello** or **Asana**).
+
+I created a simple automation:
+
+*   **Trigger:** When I mark a task as "Complete" in Trello.
+*   **Action:** Send an email to the client using a pre-written template, asking for feedback and requesting a testimonial.
+*   **Follow-up:** If no response in 3 days, send a polite nudge.
+
+I also use **Calendly** with AI-powered scheduling. The agent handles time zone conversions and rescheduling requests, so I never miss a meeting due to a calendar conflict.
+
+## The Tools I Use
+
+*   **Notion:** For organizing agent workflows and storing research.
+*   **Zapier:** To connect different apps and automate actions.
+*   **Apify:** For web scraping and data extraction.
+*   **Jasper/Copy.ai:** For content generation agents.
+*   **Calendly:** For scheduling automation.
+
+## One Honest Limitation: The "Uncanny Valley" of Content
+
+The biggest trade-off with AI agents is that they can sound generic. When I first used AI to write client emails, they felt robotic. Clients could tell it wasn’t human.
+
+To fix this, I added a "Human Review Step" to every agent workflow. No AI output goes directly to a client without me reading it aloud. If it doesn’t sound like something I would say, I rewrite it. This takes extra time, but it preserves trust.
+
+## How to Get Started
+
+You don’t need to build complex agents from scratch. Start small:
+
+1.  **Identify one repetitive task** you hate (e.g., writing follow-up emails).
+2.  **Find a tool** that can automate it (e.g., Zapier + Gmail).
+3.  **Test it** with one client.
+4.  **Refine** the output based on feedback.
+
+AI agents aren’t here to replace you. They’re here to handle the boring stuff so you can focus on the creative, high-value work that clients pay you for.
+
+## Final Thoughts
+
+Freelancing with AI agents is about leverage. It’s about doing more with less effort, not about replacing your expertise. By automating the mundane, I’ve been able to take on more clients, charge higher rates, and actually enjoy my work again.
+
+Try one agent this week. See how much time you save. Then add another. Before you know it, you’ll have a small team of digital assistants working alongside you.

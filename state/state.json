@@ -60,8 +60,6 @@
     ]
   },
   "topic_blocklist": {
-    "the-de-claude-moment-is-anthropic-seeking-to-control-who-get": 1798398168.1774714,
-    "looking-back-why-workers-in-india-are-training-their-ai-robo": 1798398723.4401882,
     "india-ai-impact-summit-2026-showcases-youth-led-ai-innovatio": 1798399301.90334,
     "new-collision-attacks-on-sha-512": 1798399419.284423,
     "irandu-vaanam-box-office-collection": 1798399712.217177,
@@ -132,7 +130,8 @@
     "oppo-oneplus-coloros-17-rollout": 1798471926.4291427,
     "am-i-doing-the-right-thing-here-anthropic-ceo-asks-his-own-a": 1798472445.9516048,
     "ai-and-the-future-of-research-communication-communications-o": 1798480739.4825482,
-    "can-ai-take-on-audit-trail-review-lcgc-international": 1798481059.5787718
+    "can-ai-take-on-audit-trail-review-lcgc-international": 1798481059.5787718,
+    "ai-needs-all-of-computing-communications-of-the-acm": 1798485421.6622272
   },
   "warmup": {
     "last_run": "2026-12-28 19:04",
