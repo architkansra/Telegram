@@ -33,12 +33,11 @@
   "last_commit": "fc04c3ba50479e7c6d890f73ac4d8805b7351fa2",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "How a solo Shopify seller used a Gemini agent to auto-write product descriptions",
+    "topic": "How a single Hashnode post about AI agents attracted 10,000 readers in 48 hours,",
     "until": 0,
-    "started_by": "bluesky",
+    "started_by": "hashnode",
     "used_by": [
-      "bluesky",
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -115,7 +114,8 @@
     "ai-powered-microlearning-modules-for-freelance-skill-monetiz": 1798415650.4415145,
     "a-toronto-based-saas-founder-used-gemini-agents-to-auto-gene": 1798416119.0873094,
     "how-to-launch-a-micro-subscription-ai-art-generator-on-etsy-": 1798416689.326737,
-    "how-a-solo-shopify-seller-used-a-gemini-agent-to-auto-write-": 1798416901.909373
+    "how-a-solo-shopify-seller-used-a-gemini-agent-to-auto-write-": 1798416901.909373,
+    "how-a-single-hashnode-post-about-ai-agents-attracted-10-000-": 1798417304.095856
   },
   "warmup": {
     "last_run": "2026-12-27 23:58",
