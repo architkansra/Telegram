@@ -1,31 +1,37 @@
 # AI workflows
 
-# How I Automated Invoice Processing With an AI Workflow
+# My AI Workflow for Automated Online Earnings
 
-I used to spend two hours every Monday morning copying invoice details from emails into a spreadsheet. It was repetitive, and I kept missing due dates. I built a workflow that now handles most of it without me touching the inbox.
+I used to spend Sunday afternoons copying product details from supplier websites into a spreadsheet, then rewriting each description by hand for my store. It took four hours, and I still missed typos. Now the same batch takes twenty minutes, and I never touch the first draft.
 
-Here is the setup I use.
+Here is the exact workflow I run, with the tools and numbers I use.
 
-## The tools
+## Step 1: Capture the source data
 
-- Gmail for incoming mail
-- Make as the automation platform
-- OpenAI's API for reading and extracting data
-- Notion for storing the records
-- Slack for alerts
+I maintain a simple table in Airtable with three columns: Product URL, Supplier Name, and Status. When I find a new item to sell, I paste the URL and set the status to "Pending." That table is the trigger for everything else.
 
-## The workflow, step by step
+I use an automation platform—specifically Make—to watch that table. Whenever a row is marked "Pending," the scenario starts automatically. I process about fifty products per batch, and the platform costs me $29 per month at the tier I use.
 
-1. **Capture.** Gmail watches for any new message labeled "Invoices." When one arrives, Make triggers immediately.
-2. **Extract.** Make sends the email body and attachments to OpenAI with a prompt that asks for four fields: vendor name, invoice number, amount due, and payment date. I ask the model to return plain JSON so the next step can parse it reliably.
-3. **Validate.** I set a confidence threshold. If the model is confident enough, the data moves forward. If not, Make applies a "Needs Review" label in Gmail and stops.
-4. **Record.** When extraction passes, Make creates a row in a Notion database with the vendor, amount, and due date.
-5. **Notify.** Make sends a Slack message to a channel I check daily, listing the new invoice and linking to the Notion row.
+## Step 2: Extract the facts
 
-## What it actually does
+The automation sends the product URL to a scraping module that pulls the page text. I then feed that text into a large-language-model API with a prompt that asks for only the structured facts: dimensions, materials, weight, warranty terms, and compatibility notes. I tell it to return clean bullet points and to mark anything it cannot confirm as "unverified."
 
-This workflow processes about forty invoices a month for me. Roughly nine out of ten are extracted and logged without any manual input. The remaining ten percent land in the review label because the email was formatted oddly or the PDF was a scanned image. I spend about fifteen minutes clearing those, which saves me roughly five hours a month compared to manual entry.
+This costs roughly $0.02 per product in API fees. For fifty products, that is about one dollar.
 
-## The honest trade-off
+## Step 3: Rewrite in my brand voice
 
-The system breaks when a vendor changes their invoice layout. A new logo placement or a shifted table can confuse the extraction step, so I have to update the prompt occasionally. I accepted that maintenance cost because the time saved on routine invoices is worth more than the occasional tweak.
+Next, I send those extracted facts to a second AI prompt. The instructions are specific: write a 150-word product description, lead with the primary benefit, use short paragraphs, avoid hype words like "revolutionary," and include a one-sentence call to action. I also paste examples of three descriptions I wrote myself so the model matches my tone.
+
+The output lands back in Airtable in a field called "AI Draft."
+
+## Step 4: Review and publish
+
+I do not let the AI publish directly. I open Airtable once a day, scan the queue, and make edits. Most drafts need only small changes—usually fixing a measurement or tightening a sentence. Once I approve a row, the automation pushes the final text to my store’s content management system and updates the status to "Published."
+
+## The numbers behind it
+
+Before this workflow, I spent four hours every week on copy. Now I spend about twenty minutes reviewing drafts, plus the initial two minutes it takes to paste a URL into Airtable. Over a month, that is roughly fifteen hours saved. My store now adds ten to fifteen new listings per week without me writing them from scratch.
+
+## The honest limitation
+
+The trade-off is that I still have to read every description before it goes live. The AI sometimes invents a feature or misses an important compatibility note, and I am the one responsible if a customer buys something based on a wrong detail. Automation handles the volume, but it does not remove my accountability.
