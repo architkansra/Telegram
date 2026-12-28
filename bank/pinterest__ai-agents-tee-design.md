@@ -1,39 +1,35 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design T-Shirts for Print-on-Demand
+# How I Use AI Agents to Design T-Shirts That Sell
 
-I design t-shirts for print-on-demand stores using AI agents instead of hiring freelance illustrators. The system handles concept generation, background removal, and mockup staging while I focus on niche selection and uploads.
+I run a small print-on-demand tee shop. For two years I drew every shirt myself or paid illustrators $40 to $80 per design. That ate my margin. Now I use AI agents to generate concepts, clean up files, and prep mockups, then I push the finished designs to a fulfillment partner.
 
-Here is the exact workflow I use, with the tools and numbers I rely on.
+Here is the exact workflow I use.
+
+## The tool stack
+- Midjourney for initial image concepts
+- Adobe Illustrator for vector tracing and cleanup
+- remove.bg for background removal
+- Printify for print-on-demand fulfillment
+- Canva for Pinterest pin mockups
 
 ## Step 1: Pick a narrow niche
+I do not design "funny t-shirts." I design for micro-niches like vintage trail-map hiking, minimalist fishing knots, or 1970s-style houseplant illustrations. A narrow niche makes the AI prompts easier to control and the Pinterest pins easier to target.
 
-I do not design generic "funny" shirts. I target specific micro-niches with dedicated buyer intent, such as vintage tractor enthusiasts or saltwater aquarium keepers. I validate a niche by checking if at least three established sellers already list products in that space on Etsy or Shopify. If the search results show active shops with reviews, I proceed.
+## Step 2: Generate concepts with an image agent
+I write prompts that specify style, color count, and composition. Example: "Minimalist line art of a pine tree inside a circle, black ink on white background, flat vector style, no shading, high contrast --ar 4:5." I generate 40 to 60 variations per niche, then save the 8 to 10 that print cleanly on fabric.
 
-## Step 2: Generate the core artwork with an AI agent
-
-I run the concept through Midjourney or Ideogram using a structured prompt. A typical prompt looks like this:
-
-```
-minimalist vector illustration of a saltwater reef tank with clownfish and coral, flat design, white background, bold outlines, no shading, suitable for t-shirt print --ar 4:5 --v 6
-```
-
-I generate four variations, upscale the best one, and check that the line weight holds up at print size. I aim for a final file of 4500 by 5400 pixels at 300 DPI. If the AI output includes text, I ignore it and add typography myself later because image generators still misspell words frequently.
-
-## Step 3: Clean and vectorize
-
-I remove the background using Remove.bg or Photoshop's select subject tool, then run the raster through Vectorizer.ai to convert it to an SVG. Vector files scale without pixelation, which matters when a customer orders a size 3XL. I save the final artwork as a transparent PNG.
+## Step 3: Remove the background and vectorize
+I run the selected PNG through remove.bg to strip the background, then import the result into Illustrator. I use Image Trace to convert the raster to vector, expand the paths, and delete stray anchor points. A clean vector file scales to any tee size without pixelation.
 
 ## Step 4: Build the mockup
+I place the vector on a blank tee template in Canva. I add a simple background color that matches the shirt fabric so the design pops. I export two versions: a product mockup for the store and a vertical pin image sized 1000 by 1500 pixels for Pinterest.
 
-I place the design on a blank apparel template in Canva or Placeit. I use a front-center placement at roughly 11 inches wide. I export the mockup as a JPEG under 2 megabytes so it loads quickly on Pinterest and product pages.
+## Step 5: Publish and link
+I upload the design to Printify, set the retail price at $24.99 for a standard unisex tee, and keep roughly $8 to $10 per sale after production and shipping costs. I pin the vertical image to a Pinterest board dedicated to that niche, linking directly to the product page.
 
-## Step 5: List and price
+## Numbers that hold
+I spend about three hours per week on this system. I publish 10 to 12 new designs per month. A single design typically sells between two and five units in its first 90 days. My best-performing tee has sold consistently for over a year without any ad spend.
 
-I connect Printful or Printify to a Shopify or Etsy store. For a standard unisex cotton tee, my base cost is usually around $12.50. I list the shirt at $24.99, which leaves roughly $10 profit after platform fees and shipping. I upload five images: the main mockup, a close-up of the print, a lifestyle shot, a color-variant grid, and a Pinterest-optimized vertical pin at 1000 by 1500 pixels.
-
-## One honest limitation
-
-AI agents handle the illustration, but they do not replace product research. I still spend the majority of my time validating niches and monitoring which designs actually sell. The automation speeds up production, but it will not rescue a weak market.
-
-If you want to run this system, start with one niche, one design, and one listing. Measure the result before you scale to twenty shirts.
+## The honest limitation
+AI agents still struggle with text and fine details. I have received designs with misspelled words, extra fingers on illustrated hands, or muddy color gradients that look fine on screen but print poorly on cotton. I manually review every file before upload, which means the process is semi-automated, not fully hands-off.
