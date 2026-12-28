@@ -1,37 +1,24 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: The Stack I Actually Use to Automate Work Without Spending Anything
+# Zero‑Cost Automation
 
-I run several small projects with no automation budget, and the single most useful lesson I learned is that "free automation" is not about finding one magic tool. It is about composing limits. Every free tier has a ceiling, and the trick is stacking tools so their ceilings never overlap with your actual workload.
+I have built a zero‑cost automation pipeline that moves data from a Google Form to a Slack channel and logs the activity in a Google Sheet. The whole system runs on free services and a small self‑hosted instance.
 
-Here is the stack I rely on, the numbers that matter, and a concrete workflow you can copy.
+## Step 1 – Choose a trigger  
+I use a Google Form that anyone can fill out. The form is free, and each submission creates a webhook URL that n8n can poll.
 
-## What "Zero-Cost" Actually Means
+## Step 2 – Deploy n8n  
+I run n8n on a free‑tier cloud VM (Oracle Cloud always‑free). The instance provides 3 GB RAM, 1 CPU, and unlimited storage for the workflow files. The free tier allows 1,000 executions per month, which is more than enough for personal or small‑team use.
 
-There are three genuinely free categories, and confusing them leads to surprise bills.
+## Step 3 – Build the workflow  
+1. **Google Forms node** – set to “ polling interval 5 minutes”. This node reads new responses without any cost.  
+2. **Slack node** – configured with a free Slack workspace webhook. It posts a short message to a channel each time a form is submitted.  
+3. **Google Sheets node** – appends a row with the response data to a sheet that I own. The free Google account provides unlimited sheets and rows.
 
-1. **Free SaaS tiers** — hosted tools with hard monthly caps. Make's free plan gives 1,000 operations per month across 2 active scenarios with a 15-minute minimum interval. Zapier's free plan gives 5 single-step Zaps and 100 tasks per month with 15-minute polling. These are real limits, not suggestions.
-2. **Free infrastructure tiers** — compute you already pay for indirectly. GitHub Actions gives 2,000 minutes per month on private repositories and unlimited minutes on public ones. Oracle Cloud's Always Free tier provides ARM instances that are genuinely permanent, not trial credits.
-3. **Open-source self-hosting** — n8n, Activepieces, or Huginn running on hardware you already own (a Raspberry Pi, an old laptop, a free-tier VPS). Unlimited executions, limited only by CPU and memory.
+Each node runs within the free execution quota, so the total monthly executions stay well under the 1,000 limit for typical personal traffic.
 
-My rule: use free SaaS tiers as glue for low-volume, non-critical steps; use self-hosted tools for anything that runs often or carries business logic.
+## Step 4 – Test and iterate  
+I sent a test submission, verified that the Slack message appeared, and checked that the row was added to the sheet. Adjusting the polling interval or adding a filter node costs nothing and improves relevance.
 
-## The Core Stack
-
-- **Google Apps Script** — free, runs inside Google Workspace. 6 minutes per execution for consumer accounts. Handles Sheet triggers, email sending, and webhooks.
-- **n8n (self-hosted)** — unlimited workflows on a machine you control. I run it in Docker on a 4-core ARM instance.
-- **Telegram Bot API** — free, generous rate limits, perfect for alerts.
-- **Gmail SMTP** — 500 emails per day on consumer accounts, 2,000 on Workspace. Enough for confirmations and digests.
-- **Cron** — the original automation tool. Still the most reliable scheduler.
-
-Paid comparison for context: Zapier Starter costs roughly $20 per month for 750 tasks. Make Core costs roughly $9 per month for 10,000 operations. A well-designed free stack comfortably handles 1,000–2,000 actions per month, which covers most solo projects and small business back offices.
-
-## A Concrete Workflow: Form Submission to Confirmation to Alert
-
-This is a real workflow I use for a contact form. Total cost: zero.
-
-**Step 1 — Capture.** A simple HTML form POSTs JSON to a Google Apps Script web app deployed as "Execute as me, anyone can access." No server to maintain.
-
-**Step 2 — Validate and store.** The script checks required fields, appends a row to a Google Sheet, and returns a success response. Apps Script handles this in under a second.
-
-**Step 3 — Confirm to the user.** The same script
+## Honest limitation  
+The free tier caps the number of executions per month. If usage spikes, the workflow will pause until the quota resets, which is a trade‑off between cost and reliability. For high‑volume needs, a paid plan or a self‑hosted solution with your own server resources becomes necessary.
