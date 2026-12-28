@@ -1,28 +1,51 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# Freelancing With AI Agents: My Workroll and the Trade-Offs
 
-I have built a freelance practice around AI agents, using them to handle repetitive tasks, generate content, and interact with clients. My primary agent runs on the OpenAI API with GPT‑4, and I orchestrate it with LangChain and LangSmith. I charge $55 per hour, and my average project yields $2,500.
+The first time I let an AI agent draft a client email, it addressed the recipient as "Dear Valued Partner" instead of using their name. I caught it before it went out, but it taught me something: agents are fast, but they need guardrails.
 
-**Workflow**
+I run a freelance business that spans technical writing, data cleanup, and light automation setup. I do not use one all-powerful agent. I use small, single-purpose agents chained together through n8n and the OpenAI API. Each agent has one job, one prompt, and one output format.
 
-1. Define the task – for example, drafting a 1,200‑word blog post for a SaaS client.  
-2. Choose the model – I use GPT‑4 with a context window of 8,192 tokens.  
-3. Write a prompt template – I prepend a system message that outlines the tone, structure, and keyword constraints, then follow with a user message that specifies the topic and word count.  
-4. Set up a chain – I wrap the prompt in a `PromptTemplate`, connect it to an `LLMChain`, and add a `OutputParser` that extracts the final article as plain text.  
-5. Test with sample inputs – I run 10 mock requests, verify that the output meets length and style criteria, and adjust the temperature to 0.7 for creativity while keeping factual accuracy.  
-6. Deploy via a simple Flask app – the app receives a JSON payload, triggers the chain, and returns the article. I host it on a modest DigitalOcean droplet, which costs $15 per month.  
-7. Invoice the client – I send a PDF invoice with a line item for “AI‑assisted content creation – 5 hours @ $55/hr = $275”.
+Here is how I use them, what I charge, and where they break down.
 
-**Numbers and Tools**
+## The agents I run
 
-- **Token usage:** An average blog post consumes ~350 tokens; I limit each request to 400 tokens to stay within the free tier, which saves roughly $0.01 per request.  
-- **Rate:** My standard hourly rate is $55; I bill in 0.5‑hour increments, so a 2‑hour task is $110.  
-- **Tools:** LangChain (v0.1.2), LangSmith (v0.4.0), OpenAI API (gpt‑4‑preview), Flask (2.3.2), Docker (24.0.5).  
-- **Time allocation:** I spend 2 hours per week refining prompts, 1 hour per week monitoring logs, and 1 hour per week handling client communication.
+### Research agent
+When a new client brief arrives, I feed it into a research agent that summarizes the client’s industry, lists three direct competitors, and pulls out pricing models from public pages. I review the output and edit it. This used to take me three hours. It now takes twenty minutes, plus ten minutes of fact-checking.
 
-**Limitation**
+### Drafting agent
+A second agent takes the research summary and my voice notes, then writes a first draft of the deliverable—usually a blog post, whitepaper, or API documentation outline. I set a word count ceiling and a tone instruction. The agent outputs Markdown, which I paste directly into my editor.
 
-The main trade‑off is the need for constant supervision. Agents can hallucinate facts or produce off‑tone language, requiring me to review each deliverable. This oversight adds roughly 30 % extra time to the workflow, which reduces the overall speed advantage of using AI.
+### Revision agent
+Before I send anything to a client, I run the draft through a revision agent that checks for passive voice, inconsistent terminology, and placeholder text like "Lorem ipsum." It flags issues but does not auto-fix them. I make the final edits.
 
-Despite this, the ability to scale repetitive work without hiring additional staff makes AI agents a viable component of a sustainable freelance business.
+### Admin agent
+A separate workflow handles invoicing and follow-up reminders. When a project is marked complete in my task board, the agent generates a PDF invoice, emails it to the client, and schedules a polite reminder seven days later if the invoice remains unpaid.
+
+## My actual stack
+
+- **Orchestration:** n8n self-hosted on a small VPS
+- **LLM:** OpenAI API (GPT-4 class models)
+- **Vector storage:** Pinecone for client-specific style guides and past work
+- **Language:** Python for glue code and API handling
+- **Task board:** Trello, connected via webhook to n8n
+
+I pay roughly $60 to $90 per month in API tokens and hosting. That replaces what I used to spend on a part-time virtual assistant.
+
+## A typical project flow
+
+1. Client sends a brief via email or Trello card.
+2. n8n triggers the research agent with the client’s website and project goals.
+3. I review the research summary and add voice notes in a shared Notion doc.
+4. The drafting agent produces a first draft in Markdown.
+5. I edit the draft in VS Code, then run it through the revision agent.
+6. I send the final file to the client and mark the task complete.
+7. The admin agent generates the invoice and sends it.
+
+A project that used to take me eight billable hours now takes me four hours of human work, mostly editing and client calls. I still charge the same project rate, so my effective hourly rate has gone up.
+
+## Pricing with agents in the mix
+
+I do not tell clients "AI wrote this." I tell them I use automation to handle research and first drafts, which keeps turnaround time short. I charge per project, not per hour. For a 1,500-word technical guide, I charge $600. The agent handles the first two hours of work; I handle the strategy, interviews, and final polish.
+
+If a client asks for a rush job, the agent makes it feasible. I can deliver a first draft within a day and spend the next day refining it, rather than spending three
