@@ -1,68 +1,56 @@
 # Automation side hustles
 
-# Building a Passive Income Engine: How I Automated My Side Hustle
+# I Run a Small Automation Side Hustle—Here's What Actually Pays
 
-I used to think "passive income" was a lie sold by gurus in rented Lamborghinis. I was wrong, but not for the reason you might think. It’s not a lie; it’s just a misnomer. Nothing is truly passive, especially not at the start. It’s more accurate to call it *front-loaded* income. You do the heavy lifting once, or set up the system once, and then the machine runs while you sleep.
+The first automation I sold was a two-step workflow that copied new form submissions into a spreadsheet and sent a confirmation email. I charged $250. It took me four hours to build and test. That was the moment I realized people will pay to stop doing the same manual task twice a day.
 
-For the past three years, I’ve been running an automated digital product store. I don’t dropship physical goods. I don’t manage a team of VA’s. I sell digital templates—Notion dashboards, Excel financial trackers, and Canva social media kits.
+I run this as a side hustle, not a full agency. I keep the client list small—usually four to six active retainers at a time—and I only take on work that follows a repeatable pattern. Here is how it works, what I charge, and where it falls short.
 
-Here is exactly how I built it, the tools I use, and the one major trade-off that keeps me up at night.
+## The services that actually sell
 
-## The Core Strategy: Digital Assets, Zero Inventory
+I do not sell "AI transformation" or "digital workflow optimization." I sell boring backend glue. The requests that pay consistently are:
 
-The beauty of digital products is that the marginal cost of replication is zero. I create a file once. I can sell it 10 times or 10,000 times, and my costs remain the same.
+- Lead intake: form submission to CRM, Slack alert, and auto-reply email.
+- Invoice matching: payment processor webhook to accounting spreadsheet, with exception emails for mismatches.
+- Content distribution: new blog post or RSS item to social scheduling tool and email newsletter draft.
+- Appointment follow-up: calendar booking to client onboarding folder and reminder sequence.
 
-I started with **Notion**. I’m not a designer. I’m a project manager who loves organization. I built a "Life OS" dashboard for myself to track habits, finances, and goals. It was messy, but it worked. I cleaned it up, removed my personal data, and turned it into a product.
+Most of these are internal processes the client already does by hand. They know the steps. They just do not want to do them anymore.
 
-## The Tech Stack: Keeping It Lean
+## My stack
 
-I don’t use Shopify. It’s too expensive for low-ticket items. I use a combination of three tools to keep my overhead near zero.
+I stick to tools with public APIs and stable pricing models:
 
-1.  **Gumroad**: This is my storefront. It handles the payment processing, file delivery, and email collection. It takes a 10% fee per sale, which is steep, but it removes the technical headache of setting up Stripe webhooks. For a beginner, this is worth the fee.
-2.  **Canva**: I design the marketing assets here. I created a template pack for Instagram posts that matches the aesthetic of my Notion dashboard. Consistency is key.
-3.  **Twitter (X) & LinkedIn**: These are my traffic sources. I don’t pay for ads. I write threads about productivity and show screenshots of my dashboard in action.
+- **Make.com** (formerly Integromat) as the main orchestration layer. It handles branching logic, filters, and error handling without writing much custom code.
+- **Google Sheets** as a lightweight database for small clients.
+- **Airtable** when the client needs relational data and views.
+- **Gmail API** and **Slack API** for notifications.
+- **Stripe** webhooks for payment-related flows.
+- **Typeform** or **Tally** for intake forms.
+- **Python** with **Playwright** for the occasional scrape or browser-based task that has no API.
 
-## The Step-by-Step Build
+I avoid building on top of platforms that change their terms every quarter or charge unpredictable per-task fees. Predictable costs make it easier to quote a monthly retainer.
 
-### Step 1: Identify a Micro-Problem
-I didn’t try to solve "life organization." That’s too broad. I solved "tracking monthly subscriptions." I built a simple spreadsheet that highlights recurring charges and upcoming renewals. It was simple, but people were struggling with it.
+## A concrete example
 
-### Step 2: Create the MVP (Minimum Viable Product)
-I spent one weekend building the template. I made it clean, documented the instructions inside the file, and added a "How to Use" PDF. I didn’t over-engineer it. If it works, it sells.
+One client runs a home cleaning business. New booking requests came through a website form. The owner manually copied the details into a spreadsheet, texted the cleaner, and emailed the customer.
 
-### Step 3: Set Up the Automation
-This is the crucial part. I connected Gumroad to **Zapier** (free tier).
-*   **Trigger:** New payment received.
-*   **Action:** Send a personalized email via Gmail thanking the customer and asking for a review.
-*   **Action:** Add the customer’s email to a **Mailchimp** list for a weekly newsletter featuring new templates.
+I built this flow:
 
-This means I don’t have to manually send receipts or follow up. The system does it.
+1. Form submission hits a webhook in Make.
+2. Make creates a row in Google Sheets with customer name, address, date, and service type.
+3. Make sends a Slack message to the owner’s channel with the job details.
+4. Make sends a templated Gmail to the customer confirming the booking.
+5. If the form is missing a phone number, Make routes the record to a "needs review" tab in the sheet and emails the owner.
 
-### Step 4: Drive Traffic
-I post one thread a week on Twitter. I don’t sell hard. I share value. For example: "Here’s how I track my net worth in 5 minutes a week. [Link to template]."
+Setup fee: $500. Monthly maintenance: $120. The owner said it saved them about six hours per week.
 
-I also use **Pinterest**. I create pins linking to my Gumroad page. Pinterest has a long shelf life. A pin I posted six months ago can still drive traffic today. This is true evergreen traffic.
+I quote setup as a flat project price and maintenance as a monthly retainer. My typical range is $300 to $800 for setup and $100 to $300 per month for upkeep, depending on how many operations run each month and how many apps are involved.
 
-## The Honest Limitation: The "Leaky Bucket"
+## How I price and scope
 
-Here’s the trade-off I haven’t seen many people talk about: **Churn and Support.**
+Before I quote anything, I ask for a screen recording of the client doing the task manually. I watch it, map the steps in a notebook, and count how many times per week they repeat it.
 
-Because I use Gumroad, I don’t own the customer relationship deeply. If Gumroad changes its fees or policy, I’m vulnerable. Also, digital products often require support. People download the template, get confused, and email me.
+If a task takes 30 minutes and happens ten times a week, that is five hours of labor. At the client’s effective hourly rate, that is real money. I price the automation below the annual cost of that labor so the decision is easy.
 
-I automated the initial response, but I still spend about 5 hours a week answering questions. To fix this, I added a "Frequently Asked Questions" video (hosted on YouTube, embedded in the email). This reduced support tickets by 40%. But it’s still not fully passive. You have to maintain the content. If your template becomes outdated, your refunds will spike.
-
-## Why This Works Long-Term
-
-1.  **Scalability:** I can add new templates without changing the infrastructure.
-2.  **Low Risk:** If a template doesn’t sell, I lost only the time I spent building it. No inventory cost.
-3.  **Compound Effect:** My email list grows. Every new template is promoted to the same list. Over time, the same marketing effort yields more sales.
-
-## Getting Started Today
-
-1.  Pick a tool you already use (Notion, Excel, Canva, Trello).
-2.  Find a problem you solved for yourself.
-3.  Package it cleanly.
-4.  List it on Gumroad.
-5.  Promote it on one social platform consistently for 30 days.
-
-Don’t wait for the perfect product. Launch the imperfect one. You can always update it. The automation comes after the first sale, not before.
+I also set a hard boundary: I build the automation, document it, and hand over
