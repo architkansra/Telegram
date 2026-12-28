@@ -1,4 +1,3 @@
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (YvBcvhrO6Nc): m/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies .\nERROR: [youtube] YvBcvhrO6Nc: This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T06:56:11Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (yxNvw4J80Q8): m/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies .\nERROR: [youtube] yxNvw4J80Q8: This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-27T06:56:16Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-27T07:44:16Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: CMG to unveil new AI technologies for media and broadcasting) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-27T08:25:47Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Social media platforms must disclose algorithms, AI companie) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T13:15:40Z"}
 {"type": "error", "work": "brain", "detail": "apillmfree: HTTP 403", "heal": "", "ts": "2026-12-28T13:16:06Z"}
 {"type": "error", "work": "brain", "detail": "apiaifree: HTTP 403", "heal": "", "ts": "2026-12-28T13:16:07Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:HTTP429;inkling-2-sma", "heal": "", "ts": "2026-12-28T13:16:35Z"}
