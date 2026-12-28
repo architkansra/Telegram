@@ -1,78 +1,52 @@
 # AI tools for passive income
 
-# How I Built a Small Passive Income Stream With AI Tools (And Where It Stalled)
+# Building a Passive Income System With AI Tools
 
-I'll be straight with you: none of this made me rich, and I don't think it will make you rich either. What it did do is create a modest, mostly-automated income stream that pays a few hundred dollars a month with about two hours of weekly maintenance. That's the honest ceiling I've found, and I'd rather set that expectation now than have you quit your job.
+I started using AI tools to remove the bottleneck in my content business. Writing every article by hand meant I could publish once a week at best, and that pace was too slow to build search traffic or affiliate income. I needed a system that could produce useful content faster without sounding like a robot wrote it.
 
-Here's what I actually did.
+Here is the setup I run, the tools I pay for, and the numbers behind it.
 
-## The Stack I Landed On
+## The tools I actually use
 
-I tried a lot of combinations before settling on a setup that didn't eat my weekends. My current stack:
+I do not chase every new release. I stick to a small stack and use each tool for a specific job.
 
-- **Claude / ChatGPT** for drafting and editing
-- **Midjourney** (or DALL·E) for cover images and graphics
-- **Notion** as my content hub and template base
-- **Gumroad** for digital product delivery and payments
-- **ConvertKit** (now Kit) for the email list
-- **Canva** for final polish on templates
-- **Ahrefs free tier + Google Search Console** for keyword research
+- **Writing assistant:** I use an AI writing tool for first drafts and outlines. It costs about $20 per month. I feed it a keyword and a target audience, then ask for a structured outline with H2 and H3 headings.
+- **Image generation:** For featured images and simple illustrations, I use an AI image generator. It costs around $10 per month. I use it for generic concepts, not for faces or product photography.
+- **Voiceover:** For short video scripts, I use a text-to-speech tool. It runs about $15 per month. I use it for faceless explainers where I do not want to record my own voice.
+- **Publishing:** Notion for tracking the pipeline, WordPress for the site, and ThirstyAffiliates for managing affiliate links.
 
-The total recurring cost is roughly $60–$80/month depending on whether I'm actively generating images. That cost matters, and I'll come back to it.
+Total monthly tool cost: roughly $45.
 
-## The Actual Product: Niche Prompt Packs and Templates
+## The repeatable workflow
 
-My first attempt was generic "AI prompt packs" with titles like "100 ChatGPT Prompts for Marketers." They sold almost nothing. The market is flooded, and buyers can generate these themselves.
+I run the same process for every piece of content.
 
-What worked was going narrow. I picked three niches I actually understood: real estate agents, indie game devs, and solo consultants. For each, I built a bundle containing:
+**Step 1: Pick a topic with search intent.**  
+I look for questions people ask in forums and comment sections. I avoid broad topics like "make money online" and target specific problems like "how to track mileage for freelance taxes."
 
-1. 15–25 tailored prompts with example outputs
-2. A Notion template pre-wired to use those prompts (e.g., a content calendar with prompt buttons)
-3. A 5-page PDF explaining the workflow
+**Step 2: Generate an outline.**  
+I paste the topic into the writing assistant and ask for an outline that covers the problem, the solution, and a comparison of two or three tools. I delete anything that sounds generic.
 
-The real estate pack, for example, includes prompts for listing descriptions, follow-up email sequences, and neighborhood comparison write-ups, plus a Notion CRM template with those prompts embedded as buttons. That specificity is what made it sell. Buyers aren't paying for prompts; they're paying for a workflow they don't have time to build.
+**Step 3: Draft section by section.**  
+I do not paste a full article prompt. I write one section at a time, giving the AI the heading and two bullet points of what I want covered. This keeps the output tighter and easier to fact-check.
 
-## The Production Process
+**Step 4: Edit and add personal context.**  
+Every draft gets a full rewrite by me. I add a specific example from my own work, a screenshot, or a concrete number. Raw AI output rarely ranks well because it lacks evidence.
 
-Each pack takes me about 6–8 hours to produce, spread across a few evenings:
+**Step 5: Publish and link.**  
+I add affiliate links where a tool genuinely fits the advice. I also add an internal link to one older article so readers stay on the site longer.
 
-1. **Research (1 hour):** I read 10–15 threads in niche communities (Reddit, specialized Discords, Facebook groups) to find repeated complaints and workflows. I write down exact phrases people use.
-2. **Drafting prompts (2 hours):** I use Claude to generate prompt variations, but I test every single one myself with real inputs. About 30% get thrown out because the output is generic or hallucinated.
-3. **Template build (2 hours):** Notion template with embedded prompt buttons, example data filled in, and a quick-start page.
-4. **Cover + listing copy (1 hour):** Midjourney for the cover, then I write the Gumroad description by hand. Listing copy is the one thing I don't outsource to AI—it's too important.
-5. **QA (1 hour):** I go through as a new user would. Every pack I've shipped has had at least one broken button or confusing instruction that I caught here.
+**Step 6: Repurpose.**  
+I turn the article into a short script for a video and a three-post thread for social media. The same research does triple duty.
 
-## Distribution: The Part That Actually Matters
+## What the numbers look like
 
-Here's the thing nobody wants to hear: the product is maybe 20% of the work. Distribution is the other 80%.
+When I first started this system, I published two articles per week. Each article took me about 90 minutes from outline to publish, down from four hours when I wrote from scratch.
 
-I have three channels, in order of importance:
+It took 50 articles before I made my first dollar from affiliate links. By article 100, the site was earning enough to cover the tool costs. Traffic grows slowly; search engines need time to trust a new site, so early articles often earn nothing for the first few months.
 
-**1. SEO long-tail blog posts.** I publish 2–3 posts per month on a small site, targeting very specific queries ("notion template for real estate follow up," "chatgpt prompts for listing descriptions"). These posts link to the relevant Gumroad product. Traffic is low but highly qualified. One post brings in consistent sales months after publishing.
+Right now, a single article in this system can earn anywhere from $0 to $200 per month depending on the topic and commission rate. The highest earners are comparison articles where I review three tools and link to each one.
 
-**2. Email list.** Every buyer goes into a Kit sequence. The sequence has 5 emails over two weeks: welcome, a free mini-template, a case study, a soft pitch for the next pack, and a feedback request. The feedback emails are gold—they tell me what to build next.
+## The honest limitation
 
-**3. Community participation.** Not spamming links. I answer questions in niche communities genuinely, and the Gumroad link sits in my profile. This drives maybe 15% of traffic but builds trust.
-
-I don't do paid ads. At my price points ($9–$29 per pack), the math doesn't work.
-
-## The Numbers (Honest Version)
-
-After roughly a year of consistent effort (not counting the failed generic-pack phase):
-
-- 6 packs live
-- ~$280–$420/month in revenue, with a peak month around $600
-- ~12 hours/month maintenance (answering emails, updating prompts as models change)
-- Effective hourly rate: somewhere around $20–$35/hour if you count the upfront build time
-
-That's not life-changing money. It is, however, money that arrives while I'm doing other things, which is the actual definition of passive income that most gurus won't tell you.
-
-## The Limitations and Trade-offs
-
-I promised one honest limitation, but there are really three:
-
-**AI outputs rot.** Prompts that produced great results six months ago produce mediocre ones after model updates. I have to revisit every pack roughly quarterly and update prompts. This is the hidden maintenance cost nobody mentions.
-
-**Traffic is the real bottleneck.** I can build a great pack in a weekend, but getting it in front of buyers takes months of SEO patience. If you hate slow compounding work, this isn't for you.
-
-**Platform risk.** Gumroad changed its fee structure, and I felt it immediately. I now keep a backup plan: every product is also downloadable as a zip I can host anywhere, and my email list is
+AI is a force multiplier, not a replacement for judgment. If I publish unedited AI drafts, the content reads flat and readers leave quickly. High bounce rates tell search engines the page
