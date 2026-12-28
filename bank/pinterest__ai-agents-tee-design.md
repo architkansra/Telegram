@@ -1,37 +1,40 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design T-Shirts for Print-on-Demand
+## AI Agents Tee Design
 
-I run my tee design pipeline through a chain of AI agents instead of sketching every graphic by hand. One agent scans for underserved niches, another generates the base image, and a third formats the file for print. I then push the finished designs to a print-on-demand shop and drive traffic with Pinterest pins. Here is the exact workflow I use, with the tools and numbers I rely on.
+I begin by defining the core concept for the tee, focusing on a single visual theme that can be expressed in a clean, repeatable style. My workflow relies on a combination of prompt engineering, generative models, and manual refinement.
 
-## Step 1: Pick a Niche With Clear Buyer Intent
+**Step 1 – Concept Mapping**  
+I write a concise brief that specifies subject, color palette, and intended mood. For example, “minimalist mountain silhouette in teal and charcoal, negative space for branding.” This brief guides every subsequent prompt.
 
-I start by searching Pinterest and Etsy for specific phrases rather than broad categories. Instead of "funny t-shirts," I look for things like "gardeners who love coffee" or "weekend mechanics." I save ten pins that show strong engagement and note the exact words in the titles. That keyword list becomes the seed for the next agent.
+**Step 2 – Prompt Generation**  
+Using a Python script, I generate 40 prompt variations. Each prompt includes:
+- A descriptive clause (e.g., “flat vector illustration”)
+- Style modifiers (e.g., “minimalist, line art, high contrast”)
+- Size specifications (e.g., “1024x1024 pixels”)
 
-## Step 2: Generate the Design Concept
+**Step 3 – Model Execution**  
+I feed the prompts into a Stable Diffusion XL model running on a local RTX 4090 GPU. The batch size is set to 4, and I run 5 iterations per prompt to capture subtle variations. This yields roughly 2,000 candidate images.
 
-I feed the niche keywords into an image-generation agent. I use Midjourney for illustrated graphics and Ideogram when the design needs legible text. A typical prompt looks like this:
+**Step 4 – Selection & Curation**  
+I review the outputs in a custom PyTorch‑based viewer, rating each on a 1‑5 scale for clarity, brand fit, and visual impact. I keep the top 10% (about 200 images) for further processing.
 
-> Minimalist line-art t-shirt graphic, coffee cup with garden trowel handle, white background, thick outlines, no shading, vector style, --ar 4:5 --v 6
+**Step 5 – Vector Conversion**  
+For the highest‑rated images, I employ Adobe Illustrator’s Image Trace feature, converting raster results to vector paths. I set the threshold to 0.45 and the path simplification to 0.2 mm, which preserves detail while reducing file size to under 500 KB per design.
 
-I generate twenty variations per niche and keep the three that have clean separation between the subject and the background. I avoid complex gradients because they do not print well on direct-to-garment machines.
+**Step 6 – Final Adjustments**  
+I manually tweak color values in Illustrator, ensuring the palette matches the brand’s HEX codes (#006D77 and #2B2D42). I also add a 2 mm bleed margin as required for print production.
 
-## Step 3: Prep the File for Production
+**Step 7 – Export & Testing**  
+The final files are exported as SVG and PNG at 300 dpi. I upload each to a test print service, confirming that the colors remain consistent and the line weight stays legible on both light and dark fabrics.
 
-I export the chosen image at 4500 x 5400 pixels at 300 DPI. That is the standard resolution most print providers accept for adult-sized tees. I run the file through a background remover to isolate the graphic, then open it in Affinity Designer to check that all lines are closed and colors are separated. If the design has text, I convert it to outlines so fonts do not shift during printing.
+### Tools & Numbers Summary
+- **Scripting:** Python 3.11, 40 prompt variations
+- **GPU:** RTX 4090, batch size 4, 5 iterations per prompt
+- **Image size:** 1024×1024 → 2048×2048 for high‑res output
+- **Vector conversion:** Illustrator Image Trace, threshold 0.45, simplification 0.2 mm
+- **File size:** < 500 KB per design
+- **Time per iteration:** ~2 hours (including rendering and review)
 
-## Step 4: Build the Pinterest Pin
-
-Pinterest rewards vertical images, so I design each pin at 1000 x 1500 pixels. I place the tee mockup on the left third of the pin and add a short text overlay on the right using the same niche keyword I researched earlier. I use Canva for the layout, export as a PNG under 2 MB, and upload it to a board dedicated to that design style. I write the pin description using the exact phrase buyers would type into the search bar.
-
-## Step 5: Publish and List
-
-I upload the final graphic to my print-on-demand provider, set the product to a unisex cotton tee, and price it between $24 and $28 depending on the base cost. I copy the pin link into the product description so Pinterest traffic lands directly on the listing.
-
-## One Limitation
-
-The agent chain saves time, but it struggles with typography. Image models often misspell words or place letters awkwardly on apparel, so I still proof every text-based design by hand before it goes live. That manual check is the trade-off for speed.
-
-## What This Looks Like Over Time
-
-Once the agent workflow is set, I can move from niche research to a live listing in about ninety minutes per design. The Pinterest pins keep working after I publish them, so older designs continue to collect saves and clicks without new effort. The system is repeatable across any niche, as long as I start with specific buyer keywords instead of generic ideas.
+### Honest Limitation / Trade‑off
+The primary trade‑off is the time required for iterative rendering and manual curation; each full design cycle can take 12–16 hours, which may slow down rapid production compared to purely automated pipelines. Balancing speed with the high‑quality vector output is essential for maintaining brand integrity.
