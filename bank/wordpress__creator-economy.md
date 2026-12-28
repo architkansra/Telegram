@@ -1,49 +1,46 @@
 # Creator economy
 
-# How I Run a Creator Economy System Without Chasing Trends
+# How I Run a One-Person Creator Business
 
-I treat my creative work as an online-earning system. My goal is not to go viral. It is to build a small, repeatable machine that turns specific knowledge into digital products and email revenue without requiring me to post daily forever.
+I make most of my income from three digital products and a weekly newsletter. I have no employees, no office, and no venture capital. When I started, I treated “creator” as a job title, not a lottery ticket. That distinction changed everything.
 
-Here is how I built it, the tools I use, and the trade-off I accept.
+Here is how the business actually works, what I use, and where it falls short.
 
-## The Math That Guides My Work
+## The numbers I track
 
-I do not aim for millions of followers. I aim for 400 to 600 email subscribers who trust a specific topic. At that size, a $29 digital product with a 3 percent conversion rate generates roughly $348 per month from one email. Add a $9 monthly membership with 50 members, and the baseline is about $800 per month before affiliates.
+I manage three revenue streams: digital products, sponsorships, and consulting.
 
-Those numbers are not aspirational. They are what my current system produces after the initial setup was complete. I track three metrics: subscriber count, open rate, and revenue per subscriber. If revenue per subscriber drops, I fix the offer, not the posting frequency.
+- **Digital products:** I sell two Notion templates and one video course. The templates cost $29 and $49. The course costs $149. My email list has 1,200 subscribers. Roughly 3 percent of the list buys something every quarter. That product revenue averages about $1,600 per month.
+- **Sponsorships:** I accept one sponsored mention per newsletter issue. I charge $750 per placement. I only work with brands I would use myself, and I cap sponsors at four issues per quarter so the list does not feel like an ad feed.
+- **Consulting:** I offer two-hour strategy calls at $200 per hour. I limit myself to six calls per month so client work never swallows content creation.
 
-## My Stack
+Total monthly income usually lands between $3,800 and $5,200. The exact number depends on how many products launch and how many sponsor slots I fill.
 
-I keep the tool list short so maintenance stays low.
+## My tool stack
 
-- **Website:** WordPress with a lightweight theme. I host evergreen articles and product landing pages here because I own the domain and the data.
-- **Email:** ConvertKit. I run a welcome sequence of five emails delivered over seven days. The final email pitches the core digital product.
-- **Payments:** Gumroad for digital downloads and Stripe for membership recurring billing.
-- **Automation:** Zapier to move new subscribers from WordPress forms to ConvertKit, and to tag buyers so they do not receive sales emails after purchase.
-- **Content creation:** Descript for editing video and audio, Canva for thumbnails and PDF worksheets.
+I keep the stack small. Every tool I pay for must either make money or save time.
 
-Total monthly software cost is under $90.
+- **Website:** Self-hosted WordPress with a lightweight theme. I publish long-form essays and product pages here.
+- **Email:** ConvertKit. I pay $59 per month for the Creator plan. It handles my list, landing pages, and automated sequences. The welcome sequence has five emails delivered over seven days.
+- **Digital downloads:** Gumroad. It hosts the files and processes payments. Gumroad takes a percentage of each sale instead of a monthly fee, which fits when volume is low.
+- **Video:** I record course modules with OBS and edit them in DaVinci Resolve. I host finished videos on Vimeo and embed them on WordPress so I keep control of the player.
+- **Planning:** Notion. I keep an editorial calendar with columns for idea, draft, scheduled, and published. I never write directly in WordPress anymore; drafting in Notion first means I always have a backup.
+- **Time tracking:** Toggl. I log every hour spent writing, recording, emailing, and invoicing. At the end of each month I review which activities actually produced revenue.
 
-## The Content Funnel
+## The weekly workflow
 
-I create one core asset every quarter. It is usually a 40- to 60-minute video workshop or a 25-page guide on a narrow problem—for example, "how to price freelance writing services" or "setting up a home recording space under $300."
+Monday: Outline one long-form article and one newsletter issue.  
+Tuesday: Write the draft in Notion. Record any video segments needed for a course update.  
+Wednesday: Edit and format. Upload assets to Gumroad if a product is launching.  
+Thursday: Schedule the WordPress post and the newsletter. Reach out to one potential sponsor.  
+Friday: Review time logs, reply to customer emails, and plan next week’s topics.
 
-That core asset becomes the center of a funnel:
+I batch content so I am not deciding what to make every morning. Decision fatigue kills output faster than lack of talent.
 
-1. **Free lead magnet:** A one-page checklist derived from the core asset. Visitors trade an email address for it.
-2. **Email sequence:** Five automated emails. The first three deliver value. The fourth shares a case study. The fifth offers the paid product at a limited discount.
-3. **Paid product:** The full workshop or guide, priced between $29 and $79.
-4. **Order bump and upsell:** On the checkout page, I offer a template pack or a 30-minute audit as an order bump. About 18 percent of buyers take it.
-5. **Evergreen traffic:** I repurpose the workshop into three short videos and one long article. The article lives on WordPress and targets search traffic. The short videos link to the lead magnet.
+## The honest limitation
 
-I do not create new content every day. I maintain three distribution channels: the WordPress blog, one email newsletter sent every other week, and short-form video posted twice per week. Everything else is repurposed.
+Platform risk is real. If WordPress has a security issue, if ConvertKit changes its pricing, or if Gumroad alters its terms, my income can shift overnight. I own the domain and the email list, but I do not own the infrastructure. The trade-off for using low-cost, managed tools is that I am always one policy change away from rebuilding part of the stack. I back up the site weekly and export the email list monthly, but that is risk mitigation, not elimination.
 
-## The Steps I Follow
+## What I would do again
 
-If I were starting this system today, I would do it in this order:
-
-1. Pick one problem I have already solved for someone else. If I have not solved it for a real person, I do not teach it.
-2. Write the lead magnet. It must solve a small piece of the problem in under five minutes of reading.
-3. Build the landing page in WordPress. No custom coding. A headline, a bullet list of what the reader gets, and an email capture form.
-4. Set up the five-email sequence in ConvertKit. Write all five emails before connecting automation.
-5. Record the
+If I were starting over,

@@ -50,15 +50,14 @@
   "last_commit": "c5fcd9b76303bb54e31a1d87511731ddb2c7c579",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "cm \u0915\u092e\u0932 \u092f\u094b\u091c\u0928\u093e \u0938\u094d\u091f\u0947\u091f\u0938 \u091a\u0947\u0915 \u0915\u0930\u0947\u0902 \u092e\u094b\u092c\u093e\u0907\u0932 \u0938\u0947",
+    "topic": "Beyond Simple Tutorials: Applying React to Real Engineering Problems - EV Charging Dashboard (Intro) [buildinpublic]",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
-    "dev-pet-corner-12-show-us-your-pets-discuss": 1798413781.3293877,
     "yes-december-has-32-days-no-javascript-isn-t-broken-javascri": 1798415380.364592,
     "ai-powered-microlearning-modules-for-freelance-skill-monetiz": 1798415650.4415145,
     "a-toronto-based-saas-founder-used-gemini-agents-to-auto-gene": 1798416119.0873094,
@@ -122,7 +121,8 @@
     "how-ai-personalizes-memory-games-for-dementia-care-ey": 1798499161.3126476,
     "can-a-word-guessing-game-keep-ai-under-control-techcrunch": 1798499588.11792,
     "check-if-claude-s-trojan-ran-on-your-device": 1798499717.8669786,
-    "cm": 1798500160.5904124
+    "cm": 1798500160.5904124,
+    "beyond-simple-tutorials-applying-react-to-real-engineering-p": 1798500326.7983704
   },
   "warmup": {
     "last_run": "2026-12-28 23:10",
