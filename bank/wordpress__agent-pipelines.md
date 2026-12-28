@@ -1,50 +1,25 @@
 # Agent pipelines
 
-# Building Agent Pipelines for Automated Online Earning
+# How I Build Agent Pipelines for Automated Online Earning
 
-I stopped manually chasing leads and started building agent pipelines instead. A pipeline is not one chatbot. It is a sequence of agents, each with a single job, passing structured data to the next step until a task completes or money moves. I run mine to handle prospecting, qualification, outreach, and delivery for a digital product funnel. Here is how I built it, what it costs, and where it breaks.
+I started building agent pipelines after I got tired of manually copying leads from one spreadsheet to another, then writing follow-up emails by hand. An agent pipeline is a sequence of automated steps where an AI agent handles a specific task, passes its output to the next step, and moves a project forward without me touching it every time.
 
-## The pipeline architecture
+My pipeline runs on n8n for orchestration, connected to a language model API, a vector database for context, and Stripe for payments. I use Make.com as a backup when I need to move data between apps that don’t have native webhooks. The whole thing costs me roughly $40 to $80 per month in tool fees and API usage, depending on volume.
 
-My pipeline has four agents. Each agent is a small script or automation block with a narrow instruction set and a defined output format. They do not chat with users. They process records.
+Here is the pipeline I use for a lead-generation and outreach offer:
 
-**Agent 1: Intake.**  
-This agent pulls new rows from a Google Sheet where I paste raw prospect data—usually website URLs and business names. It outputs a clean list with domain, contact form URL, and industry tag. I cap it at 200 records per run so I do not burn through API credits or trigger rate limits.
+**Step 1: Intake.** A prospect fills out a Typeform. The submission triggers a webhook in n8n that captures name, email, website, and budget range.
 
-**Agent 2: Enrichment.**  
-This agent visits each domain, looks for a contact page or email pattern, and validates the address against an email verification API. It throws out anything invalid. From 200 raw inputs, I typically keep about 110 verified contacts. It writes the result back to the sheet with a status column: `verified`, `invalid`, or `no_contact_found`.
+**Step 2: Qualification agent.** An LLM receives the form data and scores the lead from 1 to 10 based on budget, industry fit, and how clearly they describe their problem. If the score is below 6, the pipeline sends a polite auto-reply and stops. If it is 6 or higher, it moves forward.
 
-**Agent 3: Outreach drafting.**  
-This agent takes verified contacts and writes a first-contact message. It uses a template with three variables: business name, a specific observation from the website, and the product I am offering. It is instructed to keep messages under 60 words and to avoid hype language. The output lives in a draft column. I review a random sample of ten messages per batch before enabling sending.
+**Step 3: Enrichment agent.** The pipeline pulls the prospect’s website, scans the homepage and pricing page, and summarizes what they sell and who their customers are. I store this summary in Supabase so the next agent can reference it.
 
-**Agent 4: Delivery and logging.**  
-This agent sends the drafted messages through an SMTP relay, waits three days, checks for a reply using IMAP, and logs the outcome. If there is a reply, it flags the row for manual follow-up. If there is no reply, it sends one automated follow-up after four days. It records sent, bounced, replied, and unsubscribed counts in a separate summary sheet.
+**Step 4: Drafting agent.** Using the qualification score and the enrichment summary, a second LLM writes a three-sentence outreach email. It references one specific thing from the prospect’s site so it does not look like a template. The draft lands in my Gmail drafts folder, not sent automatically.
 
-## Numbers I track
+**Step 5: Human gate.** I open the draft, make one small edit if needed, and hit send. This takes me about 30 seconds per lead. I do not let the agent send unsupervised because a wrong name or a hallucinated detail costs more trust than it saves time.
 
-I run the pipeline twice per week. Here is what a typical batch looks like:
+**Step 6: Follow-up agent.** If there is no reply after four days, the pipeline sends a short nudge email. If there is still no reply after eight days, it moves the lead to a long-term nurture list and stops contacting them.
 
-- Raw inputs: 200 prospects  
-- Verified contacts: 110  
-- Messages sent: 105 (5 skipped due to missing data)  
-- Replies received: 13  
-- Sales calls booked: 3  
-- Closed sales: 1  
-- Product price: $89  
-- Revenue per batch: $89  
-- Tool costs per batch: roughly $4 in API and verification fees
+One honest limitation: pipelines break when APIs change or when a website updates its structure and the enrichment step scrapes the wrong element. I spend about one hour per week fixing broken steps and updating prompts. The automation saves me roughly ten hours of manual work weekly, but it is not a set-it-and-forget-it system. It is more like a machine that needs occasional oiling.
 
-That is not passive income in the sense of zero work. It is automated income with a maintenance tax. The pipeline runs while I sleep, but I still spend about 30 minutes per batch reviewing drafts and handling replies that the agent cannot resolve.
-
-## Tools I actually use
-
-I do not recommend buying a proprietary "agent platform." I glue together tools I already pay for:
-
-- **n8n** or **Make** for orchestrating the sequence and scheduling runs  
-- **Google Sheets** as the database and queue  
-- **OpenAI API** or **Anthropic API** for message drafting  
-- **Hunter.io** or **NeverBounce** for email verification  
-- **Postmark** or **SendGrid** for SMTP delivery  
-- **Stripe** for payment collection after a sale is closed
-
-If you prefer code, you can replace the orchestration layer with a Python script using LangChain or CrewAI, but the logic stays the same:
+If you are building your first pipeline, start with only two steps: intake and one AI task. Add more steps only after the first two run cleanly for a month.
