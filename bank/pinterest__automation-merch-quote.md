@@ -1,35 +1,29 @@
 # Automation merch quote
 
-# Automating Quote Merch for Pinterest: My Setup
+# Automating Quote Merchandise for Pinterest
 
-I sell quote-based merchandise through a print-on-demand shop, and Pinterest is my top traffic source. Instead of designing every pin by hand, I built a repeatable system that turns a list of quotes into scheduled merch pins.
+I run a print-on-demand shop that sells quote-based apparel and wall art. My traffic comes almost entirely from Pinterest design pins, and the fulfillment chain runs without me touching each order. Here is the exact system I use.
 
-Here is how it works.
+## The product setup
 
-## 1. Build the quote database
+I sell merchandise built around short text quotes—typography on t-shirts, tote bags, and posters. I do not hold inventory. When a customer buys, a print-on-demand partner handles production and shipping. I use Printful connected to an Etsy shop, though Printify and Shopify work the same way.
 
-I keep a Google Sheet with three columns: quote, source, and category. I only use public domain quotes or original short phrases I write myself to avoid copyright issues. A typical batch holds 100 quotes sorted by theme, such as productivity, fitness, or minimalism.
+Each design starts as a 4500 by 5400 pixel PNG at 300 DPI. That single file covers most apparel placements. For Pinterest pins, I export a separate 1000 by 1500 pixel image with the quote centered and a direct link to the product listing.
 
-## 2. Create one master template
+## The automation flow
 
-In Canva Pro, I design a single Pinterest-sized template at 1000 by 1500 pixels. I lock the background image, color palette, and logo placement, then leave two text boxes open: one for the quote and one for the attribution. I use bold, readable fonts that work on mobile screens because most Pinterest traffic comes from phones.
+I keep a master spreadsheet with four columns: quote text, font pair, hex color code, and product URL. A design script pulls rows from that sheet and renders finished images in Canva using bulk-create. I upload the resulting pin images to Tailwind, which queues them to Pinterest boards on a repeating schedule.
 
-## 3. Run bulk creation
+When a pin click converts to a sale, Etsy sends the order to Printful through their API integration. Printful prints the garment, ships it, and sends tracking back to the shop. My only manual tasks are reviewing new designs and answering occasional customer messages.
 
-Using Canva’s Bulk Create tool, I connect the Google Sheet to the template. The tool maps the quote column to the quote text box and the source column to the attribution box. It generates 100 unique designs in minutes. I review them quickly to catch awkward line breaks, then export the approved files as PNGs.
+## Numbers that shape the process
 
-## 4. List the merch
+I batch twenty quote designs per production cycle. A typical t-shirt lists at $24.99. After the base cost and platform fees, I keep roughly $7 to $9 per sale. Pinterest pins have a long lifespan; a single well-designed quote pin can drive clicks for months after it is first published.
 
-I upload the designs to a print-on-demand provider such as Printful or Printify. I typically apply them to posters, canvas prints, and apparel. I set prices so each sale leaves roughly $8 to $14 in profit after production and shipping costs.
+## The honest limitation
 
-## 5. Publish to Pinterest
+Automation removes the fulfillment work, but it does not remove the need for design testing. Some quote niches convert well and others sit idle, so I still spend time reviewing which phrases actually sell before I scale them.
 
-For each product, I create a pin using the product mockup image. I write a keyword-rich title and description that match the quote category, then add the product link. I schedule pins in batches using Tailwind or Pinterest’s native scheduler, spacing them out so one board does not get flooded at once.
+## What I would do first
 
-## 6. Repeat the cycle
-
-Once the sheet and template exist, a new batch of 50 designs takes me about two hours from start to scheduled pins. I run a new batch whenever a product category slows down.
-
-## The limitation
-
-Bulk automation creates visual sameness. If every pin uses the same layout, the shop starts to look templated and scrollers stop noticing it. I solve this by hand-customizing the top 20 percent of designs with different backgrounds or font pairings, while letting the rest run on the standard template.
+If I were starting over, I would open a free print-on-demand account, upload five quote designs using a bold sans-serif font, create five matching Pinterest pins at 1000 by 1500 pixels, and connect the shop to a scheduler. The rest is repetition and measurement.
