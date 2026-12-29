@@ -1,40 +1,36 @@
 # Automation merch quote
 
-# Crafting an Automation Merch Quote That Converts
+# Crafting an Automation Merch Quote for Passive Income
 
-I start every automation merch quote with a clear brief from the client. The brief should include the product type (t‑shirt, mug, tote), the target audience, and any specific visual elements they want to highlight. I ask for the exact wording of the quote they wish to feature, because the copy drives the design hierarchy.
+I start by brainstorming a short, punchy line that ties automation to earnings. Something like “Automation: Work Smarter, Earn More”. I keep the phrase under 10 words so it fits nicely on a t‑shirt or tote bag.
 
-**Step 1 – Gather assets**  
-I download the client‑provided logo in vector format (AI or SVG) and any brand colors they supply. If they lack a logo, I create a simple monogram using the brand’s primary color, which I define in HEX code (e.g., #1A73E8). I keep a folder of royalty‑free icons from the Noun Project for quick embellishment.
+**Step 1 – Choose a design tool**  
+I use Canva’s free version because it offers ready‑made templates and easy export options. I open a new custom size of 1080 × 1080 px, which matches the optimal Pinterest pin dimension.
 
-**Step 2 – Choose the design tool**  
-For speed and consistency I work in Canva Pro. The platform lets me set up a custom size (e.g., 3500 × 2500 px for a standard t‑shirt print) and reuse the brand color palette. I also keep Adobe Photoshop open for raster adjustments, especially when I need to apply texture overlays or fine‑tune typography.
+**Step 2 – Pick fonts and colors**  
+For the main text I choose Montserrat Bold (size 80 pt) and for a subtitle I use Lora Italic (size 30 pt). My color palette consists of three shades: dark navy (#1A2B4C), soft teal (#5DA9A7), and off‑white (#F5F5F5). I apply the navy to the main phrase and the teal to the subtitle to create contrast.
 
-**Step 3 – Estimate design time**  
-My typical turnaround for a straightforward quote design is two hours:  
-- 30 minutes to set up the canvas and place the logo.  
-- 60 minutes to arrange the quote text, select a readable font (I favor Montserrat Bold for impact), and apply spacing adjustments.  
-- 30 minutes for final revisions and export of the print‑ready PDF.
+**Step 3 – Add visual elements**  
+I insert a simple line‑icon of a gear, placed to the left of the text. The gear is set to 40 % opacity so it supports the message without overwhelming it. I keep the background transparent so the design works on both light and dark merchandise.
 
-I charge $30 per hour for my design time, so the labor portion of the quote is $60.
+**Step 4 – Export settings**  
+I export the file as a PNG with a resolution of 300 dpi. This ensures crisp printing on fabric and plastic items. I name the file “automation_quote.png” for easy reference.
 
-**Step 4 – Calculate product cost**  
-I use the supplier’s price list to note the base cost of the blank product. For a premium cotton t‑shirt the cost is $10 per unit. I add a 200 % markup to cover design value and profit, which translates to $20 additional per shirt.
+**Step 5 – Upload to a merch platform**  
+I log into Printful, create a new product (a unisex tee), and upload the PNG. I set the print area to 12 × 12 inches, which aligns with the 1080 × 1080 canvas. I choose a white shirt as the base color, which lets the navy and teal stand out.
 
-**Step 5 – Build the quote**  
-The final quote to the client looks like this:  
+**Step 6 – Pricing and promotion**  
+I price the tee at $22. After Printful’s base cost of $12 and a 15 % platform fee, my net profit per sale is roughly $5. I schedule a pin on Pinterest using the same 1080 × 1080 image, adding the caption “Automation quote for creators – link in bio”.
 
-- Design labor: $60  
-- Base product (t‑shirt): $10  
-- Markup (200 %): $20  
-- **Total per shirt**: $90  
+**Concrete numbers I track**  
+- Design time: 25 minutes  
+- Font files: 2 (Montserrat, Lora)  
+- Color codes: 3 hex values  
+- Export DPI: 300  
+- Print area: 12 × 12 inches  
+- Cost per shirt: $12  
+- Sale price: $22  
+- Net profit: $5  
 
-If the client orders a set of 10 shirts, the total becomes $900. I always include a line item for “Design Fee” separate from the product cost so the client sees the value of the custom work.
-
-**Step 6 – Prepare the files**  
-I export the design as a high‑resolution PDF with bleed (0.125 in) and also as a PNG for preview. I send both files along with a short note that explains the markup rationale and the expected delivery timeline (48 hours after approval).
-
-### Honest limitation / trade‑off  
-The main trade‑off is speed versus deep customization. Because I rely on pre‑made templates and standard fonts, I can deliver a polished design quickly, but highly intricate illustrations or hand‑drawn lettering will extend the design time beyond the two‑hour baseline. Clients who need extensive artistic changes should budget additional hours, which raises the overall cost.
-
-By following these concrete steps, using specific tools, and laying out transparent numbers, the automation merch quote remains clear, professional, and ready for publishing on any platform, including Pinterest pins that drive traffic to the online‑earning system.
+**One honest limitation**  
+The main trade‑off is speed versus uniqueness. Because I rely on a standard template and a limited font set, the quote can feel generic if many sellers use the same layout. To mitigate this, I occasionally swap the gear icon for a different automation‑related symbol, but that adds an extra 5‑minute step and may slow the overall workflow.
