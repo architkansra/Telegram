@@ -47,7 +47,7 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798483110.749613
   },
-  "last_commit": "7d7c74394b87dac1c201bd523d7bbc3e8b247ea1",
+  "last_commit": "4f5b90313d2b3e7c29afe27ff9c6bd78bd292c34",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Edge AI Wearables: Key Trends and Expectations from CES 2027 - Counterpoint Research",
@@ -56,7 +56,8 @@
     "used_by": [
       "hashnode",
       "devto",
-      "telegraph"
+      "telegraph",
+      "mastodon"
     ]
   },
   "topic_blocklist": {
@@ -399,7 +400,7 @@
       "article": "2026-12-29T00:42:31Z"
     }
   },
-  "heartbeat": 1798507577.2607331,
+  "heartbeat": 1798518891.8668509,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798508342.122836,
@@ -407,6 +408,8 @@
     "telegram_channel": 1798257903.694978,
     "hashnode": 1798294955.276434,
     "affiliate_deals": 1798295375.2897444,
-    "devto": 1798416692.7976503
+    "devto": 1798416692.7976503,
+    "social": 1798519661.397194,
+    "mastodon": 1798520081.4688535
   }
 }
