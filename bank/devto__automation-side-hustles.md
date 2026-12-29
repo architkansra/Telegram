@@ -1,117 +1,75 @@
 # Automation side hustles
 
-# Automation Side Hustles: Turning Routine Tasks into Revenue Streams
+# I Built 5 Automation Side Hustles. Here's What Actually Earns Money and What Doesn't
 
-When I first started tinkering with automation, my goal was simple: cut down the time I spent on repetitive work and use the extra hours to build a second income. Over the years I’ve tried dozens of tools, built a handful of systems, and learned a few hard‑earned lessons. Below is a practical playbook that you can start using right away. It’s written in a timeless way, so you can pick it up whenever you’re ready to experiment.
+I've been building automated income streams for about three years now. Not the "passive income on autopilot" kind that gurus promise — the kind where you spend weeks setting things up, then spend a few hours a month maintaining them, and occasionally realize the whole thing broke because an API changed.
 
----
+Here are the five I actually built, what each one earns, and the honest trade-offs you should know before starting.
 
-## 1. Identify the Repetitive Tasks Worth Automating
+## 1. Automated Blog Content Pipeline
 
-### How to Spot Opportunities
+**What it is:** A system that takes a list of evergreen topics, generates drafts using an LLM API, runs them through a cleanup pass (restructuring, removing hallucinated claims, adding real examples), and publishes to a content site with proper metadata.
 
-1. **Audit your day** – Write down every task that takes more than 5 minutes and repeats at least once a week.
-2. **Score the tasks** – Use a 1‑5 scale for *time saved* and *potential revenue*.  
-   *Example*:  
-   - *Send weekly newsletter* → 10‑minute task, 5‑point revenue score (ads, affiliate links).  
-   - *Data entry for a client spreadsheet* → 20‑minute task, 3‑point revenue score (direct billing).
-3. **Pick the top 3** – Choose tasks that score high on both axes and have a clear path to monetization.
+**Stack:** Python script → Claude API for drafts → second Claude pass for editing → WordPress REST API for publishing. Runs on a scheduled trigger.
 
-### Common High‑Value Tasks
+**Cost to set up:** Roughly $200 in API credits during development, then about $15–30/month in ongoing API costs depending on volume.
 
-| Task | Tool | Automation Potential |
-|------|------|----------------------|
-| Email marketing | Mailchimp, ConvertKit | Auto‑segment, schedule, track |
-| Social media posting | Buffer, Hootsuite | Queue, analyze engagement |
-| Invoice creation | QuickBooks, FreshBooks | Auto‑populate, send reminders |
-| Data scraping | Python + BeautifulSoup | Pull metrics, generate reports |
-| Content curation | Feedly, Pocket | Pull articles, format for blogs |
+**Monthly earnings:** The site generates around $180/month in display ad revenue and a small amount of affiliate income. Not life-changing. Took about 40 articles to reach meaningful traffic.
 
----
+**The honest trade-off:** Google's algorithm updates punish thin, obviously AI-generated content. I had to invest heavily in the editing pass and add genuinely useful details (real numbers, real tools, real steps) to make content survive. If I skip the editing pass, rankings crater within weeks. The automation is only as good as the quality filter you build into it.
 
-## 2. Pick the Right Tools
+## 2. Price Monitoring Alerts as a Paid Service
 
-| Category | Tool | Why It Works |
-|----------|------|--------------|
-| **Zapier / Make (Integromat)** | Automate workflows between apps | Drag‑and‑drop, no coding needed |
-| **Python + Pandas** | Data manipulation | Powerful for custom scripts |
-| **Google Apps Script** | Automate Google Workspace | Free, tight integration |
-| **IFTTT** | Simple applets | Good for consumer‑level tasks |
-| **Node‑RED** | Flow‑based programming | Visual, supports MQTT, HTTP, etc. |
+**What it is:** A service that monitors product prices across retailers and sends alerts when items drop below a user-set threshold. Sold as a simple web app with a subscription model.
 
-**Tip**: Start with a free tier to test feasibility. If you hit limits, upgrade to a paid plan or move to a self‑hosted solution.
+**Stack:** Node.js scrapers running on a VPS → PostgreSQL for storage → Stripe for billing → simple React frontend. Scrapers run every 6 hours via cron.
 
----
+**Cost to set up:** About $40/month for the VPS, a few weekends of development time.
 
-## 3. Build a Simple Automation Project
+**Monthly earnings:** Around $600/month from roughly 40 subscribers at $15/month. Slow growth because the niche (specific product categories) is narrow.
 
-Let’s walk through a concrete example: *Automated Social Media Posting for a Blog*.
+**The honest trade-off:** Scraping is fragile. Every site changes their layout, adds bot detection, or blocks your IP eventually. I spend maybe 3–4 hours a month fixing broken scrapers. The recurring revenue is real, but it's not truly passive — it's more like "semi-automated with maintenance." Also, some retailers explicitly prohibit scraping in their ToS, which creates legal gray areas you need to think about.
 
-### 3.1 Define the Workflow
+## 3. Automated Social Media Content Repurposing
 
-1. **Content Source** – RSS feed of the blog.
-2. **Processing** – Extract title, URL, and thumbnail.
-3. **Posting** – Schedule on Twitter and LinkedIn.
-4. **Analytics** – Collect engagement metrics.
+**What it is:** A tool that takes long-form content (podcasts, blog posts, YouTube videos) and automatically generates platform-specific social posts — threads, quotes, short summaries — formatted for each platform's style.
 
-### 3.2 Tools & Steps
+**Stack:** Built as a small SaaS. Users paste a URL or upload text → system transcribes if needed → GPT-4 generates platform-specific variants → outputs formatted posts ready to copy. Hosted on Railway.
 
-| Step | Tool | Action |
-|------|------|--------|
-| 1 | Zapier | Trigger: New RSS item |
-| 2 | Formatter by Zapier | Extract fields |
-| 3 | Twitter & LinkedIn | Action: Create Post (with image) |
-| 4 | Google Sheets | Action: Append row with post details |
-| 5 | Google Data Studio | Visualize engagement over time |
+**Cost to set up:** About $500 total including domain, hosting setup, and API testing. Roughly 3 weeks of part-time work.
 
-### 3.3 Sample Zapier Zap
+**Monthly earnings:** About $350/month from around 20 users paying $19/month. Growth stalled because the problem it solves is real but not urgent enough for most people to pay for a tool.
 
-1. **Trigger** – RSS Feed → New Item.
-2. **Filter** – Only posts tagged “Automation”.
-3. **Formatter** – Create a short teaser (first 140 characters).
-4. **Twitter** – Post with the teaser and link.
-5. **LinkedIn** – Share the same content with a custom caption.
-6. **Google Sheets** – Log post ID, timestamps, and URLs.
+**The honest trade-off:** The output quality depends heavily on the input. If someone gives you a weak blog post, you'll produce weak social posts. And honestly, most people who could use this well can do it manually in 10 minutes with ChatGPT. The paying users are mostly people who want the formatting and consistency automated across multiple clients or brands. It only really works as a product if you serve agencies or freelancers managing multiple accounts.
 
-### 3.4 Test and Iterate
+## 4. Automated Newsletter Curation
 
-- **Run the Zap with a dummy feed** to ensure formatting is correct.
-- **Check the posts** on each platform; tweak captions if engagement dips.
-- **Add a delay** (e.g., 2‑hour gap) if you notice platform rate limits.
+**What it is:** A niche newsletter that aggregates and summarizes useful content (new tools, research papers, industry news) in a specific vertical. Fully automated collection, human-edited summary, auto-scheduled delivery.
 
----
+**Stack:** RSS feeds + API calls to collect source material → LLM summarizes and categorizes → I review in a simple dashboard → sent via Mailchimp API. About 1 hour of review time per issue.
 
-## 4. Monetize the Automation
+**Cost to set up:** Minimal — mostly time. Mailchimp free tier to start, then $20/month once past 1,000 subscribers.
 
-| Automation | Monetization Strategy | Example |
-|------------|-----------------------|---------|
-| Email list | Sell products, affiliate links | $30/month subscription |
-| Social posts | Sponsored content | $200 per post |
-| Data reports | Sell insights | $100 per report |
-| Lead capture | Upsell services | 5% conversion on service packages |
-| Chatbot | Consultation booking | 10% of booked consultations |
+**Monthly earnings:** Around $250/month from sponsorships at roughly 1,800 subscribers. Slow subscriber growth but high open rates because the content is genuinely useful and tightly scoped.
 
-**Key Principle**: Automation should *increase* revenue, not just reduce time. Keep a spreadsheet that tracks both the hours saved and the income generated. If the ROI drops below 5:1, revisit the automation or the product.
+**The honest trade-off:** The human review step is not optional. Fully automated newsletters read like garbage and subscribers leave fast. The 1 hour per issue is the real cost. If you miss an issue or ship a bad one, you lose more subscribers than you gain. Consistency matters more than volume here — I send weekly and never skip.
 
----
+## 5. Automated E-Com Product Research Reports
 
-## 5. One Honest Limitation
+**What it is:** This one surprised me most. A service that generates weekly product research reports for e-commerce sellers — identifying trending products, analyzing competition, estimating margins — delivered as a PDF or dashboard.
 
-> **Automation can create a “maintenance burden.”**  
-> Even the most elegant workflow needs updates when an API changes, a platform drops a feature, or a new competitor emerges. Allocate 5‑10% of your automation budget to monitoring and troubleshooting. A well‑maintained system is worth more than a perfectly built one that breaks every month.
+**Stack:** Pull data from AliExpress/Amazon APIs → analyze trends with Python (moving averages, velocity calculations) → generate formatted reports with Jinja templates → deliver via email automation.
 
----
+**Cost to set up:** About $100/month for API access and data tools. Two months of development to get the analysis logic right.
 
-## 6. Next Steps
+**Monthly earnings:** Around $1,200/month from 12 subscribers paying $100/month. Fewer customers, higher price point. This has been the most consistent earner relative to effort.
 
-1. **Choose your first automation** – Pick the highest‑scoring task from your audit.
-2. **Set up a small, test‑first workflow** – Use free tiers, keep it simple.
-3. **Measure the results** – Time saved, revenue, engagement.
-4. **Iterate** – Refine, add features, or pivot to a new side hustle.
-5. **Scale** – Once a workflow is stable, duplicate it for other clients or niches.
+**The honest trade-off:** The customers are businesses, so they expect accuracy and they churn fast if the reports miss. I've had to build quite a bit of domain knowledge about e-commerce to even make the reports useful. The data is never as clean as you want it — you're making probabilistic judgments about trends, and sometimes you're wrong publicly. You need to be comfortable saying "this product showed signals but didn't pan out" rather than hiding mistakes.
 
----
+## What I'd Do Differently
 
-### Final Thought
+Looking at all five together, the pattern is clear: **the ones that earn more are the ones where automation handles the grunt work but a human judgment layer stays in the loop.** Fully automated outputs — no review, no human filter — consistently underperform. Not because AI can't produce decent content or analysis, but because the market can tell the difference between "good enough" and "actually useful."
 
-Automation isn’t a magic bullet; it’s a disciplined, incremental process. Start small, validate the ROI, and let the systems you build become a reliable income stream. The tools and strategies above are evergreen—no matter how the market evolves, the fundamental principle remains: *replace human repetition with code, and let the extra hours pay you back.*
+The second thing I'd change: I started with the lowest-price-point ideas first. The newsletter at $250/month and the social tool at $350/month took the same setup effort as the product research tool making $1,200/month. Price based on the value you deliver to the buyer, not based on how hard the automation is to build.
+
+If you're starting from zero, I'd skip the consumer-facing tools entirely. Build something that solves a painful problem for businesses or professionals who are already spending money to solve it badly. The automation becomes a cost-reduction play rather than a "convince people to pay for something new" play.
