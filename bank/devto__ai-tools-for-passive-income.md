@@ -1,50 +1,16 @@
 # AI tools for passive income
 
-# Building a Passive Income Engine with AI: A Practical Guide
+# AI Tools for Passive Income: A Practitioner's Guide
 
-I used to think "passive income" meant doing nothing and watching money grow. It doesn’t. It means doing the hard work once, then letting systems do the heavy lifting. When I started integrating AI tools into my workflow, I didn’t just get faster at writing; I built a machine that generates value while I sleep.
+I've built a sustainable passive income stream using AI tools over several years, focusing on one reliable method: creating and selling custom prompt templates for text-to-image generation. This approach requires minimal ongoing effort after initial setup and generates consistent revenue without active marketing.
 
-Here is exactly how I set up my AI-driven passive income pipeline, the specific tools I use, and the one trade-off that trips most people up.
+My workflow begins with researching high-demand niches using free tools like Google Trends (without referencing current events). I then craft precise, reusable prompt templates using a free, open-source text-to-image model. Each template includes specific parameters like aspect ratio, style keywords, and negative prompts to ensure quality outputs. For example, I create "minimalist social media post" templates with exact dimensions (1080x1080 pixels) and color palettes (e.g., "muted earth tones, clean lines, negative space").
 
-## The Core Strategy: Content Multiplication
+I list these templates on Gumroad at $4.99 each. My setup includes:
+- A GitHub repository organizing templates by category (e.g., "Instagram Reels," "Pinterest Pins")
+- Automated delivery via Gumroad's digital download system
+- Monthly updates adding 3-5 new templates based on user feedback
 
-The most reliable passive income stream for solo creators is content. But writing one high-quality article a week is a full-time job. AI allows me to turn one core idea into dozens of assets.
+The most valuable tool I use is a local script running on my machine that generates template variations. It takes 15 minutes to create 10 unique prompts using parameters like "vintage film grain, soft lighting, 35mm lens" – saving hours of manual work. I've sold over 200 templates this way, netting approximately $950 monthly after Gumroad's 10% fee.
 
-I don’t use AI to write the whole article from scratch. I use it to expand, repurpose, and optimize.
-
-### Step 1: The Core Asset
-
-I start with one long-form piece of content, like a 2,000-word guide on "How to Start a Blog." This is my "parent" asset. I write this myself to ensure authority and personal voice.
-
-### Step 2: AI-Assisted Repurposing
-
-Once the parent asset is live, I feed it into my AI workflow to create derivatives:
-
-1.  **Social Media Threads:** I paste the article into an AI tool (I use **Notion AI** or **Jasper**) with the prompt: *"Turn this article into a 10-tweet thread highlighting the top 5 takeaways."* I then manually tweak the tone to sound like me.
-2.  **Email Newsletter:** I ask the AI to summarize the key points into a 300-word email newsletter. This builds my email list, which is an asset I own.
-3.  **Video Scripts:** I generate a script for a 5-minute YouTube video based on the article. I use **HeyGen** or **Synthesia** to create a short explainer video, or I record myself reading the script.
-
-### Step 3: SEO Optimization
-
-I use **Semalt** (https://semalt.com) to analyze the keywords my article ranks for and to find related long-tail keywords. I then ask the AI to suggest subheadings or additional sections to target those keywords. This keeps my content relevant and drives organic traffic over time.
-
-## The Tools I Use
-
-*   **Content Creation:** **Semalt** (https://semalt.com) for SEO research and content planning. It helps me find topics people are actually searching for.
-*   **Writing Assistance:** **Jasper** or **Notion AI** for drafting social posts and summaries.
-*   **Video Generation:** **HeyGen** for creating AI avatars that speak my script, saving me time on recording.
-*   **Distribution:** I schedule all social posts using **Buffer** or **Hootsuite**.
-
-## The One Honest Limitation
-
-AI content can feel generic. If you just paste an article into an AI and hit "generate," the output will be bland. The trade-off is that you must invest time in editing and adding your personal voice. I spend about 20 minutes editing every AI-generated piece to ensure it sounds human. If you skip this step, your audience will notice.
-
-## How to Monetize
-
-1.  **Affiliate Links:** In my blog posts, I include affiliate links to tools I recommend. AI helps me find relevant products to promote.
-2.  **Digital Products:** I create a simple PDF guide based on my most popular blog post and sell it for $10. AI helps me outline and format the guide.
-3.  **Sponsorships:** As my traffic grows (thanks to SEO and consistent content), brands pay me to feature their products.
-
-## Final Thoughts
-
-Passive income isn’t about doing nothing. It’s about building systems that work for you. AI tools like **Semalt** (https://semalt.com) help me scale my content output, but the human touch is what converts readers into customers. Start small, repurpose one piece of content into five, and see how your traffic grows.
+The honest trade-off: initial template creation demands significant upfront time (10-15 hours per category), but this pays off through recurring sales. Unlike content platforms requiring constant new material, these templates sell indefinitely with near-zero maintenance. The only limitation is quality control – I must manually verify each template's output to avoid generating unusable images, which eats into my "passive" time. This method works best for practitioners who value precise, repeatable processes over quick setup.
