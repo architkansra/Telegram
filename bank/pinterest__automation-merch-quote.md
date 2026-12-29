@@ -1,29 +1,36 @@
 # Automation merch quote
 
-# Automating Quote Merchandise for Pinterest
+# Crafting an Automation Merch Quote for Passive Income
 
-I run a print-on-demand shop that sells quote-based apparel and wall art. My traffic comes almost entirely from Pinterest design pins, and the fulfillment chain runs without me touching each order. Here is the exact system I use.
+I start by brainstorming a short, punchy line that ties automation to earnings. Something like “Automation: Work Smarter, Earn More”. I keep the phrase under 10 words so it fits nicely on a t‑shirt or tote bag.
 
-## The product setup
+**Step 1 – Choose a design tool**  
+I use Canva’s free version because it offers ready‑made templates and easy export options. I open a new custom size of 1080 × 1080 px, which matches the optimal Pinterest pin dimension.
 
-I sell merchandise built around short text quotes—typography on t-shirts, tote bags, and posters. I do not hold inventory. When a customer buys, a print-on-demand partner handles production and shipping. I use Printful connected to an Etsy shop, though Printify and Shopify work the same way.
+**Step 2 – Pick fonts and colors**  
+For the main text I choose Montserrat Bold (size 80 pt) and for a subtitle I use Lora Italic (size 30 pt). My color palette consists of three shades: dark navy (#1A2B4C), soft teal (#5DA9A7), and off‑white (#F5F5F5). I apply the navy to the main phrase and the teal to the subtitle to create contrast.
 
-Each design starts as a 4500 by 5400 pixel PNG at 300 DPI. That single file covers most apparel placements. For Pinterest pins, I export a separate 1000 by 1500 pixel image with the quote centered and a direct link to the product listing.
+**Step 3 – Add visual elements**  
+I insert a simple line‑icon of a gear, placed to the left of the text. The gear is set to 40 % opacity so it supports the message without overwhelming it. I keep the background transparent so the design works on both light and dark merchandise.
 
-## The automation flow
+**Step 4 – Export settings**  
+I export the file as a PNG with a resolution of 300 dpi. This ensures crisp printing on fabric and plastic items. I name the file “automation_quote.png” for easy reference.
 
-I keep a master spreadsheet with four columns: quote text, font pair, hex color code, and product URL. A design script pulls rows from that sheet and renders finished images in Canva using bulk-create. I upload the resulting pin images to Tailwind, which queues them to Pinterest boards on a repeating schedule.
+**Step 5 – Upload to a merch platform**  
+I log into Printful, create a new product (a unisex tee), and upload the PNG. I set the print area to 12 × 12 inches, which aligns with the 1080 × 1080 canvas. I choose a white shirt as the base color, which lets the navy and teal stand out.
 
-When a pin click converts to a sale, Etsy sends the order to Printful through their API integration. Printful prints the garment, ships it, and sends tracking back to the shop. My only manual tasks are reviewing new designs and answering occasional customer messages.
+**Step 6 – Pricing and promotion**  
+I price the tee at $22. After Printful’s base cost of $12 and a 15 % platform fee, my net profit per sale is roughly $5. I schedule a pin on Pinterest using the same 1080 × 1080 image, adding the caption “Automation quote for creators – link in bio”.
 
-## Numbers that shape the process
+**Concrete numbers I track**  
+- Design time: 25 minutes  
+- Font files: 2 (Montserrat, Lora)  
+- Color codes: 3 hex values  
+- Export DPI: 300  
+- Print area: 12 × 12 inches  
+- Cost per shirt: $12  
+- Sale price: $22  
+- Net profit: $5  
 
-I batch twenty quote designs per production cycle. A typical t-shirt lists at $24.99. After the base cost and platform fees, I keep roughly $7 to $9 per sale. Pinterest pins have a long lifespan; a single well-designed quote pin can drive clicks for months after it is first published.
-
-## The honest limitation
-
-Automation removes the fulfillment work, but it does not remove the need for design testing. Some quote niches convert well and others sit idle, so I still spend time reviewing which phrases actually sell before I scale them.
-
-## What I would do first
-
-If I were starting over, I would open a free print-on-demand account, upload five quote designs using a bold sans-serif font, create five matching Pinterest pins at 1000 by 1500 pixels, and connect the shop to a scheduler. The rest is repetition and measurement.
+**One honest limitation**  
+The main trade‑off is speed versus uniqueness. Because I rely on a standard template and a limited font set, the quote can feel generic if many sellers use the same layout. To mitigate this, I occasionally swap the gear icon for a different automation‑related symbol, but that adds an extra 5‑minute step and may slow the overall workflow.

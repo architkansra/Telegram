@@ -1,31 +1,102 @@
 # Earning motivation design
 
-# Unlocking Your Earning Potential: A Step-by-Step Guide to Motivational Design
+# Earning Motivation Design: The System I Actually Use for Pins
 
-As someone who has struggled with finding the motivation to earn, I've learned a thing or two about what works and what doesn't. When I first started exploring ways to boost my income, I was overwhelmed by the sheer amount of information available. But I've distilled it all down to a few key principles that have helped me stay on track.
+I design motivation graphics for an online-earning workflow, and the biggest mistake I made early on was treating motivation like decoration. A pretty quote pin does not move anyone closer to a payout. What worked for me was building each pin around one measurable next step, then making the visual reward proportional to that step.
 
-## The Power of Visual Reminders
+## The problem I kept seeing
 
-One of the most effective ways to boost my earning motivation was to create visual reminders throughout my home and workspace. I chose a few key images and phrases that resonated with me, and plastered them on my walls and computer monitor. By having these reminders front and center, I was constantly reminded of my goals and the benefits of achieving them.
+Most earning-motivation pins fail for one of two reasons:
 
-## Setting Clear Goals
+- They promise a big outcome with no bridge between where the viewer is and where the outcome happens.
+- They celebrate the outcome without showing the repeatable action behind it.
 
-Another crucial step in staying motivated is to set clear, achievable goals. I broke down my long-term earning goals into smaller, manageable steps, and created a schedule for working on them. By focusing on one task at a time, I made steady progress towards my goals without feeling overwhelmed.
+I stopped designing "dream boards" and started designing progress boards. The difference is simple: a dream board says, "You could earn more." A progress board says, "Complete this one task, and this is what visibly changes."
 
-## The 5-Step Earning Motivation Process
+## The four elements I standardize
 
-So, how can you unlock your earning potential and stay motivated? Here are the 5 steps I've found to be most effective:
+Every pin I ship for this use case includes these four elements, in this order.
 
-1. **Identify Your Why**: Take some time to reflect on why earning money is important to you. What are your values, and how do they align with your earning goals? By understanding your "why," you'll be more motivated to take action.
+### 1. One visible progress metric
 
-2. **Create a Visual Reminder**: Choose a few key images or phrases that resonate with you, and display them prominently in your workspace or home. This will help you stay focused and reminded of your goals.
+I pick one number and make it impossible to ignore. Not three. Not a dashboard. One.
 
-3. **Set Clear Goals**: Break down your long-term earning goals into smaller, achievable steps, and create a schedule for working on them. By focusing on one task at a time, you'll make steady progress without feeling overwhelmed.
+Examples I use:
 
-4. **Track Your Progress**: Keep a record of your progress, whether it's a spreadsheet, a journal, or a habit tracker. Seeing your progress can be a powerful motivator.
+- Tasks completed: `7 / 10`
+- Earnings toward a milestone: `$42 / $100`
+- Consecutive active days: `4-day streak`
+- Asset count: `12 pins published`
 
-5. **Celebrate Your Successes**: Acknowledge and celebrate your successes, no matter how small they may seem. By recognizing your achievements, you'll stay motivated and encouraged to continue working towards your goals.
+I place the metric in the top third of the canvas, left-aligned, at 48 to 64 px equivalent in Canva. If the number needs squinting, it is too small.
 
-## Limitation and Trade-Off
+### 2. A milestone that feels earnable
 
-One limitation to this approach is that it requires discipline and self-motivation. There will be times when you feel like giving up, and it's up to you to push through. But the rewards are well worth the effort. By staying focused and motivated, you'll unlock your earning potential and achieve your long-term goals.
+I set milestones at intervals that create closure without feeling trivial. My default ladder is:
+
+- First signal: 1 completed action
+- Early momentum: 5 completed actions
+- Proof point: 10 completed actions
+- Stretch: 25 completed actions
+
+I do not start with a 100-unit goal. People disengage before the first feedback loop. I would rather have someone hit milestone one in a single session than stare at a distant target for weeks.
+
+### 3. A single action with a clear finish line
+
+Each pin names one action, not a strategy. "Publish one pin" works. "Build a full Pinterest system" does not.
+
+I write the action as a verb plus object:
+
+- Publish one pin
+- Add three keywords
+- Complete one payout task
+- Review one analytics screen
+
+Then I pair it with a finish condition: "Publish one pin with a title, description, and destination URL." That removes the ambiguity that causes stalling.
+
+### 4. A reward that matches the effort
+
+I stopped using oversized rewards for tiny actions. A $5 gift-card image for completing one task trains people to expect too much for too little. Instead, I use scaled rewards:
+
+- Action reward: checkmark animation or green progress fill
+- Milestone reward: small badge or profile highlight
+- Big milestone: visible unlock, such as a template, resource, or bonus step
+
+The reward should feel earned, not theatrical. If the reward is bigger than the action, trust drops.
+
+## My Canva workflow
+
+I use one master template and duplicate it. This keeps the system consistent and prevents me from redesigning motivation from scratch every time.
+
+### Canvas and layout
+
+- Size: 1080 x 1920 px
+- Background: soft off-white, hex `#F7F5F2`
+- Primary text: near-black, hex `#1F1F1F`
+- Accent: deep teal, hex `#1F6F78`
+- Warning or reset state: muted orange, hex `#C96A3D`
+
+Layout zones:
+
+1. Top 25%: metric and milestone
+2. Middle 45%: progress visual and action
+3. Bottom 30%: reward state or next step
+
+### Progress bar specification
+
+I build the progress bar as a two-layer rectangle:
+
+- Track: 640 px wide, 24 px tall, radius 12 px, fill `#D9D4CE`
+- Fill: same height, radius 12 px, fill `#1F6F78`
+- Label beneath: "4 of 10 complete" at 24 px
+
+I never animate the bar beyond 100%. If a task overflows, I reset the visual and show the new milestone. Overflow graphics make the system feel broken.
+
+### Typography
+
+- Headline metric: bold sans-serif, 56 px
+- Action text: medium sans-serif, 32 px
+- Supporting detail: regular sans-serif, 20 px
+- Maximum three font sizes per pin
+
+More than three sizes turns the design into noise. Motivation needs hierarchy, not decoration
