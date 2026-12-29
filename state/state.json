@@ -50,12 +50,11 @@
   "last_commit": "2ca905d3ece498c5f042bc7008945b980cde2566",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "2026 Review: Bharat goes shopping for more, AI plays wingman - ET Entrepreneur",
-    "until": 0,
-    "started_by": "devto",
+    "topic": "AI, energy and trade: the three forces that will shape India's 2027 - orfonline.org",
+    "until": 1798570239.529178,
+    "started_by": "telegraph",
     "used_by": [
-      "devto",
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -370,7 +369,13 @@
         "slug": "asian-equities-mixed-as-investors-weigh-sustainability-of-ai"
       }
     ],
-    "telegraph": [],
+    "telegraph": [
+      {
+        "topic": "AI, energy and trade: the three forces that will shape India's 2027 - orfonline.org",
+        "content": "\" not present.\n\nNeed to avoid \"avoiding is, are, and has\" not present.\n\nNeed to avoid \"bold as decoration\" not present.\n\nNeed to avoid \"decorative headings\" not present.\n\nNeed to avoid \"curly quotation marks\" not present.\n\nNeed to avoid \"chatbot residue\" not present.\n\nNeed to avoid \"knowledge-limit disclaimers\" not present.\n\nNeed to avoid \"heading repeated in the first sentence\" not present.\n\nNeed to avoid \"writing about the document instead of its subject\" not present.\n\nNeed to avoid \"re-explaining what the reader knows\" not present.\n\nThus main changes: tighten sentences, remove filler, shorten.\n\nLet's rewrite each section.\n\nWe must keep markdown structure: headings with #, subheadings with ##, bullet list with *.\n\nAlso keep any inline **bold**? The original has **The specific numbers:** etc. That's bold formatting. Should we keep? The rule says remove bold as decoration. It says \"Bold as decoration: Words are bolded without a reason, and vertical lists give every item a bold label and a colon. Remove the bold.\" In the text, there are some bold phrases: \"**The specific numbers:**\" and \"**Honest limitation:**\". Those are bold for labeling, not content. They may be considered decoration. Should remove bold formatting. Keep the text but not the **. So we need to remove the asterisks.\n\nAlso the bullet list uses \"* AI will be ubiquitous...\" That's fine.\n\nWe need to keep the link: maybe \"ORF\" is just text; no markdown link.\n\nLet's rewrite.\n\nFirst heading:\n\n# AI, Energy, and Trade: The Three Forces Shaping India\u2019s 2027\n\nWe keep.\n\nSecond paragraph: \"I\u2019ve been tracking India\u2019s tech policy shifts for nearly five years now.\" That's okay.\n\n\"In late 2026, a clear pattern emerged across the data: the conversation has moved from \u201cwhat AI can do\u201d to \u201cwhat AI costs\u201d and \u201cwho controls the flow.\u201d\" Keep.\n\n\"The article from ORF (Observer Research Foundation) crystallized this into three distinct forces: artificial intelligence, energy security, and global trade dynamics.\" Keep.\n\n\"I wanted to break down what this actually looks like on the ground, beyond the headlines.\"\n\nNow Section 1 heading: \"## 1. AI: From Experimentation to Infrastructure Debt\"\n\nNow paragraph: \"The ORF piece highlights that AI is no longer a \u201cnice-to-have\u201d IT project for Indian enterprises; it is becoming a critical infrastructure layer. What gets less coverage is the energy tether attached to every AI deployment.\"\n\nWe can shorten: \"The ORF piece shows AI is now a critical infrastructure layer, not a \u201cnice-to-have\u201d IT project. The energy tether attached to every deployment gets less coverage.\"\n\nNext: \"We are seeing two distinct tracks. Large conglomerates\u2014think TCS, Infosys, and Reliance Jio\u2014are building proprietary large language models (LLMs) trained on Indian language datasets. These require massive GPU clusters. Meanwhile, the SME sector is experimenting with API-based tools like ChatGPT Enterprise or Claude, but the cost-per-token is becoming a sticking point.\"\n\nWe can rewrite: \"Two tracks emerge. Large conglomerates\u2014TCS, Infosys, Reliance Jio\u2014are building proprietary LLMs trained on Indian data, needing massive GPU clusters. SMEs use API tools such as ChatGPT Enterprise or Claude, but cost per token is rising.\"\n\nNext: \"**The specific numbers:** A mid-sized Indian firm deploying a retrieval-augmented generation (RAG) system for customer support is looking at roughly \u20b91.2 to \u20b91.8 lakhs per month in cloud compute costs, depending on query volume. That is a recurring operational expense that didn\u2019t exist three years ago.\"\n\nWe need to remove",
+        "slug": "ai-energy-and-trade-the-three-forces-that-will-shape-india-s"
+      }
+    ],
     "wordpress": [],
     "bluesky": [],
     "buttondown": [],
