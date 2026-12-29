@@ -1,55 +1,49 @@
 # Earning motivation design
 
-# Designing a Pinterest Pin System That Keeps You Earning
+# Designing a Pin System That Keeps You Earning
 
-I run automated Pinterest pin funnels for affiliate and digital product offers. The biggest problem I ran into was not traffic or design skill. It was motivation. After the initial excitement wore off, I stopped making pins, the schedules ran dry, and earnings flatlined. I fixed it by treating motivation as a design problem, not a mindset problem.
+I stopped waiting for motivation and started designing for it. When I first built an automated online-earning system, I had a spreadsheet with revenue goals and a Pinterest account with zero traction. The problem was not the automation. It was that I stopped checking in after two weeks because nothing felt real.
 
-Here is the system I use, with the exact numbers and tools I rely on.
+I fixed it by turning earning milestones into a visual design system on Pinterest. Here is the exact setup I use.
 
-## 1. Start With a Single Evergreen Topic
+## 1. The tracking board
 
-I do not chase seasonal trends. I pick one evergreen niche—something people search for regardless of the time of year—and build every pin around it. Examples that have worked for me: printable budget templates, home organization checklists, and meal planning guides.
+I created a secret Pinterest board called "Revenue Map." Every time I hit a specific earnings threshold, I pin a custom graphic to that board. I design each pin in Canva. Every pin contains three elements:
 
-The rule is one topic, five core blog posts or product pages, and twenty pin variations. That depth keeps the system running without me having to invent new ideas constantly.
+- The dollar amount in large type (for example, $100, $500, $1,000)
+- The elapsed time it took to reach it (for example, "Day 30" or "Week 6")
+- One tactic that produced the result (for example, "Automated pin scheduler" or "Evergreen product link")
 
-## 2. Build Five Reusable Pin Templates
+I add a pin only when I reach the next threshold. When motivation dips, I scroll through the board and see proof that the system has paid out before.
 
-I design in Canva using a brand kit with two fonts and three colors. Every pin is 1000 x 1500 pixels, which is the standard vertical ratio that performs well in the Pinterest feed.
+## 2. The design template
 
-I create exactly five master templates:
-- One bold text overlay with a product benefit
-- One before-and-after style layout
-- One list-style pin with three to five tips
-- One quote or statistic pin
-- One product mockup pin
+I built one master template in Canva and duplicate it for every milestone. The template uses:
 
-I duplicate these templates and swap the text and images. I never start from a blank canvas. This keeps batch production fast.
+- A high-contrast background (dark navy with white text, or bright yellow with black text)
+- A progress bar at the bottom that fills as I move toward the next goal
+- A link placeholder pointing to my active offer
 
-## 3. Batch Design and Schedule in Blocks
+I name every file the same way: "Milestone_[Amount]_[Version]." Once the template is saved, each new pin takes about eight minutes to produce.
 
-I set aside one block of time to design twenty-five pins at once. I use a spreadsheet to track what each pin links to and which board it goes on. Then I schedule them through a pin scheduler at a rate of five pins per day across five different boards.
+## 3. The review rhythm
 
-That schedule runs for five days without me touching it. When the batch ends, I design the next block. The cadence prevents the feast-or-famine cycle where I design fifty pins in one day and then nothing for a month.
+I review the board on a fixed day every seven days. During that review, I check three numbers:
 
-## 4. Track the Numbers That Matter
+- Total earned since I started
+- Average earnings per active pin
+- Days since the last milestone pin
 
-My spreadsheet has these columns:
-- Pin title
-- Destination URL
-- Board name
-- Impressions
-- Outbound clicks
-- Click-through rate
-- Earnings
+If the average earnings per pin are flat for two reviews in a row, I change one variable—either the link destination, the pin image, or the board where I save the pin. I never change more than one variable at a time, so I know what actually moved the number.
 
-I check the sheet every seven days. I only look at pins that have at least one hundred impressions. If a pin has a click-through rate below one percent, I stop scheduling it and redesign the image or headline. If a pin is above two percent, I make three more variations using the same winning layout.
+## 4. The honest limitation
 
-My first income goal was five dollars per day from affiliate links. Once that held for two weeks, I moved the target to twenty dollars per day, then fifty. Small, visible milestones keep the work feeling worthwhile.
+Designing motivation assets can become procrastination. I have spent hours adjusting fonts and colors on a milestone pin instead of publishing new content or fixing a broken link. The visual system supports earnings, but it does not replace them. If I catch myself redesigning for more than thirty minutes in a week, I stop and ship something that can generate revenue instead.
 
-## 5. Design the Motivation Loop
+## Quick start checklist
 
-I added a progress bar to my spreadsheet that fills as earnings increase. I also keep a separate tab with screenshots of the best-performing pins. When I feel resistance to designing more pins, I open that tab and look at what already worked. Seeing proof that the system earns money makes the next batch easier to start.
-
-## Honest Limitation
-
-The automation handles distribution, but it does not eliminate design work. I still spend roughly two hours every two weeks creating new pin batches, and earnings can stall for weeks before a new pin catches traction. If you expect completely passive income with zero upfront creative effort, this system will disappoint you.
+- Create a secret board for earnings milestones
+- Build one Canva template with amount, timeframe, and tactic fields
+- Pin a new graphic only when you hit a preset dollar threshold
+- Review the board every seven days and adjust one variable if earnings stall
+- Limit design work to thirty minutes per week so it does not displace income-producing tasks
