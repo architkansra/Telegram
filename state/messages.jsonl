@@ -1,32 +1,3 @@
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): How a Delhi-based edtech startup used Gemini agent", "ts": "2026-12-28T23:59:47Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T00:00:09Z"}
-{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation side hustles", "ts": "2026-12-29T00:00:18Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-29T00:00:18Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-29T00:00:18Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-29T00:00:18Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-29T00:00:18Z"}
-{"type": "topic_refetch", "id": "hashnode", "work": "hashnode", "detail": "radar cache-bypass se bilkul naye topics liye", "ts": "2026-12-29T00:00:38Z"}
-{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: trending tool: smooth — A bar, home panel, Start a - 6h window, sab content works isko use karenge", "ts": "2026-12-29T00:00:38Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5765 -> 5636 chars)", "ts": "2026-12-29T00:00:44Z"}
-{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: trending tool: smooth — A bar, home panel, Start and window ) - post BLOCK", "ts": "2026-12-29T00:00:44Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: trending tool: smooth — A bar, home panel, Start a", "ts": "2026-12-29T00:00:44Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): trending tool: smooth — A bar, home panel, Start a", "ts": "2026-12-29T00:00:44Z"}
-{"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: Earning motivation design", "ts": "2026-12-29T00:05:43Z"}
-{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: trending tool: alma — AI agent harness and the GUI - 6h window, sab content works isko use karenge", "ts": "2026-12-29T00:05:43Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-29T00:06:11Z"}
-{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: trending tool: alma — AI agent harness and the GUI client fo) - post BLOCK", "ts": "2026-12-29T00:06:11Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: trending tool: alma — AI agent harness and the GUI", "ts": "2026-12-29T00:06:11Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): trending tool: alma — AI agent harness and the GUI", "ts": "2026-12-29T00:06:11Z"}
-{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Passive income systems", "ts": "2026-12-29T00:06:27Z"}
-{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI workflows", "ts": "2026-12-29T00:06:42Z"}
-{"type": "survival_bake_reject", "id": "telegraph", "work": "telegraph", "detail": "hard-gate fail: cut-off lagta hai - sentence adhura khatam hua, poora content remake karo", "ts": "2026-12-29T00:07:00Z"}
-{"type": "campaign_start", "id": "wordpress", "work": "wordpress", "detail": "topic: trending tool: bloodshot — A code-first film studi - 6h window, sab content works isko use karenge", "ts": "2026-12-29T00:07:00Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5019 -> 5019 chars)", "ts": "2026-12-29T00:07:47Z"}
-{"type": "gate_reject", "id": "wordpress", "work": "wordpress", "detail": "final gate reject (topic: trending tool: bloodshot — A code-first film studio written ) - post BLOCK", "ts": "2026-12-29T00:07:52Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: trending tool: bloodshot — A code-first film studi", "ts": "2026-12-29T00:07:52Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): trending tool: bloodshot — A code-first film studi", "ts": "2026-12-29T00:07:52Z"}
-{"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Creator economy", "ts": "2026-12-29T00:08:14Z"}
-{"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Content automation", "ts": "2026-12-29T00:08:38Z"}
 {"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Content automation", "ts": "2026-12-29T00:08:59Z"}
 {"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Creator economy", "ts": "2026-12-29T00:09:23Z"}
 {"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Content automation", "ts": "2026-12-29T00:09:50Z"}
@@ -396,5 +367,34 @@
 {"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: Can NGOs Without Technical Expertise Apply for AI  - 6h window, sab content works isko use karenge", "ts": "2026-12-29T03:06:40Z"}
 {"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4695 -> 4688 chars)", "ts": "2026-12-29T03:06:55Z"}
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-29T03:11:46Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-29T03:13:32Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-29T03:13:51Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 8/30, queue total 1, bank total 0", "ts": "2026-12-29T03:14:03Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 17 bade-budget", "ts": "2026-12-29T03:14:11Z"}
+{"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest fallback lane se bheja (5 campaigns)", "ts": "2026-12-29T03:14:14Z"}
+{"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST-FALLBACK-DM → chat -1005736439307: 5 campaigns", "ts": "2026-12-29T03:14:14.059393+00:00"}
+{"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST → chat -1005736439307: 5 campaigns", "ts": "2026-12-29T03:14:14.672443+00:00"}
+{"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest fallback lane se bheja (5 campaigns)", "ts": "2026-12-29T03:14:15Z"}
+{"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST-FALLBACK-DM → chat -1005736439307: 5 campaigns", "ts": "2026-12-29T03:14:15.661856+00:00"}
+{"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest bheja → chat -1005736439307: 17 campaigns", "ts": "2026-12-29T03:14:16Z"}
+{"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST → chat -1005736439307: 2 campaigns", "ts": "2026-12-29T03:14:16.048926+00:00"}
+{"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-29T03:14:19Z"}
+{"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-29T03:14:22Z"}
+{"type": "anything_api", "id": "instagram:getPosts", "work": "instagram:getPosts", "detail": "fail: HTTP 429", "ts": "2026-12-29T03:14:24Z"}
+{"type": "anything_api", "id": "instagram:getPosts", "work": "instagram:getPosts", "detail": "fail: not sent: instagram answered rate at 2026-12-29T03:14:24.353Z (HTTP 429), so nothing goes to it unti", "ts": "2026-12-29T03:14:29Z"}
+{"type": "anything_api", "id": "instagram:getPosts", "work": "instagram:getPosts", "detail": "fail: not sent: instagram answered rate at 2026-12-29T03:14:24.353Z (HTTP 429), so nothing goes to it unti", "ts": "2026-12-29T03:14:36Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "27 sources, 2 naye videos ready, kind={'youtube': 0, 'kick': 0, 'manual': 18, 'twitch': 2, 'instagram': 3, 'tiktok': 1}, searches=1", "ts": "2026-12-29T03:14:38Z"}
+{"type": "anything_api", "id": "youtube:search", "work": "youtube:search", "detail": "fail: no results for these args (none of the 6 items has a picked field (id=videoRenderer.videoId, title=v", "ts": "2026-12-29T03:17:08Z"}
+{"type": "ig_verify_ok", "id": "ig_poster", "work": "ig_poster", "detail": "@reelbazaar.clips verified", "ts": "2026-12-29T03:17:09Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-29T03:17:10Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-29T03:17:10Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-29T03:17:11Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-29T03:17:11Z"}
+{"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; embed-video-dl https://skills.sh/bearmancer/skills/e", "ts": "2026-12-29T03:18:39Z"}
+{"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; embed-video-dl https://skills.sh/bearmancer/skills/e", "ts": "2026-12-29T03:22:10Z"}
+{"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; embed-video-dl https://skills.sh/bearmancer/skills/e", "ts": "2026-12-29T03:23:40Z"}
+{"type": "runs", "id": "tick budget se kata (420s): social — 299s retry backoff", "work": "tick budget se kata (420s): social — 299s retry backoff", "detail": "", "ts": "2026-12-29T03:24:10Z"}
+{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-29T03:24:10Z"}
+{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-29T03:24:10Z"}
 {"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-29T03:24:58Z"}
 {"type": "poster_tick", "id": "pinterest", "work": "pinterest", "detail": "poster tick 1/6", "ts": "2026-12-29T03:24:58Z"}
