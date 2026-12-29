@@ -819,11 +819,13 @@ async def _dispatch_command(update: Update, bot, text: str) -> None:
     cmd = parts[0].split("@", 1)[0].lower()
     handlers = {
         "/start": start,
+        "/cliphere": clip_here_cmd,
         "/pending": pending,
         "/addtopic": addtopic,
         "/setinterval": setinterval,
         "/routehere": route_here_cmd,
         "/routeoff": route_off_cmd,
+        "/routes": routes_cmd,
         "/alarmoff": alarmoff_cmd,
         "/schedule": schedule_cmd,
         "/installskill": install_skill_cmd,
@@ -832,7 +834,7 @@ async def _dispatch_command(update: Update, bot, text: str) -> None:
     if handler is None:
         return
     try:
-        await handler(update, SimpleNamespace(args=parts[1:]))
+        await handler(update, SimpleNamespace(args=parts[1:], bot=bot))
     except Exception as exc:
         logging.exception("command %s fail (run-once)", cmd)
         import errorbox

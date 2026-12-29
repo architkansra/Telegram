@@ -1,7 +1,9 @@
 import unittest
+from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
 import anything_api
+import main
 import prospector
 
 
@@ -30,6 +32,24 @@ class ProspectorRobustnessTest(unittest.IsolatedAsyncioTestCase):
 
         self.assertEqual(score, -1)
         self.assertEqual(angle, "")
+
+
+class TelegramDispatchRobustnessTest(unittest.IsolatedAsyncioTestCase):
+    async def test_run_once_dispatch_includes_cliphere_routes_and_bot(self):
+        update = SimpleNamespace()
+        bot = object()
+        with (
+            patch.object(main, "clip_here_cmd", new=AsyncMock()) as clip,
+            patch.object(main, "routes_cmd", new=AsyncMock()) as routes,
+        ):
+            await main._dispatch_command(update, bot, "/cliphere")
+            clip.assert_awaited_once()
+            context = clip.await_args.args[1]
+            self.assertIs(context.bot, bot)
+            self.assertEqual(context.args, [])
+
+            await main._dispatch_command(update, bot, "/routes")
+            routes.assert_awaited_once()
 
 
 if __name__ == "__main__":
