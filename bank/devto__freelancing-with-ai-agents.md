@@ -1,57 +1,59 @@
 # Freelancing with AI agents
 
-# Freelancing With AI Agents: My Setup and the Trade-Offs
+# Freelancing with AI Agents: My Actual Workflow
 
-My first client project with an AI agent was a website rebuild for a local bakery. I charged $3,000 and spent about 40 hours on it. The client paid on time, but I spent half of those hours writing status emails, scheduling check-ins, and copying feedback from Slack into my task board. That administrative drag is what pushed me to build an agent layer around my freelance work.
+I started using AI agents to handle the parts of freelancing I hate: writing proposals, chasing invoices, and summarizing client calls. It did not replace my work. It replaced the administrative drag that used to eat half my week.
 
-Here is how I use AI agents in my freelance business, what I pay for them, and where they still fall short.
+An assistant waits for you to prompt it. An agent takes a goal, breaks it into steps, and executes them across tools. That distinction changed how I price and deliver projects.
 
-## What I mean by an AI agent
+## My stack
 
-I do not mean a chatbot you talk to in a sidebar. I mean a program that can take a goal, break it into steps, use tools to act on those steps, and report back without me clicking through every turn.
+I run the following tools together. None of them require a machine learning degree to operate.
 
-In my setup, an agent is a combination of:
+- **Make.com** for workflow orchestration
+- **Notion** as my client and project database
+- **Gmail** and **Slack** for client communication
+- **CrewAI** for multi-step agent tasks like research and drafting
+- **Stripe** for invoicing
 
-- A large language model for reasoning
-- A workflow tool to connect apps
-- A permission boundary so it cannot spend money or send messages without my approval
+## How I use agents in my freelance business
 
-## My current stack
+### Step 1: Lead research and outreach
 
-I keep the stack small because every new tool adds maintenance. These are the tools I actually pay for and use:
+When a contact form submission hits my website, a webhook sends the lead details to Make. Make triggers a CrewAI agent that:
 
-- **CrewAI** for orchestrating multi-step tasks like client onboarding
-- **n8n** for connecting email, calendar, and my project board
-- **Cursor** for code-generation agents during client development work
-- **Notion** as the source of truth for client records
-- **Stripe** for invoicing, triggered by the agent once a milestone is marked complete
+1. Searches the company's public website and LinkedIn page.
+2. Summarizes their tech stack and likely pain points.
+3. Writes a three-sentence, personalized outreach email.
+4. Drafts the email in Gmail as a draft, not a sent message.
 
-My total monthly spend on agent-related tooling is around $89. That is less than one hour of my freelance rate, so the break-even point is low.
+I review every draft before sending. This cuts my pre-outreach research from roughly 45 minutes per lead to about five minutes. I send more outreach because the blank-page problem is gone, but the voice is still mine.
 
-## How I use agents in client work
+### Step 2: Project scoping
 
-### Client intake and scheduling
+Clients fill out a short Typeform with their goals, budget, and timeline. When the form submits, an agent:
 
-When a new inquiry hits my contact form, an n8n workflow captures the details and sends them to a CrewAI agent. The agent drafts a discovery email, proposes three meeting times based on my calendar, and logs everything in Notion.
+1. Reads the responses.
+2. Compares them against my standard service menu in Notion.
+3. Drafts a project scope with deliverables, revision limits, and an estimated timeline.
+4. Calculates a price based on my base day rate and a complexity multiplier I defined.
 
-I review the draft before it goes out. The agent saves me roughly 20 minutes per lead, and more importantly, it means no inquiry sits unanswered for more than a few hours.
+I paste that draft into a Google Doc, adjust the numbers if the client's requirements are unusual, and send it. What used to take two hours of back-and-forth now takes twenty minutes of review.
 
-### Status updates during a project
+### Step 3: Delivery and status updates
 
-Every Friday, an agent pulls the week’s completed tasks from Notion, summarizes them in plain language, and drafts a status email to the client. I edit it if needed and hit send.
+Every Monday, an agent pulls the week's tasks from Notion, checks which ones are marked complete, and writes a status update for each active client. I paste the updates into Slack or email threads. Clients feel informed without me spending Friday afternoons writing status reports.
 
-This one habit has reduced “Where are we with the project?” emails from clients by about 70 percent. Clients feel informed without me spending Monday mornings writing updates.
+### Step 4: Invoicing follow-up
 
-### Code scaffolding and review drafts
-
-When I start a feature for a client, I use Cursor’s agent mode to generate the initial file structure and write unit tests based on my existing code style. I do not let it push to production. I review every file, run the test suite, and deploy manually.
-
-Using the agent this way cuts the scaffolding phase from about four hours to roughly one hour per feature. The time I save goes into edge-case testing and client communication, not into taking on more billable hours.
+When a Stripe invoice is unpaid after seven days, an agent drafts a polite reminder email and adds a task to my to-do list. I send it manually. I have never lost a client over an automated reminder, but I have saved hours of mental energy tracking who owes what.
 
 ## The honest trade-off
 
-Agents are not autonomous employees. They are junior assistants who work fast but occasionally hallucinate details, misread tone, or forget context from two steps ago.
+Agents are confident when they are wrong. One time, an agent summarized a client's brief and missed a hard deadline hidden in a PDF attachment. I delivered late because I trusted the summary instead of reading the source file myself. Now I treat agent output as a first draft that requires human verification, especially for dates, numbers, and client commitments. The time I save is real, but the final review is non-negotiable.
 
-The biggest limitation is that I still have to review everything an agent produces before it reaches a client. If I skip that review, I risk sending a status update that says a feature is done when it is only in staging, or an invoice for the wrong amount. The time I save on drafting is partially offset by the time I spend auditing.
+## What I would tell someone starting out
 
-For small, one-off jobs under $500, building and maintaining an agent workflow often costs more than just doing the task manually
+Pick one repetitive task that makes you procrastinate. Build a single agent workflow for it. Use a draft-and-review model, not full automation, until you trust the output. Once that workflow is boring, add the next one.
+
+Freelancing with agents is not about replacing your judgment. It is about removing the busywork so you can spend more time on the work clients actually pay you for.
