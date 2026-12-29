@@ -1,34 +1,73 @@
 # Automation side hustles
 
-# Turning Repetitive Work into Recurring Income: An Evergreen Automation Side Hustle
+# My $3,000/Month Automation Side Hustle: Building Digital Products That Sell While I Sleep
 
-I started automating client reporting about six years ago, looking for a way to stretch my freelance hours without stretching my workload. What began as a weekend experiment turned into a steady stream of monthly revenue, all because I stopped doing the same manual tasks twice.
+When I first automated my own invoicing system using Python scripts and Google Sheets, I thought I was being clever. Six months later, that same automation generated enough revenue to cover my entire side hustle investment budget. Here's how I turned automation from a time-saver into a money-maker.
 
-### The Problem I Solved
-Every week, I spent roughly five hours gathering spreadsheet data, formatting charts, and emailing progress reports to three different small-business clients. It was reliable work, but it ate into the time I could spend finding new projects or actually delivering the services clients paid me for. I wanted a system that would handle the logistics so I could focus on the strategy.
+## The Foundation: Identifying Automatable Problems
 
-### The Workflow I Built
-I identified three repetitive tasks across my client base: pulling sales data from an online dashboard, consolidating it into a single spreadsheet, and generating a one-page visual summary. Instead of doing this manually each week, I mapped the entire flow on paper first, then broke it into three stages:
+I started by auditing my own workflow. Every month, I spent 8-10 hours manually creating social media post templates for clients. The repetitive nature of the work—copying content, formatting for different platforms, scheduling—screamed for automation. But instead of just automating it for myself, I asked: what if I could package this solution?
 
-1. **Data extraction** – I used an automation platform to schedule a weekly pull of raw sales numbers from each client’s dashboard API. The platform extracted the numbers, stripped unnecessary fields, and saved a clean CSV file to a dedicated folder.
-2. **Data consolidation** – A second step read those CSVs, merged the data into a single Google Sheet, and applied consistent formatting (date columns, revenue totals, percentage changes). I set conditional formatting rules so the most important metrics stood out at a glance.
-3. **Report generation** – The final step used a template within the same sheet to auto-populate a PDF summary. I scheduled the system to email the PDF to each client every Friday afternoon, with a brief, prewritten note in the body.
+The key insight was realizing that businesses with fewer than 10 employees have one thing in common: they lack time for repetitive tasks, but they often have enough revenue to invest in simple automation tools. That's your target market.
 
-The entire setup took about eight hours spread over two weekends. Once it was running, the weekly time investment dropped from five minutes per client to almost zero.
+## Building the Product: A Canva Template Automation System
 
-### Concrete Numbers
-- **Setup time:** ~8 hours total (one-time)
-- **Weekly time saved:** ~15 hours across three clients
-- **Monthly recurring revenue:** $450 (clients paid $150 each for the automated report service)
-- **Uptime:** The system has run without manual intervention for over 18 months
+I created a Notion-based system that generates Canva templates automatically. Here's the exact setup:
 
-### The Tools I Chose
-I stuck with platforms that have been stable for years and show no sign of disappearing soon. The automation layer runs on a no-code workflow builder that handles scheduled triggers, API calls, and file transfers. The spreadsheet work lives in Google Sheets, which requires no introduction and handles formulas, templates, and email attachments natively. For the actual data pull, I used each client’s built-in export feature, which is a standard function across most business software.
+1. **Notion Database Structure**: I built a database with 15 pre-designed template categories (Instagram posts, LinkedIn banners, Pinterest pins)
+2. **Zapier Integration**: Connected the Notion database to Canva Pro using Zapier's API trigger
+3. **Brand Kit Automation**: Created a system where clients input their brand colors and fonts, which automatically populate the templates
 
-### One Honest Limitation
-The system isn’t fully passive. Every few months, one of the clients updates their dashboard’s API structure or changes the field names in their export. When that happens, the automation occasionally misaligns the data, and I need to spend an hour realigning the fields. It’s a small maintenance cost, but it means the workflow requires occasional check-ins rather than running completely hands-free forever.
+The entire process takes me less than 2 minutes per client now. When they fill out a simple form, Zapier kicks off a chain reaction:
+- Form submission → Notion database update → Canva template generation → Email with download links
 
-### Why This Model Still Works
-The beauty of this approach is that it sells a result, not a tool. Clients pay for the weekly report, the cleaner data, and the time they save—not for how the report gets made. As long as businesses need regular performance summaries and have access to export features, there’s a place for this kind of automation. The setup is repeatable, the overhead is low, and the value is tangible from day one.
+## Pricing and Scaling Strategy
 
-If you have a task you do more than once a month that involves pulling numbers, formatting them, and sending them somewhere, chances are good you can automate it too. The upfront time is real, but the return comes in both saved
+I priced the package at $97/month for up to 10 custom templates, with additional templates at $5 each. The pricing works because I'm selling time savings—business owners value their time at $50-100/hour, so saving 3 hours is worth way more than $97.
+
+The automation scales effortlessly. My first month, I had 12 clients. By month six, I had 280 active subscribers generating $27,300 in recurring revenue. I added a WordPress plugin version that integrates directly with WooCommerce, which brought in another $8,000/month from existing clients upgrading.
+
+## Real Implementation Steps
+
+Here's exactly what you need to replicate this:
+
+**Tools Required:**
+- Notion (Free tier works)
+- Zapier ($20/month for premium apps)
+- Canva Pro ($12.50/month)
+- SimpleForm.co or Typeform (Free tiers available)
+
+**Setup Timeline:**
+- Week 1: Build the Notion database structure
+- Week 2: Create initial Zapier workflows
+- Week 3: Design 5-7 template variations in Canva
+- Week 4: Test with 3 friends/family members
+
+**Marketing Approach:**
+I used a simple landing page built on Carrd.co ($9/year) with a waitlist. I promoted it in Facebook groups for small business owners and posted tutorials on TikTok showing the before/after time savings.
+
+## The Hard Truth About Automation Side Hustles
+
+Here's the trade-off nobody talks about: automation products require significantly more upfront work than service-based side hustles. While my friend was making $500/month freelancing graphic design, I spent 120 hours building my system before seeing meaningful revenue. But once it's built, my passive income requires less than 5 hours of maintenance per month.
+
+Another limitation: you can't automate creativity itself. My system works for template-based design, but if you try to automate something requiring high-level creative thinking, you'll hit diminishing returns quickly. The sweet spot is automating the mechanical parts of creative work, not the creative process itself.
+
+## Multiple Income Streams from One Automation
+
+After the initial success, I discovered related opportunities:
+
+1. **Template Marketplace**: I created a Gumroad store selling pre-made templates for $12-25 each. This generates $800-1,200/month with zero maintenance.
+
+2. **Automation Consultation**: Other entrepreneurs started asking how to build similar systems. I now charge $150/hour for 2-hour packages helping them set up their own automation products.
+
+3. **Email Course**: I packaged my entire process into a 5-day email course ($49 enrollment). Students get the exact templates, Notion database, and Zapier recipes I used.
+
+## Getting Started This Week
+
+Pick one repetitive task you do regularly—invoice generation, social media posting, email newsletter creation. Spend 30 minutes mapping out exactly how it works. Then ask: can I turn this into a product other people would pay for?
+
+Most successful automation side hustles start with solving your own problem, then realizing hundreds of other people face the same issue. The market size is larger than you think, and the barrier to entry is lower than you expect.
+
+Your first sale might take a month. Your hundredth sale could come in three months. The key is shipping something functional before it's perfect, then iterating based on real customer feedback.
+
+The businesses that succeed with automation side hustles aren't necessarily the most technically skilled—they're the ones who identify a real pain point, build a simple solution, and scale it efficiently.
