@@ -138,10 +138,10 @@
     "an-ai-agent-that-monitors-craigslist-free-listings-in-your-c": 1798504695.6283278
   },
   "warmup": {
-    "last_run": "2026-12-29 00:18",
-    "spent": 34,
-    "queue_posts": 6,
-    "bank_posts": 14
+    "last_run": "2026-12-29 00:40",
+    "spent": 12,
+    "queue_posts": 1,
+    "bank_posts": 0
   },
   "posting_pause": false,
   "initial_fill_done": true,
