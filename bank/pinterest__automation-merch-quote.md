@@ -1,46 +1,54 @@
 # Automation merch quote
 
-# How I Automate Quote Merchandise for Pinterest Traffic
+# How I Automate Quote Merch Designs for Pinterest Pins
 
-I run a print-on-demand shop where quote-based designs drive most of my revenue. Instead of designing each product and pin by hand, I built a repeatable pipeline that takes a short phrase from idea to live listing with minimal manual work.
+I run a print-on-demand shop where most of my sales traffic comes from Pinterest design pins. The core product is simple: apparel with a short quote printed on it. Instead of designing every pin by hand, I built a repeatable system that turns a list of quotes into scheduled Pinterest pins connected to a merch store.
 
-Here is the exact system I use.
+Here is how the workflow works, with the exact tools and numbers I use.
 
-## 1. Source short, high-intent quotes
+## 1. Build the quote database
 
-I keep a running list of quotes in a spreadsheet. Each one is five to eight words long. Short text reads better on mobile Pinterest screens and fits cleanly on a product mockup. I pull from public-domain sources, write original one-liners, or license short phrases. I never use long paragraphs or copyrighted song lyrics.
+I keep a Google Sheet with three columns: quote text, author attribution, and niche tag. I maintain around 200 active quotes across categories like fitness, parenting, and minimalism. Each quote is under 12 words so it stays readable on a mobile pin image.
 
-## 2. Batch-design in Canva
+I avoid quotes that require licensing fees. Public domain text and original short phrases are safer for merch at scale.
 
-I design pins and product mockups in batches of 20 to 30 at a time.
+## 2. Create the pin template
 
-- Canvas size: 1000 × 1500 pixels (2:3 aspect ratio)
-- Font: one bold sans-serif for the quote, one clean serif for the brand name
-- Layout: quote on the left, product mockup on the right
-- Color rule: high contrast so the text pops in a crowded feed
+I design one master pin template in Canva at 1000 x 1500 pixels, which is the standard vertical Pinterest ratio. The layout includes:
 
-I use Canva’s Bulk Create feature to drop my spreadsheet of quotes into pre-set templates. This generates 20 design variations in minutes instead of hours.
+- A background color or subtle texture
+- One centered text box for the quote
+- A smaller text box below for attribution
+- A small logo lockup in the bottom corner
 
-## 3. Connect design to fulfillment
+I save this as a template and duplicate it for every new quote. Using Canva’s bulk create feature, I upload a CSV of quotes and generate 50 design variations in a single batch.
 
-Once the designs are ready, I upload them to Printful and link it to my store. When a customer buys, Printful handles printing and shipping automatically. I do not hold inventory.
+## 3. Add product mockups
 
-I price most quote tees and posters between $18 and $28. After production and platform fees, I typically net $5 to $8 per sale. The margin is thin, so volume matters more than markup.
+Once the quote graphics are ready, I place them on apparel mockups. I use Placeit or Smartmockups to apply the design to a unisex tee and a tote bag. I export two mockup files per quote: one for the pin image and one for the product listing.
 
-## 4. Build Pinterest pins that sell the product
+I keep the mockup style consistent across all pins so the brand looks cohesive when someone clicks through to my profile.
 
-For every design, I create three to five pin variations:
+## 4. Connect to fulfillment
 
-- One direct product pin with a “Shop” button overlay
-- One lifestyle pin showing the item in a room or on a person
-- One quote-only pin that links back to the product page
+I link my store to Printful (or Printify) so that when a customer buys from the pin, the order routes automatically to production. I set the markup so each sale nets between $12 and $18 after base cost and platform fees.
 
-I keep the branding consistent across all pins so followers recognize the style. The destination URL always goes straight to the product page, not a general homepage.
+The product title and description include the quote text and niche keywords so the listing is searchable both on Pinterest and inside the marketplace.
 
-## 5. Schedule and repeat
+## 5. Schedule pins in batches
 
-I upload pins in batches and space them out over the following weeks. I do not pin everything on the same day. A steady flow performs better than a single burst. When a design starts selling, I make two or three new pin variations for that same product to extend its lifespan.
+I upload the finished pin images to Tailwind and schedule them to niche-specific boards. I aim for five pins per day, spaced across morning and evening slots. Each pin links directly to the corresponding product page.
+
+I organize boards by theme rather than by product type. A board called "Minimalist Workout Gear" performs better than a board called "My T-Shirt Store" because Pinterest users search by interest, not by brand.
+
+## 6. Track and prune
+
+After 30 days, I check Pinterest Analytics for outbound clicks and saves. I identify the top 10 percent of pins and create close variations of those winners—different background colors or font weights—then schedule those variations again.
+
+I delete pins that receive zero saves after 60 days. Keeping the profile tidy helps the algorithm distribute the stronger content.
 
 ## The honest limitation
 
-Automation removes the manual labor, but it does not fix a weak quote. If the phrase does not resonate, no amount of pinning or mockup polish will move units. I have run fully automated campaigns that generated zero sales because the design looked good but the message was forgettable. The system scales distribution; it does not guarantee demand.
+The trade-off is creative control. Batch-generating fifty quote pins from one template means some combinations look unbalanced, especially when a long quote collides with the attribution line. I have to manually spot-check the top designs before scheduling, or the click-through rate drops noticeably. Automation handles volume, but it does not replace a final review pass.
+
+If you can commit to one batch session per week, this system keeps a steady flow of merch pins in front of Pinterest buyers without requiring daily design work.
