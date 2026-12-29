@@ -21,8 +21,8 @@
   ],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798496852.8972752,
-    "article": 1798504952.2628124,
+    "social": 1798522615.9300919,
+    "article": 1798522925.6590924,
     "devto": 1798510127.3219695,
     "bluesky": 1798510127.3219695,
     "hashnode": 1798516526.9205885,
@@ -47,7 +47,7 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798483110.749613
   },
-  "last_commit": "4f5b90313d2b3e7c29afe27ff9c6bd78bd292c34",
+  "last_commit": "30b108c448ae368babd9a58e702863fb0757c32d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Looking back at emerging trends in AI use cases during elections | Elections and Technology Reader Issue No. 12 - Asian Network for Free Elections",
@@ -246,8 +246,6 @@
       "537403ed0237d1b9"
     ],
     "article": [
-      "61aff9404225b2b2",
-      "fdd3618ffc432432",
       "d2ce7b53bf35a290",
       "fabb37919cee5dc2",
       "b385aa120a60973a",
@@ -265,7 +263,9 @@
       "f953858de95c25b1",
       "f84f151f59950b93",
       "c55218ef7d2b7a58",
-      "7374f751ef79af30"
+      "7374f751ef79af30",
+      "4b66dbe23b7bc8a8",
+      "e98a5ce5aa2b2ed6"
     ],
     "social": [
       "6c521ef2ac985d63",
@@ -386,19 +386,20 @@
   "today": {
     "date": "2026-12-29",
     "counts": {
-      "article": 1
+      "article": 2,
+      "social": 1
     },
     "posted": {
-      "article": 1
+      "article": 2
     },
     "failed": {},
     "draft": {},
     "last_link": {},
     "last_result_ts": {
-      "article": "2026-12-29T00:42:31Z"
+      "article": "2026-12-29T05:42:04Z"
     }
   },
-  "heartbeat": 1798518891.8668509,
+  "heartbeat": 1798522402.7414358,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798508342.122836,
@@ -407,7 +408,6 @@
     "hashnode": 1798294955.276434,
     "affiliate_deals": 1798295375.2897444,
     "devto": 1798416692.7976503,
-    "social": 1798519661.397194,
     "mastodon": 1798520081.4688535
   }
 }
