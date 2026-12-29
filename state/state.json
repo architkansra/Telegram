@@ -145,10 +145,10 @@
     "hcltech-ai-labs-over-500-global-enterprises-seek-support-to-": 1798526041.310302
   },
   "warmup": {
-    "last_run": "2026-12-29 06:22",
-    "spent": 32,
-    "queue_posts": 6,
-    "bank_posts": 5
+    "last_run": "2026-12-29 06:35",
+    "spent": 12,
+    "queue_posts": 1,
+    "bank_posts": 0
   },
   "posting_pause": false,
   "initial_fill_done": true,
