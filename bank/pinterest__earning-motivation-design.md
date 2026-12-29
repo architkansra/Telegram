@@ -1,38 +1,102 @@
 # Earning motivation design
 
-# Designing Motivation‑Focused Pinterest Pins for Automated Earnings
+# Earning Motivation Design: The System I Actually Use for Pins
 
-I create pins that turn passive browsing into actionable clicks, using a repeatable workflow that yields consistent earnings.
+I design motivation graphics for an online-earning workflow, and the biggest mistake I made early on was treating motivation like decoration. A pretty quote pin does not move anyone closer to a payout. What worked for me was building each pin around one measurable next step, then making the visual reward proportional to that step.
 
-**Step 1 – Canvas size**  
-Select a vertical canvas of 1000 × 1500 px. This dimension matches Pinterest’s optimal display ratio and ensures the pin looks sharp on both desktop and mobile feeds.
+## The problem I kept seeing
 
-**Step 2 – Background**  
-Choose a solid background with high contrast; I use deep teal #006d77. The dark hue makes white or light‑colored text pop without needing additional graphics.
+Most earning-motivation pins fail for one of two reasons:
 
-**Step 3 – Headline**  
-Add a concise headline: “Earn $5‑$10 Daily”. Use Helvetica Neue Bold, 48 pt, white color. Keep the text centered, with a 10% margin from the top edge.
+- They promise a big outcome with no bridge between where the viewer is and where the outcome happens.
+- They celebrate the outcome without showing the repeatable action behind it.
 
-**Step 4 – Sub‑text**  
-Below the headline, place a sub‑text line: “Step‑by‑step guide, no experience needed”. Set the font to Helvetica Neue Regular, 32 pt, light gray #f0f0f0. Align left, leaving a 5% vertical gap.
+I stopped designing "dream boards" and started designing progress boards. The difference is simple: a dream board says, "You could earn more." A progress board says, "Complete this one task, and this is what visibly changes."
 
-**Step 5 – Visual cue**  
-Insert a simple arrow icon pointing toward the center of the pin. Size the arrow to 10% of the canvas width and color it bright orange #ff6b35 to draw the eye.
+## The four elements I standardize
 
-**Step 6 – Call‑to‑action button**  
-Create a button‑style rectangle at the lower third of the pin. Fill it with the same bright orange #ff6b35, add the text “Start Now” in Helvetica Neue Bold, 36 pt, white. Ensure the button occupies no more than 15% of the total area.
+Every pin I ship for this use case includes these four elements, in this order.
 
-**Step 7 – Badge**  
-Add a small badge (150 × 150 px) in the top‑right corner that reads “Passive Income” with a checkmark icon. Use a white background and black text for maximum legibility.
+### 1. One visible progress metric
 
-**Step 8 – Text overlay rule**  
-Maintain the 20% text‑to‑image ratio. I overlay a semi‑transparent grid (20% of the canvas) and verify that all text stays within the non‑grid zones.
+I pick one number and make it impossible to ignore. Not three. Not a dashboard. One.
 
-**Step 9 – Export settings**  
-Export the final design as PNG with sRGB color profile and 72 dpi. This preserves color fidelity across Pinterest’s compression pipeline.
+Examples I use:
 
-**Step 10 – Pin description**  
-When uploading, write a description that mirrors the headline: “Earn $5‑$10 Daily with Automated Tasks – Step‑by‑step guide, no experience needed. Start Now.” Include relevant keywords such as “earn money”, “automated income”, and “passive earnings”.
+- Tasks completed: `7 / 10`
+- Earnings toward a milestone: `$42 / $100`
+- Consecutive active days: `4-day streak`
+- Asset count: `12 pins published`
 
-**Limitation / Trade‑off**  
-The high‑contrast color scheme can appear harsh on mobile screens, reducing readability for some users. To mitigate this, I sometimes lower the saturation of the background by 15% while keeping the headline and button colors unchanged, which preserves visual impact without sacrificing legibility.
+I place the metric in the top third of the canvas, left-aligned, at 48 to 64 px equivalent in Canva. If the number needs squinting, it is too small.
+
+### 2. A milestone that feels earnable
+
+I set milestones at intervals that create closure without feeling trivial. My default ladder is:
+
+- First signal: 1 completed action
+- Early momentum: 5 completed actions
+- Proof point: 10 completed actions
+- Stretch: 25 completed actions
+
+I do not start with a 100-unit goal. People disengage before the first feedback loop. I would rather have someone hit milestone one in a single session than stare at a distant target for weeks.
+
+### 3. A single action with a clear finish line
+
+Each pin names one action, not a strategy. "Publish one pin" works. "Build a full Pinterest system" does not.
+
+I write the action as a verb plus object:
+
+- Publish one pin
+- Add three keywords
+- Complete one payout task
+- Review one analytics screen
+
+Then I pair it with a finish condition: "Publish one pin with a title, description, and destination URL." That removes the ambiguity that causes stalling.
+
+### 4. A reward that matches the effort
+
+I stopped using oversized rewards for tiny actions. A $5 gift-card image for completing one task trains people to expect too much for too little. Instead, I use scaled rewards:
+
+- Action reward: checkmark animation or green progress fill
+- Milestone reward: small badge or profile highlight
+- Big milestone: visible unlock, such as a template, resource, or bonus step
+
+The reward should feel earned, not theatrical. If the reward is bigger than the action, trust drops.
+
+## My Canva workflow
+
+I use one master template and duplicate it. This keeps the system consistent and prevents me from redesigning motivation from scratch every time.
+
+### Canvas and layout
+
+- Size: 1080 x 1920 px
+- Background: soft off-white, hex `#F7F5F2`
+- Primary text: near-black, hex `#1F1F1F`
+- Accent: deep teal, hex `#1F6F78`
+- Warning or reset state: muted orange, hex `#C96A3D`
+
+Layout zones:
+
+1. Top 25%: metric and milestone
+2. Middle 45%: progress visual and action
+3. Bottom 30%: reward state or next step
+
+### Progress bar specification
+
+I build the progress bar as a two-layer rectangle:
+
+- Track: 640 px wide, 24 px tall, radius 12 px, fill `#D9D4CE`
+- Fill: same height, radius 12 px, fill `#1F6F78`
+- Label beneath: "4 of 10 complete" at 24 px
+
+I never animate the bar beyond 100%. If a task overflows, I reset the visual and show the new milestone. Overflow graphics make the system feel broken.
+
+### Typography
+
+- Headline metric: bold sans-serif, 56 px
+- Action text: medium sans-serif, 32 px
+- Supporting detail: regular sans-serif, 20 px
+- Maximum three font sizes per pin
+
+More than three sizes turns the design into noise. Motivation needs hierarchy, not decoration
