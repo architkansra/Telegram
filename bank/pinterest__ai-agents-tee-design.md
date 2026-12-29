@@ -1,28 +1,30 @@
 # AI agents tee design
 
-# Streamlining Tee Design with AI Agents: A Practitioner's Workflow
+# AI Agents Tee Design
 
-I’ve been running tee designs through AI agents for a few years now, and the process has settled into a reliable rhythm that doesn’t depend on what’s new this week. Here’s what the workflow looks like from my end, the tools I actually use, and the one trade-off I’ve learned to live with.
+I begin by collecting a curated set of reference images that capture the style I want for the tee. The collection typically contains 15–20 high‑resolution photos, each saved at 3000 × 3000 px to preserve detail when scaled.
 
-### The Toolset I Keep in the Rotation
+Next, I craft a prompt for the AI agent. I specify the central subject, color palette, and composition constraints. A typical prompt reads:
 
-- **Concept generation:** I use Midjourney v6 for initial visual concepts. I’ve settled on a prompt structure that asks for “isolated apparel mockup, front view, blank shirt, vector style, no background” so the output can be cleaned up without fighting complex backgrounds.
-- **Vector cleanup:** Every concept lands in Affinity Designer. I trace the raster output, adjust line weights, and separate colors into separate layers. This step takes about three to five minutes per design, depending on complexity.
-- **Batch automation:** For repeat clients or seasonal rotations, I wrote a small Python script that calls the Replicate API to generate 20 variants at once, then pipes the filenames straight into a folder watched by my design software. I can spin up 50 ready-to-review concepts in under 20 minutes of wall-clock time.
-- **Final prep:** I export PNGs at 300 DPI and SVG vectors for the print-on-demand backend. I also run a quick TextCaptcha check on any lettering, because AI still struggles with exact spelling on curved surfaces.
+```
+A minimalist line‑art illustration of a stylized mountain range, limited to three shades of teal, centered on a white background, 12 × 12 inches, 300 dpi.
+```
 
-### Numbers I Track
+I feed the prompt to a text‑to‑image model such as Stable Diffusion XL, setting the guidance scale to 7.5 and the number of inference steps to 50. I run 5 variations for each prompt, resulting in 250 candidate images per design cycle.
 
-- **Acceptance rate:** Roughly 12 percent of generated variants make it to the final storefront without additional manual redraw.
-- **Compute cost:** Each full iteration—from prompt to vector-ready file—runs me about $0.15 in API credits, which I consider reasonable for the volume I need.
-- **Time per design:** From first prompt to upload-ready files, I average about 12 minutes per design when I’m in a focused session.
+After generation, I import the best‑looking PNG files into Photoshop. I use the “Select Subject” tool to isolate the illustration from any background artifacts, then apply a layer mask to fine‑tune edges. To ensure print readiness, I resize the canvas to 12 × 12 inches at 300 dpi, which yields a 3600 × 3600 px file. I verify that the color mode is set to CMYK and that the file size stays under 15 MB for smooth upload to the print‑on‑demand platform.
 
-### The Honest Limitation
+I then create a mockup by placing the PNG onto a blank tee template in a design tool like Placeit. I adjust the placement to achieve a 2‑inch margin on all sides, and I export the final mockup as a JPEG at 150 dpi for preview purposes.
 
-The biggest trade-off I’ve encountered is text fidelity. AI agents can generate lettering that *looks* right at a glance, but the spelling often drifts or the kerning falls apart when scaled. I’ve stopped trying to force the model to render perfect copy and instead use the AI for layout concepts, then rebuild any wording in Illustrator or Figma. It adds a minute or two to each design, but it saves me from having to redo entire concepts because of a missed letter.
+**Concrete steps summary**
+1. Gather 15–20 reference images (3000 × 3000 px).  
+2. Write a precise prompt (subject, palette, size, DPI).  
+3. Generate 5 variations per prompt with Stable Diffusion XL (guidance 7.5, steps 50).  
+4. Select 5–7 top candidates; import into Photoshop.  
+5. Use “Select Subject” and layer masks for clean edges.  
+6. Resize to 12 × 12 inches, 300 dpi, CMYK; keep file <15 MB.  
+7. Mockup on a tee template, set 2‑inch margins, export preview JPEG.
 
-### Why This Stays Evergreen
+I have found that the most reliable workflow balances automated generation with manual refinement. The trade‑off is speed versus detail: the AI can produce a complete image in seconds, but fine‑tuning edges and color balance often requires 30–45 minutes of hands‑on work per design. This slower, meticulous approach yields a cleaner print and reduces the need for costly re‑runs.
 
-I designed this workflow to work regardless of which model is headline news or which platform shifts its pricing. The core loop—generate, clean, export, verify—doesn’t care if the underlying engine is GPT-4, Claude, or something newer next year. I’ve kept the tool names specific enough to be useful but generic enough that swapping them out doesn’t break the process.
-
-If you’re setting up a similar system, I’d recommend starting with the prompt structure for clean exports, automating the batch naming, and budgeting a small amount of manual time for text cleanup. It’s the part that keeps the output professional without turning the whole process into a full-time design job.
+Overall, the process delivers a repeatable, high‑quality tee design that can be deployed at any time without reliance on fleeting trends or temporal cues.
