@@ -1,55 +1,59 @@
 # Automation side hustles
 
-# Building Repeatable Automation Side Hustles
+# I Sell Automations to Small Businesses: My Side Hustle Setup
 
-I sell small automations to solo founders and small teams. Not enterprise workflows. Not AI agents that promise to run your business. Just repetitive manual tasks moved from a human to a script.
+The first automation I sold was a lead-capture bridge between a website form and a Google Sheet. I charged $150 for it. It took me three hours to build, including the back-and-forth emails. That project paid for my monthly tool subscription and convinced me there was a market for small, boring automations that save business owners five hours a week.
 
-My first client paid $350 to move form submissions from Tally into Airtable and send a Slack alert. It took me six hours. A reporting pipeline that pulls data from three Google Sheets tabs, formats it, and emails a PDF to stakeholders billed at $900 flat plus $150 monthly maintenance.
+Here is how I run the side hustle, what I charge, and where it breaks down.
 
-Here is how I structure the work, the tools I use, and where it falls short.
+## The services I actually offer
 
-## The services I actually sell
+I do not build AI agents or complex machine-learning pipelines. I sell connective tissue: moving data between apps that do not talk to each other natively.
 
-I stick to three patterns because they are easy to scope and hard to over-engineer:
+My repeatable offers are:
 
-1. **Lead intake**: Form submission → CRM or spreadsheet → notification → calendar booking.
-2. **Data sync**: Two apps that do not talk to each other get synced on a schedule or trigger.
-3. **Report assembly**: Pull from sources, format into a document or email, and deliver on a cadence.
+- **Form-to-CRM:** New submission from Tally or Typeform creates a contact in Airtable or HubSpot, then sends a Slack alert to the owner.
+- **Invoice reminder:** A Google Sheet tracks due dates. Make.com checks the sheet daily and sends a Gmail draft when an invoice is seven days overdue.
+- **Content cross-post:** A new row in Airtable (a blog link) triggers posts to LinkedIn, X, and a Telegram channel with formatted text.
+- **Customer intake:** A Calendly booking creates a folder in Google Drive, adds the client to a Notion database, and sends a welcome email with an attached onboarding PDF.
 
-I do not build custom software. I glue existing tools together.
+These are not revolutionary. They are reliable, and business owners pay for reliability.
 
-## The stack I keep on repeat
+## My stack
 
-- **Make** (formerly Integromat): The core logic layer. I use it because the visual scenario builder makes debugging faster than writing glue code from scratch, and the free tier handles low-volume testing.
-- **Airtable**: Acts as the lightweight database when a client needs more structure than a spreadsheet but less overhead than SQL.
-- **Google Sheets**: The default for clients who already live in spreadsheets and just want rows to appear without manual copy-paste.
-- **Gmail and Slack**: Notification endpoints. Almost every automation ends with a message somewhere.
-- **Tally or Typeform**: Intake forms that trigger the first step.
+I keep the toolbox small so I do not spend more time learning software than building automations.
 
-I avoid writing custom Python or Node.js unless the client already has a developer on staff. Maintaining custom code turns a side hustle into a part-time job.
+- **Make.com** (formerly Integromat): My main builder. I use it because the visual scenario editor makes it easy to show a client exactly how data moves. Free tier for testing; Core plan at $9 per month for paid client work.
+- **Zapier:** Backup for clients who already pay for it and refuse to switch. Simpler, but more expensive per task.
+- **Airtable:** Acts as the lightweight database for most clients. Easier to hand off than raw SQL or a custom app.
+- **Google Sheets:** For clients who want something they can open and edit themselves.
+- **Gmail and Slack:** The notification layer. Almost every automation ends with an alert somewhere.
+- **Loom:** I record a two-minute walkthrough for every handoff. Clients watch it instead of scheduling a call.
 
-## How I price and scope
+I do not code custom scrapers unless the job specifically requires it. Browser automation breaks too often and eats profit.
 
-I quote flat project fees plus optional monthly maintenance.
+## How I find work
 
-- **Simple sync**: $300–$600 one-time, two to four hours of build time.
-- **Multi-step lead intake**: $600–$1,200 one-time, six to ten hours.
-- **Monthly maintenance**: $100–$200 per month, covering broken connections, API changes, and minor logic tweaks.
+I avoid generic freelance marketplaces where I compete on price with people in different time zones. Instead, I look for businesses that already use one piece of the stack but not the connectors.
 
-I scope by the number of steps in the scenario, not by the client’s company size. A five-step Make scenario for a freelancer takes the same effort as one for a 20-person agency.
+My outreach is a short email with a screenshot:
 
-## Finding work without cold outreach
+> Subject: Your contact form to Google Sheets
+>
+> Hi [Name],
+>
+> I noticed your website form sends emails but does not save submissions to a spreadsheet. I built a quick automation that logs every lead into Google Sheets and pings you in Slack when one comes in.
+>
+> Here is a 60-second video of how it works: [Loom link]
+>
+> I can set this up for $200, plus $40 per month if you want me to monitor it.
+>
+> Best,
+> [My name]
 
-I do not run ads or send cold emails. I post screenshots of finished automations—blurred for privacy—on LinkedIn and Twitter with a one-sentence explanation of the problem it solved. I also answer questions in Make and Airtable community forums. When someone asks how to connect two apps, I reply with a short Loom video showing a possible scenario. A small percentage of those conversations turn into paid projects.
+I send five of these per week. One or two convert. The rest get no response, which is fine.
 
-Referrals come from accountants and bookkeepers. They see clients entering the same data into three different systems and are happy to hand off the fix.
+## Pricing and numbers
 
-## A build I can walk through
-
-A client needed every new Tally form submission to create an Airtable record, assign a status based on the service dropdown, and post a message in a private Slack channel.
-
-1. Tally webhook triggers the Make scenario.
-2. Make searches Airtable to see if the email already exists.
-3. If new, it creates a record. If existing, it updates the last-contacted date.
-4. A router checks the service field: “Design” goes to one Slack channel, “Copy” to another.
-5. The scenario ends after the Sl
+- **Build fee:** $150 to $800, depending on the number of steps and apps involved. A simple two-step Zap is $150. A five-app scenario with conditional logic and error handling is $600 to $800.
+- **Maintenance:** $30 to $100 per month
