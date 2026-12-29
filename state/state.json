@@ -50,11 +50,11 @@
   "last_commit": "7d7c74394b87dac1c201bd523d7bbc3e8b247ea1",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Can NGOs Without Technical Expertise Apply for AI Grants? - fundsforNGOs",
+    "topic": "North Korea\u2019s Hackers Used American AI to Steal Faces, Files and Crypto - WSJ",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -138,7 +138,8 @@
     "how-to-use-saanchit-agents-to-automate-local-service-booking": 1798505297.4360359,
     "online-earning-basics": 1798507017.886222,
     "a-telegram-bot-that-auto-generates-and-sells-canva-templates": 1798508913.5639935,
-    "can-ngos-without-technical-expertise-apply-for-ai-grants-fun": 1798509301.7169354
+    "can-ngos-without-technical-expertise-apply-for-ai-grants-fun": 1798509301.7169354,
+    "north-korea-s-hackers-used-american-ai-to-steal-faces-files-": 1798510045.447004
   },
   "warmup": {
     "last_run": "2026-12-29 01:26",
