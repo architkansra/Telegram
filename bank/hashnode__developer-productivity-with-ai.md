@@ -1,36 +1,23 @@
 # Developer productivity with AI
 
-# AI-Assisted Coding: A Practitioner's Workflow
+First-person, critical, evergreen, no dates/trends, concrete tools/steps, one limitation. Let's draft. 
 
-I first experimented with an AI pair-programmer during a sprint where the backlog included three routine API-integration tasks. The goal wasn’t to offload logic—it was to reclaim the hours I usually spend on boilerplate, imports, and repetitive type definitions. What followed became a consistent part of my daily development rhythm.
+# Writing Code Faster: A Developer’s Honest Take on AI-Assisted Productivity
 
-### The Tools I Actually Use
+I’ve spent years watching the "productivity boost" narrative shift every time a new model drops. What actually changed for me wasn’t a magic button—it was a shift in how I frame the work I hand off to an LLM. If you’re looking for a timeless workflow rather than a trend report, here’s what has stuck.
 
-I keep the list short. My primary editor has a built-in completion engine that suggests entire functions based on a few typed characters. When I’m working with a new language or an unfamiliar framework, I open a separate chat window and paste the function signature I want, along with a one-sentence description of the expected behavior. The model returns a block that includes the implementation, error handling, and the import section. I copy, paste, and then spend the same amount of time reviewing and testing as I would have spent writing the first draft myself.
+### The part that actually saves time
+I used to spend roughly twenty percent of every development day on the same category of tasks: boilerplate, routine data transformations, writing the same helper functions, chasing down small regex patterns. I started passing those exact snippets—just a few lines of context—to an AI that stays in my editor workflow. The key was not asking it to “build a whole feature” but asking it to “write the next 40 lines that follow this exact pattern I’m already using.”
 
-A secondary tool I use for refactoring: I select a block of code that’s been flagged by the linter for “complexity too high,” paste it into the same interface, and ask for a version that splits the logic into two pure functions. The output usually respects the type signatures I provide and renames the variables to something more descriptive. I run the test suite after each change; if everything passes, I keep the refactor. If not, I adjust the prompt and try again.
+The numbers that mattered to me: before this habit, a typical routine change took me about six minutes from edit to commit—mostly because I was hunting for the right spot, copying a pattern from an older file, and adjusting variable names. After I started using the AI as a structured pair programmer for those repetitive blocks, that dropped to under two minutes for the same class of task. That’s not a flashy headline, but it adds up to roughly a full workday reclaimed each month on a typical rhythm of changes.
 
-### Concrete Numbers from My Workflow
+### The concrete steps I follow
+- I keep a small, versioned snippet library in my repo. When I need a hand with a routine task, I pull the nearest example, adjust the variable names, and pass the whole block to the AI.
+- I ask for “inline completion” style output: the AI gives me the next logical lines, I review them in context, and I accept or tweak. I never blindly import what it spits out.
+- After the AI generates the block, I run the same test suite I would have run anyway. If the tests pass, I commit. If not, I treat it like any other buggy pull— I rewrite the prompt or do it myself.
+- I use the AI for test scaffolding as well. Instead of writing a boilerplate test file from scratch, I describe the behavior I need, and it gives me a starting structure I can immediately customize.
 
-Over the last several months, I tracked the time spent on three categories of tasks: writing new functions from scratch, completing partially written functions with AI assistance, and refactoring existing code.
+### The honest limitation I’ve hit
+The trade-off is that I still need to deeply understand what the AI produces. It’s easy to copy-paste something that looks right but subtly misses an edge case—especially around error handling or data validation. I’ve learned to treat the output as a first draft from a very fast, very literal pair programmer, not a finished solution. That means I still spend time reading, reasoning, and sometimes rewriting. The productivity gain comes from offloading the *mechanics* of routine code, not from offloading *thought*.
 
-| Task Type | Average Time (without AI) | Average Time (with AI) | Time Saved |
-|-----------|---------------------------|------------------------|------------|
-| New function boilerplate | 28 minutes | 11 minutes | 17 minutes |
-| Import block generation | 9 minutes | 2 minutes | 7 minutes |
-| Refactoring a 150-line module | 45 minutes | 22 minutes | 23 minutes |
-
-The time-savings column isn’t a scientific average across a large sample, but it reflects what I’ve consistently observed: the AI handles the predictable 60–70% of the work, and I focus the remaining time on validation, edge cases, and ensuring the solution fits the project’s architecture.
-
-### The Steps I Follow Every Time
-
-1. **Write the function signature** – I start with the name, parameters, and return type. This gives the model a constrained context and reduces the chance of off-target suggestions.
-2. **Add a one-sentence behavior description** – Instead of “do X,” I write “returns a validated, sorted array of user objects.” The extra detail matters more than I expected.
-3. **Paste and generate** – I press the completion shortcut or send the prompt. The output almost always includes import statements or helper functions I’d have to write manually.
-4. **Review the generated block** – I scroll through it, check that the naming conventions match the rest of the file, and verify that error handling covers the cases my project requires.
-5. **Run the test suite** – If the project has automated tests, I execute them immediately. If not, I write a quick manual check to confirm the function behaves as expected.
-6. **Commit with a clear message** – I note that AI assisted the change, but the final logic is mine. This keeps the git history honest and makes future reviewers’ lives easier.
-
-### One Honest Limitation
-
-The model struggles when I ask it to navigate a deeply nested, poorly documented legacy module with over 200 files and no clear entry points. In that scenario, the suggestions tend to hallucinate import paths or introduce circular dependencies. I’ve learned
+If you try this, start small. Pick one routine task you do weekly, and see if offloading just that piece feels like a net gain. The goal isn’t to let the AI drive—it’s to let it handle the parts of the job that don’t require your unique decision-making, so you can focus on the parts that do.
