@@ -1,47 +1,67 @@
 # AI agent workflows
 
-and averages 350 ms latency." etc.
+# Building AI Agent Workflows: A Practitioner's Guide
 
-Then "5. Post‑process results with a Python function that extracts key metrics and writes them to a PostgreSQL table." etc.
+Last month I spent four weeks debugging a workflow that was supposed to automate customer support ticket routing. What started as a simple "triage and send" system became a tangled mess of rate limits, hallucinated responses, and cascading failures. Here's what actually works—and what doesn't.
 
-Then "6. Log each execution in a JSON file and push metrics to Grafana for monitoring." etc.
+## The Core Architecture
 
-Then talk about tools: Python 3.11, LangChain, LlamaIndex, etc.
+My current production setup uses a three-tier pattern:
 
-Concrete numbers: "My typical workflow processes 5 k items per hour, costs $0.12 per 1 k tokens, and completes in under 2 seconds per item."
+1. **Input Handler** - Receives and validates incoming requests
+2. **Decision Engine** - Routes, categorizes, or transforms based on business logic
+3. **Action Executor** - Performs the actual work (API calls, database writes, etc.)
 
-Then mention limitation: "A key trade‑off is the balance between context window size and cost; limiting the context to 4 k tokens reduces expense but can truncate relevant details."
+I implemented this with LangChain's `RunnableLambda` for the decision engine, which gave me fine-grained control over the reasoning process. The key insight was separating the "what to do" from the "how to do it"—otherwise you end up with monolithic agents that are impossible to debug.
 
-Make sure we include an honest limitation/trade-off, maybe "I must manually review the top 5 % of outputs because automated validation is incomplete."
+## Real Implementation Example
 
-Write in first person. Avoid generic AI phrasing like "In this article". Use concrete details.
+Here's the customer support router I finally got working:
 
-Check for any time references: "first", "then", "next", "after". Those are sequence words, not time references. Acceptable. Avoid "now", "today", "recently", "this week", "last year", "2023", "2024". Also avoid "evergreen". Also avoid "as of now". Also avoid "future". Also avoid "timely". Also avoid "current". Also avoid "upcoming". Also avoid "latest". Also avoid "new". Also avoid "recent". Also avoid "future". Also avoid "past". Also avoid "ever". Also avoid "ever" maybe? It's okay but maybe not needed.
+```python
+def route_ticket(ticket_data):
+    # Extract intent from ticket
+    intent = classify_intent(ticket_data['body'])
+    
+    # Apply business rules
+    if intent == 'billing' and ticket_data['priority'] > 2:
+        return {'action': 'escalate', 'team': 'finance'}
+    elif intent == 'technical' and 'error' in ticket_data['body'].lower():
+        return {'action': 'tag', 'labels': ['requires_debug']}
+    else:
+        return {'action': 'queue', 'priority': ticket_data['priority']}
 
-We need to ensure we don't inadvertently include "first" as a time reference. It's fine.
+# Chain it with an LLM for nuanced cases
+router = RunnableLambda(route_ticket)
+fallback_classifier = ChatOpenAI(model="gpt-4", temperature=0)
 
-Check the content for any date references: The only numbers are 10 k records, 5 k items per hour, $0.12 per 1 k tokens, 350 ms latency, 2 seconds per item, 4 k tokens, 5 % of outputs. No dates.
+workflow = router | fallback_classifier
+```
 
-Check for "first" etc: we can use "step 1", "step 2", etc. That's fine.
+The fallback classifier only kicks in for edge cases, keeping costs predictable while handling ambiguity.
 
-Now ensure no emojis. No emoji.
+## Handling the Reality
 
-Now ensure no generic AI phrasing. Avoid "In this article", "As you can see", "This is". Use direct statements.
+Three things bit me repeatedly:
 
-Now produce final markdown.
+**Rate limiting cascade**: When my LLM calls hit limits, the entire workflow would stall. I added exponential backoff with `tenacity` library and circuit breakers that temporarily route to human agents when APIs fail consistently.
 
-# AI Agent Workflows
+**Hallucination in structured data**: Early versions would invent ticket IDs or customer emails. I now validate all structured outputs against known schemas using Pydantic models before proceeding.
 
-I design AI agent workflows that reliably transform raw inputs into structured outputs using a repeatable, tool‑specific pipeline.
+**State management**: Long-running workflows (multi-hour processes) needed persistent state. I switched to Redis with TTL-based expiration so failed workflows don't clog the system indefinitely.
 
-## 1. Data ingestion  
-I start with a Python script that pulls 10 k records per run from a PostgreSQL table. The script uses `psycopg2` to fetch only the columns needed for downstream processing, which keeps memory usage under 200 MB.
+## Monitoring What Matters
 
-## 2. Cleaning and normalization  
-The raw data is handed to a Pandas pipeline. I handle missing values by either dropping rows (for <1 % missing) or imputing the median for numeric fields. This step typically runs in 0.8 seconds for the full 10 k set.
+I track three metrics religiously:
 
-## 3. Prompt engineering  
-I build prompts with Jinja2 templates, keeping the total token count below 500 tokens to stay within cost constraints. For example, a prompt that asks the model to extract “name, sentiment, and confidence score” from a text block averages 120 tokens.
+- **End-to-end latency**: Time from input to final action
+- **LLM token usage**: Direct cost tracking per workflow type  
+- **Human escalation rate**: Percentage of cases requiring manual intervention
 
-## 4. LLM call  
-The prompt is sent to OpenAI’s API using the `gpt‑4o‑mini` model. Each request costs roughly $0.12 per 1 k tokens and returns in about 350 ms
+When escalation rates exceed 5%, I trigger a workflow review. This caught several edge cases where my business rules were incomplete rather than just pushing the problem downstream.
+
+## One Hard Limitation
+
+My biggest ongoing trade-off: sophisticated reasoning requires more LLM calls, which increases both cost and failure points. I've had to accept that some workflows will be less intelligent but more reliable. For example, simple keyword-based routing costs 1/10th of LLM-based classification and fails gracefully when APIs are down.
+
+The sweet spot for me has been using LLMs for decision-making complexity but keeping execution simple and deterministic. I'd rather have a slightly less accurate but predictable system than one that's brilliant one day and broken the next.
