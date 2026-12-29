@@ -1,38 +1,39 @@
 # AI workflows
 
-# Streamlining Creation: A Practitioner’s Guide to AI Workflows
+# AI Workflows That Run My Online Earnings
 
-When I first integrated generative tools into my daily routine, the promise was seductive: instant content, zero effort, a magic button for productivity. What I actually got was a chaotic cascade of half-finished drafts, inconsistent tones, and a sinking feeling that I was outsourcing my own creative muscle. The turning point came when I stopped treating AI as a replacement and started treating it as a structured partner. Here is the workflow I use to ensure that technology amplifies my voice rather than erasing it.
+I run a small content operation that brings in about $4,000 a month, and most of the production happens through AI workflows I built myself. I do not write every draft from scratch anymore. I build pipelines that move a topic from idea to published article with minimal manual intervention.
 
-### The Setup: Defining the “Brief”
+Here is the exact setup.
 
-Before I open any interface, I spend five minutes defining the scope. This isn’t a vague prompt like “write about marketing”; it is a structured brief that acts as a guardrail.
+## The tools I use
 
-*   **Objective:** One sentence on the desired outcome.
-*   **Target Audience:** A specific persona (e.g., “busy small business owners who value authenticity over jargon”).
-*   **Tone Constraints:** I write out three adjectives that define the voice (e.g., “conversational, data-driven, optimistic”).
-*   **Deliverable:** Exact format (newsletter, outline, social caption).
+- Perplexity for research and source gathering  
+- Claude for long-form drafting  
+- Make (formerly Integromat) for connecting apps and moving files  
+- Notion for tracking jobs and client feedback  
+- Google Docs for final client delivery  
 
-This step takes discipline, but it prevents the “blank page” paralysis that happens when the AI tries to guess what you want.
+I pay roughly $60 a month across these subscriptions. That is my entire software overhead.
 
-### The First Pass: Drafting with Constraints
+## The workflow, step by step
 
-I use a two-model approach for the initial draft. First, I use a high-capacity model to generate a rough skeleton—the main headings and the core arguments. I keep the prompt concise and rely on the brief defined above.
+**Step 1: Intake.** A client sends me a topic and a target word count through a Typeform. The response lands in a Notion database I use as my job board.
 
-Immediately after, I switch to a different model known for tighter prose and fewer hallucinations to flesh out each section. I don’t accept the first output; I ask the second model to rewrite the first model’s sections using the specific tone constraints I set. This cross-pollination catches inconsistencies early.
+**Step 2: Research.** I open Perplexity, paste the topic, and ask it to return five verifiable sources with quotes. I copy the best three into a research note.
 
-### The Human Edit: Where the Value Lies
+**Step 3: Outline.** I feed the research note into Claude with a prompt that asks for a blog outline with H2 headings, a target reading level of eighth grade, and a specific tone instruction based on the client’s brand voice.
 
-This is the non-negotiable phase. I read the AI-generated text on a screen, not in a chat interface, to force a critical eye. My editing process follows three rules:
+**Step 4: Drafting.** I paste the approved outline back into Claude and generate the full draft in sections—introduction, body, conclusion—so the model does not lose coherence at longer lengths.
 
-1.  **Fact-Check:** I verify every statistic and proper noun. AI models are confident but not infallible.
-2.  **Voice Alignment:** I highlight sentences that feel “generic” and rewrite them using my own experiences. I insert specific anecdotes or concrete data points that only a human practitioner would know.
-3.  **Structure Flow:** I move paragraphs around. AI often organizes logically but not necessarily rhetorically. I ensure the narrative arc feels natural.
+**Step 5: Routing.** Make watches my Notion database. When I mark a draft as “ready for review,” it automatically creates a Google Doc, pastes the text, and emails the client a shareable link.
 
-### A Honest Trade-Off
+**Step 6: Payment.** The client replies with approval. I send an invoice through Stripe, and the money hits my account within two business days.
 
-The trade-off of this workflow is time. It is slower than a single “write for me” prompt. However, the trade-off is quality and ownership. By the time I publish, the piece reflects my expertise and perspective, not a generic synthesis of internet text. I retain control, and the reader gets content that feels authentic rather than automated.
+I process about ten articles per week using this loop. My active time per article is roughly twenty minutes—mostly fact-checking and light editing. The rest is handled by the pipeline.
 
----
+## The honest limitation
 
-*If you are looking to integrate AI without losing your creative edge, start by defining your brief before you type your first prompt. It is the simplest step that yields the biggest returns in consistency.*
+The trade-off is quality drift. AI drafts tend to flatten voice and repeat phrases if I do not intervene, so I spend those twenty minutes adding client-specific examples and cutting generic transitions. If I skip that step, clients notice within two revisions, and the time I saved on drafting gets eaten up by edits.
+
+Build the workflow once, tune the prompts, and the system keeps running while you focus on the parts that actually require human judgment.
