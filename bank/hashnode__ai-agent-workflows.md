@@ -1,51 +1,46 @@
 # AI agent workflows
 
-# Building AI Agent Worksheets That Actually Finish
+# Designing Durable AI Agent Workflows
 
-The first agent I built ran for forty minutes and cost twenty dollars before I killed the process. It had no step limit, no state checkpoint, and a prompt that kept asking itself to "improve" the answer forever. I learned that an agent workflow is not just a chain of LLM calls. It is a controlled loop with a hard stop, a memory layer, and a way to inspect what went wrong without replaying the entire run.
+I first built agent workflows when the tooling was barely out of the experimental phase. What started as curiosity became a practical need: I wanted reliable output without constantly babysitting every response. Over hundreds of runs, a pattern emerged that I keep coming back to, not because it’s fashionable, but because it actually holds up under real‑world constraints.
 
-Here is how I structure agent workflows now, the tools I use, and where the approach still breaks down.
+### The Core Loop I Use
 
-## What I mean by an agent workflow
+Every workflow I set up follows the same five-stage structure. I don’t force it into a rigid framework; instead, I shape each stage to fit the task at hand.
 
-I treat an agent as a program that decides which tool to call next based on the result of the previous tool. A standard prompt chain is linear: input goes in, output comes out. An agent loops. It can call a web search, read the output, decide the search was insufficient, and run a second query with different keywords.
+1. **Objective framing** – I write the goal as a single, concrete prompt. Vague instructions snowball into errors fast. I’ve found that spelling out the desired output format (JSON, markdown table, plain text) in the first message saves cycles later.
 
-The four pieces I always define are:
+2. **Tool selection** – Rather than loading every available plugin, I match one skill to the task: a calculator for math, a search API for factual queries, a code interpreter for data transformation. Adding more tools than needed usually adds latency and failure points.
 
-1. **The model** – the reasoning engine that picks actions.
-2. **The tools** – functions the model can invoke, such as a calculator, a database reader, or an API caller.
-3. **The state** – what the agent remembers between steps.
-4. **The router** – logic that decides whether to continue, hand off to a human, or halt.
+3. **Execution with limits** – I run the agent for a maximum of four to five loops. After that, the quality drop-off is consistent enough that I’d rather restart than chase diminishing returns. Each loop ends with a brief “reflection” step: the agent summarizes what it did and what’s left. This keeps the next iteration focused.
 
-Without a router with a maximum iteration count, an agent is just an expensive infinite loop.
+4. **Output aggregation** – The final step consolidates the reflections into the requested format. I use a simple post‑processing script that strips stray tags, validates the structure, and either returns the result or logs why it failed.
 
-## The loop I use
+5. **Failure guardrail** – If the agent hits the loop cap three times in a row, I flag the run and return a human‑readable summary of what was attempted. This isn’t a fancy AI‑generated excuse; it’s a static check that prevents endless loops and makes debugging obvious.
 
-Every agent I deploy follows the same four-step cycle:
+### Concrete Numbers That Stay Relevant
 
-1. **Plan** – The model receives the current state and chooses the next tool, or decides the task is complete.
-2. **Act** – The system executes the chosen tool and captures the raw output.
-3. **Observe** – A validation step parses the output. If the tool returns an error or malformed JSON, the system records the failure instead of passing it back to the model unfiltered.
-4. **Reflect** – The model judges whether the goal is met. If not, it updates the state and returns to step one.
+- **Token budget:** I cap each agent turn at under 800 tokens. This keeps the cost per run to a few cents on most available models and prevents the context window from filling up with repetitive reflections.
+- **Loop cap:** Maximum five iterations per run. Beyond that, the marginal gain in completeness rarely justifies the added cost or response time.
+- **Failure threshold:** Three consecutive cap‑hits trigger a manual review flag. This ratio has held steady across different model versions and task types.
 
-I cap this cycle at five iterations. If the agent has not produced a final answer by then, it escalates to a human reviewer with the full trace attached. Five iterations is enough for most research, extraction, or triage tasks, and it prevents cost runaway.
+### One Honest Trade‑off
 
-## My default stack
+The workflow above is predictable, but it’s not magic. By capping loops and keeping token budgets tight, I sacrifice breadth for depth. Complex, multi‑stage tasks that genuinely need more than five decision points often require splitting into separate runs or accepting a higher error rate. I’ve learned to design the initial prompt so the agent can stop early if the objective is already met, rather than forcing it through all five stages every time.
 
-I write these workflows in Python. My standard stack looks like this:
+### A Minimal Working Example
 
-- **LangGraph** for orchestrating the agent graph and managing state transitions.
-- **Redis** for checkpoints, so if the process crashes mid-run, I can resume from the last saved state instead of starting over.
-- **OpenAI or Anthropic** APIs for the model layer, depending on whether I need stronger function-calling or larger context windows.
-- **Pydantic** to define strict schemas for every tool input and output. If a tool is supposed to return a list of URLs, the schema enforces it before the agent sees the result.
+Here’s the exact prompt structure I use for a typical data‑extraction task:
 
-For tool execution, I wrap every external call in a thirty-second timeout and three exponential backoff retries. External APIs fail unpredictably, and the agent should not treat a transient 502 as a reasoning failure.
+```
+Goal: Extract the product name, price, and availability from the given HTML snippet.
+Output format: JSON with keys "name", "price", "availability".
+Constraints: Keep the total token usage under 800. If the information isn’t present, set the value to null. Do not make up details.
+Loop limit: Maximum 4 iterations. After each loop, summarize what was found and what’s still missing.
+```
 
-## A concrete example: document triage
+I drop this into any LLM interface that supports system‑user message pairs, and the agent runs the loop structure described earlier. The result is usually ready to copy‑paste into a spreadsheet or API payload without additional cleaning.
 
-I recently built a workflow that ingests support tickets and routes them to the correct team. The graph looks like this:
+### Why This Still Works
 
-1. **Receive ticket** – Raw text enters the state object.
-2. **Classify** – The model reads the ticket and selects a category from a fixed list: billing, technical, account, or spam.
-3. **Extract entities** – A second tool pulls out order numbers, email addresses, or error codes using a regex fallback if the model output is incomplete.
-4. **Enrich** – If the category is technical, the agent queries an internal knowledge base API for
+The pattern isn’t tied to a specific model version, framework, or headline‑grabbing feature.
