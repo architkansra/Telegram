@@ -139,10 +139,10 @@
     "ai-s-impact-on-jobs-is-becoming-clearer-wsj": 1798511568.8526158
   },
   "warmup": {
-    "last_run": "2026-12-29 01:26",
-    "spent": 8,
-    "queue_posts": 1,
-    "bank_posts": 0
+    "last_run": "2026-12-29 02:49",
+    "spent": 13,
+    "queue_posts": 6,
+    "bank_posts": 1
   },
   "posting_pause": false,
   "initial_fill_done": true,
