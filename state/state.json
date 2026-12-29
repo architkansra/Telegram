@@ -47,14 +47,15 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798483110.749613
   },
-  "last_commit": "afb1e7b0b816e1c0a25933f4128641efe1c7ac7d",
+  "last_commit": "7d7c74394b87dac1c201bd523d7bbc3e8b247ea1",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "A Telegram bot that auto-generates and sells Canva templates for local Indian bu",
     "until": 1798528889.7094228,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode"
+      "hashnode",
+      "nostr"
     ]
   },
   "topic_blocklist": {
@@ -397,10 +398,10 @@
       "article": "2026-12-29T00:42:31Z"
     }
   },
-  "heartbeat": 1798504857.6679652,
+  "heartbeat": 1798507577.2607331,
   "pending_reminders": {},
   "retry_after": {
-    "nostr": 1798426422.2390897,
+    "nostr": 1798508342.122836,
     "bluesky": 1798417112.8035438,
     "telegram_channel": 1798257903.694978,
     "hashnode": 1798294955.276434,
