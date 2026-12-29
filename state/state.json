@@ -51,11 +51,12 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "A Telegram bot that auto-generates and sells Canva templates for local Indian bu",
-    "until": 1798528889.7094228,
+    "until": 0,
     "started_by": "hashnode",
     "used_by": [
       "hashnode",
-      "nostr"
+      "nostr",
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -138,7 +139,8 @@
     "an-ai-agent-that-monitors-craigslist-free-listings-in-your-c": 1798504695.6283278,
     "ai-weds-ai-or-what-happens-if-ai-forgets-its-tasks-businessl": 1798505044.7749145,
     "how-to-use-saanchit-agents-to-automate-local-service-booking": 1798505297.4360359,
-    "online-earning-basics": 1798507017.886222
+    "online-earning-basics": 1798507017.886222,
+    "a-telegram-bot-that-auto-generates-and-sells-canva-templates": 1798508913.5639935
   },
   "warmup": {
     "last_run": "2026-12-29 01:26",
