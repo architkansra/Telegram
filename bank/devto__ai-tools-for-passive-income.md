@@ -1,53 +1,46 @@
 # AI tools for passive income
 
-# Building Passive Income with AI: My Actual Workflow
+# Building an AI-Assisted Niche Site for Passive Income
 
-I started using AI tools to remove the production bottleneck from my side projects. The goal was not to replace my day job overnight. It was to build digital assets that earn money while I sleep. After testing several stacks, I have three streams that consistently cover my hosting and software costs, with some left over.
+I run a small content site in the home-organization niche that earns money through affiliate links and a $29 digital guide. The content is drafted by AI, edited by me, and published on a schedule that requires about four hours of maintenance per week. It is not fully passive—nothing is—but it is the closest thing I have built to a system that runs while I sleep.
 
-## 1. Niche Content Sites
+## The Stack I Use
 
-I run a small network of informational websites. Each site covers a narrow topic—specific power tools, indoor plant care, and personal finance for freelancers. I use an AI writing assistant to draft articles, then I rewrite the introduction, add my own photos, and fact-check every claim before publishing.
+I chose tools I already understood so I would not spend weeks learning new infrastructure.
 
-My workflow per article:
+- **Next.js** with Tailwind CSS for the frontend
+- **Vercel** for hosting and edge functions
+- **Supabase** for the PostgreSQL database and user authentication
+- **OpenAI API** (GPT-4o) for article drafting
+- **Make.com** for workflow automation between the CMS and email platform
+- **ConvertKit** for the newsletter and paid-product delivery
+- **Stripe** for checkout on the digital guide
+- **Cloudflare** for DNS and caching
 
-1. Find a long-tail keyword with low competition using a free keyword tool.
-2. Prompt the AI for an outline and a 1,200-word draft.
-3. Spend 30 to 45 minutes editing for voice, accuracy, and formatting.
-4. Publish and add two affiliate links where they fit naturally.
+Total monthly tooling cost sits around $45, not including my time.
 
-I publish four articles per week across the network. Each article takes roughly one hour end-to-end. Once an article ranks and starts getting traffic, it earns through display ads and affiliate commissions with no further work from me. The network currently averages about $180 per month. Individual articles earn anywhere from $2 to $40 monthly, depending on the topic and season.
+## How the Content Pipeline Works
 
-## 2. Digital Downloads
+I do not let AI publish unsupervised. My workflow looks like this:
 
-I sell PDF checklists, budget templates, and Notion workspaces on a digital marketplace. AI helps me outline the product, write the copy, and generate the marketing description. I design the actual files in Canva and export them as PDFs.
+1. **Topic selection.** I maintain a spreadsheet of 120 keyword clusters in the home-organization niche. I pick clusters with informational intent and commercial affiliate potential, such as "closet organization systems" or "pantry storage containers."
+2. **Outline generation.** I feed the keyword into a prompt I wrote that asks for an H1, H2s, a target word count of 1,200 to 1,500 words, and three internal linking opportunities to existing articles.
+3. **Drafting.** I call the OpenAI API from a small Node.js script. The script inserts the outline, requests section-by-section output, and saves the raw Markdown to Supabase.
+4. **Human editing.** I read every draft, rewrite the introduction, add at least two original photos I took myself, insert affiliate links, and verify product prices. This usually takes 20 to 30 minutes per article.
+5. **Publishing.** A Make.com scenario watches Supabase for rows marked "ready," pushes the Markdown to my Next.js CMS, triggers a build on Vercel, and adds the subscriber to a ConvertKit sequence.
 
-The process:
+I publish two articles per week. At roughly $0.015 per 1,000 tokens, my API spend for content generation is under $40 per month.
 
-1. Use AI to list the most common problems in a niche.
-2. Turn the top five problems into a checklist or template structure.
-3. Draft the copy and sales page text with AI, then edit for clarity.
-4. Design the cover and interior pages.
-5. Upload the file and set up automatic delivery.
+## Monetization Setup
 
-My best-performing product is a freelancer tax checklist. It took about six hours to create from start to finish. It sells for $12, and I average 15 to 25 sales per month without running ads. That is roughly $180 to $300 monthly from a single asset I built once.
+The site has two revenue streams:
 
-## 3. Faceless Video Content
+**Affiliate links.** Each article contains three to five affiliate links to home-organization products. I use Amazon Associates and two niche affiliate programs for storage furniture. Commission rates vary from 3% to 8% depending on the category.
 
-I run a YouTube channel that explains software tutorials using screen recordings and AI-generated voiceovers. I do not appear on camera. The AI writes the script based on common search queries, and I record my screen while walking through the steps.
+**Digital guide.** I wrote a 42-page PDF titled *The Small-Space Organization System*. It sells for $29. I promote it through a popup on high-traffic articles and through a five-email welcome sequence for new newsletter subscribers.
 
-Steps per video:
+## Concrete Numbers
 
-1. Research a tutorial topic people search for.
-2. Have AI write a script under 600 words.
-3. Record the screen and sync the AI voiceover.
-4. Edit in a basic video editor and upload.
+Over the last twelve months, the site averaged roughly 45,000 visitors per month. Newsletter signups convert at about 1.8% of traffic. Of those subscribers, roughly 2.5% purchase the $29 guide within the first 90 days. Affiliate revenue averages about $520 per month, and the digital guide adds another $600 to $900 per month. Combined, the site produces between $1,100 and $1,400 monthly before taxes.
 
-Each video takes about three hours to produce. Once uploaded, it earns through ad revenue and affiliate links in the description. Older videos continue earning long after publication. My library of 40 videos brings in roughly $90 to $140 per month, depending on CPM rates and traffic.
-
-## The Trade-Off
-
-The honest limitation is that passive income from AI is front-loaded with work. You must build the asset, optimize it, and wait for traffic or sales to accumulate. AI speeds up production, but it does not remove the need for quality control. If you publish low-effort AI content without editing, it will not rank, convert, or sustain earnings. The tools handle the draft; you still own the result.
-
-## What I Would Do Next
-
-If I were starting over, I would pick one channel—either written content or digital products—and publish ten assets before expanding. I would track earnings per asset in a spreadsheet and double down on whatever performs best
+My time investment is approximately 16 hours per month: eight hours editing, four hours on SEO maintenance, and four hours answering support emails
