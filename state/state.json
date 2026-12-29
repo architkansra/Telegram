@@ -50,12 +50,11 @@
   "last_commit": "7d7c74394b87dac1c201bd523d7bbc3e8b247ea1",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Can NGOs Without Technical Expertise Apply for AI Grants? - fundsforNGOs",
-    "until": 0,
+    "topic": "Edge AI Wearables: Key Trends and Expectations from CES 2027 - Counterpoint Research",
+    "until": 1798537021.9643352,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode",
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
