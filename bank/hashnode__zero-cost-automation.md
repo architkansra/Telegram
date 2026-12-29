@@ -1,59 +1,55 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: How I Run Workflows Without Paying a Monthly Fee
+# The $0 Automation Stack That Replaced Six Hours of Recurring Work
 
-I stopped paying for automation when my monthly bill reached $29 for a workflow that took five seconds to run. The task was simple: take a form submission, add a row to a spreadsheet, and send me a message. I rebuilt the same pipeline for zero dollars using tools I already had access to, and it has run unattended for months.
+I run a small content operation with no budget for tools. Every dollar goes to writing, so automation had to cost nothing or it wasn't happening. Over a few weekends I built a stack that now handles the boring middle of my workflow — the parts between "idea exists" and "published post" — and it runs on free tiers and self-hosted open source. Here is exactly what I used, what it does, and where it breaks.
 
-Here is the exact stack I use, the steps I followed, and the one trade-off I accept.
+## The constraint that shaped everything
 
-## The tools I actually use
+No budget means no Zapier Pro, no Make, no paid API keys at scale. It also means no managed hosting bills. The honest truth: free tiers are generous but they come with ceilings, and those ceilings become the design constraint. I stopped trying to automate everything and instead picked the three tasks that ate the most time:
 
-I do not rely on a single paid SaaS platform. Instead, I combine free-tier services and self-hosted software so no single vendor can charge me later.
+1. Turning a finished draft into a scheduled social post.
+2. Logging every published URL into a single spreadsheet with metadata.
+3. Pinging me when a client link goes down.
 
-- **n8n** (self-hosted): A visual workflow engine. I run it on an old laptop at home using Docker. No subscription, no task limits, no credit card required.
-- **Google Apps Script**: Free with any Google account. I use it for lightweight triggers inside Google Sheets and Gmail.
-- **GitHub Actions**: Free for public repositories, and included in the free minute allowance for private ones. I use it for scheduled scripts that run on GitHub's servers, not mine.
-- **Telegram Bot API**: Completely free. I use it for notifications instead of paying for SMS or Slack's paid tiers.
-- **cron**: Built into Linux and macOS. I use it for local scripts that need to run on a schedule.
+Those three alone were roughly six hours a week of copy-paste. Automating them was the whole goal.
 
-## A complete workflow: form to spreadsheet to message
+## The stack
 
-This is the first automation I moved off a paid platform. It captures website form submissions, logs them, and alerts me.
+- **n8n (self-hosted)** — the orchestrator. Open source, runs in Docker. Free forever because I host it myself.
+- **Oracle Cloud Always Free tier** — one ARM instance with 4 OCPUs and 24 GB RAM at no cost. That is where n8n lives. I have never hit the ceiling.
+- **Google Sheets API** — free, used as the database and audit log.
+- **Telegram Bot API** — free, used as the notification channel.
+- **GitHub Actions** — free for public repos and generous for private ones. Used for the uptime checks.
+- **Python 3 with requests and BeautifulSoup** — does the actual scraping and link checking.
 
-### Step 1: Run n8n locally
+Total monthly cost: zero. Total setup time: about fourteen hours across two weekends, most of it fighting Docker networking on the ARM box.
 
-I installed Docker on the laptop, then pulled and started n8n:
+## Workflow one: draft to scheduled post
 
-```bash
-docker run -it --rm --name n8n -p 5678:5678 \
-  -v ~/.n8n:/home/node/.n8n \
-  n8nio/n8n
-```
+When a draft is marked ready in my Notion database, an n8n webhook fires. The workflow does four things:
 
-The workflow editor opens at `localhost:5678`. Because it is running on my own hardware, there are no execution limits.
+1. Pulls the title, excerpt, and canonical URL from Notion via the Notion API.
+2. Generates a short social copy variant using a templated prompt sent to a free LLM endpoint (I use a self-hosted Ollama model on the same Oracle instance).
+3. Schedules the post through a free-tier social scheduler's API.
+4. Writes a row to Google Sheets with status "scheduled" and a timestamp.
 
-### Step 2: Build the workflow
+The Ollama part is the fragile one. On a 4-core ARM box, a 7B model generates a social copy variant in about twelve seconds. That is acceptable for a single post and painful for bulk. I keep it to one variant per post and accept that quality ceiling.
 
-I created a new workflow with three nodes:
+## Workflow two: the audit log
 
-1. **Webhook** – Generates a unique URL (for example, `https://my-domain.com/webhook/form-submit`). I point my website's contact form to this URL.
-2. **Google Sheets** – Appends a row to a spreadsheet. I authenticated using a Google service account, downloaded the JSON key, and shared the target spreadsheet with the service account's email address.
-3. **Telegram** – Sends me a message with the submission details. I created a bot through @BotFather, copied the API token, and pasted my chat ID into the node.
+Every time something publishes — blog, newsletter, social — n8n appends a row to a Google Sheet. Columns: title, URL, channel, publish date, word count, tags. This took one afternoon to build and is the single highest-value piece of the stack. Before this, I kept URLs in a notes app and lost track of roughly one in five.
 
-The entire build took about 45 minutes the first time. Subsequent workflows using the same nodes take under ten minutes.
+The Sheets API free quota is 60 requests per minute per user. My volume is well under that. If I ever scale past it, the fix is batching writes every fifteen minutes instead of per event.
 
-### Step 3: Make it reachable from the internet
+## Workflow three: link monitoring
 
-Since the laptop is behind a home router, I set up a tunnel so the webhook URL is public. I use Cloudflare Tunnel (free tier) to forward a subdomain to `localhost:5678`. No open ports on my router, no static IP required.
+A GitHub Actions cron runs every six hours. It reads the URL column from the Google Sheet via the Sheets API, checks each URL with a HEAD request, and opens a GitHub issue if any return non-200. A second n8n workflow watches that repo's issues and forwards new ones to Telegram.
 
-### Step 4: Test and leave it
+Six-hour cadence is a deliberate trade-off. Daily would be nicer, but GitHub Actions minutes on private repos are limited, and the free tier is roughly 2,000 minutes per month. Six-hourly checks on about 120 URLs cost me around 180 minutes a month. Daily would push past 700.
 
-I submitted a test entry through the form. The row appeared in Google Sheets within two seconds, and my phone buzzed with the Telegram message. I left the laptop plugged in and running. It processes roughly 200 submissions per month at zero cost.
+## The honest limitation
 
-## Other zero-cost automations I run
+The whole stack depends on free tiers not changing their terms. Oracle has not touched Always Free yet, but there is no contract. Google has tightened Sheets quotas before. GitHub has adjusted Actions minutes. n8n's free self-hosted edition is stable, but the hosted version's pricing has shifted. If any of these change, a piece of the stack breaks and I either rebuild or pay.
 
-Not everything needs a visual workflow engine. For simpler tasks, I use scripts.
-
-**Daily export with GitHub Actions**
-
-I have a Python script that pulls data from an API and saves a CSV to a repository. It runs every
+The second limitation is maintenance. Self-hosted means I am the on-call engineer. In the last three months, n8n failed to start after a Docker update, the Oracle instance ran out of disk space from unrotated logs, and a Telegram token expired silently for four days. Each took under an hour to fix, but they did not
