@@ -59,11 +59,7 @@
     ]
   },
   "topic_blocklist": {
-    "what-we-now-do-with-ai-forbes": 1798487965.2072945,
-    "anthropic-is-stealing-researchers-work-and-banning-their-acc": 1798488237.2786183,
     "ai-is-making-recruiters-return-to-old-talent-hunting-ways-th": 1798489238.8601236,
-    "us-launches-airstrikes-on-cuba": 1798488585.7540624,
-    "marketing-technology-is-ready-for-agents-marketing-organizat": 1798488916.081745,
     "scientists-found-the-missing-nutrients-bees-need-boosting-co": 1798489621.6270883,
     "draft-law-sets-out-ai-growth-provisions-china-daily": 1798490322.8571513,
     "major-breach-of-ansible-s-official-registry": 1798490603.5425951,
@@ -122,7 +118,8 @@
     "google-says-attacker-stole-code-of-gemini-ai-models-in-cyber": 1798570789.0049224,
     "niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how": 1798571182.4902809,
     "unauthorized-exfiltration-from-a-testing-environment": 1798573847.4740515,
-    "i-m-starting-to-feel-like-i-need-a-lawyer-present-when-talki": 1798574188.531892
+    "i-m-starting-to-feel-like-i-need-a-lawyer-present-when-talki": 1798574188.531892,
+    "google-system-breached-by-hacker-who-stole-gemini-ai-code-bl": 1798575457.9772131
   },
   "warmup": {
     "last_run": "2026-12-29 19:58",
