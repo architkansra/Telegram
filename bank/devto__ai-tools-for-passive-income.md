@@ -1,51 +1,48 @@
 # AI tools for passive income
 
-# Building a Small Passive-Income Stream with AI Tools
+# How I Use AI Tools to Build Small Passive Income Streams
 
-I run a small portfolio of digital products: niche content sites, a couple of micro SaaS tools, and audio versions of written guides. None of them replaced my day job, but together they generate a few hundred dollars a month with minimal weekly upkeep. AI tools are the reason I can manage that volume without hiring help.
+I spend about four hours a week maintaining three AI-assisted digital products. They are not fully passive—they required upfront work and still need occasional upkeep—but they generate revenue while I sleep. Here is the exact stack, workflow, and numbers I use.
 
-Here is how I actually use them, what I charge, and where the work still lands on me.
+## The tools in my stack
 
-## 1. Drafting niche-site articles
+I use four tools consistently. I do not switch tools often because changing platforms costs more time than it saves.
 
-I operate a content site in a narrow technical niche. Instead of writing every article from scratch, I use a large-language-model API to generate structured first drafts. I feed it a keyword, an audience profile, and a required outline, then ask for a 1,200-word draft with specific section headers.
+- **Copy.ai** for first drafts of blog posts, product descriptions, and email sequences.
+- **Midjourney** for cover art, thumbnails, and simple illustrations.
+- **ElevenLabs** for converting written guides into short audio products.
+- **Gumroad** for hosting files, processing payments, and delivering downloads automatically.
 
-The raw output is usable but flat. My rule is that no AI paragraph hits the public site without a human rewrite pass. I verify every code snippet, replace generic examples with real ones, and rewrite the introduction so it sounds like me.
+## My production workflow
 
-Time breakdown per article:
-- AI draft generation: 10 minutes
-- Human edit and fact-check: 45 to 60 minutes
-- Publishing and formatting: 15 minutes
+I follow the same six steps for every product.
 
-Before I added this step, a single article took me roughly three hours. Now I publish two to three articles per week instead of one. At an average RPM of $18, that extra volume translates to an additional $120 to $200 per month in ad revenue.
+**Step 1: Pick a narrow topic.**  
+I avoid broad subjects like "productivity" or "fitness." Instead, I choose something specific, such as "Notion systems for freelance writers" or "meal-prep templates for shift workers." Narrow topics have less competition and easier SEO.
 
-## 2. Turning text into audio
+**Step 2: Generate titles and outlines with AI.**  
+I ask Copy.ai for 15 potential titles and a detailed outline for the best one. I select three to five angles that feel useful and discard the rest.
 
-I use a voice-generation API to create audio versions of my longest guides. I paste the final edited text, select a neutral voice, and render an MP3. I embed the player at the top of the article and also upload the file to a podcast host that distributes to Spotify and Apple Podcasts.
+**Step 3: Draft and heavily edit.**  
+I let the AI write a rough draft, then I rewrite nearly every paragraph. Raw AI output sounds generic and often contains subtle inaccuracies. My rule is: if I would not put my name on it as-is, it does not get published.
 
-Cost is roughly $0.30 per finished minute. A 12-minute guide costs under $4 to produce. I do not run ads on the audio feed; instead, I include a single call-to-action at the end pointing to a paid template or tool. Conversion is low—about 1 percent—but because the audio is evergreen, a single guide can sell copies for months without further effort.
+**Step 4: Create visual assets.**  
+I use Midjourney to generate a cover image and two or three interior graphics. I keep the style consistent across products so they look like they belong to the same brand.
 
-## 3. Building micro SaaS tools with coding assistants
+**Step 5: Bundle and record audio.**  
+I export the written guide as a PDF. I also record a 15- to 20-minute audio version using ElevenLabs, reading the edited script myself or using a clean synthetic voice. Buyers seem to pay slightly more when audio is included.
 
-I built a small browser-based utility that converts and compresses PDF files. I used a coding assistant to write the frontend JavaScript and the backend route handlers, then hosted it on a static platform with a serverless function.
+**Step 6: List and automate delivery.**  
+I upload the PDF and audio file to Gumroad, write a plain-language sales page, and set a price. Gumroad handles file delivery and tax collection, so I do not manually email anything after a sale.
 
-The tool does one thing well. I charge $8 per month for unlimited use, or $40 for a lifetime license. It is listed on Gumroad, and Stripe handles the recurring billing.
+## What the numbers look like
 
-Setup steps I followed:
-1. Wrote a one-page spec describing inputs, outputs, and limits.
-2. Generated the core logic with a coding assistant.
-3. Rewrote all error handling myself; AI tends to swallow exceptions.
-4. Deployed to a static host with a custom domain.
-5. Connected Gumroad for license key delivery.
+I currently have seven products live. Each one earns between $12 and $60 per month, depending on the niche and how well it ranks in search. Across all of them, I average roughly $220 per month.
 
-Monthly maintenance is about two hours: checking logs, updating dependencies, and answering support emails. The AI wrote roughly 60 percent of the initial code, but I wrote 100 percent of the billing integration and the refund logic.
+Building one product takes me about six hours spread over two days. After launch, I spend roughly 30 minutes per month checking sales, answering customer questions, and refreshing outdated links.
 
-## 4. Automating delivery with no-code glue
+I price most products between $9 and $19. At that price point, I do not need thousands of visitors to make meaningful money; I need a small number of the right visitors.
 
-When a customer buys a template or tool, I use an automation platform to move data between services without writing custom scripts.
+## The honest limitation
 
-The flow looks like this:
-- Stripe payment succeeds → create a row in Airtable
-- Airtable row created → send a welcome email with the download link
-- Airtable row created → add the customer to a ConvertKit sequence
-- Airtable row created → post a notification to a private Slack channel
+AI tools speed up production, but they do not remove the need for judgment. If you publish AI-generated content without editing, it reads like filler and customers refund it. I spend as much time editing and fact-checking as I do drafting, which means the "passive" income is really "front-loaded active income with light maintenance." The system works, but it is not a set-it-and-forget-it machine.
