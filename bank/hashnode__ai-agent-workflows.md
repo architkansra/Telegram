@@ -1,55 +1,50 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: A Practical Framework
+# How I Build AI Agent Workflows That Actually Run
 
-I spent three months automating a client intake process with AI agents. The first version cost $400 in API calls and sent one duplicate invoice. The second version runs for under $12 per month and handles eighty percent of incoming requests without human touch. Here is how I structure agent workflows so they stay deterministic enough to trust.
+I spent three months debugging an agent that kept rewriting the same paragraph forever. It had access to a search tool, a document editor, and a critique prompt. The loop never closed because the critic always found something to fix. That failure taught me how to design agent workflows with hard boundaries instead of hoping the model figures it out.
 
-## What I mean by an agent workflow
+## What I mean by agent workflow
 
-An AI agent workflow is not just a chatbot with a fancy prompt. It is a sequence where a model decides which tool to call, executes that tool, observes the result, and decides whether to continue or stop. The workflow layer wraps that loop in guardrails: state storage, retry logic, human approval gates, and cost limits.
+To me, an agent workflow is a directed graph. Each node is an LLM call with a specific job—planning, searching, writing, reviewing—and each edge is a rule that decides what happens next. The LLM does not roam freely. It moves through states I define, and it stops when I tell it to stop.
 
-Without those guardrails, an agent becomes expensive and unpredictable. With them, it becomes infrastructure.
+The core pieces I always include:
 
-## The four-stage loop I use
+- **State**: A shared object that carries context between nodes. In my setup, this is usually a JSON blob with fields like `draft`, `research_notes`, `review_feedback`, and `iteration_count`.
+- **Tools**: Functions the agent can call, such as web search, database lookup, or file write. I keep the list short—three to five tools maximum—because every extra tool increases the chance of a bad tool call.
+- **Orchestration**: The logic that routes execution. I use LangGraph for this, but the pattern works in CrewAI or plain Python with a state machine.
 
-Every agent workflow I build follows four stages:
+## My standard stack
 
-**Trigger.** Where the work starts. I use webhooks, email inbound, cron schedules, or Slack mentions. The trigger must be explicit; I never let an agent poll indefinitely without a budget cap.
+- **Language**: Python 3.11+
+- **Orchestration**: LangGraph (state graphs with checkpoints)
+- **Models**: One smaller, cheaper model for routing and formatting; one larger model for reasoning and writing. I set the planner temperature to 0.2 and the writer temperature to 0.7.
+- **Memory**: PostgreSQL for checkpoints so a paused workflow can resume exactly where it left off.
+- **Safety layer**: Redis for rate limiting per user, and a hard dollar cap per workflow run.
 
-**Context.** What the agent knows before acting. I load customer records, previous tickets, knowledge-base articles, and conversation history into the prompt. I keep context under 8,000 tokens to control cost and reduce hallucination.
+## A concrete workflow: research, write, review
 
-**Action.** What the agent can do. I limit each agent to three to five tools. Common tools in my stack include querying Postgres, creating records in Airtable, sending messages via Slack, and running Python code in a sandbox.
+Here is the exact graph I run for a content pipeline:
 
-**Review.** A checkpoint before irreversible actions. I route anything that writes to a database, sends an email to a customer, or processes a payment through a human approval step or a hard rule-based filter.
+1. **Planner node**: Takes a topic and returns a research plan with three search queries. Output goes into `research_notes`.
+2. **Search node**: Runs the queries in parallel, saves snippets to state. Max two rounds of search.
+3. **Writer node**: Produces a draft from `research_notes`. Temperature 0.7.
+4. **Reviewer node**: Checks the draft against a rubric (accuracy, tone, length). Returns pass/fail plus specific feedback.
+5. **Router edge**: If the reviewer passes, move to publish. If it fails and `iteration_count` is under 3, go back to the writer with feedback appended. If it fails at iteration 3, flag for human review and stop.
 
-## A concrete workflow: support ticket triage
+The recursion limit is set to 10. Without that, a bad reviewer prompt can burn through an API budget in minutes.
 
-This is a workflow I run in production. It ingests support tickets, categorizes them, and either drafts a response or escalates.
+## Guardrails that keep it from running away
 
-**Tools:** n8n for orchestration, OpenAI GPT-4 for reasoning, Pinecone for vector memory, Postgres for state, Slack for notifications, Gmail for sending.
+I never let an agent loop indefinitely. Every workflow has:
 
-**Steps:**
+- **Max iterations**: Usually 3 to 5 per task. After that, the workflow escalates to a human.
+- **Timeout per node**: 30 seconds. If an LLM call hangs, the graph fails fast instead of blocking forever.
+- **Tool call limit**: No more than 8 tool calls per run. This stops search agents from spiraling into infinite lookup loops.
+- **Cost cap**: I calculate an estimated cost per run and kill the graph if projected spend exceeds $0.50.
 
-1. A webhook receives a new ticket from Zendesk.
-2. n8n pulls the customer tier and the last three tickets from Postgres.
-3. The agent summarizes the ticket and queries Pinecone for similar resolved cases.
-4. If similarity confidence is above 0.85, the agent drafts a reply and saves it to a Gmail draft folder. If confidence is below 0.85, the ticket is flagged for human review in a Slack channel.
-5. A human clicks approve or edit in Slack. n8n sends the final message via Gmail and logs the resolution in Postgres.
+These limits mean some runs fail. That is acceptable. A failed run is cheaper than a runaway agent.
 
-The whole loop takes under fifteen seconds. The cost per ticket is roughly $0.04 in API calls.
+## The honest trade-off
 
-## Tools I actually use
-
-I do not chase every new framework. My stack has stayed stable for over a year:
-
-- **n8n:** Self-hosted workflow orchestration. It handles retries, webhooks, and branching logic better than writing glue code from scratch.
-- **LangChain:** Only for the agent reasoning layer. I use it to construct prompts and parse tool outputs, not to manage the entire workflow.
-- **Postgres:** State store. Every agent run writes a row with input, output, token count, and status.
-- **Pinecone:** Vector memory for semantic search over past tickets and documentation.
-- **Slack:** Human-in-the-loop channel for approvals and alerts.
-
-If I were starting today, I would consider CrewAI or AutoGen for multi-agent scenarios, but for single-agent linear workflows, n8n plus a reasoning model is enough.
-
-## One honest limitation
-
-Agents are
+The biggest trade-off is observability. Because the workflow is non-deterministic—two runs with the same input can take different paths—you cannot
