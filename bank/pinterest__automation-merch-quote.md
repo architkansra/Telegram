@@ -1,36 +1,43 @@
 # Automation merch quote
 
-# Crafting an Automation Merch Quote for Passive Income
+# Automate Your Merch Quotes to Scale Without Breaking a Sweat
 
-I start by brainstorming a short, punchy line that ties automation to earnings. Something like “Automation: Work Smarter, Earn More”. I keep the phrase under 10 words so it fits nicely on a t‑shirt or tote bag.
+I automated my merchandise quoting process using Zapier and Google Sheets after spending too many evenings calculating costs manually. Here's exactly what I built and how it works.
 
-**Step 1 – Choose a design tool**  
-I use Canva’s free version because it offers ready‑made templates and easy export options. I open a new custom size of 1080 × 1080 px, which matches the optimal Pinterest pin dimension.
+## The Setup That Actually Works
 
-**Step 2 – Pick fonts and colors**  
-For the main text I choose Montserrat Bold (size 80 pt) and for a subtitle I use Lora Italic (size 30 pt). My color palette consists of three shades: dark navy (#1A2B4C), soft teal (#5DA9A7), and off‑white (#F5F5F5). I apply the navy to the main phrase and the teal to the subtitle to create contrast.
+I created a Google Sheet with these columns:
+- Product ID
+- Base cost
+- Markup percentage
+- Shipping tier
+- Regional multiplier
 
-**Step 3 – Add visual elements**  
-I insert a simple line‑icon of a gear, placed to the left of the text. The gear is set to 40 % opacity so it supports the message without overwhelming it. I keep the background transparent so the design works on both light and dark merchandise.
+Using Zapier, I connected my e-commerce platform to update prices automatically whenever I change base costs. The system pulls current supplier rates from a separate sheet that I update weekly.
 
-**Step 4 – Export settings**  
-I export the file as a PNG with a resolution of 300 dpi. This ensures crisp printing on fabric and plastic items. I name the file “automation_quote.png” for easy reference.
+## Step-by-Step Automation Flow
 
-**Step 5 – Upload to a merch platform**  
-I log into Printful, create a new product (a unisex tee), and upload the PNG. I set the print area to 12 × 12 inches, which aligns with the 1080 × 1080 canvas. I choose a white shirt as the base color, which lets the navy and teal stand out.
+1. **Data entry**: I paste new product costs into the master spreadsheet each morning
+2. **Formula calculation**: Columns auto-calculate retail prices using `=BaseCost*Markup*ShippingMultiplier`
+3. **Platform sync**: Zapier pushes updated prices to Shopify every 4 hours
+4. **Exception handling**: Items over $50 trigger a Slack notification for manual review
 
-**Step 6 – Pricing and promotion**  
-I price the tee at $22. After Printful’s base cost of $12 and a 15 % platform fee, my net profit per sale is roughly $5. I schedule a pin on Pinterest using the same 1080 × 1080 image, adding the caption “Automation quote for creators – link in bio”.
+## Tools You'll Need
 
-**Concrete numbers I track**  
-- Design time: 25 minutes  
-- Font files: 2 (Montserrat, Lora)  
-- Color codes: 3 hex values  
-- Export DPI: 300  
-- Print area: 12 × 12 inches  
-- Cost per shirt: $12  
-- Sale price: $22  
-- Net profit: $5  
+- Google Sheets (free tier works fine)
+- Zapier (starts at $20/month for 1,000 tasks)
+- Your e-commerce platform's API access
+- Basic spreadsheet knowledge
 
-**One honest limitation**  
-The main trade‑off is speed versus uniqueness. Because I rely on a standard template and a limited font set, the quote can feel generic if many sellers use the same layout. To mitigate this, I occasionally swap the gear icon for a different automation‑related symbol, but that adds an extra 5‑minute step and may slow the overall workflow.
+The formula I use for standard products:
+```
+=ROUND(Base_Cost * 2.3 * VLOOKUP(Shipping_Zone, Shipping_Table, 2, FALSE), 2)
+```
+
+## One Trade-Off I've Learned
+
+My system doesn't account for promotional discounts or bundle pricing automatically. When I run sales, I still need to manually adjust those items. It's the price I pay for keeping the automation simple rather than building complex exception rules that could fail unpredictably.
+
+## Getting Started This Afternoon
+
+You can have basic automation running in under 2 hours. Start with 5 products, test the full cycle, then expand. The time savings compound quickly once you're not recalculating the same products weekly.
