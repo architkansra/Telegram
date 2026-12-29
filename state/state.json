@@ -33,7 +33,7 @@
     "telegram_channel": 1798570373.036889,
     "affiliate_deals": 1798570373.036889,
     "telegraph": 1798554989.5217311,
-    "stars_paid_media": 1798554989.5217311,
+    "stars_paid_media": 1798577904.2346616,
     "wordpress": 1798527741.6840703,
     "buttondown": 1798527741.6840703,
     "star_subscriptions": 1798516526.9205885,
@@ -47,20 +47,18 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798571533.8341064
   },
-  "last_commit": "faf6c3fdaba5190902c01f639e19b8dcc5f83174",
+  "last_commit": "25e03fe34436b00b14276299f20f8debb8e0f67b",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Anthropic removes Claude feature that silently scanned your devices",
-    "until": 1798598861.845162,
-    "started_by": "hashnode",
+    "topic": "Europe's Electricity, Live",
+    "until": 0,
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph",
+      "stars_paid_media"
     ]
   },
   "topic_blocklist": {
-    "major-breach-of-ansible-s-official-registry": 1798490603.5425951,
-    "a-spacex-odyssey-hacking-the-starlink-user-terminal": 1798490879.8280241,
-    "once-upon-a-time-in-hollywood": 1798491167.6516623,
     "over-400-comments-fixed-my-ai-audit-record-ai": 1798492267.946067,
     "trying-to-get-hired-while-ai-writes-the-code-codenewbie": 1798492812.8264928,
     "the-bizarre-wedding-where-ai-agents-kissed-danced-and-got-ba": 1798496303.030634,
@@ -117,7 +115,9 @@
     "i-m-starting-to-feel-like-i-need-a-lawyer-present-when-talki": 1798574188.531892,
     "google-system-breached-by-hacker-who-stole-gemini-ai-code-bl": 1798575457.9772131,
     "math-s-grand-unified-theory-may-be-partly-solved-thanks-to-a": 1798576122.298924,
-    "sony-updates-playstation-privacy-policy-with-ai-rules-users-": 1798576842.8562262
+    "sony-updates-playstation-privacy-policy-with-ai-rules-users-": 1798576842.8562262,
+    "anthropic-removes-claude-feature-that-silently-scanned-your-": 1798577594.1636505,
+    "europe-s-electricity-live": 1798577904.232034
   },
   "warmup": {
     "last_run": "2026-12-29 20:49",
@@ -189,7 +189,8 @@
       "66a7f8ee4e6d18d6",
       "f6d777070d9feb34",
       "e2aadac70da77488",
-      "57adebd6a689ef70"
+      "57adebd6a689ef70",
+      "ada2336d8d45bbb3"
     ],
     "wordpress": [
       "3d9c5b2bc1def06a"
@@ -283,7 +284,8 @@
       "i-m-going-on-parental-leave-devjournal",
       "india-u-s-and-eight-other-nations-sign-declaration-to-safegu",
       "thailand-vs-uzbekistan",
-      "mahadev-betting-app-case"
+      "mahadev-betting-app-case",
+      "ai-energy-and-trade-the-three-forces-that-will-shape-india-s"
     ],
     "wordpress": [
       "creator-economy"
@@ -356,13 +358,7 @@
         "slug": "asian-equities-mixed-as-investors-weigh-sustainability-of-ai"
       }
     ],
-    "telegraph": [
-      {
-        "topic": "AI, energy and trade: the three forces that will shape India's 2027 - orfonline.org",
-        "content": "\" not present.\n\nNeed to avoid \"avoiding is, are, and has\" not present.\n\nNeed to avoid \"bold as decoration\" not present.\n\nNeed to avoid \"decorative headings\" not present.\n\nNeed to avoid \"curly quotation marks\" not present.\n\nNeed to avoid \"chatbot residue\" not present.\n\nNeed to avoid \"knowledge-limit disclaimers\" not present.\n\nNeed to avoid \"heading repeated in the first sentence\" not present.\n\nNeed to avoid \"writing about the document instead of its subject\" not present.\n\nNeed to avoid \"re-explaining what the reader knows\" not present.\n\nThus main changes: tighten sentences, remove filler, shorten.\n\nLet's rewrite each section.\n\nWe must keep markdown structure: headings with #, subheadings with ##, bullet list with *.\n\nAlso keep any inline **bold**? The original has **The specific numbers:** etc. That's bold formatting. Should we keep? The rule says remove bold as decoration. It says \"Bold as decoration: Words are bolded without a reason, and vertical lists give every item a bold label and a colon. Remove the bold.\" In the text, there are some bold phrases: \"**The specific numbers:**\" and \"**Honest limitation:**\". Those are bold for labeling, not content. They may be considered decoration. Should remove bold formatting. Keep the text but not the **. So we need to remove the asterisks.\n\nAlso the bullet list uses \"* AI will be ubiquitous...\" That's fine.\n\nWe need to keep the link: maybe \"ORF\" is just text; no markdown link.\n\nLet's rewrite.\n\nFirst heading:\n\n# AI, Energy, and Trade: The Three Forces Shaping India\u2019s 2027\n\nWe keep.\n\nSecond paragraph: \"I\u2019ve been tracking India\u2019s tech policy shifts for nearly five years now.\" That's okay.\n\n\"In late 2026, a clear pattern emerged across the data: the conversation has moved from \u201cwhat AI can do\u201d to \u201cwhat AI costs\u201d and \u201cwho controls the flow.\u201d\" Keep.\n\n\"The article from ORF (Observer Research Foundation) crystallized this into three distinct forces: artificial intelligence, energy security, and global trade dynamics.\" Keep.\n\n\"I wanted to break down what this actually looks like on the ground, beyond the headlines.\"\n\nNow Section 1 heading: \"## 1. AI: From Experimentation to Infrastructure Debt\"\n\nNow paragraph: \"The ORF piece highlights that AI is no longer a \u201cnice-to-have\u201d IT project for Indian enterprises; it is becoming a critical infrastructure layer. What gets less coverage is the energy tether attached to every AI deployment.\"\n\nWe can shorten: \"The ORF piece shows AI is now a critical infrastructure layer, not a \u201cnice-to-have\u201d IT project. The energy tether attached to every deployment gets less coverage.\"\n\nNext: \"We are seeing two distinct tracks. Large conglomerates\u2014think TCS, Infosys, and Reliance Jio\u2014are building proprietary large language models (LLMs) trained on Indian language datasets. These require massive GPU clusters. Meanwhile, the SME sector is experimenting with API-based tools like ChatGPT Enterprise or Claude, but the cost-per-token is becoming a sticking point.\"\n\nWe can rewrite: \"Two tracks emerge. Large conglomerates\u2014TCS, Infosys, Reliance Jio\u2014are building proprietary LLMs trained on Indian data, needing massive GPU clusters. SMEs use API tools such as ChatGPT Enterprise or Claude, but cost per token is rising.\"\n\nNext: \"**The specific numbers:** A mid-sized Indian firm deploying a retrieval-augmented generation (RAG) system for customer support is looking at roughly \u20b91.2 to \u20b91.8 lakhs per month in cloud compute costs, depending on query volume. That is a recurring operational expense that didn\u2019t exist three years ago.\"\n\nWe need to remove",
-        "slug": "ai-energy-and-trade-the-three-forces-that-will-shape-india-s"
-      }
-    ],
+    "telegraph": [],
     "wordpress": [],
     "bluesky": [],
     "buttondown": [],
@@ -375,7 +371,8 @@
       "social": 4,
       "pinterest": 1,
       "medium": 1,
-      "decepticon": 1
+      "decepticon": 1,
+      "stars_paid_media": 1
     },
     "posted": {
       "article": 4
@@ -387,7 +384,7 @@
       "article": "2026-12-29T19:12:12Z"
     }
   },
-  "heartbeat": 1798574303.2662108,
+  "heartbeat": 1798577359.7520366,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798508342.122836,
@@ -396,6 +393,7 @@
     "hashnode": 1798294955.276434,
     "affiliate_deals": 1798295375.2897444,
     "devto": 1798416692.7976503,
-    "mastodon": 1798536921.4552276
+    "mastodon": 1798536921.4552276,
+    "telegraph": 1798578158.181861
   }
 }
