@@ -1,47 +1,50 @@
 # Developer productivity with AI
 
-# How I Use AI to Ship Code Faster Without Breaking Everything
+# How I Use AI to Ship Code Faster Without Losing Control
 
-I used to spend entire afternoons writing the same CRUD controllers, mapping request bodies to database models, and hand-writing unit tests for every getter and setter. Now I start most of those files with an AI suggestion, review it, and move on to the parts that actually require thinking.
+The first time I let an AI write a production database migration, I spent an hour fixing the rollback script. It looked correct at a glance. It passed my quick sanity check. Then I ran it against a staging copy of the real schema and watched it fail because the AI assumed a column existed that had been renamed six months earlier. That mistake taught me the rule I still follow: AI writes drafts. I write the contract.
 
-## The tools I keep open
+I have been using coding assistants for about two years. My stack is simple: GitHub Copilot inside VS Code for inline completions, Cursor for larger refactors, and ChatGPT when I need to talk through architecture or decode an unfamiliar error log. I do not pay for every tool on the market. These three cover my daily workflow.
 
-I run three tools side by side during a normal work session:
+Here is the system I use, the numbers I track, and the one trade-off I accept.
 
-- **GitHub Copilot** inside VS Code for inline autocomplete as I type.
-- **Cursor** for refactoring across multiple files and asking questions about the local codebase.
-- **Claude** or **ChatGPT** in a browser tab for architecture decisions, regex generation, and explaining legacy code I did not write.
+## The Setup
 
-I pay for the individual plans. The combined cost is roughly the same as one dinner out per month, and I consider it part of my tooling budget like a JetBrains license or a cloud database.
+I start every project with a rules file. In VS Code, that means a `.github/copilot-instructions.md` file. In Cursor, it is a `.cursorrules` file in the project root. I write three things in it:
 
-## My daily workflow
+1. The stack and versions I am using (language, framework, test runner).
+2. The style rules I care about (no `any` in TypeScript, functions under 50 lines, named exports only).
+3. The testing standard (every new public function gets a unit test).
 
-Step 1: Write a failing test first. I describe the behavior in plain English, then ask the AI to generate the test case in the project's existing style. I paste it in, run it, and watch it fail.
+This context stays under 200 words. I keep it short because long system prompts make the model lazy. It starts ignoring the details after the first paragraph.
 
-Step 2: Ask the AI to implement the function that makes the test pass. I paste the test file into the chat and specify the language, framework, and any constraints, such as "do not use external dependencies" or "return a 409 conflict if the record already exists."
+When I open a file, I let the autocomplete run. I accept roughly 40 percent of inline suggestions. The rest I reject or rewrite. If I accept a suggestion, I immediately place my cursor at the end of the inserted block and read it aloud. That slows me down enough to catch hallucinated API calls.
 
-Step 3: Review every line. I do not accept a suggestion just because it compiles. I check for off-by-one errors, hardcoded secrets, and missing null checks. If something looks unfamiliar, I ask the AI to explain it before I merge it.
+## Prompt Patterns That Actually Work
 
-Step 4: Run the full test suite and the linter. AI-written code often passes the immediate test but breaks a different test three files away.
+I do not ask the AI to "build me a dashboard." That prompt is too vague and produces code I do not understand. Instead, I use narrow, repeatable patterns.
 
-Step 5: Commit with a message that describes what changed, not that AI wrote it. My git history should read like a human maintained it.
+**Pattern 1: Test first.**  
+Before I write a function, I prompt:  
+`Write a failing unit test for a function that calculates monthly recurring revenue. It should handle null inputs, zero subscribers, and currency rounding to two decimal places.`
 
-## Where the time actually goes
+I run the test, watch it fail, then ask the AI to implement the function to make the test pass. This keeps the code honest.
 
-The biggest win is boilerplate. A standard Express route with validation, error handling, and database calls used to take me twenty to thirty minutes. With AI generating the first draft, I can have a working version in under five minutes, most of which is spent correcting assumptions about my schema.
+**Pattern 2: Refactor by constraint.**  
+When a file grows past 300 lines, I select the whole file and prompt:  
+`Refactor this into three modules with the same public API. Do not change behavior. Keep error messages identical.`
 
-Unit tests are the second big win. I can generate five to ten test cases in the time it used to take me to write one, which means I actually test edge cases instead of skipping them because I was tired.
+A 420-line file usually becomes three files totaling about 180 lines. I run the existing test suite after every refactor. If a test breaks, I revert and try again with a tighter constraint.
 
-Regex is a smaller but frequent time-saver. Instead of spending twenty minutes on a Stack Overflow rabbit hole, I describe the pattern I need and paste the result into a tester before it touches production code.
+**Pattern 3: Error translation.**  
+When I hit a stack trace I do not recognize, I paste the error and the surrounding 30 lines of code into ChatGPT with this prompt:  
+`Explain this error as if I am a senior engineer who has never used this library. List the three most likely causes in order of probability.`
 
-Documentation is faster too. I feed a function to the AI and ask for a README-style explanation. It is not perfect, but it gives me a first draft that I edit rather than stare at a blank page.
+I never copy-paste the suggested fix directly. I use the explanation to form a hypothesis, then test it locally.
 
-## The honest limitation
+## The Review Process
 
-AI writes code that looks correct but fails under conditions I did not think to test. I have merged AI-generated functions that handled the happy path perfectly but crashed when the database returned an empty array or when the API responded with a 429. Because the code reads cleanly, it is easier to overlook during review. I treat every AI suggestion as untrusted legacy code until the test suite proves otherwise.
+AI code looks confident. That is the danger. My review checklist is short and non-negotiable:
 
-There is also a trade-off in muscle memory. When I let the AI write every loop and every type definition, I find myself slower when I have to code on a whiteboard or debug in a bare terminal without autocomplete. I still write small functions by hand on purpose so I do not forget how the pieces fit together.
-
-## Rules I follow
-
-- Never paste production secrets, API keys, or real customer data into a
+- **No secrets.** I never paste API keys, connection strings, or customer data into a chat window.
+- **Run the linter.** If the suggestion introduces a lint error, I reject it immediately.
