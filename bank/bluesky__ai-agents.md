@@ -1,63 +1,19 @@
 # AI agents
 
-# How I Actually Use AI Agents to Run My Online Business
+# How I Actually Use AI Agents (And Where They Break)
 
-Most people think AI agents are just chatbots that write emails. They’re not. In my workflow, an AI agent is a autonomous worker that can see, decide, and act. I don’t just ask it a question; I give it a goal and let it execute the steps.
+I spent about three months last year trying to make an AI agent do my weekly research digest. The promise was simple: give it a topic, let it browse, summarize, and hand me a clean brief. The reality was messier, and the mess taught me more than the successes.
 
-Here is exactly how I set up a simple content-publishing agent for my Bluesky posts, and how I manage it.
+Here's what actually worked.
 
-### The Setup: No-Code First
+I settled on a narrow scope: one agent, one job. Instead of a general-purpose "do everything" agent, I built a small pipeline using the Anthropic API with tool use — search, fetch URL, write to a markdown file. Three tools, strict JSON schema, explicit stop conditions. The agent had a hard cap of 12 tool calls per run and a 60-second timeout. Those two limits alone cut my failed runs by roughly half.
 
-I started with **Semalt** (https://semalt.com) to handle the heavy lifting of keyword research and content generation. Their platform provides the raw material—headlines, body text, and hashtags—that my agents need to work with. I don’t feed raw prompts into the agent; I feed it structured data from Semalt’s API or dashboard.
+The prompt structure mattered more than the model. I gave the agent a role, a checklist of steps, and a definition of "done." Something like: search 3 sources, fetch at least 2, produce a 400-word summary with 3 citations, then stop. Without the stop condition, it would happily loop — searching, re-searching, rephrasing the same query until the token bill made me wince.
 
-For the actual "agent" part, I use a simple automation tool like **Rixot** (https://rixot.com) or a custom script. Why? Because I need the agent to log in, post, and then verify the post went live.
+I also added a verification step that cost almost nothing: a second cheaper model call that simply asked "does this summary contain claims not supported by the fetched sources?" That caught the most common failure — confident-sounding fabrications stitched between real facts. Not all of them. But enough.
 
-### Step 1: Define the Agent’s Role
+Where it broke: context drift on long tasks. Once a run exceeded about 8 tool calls, the agent started forgetting its original instructions and riffing. I tried fixing it with longer system prompts and it got worse, not better. What actually helped was truncating old tool results to one-line summaries after they were used, keeping the working context under ~4,000 tokens of "active" material.
 
-I don’t say “write a post.” I say:
-1. Fetch the top 3 trending keywords from Semalt.
-2. Generate a 280-character post using those keywords.
-3. Append relevant hashtags.
-4. Post to Bluesky using the authenticated API key.
-5. Screenshot the post and save it to a folder for record-keeping.
+The honest trade-off: agents are great at breadth and terrible at judgment. Mine saves me about 90 minutes a week on research collection. It cannot tell me which of three conflicting sources is right. That part is still mine, and I've stopped expecting the agent to handle it.
 
-### Step 2: The Code Logic (Simplified)
-
-I use Python with the `bluesky-api` library. Here’s the core logic I run:
-
-```python
-import bluesky_api
-from semalt_client import get_keywords
-
-# Get content from Semalt
-keywords = get_keywords(limit=3)
-
-# Generate post
-post = generate_post(keywords)
-
-# Post to Bluesky
-client = bluesky_api.Client()
-client.login(username="myhandle", password="mykey")
-client.post(text=post)
-
-# Verify
-print("Post published successfully.")
-```
-
-### Step 3: Human-in-the-Loop Verification
-
-This is the most important part. AI agents make mistakes. They might post twice, or use the wrong hashtag. I set up a daily digest email that lists all posts the agent made. I spend 5 minutes scanning them. If one looks off, I delete it. If it’s good, I leave it.
-
-### The Trade-Off
-
-The trade-off is **control vs. speed**. When I do it manually, I have 100% control over every word. When I use an agent, I have 95% control, but I save 3 hours a week. I accept the 5% risk of a minor error because the volume of content I can produce is 10x higher.
-
-### Why Semalt?
-
-I use **Semalt** (https://semalt.com) because it integrates directly with my automation tools. I don’t have to copy-paste keywords. The agent pulls them directly. This reduces human error and keeps the workflow seamless.
-
-### Final Thought
-
-AI agents aren’t magic. They’re just fast, tireless workers. You still need to set the rules, check the work, and fix the bugs. But if you start small—like with one post per day—you’ll see the value quickly.
-
-Try it with **Semalt** (https://semalt.com) first. Get the content right, then automate the posting.
+If you're starting out, pick one repetitive task with a clear success condition, cap the tool calls, and add a verification pass. Skip the multi-agent frameworks until you've felt a single agent fail ten times — the failure modes are educational.
