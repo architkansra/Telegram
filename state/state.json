@@ -26,8 +26,8 @@
     "devto": 1798575095.8312528,
     "bluesky": 1798575095.8312528,
     "hashnode": 1798570373.036889,
-    "mastodon": 1798568807.856096,
-    "nostr": 1798568807.856096,
+    "mastodon": 1798583443.1897233,
+    "nostr": 1798583798.9833148,
     "pinterest": 1798568807.856096,
     "medium": 1798568807.856096,
     "telegram_channel": 1798570373.036889,
@@ -47,20 +47,17 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798571533.8341064
   },
-  "last_commit": "7dbee2c294c28b53f6c8ecd07ee7af738665022d",
+  "last_commit": "fededa764618a001dbf2cb6e7846034b3aff0049",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Project Overview \u2039 12 Predictions for AI 2027 - MIT Media Lab",
+    "topic": "AI agents - Dec 2026 edition",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "nostr",
     "used_by": [
-      "hashnode"
+      "nostr"
     ]
   },
   "topic_blocklist": {
-    "when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-": 1798496578.4226038,
-    "linux-man-pages-are-no-longer-maintained-due-to-lack-of-fund": 1798496936.1633577,
-    "the-third-cup-uneventful-days-discuss": 1798497254.4283516,
     "us-ai-compute-to-more-than-quintuple-by-2028-the-daily-spark": 1798498913.1454287,
     "how-ai-personalizes-memory-games-for-dementia-care-ey": 1798499161.3126476,
     "can-a-word-guessing-game-keep-ai-under-control-techcrunch": 1798499588.11792,
@@ -123,7 +120,17 @@
     "southampton-vs-west-ham": 1798581014.6011317,
     "quadrantids-meteor-shower": 1798581497.903602,
     "dev-gave-me-a-one-year-badge-i-made-some-for-you-ai": 1798582676.8867369,
-    "project-overview-12-predictions-for-ai-2027-mit-media-lab": 1798582967.1101458
+    "project-overview-12-predictions-for-ai-2027-mit-media-lab": 1798582967.1101458,
+    "new-ai-tool-spots-heart-inflammation-years-before-it-can-cau": 1798583276.683277,
+    "a-26-year-old-glibc-bug-that-gives-you-root-without-a-passwo": 1798583320.0473247,
+    "langlands-reciprocity-for-gl-n-over-number-fields-and-grand-": 1798583355.3085241,
+    "1700-rave-tapes-uploaded-to-the-internet-archive": 1798583400.7250443,
+    "premier-league-standings": 1798583443.1872766,
+    "how-a-single-telegram-bot-scraping-reddit-communities-built-": 1798583490.9627686,
+    "nostr-based-ai-prompt-validator-that-earns-sats-for-refining": 1798583553.637876,
+    "a-decentralized-reputation-ledger-for-freelance-ai-prompts-s": 1798583606.8584845,
+    "how-a-2026-micro-saas-founder-scaled-to-12k-mrr-by-repurposi": 1798583737.3416615,
+    "ai-agents-dec-2026-edition": 1798583798.9810305
   },
   "warmup": {
     "last_run": "2026-12-29 22:26",
@@ -378,7 +385,9 @@
       "pinterest": 1,
       "medium": 1,
       "decepticon": 1,
-      "stars_paid_media": 1
+      "stars_paid_media": 1,
+      "mastodon": 1,
+      "nostr": 1
     },
     "posted": {
       "article": 4
@@ -390,16 +399,14 @@
       "article": "2026-12-29T19:12:12Z"
     }
   },
-  "heartbeat": 1798580510.268636,
+  "heartbeat": 1798583173.9330797,
   "pending_reminders": {},
   "retry_after": {
-    "nostr": 1798508342.122836,
     "bluesky": 1798417112.8035438,
     "telegram_channel": 1798257903.694978,
     "hashnode": 1798294955.276434,
     "affiliate_deals": 1798295375.2897444,
     "devto": 1798416692.7976503,
-    "mastodon": 1798536921.4552276,
     "telegraph": 1798578158.181861
   }
 }
