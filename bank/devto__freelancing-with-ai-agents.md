@@ -1,52 +1,52 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: My Workflow and Pricing
+# Freelancing with AI Agents: My Client Workflow
 
-I landed my first five-figure freelance contract using a team of AI agents instead of hiring subcontractors. The client paid for deliverables, not hours, and they never knew that most of the production happened through automated loops rather than manual copy-pasting. Here is how I set it up, what I charge, and where it breaks down.
+I charge $1,200 for a five-page marketing site. The build takes me about six hours. That includes discovery, copy, design, and QA. Three years ago, that same project took me twenty hours. The difference is not a faster keyboard. It is a team of AI agents I built to handle the repetitive parts of client work.
 
-## What I mean by an AI agent
+I do not sell "AI content." I sell outcomes, and I use agents to deliver them faster without lowering my rates.
 
-To me, an agent is not just a chatbot. It is a large language model connected to tools, given a specific role, and allowed to chain steps without me approving every click. One agent researches, another outlines, another drafts, and a fourth reviews. I act as the editor-in-chief who signs off at the end.
+## How I use agents
 
-## My stack
+I run a small agency of one. When a client signs a contract, the work splits across four agents:
 
-I run everything on a $20 per month virtual private server. The core pieces are:
+1. **Intake agent** — Reads the client brief, extracts requirements, flags missing information, and writes a scope document.
+2. **Research agent** — Pulls competitor pages, summarizes audience pain points, and drafts a positioning brief.
+3. **Production agent** — Generates copy, writes HTML/CSS scaffolding, and creates image prompts.
+4. **QA agent** — Runs accessibility checks, validates links, scans for SEO issues, and writes a deployment summary.
 
-- **CrewAI** for orchestrating multiple agents and passing context between them
-- **LangChain** for connecting agents to document loaders and APIs
-- **Anthropic Claude** for writing and editing tasks
-- **OpenAI GPT models** for code generation and structured data extraction
-- **n8n** for triggering workflows when a client drops a brief into a shared folder or database
-- **Notion** as the client-facing intake and delivery board
+I orchestrate them with n8n and LangChain, calling the OpenAI and Anthropic APIs depending on the task. Code runs on a small VPS. The whole stack costs me under $60 per month in software and API fees.
 
-I do not use a no-code wrapper that hides the prompts. I write the agent configurations in Python so I can adjust temperature, token limits, and tool access per client.
+## A typical project timeline
 
-## A concrete client workflow
+**Hour 0:** Client sends a brief and a deposit.
 
-One of my recurring clients is a SaaS company that needs twelve long-form articles per month. Before agents, I wrote each one from scratch. Now the pipeline looks like this:
+**Hour 1:** The intake agent parses the email and returns a one-page scope. I review it in ten minutes and send it back for approval. Without the agent, scoping used to take me ninety minutes of back-and-forth.
 
-1. The client uploads a content brief to a Notion database.
-2. n8n watches that database and triggers a Python script when a new entry appears.
-3. A research agent reads the brief, searches provided URLs, and outputs a source summary with citations.
-4. An outline agent turns that summary into a detailed article structure based on the client’s style guide.
-5. A draft agent writes the full article, section by section, pulling references from the research output.
-6. A review agent checks the draft against the style guide, flags unsupported claims, and suggests cuts.
-7. I read the final output, make edits, and move the Notion item to "Ready for Client."
+**Hour 2:** The research agent analyzes three competitor URLs the client provided. It outputs a document with their headline structures, pricing models, and weak points. I spend fifteen minutes editing it.
 
-The full loop runs in about eight minutes per article. I used to spend three hours on each piece manually.
+**Hour 3:** The production agent writes homepage copy and a starter React component library based on the approved scope. I spend forty-five minutes refining the copy and styling the components.
 
-## Pricing and positioning
+**Hour 4:** The QA agent crawls the staging link, checks contrast ratios, validates form submissions, and produces a checklist. I fix anything it flags, usually two or three items.
 
-I charge flat fees per deliverable, never hourly. For this client, I charge $400 per article. That is the same rate I charged before I used agents. What changed is my effective hourly rate. At three hours per article, I was earning roughly $130 per hour. At eight minutes of machine time plus twenty minutes of my review, I am earning roughly $1,000 per hour.
+**Hour 5:** I deploy to the client’s host, record a two-minute Loom walkthrough, and send the final invoice.
 
-I spend about ten hours up front per new client building their prompt library, style guide, and agent roles. After that, maintenance is one to two hours per month, usually adjusting prompts when the client shifts their positioning.
+Total billable time: six hours. Effective rate: $200 per hour.
 
-I position myself to clients as a content operations partner, not as an AI prompt writer. They buy finished articles. How I produce them is my infrastructure.
+## Pricing strategy
+
+I bill flat fees, never hourly. If I billed hourly, using agents would punish me financially. A project that used to take twenty hours at $100 per hour now earns $1,200 for six hours of work. The client pays for the result, not my clock time.
+
+I tell clients upfront that I use automation to keep delivery fast. I do not disclose every tool, but I am honest about the workflow. Most clients care about the deadline and the quality, not how many prompts I wrote.
 
 ## The honest limitation
 
-Agents still hallucinate facts and lose the thread on long chains. I once had a research agent invent a customer statistic that looked perfectly formatted but had no source. Because I bill per deliverable and the client owns the final published piece, I am the one liable for errors. I never let an agent publish directly. A human must read every output before it reaches a client.
+Agents are bad at taste. They can generate ten variations of a hero section, but they cannot decide which one fits the client’s brand voice. I still make every final creative call. If I let the agents run unsupervised, the work feels generic, and clients notice. The trade-off is speed versus judgment: I gain hours, but I must spend those saved hours on editing and direction.
 
-## Why this scales
+## Getting started
 
-The marginal cost of the thirteenth article is nearly zero. The fixed cost is the time I spend
+If you want to add agents to your freelance work, start small:
+
+- Pick one repetitive task you do for every client, such as summarizing briefs or formatting invoices.
+- Build a single agent for that task using a tool you already know, whether that is n8n, CrewAI, AutoGen, or a simple Python script with an API key.
+- Run
