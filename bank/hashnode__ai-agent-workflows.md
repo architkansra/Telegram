@@ -1,67 +1,51 @@
 # AI agent workflows
 
-# Building AI Agent Workflows: A Practitioner's Guide
+# Building AI Agent Worksheets That Actually Finish
 
-Last month I spent four weeks debugging a workflow that was supposed to automate customer support ticket routing. What started as a simple "triage and send" system became a tangled mess of rate limits, hallucinated responses, and cascading failures. Here's what actually works—and what doesn't.
+The first agent I built ran for forty minutes and cost twenty dollars before I killed the process. It had no step limit, no state checkpoint, and a prompt that kept asking itself to "improve" the answer forever. I learned that an agent workflow is not just a chain of LLM calls. It is a controlled loop with a hard stop, a memory layer, and a way to inspect what went wrong without replaying the entire run.
 
-## The Core Architecture
+Here is how I structure agent workflows now, the tools I use, and where the approach still breaks down.
 
-My current production setup uses a three-tier pattern:
+## What I mean by an agent workflow
 
-1. **Input Handler** - Receives and validates incoming requests
-2. **Decision Engine** - Routes, categorizes, or transforms based on business logic
-3. **Action Executor** - Performs the actual work (API calls, database writes, etc.)
+I treat an agent as a program that decides which tool to call next based on the result of the previous tool. A standard prompt chain is linear: input goes in, output comes out. An agent loops. It can call a web search, read the output, decide the search was insufficient, and run a second query with different keywords.
 
-I implemented this with LangChain's `RunnableLambda` for the decision engine, which gave me fine-grained control over the reasoning process. The key insight was separating the "what to do" from the "how to do it"—otherwise you end up with monolithic agents that are impossible to debug.
+The four pieces I always define are:
 
-## Real Implementation Example
+1. **The model** – the reasoning engine that picks actions.
+2. **The tools** – functions the model can invoke, such as a calculator, a database reader, or an API caller.
+3. **The state** – what the agent remembers between steps.
+4. **The router** – logic that decides whether to continue, hand off to a human, or halt.
 
-Here's the customer support router I finally got working:
+Without a router with a maximum iteration count, an agent is just an expensive infinite loop.
 
-```python
-def route_ticket(ticket_data):
-    # Extract intent from ticket
-    intent = classify_intent(ticket_data['body'])
-    
-    # Apply business rules
-    if intent == 'billing' and ticket_data['priority'] > 2:
-        return {'action': 'escalate', 'team': 'finance'}
-    elif intent == 'technical' and 'error' in ticket_data['body'].lower():
-        return {'action': 'tag', 'labels': ['requires_debug']}
-    else:
-        return {'action': 'queue', 'priority': ticket_data['priority']}
+## The loop I use
 
-# Chain it with an LLM for nuanced cases
-router = RunnableLambda(route_ticket)
-fallback_classifier = ChatOpenAI(model="gpt-4", temperature=0)
+Every agent I deploy follows the same four-step cycle:
 
-workflow = router | fallback_classifier
-```
+1. **Plan** – The model receives the current state and chooses the next tool, or decides the task is complete.
+2. **Act** – The system executes the chosen tool and captures the raw output.
+3. **Observe** – A validation step parses the output. If the tool returns an error or malformed JSON, the system records the failure instead of passing it back to the model unfiltered.
+4. **Reflect** – The model judges whether the goal is met. If not, it updates the state and returns to step one.
 
-The fallback classifier only kicks in for edge cases, keeping costs predictable while handling ambiguity.
+I cap this cycle at five iterations. If the agent has not produced a final answer by then, it escalates to a human reviewer with the full trace attached. Five iterations is enough for most research, extraction, or triage tasks, and it prevents cost runaway.
 
-## Handling the Reality
+## My default stack
 
-Three things bit me repeatedly:
+I write these workflows in Python. My standard stack looks like this:
 
-**Rate limiting cascade**: When my LLM calls hit limits, the entire workflow would stall. I added exponential backoff with `tenacity` library and circuit breakers that temporarily route to human agents when APIs fail consistently.
+- **LangGraph** for orchestrating the agent graph and managing state transitions.
+- **Redis** for checkpoints, so if the process crashes mid-run, I can resume from the last saved state instead of starting over.
+- **OpenAI or Anthropic** APIs for the model layer, depending on whether I need stronger function-calling or larger context windows.
+- **Pydantic** to define strict schemas for every tool input and output. If a tool is supposed to return a list of URLs, the schema enforces it before the agent sees the result.
 
-**Hallucination in structured data**: Early versions would invent ticket IDs or customer emails. I now validate all structured outputs against known schemas using Pydantic models before proceeding.
+For tool execution, I wrap every external call in a thirty-second timeout and three exponential backoff retries. External APIs fail unpredictably, and the agent should not treat a transient 502 as a reasoning failure.
 
-**State management**: Long-running workflows (multi-hour processes) needed persistent state. I switched to Redis with TTL-based expiration so failed workflows don't clog the system indefinitely.
+## A concrete example: document triage
 
-## Monitoring What Matters
+I recently built a workflow that ingests support tickets and routes them to the correct team. The graph looks like this:
 
-I track three metrics religiously:
-
-- **End-to-end latency**: Time from input to final action
-- **LLM token usage**: Direct cost tracking per workflow type  
-- **Human escalation rate**: Percentage of cases requiring manual intervention
-
-When escalation rates exceed 5%, I trigger a workflow review. This caught several edge cases where my business rules were incomplete rather than just pushing the problem downstream.
-
-## One Hard Limitation
-
-My biggest ongoing trade-off: sophisticated reasoning requires more LLM calls, which increases both cost and failure points. I've had to accept that some workflows will be less intelligent but more reliable. For example, simple keyword-based routing costs 1/10th of LLM-based classification and fails gracefully when APIs are down.
-
-The sweet spot for me has been using LLMs for decision-making complexity but keeping execution simple and deterministic. I'd rather have a slightly less accurate but predictable system than one that's brilliant one day and broken the next.
+1. **Receive ticket** – Raw text enters the state object.
+2. **Classify** – The model reads the ticket and selects a category from a fixed list: billing, technical, account, or spam.
+3. **Extract entities** – A second tool pulls out order numbers, email addresses, or error codes using a regex fallback if the model output is incomplete.
+4. **Enrich** – If the category is technical, the agent queries an internal knowledge base API for
