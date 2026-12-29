@@ -1,7 +1,3 @@
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: How a Delhi-based edtech startup used Gemini agent - 6h window, sab content works isko use karenge", "ts": "2026-12-28T23:59:15Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-28T23:59:30Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-28T23:59:47Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5381 -> 3181 chars)", "ts": "2026-12-28T23:59:47Z"}
 {"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: How a Delhi-based edtech startup used Gemini agents to auto-) - post BLOCK", "ts": "2026-12-28T23:59:47Z"}
 {"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: How a Delhi-based edtech startup used Gemini agent", "ts": "2026-12-28T23:59:47Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): How a Delhi-based edtech startup used Gemini agent", "ts": "2026-12-28T23:59:47Z"}
@@ -398,3 +394,7 @@
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-29T03:04:46Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-29T03:06:14Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-29T03:06:27Z"}
+{"type": "survival_bake_reject", "id": "devto", "work": "devto", "detail": "hard-gate fail: cut-off lagta hai - sentence adhura khatam hua, poora content remake karo", "ts": "2026-12-29T03:06:40Z"}
+{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: Can NGOs Without Technical Expertise Apply for AI  - 6h window, sab content works isko use karenge", "ts": "2026-12-29T03:06:40Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4695 -> 4688 chars)", "ts": "2026-12-29T03:06:55Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-29T03:11:46Z"}

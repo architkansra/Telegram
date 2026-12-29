@@ -50,11 +50,11 @@
   "last_commit": "7d7c74394b87dac1c201bd523d7bbc3e8b247ea1",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI models boost early warning of grasshopper plagues - Phys.org",
-    "until": 0,
-    "started_by": "devto",
+    "topic": "Can NGOs Without Technical Expertise Apply for AI Grants? - fundsforNGOs",
+    "until": 1798535200.407573,
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
