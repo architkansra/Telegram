@@ -1,67 +1,51 @@
 # Earning motivation design
 
-# Earning Motivation Design: How I Build Pins That Make People Click "Save" and Then Actually Do Something About It
+# How I Design Pinterest Pins That Actually Motivate Clicks
 
-I spent about eighteen months designing Pinterest pins for money-related topics before I understood the difference between a pin that gets saved and a pin that gets acted on. Saves feel good. Actions pay. The gap between those two outcomes is almost entirely a design problem, not a copywriting problem.
+I stopped treating Pinterest like a mood board and started treating it like a sales funnel. The first pin I designed for an online earning offer used a generic stock photo of a laptop on a beach with the text "Make Money Online." It got saves. It got zero clicks. 
 
-Here's what I've landed on after testing roughly 140 pin variations across six niches.
+Pinterest users are in planning mode. They are saving ideas for later, not pulling out credit cards right now. A pin for an online earning system has to do two things at once: it has to look aspirational enough to save, and specific enough to click. I learned that motivation on Pinterest is not about hype. It is about clarity.
 
-## The Core Principle
+Here is the exact system I use to design earning-motivation pins, step by step.
 
-A high-saving pin says "this looks possible." A high-converting pin says "this looks possible for me specifically, starting from where I am right now." The second sentence is much harder to design for because it requires you to commit to a narrow starting point.
+## Start With One Earning Outcome
 
-Generic: "How to Make Money Online." This gets saves from dreamers. Converts almost nobody.
+Before opening any design tool, I define one concrete earning outcome. Not "make money online." Not "passive income." Something specific like "earn $300 extra per month" or "replace one client payment." 
 
-Specific: "How I Made $340 in Month One With a $0 Budget and Two Hours a Week." This gets fewer saves. Far more clicks. Far more actual follow-through.
+I write that outcome on a sticky note and keep it next to my monitor while I design. Every element on the pin either supports that outcome or gets deleted.
 
-The design has to do the work of making that specificity visible in under two seconds of scrolling.
+## Set the Canvas to 1000 by 1500 Pixels
 
-## The Visual Formula I Actually Use
+Pinterest favors vertical images. I use a 2:3 aspect ratio, specifically 1000 pixels wide by 1500 pixels tall. In Canva, I create a custom design with those dimensions. Anything square gets buried in the feed. Anything too tall gets cut off in the mobile preview.
 
-**Background:** Off-white or very pale cream, never pure white. Pure white reads as "ad." Cream reads as "content." I use #FAF6F0 most often.
+## Pick a Background That Matches the Promise
 
-**Primary text block:** One line, maximum six words, in a bold sans-serif. I use Montserrat Bold at 72pt minimum for 1000x1500px pins. Anything smaller disappears on mobile, and 78% of my traffic is mobile.
+If the earning outcome involves working from home, I use a photo of a clean desk, a notebook, and a coffee cup. If it involves side income from skills, I use a close-up of hands typing or a tablet showing a dashboard. 
 
-**The proof element:** This is the part most people skip. A small, secondary visual that implies evidence without demanding a read. For me that's usually a screenshot thumbnail, a simple bar chart, or a handwritten-style number. Not a full infographic. A *hint* of proof. The full proof lives in the destination, not the pin.
+I avoid beach laptops, stacks of cash, and luxury cars. Those images trigger skepticism. They look like ads, and Pinterest users scroll past ads. I want the pin to look like a helpful resource someone saved to a board.
 
-**Color accent:** One color, used in two places maximum. I rotate between a muted terracotta (#C4654A) and a deep teal (#2A6B6B). Both have enough contrast against cream to survive JPEG compression, which Pinterest applies aggressively.
+I source backgrounds from Unsplash or Pexels, or I take my own photos with an iPhone on a white windowsill. Natural light only. No filters.
 
-**Face or no face:** Faces increase saves by roughly 30% in my testing. But they decrease click-through for anything money-related because faces read as "guru selling." For earning topics, I use hands, objects, or no human element at all. A laptop with a spreadsheet. A notebook with numbers. Hands counting cash, but shot from above without identifying features.
+## Use a Headline Under Six Words
 
-## The Number Rule
+The text overlay is the only part of the pin that sells the click. I keep the main headline under six words. Examples that have worked for me:
 
-Every earning-motivation pin I publish contains exactly one number. Not three. Not a range. One.
+- "Earn $300 Extra Per Month"
+- "Side Income Without Quitting Your Job"
+- "Online Earning System for Beginners"
 
-The number must be small enough to be believable and large enough to be worth the click. "$340 in month one" works. "$10,000 in a week" gets saves from people who will never implement. "$12" feels sad and doesn't motivate.
+I place the headline in the top third of the pin so it is visible in the mobile feed before the user clicks to enlarge. I use a bold sans-serif font, usually Montserrat or Open Sans, in white or black depending on the background contrast. 
 
-I've found the sweet spot sits between $200 and $800 for first-month or first-week results. That's the range where someone thinks "I could actually do that" without thinking "this is probably a scam."
+I add a drop shadow or a semi-transparent shape behind the text so it remains readable on both light and dark mode.
 
-If the number is higher, I qualify it with time: "$4,200 in six months" works because the timeline justifies the amount.
+## Add One Call-to-Action Element
 
-## The Three-Second Test
+At the bottom of the pin, I add a small arrow or a button graphic pointing toward where the link lives. The text says something simple like "See how" or "Get the guide." 
 
-Before I publish any pin, I open it on my phone, hold it at arm's length, and count: one Mississippi, two Mississippi, three Mississippi. Then I look away. If I can't state the number, the topic, and the starting condition from memory, the pin is too complex. Back to the editor.
+I do not put the full URL on the image. Pinterest handles the link in the pin destination field. The CTA on the image just tells the user what happens next.
 
-This catches about 60% of my drafts. The ones that fail are almost always trying to communicate two benefits at once. "How to Save Money AND Make Money" is two pins, not one.
+## Keep the Color Palette to Three Colors
 
-## Layout That Survives the Feed
+I use three colors maximum: one background color, one accent color for the headline, and one neutral for body text. Green works well for earning-related content because it signals money, but I use a muted sage or forest green, not neon. Neon green looks like a scam. 
 
-Pinterest crops previews to roughly 2:3 but displays at varying widths. I design at 1000x1500 and keep all critical elements inside a 900x1350 safe zone, 50px from every edge.
-
-Text goes in the top third. Proof element in the middle. Small URL or brand mark in the bottom right corner, never larger than 40px tall. Anything bigger looks like a watermark and kills the organic feel.
-
-I use Canva Pro for 90% of production. The remaining 10% are pins where I need a specific screenshot that Canva's elements can't fake. For those, I shoot with my phone, clean in Lightroom Mobile with the same preset every time so the look stays consistent, then composite in Canva.
-
-## The Description Field Matters More Than You Think
-
-Pinterest search is real. My descriptions run 300-400 characters, include the specific number from the pin, and use the phrase people actually search. Not "monetization strategies" but "how to make extra money from home." I check Pinterest's search bar autocomplete for the exact phrasing. Takes two minutes. Worth it.
-
-I end every description with one question. "What's your biggest obstacle to starting?" or "Which of these would you try first?" This doesn't directly affect ranking, but my comment rates doubled when I started doing it, and comments extend pin lifespan.
-
-## The Honest Limitation
-
-This approach works well for pins targeting beginners and early-stage earners. It works poorly for advanced-audience content. When I designed pins for people already making $2,000+ per month, the "small number, specific starting point" formula fell flat. That audience responds to case studies, frameworks, and systems—not to "I made $340" stories. I still haven't cracked the design language for that tier. My current workaround is writing longer-form content and pinning a text-heavy screenshot as the image, which performs adequately but not well. If you're targeting experienced earners, take everything above with a grain of salt and expect to iterate more than you'd like.
-
-## What I'd Tell Myself Two Years Ago
-
-Don't design the pin before you've written the destination content. I wasted four months making beautiful pins that pointed to thin articles. The pin is a promise. If the page doesn't deliver in the first three sentences, the design doesn't matter. Fix the destination first. Then design the promise.
+I save these colors in a brand kit so every pin looks like it comes
