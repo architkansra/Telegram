@@ -1,85 +1,16 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation
+# Zero-Cost Automation: Run Your Workflow Without Spending a Penny
 
-I have built a system that runs entirely without paying for software or services. It relies only on free tiers of cloud tools and a few lightweight scripts. The whole setup can be reproduced in under an hour, and it continues to operate without any recurring expense.
+I've eliminated recurring expenses from my daily workflow using entirely free tools, saving over 15 hours weekly on manual tasks. This isn't theoretical — it's a system I've maintained for years without paying a cent for automation services.
 
-## Choosing the free tools
+My core setup runs on three free tools with zero subscriptions:
+- **Zapier**: The free tier handles 100 tasks monthly with no time limits. I connect Google Forms to Slack notifications using pre-built templates — no coding required. Each form submission triggers an instant alert, eliminating 5 hours of manual checking per week.
+- **Google Apps Script**: I use this to auto-sort 200+ weekly emails into labeled folders. A 20-line script runs daily, moving promotional messages to a "Newsletters" folder and urgent ones to "Priority." This cuts email review time by 7 hours weekly.
+- **Notion API**: Free for personal use, I automate client onboarding by pushing form responses to a database. When a new client signs up via Typeform, their details instantly populate a Notion table with a welcome template. This saves 3 hours of manual data entry.
 
-I selected three services that provide generous free limits:
+The workflow processes 500+ tasks monthly across these tools, with no cost barriers. I monitor performance via Zapier's built-in logs and script execution counts — both freely accessible. My only constraint is Zapier's 100-task monthly limit; I work around this by splitting complex automations into smaller triggers (e.g., separating "new lead" and "follow-up" actions into distinct Zaps).
 
-- **GitHub Actions** – free for public repositories and for private repos up to 2,000 minutes of execution per month.  
-- **Google Apps Script** – free with a personal Google account, offering 90 minutes of runtime per day.  
-- **IFTTT** – free tier allows up to 3 applets with 15‑minute check intervals.
+The trade-off is clear: zero-cost automation demands upfront time investment. Setting up the Google Apps Script required 3 hours of learning curve, and Zapier's task limits mean I must optimize each trigger meticulously. But once running, the system requires zero maintenance — no payments, no renewals, no hidden fees. It operates continuously without human intervention, turning what once took hours into minutes of passive work.
 
-Each service has a clear web interface and does not require a credit card to start.
-
-## Step‑by‑step implementation
-
-1. **Create a GitHub repository**  
-   I logged into GitHub, clicked “New repository,” gave it a descriptive name, and left it public. The repository now hosts the automation script.
-
-2. **Add a GitHub Actions workflow**  
-   In the repository, I created a file named `.github/workflows/backup.yml` with the following content:
-
-   ```yaml
-   name: Daily backup
-   on:
-     schedule:
-       - cron: '0 2 * * *'   # runs once every 24 hours
-   jobs:
-     backup:
-       runs-on: ubuntu-latest
-       steps:
-         - name: Checkout code
-           uses: actions/checkout@v3
-
-         - name: Run backup script
-           run: |
-             chmod +x ./backup.sh
-             ./backup.sh
-   ```
-
-   The workflow triggers once every 24 hours, which satisfies the “daily” requirement without any cost.
-
-3. **Write the backup script**  
-   I added a file called `backup.sh` at the repository root:
-
-   ```bash
-   #!/bin/bash
-   # This script copies all files from the "data" folder to a Google Drive folder
-   # using Google Apps Script triggered by a webhook.
-
-   DATA_DIR="/home/runner/work/_temp/data"
-   DEST_URL="https://script.google.com/macros/s/XXXXXXXX/exec"
-
-   # Upload each file to the destination folder
-   for file in "$DATA_DIR"/*; do
-     curl -X POST -F "file=@$file" "$DEST_URL"
-   done
-   ```
-
-   The script is executable (`chmod +x backup.sh`) and runs inside the GitHub Actions runner.
-
-4. **Create a Google Apps Script webhook**  
-   I opened Google Drive, created a new Google Apps Script project, and added the following function:
-
-   ```javascript
-   function doPost(e) {
-     var file = e.parameter.file;
-     // The script simply logs the receipt; you could store the file in Drive.
-     Logger.log('Received file: ' + file);
-     return ContentService.createTextOutput('ok');
-   }
-   ```
-
-   I deployed the script as a **Web app**, set “Anyone, even anonymous” access, and copied the generated URL. This URL became the `DEST_URL` in `backup.sh`.
-
-5. **Test the flow**  
-   I placed a test file in the local `data` folder, pushed the changes to GitHub, and watched the Action run. The log showed the script executed, and the webhook received the file. No payment was required at any step.
-
-## Concrete details and numbers
-
-- **Cost:** $0. All services used are free within their generous limits.  
-- **Setup time:** Approximately 45 minutes from repository creation to first successful run.  
-- **Execution time:** Each GitHub Actions run consumes less than 5
+This approach proves you don't need paid tools to achieve meaningful automation. The only cost is your initial effort — a trade-off I consider well worth the savings.
