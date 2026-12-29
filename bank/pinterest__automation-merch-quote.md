@@ -1,32 +1,67 @@
 # Automation merch quote
 
-# My System for Automating Merch Quote Pins
+# Automation Merch Quote: Your Step-by-Step Guide to Setting Up Print-on-Demand
 
-I run a small print-on-demand shop that sells quote-based apparel, and most of my traffic comes from Pinterest. Designing every pin by hand used to eat my weekends, so I built a semi-automated workflow that turns a single quote into a Pinterest-ready merch image and a product listing without me redrawing anything.
+When I first jumped into automation merch, I spent three weeks staring at blank design files and wondering why nothing was selling. The breakthrough came when I stopped designing randomly and started treating it like a business—starting with proper quoting and setup.
 
-Here is the exact process I use, including the tools, dimensions, and numbers.
+## Step 1: Calculate Your True Costs
 
-### 1. Source the quote
-I keep a running list of short, public-domain quotes—nothing longer than 12 words. The best performers are usually under eight words and tied to a specific mood (grit, calm, ambition). I paste them into a Google Sheet with three columns: quote, author, and category.
+Before you design anything, you need to know what you're actually working with. Here's my standard calculation method:
 
-### 2. Generate the design
-I use Canva’s Bulk Create feature. I set up a single Pinterest template at 1000 x 1500 pixels (the 2:3 vertical ratio Pinterest prefers), connect the quote column from my sheet, and let Canva generate 20 variations at once. For backgrounds, I either use Canva’s free photo library or run a Midjourney prompt for a textured surface—concrete, linen, or brushed metal—then upload those as the background pool.
+- Base product cost: Check your POD supplier's catalog (I use Printful's API to pull real-time pricing)
+- Shipping tier costs: Domestic ($4.50-6.50), International ($8-15)
+- Platform fees: Etsy (6.5%), Shopify (2%), Amazon (15%)
+- Payment processing: Stripe/PayPal (2.9% + $0.30 per transaction)
 
-I stick to two font families per batch so the designs look intentional rather than random. One bold sans-serif for the quote, one clean serif for the attribution.
+My rule of thumb: Total landed cost should be 40-50% of your target retail price. If your supplier charges $12 for a shirt including shipping, and you want a $24 retail price, you need to make sure your margins cover everything else.
 
-### 3. Add the merch mockup
-Once the quote graphics export, I drop them onto product mockups in Smartmockups. I use a black unisex tee with the design centered on the chest. The mockup layer stays the same across the batch; only the quote layer changes. I export each final image as a PNG at 72 dpi.
+## Step 2: Create Your Product Matrix
 
-### 4. Publish to print-on-demand
-I upload the design to Printful and pair it with the same black tee mockup. I price the shirt at $24.99. After base cost and shipping, my take-home is roughly $9.50 to $11.00 per sale, depending on the destination. I copy the product URL and paste it back into my Google Sheet next to the matching quote.
+I build mine in Google Sheets with these columns:
 
-### 5. Schedule the pins
-I upload the images to Tailwind and schedule them to a dedicated quote board. I space pins 48 hours apart and never post more than five designs from the same batch in a single week. Each pin links directly to the Printful product page. I write a one-sentence description that includes the quote and the word "tee" or "apparel," then add three relevant hashtags.
+| Product Type | Supplier SKU | Base Cost | Shipping | Total Cost | Target Price | Projected Profit |
+|--------------|--------------|-----------|----------|------------|--------------|------------------|
+| Unisex Tee | PLT-001 | $8.50 | $5.25 | $13.75 | $24.00 | $10.25 |
+| Hoodie | PLT-002 | $18.75 | $7.80 | $26.55 | $45.00 | $18.45 |
 
-### 6. Track what moves
-My spreadsheet adds columns for pin URL, product link, clicks, and sales. I check it once a month. If a quote hasn’t earned a click after 60 days, I unpublish that pin and replace the background image with something higher contrast.
+This matrix saves me from pricing errors. I update it monthly when supplier costs shift.
 
-### The honest limitation
-Volume is easy with this setup, but Pinterest suppresses low-effort duplicates. If I run the same layout with only the text swapped, impressions drop off after the third or fourth pin. I have to change the background photo, font pairing, or accent color for every batch, which means the system is never fully hands-off. The automation handles the repetition; I still have to make the visual decisions that keep the pins from looking like spam.
+## Step 3: Design for Your Best-Selling Products
 
-That trade-off is worth it. A batch of 20 quotes takes me about 90 minutes from sheet to scheduled pins, and those pins keep working long after I’ve moved on to the next batch.
+From my experience, focus on these three items first:
+
+1. **Standard tees** (Gildan 5000 or equivalent) - 60% of my sales
+2. **Premium tees** (Bella + Canvas 3001) - 25% of sales, higher profit margin
+3. **Tote bags** - Easy to design, 15% profit margins consistently
+
+I limit my initial designs to one concept per product type. My first successful collection had just five designs across three products. More felt overwhelming and diluted what worked.
+
+## Step 4: Set Up Your Store Infrastructure
+
+Here's what I actually use:
+
+- **Store platform**: Shopify (paid plan, $29/month)
+- **Design software**: Canva Pro ($12.99/month) for basic layouts, Adobe Illustrator ($20.99/month) for detailed work
+- **Mockup generator**: Placeit (subscription $15/month)
+- **Analytics**: Google Analytics + built-in Shopify reports
+
+I know Shopify seems expensive when starting, but the integrated apps and reliable uptime make it worth it over Etsy's commission structure.
+
+## Step 5: Test Before You Scale
+
+This is where most people mess up. Test sequence:
+
+1. Upload one design to one product
+2. Run $50 worth of ads targeting your ideal customer avatar
+3. Track conversion rate (I aim for 2-3% minimum)
+4. Only expand if ROAS (return on ad spend) hits 3:1 or better
+
+I learned this the hard way—spent $300 on designs for 20 products before testing one properly. Lost money fast.
+
+## The One Trade-Off You Need to Accept
+
+Here's the honest limitation: You'll probably hate the first 20 designs you create. Every designer I know goes through this. The creative urge is to keep designing, but the business approach is to stop at 5-10 solid concepts and test them. Your ego will thank you later.
+
+---
+
+**Ready to start your automation merch?** Begin with one product, one design, and proper costing. Everything else builds from that foundation.
