@@ -1,73 +1,43 @@
 # Automation side hustles
 
-# I Built a $3,200/Month Side Hustle Automating Other People's Boring Work
+# Three Automation Side Hustles That Still Work Years Later
 
-Six months ago I was spending my evenings writing Python scripts to clean up CSVs for a friend's landscaping business. He paid me $150 a pop. Then another small business asked. Then another. I realized the thing I found trivially easy — gluing apps together so humans didn't have to copy-paste between them — was a service people would pay for every month.
+I started experimenting with automation side hustles nearly a decade ago, looking for ways to generate income without trading every waking hour for a paycheck. What I found is that the most sustainable models are built on repeatable processes, not on chasing every new platform or trend. Here are three that have remained viable, along with the exact steps, tools, and numbers I’ve used.
 
-This is the playbook I use now. No agency, no employees, just me, a laptop, and a handful of recurring clients.
+### 1. Scheduled Content Syndication
 
-## What I actually sell
+The idea: Take existing, evergreen content from a few sources, format it, and publish it to a niche site on a fixed schedule. The automation handles the fetching, formatting, and posting, while you oversee quality and tweak the sources.
 
-I sell "automations" — workflows that move data between the tools a small business already pays for, without them touching it. Examples that are currently live for clients:
+**Tools I use:** 
+- A simple Python script running on a $5/month VPS (or even a home computer kept on) that pulls RSS feeds every morning.
+- `feedparser` to parse the feeds, `beautifulsoup` to strip formatting, and `requests` to post to a WordPress site via its REST API.
+- A tiny `cron` job (or Task Scheduler on Windows) to trigger the script daily.
 
-- New Typeform lead → row in Airtable → Slack ping to the owner → personalized welcome email via Gmail
-- Stripe payment → invoice PDF generated → emailed to customer → logged in Google Sheets
-- Daily 6am pull of yesterday's orders from Shopify → formatted summary → posted to a Notion dashboard
-- Webflow form submission → CRM contact → tagged → added to a Mailchimp segment
+**Steps I follow:**
+1. Identify 3–5 niche blogs or news sites with stable RSS feeds (evergreen topics like personal finance basics, gardening tips, or DIY repairs).
+2. Write the script to extract title, summary, and link, then format each entry into a markdown post.
+3. The script pushes each post to a draft category on my WordPress site.
+4. Each morning, I review the drafts, add a one-sentence intro if needed, and hit publish.
+5. I repeat the process weekly, adding one new source every couple of months.
 
-Each one took me 2–6 hours to build. Each one bills $200–$600/month in "maintenance and hosting," even though after month one I barely touch them.
+**Numbers:** I currently pull in about $180–$250/month from ad revenue and affiliate links embedded in the evergreen posts. The setup took about six hours spread over a weekend, and the monthly time investment is roughly two hours for review and publishing.
 
-## The stack I use (and why)
+**The honest limitation:** This model works best with evergreen content. If you rely on timely news, the automation will publish outdated material quickly. I treat this as a “set it and forget it until I check it” system, not a real-time news bot.
 
-I'm not loyal to one tool. I pick based on the client's existing setup:
+### 2. Automated Data Reporting for Small Clients
 
-- **Make (formerly Integromat)** for anything visual and multi-step. $9/month for the tier I resell access to. Best for clients who want to "see" their automation.
-- **n8n** self-hosted on a $6/month Hetzner VPS when I want zero per-execution costs and full control. I run about 40 workflows on one box.
-- **Zapier** only when the client already has a Zapier account and refuses to migrate. I bill a premium for supporting it.
-- **Python + cron** for anything needing custom logic, scraping, or PDF generation. Hosted on the same VPS.
-- **Airtable** as the "database" layer for clients who don't want a real database. Surprisingly robust up to ~50k records.
+The idea: Local businesses, real estate investors, or indie makers often need regular reports (traffic, sales, expenses) but can’t afford a full-time employee. I build a lightweight script that pulls data from public APIs or exported files and emails a clean PDF or chart every week.
 
-The honest rule: I never make a client learn a new tool. I build inside what they already have open every day.
+**Tools I use:** 
+- Python with `pandas` for data manipulation.
+- `matplotlib` or `seaborn` to generate simple charts.
+- `smtplib` to email the output automatically.
+- Free data sources: Google Search Console API, Stripe dashboards (exported CSV), or local file drops from the client.
 
-## How I find clients
+**Steps I follow:**
+1. Agree on the metric the client cares about (e.g., “weekly Stripe revenue + Google Sessions”).
+2. Write a script that pulls the last 7 days of data, cleans it, and generates a one-page PDF with a headline, a small chart, and a 2-sentence summary.
+3. Set the script to run every Friday afternoon, emailing the report to the client.
+4. The client pays $100–$150/month for the consistent delivery; I only touch it if the data source changes format.
 
-I don't cold pitch. I do three things:
-
-1. **Audit my own network.** I message 10 small business owners I know and ask: "What's a task you do every day that you wish you didn't?" About half reply with something automatable.
-2. **Offer a free 30-minute "automation audit."** I screen-share, watch them work for half an hour, and point out 3–5 automatable steps. Roughly 1 in 4 becomes a paid build.
-3. **Ask for referrals after delivery.** My close rate on warm referrals is around 60%, which is the highest-ROI channel I have.
-
-I tried Upwork for two weeks. Got one $80 job and a lot of unpaid "can you just..." messages. Dropped it.
-
-## Pricing that doesn't make me hate myself
-
-Early on I charged per hour ($45/hr) and hated it — every client felt like a boss. Now I charge flat:
-
-- **Setup fee:** $300–$1,200 depending on complexity, paid 50% upfront, 50% on go-live.
-- **Monthly retainer:** $150–$600/month for "monitoring, fixes, and small changes." This is where the real money is — it's almost pure margin because the automations mostly run themselves.
-
-My current book: 11 clients, average retainer ~$290/month, plus 2–3 new setups per month. Roughly $3,200/month recurring, $1,500–$3,000/month in setup fees.
-
-## The part nobody warns you about
-
-Automations break. APIs change field names. A client renames a Google Sheet column and suddenly nothing flows. Email deliverability tanks. Zapier has an outage at 2am.
-
-I learned this the hard way in month three, when a client's lead pipeline silently died for nine days because a webhook URL expired. I now build defensively:
-
-- Every workflow has an error branch that emails me and the client.
-- I run a weekly "health check" script that pings each automation's last successful run timestamp.
-- I keep a changelog per client so when something breaks I know what changed.
-- I tell clients upfront: "I'll fix breakages within one business day; I don't guarantee 100% uptime because I don't control the platforms."
-
-That last sentence is the limitation I have to live with. I am not the platform. When Make has an outage, I look like I failed. I mitigate with redundancy where it matters (critical lead flows get a backup email notification) but I can't promise what I don't own.
-
-## If you want to start this weekend
-
-1. Pick one tool and get good at it. I'd start with Make — the free tier is generous enough to build a real demo.
-2. Build one automation for yourself or a friend that saves at least 3 hours/week. Document it with a Loom video.
-3. Show that video to 5 small business owners. Not a pitch — just "look what I made, does this look useful?"
-4. Charge for the second one. Don't work free twice.
-
-The barrier to entry is low, which is both the opportunity and the risk. Anyone can drag-and-drop a Zap. The moat is understanding a business's process well enough to know *which* steps to automate and *what to do when it breaks*. That part takes months of real client work. There's no shortcut I've found.
-
-If you've built automations for clients, I'd love to hear how you price maintenance — that's still the part I'm least confident about. Drop it in the comments.
+**Numbers:** I have three clients on this model, each paying $120/year. The script for each takes about 90 minutes to write initially, and less than 15 minutes per week to maintain. Total monthly time: under two hours across
