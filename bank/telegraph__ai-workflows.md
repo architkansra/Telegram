@@ -1,58 +1,37 @@
 # AI workflows
 
-# The AI Workflow That Runs My Content Business
+# My AI Workflow for Automated Online Earnings
 
-I start every Monday by checking a spreadsheet, not a blank document. The sheet has three columns: a keyword, a target word count, and a status. When I mark a row as "ready," a chain of tools takes over and returns a finished draft to my inbox about four minutes later. I have been running this setup for several years, and it produces roughly twenty pieces of content a month for sites I own or manage.
+I used to spend four hours every Monday manually formatting client briefs, researching prospects, and drafting outreach emails. That changed when I stopped treating AI as a chatbot and started treating it as an assembly line.
 
-Here is the exact workflow, tool by tool.
+Here is the exact workflow I run, the tools I use, and the numbers behind it.
 
-## Step 1: The trigger lives in Google Sheets
+## The workflow in five steps
 
-I keep a master list of topics in Google Sheets. Column A is the keyword. Column B is the target length. Column C is a dropdown with three options: "idea," "queued," and "published." I use Make to watch that sheet. The moment I change a cell to "queued," the automation starts.
+**Step 1: Capture.**  
+A prospect fills out a Tally form on my site. The submission lands instantly in an Airtable base with columns for name, website, budget, and project type. This is the trigger. No manual copying.
 
-I chose Make because it lets me string together modules visually, and it handles errors better than a simple one-step zap. If the OpenAI API times out, Make retries the module three times before flagging the row in red.
+**Step 2: Enrich.**  
+Make watches that Airtable base. When a new row appears, it sends the prospect's website URL to Perplexity with a prompt asking for three specific details: what the company does, who their main competitors are, and one recent pain point I can reference. Perplexity returns a short summary, which Make writes back into Airtable.
 
-## Step 2: Research happens through an API
+**Step 3: Draft.**  
+The enriched row triggers an OpenAI API call. I use a saved prompt that instructs the model to write a 120-word outreach email in my voice, referencing the pain point from Step 2, offering one specific audit idea, and ending with a low-friction call to action. The draft lands in a separate Airtable view labeled "Needs Review."
 
-Before any writing begins, the workflow pulls context. I send the keyword to Perplexity's API with a prompt that asks for five recent, verifiable facts and two opposing viewpoints on the topic. The response gets saved back to the sheet in a notes column.
+**Step 4: Approve.**  
+I open that view once per day, usually with coffee. I read each draft, change anything that sounds off, and flip a single-status field to "Ready to Send." This human checkpoint takes about eight minutes for ten prospects.
 
-This step costs roughly two cents per query. It prevents the writer from inventing statistics, which was my biggest problem when I used a language model alone.
+**Step 5: Send and track.**  
+Make sends the approved draft through Gmail using my actual inbox (not a generic SMTP blast). It logs the sent date in Airtable and sets a reminder to follow up in four days if there is no reply.
 
-## Step 3: The first draft is written by Claude
+## The numbers
 
-The research notes and keyword go into Claude via API. My prompt specifies:
-
-- Word count from column B.
-- A headline under sixty characters.
-- Three subheadings.
-- No fluff introductions.
-- A citation format for any fact pulled from the research step.
-
-The output lands in an Airtable base as a new record. I set the temperature to 0.7 so the tone stays consistent but not robotic.
-
-## Step 4: A second model edits for structure
-
-Before I see anything, the draft passes through a second model—currently GPT-4 via API—with a strict editing prompt. It checks for:
-
-- Passive voice.
-- Sentences longer than twenty-five words.
-- Repeated phrases.
-- Missing subheadings.
-
-It returns a cleaned version and a confidence score from one to ten. Anything below seven gets routed to a "needs review" view in Airtable. I never publish anything below a seven without reading it myself.
-
-## Step 5: Publication goes to WordPress as a draft
-
-When I open Airtable and click "approve," Make pushes the headline, body, and meta description to WordPress as a draft post. It does not publish automatically. I get an email notification with a link to the dashboard.
-
-I still write the final paragraph by hand. It takes ninety seconds, and it is the only part of the piece that sounds like me rather than like a workflow.
-
-## The numbers behind the system
-
-Running twenty articles a month costs me about forty dollars in API fees and platform subscriptions. My time investment is roughly forty minutes total: ten minutes to fill the sheet, twenty minutes to review and approve drafts, and ten minutes to add the closing paragraphs and hit publish.
-
-Before I built this, the same volume took me about ten hours of writing and editing. The trade-off is not zero effort; it is shifted effort. I spend more time curating and less time typing.
+- **Time spent:** I cut weekly outreach from four hours to roughly forty minutes.
+- **Volume:** The workflow handles forty prospects per week without me writing a single first draft from scratch.
+- **Cost:** Tally (free tier), Airtable (free tier), Make ($9/month), Perplexity ($20/month), and OpenAI API usage (~$3–$8/month at my volume). Total: under forty dollars per month.
+- **Reply rate:** Roughly 18 percent, which is only slightly below what I got when I wrote every email by hand, but at five times the volume.
 
 ## The honest limitation
 
-The workflow breaks when a source website changes its structure. Perplexity may return a dead link, or the research module may pull a fact from a page that no longer exists. I have published one piece with a wrong citation because I trusted the automation too far. Now I spot-check
+The AI still hallucinates company details or misses subtle tone cues. If I remove the human review step and let it send automatically, my reply rate drops by about half because the emails feel generic or get facts wrong. I trade full automation for accuracy. That checkpoint is non-negotiable.
+
+If you want to replicate this, start with just two steps: capture and draft. Add enrichment and auto-send only after you have edited enough AI output to know exactly where it fails.
