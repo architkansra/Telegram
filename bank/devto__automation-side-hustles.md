@@ -1,37 +1,73 @@
 # Automation side hustles
 
-# Automating Your Side Hustle: A Timeless Guide to Passive Income Streams
+# I Built a $3,200/Month Side Hustle Automating Other People's Boring Work
 
-I've built three automated side hustles over the past few years that generate consistent income with minimal ongoing effort. These aren't theoretical concepts—they're systems I actively run that deposit money into my accounts while I sleep. Here’s exactly how they work, with concrete steps you can implement today.
+Six months ago I was spending my evenings writing Python scripts to clean up CSVs for a friend's landscaping business. He paid me $150 a pop. Then another small business asked. Then another. I realized the thing I found trivially easy — gluing apps together so humans didn't have to copy-paste between them — was a service people would pay for every month.
 
-## Content Repurposing Engine
-My first system turns one piece of evergreen content into multiple income streams. I start with a single 1,500-word blog post on a timeless topic like productivity frameworks. Using Jasper.ai (free tier), I generate:
-- 5 LinkedIn posts targeting professionals
-- 3 Twitter threads for viral potential
-- 2 short-form video scripts for YouTube Shorts
+This is the playbook I use now. No agency, no employees, just me, a laptop, and a handful of recurring clients.
 
-I schedule all content weekly using Buffer (free plan). This system now earns $320/month passively. The key was batching content creation: I spend 6 hours monthly repurposing old posts rather than creating new content from scratch. 
+## What I actually sell
 
-## Email List Automation for Niche Affiliates
-I run a ConvertKit-powered system for a specific niche (remote work tools). The setup took 8 hours initially but now runs autonomously:
-1. I created a lead magnet ("5 Free Notion Templates for Remote Workers") using Canva
-2. Set up a ConvertKit form on my simple Carrd.co page
-3. Built a 3-email sequence:
-   - Email 1: Delivers templates + personal story (2 hours work)
-   - Email 2: Shares a case study (1 hour)
-   - Email 3: Soft promotion of SEMrush affiliate offer (1 hour)
+I sell "automations" — workflows that move data between the tools a small business already pays for, without them touching it. Examples that are currently live for clients:
 
-This generates $200/month with zero weekly maintenance. The automation triggers when new subscribers join—no manual follow-ups needed.
+- New Typeform lead → row in Airtable → Slack ping to the owner → personalized welcome email via Gmail
+- Stripe payment → invoice PDF generated → emailed to customer → logged in Google Sheets
+- Daily 6am pull of yesterday's orders from Shopify → formatted summary → posted to a Notion dashboard
+- Webflow form submission → CRM contact → tagged → added to a Mailchimp segment
 
-## Social Media Scheduling for Multiple Accounts
-I manage three business accounts (Instagram, LinkedIn, Twitter) using Later.com. My workflow:
-- Batch-create 14 days of content in 4 hours monthly
-- Repurpose one TikTok video into 5 Instagram Reels + 3 LinkedIn posts
-- Schedule all posts using Later's free plan (max 30 posts per profile)
+Each one took me 2–6 hours to build. Each one bills $200–$600/month in "maintenance and hosting," even though after month one I barely touch them.
 
-This saves 7+ hours weekly. My engagement remains steady while I focus on client work. The trade-off? The initial setup required learning API integrations between Later and my content management system—spending 10 hours troubleshooting Zapier workflows before it ran smoothly.
+## The stack I use (and why)
 
-## The Honest Limitation
-The non-negotiable trade-off is upfront time investment. Each system required 5-10 hours of focused setup before generating passive income. I won't claim it's truly "set and forget"—the first month involved daily 30-minute check-ins to ensure workflows didn't break. But after that initial ramp-up, these systems consistently earn $500+ monthly with under 2 hours of maintenance per week. 
+I'm not loyal to one tool. I pick based on the client's existing setup:
 
-The real win isn't the money—it's reclaiming time. I now spend 15 hours weekly on high-value client work instead of chasing side gigs. That time arbitrage is what makes these automations sustainable long-term, regardless of when you read this. Start with one system, master the setup, then scale. The passive income follows the disciplined execution, not the hype.
+- **Make (formerly Integromat)** for anything visual and multi-step. $9/month for the tier I resell access to. Best for clients who want to "see" their automation.
+- **n8n** self-hosted on a $6/month Hetzner VPS when I want zero per-execution costs and full control. I run about 40 workflows on one box.
+- **Zapier** only when the client already has a Zapier account and refuses to migrate. I bill a premium for supporting it.
+- **Python + cron** for anything needing custom logic, scraping, or PDF generation. Hosted on the same VPS.
+- **Airtable** as the "database" layer for clients who don't want a real database. Surprisingly robust up to ~50k records.
+
+The honest rule: I never make a client learn a new tool. I build inside what they already have open every day.
+
+## How I find clients
+
+I don't cold pitch. I do three things:
+
+1. **Audit my own network.** I message 10 small business owners I know and ask: "What's a task you do every day that you wish you didn't?" About half reply with something automatable.
+2. **Offer a free 30-minute "automation audit."** I screen-share, watch them work for half an hour, and point out 3–5 automatable steps. Roughly 1 in 4 becomes a paid build.
+3. **Ask for referrals after delivery.** My close rate on warm referrals is around 60%, which is the highest-ROI channel I have.
+
+I tried Upwork for two weeks. Got one $80 job and a lot of unpaid "can you just..." messages. Dropped it.
+
+## Pricing that doesn't make me hate myself
+
+Early on I charged per hour ($45/hr) and hated it — every client felt like a boss. Now I charge flat:
+
+- **Setup fee:** $300–$1,200 depending on complexity, paid 50% upfront, 50% on go-live.
+- **Monthly retainer:** $150–$600/month for "monitoring, fixes, and small changes." This is where the real money is — it's almost pure margin because the automations mostly run themselves.
+
+My current book: 11 clients, average retainer ~$290/month, plus 2–3 new setups per month. Roughly $3,200/month recurring, $1,500–$3,000/month in setup fees.
+
+## The part nobody warns you about
+
+Automations break. APIs change field names. A client renames a Google Sheet column and suddenly nothing flows. Email deliverability tanks. Zapier has an outage at 2am.
+
+I learned this the hard way in month three, when a client's lead pipeline silently died for nine days because a webhook URL expired. I now build defensively:
+
+- Every workflow has an error branch that emails me and the client.
+- I run a weekly "health check" script that pings each automation's last successful run timestamp.
+- I keep a changelog per client so when something breaks I know what changed.
+- I tell clients upfront: "I'll fix breakages within one business day; I don't guarantee 100% uptime because I don't control the platforms."
+
+That last sentence is the limitation I have to live with. I am not the platform. When Make has an outage, I look like I failed. I mitigate with redundancy where it matters (critical lead flows get a backup email notification) but I can't promise what I don't own.
+
+## If you want to start this weekend
+
+1. Pick one tool and get good at it. I'd start with Make — the free tier is generous enough to build a real demo.
+2. Build one automation for yourself or a friend that saves at least 3 hours/week. Document it with a Loom video.
+3. Show that video to 5 small business owners. Not a pitch — just "look what I made, does this look useful?"
+4. Charge for the second one. Don't work free twice.
+
+The barrier to entry is low, which is both the opportunity and the risk. Anyone can drag-and-drop a Zap. The moat is understanding a business's process well enough to know *which* steps to automate and *what to do when it breaks*. That part takes months of real client work. There's no shortcut I've found.
+
+If you've built automations for clients, I'd love to hear how you price maintenance — that's still the part I'm least confident about. Drop it in the comments.
