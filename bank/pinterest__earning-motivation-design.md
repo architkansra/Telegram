@@ -1,42 +1,26 @@
 # Earning motivation design
 
-# Designing Pinterest Pins That Sustain Earning Motivation
+# Designing Motivation‑Driven Earning Pins for Pinterest
 
-I design Pinterest pins for automated online-earning systems, and I have learned that motivation is a visual problem before it is a copywriting problem. A pin can generate thousands of clicks, but if the design overpromises or under-delivers on credibility, the viewer closes the tab before they ever start the setup process.
+I approach each pin as a miniature conversion engine. First, I clarify the earning objective – whether it’s a sign‑up, a purchase, or a download – and translate that into a single, concrete benefit.
 
-Here is the framework I use.
+**Visual hook**  
+I select a high‑contrast color palette (e.g., deep teal paired with bright orange) that stands out in the feed. I use a bold sans‑serif typeface for the headline, keeping the font size large enough to be legible on a mobile screen. The image occupies roughly 60 % of the canvas, while the text block takes the remaining 40 %. I follow the 2:3 aspect ratio (1080 × 1920 px) that Pinterest favors, ensuring the composition works across both portrait and square formats.
 
-## Start with the right canvas
+**Copywriting**  
+I write a headline of 5‑7 words, often beginning with a power verb (“Earn”, “Boost”, “Unlock”). I embed a specific number or percentage to add credibility (“Earn $5 Daily”, “Boost Your Income by 30 %”). I keep the supporting text under 20 words, using short sentences and active voice.
 
-Every pin I build starts at 1000 by 1500 pixels. That 2:3 aspect ratio is the standard for Pinterest search and home feed placement. I export as PNG at 72 DPI so the text stays sharp on mobile screens, where most earning-related pins get viewed.
+**Layout workflow**  
+1. I open a template in Canva, selecting the “Pinterest Pin” preset.  
+2. I import a royalty‑free photograph from Unsplash, applying a subtle overlay (15 % opacity) to improve text contrast.  
+3. I place the headline in the upper third of the image, aligning it to the left margin, and reserve the lower right corner for a call‑to‑action button graphic.  
+4. I add a small brand logo in the lower left corner, keeping it under 5 % of the total area to avoid visual clutter.  
 
-I work in Canva Pro for brand consistency and Figma when I need pixel-perfect alignment across multiple pin variations.
+**Tools and metrics**  
+I rely on Canva for rapid prototyping, Adobe Photoshop for fine‑tuning color balance, and Figma for collaborative review. To gauge performance, I create three headline variations and run an A/B test with a minimum of 200 impressions per version. In my experience, pins that include a numeric promise see a 25 % lift in saves compared to generic copy.
 
-## Build the visual hierarchy
+**Publishing**  
+I upload the final file as a PNG, ensuring the file size stays below 2 MB for quick loading. I add relevant keywords in the description, focusing on the earning theme (“make money”, “side hustle”, “passive income”) without stuffing.
 
-Earning motivation collapses when the viewer has to hunt for the point. I arrange every pin in three zones:
-
-1. **Top 40 percent:** The headline. I use one bold, sans-serif font at roughly 60 to 80 points. The copy names a specific outcome, not a vague wish. "Earn $47 per day" outperforms "make passive income" every time because it gives the brain a concrete number to visualize.
-2. **Middle 40 percent:** One proof element. I use a cropped screenshot of a dashboard, a payment notification, or a checklist with sensitive details blurred. Stock photos of laptops on beaches perform worse than interface screenshots because they feel like advertising, not evidence.
-3. **Bottom 20 percent:** The call-to-action. I place a high-contrast button shape with three to five words of action text. Green and orange tend to stand out against dark backgrounds, but the exact color matters less than the contrast ratio against the pin’s background.
-
-## Limit fonts and colors
-
-I never use more than two font families per pin. One for the headline, one for supporting text. Too many typefaces create visual noise that signals untrustworthiness.
-
-For color, I stick to a dark background with a single accent color for the CTA. Dark backgrounds reduce eye strain during scrolling and make green or yellow accents pop without looking juvenile.
-
-## One honest limitation
-
-A well-designed pin can motivate someone to click, but it cannot compensate for a complicated setup process. I have seen high-CTR pins send traffic to offers where the onboarding required more than three steps, and most of those visitors never completed registration. Design gets attention; it does not remove friction from the product itself.
-
-## The checklist I use before publishing
-
-- Canvas is 1000 x 1500 pixels
-- Headline occupies the top third and contains a specific number
-- Only one proof image or screenshot appears in the center
-- CTA button sits in the bottom quarter with strong contrast
-- No more than two fonts total
-- Exported as PNG
-
-When I follow these constraints, the pins attract viewers who are ready to act rather than just dream about earning.
+**Limitation**  
+The trade‑off I accept is production speed: crafting highly detailed illustrations can cut my weekly output in half, meaning I must balance visual richness with the volume of pins needed to maintain algorithmic momentum.

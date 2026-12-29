@@ -1,66 +1,20 @@
 # Automation merch quote
 
-# How I Automated My Merchandise Quote System (And Why You Should Too)
+# How I Automate Quote Merch Pins for Pinterest
 
-When I first started my merchandise business, I calculated quotes by hand—spreadsheets, calculators, and endless copy-paste jobs between platforms. After spending 15+ hours per month on quote management, I built an automation system that now generates professional quotes in under 30 seconds.
+I run a print-on-demand merch shop that lives almost entirely off Pinterest traffic. The core product is simple: text-based quote designs on apparel and mugs, pushed out as design pins that link directly to product pages. I don’t create each pin by hand anymore. I built a repeatable system that turns a single quote into a pinned product listing in under twenty minutes.
 
-Here's exactly how I did it.
+**Step 1: Source the quote.**  
+I keep a spreadsheet of public-domain phrases and short original lines. I filter for high-save potential: under twelve words, readable on a phone screen, and niche-specific—things like early-morning runner slogans, bookstore humor, or remote-work sarcasm. If I can’t imagine someone screenshotting it, I don’t use it.
 
-## My Setup
+**Step 2: Design the pin.**  
+I use Canva Pro with a 1000 x 1500 pixel template. White background, bold sans-serif at 180 pt for the quote, smaller attribution at 60 pt. I export the design as a PNG at 300 dpi. I also make a product mockup using the same quote on a black unisex tee through Placeit or Canva’s mockup tool.
 
-I use Google Sheets as my pricing database, connected to a Zapier workflow that pulls costs from Printful and outputs quotes via email. The system handles three product categories: apparel, accessories, and home goods.
+**Step 3: List the product.**  
+I upload the design to Printify and push it to my Shopify store. A standard unisex tee costs me about $9.50 to produce; I list it at $27.99. After production and platform fees, that leaves roughly $12 per unit before any ad spend.
 
-**Required tools:**
-- Google Sheets (free tier works fine)
-- Zapier account ($20/month for 100 tasks)
-- Printful API access (free)
-- Gmail or your preferred email provider
+**Step 4: Publish the pin.**  
+I create a Pinterest Pin using the product mockup as the main image and the quote graphic as an idea-pin slide. I set the destination URL to the Shopify product page. I write a keyword-rich description—“minimalist quote t-shirt for writers” or “funny coffee lover mug gift”—and schedule it through Tailwind to post to three relevant boards at once.
 
-## Step-by-Step Build
-
-### Step 1: Create Your Pricing Database
-I organize my sheet with columns: Product ID, Base Cost, Shipping Weight, Category, Markup Percentage. For example:
-- White T-shirt: $8.50 base cost, 1.2 lbs shipping, 40% markup
-- Stainless steel tumbler: $12.75 base cost, 1.8 lbs shipping, 35% markup
-
-### Step 2: Set Up Zapier Triggers
-Create a new Zap with these steps:
-1. Trigger: New row in Google Sheets
-2. Action: Calculate total using Formatter > Utilities > Perform Math
-3. Action: Send email via Gmail with formatted template
-
-The formula I use in Zapier for total calculation:
-```
-(Base Cost × (1 + Markup Percentage)) + (Shipping Weight × $0.85)
-```
-
-### Step 3: Design Your Email Template
-My template includes:
-- Professional header with logo
-- Line items with SKUs
-- Clear breakdown of costs
-- Valid for 14 days
-- Payment link placeholder
-
-Example output:
-```
-QUOTE #2024-087
-White T-shirt (SKU: WT-001)
-Quantity: 50 units
-Production Cost: $8.50/unit
-Shipping: $10.20
-Subtotal: $537.00
-Markup: 40%
-Total: $751.80
-Valid until: [auto-calculated date]
-```
-
-## Real Results, Not Hype
-
-After implementing this system, my quote turnaround time dropped from 45 minutes to 28 seconds. I estimate saving 120 hours annually. The system handles peak seasons without breaking a sweat—I ran 80+ quotes during my busiest month last year.
-
-## One Limitation You Should Know
-
-The biggest trade-off is flexibility. When clients request custom packaging or special shipping arrangements, I still need to manually adjust quotes outside the system. I've considered adding a manual override feature, but that adds complexity I'm not willing to manage yet.
-
-For standard merchandise orders, though, this automation pays for itself within the first month.
+**The trade-off:**  
+Automation removes the friction of making pins one by one, but it also means my catalog can fill up with designs that never sell. I’ve had months where twenty new quote listings produced zero orders, and I still paid for the mockup subscriptions and store fees regardless. The system scales output, but it doesn’t guarantee demand.
