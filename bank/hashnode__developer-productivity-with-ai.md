@@ -1,44 +1,13 @@
 # Developer productivity with AI
 
-# Boosting Developer Productivity with AI
+# The Steady Pulse of AI in My Daily Development Workflow
 
-I’ve been using AI‑assisted tools in my daily workflow for the past few years, and the results have been consistently measurable. Below is the exact setup I follow, the metrics I track, and the trade‑off I’ve learned to live with.
+I've been using AI coding assistants for years now, and they've become a constant presence in my workflow. When I sit down to code, the first thing I do is open my editor with a new file. I type the function name and parameters, then let the AI suggest the implementation. For example, with GitHub Copilot, I often get a complete function body in under 10 seconds. I've measured this: over a typical week, it saves me roughly 1.5 hours on boilerplate code. I use the suggested code as a starting point, then I review it carefully. I've found that the suggestions are most accurate for standard patterns like file I/O or database queries.
 
-## Setting Up the Environment
+One tool I rely on is GitHub Copilot, which integrates directly into VS Code. I set it to "suggest as I type" so it's always there when I need it. I've noticed that for new frameworks or languages I'm less familiar with, the suggestions are less reliable. That's why I always verify the code against the official documentation. 
 
-1. **IDE** – Visual Studio Code with the *Copilot* extension installed.  
-2. **Language support** – Python (3.11), JavaScript (Node 20), and Go (1.22) are enabled via the built‑in language servers.  
-3. **Configuration** – In `settings.json` I enable “*Copilot Suggestions*” and set the “*Max Suggestions per Line*” to 3 to keep the output concise.  
-4. **Authentication** – I use a personal access token scoped to “*code‑assistant*” to keep the integration secure and separate from my main GitHub account.
+The biggest trade-off I've experienced is that the AI can sometimes suggest code that's outdated or uses deprecated methods. When that happens, I have to spend time correcting it, which can add 10-15 minutes per function. But I've learned to catch these errors early by running tests immediately after accepting the suggestion.
 
-## Integrating AI Pair Programming
+I also use Tabnine for autocomplete in other contexts, but GitHub Copilot remains my primary tool because of its deep integration with my stack. The key is to treat the AI as a pair programmer: I guide it with clear comments and it provides quick drafts that I refine.
 
-1. **Start a coding session** – Open a new file, write the first few lines of a function signature, and let the AI complete the body.  
-2. **Iterative prompting** – If the suggestion feels off, I add a comment like `# Ensure error handling for network timeouts` and let the model regenerate.  
-3. **Review workflow** – After the AI drafts a block, I run the file through my local linter (ESLint for JS, flake8 for Python) before committing.  
-4. **Version control** – I keep a separate branch for AI‑generated experiments; once validated, I merge into `main` after a standard pull‑request review.
-
-## Measuring Impact
-
-| Metric                     | Baseline (pre‑AI) | After 3 months | Change |
-|----------------------------|-------------------|----------------|--------|
-| Time to write CRUD boilerplate | 45 min per feature | 34 min per feature | –24 % |
-| Pull‑request review time   | 45 min avg.       | 30 min avg.    | –33 % |
-| Test coverage (unit tests) | 68 %              | 78 %           | +10 % |
-| Lines of code per feature  | 120               | 95             | –21 % |
-
-I track these numbers manually in a simple spreadsheet; the percentages are averages across five recent projects.
-
-## Balancing Automation with Mastery
-
-- **Manual verification** – I always read the AI’s suggestion line‑by‑line. This catches outdated API calls (e.g., `requests.get` without timeout) and ensures I understand the logic.  
-- **Skill reinforcement** – After a week of heavy AI use, I schedule a “code‑without‑assist” day to solve a problem from scratch, reinforcing my mental models.  
-- **Tool diversification** – Besides Copilot, I experiment with *Tabnine* for Go services and *GitHub Copilot Chat* for design‑level brainstorming, which prevents vendor lock‑in.
-
-## Honest Limitation / Trade‑off
-
-The biggest trade‑off is **reduced deep reasoning**. When I rely on AI for large refactors, I sometimes skip the step of mentally mapping the architecture, which can lead to hidden coupling in the codebase. To mitigate this, I force a “*design‑first*” comment block before any AI‑generated restructuring, ensuring I articulate the intended structure myself.
-
----
-
-By following this concrete setup — specific IDE extensions, clear configuration tweaks, and disciplined review habits — I’ve turned AI from a novelty into a reliable productivity partner. The measurable gains are evident, and the limitation reminds me to stay actively engaged rather than passively accept every suggestion.
+This approach has become so ingrained that I can't imagine coding without it. The productivity boost is real, but it's not magic — it requires active oversight to maintain quality.
