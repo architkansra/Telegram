@@ -1,48 +1,34 @@
 # Earning motivation design
 
-# Earning Motivation Design: A Pinterest Pin Formula I Actually Use
+# Designing a Motivation System for Automated Online Earnings
 
-I design Pinterest pins for people who want to earn small, realistic amounts of money online, not chase a fantasy income. Early on, my pins looked polished but said nothing concrete: “Make money from home” over a sunset photo. They got impressions and almost no saves. The change that fixed it was simple: every pin now makes one earning outcome feel specific, believable, and close enough to try today.
+I run my automated earning system off three pinned images and a spreadsheet. When the numbers stop moving, the images remind me why the system exists.
 
-## The One-Job Rule
+## The setup
 
-A motivation pin should answer one question: “What could I earn next, and what is the first move?”
+I use Canva for design, Notion for tracking, and Google Sheets for the raw numbers. Every pin is built at 1000 by 1500 pixels, the standard vertical Pinterest ratio. I stick to two fonts—Montserrat for headlines and Open Sans for body—and a fixed color palette so I never waste time deciding what looks right.
 
-I keep the promise narrow. Instead of “Earn $500 a week from your phone,” I use something like “Earn $18 with one 25-minute task.” The smaller number is less exciting, but it is easier to believe, and belief is what gets a save.
+There are three pin types in my rotation:
 
-My rule for the headline is seven words or fewer. Examples I have used:
+**Goal pin.** One large number at the top: the monthly earnings target. Below it, a single line describing what that number buys back. Not vague lifestyle language, but concrete items: server costs, a software subscription, a block of outsourced work.
 
-- Earn $12 in 20 Minutes
-- Turn One Task Into $25
-- First $50, Step by Step
-- Save This $10 Payout Plan
+**Progress pin.** A simple bar or percentage showing current earnings against the target. I update the number in the sheet, regenerate the image, and replace the old pin on the board.
 
-If I cannot state the outcome in seven words, the idea is too vague for a pin.
+**Action pin.** The next specific task the system needs. Examples: "Upload ten product images" or "Write five email sequences." No abstract motivation. Just the next physical step.
 
-## My Base Canvas
+## The workflow
 
-I build every pin in Canva at 1000 x 1500 pixels, the standard 2:3 vertical format. I set margins to 60 pixels on all sides so nothing gets cropped in the feed.
+Step 1: Pick one earnings number. Write it in the spreadsheet.  
+Step 2: Open the Canva template. Swap in the number and the matching reward line. Export as PNG.  
+Step 3: Upload to a private Pinterest board titled "System Dashboard."  
+Step 4: Check the spreadsheet at the end of each cycle. If the number moved, update the progress pin. If it did not move, replace the action pin with a harder task.
 
-My default layout has four zones:
+I keep the board private. It is not for followers. It is a visual control panel for a business that runs mostly in the background.
 
-1. Top third: headline
-2. Upper middle: one proof element
-3. Lower middle: three short action steps
-4. Bottom: call to action
+## The honest limitation
 
-I do not use full-bleed lifestyle photos behind text. They look nice but reduce readability on small screens. I use a flat background, usually `#FFF7ED` for warm pins or `#F3F4F6` for neutral ones, with one accent color for the action area.
+Designing the pins takes time that does not directly generate revenue. If I spend forty minutes perfecting a font pairing, that is forty minutes not spent checking automation logs or contacting partners. The system only works if the design step stays under twenty minutes per pin.
 
-## Color and Contrast
+## What to do next
 
-I keep contrast high enough to read on a phone in daylight. My most-used text color is `#111827` on `#F9FAFB`, which gives strong contrast. For emphasis, I use `#D97706` for labels and `#B45309` for the main action button.
-
-I allow only one accent color per pin. If the payout screenshot has a green checkmark, I do not add green anywhere else. Too many colors make the pin look like an ad, and motivation pins already fight skepticism.
-
-## The Proof Element
-
-This is the part I never skip. I include one small piece of evidence that the outcome is real.
-
-Options that have worked for me:
-
-- A cropped screenshot of a $14.80 payout with the name and email blurred
-- A progress bar showing 60% toward a $50 goal
+Open your design tool. Build one template with your target earnings number in the center. Pin it where you will see it when you log in to work. Replace the number only when it changes.
