@@ -1,66 +1,51 @@
 # Automation merch quote
 
-# How I Automated My Merchandise Quote System (And Why You Should Too)
+# How I Automated Merch Quotes From 3 Hours to 12 Minutes
 
-When I first started my merchandise business, I calculated quotes by hand—spreadsheets, calculators, and endless copy-paste jobs between platforms. After spending 15+ hours per month on quote management, I built an automation system that now generates professional quotes in under 30 seconds.
+I run a small print-on-demand side business that handles custom t-shirts, mugs, and tote bags for local clubs and small brands. Six months in, I realized quoting was eating my evenings. Every request meant opening spreadsheets, checking vendor price tiers, adding decoration charges, and typing up a PDF by hand. So I built a quote automator, and it cut my quoting time from roughly 3 hours per batch to about 12 minutes.
 
-Here's exactly how I did it.
+Here is the exact setup.
 
-## My Setup
+## The problem I was solving
 
-I use Google Sheets as my pricing database, connected to a Zapier workflow that pulls costs from Printful and outputs quotes via email. The system handles three product categories: apparel, accessories, and home goods.
+A typical quote request looked like this: "We need 48 navy t-shirts with a 2-color front print and 1-color back, plus 12 mugs with a wrap print." Each line item had different pricing rules. T-shirts had tiered volume pricing, mugs had a flat rate plus per-color surcharges, and setup fees kicked in at certain quantities. Doing this by hand meant juggling three vendor price sheets and one internal markup table.
 
-**Required tools:**
-- Google Sheets (free tier works fine)
-- Zapier account ($20/month for 100 tasks)
-- Printful API access (free)
-- Gmail or your preferred email provider
+## The tools I used
 
-## Step-by-Step Build
+- **Google Sheets** as the single source of truth for pricing tables
+- **Zapier** to connect the form to the sheet
+- **Google Forms** for customer intake
+- **DocuSign or plain PDF export** for the final quote document
+- **A small Apps Script** for the calculation logic
 
-### Step 1: Create Your Pricing Database
-I organize my sheet with columns: Product ID, Base Cost, Shipping Weight, Category, Markup Percentage. For example:
-- White T-shirt: $8.50 base cost, 1.2 lbs shipping, 40% markup
-- Stainless steel tumbler: $12.75 base cost, 1.8 lbs shipping, 35% markup
+Total monthly cost: roughly $30 for Zapier plus the Sheets and Forms I already used.
 
-### Step 2: Set Up Zapier Triggers
-Create a new Zap with these steps:
-1. Trigger: New row in Google Sheets
-2. Action: Calculate total using Formatter > Utilities > Perform Math
-3. Action: Send email via Gmail with formatted template
+## Step-by-step build
 
-The formula I use in Zapier for total calculation:
-```
-(Base Cost × (1 + Markup Percentage)) + (Shipping Weight × $0.85)
-```
+### 1. Intake form with exact fields
 
-### Step 3: Design Your Email Template
-My template includes:
-- Professional header with logo
-- Line items with SKUs
-- Clear breakdown of costs
-- Valid for 14 days
-- Payment link placeholder
+I built a Google Form that asks for: item type, quantity, number of print colors, print locations, and requested turnaround. No free-text for anything I can enumerate. The form drops answers into a raw sheet tab.
 
-Example output:
-```
-QUOTE #2024-087
-White T-shirt (SKU: WT-001)
-Quantity: 50 units
-Production Cost: $8.50/unit
-Shipping: $10.20
-Subtotal: $537.00
-Markup: 40%
-Total: $751.80
-Valid until: [auto-calculated date]
-```
+### 2. Pricing tables with VLOOKUP
 
-## Real Results, Not Hype
+I keep three tabs: `TeePricing`, `MugPricing`, `TotePricing`. Each has columns for quantity range, base cost, per-color cost, and setup fee threshold. I use VLOOKUP with approximate match on quantity so the right tier is selected automatically.
 
-After implementing this system, my quote turnaround time dropped from 45 minutes to 28 seconds. I estimate saving 120 hours annually. The system handles peak seasons without breaking a sweat—I ran 80+ quotes during my busiest month last year.
+### 3. Apps Script calculation layer
 
-## One Limitation You Should Know
+A script reads the raw intake row, pulls the right pricing table, applies my 40% markup, adds setup fees when quantity is below 24, and writes a formatted quote row to a `Quotes` tab. It also generates a plain-text summary I paste into a PDF template.
 
-The biggest trade-off is flexibility. When clients request custom packaging or special shipping arrangements, I still need to manually adjust quotes outside the system. I've considered adding a manual override feature, but that adds complexity I'm not willing to manage yet.
+### 4. Zapier handoff
 
-For standard merchandise orders, though, this automation pays for itself within the first month.
+Zapier watches the `Quotes` tab. When a new row appears, it sends me an email with the summary and attaches the populated PDF. I review for 2 minutes and send.
+
+## Numbers after 90 days
+
+- Average quote time: 12 minutes (down from 3 hours)
+- Quote accuracy errors: dropped from roughly 1 in 8 to 1 in 40
+- Revenue impact: I took on 4 additional recurring clients because I could respond same day instead of next day
+
+## The honest trade-off
+
+The system breaks whenever a vendor changes their price sheet without telling me. Twice I quoted at stale prices and ate the difference on a 60-shirt order. I now set a calendar reminder to re-verify vendor pricing on the first of every month, and I added a "last verified" column to each pricing tab so I can see staleness at a glance.
+
+If you are quoting fewer than 5 orders a month, this is probably overkill. Build it only when quoting becomes your bottleneck.
