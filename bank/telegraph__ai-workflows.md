@@ -1,50 +1,38 @@
 # AI workflows
 
-# How I Run an AI Content Workflow Without Touching Each Piece
+# Streamlining Creation: A Practitioner’s Guide to AI Workflows
 
-I used to copy every article I wrote into five different formats by hand. It took hours, and half the time I forgot to post somewhere. Now I have a workflow that takes one finished draft and turns it into a newsletter, three social posts, a short-video script, and a search-optimized summary—without me opening each platform.
+When I first integrated generative tools into my daily routine, the promise was seductive: instant content, zero effort, a magic button for productivity. What I actually got was a chaotic cascade of half-finished drafts, inconsistent tones, and a sinking feeling that I was outsourcing my own creative muscle. The turning point came when I stopped treating AI as a replacement and started treating it as a structured partner. Here is the workflow I use to ensure that technology amplifies my voice rather than erasing it.
 
-Here is the exact setup I use.
+### The Setup: Defining the “Brief”
 
-## The stack
+Before I open any interface, I spend five minutes defining the scope. This isn’t a vague prompt like “write about marketing”; it is a structured brief that acts as a guardrail.
 
-- **Trigger:** Google Sheets. I add one row with the article title, URL, and target audience.
-- **Automation engine:** n8n. It watches the sheet and moves data between tools.
-- **Research:** Perplexity API. It pulls three supporting facts or statistics for the topic.
-- **Writing:** OpenAI GPT-4 API. I use one prompt for the long-form rewrite and separate prompts for each platform.
-- **Storage:** Notion. Every output lands in a database with status, platform, and publish date fields.
-- **Notification:** Gmail. I get one email when the batch is complete.
+*   **Objective:** One sentence on the desired outcome.
+*   **Target Audience:** A specific persona (e.g., “busy small business owners who value authenticity over jargon”).
+*   **Tone Constraints:** I write out three adjectives that define the voice (e.g., “conversational, data-driven, optimistic”).
+*   **Deliverable:** Exact format (newsletter, outline, social caption).
 
-## The workflow, step by step
+This step takes discipline, but it prevents the “blank page” paralysis that happens when the AI tries to guess what you want.
 
-**Step 1: Capture.**  
-I paste the article link into a Google Sheet row. The sheet has four columns: title, URL, audience, and status. I set status to "pending."
+### The First Pass: Drafting with Constraints
 
-**Step 2: Research enrichment.**  
-n8n sends the title to Perplexity with this instruction: "Find three verifiable facts or statistics related to this topic. Return them as a bulleted list with sources." The response gets saved back to the sheet.
+I use a two-model approach for the initial draft. First, I use a high-capacity model to generate a rough skeleton—the main headings and the core arguments. I keep the prompt concise and rely on the brief defined above.
 
-**Step 3: Draft generation.**  
-The sheet row, now enriched with facts, goes to the OpenAI API. I run four prompts in parallel:
-1. Rewrite the article as a 400-word newsletter with a personal opening and one call to action.
-2. Write a LinkedIn post: hook in under 10 words, two short paragraphs, one line break between each.
-3. Write an X thread: five tweets, each under 280 characters, no hashtags.
-4. Write a 60-second short-video script: visual direction on the left, spoken copy on the right.
+Immediately after, I switch to a different model known for tighter prose and fewer hallucinations to flesh out each section. I don’t accept the first output; I ask the second model to rewrite the first model’s sections using the specific tone constraints I set. This cross-pollination catches inconsistencies early.
 
-**Step 4: Distribution prep.**  
-n8n writes each output to a separate Notion page inside a database called "Content Pipeline." I tag each page with the platform and set the status to "ready for review."
+### The Human Edit: Where the Value Lies
 
-**Step 5: Review and publish.**  
-I open Notion once a day, read the four outputs, make small edits, and copy them into the actual platforms. The whole batch takes about 12 minutes from sheet row to finished drafts.
+This is the non-negotiable phase. I read the AI-generated text on a screen, not in a chat interface, to force a critical eye. My editing process follows three rules:
 
-## Numbers that matter
+1.  **Fact-Check:** I verify every statistic and proper noun. AI models are confident but not infallible.
+2.  **Voice Alignment:** I highlight sentences that feel “generic” and rewrite them using my own experiences. I insert specific anecdotes or concrete data points that only a human practitioner would know.
+3.  **Structure Flow:** I move paragraphs around. AI often organizes logically but not necessarily rhetorically. I ensure the narrative arc feels natural.
 
-- Setup time: about 90 minutes the first time, including API keys and n8n nodes.
-- Ongoing cost: roughly $18 to $25 per month across Perplexity, OpenAI, and n8n cloud, depending on volume.
-- Time saved: approximately three hours per article compared to manual repurposing.
-- Error rate: roughly one in ten outputs needs a factual correction before publishing.
+### A Honest Trade-Off
 
-## The honest limitation
+The trade-off of this workflow is time. It is slower than a single “write for me” prompt. However, the trade-off is quality and ownership. By the time I publish, the piece reflects my expertise and perspective, not a generic synthesis of internet text. I retain control, and the reader gets content that feels authentic rather than automated.
 
-Automation does not remove the need for human judgment. The AI drafts are structurally sound but often sound generic or miss nuance, and they occasionally confidently state a wrong date or figure. I never publish anything directly from the workflow without reading it first. The trade-off is that I save production time but still spend editing time; the workflow multiplies output, it does not replace taste or accountability.
+---
 
-If you are building this yourself, start with one platform only. Get a single article moving from Google Sheets to Notion before you add social posts or video scripts. A broken automation with five outputs is worse than a manual process with one.
+*If you are looking to integrate AI without losing your creative edge, start by defining your brief before you type your first prompt. It is the simplest step that yields the biggest returns in consistency.*
