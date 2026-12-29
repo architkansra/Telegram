@@ -50,14 +50,11 @@
   "last_commit": "4f5b90313d2b3e7c29afe27ff9c6bd78bd292c34",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Edge AI Wearables: Key Trends and Expectations from CES 2027 - Counterpoint Research",
-    "until": 0,
+    "topic": "Looking back at emerging trends in AI use cases during elections | Elections and Technology Reader Issue No. 12 - Asian Network for Free Elections",
+    "until": 1798541776.227701,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode",
-      "devto",
-      "telegraph",
-      "mastodon"
+      "hashnode"
     ]
   },
   "topic_blocklist": {

@@ -1,62 +1,53 @@
 # AI agent workflows
 
-# Building Deterministic AI Agent Workflows That Actually Run
+# Building AI Agent Workflows That Run Without Supervision
 
-I used to chain prompts together and hope the model stayed on track. It didn’t. The output drifted, the agent called the wrong tool, and the whole thing collapsed the moment I changed one sentence in the system prompt. What fixed it was treating the AI not as a chatbot, but as one node in a directed graph.
+I spent six months debugging a workflow that cost $0.47 per run because one agent kept asking another agent to summarize its own output. The loop never terminated. That was my introduction to agent workflows: they are powerful, but they fail in ways that traditional automation does not.
 
-An agent workflow is a sequence of steps where large language models decide which tools to call, when to stop, and whether to retry. Instead of one long prompt, you split the job into specialized agents, give each one a narrow responsibility, and route data between them with explicit conditions.
+An agent workflow is not just a prompt chained to an API call. It is a system where one or more language models decide what to do next, use tools to act, observe the results, and then decide again. I build them when a task requires judgment between steps, not just data movement.
 
-Here is how I build them, the tools I use, and where they break down.
+Here is the pattern I use, the tools I rely on, and the one trade-off I accept every time.
 
-## The architecture I use
+## The Anatomy I Repeat
 
-I run three core agents in a loop:
+Every agent workflow I deploy has five parts, even if some are implicit:
 
-1. **Planner** – Reads the goal and writes a short task list. Temperature set to 0.2 so it stays literal.
-2. **Worker** – Executes one task at a time using tools (web search, database query, calculator, email sender). Temperature 0.4.
-3. **Verifier** – Checks the worker’s output against a rubric. Returns a pass/fail score and a reason. Temperature 0.1.
+1. **Trigger**: A webhook, scheduled cron, or incoming email starts the run.
+2. **Planner**: An LLM receives the goal and writes a short task list.
+3. **Executor**: One or more agents pick a task, choose a tool, and run it.
+4. **Memory**: A database stores prior steps so the next agent knows what happened.
+5. **Router**: A final check decides whether the work is done, needs revision, or requires a human.
 
-If the verifier scores the output below 8 out of 10, the workflow routes back to the worker with the verifier’s notes. If it passes, the planner marks the task complete and moves to the next one. After three failed retries on a single task, the workflow pauses and flags a human.
+I do not build all five from scratch. I orchestrate them.
 
-I use LangGraph for the state machine, OpenAI’s API for the models, and Pinecone for long-term memory when the agent needs to recall facts from previous runs. For orchestrating triggers and webhooks, I connect the graph to n8n.
+## A Concrete Example: Support Ticket Triage
 
-## Step-by-step build
+My most stable workflow handles incoming support tickets. It runs entirely unattended during off-hours.
 
-### Step 1: Define the state schema
-Before writing any agent logic, I define what gets passed between nodes. My state object always includes:
+The trigger is a webhook from our help desk. The planner agent reads the ticket and assigns it a category: billing, technical, feature request, or spam. It then writes three subtasks: verify customer identity, pull recent order history, and draft a response.
 
-- `goal`: the original objective
-- `tasks`: an array of pending tasks
-- `current_task`: the task being worked on
-- `task_results`: completed outputs
-- `retry_count`: integer per task
-- `human_approval_needed`: boolean
+The executor uses three tools I configured in advance:
+- A CRM lookup tool that returns the last four orders and open tickets.
+- A knowledge-base search tool that returns the three most relevant articles.
+- A draft-composition tool that writes a reply in our brand voice.
 
-Without a strict schema, agents start inventing their own data structures and the graph breaks.
+A second agent acts as the critic. It reads the draft and checks two rules: never promise a refund, and never include a phone number we do not support. If either rule fails, it sends the draft back to the executor with a specific note. The executor rewrites once. If it fails again, the router flags the ticket for a human and stops.
 
-### Step 2: Build the planner node
-The planner receives the goal and returns a JSON array of tasks. I constrain it with a function-calling schema so it cannot return free text. Example output:
+The whole run takes about 90 seconds and costs roughly $0.11 in API tokens. Before this workflow, a human spent eight minutes on the same ticket.
 
-```json
-{
-  "tasks": [
-    {"id": 1, "description": "Find pricing for competitor X", "tool": "web_search"},
-    {"id": 2, "description": "Save pricing to spreadsheet", "tool": "sheets_append"},
-    {"id": 3, "description": "Draft summary email", "tool": "email_send"}
-  ]
-}
-```
+## The Stack I Actually Use
 
-### Step 3: Build tool-using worker nodes
-Each worker is a narrow function. I do not give one agent access to every tool. The search agent only gets a search tool. The spreadsheet agent only gets write access to one sheet. This limits the blast radius if the model hallucinates a parameter.
+I have tried half a dozen frameworks. The combination I keep returning to is:
 
-I wrap every tool call in a try/except block with a 30-second timeout. If the tool fails, the worker returns a structured error message to the state, not a crash.
+- **LangGraph** for defining the agent states and edges. It makes loops explicit, which prevents the runaway conversation I mentioned earlier.
+- **n8n** for the trigger and final delivery. I use it to catch the webhook and post the finished draft back to the help desk.
+- **Supabase** for short-term memory. Each workflow run writes its step history to a table keyed by a run ID, so agents can query what previous steps returned.
+- **OpenAI and Anthropic models**, selected by task. I use a smaller, cheaper model for the planner and critic, and a larger model only for the drafting step.
 
-### Step 4: Add a verifier node with a rubric
-The verifier does not just say “looks good.” It checks specific criteria. For a research task, my rubric is:
+I do not use a vector database for this particular workflow. The knowledge base is small enough that keyword search with metadata filtering works better and costs nothing.
 
-- Source cited with URL
-- Claim matches source text
-- No unsupported superlatives
+## The Honest Limitation
 
-The verifier returns `score: number` and `feedback: string`. If `score
+The trade-off I accept is non-determinism. Give the same ticket to this workflow twice, and you may get two different drafts. The planner might choose a different subtask order, or the critic might flag a phrase the first time but ignore it the second.
+
+That makes quality assurance harder than with a standard script. I cannot write a unit test that
