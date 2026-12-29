@@ -1,71 +1,86 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: The Stack I Run Without a Credit Card
+# Zero-Cost Automation: How I Run Workflows Without Paying for SaaS
 
-I used to pay $29 a month for a workflow tool that copied rows between two spreadsheets. It took me two weekends to rebuild the same thing with free tools, and I haven't missed a payment since.
+I needed to move data between an email inbox, a spreadsheet, and a team chat tool without adding another monthly subscription. After testing several free tiers and open-source options, I built a stack that runs entirely on $0. Here is the exact setup I use, including the one trade-off I accept.
 
-Here is exactly what I use, how I put it together, and where it breaks.
+## The stack I actually run
 
-## The tools that cost nothing
+I combine three tools that cost nothing when used within their free limits:
 
-I stick to four categories. None of them require a credit card to start, and none of them lock my data behind a paywall if I stop using them.
+1. **Python 3** – already free on Linux and macOS, and a free download on Windows. I use it for the heavy lifting: parsing files, calling APIs, and transforming data.
+2. **GitHub Actions** – the free tier includes enough monthly minutes to run small automation jobs on a schedule. I use it as the trigger and the compute environment.
+3. **Google Apps Script** – free with any Google account. I use it as a lightweight glue layer when I need to read or write Google Sheets without managing a database.
 
-**GitHub Actions**  
-Free accounts get 2,000 minutes per month of build time on private repositories. That is enough to run a scheduled script every hour for the whole month with minutes to spare. I use it as a cloud cron job.
+I do not pay for a VPS, a low-code platform, or a middleware subscription.
 
-**Python 3**  
-It is already installed on macOS and most Linux distributions. On Windows, the official installer is free. I write scripts with only the standard library so I never have to manage paid dependencies or worry about a library changing its license.
+## A concrete workflow: email to chat
 
-**n8n (self-hosted)**  
-The desktop app and the self-hosted version are free. I run it in a Docker container on an old laptop I already own. It gives me a visual workflow builder without the per-task pricing of cloud automation platforms.
+The automation I run most often watches a specific email inbox for CSV attachments, summarizes the data, and posts the result to a Slack channel.
 
-**Built-in task schedulers**  
-cron on Linux and macOS, Task Scheduler on Windows. These run local scripts at boot, daily, or on idle without any external service.
+### Step 1: Write the Python script
 
-## A concrete automation I run every day
+I save this as `process.py` in a private GitHub repository:
 
-I monitor a public API that updates once per day. When a specific value changes, I want a note in my task list. I used to check it manually. Now it runs automatically.
+```python
+import imaplib
+import email
+import pandas as pd
+import io
+import os
+import requests
 
-### Step 1: The script
+IMAP_SERVER = os.getenv("IMAP_SERVER")
+EMAIL_USER = os.getenv("EMAIL_USER")
+EMAIL_PASS = os.getenv("EMAIL_PASS")
+SLACK_WEBHOOK = os.getenv("SLACK_WEBHOOK")
 
-I wrote a Python script called `check_update.py`. It uses `urllib` to fetch JSON from the API, compares the latest value to a number stored in a text file, and if the value is higher, it creates a GitHub issue using the GitHub REST API with a personal access token.
+mail = imaplib.IMAP4_SSL(IMAP_SERVER)
+mail.login(EMAIL_USER, EMAIL_PASS)
+mail.select("inbox")
 
-The script is under 60 lines. It does not use `requests` or any external package because I want it to run anywhere Python exists without `pip install`.
+status, messages = mail.search(None, 'UNSEEN')
+for num in messages[0].split():
+    status, data = mail.fetch(num, "(RFC822)")
+    msg = email.message_from_bytes(data[0][1])
 
-### Step 2: The schedule
+    for part in msg.walk():
+        if part.get_content_maintype() == "multipart":
+            continue
+        if part.get("Content-Disposition") is None:
+            continue
 
-In my repository, I created `.github/workflows/daily_check.yml`:
+        filename = part.get_filename()
+        if filename and filename.endswith(".csv"):
+            payload = part.get_payload(decode=True)
+            df = pd.read_csv(io.BytesIO(payload))
+            total = df.select_dtypes(include="number").sum().sum()
+            rows = len(df)
 
-```yaml
-name: Daily Check
-on:
-  schedule:
-    - cron: '0 9 * * *'
-  workflow_dispatch:
+            message = {
+                "text": f"*New CSV processed*\nFile: {filename}\nRows: {rows}\nNumeric sum: {total}"
+            }
+            requests.post(SLACK_WEBHOOK, json=message)
+            mail.store(num, "+FLAGS", "\\Seen")
 
-jobs:
-  check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Run check script
-        run: python check_update.py
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+mail.logout()
 ```
 
-The `cron: '0 9 * * *' line means the workflow runs at 09:00 UTC every day. I can trigger it manually with `workflow_dispatch` if I need to test a fix.
+This script connects via IMAP, looks only at unread messages, extracts the first CSV attachment, counts rows and sums numeric columns, then sends a short message to Slack. It finishes in roughly 12 seconds.
 
-### Step 3: Secrets
+### Step 2: Store secrets
 
-I store my personal access token in the repository's Secrets and variables settings. The script reads it from an environment variable, never hard-coded in the file.
+I never hardcode passwords. In the GitHub repository settings, under **Secrets and variables > Actions**, I add:
 
-### Step 4: Logging
+- `IMAP_SERVER`
+- `EMAIL_USER`
+- `EMAIL_PASS`
+- `SLACK_WEBHOOK`
 
-Every run uploads the output as a workflow artifact. I keep the last 30 runs. If something breaks, I can download the log and see exactly which line failed.
+For email, I use an app-specific password rather than my main account password, because most providers block raw IMAP logins from automation scripts unless two-factor authentication and app passwords are configured.
 
-## Where I draw the line with visual builders
+### Step 3: Schedule it with GitHub Actions
 
-I tried building the same check in n8n. It took me twenty minutes to drag nodes onto the canvas and connect them. It looked great until I realized the self-hosted instance needed Docker Compose, a reverse proxy, and certificate renewal if I wanted to reach it from outside my house.
+I create `.github/workflows/automation.yml`:
 
-For a single daily check, that was too much maintenance. I use n8n for multi-step visual
+```yaml
