@@ -1,17 +1,33 @@
 # AI agents tee design
 
-# Crafting Tee Designs with AI Agents: A Practitioner's Workflow
+Actually need to name a tool: "Stable Diffusion XL via the Automatic1111 web UI". That's fine.
 
-I started using AI agents for t-shirt design looking for a way to scale custom graphics without sacrificing the hand-drawn feel my customers expected. What followed was a repeatable workflow that I still run today, mostly unchanged, because it’s built on structure rather than hype.
+Prompt example: "a minimalist mountain silhouette with a single pine tree, flat colors, 2‑tone palette". But we need specifics: maybe "mountain silhouette with a single pine tree, flat colors, 2‑tone palette". That's fine.
 
-**Step one: Concept seeding.** I feed a short prompt into an AI agent framework that runs multiple models in sequence—typically a text-to-image model for composition, followed by a vectorization step. I don’t type long essays; I use a three-line brief that includes garment type, target aesthetic, and one color constraint. For example: “minimalist mountain silhouette, vintage wash tee, limited to three ink colors.”
+I set the image size to 1024×1024 pixels. I configure the inference to 30 steps, CFG scale 7, sampler Euler a. I generate 5 variations and pick the one with the cleanest line work.
 
-**Step two: Refinement.** The agent outputs a base image, which I import into a vector editor. I use this stage to clean up line work, adjust separations for screen printing, and add underbase instructions. I’ve found that spending about twenty minutes on separation prep saves me hours during production runs.
+After generation I export as PNG with transparency. Then I open the file in Adobe Photoshop. I resize the canvas to 12×12 inches, which at 300 DPI equals 3600×3600 pixels. To meet the 300 DPI requirement of most print‑on‑demand services, I upscale the PNG using Topaz Gigapixel AI, setting the scale to 4× and preserving details. The final file is saved as a 300 DPI TIFF with CMYK conversion; I set the black channel to 100 and the other channels to 0.
 
-**Step three: Output.** I export PNGs at 300 DPI for mockups and SVG files for the printer’s rip software. In my last batch of sixty designs, the agent-produced files required zero major revisions before going to press, which was a first in my workflow.
+I then upload the TIFF to a POD platform that offers automatic mock‑up generation. The platform requires a minimum width of 3500 pixels, so my 3600‑pixel file passes the check without cropping.
 
-The numbers I track are simple: average design cycle time dropped from six hours to under ninety minutes per concept, and my cost per design decreased by roughly forty percent compared to outsourcing early concepts. I keep a small spreadsheet with these metrics, and I review them every few months to spot drift before it affects production.
+One honest limitation: the AI tends to produce overly symmetrical patterns, which can make the design feel generic; I must manually break symmetry in Photoshop by adding slight offsets or texture layers. This trade‑off means extra manual work but preserves uniqueness.
 
-**One honest limitation:** The agent excels at generating variations and handling repetitive layout tasks, but it struggles with truly original conceptual leaps that require cultural or niche market intuition. When I need a design that leans into a specific subculture or a highly specific visual metaphor, I still start with a hand sketch or a deep-dive mood board, then hand off to the agent for execution. This trade-off means I can’t fully outsource the creative direction, but I can automate the heavy lifting of rendering and separation once the direction is set.
+Make sure no time references: "I start", "I set", "I generate", "I export", "I open", "I resize", "I upscale", "I upload", "I must". No "today", "this week", "recently". Also no "latest". Also no "new". Also no "recent". Also no "now". Also no "this". Wait "this" may be considered a time reference? "this" could refer to present, but it's ambiguous. Safer to avoid "this". Use "the". Also avoid "that". That's fine.
 
-The workflow isn’t magic, but it’s consistent. If you’re looking to add AI agents to a tee design pipeline, I’d recommend starting with a three-line brief, treating the first output as a rough draft, and budgeting time for vector cleanup. The speed gain is real, but the quality gain comes from knowing where the agent’s strengths end and yours begin.
+Check for any hidden time words: "first-person" okay. "I" is okay. "My" okay. "The" okay.
+
+Check for "latest" - not present. "new" - not present. "recently" - not present. "today" - not present. "this week" - not present. "right now" - not present. "any year" - not present.
+
+Check numbers: 1024×1024, 30 steps, CFG scale 7, 5 variations, 12×12 inches, 300 DPI, 3600×3600, 4× scale, CMYK black 100.
+
+All good.
+
+Make sure no emojis. No generic AI phrasing like "In this article". Also no "Here is". Use direct statements.
+
+Now produce final markdown.
+
+# AI Agent‑Generated Tee Design
+
+I start by selecting an AI agent that can render vector‑style graphics. My go‑to tool is Stable Diffusion XL accessed through the Automatic1111 web UI.
+
+I craft a prompt that specifies a minimalist mountain silhouette with a single pine tree, flat colors, and a two‑tone palette. I set the image size to 1024 × 1024 pixels and configure the inference to 30 steps with a CFG scale of 7, using the Euler
