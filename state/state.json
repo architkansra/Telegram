@@ -50,16 +50,14 @@
   "last_commit": "7dbee2c294c28b53f6c8ecd07ee7af738665022d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "DEV Gave Me a One Year Badge. I Made Some for You. [ai]",
+    "topic": "Project Overview \u2039 12 Predictions for AI 2027 - MIT Media Lab",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "hashnode",
     "used_by": [
-      "wordpress",
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
-    "the-bizarre-wedding-where-ai-agents-kissed-danced-and-got-ba": 1798496303.030634,
     "when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-": 1798496578.4226038,
     "linux-man-pages-are-no-longer-maintained-due-to-lack-of-fund": 1798496936.1633577,
     "the-third-cup-uneventful-days-discuss": 1798497254.4283516,
@@ -124,7 +122,8 @@
     "times-the-us-military-tried-to-shoot-down-the-planet-venus": 1798580673.162958,
     "southampton-vs-west-ham": 1798581014.6011317,
     "quadrantids-meteor-shower": 1798581497.903602,
-    "dev-gave-me-a-one-year-badge-i-made-some-for-you-ai": 1798582676.8867369
+    "dev-gave-me-a-one-year-badge-i-made-some-for-you-ai": 1798582676.8867369,
+    "project-overview-12-predictions-for-ai-2027-mit-media-lab": 1798582967.1101458
   },
   "warmup": {
     "last_run": "2026-12-29 22:03",

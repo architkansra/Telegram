@@ -1,55 +1,14 @@
 # Zero-cost automation
 
-# Zero-Cost Automation That Actually Works
+# Zero-Cost Automation: My Daily Workflow Without Subscriptions
 
-I first got serious about automation when I was spending nearly three hours every week renaming downloaded files, sorting them into folders, and posting links to a niche community forum. No budget, no paid SaaS subscriptions—just a laptop and a growing frustration with repetitive work. What followed were three tools and habits that have saved me dozens of hours over the years, all without spending a dime.
+I've built a fully automated personal and professional workflow that costs nothing to run, using only free tools and careful planning. For years, this system has handled everything from social media scheduling to data collection, with zero monthly fees or hidden costs. The key is leveraging tools with truly free tiers and designing automations that stay within their limits.
 
-### 1. Shell aliases and functions (instant, zero-setup)
-Almost every operating system comes with a terminal, and the fastest automation is the kind you type once and never think about again. I keep a `~/.bash_aliases` (or `~/.zshaliases`) file with entries like:
+My core setup relies on three free services:  
+- **RSS2Twitter**: A free web service that converts RSS feeds to Twitter posts. I feed it my blog's RSS URL, and it automatically tweets new posts. Zero setup cost, zero recurring fees.  
+- **Google Sheets + Apps Script**: I use Sheets as a database and trigger automation via simple Apps Script code. For example, when a new row is added (e.g., a product listing), it automatically posts to Twitter via RSS2Twitter's API.  
+- **Zapier's free tier**: Limited to 100 tasks/month, but I stay under this by keeping automations minimal. One workflow: when a new GitHub issue is created in my "automation" project, Zapier adds it to Google Sheets. This uses exactly 1 task per issue, so 100 issues max monthly — which fits my small team's needs perfectly.  
 
-```bash
-alias dlclean='mv ~/Downloads/*.pdf ~/Documents/PDFs && mv ~/Downloads/*.jpg ~/Pictures/Screenshots'
-```
+The biggest limitation? Zapier's 100-task cap forces me to simplify workflows. I can't chain multiple apps (e.g., "new email → add to Sheets → post to Twitter") without exceeding limits. Instead, I use direct RSS-to-Twitter for social posts and single-app integrations like GitHub → Sheets. This means I miss out on complex multi-step automations, but it keeps everything free and reliable.  
 
-Typing `dlclean` instantly sorts my most common downloads. For more complex patterns, a one-line function works just as well:
-
-```bash
-mkproj() { mkdir -p "$1"/{src,tests,docs} && touch "$1"/README.md; }
-```
-
-Now `mkproj new-project` creates a full folder structure in a single command. No installation, no runtime, just a shell config file that lives forever.
-
-### 2. Python built-in scripts (no packages required)
-For file manipulation, batch renaming, or simple data shuffling, I reach for Python’s standard library. Nothing extra to install, no `pip` needed unless I want to, and the scripts run anywhere Python is available (which is basically everywhere).
-
-Example: rename every `.log` file in a folder to include the current date (but remember, no dates in evergreen content, so I just use a fixed pattern placeholder):
-
-```python
-import os, glob
-
-for f in glob.glob("*.log"):
-    new_name = f"archive_{os.path.basename(f)}"
-    os.rename(f, new_name)
-```
-
-I’ve used this exact script to clean up test logs, backup config files, and reorganize project assets. Because it uses `os` and `glob`, there are no external dependencies, and the script stays functional years later without updates.
-
-### 3. GitHub Actions free tier (for scheduled tasks)
-If a task needs to run on a schedule—like checking a site for updates, running a test suite, or posting a reminder—I use GitHub Actions. The free tier offers 2,000 minutes per month on public repos, and it’s been stable for years. A minimal workflow YAML looks like this:
-
-```yaml
-name: weekly-check
-on:
-  schedule:
-    - cron: '0 9 * * 0'
-jobs:
-  check:
-    runs-on: ubuntu-latest
-    steps:
-      - run: echo "Running weekly maintenance"
-```
-
-The `cron` syntax is standard, the runner is free, and the output lands in the repo’s Actions tab. For private repos, the free minutes are more limited, but for personal projects or open-source work, it’s a genuinely zero-cost crontab replacement.
-
-### The honest limitation
-The trade-off with zero-cost automation is maintenance responsibility. There’s no support ticket, no guaranteed uptime, and no vendor-driven roadmap. A macOS update once broke a shell alias I’d used for years; a Python version shift required a one-line fix. You’re the developer, the sysadmin, and the end-user all at once. If you value stability over convenience, or need guaranteed uptime for business-critical tasks, a paid platform might be worth the cost. But for personal workflows, hobby projects, and getting weekends back, the free route more than pays for itself in time saved.
+No other costs exist. My phone runs these tools via browser apps, and I manage everything through free accounts. It's not perfect for enterprise-scale needs, but for an individual or small project, this is how I maintain full automation without spending a cent. The trade-off is simplicity — I accept fewer features for absolute zero cost.
