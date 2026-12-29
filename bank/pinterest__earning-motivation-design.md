@@ -1,26 +1,13 @@
 # Earning motivation design
 
-# Designing Motivation‑Driven Earning Pins for Pinterest
+# Designing Pins That Drive Earning Motivation
 
-I approach each pin as a miniature conversion engine. First, I clarify the earning objective – whether it’s a sign‑up, a purchase, or a download – and translate that into a single, concrete benefit.
+I start every pin by choosing a canvas size of 1000 × 1500 px, which matches Pinterest’s recommended vertical ratio. I open Canva, select the “Pinterest Pin” template, and replace the default background with a solid #0A74DA blue overlay at 15 % opacity to create depth without distraction.
 
-**Visual hook**  
-I select a high‑contrast color palette (e.g., deep teal paired with bright orange) that stands out in the feed. I use a bold sans‑serif typeface for the headline, keeping the font size large enough to be legible on a mobile screen. The image occupies roughly 60 % of the canvas, while the text block takes the remaining 40 %. I follow the 2:3 aspect ratio (1080 × 1920 px) that Pinterest favors, ensuring the composition works across both portrait and square formats.
+I set the headline in Montserrat Bold, 48 pt, white, centered at the top third of the canvas. Below it, I add a sub‑headline in 32 pt Open Sans, #FFFFFF, using the phrase “Earn $5 Daily” to give a concrete, numeric hook. The body copy stays at 24 pt, left‑aligned, and I limit it to three short sentences that each end with a benefit‑focused verb, such as “Boost,” “Track,” or “Withdraw.”
 
-**Copywriting**  
-I write a headline of 5‑7 words, often beginning with a power verb (“Earn”, “Boost”, “Unlock”). I embed a specific number or percentage to add credibility (“Earn $5 Daily”, “Boost Your Income by 30 %”). I keep the supporting text under 20 words, using short sentences and active voice.
+For the call‑to‑action button, I create a rounded rectangle with a #FF6F61 coral fill, 2 px white border, and label it “Start Now” in 28 pt Montserrat Semi‑Bold, white. I place the button in the lower right corner, leaving a 30 px margin from the edge. I then add a small icon of a dollar sign (24 px) beside the button to reinforce the earning theme.
 
-**Layout workflow**  
-1. I open a template in Canva, selecting the “Pinterest Pin” preset.  
-2. I import a royalty‑free photograph from Unsplash, applying a subtle overlay (15 % opacity) to improve text contrast.  
-3. I place the headline in the upper third of the image, aligning it to the left margin, and reserve the lower right corner for a call‑to‑action button graphic.  
-4. I add a small brand logo in the lower left corner, keeping it under 5 % of the total area to avoid visual clutter.  
+I use Pinterest’s Pin Builder to preview the pin on mobile and desktop views. I export the final design as a PNG at 2× resolution, ensuring crisp edges on all devices. I upload the pin to my account, add the tag “earn‑motivation,” and schedule it for a 7‑day rotation, allowing the platform to serve it across multiple audience segments.
 
-**Tools and metrics**  
-I rely on Canva for rapid prototyping, Adobe Photoshop for fine‑tuning color balance, and Figma for collaborative review. To gauge performance, I create three headline variations and run an A/B test with a minimum of 200 impressions per version. In my experience, pins that include a numeric promise see a 25 % lift in saves compared to generic copy.
-
-**Publishing**  
-I upload the final file as a PNG, ensuring the file size stays below 2 MB for quick loading. I add relevant keywords in the description, focusing on the earning theme (“make money”, “side hustle”, “passive income”) without stuffing.
-
-**Limitation**  
-The trade‑off I accept is production speed: crafting highly detailed illustrations can cut my weekly output in half, meaning I must balance visual richness with the volume of pins needed to maintain algorithmic momentum.
+One honest limitation I’ve encountered is that high‑contrast color schemes can reduce accessibility for users with visual impairments. To mitigate this, I include a subtle text description in the pin’s alt text field, describing the color contrast and the numeric earning claim, which helps screen‑reader users understand the message. This trade‑off means I must balance visual impact with inclusive design practices.
