@@ -1,48 +1,48 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design T-Shirts for Automated Pinterest Sales
+# AI Agents for T-Shirt Design: My End-to-End Workflow
 
-I spend most of my design time talking to AI agents instead of drawing vectors. My shirt business runs on a loop: an agent generates the graphic, another agent writes the listing copy, and Pinterest pins do the selling while I sleep. Here is the exact system I use, with the tools and numbers I rely on.
+I start every tee design with a prompt, not a sketch. Over the last couple of years, I have built a repeatable pipeline where AI agents handle the heavy lifting between a niche idea and a Pinterest-ready product pin. The system works because each step has fixed inputs and outputs, so I am not guessing what to do next.
 
-## The tool stack I keep in rotation
+## The tool stack I use
 
-I do not rely on one platform. I use a small stack that separates image generation from production and distribution.
+- **Midjourney** for illustration and graphic concepts
+- **Ideogram** when the design needs legible text on the shirt
+- **remove.bg** for stripping backgrounds to transparent PNGs
+- **Topaz Gigapixel AI** for upscaling to print resolution
+- **Canva** for mockup assembly and Pinterest pin dimensions
+- **Printful** or **Printify** for fulfillment and mockup generation
+- **Pinterest** as the traffic layer, using 1000 x 1500 px vertical pins
 
-- **Image generation:** Midjourney for illustration style, Ideogram when the design needs readable text, and Recraft for vector-style logos.
-- **Background cleanup:** Remove.bg or Photoshop’s select subject tool, depending on how complex the edges are.
-- **Mockups:** Placeit or Canva Smart Mockups to drop the design onto a blank tee.
-- **Print-on-demand:** Printify connected to an Etsy or Shopify store.
-- **Pin creation:** Canva for the base template, PinGenerator for bulk variations.
-- **Scheduling:** Tailwind to queue pins to relevant boards.
+## My design-to-pin workflow
 
-## My step-by-step workflow
+**Step 1: Lock a micro-niche.**  
+I do not design "funny shirts." I design for "left-handed guitar repair technicians" or "night-shift librarians." A narrow niche reduces competition and makes Pinterest keywords easier to target. I write down five niche phrases before opening any AI tool.
 
-This is the repeatable process I follow for every new niche.
+**Step 2: Generate 20 to 30 concept variations.**  
+I run a base prompt through Midjourney with an aspect ratio of `--ar 4:5`, which matches Pinterest’s preferred vertical format. A typical prompt looks like:  
+`vintage embroidery patch of a soldering iron and circuit board, minimalist, flat vector, white background, limited color palette --no photorealistic, text, watermark --ar 4:5`
 
-**Step 1: Pick a narrow niche.**  
-I avoid broad categories like “funny shirts.” Instead, I target something specific such as “vintage fishing enthusiast” or “minimalist cat owner.” A narrow niche makes Pinterest board targeting easier later.
+**Step 3: Select and upscale.**  
+I pick three outputs, upscale them to at least 4500 x 5400 pixels at 300 DPI. That resolution covers direct-to-garment printing on most fulfillment platforms without pixelation.
 
-**Step 2: Generate five base designs.**  
-I prompt my image agent with a style reference and a subject. Example prompt structure: “minimalist line art, single color, white background, vector aesthetic, [niche symbol], flat design, no shading.” I generate twenty variations and keep the five cleanest.
+**Step 4: Clean the file.**  
+I run the image through remove.bg, then inspect the edges in Canva. If the AI left halo artifacts around the graphic, I erase them manually before saving a transparent PNG.
 
-**Step 3: Prepare print files.**  
-I upscale each selected design to 4500 x 5400 pixels at 300 DPI. I remove the background, save as a transparent PNG, and check the file at 100% zoom to make sure there are no stray pixels around the edges.
+**Step 5: Build the mockup and pin.**  
+I upload the PNG to Printful’s mockup generator, choose a unisex cotton tee, and download the lifestyle mockup. Then I place that mockup into a 1000 x 1500 px Canva template, add a short benefit line in the pin copy, and export as a PNG.
 
-**Step 4: Build three colorways.**  
-For each design, I create a black version, a white version, and a full-color version. That gives me fifteen total assets per niche. I upload these to Printify and assign them to three base tee colors.
+**Step 6: Publish and link.**  
+I publish the design to my store, copy the product URL, and create a Pinterest pin pointing to that product page. The pin image uses the same mockup so the click expectation matches the landing page.
 
-**Step 5: Create five Pinterest pins per design.**  
-I use a vertical 1000 x 1500 px template. Each pin shows the tee on a model mockup with a short headline and the niche keyword in the text overlay. I make five variations by changing the background color and headline wording, then schedule them to a board dedicated to that niche.
+## Numbers I track
 
-**Step 6: Let the listing run.**  
-I write the title and tags using the same niche keywords I used on Pinterest. I set a retail price that leaves roughly 20 to 25 percent margin after Printify’s base cost and platform fees.
-
-## Where Pinterest fits in the earning loop
-
-Pinterest works as a search engine, not a social feed. A well-made pin can surface in search months after it is published. I pin directly to the product listing, not to a generic homepage. When someone clicks, they land on the specific tee design. If they buy, Printify handles fulfillment and shipping. I never touch inventory.
-
-I aim for seven to ten fresh pins per week across all active designs. Older pins keep circulating in search results, which is why the system feels automated even though I only spend a few hours a week making new assets.
+- **Designs per week:** 8 to 12 finished pins
+- **AI generation cost:** roughly $0.04 to $0.12 per finished graphic, depending on upscaling and rerolls
+- **Time per design:** about 25 minutes once the niche is chosen
+- **Pinterest pin size:** 1000 x 1500 pixels
+- **Print file size:** 4500 x 5400 pixels at 300 DPI
 
 ## The honest limitation
 
-AI-generated designs saturate quickly. If I use the most popular prompts and styles, my shirts look like hundreds of other listings
+AI agents are excellent at generating options, but they are weak at trademark and copyright checks. I have had designs flagged because the AI unknowingly reproduced a protected logo or phrase inside a graphic. I now run every final concept through a quick search of the USPTO database and avoid
