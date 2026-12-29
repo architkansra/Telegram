@@ -1,60 +1,46 @@
 # AI agents tee design
 
-# Crafting AI Agent T‑Shirt Designs: A Practitioner’s Guide
+# How I Use AI Agents to Build a T-Shirt Design Pipeline for Pinterest
 
-I start every AI‑agent tee design by defining the core visual language that will instantly signal the concept to a viewer. My process is built around a handful of concrete steps, specific tools, and measurable specs that keep the workflow repeatable and the final product print‑ready.
+I started making t-shirt designs because I needed something I could produce once and keep selling. Pinterest became the traffic source because users go there looking for exactly what a tee design offers: outfit ideas, gift concepts, and niche aesthetics. I don’t design everything by hand anymore. I use AI agents to handle the repeatable parts of the workflow, then I publish vertical pins that link back to the product.
 
-## 1. Conceptual Sketch (Paper First)
+Here is the exact system I run.
 
-- I draw the basic silhouette on a 8.5 × 11 in sheet of sketch paper using a 0.5 mm mechanical pencil.  
-- I aim for a composition that balances a central figure (the AI agent) with a supporting element such as a circuit pattern or a data‑stream motif.  
-- The sketch is deliberately simple; I keep line work to fewer than 15 major strokes to ensure scalability.
+## Step 1: Pick Evergreen Micro-Niches
 
-## 2. Digital Refinement (Vector)
+I avoid broad categories like “funny t-shirts.” Instead, I target specific identities and hobbies: registered nurses, bass anglers, backyard chicken keepers, new homeowners, and specific dog breeds. Each niche gets its own Pinterest board and a small product collection.
 
-- I import the scanned sketch into **Adobe Illustrator** and trace it with the Pen tool, converting the line art to a clean vector path.  
-- I set the artboard to **12 × 12 in** at **300 dpi**, which translates to a 3600 × 3600 pixel canvas — standard for high‑resolution screen printing.  
-- I lock the sketch layer, then create separate layers for each color channel (typically **4‑color process** or **5‑color spot** depending on the design complexity).
+Before I generate anything, I check Pinterest search for the niche. I look for terms that return clean, design-friendly results and have room for a vertical pin to stand out. I write down 10 to 15 seed phrases per niche, then use those phrases as inputs for the next step.
 
-## 3. AI‑Assisted Texture Generation
+## Step 2: Let an AI Agent Draft Design Briefs
 
-- To add subtle texture that suggests circuitry without cluttering the design, I feed a short prompt into a generative model (e.g., a diffusion model) that outputs a 1024 × 1024 pixel texture tile.  
-- I import the tile into Illustrator, set its blending mode to **Multiply**, and mask it to the areas where the AI agent’s “skin” meets the background.  
-- This step gives the design a tactile feel while keeping the file size manageable.
+I feed my seed phrases into a text-based AI agent and ask it to generate 20 design briefs per niche. Each brief includes:
 
-## 4. Color Separation & Palette Selection
+- The central graphic (e.g., “minimalist outline of a stethoscope shaped like a heart”)
+- The color palette (usually two to three colors max, because screen-printing costs more with every additional color)
+- The placement (chest pocket, full front, or back)
+- The shirt color that makes the graphic pop
 
-- I choose a **maximum of five spot colors** to keep printing costs low. My typical palette includes:  
-  1. Black (100 % K)  
-  2. Cyan (C)  
-  3. Magenta (M)  
-  4. Yellow (Y)  
-  5. Metallic Silver (special spot)  
-- I use the **Recolor Artwork** dialog to test each color against a simulated shirt color (white, heather gray, black) and confirm contrast ratios above **4.5:1** for readability.
+I save these briefs in a spreadsheet. One row per design. Columns for niche, brief, image file, mockup link, pin URL, and product link. This spreadsheet is the backbone of the system. If I stop designing for a month, the sheet still tells me what to publish next.
 
-## 5. Export for Production
+## Step 3: Generate the Graphics
 
-- I export the final artwork as a **PDF/X‑1a** file with **CMYK** color profiles, embedded fonts, and all vector data intact.  
-- For printers that require raster files, I also generate a **TIFF** at **300 dpi**, 12 × 12 in, with **no compression**.  
-- I double‑check that the file contains **bleed** of 0.125 in on all sides to avoid white edges after trimming.
+I run the briefs through image generators. I use Ideogram when the design needs legible text because it handles typography better than most tools. I use Midjourney for illustrative styles and DALL-E 3 when I need a specific composition described in plain language.
 
-## 6. Physical Test Print
+Typical prompt structure I reuse:
 
-- I send the PDF to a local screen‑printing shop that uses **water‑based inks**.  
-- I request a **single‑color proof** on a white 100 % cotton tee to verify line sharpness and color fidelity.  
-- The proof reveals that the metallic silver spot appears slightly dull on cotton; this is the honest limitation I must work around.
+> Vector t-shirt graphic, [subject], [style], limited color palette of [colors], white background, no shading, centered composition, suitable for screen printing, flat design --ar 4:5
 
-## 7. Iteration & Trade‑off
+I generate four variations per brief, pick the cleanest one, and upscale it to at least 4500 x 5400 pixels. That resolution works for both print-on-demand fulfillment and Pinterest’s vertical pin format.
 
-- The trade‑off I accept is **color vibrancy versus print cost**. By limiting the palette to five spot colors, I keep the per‑shirt expense under $4.50, but I sacrifice the ability to render subtle gradients that a full‑color CMYK process would allow.  
-- To mitigate this, I employ halftone patterns in the vector file, which simulate depth without adding extra inks.
+## Step 4: Clean and Vectorize
 
-## 8. Final Checklist
+AI output is rarely print-ready straight out of the box. I open the chosen image in Adobe Illustrator or Inkscape, trace it to vector, and delete the background. I check that any text is spelled correctly and that lines are thick enough to survive printing on fabric.
 
-- [ ] Vector artwork at 12 × 12 in, 300 dpi  
-- [ ] 4‑5 spot colors with proper separations  
-- [ ] Bleed included, no rasterized layers  
-- [ ] Proof printed and approved  
-- [ ] File saved as PDF/X‑1a and TIFF backup  
+If the design is text-heavy, I sometimes rebuild the typography from scratch in Canva or Illustrator rather than trying to fix AI-generated lettering. This step takes 10 to 20 minutes per design, but it prevents the most common customer complaint: a blurry or misprinted shirt.
 
-Through these steps I produce AI‑agent tee designs that are ready for immediate production, regardless of when the file is finally published.
+## Step 5: Build Pinterest-Optimized Mockups
+
+I place the finished graphic on a t-shirt mockup. I use Placeit, Canva, or a free Photoshop mockup template depending on the niche. For Pinterest, I export the mockup as a vertical image sized 1000 x 1500 pixels.
+
+I do not use plain product photos. Pinterest users save aspirational images, so
