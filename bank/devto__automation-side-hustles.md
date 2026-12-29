@@ -1,46 +1,44 @@
 # Automation side hustles
 
-# How I Built an Automation Side Hustle Selling Small Workflows
+# I Build Automation Side Hustles That Earn $2,000 to $4,000 Monthly
 
-I started selling small automations after I got tired of manually copying data between spreadsheets. The first one I sold was a simple Zapier workflow that took new form submissions from a website and added them to a Google Sheet, then sent a Slack notification to the owner. I charged $300 for it. It took me about four hours to build and test, and the client paid within 48 hours.
+I spend Sunday evenings watching my inbox fill with form submissions while I’m asleep. The money arrives before I open my laptop Monday morning. That’s not a promise; it’s what happens when a client pays me to move data between apps they don’t have time to connect themselves.
 
-Since then, I have treated automation as a service, not a product. I do not build software platforms. I find manual, repetitive tasks that business owners hate doing, and I remove the human labor from them using off-the-shelf tools.
+I run a small automation side hustle alongside a full-time job. I build workflows that move information from one tool to another so business owners stop doing manual copy-paste work. Most of my clients are service agencies, e-commerce shops, and independent consultants. They don’t care how the automation works. They care that leads stop falling through the cracks and invoices stop sitting unpaid.
 
-Here is how I approach it, step by step.
+Here is how I do it, what I charge, and where it breaks down.
 
-## Find the right task to automate
+## The Work I Actually Sell
 
-I look for processes that meet three criteria: they happen at least once a week, they involve moving information between two or more apps, and they follow a fixed set of rules. Good examples include:
+I don’t sell “automation” as a vague concept. I sell specific outcomes. The three repeatable offers I use are:
 
-- Moving new leads from a contact form into a CRM and assigning a follow-up task
-- Downloading invoices from email, extracting the total and due date, and logging them in a spreadsheet
-- Posting the same content to multiple social accounts with slight formatting changes
-- Syncing customer data between an e-commerce store and an accounting tool
+**Lead routing.** A website contact form submission creates a row in Airtable, pings the salesperson in Slack, sends a confirmation email to the lead, and creates a task in their project tool. I charge $600 to build it and $150 per month to monitor it.
 
-If a task requires human judgment every time, it is not a good candidate. If it is mostly copying, pasting, and checking boxes, it is.
+**Invoice processing.** A vendor emails a PDF invoice to a dedicated address. The system extracts the total and due date, logs it in Google Sheets, and drafts the payment in QuickBooks for approval. Flat fee of $900 to build, $100 per month maintenance.
 
-## The tools I actually use
+**Client onboarding.** A signed contract in Pipedrive triggers a welcome email, a folder in Google Drive, a calendar invite for the kickoff call, and a Slack channel for the internal team. $1,100 flat build, no recurring unless they want changes.
 
-I keep my stack small. Learning a new platform for every client eats up profit.
+These aren’t novel ideas. The money is in being the person who actually finishes the setup and teaches the client’s team how to use it without breaking it.
 
-- **Make** (formerly Integromat): My main workhorse for multi-step workflows. It handles branching logic and data transformation better than simpler tools.
-- **Zapier**: Good for quick, two-step integrations when a client already has it and does not want to learn Make.
-- **Airtable**: Acts as a lightweight database or CRM when the client does not have one.
-- **Google Sheets**: Often the input or output for small automations. I use Apps Script when I need a calculation that Make cannot handle cleanly.
-- **Python with BeautifulSoup or Puppeteer**: Only for scraping or browser-based tasks that no no-code tool can reach. I keep these in a separate folder because they require more maintenance.
+## My Stack
 
-## How I price and package the work
+I keep the toolbox small. Learning ten platforms is slower than mastering three.
 
-I charge per project, not per hour. My typical range is $250 to $900 per automation, depending on complexity. A two-step Zapier workflow with one filter sits at the low end. A four-step Make scenario with error handling, Airtable lookups, and a custom email parser sits at the high end.
+- **Make.com** (formerly Integromat): My main builder. I use it for multi-step logic, filters, and error handling because it shows every data bundle visually.
+- **Zapier**: Only for simple two-app connections where speed matters more than cost.
+- **Airtable**: Acts as the lightweight database for most client workflows.
+- **Google Sheets**: Used when the client already lives in spreadsheets and refuses to learn Airtable.
+- **Gmail and Slack**: The most common triggers and notifications.
+- **Stripe**: For payment-triggered automations.
 
-I include one round of revisions and 14 days of bug fixes. After that, I offer a monthly maintenance retainer at $50 to $150, depending on how critical the workflow is. Most clients decline the retainer, which leads to the trade-off I describe below.
+I do not write custom Python or Node.js for client work unless there is no other option. Maintenance becomes a nightmare when I’m the only person who can read the code.
 
-## My sales process
+## Pricing and Client Acquisition
 
-I do not run ads. I find clients through three channels:
+I price in two ways: flat project fees plus monthly retainers, or hourly consulting at $100 per hour. The retainer is the part that makes this feel like a side hustle instead of freelance feast-or-famine. Five clients at $100 to $150 per month covers my tool subscriptions and leaves actual profit.
 
-1. **Local business owners.** I ask what they do every Monday morning that they wish they did not. If they describe a manual workflow, I offer to record a Loom video of me building a prototype for free.
-2. **Upwork.** I search for keywords like "Zapier expert," "Make automation," and "workflow automation." I attach a short screen recording showing a similar automation I have already built.
-3. **Referrals.** After a project finishes, I ask the client if they know another business owner with the same pain point.
+I find clients three ways:
 
-When I send a proposal, I include a numbered list of the current manual steps, the automated steps, the tools I will use, and the total price. I do not write long technical documents. Business owners buy
+1. **Direct outreach to agencies.** I look for marketing or design agencies with “Contact” forms on their site. I submit the form, then email the owner a Loom video showing exactly what happened to their submission and where it leaks. I attach a one-page proposal with a fixed price.
+2. **Upwork.** I filter for “Zapier” or “Make” jobs with budgets over $500. I write proposals that reference a specific detail from their job post, never a generic “I am an automation expert” opening.
+3. **Referrals
