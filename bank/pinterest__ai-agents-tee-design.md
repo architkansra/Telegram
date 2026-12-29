@@ -1,53 +1,49 @@
 # AI agents tee design
 
-# AI Agents for T-Shirt Design: My Print-on-Demand Workflow
+# How I Use AI Agents to Design and Sell T-Shirts on Pinterest
 
-I upload a new tee design to my shop every three days, and most of the concept work is handled by an AI agent before I ever open a design file. I run a print-on-demand store that sells graphic tees through a fulfillment partner, and I use Pinterest as the top of my funnel. Here is the exact system I use, with the tools, numbers, and steps I follow.
+I stopped drawing every tee design by hand. My shop runs on a loop now: an AI agent generates the concept, I clean up the file, a listing goes live, and Pinterest sends traffic. The system works because I treat the AI like a junior designer who never sleeps, not like a magic button.
 
-## Step 1: Pick a narrow niche first
+Here is the exact workflow I use, with the tools and numbers I rely on.
 
-I do not start with a broad idea like "funny shirts." I start with a specific audience and a specific problem. Examples from my own shop include "left-handed guitar players," "weekend beekeepers," and "night-shift nurses." A narrow niche makes the AI prompts easier to write and the Pinterest pins easier to target.
+## 1. Prompt the agent for a specific niche
 
-I validate demand by searching Pinterest and marketplace best-seller pages for that niche. If I see at least three to five listings with visible engagement and consistent visual themes, I proceed.
+I do not ask for "cool t-shirt design." That gets generic garbage. I prompt for a narrow visual with a print-friendly layout.
 
-## Step 2: Generate the design concept with an AI agent
+Example prompt structure I use in Midjourney or Leonardo.ai:
 
-I use an image-generation AI agent to produce the base artwork. My current setup uses Midjourney for illustrated styles and Ideogram when the design needs legible text inside the graphic.
+> vintage camping silhouette, pine tree and mountain, limited four-color palette, white background, centered composition, vector style, flat art, no text --ar 4:5 --no photorealistic, gradients, shadows
 
-My standard prompt structure looks like this:
+The `--ar 4:5` ratio matters. It gives me a vertical block that fits both the tee front and a Pinterest pin without heavy cropping later. I generate 10 to 15 variations per niche and keep the two or three with clean line work and plenty of negative space around the edges.
 
-```
-/imagine prompt: vector flat illustration of [niche object], minimal detail, bold outlines, isolated on white background, t-shirt graphic design, --ar 4:5 --v 6 --style raw
-```
+## 2. Upscale and clean the file
 
-I generate four variations per concept. From those four, I select one or two candidates and run a second pass with variations to refine line weight and composition. The whole concept phase takes me under ten minutes per design.
+AI output is rarely print-ready straight out of the box. I upscale the chosen image to at least 4500 x 5400 pixels at 300 DPI. That is the baseline I use for standard adult tee sizes through print-on-demand providers.
 
-## Step 3: Clean and prep the file for print
+I run the file through an upscaler first, then remove the background using remove.bg or Photoshop’s select-and-mask tool. If the edges look fuzzy, I trace the shape in Illustrator and export a transparent PNG. A clean edge prevents weird white halos on dark shirts.
 
-AI output is usually a raster image at screen resolution, which is not suitable for garment printing. I run the selected image through Vectorizer.ai to convert it to SVG, then open it in Adobe Illustrator to:
+## 3. Build the Pinterest pin
 
-- Remove stray pixels and background artifacts
-- Check that lines are at least 1 pt thick so they survive screen printing or DTG
-- Convert all text to outlines
-- Save as a transparent PNG at 300 DPI, sized at 12 x 16 inches for adult tees
+Pinterest is a visual search engine, so the pin has to sell the design before the shop does. I build every pin at 1000 x 1500 pixels.
 
-If I skip the vector cleanup step, the print comes out fuzzy or with a visible box around the graphic.
+My pin template always includes:
+- The tee mockup taking up 60 percent of the frame
+- A bold, sans-serif headline in one brand color
+- A short phrase describing the niche (e.g., "Weekend Camper Tee")
+- My shop URL at the bottom in small type
 
-## Step 4: Build the mockup and Pinterest pin
+I create the mockup in Placeit or Canva, then assemble the pin in Canva. I export as a PNG and upload directly to Pinterest, linking to the specific product listing—not the homepage.
 
-I create two assets from the same finished design:
+## 4. Publish to print-on-demand
 
-1. **Product mockup** for the store listing. I use Smartmockups or PlaceIt to place the design on a blank Gildan Heavy Cotton tee. I export a front-view mockup and a lifestyle mockup.
-2. **Pinterest pin** for traffic. I design this in Canva at 1000 x 1500 pixels (the standard 2:3 vertical ratio). I place the tee mockup on the left third of the pin and add a bold text overlay on the right third using a readable sans-serif font. I include the niche keyword in the overlay text and again in the pin description.
+I upload the final PNG to Printful or Printify, connect it to an Etsy or Shopify listing, and set the retail price between $24 and $30 depending on the base garment cost. I keep my profit margin target at roughly 35 to 45 percent after platform fees and shipping estimates.
 
-## Step 5: List and price the product
+Once the listing is live, I save the Pinterest pin to a board dedicated to that niche. I add keyword-rich board names and pin descriptions because Pinterest functions like search, not just social scroll.
 
-I upload the PNG to my print-on-demand provider (I use Printful, but Printify works the same way). I select the unisex heavy cotton tee, set the print area to the chest, and assign the design to white, black, and heather gray colorways.
+## 5. Repeat by niche
 
-My pricing formula is:
+I batch this process. One week I might run 20 designs for gardening tees. The next week, 20 designs for coffee-shop humor. The AI agent handles the initial concepts while I handle quality control, file prep, and pin assembly. The repetition builds a catalog that keeps earning after the initial upload.
 
-- Base product cost: $11.50 – $14.50 depending on size and color
-- Retail price: $27.99
-- Estimated profit per sale: $13.00 – $16.00 before ad spend
+## The honest limitation
 
-I do not list a design until the
+The biggest trade-off is originality. Because I am using a public AI model, another seller can generate a nearly identical image with a similar prompt. I mitigate this by heavily editing the output—changing layouts, combining multiple generations, and adding custom typography—but I cannot claim every
