@@ -1,51 +1,25 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation
+# Zero-Cost Automation: Building Reliable Workflows Without Paying a Dime
 
-I built a zero‑cost automation pipeline that moves data between services without paying a cent. The system runs on a Raspberry Pi (8 GB RAM) and uses free tiers of cloud services, so the only expense is the electricity for the hardware.
+I’ve always been the kind of person who winces at recurring subscription charges. A few years ago, I decided to map out every repetitive task in my daily routine and ask a simple question: *Can this be handled by something free?* The answer turned into a collection of workflows that still run years later, without a single monthly bill. If you’re looking to automate without opening your wallet, here’s what has worked for me, the tools I rely on, and the one trade-off I’ve learned to live with.
 
-## Trigger selection
+### Start With the Tools You Already Own
+The most effective zero-cost automations often begin with platforms you’re already using. GitHub Actions, for example, offers a free tier that’s more than enough for personal projects, CI checks, or scheduled tasks. I’ve set up workflows that trigger on push, run tests, or even post status updates to a blog—all without leaving the repository interface. The free allocation is generous enough for weekend tinkering and light-duty automation, and because it’s code-based, there’s no hidden UI layer breaking down over time.
 
-I chose a new row added to a Google Sheet as the trigger. The Google Sheet is public, and the row contains a short URL that points to a PDF I need to process. I created a Google Apps Script that watches the sheet for the `onChange` event and calls a webhook when a new row appears.
+Another staple in my toolkit is the humble cron job. Many free-tier VPS providers and shared hosting plans include a cron scheduler. I’ve used this to run a Python script every morning that fetches a RSS feed, filters entries, and posts new items to a static site. The setup is three lines in a crontab file, and the script itself is under 30 lines. No third-party API keys, no rate-limiting surprises, just a scheduled execution that does exactly what I tell it to.
 
-## Processing script
+### Browser-Level Automation Without Paid Extensions
+For tasks that live inside web forms or dashboards, I’ve turned to open-source browser automation. A combination of a headless browser and a small Python script has replaced several paid “robotic process automation” tools in my workflow. I write the script once, and it runs whenever I need it—whether that’s pulling weekly metrics from a analytics dashboard, filling out a standard contact form, or downloading monthly reports. The only recurring cost is the electricity to keep the machine on, but if you’re already running a home server or a always-on laptop, that’s a non-issue.
 
-The webhook invokes a Python script hosted on GitHub Actions. The script:
+IFTTT and Zapier have free tiers, and I’ve used them for simple “if this then that” triggers—like saving Gmail attachments to a cloud folder or turning on a smart light when a specific tweet is posted. The free plans come with limits, and I’ve learned to design my automations around those boundaries: fewer triggers, smaller payloads, and a willingness to run the occasional manual step when the free quota resets. It’s not as seamless as the paid versions, but for the vast majority of personal tasks, it’s more than sufficient.
 
-1. Downloads the PDF using the `requests` library (no authentication required).
-2. Extracts text with `pdfplumber` (open‑source, no license cost).
-3. Saves the extracted text to a local file on the Pi via `scp`.
-4. Sends a formatted summary to a Slack channel using an incoming webhook URL.
+### A Concrete, Step-by-Step Example
+Let’s say you want to automate the daily check of a specific webpage for a change in price or availability. Here’s the exact flow I set up last year, no dates needed, just the steps:
 
-The script runs in a container that uses 100 MB of RAM and completes in under 30 seconds. GitHub Actions provides 2 000 free minutes per month for public repositories; my usage averages 150 minutes per month, well within the free quota.
+1. **Write a Python script** using `requests` to fetch the page, and `BeautifulSoup` to parse the element you care about.
+2. **Add a simple diff check**: compare the current text to what was stored in a tiny JSON file last run.
+3. **If the text changed**, use the built-in `smtplib` to send yourself an email via your existing Gmail or Outlook account.
+4. **Schedule it**: add a single cron entry (`0 9 * * * /usr/bin/python3 /home/youruser/price_check.py`) and you’re done.
 
-## Scheduling
-
-I added a cron entry on the Pi that runs the Python script nightly at 02:00. The cron line is:
-
-```
-0 2 * * * /usr/bin/python3 /home/pi/automation/run_pipeline.py >> /var/log/pipeline.log 2>&1
-```
-
-Because the cron job runs on the Pi, there is no need for a paid cloud scheduler.
-
-## Connection to other services
-
-The Slack webhook posts a concise message that includes the file name and a link to the original PDF. I also configured the same webhook to create a new issue in a GitHub repository when the PDF contains the word “urgent”. The issue creation uses the GitHub API with a personal access token stored as a secret in the repository settings.
-
-## Concrete numbers and tools
-
-- **Hardware**: Raspberry Pi 4 Model B, 8 GB RAM, 32 GB microSD card – total cost $75 (one‑time).
-- **Google Apps Script**: free tier, runs within Google’s generous quota.
-- **GitHub Actions**: 2 000 free minutes/month, 500 MB storage for containers.
-- **Python libraries**: `requests`, `pdfplumber`, `scp` – all open source.
-- **Slack webhook**: free for incoming messages up to 10 MB per payload.
-- **GitHub API calls**: 1 000 requests per hour for public repos, far above my 5 daily calls.
-
-## One honest limitation
-
-The free GitHub Actions minutes are shared across all public repositories on the account. If I add a new project that also uses Actions, the total monthly usage may exceed the free quota, causing the pipeline to pause until the next month. To mitigate this, I keep the automation scripts lightweight and limit the number of daily runs.
-
-## Trade‑off
-
-Running the entire pipeline on a local Pi means the system is offline when the home network is down. While this avoids any hosting fees, it introduces a single point of failure that a fully cloud‑based free‑tier solution would not have. I accept this trade‑off because the cost savings and full control over data outweigh the occasional downtime.
+The script is under 20 lines. It runs every morning at 9 AM, checks the page, and emails me only if something actually changed. No paid

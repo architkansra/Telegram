@@ -50,11 +50,11 @@
   "last_commit": "25e03fe34436b00b14276299f20f8debb8e0f67b",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Why Anthropic is a bad company",
+    "topic": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -118,7 +118,8 @@
     "anthropic-the-terrible-horrible-no-good-bad-company": 1798578063.6156464,
     "dominic-calvert-lewin": 1798578207.2272348,
     "once-upon-a-time-in-hollywood": 1798578884.5721018,
-    "why-anthropic-is-a-bad-company": 1798579976.230385
+    "why-anthropic-is-a-bad-company": 1798579976.230385,
+    "marlin-4b-2-6-gb-model-beating-mistral-24b-and-gemma-12b-at-": 1798580141.022311
   },
   "warmup": {
     "last_run": "2026-12-29 21:19",
