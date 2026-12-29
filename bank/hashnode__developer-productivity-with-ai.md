@@ -1,28 +1,48 @@
 # Developer productivity with AI
 
-# Leveraging AI for Developer Productivity
+# AI Didn't Replace My Coding—It Changed What I Spend Time On
 
-I have integrated AI assistants into my daily workflow and observed measurable gains.
+The first time I let an AI write a database migration, it created a table with the wrong column type and silently dropped an index. I caught it during review, but the mistake cost me an hour of rollback and cleanup. That failure taught me something useful: AI is a force multiplier for implementation, not a replacement for judgment.
 
-**Setup and tooling**  
-- I enable GitHub Copilot in Visual Studio Code and configure it to suggest completions for Python, JavaScript, and Go.  
-- I install the Tabnine extension for JetBrains IDEs and set the suggestion frequency to “moderate” to avoid overload.  
-- I use the Cursor AI chat window to generate entire functions from a brief description, then copy the output into my editor.  
-- I configure VS Code snippets that invoke AI‑generated boilerplate for common patterns such as CRUD routes or React component scaffolding.  
+Here is the system I use to ship code faster without shipping bugs.
 
-**Concrete steps**  
-1. I write a short natural‑language prompt like “Create a Flask endpoint that validates a JSON payload and returns a 422 on error.”  
-2. Copilot instantly proposes a skeleton with route definition, request parsing, and error handling; I accept or edit the suggestion.  
-3. I ask Tabnine to generate a unit test for the new endpoint; it outputs a pytest file containing the necessary fixtures and assertions.  
-4. I run the test suite; a green result confirms that the AI‑generated code behaves as expected.  
-5. I feed the function signature to an AI documentation tool, which produces a Markdown docstring with usage examples in seconds.  
+## The workflow
 
-**Numbers and tools**  
-- In a three‑month period, I reduced the time spent writing repetitive boilerplate by approximately 40 %.  
-- My team reports an average of 2.5 hours saved per developer each week when using AI‑assisted code generation.  
-- The combined cost of Copilot and Tabnine subscriptions is roughly $30 per developer per month, which is offset by the time saved.  
+I break every task into four steps. Skipping any one of them defeats the purpose.
 
-**Limitation**  
-The primary trade‑off is the need for constant verification; AI‑generated suggestions can contain subtle bugs or security oversights, requiring manual review before merge. This extra review step can negate some of the time saved if prompts are vague or if the codebase is highly specialized.  
+**Step 1: Write the spec in comments first.**  
+Before I ask for any code, I type a plain-language description of what the function should do, what inputs it accepts, and what errors it should raise. I write this directly in the editor as comments. The AI uses those comments as constraints, which cuts down on hallucinated behavior.
 
-By treating AI as a powerful pair‑programmer rather than a replacement for judgment, I maintain high productivity while keeping code quality under control.
+**Step 2: Generate tests before implementation.**  
+I ask the AI to write unit tests based on the spec. I run them. They fail. Then I ask for the implementation. This is test-driven development with an AI pair programmer. The tests act as a safety net; if the AI changes something subtle, the tests catch it.
+
+**Step 3: Generate code in small chunks.**  
+I never ask for an entire file at once. I ask for one function, one hook, or one middleware component at a time. Smaller outputs are easier to review, and they fit better inside the model's context window without losing track of the requirements.
+
+**Step 4: Review every line.**  
+I read the output as if a junior developer wrote it. I check variable names, error handling, and edge cases. If something looks off, I ask for a rewrite rather than patching it myself.
+
+## Concrete numbers from my work
+
+These are not promises; they are measurements from my own projects over the last few months.
+
+- **Boilerplate:** A standard CRUD controller with validation and error handling used to take me about three hours. With the workflow above, I finish it in twenty-five minutes.
+- **Unit tests:** I wrote fifteen test cases for a payment-calculation module in ten minutes. Manually, that same set took me forty-five minutes.
+- **Regular expressions:** A complex URL-parsing regex that used to take me twenty minutes of trial and error now takes two minutes. I still test it against a dozen sample strings before committing.
+- **Documentation:** I generate API docstrings from the code itself. What used to be an end-of-week task now happens as I write each function.
+
+## Tools I keep in my editor
+
+I use three categories of tools, and I swap them out as they change. The category matters more than the brand.
+
+1. **Inline autocomplete** – an AI extension that suggests code as I type. I accept maybe twenty percent of suggestions, but even the rejected ones save me from typing boilerplate.
+2. **Chat interface** – a separate window where I paste an error message and ask for possible causes. I treat the answer as a hint, not a solution.
+3. **Terminal assistant** – a tool that translates plain English into shell commands. I never run a generated command without reading it first.
+
+## The honest limitation
+
+The trade-off is review debt. AI writes code faster than I can verify it, so I spend more time reading diffs than I used to. If I skip review to move faster, technical debt accumulates twice as quickly. Speed without review is just a faster way to break production.
+
+## What I do not use it for
+
+I do not ask AI to teach me a new programming language from scratch. It tends to teach idioms from the wrong version or mix patterns from multiple languages. I also do not use it for security-critical code, such as authentication logic or encryption. For those
