@@ -50,15 +50,11 @@
   "last_commit": "c04e42a1a965f2f6c4d033dad96e6cd8a612eb42",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Looking back at emerging trends in AI use cases during elections | Elections and Technology Reader Issue No. 12 - Asian Network for Free Elections",
-    "until": 1798541776.227701,
-    "started_by": "hashnode",
+    "topic": "2026 Review: Bharat goes shopping for more, AI plays wingman - ET Entrepreneur",
+    "until": 1798564478.8178604,
+    "started_by": "devto",
     "used_by": [
-      "hashnode",
-      "devto",
-      "telegraph",
-      "wordpress",
-      "mastodon"
+      "devto"
     ]
   },
   "topic_blocklist": {
