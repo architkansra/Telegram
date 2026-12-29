@@ -51,15 +51,15 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Online earning basics",
-    "until": 1798527210.5792043,
+    "until": 0,
     "started_by": "telegraph",
     "used_by": [
       "telegraph",
-      "wordpress"
+      "wordpress",
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "turning-gemini-driven-onboarding-bots-into-a-250-monthly-rec": 1798419271.1115038,
     "nvidia-s-ai-chips-use-6-9-of-world-euv-capacity-up-from-1-in": 1798422700.5213547,
     "warriors-vs-timberwolves": 1798423683.7343593,
     "avengers-doomsday-day-11-earnings": 1798424636.7383697,
@@ -138,7 +138,8 @@
     "a-whatsapp-bot-that-turns-voice-memos-into-stripe-payment-li": 1798504403.2978647,
     "an-ai-agent-that-monitors-craigslist-free-listings-in-your-c": 1798504695.6283278,
     "ai-weds-ai-or-what-happens-if-ai-forgets-its-tasks-businessl": 1798505044.7749145,
-    "how-to-use-saanchit-agents-to-automate-local-service-booking": 1798505297.4360359
+    "how-to-use-saanchit-agents-to-automate-local-service-booking": 1798505297.4360359,
+    "online-earning-basics": 1798507017.886222
   },
   "warmup": {
     "last_run": "2026-12-29 01:03",
