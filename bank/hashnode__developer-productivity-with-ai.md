@@ -1,69 +1,64 @@
 # Developer productivity with AI
 
-# Maximizing Developer Productivity with AI: A Practitioner's Guide
+# How I Use AI to Ship Code Faster Without Losing Control
 
-When I first integrated AI tools into my daily development workflow, I was skeptical about whether they'd actually save time or just add another layer of complexity. Six months later, I'm converting a portion of my engineering time back into actual feature work rather than debugging and boilerplate.
+I used to spend entire afternoons writing the same boilerplate: validation schemas, repetitive CRUD routes, and basic unit tests that checked the obvious paths. My code worked, but I was slow. I started integrating AI into my daily workflow about two years ago, and the change wasn't a sudden leap. It was a series of small substitutions that added up to shipping features in half the time.
 
-## The Real Productivity Gains
+Here is the system I use, the tools I reach for, and the one trade-off I accept.
 
-The most significant boost comes from reducing cognitive load during routine tasks. I've found that AI excels at three core areas: code generation, debugging assistance, and documentation creation.
+## The workflow
 
-**Code Generation Saves 30-40% of Boilerplate Time**
+I do not treat AI as a replacement for thinking. I treat it as a pair programmer who types fast and never gets tired of writing test fixtures. My process breaks down into four repeatable steps.
 
-For repetitive patterns like API endpoints, database models, or test fixtures, I use AI to generate the initial structure. Instead of writing CRUD operations from scratch, I prompt with:
+### Step 1: Generate the skeleton, then fill the edges
+
+When I start a new module, I prompt for the structure rather than the final implementation. For a TypeScript Express route, I paste this into Copilot:
 
 ```
-Create a FastAPI endpoint for user authentication with JWT tokens, including password hashing and validation
+Create a POST /invoices route handler with Zod validation. 
+The body needs customerId (string), lineItems (array of {sku, quantity, unitPrice}), 
+and paymentMethod (enum: card, bank_transfer). Return 201 with the created invoice 
+or 400 with validation errors.
 ```
 
-The generated code needs review and adjustment, but it's typically 80% complete. I still catch edge cases and ensure security best practices, but I'm starting from a solid foundation rather than empty files.
+The output gives me about 60 lines of code. I review it, adjust the error handling to match my project's standards, and delete anything I do not need. Writing that skeleton by hand used to take me 25 minutes. With AI, it takes three minutes of prompting and five minutes of review.
 
-**Debugging Assistance Cuts Investigation Time in Half**
+### Step 2: Refactor in batches, not line by line
 
-When I hit obscure errors, I paste the stack trace into an AI assistant with context about what the code was attempting to do. More often than not, it suggests the exact line causing issues or points me toward the relevant documentation. This isn't magic—it's pattern recognition across millions of similar problems.
+I used to refactor one function at a time. Now I select a block of 100 to 200 lines and ask the AI to extract pure functions, add types, and write accompanying tests.
 
-**Documentation Becomes Living Code**
+Example: I had a 140-line function that parsed CSV uploads, normalized dates, and wrote to a database. I selected the whole block and asked:
 
-Rather than maintaining separate README files that quickly become outdated, I generate documentation alongside code changes. When I modify an API, I prompt the AI to update the corresponding documentation sections, ensuring consistency without extra mental overhead.
+```
+Refactor this into three pure functions with TypeScript types. 
+Add Jest tests for the happy path and three edge cases: empty file, 
+malformed date, and missing required column.
+```
 
-## Practical Implementation Strategy
+The AI returned the refactored code and 12 test cases. I ran the test suite. Nine passed immediately. Three failed because of a date format I had not mentioned in the prompt. I fixed the prompt, regenerated, and moved on. Total time: 18 minutes. Doing that refactor manually would have taken me close to two hours.
 
-I approach AI integration incrementally. First, I established a workflow for code generation prompts, then added debugging assistance, finally incorporating documentation automation.
+### Step 3: Debug with context, not guesses
 
-**My Current Stack:**
+When I hit a stack trace I do not recognize, I copy the trace and the relevant source file into a chat window. I do not paste my entire codebase—just the file where the error originates and the three files it calls.
 
-- GitHub Copilot for real-time code suggestions
-- ChatGPT for complex problem analysis
-- Claude for documentation and refactoring suggestions
-- Custom prompt templates stored in my dotfiles repository
+I ask:
 
-**Prompt Engineering Tips That Actually Work:**
+```
+Here is a stack trace and the relevant source file. 
+What are the three most likely causes of this null reference, 
+and how would you test each one?
+```
 
-1. Be specific about the programming language and framework version
-2. Include error messages verbatim when asking for debugging help
-3. Provide context about the broader system architecture
-4. Ask for multiple approaches when possible, then evaluate trade-offs
+The AI usually surfaces a cause I missed, such as a race condition in an async callback or an unhandled undefined property from an API response. Last month, this cut a debugging session from an estimated 45 minutes down to eight minutes. The fix was a single optional chaining operator.
 
-## The Hidden Costs and Trade-offs
+### Step 4: Write tests I would otherwise skip
 
-Here's what I haven't mentioned enough in the hype: AI introduces new failure modes that can actually decrease productivity if not managed properly.
+I am honest: I used to skip edge-case tests because they felt tedious. AI removes the tedium. I give it a function and ask for boundary cases.
 
-**Quality Control Overhead**
+For a function that calculates shipping costs based on weight and destination, I ask for tests at:
+- zero weight
+- maximum allowed weight
+- international vs domestic
+- missing destination code
 
-Every AI-generated codebase requires more thorough code reviews than hand-written code. The tools can produce syntactically correct but logically flawed implementations. I've caught several security vulnerabilities that came from trusting AI suggestions too much.
-
-**Dependency Drift**
-
-AI tools evolve rapidly, and their recommendations can become outdated. What worked six months ago might not follow current best practices. I maintain a mental checklist for evaluating AI suggestions against current standards.
-
-**Context Switching Penalty**
-
-Integrating AI tools means additional context switching. I've optimized my setup to minimize friction, but there's still overhead in framing problems correctly and validating outputs.
-
-## Building Your Own Workflow
-
-Don't try to automate everything at once. Start with the most repetitive task in your daily routine—whether that's writing tests, generating boilerplate, or debugging specific error types.
-
-Measure the time savings honestly. Track how long tasks take with and without AI assistance. Some activities benefit more than others, and your mileage will vary based on the complexity of your work and the specific tools you choose.
-
-The goal isn't to eliminate thinking—it's to move your thinking from repetitive implementation details toward higher-level design and problem-solving. That's where real developer productivity lives.
+The AI generates the
