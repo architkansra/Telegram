@@ -1,43 +1,15 @@
 # Automation merch quote
 
-# Automate Your Merch Quotes to Scale Without Breaking a Sweat
+# Automating Quote Merch for Pinterest Traffic
 
-I automated my merchandise quoting process using Zapier and Google Sheets after spending too many evenings calculating costs manually. Here's exactly what I built and how it works.
+I sell quote-based merchandise through print-on-demand and use Pinterest design pins to drive traffic. My setup runs without me designing every pin by hand, but it took specific steps to get there.
 
-## The Setup That Actually Works
+I start with a quote. I keep a spreadsheet of short phrases—under ten words—that fit on a t-shirt or tote bag. I check Pinterest search to see which terms people save, then I pick fonts that match the mood: a bold sans-serif for fitness quotes, a serif for literary ones.
 
-I created a Google Sheet with these columns:
-- Product ID
-- Base cost
-- Markup percentage
-- Shipping tier
-- Regional multiplier
+My design stack is Canva Pro and Printful. I build the pin at 1000 by 1500 pixels. The top two-thirds show the product mockup with the quote centered. The bottom third has a text overlay that repeats the quote in large type, plus my shop name. I export as PNG at 72 dpi.
 
-Using Zapier, I connected my e-commerce platform to update prices automatically whenever I change base costs. The system pulls current supplier rates from a separate sheet that I update weekly.
+When the design is done, I push it to Printful, connect it to my shop, and set the markup. A $24 base tee sells for $34, leaving me about $8 profit after the platform fee. I write the pin title around the quote itself, not around my brand, because Pinterest users search for phrases, not store names.
 
-## Step-by-Step Automation Flow
+I schedule pins directly to my most relevant board, using the product URL as the destination. I pin the same design to two boards—one broad, one niche—and I never pin more than three times per day to a single board. I let the pins age; a design that earns nothing in the first month often starts saving after sixty days.
 
-1. **Data entry**: I paste new product costs into the master spreadsheet each morning
-2. **Formula calculation**: Columns auto-calculate retail prices using `=BaseCost*Markup*ShippingMultiplier`
-3. **Platform sync**: Zapier pushes updated prices to Shopify every 4 hours
-4. **Exception handling**: Items over $50 trigger a Slack notification for manual review
-
-## Tools You'll Need
-
-- Google Sheets (free tier works fine)
-- Zapier (starts at $20/month for 1,000 tasks)
-- Your e-commerce platform's API access
-- Basic spreadsheet knowledge
-
-The formula I use for standard products:
-```
-=ROUND(Base_Cost * 2.3 * VLOOKUP(Shipping_Zone, Shipping_Table, 2, FALSE), 2)
-```
-
-## One Trade-Off I've Learned
-
-My system doesn't account for promotional discounts or bundle pricing automatically. When I run sales, I still need to manually adjust those items. It's the price I pay for keeping the automation simple rather than building complex exception rules that could fail unpredictably.
-
-## Getting Started This Afternoon
-
-You can have basic automation running in under 2 hours. Start with 5 products, test the full cycle, then expand. The time savings compound quickly once you're not recalculating the same products weekly.
+The honest limitation is that print-on-demand margins are thin. I need high volume to make meaningful income, and because I do not handle shipping, I cannot control packaging quality or insert a thank-you card. The automation saves time, but it trades away a piece of the customer experience.
