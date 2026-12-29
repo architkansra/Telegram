@@ -1,24 +1,55 @@
 # Earning motivation design
 
-# Designing a Pin System That Keeps You Earning
+# Designing a Pinterest Pin System That Keeps You Earning
 
-I stopped chasing viral pins and started building a motivation engine instead. When you run an automated online-earning system, traffic does not arrive on a schedule you control, but your output does. I design for the gap between effort and result.
+I run automated Pinterest pin funnels for affiliate and digital product offers. The biggest problem I ran into was not traffic or design skill. It was motivation. After the initial excitement wore off, I stopped making pins, the schedules ran dry, and earnings flatlined. I fixed it by treating motivation as a design problem, not a mindset problem.
 
-My setup runs on three layers: a tracking sheet, a template library, and a visual rulebook.
+Here is the system I use, with the exact numbers and tools I rely on.
 
-**The tracking sheet**
-I use Google Sheets with four columns: pin topic, target keyword, expected earnings per click, and actual earnings per click. I enter data after every seven days. The sheet highlights any pin that earns less than $0.10 per click in red. That single color cue tells me exactly where to stop spending design time.
+## 1. Start With a Single Evergreen Topic
 
-**The template library**
-I keep ten master templates in Canva at 1000 x 1500 pixels. Five use a dark navy background with white text; five use cream with charcoal text. I never start from a blank canvas. Each template has three zones: a bold number at the top (for example, "$200/day"), a benefit phrase in the middle, and a small arrow at the bottom pointing toward where the link lives. I swap the number and phrase, export two variants per topic, and schedule them.
+I do not chase seasonal trends. I pick one evergreen niche—something people search for regardless of the time of year—and build every pin around it. Examples that have worked for me: printable budget templates, home organization checklists, and meal planning guides.
 
-**The motivation design rule**
-The pin must show progress, not just promise. I do not use phrases like "make money while you sleep." Instead, I use specific, verifiable outcomes from my own sheet: "$47 earned from one pin," "3 clicks, 1 sale," or "12% save rate." Real numbers convert better than abstract dreams, and they keep me honest when motivation dips.
+The rule is one topic, five core blog posts or product pages, and twenty pin variations. That depth keeps the system running without me having to invent new ideas constantly.
 
-**The posting cadence**
-I design three pins per topic and publish them across three different boards. One board targets broad interest, one targets the specific keyword, and one targets a related product category. I repeat this cycle for every new offer. After twenty cycles, I archive the bottom five performers and replace them with new variants built from the top five.
+## 2. Build Five Reusable Pin Templates
 
-**The honest limitation**
-This system front-loads design work. You will spend hours building templates and logging data before the automated earnings catch up. If you need income in the next forty-eight hours, this is not the right tool; it is a retention system for people who are already earning and want to keep going.
+I design in Canva using a brand kit with two fonts and three colors. Every pin is 1000 x 1500 pixels, which is the standard vertical ratio that performs well in the Pinterest feed.
 
-The goal is not a single viral hit. The goal is a board full of pins that look like evidence, so when you open Pinterest on a slow day, you see proof that the system works—and you keep designing.
+I create exactly five master templates:
+- One bold text overlay with a product benefit
+- One before-and-after style layout
+- One list-style pin with three to five tips
+- One quote or statistic pin
+- One product mockup pin
+
+I duplicate these templates and swap the text and images. I never start from a blank canvas. This keeps batch production fast.
+
+## 3. Batch Design and Schedule in Blocks
+
+I set aside one block of time to design twenty-five pins at once. I use a spreadsheet to track what each pin links to and which board it goes on. Then I schedule them through a pin scheduler at a rate of five pins per day across five different boards.
+
+That schedule runs for five days without me touching it. When the batch ends, I design the next block. The cadence prevents the feast-or-famine cycle where I design fifty pins in one day and then nothing for a month.
+
+## 4. Track the Numbers That Matter
+
+My spreadsheet has these columns:
+- Pin title
+- Destination URL
+- Board name
+- Impressions
+- Outbound clicks
+- Click-through rate
+- Earnings
+
+I check the sheet every seven days. I only look at pins that have at least one hundred impressions. If a pin has a click-through rate below one percent, I stop scheduling it and redesign the image or headline. If a pin is above two percent, I make three more variations using the same winning layout.
+
+My first income goal was five dollars per day from affiliate links. Once that held for two weeks, I moved the target to twenty dollars per day, then fifty. Small, visible milestones keep the work feeling worthwhile.
+
+## 5. Design the Motivation Loop
+
+I added a progress bar to my spreadsheet that fills as earnings increase. I also keep a separate tab with screenshots of the best-performing pins. When I feel resistance to designing more pins, I open that tab and look at what already worked. Seeing proof that the system earns money makes the next batch easier to start.
+
+## Honest Limitation
+
+The automation handles distribution, but it does not eliminate design work. I still spend roughly two hours every two weeks creating new pin batches, and earnings can stall for weeks before a new pin catches traction. If you expect completely passive income with zero upfront creative effort, this system will disappoint you.
