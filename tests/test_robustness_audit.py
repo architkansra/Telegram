@@ -52,5 +52,41 @@ class TelegramDispatchRobustnessTest(unittest.IsolatedAsyncioTestCase):
             routes.assert_awaited_once()
 
 
+class TelegramCallbackRobustnessTest(unittest.IsolatedAsyncioTestCase):
+    async def test_callback_does_not_dispatch_command(self):
+        query = SimpleNamespace(data="approve:p1")
+        message = SimpleNamespace(text="/addtopic should_not_run")
+        update = SimpleNamespace(callback_query=query, effective_message=message)
+        with (
+            patch.object(main, "resolve_and_reply", new=AsyncMock()) as resolve,
+            patch.object(main, "_dispatch_command", new=AsyncMock()) as dispatch,
+        ):
+            await main.process_update(update, SimpleNamespace())
+
+        resolve.assert_awaited_once()
+        dispatch.assert_not_awaited()
+
+
+class TelegramActionRobustnessTest(unittest.IsolatedAsyncioTestCase):
+    async def test_unknown_action_does_not_resolve_proposal(self):
+        queue = main.ApprovalQueue()
+        main.approval_queue = queue
+        proposal = main.Proposal(id="p", job="test", title="t", body="b", requires_approval=True)
+        await queue.submit(proposal)
+        query = SimpleNamespace(
+            from_user=SimpleNamespace(id=123),
+            message=SimpleNamespace(chat_id=123),
+            answer=AsyncMock(),
+            edit_message_reply_markup=AsyncMock(),
+        )
+        with (
+            patch.object(main, "_is_owner_press", return_value=True),
+            patch("errorbox.record_error"),
+        ):
+            await main.resolve_and_reply(query, "delete", "p", SimpleNamespace(send_message=AsyncMock()))
+
+        self.assertEqual(queue.pending_ids(), ["p"])
+
+
 if __name__ == "__main__":
     unittest.main()
