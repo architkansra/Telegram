@@ -50,16 +50,14 @@
   "last_commit": "faf6c3fdaba5190902c01f639e19b8dcc5f83174",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Math\u2019s \u2018grand unified theory\u2019 may be partly solved thanks to AI - Scientific American",
+    "topic": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
     "until": 0,
     "started_by": "devto",
     "used_by": [
-      "devto",
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "draft-law-sets-out-ai-growth-provisions-china-daily": 1798490322.8571513,
     "major-breach-of-ansible-s-official-registry": 1798490603.5425951,
     "a-spacex-odyssey-hacking-the-starlink-user-terminal": 1798490879.8280241,
     "once-upon-a-time-in-hollywood": 1798491167.6516623,
@@ -118,7 +116,8 @@
     "unauthorized-exfiltration-from-a-testing-environment": 1798573847.4740515,
     "i-m-starting-to-feel-like-i-need-a-lawyer-present-when-talki": 1798574188.531892,
     "google-system-breached-by-hacker-who-stole-gemini-ai-code-bl": 1798575457.9772131,
-    "math-s-grand-unified-theory-may-be-partly-solved-thanks-to-a": 1798576122.298924
+    "math-s-grand-unified-theory-may-be-partly-solved-thanks-to-a": 1798576122.298924,
+    "sony-updates-playstation-privacy-policy-with-ai-rules-users-": 1798576842.8562262
   },
   "warmup": {
     "last_run": "2026-12-29 19:58",
