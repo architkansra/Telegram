@@ -1,52 +1,45 @@
 # Automation merch quote
 
-# How I Automate Quote Merchandise for Pinterest Sales
+# Automating Merch Quote Sales With Pinterest Pins
 
-I run a print-on-demand shop that sells quote-based T-shirts, mugs, and tote bags. I do not design every Pinterest pin by hand. Instead, I built a repeatable loop that turns a single text quote into a product listing and a vertical Pinterest pin without reopening a design file each time.
+I sell quote-based merchandise through print-on-demand, and Pinterest pins drive most of my orders without daily manual work. The system runs on evergreen designs that keep appearing in Pinterest search results long after I publish them.
 
-Here is the exact system I use.
+Here is exactly how I build and run it.
 
-## 1. Build a quote library
+## 1. Pick a narrow quote niche
 
-I keep a spreadsheet with three columns: quote text, source, and category. I only use quotes that are under ten words. Short text reads better on mobile Pinterest screens and fits inside a product mockup without wrapping awkwardly. I source public-domain phrases or write my own original lines. I never use copyrighted song lyrics or trademarked slogans.
+I do not design generic inspirational quotes. I target specific occupations, hobbies, or identities where buyers search for identity-based apparel. Examples include "veterinary technician," "accountant during tax season," or "first-time homeowner." The narrower the audience, the less competition on Pinterest and the higher the conversion rate.
 
-## 2. Lock one master template
+I validate a niche by searching Pinterest for the keyword plus "shirt" or "mug" and checking whether existing pins have saves and outbound clicks. If I see pins with thousands of saves, there is proven demand.
 
-I design a single master file in Canva at 1000 by 1500 pixels, which is the standard 2:3 vertical ratio for Pinterest pins. The template contains:
+## 2. Create the design
 
-- A placeholder text box for the quote
-- One font pairing (a bold display font for the quote, a clean sans-serif for attribution)
-- A fixed color palette of five background options
-- A transparent area at the bottom where a product mockup will sit
+I write short, specific quotes that fit on a standard adult unisex t-shirt or an 11-ounce ceramic mug. I design in Canva Pro using a 4500 x 5400 pixel canvas at 300 DPI, which works for both product mockups and Pinterest pins.
 
-Once the template is finished, I duplicate it for every new quote. I do not start from a blank canvas.
+For Pinterest, I export a vertical pin at 1000 x 1500 pixels. The design takes up roughly 60 percent of the pin, with clean space for a short headline and my store URL. I save product mockups from my print-on-demand provider so the pin shows the quote on an actual garment rather than flat text.
 
-## 3. Batch the designs
+## 3. List the product
 
-Using Canva’s Bulk Create tool, I upload my spreadsheet and map the quote column to the text placeholder. The tool generates fifty design variations in one batch. I export them as PNG files at 300 DPI. If I need more control, I run a simple Python script with Pillow to swap text into the same template and save numbered files.
+I connect my store—Shopify or Etsy—to a print-on-demand provider such as Printful or Printify. When a customer orders, the provider prints and ships the item. I never touch inventory.
 
-This step takes about forty minutes for one hundred designs. Doing the same work manually used to take me roughly eight hours.
+Pricing example for a standard cotton t-shirt:
 
-## 4. Create product mockups
+- Retail price: $24.99
+- Base cost plus shipping: roughly $13.50 to $15.50
+- Gross profit before platform fees: about $9 to $11 per unit
 
-I upload the exported designs to Printify and pair each one with a base product. My standard markup is:
+I set the price high enough to cover platform transaction fees and still leave margin, but low enough to compete with other quote apparel in the same niche.
 
-- Base product cost: $11.50 to $15.00 depending on the item
-- My profit target: $7.00 to $9.00
-- Retail price: $19.99 to $24.99
+## 4. Build the Pinterest automation loop
 
-Printify syncs directly to my Etsy shop, so the listing goes live with inventory and pricing handled automatically. I write one product description template and swap in the quote title and category tags.
+Each new design gets a product listing and a batch of Pinterest pins. I create three to five pins per design using different background colors, mockup angles, or quote layouts. I schedule them through Pinterest’s native scheduler or Tailwind so they publish over the next 30 to 60 days.
 
-## 5. Make the Pinterest pin
+Each pin links directly to the product page. I use keyword-rich board names and pin descriptions that match how people search on Pinterest, such as "vet tech gift ideas" or "funny accountant t-shirt." Because Pinterest functions like a search engine, a well-optimized pin can receive saves and clicks for months or years.
 
-I take the best-performing product mockup and place it inside the bottom third of my master Pinterest template. The top two-thirds show the quote on a solid background or simple gradient. The pin links directly to the product listing.
+## 5. Numbers I track
 
-I schedule pins using Tailwind, spacing them across different boards. I do not pin every product; I select the top twenty designs from each batch and promote only those.
-
-## 6. Track what moves
-
-I check the Etsy stats and Pinterest outbound clicks once a week. Designs that generate clicks but no sales get their price lowered by one dollar. Designs with zero clicks after thirty days get unpinned and archived.
+For every ten designs I launch, I expect roughly two to three to become consistent sellers. A single winning quote design can generate five to fifteen sales per month once its pins gain distribution. I track outbound clicks from Pinterest, add-to-cart rate, and completed orders per design so I know which niches to expand into.
 
 ## The honest limitation
 
-The trade-off is visual sameness. Because every design runs off the same template, the shop can start to look repetitive. Conversion rates drop if I do not manually refresh the best-selling quotes with new layouts or seasonal color changes every few months. Automation handles volume; it does not replace the need for occasional creative direction.
+Pinterest traffic is slow to start. A new pin often takes 60 to 90 days before the algorithm distributes it widely, so this system does not produce immediate income. I also face saturated quote markets, which means broad designs like "be kind" rarely sell; I must stay in specific sub-niches to convert browsers into buyers.
