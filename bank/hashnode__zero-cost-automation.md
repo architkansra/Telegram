@@ -1,45 +1,71 @@
 # Zero-cost automation
 
-# The Power of Zero-Cost Automation
-=====
+# Zero-Cost Automation: The Stack I Run Without a Credit Card
 
-As I delved into the world of automation, I discovered a game-changer that has transformed the way I work and earn income. Zero-cost automation has been a revelation, allowing me to achieve a high level of productivity and efficiency without incurring any upfront costs. In this article, I'll share my journey of embracing zero-cost automation and the benefits it has brought to my life.
+I used to pay $29 a month for a workflow tool that copied rows between two spreadsheets. It took me two weekends to rebuild the same thing with free tools, and I haven't missed a payment since.
 
-## What is Zero-Cost Automation?
---------------------------------
+Here is exactly what I use, how I put it together, and where it breaks.
 
-Zero-cost automation refers to the ability to automate repetitive and mundane tasks using available online tools and resources, without any financial investment. This approach has become increasingly popular in recent years, driven by the proliferation of free or open-source software, web-based platforms, and online communities.
+## The tools that cost nothing
 
-## How I Started with Zero-Cost Automation
-----------------------------------------
+I stick to four categories. None of them require a credit card to start, and none of them lock my data behind a paywall if I stop using them.
 
-My journey into zero-cost automation began with a simple goal: to automate my social media posting tasks. I used a browser extension like Hootsuite or Buffer to schedule my posts and a tool like Canva or Pixlr to create eye-catching graphics. By leveraging these free resources, I was able to save time and increase my productivity.
+**GitHub Actions**  
+Free accounts get 2,000 minutes per month of build time on private repositories. That is enough to run a scheduled script every hour for the whole month with minutes to spare. I use it as a cloud cron job.
 
-## Key Tools and Resources
--------------------------
+**Python 3**  
+It is already installed on macOS and most Linux distributions. On Windows, the official installer is free. I write scripts with only the standard library so I never have to manage paid dependencies or worry about a library changing its license.
 
-Over time, I expanded my toolkit to include other zero-cost automation tools:
+**n8n (self-hosted)**  
+The desktop app and the self-hosted version are free. I run it in a Docker container on an old laptop I already own. It gives me a visual workflow builder without the per-task pricing of cloud automation platforms.
 
-*   **Trello**: A project management platform that allows me to organize and prioritize tasks
-*   **Automator**: A free online tool that enables me to automate repetitive tasks
-*   **Google Forms**: A simple form builder that helps me collect data and feedback from users
-*   **Grammarly**: A free writing assistant that improves my grammar and spelling
+**Built-in task schedulers**  
+cron on Linux and macOS, Task Scheduler on Windows. These run local scripts at boot, daily, or on idle without any external service.
 
-## The Benefits of Zero-Cost Automation
-----------------------------------------
+## A concrete automation I run every day
 
-The benefits of zero-cost automation are numerous:
+I monitor a public API that updates once per day. When a specific value changes, I want a note in my task list. I used to check it manually. Now it runs automatically.
 
-*   **Increased Productivity**: By automating repetitive tasks, I was able to focus on more strategic and creative activities.
-*   **Time Savings**: With automated tasks taking care of mundane work, I was able to allocate more time to high-priority tasks.
-*   **Cost Savings**: As I mentioned earlier, zero-cost automation eliminated the need for upfront costs.
+### Step 1: The script
 
-## Limitation: Learning Curve
------------------------------
+I wrote a Python script called `check_update.py`. It uses `urllib` to fetch JSON from the API, compares the latest value to a number stored in a text file, and if the value is higher, it creates a GitHub issue using the GitHub REST API with a personal access token.
 
-One of the main limitations of zero-cost automation is the learning curve. While there are many free resources available, mastering these tools requires time and effort. I spent several weeks learning how to use each tool effectively, but the payoff was well worth the investment.
+The script is under 60 lines. It does not use `requests` or any external package because I want it to run anywhere Python exists without `pip install`.
 
-## Conclusion
---------------
+### Step 2: The schedule
 
-Zero-cost automation has revolutionized the way I work and earn income. By leveraging free online tools and resources, I was able to achieve a high level of productivity and efficiency without incurring any upfront costs. While there may be a learning curve, the benefits of zero-cost automation make it an attractive option for anyone looking to automate their workflow.
+In my repository, I created `.github/workflows/daily_check.yml`:
+
+```yaml
+name: Daily Check
+on:
+  schedule:
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run check script
+        run: python check_update.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+```
+
+The `cron: '0 9 * * *' line means the workflow runs at 09:00 UTC every day. I can trigger it manually with `workflow_dispatch` if I need to test a fix.
+
+### Step 3: Secrets
+
+I store my personal access token in the repository's Secrets and variables settings. The script reads it from an environment variable, never hard-coded in the file.
+
+### Step 4: Logging
+
+Every run uploads the output as a workflow artifact. I keep the last 30 runs. If something breaks, I can download the log and see exactly which line failed.
+
+## Where I draw the line with visual builders
+
+I tried building the same check in n8n. It took me twenty minutes to drag nodes onto the canvas and connect them. It looked great until I realized the self-hosted instance needed Docker Compose, a reverse proxy, and certificate renewal if I wanted to reach it from outside my house.
+
+For a single daily check, that was too much maintenance. I use n8n for multi-step visual
