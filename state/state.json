@@ -50,11 +50,11 @@
   "last_commit": "afb1e7b0b816e1c0a25933f4128641efe1c7ac7d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI weds AI, or what happens if AI forgets its tasks? - BusinessLine",
+    "topic": "How to use Saanchit Agents to automate local service bookings for plumbers and e",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -136,7 +136,8 @@
     "how-to-price-a-notion-template-bundle-for-freelancers-using-": 1798503476.2806306,
     "a-whatsapp-bot-that-turns-voice-memos-into-stripe-payment-li": 1798504403.2978647,
     "an-ai-agent-that-monitors-craigslist-free-listings-in-your-c": 1798504695.6283278,
-    "ai-weds-ai-or-what-happens-if-ai-forgets-its-tasks-businessl": 1798505044.7749145
+    "ai-weds-ai-or-what-happens-if-ai-forgets-its-tasks-businessl": 1798505044.7749145,
+    "how-to-use-saanchit-agents-to-automate-local-service-booking": 1798505297.4360359
   },
   "warmup": {
     "last_run": "2026-12-29 00:40",
