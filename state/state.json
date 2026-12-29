@@ -75,8 +75,6 @@
     ]
   },
   "topic_blocklist": {
-    "ai-needs-all-of-computing-communications-of-the-acm": 1798485421.6622272,
-    "being-honest-to-ai-the-hindu": 1798485805.9221547,
     "what-we-now-do-with-ai-forbes": 1798487965.2072945,
     "anthropic-is-stealing-researchers-work-and-banning-their-acc": 1798488237.2786183,
     "ai-is-making-recruiters-return-to-old-talent-hunting-ways-th": 1798489238.8601236,
@@ -138,7 +136,8 @@
     "google-system-breached-by-hacker-who-stole-gemini-ai-model-c": 1798564871.2315567,
     "cyber-attackers-steal-code-linked-to-google-s-gemini-ai-mode": 1798569283.8231292,
     "google-says-attacker-stole-code-of-gemini-ai-models-in-cyber": 1798570789.0049224,
-    "niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how": 1798571182.4902809
+    "niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how": 1798571182.4902809,
+    "unauthorized-exfiltration-from-a-testing-environment": 1798573847.4740515
   },
   "warmup": {
     "last_run": "2026-12-29 19:33",
