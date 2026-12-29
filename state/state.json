@@ -50,13 +50,11 @@
   "last_commit": "afb1e7b0b816e1c0a25933f4128641efe1c7ac7d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Online earning basics",
-    "until": 0,
-    "started_by": "telegraph",
+    "topic": "A Telegram bot that auto-generates and sells Canva templates for local Indian bu",
+    "until": 1798528889.7094228,
+    "started_by": "hashnode",
     "used_by": [
-      "telegraph",
-      "wordpress",
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -142,10 +140,10 @@
     "online-earning-basics": 1798507017.886222
   },
   "warmup": {
-    "last_run": "2026-12-29 01:03",
-    "spent": 26,
-    "queue_posts": 6,
-    "bank_posts": 5
+    "last_run": "2026-12-29 01:26",
+    "spent": 8,
+    "queue_posts": 1,
+    "bank_posts": 0
   },
   "posting_pause": false,
   "initial_fill_done": true,
