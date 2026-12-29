@@ -1,41 +1,23 @@
 # Freelancing with AI agents
 
-# How I Run My Freelance Business With AI Agents
+# Freelancing with AI Agents
 
-I am a freelance automation specialist. I help small businesses set up lead capture, content distribution, and internal documentation systems. For the last year, I have not done most of the repetitive work myself. I have a team of AI agents that handle the intake, research, drafting, and delivery while I focus on strategy and final quality control.
+I have been offering AI‑driven services on freelance platforms for over a year. My workflow centers on a small stack of tools that keep the process reliable and repeatable.
 
-Here is the exact setup I use, what it costs, and where it breaks down.
+1. **Define the service scope** – I start by listing the exact tasks the AI will handle, such as generating 500‑word blog outlines, drafting product descriptions, or creating code snippets. I keep the scope narrow to avoid scope creep.
 
-## My stack
+2. **Select a model and API** – I use the OpenAI GPT‑4 API (pay‑per‑token pricing) because it balances quality and cost. At $0.02 per 1,000 tokens, a typical 500‑word outline (≈3,500 tokens) costs about $0.07, which fits comfortably into a $5‑$10 client budget.
 
-I run everything through n8n for workflow orchestration. The language models come from the OpenAI API and Anthropic, depending on which task needs more reasoning versus speed. For multi-step jobs that require one agent to research and another to write, I use CrewAI. Client records live in Notion. Invoices go out through Stripe. I get notifications in Slack so I know when something needs my attention.
+3. **Create a prompt template** – I write a concise prompt that includes the desired tone, word count, and formatting rules. For example: "Write a friendly, 500‑word product description for a wireless earbud, emphasizing battery life and sound isolation. Use short paragraphs and bullet points for key features."
 
-My monthly tooling cost is around $60 to $90, mostly API usage. That is the only overhead I have besides my own time.
+4. **Set up automation** – I connect the API call to a Zapier workflow that triggers on a new request in a Google Sheet. The workflow sends the prompt to the API, captures the response, and writes the result back to the sheet. I allocate about 3 hours to configure the sheet, Zapier zap, and a simple Python script that formats the output.
 
-## The workflow I actually use
+5. **Test and iterate** – I run 10 sample prompts each week, checking for adherence to the brief, readability, and any factual errors. Adjustments to the prompt often reduce revisions from an average of 2 per job to 1.
 
-### Step 1: Client intake agent
-When a new lead fills out my website form, an agent receives the submission. It reads the brief, extracts the budget, timeline, and deliverables, and writes a summary into a Notion database. It also sends the client a follow-up questionnaire with three tailored questions based on what they already told me. Before I built this, I spent about 30 minutes per client copying form answers into a project doc. Now it happens automatically.
+6. **Deliver and invoice** – I copy the final text into a Google Doc, add my branding, and send the file to the client via email. Invoicing is automated through a Stripe webhook that triggers when the Google Sheet row is marked “completed.” My average turnaround time is 2 hours from request to delivery.
 
-### Step 2: Research agent
-Once the questionnaire comes back, a second agent pulls public information about the client’s industry: competitor pricing, common customer complaints, and recent blog posts from similar businesses. It condenses everything into a one-page brief. I review this brief in five minutes instead of spending two hours on manual research.
+7. **Maintain the system** – I schedule a weekly 30‑minute check to update the prompt template, monitor token usage, and review any client feedback. This routine keeps the service consistent without requiring daily attention.
 
-### Step 3: Drafting agent
-A third agent writes the first draft of the deliverable—whether that is an automation workflow document, a content plan, or a technical proposal. It pulls from a library of templates I maintain in Notion and matches the tone to the client’s existing website copy. The output is rarely perfect, but it gets me to 70 percent completion in seconds.
+**Limitation and trade‑off** – The AI excels at producing fluent text, but it can hallucinate details or miss nuanced brand guidelines. I mitigate this by requiring a brief human review before final delivery, which adds roughly 15 minutes of work per project and slightly reduces my hourly earnings.
 
-### Step 4: Review agent
-Before I open the draft, a fourth agent checks it against a style guide I uploaded. It flags passive voice, inconsistent terminology, and missing sections. It also compares the draft against the original client brief to make sure nothing was skipped.
-
-### Step 5: My final pass
-I read the draft, make edits, and add the strategic context that an agent cannot invent. For most projects, this takes me 45 to 90 minutes. Without agents, the same project would take me three to five hours from blank page to delivery.
-
-### Step 6: Delivery agent
-When I mark a task as complete in Notion, an agent formats the final document, sends it to the client via email, and generates a Stripe invoice. It also logs the project as closed and reminds me to follow up in 30 days if the client has not re-engaged.
-
-## What I charge
-
-I bill project-based rather than hourly. A standard automation setup runs between $1,200 and $2,500. Because the agents handle the repetitive production work, my effective hourly rate is significantly higher than it was when I wrote every document from scratch. I currently manage twelve active clients with this system, and I spend roughly five hours per week on editing and oversight instead of the twenty hours I used to spend on production.
-
-## The honest limitation
-
-Agents are bad at reading between the lines of a client relationship. If a client sends a vague Slack message saying “this feels off,” an agent cannot tell whether they mean the tone, the pricing
+By keeping the toolchain simple, pricing transparent, and the scope well defined, I can reliably deliver AI‑enhanced freelance work while maintaining a clear margin between my time investment and client cost.
