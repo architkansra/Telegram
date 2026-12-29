@@ -50,15 +50,14 @@
   "last_commit": "d5ae0a780a8f190326a0da8a3d024423a501e0d9",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "A Reddit-to-Gumroad automation that scrapes top product complaint threads, uses ",
+    "topic": "trending tool: alma \u2014 AI agent harness and the GUI client for herdr on macOS, Windows, Linux",
     "until": 0,
-    "started_by": "mastodon",
+    "started_by": "telegraph",
     "used_by": [
-      "mastodon"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
-    "a-toronto-based-saas-founder-used-gemini-agents-to-auto-gene": 1798416119.0873094,
     "how-to-launch-a-micro-subscription-ai-art-generator-on-etsy-": 1798416689.326737,
     "how-a-solo-shopify-seller-used-a-gemini-agent-to-auto-write-": 1798416901.909373,
     "turning-gemini-driven-onboarding-bots-into-a-250-monthly-rec": 1798419271.1115038,
@@ -129,7 +128,10 @@
     "automation-tips": 1798502157.5599377,
     "earning-online": 1798502188.300529,
     "selling-ai-generated-meal-plan-pdfs-to-busy-corporate-employ": 1798502243.8494582,
-    "a-reddit-to-gumroad-automation-that-scrapes-top-product-comp": 1798502290.804922
+    "a-reddit-to-gumroad-automation-that-scrapes-top-product-comp": 1798502290.804922,
+    "how-a-delhi-based-edtech-startup-used-gemini-agents-to-auto-": 1798502387.3914344,
+    "trending-tool-smooth-a-bar-home-panel-start-and-window-switc": 1798502444.382578,
+    "trending-tool-alma-ai-agent-harness-and-the-gui-client-for-h": 1798502771.697452
   },
   "warmup": {
     "last_run": "2026-12-28 23:54",

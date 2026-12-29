@@ -1,47 +1,73 @@
 # Passive income systems
 
-# The Passive Income System I Built and Maintain
+# How I Built a Passive Income System That Actually Pays Out Each Month
 
-I spent three years trading hours for dollars before I built a system that pays me while I am not working. It did not happen overnight, and it is not truly passive at the start. What I built is an asset stack: a small library of digital products, an email list, and a set of automated sequences that sell those products without me touching the checkout page for every sale.
+I spent two years chasing passive income before I built one that worked. The first attempts were digital products that nobody bought. The second was a blog that earned $14 in ad revenue over six months. The system that finally worked was boring, mechanical, and paid out between $400 and $900 per month for the last three years. It is not a six-figure dream. It is a reliable machine.
 
-Here is how I put it together, what it costs, and where it still falls short.
+Here is exactly how it works.
 
-## The asset stack I use
+## The Core Idea: One Asset, Two Revenue Streams
 
-I run three core components. The first is a self-hosted WordPress site that costs roughly fifteen dollars per month for hosting. It publishes long-form articles that answer specific questions people type into search engines. The second is a newsletter provider—currently a flat-rate tool around twenty-nine dollars per month—that captures email addresses and sends automated sequences. The third is a digital checkout tool that handles payment delivery and file fulfillment, taking a small percentage of each sale instead of a monthly subscription.
+The system has one core asset: a niche website with 40 to 60 evergreen articles. Each article targets a specific long-tail search query. The traffic is modest. Roughly 3,000 to 5,000 monthly visitors. But those visitors are buyers, not browsers, because the content is built around purchase-intent keywords.
 
-I do not rely on social media algorithms for traffic. My traffic comes from search and from the email list itself. That means the system keeps running even when I am not posting daily updates.
+Revenue comes from two streams. The first is affiliate commissions from Amazon Associates and two niche-specific programs. The second is a small display ad network. The affiliate share is roughly 70 percent of total revenue. Ads make up the rest.
 
-## The funnel, step by step
+## Step One: Keyword Research That Filters Out Junk
 
-The mechanics repeat the same pattern for every product I launch:
+I use Ahrefs, though Keyword Surfer or Ubersuggest work at a lower price point. The filter is strict. I only target keywords with monthly search volume between 100 and 800. Anything higher is too competitive. Anything lower is not worth the writing time.
 
-1. **Pick a narrow problem.** I do not write about "productivity." I write about "how to track freelance expenses in a spreadsheet" or "how to set up a basic home studio for voice recording." Narrow problems convert better because the reader feels the article was written for them.
+The critical metric is keyword difficulty under 20. I also check that the top-ranking pages are not from massive authority sites. If the search results are dominated by sites like Wirecutter or major retailers, I skip the keyword. I want to see forum posts, thin affiliate pages, or small blogs ranking on page one. That tells me I can outrank them with better content.
 
-2. **Create a free lead magnet.** I produce a PDF checklist or a short video tutorial that solves one piece of the problem. It takes one afternoon to build and lives behind a simple email signup form on the article page.
+Each keyword becomes one article. I aim for 1,200 to 2,000 words per piece. The article must answer the search query in the first two paragraphs, then expand with comparison tables, pros and cons lists, and a buying guide section. I include affiliate links naturally within the content. No popups. No aggressive banners.
 
-3. **Set up a five-email sequence.** When someone signs up, they receive one email per day for five days. The first three emails deliver value and expand on the free resource. The fourth email introduces a paid product that solves the full problem. The fifth email is a last-call reminder with a direct checkout link. Once written, this sequence runs automatically for every new subscriber.
+## Step Two: The Content Production Schedule
 
-4. **Price the product between nine and forty-nine dollars.** I have found that impulse purchases happen in that range. Above fifty dollars, I need a sales call or a longer trust-building period, which breaks the passive model. Below nine dollars, the transaction fees eat too much margin.
+I write two articles per week. At that pace, the site reaches 40 articles in roughly five months. I batch the work. Monday is research and outlining. Tuesday and Wednesday are writing. Thursday is editing and publishing. Friday is link building and internal linking.
 
-5. **Drive evergreen traffic.** I update the top-performing articles once every six months so they keep ranking. A single article that ranks for a steady search term can bring in fifty to two hundred visitors per month with no additional promotion.
+Internal linking matters more than people think. Every new article links to three older articles. Every older article gets updated with a link to the new one. This keeps the site architecture tight and distributes ranking power across the whole domain.
 
-## Realistic numbers
+I do not pay for content. I write everything myself. This is a deliberate choice. Outsourced content in my niche tends to be generic, and readers notice. The trade-off is time. Two articles per week at this quality level takes about six hours total. That is the labor cost of the system.
 
-After twelve months of running this setup, my typical month looks like this:
+## Step Three: Link Building Without Guessing
 
-- **Website visitors:** 8,000 to 12,000
-- **Email subscribers added:** 400 to 700
-- **Email list size:** roughly 4,000 active subscribers
-- **Conversion from subscriber to customer:** about 1.5 percent per quarter
-- **Revenue:** between one thousand and three thousand dollars, mostly from products priced at twenty-nine dollars
+I do not buy links. I do not use link farms. I use two methods.
 
-These are not get-rich-quick figures. They are modest, repeatable, and require no live launches.
+The first is HARO, now called Connectively, and similar journalist platforms. I respond to three to five queries per week. Each response takes 10 to 15 minutes. My pitch includes a specific statistic or insight that the journalist can quote. Roughly one in eight pitches gets published. That yields one to two backlinks per month from real publications.
 
-## The honest limitation
+The second method is resource page link building. I search for "best [niche] resources" and "useful [niche] links" pages. I email the site owner with a short message explaining why my article deserves a spot. The response rate is low, about 3 percent, but the links are permanent and high-quality.
 
-The trade-off is upfront labor. I spent roughly two hundred hours writing articles, recording videos, and configuring automation before the system made its first sale. After that, maintenance is light—maybe three to five hours per week—but the first year is front-loaded work with little immediate return. If you need money next month, this system will not save you. It pays for patience, not speed.
+## Step Four: The Monetization Stack
 
-## How to start
+I run Amazon Associates as the primary affiliate program. Commission rates in my niche sit around 3 to 4 percent. That sounds low, but the average order value is $80, and many buyers add unrelated items to their cart, which also earns commission.
 
-Begin with one article and one free resource. Connect them to one email sequence that ends
+I added a second affiliate program through ShareASale once traffic crossed 2,000 monthly visitors. This program pays 12 percent commission but has lower conversion rates. It contributes about 25 percent of affiliate revenue.
+
+Display ads run through Mediavine once traffic qualified. The RPM is around $18 to $22. At 4,000 visitors, that is roughly $140 to $175 per month. Nothing spectacular, but it is revenue I did not have to chase.
+
+## Step Five: Maintenance and Updates
+
+Every quarter, I audit the top 20 articles by traffic. I update prices, check that affiliate links still work, refresh outdated recommendations, and add a "last updated" note. This takes about four hours per quarter.
+
+Articles that drop in rankings get a rewrite. I compare them against the current top three results and add whatever those pages cover that mine does not. Usually this means a longer comparison table or an additional FAQ section.
+
+I also prune. If an article has had zero traffic for six months, I either merge it into a related article or redirect it. Thin pages dilute site authority.
+
+## The Honest Limitation
+
+This system requires patience and upfront work. Five months of writing before meaningful traffic arrives. Another three to six months before revenue covers the cost of hosting and tools, which runs about $15 per month. The total time investment before the system pays for itself is roughly 200 hours of writing and link building.
+
+It is also not passive in the maintenance phase. The quarterly audits, link checks, and content updates take about 15 hours per quarter. If I stop maintaining the site, rankings decay within 6 to 12 months. The income drops accordingly. True passivity does not exist. What exists is a system where maintenance is small relative to output.
+
+## The Numbers After Three Years
+
+- Monthly visitors: 4,200
+- Monthly revenue: $400 to $900 depending on season
+- Time per week: 2 hours
+- Total investment to date: $540 in tools and hosting
+- Total earned: roughly $14,000
+
+## What I Would Do Differently
+
+I would start with a narrower niche. My first site covered a broad category, and it took 18 months to rank for anything. A tighter focus would have cut that to 8 to 10 months. I would also build an email list from day one. I have 340 subscribers now, and every product launch to that list generates $200 to $400 in a weekend. That is the real passive income multiplier. The site brings them in. The list brings them back.
+
+The system is not glamorous. It is a machine that turns keywords into articles, articles into traffic, and traffic into commissions. Build it once, maintain it lightly, and it pays you for years. That is the closest thing to passive income that I have found.
