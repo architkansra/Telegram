@@ -50,11 +50,11 @@
   "last_commit": "d5ae0a780a8f190326a0da8a3d024423a501e0d9",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "trending tool: blood-browser \u2014 A headless browser written from scratch in Blood: HTML, Markdown, scre",
+    "topic": "How Small NGOs Are Using AI Funding to Solve Big Social Problems: Real-World Case Studies - fundsforNGOs",
     "until": 0,
-    "started_by": "bluesky",
+    "started_by": "medium",
     "used_by": [
-      "bluesky"
+      "medium"
     ]
   },
   "topic_blocklist": {
@@ -132,7 +132,8 @@
     "trending-tool-smooth-a-bar-home-panel-start-and-window-switc": 1798502444.382578,
     "trending-tool-alma-ai-agent-harness-and-the-gui-client-for-h": 1798502771.697452,
     "trending-tool-bloodshot-a-code-first-film-studio-written-in-": 1798502872.3065596,
-    "trending-tool-blood-browser-a-headless-browser-written-from-": 1798503123.8467898
+    "trending-tool-blood-browser-a-headless-browser-written-from-": 1798503123.8467898,
+    "how-small-ngos-are-using-ai-funding-to-solve-big-social-prob": 1798503272.2654378
   },
   "warmup": {
     "last_run": "2026-12-28 23:54",

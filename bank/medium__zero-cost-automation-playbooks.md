@@ -1,53 +1,27 @@
 # Zero-cost automation playbooks
 
-# Three Zero-Cost Automation Playbooks I Still Run
+# Three Zero-Cost Automation Playbooks I Actually Run
 
-The most useful systems in my stack cost exactly zero dollars to operate. They are not clever. They are boring, reliable, and built entirely from free tiers and native features. Here are three I still run, with the exact tools, steps, and the one limitation each one carries.
+I used to spend roughly six hours a week on copy-paste work between apps: moving form submissions into a spreadsheet, reposting a blog post to three social accounts, renaming invoice PDFs and filing them. None of it was hard. All of it was expensive in attention, because every context switch cost me the thread I was actually working on.
 
-## Playbook 1: Lead Capture to Follow-Up in Under Five Minutes
+I fixed it with three playbooks built entirely on free tiers. No paid Zapier, no Make subscription, no VPS. Here they are, with the exact tools, step counts, and the one place each one breaks.
 
-**Tools:** Google Forms, Google Sheets, Zapier free tier (100 tasks per month), Gmail.
+## Playbook 1: Form → Sheet → Acknowledgment Email
 
-**The flow:** A prospect fills out a Google Form. The response lands in a sheet. A Zap fires on each new row, sends a templated Gmail reply, and writes a "sent" timestamp back into the sheet.
+**Job:** A prospect fills out a contact form. I want them in my master sheet, tagged, and acknowledged within minutes, without me touching it.
 
-**Setup steps:**
+**Stack:** Google Forms (free) → Make (free tier, 1,000 operations/month) → Google Sheets + Gmail.
 
-1. Build the form with three fields: name, email, what they need.
-2. Link responses to a new sheet with columns: Timestamp, Name, Email, Need, Followed Up.
-3. In Zapier, create a Zap with trigger "New Spreadsheet Row in Google Sheets."
-4. Action one: "Send Email in Gmail" using a template with merge fields for name and need.
-5. Action two: "Update Spreadsheet Row" to stamp the Followed Up column with the current time.
+**Steps:**
 
-**Numbers:** Setup took me about 45 minutes the first time. It now saves roughly two hours a week of manual follow-up, and the free Zapier tier covers about 60 leads per month before I hit the cap.
+1. Form collects name, email, company, message, and a dropdown for "what they want" (consulting, content, other).
+2. Make polls the form's response sheet every 15 minutes.
+3. A filter routes rows: if the email domain matches a blocklist, skip. If "what they want" is empty, route to a "needs review" tab instead of the main list.
+4. Append a row to the master sheet with name, email, company, source, and a "status" column defaulting to "new."
+5. Send a templated acknowledgment email from my Gmail, using the first name and the selected topic.
 
-**The limitation:** The 100-task monthly cap is real. Once a lead count spikes, the Zap pauses silently and leads wait. I check the Zapier task history every Monday as a habit to catch this.
+**Cost math:** A submission costs 3 operations (trigger read, sheet append, email send). At 200 submissions a month I use ~600 operations, leaving headroom. If I ever exceed 1,000, Make's next tier is the cost of about two coffees, which is the only money I've ever had to put into this.
 
-## Playbook 2: One Weekly Content Database to Five Scheduled Posts
+**Time saved:** About 40 seconds per submission, which sounds trivial until you realize that's 40 seconds of *interruption*, not 40 seconds of work. The interruption cost is the real saving.
 
-**Tools:** Notion free plan, Make.com free tier (1,000 operations per month), Buffer free plan (three channels).
-
-**The flow:** I write five short posts once a week in a Notion database. Make watches that database, formats each row, and pushes them to Buffer as scheduled drafts across three channels.
-
-**Setup steps:**
-
-1. Create a Notion database with columns: Post Text, Channel, Scheduled Time, Status.
-2. In Make, build a scenario triggered by "Watch Database Items" in Notion.
-3. Add a filter: only process rows where Status equals "Ready."
-4. Map Post Text and Scheduled Time into Buffer's "Create Update" module.
-5. Set the row Status to "Scheduled" after success.
-
-**Numbers:** The weekly writing session is about 40 minutes. Scheduling by hand used to take another 30. Make's free tier covers my volume with room to spare, roughly 400 operations a month.
-
-**The limitation:** Buffer's free plan supports only three channels. Adding a fourth means either paying or running a second, separate scheduling path. I kept it at three and dropped the least useful channel, which honestly cost me nothing in results.
-
-## Playbook 3: Unpaid Invoice Reminders With No Subscription
-
-**Tools:** Google Sheets, Google Apps Script (free, built into Sheets).
-
-**The flow:** A sheet lists invoices with columns: Client, Amount, Due Date, Paid, Last Reminder. A time-based trigger runs a script daily. If an invoice is unpaid and 7 days past due, it sends a reminder. At 14 days, it sends a firmer one. It never sends twice in the same week.
-
-**Setup steps:**
-
-1. Create the sheet with the columns above and one row per invoice.
-2. Open Extensions, then Apps Script, and paste a script that loops through rows, checks dates, and calls MailApp.sendEmail.
-3. Add a daily time-driven trigger at 8
+## Play

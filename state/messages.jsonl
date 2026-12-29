@@ -1,14 +1,3 @@
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 28/40, queue total 6, bank total 5", "ts": "2026-12-28T22:48:10Z"}
-{"type": "ready_slot_stale", "id": "hashnode", "work": "hashnode", "detail": "slot content purana ho chuka - discard, fresh generate: Free Coffee for Anyone Who Doesn't Ask [discuss]", "ts": "2026-12-28T22:48:38Z"}
-{"type": "poster_tick", "id": "hashnode", "work": "hashnode", "detail": "poster tick 1/6", "ts": "2026-12-28T22:48:38Z"}
-{"type": "poster_tick", "id": "telegram_channel", "work": "telegram_channel", "detail": "poster tick 2/6", "ts": "2026-12-28T22:48:45Z"}
-{"type": "poster_tick", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "poster tick 3/6", "ts": "2026-12-28T22:48:47Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-28T23:00:49Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-28T23:00:49Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-28T23:00:49Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-28T23:00:49Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: US AI Compute to More Than Quintuple by 2028 | The - 6h window, sab content works isko use karenge", "ts": "2026-12-28T23:00:59Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-28T23:01:22Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-28T23:01:39Z"}
 {"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3226 -> 2861 chars)", "ts": "2026-12-28T23:01:39Z"}
 {"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: US AI Compute to More Than Quintuple by 2028 | The Daily Spa) - post BLOCK", "ts": "2026-12-28T23:01:53Z"}
@@ -398,3 +387,14 @@
 {"type": "survival_bake", "id": "bluesky", "work": "bluesky", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation tips", "ts": "2026-12-29T00:13:35Z"}
 {"type": "survival_bake", "id": "bluesky", "work": "bluesky", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation tips", "ts": "2026-12-29T00:13:47Z"}
 {"type": "survival_bake", "id": "bluesky", "work": "bluesky", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Earning online", "ts": "2026-12-29T00:14:01Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-29T00:14:04Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-29T00:14:04Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-29T00:14:04Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-29T00:14:04Z"}
+{"type": "topic_refetch", "id": "medium", "work": "medium", "detail": "radar cache-bypass se bilkul naye topics liye", "ts": "2026-12-29T00:14:05Z"}
+{"type": "campaign_start", "id": "medium", "work": "medium", "detail": "topic: How Small NGOs Are Using AI Funding to Solve Big S - 6h window, sab content works isko use karenge", "ts": "2026-12-29T00:14:05Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4078 -> 2524 chars)", "ts": "2026-12-29T00:14:32Z"}
+{"type": "gate_reject", "id": "medium", "work": "medium", "detail": "final gate reject (topic: How Small NGOs Are Using AI Funding to Solve Big Social Prob) - post BLOCK", "ts": "2026-12-29T00:14:32Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: How Small NGOs Are Using AI Funding to Solve Big S", "ts": "2026-12-29T00:14:32Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): How Small NGOs Are Using AI Funding to Solve Big S", "ts": "2026-12-29T00:14:32Z"}
+{"type": "survival_bake", "id": "medium", "work": "medium", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation playbooks", "ts": "2026-12-29T00:14:44Z"}
