@@ -1,45 +1,52 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: A Step-by-Step Framework
+# Building AI Agent Workflows That Run Without Babysitting
 
-The first time I chained three LLM calls together, the final output was nonsense. The model ignored constraints from step one, invented facts in step two, and formatted everything wrong in step three. I had built a chatbot, not a workflow. An agent workflow is different: each step has a defined input, a specific tool or model call, and a validation gate before the next step begins. Over the last few years, I have moved from fragile one-shot prompts to multi-step agent pipelines that run unattended. Here is the pattern I use, the tools I rely on, and the one trade-off I accept every time.
+I stopped trusting AI agents the moment one of them spent forty-seven dollars in API credits summarizing the same three support emails five times before giving up. It had a goal, access to tools, and zero guardrails. After that, I rebuilt my approach around rigid loops, hard limits, and explicit hand-offs. Here is how I structure agent workflows so they execute unattended without burning through credits or hallucinating actions.
 
 ## What I mean by an agent workflow
 
-I define an agent workflow as a directed sequence where the output of one step becomes the context or input for the next, and where the system can decide which step to run next based on intermediate results. It is not just a long prompt. It is a program that happens to use language models as nodes.
+To me, an agent workflow is not a chatbot. It is a sequence where a large language model decides which tool to call, executes that tool, reads the result, and then decides the next step. The loop continues until a condition is met or a hard stop is reached.
 
-The simplest version I run has four nodes:
+I run mine on a schedule or via webhook. They do not wait for me to type a prompt. They ingest data, act on it, and log the outcome.
 
-1. **Planner** — Breaks a user request into discrete subtasks and assigns each a confidence score.
-2. **Executor** — Runs the subtask using a tool (search, calculator, database query, API call).
-3. **Verifier** — Checks the executor output against a schema or source of truth.
-4. **Assembler** — Combines verified outputs into the final answer.
+## The stack I actually use
 
-If the verifier fails, the workflow loops back to the executor with a corrected prompt, up to three times. If it still fails, it escalates to a human review queue.
+I keep the toolbox small so I can debug failures quickly.
 
-## A concrete pipeline I have deployed
+- **Orchestration:** n8n for the control flow and webhooks. It handles retries, timeouts, and branching better than writing custom glue code.
+- **Agent framework:** LangGraph or CrewAI, depending on whether I need fine-grained state machines or role-based agent teams.
+- **LLM:** OpenAI or Anthropic models called directly through their APIs. I set temperature to `0` for extraction and classification, and `0.7` only for drafting text.
+- **Memory:** PostgreSQL with pgvector, or Pinecone when I need managed vector search without managing infrastructure.
+- **Actions:** Stripe API, Slack API, Gmail API, and Airtable. I never give an agent write access to production databases without a human approval step.
 
-I use this structure for a research-to-draft pipeline that turns a topic into a sourced outline.
+## A concrete workflow: triaging inbound support tickets
 
-**Step 1: Query decomposition.**  
-I send the user topic to a model with temperature set to 0.2 and a strict JSON schema. The model returns three to five search queries and a list of entities to track. I validate the JSON with Pydantic before proceeding. If validation fails, I retry once with a repaired system prompt.
+This is a workflow I run daily. It processes tickets from a form submission and either drafts a reply or escalates to a human.
 
-**Step 2: Parallel retrieval.**  
-Each search query runs through a search API (I have used Tavily and Serper interchangeably) with a ten-second timeout. Results are truncated to the first 1,500 characters per snippet to control token usage. I run these calls in parallel using asyncio in Python.
+**Step 1: Ingest.**  
+A webhook in n8n receives the ticket payload: sender email, subject, body, and timestamp.
 
-**Step 3: Source summarization.**  
-Each snippet goes to a summarization model with instructions to extract only facts relevant to the original topic and to cite the source URL. Temperature is 0.3. Output is capped at 300 words per source.
+**Step 2: Classify intent.**  
+I send the ticket body to an LLM with a strict system prompt: classify as `billing`, `technical`, `feature-request`, or `spam`. Output must be JSON only. Temperature is `0`. If the model returns anything other than the four allowed keys, the workflow fails and routes to a human queue.
 
-**Step 4: Cross-verification.**  
-A second model pass compares claims across summaries. Contradictory statements are flagged. If a claim appears in only one source and cannot be verified, it is marked "unverified" rather than included as fact.
+**Step 3: Enrich context.**  
+- If `billing`: call the Stripe API to look up the customer’s last invoice and subscription status.  
+- If `technical`: query the vector database for past resolved tickets with similar error messages.  
+- If `spam`: mark as resolved and stop.
 
-**Step 5: Outline assembly.**  
-The verified facts are fed into a final model call that generates a markdown outline with headings, bullet points, and inline citations. I run this through a markdown parser to ensure valid syntax before saving.
+**Step 4: Draft response.**  
+An LLM drafts a reply using the ticket text and the enriched context. I limit the draft to 200 tokens to keep it concise.
 
-Total model calls per run: six to ten. Total time: twenty to sixty seconds, depending on search latency.
+**Step 5: Confidence gate.**  
+The classifier also returns a confidence score. If confidence is above `0.9`, the draft is sent automatically via Gmail API. If below, the draft and context are posted to a Slack channel for a human to approve or edit.
 
-## Tools and infrastructure I actually use
+**Step 6: Log.**  
+Every step—input, tool call, model output, and final disposition—is written to an Airtable base. This creates an audit trail I can search when something goes wrong.
 
-- **Orchestration:** LangGraph for stateful, cyclic workflows. I prefer it over linear chains because it lets me build retry loops and conditional edges natively.
-- **Model access:** OpenAI-compatible API endpoints. I switch models per node—cheaper, faster models for extraction; more capable models for planning and assembly.
-- **Validation:** Pydantic models for every structured output. If the model returns invalid JSON, the workflow does not crash; it triggers
+## Guardrails I never skip
+
+Agents fail in predictable ways, so I build for failure.
+
+- **Iteration cap:** No agent loop runs more than five times. If it has not resolved the task after five tool calls, it stops and escalates.
+- **
