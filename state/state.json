@@ -51,14 +51,14 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "once upon a time in hollywood",
-    "until": 1798600130.1685398,
+    "until": 0,
     "started_by": "telegraph",
     "used_by": [
-      "telegraph"
+      "telegraph",
+      "wordpress"
     ]
   },
   "topic_blocklist": {
-    "over-400-comments-fixed-my-ai-audit-record-ai": 1798492267.946067,
     "trying-to-get-hired-while-ai-writes-the-code-codenewbie": 1798492812.8264928,
     "the-bizarre-wedding-where-ai-agents-kissed-danced-and-got-ba": 1798496303.030634,
     "when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-": 1798496578.4226038,
@@ -118,7 +118,8 @@
     "anthropic-removes-claude-feature-that-silently-scanned-your-": 1798577594.1636505,
     "europe-s-electricity-live": 1798577904.232034,
     "anthropic-the-terrible-horrible-no-good-bad-company": 1798578063.6156464,
-    "dominic-calvert-lewin": 1798578207.2272348
+    "dominic-calvert-lewin": 1798578207.2272348,
+    "once-upon-a-time-in-hollywood": 1798578884.5721018
   },
   "warmup": {
     "last_run": "2026-12-29 20:49",
