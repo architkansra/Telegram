@@ -1,63 +1,38 @@
 # Automation side hustles
 
-# Selling Small Automations as a Side Hustle
+# Evergreen Automation Side Hustles: A Practitioner's Playbook
 
-I started selling small automations to local businesses after I built one for my own consulting work. The first one took me a Saturday afternoon and saved me four hours of manual data entry every week. When I showed it to a friend who runs a cleaning service, she asked if I could build the same thing for her. I charged $350, and that was the start of a side hustle that now brings in roughly $1,000 to $1,500 per month without requiring a full-time schedule.
+I’ve been running automation side hustles for years, and the ones that still work today are the ones built on principles, not patches. If you’re looking for something that won’t collapse when a platform changes its UI or a new “trend” fades, here’s what has consistently held up.
 
-Here is how I do it, the tools I use, and the one trade-off I wish someone had told me upfront.
+### The Core Model: Automated Data Delivery for Small Ops
 
-## What I actually sell
+The most reliable gig I’ve found isn’t about chasing platforms. It’s about spotting a repetitive pain point for a local business or solopreneur, then building a lightweight script or no-code flow that runs on a schedule and delivers something useful.
 
-I do not sell "automation" as a vague concept. I sell specific outcomes that business owners can see on their bank statement or calendar.
+**What the hustle looks like:**
+- Identify a task that’s done weekly or monthly: inventory reconciliation, lead list cleaning, basic financial summarization, content repurposing.
+- Build a simple automation that pulls data from one source, formats it, and pushes it to another where the client already looks (Google Sheets, an email inbox, a Slack channel).
+- Charge a small setup fee plus a modest monthly maintenance rate for the “set it and forget it” relief.
 
-The three automations I build most often are:
+**Tools that never go out of style:**
+- Python with `requests` and `pandas` for data pulls and cleaning (the scripts I wrote in 2018 still run fine today).
+- Google Apps Script for Sheets-based automations—no server costs, easy for the client to audit.
+- Zapier or Make (formerly Integromat) for visual flows when the client prefers drag-and-drop, though I keep the logic modular so it can migrate if needed.
 
-1. **Lead intake to CRM.** A website form submission creates a record in Airtable, sends a Slack message to the owner, and adds the lead to a Google Sheet for follow-up.
-2. **Invoice reminder sequence.** When an invoice is marked unpaid in Airtable after seven days, the system sends a polite email reminder and logs the action.
-3. **Appointment confirmation.** A booking in Calendly triggers a confirmation email, adds the client to a mailing list, and creates a task in Trello.
+**Concrete steps I follow:**
+1. **Audit the pain.** Ask the client: “What takes you 3–5 hours a week that feels like busywork?” Usually it’s exporting data, reformatting, and reimporting.
+2. **Scope the smallest viable output.** Don’t build a dashboard. Build a single Sheet that updates every Monday with the prior week’s numbers.
+3. **Write the script or flow.** Keep it under 50 lines of Python or a 10-step Zap. Document it so the client can take over or hire someone else later.
+4. **Test on a dummy dataset.** Run it three months backward to verify accuracy, then flip the switch on live data.
+5. **Hand over with a one-page run‑book.** Include how to pause, how to update credentials, and when the next scheduled run occurs.
 
-These are not complex enterprise workflows. They are five-to-ten step chains that replace copying and pasting between apps.
+I typically charge $250–$500 for the initial build, depending on source complexity, and $50–$100/month for the recurring update. Some clients stay for years because the value is steady and the cost is far lower than hiring an assistant.
 
-## My tool stack
+### The Honest Trade-Off
 
-I keep the stack simple so I do not spend more time managing tools than building automations.
+The limitation nobody mentions upfront: **the client must be comfortable with you having access to their data sources.** API keys, login credentials, or cloud folder permissions are part of the package. If a prospect is squeamish about sharing even limited access, the model doesn’t fit. I’ve turned down gigs where the hand‑off friction would’ve eaten all the profit anyway.
 
-| Tool | Purpose | Monthly cost (starting) |
-|------|---------|------------------------|
-| Make | Workflow builder connecting apps | Free tier, paid plans from $9 |
-| Airtable | Lightweight database and client dashboard | Free tier, paid plans from $20 |
-| Slack | Instant notifications to business owners | Free tier |
-| Gmail / Outlook | Sending trigger emails and remindances | Included with email hosting |
-| Tally or Typeform | Client-facing intake forms | Free tier |
+### Why This Still Works
 
-I tell clients they only need to pay for the apps they already use. My markup comes from the setup labor, not software reselling.
+What makes this evergreen isn’t the specific tool—it’s the structure. You’re selling time savings and mental bandwidth, not a flashy new feature. As long as businesses have data to manage and operations to streamline, there’s a place for a clean, documented automation that runs on a schedule and stays out of the way.
 
-## A concrete example
-
-A landscaping client was receiving job requests through a contact form, then manually copying names and addresses into a spreadsheet, then texting the crew lead. It took about 30 minutes per lead, and they were getting ten leads a week.
-
-I built this flow:
-
-1. New form submission in Tally.
-2. Make watches for new submissions.
-3. Create record in Airtable with client name, address, and service type.
-4. Send Slack message to the owner with the record link.
-5. Send automated SMS-style email to the client confirming receipt.
-
-Build time: about six hours across two days.  
-Charge: $600 flat fee plus $50 per month for monitoring and minor tweaks.  
-Time saved for the client: roughly five hours per week.
-
-## How I get clients
-
-I do not run ads. I look for owners who are already complaining about manual work in public places.
-
-- Local community groups where small business owners ask for software recommendations.
-- LinkedIn posts where someone mentions spending Friday afternoons on invoicing.
-- Referrals from previous clients. One happy landscaping client referred two property management companies.
-
-When I reach out, I do not lead with "I can automate your business." I lead with the specific pain point. "I noticed you're copying form entries into a spreadsheet by hand. I built a system that does that automatically and notifies your team in Slack. Want to see a five-minute video?"
-
-## Pricing model
-
-I charge a one-time build fee plus an optional monthly
+If you’re ready to start, pick one task you do repeatedly, sketch a one‑way data flow, and build the smallest possible script to automate it. The first client is usually the hardest; after that, the model scales through referrals rather than trend‑chasing.
