@@ -1,49 +1,35 @@
 # AI agent workflows
 
-# How I Design AI Agent Workflows
+# AI Agent Workflows That Stay Useful Over Time
 
-I spend most of my time wiring large language models into pipelines that actually finish. An agent workflow is not a chatbot with a fancy system prompt. It is a loop where a model inspects a goal, chooses a tool, reads the result, and decides whether to act again or stop. I use this pattern for ticket triage, report assembly, and data cleanup. The difference between a demo and something I trust in production is the structure around the model, not the model itself.
+I first built an automated research assistant about four years ago. The goal was simple: take a topic, fetch three credible sources, summarize each in two sentences, and output a one-paragraph brief. What I thought would take a weekend turned into months of tweaking loops, debugging tool calls, and figuring out how to keep the whole thing from drifting off the rails.
 
-## The Anatomy I Use
+What I learned applies no matter which model you’re running or which framework you prefer. Here’s the workflow that actually held up, the concrete steps I use, and the one trade-off I’ve learned to live with.
 
-Every agent workflow I build has five layers:
+### The Four-Part Loop That Works
 
-1. **Orchestration** – a state machine or graph that tracks what step we are on. I use LangGraph or CrewAI depending on whether I need fine-grained control or faster assembly.
-2. **Model interface** – an API-backed LLM with structured output. I force JSON mode so downstream steps never break on free-form text.
-3. **Tool layer** – discrete functions the agent can call. Examples: query a SQL database, send an email, fetch a page, run a calculation.
-4. **Memory** – short-term context for the current turn and long-term storage in a vector database for facts that outlive one conversation.
-5. **Guardrails** – step limits, timeouts, and human approval gates so the agent cannot run forever or spend unbounded budget.
+Every reliable agent I’ve built circles through these four phases. They’re not tied to a specific SDK or version—they’re patterns.
 
-## A Concrete Workflow: Ticket Triage
+1. **Goal decomposition**  
+   I start by asking the model to break the user’s request into discrete, executable steps. Instead of “write a report on solar adoption,” I’ll get back something like “find 2023 data on residential solar installations in Germany, summarize cost trends, list three policy incentives.” This step costs almost nothing in tokens and prevents the agent from trying to do everything in one shot.
 
-Here is the exact sequence I use for routing support tickets:
+2. **Tool selection & schema preparation**  
+   Each step from phase 1 gets mapped to a tool. I keep the schemas flat: a name, a description, and a JSON parameter list. No nested objects, no dynamic generation that changes between runs. If the agent can’t describe the tool call in plain language, I don’t use it.
 
-- **Step 1: Classify.** The model reads the ticket and outputs one of five categories plus a confidence score.
-- **Step 2: Retrieve.** If confidence is below 0.8, the agent searches past tickets in a vector store for similar cases and appends the top three matches to the prompt.
-- **Step 3: Decide.** The model picks a destination team or requests more information from the customer.
-- **Step 4: Act.** If the destination is clear, the agent writes the ticket to the routing table and sends a confirmation. If not, it drafts a follow-up email and waits for a human reply.
-- **Step 5: Log.** Every decision, tool call, and latency number gets written to a trace table for later review.
+3. **Execution with guards**  
+   I run the tool, capture the output, and feed it back into the model with a strict “keep it concise” instruction. I always set a max iteration count—usually 5. After that, the agent stops and returns what it has. This isn’t about being mean; it’s about preventing runaway loops that eat credits and time.
 
-I cap the loop at five iterations. If the agent has not reached a terminal state by then, it escalates to a human. This single rule has prevented more runaway loops than any prompt engineering trick.
+4. **Reflection & cleanup**  
+   Before returning to the user, the agent checks its own work. Does the output match the original request? Are there any missing pieces? I use a very short prompt: “In one sentence, state what was accomplished and what, if anything, is missing.” If something’s off, I loop back once. More than that and the quality tanks.
 
-## Tools and Configuration
+### Concrete Numbers I Use
 
-I default to these settings unless a task demands otherwise:
+- **Token budget:** I keep the entire prompt (system + user + tool outputs) under 2,000 tokens. Most capable models handle this comfortably, and it forces me to write tighter prompts.
+- **Loop limit:** 5 iterations maximum. I’ve seen agents that “try harder” after hitting the limit and just generate noise.
+- **Tool calls per run:** Usually 1 to 3. If a step requires more, I split it into its own sub-workflow.
 
-- **Temperature:** 0.2 for routing and extraction, 0.7 for drafting customer-facing text.
-- **Max tokens:** 4000 for most reasoning steps.
-- **Retry limit:** 3 attempts on tool failure before the workflow marks the step as blocked.
-- **Timeout:** 30 seconds per tool call. Anything slower usually means an external dependency is down, not that the model needs more time.
-- **Context window:** I trim older messages once the prompt approaches 70 percent of the model’s limit so retrieval does not crowd out the current task.
+### The One Honest Trade-Off
 
-Specific tools I wire in repeatedly: PostgreSQL for structured data, Weaviate for semantic search, Redis for short-term state, and SendGrid for outgoing messages. The stack matters less than keeping each tool idempotent so retrying a step does not create duplicate records.
+The more steps you add to an agent workflow—the reflection, the validation, the retry logic—the better the output quality, but the cost per run climbs linearly. I’ve had agents that cost $0.03 per task become $0.12 because I added a second reflection pass and a fallback tool. I accept that some tasks will be “good enough” on the first pass, and I design the workflow to fail fast and cheap rather than perfect and expensive.
 
-## Evaluation
-
-I do not ship an agent workflow until I have run it against at least 100 labeled examples. I track three metrics:
-
-- **Task completion rate:** percentage of runs that reach a terminal state without human escalation.
-- **Tool accuracy:** percentage of tool calls that receive valid arguments on the first try.
-- **Cost per run:** total tokens multiplied by the model’s price, plus any third-party API fees.
-
-If completion is below 90 percent, I
+If you’re just starting out, I’d recommend building the four-phase loop above, capping loops at 5, and keeping the prompt under 2,000 tokens. From there, add one reflection step, measure the cost, and decide if the improvement is worth the trade-off. The workflow stays useful because it’s not built on what’s new—it’s built on what actually runs.
