@@ -1,83 +1,52 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: The Stack I Run Without Paying a Monthly Fee
+# Zero-Cost Automation for Online Earnings
 
-I stopped paying for automation when my monthly bill hit $47 for a workflow that ran twice a day. At that price, the time saved wasn't worth the subscription. I rebuilt the same logic using tools with permanent free tiers or open-source software I host myself, and I haven't paid for automation since.
+I run my online earning pipeline on zero software budget. Not a trial. Not a freemium plan that expires after thirty days. Zero. Every piece of infrastructure that moves money, tracks clicks, and sends alerts runs on free tiers and open-source tools I can host myself or run on public schedules.
 
-Here is exactly what I use, how I put it together, and where it falls short.
+Here is the exact stack I use, how I wire it together, and the one trade-off you have to accept.
 
-## The tools I actually rely on
+## The zero-dollar stack
 
-I keep the stack small. More tools means more breakage, and breakage costs time.
+I keep the stack small so nothing breaks silently.
 
-- **Google Apps Script**: Free with any Google account. Runs JavaScript in the cloud with time-driven triggers. I use it for Gmail, Sheets, and Drive workflows.
-- **GitHub Actions**: Free for public repositories and 2,000 minutes per month for private ones. Good for scheduled scripts, API polling, and file processing.
-- **n8n (self-hosted)**: Open-source workflow automation. I run it in Docker on hardware I already own, so the only cost is electricity.
-- **Telegram Bot API**: Free to send messages to myself or a private channel for alerts.
+*   **GitHub Actions** — 2,000 free minutes per month for scheduled jobs and scripts.
+*   **Make.com** — 1,000 free operations per month for routing data between apps.
+*   **Google Apps Script** — free serverless JavaScript that reads and writes to Google Sheets.
+*   **Google Sheets** — free database and dashboard for earnings logs.
+*   **Telegram Bot API** — free instant notifications when a payout lands or a link breaks.
+*   **Gmail** — free outbound email for follow-up sequences.
 
-I do not use Zapier or Make for anything critical anymore. Their free tiers run out quickly, and I do not want my automation to stop because I hit an operation limit.
+Nothing on this list requires a credit card to start, and none of them have a hard expiration date on the free tier.
 
-## A concrete example: archiving Gmail attachments to Drive
+## A concrete workflow: affiliate payout tracking
 
-This is the first automation I moved off a paid service. It watches a Gmail label for new messages with attachments and saves those files to a specific Google Drive folder.
+I promote a few digital products and used to check vendor dashboards manually to see if commissions had cleared. Now the pipeline does it for me.
 
-1. Open Google Sheets, then go to **Extensions > Apps Script**.
-2. Delete the default code and paste this:
+**Step 1: Fetch the data**  
+I write a Google Apps Script that hits the vendor’s public payout endpoint, parses the JSON response, and pulls out three fields: transaction ID, amount, and status. If the status is "paid" and the transaction ID is not already in my sheet, the script flags it as new.
 
-```javascript
-function archiveAttachments() {
-  var label = GmailApp.getUserLabelByName("Invoices");
-  var threads = label.getThreads();
-  var driveFolder = DriveApp.getFolderById("YOUR_FOLDER_ID_HERE");
+**Step 2: Route through Make**  
+The Apps Script sends a webhook to a Make scenario. Make checks whether the transaction ID exists in a Google Sheet row. If it does not, Make adds a new row with the date, amount, and source product.
 
-  for (var i = 0; i < threads.length; i++) {
-    var messages = threads[i].getMessages();
-    for (var j = 0; j < messages.length; j++) {
-      var attachments = messages[j].getAttachments();
-      for (var k = 0; k < attachments.length; k++) {
-        driveFolder.createFile(attachments[k]);
-      }
-    }
-    label.removeFromThread(threads[i]);
-  }
-}
-```
+**Step 3: Notify instantly**  
+Make sends an HTTP request to the Telegram Bot API. My phone gets a message: "New payout: $47.00 from Product X. Logged in sheet."
 
-3. Replace `YOUR_FOLDER_ID_HERE` with the ID from your Drive folder URL.
-4. In the Apps Script editor, click the clock icon to add a trigger. Choose **archiveAttachments**, **Time-driven**, **Hour timer**, and **Every 6 hours**.
-5. Authorize the script when prompted. It needs permission to read Gmail and write to Drive.
+**Step 4: Schedule it**  
+Because Apps Script has its own triggers, I set it to run every six hours. I do not need a server. I do not pay for hosting.
 
-This processes roughly 40 to 60 emails per week for me. It costs nothing and runs without me touching it.
+## How I expand it without spending money
 
-## A second example: checking a webpage with GitHub Actions
+Once the payout tracker is stable, I add layers using the same free tools.
 
-When I need to monitor a page that does not offer an RSS feed, I use a small Python script inside GitHub Actions.
+*   **Click tracking:** I replace long affiliate URLs with a custom redirect script hosted on GitHub Pages. Each click hits an Apps Script endpoint that logs the referrer and timestamp to a sheet before forwarding the user to the offer.
+*   **Email follow-up:** When a sheet row gets a "lead" tag, Make triggers Gmail to send a templated sequence. I cap it at 50 emails per day to stay inside Gmail’s free sending limits.
+*   **Broken link alert:** A GitHub Actions cron job pings my top ten affiliate links every morning. If any return a 404 or 500, a Telegram message tells me which one to fix.
 
-Create `.github/workers/check.yml`:
+## One honest limitation
 
-```yaml
-name: Check Page
-on:
-  schedule:
-    - cron: '0 */6 * * *'
-  workflow_dispatch:
+Free tiers have invisible ceilings. Make.com’s 1,000 operations per month sounds generous until you are polling five APIs every fifteen minutes. When you hit the limit, scenarios stop running until the next billing cycle. There is no priority support on the free plan, so if a vendor changes their API response format and your parser breaks, you debug it yourself or the pipeline stays down. I treat free automation as infrastructure I own and maintain, not as a service I can call support to fix.
 
-jobs:
-  check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Run check
-        run: |
-          python3 -c "
-import requests
-url = 'https://example.com/page'
-r = requests.get(url, timeout=10)
-if 'out of stock' in r.text.lower():
-    print('Still unavailable')
-else:
-    print('Changed!')
-    "
-```
+## What I would do first
 
-This runs every six hours on GitHub’s infrastructure. If I want
+If you are starting
