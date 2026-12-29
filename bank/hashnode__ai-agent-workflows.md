@@ -1,36 +1,49 @@
 # AI agent workflows
 
-# AI Agent Workflows That Stay Useful Years From Now
+# My Pattern for Building AI Agent Workflows That Run Unattended
 
-I first started building AI agent workflows because I needed to automate repetitive parts of client reporting without constantly babysitting prompts. What I found is that the magic isn't in the model itself—it's in how you structure the work around it. Over time, I've settled on a pattern that's held up across different use cases, and I'll walk you through it step by step, exactly as I set it up.
+I once left an agent workflow running overnight to triage a backlog of support tickets. It processed 84 tickets before stalling at 3 a.m. because one tool call returned a malformed JSON blob and the loop had no recovery path. I rewrote it the next morning with a hard boundary: every agent gets exactly three attempts per tool call, a 30-second timeout, and a human review step before any write operation touches production data. That version has run unattended for months.
 
-### The Three-Layer Pattern I Use
+Here is how I structure these systems, the tools I reach for, and the one trade-off I accept every time.
 
-Every workflow I build falls into three distinct layers. They're simple enough to map out on a whiteboard, but robust enough to handle real client data.
+## What I mean by an agent workflow
 
-1. **Input capture** – This is where raw data enters the system. I usually start with a structured trigger: a form submission, an email parse, or a file drop. The key is keeping the input schema strict from the get-go. I use JSON schemas validated before the prompt even runs, which cuts down on "garbage in, garbage out" errors by an estimated 70%.
+To me, an agent workflow is not a single prompt with a fancy name. It is a directed graph where a language model decides which tool to call next, executes that tool, observes the result, and then decides again. The loop repeats until a completion condition is met or a safety limit is hit.
 
-2. **Orchestration & reasoning** – This is the agent itself. I keep the prompt focused on one task per run. If I need multiple outcomes, I chain two agents rather than trying to cram everything into a single system prompt. For the reasoning layer, I use a few well-crafted few-shot examples (usually 3–5) and a clear "output format" directive. This keeps token usage predictable and results consistent.
+The critical difference between a script and an agent workflow is non-determinism. The same input can produce a different tool sequence on the second run. Your architecture must account for that, or you will debug phantom failures at odd hours.
 
-3. **Action & output** – After the agent finishes, I route the result somewhere useful: a database insert, an email draft, a spreadsheet update, or a webhook call. I always include a validation step here too—run the output through a simple rule check before it hits the destination. If it fails, I log it and move on rather than retrying indefinitely.
+## The graph I keep coming back to
 
-### A Concrete Example: Monthly Revenue Summary
+I build most workflows around four nodes:
 
-Last year, I set up a workflow that pulls raw sales data from a CSV, has the agent calculate totals, compare against the prior month, and email a formatted summary to the team. Here's exactly what I did:
+1. **Planner** — Reads the input and emits a ordered list of sub-tasks.
+2. **Executor** — Picks the first unfinished sub-task, selects a tool, and calls it.
+3. **Validator** — Checks the tool output against a schema or expected shape. If invalid, it routes back to the executor with the error message.
+4. **Reviewer** — Reads the accumulated state and either marks the task complete or sends it back to the planner with a correction note.
 
-- **Step 1:** A cron job places the latest CSV into a shared folder. No agent involvement until the file is detected.
-- **Step 2:** The agent reads the file, runs a quick schema check, then generates a prompt asking it to "calculate total revenue, average order value, and month-over-month percentage change. Output as a markdown table with three rows."
-- **Step 3:** The agent returns the markdown. I have a small parser that wraps it in an email template and sends it via SMTP.
-- **Step 4:** If the agent's math deviates by more than 0.5% from the raw CSV totals, the workflow flags it for manual review.
+I cap the total loop at eight iterations. Without a hard stop, a misconfigured agent can burn through context and budget chasing its own tail.
 
-The whole thing runs in under 2 seconds, and I've had it reliably produce a summary every month without a single prompt tweak since the initial calibration.
+## A concrete example: document ingestion
 
-### Numbers I've Seen
+I built one workflow to ingest unstructured PDFs, extract line items, and insert them into a spreadsheet. The steps look like this:
 
-- **Latency:** Each full cycle (input → output) averages around 1.2 seconds on a modest GPU runner.
-- **Error rate:** With the schema validation + output parsing in place, I've seen failed runs drop from roughly 1 in 5 to 1 in 25.
-- **Token cost:** Keeping the prompt under 150 tokens for the reasoning layer keeps costs predictable—roughly $0.003 per run at current pricing.
+- **Step 1:** The planner splits the document into pages and assigns each page a priority.
+- **Step 2:** The executor calls a text-extraction tool on the highest-priority page.
+- **Step 3:** The validator confirms the extracted text contains a currency pattern and a date. If not, it retries with a different extraction prompt.
+- **Step 4:** A second executor passes the clean text to a structured-extraction tool that returns JSON.
+- **Step 5:** The reviewer compares the JSON against the previous page’s output to catch duplicates. If clean, it appends the row to the spreadsheet and moves to the next page.
 
-### The Honest Trade-Off
+I run this with a concurrency limit of three pages at once. Any higher and the model starts confusing context between documents.
 
-The main limitation I've hit is that adding conditional branches—like "if revenue drops X%, then do Y"—quickly turns the workflow into a prompt engineering maze. Each extra condition adds latency and increases the chance the agent deviates from the intended output format. My workaround has been to keep the agent stateless and handle branching logic in the orchestration layer
+## The stack I use
+
+- **Framework:** LangGraph, because it lets me define the graph in Python and persist state between steps.
+- **Model:** A chat-completion model with function calling enabled and a context window large enough to hold the full conversation history plus the current document chunk.
+- **Tools:** A PDF parser, a spreadsheet writer, and a small Python sandbox for calculations. Each tool returns either structured data or a standardized error object.
+- **State:** A SQLite database that stores the graph state after every node. If the process crashes, I can resume from the last committed node instead of restarting.
+
+I do not give the agent direct write access to production databases. It proposes changes; a separate, non-agent script applies them after a manual approval step.
+
+## The honest trade-off
+
+The biggest limitation is observability. When an agent chains four tool calls together, a single hallucinated argument in step two corrupts step three, and the logs only

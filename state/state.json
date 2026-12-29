@@ -50,11 +50,11 @@
   "last_commit": "7dbee2c294c28b53f6c8ecd07ee7af738665022d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Times the US military tried to shoot down the planet Venus",
+    "topic": "southampton vs west ham",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -120,7 +120,8 @@
     "once-upon-a-time-in-hollywood": 1798578884.5721018,
     "why-anthropic-is-a-bad-company": 1798579976.230385,
     "marlin-4b-2-6-gb-model-beating-mistral-24b-and-gemma-12b-at-": 1798580141.022311,
-    "times-the-us-military-tried-to-shoot-down-the-planet-venus": 1798580673.162958
+    "times-the-us-military-tried-to-shoot-down-the-planet-venus": 1798580673.162958,
+    "southampton-vs-west-ham": 1798581014.6011317
   },
   "warmup": {
     "last_run": "2026-12-29 21:41",
