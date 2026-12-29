@@ -50,11 +50,11 @@
   "last_commit": "afb1e7b0b816e1c0a25933f4128641efe1c7ac7d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "An AI agent that monitors Craigslist free listings in your city, drafts pickup m",
+    "topic": "AI weds AI, or what happens if AI forgets its tasks? - BusinessLine",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "devto",
     "used_by": [
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -135,7 +135,8 @@
     "how-small-ngos-are-using-ai-funding-to-solve-big-social-prob": 1798503272.2654378,
     "how-to-price-a-notion-template-bundle-for-freelancers-using-": 1798503476.2806306,
     "a-whatsapp-bot-that-turns-voice-memos-into-stripe-payment-li": 1798504403.2978647,
-    "an-ai-agent-that-monitors-craigslist-free-listings-in-your-c": 1798504695.6283278
+    "an-ai-agent-that-monitors-craigslist-free-listings-in-your-c": 1798504695.6283278,
+    "ai-weds-ai-or-what-happens-if-ai-forgets-its-tasks-businessl": 1798505044.7749145
   },
   "warmup": {
     "last_run": "2026-12-29 00:40",
