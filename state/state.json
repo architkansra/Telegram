@@ -55,7 +55,8 @@
     "started_by": "hashnode",
     "used_by": [
       "hashnode",
-      "devto"
+      "devto",
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -141,10 +142,10 @@
     "can-ngos-without-technical-expertise-apply-for-ai-grants-fun": 1798515319.3836215
   },
   "warmup": {
-    "last_run": "2026-12-29 02:49",
-    "spent": 13,
+    "last_run": "2026-12-29 04:22",
+    "spent": 15,
     "queue_posts": 6,
-    "bank_posts": 1
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
