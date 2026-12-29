@@ -28,8 +28,8 @@
     "hashnode": 1798498118.2586405,
     "mastodon": 1798502290.8068094,
     "nostr": 1798508074.4894087,
-    "pinterest": 1798495427.1882043,
-    "medium": 1798495427.1882043,
+    "pinterest": 1798514650.8246171,
+    "medium": 1798514650.8304048,
     "telegram_channel": 1798498118.2586405,
     "affiliate_deals": 1798498118.2586405,
     "telegraph": 1798510127.3219695,
@@ -47,7 +47,7 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798483110.749613
   },
-  "last_commit": "7d7c74394b87dac1c201bd523d7bbc3e8b247ea1",
+  "last_commit": "a40cf0734ab5c34822be6b6a283bab96fa7e9ac1",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Can NGOs Without Technical Expertise Apply for AI Grants? - fundsforNGOs",
@@ -384,7 +384,9 @@
   "today": {
     "date": "2026-12-29",
     "counts": {
-      "article": 1
+      "article": 1,
+      "pinterest": 1,
+      "medium": 1
     },
     "posted": {
       "article": 1
@@ -396,7 +398,7 @@
       "article": "2026-12-29T00:42:31Z"
     }
   },
-  "heartbeat": 1798507577.2607331,
+  "heartbeat": 1798514045.425367,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798508342.122836,
@@ -404,6 +406,7 @@
     "telegram_channel": 1798257903.694978,
     "hashnode": 1798294955.276434,
     "affiliate_deals": 1798295375.2897444,
-    "devto": 1798416692.7976503
+    "devto": 1798416692.7976503,
+    "social": 1798514950.8152168
   }
 }
