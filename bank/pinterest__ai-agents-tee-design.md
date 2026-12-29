@@ -1,61 +1,25 @@
 # AI agents tee design
 
-# The Low-Maintenance Tee System: How to Run an AI Agent-Driven Design Workflow That Sells
+# How I Use AI Agents to Design T-Shirts That Sell
 
-I spent years staring at blank Photoshop canvases, trying to force trends that died before I finished the first draft. About 18 months ago, I built an AI agent workflow that now generates roughly 12 to 18 sellable designs per week with about 90 minutes of my time total. This isn't magic; it's a specific process I use to bridge the gap between automated generation and actual market demand.
+I started using AI agents for tee design after spending months hand-sketching concepts that never moved. Now my workflow runs on a loop: generate, upscale, separate, upload. I do not rely on a single tool. I chain them together so the repetitive work happens without me sitting in front of the canvas.
 
-## The Setup: What I Use
+**Step 1: Prompt engineering with a language model**  
+I feed a language model a narrow niche and ask it to write twenty image prompts in a specific style. Instead of "funny cat shirt," I request something like "vintage line-art of a tabby cat holding a coffee mug, distressed print, 1970s label style, white background, centered composition." The model outputs the prompts in under ten minutes. I keep a spreadsheet with the prompt, the niche keyword, and the intended garment color.
 
-I run everything through a combination of three tools that talk to each other via API:
+**Step 2: Image generation**  
+I run the prompts through Midjourney or Stable Diffusion, generating four variations per prompt. I use an aspect ratio of 4:5 for chest prints and 1:1 for pocket or sleeve designs. Once I pick a winner, I upscale it to at least 4500 by 5400 pixels at 300 DPI. That resolution holds up for direct-to-garment printing on most print-on-demand platforms. I export the final file as a PNG in sRGB color profile.
 
-*   **ChatGPT (4o or Claude Sonnet 3.5)** for the heavy lifting—concept generation and code output.
-*   **Midjourney** for the initial image assets (I use the `--v 6.0` model for better text handling and texture).
-*   **Canva** (the free version is fine) for the final assembly and export.
+**Step 3: Background removal and cleanup**  
+I run the image through remove.bg or Photoshop's Select Subject tool to strip the background. I save a transparent PNG so the ink only covers the artwork, not a white box around it. If the AI left stray pixels or fuzzy edges, I clean them with a hard brush at 200 percent zoom. This step takes two to five minutes per design.
 
-I don't use expensive design software. I use tools that have a low learning curve so the automation stays sustainable.
+**Step 4: Mockup generation**  
+I place the transparent PNG on a blank tee mockup using Canva Smart Mockups or Placeit. I usually show the design on unisex heather charcoal and black because those colors hide minor print inconsistencies. I export three mockup images: a front view, a close-up of the print, and a flat lay.
 
-## The Workflow: Step by Step
+**Step 5: Listing and fulfillment**  
+I upload the mockups and the print file to a print-on-demand provider connected to my shop. I write a title that includes the exact niche keyword from the spreadsheet. I set the retail price at $24.99. With a base cost around $12.50 and platform fees, I net roughly $7 to $9 per shirt depending on the marketplace.
 
-### 1. The Niche Brainstorm
-I start with a list of evergreen categories: hobbies, personality traits, retro aesthetics, and "dad joke" styles. I avoid anything date-specific. My current rotation includes:
-*   "Mildly Inconvenient Facts"
-*   Vintage travel destinations
-*   Personality archetypes (e.g., "I'm not arguing, I'm just explaining why I'm right")
+**The honest limitation**  
+AI agents struggle with text inside the image. If the design includes a slogan, the letters often come out misspelled or gibberish. I either design text-free graphics and add typography in Illustrator or Canva afterward, or I generate ten versions and keep the one where the words are readable. That extra step adds time, but it is faster than drawing the entire graphic from scratch.
 
-I keep a running text file of about 50 prompts. I never write these from scratch each time; I edit the file.
-
-### 2. The Prompt Structure
-I feed a structured prompt to the AI. Here is a template I use, slightly modified for each run:
-
-> "Act as a textile designer. Create a single, square, vector-style illustration for a t-shirt. The theme is [INSERT THEME]. The style is minimal line art with flat color blocking. No shading. The design should be centered, suitable for a 12x12 inch print area. Output the description in this exact format: [IMAGE PROMPT] | [HEX CODE 1] | [HEX CODE 2] | [HEX CODE 3]. Do not include any text or slogans in the image itself."
-
-I run this prompt three times per session to get three distinct directions.
-
-### 3. Image Generation
-I take the `[IMAGE PROMPT]` output and put it into Midjourney. I use the `/blend` command occasionally if I like elements from two different runs, but usually, I just upscale the one I like best.
-
-**The trade-off:** AI-generated art can sometimes have wonky proportions or text that looks like gibberish. I accept that I will have to clean up about 20% of the outputs in Canva. I don't fight it; I just budget that 20% into my time expectation.
-
-### 4. Assembly in Canva
-Once I have the PNG or SVG from Midjourney, I drop it into a Canva template. I have a set of about five templates saved: one for a centered graphic, one for a pocket placement, one for an all-over repeat, etc.
-
-I add a simple tagline if the design calls for it, using a font like "Montserrat" or "Nunito." I keep the typography sans-serif and large. Readability on a t-shirt is non-negotiable.
-
-### 5. Export and Upload
-I export the final design as a high-quality PNG with a transparent background. Then I upload it to my print-on-demand account (I use Printful integrated with Etsy). I write the tags and description last, using keywords that describe the *visual* rather than the trend. For example: "minimalist line art cat," "vintage travel map illustration," "simple geometric face."
-
-## The Numbers Game
-
-This system works because I treat it like a numbers game, not an art competition.
-
-*   **Time investment:** 90 minutes per week. That's roughly 15 minutes a day, or one longer session on a weekend.
-*   **Output:** Roughly 12–18 finished, upload-ready designs per week.
-*   **Sell-through rate:** This varies by niche, but I've found that evergreen styles (simple line art, wordplay, retro maps) have a longer shelf life than "trendy" styles that peak and vanish in two weeks.
-
-I don't expect every design to be a bestseller. I expect the volume to even out the odds. If I upload 520 designs in a year, and 50 of them take off, that's a meaningful side income without me burning out.
-
-## One Honest Limitation
-
-The system requires a tolerance for "good enough." The AI will not produce museum-quality art. It will produce serviceable, sellable graphics. If you are a trained designer looking to automate your high-end portfolio, this workflow will likely frustrate you. It is built for the market demand of simple, graphic tees, not fine art.
-
-I check my shop once a month to see what's selling and adjust the prompt file accordingly. Maybe I notice "travel maps" are getting more clicks than "personality archetypes," so I shift the prompt ratio. That's the only active management the system requires.
+This system works because it separates idea generation from production. The language model handles volume, the image model handles illustration, and I handle quality control and upload. If you keep the file specifications consistent and avoid relying on AI for legible copy, you can build a tee catalog without hiring a designer.
