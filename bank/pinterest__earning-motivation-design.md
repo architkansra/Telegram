@@ -1,31 +1,42 @@
 # Earning motivation design
 
-# Unlocking Your Earning Potential: A Step-by-Step Guide to Motivational Design
+# Designing Pinterest Pins That Sustain Earning Motivation
 
-As someone who has struggled with finding the motivation to earn, I've learned a thing or two about what works and what doesn't. When I first started exploring ways to boost my income, I was overwhelmed by the sheer amount of information available. But I've distilled it all down to a few key principles that have helped me stay on track.
+I design Pinterest pins for automated online-earning systems, and I have learned that motivation is a visual problem before it is a copywriting problem. A pin can generate thousands of clicks, but if the design overpromises or under-delivers on credibility, the viewer closes the tab before they ever start the setup process.
 
-## The Power of Visual Reminders
+Here is the framework I use.
 
-One of the most effective ways to boost my earning motivation was to create visual reminders throughout my home and workspace. I chose a few key images and phrases that resonated with me, and plastered them on my walls and computer monitor. By having these reminders front and center, I was constantly reminded of my goals and the benefits of achieving them.
+## Start with the right canvas
 
-## Setting Clear Goals
+Every pin I build starts at 1000 by 1500 pixels. That 2:3 aspect ratio is the standard for Pinterest search and home feed placement. I export as PNG at 72 DPI so the text stays sharp on mobile screens, where most earning-related pins get viewed.
 
-Another crucial step in staying motivated is to set clear, achievable goals. I broke down my long-term earning goals into smaller, manageable steps, and created a schedule for working on them. By focusing on one task at a time, I made steady progress towards my goals without feeling overwhelmed.
+I work in Canva Pro for brand consistency and Figma when I need pixel-perfect alignment across multiple pin variations.
 
-## The 5-Step Earning Motivation Process
+## Build the visual hierarchy
 
-So, how can you unlock your earning potential and stay motivated? Here are the 5 steps I've found to be most effective:
+Earning motivation collapses when the viewer has to hunt for the point. I arrange every pin in three zones:
 
-1. **Identify Your Why**: Take some time to reflect on why earning money is important to you. What are your values, and how do they align with your earning goals? By understanding your "why," you'll be more motivated to take action.
+1. **Top 40 percent:** The headline. I use one bold, sans-serif font at roughly 60 to 80 points. The copy names a specific outcome, not a vague wish. "Earn $47 per day" outperforms "make passive income" every time because it gives the brain a concrete number to visualize.
+2. **Middle 40 percent:** One proof element. I use a cropped screenshot of a dashboard, a payment notification, or a checklist with sensitive details blurred. Stock photos of laptops on beaches perform worse than interface screenshots because they feel like advertising, not evidence.
+3. **Bottom 20 percent:** The call-to-action. I place a high-contrast button shape with three to five words of action text. Green and orange tend to stand out against dark backgrounds, but the exact color matters less than the contrast ratio against the pin’s background.
 
-2. **Create a Visual Reminder**: Choose a few key images or phrases that resonate with you, and display them prominently in your workspace or home. This will help you stay focused and reminded of your goals.
+## Limit fonts and colors
 
-3. **Set Clear Goals**: Break down your long-term earning goals into smaller, achievable steps, and create a schedule for working on them. By focusing on one task at a time, you'll make steady progress without feeling overwhelmed.
+I never use more than two font families per pin. One for the headline, one for supporting text. Too many typefaces create visual noise that signals untrustworthiness.
 
-4. **Track Your Progress**: Keep a record of your progress, whether it's a spreadsheet, a journal, or a habit tracker. Seeing your progress can be a powerful motivator.
+For color, I stick to a dark background with a single accent color for the CTA. Dark backgrounds reduce eye strain during scrolling and make green or yellow accents pop without looking juvenile.
 
-5. **Celebrate Your Successes**: Acknowledge and celebrate your successes, no matter how small they may seem. By recognizing your achievements, you'll stay motivated and encouraged to continue working towards your goals.
+## One honest limitation
 
-## Limitation and Trade-Off
+A well-designed pin can motivate someone to click, but it cannot compensate for a complicated setup process. I have seen high-CTR pins send traffic to offers where the onboarding required more than three steps, and most of those visitors never completed registration. Design gets attention; it does not remove friction from the product itself.
 
-One limitation to this approach is that it requires discipline and self-motivation. There will be times when you feel like giving up, and it's up to you to push through. But the rewards are well worth the effort. By staying focused and motivated, you'll unlock your earning potential and achieve your long-term goals.
+## The checklist I use before publishing
+
+- Canvas is 1000 x 1500 pixels
+- Headline occupies the top third and contains a specific number
+- Only one proof image or screenshot appears in the center
+- CTA button sits in the bottom quarter with strong contrast
+- No more than two fonts total
+- Exported as PNG
+
+When I follow these constraints, the pins attract viewers who are ready to act rather than just dream about earning.
