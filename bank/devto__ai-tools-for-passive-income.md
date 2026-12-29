@@ -1,48 +1,43 @@
 # AI tools for passive income
 
-# How I Use AI Tools to Build Small Passive Income Streams
+# How I Use AI Tools to Build Passive Income Streams
 
-I spend about four hours a week maintaining three AI-assisted digital products. They are not fully passive—they required upfront work and still need occasional upkeep—but they generate revenue while I sleep. Here is the exact stack, workflow, and numbers I use.
+I run three niche websites that generate between $300 and $1,200 per month with less than five hours of weekly maintenance. The difference between those sites and the ones that earn nothing comes down to one thing: I use AI to handle production, not strategy.
 
-## The tools in my stack
+Here is the exact stack and workflow I use, including the trade-off I accept.
 
-I use four tools consistently. I do not switch tools often because changing platforms costs more time than it saves.
+## 1. Niche Content Sites
 
-- **Copy.ai** for first drafts of blog posts, product descriptions, and email sequences.
-- **Midjourney** for cover art, thumbnails, and simple illustrations.
-- **ElevenLabs** for converting written guides into short audio products.
-- **Gumroad** for hosting files, processing payments, and delivering downloads automatically.
+I start with a keyword that has commercial intent but low competition—typically a long-tail phrase with 200 to 800 monthly searches. I use Ahrefs or Ubersuggest for research, then feed the keyword into an AI writing tool (I have used Jasper and Copy.ai interchangeably) with a strict outline prompt: H1, H2s, target word count around 1,800 words, and a requirement to cite at least two external sources.
 
-## My production workflow
+The AI draft gets a full human pass. I rewrite the introduction, add a comparison table, and insert affiliate links where they fit naturally. I generate featured images with Midjourney using a consistent style prompt so the site looks cohesive. Once published, I monetize with display ads and affiliate programs.
 
-I follow the same six steps for every product.
+One site in the home-organization niche took 40 articles to reach roughly $600 per month. Another in the personal-finance space needed only 18 articles because the affiliate commissions were higher per conversion.
 
-**Step 1: Pick a narrow topic.**  
-I avoid broad subjects like "productivity" or "fitness." Instead, I choose something specific, such as "Notion systems for freelance writers" or "meal-prep templates for shift workers." Narrow topics have less competition and easier SEO.
+## 2. Digital Printables and Templates
 
-**Step 2: Generate titles and outlines with AI.**  
-I ask Copy.ai for 15 potential titles and a detailed outline for the best one. I select three to five angles that feel useful and discard the rest.
+I create printable planners, budget trackers, and social media templates using AI image generation plus Canva for layout. The process is:
 
-**Step 3: Draft and heavily edit.**  
-I let the AI write a rough draft, then I rewrite nearly every paragraph. Raw AI output sounds generic and often contains subtle inaccuracies. My rule is: if I would not put my name on it as-is, it does not get published.
+1. Generate base illustrations or background textures with Midjourney.
+2. Upscale to 300 DPI using an AI upscaler.
+3. Import into Canva, add editable text fields, and export as PDF.
+4. List on Etsy or Gumroad with a one-time setup fee of $0 to $20 depending on the platform.
 
-**Step 4: Create visual assets.**  
-I use Midjourney to generate a cover image and two or three interior graphics. I keep the style consistent across products so they look like they belong to the same brand.
+I price most items between $4 and $12. A bundle of five budget templates listed at $9 has sold consistently without any paid ads after the first month. The key is narrow specificity—"weekly meal planner for single households" performs better than "general planner."
 
-**Step 5: Bundle and record audio.**  
-I export the written guide as a PDF. I also record a 15- to 20-minute audio version using ElevenLabs, reading the edited script myself or using a clean synthetic voice. Buyers seem to pay slightly more when audio is included.
+## 3. Faceless Video Channels
 
-**Step 6: List and automate delivery.**  
-I upload the PDF and audio file to Gumroad, write a plain-language sales page, and set a price. Gumroad handles file delivery and tax collection, so I do not manually email anything after a sale.
+For a faceless YouTube channel, I use AI to write scripts, generate voiceovers, and source stock footage. My workflow:
 
-## What the numbers look like
+- Script: AI writer produces a 900-word script for a 10-minute video.
+- Voice: ElevenLabs for narration, selecting a neutral voice and adjusting stability to 40 percent for a natural read.
+- Visuals: Pexels and Pixabay stock clips matched to script timestamps, assembled in CapCut or Premiere Pro.
+- Upload: SEO-optimized title and description written by hand, thumbnail made in Canva.
 
-I currently have seven products live. Each one earns between $12 and $60 per month, depending on the niche and how well it ranks in search. Across all of them, I average roughly $220 per month.
+Monetization comes from YouTube Partner Program ads and affiliate links in the description. A channel in the software-tutorial niche reached $400 per month after 35 videos. The RPM (revenue per thousand views) sits around $8 to $14 depending on the topic.
 
-Building one product takes me about six hours spread over two days. After launch, I spend roughly 30 minutes per month checking sales, answering customer questions, and refreshing outdated links.
+## 4. Simple API Micro-Tools
 
-I price most products between $9 and $19. At that price point, I do not need thousands of visitors to make meaningful money; I need a small number of the right visitors.
+I have built two small web tools using the OpenAI API: a resume bullet-point rewriter and a product-description generator for e-commerce listings. Each tool is a single-page frontend connected to a backend that calls the API. Hosting costs about $12 per month on a basic VPS.
 
-## The honest limitation
-
-AI tools speed up production, but they do not remove the need for judgment. If you publish AI-generated content without editing, it reads like filler and customers refund it. I spend as much time editing and fact-checking as I do drafting, which means the "passive" income is really "front-loaded active income with light maintenance." The system works, but it is not a set-it-and-forget-it machine.
+I charge a one-time fee of $19 for lifetime access, or a $4 monthly subscription for higher usage limits. Stripe handles payments. The tools require almost no customer support because they do one thing well. Combined, they bring in roughly $200 to $500 per month depending on how many new users
