@@ -2,61 +2,66 @@
 
 # Automation Merch Quote: Your Step-by-Step Guide to Setting Up Print-on-Demand
 
-When I first jumped into automation merch, I spent way too much time manually creating product listings and uploading designs. Here's exactly how I calculate costs and set up profitable print-on-demand products without the guesswork.
+When I first jumped into automation merch, I spent three weeks staring at blank design files and wondering why nothing was selling. The breakthrough came when I stopped designing randomly and started treating it like a business—starting with proper quoting and setup.
 
-## Understanding Your Base Costs
+## Step 1: Calculate Your True Costs
 
-Your automation merch quote starts with the wholesale cost of each product. For example:
-- Basic t-shirts: $8-12 wholesale
-- Hoodies: $15-22 wholesale
-- Mugs: $4-6 wholesale
-- Phone cases: $3-5 wholesale
+Before you design anything, you need to know what you're actually working with. Here's my standard calculation method:
 
-These numbers come from my regular check-ins with suppliers like Printful and Printify. Always verify current pricing before finalizing quotes, as materials and shipping costs fluctuate.
+- Base product cost: Check your POD supplier's catalog (I use Printful's API to pull real-time pricing)
+- Shipping tier costs: Domestic ($4.50-6.50), International ($8-15)
+- Platform fees: Etsy (6.5%), Shopify (2%), Amazon (15%)
+- Payment processing: Stripe/PayPal (2.9% + $0.30 per transaction)
 
-## Calculating Your Selling Price
+My rule of thumb: Total landed cost should be 40-50% of your target retail price. If your supplier charges $12 for a shirt including shipping, and you want a $24 retail price, you need to make sure your margins cover everything else.
 
-I use a simple markup formula: **Wholesale Cost × 2.5 = Minimum Selling Price**
+## Step 2: Create Your Product Matrix
 
-For a $10 t-shirt, that's $25 minimum. This covers:
-- Platform fees (15-20% on most marketplaces)
-- Payment processing (2.9% + $0.30 per transaction)
-- Your profit margin (aim for at least 50%)
+I build mine in Google Sheets with these columns:
 
-## Setting Up Your Quote Template
+| Product Type | Supplier SKU | Base Cost | Shipping | Total Cost | Target Price | Projected Profit |
+|--------------|--------------|-----------|----------|------------|--------------|------------------|
+| Unisex Tee | PLT-001 | $8.50 | $5.25 | $13.75 | $24.00 | $10.25 |
+| Hoodie | PLT-002 | $18.75 | $7.80 | $26.55 | $45.00 | $18.45 |
 
-Create a spreadsheet with these columns:
+This matrix saves me from pricing errors. I update it monthly when supplier costs shift.
 
-| Product | Wholesale Cost | Recommended Price | Profit Margin |
-|---------|---------------|-------------------|---------------|
-| Unisex Tee | $10.50 | $26.99 | $10.49 |
-| Premium Hoodie | $18.75 | $44.99 | $19.24 |
+## Step 3: Design for Your Best-Selling Products
 
-I update this quarterly by logging into my POD accounts and checking current pricing. It takes about 30 minutes but saves major headaches later.
+From my experience, focus on these three items first:
 
-## Hidden Costs That Kill Profits
+1. **Standard tees** (Gildan 5000 or equivalent) - 60% of my sales
+2. **Premium tees** (Bella + Canvas 3001) - 25% of sales, higher profit margin
+3. **Tote bags** - Easy to design, 15% profit margins consistently
 
-Don't overlook these expenses:
-- **Mockup creation**: If you're hiring designers, budget $15-25 per design
-- **Platform subscription fees**: Etsy Plus runs $14.99/month
-- **Storage fees**: Some platforms charge $0.10-0.50 per item stored monthly
+I limit my initial designs to one concept per product type. My first successful collection had just five designs across three products. More felt overwhelming and diluted what worked.
 
-I learned this the hard way when a "profitable" product line actually lost $200 due to overlooked storage charges.
+## Step 4: Set Up Your Store Infrastructure
 
-## The One Trade-Off You Must Accept
+Here's what I actually use:
 
-Automation merch requires initial investment in learning and setup tools. I spent approximately 40 hours learning Shopify, Printful integration, and basic SEO. That's roughly $1,200 in lost time at standard freelance rates. However, once systems are built, I generate consistent passive income that covers those costs within months.
+- **Store platform**: Shopify (paid plan, $29/month)
+- **Design software**: Canva Pro ($12.99/month) for basic layouts, Adobe Illustrator ($20.99/month) for detailed work
+- **Mockup generator**: Placeit (subscription $15/month)
+- **Analytics**: Google Analytics + built-in Shopify reports
 
-The alternative—manual fulfillment—limits you to tiny order volumes and eliminates scalability entirely. My quote calculations account for this time investment upfront.
+I know Shopify seems expensive when starting, but the integrated apps and reliable uptime make it worth it over Etsy's commission structure.
 
-## Getting Started This Week
+## Step 5: Test Before You Scale
 
-1. **Choose one POD provider** (I recommend Printful for beginners)
-2. **Create 3 product samples** to understand quality and pricing
-3. **Build your quote template** using the framework above
-4. **List your first 5 products** with calculated pricing
-5. **Track actual costs vs. projections** for 30 days
+This is where most people mess up. Test sequence:
 
-My first automated merch month netted $847 in profit after accounting for all expenses. The systems I built then still generate ongoing revenue with minimal maintenance.
+1. Upload one design to one product
+2. Run $50 worth of ads targeting your ideal customer avatar
+3. Track conversion rate (I aim for 2-3% minimum)
+4. Only expand if ROAS (return on ad spend) hits 3:1 or better
 
-The key is starting simple and scaling methodically. Don't try to launch 50 products day one—focus on nailing your quote calculations first, then expand.
+I learned this the hard way—spent $300 on designs for 20 products before testing one properly. Lost money fast.
+
+## The One Trade-Off You Need to Accept
+
+Here's the honest limitation: You'll probably hate the first 20 designs you create. Every designer I know goes through this. The creative urge is to keep designing, but the business approach is to stop at 5-10 solid concepts and test them. Your ego will thank you later.
+
+---
+
+**Ready to start your automation merch?** Begin with one product, one design, and proper costing. Everything else builds from that foundation.
