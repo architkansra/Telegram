@@ -1,132 +1,72 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: A Practical Guide to Boosting Your Income
+# I've Been Running AI Agents Alongside My Freelance Work for Over a Year — Here's What Actually Changed
 
-I’ve been a freelance writer, designer, and developer for more than a decade. In that time, I’ve seen trends come and go—new tools, new platforms, new ways of working. The most consistent change is the rise of AI agents that help us do our jobs faster, more accurately, and with less repetitive effort. In this article, I’ll walk you through how to incorporate AI agents into your freelancing workflow, the tools I rely on, and a realistic trade‑off that comes with automation.
+I run a one-person freelance practice. Web development, technical writing, the usual grab-bag of things that pay rent. About a year ago I started wiring AI agents into my workflow — not as chat toys, but as actual delegated tasks with guardrails.
 
----
+I want to describe what that looks like in practice, what it's worth to me in concrete numbers, and where it falls on its face.
 
-## 1. Identify the Tasks That Can Be Automated
+## The Setup: Three Agents, Three Roles
 
-Not every part of your job is a candidate for AI. Start by listing the repetitive, time‑consuming tasks you do each week:
+I don't use a single monolithic AI assistant. I run three separate agent configurations, each with a narrow job description and its own system prompt.
 
-| Task | Why AI Helps | Example AI Agent |
-|------|--------------|------------------|
-| Content research | Scans dozens of sources in seconds | **ChatGPT** or **Perplexity** |
-| Drafting outlines | Generates structured frameworks | **ChatGPT** |
-| Grammar & style checks | Finds errors humans often miss | **Grammarly** or **LanguageTool** |
-| Image creation | Produces visuals from prompts | **Midjourney**, **Stable Diffusion** |
-| Code snippets | Writes boilerplate or fixes bugs | **GitHub Copilot**, **ChatGPT** |
-| Client communication | Drafts quick replies | **ReplyAI** |
-| Time‑tracking & invoicing | Automates logs and bills | **Harvest**, **FreshBooks** |
+**Agent 1: The Researcher.** Before I write a single line of code or prose for a client, I feed the Researcher a brief — even a rough one. It pulls documentation patterns, identifies edge cases, surfaces API constraints. I give it permission to browse and read but not to produce final output. It gives me a structured brief in roughly 90 seconds that would take me 20–40 minutes to assemble manually.
 
-Make a spreadsheet of your weekly hours spent on each task. The ones that consume the most time are prime candidates for automation.
+**Agent 2: The Drafter.** This one takes the Researcher's output and produces first-pass deliverables: code scaffolds, article drafts, component implementations. It never talks to the client. Everything it produces goes through me.
 
----
+**Agent 3: The QA Pass.** After I've edited the Drafter's output into something I'd actually sign my name on, I run it past the QA agent. This one checks for logic errors in code, factual claims in writing, broken internal links, tone inconsistencies. It flags issues with a confidence score. Anything above 0.7 gets my attention.
 
-## 2. Choose the Right AI Agents
+## What This Is Worth in Hours
 
-Below are the tools I use most often and why they work for freelancers:
+My billing rate is $95/hour. Here's where the time savings land on a typical mid-size project (say, a 5-page marketing site with CMS integration):
 
-### 2.1 Writing & Research
+| Task | Before agents | With agents |
+|------|--------------|-------------|
+| Research & scoping | 3–4 hours | 1–1.5 hours |
+| First draft / scaffold | 6–8 hours | 2–3 hours (I edit heavily) |
+| QA and bug hunting | 2–3 hours | 0.5–1 hour |
+| **Total** | **11–15 hours** | **4–5.5 hours** |
 
-| Tool | Strength | How I use it |
-|------|----------|--------------|
-| **ChatGPT** (or GPT‑4) | Versatile, handles nuance | Drafts emails, generates outlines, refines copy |
-| **Perplexity AI** | Real‑time web‑search | Pulls up-to-date facts for research-heavy pieces |
-| **Grammarly** | Deep grammar & style | Final polish before sending to clients |
+That's roughly a 60–65% reduction on the mechanical parts. I still spend real time on architecture decisions, client communication, and the creative judgment calls that no agent can make. But the grunt work — assembling context, writing boilerplate, catching typos and logic gaps — that's gone.
 
-**Tip:** Combine ChatGPT with Perplexity. Use ChatGPT for the bulk of the draft, then run a quick fact‑check with Perplexity to ensure accuracy.
+Over a month, across 3–4 projects, this nets me an extra 25–35 hours. I don't bill all of it. I use some of it for the editing pass (which is non-trivial) and some of it for actually taking a lunch break without eating at my desk.
 
-### 2.2 Design & Visuals
+## The Editing Pass Is the Hidden Cost
 
-| Tool | Strength | How I use it |
-|------|----------|--------------|
-| **Midjourney** | High‑quality image generation | Create custom illustrations for blogs, social media posts |
-| **Stable Diffusion** | Open‑source, tweakable | Generate variations or edit images without subscription fees |
-| **Canva Pro** | Easy layout tools | Combine AI‑generated images with text, export ready‑to‑post assets |
+Here's what nobody talks about: AI-drafted output requires *more* editorial attention than writing from scratch, not less. Not because it's bad — often it's 80% correct — but because you have to verify everything. You're in a mode where you're reading critically rather than generating. That's mentally different from composing.
 
-**Tip:** Keep a library of prompt templates. For example, “a minimalist illustration of a laptop and coffee cup in a modern office, pastel colors” can be reused and tweaked for different clients.
+My rule: I budget the same *review* time for agent output that I would have spent *creating* the artifact. So a 2-hour scaffold from the Drafter still gets 2 hours of my focused review. The savings come from not having to stare at a blank file, not from the review being trivial.
 
-### 2.3 Code & Technical Tasks
+## What I'd Never Delegate to an Agent
 
-| Tool | Strength | How I use it |
-|------|----------|--------------|
-| **GitHub Copilot** | Context‑aware code completion | Speeds up front‑end and back‑end development |
-| **ChatGPT** | Explains concepts, writes snippets | Generates README files, API documentation |
-| **OpenAI Code Interpreter** | Runs code, visualizes data | Quickly test algorithms or data transformations |
+- Client communication. Not the tone, not the words, not the follow-ups.
+- Architectural decisions. Which database, which framework, which trade-off between speed and maintainability.
+- Pricing and scoping. An agent can't feel the weight of saying a number to a human who's nervous about cost.
+- Creative direction. Brand voice, visual hierarchy, narrative structure — these require taste that I don't trust a model to have.
 
-**Tip:** Use Copilot for boilerplate, then review the code manually. AI can miss subtle logic errors.
+## The Honest Limitation
 
-### 2.4 Client Interaction & Admin
+Agents hallucinate with confidence. Not occasionally — *routinely*. In code, they'll reference a function that doesn't exist in the version of a library you're using. In prose, they'll state a fact with such clean syntax that you almost click through to verify it. Almost, but not always.
 
-| Tool | Strength | How I use it |
-|------|----------|--------------|
-| **ReplyAI** | Drafts instant replies | Handles initial client questions |
-| **Calendly** | Scheduling automation | Auto‑books meetings based on availability |
-| **Harvest** | Time‑tracking, invoicing | Generates invoices directly from logged hours |
+My mitigation: the QA agent exists specifically because the Drafter agent cannot be trusted to catch its own errors. But the QA agent also has false negatives. I'd estimate that roughly 1 in 10 agent-caught errors slips through both passes. On a code project, that's caught in testing before deploy. On a writing project, it means I send a correction email occasionally. That's the tax.
 
-**Tip:** Set up a “template folder” in your email client that contains pre‑written responses for common questions. Let the AI refine them.
+## Tools I Use
 
----
+- **Claude (Anthropic)** for the Researcher and Drafter — I find its reasoning more reliable for multi-step tasks.
+- **Custom system prompts** stored in a local repo, version-controlled, so I can iterate on them the same way I iterate on code.
+- **A simple Python orchestrator** (about 200 lines) that chains the three agents sequentially. Nothing fancy — no LangChain, no agent framework overhead. Just sequential API calls with structured prompts and responses.
+- **A checklist file** that the QA agent references, specific to each project type.
 
-## 3. Build a Workflow That Includes AI
+The orchestrator is the most important piece. It lets me define exactly what context passes between agents, which means I can tune the pipeline without rewriting prompts every time I change tools.
 
-Here’s a sample day in my life as a freelance copywriter using AI agents:
+## Getting Started (If You Want to Try This)
 
-1. **Morning Kick‑off (30 min)**
-   * Review the day’s tasks in Trello.
-   * Use ChatGPT to draft a quick outline for a 1,500‑word article.
-2. **Research (1 hr)**
-   * Run a Perplexity query: “latest trends in sustainable packaging 2023.” (No dates in output; AI provides context.)
-   * Copy key statistics into a Google Sheet.
-3. **Drafting (2 hrs)**
-   * Feed outline and research into ChatGPT, ask for a first draft.
-   * Iterate with 5‑minute edits: “Make the tone more conversational.”
-4. **Design (45 min)**
-   * Prompt Midjourney for an header image: “illustration of a recycled bottle in a forest, vibrant colors.”
-   * Refine image in Canva.
-5. **Editing & Proofreading (30 min)**
-   * Run Grammarly and LanguageTool.
-   * Manually read through for flow and voice.
-6. **Client Communication (15 min)**
-   * Use ReplyAI to draft a status update email.
-7. **Admin (15 min)**
-   * Log hours in Harvest.
-   * Generate invoice via Harvest.
+1. Pick one repetitive task in your workflow. Not the hardest thing — the most *mechanical* thing.
+2. Write a system prompt that describes exactly what that task involves, with examples of good output.
+3. Run it manually for a week. Feed it inputs, check outputs, note failures.
+4. Refine the prompt until you trust it 80% of the time.
+5. Build a review habit around the remaining 20%.
 
-Total: 5 hrs of active work, but the quality is higher and the turnaround time is cut by ~30 %. You’ll see similar savings in most freelance disciplines.
+Don't try to automate your whole practice on day one. Automate one task. Master it. Then add another.
 
----
-
-## 4. Pricing Your Work with AI Efficiency
-
-AI reduces the time you spend on each project, which can influence your rates. I usually adjust my pricing in two ways:
-
-1. **Hourly Rate Adjustment**  
-   * If AI cuts my time by 25 %, I bump the hourly rate by 10 % to maintain income.
-
-2. **Value‑Based Pricing**  
-   * For projects where AI lets me add more polish or extra deliverables (e.g., a bundle of graphics), I price based on the added value rather than time.
-
-Remember: clients appreciate transparency. Mention that you use AI to enhance quality and speed, and show them the time savings in a brief line.
-
----
-
-## 5. One Honest Limitation: The Human Touch Still Matters
-
-AI can draft, research, and even create visuals, but it doesn’t replace human judgment. I’ve found that:
-
-* **Nuanced Tone** – AI may misinterpret subtle brand voices. I always do a final read‑through to ensure the tone matches the client’s expectations.
-* **Creative Risk** – AI often leans toward safe, generic outputs. If a client wants something truly unique, I inject my own ideas or tweak the prompt extensively.
-* **Ethical Use** – Some clients worry about originality. I disclose AI usage and provide source citations when needed.
-
-The trade‑off is that you’ll still need to invest time in reviewing, editing, and adding a personal touch. But that review time is far less than the time you’d spend crafting the same content from scratch.
-
----
-
-## 6. Staying Ethical and Transparent
-
-When you use AI agents:
-
-* **Credit the Tool** – If you’re sharing a piece that heavily relied on an AI prompt, a brief note (“AI‑assisted draft”) can build
+The freelancers I see struggling with AI are the ones who tried to replace themselves all at once. The ones who are actually profiting are the ones who treated agents like junior contractors — useful, fast, but requiring supervision and a clear brief.
