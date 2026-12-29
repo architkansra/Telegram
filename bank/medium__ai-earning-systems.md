@@ -1,76 +1,61 @@
 # AI earning systems
 
-# I Built an AI Earning System That Pays Me Every Month — Here's the Exact Stack
+# I Built an AI Earning System That Pays Me $1,200 a Month — Here's the Exact Stack
 
-I spent two months testing different ways to turn AI tools into actual income before I found a combination that didn't collapse after the first week. Most of what I tried was noise. What survived is a small, boring system that now generates a steady monthly payout without me writing every word from scratch.
+I want to be upfront: this isn't a "make $10k overnight with AI" story. It's a boring, repeatable system I assembled over a few weeks, and it now reliably covers a portion of my monthly expenses. The numbers are real. The failure modes are real too. Let me walk you through the whole thing.
 
-Here's what I actually run.
+## The Core Idea
 
-## The Core Idea: One Content Engine, Three Revenue Streams
+Most people think "AI earning" means asking ChatGPT to write a blog post and hoping it goes viral. That's not a system — that's a lottery ticket. A real system has three properties: it produces a deliverable someone pays for, it can run with minimal daily input from me, and it scales without proportionally scaling my hours.
 
-The system has three parts: a content engine, a distribution layer, and a monetization layer. The AI does the heavy lifting on the first two. The monetization is mostly automated once set up.
+My system is a content production pipeline for small businesses. I produce SEO-optimized blog articles and social media calendars using AI, then review, edit, and deliver them under my own name. The businesses pay monthly retainers. The AI does the heavy lifting; I do the judgment calls.
 
-The content engine produces articles, short guides, and template packs on a single niche topic. Distribution pushes those assets to a blog, an email list, and a digital product storefront. Monetization comes from affiliate links inside the content, a low-ticket digital product, and a higher-ticket course that the free content feeds into.
+## The Stack
 
-One engine. Three exits. That's the whole shape.
+Here's every tool in the pipeline and what each one costs me:
 
-## The Tools I Actually Use
+- **Claude Pro** ($20/month) — long-form article drafting, outline generation, tone matching
+- **Perplexity Pro** ($20/month) — research, fact-checking, pulling current statistics I can cite
+- **Notion** (free tier) — client content calendar, keyword tracker, delivery queue
+- **Ahrefs** (paid, $99/month, shared with a colleague) — keyword research, competitor gap analysis
+- **Grammarly** ($12/month) — final polish pass, not a replacement for my own editing
+- **Google Docs** — client-facing delivery and commenting
+- **Zapier** (free tier) — automated task creation when a client email arrives
 
-I tested a lot of tools and cut most of them. Here's the stack that survived:
+Total monthly cost: roughly $150. Revenue: roughly $1,350. The margin is the whole point.
 
-- **Claude** for long-form drafting and editing. I use it for first drafts of articles and for rewriting outlines into structured content. It's the strongest I've found at holding tone across a long piece.
-- **Perplexity** for research. I use it to find specific statistics, compare tools, and locate primary sources. I never let it write final copy.
-- **Notion** as the content database. Every asset lives there with status, target keyword, and repurpose log.
-- **Make.com** for automation. When an article is marked "published" in Notion, Make triggers a tweet, an email newsletter draft, and a product page update.
-- **Stripe + Gumroad** for payments. Gumroad handles the digital products. Stripe handles the course and subscription.
-- **ConvertKit** for email. The free tier covers up to 10,000 subscribers, which was enough for the first six months.
+## Step 1: Finding Clients (The Unsexy Part)
 
-Total monthly tool cost: about $47. That number matters because it's the floor I have to beat every month before I see a dollar of profit.
+AI didn't find me clients. I did that the old-fashioned way — cold email and LinkedIn. I targeted businesses with 5 to 50 employees: dental practices, HVAC companies, boutique law firms, local gyms. These businesses know they need content. They don't have time to write it. They also don't have $3,000/month to hire an agency.
 
-## The Weekly Workflow (About 6 Hours)
+My offer was simple: "4 blog posts + 12 social posts per month, SEO-optimized, delivered in your Google Drive, $300/month." That's $75 per blog post. For an agency that's insultingly cheap. For a solo operator using AI, it's very comfortable.
 
-I work in one focused block per week, usually split across two sessions.
+I sent 50 cold emails in my first week. I got 4 replies, 2 calls, and 1 client. That client referred a second. By month three I had 5 clients. That's $1,500/month gross before expenses.
 
-**Session 1 — Research and Outlining (90 minutes)**
-I pick a topic from a backlog of keyword ideas. I run it through Perplexity to find three to five solid sources. I write a structured outline by hand — headings, key points, and the specific angle I want to take. The outline is the most important part of this whole process. Without a real outline, the AI output reads like every other AI output.
+Cold email still works. The AI part is what happens after the client says yes.
 
-**Session 2 — Drafting and Editing (3 hours)**
-I feed the outline to Claude with a style guide I've refined over months. The first draft comes back in about ten minutes. Then I spend the remaining time editing: cutting filler, adding personal details, inserting specific numbers from my own experience, and fixing anything that sounds generic. This editing step is non-negotiable. It's where the value lives.
+## Step 2: The Production Pipeline
 
-**Session 3 — Publishing and Distribution (60 minutes)**
-I publish to the blog, queue the email in ConvertKit, and let Make handle the rest. I also manually post one short-form piece to a social platform with a link back to the article.
+When a new client signs, I spend about 30 minutes on intake — their industry, target audience, competitors, tone preferences. I store all of this in a Notion template I've reused for every client.
 
-That's roughly six hours for one substantial piece of content plus its distribution.
+**Keyword research (45 minutes, once per month per client):** Using Ahrefs, I find 4-6 low-competition keywords with decent search volume in their niche. I'm not chasing "best dentist in Chicago." I'm chasing "how often should you replace a crown" — specific, answerable, low competition.
 
-## The Numbers, Honestly
+**Outline generation (10 minutes):** I feed Claude the keyword, the client's industry, and a sample of their existing content (if they have any). I ask for a detailed outline with H2s, H3s, and key points per section. I review the outline and adjust. This is where human judgment matters — I'm checking that the structure actually answers the search intent.
 
-Here's what the last full month looked like before expenses:
+**Draft generation (20 minutes):** I have Claude write the full article section by section. I don't ask for 2,000 words at once — that produces mush. I prompt each section individually with the outline as context. I paste previous sections in so the tone stays consistent. I ask for a specific reading level (usually 8th grade) because my clients' customers aren't academics.
 
-- Blog traffic: roughly 14,000 pageviews
-- Email list: 3,200 subscribers
-- Affiliate revenue: $340
-- Digital product sales (a $19 template pack): $285
-- Course sales (a $99 course): $198
-- Total: $823
+**Research and fact-checking (30 minutes):** This is the step most AI content skips, and it's why most AI content is garbage. I use Perplexity to verify every statistic, claim, and medical/legal statement. I find real sources — actual studies, actual .gov pages, actual industry reports — and cite them. If I can't verify a claim, I cut it. This single step is what separates my deliverables from the AI slop flooding every industry.
 
-After the $47 in tools and about $30 in hosting and email upgrades: **$746 net.**
+**Editing (20 minutes):** I read the full article aloud. I fix awkward transitions, remove filler, tighten sentences. Grammarly catches the mechanical stuff. I add the client's branding voice — if they're casual, I loosen it; if they're formal, I tighten it.
 
-I'm not showing you a six-figure screenshot. This is a real, modest system that took months to build and still requires weekly attention. But it's real, it's recurring, and it scales with content volume.
+**Social media repurposing (15 minutes):** I feed the finished article back into Claude and ask for 12 social posts — a mix of tips, questions, and snippets with hooks. I review and adjust. I schedule them in the client's social tool (usually Buffer, sometimes Meta Business Suite).
 
-## The Part Nobody Talks About: The Editing Tax
+Total time per article: about 2.5 hours. At $75 per article, that's $30/hour — not spectacular, but I'm batching this across 5 clients and the work is genuinely enjoyable. And the system is getting faster as my templates improve.
 
-Here's my honest limitation. The system only works because I spend real time editing. Every piece of AI-generated content I've published without heavy editing has flopped. The AI gives me speed. The editing gives me quality. If I skip the editing to save time, the traffic drops, the email open rates drop, and the product sales drop within two to three weeks.
+## Step 3: Delivery and Client Management
 
-The trade-off is direct: more output means less editing time per piece, which means lower quality per piece, which means lower conversion. I can't have both volume and quality without adding hours. Right now I've settled on one strong piece per week instead of three mediocre ones.
+I deliver everything in a shared Google Drive folder organized by month. Each folder contains the 4 articles (as Google Docs with headings and meta descriptions noted at the top), the social media calendar (as a spreadsheet), and a brief "content report" noting which keywords we targeted and what the search volume was.
 
-## What I'd Do Differently Starting Over
+The content report is a small addition, but clients love it. It makes the work look strategic rather than random. It takes me 10 minutes to assemble from my Notion tracker.
 
-If I were starting today, I'd pick the niche before touching any tools. I'd spend two weeks just researching what people are already buying in that niche — not what I think is interesting, but what has transaction evidence. Then I'd build the product first, the content second. Content without a product to point to is just a blog. Content with a product is a business.
-
-I'd also set up the email list on day one, even with zero subscribers. The list is the only asset in this system I actually own. The blog lives on someone else's platform. The social reach lives on someone else's algorithm. The email list lives in my account.
-
-## The Honest Bottom Line
-
-This is not passive income. It's semi-passive after the system is built. The content engine runs on a schedule, but the editing, the strategy, and the product updates still require a human brain. AI made it possible for one person to do what used to require a small team. It did not make it possible for zero people to do nothing.
-
-If you're willing to put in six hours a week of real work — and most of that work is editing, not prompting — this system is genuinely buildable. The tools are cheap. The mechanics are simple. The hard part is the same as it's always been: making something people actually want to read.
+I send a monthly email: "Here's your content for [month]. Here's what we're targeting next month. Any feedback?" That's the entire client communication cadence. No weekly calls, no Slack channels, no status meetings. Clients appreciate the lack of meetings more than you'd think.
