@@ -1,49 +1,55 @@
 # Automation side hustles
 
-# Building Automation Side Hustles for Small Businesses
+# How I Run Automation Side Hustles Without Trading All My Time
 
-I run a side business building small automations for service businesses and solo creators. I do not build enterprise workflows. I build the kind of thing that moves data between two tools a business owner already pays for, so they stop copying and pasting by hand.
+I started charging $75 per automation because I was tired of manually copying data between Google Sheets and client CRMs. The first script took me three hours to write and debug. I billed it as a flat project fee. That was the moment I stopped selling hours and started selling outcomes.
 
-Most of my projects take between five and fifteen hours to build and test. I charge a flat setup fee plus a monthly maintenance retainer.
+Here is how I built and operate a small automation side hustle, the exact tools I use, and the trade-off I accept every month.
 
-## The three automations I sell most often
+## The Stack I Actually Use
 
-**Lead form to CRM and Slack**  
-A remodeling company receives inquiries through Typeform. Previously, someone opened the notification email, copied the name and phone number, and pasted them into a Google Sheet. I connected Typeform to Airtable through Zapier, then added a Slack message so the owner gets a ping the moment a form submits.  
-Setup fee: $500. Monthly retainer: $50.
+I keep the toolbox small. More tools mean more things to break.
 
-**Invoice parsing to accounting software**  
-A freelance bookkeeper forwards vendor invoices to a dedicated Gmail address. I used Make to watch that inbox, extract line items with an email parser, and create draft bills in QuickBooks. The bookkeeper reviews and approves instead of typing every line.  
-Setup fee: $700. Monthly retainer: $75.
+- **Make** (formerly Integromat): The glue for most multi-step workflows. I use it when I need visual logic and error handling without writing a server.
+- **Google Apps Script**: Free, lives inside Google Workspace, and ideal for sheet-based automation.
+- **Airtable**: Acts as a lightweight database and CRM for clients who outgrew spreadsheets.
+- **Python with BeautifulSoup and Selenium**: For scraping public data and filling web forms when no API exists.
+- **Zapier**: Reserved for simple, one-off client requests where speed matters more than cost.
 
-**Content cross-posting**  
-A creator publishes to a WordPress blog and wants the same post shared to LinkedIn and Twitter without logging into each platform. I built an RSS trigger in Make that detects a new post, formats the text for each network, and pushes it out.  
-Setup fee: $300. Monthly retainer: $40.
+## A Real Workflow I Ship Repeatedly
 
-## My standard stack
+One of my most common projects is lead intake for service businesses. The client wants form submissions to flow into their CRM, trigger a welcome email, and create an invoice draft without anyone touching a keyboard.
 
-I keep the toolbox small so I am not learning a new platform for every client.
+The steps look like this:
 
-- **Make** for complex, multi-step workflows with conditional logic  
-- **Zapier** for simple two-tool connections when speed matters more than flexibility  
-- **Airtable** as a lightweight database when a spreadsheet is not enough  
-- **Google Sheets** for clients who want to view and edit data themselves  
-- **Gmail** and **Parser** for email-triggered automations  
+1. Client publishes a form on their website.
+2. Form submission hits a Make webhook.
+3. Make creates a record in Airtable with the lead details.
+4. Make sends a Slack message to the client’s sales channel.
+5. Make adds a row to a Google Sheet used for weekly reporting.
+6. A Google Apps Script generates a draft invoice in QuickBooks Online based on the Airtable record.
 
-I avoid custom code unless there is no other option. Maintenance time goes up sharply the more custom scripts I add.
+I charge between $300 and $900 for this setup, depending on how many apps are involved and how much data cleaning is required. Maintenance runs $150 to $250 per month if the client wants me to monitor it and fix breakages.
 
-## How I price and scope work
+## How I Find Work Without a Portfolio Site
 
-I never charge hourly for the build. Hourly pricing punishes me for getting faster. Instead, I quote a flat project fee based on the number of steps and apps involved, then a monthly retainer that covers monitoring, fixes, and minor changes.
+I do not run ads or maintain a personal brand. My flow is direct and repeatable.
 
-Before I quote, I ask for a screen recording of the manual process. If the owner cannot show me exactly what they do, step by step, I do not take the project. A vague request like "automate my admin" usually means the process is not documented, and I will spend more time figuring out the business than building the automation.
+- **Upwork**: I search for “Zapier,” “Make,” “Google Apps Script,” and “web scraping.” I respond only to jobs with clear requirements and a fixed budget. A generic cover letter gets ignored. I mention one specific detail from their post and propose a concrete next step.
+- **Local outreach**: I email small businesses in one niche—property management, e-commerce, or independent insurance agents—and attach a two-minute Loom video showing a manual task I spotted on their website and how I would automate it.
+- **Referrals**: Once a client is happy, I ask for one introduction to another business owner in their network.
 
-## One honest limitation
+I cap side-hustle work at ten hours per week so it never competes with my primary income.
 
-Automations break when a platform changes its API, updates its pricing, or deprecates a connection. I am effectively on call for someone else's software stack. If Zapier changes its task pricing or Airtable modifies its automation limits, my client's workflow can stop working overnight. I build the retainer fee into the model specifically to cover this, but it means I am never fully done with a project once it is live.
+## Pricing and Numbers That Hold Up
 
-## How I find work without a portfolio site
+- Flat project fee: $250 to $1,200 based on complexity.
+- Hourly troubleshooting: $100 per hour, billed in 30-minute increments.
+- Monthly maintenance: $150 to $300 per automation, depending on volume.
+- Average monthly side income: $1,200 to $3,000 after expenses.
 
-I started by reaching out to local businesses that already use the tools in my stack. A search for companies listing Typeform, Airtable, or QuickBooks on their website gives me a short list of prospects. I send one email with a screen recording of a similar automation I built, a plain-English explanation of what it saves, and a flat price.
+These numbers are not promises. They are what my actual invoices have looked like across different clients and niches.
 
-Referrals have become the largest source of new work. One book
+## The Honest Limitation
+
+Automation side hustles break. APIs change, websites update their markup, and clients grant then revoke access at inconvenient times. Because this is side work, I cannot offer 24/7 support. I set expectations upfront: I
