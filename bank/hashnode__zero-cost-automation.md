@@ -1,29 +1,44 @@
 # Zero-cost automation
 
-# The Power of Zero-Cost Automation: Unlocking Efficiency Without Breaking the Bank
+# Zero-Cost Automation: My $0 Stack for Repetitive Work
 
-As I reflect on my journey to automate various aspects of my life, I've come to realize the immense potential of zero-cost automation. What started as a necessity to streamline tasks has evolved into a means of achieving financial freedom and reducing stress. In this article, I'll share my personal experiences and insights on leveraging zero-cost automation to achieve efficiency without incurring significant costs.
+I stopped paying for automation when my monthly bill hit $49 for a single workflow that copied rows between two spreadsheets. That was the moment I rebuilt the same process using only free tiers and open-source tools. I have not paid for automation since.
 
-### The Benefits of Zero-Cost Automation
+Here is the stack I run, the exact workflow I use, and where it breaks down.
 
-With the abundance of free online tools and software available, it's easy to get caught up in the excitement of automating tasks without considering the limitations. However, I've found that zero-cost automation requires discipline, patience, and a willingness to learn. The benefits, however, are substantial:
+## The zero-cost stack
 
-*   **Financial Savings**: By automating repetitive tasks, I've been able to allocate my time and resources more efficiently, resulting in significant savings.
-*   **Increased Productivity**: With automation handling mundane tasks, I've been able to focus on high-priority projects and achieve more in less time.
-*   **Reduced Stress**: The weight of managing tasks has been lifted, allowing me to prioritize my well-being and enjoy a better work-life balance.
+I combine four tools. None require a credit card to start, and none charge me for my current volume.
 
-### Tools and Strategies
+- **n8n (self-hosted)** – Visual workflow builder. I run it on a free cloud instance with always-free compute, so there is no monthly platform fee. It connects to dozens of services through nodes.
+- **GitHub Actions** – Scheduled automation and webhook receivers. Free accounts receive 2,000 minutes of compute per month, which is more than enough for daily or hourly checks.
+- **Google Apps Script** – Serverless JavaScript tied to a Google account. It can read and write Google Sheets, send emails, and respond to webhooks at no cost.
+- **Telegram Bot API** – Free notifications and bot commands. I use it as a lightweight alert channel instead of paying for SMS or premium messaging.
 
-To get started with zero-cost automation, I've employed several tools and strategies:
+## A concrete workflow: form to alert to sheet
 
-1.  **Zapier**: A free automation tool that connects various web applications, allowing me to automate workflows and tasks.
-2.  **IFTTT (If This Then That)**: A free app that enables me to create customized automations based on specific triggers and actions.
-3.  **Google Drive and Microsoft Excel**: I've used these free productivity tools to manage data, track progress, and create custom automations.
+This is the automation I run most often. It captures form submissions, logs them, and notifies me instantly.
 
-### A Limiting Factor
+**Step 1: Collect data**  
+I create a Google Form. Responses land in a linked Google Sheet automatically. Cost: $0.
 
-While zero-cost automation has been incredibly beneficial, I've encountered a trade-off: the time and effort required to set up and maintain these systems. It's essential to weigh the benefits against the time and effort invested in creating these automations.
+**Step 2: Trigger on submission**  
+In the Google Sheet, I open Extensions > Apps Script and install a simple trigger on form submit. The script runs whenever a new response arrives.
 
-### Conclusion
+**Step 3: Send a Telegram alert**  
+The script creates a Telegram bot through BotFather, copies the API token, and sends an HTTP POST to `https://api.telegram.org/bot<TOKEN>/sendMessage` with the form data. My phone pings within seconds.
 
-Zero-cost automation has revolutionized my approach to managing tasks, achieving financial savings, and reducing stress. While it requires discipline and patience, the benefits far outweigh the limitations. By leveraging free online tools and software, individuals can unlock the power of automation without breaking the bank. With the right mindset and strategies, anyone can achieve efficiency and freedom without incurring significant costs.
+**Step 4: Archive and confirm**  
+The same script appends a timestamp to a second sheet for archival and sends an automatic reply email using `MailApp.sendEmail()`. The submitter gets confirmation; I get a record.
+
+Total monthly cost: $0. Total setup time: about one hour the first time, fifteen minutes to duplicate for a new form.
+
+## Where I draw the line
+
+Free tiers have ceilings. GitHub Actions stops after 2,000 minutes, Google Apps Script enforces daily quotas on email and triggers, and self-hosting n8n means I am responsible for uptime, backups, and security patches. If a workflow breaks at 2 a.m., there is no support ticket to open. I accept that trade-off because the cost savings are real, but I only automate non-critical tasks on this stack. Anything that must run without fail gets a paid backup.
+
+## How to start without spending money
+
+Pick one repetitive task that takes under five minutes and happens at least weekly. Build it in Google Apps Script first if you already use Google Workspace; it requires no server management. If you need visual branching and multiple app connections, deploy n8n on a free tier instance and connect it to your apps. Add GitHub Actions only when you need a schedule that Apps Script cannot handle.
+
+Automation does not have to be a subscription. It just needs a trigger, an action, and the willingness to maintain it yourself.
