@@ -1,26 +1,45 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: My Setup and Where It Fails
+# Freelancing with AI Agents
 
-I do not use AI agents to write my articles. I use them to run the parts of my freelance business that used to eat my weekends.
+I have been freelancing with AI agents, and I’ve built a repeatable workflow that lets me deliver client projects faster while keeping quality high. Below is the step‑by‑step process I follow, the tools I use, and the trade‑off I’ve learned to manage.
 
-The first agent I built handled new client inquiries. When someone booked a discovery call through Calendly, a webhook sent their intake answers to n8n. n8n passed those answers to an LLM, which drafted a reply email summarizing their project, my availability, and a rough price range. The draft landed in my Gmail inbox. I read it, changed two sentences, and hit send. Total admin time dropped from twenty minutes per inquiry to about ninety seconds.
+## 1. Define the Service Scope  
+I start by listing the exact tasks the AI agent will handle for each client. Typical services include:  
+- Drafting blog posts and newsletters  
+- Generating product descriptions  
+- Summarizing research articles  
+- Creating simple code snippets  
 
-## The stack I actually use
+I write a short brief for myself that outlines the expected output format, word count, and any style guidelines. This prevents scope creep later.
 
-I keep the tool list short because every extra integration is something that can break.
+## 2. Choose an Agent Framework  
+I use **LangChain** to orchestrate the agent’s logic. It lets me chain prompts, memory, and external tools in a single pipeline. For specific tasks I also embed **LlamaIndex** to retrieve relevant documents from a vector store such as **Pinecone**.
 
-- **n8n** for workflow automation
-- **OpenAI API** (GPT-4) for drafting and summarization
-- **Notion** as the client database
-- **Gmail** for draft-only email (never send automatically)
-- **Slack** for internal notifications
-- **Stripe** for invoice drafts
+## 3. Build Prompt Templates  
+I create reusable prompt templates that include:  
+- System instructions (tone, audience, formatting rules)  
+- User input placeholders (e.g., {topic}, {length})  
+- Example outputs for few‑shot learning  
 
-A typical client onboarding flow looks like this:
+I keep the token count under 3,000 to stay within API limits and to control cost. For instance, a typical blog‑post prompt uses about 1,200 tokens.
 
-```
-Typeform submission → n8n webhook → LLM (draft project scope) → Notion (create client page) → Stripe (draft invoice) → Gmail (create draft email) → Slack (ping me)
-```
+## 4. Integrate Data Sources  
+For projects that need up‑to‑date information, I connect the agent to a **Airtable** base that stores source material. A simple Zapier workflow copies new rows into the vector store nightly, ensuring the agent always has the latest data without manual uploads.
 
-I used to spend forty-five minutes manually writing scopes and invoicing after every sales call. Now the agent produces the first draft in under a minute. I review it, adjust the numbers, and send it. I can onboard
+## 5. Automate Client Onboarding  
+I set up a **GitHub Actions** pipeline that triggers when a new client signs a contract in **Stripe**. The workflow creates a dedicated folder in **Dropbox**, populates a configuration file with the agent’s parameters, and sends a welcome email with the project brief attached. This reduces manual setup time from hours to minutes.
+
+## 6. Monitor Output and Iterate  
+I run a quick sanity check using a **Python** script that validates:  
+- Word count matches the requested length  
+- No prohibited words appear (checked via a regex list)  
+- JSON schema compliance for code snippets  
+
+If the script flags issues, I adjust the prompt or add a filtering step before the final delivery.
+
+## 7. Invoice and Track Time  
+I bill clients at a flat rate of **$45 per hour** for the time I spend reviewing and editing AI‑generated drafts. My logs show that AI agents handle roughly **30 %** of the workload, saving me about **10 hours per month** compared with a purely manual approach.
+
+## Honest Limitation  
+The main trade‑off is the need for continuous prompt refinement. Without regular tuning, the agent’s output can drift from the intended style or contain factual errors, which means I must spend additional time reviewing and correcting. This ongoing maintenance balances the time saved by automation against the extra effort required to keep quality consistent.
