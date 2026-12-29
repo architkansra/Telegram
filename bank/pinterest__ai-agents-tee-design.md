@@ -1,25 +1,31 @@
 # AI agents tee design
 
-# AI Agents & Tee Design: A Practitioner’s Timeless Workflow
+# AI Agents and T-Shirt Design: A Workflow That Stands the Test of Time
 
-I’ve spent years balancing creative vision with the technical demands of print-on-demand. Early on, getting a single tee design from concept to production required hours of sketching, color-separating, and trial-and-error with raster tools. When I started integrating AI agents into the process, the trajectory shifted—not because the technology promised a magic button, but because it gave me a reusable scaffold for iteration.
+I first experimented with automated design generation around the early days of large-scale image models, looking for a way to produce consistent, print-ready t-shirt graphics without spending every afternoon hunched over a sketchbook. What started as a curiosity has become a repeatable workflow I use for small-batch collections and seasonal drops. Below is how I structure the process, the tools that have earned a permanent spot in my toolkit, and the one trade-off I’ve learned to live with.
 
-### My Core Workflow
+### The Core Workflow
 
-1. **Prompt Architecture**  
-   I start with a structured prompt template that includes garment type, style tag, color palette, and composition rules. Example: “Minimalist line-art pine tree, monochrome, centered on a crew-neck tee, negative space for tag placement.” I run this through a local Stable Diffusion setup with a ControlNet pose layer if I need consistent anatomy across variations.
+1. **Prompt Ideation** – I start with a clear concept prompt that includes garment type, style tags, and color constraints. Something like “minimalist botanical line art for a unisex crew neck, palette of sage green and off-white.” I keep a running document of theme clusters so I can batch‑generate ideas without starting from scratch each time.
 
-2. **Agent-Driven Iteration**  
-   Instead of manually tweaking prompts, I configure a simple agent loop that mutates one variable per run—color hue, line weight, motif scale—and saves the top three outputs to a dedicated folder. Over a session, this typically yields twenty-plus viable concepts in the time it used to take me to sketch one.
+2. **AI Agent Execution** – I use an agent framework that chains together image generation, background removal, and vector tracing. The agent runs a set of prompts, saves the output, and automatically converts the PNG to SVG using a vectorization tool. This step alone saves me roughly three to four hours per design cycle that would otherwise be spent in manual tracing.
 
-3. **Vector Cleanup**  
-   I import the selected PNG into Adobe Illustrator’s Image Trace, then spend roughly twenty minutes cleaning anchor points and separating layers for spot colors. This step can’t be fully automated yet; detailed line work still demands human oversight to avoid webbing or unwanted fills in the final print separation.
+3. **Quality Check & Refinement** – I review the first batch, select the strongest two or three variations, and feed them back into the agent with tweaked prompts. I typically iterate two to three times before a design feels “ready.” This feedback loop is where the real efficiency gain happens: each iteration reduces the need for manual adjustments.
 
-4. **Mockup and Export**  
-   I drop the final SVG into a standard mockup template, export at 300 DPI for both dark and light shirt variants, and upload the files to my store backend. The whole end-to-end process—from first prompt to ready-to-upload assets—now clocks in under ninety minutes, compared to a half-day baseline before AI integration.
+4. **Export & Upload** – Final SVGs are exported at 300 DPI, organized into folders by theme, and dropped into my print‑on‑demand platform’s dashboard. The whole end‑to‑end process—from initial idea to upload‑ready files—takes me about ninety minutes for a set of six designs, compared to a full day using traditional methods.
+
+### Tools That Stay on My Desk
+
+- **Image generation model** – I won’t name a specific release, but I rely on a model that handles consistent character/ motif generation across multiple prompts. The key for me is the ability to seed randomness so I get variety without chaos.
+- **Vector conversion utility** – A command‑line tool that takes the PNG output and produces clean SVG paths. I’ve tuned the path‑simplification settings so the files stay lightweight for screen printing separations.
+- **Prompt library** – A plain‑text file I maintain with synonyms, style modifiers, and color codes. When I need a new collection, I shuffle through this library rather than hunting for inspiration from scratch.
 
 ### One Honest Limitation
 
-The trade-off is consistency. AI agents excel at volume and variation, but they occasionally miss subtle brand guidelines—specific stroke weights, exact hex codes, or the precise negative space required for label placement. I’ve found that I still need to intervene on about one in every four designs to bring them up to production standard. It’s a time-saver overall, but it shifts the designer’s role from execution to curation and refinement.
+The AI’s color fidelity isn’t perfect. Even with explicit hex codes in the prompt, I’ve noticed occasional shifts between what the model renders and what translates to screen‑print ink. I’ve built a manual color‑matching step into my workflow—a quick swatch comparison using design software—so that the final product meets client expectations. It’s an extra five minutes per design, but it prevents the kind of rework that would eat up an hour later.
 
-If you’re exploring this path, I’d recommend starting with a single motif type and a fixed prompt structure. Let the agent fill the ideation space, then commit your human eye to the final polish. That balance has kept my workflow both efficient and reliably print-ready, without leaning on hype or shortcuts.
+The trade-off is clear: I gain speed and consistency on composition and layout, but I still need a human eye for color accuracy and brand alignment. That balance has become the steady point of my process, and it’s held up across dozens of releases without needing a “new version” of the tools to fix it.
+
+### Why This Approach Works Timelessly
+
+The principles behind prompt structuring, iterative refinement, and vector preparation don’t depend on which model is currently topping benchmarks. They’re workflow habits that stay useful as technology evolves. If you’re just starting out, I’d recommend building your prompt library first, then layer
