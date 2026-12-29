@@ -50,8 +50,8 @@
   "last_commit": "f222f5574a7db8a1ddb836374c5eca05bdc6c7e2",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "UK jobs being \u2018devoured\u2019 by AI, says boss of recruitment firm Reed - The Guardian",
-    "until": 0,
+    "topic": "Google says hackers stole code linked to Gemini AI models over Christmas - The Guardian",
+    "until": 1798582657.8192666,
     "started_by": "devto",
     "used_by": [
       "devto",
@@ -121,8 +121,8 @@
     "uk-jobs-being-devoured-by-ai-says-boss-of-recruitment-firm-r": 1798559355.4037883
   },
   "warmup": {
-    "last_run": "2026-12-29 15:42",
-    "spent": 1,
+    "last_run": "2026-12-29 16:27",
+    "spent": 0,
     "queue_posts": 1,
     "bank_posts": 0
   },
