@@ -1,53 +1,138 @@
 # Freelancing with AI agents
 
-. "I have built" maybe past. Better: "I build a freelance practice centered on AI agents". That's present.
+# Freelancing With AI Agents Without Selling the Hype
 
-Need concrete details: "I use Python 3.11, the OpenAI API, and LangChain 0.2.1 to construct agents. I store client specifications in Notion, and I track invoices in a Google Sheet. My typical rate is $80 per hour, and I aim to complete three projects per month." But "per month" is time reference. Avoid. Use "I aim to complete three projects per cycle". Might be okay.
+I use AI agents as part of a freelance workflow, not as a substitute for judgment. They’re most useful when a project has repeatable steps: reviewing a set of documents, turning a brief into a checklist, or preparing a first draft for human editing.
 
-But "per cycle" is ambiguous but not a time phrase.
+The distinction matters. Clients pay for a reliable result, not for the number of agents in a workflow. If an agent saves time but introduces errors I can’t catch, it hasn’t improved my service.
 
-Better: "I aim to complete three projects each quarter" - still time. Let's avoid any time phrase. Use "I aim to complete three projects". That's fine.
+## Start with a narrow service
 
-Now steps:
+“AI automation” is too broad to be a useful offer. I’d rather describe a specific outcome, such as:
 
-1. Define the service: "I decide to offer data extraction from PDFs for market research firms."
+- Turning interview transcripts into edited, searchable notes
+- Extracting key fields from invoices into a spreadsheet
+- Drafting support responses from an approved knowledge base
+- Converting long product descriptions into a consistent catalog format
 
-2. Build the agent: "I create a LangChain pipeline that reads a PDF, extracts tables with the Camelot library, and returns a CSV. I wrap the pipeline with an OpenAI function call so the client can request the extraction via a simple prompt."
+A narrow offer makes it easier to estimate the work, explain the process, and decide where human review is necessary.
 
-3. Test: "I run a set of 20 test prompts and verify that the error rate stays below 2%."
+For example, a transcript-cleanup service could take an audio transcript and deliver:
 
-4. Set pricing: "I charge $80 per hour, and I bill in increments of 0.5 hour."
+1. Corrected speaker labels
+2. A concise summary
+3. A list of decisions and action items
+4. A searchable document with timestamps
 
-5. Market: "I post the service on Upwork and LinkedIn, and I use a short video demo hosted on Vimeo to illustrate the workflow."
+That is clearer than promising to “build an AI agent.”
 
-Include numbers: "My average project size is 5 hours, which translates to $400 per client."
+## Treat the agent like a junior assistant
 
-Limitation/trade-off: "The main limitation is that the agent struggles with layout variations; a PDF that uses non‑standard column structures often requires manual tweaking, which adds about an hour of extra work per client."
+An agent can follow instructions, use tools, and handle multiple steps. That does not make it a dependable employee. I give it a bounded task, limited access, and a way to report uncertainty.
 
-Make sure no time references like "now", "recently". Also avoid "I have been" (past). Use present.
+A basic workflow might look like this:
 
-Check for any time words: "I build" present. "I decide" present. "I create" present. "I wrap" present. "I run" present. "I charge" present. "I post" present. "The main limitation is" present.
+1. **Receive the source material.** Check file type, size, and whether the client has permission to share it.
+2. **Prepare the input.** Remove unnecessary personal information and split long documents into manageable sections.
+3. **Run the agent.** Ask it to produce a structured result, such as JSON with named fields.
+4. **Validate the output.** Check required fields, totals, citations, and any claims that affect the client’s decisions.
+5. **Review the content.** Read the result against the source material rather than assuming fluent writing means accurate writing.
+6. **Deliver with a clear note.** Explain what was checked and identify anything that still needs client confirmation.
 
-Check for "average" maybe okay. "average project size" no time.
+For an invoice-extraction task, I might request `vendor`, `invoice_number`, `invoice_date`, `currency`, and `total`. I would then validate that the total is present, dates follow the agreed format, and the extracted amount matches the source. A neatly formatted wrong number is still wrong.
 
-Now ensure no emojis, no AI phrasing.
+## Build a small, inspectable stack
 
-Let's write the article.
+A solo freelancer does not need a complicated multi-agent platform to get started. A practical setup can be as simple as:
 
-Be careful not to include "today", "this week", "recently", "right now", "any year". Also avoid "months", "weeks", "years". Also avoid "last", "next", "previous". Also avoid "now". Also avoid "recently". Also avoid "ever". Also avoid "evergreen"? That's fine, but not a time reference.
+- A model API or reputable chat interface for text generation
+- A small Python script for file handling and validation
+- A spreadsheet or database for tracking jobs
+- Version-controlled prompts and code
+- A private folder with restricted access for client files
 
-Check each sentence for time references.
+I prefer ordinary code for predictable rules. If a filename must follow a pattern, I use a script. If a paragraph needs to be summarized, a language model may help. Keeping those jobs separate makes failures easier to find.
 
-We'll write:
+For instance, a script can reject an output that lacks a required field before it reaches my review queue:
 
-# Freelancing with AI Agents
+```python
+required_fields = {
+    "vendor",
+    "invoice_number",
+    "invoice_date",
+    "currency",
+    "total",
+}
 
-Paragraph 1: "I build a freelance practice centered on AI agents, using them to automate repetitive tasks for clients." That's okay.
+missing = required_fields - set(result)
 
-Paragraph 2: "My toolkit includes Python 3.11, the OpenAI API, LangChain 0.2.1, Camelot for PDF parsing, Notion for client documentation, and a Google Sheet for invoicing." No time.
+if missing:
+    raise ValueError(f"Missing required fields: {sorted(missing)}")
+```
 
-Paragraph 3: "I define a service that extracts structured data from PDF reports and delivers it as CSV files." No time.
+That check does not prove the extracted data is correct. It only catches an incomplete response. I still compare important values with the original document.
 
-Paragraph 4: "I construct a LangChain pipeline that reads a PDF, calls the Camelot function, transforms the tables into a list, and then invokes an OpenAI function to format the output." No time.
+## Price the result, not the token count
 
-Paragraph 5: "I test the pipeline with 20 sample PDFs and keep the failure rate under 2%." No time
+Clients usually care about the deliverable, turnaround, and risk—not how many model calls I made. I scope work around the number and complexity of inputs, the format of the output, and the level of review.
+
+A simple project estimate can account for:
+
+- Setup and testing
+- Processing each item
+- Human quality checks
+- Revisions
+- Secure handling and deletion of client data
+
+I also define what is outside the scope. For example, invoice extraction does not automatically include accounting advice, correcting the client’s records, or manually repairing every unreadable scan.
+
+A fixed-price pilot can be useful when the workflow is new. I might test it on 10 representative documents, record how many required manual corrections, and use that information to estimate a larger batch. I would not promise a high accuracy rate based on a small or unusually clean sample.
+
+## Protect client information
+
+Before using an external model or agent, I check what data the client is comfortable sharing and what the tool’s settings and terms allow. I avoid sending sensitive details unless they are necessary and the client has approved the handling process.
+
+Useful safeguards include:
+
+- Collecting only the data needed for the task
+- Redacting names or identifiers when possible
+- Restricting access to client folders
+- Avoiding secrets in prompts, logs, and code repositories
+- Agreeing on a deletion or retention policy
+- Confirming whether a third-party service may store or use submitted data
+
+I put relevant limits in writing. If a client cannot approve the data path, I either redesign the workflow to use less sensitive information or decline that part of the job.
+
+## Make evaluation part of the offer
+
+Before automating a workflow, I gather examples of acceptable and unacceptable outputs. I turn those into a small test set and use it whenever I change the prompt, model, or code.
+
+For a support-response assistant, my test set might include:
+
+- A straightforward question with a documented answer
+- A question with missing information
+- A request the business does not support
+- A message containing a false assumption
+- A request involving a refund or other sensitive decision
+
+The agent should not invent policy just to complete a response. In uncertain cases, I prefer an explicit handoff such as “needs staff review” over a confident guess.
+
+I also track failure types, not just a single accuracy score. Missing fields, incorrect numbers, unsupported claims, and formatting mistakes have different costs and need different fixes.
+
+## Be clear about what is automated
+
+I tell clients which steps use automation and which steps receive human review. I do not describe a workflow as fully automated if I am checking every result. I also avoid implying that human review catches every possible error.
+
+A useful delivery note might say:
+
+> I extracted the requested fields and checked each total against the source document. Two dates were unclear in the scans, so I marked them for confirmation rather than guessing.
+
+That kind of transparency builds more trust than calling a workflow autonomous.
+
+## One trade-off worth accepting
+
+Human review reduces the amount of work an agent can process without interruption. It also adds cost. For low-risk tasks, a client may prefer lighter review and a lower price. For financial, legal, medical, or reputation-sensitive material, that trade-off may not be acceptable.
+
+I do not try to hide this limitation. I explain the options, document the agreed review level, and recommend a smaller pilot when the risk is unclear.
+
+The strongest freelance work with AI agents is usually not the most elaborate. It is a carefully scoped service with sensible safeguards, measurable checks, and a deliverable the client can use.
