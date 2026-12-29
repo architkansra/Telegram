@@ -125,10 +125,10 @@
     "langlands-reciprocity-for-gl-n-over-number-fields-and-grand-": 1798585646.9111404
   },
   "warmup": {
-    "last_run": "2026-12-29 22:26",
-    "spent": 15,
-    "queue_posts": 1,
-    "bank_posts": 0
+    "last_run": "2026-12-29 23:08",
+    "spent": 27,
+    "queue_posts": 6,
+    "bank_posts": 5
   },
   "posting_pause": false,
   "initial_fill_done": true,
