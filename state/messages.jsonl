@@ -1,12 +1,3 @@
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T06:44:16Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T06:44:35Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2533 -> 2510 chars)", "ts": "2026-12-29T06:44:35Z"}
-{"type": "post_gate_pass", "id": "bluesky_post", "work": "bluesky_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-29T06:48:32Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T06:49:31Z"}
-{"type": "runs", "id": "tick budget se kata (420s): bluesky — 299s retry backoff", "work": "tick budget se kata (420s): bluesky — 299s retry backoff", "detail": "", "ts": "2026-12-29T06:50:52Z"}
-{"type": "bank_publish", "id": "wordpress", "work": "wordpress", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): Agent pipelines", "ts": "2026-12-29T06:50:52Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T06:51:42Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5414 -> 5335 chars)", "ts": "2026-12-29T06:52:17Z"}
 {"type": "runs", "id": "tick budget se kata (420s): wordpress — 299s retry backoff", "work": "tick budget se kata (420s): wordpress — 299s retry backoff", "detail": "", "ts": "2026-12-29T06:57:52Z"}
 {"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: Looking back at emerging trends in AI use cases du", "ts": "2026-12-29T06:57:52Z"}
 {"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3771 -> 3675 chars)", "ts": "2026-12-29T07:00:41Z"}
@@ -398,3 +389,12 @@
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T12:55:52Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T12:57:12Z"}
 {"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI workflows", "ts": "2026-12-29T12:57:12Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T12:57:35Z"}
+{"type": "survival_bake_reject", "id": "telegraph", "work": "telegraph", "detail": "hard-gate fail: cut-off lagta hai - sentence adhura khatam hua, poora content remake karo", "ts": "2026-12-29T12:57:35Z"}
+{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: AI, energy and trade: the three forces that will s", "ts": "2026-12-29T12:57:35Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T12:58:55Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T12:59:21Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4304 -> 3609 chars)", "ts": "2026-12-29T12:59:21Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T13:00:13Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T13:01:09Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 20/40, queue total 7, bank total 4", "ts": "2026-12-29T13:01:59Z"}
