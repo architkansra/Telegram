@@ -50,17 +50,14 @@
   "last_commit": "7dbee2c294c28b53f6c8ecd07ee7af738665022d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Project Overview \u2039 12 Predictions for AI 2027 - MIT Media Lab",
+    "topic": "New AI tool spots heart inflammation years before it can cause heart attack - The Guardian",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "devto",
     "used_by": [
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-": 1798496578.4226038,
-    "linux-man-pages-are-no-longer-maintained-due-to-lack-of-fund": 1798496936.1633577,
-    "the-third-cup-uneventful-days-discuss": 1798497254.4283516,
     "us-ai-compute-to-more-than-quintuple-by-2028-the-daily-spark": 1798498913.1454287,
     "how-ai-personalizes-memory-games-for-dementia-care-ey": 1798499161.3126476,
     "can-a-word-guessing-game-keep-ai-under-control-techcrunch": 1798499588.11792,
@@ -123,7 +120,8 @@
     "southampton-vs-west-ham": 1798581014.6011317,
     "quadrantids-meteor-shower": 1798581497.903602,
     "dev-gave-me-a-one-year-badge-i-made-some-for-you-ai": 1798582676.8867369,
-    "project-overview-12-predictions-for-ai-2027-mit-media-lab": 1798582967.1101458
+    "project-overview-12-predictions-for-ai-2027-mit-media-lab": 1798582967.1101458,
+    "new-ai-tool-spots-heart-inflammation-years-before-it-can-cau": 1798584562.8725631
   },
   "warmup": {
     "last_run": "2026-12-29 22:26",
