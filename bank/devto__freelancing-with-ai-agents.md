@@ -1,133 +1,58 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents – A Practical Guide for the Modern Consultant
+# Freelancing With AI Agents
 
-I started freelancing five years ago, and in that time I’ve learned that the only constant in the gig economy is change. What’s clear today is that artificial‑intelligence agents are no longer optional tools; they’re the new baseline for delivering value, scaling your workload, and protecting your sanity. Below is a step‑by‑step playbook that I use every time I onboard a new client, and it’s designed to be useful whether you’re a copywriter, a data analyst, a developer, or any other kind of freelancer.
+I hired my first AI agent to handle client intake while I was asleep. I woke up to a qualified lead, a booked discovery call, and a project folder already created in Notion. I did not write a single onboarding email that week.
 
----
+That is what changed my freelance business. I do not use AI agents to write my articles or generate fake portfolio pieces. I use them to execute the repetitive, rules-based work that used to eat my billable hours.
 
-## 1. Define the Problem Space
+Here is the system I run, the tools I pay for, and the one trade-off I cannot ignore.
 
-### 1.1 Ask the Right Questions
+## What I mean by an AI agent
 
-Before I even touch an AI, I sit with the client and answer these questions:
+An AI agent is not just a chatbot. It is a model connected to tools that can take action: send emails, update spreadsheets, book calendar events, post to Slack, open pull requests, and draft invoices. The model decides the next step, calls the tool, reads the result, and repeats until the task is done.
 
-| Question | Why It Matters | Example |
-|----------|----------------|---------|
-| What is the core deliverable? | AI can only automate tasks that are well‑defined. | “Generate a 5‑page technical white‑paper.” |
-| What are the success metrics? | You need a way to measure AI output. | “Score ≥ 90% on readability tests.” |
-| Are there privacy constraints? | Some AI services can’t handle PII. | “Client data must stay on‑premises.” |
+I treat agents like junior subcontractors. They can draft and execute, but I sign off on anything that touches a client or my bank account.
 
-### 1.2 Map the Workflow
+## My stack
 
-I draw a simple flowchart on a whiteboard or in Lucidchart. Each node is a task (content drafting, data cleaning, code review, etc.). I label each node with the type of AI that can help—GPT‑4 for natural‑language generation, Claude for summarization, a BERT‑based model for classification, etc. The result is a *task‑AI matrix* that shows where automation adds value.
+I built this on tools that have been stable for years and show no sign of disappearing:
 
----
+- **Orchestration:** CrewAI and LangGraph. I use CrewAI for sequential workflows (intake → proposal → invoice) and LangGraph when I need loops and conditional branching.
+- **Models:** Anthropic Claude for writing and reasoning, OpenAI GPT for code-related tasks.
+- **Communication:** Slack for agent notifications, Gmail for client email.
+- **Scheduling:** Calendly for booking, Google Calendar for availability checks.
+- **Payments:** Stripe for invoices and payment links.
+- **Project tracking:** Notion for client files and task boards.
+- **Code hosting:** GitHub for repositories and pull requests.
+- **Forms:** Tally for client intake forms.
 
-## 2. Choose the Right AI Agents
+Total monthly tool spend: roughly $120 to $180, depending on API usage.
 
-| Task | Recommended Agent | Why |
-|------|-------------------|-----|
-| Text generation | GPT‑4 (OpenAI) | Highest quality prose, fine‑tuning available. |
-| Summarization | Claude (Anthropic) | Handles long documents without hallucination. |
-| Data cleaning | OpenAI’s Code Interpreter | Executes Python scripts on raw CSVs. |
-| Code review | GitHub Copilot | Integrates directly into VS Code, suggests fixes. |
-| Visual design | DALL‑E 3 | Generates mockups from brief prompts. |
+## A concrete workflow: client onboarding
 
-**Tip:** Start with the most mature model for a given task. If you need a custom model, consider fine‑tuning with a few dozen examples—this can reduce hallucinations by up to 40 %.
+This is the agent I trust the most because it follows a strict script.
 
----
+**Step 1: Trigger.** A potential client submits a Tally form with their project type, budget, timeline, and contact details.
 
-## 3. Build the Automation Pipeline
+**Step 2: Qualification.** The agent reads the submission and checks it against my rules:
+- Minimum budget: $1,500
+- Minimum timeline: two weeks
+- No work in industries I exclude
 
-### 3.1 Tooling Stack
+If the lead fails any rule, the agent sends a polite decline email and logs the reason in Notion. I never see it.
 
-1. **Zapier** – Connects SaaS tools and triggers AI actions.  
-2. **Python scripts** – For data manipulation and API calls.  
-3. **GitHub Actions** – Automates code linting and deployment.  
-4. **Notion** – Central hub for documentation and deliverables.  
+**Step 3: Booking.** If the lead passes, the agent checks my Google Calendar, sends a Calendly link with available slots, and creates a Notion page titled “[Client] – Discovery.” It also adds a task to my Slack channel so I know a call is booked.
 
-### 3.2 Sample Pipeline: Content Creation
+**Step 4: Post-call.** After the call, I move the lead to “proposal” in Notion. The agent drafts the proposal based on a template I maintain, pulls in line items from a pricing sheet, and emails it to the client with a Stripe payment link for the deposit.
 
-| Step | Tool | Action |
-|------|------|--------|
-| 1 | Notion | Client uploads brief. |
-| 2 | Zapier | Triggers Python script. |
-| 3 | Python | Calls GPT‑4 to draft outline. |
-| 4 | GitHub Actions | Runs spell‑check and plagiarism check. |
-| 5 | Notion | Publishes draft to client. |
+**Step 5: Kickoff.** Once the deposit clears in Stripe, the agent creates a GitHub repository, adds me as an admin, posts a welcome message in a dedicated Slack channel, and updates the Notion page to “active.”
 
-All of this can be built in a day. I usually start with a single Zap that feeds data into a Jupyter notebook, then iterate from there.
+I used to spend five to six hours a week on this admin. Now I spend about forty-five minutes, mostly reviewing the agent’s draft proposal before it goes out.
 
----
+## A second workflow: development support
 
-## 4. Quality Control
+For client coding work, I use a smaller agent to handle boilerplate.
 
-AI output is fast, but it’s not perfect. I implement a three‑tier review:
-
-1. **Automated Filters** – Grammar, plagiarism, style consistency.  
-2. **Human Proofreading** – I read the content and make edits in the margin.  
-3. **Client Feedback Loop** – I send a “review” link that lets clients comment inline.
-
-I keep a *hallucination log*—a spreadsheet where I record any AI missteps. Over time, this becomes a valuable dataset for retraining or fine‑tuning the models I use.
-
----
-
-## 5. Billing and Scope Management
-
-### 5.1 Time vs. Value Pricing
-
-| Model | When to Use | Example |
-|-------|-------------|---------|
-| **Hourly** | Small, ad‑hoc tasks | “Review code for 3 hours.” |
-| **Value‑based** | Deliverables with clear ROI | “Automate 10‑page report generation for $1,200.” |
-| **Retainer** | Ongoing AI maintenance | “Monthly AI monitoring and updates for $500.” |
-
-I always outline the AI’s role in the contract. If I’m using a paid API, I include the cost in the estimate—clients appreciate transparency.
-
-### 5.2 Scope Creep Mitigation
-
-Use a *Feature Request Form* that requires:
-
-- **Impact** (cost, time, risk).  
-- **Priority** (must‑have, nice‑to‑have).  
-- **Approval** (you sign it).  
-
-This keeps the project on track and avoids “AI over‑reach.”
-
----
-
-## 6. One Honest Limitation
-
-**AI can’t replace domain expertise.**  
-Even the best language model will misinterpret niche terminology or produce a technically incorrect statement. That’s why I reserve the final “human touch” for domain‑specific validation. Clients often ask, “Why not just let the AI finish it?” My answer: “Because the AI knows how to *write* but not *know*.”
-
----
-
-## 7. Continuous Learning Loop
-
-After every project, I:
-
-1. **Review the AI’s performance** – Did it hit the success metrics?  
-2. **Update the task‑AI matrix** – Add new AI agents if needed.  
-3. **Document lessons learned** – In Notion, tagged by task type.  
-
-This iterative process turns every client engagement into a small research project that refines my freelancing toolkit.
-
----
-
-## 8. Wrap‑Up Checklist
-
-- [ ] Problem space defined with success metrics.  
-- [ ] Task‑AI matrix created.  
-- [ ] Automation pipeline built and tested.  
-- [ ] Quality control workflow in place.  
-- [ ] Billing model chosen and documented.  
-- [ ] Scope creep controls activated.  
-- [ ] Post‑project review logged.
-
----
-
-### Final Thought
-
-Freelancing with AI agents isn’t a fad; it’s a new baseline for productivity. By treating AI as a *partner*—not a replacement—you can deliver faster, higher‑quality work, and keep your clients—and your sanity—happy. The key is to stay disciplined about defining tasks, monitoring output, and never forgetting that the human element is still the core of value delivery.
+When I start a new feature, the agent:
+1. Reads the existing repository structure.
