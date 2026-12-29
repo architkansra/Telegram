@@ -27,7 +27,7 @@
     "bluesky": 1798560278.9980025,
     "hashnode": 1798552268.5918336,
     "mastodon": 1798568807.856096,
-    "nostr": 1798552268.5918336,
+    "nostr": 1798568807.856096,
     "pinterest": 1798550992.2331095,
     "medium": 1798550992.237549,
     "telegram_channel": 1798552268.5918336,
@@ -47,17 +47,20 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798483110.749613
   },
-  "last_commit": "5a2b151beea5e679e75943644af9633f8dd6a040",
+  "last_commit": "a33c16c9c937ee305cfed91298aa072677d228b7",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
-    "until": 1798590325.0800216,
-    "started_by": "nostr",
+    "topic": "Math\u2019s \u2018grand unified theory\u2019 may be partly solved thanks to AI - Scientific American",
+    "until": 1798585658.1183462,
+    "started_by": "devto",
     "used_by": [
-      "nostr"
+      "devto",
+      "hashnode"
     ]
   },
   "topic_blocklist": {
+    "ai-and-the-future-of-research-communication-communications-o": 1798480739.4825482,
+    "can-ai-take-on-audit-trail-review-lcgc-international": 1798481059.5787718,
     "ai-needs-all-of-computing-communications-of-the-acm": 1798485421.6622272,
     "being-honest-to-ai-the-hindu": 1798485805.9221547,
     "what-we-now-do-with-ai-forbes": 1798487965.2072945,
@@ -118,12 +121,7 @@
     "uk-jobs-being-devoured-by-ai-says-boss-of-recruitment-firm-r": 1798559355.4037883,
     "google-says-hackers-stole-code-linked-to-gemini-ai-models-ov": 1798562253.8073971,
     "get-ready-for-ai-in-your-brain-wired": 1798562601.7805402,
-    "google-system-breached-by-hacker-who-stole-gemini-ai-model-c": 1798564871.2315567,
-    "math-s-grand-unified-theory-may-be-partly-solved-thanks-to-a": 1798568346.2637947,
-    "niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how": 1798568439.9618945,
-    "removing-a-fraud-prevention-test-from-claude": 1798568590.5957584,
-    "google-says-attacker-copied-gemini-4-hydrogen-and-carbon-cod": 1798568641.676753,
-    "openrouter-for-uncensored-models": 1798568725.078329
+    "google-system-breached-by-hacker-who-stole-gemini-ai-model-c": 1798564871.2315567
   },
   "warmup": {
     "last_run": "2026-12-29 18:02",
@@ -392,16 +390,15 @@
       "article": "2026-12-29T13:29:51Z"
     }
   },
-  "heartbeat": 1798567357.2771034,
+  "heartbeat": 1798564650.0638292,
   "pending_reminders": {},
   "retry_after": {
-    "nostr": 1798569071.0588062,
+    "nostr": 1798508342.122836,
     "bluesky": 1798417112.8035438,
     "telegram_channel": 1798257903.694978,
     "hashnode": 1798294955.276434,
     "affiliate_deals": 1798295375.2897444,
     "devto": 1798416692.7976503,
-    "mastodon": 1798568651.039204,
-    "article": 1798568231.031793
+    "mastodon": 1798536921.4552276
   }
 }
