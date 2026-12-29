@@ -139,10 +139,10 @@
     "ai-models-boost-early-warning-of-grasshopper-plagues-phys-or": 1798513479.5003963
   },
   "warmup": {
-    "last_run": "2026-12-29 02:49",
-    "spent": 13,
-    "queue_posts": 6,
-    "bank_posts": 1
+    "last_run": "2026-12-29 03:14",
+    "spent": 8,
+    "queue_posts": 1,
+    "bank_posts": 0
   },
   "posting_pause": false,
   "initial_fill_done": true,
