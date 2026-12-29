@@ -51,10 +51,11 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Can NGOs Without Technical Expertise Apply for AI Grants? - fundsforNGOs",
-    "until": 1798535200.407573,
+    "until": 0,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode"
+      "hashnode",
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -136,7 +137,8 @@
     "online-earning-basics": 1798507017.886222,
     "a-telegram-bot-that-auto-generates-and-sells-canva-templates": 1798511369.25351,
     "ai-s-impact-on-jobs-is-becoming-clearer-wsj": 1798511568.8526158,
-    "ai-models-boost-early-warning-of-grasshopper-plagues-phys-or": 1798513479.5003963
+    "ai-models-boost-early-warning-of-grasshopper-plagues-phys-or": 1798513479.5003963,
+    "can-ngos-without-technical-expertise-apply-for-ai-grants-fun": 1798515319.3836215
   },
   "warmup": {
     "last_run": "2026-12-29 02:49",

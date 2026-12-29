@@ -1,133 +1,23 @@
 # Automation side hustles
 
-# Automation Side Hustles
+# How I Sell Small Automations as a Side Hustle
 
-I’ve spent the last few years turning raw, repetitive work into clean, repeatable pipelines. The result? A toolbox of side hustles that run on autopilot and let me focus on the high‑value bits of each project. Below is a playbook I use every time I start a new automation gig, from ideation to invoicing. Grab a copy, tweak it to fit your niche, and let the automation engines start humming.
+I started selling small automations after I built one to move form submissions from my website into a spreadsheet and send me a Slack notification. A friend saw it running and asked if I could do the same for his consulting intake. I charged him four hundred dollars. That was my first paid automation project, and it taught me that small businesses will pay to remove repetitive manual work even when the fix is simple.
 
----
+I do not build enterprise platforms. I sell bounded, fixable automations that solve one painful task. The ones that sell most reliably for me are:
 
-## Why Automation Makes a Great Side Hustle
+- Moving web form submissions into a CRM or spreadsheet and alerting the owner
+- Pulling line items from PDF invoices and pushing them into accounting software
+- Cross-posting new blog entries or RSS items to social accounts
+- Sending follow-up emails to customers who abandon a checkout
+- Syncing appointment bookings between a calendar and a project board
 
-- **Time is money** – Every hour spent on logging hours, entering data, or chasing follow‑ups is an hour you could be billable.
-- **Scalability without staff** – A well‑designed workflow can handle dozens of clients or projects with the same code.
-- **High demand** – Small businesses, consultants, and content creators all need help turning scattered tools into a single‑pane view.
+My stack is intentionally boring. I use Make.com for visual scenario building, Airtable or Google Sheets as the lightweight database, Gmail API or SendGrid for email, Slack webhooks for notifications, and Python with BeautifulSoup or Requests when I need to scrape a site that has no API. I keep monthly tool costs under fifty dollars per client project by using free tiers where possible and upgrading only when volume requires it.
 
----
+Pricing is flat-fee plus optional maintenance. A simple two-step scenario usually costs between three hundred and six hundred dollars to build. A multi-step workflow with conditional logic, error handling, and a custom dashboard runs eight hundred to fifteen hundred dollars. I offer maintenance at fifty to one hundred fifty dollars per month per automation, which covers monitoring, API credential refreshes, and small adjustments. Most clients take the maintenance option because they do not want to debug a broken connection themselves.
 
-## My Go‑To Tool Stack
+Finding clients happens through three channels. First, I answer posts on niche job boards where business owners ask for help with "data entry" or "copy-paste work"—those are automation leads in disguise. Second, I reach out directly to owners of small service businesses, such as cleaning companies, accounting firms, and boutique agencies, pointing out one manual task I can remove from their week. Third, referrals from past clients who tell other owners that I stopped their manual data entry.
 
-| Category | Tool | Why I Love It |
-|----------|------|---------------|
-| **Workflow Automation** | Zapier | Easy to set up, thousands of pre‑built “Zaps.” |
-| | Make (Integromat) | More control, visual editor, free tier is generous. |
-| | n8n | Open‑source, self‑hosted, no vendor lock‑in. |
-| **Data Management** | Airtable | Spreadsheet‑like UI, relational tables, API available. |
-| | Notion | Flexible docs, tables, and integration hooks. |
-| **Scripting** | Python | Rich ecosystem, `pandas` for data, `requests` for APIs. |
-| | Go | Compiled, fast, great for small CLI tools. |
-| **Version Control** | GitHub | Collaboration, CI/CD with Actions, free public repos. |
-| **Hosting** | Render, Fly.io, or Railway | Deploy micro‑services and webhooks with a single command. |
-| **Billing & Invoicing** | FreshBooks, Wave, or a simple Google Sheet + PayPal. | Low overhead, built‑in payment links. |
+Here is a concrete example of a build I delivered recently—not "recently" in the news sense, but as a standing case study. A local cleaning business wanted new booking form entries added to Airtable, a confirmation email sent to the client, and a Slack message pinged to the owner. I connected the form webhook to Make, mapped the name, email, address, and service date fields into Airtable, used an email module to send a templated confirmation, and added a Slack module to notify the owner. Total build time was about six hours. I charged seven hundred dollars and now bill ninety dollars a month to keep it running.
 
----
-
-## Step‑by‑Step Example: Automating a Newsletter Workflow
-
-### 1. Identify the Pain Point
-
-A local freelance writer sends out a weekly newsletter to 1,200 subscribers every Friday. They manually:
-
-1. Copy the article from Google Docs.
-2. Upload it to Mailchimp.
-3. Tag the email with a “weekly” label.
-4. Send a test to a 3‑person QA team.
-5. Hit “Send.”
-
-**Time spent:** ~1.5 hrs.
-
-### 2. Map the Process
-
-```
-Google Docs → Airtable (store article) → Mailchimp (create campaign) → Email QA (Slack) → Send
-```
-
-### 3. Build the Automation
-
-| Step | Tool | Action |
-|------|------|--------|
-| **Trigger** | Zapier | New Google Docs in “Newsletter” folder |
-| **Store** | Airtable | Append record to “Articles” table |
-| **Create Campaign** | Mailchimp | Create campaign with subject “Weekly Update – 2023‑02‑15” |
-| **QA Notification** | Slack | Post preview link to #qa channel |
-| **Approval** | Slack Reaction | Wait for ✅ reaction; if ❌, halt |
-| **Send** | Mailchimp | Schedule send at 10 AM |
-
-*Tip:* Use the “Delay Until” action to ensure the QA team has 3 hrs to review.
-
-### 4. Test & Iterate
-
-- Run a dry‑run with a test article.
-- Verify timestamps, subject line formatting, and Slack messages.
-- Adjust the delay if the QA team reports needing more time.
-
-### 5. Deploy
-
-- Save the Zap, name it “Weekly Newsletter Automator.”
-- Set the status to “On.”
-
-### 6. Value to Client
-
-- **Time saved:** 1.5 hrs → 0 hrs (no manual upload).
-- **Error reduction:** Automated formatting ensures consistency.
-- **Transparency:** Slack notifications provide audit trail.
-
----
-
-## Monetization Ideas
-
-| Hustle | Typical Rate | How to Charge |
-|--------|--------------|---------------|
-| **Workflow Audits** | $300–$500 (one‑time) | Flat fee for a 2‑hour audit + deliverable |
-| **Custom Automations** | $50–$200/hr | Hourly consulting or a project‑based quote |
-| **SaaS‑Like Tools** | $20–$80/month | Create a niche bot, host it, sell access |
-| **Template Packages** | $30–$100 | Sell Airtable or Zapier templates on Gumroad |
-| **Support Plans** | $25/month | Ongoing monitoring and updates for a client’s pipelines |
-
-**Example:** A small e‑commerce store pays me $650 for a Zapier chain that pulls orders from Shopify, creates invoices in Xero, and posts a Slack message to the accounting team. I bill them bi‑weekly; the automation keeps the workflow clean, and I can focus on adding new Zaps for other clients.
-
----
-
-## Earnings Snapshot (Year‑Round)
-
-| Activity | Hours/month | Rate | Gross |
-|----------|-------------|------|-------|
-| Workflow Audits | 2 | $400 | $800 |
-| Custom Automations | 10 | $75 | $750 |
-| SaaS Tool Subscriptions | 5 | $50 | $250 |
-| Total | 17 | – | **$1,800** |
-
-*Note:* You can stack these activities; many clients need both audits and ongoing automation maintenance.
-
----
-
-## Honest Limitation: The Maintenance Loop
-
-Every automation you build is a living thing. APIs change, authentication tokens expire, and your client’s needs evolve. Initial setup takes less than a day, but expect to dedicate 5–10 hrs per month to:
-
-- Updating credentials.
-- Tweaking triggers when data formats shift.
-- Adding new steps when a client adds a tool.
-
-If you’re working with many clients, this maintenance can become a bottleneck. Mitigate by:
-
-1. Choosing self‑hosted solutions (e.g., n8n) for tighter control.
-2. Writing clear documentation for each workflow.
-3. Setting up automated alerts for failed runs (Slack or email).
-
----
-
-## Getting Started Fast
-
-1. **Choose a niche** (e.g., e‑commerce, content marketing, real‑estate lead management).
-2. **Audit a simple process** you or a friend can help with.
-3. **Pick a tool** that fits the complexity (Zap
+The honest limitation is that automations are not set-and-forget. APIs change, third-party services update their authentication, and a single broken connection can stop a client's workflow. I spend roughly one hour per week across my client base checking logs and fixing small breaks. If you hate maintenance or want completely passive income, this model will frustrate you. The trade-off is that clients pay for reliability, not just the initial build, so the recurring revenue makes the upkeep worthwhile.
