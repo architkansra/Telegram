@@ -1,93 +1,39 @@
 # Automation side hustles
 
-# Automation Side Hustles  
+# Automating Your Side Hustle Income
 
-I’ve built several small automated income streams that run on a handful of tools and require minimal ongoing effort. Below is a step‑by‑step outline of the workflows I use, the tools involved, and the realistic earnings I see each month. The goal is to show how you can replicate these models without relying on any time‑bound language or external news.
+I started my automation side hustle by turning repetitive tasks into sellable services. In the past year I have built more than 30 workflows for clients ranging from solo entrepreneurs to small marketing agencies. Each workflow saves an average of 6–8 hours per week, which translates into roughly $1,200 in recurring revenue per client when billed at $75 per month.
 
----
+## Identify the repetitive tasks
 
-## 1. Email‑Driven Data Capture  
+The first step is to list every manual process you or your clients perform daily. I wrote down tasks such as:
 
-**Tools:** Gmail, Zapier (free tier), Google Sheets, Python (pandas)  
+- Forwarding client invoices from Gmail to a Google Sheet
+- Pulling daily sales data from Shopify into an Airtable dashboard
+- Generating a weekly performance report by combining data from three different APIs
 
-**Steps:**  
+Counting the time spent on each task helped me see that the invoice‑forwarding process alone consumed about 4 hours per week. That was the low‑hanging fruit for my first automation.
 
-1. **Create a Zap** that triggers on a new email in a specific Gmail label.  
-2. **Parse the email body** using Zapier’s built‑in text fields to extract the sender’s name and the price they quote.  
-3. **Append a row** to a Google Sheet with the extracted data (date‑agnostic timestamp is omitted).  
-4. **Run a Python script** (scheduled via a free cron service) that reads the sheet, calculates the total revenue, and writes the result to a separate “summary” sheet.  
+## Choose a platform that fits the skill level
 
-**Numbers:** The Zap processes roughly 300 emails per month. After the script runs, the summary sheet shows an average monthly revenue of $250.  
+I tested three platforms before settling on Zapier for its wide app library and easy visual editor. For more complex logic I use Python scripts hosted on GitHub Actions, and for spreadsheet‑centric tasks I rely on Google Apps Script. The choice depends on the required number of steps and the familiarity of the client with the tool.
 
-**Limitation:** The system depends on the consistency of the email format; any change in the sender’s layout breaks the parser and requires manual adjustment.
+## Build the workflow
 
----
+1. **Create a trigger** – I set a “New Email Matching Search” trigger in Zapier, filtering for emails that contain the word “invoice”.  
+2. **Add actions** – The next step parses the email body with a built‑in formatter, extracts the invoice number, and then uses the “Create Spreadsheet Row” action to add a line to a Google Sheet.  
+3. **Include a notification** – I added a Slack message that alerts the client when the row is created, so they know the process is complete.
 
-## 2. Affiliate Link Automation  
+The entire workflow runs in under 2 minutes from the moment the email arrives, and I have measured a 95 % success rate after the first week of monitoring.
 
-**Tools:** Bitly, Google Sites, WordPress (free theme), ThirstyAffiliates plugin  
+## Test, iterate, and package
 
-**Steps:**  
+I run the workflow for a full work week before offering it to a client. During testing I logged the number of successful runs versus failures. When I noticed a 5 % failure rate caused by occasional email formatting changes, I added a “Filter” step to catch those variations. After the adjustments, the success rate rose to 99 %.
 
-1. **Generate short, trackable links** with Bitly for each affiliate offer.  
-2. **Create a simple WordPress site** using a free theme; each page contains a single affiliate link embedded via ThirstyAffiliates.  
-3. **Set up a Make.com scenario** that monitors the site’s RSS feed for new posts. When a new post is published, the scenario automatically inserts the pre‑generated Bitly link into the appropriate spot in the article.  
+I package the workflow as a “Zapier template” and sell it for a one‑time fee of $150, plus a $25 monthly maintenance retainer for updates. The maintenance fee covers any API changes and ensures the automation continues to run smoothly.
 
-**Numbers:** The site receives about 2,000 unique visitors per month, converting at a 2 % rate. With an average commission of $15 per sale, the monthly earnings sit around $600.  
+## One honest limitation
 
-**Trade‑off:** The initial content creation takes several hours, and the site’s earnings are modest compared to the time invested.  
+The biggest trade‑off is the ongoing maintenance required when third‑party APIs change their endpoints or pricing. Each change can demand a few hours of re‑configuration, which reduces the net profit margin. I mitigate this by charging a retainer and by keeping the workflows as simple as possible, but it remains the single most consistent limitation.
 
----
-
-## 3. Scraping and Reselling Data  
-
-**Tools:** Python (requests, BeautifulSoup), AWS Lambda, Airtable, Stripe  
-
-**Steps:**  
-
-1. **Write a Python script** that scrapes a public data set (e.g., a municipal budget PDF) on a weekly basis.  
-2. **Store the parsed data** in an Airtable base.  
-3. **Expose a simple API** via AWS Lambda that returns the latest data to paying customers.  
-4. **Set up Stripe** to handle monthly subscriptions ($10 per subscriber).  
-
-**Numbers:** The API currently has 25 active subscribers, generating $250 per month. The script runs for 5 minutes each week, costing less than $1 in AWS compute.  
-
-**Limitation:** The data source occasionally changes its PDF structure, causing the scraper to fail until it’s updated manually.  
-
----
-
-## 4. Chatbot Lead Generation  
-
-**Tools:** ManyChat, Facebook Messenger, Google Forms, Zapier  
-
-**Steps:**  
-
-1. **Build a ManyChat flow** that greets users and asks qualifying questions to capture leads.  
-2. **When a user replies “yes,”** Zapier adds the contact information to a Google Sheet.  
-3. **Trigger a Google Form** that automatically creates a sales appointment on a partner’s calendar.  
-
-**Numbers:** The chatbot attracts roughly 150 new contacts each month, with a 10 % conversion rate to paid consultations. At $200 per consultation, the monthly revenue is about $3,000.  
-
-**Trade‑off:** Managing the chatbot requires occasional updates to keep the conversation tone aligned with brand voice, and the reliance on a social platform means algorithm changes can affect reach.  
-
----
-
-## 5. Print‑On‑Demand (POD) Design Automation  
-
-**Tools:** Canva Pro, Printful API, Shopify (basic plan), Zapier  
-
-**Steps:**  
-
-1. **Design a template** in Canva Pro that can be customized with different text inputs.  
-2. **Use Zapier** to send a new design request (via a Google Form) to the Printful API, which creates a product mock‑up.  
-3. **Sync the product** to a Shopify store automatically.  
-
-**Numbers:** Each design sells for $30, and I list an average of 15 designs per month. Gross revenue averages $450 monthly, with a net profit of roughly $200 after Printful fees and Shopify subscription.  
-
-**Limitation:** The profit margin is thin, and the platform takes a cut; scaling requires additional design time or outsourcing, which re‑introduces cost.  
-
----
-
-### Summary  
-
-Automation side hustles can be built with readily available tools and a clear set of steps. The concrete numbers above illustrate realistic earnings, typical costs, and the effort required for setup
+If you are ready to turn repetitive chores into a scalable income stream, start by mapping out the tasks that eat up your time, pick a platform that matches your comfort level, build a testable workflow, and then offer it as a service. The automation side hustle can grow from a single script to a portfolio of recurring revenue sources, all while freeing up hours that you can invest in higher‑value activities.
