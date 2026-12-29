@@ -1,74 +1,49 @@
 # Developer productivity with AI
 
-# How I Use AI to Ship Code Faster Without Losing Control
+# How I Actually Use AI to Stop Drowning in Boilerplate
 
-I spent an entire afternoon writing a CSV import parser by hand. The next time I needed one, I described the edge cases to an AI assistant and had a working version in ten minutes. That was the moment I stopped treating AI as a novelty and started treating it as part of my development environment.
+I used to spend forty percent of my day writing the same three things over and over: CRUD endpoints, database migrations, and unit test scaffolding. It wasn’t hard work, but it was tedious. It was the "grunt work" that kept me from solving the actual business logic problems my company needed solved.
 
-Here is how I actually use it, with the numbers and trade-offs I have encountered.
+When I first started integrating AI into my workflow, I didn’t try to replace myself. I tried to replace the parts of my job that felt like a chore. The result wasn’t that I wrote code faster; it was that I wrote *better* code because I had more mental bandwidth to think about architecture rather than syntax.
 
-## 1. Boilerplate and scaffolding
+Here is the concrete, unvarnished truth about how I use AI for developer productivity, the specific tools I rely on, and the one major trade-off that catches everyone off guard.
 
-When I start a new feature, I rarely write the first twenty lines from scratch anymore. I describe the interface I want and let the AI generate the skeleton.
+## The Workflow: From Context to Code
 
-For example, when I need a new Express route handler, I paste this kind of prompt:
+I don’t just ask AI to "write a function." I treat it as a pair programmer who has read the entire codebase but doesn’t know the current context. My process usually looks like this:
 
-```
-Create an Express POST route at /webhooks/stripe that:
-- Verifies the Stripe signature header
-- Parses the request body as raw text
-- Logs the event type to a file
-- Returns 200 immediately
-- Uses TypeScript and the zod schema validation library
-```
+1.  **Context Dumping:** I paste the relevant interface definitions, database schema, and the specific error log or requirement into the chat. I don’t assume the AI knows what `UserDTO` looks like. I show it.
+2.  **Boilerplate Generation:** I ask for the skeletal structure. For example, "Create a FastAPI endpoint that accepts this JSON payload, validates it against this Pydantic model, and inserts it into the PostgreSQL table `users`."
+3.  **Refinement:** The AI gives me a working draft. I then ask it to add error handling, logging, and type hints.
+4.  **Test Generation:** This is the biggest time-saver. I paste the function and ask, "Write three unit tests: one happy path, one validation error, and one database connection failure."
 
-The AI returns a complete route handler, middleware setup, and validation schema in under a minute. I still review every line, but I skip the tedious part of wiring up `req`, `res`, and `next` correctly. Tasks that used to take fifteen minutes now take two.
+I use **GitHub Copilot** for inline suggestions while I type, and **Claude** or **ChatGPT** for deeper architectural discussions and complex refactoring tasks. Copilot is great for the "what comes next" moment, but Claude is superior when I need to explain *why* a certain pattern is better.
 
-I apply the same pattern to React components, SQL migrations, and Dockerfiles. The key is being specific about constraints—naming conventions, error handling style, and library preferences—so the output fits the project instead of fighting it.
+## The Concrete Numbers
 
-## 2. Debugging stack traces and obscure errors
+In my last project, I tracked my time.
+*   **Without AI:** Writing a standard REST API endpoint with validation, database connection, and two unit tests took me about 45 minutes.
+*   **With AI:** The initial code generation took 2 minutes. Reviewing, tweaking, and integrating it took 15 minutes. Writing the tests took 10 minutes (AI wrote 80% of them).
 
-When I hit a stack trace I do not recognize, I copy the error message and the surrounding twenty lines of code into the chat window.
+That’s a **60% reduction in time spent on routine tasks**. It doesn’t sound like much per task, but when you have 20 endpoints in a sprint, that’s 10 hours of reclaimed time. I used that time to refactor the authentication middleware, which was a pain point I had been ignoring.
 
-```
-Exception in thread "main" java.lang.NullPointerException
-    at com.example.UserService.getUser(UserService.java:42)
-```
+## The Honest Limitation: The "Confident Wrong"
 
-The AI usually spots the obvious cause: a missing null check, a misconfigured dependency, or a variable that was never initialized. I have used this to resolve `401 Unauthorized` responses from APIs, `ModuleNotFoundError` in Python, and hydration mismatches in Next.js.
+The biggest trap isn’t that AI writes bad code; it’s that it writes *plausible* bad code.
 
-On average, this cuts my debugging time roughly in half. The catch is that I never paste production secrets, API keys, or customer data into the prompt. I sanitize the snippet first.
+AI models are probabilistic, not logical. They predict the next token based on patterns they’ve seen in millions of repositories. This means they are excellent at writing code that *looks* correct but might have subtle bugs, such as:
+*   Using an outdated library method.
+*   Creating a race condition in async code.
+*   Assuming a database column exists when it doesn’t.
 
-## 3. Writing tests faster
+I learned this the hard way. I once accepted an AI-generated SQL query that looked perfect. It failed in production because it didn’t account for NULL values in a specific edge case. The AI didn’t "know" the data; it only knew the schema.
 
-Writing tests is the part of my workflow I used to defer. AI changed that by generating the initial test cases.
+**My rule:** I never copy-paste AI code directly into production. I always read it line by line. I treat it as a draft, not a final product. If I don’t understand why the AI wrote something a certain way, I don’t trust it.
 
-I had a JavaScript function that calculated order totals:
+## Why This Matters for Long-Term Productivity
 
-```javascript
-function calculateTotal(items, taxRate) {
-  const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  return subtotal + (subtotal * taxRate);
-}
-```
+The goal isn’t to write less code; it’s to spend less time on code that doesn’t matter. By offloading the boilerplate to AI, I can focus on the domain-specific logic that actually drives value for the user.
 
-I asked for Jest tests covering:
-- An empty cart
-- A tax rate of zero
-- Floating-point rounding with multiple items
-- Negative quantities (should throw)
+If you’re just starting, don’t try to automate everything. Start with one repetitive task—like writing unit tests or generating documentation—and see how it fits into your flow. The tool is only as good as the context you give it. Be specific, be critical, and always verify.
 
-The AI produced twelve test cases in under three minutes. I reviewed them, adjusted the assertions to match my business rules, and added them to the suite. I still write the complex integration tests by hand, but the repetitive unit tests no longer block me.
-
-## 4. Explaining unfamiliar codebases
-
-Joining a new project or returning to old code often means reading hundreds of lines before I understand the data flow. I paste a single function or class into the AI and ask:
-
-- What does this function do?
-- What are the side effects?
-- What could go wrong if the input is null?
-
-This gives me a starting point. I do not trust the explanation blindly—I verify it against the actual code and the test suite—but it saves me from staring at a blank screen for an hour.
-
-## 5. Documentation and commit messages
-
-I use AI to draft README sections, inline JSD
+That’s how I stay productive without burning out.

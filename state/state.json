@@ -50,11 +50,11 @@
   "last_commit": "d5ae0a780a8f190326a0da8a3d024423a501e0d9",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "A WhatsApp bot that turns voice memos into Stripe payment links for freelance ha",
+    "topic": "An AI agent that monitors Craigslist free listings in your city, drafts pickup m",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -134,7 +134,8 @@
     "trending-tool-blood-browser-a-headless-browser-written-from-": 1798503123.8467898,
     "how-small-ngos-are-using-ai-funding-to-solve-big-social-prob": 1798503272.2654378,
     "how-to-price-a-notion-template-bundle-for-freelancers-using-": 1798503476.2806306,
-    "a-whatsapp-bot-that-turns-voice-memos-into-stripe-payment-li": 1798504403.2978647
+    "a-whatsapp-bot-that-turns-voice-memos-into-stripe-payment-li": 1798504403.2978647,
+    "an-ai-agent-that-monitors-craigslist-free-listings-in-your-c": 1798504695.6283278
   },
   "warmup": {
     "last_run": "2026-12-29 00:18",
