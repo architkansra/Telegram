@@ -1,42 +1,61 @@
 # Earning motivation design
 
-# Designing Pinterest Pins That Sustain Earning Motivation
+# Designing Pinterest Pins That Motivate People to Earn Online
 
-I design Pinterest pins for automated online-earning systems, and I have learned that motivation is a visual problem before it is a copywriting problem. A pin can generate thousands of clicks, but if the design overpromises or under-delivers on credibility, the viewer closes the tab before they ever start the setup process.
+I design Pinterest pins for automated online-earning systems, and I’ve learned that motivation lives in the details—specific numbers, clean contrast, and a single clear action. A pretty pin gets repins. A motivation design gets clicks that turn into signups.
 
-Here is the framework I use.
+Here is the exact workflow I use, with the tools and numbers I rely on.
 
-## Start with the right canvas
+## The Canvas Setup
 
-Every pin I build starts at 1000 by 1500 pixels. That 2:3 aspect ratio is the standard for Pinterest search and home feed placement. I export as PNG at 72 DPI so the text stays sharp on mobile screens, where most earning-related pins get viewed.
+I start every pin at 1000 x 1500 pixels. That 2:3 ratio is the Pinterest standard, and it performs better than square or tall story formats in my accounts.
 
-I work in Canva Pro for brand consistency and Figma when I need pixel-perfect alignment across multiple pin variations.
+My layout rule is 60 percent imagery, 40 percent text. The bottom third of the pin always holds a button-shaped call-to-action. I do not crowd the edges; Pinterest truncates previews in the mobile feed, so anything within 40 pixels of the border risks getting cut off.
 
-## Build the visual hierarchy
+Tools I use:
+- **Canva Pro** for the brand kit and bulk template duplicates
+- **Figma** when I need custom vector icons or precise spacing
+- **Unsplash** and **Pexels** for lifestyle photography of home offices and work setups
 
-Earning motivation collapses when the viewer has to hunt for the point. I arrange every pin in three zones:
+## Color and Typography Hierarchy
 
-1. **Top 40 percent:** The headline. I use one bold, sans-serif font at roughly 60 to 80 points. The copy names a specific outcome, not a vague wish. "Earn $47 per day" outperforms "make passive income" every time because it gives the brain a concrete number to visualize.
-2. **Middle 40 percent:** One proof element. I use a cropped screenshot of a dashboard, a payment notification, or a checklist with sensitive details blurred. Stock photos of laptops on beaches perform worse than interface screenshots because they feel like advertising, not evidence.
-3. **Bottom 20 percent:** The call-to-action. I place a high-contrast button shape with three to five words of action text. Green and orange tend to stand out against dark backgrounds, but the exact color matters less than the contrast ratio against the pin’s background.
+I stick to a dark background with one high-contrast accent. My default background is deep navy (#0F172A) or forest green (#14532D). The accent color for buttons and key numbers is yellow (#FACC15) or orange (#F97316).
 
-## Limit fonts and colors
+Typography stack:
+- **Headline:** Montserrat Bold, 72 to 90 points, all caps, white
+- **Subhead:** Inter Regular, 36 to 42 points, light gray (#E2E8F0)
+- **CTA button:** Montserrat SemiBold, 48 points, white text on the accent color
 
-I never use more than two font families per pin. One for the headline, one for supporting text. Too many typefaces create visual noise that signals untrustworthiness.
+I never use more than two fonts on a single pin. More than that creates visual noise, and visual noise kills motivation.
 
-For color, I stick to a dark background with a single accent color for the CTA. Dark backgrounds reduce eye strain during scrolling and make green or yellow accents pop without looking juvenile.
+## The Copy Formula
 
-## One honest limitation
+My headline follows a pattern I repeat across every campaign:
 
-A well-designed pin can motivate someone to click, but it cannot compensate for a complicated setup process. I have seen high-CTR pins send traffic to offers where the onboarding required more than three steps, and most of those visitors never completed registration. Design gets attention; it does not remove friction from the product itself.
+**[Specific result] in [specific process]**
 
-## The checklist I use before publishing
+Examples I have tested:
+- "Earn While You Sleep: The 3-Step Dashboard Setup"
+- "Automated Earnings: 2 Tools, 1 Daily Routine"
+- "Passive Income Design: What the Setup Actually Looks Like"
 
-- Canvas is 1000 x 1500 pixels
-- Headline occupies the top third and contains a specific number
-- Only one proof image or screenshot appears in the center
-- CTA button sits in the bottom quarter with strong contrast
-- No more than two fonts total
-- Exported as PNG
+I avoid vague phrases like "make money fast" or "secret system." Specificity builds trust. I also include one hard number in the visual—either a dollar amount, a step count, or a tool count—because the brain latches onto digits faster than adjectives.
 
-When I follow these constraints, the pins attract viewers who are ready to act rather than just dream about earning.
+The button copy is always a verb plus outcome: "Start Setup," "View Dashboard," or "Get the System."
+
+## Batch Production and Testing
+
+I design pins in batches of ten. I duplicate the master template, swap the background image, change the headline, and alter the accent color on half of them. Then I publish five to one board and five to another.
+
+I track outbound clicks and save rates for at least two weeks before declaring a winner. Usually, the pin with the yellow button and a lifestyle image of a clean desk outperforms the one with abstract graphics by roughly 40 percent.
+
+## One Honest Limitation
+
+Motivation design gets people to click, but it does not keep them in the funnel. If the landing page loads slowly or asks for too much information up front, the best pin in the world will not convert. I treat the pin as the first 10 seconds of a longer conversation, not the destination.
+
+## Final Checklist Before Publishing
+
+- Image is 1000 x 1500 px
+- Headline fits on two lines maximum
+- One specific number appears in the visual
+- CTA
