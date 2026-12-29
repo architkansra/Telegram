@@ -22,7 +22,7 @@
   "last_run": {
     "report": 1797733484.4035747,
     "social": 1798496852.8972752,
-    "article": 1798489987.9781997,
+    "article": 1798504952.2628124,
     "devto": 1798495427.1882043,
     "bluesky": 1798495427.1882043,
     "hashnode": 1798498118.2586405,
@@ -47,7 +47,7 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798483110.749613
   },
-  "last_commit": "d5ae0a780a8f190326a0da8a3d024423a501e0d9",
+  "last_commit": "afb1e7b0b816e1c0a25933f4128641efe1c7ac7d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "An AI agent that monitors Craigslist free listings in your city, drafts pickup m",
@@ -243,8 +243,6 @@
       "537403ed0237d1b9"
     ],
     "article": [
-      "c67bca3892801229",
-      "9a6a4504ce4dd8b7",
       "61aff9404225b2b2",
       "fdd3618ffc432432",
       "d2ce7b53bf35a290",
@@ -262,7 +260,9 @@
       "2c5f3eac063a7205",
       "2a144690d96e4fa1",
       "f953858de95c25b1",
-      "f84f151f59950b93"
+      "f84f151f59950b93",
+      "c55218ef7d2b7a58",
+      "7374f751ef79af30"
     ],
     "social": [
       "6c521ef2ac985d63",
@@ -381,28 +381,21 @@
     "telegram_channel": []
   },
   "today": {
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "counts": {
-      "article": 4,
-      "social": 4,
-      "pinterest": 1,
-      "medium": 1,
-      "telegraph": 1,
-      "stars_paid_media": 1,
-      "decepticon": 1,
-      "mastodon": 1
+      "article": 1
     },
     "posted": {
-      "article": 4
+      "article": 1
     },
     "failed": {},
     "draft": {},
     "last_link": {},
     "last_result_ts": {
-      "article": "2026-12-28T20:33:07Z"
+      "article": "2026-12-29T00:42:31Z"
     }
   },
-  "heartbeat": 1798502046.011245,
+  "heartbeat": 1798504857.6679652,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798426422.2390897,
