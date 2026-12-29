@@ -1,32 +1,3 @@
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 1/30, queue total 1, bank total 0", "ts": "2026-12-29T18:02:35Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 18 bade-budget", "ts": "2026-12-29T18:02:43Z"}
-{"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-29T18:02:48Z"}
-{"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-29T18:02:51Z"}
-{"type": "anything_api", "id": "youtube:search", "work": "youtube:search", "detail": "fail: no results for these args (none of the 2 items has a picked field (id=videoRenderer.videoId, title=v", "ts": "2026-12-29T18:03:05Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "27 sources, 1 naye videos ready, kind={'youtube': 1, 'kick': 0, 'manual': 18, 'twitch': 1}, searches=1", "ts": "2026-12-29T18:03:05Z"}
-{"type": "anything_api", "id": "youtube:search", "work": "youtube:search", "detail": "fail: no results for these args (none of the 2 items has a picked field (id=videoRenderer.videoId, title=v", "ts": "2026-12-29T18:05:03Z"}
-{"type": "ig_verify_ok", "id": "ig_poster", "work": "ig_poster", "detail": "@reelbazaar.clips verified", "ts": "2026-12-29T18:05:05Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-29T18:05:11Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-29T18:05:11Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-29T18:05:11Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-29T18:05:11Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T18:07:04Z"}
-{"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; embed-video-dl https://skills.sh/bearmancer/skills/e", "ts": "2026-12-29T18:10:10Z"}
-{"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; embed-video-dl https://skills.sh/bearmancer/skills/e", "ts": "2026-12-29T18:11:09Z"}
-{"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; embed-video-dl https://skills.sh/bearmancer/skills/e", "ts": "2026-12-29T18:11:10Z"}
-{"type": "runs", "id": "tick budget se kata (420s): article — 299s retry backoff", "work": "tick budget se kata (420s): article — 299s retry backoff", "detail": "", "ts": "2026-12-29T18:12:11Z"}
-{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: Math’s ‘grand unified theory’ may be partly solved", "ts": "2026-12-29T18:12:11Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T18:12:41Z"}
-{"type": "offline_brain_used", "id": "extractive_brain", "work": "extractive_brain", "detail": "neural offline layers fail - extractive (TF-IDF) brain ne bacha liya", "ts": "2026-12-29T18:19:06Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-29T18:19:06Z"}
-{"type": "gate_reject", "id": "mastodon", "work": "mastodon", "detail": "final gate reject (topic: Math’s ‘grand unified theory’ may be partly solved thanks to) - post BLOCK", "ts": "2026-12-29T18:19:06Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Math’s ‘grand unified theory’ may be partly solved", "ts": "2026-12-29T18:19:06Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Math’s ‘grand unified theory’ may be partly solved", "ts": "2026-12-29T18:19:06Z"}
-{"type": "gate_bridge", "id": "mastodon", "work": "mastodon", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-29T18:19:06Z"}
-{"type": "campaign_start", "id": "mastodon", "work": "mastodon", "detail": "topic: Niels Provos on bcrypt, honeypots, AI agents, and  - 6h window, sab content works isko use karenge", "ts": "2026-12-29T18:19:06Z"}
-{"type": "runs", "id": "tick budget se kata (420s): mastodon — 299s retry backoff", "work": "tick budget se kata (420s): mastodon — 299s retry backoff", "detail": "", "ts": "2026-12-29T18:19:11Z"}
-{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: Niels Provos on bcrypt, honeypots, AI agents, and ", "ts": "2026-12-29T18:19:11Z"}
-{"type": "offline_brain_used", "id": "extractive_brain", "work": "extractive_brain", "detail": "neural offline layers fail - extractive (TF-IDF) brain ne bacha liya", "ts": "2026-12-29T18:20:15Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T18:20:39Z"}
 {"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (545 -> 540 chars)", "ts": "2026-12-29T18:20:39Z"}
 {"type": "gate_reject", "id": "nostr", "work": "nostr", "detail": "final gate reject (topic: Niels Provos on bcrypt, honeypots, AI agents, and imagining ) - post BLOCK", "ts": "2026-12-29T18:20:39Z"}
@@ -316,14 +287,14 @@
 {"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: Anthropic removes Claude feature that silently sca - 6h window, sab content works isko use karenge", "ts": "2026-12-29T20:47:41Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 3/30, queue total 1, bank total 0", "ts": "2026-12-29T20:49:17Z"}
 {"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 17 bade-budget", "ts": "2026-12-29T20:49:25Z"}
-{"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST-FALLBACK-DM \u2192 chat -1005736439307: 5 campaigns", "ts": "2026-12-29T20:49:28.035847+00:00"}
 {"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest fallback lane se bheja (5 campaigns)", "ts": "2026-12-29T20:49:28Z"}
-{"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST \u2192 chat -1005736439307: 5 campaigns", "ts": "2026-12-29T20:49:28.799096+00:00"}
-{"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST-FALLBACK-DM \u2192 chat -1005736439307: 5 campaigns", "ts": "2026-12-29T20:49:29.729506+00:00"}
+{"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST-FALLBACK-DM → chat -1005736439307: 5 campaigns", "ts": "2026-12-29T20:49:28.035847+00:00"}
+{"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST → chat -1005736439307: 5 campaigns", "ts": "2026-12-29T20:49:28.799096+00:00"}
 {"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest fallback lane se bheja (5 campaigns)", "ts": "2026-12-29T20:49:29Z"}
-{"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST-FALLBACK-DM \u2192 chat -1005736439307: 4 campaigns", "ts": "2026-12-29T20:49:30.624475+00:00"}
+{"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST-FALLBACK-DM → chat -1005736439307: 5 campaigns", "ts": "2026-12-29T20:49:29.729506+00:00"}
 {"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest fallback lane se bheja (4 campaigns)", "ts": "2026-12-29T20:49:30Z"}
 {"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest bheja → chat -1005736439307: 19 campaigns", "ts": "2026-12-29T20:49:30Z"}
+{"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST-FALLBACK-DM → chat -1005736439307: 4 campaigns", "ts": "2026-12-29T20:49:30.624475+00:00"}
 {"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-29T20:49:35Z"}
 {"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-29T20:49:38Z"}
 {"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "27 sources, 1 naye videos ready, kind={'youtube': 1, 'kick': 0, 'manual': 18, 'twitch': 1}, searches=1", "ts": "2026-12-29T20:49:50Z"}
@@ -331,7 +302,6 @@
 {"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; embed-video-dl https://skills.sh/bearmancer/skills/e", "ts": "2026-12-29T20:50:30Z"}
 {"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; embed-video-dl https://skills.sh/bearmancer/skills/e", "ts": "2026-12-29T20:50:31Z"}
 {"type": "ig_verify_ok", "id": "ig_poster", "work": "ig_poster", "detail": "@reelbazaar.clips verified", "ts": "2026-12-29T20:50:34Z"}
-{"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; embed-video-dl https://skills.sh/bearmancer/skills/e", "ts": "2026-12-29T20:50:35Z"}
 {"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; embed-video-dl https://skills.sh/bearmancer/skills/e", "ts": "2026-12-29T20:50:35Z"}
 {"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; embed-video-dl https://skills.sh/bearmancer/skills/e", "ts": "2026-12-29T20:50:36Z"}
 {"type": "ready_queue_pop", "id": "telegraph", "work": "telegraph", "detail": "pre-gated content instant publish (zero brains wait): AI, energy and trade: the three forces that will s", "ts": "2026-12-29T20:50:38Z"}
@@ -397,4 +367,34 @@
 {"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agents tee design", "ts": "2026-12-29T21:07:06Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T21:07:25Z"}
 {"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Earning motivation design", "ts": "2026-12-29T21:07:25Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T21:07:52Z"}
+{"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agents tee design", "ts": "2026-12-29T21:07:52Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T21:08:46Z"}
+{"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Earning motivation design", "ts": "2026-12-29T21:08:46Z"}
+{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: once upon a time in hollywood - 6h window, sab content works isko use karenge", "ts": "2026-12-29T21:08:50Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T21:09:16Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T21:13:26Z"}
+{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI workflows", "ts": "2026-12-29T21:13:26Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T21:14:00Z"}
+{"type": "survival_bake_reject", "id": "telegraph", "work": "telegraph", "detail": "hard-gate fail: cut-off lagta hai - sentence adhura khatam hua, poora content remake karo", "ts": "2026-12-29T21:14:00Z"}
+{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: once upon a time in hollywood", "ts": "2026-12-29T21:14:00Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T21:14:26Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T21:14:44Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3578 -> 3229 chars)", "ts": "2026-12-29T21:14:44Z"}
+{"type": "gate_reject", "id": "wordpress", "work": "wordpress", "detail": "final gate reject (topic: once upon a time in hollywood) - post BLOCK", "ts": "2026-12-29T21:14:44Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: once upon a time in hollywood", "ts": "2026-12-29T21:14:44Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): once upon a time in hollywood", "ts": "2026-12-29T21:14:44Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T21:15:10Z"}
+{"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Agent pipelines", "ts": "2026-12-29T21:15:10Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T21:15:37Z"}
+{"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Creator economy", "ts": "2026-12-29T21:15:37Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T21:16:04Z"}
+{"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Creator economy", "ts": "2026-12-29T21:16:04Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T21:16:32Z"}
+{"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Agent pipelines", "ts": "2026-12-29T21:16:32Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T21:17:31Z"}
+{"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Creator economy", "ts": "2026-12-29T21:17:31Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T21:18:01Z"}
+{"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Creator economy", "ts": "2026-12-29T21:18:01Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 20/40, queue total 6, bank total 5", "ts": "2026-12-29T21:19:05Z"}
 {"type": "poster_tick", "id": "telegraph", "work": "telegraph", "detail": "poster tick 1/6", "ts": "2026-12-29T21:19:36Z"}
