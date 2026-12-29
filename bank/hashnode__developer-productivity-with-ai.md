@@ -1,51 +1,49 @@
 # Developer productivity with AI
 
-# The Quiet Revolution: How AI Became My Co-Pilot, Not My Replacement
+# How I Use AI to Ship Code Faster Without Losing Control
 
-I used to think of coding as a solitary act of precision. You write a function, you test it, you fix the bug. It was clean, logical, and entirely up to me. Then I started using AI not as a magic wand, but as a tedious pair of hands. The shift wasn’t about writing code faster; it was about spending less time on the parts of development that drain your soul and more time on the parts that actually matter.
+I used to spend hours writing the same boilerplate for every new API endpoint: validation schemas, error handlers, and repetitive database queries. Now I treat AI as a pair programmer who types fast but needs constant supervision. Here is the exact setup I use, the numbers I track, and the one trade-off I had to accept.
 
-Here is how I integrated AI into my workflow to boost productivity, the specific tools I rely on, and the one major trade-off that catches everyone off guard.
+## My tool stack
 
-### 1. The "Boilerplate" Batcher
+I run three tools in parallel, depending on where the code is going:
 
-The biggest time-sucker in any project is not the complex algorithm; it’s the setup. Authentication middleware, database connection strings, error handling wrappers, and API endpoint scaffolding. I used to spend hours setting up a new Express.js or Django project from scratch.
+- **GitHub Copilot** inside VS Code for inline autocomplete and chat-based explanations.
+- **Cursor** for large refactors across multiple files, because it can index an entire repository and suggest edits that span folders.
+- **Ollama** running a local code model when I am working on proprietary code that cannot leave my machine.
 
-Now, I use **GitHub Copilot** (or similar IDE-integrated AI) to generate the initial structure. I don’t just accept the first suggestion; I prompt it with context. For example, instead of letting it auto-generate a generic user model, I’ll type:
+None of these replace my editor. They sit inside it.
 
-> "Create a PostgreSQL user model with fields for email, password hash, created_at, and a method to check if the account is active. Use TypeScript interfaces."
+## A concrete example: building a form handler
 
-It generates the code in seconds. I review it for logic errors, adjust the imports, and move on. This isn’t about letting the AI write the whole app; it’s about removing the friction of starting. I save roughly 2–3 hours per new project on setup alone.
+Last month I needed a React form that submitted to a REST API, validated fields client-side, and displayed inline errors. Without AI, I would copy an old component, strip out irrelevant logic, and rewrite the rest. That used to take about 45 minutes.
 
-### 2. Explaining the "Black Box"
+With Copilot, I wrote the component skeleton and the API URL, then prompted: "Add Zod validation for email and password, handle loading and error states, and show a toast on success." The first draft was 80% correct. I fixed two things:
 
-We’ve all been there: you inherit a codebase written by someone who left six months ago. The comments are sparse, and the logic is opaque. Before AI, I’d spend hours tracing execution paths or searching Stack Overflow for similar patterns.
+1. The validation schema used `.email()` but did not trim whitespace first.
+2. The error handler assumed every API error had a `message` field; some returned a plain string.
 
-Now, I highlight a confusing block of code and ask the AI:
+Total time: 12 minutes. I then wrote three unit tests by asking the AI to generate cases for missing fields, invalid email, and server 500 responses. It produced them in under two minutes. I ran them, fixed one false positive, and committed.
 
-> "Explain what this function does step-by-step. What are the edge cases?"
+That workflow saved roughly 30 minutes on a single feature. Across a week, that is two to three hours reclaimed for architecture and debugging instead of typing.
 
-The AI doesn’t just translate the code; it often identifies potential bugs or inefficient loops that I missed. I treat the AI’s explanation as a first draft of documentation. I then verify it against the actual runtime behavior. This turns a 4-hour debugging session into a 30-minute review.
+## How I use AI for debugging
 
-### 3. Test Generation: The Unsexy Hero
+When I hit a stack trace I do not recognize, I paste the error and the surrounding function into the chat. I ask it to list the most likely causes, not to rewrite the code. It once pointed out that a Python script was crashing because a CSV file had a BOM character in the first header—a detail I would have missed scanning the trace manually.
 
-Writing unit tests is often the first thing developers cut when deadlines loom. But without tests, refactoring becomes a gamble. I use AI to generate test cases for my functions. I’ll paste a function and ask:
+I never paste API keys, database credentials, or customer data into the chat window. If the snippet contains secrets, I sanitize it first or use the local Ollama model so nothing leaves my machine.
 
-> "Generate Jest tests for this function. Include happy path, null input, and invalid type scenarios."
+## The honest trade-off
 
-The AI produces a comprehensive test suite. I don’t just copy-paste; I read through them to ensure the AI understood the business logic. Often, it catches edge cases I hadn’t considered, like empty arrays or negative numbers. This has increased my code coverage from ~40% to ~85% without the usual pain.
+There is one cost I did not expect: my debugging intuition got rusty. For a few weeks, I caught myself pasting every error into AI before reading the stack trace myself. I stopped noticing patterns, like the difference between a timeout and a null reference, because I was outsourcing the pattern recognition.
 
-### The Tool Stack
+I fixed it with a rule: I must read the full error message and attempt one manual fix before I open the chat window. AI is a force multiplier for understanding, not a substitute for it.
 
-*   **IDE Integration:** GitHub Copilot or Cursor. The key is keeping the AI in the same context as your code.
-*   **Documentation:** Notion AI or Obsidian’s AI plugins for summarizing long technical docs.
-*   **Code Review:** I use AI to pre-review my own code before sending it to a human peer. It catches syntax errors and style inconsistencies.
+## Rules I follow
 
-### The Honest Trade-Off: The "Illusion of Competence"
+- Treat AI output as untrusted code until it passes my test suite.
+- Never commit AI-generated code without reading it line by line.
+- Use local models for anything behind an NDA or containing credentials.
+- Keep the context window small; paste the relevant function, not the entire file.
 
-Here’s the catch: AI makes you feel like you’re moving fast, but it can mask a lack of deep understanding. When I rely too heavily on AI to generate complex logic, I sometimes struggle to debug it when it breaks in production. The AI wrote code that *looks* correct, but it might not handle a specific edge case in our unique data structure.
-
-My rule now: **AI writes the draft; I write the truth.** I never deploy code I can’t explain line-by-line. If I can’t explain why the AI chose a certain algorithm, I rewrite it myself. This ensures that while I’m faster, I’m still the architect, not just the editor.
-
-### Final Thought
-
-AI didn’t replace my need to learn; it changed what I needed to learn. I spend less time memorizing syntax and more time understanding system architecture and business logic. The productivity gain isn’t just in speed; it’s in the mental energy I save by not fighting with boilerplate. That energy is where the real innovation happens.
+AI does not replace knowing how systems work. It replaces the typing. The thinking is still mine.
