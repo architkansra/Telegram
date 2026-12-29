@@ -1,59 +1,52 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: How I Run Workflows Without Paying a Monthly Fee
+# Zero-Cost Automation for Online Earnings
 
-I stopped paying for automation when my monthly bill reached $29 for a workflow that took five seconds to run. The task was simple: take a form submission, add a row to a spreadsheet, and send me a message. I rebuilt the same pipeline for zero dollars using tools I already had access to, and it has run unattended for months.
+I run my online earning pipeline on zero software budget. Not a trial. Not a freemium plan that expires after thirty days. Zero. Every piece of infrastructure that moves money, tracks clicks, and sends alerts runs on free tiers and open-source tools I can host myself or run on public schedules.
 
-Here is the exact stack I use, the steps I followed, and the one trade-off I accept.
+Here is the exact stack I use, how I wire it together, and the one trade-off you have to accept.
 
-## The tools I actually use
+## The zero-dollar stack
 
-I do not rely on a single paid SaaS platform. Instead, I combine free-tier services and self-hosted software so no single vendor can charge me later.
+I keep the stack small so nothing breaks silently.
 
-- **n8n** (self-hosted): A visual workflow engine. I run it on an old laptop at home using Docker. No subscription, no task limits, no credit card required.
-- **Google Apps Script**: Free with any Google account. I use it for lightweight triggers inside Google Sheets and Gmail.
-- **GitHub Actions**: Free for public repositories, and included in the free minute allowance for private ones. I use it for scheduled scripts that run on GitHub's servers, not mine.
-- **Telegram Bot API**: Completely free. I use it for notifications instead of paying for SMS or Slack's paid tiers.
-- **cron**: Built into Linux and macOS. I use it for local scripts that need to run on a schedule.
+*   **GitHub Actions** — 2,000 free minutes per month for scheduled jobs and scripts.
+*   **Make.com** — 1,000 free operations per month for routing data between apps.
+*   **Google Apps Script** — free serverless JavaScript that reads and writes to Google Sheets.
+*   **Google Sheets** — free database and dashboard for earnings logs.
+*   **Telegram Bot API** — free instant notifications when a payout lands or a link breaks.
+*   **Gmail** — free outbound email for follow-up sequences.
 
-## A complete workflow: form to spreadsheet to message
+Nothing on this list requires a credit card to start, and none of them have a hard expiration date on the free tier.
 
-This is the first automation I moved off a paid platform. It captures website form submissions, logs them, and alerts me.
+## A concrete workflow: affiliate payout tracking
 
-### Step 1: Run n8n locally
+I promote a few digital products and used to check vendor dashboards manually to see if commissions had cleared. Now the pipeline does it for me.
 
-I installed Docker on the laptop, then pulled and started n8n:
+**Step 1: Fetch the data**  
+I write a Google Apps Script that hits the vendor’s public payout endpoint, parses the JSON response, and pulls out three fields: transaction ID, amount, and status. If the status is "paid" and the transaction ID is not already in my sheet, the script flags it as new.
 
-```bash
-docker run -it --rm --name n8n -p 5678:5678 \
-  -v ~/.n8n:/home/node/.n8n \
-  n8nio/n8n
-```
+**Step 2: Route through Make**  
+The Apps Script sends a webhook to a Make scenario. Make checks whether the transaction ID exists in a Google Sheet row. If it does not, Make adds a new row with the date, amount, and source product.
 
-The workflow editor opens at `localhost:5678`. Because it is running on my own hardware, there are no execution limits.
+**Step 3: Notify instantly**  
+Make sends an HTTP request to the Telegram Bot API. My phone gets a message: "New payout: $47.00 from Product X. Logged in sheet."
 
-### Step 2: Build the workflow
+**Step 4: Schedule it**  
+Because Apps Script has its own triggers, I set it to run every six hours. I do not need a server. I do not pay for hosting.
 
-I created a new workflow with three nodes:
+## How I expand it without spending money
 
-1. **Webhook** – Generates a unique URL (for example, `https://my-domain.com/webhook/form-submit`). I point my website's contact form to this URL.
-2. **Google Sheets** – Appends a row to a spreadsheet. I authenticated using a Google service account, downloaded the JSON key, and shared the target spreadsheet with the service account's email address.
-3. **Telegram** – Sends me a message with the submission details. I created a bot through @BotFather, copied the API token, and pasted my chat ID into the node.
+Once the payout tracker is stable, I add layers using the same free tools.
 
-The entire build took about 45 minutes the first time. Subsequent workflows using the same nodes take under ten minutes.
+*   **Click tracking:** I replace long affiliate URLs with a custom redirect script hosted on GitHub Pages. Each click hits an Apps Script endpoint that logs the referrer and timestamp to a sheet before forwarding the user to the offer.
+*   **Email follow-up:** When a sheet row gets a "lead" tag, Make triggers Gmail to send a templated sequence. I cap it at 50 emails per day to stay inside Gmail’s free sending limits.
+*   **Broken link alert:** A GitHub Actions cron job pings my top ten affiliate links every morning. If any return a 404 or 500, a Telegram message tells me which one to fix.
 
-### Step 3: Make it reachable from the internet
+## One honest limitation
 
-Since the laptop is behind a home router, I set up a tunnel so the webhook URL is public. I use Cloudflare Tunnel (free tier) to forward a subdomain to `localhost:5678`. No open ports on my router, no static IP required.
+Free tiers have invisible ceilings. Make.com’s 1,000 operations per month sounds generous until you are polling five APIs every fifteen minutes. When you hit the limit, scenarios stop running until the next billing cycle. There is no priority support on the free plan, so if a vendor changes their API response format and your parser breaks, you debug it yourself or the pipeline stays down. I treat free automation as infrastructure I own and maintain, not as a service I can call support to fix.
 
-### Step 4: Test and leave it
+## What I would do first
 
-I submitted a test entry through the form. The row appeared in Google Sheets within two seconds, and my phone buzzed with the Telegram message. I left the laptop plugged in and running. It processes roughly 200 submissions per month at zero cost.
-
-## Other zero-cost automations I run
-
-Not everything needs a visual workflow engine. For simpler tasks, I use scripts.
-
-**Daily export with GitHub Actions**
-
-I have a Python script that pulls data from an API and saves a CSV to a repository. It runs every
+If you are starting

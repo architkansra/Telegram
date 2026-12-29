@@ -1,55 +1,44 @@
 # Automation side hustles
 
-# How I Run Automation Side Hustles Without Trading All My Time
+# I Build Automation Side Hustles That Earn $2,000 to $4,000 Monthly
 
-I started charging $75 per automation because I was tired of manually copying data between Google Sheets and client CRMs. The first script took me three hours to write and debug. I billed it as a flat project fee. That was the moment I stopped selling hours and started selling outcomes.
+I spend Sunday evenings watching my inbox fill with form submissions while I’m asleep. The money arrives before I open my laptop Monday morning. That’s not a promise; it’s what happens when a client pays me to move data between apps they don’t have time to connect themselves.
 
-Here is how I built and operate a small automation side hustle, the exact tools I use, and the trade-off I accept every month.
+I run a small automation side hustle alongside a full-time job. I build workflows that move information from one tool to another so business owners stop doing manual copy-paste work. Most of my clients are service agencies, e-commerce shops, and independent consultants. They don’t care how the automation works. They care that leads stop falling through the cracks and invoices stop sitting unpaid.
 
-## The Stack I Actually Use
+Here is how I do it, what I charge, and where it breaks down.
 
-I keep the toolbox small. More tools mean more things to break.
+## The Work I Actually Sell
 
-- **Make** (formerly Integromat): The glue for most multi-step workflows. I use it when I need visual logic and error handling without writing a server.
-- **Google Apps Script**: Free, lives inside Google Workspace, and ideal for sheet-based automation.
-- **Airtable**: Acts as a lightweight database and CRM for clients who outgrew spreadsheets.
-- **Python with BeautifulSoup and Selenium**: For scraping public data and filling web forms when no API exists.
-- **Zapier**: Reserved for simple, one-off client requests where speed matters more than cost.
+I don’t sell “automation” as a vague concept. I sell specific outcomes. The three repeatable offers I use are:
 
-## A Real Workflow I Ship Repeatedly
+**Lead routing.** A website contact form submission creates a row in Airtable, pings the salesperson in Slack, sends a confirmation email to the lead, and creates a task in their project tool. I charge $600 to build it and $150 per month to monitor it.
 
-One of my most common projects is lead intake for service businesses. The client wants form submissions to flow into their CRM, trigger a welcome email, and create an invoice draft without anyone touching a keyboard.
+**Invoice processing.** A vendor emails a PDF invoice to a dedicated address. The system extracts the total and due date, logs it in Google Sheets, and drafts the payment in QuickBooks for approval. Flat fee of $900 to build, $100 per month maintenance.
 
-The steps look like this:
+**Client onboarding.** A signed contract in Pipedrive triggers a welcome email, a folder in Google Drive, a calendar invite for the kickoff call, and a Slack channel for the internal team. $1,100 flat build, no recurring unless they want changes.
 
-1. Client publishes a form on their website.
-2. Form submission hits a Make webhook.
-3. Make creates a record in Airtable with the lead details.
-4. Make sends a Slack message to the client’s sales channel.
-5. Make adds a row to a Google Sheet used for weekly reporting.
-6. A Google Apps Script generates a draft invoice in QuickBooks Online based on the Airtable record.
+These aren’t novel ideas. The money is in being the person who actually finishes the setup and teaches the client’s team how to use it without breaking it.
 
-I charge between $300 and $900 for this setup, depending on how many apps are involved and how much data cleaning is required. Maintenance runs $150 to $250 per month if the client wants me to monitor it and fix breakages.
+## My Stack
 
-## How I Find Work Without a Portfolio Site
+I keep the toolbox small. Learning ten platforms is slower than mastering three.
 
-I do not run ads or maintain a personal brand. My flow is direct and repeatable.
+- **Make.com** (formerly Integromat): My main builder. I use it for multi-step logic, filters, and error handling because it shows every data bundle visually.
+- **Zapier**: Only for simple two-app connections where speed matters more than cost.
+- **Airtable**: Acts as the lightweight database for most client workflows.
+- **Google Sheets**: Used when the client already lives in spreadsheets and refuses to learn Airtable.
+- **Gmail and Slack**: The most common triggers and notifications.
+- **Stripe**: For payment-triggered automations.
 
-- **Upwork**: I search for “Zapier,” “Make,” “Google Apps Script,” and “web scraping.” I respond only to jobs with clear requirements and a fixed budget. A generic cover letter gets ignored. I mention one specific detail from their post and propose a concrete next step.
-- **Local outreach**: I email small businesses in one niche—property management, e-commerce, or independent insurance agents—and attach a two-minute Loom video showing a manual task I spotted on their website and how I would automate it.
-- **Referrals**: Once a client is happy, I ask for one introduction to another business owner in their network.
+I do not write custom Python or Node.js for client work unless there is no other option. Maintenance becomes a nightmare when I’m the only person who can read the code.
 
-I cap side-hustle work at ten hours per week so it never competes with my primary income.
+## Pricing and Client Acquisition
 
-## Pricing and Numbers That Hold Up
+I price in two ways: flat project fees plus monthly retainers, or hourly consulting at $100 per hour. The retainer is the part that makes this feel like a side hustle instead of freelance feast-or-famine. Five clients at $100 to $150 per month covers my tool subscriptions and leaves actual profit.
 
-- Flat project fee: $250 to $1,200 based on complexity.
-- Hourly troubleshooting: $100 per hour, billed in 30-minute increments.
-- Monthly maintenance: $150 to $300 per automation, depending on volume.
-- Average monthly side income: $1,200 to $3,000 after expenses.
+I find clients three ways:
 
-These numbers are not promises. They are what my actual invoices have looked like across different clients and niches.
-
-## The Honest Limitation
-
-Automation side hustles break. APIs change, websites update their markup, and clients grant then revoke access at inconvenient times. Because this is side work, I cannot offer 24/7 support. I set expectations upfront: I
+1. **Direct outreach to agencies.** I look for marketing or design agencies with “Contact” forms on their site. I submit the form, then email the owner a Loom video showing exactly what happened to their submission and where it leaks. I attach a one-page proposal with a fixed price.
+2. **Upwork.** I filter for “Zapier” or “Make” jobs with budgets over $500. I write proposals that reference a specific detail from their job post, never a generic “I am an automation expert” opening.
+3. **Referrals

@@ -1,62 +1,72 @@
 # AI agent workflows
 
-# Building Deterministic AI Agent Workflows That Actually Run
+# Building AI Agent Workflows That Actually Finish
 
-I used to chain prompts together and hope the model stayed on track. It didn’t. The output drifted, the agent called the wrong tool, and the whole thing collapsed the moment I changed one sentence in the system prompt. What fixed it was treating the AI not as a chatbot, but as one node in a directed graph.
+I stopped treating AI agents like chatbots after one of mine spent forty dollars in API calls researching a single competitor and never produced a report. The problem was not the model. It was the workflow.
 
-An agent workflow is a sequence of steps where large language models decide which tools to call, when to stop, and whether to retry. Instead of one long prompt, you split the job into specialized agents, give each one a narrow responsibility, and route data between them with explicit conditions.
+## What I mean by an agent workflow
 
-Here is how I build them, the tools I use, and where they break down.
+An agent workflow is a loop: the model plans a step, calls a tool, reads the result, and decides whether to continue or stop. It is not a single prompt. It is a program where the LLM is the runtime.
 
-## The architecture I use
+A chatbot answers and ends. An agent workflow keeps going until a success condition is met or a hard limit is hit.
 
-I run three core agents in a loop:
+## My standard stack
 
-1. **Planner** – Reads the goal and writes a short task list. Temperature set to 0.2 so it stays literal.
-2. **Worker** – Executes one task at a time using tools (web search, database query, calculator, email sender). Temperature 0.4.
-3. **Verifier** – Checks the worker’s output against a rubric. Returns a pass/fail score and a reason. Temperature 0.1.
+I use Python, an LLM API with structured output (JSON mode), and a state file. Tools are plain functions with type hints. I avoid heavy orchestration frameworks until the logic actually needs them.
 
-If the verifier scores the output below 8 out of 10, the workflow routes back to the worker with the verifier’s notes. If it passes, the planner marks the task complete and moves to the next one. After three failed retries on a single task, the workflow pauses and flags a human.
+My minimal setup looks like this:
 
-I use LangGraph for the state machine, OpenAI’s API for the models, and Pinecone for long-term memory when the agent needs to recall facts from previous runs. For orchestrating triggers and webhooks, I connect the graph to n8n.
+- **Planner:** LLM with temperature 0.2, output forced to JSON
+- **Executor:** Python function registry
+- **Critic:** Separate LLM call that scores the result against the success criteria
+- **State:** A JSON file that stores the goal, completed steps, and remaining budget
 
-## Step-by-step build
+## The workflow I follow
 
-### Step 1: Define the state schema
-Before writing any agent logic, I define what gets passed between nodes. My state object always includes:
+### 1. Define the goal and the stop condition
 
-- `goal`: the original objective
-- `tasks`: an array of pending tasks
-- `current_task`: the task being worked on
-- `task_results`: completed outputs
-- `retry_count`: integer per task
-- `human_approval_needed`: boolean
+Before writing code, I write down what "done" looks like. For a research task, done might mean: three verified sources, a summary under 300 words, and a CSV file saved to disk. If the agent cannot reach that state, it must stop anyway.
 
-Without a strict schema, agents start inventing their own data structures and the graph breaks.
+### 2. Build the tool set
 
-### Step 2: Build the planner node
-The planner receives the goal and returns a JSON array of tasks. I constrain it with a function-calling schema so it cannot return free text. Example output:
+Each tool is a standalone function. Examples:
 
-```json
-{
-  "tasks": [
-    {"id": 1, "description": "Find pricing for competitor X", "tool": "web_search"},
-    {"id": 2, "description": "Save pricing to spreadsheet", "tool": "sheets_append"},
-    {"id": 3, "description": "Draft summary email", "tool": "email_send"}
-  ]
-}
-```
+- `web_search(query: str) -> str`
+- `read_file(path: str) -> str`
+- `write_csv(data: list, path: str) -> bool`
+- `calculator(expression: str) -> float`
 
-### Step 3: Build tool-using worker nodes
-Each worker is a narrow function. I do not give one agent access to every tool. The search agent only gets a search tool. The spreadsheet agent only gets write access to one sheet. This limits the blast radius if the model hallucinates a parameter.
+I give every tool a strict schema and a timeout. A web search gets thirty seconds. A file read gets five. If a tool hangs, the whole workflow does not hang with it.
 
-I wrap every tool call in a try/except block with a 30-second timeout. If the tool fails, the worker returns a structured error message to the state, not a crash.
+### 3. Run the plan-act-observe loop
 
-### Step 4: Add a verifier node with a rubric
-The verifier does not just say “looks good.” It checks specific criteria. For a research task, my rubric is:
+The loop runs for a maximum of five iterations. Each iteration:
 
-- Source cited with URL
-- Claim matches source text
-- No unsupported superlatives
+1. The planner reads the current state and picks the next tool.
+2. The executor runs the tool and captures the output or error.
+3. The critic checks whether the goal is met.
+4. If not, the state updates and the loop repeats.
 
-The verifier returns `score: number` and `feedback: string`. If `score
+If the critic says "not done" five times, the workflow aborts and returns the best partial result it has.
+
+### 4. Add memory with limits
+
+Short-term memory is the last three tool results passed back into the planner's context window. Long-term memory is a vector store of previous successful workflows, but I only query it when the planner is stuck. I keep context under 8,000 tokens to control cost and latency.
+
+### 5. Enforce a budget
+
+I track token usage and tool calls in the state file. The workflow stops automatically if it hits a dollar limit or a token ceiling. This prevents the forty-dollar competitor report from happening again.
+
+## A concrete example
+
+I once built a workflow to audit a list of fifty URLs for broken links and missing meta descriptions.
+
+- **Tool 1:** Fetch HTML (timeout 15 seconds)
+- **Tool 2:** Parse links and meta tags
+- **Tool 3:** Write results to a spreadsheet
+
+The planner processed URLs in batches of ten. After each batch, the critic checked the error rate. If more than 30 percent of fetches failed, the workflow paused and alerted me instead of blindly continuing. The full run took about eight minutes and cost under two dollars.
+
+## The honest limitation
+
+Agent workflows are non-deterministic. The same input can produce a different plan on a different run, which makes debugging

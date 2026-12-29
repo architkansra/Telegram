@@ -50,18 +50,14 @@
   "last_commit": "4f5b90313d2b3e7c29afe27ff9c6bd78bd292c34",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Edge AI Wearables: Key Trends and Expectations from CES 2027 - Counterpoint Research",
-    "until": 1798537021.9643352,
+    "topic": "Looking back at emerging trends in AI use cases during elections | Elections and Technology Reader Issue No. 12 - Asian Network for Free Elections",
+    "until": 1798541776.227701,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode",
-      "devto",
-      "telegraph",
-      "mastodon"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
-    "ai-has-made-building-cheap-so-why-are-startups-still-failing": 1798430584.098321,
     "uae-leads-middle-east-push-to-develop-ai-in-africa-global-fi": 1798440103.1350832,
     "ai-powered-hack-hits-over-50-chinese-payment-firms-caixin-re": 1798451563.7163815,
     "ai-agents-and-non-human-identities-how-to-regulate-their-aut": 1798453423.5180633,
@@ -140,13 +136,14 @@
     "a-telegram-bot-that-auto-generates-and-sells-canva-templates": 1798511369.25351,
     "ai-s-impact-on-jobs-is-becoming-clearer-wsj": 1798511568.8526158,
     "ai-models-boost-early-warning-of-grasshopper-plagues-phys-or": 1798513479.5003963,
-    "can-ngos-without-technical-expertise-apply-for-ai-grants-fun": 1798515319.3836215
+    "can-ngos-without-technical-expertise-apply-for-ai-grants-fun": 1798515319.3836215,
+    "edge-ai-wearables-key-trends-and-expectations-from-ces-2027-": 1798520004.6890802
   },
   "warmup": {
-    "last_run": "2026-12-29 04:34",
-    "spent": 3,
-    "queue_posts": 1,
-    "bank_posts": 0
+    "last_run": "2026-12-29 05:10",
+    "spent": 18,
+    "queue_posts": 6,
+    "bank_posts": 1
   },
   "posting_pause": false,
   "initial_fill_done": true,
