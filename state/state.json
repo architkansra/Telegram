@@ -50,11 +50,11 @@
   "last_commit": "7dbee2c294c28b53f6c8ecd07ee7af738665022d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "New AI tool spots heart inflammation years before it can cause heart attack - The Guardian",
+    "topic": "A 26-year-old glibc bug that gives you root without a password",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -121,7 +121,8 @@
     "quadrantids-meteor-shower": 1798581497.903602,
     "dev-gave-me-a-one-year-badge-i-made-some-for-you-ai": 1798582676.8867369,
     "project-overview-12-predictions-for-ai-2027-mit-media-lab": 1798582967.1101458,
-    "new-ai-tool-spots-heart-inflammation-years-before-it-can-cau": 1798584562.8725631
+    "new-ai-tool-spots-heart-inflammation-years-before-it-can-cau": 1798584562.8725631,
+    "a-26-year-old-glibc-bug-that-gives-you-root-without-a-passwo": 1798584964.92324
   },
   "warmup": {
     "last_run": "2026-12-29 22:26",

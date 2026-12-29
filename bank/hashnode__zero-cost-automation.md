@@ -1,36 +1,94 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation
+# Building Zero-Cost Automation That Actually Runs
 
-I have built a fully automated workflow without spending a single dollar. The process relies on free tiers of widely available services and a few self‑hosted tools that run on existing hardware.
+I stopped paying for automation when I realized I was spending twenty-nine dollars a month to move rows between two Google Sheets. The workflow was simple: watch a form submission, copy the email to a CRM, send a confirmation. I built the same thing for the cost of electricity by self-hosting tools and writing small scripts. It has run without a subscription for years.
 
-## Step 1 – Define the repetitive task  
-I identified a daily data‑gathering step: pull the latest CSV export from a partner site, clean it, and append the rows to a master Google Sheet. This task previously required about 15 minutes of manual copy‑pasting each day.
+Here is the stack I use, what it costs, and how I put it together.
 
-## Step 2 – Choose the automation platform  
-I used **n8n**, an open‑source workflow engine that can be run on a modest VPS or even on a local machine. The community edition is completely free and has no usage caps.
+## The zero-cost stack
 
-## Step 3 – Set up the trigger  
-I created an HTTP request trigger in n8n that is called by a simple curl command from a scheduled task on the VPS. The curl command runs once every 24 hours, so the workflow starts automatically without any manual intervention.
+I run everything on an old laptop running Linux. It sits on a shelf, draws about fifteen watts, and requires no cloud credit card.
 
-## Step 4 – Configure the actions  
-Inside the workflow I added three nodes:
+- **n8n** (self-hosted via Docker) for visual workflows. Idle memory usage is around 150 MB.
+- **Python 3** for custom scraping and logic. A typical script runs in under two seconds.
+- **SQLite** for local state. It is a single file, requires no server, and costs nothing.
+- **cron** for scheduling. I trigger jobs every fifteen minutes.
+- **Telegram Bot API** for notifications. Creating a bot is free and has no per-message charge.
+- **GitHub Actions** for cloud-based triggers when my home machine is offline. The free tier covers my personal usage.
 
-1. **HTTP Request** – fetches the CSV file from the partner URL.  
-2. **Function** – parses the CSV, removes empty rows, and converts the date column to a standard format. This step processed an average of 3 500 rows per run.  
-3. **Google Sheets** – appends the cleaned rows to a designated spreadsheet. The free Google account allows up to 10 million cells, more than sufficient for the volume I handle.
+I do not use Zapier, Make, or any paid SaaS connector for this setup. If a tool asks for a credit card before I can build a workflow, I look for an open-source alternative.
 
-## Step 5 – Test and monitor  
-After the first run I checked the sheet and confirmed that all 3 500 rows were correctly added. I set up an email notification node that fires only on failure, so I receive an alert if the HTTP request returns a non‑200 status.
+## A concrete automation: price-change monitor
 
-## Concrete numbers and tools  
-- **n8n**: 0 $ (open‑source)  
-- **curl**: built‑in on Linux/macOS, 0 $  
-- **Google Sheets**: free tier, 10 million cells, 0 $  
-- **Average runtime**: 4 minutes per day  
-- **Monthly task count**: ~30 runs, well below the free limits of the services used.
+I built this to watch a public product page and alert me when the price changes. It runs entirely on local hardware.
 
-## One honest limitation  
-The free tier of the HTTP request node in n8n caps the number of executions at 1 000 per month. If my workflow were to be used for high‑frequency data collection (e.g., every hour), I would need to upgrade to a paid plan or self‑host the node on a server with unrestricted cron jobs, which introduces additional operational overhead.
+### Step 1: Write the checker script
 
-Overall, zero‑cost automation is achievable by combining freely available tools, a simple schedule, and clear step‑by‑step construction. The trade‑off is the need to respect the usage limits of the free services, but for most low‑to‑moderate volume scenarios the approach works reliably without any financial outlay.
+I created `check_price.py`:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+import sqlite3
+import os
+
+URL = "https://example.com/product"
+DB = "state.sqlite"
+BOT_TOKEN = os.environ["TELEGRAM_TOKEN"]
+CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
+
+def get_price():
+    html = requests.get(URL, timeout=10).text
+    soup = BeautifulSoup(html, "html.parser")
+    element = soup.select_one(".price")
+    return element.get_text(strip=True) if element else None
+
+def send_telegram(message):
+    api = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
+    requests.post(api, data={"chat_id": CHAT_ID, "text": message})
+
+def main():
+    conn = sqlite3.connect(DB)
+    conn.execute("CREATE TABLE IF NOT EXISTS state (key TEXT PRIMARY KEY, value TEXT)")
+    current = get_price()
+    row = conn.execute("SELECT value FROM state WHERE key='last_price'").fetchone()
+    last = row[0] if row else None
+
+    if current and current != last:
+        conn.execute("INSERT OR REPLACE INTO state (key, value) VALUES (?, ?)", ("last_price", current))
+        conn.commit()
+        send_telegram(f"Price changed: {current}")
+
+    conn.close()
+
+if __name__ == "__main__":
+    main()
+```
+
+### Step 2: Containerize it
+
+I wrote a `Dockerfile`:
+
+```dockerfile
+FROM python:3.11-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY check_price.py .
+CMD ["python", "check_price.py"]
+```
+
+`requirements.txt` contains:
+
+```
+requests==2.31.0
+beautifulsoup4==4.12.2
+```
+
+### Step 3: Schedule with cron
+
+I built the image and added a crontab entry:
+
+```
+*/15 * * * * /usr/bin/docker run --
