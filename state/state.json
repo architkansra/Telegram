@@ -50,12 +50,11 @@
   "last_commit": "25e03fe34436b00b14276299f20f8debb8e0f67b",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Europe's Electricity, Live",
+    "topic": "Anthropic: The Terrible, Horrible, No Good, Bad Company",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "devto",
     "used_by": [
-      "telegraph",
-      "stars_paid_media"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -117,7 +116,8 @@
     "math-s-grand-unified-theory-may-be-partly-solved-thanks-to-a": 1798576122.298924,
     "sony-updates-playstation-privacy-policy-with-ai-rules-users-": 1798576842.8562262,
     "anthropic-removes-claude-feature-that-silently-scanned-your-": 1798577594.1636505,
-    "europe-s-electricity-live": 1798577904.232034
+    "europe-s-electricity-live": 1798577904.232034,
+    "anthropic-the-terrible-horrible-no-good-bad-company": 1798578063.6156464
   },
   "warmup": {
     "last_run": "2026-12-29 20:49",
