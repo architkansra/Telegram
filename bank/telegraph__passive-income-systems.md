@@ -1,73 +1,55 @@
 # Passive income systems
 
-# How I Built a Passive Income System That Actually Pays Out Each Month
+# How I Built a Passive Income System That Runs Without Me
 
-I spent two years chasing passive income before I built one that worked. The first attempts were digital products that nobody bought. The second was a blog that earned $14 in ad revenue over six months. The system that finally worked was boring, mechanical, and paid out between $400 and $900 per month for the last three years. It is not a six-figure dream. It is a reliable machine.
+I started my first passive income system with a 12-page PDF and a single landing page. The product taught people how to format ebooks for Kindle. I charged $17. For the first six weeks, I made $34 total. Then I set up an email sequence, pointed one search-optimized article at the page, and stopped touching it. It now deposits roughly $200 a month into my account while I do other work.
 
-Here is exactly how it works.
+Here is the exact system I use, with the numbers and tools I actually rely on.
 
-## The Core Idea: One Asset, Two Revenue Streams
+## Step 1: Sell one specific solution, not a broad topic
 
-The system has one core asset: a niche website with 40 to 60 evergreen articles. Each article targets a specific long-tail search query. The traffic is modest. Roughly 3,000 to 5,000 monthly visitors. But those visitors are buyers, not browsers, because the content is built around purchase-intent keywords.
+Broad products do not convert without constant promotion. I sell one thing that solves one problem.
 
-Revenue comes from two streams. The first is affiliate commissions from Amazon Associates and two niche-specific programs. The second is a small display ad network. The affiliate share is roughly 70 percent of total revenue. Ads make up the rest.
+My first product was a checklist for self-publishers. It took me one weekend to write. I priced it at $17 because that is low enough for an impulse buy and high enough to cover the cost of acquiring a customer.
 
-## Step One: Keyword Research That Filters Out Junk
+If you are starting now, pick a problem you have already solved for someone else. Document the solution. Turn it into a PDF, a Notion template, or a short video course. The format matters less than the specificity.
 
-I use Ahrefs, though Keyword Surfer or Ubersuggest work at a lower price point. The filter is strict. I only target keywords with monthly search volume between 100 and 800. Anything higher is too competitive. Anything lower is not worth the writing time.
+## Step 2: Build the delivery mechanism with three tools
 
-The critical metric is keyword difficulty under 20. I also check that the top-ranking pages are not from massive authority sites. If the search results are dominated by sites like Wirecutter or major retailers, I skip the keyword. I want to see forum posts, thin affiliate pages, or small blogs ranking on page one. That tells me I can outrank them with better content.
+You do not need a custom-coded platform. I use three tools that have been stable for years:
 
-Each keyword becomes one article. I aim for 1,200 to 2,000 words per piece. The article must answer the search query in the first two paragraphs, then expand with comparison tables, pros and cons lists, and a buying guide section. I include affiliate links naturally within the content. No popups. No aggressive banners.
+- **Landing page:** Carrd or WordPress. One page, one headline, one buy button.
+- **Payment and file delivery:** Gumroad. It hosts the file, handles tax, and sends the download link automatically.
+- **Email follow-up:** ConvertKit or MailerLite. A three-email sequence delivered over seven days.
 
-## Step Two: The Content Production Schedule
+Setup steps I follow every time:
+1. Upload the product to Gumroad and set the price.
+2. Copy the checkout link to the button on the landing page.
+3. Connect the landing page to the email tool so buyers are tagged automatically.
+4. Write three plain-text emails: welcome and download, a case study showing how to use the product, and a soft offer for a related product.
 
-I write two articles per week. At that pace, the site reaches 40 articles in roughly five months. I batch the work. Monday is research and outlining. Tuesday and Wednesday are writing. Thursday is editing and publishing. Friday is link building and internal linking.
+Once that chain is live, a customer can buy at 3 a.m. and receive the product without me doing anything.
 
-Internal linking matters more than people think. Every new article links to three older articles. Every older article gets updated with a link to the new one. This keeps the site architecture tight and distributes ranking power across the whole domain.
+## Step 3: Create one evergreen traffic source
 
-I do not pay for content. I write everything myself. This is a deliberate choice. Outsourced content in my niche tends to be generic, and readers notice. The trade-off is time. Two articles per week at this quality level takes about six hours total. That is the labor cost of the system.
+Passive income still needs traffic. The mistake most people make is chasing social media algorithms that change every few months. I build one piece of search-optimized content instead.
 
-## Step Three: Link Building Without Guessing
+For the Kindle formatting product, I wrote a 1,200-word article titled something like "How to Format a Manuscript for Kindle Direct Publishing." I published it on a simple blog and linked to the landing page in the first paragraph and at the end.
 
-I do not buy links. I do not use link farms. I use two methods.
+That article brings in roughly 400 visitors a month. About 2 percent click through to the landing page, and about 5 percent of those visitors buy. The math looks like this:
 
-The first is HARO, now called Connectively, and similar journalist platforms. I respond to three to five queries per week. Each response takes 10 to 15 minutes. My pitch includes a specific statistic or insight that the journalist can quote. Roughly one in eight pitches gets published. That yields one to two backlinks per month from real publications.
+- 400 visitors
+- 8 clicks to the sales page
+- 0.4 sales, rounded to one sale every month or two from that article alone
 
-The second method is resource page link building. I search for "best [niche] resources" and "useful [niche] links" pages. I email the site owner with a short message explaining why my article deserves a spot. The response rate is low, about 3 percent, but the links are permanent and high-quality.
+I have repeated this with five different articles across five different products. Together they generate most of my monthly revenue without new promotion.
 
-## Step Four: The Monetization Stack
+## Step 4: Automate the email sequence and then leave it alone
 
-I run Amazon Associates as the primary affiliate program. Commission rates in my niche sit around 3 to 4 percent. That sounds low, but the average order value is $80, and many buyers add unrelated items to their cart, which also earns commission.
+The email sequence is where the second and third sales happen. Someone buys the $17 checklist. Three days later, they get an email offering a $47 video course that goes deeper. One in ten buyers upgrades.
 
-I added a second affiliate program through ShareASale once traffic crossed 2,000 monthly visitors. This program pays 12 percent commission but has lower conversion rates. It contributes about 25 percent of affiliate revenue.
+I write the sequence once, set the delays in the email tool, and never edit it unless a link breaks. The only maintenance I do is checking the dashboard once a month to make sure payments are processing and the file download still works.
 
-Display ads run through Mediavine once traffic qualified. The RPM is around $18 to $22. At 4,000 visitors, that is roughly $140 to $175 per month. Nothing spectacular, but it is revenue I did not have to chase.
+## Step 5: Prune what does not pay for itself
 
-## Step Five: Maintenance and Updates
-
-Every quarter, I audit the top 20 articles by traffic. I update prices, check that affiliate links still work, refresh outdated recommendations, and add a "last updated" note. This takes about four hours per quarter.
-
-Articles that drop in rankings get a rewrite. I compare them against the current top three results and add whatever those pages cover that mine does not. Usually this means a longer comparison table or an additional FAQ section.
-
-I also prune. If an article has had zero traffic for six months, I either merge it into a related article or redirect it. Thin pages dilute site authority.
-
-## The Honest Limitation
-
-This system requires patience and upfront work. Five months of writing before meaningful traffic arrives. Another three to six months before revenue covers the cost of hosting and tools, which runs about $15 per month. The total time investment before the system pays for itself is roughly 200 hours of writing and link building.
-
-It is also not passive in the maintenance phase. The quarterly audits, link checks, and content updates take about 15 hours per quarter. If I stop maintaining the site, rankings decay within 6 to 12 months. The income drops accordingly. True passivity does not exist. What exists is a system where maintenance is small relative to output.
-
-## The Numbers After Three Years
-
-- Monthly visitors: 4,200
-- Monthly revenue: $400 to $900 depending on season
-- Time per week: 2 hours
-- Total investment to date: $540 in tools and hosting
-- Total earned: roughly $14,000
-
-## What I Would Do Differently
-
-I would start with a narrower niche. My first site covered a broad category, and it took 18 months to rank for anything. A tighter focus would have cut that to 8 to 10 months. I would also build an email list from day one. I have 340 subscribers now, and every product launch to that list generates $200 to $400 in a weekend. That is the real passive income multiplier. The site brings them in. The list brings them back.
-
-The system is not glamorous. It is a machine that turns keywords into articles, articles into traffic, and traffic into commissions. Build it once, maintain it lightly, and it pays you for years. That is the closest thing to passive income that I have found.
+Not every product becomes passive. I give
