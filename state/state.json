@@ -47,14 +47,15 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798483110.749613
   },
-  "last_commit": "c04e42a1a965f2f6c4d033dad96e6cd8a612eb42",
+  "last_commit": "1f4bef271367e4d73ebdf75f0b6fad2f64cbb52c",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "2026 Review: Bharat goes shopping for more, AI plays wingman - ET Entrepreneur",
     "until": 1798564478.8178604,
     "started_by": "devto",
     "used_by": [
-      "devto"
+      "devto",
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -401,16 +402,17 @@
       "article": "2026-12-29T05:42:04Z"
     }
   },
-  "heartbeat": 1798535732.229136,
+  "heartbeat": 1798543468.5162628,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798508342.122836,
-    "bluesky": 1798417112.8035438,
+    "bluesky": 1798545518.9898574,
     "telegram_channel": 1798257903.694978,
     "hashnode": 1798294955.276434,
     "affiliate_deals": 1798295375.2897444,
-    "devto": 1798416692.7976503,
+    "devto": 1798545095.92242,
     "mastodon": 1798536921.4552276,
-    "social": 1798536501.3902528
+    "social": 1798544242.1056287,
+    "article": 1798544662.178695
   }
 }
