@@ -1,46 +1,83 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Running Workflows Without a Monthly Bill
+# Zero-Cost Automation: The Stack I Run Without Paying a Monthly Fee
 
-I used to spend Friday afternoons copying rows from a web form into a spreadsheet, then emailing the same three people to tell them the sheet was updated. It took forty minutes every time, and I always forgot at least one person. I replaced that whole loop with a workflow that costs nothing to run, and it has been handling the same task without my intervention for months.
+I stopped paying for automation when my monthly bill hit $47 for a workflow that ran twice a day. At that price, the time saved wasn't worth the subscription. I rebuilt the same logic using tools with permanent free tiers or open-source software I host myself, and I haven't paid for automation since.
 
-Zero-cost automation means using tools with no subscription fee and infrastructure you already own or can run for free. It is not about finding a "lifetime deal" that expires in six months. It is about building on open-source software, generous permanent free tiers, and hardware that is already sitting in a drawer.
+Here is exactly what I use, how I put it together, and where it falls short.
 
-## The stack I actually use
+## The tools I actually rely on
 
-I run everything on an old laptop that collects dust under a desk. It runs Ubuntu, Docker, and nothing else. Because the machine is already paid for, the electricity cost is the only ongoing expense, and it is negligible.
+I keep the stack small. More tools means more breakage, and breakage costs time.
 
-Here are the specific pieces:
+- **Google Apps Script**: Free with any Google account. Runs JavaScript in the cloud with time-driven triggers. I use it for Gmail, Sheets, and Drive workflows.
+- **GitHub Actions**: Free for public repositories and 2,000 minutes per month for private ones. Good for scheduled scripts, API polling, and file processing.
+- **n8n (self-hosted)**: Open-source workflow automation. I run it in Docker on hardware I already own, so the only cost is electricity.
+- **Telegram Bot API**: Free to send messages to myself or a private channel for alerts.
 
-- **n8n** (self-hosted via Docker): a visual workflow builder. I run it with `docker-compose` on port 5678. No cloud subscription, no per-execution fee.
-- **GitHub Actions**: 2,000 free minutes per month. I use it to run Python scripts on a schedule so I do not have to keep a cron job alive on my own machine.
-- **Google Apps Script**: free, tied to a Google account. I use it as a lightweight database and API endpoint when I need a spreadsheet to act as the backend.
-- **Telegram Bot API**: free. I send myself notifications when a workflow finishes or fails.
-- **Python 3, `curl`, `jq`**: standard tools for parsing and moving data between services.
+I do not use Zapier or Make for anything critical anymore. Their free tiers run out quickly, and I do not want my automation to stop because I hit an operation limit.
 
-That is the entire stack. No credit card required.
+## A concrete example: archiving Gmail attachments to Drive
 
-## One concrete workflow: form to spreadsheet to chat
+This is the first automation I moved off a paid service. It watches a Gmail label for new messages with attachments and saves those files to a specific Google Drive folder.
 
-Here is exactly how one of my automations works, step by step.
+1. Open Google Sheets, then go to **Extensions > Apps Script**.
+2. Delete the default code and paste this:
 
-A visitor fills out a contact form on a static site. The form sends a POST request to an n8n webhook. n8n receives the JSON payload, extracts the name and email, then sends an HTTP request to a Google Apps Script web app that appends the row to a Google Sheet. Finally, n8n sends a message to my Telegram bot: "New lead: Jane Doe, jane@example.com."
+```javascript
+function archiveAttachments() {
+  var label = GmailApp.getUserLabelByName("Invoices");
+  var threads = label.getThreads();
+  var driveFolder = DriveApp.getFolderById("YOUR_FOLDER_ID_HERE");
 
-The whole thing takes about two seconds. The setup took me one afternoon.
+  for (var i = 0; i < threads.length; i++) {
+    var messages = threads[i].getMessages();
+    for (var j = 0; j < messages.length; j++) {
+      var attachments = messages[j].getAttachments();
+      for (var k = 0; k < attachments.length; k++) {
+        driveFolder.createFile(attachments[k]);
+      }
+    }
+    label.removeFromThread(threads[i]);
+  }
+}
+```
 
-If you want to replicate it:
+3. Replace `YOUR_FOLDER_ID_HERE` with the ID from your Drive folder URL.
+4. In the Apps Script editor, click the clock icon to add a trigger. Choose **archiveAttachments**, **Time-driven**, **Hour timer**, and **Every 6 hours**.
+5. Authorize the script when prompted. It needs permission to read Gmail and write to Drive.
 
-1. Install Docker and Docker Compose on a machine you already own.
-2. Create a `docker-compose.yml` file with the n8n image, map port 5678, and add a volume for `/home/node/.n8n` so your workflows persist across restarts.
-3. Run `docker compose up -d`.
-4. Open `http://localhost:5678`, create a workflow, add a Webhook node, copy the webhook URL, and point your form’s `action` attribute to it.
-5. Add a Function node to transform the incoming JSON into the format your Apps Script expects.
-6. Add an HTTP Request node that POSTs to your Google Apps Script deployment URL.
-7. Add a Telegram node using your bot token and chat ID. n8n has a built-in Telegram credential type; you only need to paste the token once.
-8. Save and activate the workflow.
+This processes roughly 40 to 60 emails per week for me. It costs nothing and runs without me touching it.
 
-The n8n interface lets you see every execution. If a request fails, you can click into the run, see exactly which node returned an error, and re-run that single execution with fixed data.
+## A second example: checking a webpage with GitHub Actions
 
-## Scheduled jobs without a server
+When I need to monitor a page that does not offer an RSS feed, I use a small Python script inside GitHub Actions.
 
-Not everything needs to run continuously. Some tasks only need to happen once a day. For those, I use GitHub Actions instead of leaving a computer on 24/7
+Create `.github/workers/check.yml`:
+
+```yaml
+name: Check Page
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run check
+        run: |
+          python3 -c "
+import requests
+url = 'https://example.com/page'
+r = requests.get(url, timeout=10)
+if 'out of stock' in r.text.lower():
+    print('Still unavailable')
+else:
+    print('Changed!')
+    "
+```
+
+This runs every six hours on GitHub’s infrastructure. If I want
