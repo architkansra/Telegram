@@ -1,50 +1,50 @@
 # AI agent workflows
 
-# How I Build AI Agent Workflows That Actually Run
+# Building AI Agent Workflows for Automated Online Earnings
 
-I spent three months debugging an agent that kept rewriting the same paragraph forever. It had access to a search tool, a document editor, and a critique prompt. The loop never closed because the critic always found something to fix. That failure taught me how to design agent workflows with hard boundaries instead of hoping the model figures it out.
+I stopped manually sending outreach emails after I built an agent workflow that handles research, drafting, and follow-ups without me touching the inbox. The system runs on a schedule I set once, and it has generated the majority of my freelance inbound leads for the past year. Here is exactly how it is put together, what it costs, and where it still breaks.
 
-## What I mean by agent workflow
+## What an agent workflow means here
 
-To me, an agent workflow is a directed graph. Each node is an LLM call with a specific job—planning, searching, writing, reviewing—and each edge is a rule that decides what happens next. The LLM does not roam freely. It moves through states I define, and it stops when I tell it to stop.
+An agent workflow is not a single chatbot. It is a chain of small, specialized programs that pass work to each other. One agent finds a prospect. A second agent writes a personalized message. A third agent checks the message for spam triggers before it sends. A fourth agent logs the result and schedules a follow-up if there is no reply.
 
-The core pieces I always include:
+Each agent has one job. They do not try to be general-purpose. That separation is what makes the system stable enough to leave running unattended.
 
-- **State**: A shared object that carries context between nodes. In my setup, this is usually a JSON blob with fields like `draft`, `research_notes`, `review_feedback`, and `iteration_count`.
-- **Tools**: Functions the agent can call, such as web search, database lookup, or file write. I keep the list short—three to five tools maximum—because every extra tool increases the chance of a bad tool call.
-- **Orchestration**: The logic that routes execution. I use LangGraph for this, but the pattern works in CrewAI or plain Python with a state machine.
+## The stack I actually use
 
-## My standard stack
+I keep the tool count low so I am not managing ten different subscriptions. My current setup runs on:
 
-- **Language**: Python 3.11+
-- **Orchestration**: LangGraph (state graphs with checkpoints)
-- **Models**: One smaller, cheaper model for routing and formatting; one larger model for reasoning and writing. I set the planner temperature to 0.2 and the writer temperature to 0.7.
-- **Memory**: PostgreSQL for checkpoints so a paused workflow can resume exactly where it left off.
-- **Safety layer**: Redis for rate limiting per user, and a hard dollar cap per workflow run.
+- **n8n** for workflow orchestration and scheduling
+- **OpenAI API** (GPT-4o) for reasoning and writing
+- **Supabase** for memory and lead storage
+- **Resend** for email delivery
+- **Serper.dev** for lightweight web research
+- **Airtable** as the human-readable dashboard where I review outputs
 
-## A concrete workflow: research, write, review
+Monthly tool cost: roughly **$89**. That excludes API usage, which averages **$40–$60** per month at my volume.
 
-Here is the exact graph I run for a content pipeline:
+## The workflow, step by step
 
-1. **Planner node**: Takes a topic and returns a research plan with three search queries. Output goes into `research_notes`.
-2. **Search node**: Runs the queries in parallel, saves snippets to state. Max two rounds of search.
-3. **Writer node**: Produces a draft from `research_notes`. Temperature 0.7.
-4. **Reviewer node**: Checks the draft against a rubric (accuracy, tone, length). Returns pass/fail plus specific feedback.
-5. **Router edge**: If the reviewer passes, move to publish. If it fails and `iteration_count` is under 3, go back to the writer with feedback appended. If it fails at iteration 3, flag for human review and stop.
+Here is the exact sequence that runs every weekday morning.
 
-The recursion limit is set to 10. Without that, a bad reviewer prompt can burn through an API budget in minutes.
+**Step 1: Trigger**
+A new row appears in an Airtable base labeled "Outreach Queue." The row contains a name, company domain, and a short note about why they are a fit. n8n watches for new rows and pulls the record.
 
-## Guardrails that keep it from running away
+**Step 2: Research agent**
+The first agent takes the company domain, queries Serper.dev for recent public information (hiring pages, press releases, founder interviews), and extracts three specific facts: what they sell, who the decision maker is, and one recent change or milestone. It writes those facts to Supabase.
 
-I never let an agent loop indefinitely. Every workflow has:
+**Step 3: Drafting agent**
+A second agent pulls the research facts and writes a 90-word cold email. The instruction set forbids generic openers like "I hope you are doing well." It must reference one specific fact from Step 2 and end with a single, low-friction question. It outputs three subject line options and one body draft.
 
-- **Max iterations**: Usually 3 to 5 per task. After that, the workflow escalates to a human.
-- **Timeout per node**: 30 seconds. If an LLM call hangs, the graph fails fast instead of blocking forever.
-- **Tool call limit**: No more than 8 tool calls per run. This stops search agents from spiraling into infinite lookup loops.
-- **Cost cap**: I calculate an estimated cost per run and kill the graph if projected spend exceeds $0.50.
+**Step 4: Review agent**
+A third agent checks the draft against a blocklist of spam phrases ("guaranteed," "act now," "free money") and verifies the tone is not overly salesy. If it fails, the draft is rewritten automatically once. If it fails twice, the row is flagged in Airtable for my manual review.
 
-These limits mean some runs fail. That is acceptable. A failed run is cheaper than a runaway agent.
+**Step 5: Send agent**
+If the draft passes review, n8n sends it through Resend using a verified domain. The message is sent from my actual inbox address, not a generic noreply domain, because deliverability depends on sender reputation.
 
-## The honest trade-off
+**Step 6: Memory and follow-up agent**
+The final agent logs the sent timestamp in Supabase and creates a follow-up task four days later if no reply is detected. It checks the inbox for replies using IMAP. If a reply arrives, the lead is moved to a "Human Reply" view in Airtable and the automation stops for that contact.
 
-The biggest trade-off is observability. Because the workflow is non-deterministic—two runs with the same input can take different paths—you cannot
+## Concrete results
+
+Over a six-month period, this workflow sent approximately **1,200 outreach emails**. The reply rate was **3.4 percent**, which is modest but consistent. Two of those replies became retainer clients worth **$2
