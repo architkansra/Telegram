@@ -1,28 +1,44 @@
 # Agent pipelines
 
-# Building a Reliable Agent Pipeline for Online Earning
+# Building Agent Pipelines That Earn While You Sleep
 
-In my experience, a well‑structured agent pipeline turns raw prospect data into consistent revenue without manual bottlenecks. Below is the exact workflow I have built and refined over many months, using tools that remain available and unchanged.
+I stopped manually checking my inbox for lead notifications. My automated online-earning system now runs on agent pipelines—sequences of independent AI agents, each handling one specific job before passing output to the next.
 
-## 1. Capture Leads  
-I use a simple landing‑page form that writes every submission to a Google Sheet. The sheet receives roughly 800 new rows each day, and the form includes fields for name, email, and product interest.
+Here is how I built mine, the tools I use, and where it still falls short.
 
-## 2. Detect New Entries  
-A Make (formerly Integromat) scenario watches the Google Sheet for rows added after the last run. When a new row appears, Make sends a JSON payload via an HTTP webhook to a serverless function.
+## What an agent pipeline is
 
-## 3. Score and Flag Leads  
-The webhook triggers an AWS Lambda function written in Python. The script applies a rule‑based scoring model that evaluates the prospect’s interest level and past purchase history. Each row is processed in about 150 ms, and the script adds a “qualified” column with a value of 1 or 0.
+An agent pipeline is not a single chatbot. It is an assembly line. Agent A finds something. Agent B evaluates it. Agent C acts on it. Agent D records the result. Because each agent has one narrow role, I can swap or fix a single step without rebuilding the whole system.
 
-## 4. Notify and Log  
-If the lead is qualified, the Lambda function updates the Google Sheet and fires a SendGrid API call to deliver a confirmation email. SendGrid reports a 98 % delivery rate, with most messages arriving within 2 seconds.
+My primary pipeline has four agents:
 
-## 5. Trigger Follow‑Up Tasks  
-A second Make scenario monitors the “qualified” flag. When it changes to 1, the scenario creates a task in Asana, assigns it to the sales team, and posts a Slack notification to a dedicated channel. Asana shows that the sales team typically completes these tasks within 24 hours.
+1. **Lead scout** – searches business directories and contact pages for companies matching my service criteria.
+2. **Qualifier** – reads each lead and scores it from 1 to 10 based on budget signals and decision-maker titles.
+3. **Outreach writer** – drafts a custom email for every lead scoring 7 or higher.
+4. **Sender** – queues the approved email and logs the activity in my CRM.
 
-## 6. Monitor Performance  
-I have set up a dashboard in Google Data Studio that pulls metrics from the Google Sheet, Lambda logs, SendGrid reports, and Asana API. The dashboard displays daily totals, average processing time per lead, and email deliverability percentages.
+I set a hard daily cap of 50 leads so the pipeline does not burn through my API budget in a single morning.
 
-## Honest Limitation  
-The primary trade‑off is latency introduced by the webhook‑to‑Lambda round‑trip, which adds roughly 2–3 seconds per lead. During peak periods, this latency can cause a short backlog in the Make queue, requiring occasional manual resets.
+## The stack I use
 
-By keeping each step discrete, measurable, and tied to specific tools, the pipeline remains robust even when traffic fluctuates. The concrete numbers above provide clear targets for optimization, and the single limitation highlights where additional engineering effort would yield the greatest reliability gains.
+I orchestrate the agents with CrewAI. For search and data gathering I use Serper.dev. The reasoning layer runs on GPT-4. Between agents and my external accounts I use Make.com to move records into Airtable, then out to my email sender via SendGrid.
+
+Each agent gets a system prompt that defines its job, its constraints, and its output format. For example, the qualifier must return only a number and a one-sentence reason. If it returns anything else, the pipeline flags the record for manual review instead of passing it forward.
+
+## A typical run
+
+1. The scout pulls 40 new business contacts from the previous day’s search results.
+2. The qualifier scores them. Twelve score 7 or higher.
+3. The outreach writer generates twelve custom emails, pulling the company name and a specific detail from their website into the first line.
+4. I review the twelve drafts in Airtable. I approve ten, reject two.
+5. The sender queues the ten approved emails and marks the rejected leads as “do not contact.”
+
+The whole cycle takes about twenty minutes of my time, mostly spent clicking “approve” on drafts. The rest runs without me.
+
+## Honest limitation
+
+The biggest trade-off is false positives. The qualifier occasionally scores a lead highly because it mentions revenue, even when that revenue belongs to a parent company and the local contact has no buying authority. I lose roughly 15 to 20 percent of my approved outreach to bad qualification, which means I still have to review every draft before it goes out. The pipeline saves time, but it does not remove my judgment from the loop.
+
+## Why this works
+
+Agent pipelines separate thinking from doing. When one agent breaks, the others keep running. When I want to change my offer, I only rewrite the outreach writer’s prompt. When I want to target a new industry, I only adjust the scout’s search terms. That modularity is what keeps the system earning without requiring me to rebuild it every time the market shifts.

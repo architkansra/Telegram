@@ -50,15 +50,14 @@
   "last_commit": "7dbee2c294c28b53f6c8ecd07ee7af738665022d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "1700 rave tapes uploaded to the Internet Archive",
+    "topic": "Langlands reciprocity for GL_n over number fields and Grand Riemann Hypothesis",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
-    "how-ai-personalizes-memory-games-for-dementia-care-ey": 1798499161.3126476,
     "can-a-word-guessing-game-keep-ai-under-control-techcrunch": 1798499588.11792,
     "check-if-claude-s-trojan-ran-on-your-device": 1798499717.8669786,
     "cm": 1798500160.5904124,
@@ -122,7 +121,8 @@
     "project-overview-12-predictions-for-ai-2027-mit-media-lab": 1798582967.1101458,
     "new-ai-tool-spots-heart-inflammation-years-before-it-can-cau": 1798584562.8725631,
     "a-26-year-old-glibc-bug-that-gives-you-root-without-a-passwo": 1798584964.92324,
-    "1700-rave-tapes-uploaded-to-the-internet-archive": 1798585506.9828856
+    "1700-rave-tapes-uploaded-to-the-internet-archive": 1798585506.9828856,
+    "langlands-reciprocity-for-gl-n-over-number-fields-and-grand-": 1798585646.9111404
   },
   "warmup": {
     "last_run": "2026-12-29 22:26",
