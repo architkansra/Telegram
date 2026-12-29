@@ -1,25 +1,49 @@
 # AI agent workflows
 
-# AI Agent Workflows
+# How I Design AI Agent Workflows
 
-I have built dozens of AI agent workflows that run autonomously from data capture to actionable output. The core idea is to chain a trigger, a processing module, and a delivery step while keeping each part independent enough to swap or scale without breaking the whole system.
+I spend most of my time wiring large language models into pipelines that actually finish. An agent workflow is not a chatbot with a fancy system prompt. It is a loop where a model inspects a goal, chooses a tool, reads the result, and decides whether to act again or stop. I use this pattern for ticket triage, report assembly, and data cleanup. The difference between a demo and something I trust in production is the structure around the model, not the model itself.
 
-**Trigger selection**  
-I start with a webhook endpoint created in a lightweight Node.js server. The endpoint accepts a JSON payload and returns a 202 response immediately. In one project the webhook receives roughly 800 calls per day from a mobile app, and the server handles them with an average latency of 68 ms.
+## The Anatomy I Use
 
-**Orchestration platform**  
-I prefer n8n for its open‑source nature and low‑cost hosting. A single Docker container on a $5‑per‑month VPS runs the entire workflow engine. Each node processes data in under 100 ms, allowing a three‑step chain to complete in about 1.2 seconds on average. The platform logs each execution, and I track the total cost in a simple spreadsheet; the average expense is $0.018 per run, which translates to less than $30 per month at the current volume.
+Every agent workflow I build has five layers:
 
-**Processing modules**  
-The middle section can be a blend of tools. I use LangChain to load a prompt template, feed it to a locally hosted LLM via the Ollama API, and then route the generated text to a custom Python script. The script performs validation, formats the output, and writes a CSV file to an S3 bucket. In a recent deployment the Python script handled 5 000 rows in 3.4 seconds, and the S3 write operation added only 45 ms.
+1. **Orchestration** – a state machine or graph that tracks what step we are on. I use LangGraph or CrewAI depending on whether I need fine-grained control or faster assembly.
+2. **Model interface** – an API-backed LLM with structured output. I force JSON mode so downstream steps never break on free-form text.
+3. **Tool layer** – discrete functions the agent can call. Examples: query a SQL database, send an email, fetch a page, run a calculation.
+4. **Memory** – short-term context for the current turn and long-term storage in a vector database for facts that outlive one conversation.
+5. **Guardrails** – step limits, timeouts, and human approval gates so the agent cannot run forever or spend unbounded budget.
 
-**Delivery step**  
-For the final output I employ a Slack webhook in most cases. The payload includes a concise summary and a link to the full result stored in the bucket. Slack delivers the message within 200 ms, and the channel receives an average of 150 messages per day from the workflows.
+## A Concrete Workflow: Ticket Triage
 
-**Scaling considerations**  
-When I need higher throughput, I duplicate the Docker container behind a load balancer. The same workflow can now process up to 5 000 requests per hour with a consistent latency under 1.5 seconds. The cost rises proportionally, to about $0.025 per execution, but the performance gain justifies the trade‑off for high‑traffic use cases.
+Here is the exact sequence I use for routing support tickets:
 
-**Limitation and trade‑off**  
-Adding more custom modules improves flexibility but lengthens the overall execution time and makes debugging more complex. I accept a modest increase in latency to retain full control over each step, rather than relying on a single monolithic platform that would hide the internals and limit my ability to tweak performance.
+- **Step 1: Classify.** The model reads the ticket and outputs one of five categories plus a confidence score.
+- **Step 2: Retrieve.** If confidence is below 0.8, the agent searches past tickets in a vector store for similar cases and appends the top three matches to the prompt.
+- **Step 3: Decide.** The model picks a destination team or requests more information from the customer.
+- **Step 4: Act.** If the destination is clear, the agent writes the ticket to the routing table and sends a confirmation. If not, it drafts a follow-up email and waits for a human reply.
+- **Step 5: Log.** Every decision, tool call, and latency number gets written to a trace table for later review.
 
-Overall, the workflow model I use balances reliability, cost efficiency, and adaptability. By keeping each component small, measurable, and replaceable, I can maintain a robust system that continues to function months or years after the initial build, without depending on any external timing cues or fleeting trends.
+I cap the loop at five iterations. If the agent has not reached a terminal state by then, it escalates to a human. This single rule has prevented more runaway loops than any prompt engineering trick.
+
+## Tools and Configuration
+
+I default to these settings unless a task demands otherwise:
+
+- **Temperature:** 0.2 for routing and extraction, 0.7 for drafting customer-facing text.
+- **Max tokens:** 4000 for most reasoning steps.
+- **Retry limit:** 3 attempts on tool failure before the workflow marks the step as blocked.
+- **Timeout:** 30 seconds per tool call. Anything slower usually means an external dependency is down, not that the model needs more time.
+- **Context window:** I trim older messages once the prompt approaches 70 percent of the model’s limit so retrieval does not crowd out the current task.
+
+Specific tools I wire in repeatedly: PostgreSQL for structured data, Weaviate for semantic search, Redis for short-term state, and SendGrid for outgoing messages. The stack matters less than keeping each tool idempotent so retrying a step does not create duplicate records.
+
+## Evaluation
+
+I do not ship an agent workflow until I have run it against at least 100 labeled examples. I track three metrics:
+
+- **Task completion rate:** percentage of runs that reach a terminal state without human escalation.
+- **Tool accuracy:** percentage of tool calls that receive valid arguments on the first try.
+- **Cost per run:** total tokens multiplied by the model’s price, plus any third-party API fees.
+
+If completion is below 90 percent, I
