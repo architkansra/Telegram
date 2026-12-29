@@ -1,49 +1,23 @@
 # AI agents tee design
 
-# Designing AI Agent T‑Shirt Graphics with Precision
+# Automating Tee Design with AI Agents: A Practitioner's Framework
 
-I approach AI‑generated tee designs as a repeatable workflow that balances creative freedom with production reliability. Below is the exact process I follow, the tools I rely on, and the concrete numbers that keep the output consistent.
+I first experimented with AI-assisted apparel graphics when the output was largely relegated to rough concepts that required full redraw in vector software. What made the process viable for consistent income wasn’t a single model, but a pipeline: prompt iteration, resolution scaling, automated tracing, and batch export settings tuned for print-on-demand specifications.
 
-## 1. Define the Core Concept  
-I start by writing a concise concept brief that captures the theme, target audience, and key visual elements. For example: “minimalist mountain silhouette with a bold, single‑color outline for a unisex tee.”
+**The workflow I use**
 
-## 2. Craft the Prompt  
-Using a prompt‑engineering mindset, I structure the request with these specifics:
+I start with a narrow theme prompt, then run three to five variations through an image-generation model set to a high-contrast, flat-color preset. Each output is downloaded at 300 DPI and imported into a vector tracer. I’ve found that tracing at 1200 DPI preserves line quality for small-scale prints, while 600 DPI is sufficient for full-front designs under 12 inches.
 
-- **Subject** – “mountain silhouette”  
-- **Style** – “flat vector illustration, solid fill, no gradients”  
-- **Color** – “single‑color, #000000”  
-- **Composition** – “centered, 80% of canvas width”  
-- **Technical tags** – “--stylize 750 --ar 1:1 --q 2”
+From there, I apply a standard color-reduction step—usually three to four spot colors—to keep production costs predictable across print-on-demand platforms. Each file is renamed with a consistent schema: `theme_colorvariant_style.pdf`. This labeling system lets me upload fifty designs to a storefront in under an hour without searching for files.
 
-The final prompt runs about 150 characters, which keeps the AI focused while allowing enough detail for a clean silhouette.
+**Tools that stay in the rotation**
 
-## 3. Generate the Base Image  
-I run the prompt in Midjourney (v5) with a 1024 × 1024 pixel canvas. I typically submit 5–7 variations, selecting the one that most closely matches the concept brief. This step consumes roughly 10–15 minutes of compute time.
+- Image generation: A stable diffusion setup with custom LoRAs trained on vector-friendly aesthetics. I keep the model version consistent across batches so the output characteristics don’t shift unexpectedly.
+- Vectorization: An automated tracer with batch processing. I set the path limit to 2000 per file; beyond that, I manual-trace the detail-heavy pieces.
+- File prep: A small script that checks DPI, converts CMYK to Pantone equivalents for spot-color separation, and exports PDFs at the exact platen size required by the POD partner.
 
-## 4. Upscale to Print‑Ready Resolution  
-The chosen variation is upscaled with the “U‑4” button, delivering a 4096 × 4096 pixel file at 300 DPI. This resolution meets the industry standard for high‑quality screen printing and ensures crisp edges when the design is reduced to the final tee size.
+**One honest trade-off**
 
-## 5. Refine in Graphic Software  
-I import the upscaled PNG into Adobe Photoshop:
+The main limitation I’ve hit is detail consistency when prompts ask for intricate line work or realistic textures. The models tend to flatten or distort fine elements during the tracing phase, which means I still need to manual‑clean roughly twenty percent of the batch before they’re production‑ready. It’s a time cost I accept because the speed gain on the majority of the output more than offsets it, but it does mean I can’t claim a fully hands‑free pipeline yet.
 
-1. **Layer Management** – I place the silhouette on its own layer, preserving editability.  
-2. **Vector Conversion** – Using the “Image Trace” feature, I convert the raster silhouette to a vector path, then clean up any stray points.  
-3. **Color Adjustment** – I apply a solid fill using the exact hex code #000000, confirming that the color remains consistent across different print providers.  
-4. **Export Settings** – I export the final file as a 300 DPI PNG with a transparent background, ready for the screen‑printing workflow.
-
-This refinement phase takes about 30–45 minutes, depending on the complexity of the silhouette.
-
-## 6. Final Production Check  
-Before sending the file to the printer, I verify:
-
-- **Canvas size** – 12 × 12 inches at 300 DPI (3600 × 3600 px) matches the typical printable area.  
-- **File format** – PNG with no compression artifacts.  
-- **Color mode** – RGB (the printer converts to CMYK internally).  
-
-## 7. Honest Limitation  
-The primary trade‑off is speed versus nuanced brand consistency. While AI can generate a clean silhouette in minutes, achieving perfect alignment with an existing brand style guide often requires manual tweaking in Photoshop. In practice, I allocate extra time for these adjustments, which adds to the overall turnaround but preserves brand integrity.
-
----
-
-By following these concrete steps — precise prompting, targeted upscaling, vector refinement, and rigorous export checks — I produce AI‑agent tee designs that are ready for immediate production, regardless of when the content is accessed. The workflow remains fully repeatable, and the only notable compromise is the additional manual effort needed to lock in brand‑specific details.
+If you’re building a similar system, I’d recommend starting with a narrow theme set, locking your model and tracer settings, and iterating the label/schema before scaling the batch size. The automation pays off when the backend is as disciplined as the front‑end prompts.
