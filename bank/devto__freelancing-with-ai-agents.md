@@ -1,43 +1,30 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: My Actual Workflow
+# Freelancing with AI Agents
 
-I started using AI agents to handle the parts of freelancing that don't require my judgment. The goal wasn't to replace client work. It was to stop losing billable hours to admin, research, and follow-up.
+I work as a freelance developer, building solutions with AI agents that handle research, content creation, and data analysis for clients. My workflow is built around a few core tools and concrete steps that keep projects moving without relying on fleeting trends.
 
-An agent, in my setup, is an LLM connected to tools and given a specific goal. It can search the web, read my CRM, draft an email, and update a spreadsheet without me clicking every step.
+## Tools I rely on  
 
-## My stack
+- **LangChain** for chaining together prompts, memory, and external APIs.  
+- **LlamaIndex** to index client documents and retrieve relevant context on demand.  
+- **OpenAI GPT‑4** and **Anthropic Claude** APIs for language generation and reasoning.  
+- **Pinecone** for vector storage, letting me store and query large corpora quickly.  
+- **Notion** for project tracking, task boards, and client communication.  
+- **GitHub** for version control and delivering code repositories.  
 
-I use n8n for orchestration, Anthropic Claude for reasoning, Perplexity for web research, and Google Sheets as a lightweight database. My total monthly cost for this stack is under $60.
+Typical rates for my services range from $45 to $60 per hour, and a standard project such as a market‑research report with automated summarization averages $2,000.
 
-## Workflow 1: Client research before a discovery call
+## Step‑by‑step workflow  
 
-When a new lead books a call, my agent receives their website and LinkedIn URL. It pulls their tech stack, recent hires, and public pricing pages. It outputs a one-page brief with talking points and likely pain points.
+1. **Define the scope** – I meet the client to list deliverables, deadlines, and quality expectations. I write these points in a Notion page so both parties have a shared reference.  
+2. **Select the model** – Based on the task, I choose a model that balances cost and capability. For creative writing I prefer Claude; for factual extraction I use GPT‑4.  
+3. **Design the prompt** – I craft a prompt that includes system instructions, few‑shot examples, and any domain‑specific constraints. I store the prompt in a GitHub repository for reuse.  
+4. **Set up retrieval** – I load the client’s PDFs, articles, or spreadsheets into Pinecone, creating a vector index that the agent can query at runtime.  
+5. **Run a prototype** – I spin up a lightweight instance using a free tier of the API, feed a test query, and review the output. I note any gaps and adjust the prompt or index configuration.  
+6. **Iterate and test** – I run a series of edge‑case queries, measure latency, and verify that the agent adheres to formatting rules. I log these metrics in a Notion table to track performance over time.  
+7. **Deliver the solution** – Once the prototype meets the client’s criteria, I package the code, prompts, and a short usage guide into a GitHub release. I invoice the client and close the Notion task board.  
 
-I used to spend 90 minutes on this manually. The agent does it in about 10 minutes. I review the brief for five minutes and enter the call prepared.
+## Honest limitation  
 
-## Workflow 2: First-draft proposals
-
-I have an agent that reads my client intake form and writes the first draft of a proposal. It pulls in my standard rates, my portfolio case studies that match the project type, and a timeline template.
-
-The output isn't ready to send. I rewrite the executive summary, adjust the scope, and add personal context. What used to take four hours now takes forty-five minutes.
-
-## Workflow 3: Follow-up and invoicing
-
-After a project ends, an agent checks my time-tracking data and generates an invoice draft in my accounting software. It also sends a polite follow-up email three days after delivery if the client hasn't replied.
-
-This reduced my average payment wait time from fourteen days to seven days across my last ten projects.
-
-## How to build your first agent
-
-1. Pick one repetitive task that takes more than thirty minutes per week and uses structured data.
-2. Connect a trigger, such as a new row in Google Sheets or a form submission, to an LLM through n8n or Make.
-3. Write a prompt that defines the output format exactly. I use JSON for structured data and Markdown for emails.
-4. Add a human review step before anything goes to a client. Never let an agent send unsupervised messages.
-5. Run it for one month, measure the time saved, then expand to the next task.
-
-## The honest trade-off
-
-Agents save execution time but create maintenance overhead. When an API changes or an LLM output drifts, I spend hours debugging workflows instead of doing billable client work. For my first three agents, the setup and debugging time exceeded the time saved by about two to one. The payoff only appeared after month two.
-
-If you are freelancing solo, start with one agent and treat it like a junior assistant that needs constant supervision, not an autopilot.
+The biggest trade‑off I face is compute cost. Even with modest usage, API calls can quickly add up, so I must balance the number of requests per client with the budget they are willing to allocate. In some cases I absorb part of the cost, which reduces my margin, or I limit the scope of automated work to keep expenses predictable. This constraint means I cannot always offer fully autonomous solutions without negotiating the financial terms upfront.
