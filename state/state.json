@@ -30,7 +30,7 @@
     "nostr": 1798568807.856096,
     "pinterest": 1798568807.856096,
     "medium": 1798568807.856096,
-    "telegram_channel": 1798552268.5918336,
+    "telegram_channel": 1798570373.036889,
     "affiliate_deals": 1798552268.5918336,
     "telegraph": 1798554989.5217311,
     "stars_paid_media": 1798554989.5217311,
@@ -51,12 +51,11 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Math\u2019s \u2018grand unified theory\u2019 may be partly solved thanks to AI - Scientific American",
-    "until": 0,
+    "until": 1798585658.1183462,
     "started_by": "devto",
     "used_by": [
       "devto",
-      "hashnode",
-      "telegraph"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -121,15 +120,13 @@
     "google-says-hackers-stole-code-linked-to-gemini-ai-models-ov": 1798562253.8073971,
     "get-ready-for-ai-in-your-brain-wired": 1798562601.7805402,
     "google-system-breached-by-hacker-who-stole-gemini-ai-model-c": 1798564871.2315567,
-    "cyber-attackers-steal-code-linked-to-google-s-gemini-ai-mode": 1798569283.8231292,
-    "niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how": 1798569818.9874513,
-    "math-s-grand-unified-theory-may-be-partly-solved-thanks-to-a": 1798570313.9195454
+    "cyber-attackers-steal-code-linked-to-google-s-gemini-ai-mode": 1798569283.8231292
   },
   "warmup": {
-    "last_run": "2026-12-29 18:52",
-    "spent": 17,
-    "queue_posts": 7,
-    "bank_posts": 3
+    "last_run": "2026-12-29 18:02",
+    "spent": 1,
+    "queue_posts": 1,
+    "bank_posts": 0
   },
   "posting_pause": false,
   "initial_fill_done": true,
