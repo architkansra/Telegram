@@ -1,82 +1,73 @@
 # Zero-cost automation playbooks
 
-# Zero-Cost Automation Playbooks I Actually Run (And the One Catch)
+# Zero-Cost Automation Playbooks: How I Run a Solo Business on Free Tools
 
-I automate roughly twelve hours of weekly busywork without paying a monthly tool bill. That is not a flex about being clever. It is a flex about being stubborn, because most of the “free automation” advice online quietly assumes you will eventually upgrade to a paid plan. These four playbooks do not. They run on free tiers, self-hosted open source, and one Google account. I have been running them long enough that I trust them more than I trust myself to remember.
+I run a one-person consulting practice with fifteen active automations, and none of them cost me a dollar in software fees. The stack is boring on purpose: Make (formerly Integromat), Zapier's free tier, Notion, Google Sheets, Airtable's free plan, and a handful of native integrations. The point of this piece is not to sell you a tool. It is to hand you the playbooks I actually use, with the exact triggers, actions, and failure points, so you can rebuild them without paying for a premium subscription.
 
-## Playbook 1: The Lead Catcher (Google Form → Airtable → Email)
+## The Rule I Follow Before Building Anything
 
-**What it does:** Every form submission becomes a row in Airtable and triggers a personalized reply email within sixty seconds.
+Every automation starts as a manual task I have done at least ten times. If I have not done it ten times, I do not know the edge cases, and the automation will break on the first weird input. I keep a single Google Sheet called "Manual Loops" with three columns: task, time per occurrence, and frequency per month. Anything that scores above thirty minutes a month gets considered. Anything below that stays manual, because the maintenance cost of a brittle automation exceeds the savings.
 
-**Stack:** Google Forms, Google Apps Script, Airtable free tier, Gmail.
+## Playbook 1: Lead Capture to CRM to Follow-Up
 
-**Setup, roughly forty-five minutes:**
+**Trigger:** A new row appears in a Google Sheet (from a form submission on my site).
 
-1. Build the form with only the fields you actually need. Name, email, one qualifier question. Every extra field is a future maintenance burden.
-2. In Airtable, create a table with columns matching the form fields plus a “Status” single-select (New / Replied / Dead).
-3. Open the form’s responses sheet, then Extensions → Apps Script. Paste a function that reads the last row on form submit, POSTs it to the Airtable REST API with your base ID and personal access token, then sends a Gmail draft via `MailApp.sendEmail`.
-4. Set the trigger to “On form submit.”
+**Steps:**
+1. Make watches the sheet every 15 minutes.
+2. It creates a contact in Notion's CRM database with name, email, source, and timestamp.
+3. It sends me a Slack message (free tier) with the lead's name and a link to the Notion page.
+4. It adds the lead to a Gmail label called "New Leads" via a filter rule.
 
-**The detail that matters:** I store the Airtable token in Script Properties, never in the code. Rotating it later takes thirty seconds.
+**What I learned:** The 15-minute polling interval is a free-tier limitation on Make, not a choice. For my volume (roughly eight leads a week), that lag is invisible. If you handle high-intent inbound, fifteen minutes can cost you a deal. That is the trade-off.
 
-## Playbook 2: The Invoice Nag (Google Sheets → Timed Emails)
+## Playbook 2: Invoice Reminder Sequence
 
-**What it does:** Reads a sheet of invoices, and seven and fourteen days after the due date, sends a polite follow-up. At thirty days, it creates a task in my to-do app.
+**Trigger:** A status change in Airtable from "Sent" to "Overdue."
 
-**Stack:** Google Sheets, Apps Script, Gmail, Todoist free tier (via email-to-task).
+**Steps:**
+1. Airtable automations (free tier allows 25 runs per month per base, which fits my client count) fire a webhook to Make.
+2. Make waits 48 hours, then sends a Gmail reminder via SMTP integration.
+3. If no payment flag flips to "Paid" within seven days, a second reminder fires.
+4. On payment, a checkbox field flips to "Closed" and a Notion page updates to "Complete."
 
-**The logic is boring on purpose:**
+**The honest limitation:** Airtable's free automation runs cap means I cannot afford chatty, multi-step chains for every client. I consolidated five reminder variations into one path with conditional logic, which made the scenario harder to read but kept me under the cap.
 
-- Column A: client, B: amount, C: due date, D: paid (checkbox), E: last nudged.
-- A daily time-driven trigger runs at 8 a.m. It loops rows where `paid == false` and `today > due date + 7`, checks `last nudged`, and only sends if the gap has passed.
-- The email body is a template string with three variables. No AI generation. Predictable beats clever here.
+## Playbook 3: Content Repurposing Log
 
-**Numbers:** This saves me about ninety minutes a month and has recovered more than one invoice I had mentally written off.
+**Trigger:** A new page created in a Notion database tagged "Published."
 
-## Playbook 3: The Content Recycler (RSS → Draft Queue)
+**Steps:**
+1. Zapier (free tier, 100 tasks per month) creates a row in a Google Sheet tracking title, URL, publish date, and platform.
+2. A second Zap, filtered to only fire on "Blog" tags, posts the URL to a Buffer queue (free tier, ten posts in queue at a time).
 
-**What it does:** Takes my published posts, pulls the RSS feed, and drops a summarized draft into a Notion database for repurposing into short posts.
+**Trade-off:** Buffer's free queue limit means I cannot schedule more than ten posts ahead. I batch weekly instead of monthly. The constraint actually improved my consistency, but it would frustrate anyone running a high-volume content calendar.
 
-**Stack:** n8n self-hosted, Notion API, RSS.
+## Playbook 4: Expense Logging
 
-**Setup notes:**
+**Trigger:** An email from a vendor with "receipt" or "invoice" in the subject line.
 
-- I run n8n on a cheap VPS I already pay for. If you do not have one, the free tier of any small host works for low volume; the workflow runs once a day and takes seconds.
-- Workflow: Schedule trigger (daily 6 a.m.) → RSS Read → Function node that strips HTML and extracts the first 200 words → Notion “Create database page” with title, excerpt, and status “To repurpose.”
-- I deliberately do not auto-publish. The draft queue is the product. Auto-publishing recycled content without a human read is how you ship typos at scale.
+**Steps:**
+1. A Gmail filter labels the email "Expenses."
+2. Make parses the attachment, extracts the total via a regex pattern I wrote for my common vendors, and logs amount, vendor, and date into a Google Sheet.
+3. I manually review the sheet weekly for ten minutes.
 
-## Playbook 4: The Uptime Whisperer (GitHub Actions → Slack Webhook)
+**What breaks:** The regex fails on vendors with inconsistent formatting. About one in six receipts needs manual entry. I accepted that failure rate because building a more robust parser would require a paid AI API, and the manual cleanup is cheaper than the subscription.
 
-**What it does:** Pings three endpoints every fifteen minutes and posts to a Slack channel only when something is down or slow (over two seconds).
+## The Maintenance Habit That Keeps It Alive
 
-**Stack:** GitHub Actions (free minutes are generous for this), a tiny shell script, Slack incoming webhook.
+Every Friday, I spend twenty minutes in a "Automation Audit" Notion page. I check: Did any scenario error out? Are free-tier limits approaching? Did a vendor change an API? I log errors in a table with columns for scenario, error, and fix. Most fixes are re-authenticating a connection or updating a field mapping. I estimate this saves me from one catastrophic silent failure every two months.
 
-```yaml
-on:
-  schedule:
-    - cron: "*/15 * * * *"
-jobs:
-  ping:
-    runs-on: ubuntu-latest
-    steps:
-      - run: |
-          for url in https://a.example https://b.example https://c.example; do
-            code=$(curl -o /dev/null -s -w "%{http_code}" --max-time 10 "$url")
-            time=$(curl -o /dev/null -s -w "%{time_total}" --max-time 10 "$url")
-            if [ "$code" != "200" ] || [ "$(echo "$time > 2" | bc)" -eq 1 ]; then
-              curl -X POST -H 'Content-type: application/json' \
-                --data "{\"text\":\"$url failed: HTTP $code in ${time}s\"}" \
-                "$SLACK_WEBHOOK"
-            fi
-          done
-```
+## The Real Cost
 
-Store the webhook in repository secrets. Done.
+Zero dollars in software. Real costs: roughly six hours upfront per playbook, thirty minutes of maintenance weekly, and occasional lost data when a webhook drops. If your time is worth more than the tools, paid plans are the rational choice. I stay free because my volume is low and I enjoy the tinkering. Pick based on your actual math, not ideology.
 
-## The Honest Catch
+## Starter Checklist
 
-Free automation is not free of maintenance. Every playbook above has a failure mode I have personally hit: Airtable renamed a column and broke Playbook 1; a Gmail sending limit paused Playbook 2 for a day; n8n updated and changed a node’s output shape; a Slack webhook expired and I did not notice for a week because, of course, the alerter was the thing that was broken.
+- [ ] List your top five manual tasks with time and frequency.
+- [ ] Pick one with high frequency and low variability.
+- [ ] Map trigger, action, and success condition on paper before touching any tool.
+- [ ] Build in a free tier. Test with ten real inputs, including two deliberately weird ones.
+- [ ] Set a calendar reminder for weekly error review.
+- [ ] Document the scenario name, owner (you), and last-tested date in a shared doc.
 
-The fix is not better tools. It is a weekly fifteen-minute review where I open each system, confirm the last run timestamp, and check for silent failures. I put it on my calendar like a dentist appointment. If you skip that review, free automation becomes free liability, and the paid plans start looking cheap.
-
-If you build only one of these, build Playbook 2. It pays for itself the first month in recovered
+That is the whole system. Boring, specific, and it has survived long enough that I trust it. Start with one playbook, not five.
