@@ -51,7 +51,7 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "UK jobs being \u2018devoured\u2019 by AI, says boss of recruitment firm Reed - The Guardian",
-    "until": 1798579944.686694,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
       "devto",
@@ -117,7 +117,8 @@
     "l-t-s-vyoma-ai-launches-nvidia-backed-ltn-compute-plans-giga": 1798537956.0108874,
     "2026-review-bharat-goes-shopping-for-more-ai-plays-wingman-e": 1798548490.0867572,
     "ai-energy-and-trade-the-three-forces-that-will-shape-india-s": 1798556945.210787,
-    "semiconductor-and-ai-revolution-press-information-bureau": 1798559145.9017904
+    "semiconductor-and-ai-revolution-press-information-bureau": 1798559145.9017904,
+    "uk-jobs-being-devoured-by-ai-says-boss-of-recruitment-firm-r": 1798559355.4037883
   },
   "warmup": {
     "last_run": "2026-12-29 15:42",
