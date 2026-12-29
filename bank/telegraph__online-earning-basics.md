@@ -1,23 +1,39 @@
 # Online earning basics
 
-# My Simple Path to Online Income
+# How I Started Earning Money Online
 
-I started by identifying a skill I could offer without a formal degree: graphic design. I charge $30 per hour and typically complete three projects a month, which brings in about $300. In addition, I write short articles for content farms and earn $15 per piece, adding another $45 each month. All payments are received through PayPal, which I link to my bank account for quick access.
+I made my first $47 online after sending proposals that went nowhere for months. The check cleared into my PayPal account, I transferred it to my bank, and I spent it on groceries. It was not life-changing money, but it proved the model worked. Since then, I have built a small mix of online income streams that together cover my rent and utilities. Here is how the basics actually work, without the hype.
 
-## Step 1 – Choose a Marketable Skill  
-I selected graphic design because the tools are free or low‑cost and the demand is steady across small businesses and individuals. Other viable options include copywriting, basic video editing, or simple spreadsheet services.
+## Pick one skill people will pay for
 
-## Step 2 – Set Up a Professional Profile  
-I created a free account on Upwork and filled out the profile with a clear headline: “Professional Graphic Designer – Fast Turnaround.” I listed my hourly rate as $30 and added a concise summary that highlights my three years of experience and my ability to deliver within 48 hours. I also uploaded a portfolio that includes five distinct logo concepts, each created in Canva and exported as PNG files.
+Online earning starts with a service or product, not a website. I started with writing and editing because those were the only skills I had that clients already paid for in person. Other common entry points include graphic design, video editing, virtual assistance, programming, transcription, and tutoring.
 
-## Step 3 – Find and Pitch to Clients  
-I browse the “Job Posted” section twice a week, looking for brief descriptions that match my skill set. When I see a job that requires a logo or a social media graphic, I send a short proposal that references the specific need mentioned in the posting and attaches a quick mock‑up. I keep the proposal under 150 words and include a link to my portfolio.
+The specific skill matters less than proof that you can do it. I built a simple portfolio with three samples hosted on a free Carrd page. If you do not have client work, create your own samples: write three blog posts, design three social media graphics, or edit one short video. Treat those samples as your product.
 
-## Step 4 – Deliver and Get Paid  
-Once a client accepts the proposal, I use Adobe Illustrator to refine the design, then export the final files in the requested formats. I upload the completed work directly to the platform, which triggers an automatic invoice. Payment is released to my PayPal account within 24 hours after the client marks the project as complete.
+## Choose a platform and stick to it
 
-## Step 5 – Scale with Additional Streams  
-To diversify income, I also write 500‑word blog posts for content farms that pay $15 per article. I use Google Docs for drafting and a Grammarly extension for proofreading. I aim to publish two articles per week, which adds roughly $120 to my monthly earnings.
+I started on Upwork because the client base is large and the payment system holds funds in escrow. I later added Fiverr for fixed-price gigs and Gumroad for selling digital templates directly.
 
-## One Honest Limitation  
-The main trade‑off is the need for consistent effort; income fluctuates with the number of projects I secure each month, and I must continually update my portfolio and proposals to stay competitive. This requires regular time investment that could otherwise be spent on other pursuits.
+Each platform takes a cut. Upwork charges a sliding fee that starts at 10 percent for most freelancers. Fiverr takes 20 percent. Gumroad charges 10 percent plus payment processing. I calculate my rates after those fees so I know what actually hits my bank account.
+
+If you sell directly to clients, you will need a way to accept payments. I use Stripe for credit cards and PayPal for international clients. Stripe charges 2.9 percent plus 30 cents per transaction in the United States; PayPal’s standard commercial rate is similar. Set aside that percentage immediately so you are not surprised by taxes or fees later.
+
+## Set a rate and raise it
+
+My first hourly rate was $25. It felt low, but it got me hired. After five completed jobs with five-star feedback, I raised it to $40. After ten, I moved to $60. The pattern is consistent: deliver work on time, communicate clearly, and collect reviews. Reviews are the currency that lets you charge more.
+
+For fixed-price projects, I estimate the hours the work will take, multiply by my target hourly rate, and add a 20 percent buffer for revisions. A 1,000-word article that takes me two hours at $60 per hour becomes a $150 project.
+
+## Manage the money like a business
+
+Online income arrives irregularly. One month I might earn $2,000, and the next $400. I keep three months of living expenses in a separate savings account to cover the slow months. I also set aside 25 to 30 percent of every payment for taxes because no one withholds it for me.
+
+I track every invoice in a spreadsheet with columns for date, client, platform, gross amount, fees, net amount, and payment status. If a client does not pay, I follow up after seven days. Platforms like Upwork and Fiverr handle payment protection, but direct clients require your own contracts and payment terms.
+
+## One honest limitation
+
+Most online earning starts by trading time for money. If I do not work, I do not earn. Building passive income through digital products or affiliate links takes months of upfront work with no guarantee of sales, and even then, income can disappear if a platform changes its algorithm or commission structure. Treat active freelancing as the foundation, and add passive streams only after you have steady cash flow.
+
+## Get started this week
+
+1. List three skills you already
