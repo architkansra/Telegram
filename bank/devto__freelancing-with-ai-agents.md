@@ -2,48 +2,36 @@
 
 # Freelancing with AI Agents
 
-I have built a freelance practice around AI agents, turning code and prompts into steady work. Below is how I structure my workflow, the tools I rely on, and the trade‑offs I manage every day.
+I run a solo freelance practice that delivers code reviews, data pipelines, and content automation to clients using AI agents. My workflow is built around a few concrete tools and measurable steps, which I describe below.
 
-## Choosing the right agents
+## Setting Up My AI Freelance Stack  
 
-I start by selecting a framework that lets me compose agents without writing every line of logic. I use **LangChain** for its modular pipelines and **AutoGPT** for autonomous task execution. For niche domains, I fine‑tune smaller models such as **Llama 2 7B** on my own dataset; the cost is roughly $15 per training run on a modest GPU instance.
+I start each project by provisioning a cloud instance with Python 3.11, GitHub CLI, and the OpenAI API key stored in a `.env` file. I install the LangChain library (`pip install langchain`) and pin the version to `0.0.345` to avoid breaking changes. For task orchestration I use GitHub Actions, defining a workflow that runs on push and triggers a script that calls the agent’s endpoint via `requests.post("https://api.openai.com/v1/chat/completions", json={...})`.  
 
-When I evaluate a candidate agent, I run a benchmark of 100 sample queries and record the success rate. In my experience, a well‑tuned agent reaches 85 %+ accuracy on the first pass, which translates into fewer client revisions.
+My billing system is a simple Stripe account linked to a Notion database. I create a new page for each client, record the estimated hours, and set the hourly rate at $75. When the agent completes a task, I run a Python script that calculates the total tokens used (`response.usage.total_tokens`) and multiplies it by the token price (`$0.00002` per 1,000 tokens) to derive the cost, then adds my labor fee. The script outputs a JSON payload that I push to the Notion API, which automatically updates the invoice.
 
-## Pricing and billing
+## Building the Agent  
 
-I charge a flat rate of $80 per hour of client‑facing work, plus a $30 surcharge for each custom‑built agent I deploy. For a typical project that requires 10 hours of oversight and one custom agent, the total comes to $830. I invoice at the end of each billing cycle and request payment via PayPal or direct bank transfer.
+1. **Prompt Design** – I craft a system prompt that defines the agent’s role (“You are a Python developer who writes clean, typed code”). I limit the context window to 4,000 tokens to keep costs predictable.  
+2. **Tool Integration** – I add a `python_repl` tool via LangChain, allowing the agent to execute snippets and return results. I also attach a `search` tool that queries the Bing API (10 queries per day) for data lookup.  
+3. **Memory Management** – I use a vector store (FAISS) to store recent interactions, limiting the size to 500 embeddings to balance recall and latency.  
+4. **Testing** – I write unit tests with `pytest` for each tool wrapper, achieving 92 % code coverage.  
 
-## Finding clients
+The agent runs on a modest 2 CPU, 8 GB RAM VM that costs $0.12 per hour. I monitor CPU usage with `htop` and set a hard limit of 3 hours per day to control expenses.
 
-My outreach is entirely inbound through a public portfolio site. I showcase case studies that detail the problem, the agent design, and the measurable outcome — such as “reduced data‑entry time by 40 % for a logistics startup.” I also participate in developer forums where I answer technical questions; this activity generates an average of three inbound inquiries per month.
+## Pricing and Client Communication  
 
-I never rely on cold emails or time‑bound promotions, because the work itself remains relevant regardless of market fluctuations.
+When I present a proposal, I break down the estimate into three line items:  
 
-## Managing projects
+- **Agent Setup** – 2 hours of initial configuration (cost $0.24)  
+- **Execution** – estimated token usage (e.g., 15,000 tokens → $0.30) plus labor (e.g., 5 hours → $375)  
+- **Maintenance** – 0.5 hours per week for updates (cost $0.06)  
 
-I break each engagement into three phases:
+I ask for a 30 % deposit via Stripe before starting work. The remaining balance is invoiced weekly, automatically generated from the Notion data. This structure lets clients see exactly where their money goes, reducing disputes.
 
-1. **Requirements capture** – I spend 2 hours writing a concise spec, listing inputs, outputs, and success criteria.
-2. **Prototype testing** – I allocate 5 hours to build a minimal viable agent, run it on a sample dataset, and note failure modes.
-3. **Iteration and delivery** – I spend another 5 hours refining prompts, adding error handling, and preparing documentation for the client.
+## Real‑World Example  
 
-All phases are tracked in a simple **Notion** board, with columns for “To‑Do,” “In Progress,” and “Done.” This visual workflow keeps me from overcommitting and helps me see where bottlenecks occur.
+A client needed a data cleaning pipeline that ingests CSV files from an S3 bucket, normalizes timestamps, and outputs a cleaned Parquet file. I broke the job into three steps:  
 
-## Tools and infrastructure
-
-- **Prompt management**: I store reusable prompt snippets in a **GitHub** repository, versioning each change.
-- **Compute**: I run inference on a **DigitalOcean** droplet with 4 CPU cores and 8 GB RAM; costs are about $5 per day.
-- **Monitoring**: I log each agent run to **Logflare**, setting alerts for error spikes.
-
-## One honest limitation
-
-The biggest trade‑off I face is the upfront investment required to design and test agents before I can bill for them. While the eventual automation saves client time, the initial 10–15 hours of development are unpaid. This means I must balance billable hours with the time needed to build reliable agents, and I sometimes turn down projects that would require extensive customization.
-
-## Scaling the practice
-
-When demand rises, I outsource the prototype phase to trusted freelancers who specialize in prompt engineering. I keep the core architecture in‑house, ensuring consistency across all agents I deliver. By delegating repetitive testing, I free up my own time for higher‑value client strategy work.
-
----
-
-Freelancing with AI agents is not a fad; it is a repeatable service model that leverages concrete tools, clear pricing, and disciplined workflows. The honest
+1. **Ingest** – Agent uses the `boto3` tool to list objects and download the file.  
+2. **Transform** – Agent writes a Pandas script that parses dates with `dateutil` and drops rows with missing values
