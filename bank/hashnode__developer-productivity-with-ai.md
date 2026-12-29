@@ -1,39 +1,38 @@
 # Developer productivity with AI
 
-# How I Use AI to Ship Code Faster Without Losing Context
+# My AI-Augmented Developer Workflow
 
-I spent an afternoon refactoring a payment validation module and kept writing the same guard clauses over and over. I copied a pattern from another file, changed three variable names, and moved on. Ten minutes later I did it again. That repetition is where I started using AI not as a replacement for thinking, but as a faster way to type boilerplate I already understood.
+I spent an entire afternoon manually writing the same CRUD boilerplate for three different endpoints. The next week, I fed the database schema to an AI assistant and had the first draft in under ten minutes. That shift changed how I ship code, but it did not remove the need to read every line.
 
-Here is the workflow I have settled into, the tools I actually use, and where the approach breaks down.
+## The tools I keep open
 
-## The tools in my daily loop
+I use three tools in a regular rotation. The first is an AI-powered code editor—Cursor or VS Code with GitHub Copilot—for inline completions while I type. The second is a general-purpose chat model, usually Claude or ChatGPT, for architecture questions, regex generation, and writing test cases. The third is my terminal, where I run the code the AI suggests. I never merge AI-generated code without executing it first.
 
-I run two setups depending on whether the codebase is proprietary or open.
+## My daily loop
 
-**Cloud IDE assistant:** GitHub Copilot in VS Code. I use it for inline completions and for the chat panel when I need to refactor a block or write a test. I do not let it write entire files from scratch. I ask it to extend or modify code I have already selected.
+When I start a feature, I do not open the editor immediately. I write a plain-language spec and paste it into the chat window.
 
-**Local fallback:** Continue.dev connected to Ollama running a code-focused model on my machine. I use this when the repository contains authentication keys, customer data, or internal API contracts I cannot send to a cloud provider. The local model is slower and less accurate, but the code never leaves my laptop.
+Example prompt: "Create a Go handler that validates a JWT, fetches a user from PostgreSQL, and returns a 404 if the user is missing. Return the interface before the implementation."
 
-**Prompt habit:** I treat the AI like a pair programmer who has read the repository but does not know the business logic. Instead of saying "build a login page," I say "add a middleware function that checks for a valid JWT in the Authorization header and returns a 401 if it is missing or expired." Specific inputs get specific outputs.
+Once I have an interface I agree with, I ask for the implementation. I accept the inline suggestion, then immediately rename variables and functions to match my codebase conventions. AI models tend to use generic names like `data`, `resp`, or `handleRequest`, which make code reviews harder later.
 
-## A repeatable workflow
+Next, I write tests. I prompt: "Write table-driven tests for this handler covering a valid token, an expired token, and a missing authorization header." I paste the generated test file into my project, run the suite, and fix failures. When a test fails, I copy the exact error message back to the chat and ask for a correction. I repeat this until the tests pass.
 
-When I start a feature, I follow this order:
+Finally, I ask the AI to suggest edge cases I might have missed. It often catches things like nil pointer dereferences or unhandled database errors that I would have overlooked during a manual review.
 
-1. **Write the interface first.** I define the function signatures, types, or API endpoints before asking the AI for implementation. This forces me to think about the contract before the code exists.
-2. **Generate a failing test.** I ask the assistant to write a test for one of the signatures I just defined. I run it, watch it fail, then implement the minimum code to make it pass.
-3. **Ask for edge cases.** Once the happy path works, I prompt for common failure modes: null inputs, network timeouts, invalid enum values, rate-limit responses.
-4. **Review every suggestion line by line.** I never accept a multi-line completion without reading it. AI frequently imports a library that is not in `package.json` or calls a method that does not exist in the version we use.
-5. **Run the full test suite and a type check.** If the AI changed more than one file, I check for drift in naming conventions and error handling.
+## A concrete example
 
-## What the numbers look like
-
-For routine CRUD endpoints, I estimate AI cuts the time from "blank file to passing tests" by roughly 40 to 50 percent. A standard user registration route with validation, hashing, and database insertion used to take me about 45 minutes including tests. With the workflow above, it takes 20 to 25 minutes.
-
-For debugging, the savings are less predictable. Sometimes the assistant spots a null reference in three seconds. Sometimes it suggests three unrelated fixes and wastes 15 minutes. I count it as a net win only when I use it to narrow the search space, not to find the root cause for me.
+Last month I needed to refactor a 200-line JavaScript function that transformed API responses. Doing it by hand would have taken me about four hours, including manual testing. I pasted the function into the chat and asked for a type-safe TypeScript rewrite with unit tests. The AI produced a first draft in roughly eight minutes. I spent another thirty minutes adjusting the types, fixing two incorrect assumptions about the API response shape, and running the test suite. Total time: under one hour. The code has been in production for weeks without a bug report related to that module.
 
 ## The honest limitation
 
-AI is excellent at pattern matching and mediocre at architecture. It will happily suggest a perfectly written React component that duplicates logic already in a hook three directories away, because it does not know your folder conventions unless you paste them into the context window. If you accept its suggestions without checking existing code, you accumulate technical debt faster than you write features.
+AI writes code that looks correct but behaves wrong. It will confidently call an API method that does not exist, import a package that is not installed, or handle an error by swallowing it silently. Because the output reads like working code, it is easy to skim during review and miss a subtle bug. I now treat every AI suggestion as untrusted third-party code: I read it, I run it, and I test it before it gets committed.
 
-I treat AI as a typing accelerator and a second pair of eyes, not as a designer. The final decision on where code lives, how modules interact, and what belongs in a shared library remains
+## Rules I follow
+
+- Never paste secrets, API keys, or customer data into a chat window.
+- Always run the linter and test suite on AI-generated code.
+- If I cannot explain how a function works, I do not merge it.
+- Use AI for boilerplate and test generation, not for architectural decisions.
+
+AI has made me faster at writing code, but it has not made me faster at understanding it. The bottleneck is still review, debugging, and maintenance—and that is exactly where my attention belongs.
