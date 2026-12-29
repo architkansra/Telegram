@@ -1,55 +1,57 @@
 # Passive income systems
 
-# How I Built a Passive Income System That Runs Without Me
+# Building Passive Income Systems That Run Without Daily Attention
 
-I started my first passive income system with a 12-page PDF and a single landing page. The product taught people how to format ebooks for Kindle. I charged $17. For the first six weeks, I made $34 total. Then I set up an email sequence, pointed one search-optimized article at the page, and stopped touching it. It now deposits roughly $200 a month into my account while I do other work.
+I built my first passive income system in a spare bedroom with a $12 monthly hosting plan and a spreadsheet. It took six weeks to launch and made $47 in its first month. Three years later, I run four separate systems that generate between $1,200 and $3,400 per month with fewer than five hours of maintenance per week. None of them required a viral moment, a large following, or outside capital.
 
-Here is the exact system I use, with the numbers and tools I actually rely on.
+Here is how I put them together, with the exact tools and numbers I use.
 
-## Step 1: Sell one specific solution, not a broad topic
+## 1. Digital Product Storefront
 
-Broad products do not convert without constant promotion. I sell one thing that solves one problem.
+I sell checklists and Notion templates for freelance writers and small agency owners. Each product costs $29 to $49. I host them on Gumroad because it handles VAT, file delivery, and affiliate payouts automatically.
 
-My first product was a checklist for self-publishers. It took me one weekend to write. I priced it at $17 because that is low enough for an impulse buy and high enough to cover the cost of acquiring a customer.
+The setup steps:
 
-If you are starting now, pick a problem you have already solved for someone else. Document the solution. Turn it into a PDF, a Notion template, or a short video course. The format matters less than the specificity.
+1. Build one product that solves a single, specific problem (for example, a client onboarding checklist for freelance designers).
+2. Create a simple landing page with a headline, three bullet points, and a demo video under two minutes.
+3. Connect a custom domain and integrate Gumroad with ConvertKit so buyers enter an email sequence automatically.
+4. Drive traffic with one long-form article per month that ranks for a specific search term, not broad topics.
 
-## Step 2: Build the delivery mechanism with three tools
+My average conversion rate on cold traffic is 2.1 percent. Returning visitors convert at 8.4 percent. I do not run paid ads to these products because the customer acquisition cost usually exceeds the profit margin on a $29 item.
 
-You do not need a custom-coded platform. I use three tools that have been stable for years:
+## 2. Affiliate Systems With Recurring Commissions
 
-- **Landing page:** Carrd or WordPress. One page, one headline, one buy button.
-- **Payment and file delivery:** Gumroad. It hosts the file, handles tax, and sends the download link automatically.
-- **Email follow-up:** ConvertKit or MailerLite. A three-email sequence delivered over seven days.
+I promote software tools I use daily: project management software, email marketing platforms, and backup services. I only link to tools with recurring affiliate commissions, typically 20 to 30 percent monthly for the life of the customer.
 
-Setup steps I follow every time:
-1. Upload the product to Gumroad and set the price.
-2. Copy the checkout link to the button on the landing page.
-3. Connect the landing page to the email tool so buyers are tagged automatically.
-4. Write three plain-text emails: welcome and download, a case study showing how to use the product, and a soft offer for a related product.
+My process:
 
-Once that chain is live, a customer can buy at 3 a.m. and receive the product without me doing anything.
+- Write a comparison article between two tools in the same category.
+- Include a table with pricing, feature limits, and my actual usage numbers (for example, "I manage 14 client projects in this tool at the $29 tier").
+- Place one affiliate link near the top and another at the bottom.
+- Update the article once per quarter to check pricing and feature changes.
 
-## Step 3: Create one evergreen traffic source
+One tool pays me $14 per user per month. With 67 active referrals, that single relationship generates roughly $938 monthly. The trade-off is that affiliate income disappears if the company changes its commission structure or shuts down, so I never rely on one program for more than 25 percent of total monthly earnings.
 
-Passive income still needs traffic. The mistake most people make is chasing social media algorithms that change every few months. I build one piece of search-optimized content instead.
+## 3. Dividend and Index Fund Allocation
 
-For the Kindle formatting product, I wrote a 1,200-word article titled something like "How to Format a Manuscript for Kindle Direct Publishing." I published it on a simple blog and linked to the landing page in the first paragraph and at the end.
+A portion of my passive income comes from broad market index funds and dividend-paying equities held in a brokerage account. I automate monthly contributions so money moves from my checking account to the brokerage without manual intervention.
 
-That article brings in roughly 400 visitors a month. About 2 percent click through to the landing page, and about 5 percent of those visitors buy. The math looks like this:
+Current allocation:
 
-- 400 visitors
-- 8 clicks to the sales page
-- 0.4 sales, rounded to one sale every month or two from that article alone
+- 70 percent total stock market index fund
+- 20 percent international index fund
+- 10 percent dividend aristocrats ETF
 
-I have repeated this with five different articles across five different products. Together they generate most of my monthly revenue without new promotion.
+The dividend portion yields approximately 3.2 percent annually. I reinvest dividends automatically. This system requires the least maintenance of all four, but it also requires the largest upfront capital to produce meaningful monthly cash flow. It is not a quick-start method.
 
-## Step 4: Automate the email sequence and then leave it alone
+## 4. Automated Email Funnel
 
-The email sequence is where the second and third sales happen. Someone buys the $17 checklist. Three days later, they get an email offering a $47 video course that goes deeper. One in ten buyers upgrades.
+I maintain a 14-email welcome sequence for new subscribers. The first seven emails deliver educational content; the final seven introduce paid products and affiliate recommendations. I use MailerLite because the automation builder allows conditional branching based on link clicks.
 
-I write the sequence once, set the delays in the email tool, and never edit it unless a link breaks. The only maintenance I do is checking the dashboard once a month to make sure payments are processing and the file download still works.
+Key metrics I track:
 
-## Step 5: Prune what does not pay for itself
+- Welcome email open rate: 54 percent
+- Average click-through rate on product mentions: 3.8 percent
+- Unsubscribe rate per sequence: under 1 percent
 
-Not every product becomes passive. I give
+I review these numbers once per month and swap out underperforming emails

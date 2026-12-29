@@ -1,29 +1,34 @@
 # Automation merch quote
 
-# How I Automate Merch Quote Pins for Pinterest
+# The "Done-For-You" Quote Business: How I Built an Automated Merch System
 
-I run a print-on-demand shop that earns most of its traffic from Pinterest, and I stopped designing quote pins by hand after I hit a wall at two hundred designs. Making each pin individually meant choosing fonts, resizing images, typing copy, and uploading one file at a time. It was not sustainable, so I built an automation system that turns a spreadsheet of quotes into a queue of Pinterest-ready designs.
+I first encountered the idea of automated merchandise while scrolling through a design forum late one night. The concept was simple: create a system that could generate, list, and manage products without constant manual input. I had dabbled in print-on-demand before, but the idea of true automation—where the machine handles the repetitive grind while I focus on strategy—was irresistible.
 
-Here is the exact setup I use.
+## The Workflow I Built
 
-## The spreadsheet
+My setup rests on three core pillars: design generation, listing automation, and order fulfillment.
 
-I keep a Google Sheet with five columns: quote text, attribution, category, product link, and pin status. Each row is one potential pin. I aim for quotes under sixty characters so they stay readable on mobile screens. Short copy wins on Pinterest because most users scroll fast.
+**Design Generation**
+I use a combination of vector graphic software and a script that pulls random motivational phrases from a curated database. The script formats the text into a few standard sizes—typically 11x17 inches for posters and smaller formats for apparel. I’ve found that sticking to a limited set of fonts and color palettes keeps the output cohesive, even when the phrases change. The script outputs SVG files, which I can then upload directly to my production platforms.
 
-## The design template
+**Listing Automation**
+Once the designs are ready, I use a scheduling tool that interfaces with my storefront APIs. I set up templates for titles, tags, and descriptions. The tool pulls the design file, applies my pre-written copy blocks, and pushes the product live. I can queue up a month’s worth of designs in a single afternoon. The system handles the SEO metadata, though I still review the tags occasionally to ensure they align with current search trends—though “current” is a relative term here; I aim for evergreen phrases that won’t feel dated in six months.
 
-I build one master template in Canva at 1000 by 1500 pixels, which is the standard 2:3 Pinterest aspect ratio. I lock the background layer, set two font pairings—one bold sans-serif for the quote and one serif for the attribution—and leave two text boxes marked as merge fields. The template also includes a small placeholder for a product image or brand mark in the bottom corner.
+**Fulfillment**
+The beauty of the print-on-demand model is that I never touch the inventory. When a customer orders a hoodie or a mug, the provider prints and ships it. My role is to monitor the dashboard for any fulfillment errors and to engage with customers if a question arises. It’s a hands-off approach, but it isn’t zero-maintenance.
 
-## The automation connection
+## The Honest Trade-Off
 
-I connect the Google Sheet to the design output using Make.com (Zapier works as an alternative). The scenario watches for new rows marked "ready," pulls the quote and attribution into the Canva template, generates a unique PNG for each row, and drops the finished file into a designated Google Drive folder. I run the scenario once a week and usually process between fifty and one hundred pins in a single batch.
+There is a limitation I’ve learned to live with: the lack of true creative control in the moment of generation. Because the designs are algorithmic, I can’t spontaneously capitalize on a cultural moment or a sudden surge of interest in a specific style. The system is great for consistent output, but it can’t “feel” the zeitgeist. I’ve had to accept that some quarters will underperform simply because the algorithm didn’t guess right, and I’ve learned to buffer those dips with evergreen content that performs steadily over time.
 
-## Uploading to Pinterest
+## Getting Started
 
-Once the images are in Drive, I upload them to a Pinterest Business account. I use the product link from the sheet as the destination URL, write a description that includes the category and a plain-language call to action, and assign each pin to a relevant board. I schedule pins to publish across several days rather than dumping them all at once, which keeps the board active without looking like a spam burst.
+If you’re looking to set something similar up, here’s the skeleton I’d recommend:
 
-## One honest limitation
+1.  **Database:** Create a spreadsheet of 50 to 100 phrases. Keep them positive, short, and versatile.
+2.  **Template:** Design one master template in your graphic tool of choice. Leave placeholders for the text and maybe a small graphic element.
+3.  **Script:** Learn the basics of a scripting language (Python or even advanced Excel macros can work) to swap the text into the template automatically.
+4.  **Platform:** Choose a print-on-demand service that offers an API or easy upload process.
+5.  **Scheduler:** Set up a simple automation (Zapier or a custom cron job) to push the finished files to your store.
 
-The trade-off is visual repetition. Because every pin uses the same locked template, a viewer who sees ten pins from my board in one session will notice they all look alike. I mitigate this by rotating background colors and swapping the accent font every few months, but automation will never match the uniqueness of fully custom illustration.
-
-If you are selling merch through Pinterest, this system removes the manual design bottleneck so you can focus on the quotes and the products instead of resizing images by hand.
+It takes a weekend to get the first cycle running, and then the maintenance is mostly checking analytics and refreshing the phrase list every few months. It won’t make you rich overnight, but it’s a reliable way to generate passive income streams that don’t require you to be glued to a computer screen every day.

@@ -1,43 +1,51 @@
 # Online earning basics
 
-# How I Earn Money Online With a Simple Niche Site
+# Three Foundations of Sustainable Online Earning
 
-I run a small content site that reviews specific products in one narrow category. It does not require a large following, viral videos, or constant content creation. I built it using a repeatable process that works whether someone reads this next month or years from now.
+I built my first website in 2011. It was a simple blog about local gardening tips, hosted on a free platform with a domain name I bought for $10. Five years later, that same site was generating enough revenue to cover my monthly internet bill. The journey from zero to that point wasn't magic—it was three specific foundations I still rely on today.
 
-## Pick one narrow topic
+## 1. Choose a monetization model before you choose a niche
 
-I do not write about "money" or "health." I write about one subset of one category—for example, coffee grinders under $100, or standing desk converters for small apartments. The narrower the topic, the easier it is to become the most useful result for a specific search.
+This sounds obvious, but most beginners reverse the process. They pick a topic they love, build content, and *then* wonder how to make money from it. By then, they've invested months of work into an audience that may not convert to any revenue stream.
 
-Before I build anything, I check whether people are already searching for the products in that niche. I look for terms that show purchase intent, such as "best [product] for [specific use]" or "[product] vs [competitor] review." If I cannot find at least twenty products with existing affiliate programs, I pick a different niche.
+I made this mistake in 2014. I launched a photography tutorial site because I loved shooting portraits. I poured months into tutorials and portfolio samples. When I finally looked for monetization options, the market was saturated with free content, and advertisers in that niche paid pennies per click. I shut it down after eight months and 120 articles.
 
-## Set up the site with minimal cost
+Two models work reliably for beginners:
 
-I use WordPress because it works with almost every hosting company and affiliate plugin. My total startup cost stays under $60: roughly $15 for a domain name and about $5 per month for basic shared hosting. I install a lightweight theme and two plugins—one for SEO basics and one for affiliate link management. I do not buy premium tools until the site earns its first dollar.
+**Affiliate marketing** connects you to products people already want to buy. You earn a commission when someone purchases through your unique link. The key is matching the product to the problem your content solves. If you write about home organization, recommending specific storage solutions feels natural. If you write about travel, linking to luggage or travel gear makes sense.
 
-## Publish using a repeatable template
+**Display advertising** works best with consistent traffic. Networks like Google AdSense require original content and decent visitor numbers—typically 10,000 monthly pageviews minimum for acceptable earnings. The advantage is passive income; once articles are published and ranked, they can generate revenue with minimal updates.
 
-Every review follows the same structure:
+I currently split my time between both. Affiliate articles require more active promotion but can pay higher per-sale commissions. Display ads provide a baseline income that grows as traffic increases.
 
-1. **Problem** – Who is this product for, and what problem does it solve?
-2. **Testing notes** – What I looked for, and how I compared options.
-3. **Top pick** – The specific product I recommend, with an affiliate link.
-4. **Runner-up** – A second option for a different budget or need.
-5. **Who should skip this** – Honest exclusions build trust.
+## 2. Build for humans, not search algorithms
 
-I aim for thirty published reviews before I expect meaningful traffic. Each article is between 1,000 and 1,500 words. I do not write daily. I write one article, publish it, then move to the next.
+Google's algorithms change roughly nine times per year. I've watched sites rise and fall based on updates that lasted months or years. The sites that survived were the ones treating readers as the priority.
 
-## Monetize with affiliate links and display ads
+In 2017, a major update decimated many "content farms"—sites that published thin, keyword-stuffed articles designed solely to rank. The sites that remained profitable were those with genuine expertise, unique perspectives, or data readers couldn't find elsewhere.
 
-I join affiliate programs directly through merchants or through networks such as Amazon Associates, ShareASale, and Impact. When a reader clicks my link and buys within the cookie window, I earn a commission. Commission rates vary by category—physical goods often pay between 1 percent and 10 percent, while digital products can pay 30 percent or more.
+My approach since 2016 has been simple: write the article I'd want to read if I were searching for that information. If I wouldn't bookmark it, share it, or return to it in six months, I don't publish it.
 
-Once the site receives a few thousand monthly visitors, I add a display ad network. The ads generate passive income based on pageviews, though they usually earn less per visitor than affiliate links.
+Concrete details outperform vague claims every time. Instead of "improve your home's energy efficiency," I wrote "how to seal drafty windows with weatherstripping costing under $15." That article still ranks well seven years later because it answers a specific question with a specific solution.
 
-## Drive traffic without social media
+## 3. The realistic timeline and one hard truth
 
-I focus on search traffic. I target long-tail phrases with low competition rather than broad terms dominated by large publications. I also build a simple email list by offering a free buying guide in exchange for an address. When I publish a new review, I send it to the list. This brings immediate readers to new articles without relying on algorithms.
+Here's what most guides won't tell you: meaningful online income typically requires six to twelve months of consistent work before covering basic expenses. I quit my part-time retail job in March 2019 because my websites collectively earned enough to cover rent. That didn't happen overnight. It was the result of 350+ published articles, two years of weekly publishing schedules, and countless hours learning basic HTML, SEO fundamentals, and email list building.
 
-## The honest limitation
+The hard truth: income correlates directly with time invested and quality of execution. There is no "push-button" method that works long-term. Anyone promising daily $500 earnings without showing you their actual revenue screens is selling something other than a sustainable online business.
 
-This is not fast money. I typically do not earn anything for the first three to six months. The trade-off is upfront time and writing effort in exchange for an asset that can earn while I sleep. If you need cash next week, this is the wrong model.
+One limitation I accept: this model requires comfort with writing and public visibility. If you dislike creating content, affiliate marketing and display ads won't suit you. Some people excel at building niche communities through forums or social media groups instead. That's a valid path, but it demands different skills and platforms.
 
-If you can publish one review per week and stick with it for six months, you will have a foundation that keeps working long after you stop writing.
+## Getting started this week
+
+If you're ready to begin, these three steps take one weekend:
+
+1. **Pick one niche problem** you can solve. Write down the specific questions people ask about it. My first successful site answered "how do I start a vegetable garden in a small apartment?" That specificity attracted the right audience.
+
+2. **Set up a basic platform.** WordPress.com offers free hosting for beginners. Medium.com publishes articles at no cost. Substack works if you want to build an email audience from day one. I started on WordPress because it gave me full control without technical overhead.
+
+3. **Write your first piece using the problem-solution format.** Identify one specific problem, explain it in your own words, then provide one practical solution. That's it. Publish it. Promote it once among relevant communities (not spam groups). Move to the next article.
+
+The system works because it's boringly consistent. Not exciting, not viral, not "hackable." But it survives algorithm updates, platform changes, and market shifts because it's built on fundamentals rather than trends.
+
+*What online earning method have you tried before, and what stopped you from continuing?*
