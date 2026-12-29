@@ -1,79 +1,56 @@
 # Zero-cost automation
 
-# Building a Self-Running Business with Zero-Cost Automation
+# Zero-Cost Automation: My $0 Stack for Hands-Off Workflows
 
-I used to think that running an automated online income stream required a monthly budget for software subscriptions. I was wrong. You can build a robust, self-sustaining automation system using only free tiers of tools. The key isn’t finding the cheapest paid tool; it’s connecting the free ones so they talk to each other.
+I built my first zero-cost automation because I was tired of manually copying form submissions into a spreadsheet every week. The script ran on an old laptop under my desk and cost nothing to operate. It still runs.
 
-Here is exactly how I set up my "zero-cost" automation stack for content distribution and lead generation.
+Here is the exact stack I use, the workflow I trust, and the trade-off I accept.
 
-### The Core Concept: The Free-Tool Triangle
+## The rule I follow
 
-My system relies on three pillars, all available on free plans:
-1.  **Content Creation:** AI writing tools (free tiers).
-2.  **Distribution:** Social media APIs and RSS feeds.
-3.  **Coordination:** A free automation platform like Make (formerly Integromat) or Zapier’s free tier.
+If a tool charges a monthly fee just to move data from point A to point B, I do not use it. Free tiers are acceptable for experiments, but they create a usage cliff: one day your automation stops because you crossed an invisible limit. Self-hosted open-source tools remove that cliff entirely.
 
-I don’t pay for a CRM, an email sender, or a scheduler. I use what’s already there.
+## My actual stack
 
-### Step 1: Generate Content with Free AI
+These are the tools I run, with the specific limits I work inside.
 
-I start by generating article drafts using a free AI model. For this example, I use a generic free AI interface. I prompt it to write a 500-word evergreen article on a specific niche topic, such as "How to Start a Blog in 2024" (note: I avoid time-sensitive words like "2024" in the final output to keep it evergreen, but the prompt can be specific).
+**Orchestration:** n8n, self-hosted via Docker. It is free and open source. I run it on hardware I already own. A single container handles workflow logic, error handling, and branching without a subscription.
 
-*   **Tool:** Free AI Chat Interface
-*   **Cost:** $0
-*   **Output:** A clean Markdown file.
+**Scheduling:** GitHub Actions for cloud-triggered jobs, or cron on the local machine for anything running behind my firewall. GitHub Actions provides 2,000 free minutes per month for public repositories. That is enough for a job that runs every fifteen minutes and finishes in under thirty seconds.
 
-I manually review the output for accuracy and tone. This is the honest limitation: AI can hallucinate facts. I spend 10 minutes editing the draft to ensure it reads naturally and contains concrete value. This human touch is what separates my content from spam.
+**Scripting:** Python 3 using only the standard library plus `requests` for HTTP calls. No paid APIs. No proprietary SDKs.
 
-### Step 2: Publish to a Free Blog Platform
+**Storage:** SQLite. It is a single file on disk. No database server, no hosting cost, no connection limits.
 
-I publish the edited article to a free blogging platform. I choose **Hashnode** or **Medium** because they have built-in audiences and SEO benefits.
+**Notifications:** Telegram Bot API. Creating a bot is free. Sending messages to yourself is free. I use it for alerts instead of paying for SMS or push notification services.
 
-*   **Tool:** Hashnode (free plan)
-*   **Cost:** $0
-*   **Action:** I paste the Markdown content, add relevant tags, and hit publish.
+**Webhooks:** Cloudflare Tunnel, free tier. It exposes a local service to the internet without opening ports on my router or paying for a static IP.
 
-Once published, I copy the URL of the live article. This URL is the trigger for the next step.
+## A concrete workflow: price monitoring
 
-### Step 3: Automate Social Distribution
+I use this exact sequence to track price changes on a product page and alert me when it drops.
 
-Now comes the automation. I use **Make.com** (free tier allows 1,000 operations per month, which is plenty for one article per day).
+**Step 1:** Write a Python script that fetches a page with `requests`, parses the price with `BeautifulSoup`, reads the last known price from a SQLite database, and sends a Telegram message if the price changed.
 
-I create a scenario in Make:
-1.  **Trigger:** A new item is added to a specific RSS feed (my blog’s RSS feed).
-2.  **Action:** Post the article title and link to Twitter (X) and LinkedIn.
+**Step 2:** Save the script as `monitor.py` on a machine that stays powered on.
 
-*   **Twitter:** I use the free Twitter API via Make. I craft a tweet that includes the headline, a brief summary, and the link.
-*   **LinkedIn:** I use the free LinkedIn API via Make. I post the same content to my personal profile.
+**Step 3:** Add a cron entry to run the script every thirty minutes:
+```
+*/30 * * * * /usr/bin/python3 /home/user/automation/monitor.py
+```
 
-**Why this works:** I don’t need to manually log in to social media every time I publish. The automation handles the posting. The free tier of Make is sufficient for low-volume, high-value content.
+**Step 4:** Test it manually once. Confirm the Telegram message arrives. Confirm the SQLite file updates.
 
-### Step 4: Collect Leads with a Free Email Tool
+**Step 5:** Leave it alone. Check the database file occasionally to verify it is still logging runs.
 
-I want to build an email list, but I don’t want to pay for Mailchimp or ConvertKit yet. I use **Buttondown** or **Substack** (both have free tiers).
+Total recurring cost: zero. Total maintenance: about ten minutes per month to confirm the script has not broken because the target website changed its HTML structure.
 
-In my blog post, I add a simple call-to-action (CTA):
-> "Want more tips like this? Subscribe to my free weekly newsletter."
+## Scaling without spending
 
-I link this CTA to my free email subscription form. When someone subscribes, they are added to my free email list. I can then send them a follow-up email (automated via the email platform’s free automation features) that includes a link to the article I just published.
+When I need more than one machine, I add Docker containers to the same host rather than buying new services. n8n workflows can call local Python scripts, write to SQLite, and trigger Telegram alerts in one visual canvas. I keep logic in n8n when it benefits from a visual interface, and in Python when I need fine control over HTTP headers or parsing.
 
-### The Honest Limitation: Scalability and Branding
+If a workflow needs to run from the cloud instead of my desk, I move the Python script to a GitHub Action. The action checks out the repository, installs Python, installs `requests`, runs the script, and uploads the updated SQLite file as an artifact. I do not pay for a virtual server. I use the free minutes already available.
 
-Here is the trade-off: **You don’t own your audience.**
+## The honest limitation
 
-When you use Hashnode, Medium, Twitter, or LinkedIn, you are building on rented land. If their algorithms change or they ban your account, you lose access to your audience. With a paid plan, you can export your data, but with free tiers, you are often locked into their ecosystem.
-
-Additionally, free automation tools have limits. Make’s free tier has a monthly operation cap. If you scale to 10 articles a day, you might hit that limit. At that point, you either pay for a paid plan or reduce your output.
-
-### Why This Works for Evergreen Content
-
-This system is perfect for evergreen content because:
-1.  **Low Risk:** You’re not spending money on ads or expensive tools.
-2.  **Consistency:** Automation ensures you publish regularly, even when you’re busy.
-3.  **Compounding:** Over time, your free blog posts accumulate SEO value, and your free email list grows.
-
-### Final Thoughts
-
-You don’t need a budget to start automating. You need a system. Start with one article, one social platform, and one email tool. Connect them with a free automation platform. Test it. Refine it. Then scale.
-
-The goal isn’t to get rich overnight. It’s to build a machine that works while you sleep, using only free resources. Once you see it work, you’ll know exactly where to invest your money when you’re ready to scale.
+Zero-cost automation runs on hardware and free tiers that I do not control. If my laptop loses power, my cron jobs stop. If GitHub changes
