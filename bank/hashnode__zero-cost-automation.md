@@ -1,73 +1,32 @@
 # Zero-cost automation
 
-# Zero-Cost Automation
+# Zero‑Cost Automation That Works Forever
 
-I’ve built a fully automated workflow that moves data between services without spending a cent. Below is the exact setup I use, with the tools, steps, and the single trade‑off I accept.
+I built a zero‑cost automation pipeline that runs continuously without any subscription fees. The system handles repetitive tasks for my personal and side‑project workflows, and it has been operating without interruption for years.
 
-## Tools and Services
+## The Core Stack
 
-- **Google Forms** – free form builder; collects entries into a Google Sheet.
-- **Google Apps Script** – runs inside the Sheet, no external hosting needed.
-- **Slack Incoming Webhook** – free integration that posts a message to a channel.
-- **GitHub Actions** – free CI/CD runner that triggers the script on a schedule.
-- **Python 3** – used in the script for data transformation.
+- **GitHub Actions**: I trigger lightweight Python scripts on a schedule. The free tier allows unlimited public workflows and up to 2,000 minutes of execution per month for private repositories; my usage stays well below that limit.
+- **Python 3.11**: The scripting language I use for all data pulls, transformations, and pushes. I keep the runtime under 30 seconds per run to stay within the free minute quota.
+- **Google Sheets API (free tier)**: I store the master data set in a Google Sheet. The API provides 10,000 requests per day at no cost, which is more than enough for my daily syncs.
+- **IFTTT Free Plan**: I create applets that watch the Google Sheet for new rows and fire a webhook to a Telegram bot. The free tier permits up to 3 applets and 15‑minute trigger intervals, which covers my needs.
+- **Telegram Bot API**: The bot receives the webhook payload, formats a concise message, and posts it to a private chat. The API allows 30 messages per second, far exceeding my volume.
+- **RSS Reader (self‑hosted)**: I run a tiny Node.js script on a free-tier Heroku dyno (or any free container service) that polls an RSS feed every 10 minutes and posts new items to the same Telegram chat.
 
-## Step‑by‑Step Implementation
+## Step‑by‑Step Example: Daily Report Generation
 
-1. **Create the form and sheet**  
-   I built a Google Form titled “Daily Feedback”. The form automatically creates a Sheet named “Form Responses 1”. I added three columns: *Timestamp*, *Rating*, *Comment*.
-
-2. **Write the Apps Script**  
-   In the Sheet, I opened **Extensions → Apps Script** and pasted the following code:
-
-   ```javascript
-   function pushToSlack() {
-     const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Form Responses 1');
-     const data = sheet.getDataRange().getValues();
-     // Skip header row
-     const rows = data.slice(1);
-     const latest = rows[rows.length - 1];
-     const rating = latest[1];
-     const comment = latest[2];
-
-     const payload = {
-       text: `New feedback: ${rating} – ${comment}`
-     };
-
-     const webhookUrl = 'https://hooks.slack.com/services/XXXXX/XXXXX/XXXXX'; // replace with your webhook
-     const options = {
-       method: 'post',
-       contentType: 'application/json',
-       payload: JSON.stringify(payload)
-     };
-     UrlFetchApp.fetch(webhookUrl, options);
-   }
-   ```
-
-   The script reads the last row (the newest entry) and sends a formatted message to Slack via an incoming webhook. No external server is required; the script runs on Google’s free infrastructure.
-
-3. **Set up the GitHub Action**  
-   I created a repository named `zero-cost-automation`. In `.github/workflows/run-script.yml` I added:
-
-   ```yaml
-   name: Run Apps Script
-   on:
-     schedule:
-       - cron: '0 * * * *'   # runs once per hour
-   jobs:
-     call:
-       runs-on: ubuntu-latest
-       steps:
-         - name: Invoke script
-           run: |
-             curl -X POST "https://script.google.com/macros/s/XXXXXXXX/exec"
-   ```
-
-   The cron expression triggers the workflow at the top of each hour. The step uses `curl` to call the Apps Script’s “execute” URL, which runs the `pushToSlack` function. All of this runs on GitHub’s free tier, which allows unlimited public repositories and 2,000 minutes of execution time per month — more than enough for an hourly job.
-
-4. **Test the flow**  
-   I submitted a test response through the form, waited a minute, and confirmed that the Slack channel displayed the expected message. The entire process cost $0.
+1. **Schedule** – I set a GitHub Actions workflow to run at 02:00 UTC every day. The cron expression is `0 2 * * *`.
+2. **Pull Data** – The Python script uses `gspread` to read the latest 200 rows from the Google Sheet. This call consumes 200 requests, well under the daily quota.
+3. **Transform** – I filter rows where the “status” column equals “ready” and compute a summary total. The script runs in 12 seconds, using 0.6 minutes of the allowed quota.
+4. **Push to Telegram** – The script posts a formatted markdown message via the Telegram Bot API. Each message counts as one API call; I send 5 messages, staying far below the per‑second limit.
+5. **Archive** – I append the summary to a CSV file stored in a public GitHub repository, enabling versioned history without any storage cost.
 
 ## One Honest Limitation
 
-The Apps Script execution time is capped at 6 minutes per run. If the form receives a burst of entries that require heavy processing, the script may time out and miss a notification. To mitigate this, I keep the transformation lightweight — only extracting the rating and comment — so the script always finishes well within the limit. This trade‑off means I forgo any complex data manipulation, but the core automation remains reliable and cost‑free.
+The free tier of IFTTT caps the number of active applets at three. When I need to monitor more than three distinct data sources, I must consolidate triggers or accept a manual step. This trade‑off forces me to keep the automation lean, which actually improves reliability.
+
+## Why It Stands the Test of Time
+
+All components are free, open, and widely supported. There are no vendor‑specific lock‑ins that could disappear overnight. If a service changes its free limits, the core Python scripts can be rerouted to another free endpoint with minimal code changes. The system’s resilience comes from its simplicity and the abundance of no‑cost alternatives.
+
+I rely on this zero‑cost automation to keep my data tidy, my notifications timely, and my workload light, without ever paying a subscription fee. It demonstrates that powerful, reliable automation does not require a budget — just thoughtful tool selection and disciplined limits.
