@@ -1,33 +1,23 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income: The Pipeline I Actually Run
+# AI Tools for Passive Income: The Workflow I Actually Use
 
-I run a small content site that earns between $180 and $420 a month. That is not life-changing money, but it covers my hosting and domain costs roughly ten times over, and I spend about four hours a month maintaining it. The stack is deliberately boring, and most of the leverage comes from using AI as a drafting assistant rather than as a replacement for judgment.
+I do not treat AI as a money button. I treat it as a production assistant that lets one person run three small income channels without hiring a team. My current setup is deliberately boring: a niche content site, two digital products, and a curated newsletter. Together they bring in about $1,400 per month in revenue, and roughly $1,250 per month after hosting, software, and payment fees.
 
-This is the exact pipeline, with the real costs and the real ceiling.
+The biggest shift was not using more AI. It was using AI only where it removes repetition, then adding human judgment where trust matters.
 
-## The Shape of the System
+## The Three Channels I Run
 
-One input (a keyword list), three outputs (articles, images, a digital product), one deployment target (a static site), two revenue channels (display ads and affiliate links plus one $9 template). The rule I follow: AI accelerates production, but a human still owns the outline, the edit, and the claim. That single rule is what keeps the site from reading like every other generated site on the internet.
+### 1. A Small Niche Content Site
 
-## Tool Stack and Monthly Cost
+I publish practical comparison and troubleshooting pages for a narrow B2B software category. The pages answer questions like "Tool A vs Tool B for small agencies" or "How to export reports without losing formatting."
 
-- **Keyword research:** Ahrefs free tier plus manual Google autocomplete. I only target terms with keyword difficulty under 20 and estimated volume between 100 and 1,000. Below 100 is not worth the crawl budget; above 1,000 I cannot out-rank established sites.
-- **Drafting:** OpenAI API with `gpt-4o-mini`. Cost averages $4 to $7 a month at my volume. I prompt for an outline first, review it, then prompt for section drafts one at a time.
-- **Editing:** My own. Non-negotiable. I rewrite intros, cut filler, and add one concrete example per section from my own experience.
-- **Images:** Stable Diffusion running locally via Automatic1111 on a machine I already own. Zero marginal cost. DALL-E 3 API is the fallback when I need something photographic and fast, about $0.04 per image.
-- **Site:** Hugo with a minimal theme, deployed to Cloudflare Pages. Free tier covers everything I need.
-- **Analytics:** GA4 plus Search Console. Both free.
-- **Monetization:** Display ads through a mid-tier network, Amazon Associates for the affiliate layer, and a $9 Notion template sold through Gumroad.
-- **Automation glue:** A small Python script that reads a CSV of keywords, calls the OpenAI API for drafts, writes markdown files into the Hugo content folder, and commits to Git. About 120 lines of code.
+The workflow looks like this:
 
-Total out-of-pocket: roughly $12 a year for the domain plus $6 a month for the API. Everything else is free or already owned.
+1. Find keywords with low competition using Keyword Surfer, LowFruits, and AlsoAsked.
+2. Build a page outline by hand, including the exact decision a reader needs to make.
+3. Draft sections with Claude or ChatGPT, but require it to use only facts I paste in.
+4. Add screenshots, pricing caveats, and a "who should not buy this" section.
+5. Publish on Ghost, then add internal links from older pages.
 
-## The Step-by-Step Pipeline
-
-1. **Build the keyword list (90 minutes, once per quarter).** I export 20 to 30 keywords, group them into clusters of 4 to 6 related terms, and assign one cluster per month. Each cluster becomes a pillar page plus 3 supporting articles.
-2. **Outline before drafting (10 minutes per article).** I write the H2 structure by hand. This is the single highest-leverage step. AI drafts from a good outline are 80 percent usable; AI drafts from a one-line prompt are 20 percent usable.
-3. **Draft section by section (20 minutes per article).** I feed each H2 plus the previous section as context, and ask for 250 to 400 words. Shorter prompts produce tighter copy.
-4. **Human edit (25 minutes per article).** I cut the "in conclusion" paragraphs, replace generic examples with specific numbers, and add a limitation or failure I have actually encountered.
-5. **Images (5 minutes per article).** One hero image via Stable Diffusion, one screenshot if relevant. Filenames are descriptive because image search traffic is real traffic.
-6. **
+I currently have around 80 pages. The site gets roughly 12,000 visits per month and earns $350 to $500 per month from affiliate links and display ads. The pages that perform best are not the longest
