@@ -1,92 +1,59 @@
 # Zero-cost automation
 
-# How I Run Automations for Zero Dollars a Month
+# Zero-Cost Automation: How I Run Workflows Without Paying a Monthly Fee
 
-I stopped paying for automation tools after I realized most of my workflows never needed more than a few minutes of compute time per day. What I needed was reliability, not enterprise features. I built a personal automation stack that costs exactly nothing, and I have kept it running for years without entering a credit card anywhere.
+I stopped paying for automation when my monthly bill reached $29 for a workflow that took five seconds to run. The task was simple: take a form submission, add a row to a spreadsheet, and send me a message. I rebuilt the same pipeline for zero dollars using tools I already had access to, and it has run unattended for months.
 
-Here is the system I actually use, with the exact tools, limits, and steps.
+Here is the exact stack I use, the steps I followed, and the one trade-off I accept.
 
-## The stack I rely on
+## The tools I actually use
 
-I use three tools because together they cover almost every trigger and action I need:
+I do not rely on a single paid SaaS platform. Instead, I combine free-tier services and self-hosted software so no single vendor can charge me later.
 
-- **GitHub Actions** — 2,000 free minutes per month for private repositories, unlimited for public ones. I use it as the scheduler and compute engine.
-- **Google Apps Script** — Completely free. It acts as the glue between Google services and external webhooks.
-- **A self-hosted n8n instance** — I run it on an old laptop with Docker. The software is fair-code and free to self-host. The only cost is electricity, which I would spend anyway.
+- **n8n** (self-hosted): A visual workflow engine. I run it on an old laptop at home using Docker. No subscription, no task limits, no credit card required.
+- **Google Apps Script**: Free with any Google account. I use it for lightweight triggers inside Google Sheets and Gmail.
+- **GitHub Actions**: Free for public repositories, and included in the free minute allowance for private ones. I use it for scheduled scripts that run on GitHub's servers, not mine.
+- **Telegram Bot API**: Completely free. I use it for notifications instead of paying for SMS or Slack's paid tiers.
+- **cron**: Built into Linux and macOS. I use it for local scripts that need to run on a schedule.
 
-If you do not have spare hardware, you can replace n8n with Make’s free tier (1,000 operations per month) or Zapier’s free tier (100 tasks per month). The logic remains the same.
+## A complete workflow: form to spreadsheet to message
 
-## One automation I run every week
+This is the first automation I moved off a paid platform. It captures website form submissions, logs them, and alerts me.
 
-Every Monday at 09:00, a GitHub Actions workflow checks a public job board RSS feed, filters for entries containing “Python” or “automation,” and appends matches to a Google Sheet. If there are new matches, it sends me a Slack message through an incoming webhook.
+### Step 1: Run n8n locally
 
-Here is the exact sequence.
+I installed Docker on the laptop, then pulled and started n8n:
 
-### Step 1: Create the Google Sheet and Apps Script
-
-1. Open Google Sheets and create a new spreadsheet.
-2. Name the columns: `Title`, `Link`, `Published`, `Matched Keyword`.
-3. Click **Extensions > Apps Script**.
-4. Delete the default code and paste this:
-
-```javascript
-function doPost(e) {
-  var sheet = SpreadsheetApp.openById("YOUR_SHEET_ID").getSheets()[0];
-  var data = JSON.parse(e.postData.contents);
-  
-  data.items.forEach(function(item) {
-    sheet.appendRow([item.title, item.link, item.published, item.keyword]);
-  });
-  
-  return ContentService.createTextOutput("OK");
-}
+```bash
+docker run -it --rm --name n8n -p 5678:5678 \
+  -v ~/.n8n:/home/node/.n8n \
+  n8nio/n8n
 ```
 
-5. Replace `YOUR_SHEET_ID` with the ID from your spreadsheet URL.
-4. Click **Deploy > New deployment**, select **Web app**, set “Execute as” to *Me*, and “Who has access” to *Anyone*.
-5. Copy the deployment URL. This is your webhook endpoint.
+The workflow editor opens at `localhost:5678`. Because it is running on my own hardware, there are no execution limits.
 
-### Step 2: Write the GitHub Actions workflow
+### Step 2: Build the workflow
 
-In a private GitHub repository, create `.github/workjobs/weekly-scan.yml`:
+I created a new workflow with three nodes:
 
-```yaml
-name: Weekly Job Scan
+1. **Webhook** – Generates a unique URL (for example, `https://my-domain.com/webhook/form-submit`). I point my website's contact form to this URL.
+2. **Google Sheets** – Appends a row to a spreadsheet. I authenticated using a Google service account, downloaded the JSON key, and shared the target spreadsheet with the service account's email address.
+3. **Telegram** – Sends me a message with the submission details. I created a bot through @BotFather, copied the API token, and pasted my chat ID into the node.
 
-on:
-  schedule:
-    - cron: '0 9 * * 1'
-  workflow_dispatch:
+The entire build took about 45 minutes the first time. Subsequent workflows using the same nodes take under ten minutes.
 
-jobs:
-  scan:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+### Step 3: Make it reachable from the internet
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
+Since the laptop is behind a home router, I set up a tunnel so the webhook URL is public. I use Cloudflare Tunnel (free tier) to forward a subdomain to `localhost:5678`. No open ports on my router, no static IP required.
 
-      - name: Install dependencies
-        run: pip install feedparser requests
+### Step 4: Test and leave it
 
-      - name: Run scanner
-        env:
-          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
-          SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
-        run: python scripts/scan_feed.py
-```
+I submitted a test entry through the form. The row appeared in Google Sheets within two seconds, and my phone buzzed with the Telegram message. I left the laptop plugged in and running. It processes roughly 200 submissions per month at zero cost.
 
-### Step 3: The Python script
+## Other zero-cost automations I run
 
-Create `scripts/scan_feed.py`:
+Not everything needs a visual workflow engine. For simpler tasks, I use scripts.
 
-```python
-import feedparser
-import requests
-import os
+**Daily export with GitHub Actions**
 
-RSS_URL = "https://
+I have a Python script that pulls data from an API and saves a CSV to a repository. It runs every
