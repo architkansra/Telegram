@@ -50,15 +50,14 @@
   "last_commit": "d5ae0a780a8f190326a0da8a3d024423a501e0d9",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "trending tool: bloodshot \u2014 A code-first film studio written in Blood",
+    "topic": "trending tool: blood-browser \u2014 A headless browser written from scratch in Blood: HTML, Markdown, scre",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "bluesky",
     "used_by": [
-      "wordpress"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
-    "how-to-launch-a-micro-subscription-ai-art-generator-on-etsy-": 1798416689.326737,
     "how-a-solo-shopify-seller-used-a-gemini-agent-to-auto-write-": 1798416901.909373,
     "turning-gemini-driven-onboarding-bots-into-a-250-monthly-rec": 1798419271.1115038,
     "nvidia-s-ai-chips-use-6-9-of-world-euv-capacity-up-from-1-in": 1798422700.5213547,
@@ -132,7 +131,8 @@
     "how-a-delhi-based-edtech-startup-used-gemini-agents-to-auto-": 1798502387.3914344,
     "trending-tool-smooth-a-bar-home-panel-start-and-window-switc": 1798502444.382578,
     "trending-tool-alma-ai-agent-harness-and-the-gui-client-for-h": 1798502771.697452,
-    "trending-tool-bloodshot-a-code-first-film-studio-written-in-": 1798502872.3065596
+    "trending-tool-bloodshot-a-code-first-film-studio-written-in-": 1798502872.3065596,
+    "trending-tool-blood-browser-a-headless-browser-written-from-": 1798503123.8467898
   },
   "warmup": {
     "last_run": "2026-12-28 23:54",
