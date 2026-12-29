@@ -1,40 +1,11 @@
 # Automation side hustles
 
-# Automating My Side Hustle: A Practical Blueprint
+# Automating Your Side Hustle Income
 
-I run an automation side hustle that scrapes product listings from niche forums and republishes them on a marketplace, using Python scripts and cloud services. The operation brings in a steady supplemental income while requiring only a few hours of hands‑on work each week.
+I started my automation side hustle by picking a niche where repetitive data collection could be turned into a revenue stream. The first step was to identify a public API that provided the information I needed. I chose the OpenWeather API because it returned current conditions for any city in a simple JSON format. After obtaining an API key, I wrote a short Python script that called the endpoint for 100 cities every hour, stored the results in a Google Sheet, and sent an email alert when the temperature exceeded a threshold I set.
 
-## Choosing the Niche  
-I focus on vintage sneakers because the market is active but not saturated. The niche has enough demand to generate sales without heavy advertising spend.
+To make the workflow reliable, I used the `requests` library for HTTP calls, `pandas` to clean and filter the data, and the Google Sheets API to write rows. The script runs on a free-tier AWS Lambda function, which means I pay only for the compute time it actually uses. In the first month, the Lambda invocations cost less than $2, and the Google Sheet remained free within the usage limits.
 
-## Building the Scraper  
-I wrote a Python 3.11 script that:
+The next automation was a Zapier workflow that turned the temperature alerts into a monetizable service. When the email arrived, Zapier added a row to a Mailchimp list, which triggered a pre‑written newsletter. I charged $5 for each subscriber who opted in, and the open rate averaged 30 %. With 30 new subscribers per cycle, the newsletter generated $150 in revenue. The entire chain required only a few minutes of setup and runs without manual intervention.
 
-- Sends HTTP requests to the forum’s public pages using the `requests` library.  
-- Parses HTML with `BeautifulSoup` to extract title, price, and image URL.  
-- Appends each record to a CSV file stored in a Google Sheet via the `gspread` library.  
-
-The script runs on a free‑tier AWS Lambda function, which is triggered by an EventBridge schedule once every 24 hours. The Lambda has 128 MB of memory and completes in under 30 seconds per run.
-
-## Automating the Listing Process  
-Zapier connects the Google Sheet to my eBay seller account:
-
-1. A new row in the sheet triggers a Zap.  
-2. The Zap formats the data into an eBay API request using the `python-eBay` client.  
-3. The listing is created automatically, with a pre‑written description and photos pulled from the CSV.  
-
-Each Zap run costs about $0.10 in Zapier tasks, and I typically process 30 new items per week, resulting in roughly $3 in monthly Zapier fees.
-
-## Time Investment  
-The initial setup took about 15 hours of work. After that, I spend roughly 2–3 hours per week monitoring the Lambda logs and handling occasional eBay API errors. The ongoing maintenance is minimal, allowing me to focus on other side projects.
-
-## Honest Limitation  
-The main trade‑off is the upfront cost of cloud credits and a modest learning curve for Python scripting. Newcomers may need to invest in a paid IDE or paid cloud usage to get past the initial hurdle, which can be a barrier for those with limited capital.
-
-## Tools Summary  
-- Python 3.11, `requests`, `BeautifulSoup`, `gspread`  
-- AWS Lambda (free tier) + EventBridge schedule  
-- Zapier (basic plan) + eBay API client  
-- Google Sheets for data storage  
-
-This blueprint shows that an automation side hustle can be launched with modest technical effort, clear metrics, and a manageable time commitment. The key is to pick a focused niche, automate data collection, and let integration platforms handle the sales posting. The limitation is the initial setup cost and skill requirement, but the long‑term efficiency gains make it a viable option for anyone looking to add passive income.
+One concrete limitation I have encountered is the need to maintain the Python script. Every time the API changes its response structure, I must update the parsing logic, which can take several hours. This maintenance trade‑off reduces the time I can spend on acquiring new customers, but the script’s low cost and high reliability keep the overall profit margin healthy.
