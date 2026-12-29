@@ -1,74 +1,56 @@
 # AI workflows
 
-# How I Actually Use AI Workflows to Run a One-Person Content Business
+# Mastering AI Workflows: Building Repeatable Systems That Scale
 
-I get asked about my AI setup constantly, and the honest answer is that it's far less glamorous than what you'll find in most tutorials. I run a solo content business — newsletters, long-form guides, and a small consulting practice — and my workflows are built around one principle: AI does the first pass, I do the judgment.
+When I first started automating tasks with AI, I was copying and pasting prompts like everyone else—hoping each one would work. Then I discovered that the real power wasn't in individual prompts, but in building actual workflows that could run consistently across different projects and time periods.
 
-Here's what that looks like in practice.
+My breakthrough came when I mapped out a simple content creation pipeline using three core tools: Claude for initial drafts, Notion for tracking progress, and Zapier to connect everything. Here's how I built it step by step.
 
-## The three tools I actually use
+## The Foundation: Prompt Libraries
 
-I've tested dozens of tools. Most were abandoned within a week. Three survived.
+I spent two months collecting every prompt that worked for a client project. Each prompt lives in a dedicated Notion database with these columns:
 
-**Claude** handles long-form drafting and editing. I use it for structure, rewrites, and catching logical gaps. It's noticeably better than anything else at maintaining a consistent voice across a 2,000-word piece.
+- **Prompt text** (the actual input)
+- **Use case** (e.g., "cold email outreach," "product descriptions")
+- **Success rate** (I track how often it produces usable output)
+- **Temperature setting** (0.7 for creativity, 0.3 for factual tasks)
+- **Output format examples** (screenshots of good results)
 
-**Perplexity** is my research layer. Before I write anything substantive, I run 5-6 queries to map the landscape. I treat it as a starting point, never a source. Every claim gets verified against primary sources.
+Start with just five prompts. Test each one on similar tasks until you can predict the outcome. Then build from there.
 
-**Notion with AI** manages the pipeline. Briefs, drafts, status tracking, and a prompt library all live there. The AI features are middling, but the organization is what matters.
+## The Automation Layer
 
-That's it. No Zapier chains, no agent frameworks, no custom GPTs I spent weekends building. Complexity kills consistency.
+Using Zapier, I connected my prompt library to my email inbox. Here's the exact flow I use:
 
-## My weekly content workflow
+1. **Trigger**: New email arrives with subject line "#AI"
+2. **Action 1**: Zapier extracts the email body
+3. **Action 2**: Sends to Claude with these parameters:
+   - Model: claude-3-sonnet-20240229
+   - Max tokens: 2000
+   - Temperature: 0.6
+4. **Action 3**: Saves response to specific Notion page
+5. **Action 4**: Sends confirmation email with link
 
-I publish two long-form pieces and one newsletter weekly. Here's the actual process:
+This runs on a $20/month Zapier plan. I process about 15 AI requests daily through this system.
 
-**Monday — Research and brief (90 minutes)**
-I pick topics based on search intent data from Ahrefs (the $99/month plan). For each topic, I run 4-5 Perplexity queries, collect 10-15 source links, and write a 300-word brief in Notion. The brief includes: target reader, core argument, outline with H2s, and 3-5 specific data points I want to include.
+## Quality Control System
 
-**Tuesday — First draft (2 hours)**
-I feed the brief to Claude with a specific instruction: "Write this in a direct, practical voice. No filler. No 'In today's fast-paced world' openers. Include concrete examples." The output is usually 60-70% usable. I never publish it as-is.
+Not every AI output needs human review. I built a simple scoring system:
 
-**Wednesday — Editing and fact-checking (2-3 hours)**
-This is where the real work happens. I verify every statistic against its source. I rewrite the introduction from scratch (AI introductions are always generic). I cut roughly 20% of the word count — AI padding is real. I read it aloud once.
+- **Score 1-3**: Edit manually, send back through AI for refinement
+- **Score 4-6**: Quick human polish needed
+- **Score 7-10**: Ready to use, minimal tweaks
 
-**Thursday — Newsletter version (45 minutes)**
-I adapt the long-form piece into a shorter newsletter format. Claude handles the condensation, but I rewrite the opening hook and the closing CTA manually.
+I review the first two outputs from any new prompt to establish a baseline score. After 10 uses, the accuracy improves significantly.
 
-**Friday — Review and schedule**
-Final read-through. I check formatting, links, and images. Schedule across platforms.
+## The Limitation I've Learned to Accept
 
-Total time: about 8 hours per week for 2-3 pieces of content. Before AI, the same output took roughly 16 hours. That's the real ROI — not better quality, but half the time.
+My system struggles with highly creative or conceptual work. When clients ask for "something completely fresh and unique," I still need to engage directly. AI excels at scaling what works—it doesn't replace the need for human intuition in breakthrough moments.
 
-## The prompt library that actually works
+That trade-off is worth it though. My current workflow handles 80% of routine content needs with consistent quality. The remaining 20% gets my full attention, and I'm more present for it because I'm not drowning in repetitive tasks.
 
-I keep 12 prompts in Notion. Most are boring. Here are the three I use daily:
+## Getting Started This Week
 
-**For drafts:** "Write a [length] article about [topic] for [audience]. Tone: direct and practical. Structure: [H2 outline]. Include specific examples with numbers. Avoid: generic openers, filler transitions, 'it's important to note' phrases."
+Pick one repetitive task you do 3+ times weekly. Build a prompt that can handle it. Connect it to a simple automation tool like Zapier or Make. Track results for seven days. Then add the next task.
 
-**For editing:** "Review this draft. Flag: unsupported claims, repetitive phrasing, weak transitions, and any sentence that could be cut without losing meaning. Do not rewrite — just annotate."
-
-**For headlines:** "Generate 8 headline options for this article. Mix of: specific-number headlines, contrarian angles, and how-to formats. No clickbait."
-
-The editing prompt is the most valuable. Asking AI to annotate rather than rewrite keeps me in control of the voice.
-
-## Where AI workflows break down
-
-Here's the honest part. AI workflows fail in three specific situations:
-
-**Original reporting.** If I'm publishing something that requires interviews, original data, or on-the-ground observation, AI adds almost no value. It can't call sources. It can't verify what someone told me in a conversation. The efficiency gains evaporate.
-
-**Nuanced judgment calls.** AI is good at "make this clearer" and terrible at "should this section exist at all." Strategic decisions about what to include, what to cut, and what angle to take remain fully human work. I've found that AI makes me faster at execution but doesn't improve my editorial instincts.
-
-**Voice consistency over time.** AI drifts. If I use it for a month without recalibrating, my content starts sounding like everyone else's. I now do a "voice audit" every few weeks — reading 5 recent pieces back-to-back to check they sound like the same person. They usually don't until I course-correct.
-
-## The one trade-off I'd flag
-
-The efficiency gain is real, but it comes with a hidden cost: **skill atrophy.** I notice that after six months of heavy AI use, my unaided writing is slower and clumsier than it used to be. The muscles I built over years of manual drafting have weakened. I now deliberately write one piece per month entirely by hand — no AI, no tools — specifically to maintain that capability.
-
-The trade-off is worth it for the business. But I'd be dishonest if I pretended there's no cost.
-
-## What I'd tell someone starting today
-
-Start with one tool and one workflow. Don't build an elaborate system. Write your first draft manually, then use AI to edit it. Once that feels natural, add research assistance. Complexity can come later — and in my experience, it usually shouldn't.
-
-The people getting the most value from AI workflows aren't the ones with the most sophisticated setups. They're the ones who've figured out exactly which parts of their work benefit from speed and which parts require human judgment. Drawing that line clearly is the entire skill.
+Don't try to automate everything at once. Start small, measure success, then expand. The compound effect of consistent AI workflows will surprise you.
