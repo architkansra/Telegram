@@ -21,15 +21,15 @@
   ],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798522615.9300919,
-    "article": 1798522925.6590924,
+    "social": 1798550667.6101024,
+    "article": 1798550992.2280877,
     "devto": 1798545259.3617437,
     "bluesky": 1798545259.3617437,
     "hashnode": 1798534737.989897,
     "mastodon": 1798536665.6410184,
     "nostr": 1798537391.3486085,
-    "pinterest": 1798532226.6836562,
-    "medium": 1798532226.6836562,
+    "pinterest": 1798550992.2331095,
+    "medium": 1798550992.237549,
     "telegram_channel": 1798534737.989897,
     "affiliate_deals": 1798534737.989897,
     "telegraph": 1798532226.6836562,
@@ -47,7 +47,7 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798483110.749613
   },
-  "last_commit": "2ca905d3ece498c5f042bc7008945b980cde2566",
+  "last_commit": "171977ecff554a8248ba4f47501c6a23e3454bf5",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "AI, energy and trade: the three forces that will shape India's 2027 - orfonline.org",
@@ -241,8 +241,6 @@
       "537403ed0237d1b9"
     ],
     "article": [
-      "d2ce7b53bf35a290",
-      "fabb37919cee5dc2",
       "b385aa120a60973a",
       "c892aae0bab05a72",
       "22e6854c7bc27239",
@@ -260,7 +258,9 @@
       "c55218ef7d2b7a58",
       "7374f751ef79af30",
       "4b66dbe23b7bc8a8",
-      "e98a5ce5aa2b2ed6"
+      "e98a5ce5aa2b2ed6",
+      "9a2e27e6f9262b99",
+      "05a03092bb4f2e19"
     ],
     "social": [
       "6c521ef2ac985d63",
@@ -387,20 +387,22 @@
   "today": {
     "date": "2026-12-29",
     "counts": {
-      "article": 2,
-      "social": 1
+      "article": 3,
+      "social": 2,
+      "pinterest": 1,
+      "medium": 1
     },
     "posted": {
-      "article": 2
+      "article": 3
     },
     "failed": {},
     "draft": {},
     "last_link": {},
     "last_result_ts": {
-      "article": "2026-12-29T05:42:04Z"
+      "article": "2026-12-29T13:29:51Z"
     }
   },
-  "heartbeat": 1798546023.5943391,
+  "heartbeat": 1798550084.19577,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798508342.122836,
@@ -409,8 +411,6 @@
     "hashnode": 1798294955.276434,
     "affiliate_deals": 1798295375.2897444,
     "devto": 1798416692.7976503,
-    "mastodon": 1798536921.4552276,
-    "social": 1798546824.8433683,
-    "article": 1798547244.8566287
+    "mastodon": 1798536921.4552276
   }
 }
