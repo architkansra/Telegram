@@ -653,6 +653,14 @@ async def resolve_and_reply(query, action: str, proposal_id: str, bot) -> None:
         return
     import errorbox
 
+    if action not in {"approve", "reject"}:
+        errorbox.record_error("approvals", f"unknown button action: {action}")
+        try:
+            await query.answer("Invalid action", show_alert=False)
+        except Exception:
+            pass
+        return
+
     errorbox.record_event("button", proposal_id, f"{action} dabaya gaya")
     try:
         old = approval_queue.get(proposal_id) if action == "reject" else None
@@ -819,11 +827,13 @@ async def _dispatch_command(update: Update, bot, text: str) -> None:
     cmd = parts[0].split("@", 1)[0].lower()
     handlers = {
         "/start": start,
+        "/cliphere": clip_here_cmd,
         "/pending": pending,
         "/addtopic": addtopic,
         "/setinterval": setinterval,
         "/routehere": route_here_cmd,
         "/routeoff": route_off_cmd,
+        "/routes": routes_cmd,
         "/alarmoff": alarmoff_cmd,
         "/schedule": schedule_cmd,
         "/installskill": install_skill_cmd,
@@ -832,7 +842,7 @@ async def _dispatch_command(update: Update, bot, text: str) -> None:
     if handler is None:
         return
     try:
-        await handler(update, SimpleNamespace(args=parts[1:]))
+        await handler(update, SimpleNamespace(args=parts[1:], bot=bot))
     except Exception as exc:
         logging.exception("command %s fail (run-once)", cmd)
         import errorbox
@@ -891,6 +901,7 @@ async def process_update(update: Update, bot) -> None:
             await _clip_approval_callback(query, bot)
             return
         await resolve_and_reply(query, action, proposal_id, bot)
+        return
     if update.effective_message is not None and update.effective_message.text:
         text = update.effective_message.text
         if text.startswith("/"):

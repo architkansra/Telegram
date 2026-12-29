@@ -146,6 +146,18 @@ class DecepticonCommanderTest(unittest.TestCase):
 
         asyncio.run(run())
 
+    def test_redact_handles_quoted_credentials(self):
+        samples = [
+            '{"MEDIUM_TOKEN": "dummy-value"}',
+            "'api_key': 'dummy-value'",
+            'TOKEN: dummy-value',
+        ]
+        for sample in samples:
+            with self.subTest(sample=sample):
+                redacted = decepticon_commander._redact(sample)
+                self.assertNotIn("dummy-value", redacted)
+                self.assertIn("[REDACTED]", redacted)
+
 
 if __name__ == "__main__":
     unittest.main()
