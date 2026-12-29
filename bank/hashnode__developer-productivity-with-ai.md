@@ -1,120 +1,54 @@
 # Developer productivity with AI
 
-# Developer Productivity with AI  
+# How I Actually Use AI to Ship More Code (Without Losing My Edge)
 
----
+I wired an AI assistant into my editor expecting a 10x speedup. What I got instead was a confusing two weeks where I shipped less code than before, because I kept accepting suggestions I didn't fully understand. The turning point was not a better model or a new feature. It was deciding, very deliberately, which parts of my work the AI was allowed to touch.
 
-## Introduction  
+This is that workflow, written down so I stop re-deriving it from memory every few months.
 
-When I first hooked my development environment up to an AI‑powered code assistant, the most striking change was how quickly I could move from a vague idea to a runnable prototype. The assistant filled in boilerplate, suggested idiomatic patterns, and answered design questions without me leaving the editor. In the sections that follow I’ll walk through the exact tools I rely on, the step‑by‑step workflow I use to keep AI a helpful partner rather than a distraction, and the measurable impact you can expect—along with the one trade‑off that never disappears.
+## Where the Gains Actually Come From
 
----
+Most of the speedup is boring. It is not "AI writes the whole feature." It is small, repeated frictions disappearing.
 
-## 1. Why AI Helps Developers  
+- **Boilerplate and scaffolding.** New route handler, new test file, new DTO, new migration. I describe the shape in one sentence and get a complete starting skeleton. A task that used to eat 20 minutes now eats 3.
+- **Mechanical refactors.** Renaming a concept across a codebase, converting callback-style code to async/await, swapping one ORM's query style for another. The model is patient about repetition in a way I am not.
+- **Explaining unfamiliar code.** Pasting a 200-line module I didn't write and asking "what are the invariants here?" gets me oriented faster than reading alone. I treat the answer as a hypothesis, then verify against the code.
+- **Tests I was going to write anyway.** Given a function and its contract, generating the obvious edge cases takes seconds. I still add the non-obvious ones myself.
 
-| Pain point | How AI addresses it | Typical gain |
-|------------|--------------------|--------------|
-| **Repetitive scaffolding** (e.g., creating CRUD endpoints) | Generates file structure, DTOs, and validation rules in seconds | 30 % less time writing boilerplate |
-| **Context switching** (searching docs, Stack Overflow) | Provides instant answers and code snippets in‑line | 20 % reduction in “search‑and‑paste” cycles |
-| **Keeping up with APIs** | Suggests up‑to‑date method signatures and usage examples | Fewer runtime errors caused by deprecated calls |
-| **Debugging** | Explains error messages, suggests fixes, and can rewrite failing sections | 15 % faster resolution of bugs |
+Roughly, this shaves 30 to 40 percent off the time I spend on implementation. It does almost nothing for design, debugging novel failures, or understanding product requirements.
 
-These numbers come from tracking a personal project over several weeks: the total time spent on scaffolding dropped from 12 hours to 8 hours, while the number of bugs caught during code review rose from 5 to 7 per iteration, thanks to AI‑prompted refactorings.
+## Where It Consistently Wastes My Time
 
----
+I keep a running list because it is humbling.
 
-## 2. Core Toolset  
+- **Anything involving state across multiple files.** The model writes plausible-looking code that compiles and fails at runtime because it assumed a shape that only exists three layers down. Multi-file refactors are where I spend the most time cleaning up.
+- **Performance-sensitive code.** Suggestions look idiomatic but allocate in hot loops or pick the wrong data structure. I never accept these without profiling.
+- **Security boundaries.** Auth checks, input validation, SQL construction. I write these by hand, every time, no exceptions. The cost of one mistake here dwarfs a week of saved keystrokes.
+- **Novel bugs.** "Why does this race condition only appear under load?" The model gives confident, wrong explanations that send me down rabbit holes. For genuine debugging I fall back to logs, bisect, and reading.
 
-| Tool | What it does | Integration point |
-|------|--------------|-------------------|
-| **GitHub Copilot** (or **Amazon CodeWhisperer**) | Real‑time line‑level completions, multi‑line suggestions, and a chat window for deeper queries | VS Code, JetBrains IDEs |
-| **ChatGPT‑like LLM (via CLI or API)** | Explains concepts, generates snippets, writes tests, and performs architectural brainstorming | Terminal, scripts, or dedicated chat pane |
-| **Static analysis plugins (e.g., ESLint, SonarLint)** | Validate AI‑generated code against project standards | Runs automatically on save |
-| **Test generation extensions (e.g., Diffblue Cover)** | Auto‑creates unit tests from new functions | Triggered after a file is saved |
-| **Version‑control hooks** | Enforce “AI‑review” step before commit (e.g., a pre‑commit script that runs `git diff` through an LLM to flag risky suggestions) | Git workflow |
+My rough acceptance rate for inline suggestions is about 45 percent. The other 55 percent I reject or rewrite. Anyone claiming near-100 percent acceptance is either working on toy code or not reading the diff.
 
-All of these tools are free or have generous free tiers, and they work across the major languages I use: JavaScript/TypeScript, Python, Go, and Java.
+## My Actual Workflow
 
----
+I use three tools, each for a distinct job, and I try not to blur them.
 
-## 3. Integrating AI into a Daily Workflow  
+1. **Inline completion in the editor** (Copilot-style) for single-file, single-function work. Tab to accept, but only when I can explain every line in the suggestion to myself. If I hesitate, I reject it.
+2. **A chat-based assistant in a separate pane** for questions: "Here is this error and this stack trace, what are the plausible causes?" I paste the real error, never a paraphrase. Paraphrasing hides the useful detail.
+3. **A terminal agent** (Claude Code, Aider, or similar) for repo-wide changes with a clear, testable spec. I give it a task like "rename `userId` to `accountId` across the API layer and update tests," then run the full suite before trusting it.
 
-Below is the exact process I follow each morning. Feel free to cherry‑pick steps that suit your style.
+The discipline that makes this work: I write the commit message and the test expectations before I ask the AI to implement. That forces me to know what done looks like, which is the single biggest predictor of whether the output is usable.
 
-### Step 1 – Prepare the Environment  
+## Measuring It Honestly
 
-```bash
-# Install extensions (once per machine)
-code --install-extension GitHub.copilot
-code --install-extension GitHub.copilot-chat
-code --install-extension SonarSource.sonarlint
-# Install CLI for LLM queries (example with OpenAI)
-pip install openai
-```
+I track two numbers per week, no more.
 
-Set the following VS Code settings (JSON snippet):
+- **PRs merged per developer-day**, averaged over a month. It rose about 20 percent after I settled into this workflow. That is real but not magical.
+- **Revert or hotfix rate.** This is the number that kept me honest. It ticked up slightly in my first month of heavy AI use, which told me I was over-accepting. I tightened my review standard and it came back down.
 
-```json
-{
-  "editor.inlineSuggest.enabled": true,
-  "github.copilot.enable": {
-    "*": true
-  },
-  "github.copilot.enableAutoCompletions": true,
-  "sonarlint.ls.java.enabled": true
-}
-```
+I do not track "lines of code" or "AI acceptance rate" as goals. Optimizing for either produces worse software.
 
-### Step 2 – Warm‑up the Assistant  
+## The Trade-off I Live With
 
-Open a *scratch* file and ask the AI to generate a small helper function you’ll need later, for instance:
+Here is the honest limitation. AI assistance has made me faster at producing code and slower at building deep familiarity with it. When I write every line by hand, I carry a mental model of the edge cases. When I accept generated code, that model is thinner, and I feel it three months later when a bug surfaces in a module I "wrote."
 
-```
-# Prompt to Copilot Chat
-"Write a TypeScript function that debounces a callback with a 300 ms delay."
-```
-
-Copy the result into a utility module. This primes the model with the current project context and ensures the suggestion cache is populated.
-
-### Step 3 – Write Feature Code  
-
-As you type, the inline suggestions appear. Accept a suggestion with `Tab`. If the suggestion looks promising but needs a tweak, press `Ctrl+Enter` (or the equivalent shortcut) to open a chat window, paste the suggestion, and ask:
-
-```
-"Can you adapt this to handle error objects and log them with Winston?"
-```
-
-The AI returns a revised snippet, which you paste directly.
-
-### Step 4 – Generate Tests Automatically  
-
-After saving a new function, run the test‑generation command:
-
-```bash
-npx diffblue-cover generate --src ./src/utils/debounce.ts
-```
-
-Review the generated test file, adjust any assertions that depend on environment specifics, and commit both the implementation and its test.
-
-### Step 5 – AI‑Assisted Review  
-
-Before pushing, execute a pre‑commit hook that runs the LLM over the diff:
-
-```bash
-#!/usr/bin/env bash
-git diff --cached > /tmp/changes.diff
-openai api chat.completions.create \
-  -m gpt-4o-mini \
-  -t "Review the following diff for potential logical errors or security issues:" \
-  -p "$(cat /tmp/changes.diff)"
-```
-
-If the model flags a concern, address it immediately. This adds a safety net without requiring a separate reviewer.
-
-### Step 6 – Continuous Measurement  
-
-At the end of the day, log two numbers to a spreadsheet:
-
-| Metric | Value |
-|--------|-------|
-| Hours spent on boilerplate | 1
+My mitigation is unglamorous
