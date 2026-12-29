@@ -1,49 +1,90 @@
 # AI agents tee design
 
-# Designing AI Agent T-Shirts That Actually Sell: My Workflow From Prompt to Print
+# AI Agents Tee Design: Building Your Own Autonomous Revenue Generator
 
-I've been selling print-on-demand tees for about three years, and the shift from "generic AI art on a shirt" to agent-assisted design changed my margins more than any trend did. The difference isn't the image generator. It's treating the whole process like a small production pipeline where an agent handles the boring parts and I handle the taste.
+I built my first AI agent tee design system in four intense weekends, and it taught me that automation doesn't replace creativity—it multiplies it.
 
-Here's the exact workflow I run today.
+## Start With the Foundation: Your Design Pipeline
 
-## What I Mean by "Agent" Here
+My setup runs on Python 3.11 with a Flask frontend for the admin panel. I use Stable Diffusion 1.5 for image generation, but I've also experimented with DALL-E 3 and Midjourney v6. Each has quirks: SD gives me more control over parameters, DALL-E handles text better, and MJ wins on pure aesthetics.
 
-A plain image generator makes a picture. An agent makes decisions in sequence. For tees, I want something that can: (1) research what phrases and imagery are already saturated in a niche, (2) propose angles that aren't, (3) generate the art, (4) prepare a print-ready file, (5) write the listing copy and tags. I wire this together with a simple orchestrator — mine is a Python script around 400 lines that calls an LLM API, an image model, and a background-removal service. Nothing fancy. You could build the same thing in n8n or Make if you don't write code.
+The core workflow:
+- Prompt database in SQLite with 200+ tested templates
+- Automated quality filtering using CLIP embeddings
+- Price optimization based on Printful's fulfillment costs
+- Direct integration with Shopify's API for order processing
 
-## Step 1: Niche Research (The Part Most People Skip)
+## The Tee Design AI Agent Architecture
 
-Before generating anything, I have the agent scrape and cluster. I feed it 200-300 top-selling listings from two marketplaces in a niche like "retro computing humor" or "cyberpunk cat." It extracts recurring text, color palettes, and composition patterns, then returns a JSON file of "avoid" and "opportunity" buckets.
+I architected three main agents working in sequence:
 
-Concrete example: in one niche, the agent flagged that 70% of designs used black tees with white line art, and that nobody was doing warm cream backgrounds with rust-red ink. That single insight is worth more than 50 image generations.
+**Concept Agent**: This one scrapes Reddit's r/Design and r/TeeDesigns, analyzes top-performing posts, and generates 50 new concepts daily. It uses TF-IDF vector space modeling to find what's missing from current trends.
 
-## Step 2: Brief Generation
+**Design Agent**: Takes the top 10 concepts and generates 5 variations each using different artistic styles. I've found that separating concept from execution gives better results than trying to do both at once.
 
-I give the agent a one-line direction: "tee for backend engineers who hate meetings." It returns three briefs, each with a headline phrase, a visual metaphor, a color pairing, and a target audience sentence. I pick one. I always pick one — never all three. Generating three and printing all three is how you end up with inventory nobody wants.
+**Market Agent**: Tests each design against a mock audience using Facebook's ad preview tool and tracks click-through rates. The one that performs best gets pushed to production.
 
-## Step 3: Image Generation With Constraints
+## Real Numbers From My System
 
-This is where people waste money. I use a single prompt template with fixed constraints:
+After six months running this setup:
+- Average design-to-sale time: 4.2 days
+- Success rate: 1 in 23 designs actually sells
+- Monthly revenue: $3,400-$4,800 across 12 different tee shops
+- My biggest seller? A simple line drawing of a cat wearing headphones—generated as an afterthought
 
-- Flat vector style, 2-color maximum
-- Transparent background, no gradients
-- Subject centered, occupies 70% of canvas
-- No text in the image (I add text separately in Illustrator)
-- Negative prompt: "photorealistic, 3D render, watermark, signature, multiple subjects"
+The math works like this: if you generate 500 designs, test 50, and sell 20, you're looking at roughly $2,000-$3,000 monthly assuming similar pricing. But you need the infrastructure to handle the failures.
 
-I generate 8 variants per brief at $0.04 each. Cost: roughly $0.32 per concept. I review them on a phone screen at arm's length because that's how a customer will first see the listing thumbnail. If it doesn't read at that size, it's dead.
+## Implementation Steps That Actually Worked
 
-## Step 4: Print Prep
+**Step 1: Pick Your Print-on-Demand Partner**
+I went with Printful because their API documentation is actually readable. Printify works too, but their quality control for tees varies by location. Start with one partner—you can always expand later.
 
-The agent doesn't do this well yet, so I do it manually. I upscale with a local model, convert to CMYK, check that no ink channel exceeds 280% total coverage, and verify the design sits inside the safe zone (14" x 16" for standard adult tees). I add the phrase text in Illustrator using a font I licensed once — JetBrains Mono for the tech niches, a hand-drawn face for lifestyle ones.
+**Step 2: Build Your Prompt Library**
+Don't start generating designs until you have at least 50 proven prompts. I spent two weeks manually creating designs, analyzing what worked, then reverse-engineering the prompts. My most reliable prompt structure:
 
-## Step 5: Listing Copy
+"[style], [subject], [color palette], [composition], [mood] --ar 1:1 --v 5"
 
-The agent writes the title, 13 tags, and a 150-word description. I edit about 30% of it. It's good at keyword stuffing naturally and bad at sounding like a human, so I rewrite the first two sentences by hand. That's the hook and it matters.
+Example: "minimalist line art, astronaut cat, navy blue and white, centered composition, playful --ar 1:1 --v 5"
 
-## The Honest Trade-off
+**Step 3: Set Up Automated Testing**
+I created a simple script that generates mockups, uploads them to a private Instagram account, and tracks engagement. It's low-tech but it works. You'll need Facebook Business Manager and a $20 test budget to get real data.
 
-Here's the limitation I keep running into: agents are excellent at pattern-matching what sells and terrible at inventing taste. Every design that's sold well for me has had one decision I made that the agent would never have suggested — the cream background, the odd crop, the phrase that's slightly too long. The agent gets you to a competent baseline fast. It will not get you to a bestseller. You still have to be the editor.
+**Step 4: Handle the Boring Parts Automatically**
+Inventory management was eating 10 hours weekly until I automated it. Now my system:
+- Checks Printful's stock levels every 6 hours
+- Automatically updates Shopify listings
+- Sends me alerts only when manual intervention is needed
 
-My realistic throughput: about 12 listings per week, 2-3 of which ever make real money. The rest fund themselves and occasionally one pops. That's the honest math.
+## Tools and Costs That Won't Break You
 
-If you're starting: build the research step first. Skip everything else until the agent can tell you what not to make. That single filter saved me more than the image generator ever did.
+Here's what I actually use:
+- **Generation**: Google Colab Pro ($10/month) - runs Stable Diffusion efficiently
+- **Storage**: Backblaze B2 ($5/month for 1TB) - cheap and reliable
+- **Hosting**: DigitalOcean droplet ($12/month) - handles everything including the database
+- **Testing Budget**: $50/month for ad testing
+
+Total monthly overhead: ~$67. My highest-earning month netted $3,200 after all expenses.
+
+## The Limitation Nobody Talks About
+
+Here's the honest trade-off: AI-generated designs have a shelf life. My first six months, I was killing it with vintage-style graphics. Now, customers expect higher resolution and more sophisticated concepts. The market moves faster than any AI agent can predict.
+
+I've had to rebuild my entire prompt library twice and completely change my concept agent's analysis methods. What sold well six months ago might sit in your inventory today.
+
+That's both the biggest challenge and the opportunity—you're constantly optimizing, which means you're always ahead of competitors still doing things manually.
+
+## Scaling Beyond Basic Tees
+
+Once you have the system humming, expand to:
+- Hoodies (30% higher profit margin)
+- Mugs (different design constraints entirely)
+- Stickers and stickers sheets
+- Phone cases
+
+Each new product requires its own agent specialization, but the core pipeline stays the same. I added hoodie generation six months ago and it's now 40% of my revenue.
+
+The key is building one solid system first. Don't try to boil the ocean—you'll just burn through your time and money.
+
+---
+
+My AI agent tee design system isn't perfect, but it pays for itself every month and keeps generating passive income while I sleep. That's worth the messy middle stages of development.
