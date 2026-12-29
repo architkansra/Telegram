@@ -50,11 +50,11 @@
   "last_commit": "7dbee2c294c28b53f6c8ecd07ee7af738665022d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "southampton vs west ham",
+    "topic": "quadrantids meteor shower",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -121,7 +121,8 @@
     "why-anthropic-is-a-bad-company": 1798579976.230385,
     "marlin-4b-2-6-gb-model-beating-mistral-24b-and-gemma-12b-at-": 1798580141.022311,
     "times-the-us-military-tried-to-shoot-down-the-planet-venus": 1798580673.162958,
-    "southampton-vs-west-ham": 1798581014.6011317
+    "southampton-vs-west-ham": 1798581014.6011317,
+    "quadrantids-meteor-shower": 1798581497.903602
   },
   "warmup": {
     "last_run": "2026-12-29 21:41",
