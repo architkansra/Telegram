@@ -1,4 +1,3 @@
-{"type": "campaign_start", "id": "wordpress", "work": "wordpress", "detail": "topic: Can a word-guessing game keep AI under control? -  - 6h window, sab content works isko use karenge", "ts": "2026-12-28T22:47:45Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-28T22:48:04Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 28/40, queue total 6, bank total 5", "ts": "2026-12-28T22:48:10Z"}
 {"type": "ready_slot_stale", "id": "hashnode", "work": "hashnode", "detail": "slot content purana ho chuka - discard, fresh generate: Free Coffee for Anyone Who Doesn't Ask [discuss]", "ts": "2026-12-28T22:48:38Z"}
@@ -398,3 +397,4 @@
 {"type": "survival_bake", "id": "bluesky", "work": "bluesky", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agents", "ts": "2026-12-29T00:13:13Z"}
 {"type": "survival_bake", "id": "bluesky", "work": "bluesky", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agents", "ts": "2026-12-29T00:13:25Z"}
 {"type": "survival_bake", "id": "bluesky", "work": "bluesky", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation tips", "ts": "2026-12-29T00:13:35Z"}
+{"type": "survival_bake", "id": "bluesky", "work": "bluesky", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation tips", "ts": "2026-12-29T00:13:47Z"}
