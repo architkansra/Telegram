@@ -1,91 +1,55 @@
 # Developer productivity with AI
 
-# Developer Productivity with AI
+# AI in My Daily Developer Workflow
 
-I started experimenting with AI‑assisted coding when I was building a micro‑services stack in a tight sprint. The first tool I added to my arsenal was **GitHub Copilot**—a lightweight plugin that suggests whole lines or blocks of code as I type. Within a few days I could replace a 30‑minute boilerplate routine with a 2‑minute Copilot suggestion, freeing up almost an hour each day that I spent on scaffolding.
+I used to spend hours writing the same boilerplate: controller files, database migrations, unit test skeletons, and README sections. Now I start most tasks by describing the goal to an AI assistant and editing its output instead of typing from a blank file.
 
-Below is a guide to how I use AI to boost my own productivity, the concrete benefits I’ve seen, and the trade‑offs that keep me honest with the toolset.
+Here is how I use AI across my development cycle, the tools I reach for, and where it still falls short.
 
----
+## Scaffolding new features
 
-## 1. Set Up a “Low‑Risk” Workflow
+When I begin a new feature, I give the assistant three things: the tech stack, an example of an existing similar feature in my codebase, and a one-paragraph description of what I need.
 
-| Step | Tool | Why I Pick It | How to Use |
-|------|------|---------------|------------|
-| 1 | **VS Code + Copilot** | Fast, integrated, excellent for JavaScript/TypeScript | Install the Copilot extension, enable “Auto‑accept” for shorter suggestions |
-| 2 | **Kite or Tabnine** | AI‑powered autocomplete for multiple languages | Enable in the IDE, whitelist projects with sensitive data |
-| 3 | **ChatGPT (OpenAI API)** | Natural‑language explanations, debugging, and design discussions | Use the “ChatGPT” panel or embed the API in a custom Slack bot |
-| 4 | **GitHub Actions + CodeQL** | Static analysis, security scans | Configure `codeql-analysis.yml` to run on every push |
+For example, if I am adding a webhook endpoint in a Python FastAPI project, I paste an existing endpoint and say:
 
-I keep everything on my local machine—no browser tabs clutter. All my AI interactions happen inside the editor or via a terminal, so I never lose focus.
+> "Create a new POST /webhook/stripe handler that validates the signature, inserts the event into PostgreSQL using SQLAlchemy, and enqueues a background task. Follow the error-handling pattern in the attached file."
 
----
+The assistant returns a route file, a service module, and a test stub. I review it, adjust the SQLAlchemy model imports to match my project, and run the test suite. Writing this from scratch used to take me twenty to thirty minutes. With AI, it takes two to five minutes of prompting and editing.
 
-## 2. Concrete Use Cases
+I keep a snippet library of my most common prompts so I do not rewrite them every time. One prompt handles React component scaffolding with TypeScript and Tailwind. Another handles Dockerfile generation for a Go service. Reusing these keeps the output consistent with my team's style.
 
-### 2.1 Boilerplate Generation
+## Reading legacy code
 
-Imagine you need a new Express route:
+Joining an existing project means reading code written by someone else months ago. I copy a single function or class into a chat window and ask the assistant to explain it in plain language, including side effects and edge cases.
 
-```ts
-// Copilot suggests the entire function
-app.get('/users/:id', async (req, res) => {
-  const { id } = req.params;
-  const user = await db.findUser(id);
-  if (!user) return res.status(404).json({ error: 'Not found' });
-  res.json(user);
-});
-```
+I find this most useful for:
 
-**Before Copilot**: I would write the skeleton, add `try/catch`, and then fetch the data.  
-**With Copilot**: The whole block appears in seconds, and I only need to adjust the data‑access layer. I saved **25 minutes per route**.
+- Regular expressions buried in validation logic
+- Database queries with multiple joins
+- State management slices in a frontend application
 
-### 2.2 Unit‑Test Skeletons
+Instead of interrupting a teammate, I get a first-pass understanding in seconds. I treat the explanation as a hypothesis, not documentation. I verify it by running the code with a debugger or writing a small test that exercises the path I am curious about.
 
-I use Copilot for test skeletons:
+## Debugging stack traces
 
-```ts
-describe('getUser', () => {
-  it('returns user data', async () => {
-    // Copilot adds the mock and assertion
-    const mockDb = jest.fn().mockResolvedValue({ id: 1, name: 'Alice' });
-    const user = await getUser(1, mockDb);
-    expect(user).toEqual({ id: 1, name: 'Alice' });
-  });
-});
-```
+When an error appears in production, I paste the full stack trace and the surrounding source code into the assistant. I ask it to list the most likely causes and suggest a fix.
 
-The result? A 50 % drop in the time required to write new tests, while still maintaining coverage.
+It often spots things I missed: a null pointer on a specific line, a mismatched type in a function argument, or a missing environment variable. I do not apply the suggestion blindly. I reproduce the error locally first, then apply the fix and confirm the test passes.
 
-### 2.3 Refactoring Suggestions
+This works best when I include context: the operating system, the language version, and the dependency versions I am using. Without that, the assistant tends to guess based on the most common version of a library, which may not match mine.
 
-When refactoring a legacy codebase, I feed a function into ChatGPT:
+## Writing tests
 
-> “Explain what this function does and suggest a more idiomatic implementation.”
+I write the implementation first, then ask the assistant to generate unit tests for it. I paste the function and say:
 
-I then integrate the suggested improvements and run the unit tests. It’s like having a senior mentor on standby.
+> "Write pytest cases for this function. Cover the happy path, an empty input, a malformed input, and a network timeout."
 
----
+The assistant usually produces ten to fifteen test cases. I keep the ones that make sense, delete duplicates, and add assertions for business rules the assistant could not know about.
 
-## 3. Quantifiable Gains
+For integration tests, I ask it to generate the test data fixtures and the setup/teardown logic. This is where I save the most time, because fixture boilerplate is repetitive and easy to get wrong.
 
-| Metric | Before | After | Gain |
-|--------|--------|-------|------|
-| Average time to scaffold a new endpoint | 30 min | 5 min | 25 min saved |
-| Time spent writing tests per feature | 40 min | 20 min | 20 min saved |
-| Review time for pull requests | 1 h | 45 min | 15 min saved |
-| Developer hours per month | 160 h | 145 h | 15 h saved |
+## Commit messages and documentation
 
-The net effect is roughly **10 %** more productive time per week, which translates into either earlier releases or more time for learning.
+After a feature is done, I paste the diff into the assistant and ask for a conventional commit message and a short changelog entry. I edit the output to match my repository's conventions before committing.
 
----
-
-## 4. Trade‑Off: Hallucination and Trust
-
-AI can be a double‑edged sword. While it speeds up coding, it sometimes produces code that **works but isn’t optimal**, or fails to handle edge cases. I keep a strict review discipline:
-
-1. **Run the test suite** immediately after generating code.  
-2. **Static analysis** (CodeQL, ESLint) flags questionable patterns.  
-3. **Manual inspection** for security‑critical paths.
-
-The honest limitation: *AI suggestions are a starting point, not a final answer.* Overreliance can lead to complacency, especially when the tool is “just one line away” from the final code. I counter this by setting a rule that every AI‑generated
+For internal documentation, I use AI to draft the "how to run this service"
