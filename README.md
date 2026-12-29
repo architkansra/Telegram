@@ -1,6 +1,6 @@
 # Telegram Earning Bot — Saanchit Agents
 
-Ek hi Telegram bot, **20 earning works**, ek team of AI agents jo sab kuch khud banati hai. Aapka kaam: sirf **Yes / No** buttons. Baaki — research, content, quality-check, publish, promotion — sab automatic.
+Ek hi Telegram bot, **multiple earning works**, ek team of AI agents jo sab kuch khud banati hai. Aapka kaam: sirf **Yes / No** buttons. Baaki — research, content, quality-check, publish, promotion — sab automatic.
 
 🤖 Channel: [@saanchitagents](https://t.me/saanchitagents) · 📬 Free newsletter: [buttondown.email/saanchit](https://buttondown.email/saanchit)
 
@@ -17,7 +17,7 @@ GitHub Actions cron (har 30 min, zero cost)
    -> Flywheel: content -> channel subscribers -> product buyers
 ```
 
-## 19 Works
+## Works
 
 | Work | Kya karta hai | Publish kahan |
 |---|---|---|
