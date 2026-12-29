@@ -1,35 +1,39 @@
 # AI agent workflows
 
-# AI Agent Workflows That Stay Useful Over Time
+# Building AI Agent Workflows That Run Without Supervision
 
-I first built an automated research assistant about four years ago. The goal was simple: take a topic, fetch three credible sources, summarize each in two sentences, and output a one-paragraph brief. What I thought would take a weekend turned into months of tweaking loops, debugging tool calls, and figuring out how to keep the whole thing from drifting off the rails.
+I stopped treating AI agents like chatbots and started treating them like junior engineers. That meant giving them a clear job description, a set of tools, and permission to act without asking me for approval at every step. The result was a workflow that processes documents, validates data, and writes records to a database while I sleep.
 
-What I learned applies no matter which model you’re running or which framework you prefer. Here’s the workflow that actually held up, the concrete steps I use, and the one trade-off I’ve learned to live with.
+## What an agent workflow actually is
 
-### The Four-Part Loop That Works
+An agent workflow is a directed graph. Each node is an LLM call with access to tools—web search, SQL queries, file writers, API clients. Edges decide where to go next based on the output. Unlike a simple prompt chain, the system can loop back, retry, or branch to a different agent when something goes wrong.
 
-Every reliable agent I’ve built circles through these four phases. They’re not tied to a specific SDK or version—they’re patterns.
+I use LangGraph for orchestration, the OpenAI API for reasoning, and PostgreSQL with pgvector for state and memory. Everything runs in a Docker container so the environment is identical whether I am testing locally or running it on a server.
 
-1. **Goal decomposition**  
-   I start by asking the model to break the user’s request into discrete, executable steps. Instead of “write a report on solar adoption,” I’ll get back something like “find 2023 data on residential solar installations in Germany, summarize cost trends, list three policy incentives.” This step costs almost nothing in tokens and prevents the agent from trying to do everything in one shot.
+## A concrete workflow I run
 
-2. **Tool selection & schema preparation**  
-   Each step from phase 1 gets mapped to a tool. I keep the schemas flat: a name, a description, and a JSON parameter list. No nested objects, no dynamic generation that changes between runs. If the agent can’t describe the tool call in plain language, I don’t use it.
+The workflow I use most often ingests vendor invoices, extracts line items, validates them against purchase orders, and exports approved items to an accounting system. It has three agents:
 
-3. **Execution with guards**  
-   I run the tool, capture the output, and feed it back into the model with a strict “keep it concise” instruction. I always set a max iteration count—usually 5. After that, the agent stops and returns what it has. This isn’t about being mean; it’s about preventing runaway loops that eat credits and time.
+1. **Parser agent** – Reads a PDF or image, extracts vendor name, invoice number, line items, and totals. Outputs structured JSON.
+2. **Validator agent** – Compares extracted totals against the purchase order in the database. Flags mismatches over 2 percent.
+3. **Exporter agent** – Writes validated records to the accounting API. If the API returns an error, it retries up to two times before escalating.
 
-4. **Reflection & cleanup**  
-   Before returning to the user, the agent checks its own work. Does the output match the original request? Are there any missing pieces? I use a very short prompt: “In one sentence, state what was accomplished and what, if anything, is missing.” If something’s off, I loop back once. More than that and the quality tanks.
+Each agent has a 300-second timeout. The whole workflow averages 90 seconds per document and costs roughly $0.12 in API tokens per run. In a batch of 100 documents, about two fail validation and require manual review.
 
-### Concrete Numbers I Use
+## Steps to build one
 
-- **Token budget:** I keep the entire prompt (system + user + tool outputs) under 2,000 tokens. Most capable models handle this comfortably, and it forces me to write tighter prompts.
-- **Loop limit:** 5 iterations maximum. I’ve seen agents that “try harder” after hitting the limit and just generate noise.
-- **Tool calls per run:** Usually 1 to 3. If a step requires more, I split it into its own sub-workflow.
+First, define the state schema. I use a TypedDict in Python that tracks the document ID, raw text, extracted fields, validation status, and error messages. This state object is passed between nodes, so every agent knows what happened before.
 
-### The One Honest Trade-Off
+Second, write node functions. Each node is a plain Python function that takes the state, calls the LLM with a system prompt and tool definitions, and returns an updated state. For example, the parser node sends the document text to the model with instructions to return JSON only, no markdown fences.
 
-The more steps you add to an agent workflow—the reflection, the validation, the retry logic—the better the output quality, but the cost per run climbs linearly. I’ve had agents that cost $0.03 per task become $0.12 because I added a second reflection pass and a fallback tool. I accept that some tasks will be “good enough” on the first pass, and I design the workflow to fail fast and cheap rather than perfect and expensive.
+Third, add conditional edges. After the validator runs, the graph checks the validation status. If "approved," it routes to the exporter. If "flagged," it routes to a human-review queue. If "error," it loops back to the parser with a retry counter incremented.
 
-If you’re just starting out, I’d recommend building the four-phase loop above, capping loops at 5, and keeping the prompt under 2,000 tokens. From there, add one reflection step, measure the cost, and decide if the improvement is worth the trade-off. The workflow stays useful because it’s not built on what’s new—it’s built on what actually runs.
+Fourth, set up a checkpointer. LangGraph can save state after every step, which means if the process crashes, it resumes from the last node instead of starting over. I store checkpoints in PostgreSQL.
+
+Fifth, deploy as a container. I expose a webhook that accepts a document URL, triggers the graph, and returns a job ID. A separate worker polls for completion.
+
+## One honest limitation
+
+Debugging is harder than with regular code. Because the LLM chooses which tools to call and what arguments to pass, two runs with the same input can take different paths. I cannot reproduce a bug by running the same function twice. I mitigate this by logging every prompt, every tool call, and every LLM response to a database, then replaying traces to see where the reasoning went off track. You have to accept that some failures are non-deterministic and design your monitoring around observability rather than repeatability.
+
+If you build workflows this way, the agent stops being a demo and starts being infrastructure.
