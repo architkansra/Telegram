@@ -1,19 +1,48 @@
 # AI tools for passive income
 
-# AI-Powered Paths to Passive Income: Tools and Workflows That Actually Work
+# Building Passive Income with AI Tools: My Production Workflow
 
-I’ve always been skeptical of "set it and forget it" promises. What I found instead is that certain AI tools can handle the heavy, repeatable parts of income-generating workflows, freeing me to focus on optimization and scaling rather than day-to-day execution. The key is matching the right tool to a process that naturally produces value over time, not chasing every new feature.
+I build small digital products and sell them through automated storefronts. The products are mostly short PDF guides, Notion templates, and curated prompt packs. AI handles the first draft, image generation, and some customer onboarding, but I still write the final copy and set up the logic myself.
 
-### Text generation for evergreen content and affiliate assets
-I use a large language model to draft product comparisons, how-to guides, and resource roundups that remain useful months or years after publication. The trick is to prompt for structure, citations, and a tone that doesn’t sound like a generic blog post. I then add a personal example, a critical flaw, and a current price check before hitting publish. One setup I have runs on a schedule: the model outputs a draft, I review and insert a few data points, and the piece is ready for a platform like Medium or a personal site. Over time, a small library of these pieces generates ad revenue and affiliate commissions with minimal monthly upkeep.
+Here is the stack and the exact steps I follow.
 
-### AI-assisted digital product creation
-I’ve used image-generation models to create sets of icons, wallpaper bundles, and template collections. Once the initial batch is generated and refined, I upload them to a marketplace with a simple description and price point. The products sit there, and buyers discover them through search. I’ve had individual sets generate a few dollars a week each, and the income compounds as more variants are added. The upfront time investment is front-loaded: design, upscaling, metadata writing, and upload. After that, the process is largely automated.
+## The products I sell repeatedly
 
-### Workflow automation that reduces manual handoffs
-I connect a few tools using a no-code automation platform. For example, when a new subscriber joins a list, a script can generate a customized welcome sequence, add the person to a tracking sheet, and trigger a follow-up email series—all without me logging into each account individually. The AI component often handles the variable parts: summarizing a user’s stated interest and suggesting the next piece of content or offer to present. I’ve seen this type of loop cut response time from hours to minutes, and the consistency helps conversion rates stay steady across months.
+I sell three things without rebuilding them for each order:
 
-### One honest limitation
-The trade-off is that these setups still require periodic check-ins. AI outputs need a human eye for accuracy, especially when numbers, prices, or availability are involved. A draft that looks great at midnight might reference a discontinued product or an outdated API. I budget about thirty minutes a week to scan the newest pieces, fix any slip-ups, and ensure the links still work. It’s not fully passive, but it’s far less hands-on than building each asset from scratch.
+- A 15-page PDF guide on a narrow technical topic. Price: $19.
+- A Notion template for project tracking. Price: $12.
+- A bundle of 50 tested prompts for coding assistants. Price: $9.
 
-If you’re willing to front-load the design and connection work, AI can genuinely shift the balance between trading time for money and running systems that produce value on their own. The tools are stable enough that the workflows I described still hold up, and they’ll likely still be functional months from now without needing a rewrite.
+Once the file is uploaded, the sale and delivery happen automatically. I do not pack or ship anything.
+
+## My AI tool stack
+
+I use a small set of tools and keep the stack stable so I do not spend time migrating data.
+
+- **Writing and outlining:** I use a large language model to turn a rough idea into an outline and a first draft. I paste my notes, ask for chapter headings, then expand each section one at a time.
+- **Images and covers:** I generate cover art and in-document illustrations with an image model. I keep a consistent style by saving the prompt and reusing it across products.
+- **Formatting:** I draft in Markdown, convert to PDF with a desktop exporter, and design simple cover images in a browser-based editor.
+- **Payments and delivery:** I use Gumroad for file hosting, license keys, and email receipts. Lemon Squeezy is my backup for VAT handling when I sell to customers in the EU.
+- **Automation:** I connect Gumroad to my email list with Zapier. When someone buys, they are added to a welcome sequence automatically.
+
+## My step-by-step workflow
+
+1. **Pick a narrow topic.** I choose something I have already solved for myself or a client. Broad topics compete with free content; narrow topics sell better.
+2. **Generate an outline.** I feed my raw notes to the writing model and ask for a table of contents with estimated word counts per section.
+3. **Draft section by section.** I never ask the model to write the whole product in one prompt. The output is too generic. I write each section, paste my version back, and ask the model to tighten transitions or fix tone.
+4. **Create visuals.** I generate one cover image and three to five interior illustrations. I use the same seed and style keywords so the product looks cohesive.
+5. **Build the landing page.** I write the sales copy myself. The headline states the outcome, not the features. I include a table of contents, a price, and a refund policy.
+6. **Set up automation.** I upload the PDF to Gumroad, connect the product to my email list, and write a three-email welcome sequence: delivery, getting started, and a request for feedback.
+7. **Publish and leave it.** I do not change the price or the page weekly. I check the dashboard once a month.
+
+## Concrete numbers from my process
+
+- A 15-page guide takes me about four hours from idea to uploaded file. Two hours are writing and editing; one hour is design; one hour is storefront setup.
+- I price PDF guides at $19. At a 2 percent conversion rate on a landing page with 500 visitors, that is $190 before platform fees.
+- Gumroad takes 10 percent plus payment processing. Lemon Squeezy takes a higher percentage but handles tax remittance automatically.
+- My email welcome sequence has a 45 percent open rate on the first message and a 12 percent click rate to the product page.
+
+## The honest limitation
+
+Pass
