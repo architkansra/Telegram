@@ -51,24 +51,14 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "2026 Review: Bharat goes shopping for more, AI plays wingman - ET Entrepreneur",
-    "until": 1798564478.8178604,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
-      "devto"
+      "devto",
+      "hashnode"
     ]
   },
   "topic_blocklist": {
-    "ai-powered-hack-hits-over-50-chinese-payment-firms-caixin-re": 1798451563.7163815,
-    "ai-agents-and-non-human-identities-how-to-regulate-their-aut": 1798453423.5180633,
-    "india-s-decade-long-stock-winning-run-at-risk-as-ai-hedge-fa": 1798453533.31743,
-    "ai-compliance-governance-privacy-and-risk-management-guide-l": 1798453785.173078,
-    "l-t-s-vyoma-ai-unveils-ltn-compute-ltn-with-nvidia-larsen-to": 1798453934.0384698,
-    "anthropic-engineer-confirms-putting-a-trojan-in-claude-deskt": 1798454195.1366878,
-    "m4-max-on-linux-up-to-2-8-the-battery-life": 1798454601.5601804,
-    "hdfc-merchant-services-disruption-news": 1798454714.857194,
-    "high-court-of-jammu-and-kashmir-srinagar": 1798454863.2195344,
-    "satya-nadella-admits-he-sometimes-wonders-if-ai-will-leave-u": 1798455030.295707,
-    "measuring-ai-pilot-roi-in-pharma-marketing-with-kellen-winte": 1798456684.0092354,
     "forget-the-magnificent-seven-wall-street-crowns-ai-giants-as": 1798462365.9027135,
     "social-media-platforms-must-disclose-algorithms-ai-companies": 1798463740.5962071,
     "guns-gold-land-why-are-the-people-building-ai-reportedly-sto": 1798464496.1337986,
@@ -140,7 +130,8 @@
     "ai-stocks-recover-from-early-selling-pressure-how-nvidia-bro": 1798524319.7116575,
     "hcltech-ai-labs-over-500-global-enterprises-seek-support-to-": 1798526041.310302,
     "check-if-claude-desktop-s-hidden-device-check-ran-on-your-co": 1798528647.7963703,
-    "l-t-s-vyoma-ai-launches-nvidia-backed-ltn-compute-plans-giga": 1798537956.0108874
+    "l-t-s-vyoma-ai-launches-nvidia-backed-ltn-compute-plans-giga": 1798537956.0108874,
+    "2026-review-bharat-goes-shopping-for-more-ai-plays-wingman-e": 1798548490.0867572
   },
   "warmup": {
     "last_run": "2026-12-29 12:06",
