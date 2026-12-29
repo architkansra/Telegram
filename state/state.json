@@ -50,11 +50,11 @@
   "last_commit": "d5ae0a780a8f190326a0da8a3d024423a501e0d9",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "How to price a Notion template bundle for freelancers using Stripe metered billi",
+    "topic": "A WhatsApp bot that turns voice memos into Stripe payment links for freelance ha",
     "until": 0,
-    "started_by": "mastodon",
+    "started_by": "devto",
     "used_by": [
-      "mastodon"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -133,7 +133,8 @@
     "trending-tool-bloodshot-a-code-first-film-studio-written-in-": 1798502872.3065596,
     "trending-tool-blood-browser-a-headless-browser-written-from-": 1798503123.8467898,
     "how-small-ngos-are-using-ai-funding-to-solve-big-social-prob": 1798503272.2654378,
-    "how-to-price-a-notion-template-bundle-for-freelancers-using-": 1798503476.2806306
+    "how-to-price-a-notion-template-bundle-for-freelancers-using-": 1798503476.2806306,
+    "a-whatsapp-bot-that-turns-voice-memos-into-stripe-payment-li": 1798504403.2978647
   },
   "warmup": {
     "last_run": "2026-12-29 00:18",
