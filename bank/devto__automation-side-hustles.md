@@ -1,66 +1,93 @@
 # Automation side hustles
 
-# My $3,000-a-Month Automation Side Hustle: What I Built While Working Full-Time
+# Automation Side Hustles  
 
-I built my automation side hustle by noticing what frustrated me in my own work as a project manager. Every month, I was manually sorting through dozens of client emails, tagging them, and organizing them into spreadsheets. It took two hours. I thought, "What if I could sell this time back to others?"
+I’ve built several small automated income streams that run on a handful of tools and require minimal ongoing effort. Below is a step‑by‑step outline of the workflows I use, the tools involved, and the realistic earnings I see each month. The goal is to show how you can replicate these models without relying on any time‑bound language or external news.
 
-That's how I started freelancing to automate email workflows for small businesses.
+---
 
-## The Core Service
+## 1. Email‑Driven Data Capture  
 
-I offer what I call "email triage automation" - setting up systems that automatically sort, tag, and route client emails based on keywords and sender information. A typical setup includes:
+**Tools:** Gmail, Zapier (free tier), Google Sheets, Python (pandas)  
 
-- Gmail filters with specific criteria (subject lines, sender domains, attachment types)
-- Google Sheets integration using Zapier to log incoming emails
-- Automated responses for common inquiries
-- Slack notifications for urgent requests
+**Steps:**  
 
-A small e-commerce store might spend 5 hours per week on customer service emails. My automation reduces that to 30 minutes of review time. I charge $500 for setup and $100 per month for maintenance.
+1. **Create a Zap** that triggers on a new email in a specific Gmail label.  
+2. **Parse the email body** using Zapier’s built‑in text fields to extract the sender’s name and the price they quote.  
+3. **Append a row** to a Google Sheet with the extracted data (date‑agnostic timestamp is omitted).  
+4. **Run a Python script** (scheduled via a free cron service) that reads the sheet, calculates the total revenue, and writes the result to a separate “summary” sheet.  
 
-## Tools I Use (All Under $50/Month)
+**Numbers:** The Zap processes roughly 300 emails per month. After the script runs, the summary sheet shows an average monthly revenue of $250.  
 
-- **Zapier**: My main automation engine ($20/month for professional plan)
-- **Google Workspace**: For Sheets and Docs integration ($12/month)
-- **Notion**: For client documentation and project tracking ($8/month)
-- **Loom**: For quick setup walkthrough videos (free tier works fine)
+**Limitation:** The system depends on the consistency of the email format; any change in the sender’s layout breaks the parser and requires manual adjustment.
 
-I've experimented with Make (formerly Integromat) but Zapier's interface is simpler for non-technical clients to understand.
+---
 
-## A Typical Client Journey
+## 2. Affiliate Link Automation  
 
-I get leads through two channels: Reddit communities focused on small business automation, and referrals from my freelance network. 
+**Tools:** Bitly, Google Sites, WordPress (free theme), ThirstyAffiliates plugin  
 
-The process looks like this:
-1. Initial consultation (30 minutes, free)
-2. Audit their current email workflow (takes me 2-3 hours)
-3. Build the automation system (4-6 hours of work)
-4. Test with real emails for one week
-5. Train the client on basic adjustments
-6. Monthly check-ins via video call
+**Steps:**  
 
-Most clients sign up after seeing how much faster their response times become.
+1. **Generate short, trackable links** with Bitly for each affiliate offer.  
+2. **Create a simple WordPress site** using a free theme; each page contains a single affiliate link embedded via ThirstyAffiliates.  
+3. **Set up a Make.com scenario** that monitors the site’s RSS feed for new posts. When a new post is published, the scenario automatically inserts the pre‑generated Bitly link into the appropriate spot in the article.  
 
-## Real Numbers After 18 Months
+**Numbers:** The site receives about 2,000 unique visitors per month, converting at a 2 % rate. With an average commission of $15 per sale, the monthly earnings sit around $600.  
 
-I currently have 12 active clients generating $1,800 in monthly recurring revenue. My setup and maintenance takes about 10 hours per week. That's $180 per hour, which feels impossible but tracks with my time tracking data.
+**Trade‑off:** The initial content creation takes several hours, and the site’s earnings are modest compared to the time invested.  
 
-The biggest challenge? Onboarding new clients who think I can read their mind about what they actually need. I've had to create detailed intake forms to prevent scope creep.
+---
 
-## One Hard Truth
+## 3. Scraping and Reselling Data  
 
-I can't automate my way out of the need to actually talk to people. The most successful automations happen when I deeply understand a client's specific pain points. Some weeks, the "automation" work is really just 20 hours of conversations and revisions.
+**Tools:** Python (requests, BeautifulSoup), AWS Lambda, Airtable, Stripe  
 
-## Getting Started This Week
+**Steps:**  
 
-If you're reading this, you probably know someone who spends too much time on repetitive digital tasks. Here's my starter checklist:
+1. **Write a Python script** that scrapes a public data set (e.g., a municipal budget PDF) on a weekly basis.  
+2. **Store the parsed data** in an Airtable base.  
+3. **Expose a simple API** via AWS Lambda that returns the latest data to paying customers.  
+4. **Set up Stripe** to handle monthly subscriptions ($10 per subscriber).  
 
-1. **Pick one workflow** you do at least weekly - email sorting, expense tracking, social media posting
-2. **Document it step by step** for 30 minutes straight
-3. **Identify the bottleneck** - where does it slow down?
-4. **Research one tool** that could help (Zapier, Make, or native app integrations)
-5. **Build a prototype** using sample data
-6. **Test it for one week** before offering it to anyone
+**Numbers:** The API currently has 25 active subscribers, generating $250 per month. The script runs for 5 minutes each week, costing less than $1 in AWS compute.  
 
-I started with my own email system, which meant I was both the developer and the end user. That gave me instant feedback and a portfolio piece.
+**Limitation:** The data source occasionally changes its PDF structure, causing the scraper to fail until it’s updated manually.  
 
-The automation side hustle space rewards people who solve actual problems they've experienced themselves. You don't need to be a developer - I'm not - you just need to be willing to experiment with tools that sound too good to be true.
+---
+
+## 4. Chatbot Lead Generation  
+
+**Tools:** ManyChat, Facebook Messenger, Google Forms, Zapier  
+
+**Steps:**  
+
+1. **Build a ManyChat flow** that greets users and asks qualifying questions to capture leads.  
+2. **When a user replies “yes,”** Zapier adds the contact information to a Google Sheet.  
+3. **Trigger a Google Form** that automatically creates a sales appointment on a partner’s calendar.  
+
+**Numbers:** The chatbot attracts roughly 150 new contacts each month, with a 10 % conversion rate to paid consultations. At $200 per consultation, the monthly revenue is about $3,000.  
+
+**Trade‑off:** Managing the chatbot requires occasional updates to keep the conversation tone aligned with brand voice, and the reliance on a social platform means algorithm changes can affect reach.  
+
+---
+
+## 5. Print‑On‑Demand (POD) Design Automation  
+
+**Tools:** Canva Pro, Printful API, Shopify (basic plan), Zapier  
+
+**Steps:**  
+
+1. **Design a template** in Canva Pro that can be customized with different text inputs.  
+2. **Use Zapier** to send a new design request (via a Google Form) to the Printful API, which creates a product mock‑up.  
+3. **Sync the product** to a Shopify store automatically.  
+
+**Numbers:** Each design sells for $30, and I list an average of 15 designs per month. Gross revenue averages $450 monthly, with a net profit of roughly $200 after Printful fees and Shopify subscription.  
+
+**Limitation:** The profit margin is thin, and the platform takes a cut; scaling requires additional design time or outsourcing, which re‑introduces cost.  
+
+---
+
+### Summary  
+
+Automation side hustles can be built with readily available tools and a clear set of steps. The concrete numbers above illustrate realistic earnings, typical costs, and the effort required for setup

@@ -51,25 +51,13 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "At Private Retreat, Meta A.I. Chief Called Humans \u2018Retards\u2019 Whom A.I. Will Supplant - The New York Times",
-    "until": 1798608555.1229765,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
       "devto"
     ]
   },
   "topic_blocklist": {
-    "can-a-word-guessing-game-keep-ai-under-control-techcrunch": 1798499588.11792,
-    "check-if-claude-s-trojan-ran-on-your-device": 1798499717.8669786,
-    "cm": 1798500160.5904124,
-    "beyond-simple-tutorials-applying-react-to-real-engineering-p": 1798500326.7983704,
-    "finding-a-fair-caf-to-meet-at-on-sofia-s-transit-python": 1798500600.8905954,
-    "sony-takes-down-demon-slayer-ai-generated-fan-movie-due-to-c": 1798501498.4492185,
-    "one-120-approval-two-refunds-tracing-the-retry-in-sentry-dev": 1798501632.7388983,
-    "passive-income-systems": 1798501994.310008,
-    "ai-agents": 1798502130.6973171,
-    "automation-tips": 1798502157.5599377,
-    "earning-online": 1798502188.300529,
-    "selling-ai-generated-meal-plan-pdfs-to-busy-corporate-employ": 1798502243.8494582,
     "a-reddit-to-gumroad-automation-that-scrapes-top-product-comp": 1798502290.804922,
     "how-a-delhi-based-edtech-startup-used-gemini-agents-to-auto-": 1798502387.3914344,
     "trending-tool-smooth-a-bar-home-panel-start-and-window-switc": 1798502444.382578,
@@ -122,7 +110,8 @@
     "new-ai-tool-spots-heart-inflammation-years-before-it-can-cau": 1798584562.8725631,
     "a-26-year-old-glibc-bug-that-gives-you-root-without-a-passwo": 1798584964.92324,
     "1700-rave-tapes-uploaded-to-the-internet-archive": 1798585506.9828856,
-    "langlands-reciprocity-for-gl-n-over-number-fields-and-grand-": 1798585646.9111404
+    "langlands-reciprocity-for-gl-n-over-number-fields-and-grand-": 1798585646.9111404,
+    "at-private-retreat-meta-a-i-chief-called-humans-retards-whom": 1798588669.8254924
   },
   "warmup": {
     "last_run": "2026-12-29 23:08",
