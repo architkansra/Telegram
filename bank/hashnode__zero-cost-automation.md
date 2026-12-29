@@ -1,51 +1,77 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Your Silent Productivity Engine
+# Automating Repetitive Tasks at Zero Cost
 
-You’re probably familiar with the feeling: staring at a mountain of repetitive digital tasks while your to-do list grows. The good news? You don’t need expensive software or complex coding skills to automate them. I’ve built entire workflows using only free tools, and it’s saved me hundreds of hours over the years. Here’s exactly how I do it — no fluff, just concrete steps.
+I used to spend Friday afternoons copying rows from one spreadsheet into another, then emailing the result to three people. It took forty minutes every week. I looked at automation platforms, saw monthly subscription prices, and closed the tabs. Eventually I rebuilt the same workflow using only free tiers and open-source tools I already had access to.
 
-## The Core Philosophy: Start with What’s Free  
-Forget "automation" as something requiring paid platforms. The most powerful systems I’ve created use **Google Sheets + Zapier (Free Tier) + Make (Integromat Free Tier)**. These tools handle 90% of common automation needs without costing a cent. The key is designing *simple, modular* workflows that solve one specific problem at a time.  
+## The stack I rely on
 
-### My First Real Automation (and How I Built It)  
-Two years ago, I was manually copying invoice data from email attachments into a Google Sheet. Each took 15 minutes. I set up a free Zapier workflow:  
-- **Trigger**: New email with "Invoice" in the subject (Gmail)  
-- **Action**: Extract PDF attachment → Parse data via Zapier’s built-in PDF tool → Append row to Google Sheet  
-- **Result**: Time per invoice dropped from 15 minutes to 45 seconds.  
+I do not pay for automation. My stack consists of:
 
-I used **only free features**:  
-- Zapier’s free tier (100 tasks/month)  
-- Google Sheets (no cost)  
-- Zapier’s free PDF parsing (no third-party apps)  
+- **GitHub Actions** — free compute minutes for public repositories and a monthly allowance for private ones.
+- **Google Apps Script** — free with a Google account, good for spreadsheet and Gmail tasks.
+- **n8n** — self-hosted workflow tool; free if you run it on your own hardware or server.
+- **Cron** — built into Linux and macOS. Windows users can use Task Scheduler.
+- **Python 3** — standard library only, no paid packages required.
 
-### Concrete Steps to Replicate This  
-1. **Identify your bottleneck**: Pick *one* task eating >30 minutes weekly (e.g., "adding Twitter leads to my CRM").  
-2. **Map the flow**: Sketch how data moves (e.g., "Twitter DM → Google Sheet → CRM update").  
-3. **Use free triggers**:  
-   - Gmail for new emails  
-   - Twitter’s free API for mentions  
-   - Google Forms for manual inputs  
-4. **Build in stages**: Start with a *single step* (e.g., "save email attachments to Google Drive"). Only add complexity once that works.  
+## Example 1: A scheduled backup with GitHub Actions
 
-### The Honest Trade-Off  
-Free tiers have limits. Zapier’s 100-task/month cap means my invoice workflow runs only on weekdays (I batch process weekends). **My solution**: I accept this constraint by making the workflow *smarter*, not bigger. Instead of real-time, I set it to run hourly during work hours. The trade-off? I lose "instant" updates, but gain reliability. It’s not perfect, but it’s *free* and solves 80% of my need.  
+I have a folder of exported CSVs that I needed copied to a remote repository every night. Instead of doing it manually, I added this file to my repo at `.github/workflows/nightly-backup.yml`:
 
-### Why This Works Long-Term  
-These tools don’t change overnight. Google Sheets won’t vanish, Zapier’s free tier remains stable, and Make’s visual builder is intuitive. I’ve maintained the same core workflows for 18 months — updating only when a tool’s free tier *actually* adds value (e.g., adding a new Gmail trigger).  
+```yaml
+name: Nightly Backup
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
 
-### Your First 10-Minute Automation  
-Try this *today*:  
-1. Go to **Google Sheets** → Create a new sheet named "Task Log"  
-2. In **Zapier (free)**, make a new Zap:  
-   - Trigger: "New row in Google Sheets" (watch for "Task Added" column)  
-   - Action: "Send email" (via Gmail) with the task details  
-3. Manually add one row to your sheet → Watch Zapier email it to you.  
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create archive
+        run: tar -czf backup-$(date +\%F).tar.gz data/
+      - name: Push archive
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add backup-*.tar.gz
+          git commit -m "Nightly backup $(date +\%F)" || echo "No changes"
+          git push
+```
 
-That’s automation. No code. No cost. Just proof it works.  
+The `cron` expression `0 2 * * *` means the job runs at 02:00 UTC every day. I do not touch it once it is merged. The only cost is the repository storage and the free minutes GitHub provides.
 
-> **The real win isn’t saving time — it’s reclaiming focus**. I now spend 3+ hours weekly on creative work instead of copy-pasting. The system pays for itself in mental bandwidth alone. Start small, use what’s free, and let the automation grow *with* your needs — not against them.  
+## Example 2: Emailing a spreadsheet summary with Google Apps Script
 
-*Limitation I accept*: Free tiers mean I can’t automate 24/7 tasks (e.g., real-time social media posting). But for 9-to-5 workflows? It’s more than enough.  
+For a different project, I needed a weekly summary emailed from a Google Sheet. I opened the sheet, clicked Extensions > Apps Script, and pasted this function:
 
----  
-*Ready to build? Open Google Sheets right now. Your first automated task is 10 minutes away.*
+```javascript
+function sendWeeklySummary() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const lastRow = sheet.getLastRow();
+  const data = sheet.getRange(1, 1, lastRow, 4).getValues();
+  
+  let body = "Weekly data summary:\n\n";
+  for (let i = 1; i < data.length; i++) {
+    body += data[i].join(" | ") + "\n";
+  }
+  
+  MailApp.sendEmail({
+    to: "team@example.com",
+    subject: "Weekly Summary",
+    body: body
+  });
+}
+```
+
+I set a trigger in the Apps Script clock icon to run this every Monday morning. It costs nothing beyond the Google account I already use.
+
+## Example 3: Self-hosted n8n for multi-step logic
+
+When a workflow needed conditional logic—if a form submission contains "urgent," send a Slack message; otherwise, add a row to Airtable—I installed n8n on a small VPS I already paid for for other projects. n8n is free to self-host. I built the workflow visually, connected the webhook trigger, and pointed my form at the n8n URL. Because I host it myself, there are no per-task fees.
+
+## One honest limitation
+
+Free tiers and self-hosting shift the burden
