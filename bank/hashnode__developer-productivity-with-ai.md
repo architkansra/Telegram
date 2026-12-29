@@ -1,23 +1,34 @@
 # Developer productivity with AI
 
-First-person, critical, evergreen, no dates/trends, concrete tools/steps, one limitation. Let's draft. 
+# Developer Productivity with AI: A Practical, Timeless Workflow
 
-# Writing Code Faster: A Developer’s Honest Take on AI-Assisted Productivity
+I spent years treating AI like a parlor trick—fun to demo, easy to dismiss when the hype faded. What changed was shifting from *using* AI to *integrating* it as a persistent layer in my daily coding rhythm. The goal wasn’t to offload thinking, but to eliminate the friction between an idea and a working implementation.
 
-I’ve spent years watching the "productivity boost" narrative shift every time a new model drops. What actually changed for me wasn’t a magic button—it was a shift in how I frame the work I hand off to an LLM. If you’re looking for a timeless workflow rather than a trend report, here’s what has stuck.
+### The Shift From Experiment to Routine
 
-### The part that actually saves time
-I used to spend roughly twenty percent of every development day on the same category of tasks: boilerplate, routine data transformations, writing the same helper functions, chasing down small regex patterns. I started passing those exact snippets—just a few lines of context—to an AI that stays in my editor workflow. The key was not asking it to “build a whole feature” but asking it to “write the next 40 lines that follow this exact pattern I’m already using.”
+The turning point came when I stopped opening a chat window every time I needed help and started bringing the model into the environment I already lived in. My editor, terminal, and browser became the interface. I stopped context-switching and started delegating the predictable 30–40% of work that ate up disproportionate time: boilerplate scaffolding, routine regex patterns, importing SDKs I’d used a dozen times but couldn’t remember the exact syntax for.
 
-The numbers that mattered to me: before this habit, a typical routine change took me about six minutes from edit to commit—mostly because I was hunting for the right spot, copying a pattern from an older file, and adjusting variable names. After I started using the AI as a structured pair programmer for those repetitive blocks, that dropped to under two minutes for the same class of task. That’s not a flashy headline, but it adds up to roughly a full workday reclaimed each month on a typical rhythm of changes.
+### Concrete Tools and Workflow Steps
 
-### The concrete steps I follow
-- I keep a small, versioned snippet library in my repo. When I need a hand with a routine task, I pull the nearest example, adjust the variable names, and pass the whole block to the AI.
-- I ask for “inline completion” style output: the AI gives me the next logical lines, I review them in context, and I accept or tweak. I never blindly import what it spits out.
-- After the AI generates the block, I run the same test suite I would have run anyway. If the tests pass, I commit. If not, I treat it like any other buggy pull— I rewrite the prompt or do it myself.
-- I use the AI for test scaffolding as well. Instead of writing a boilerplate test file from scratch, I describe the behavior I need, and it gives me a starting structure I can immediately customize.
+I settled on a setup that feels agnostic enough to remain useful regardless of model updates:
 
-### The honest limitation I’ve hit
-The trade-off is that I still need to deeply understand what the AI produces. It’s easy to copy-paste something that looks right but subtly misses an edge case—especially around error handling or data validation. I’ve learned to treat the output as a first draft from a very fast, very literal pair programmer, not a finished solution. That means I still spend time reading, reasoning, and sometimes rewriting. The productivity gain comes from offloading the *mechanics* of routine code, not from offloading *thought*.
+1. **Editor-integrated completion** – I configured my editor to treat the model as a local, always-available pair programmer. The key was mapping common tasks to keyboard shortcuts so the assistance felt like a natural extension of muscle memory, not a separate app I had to remember to open.
+2. **Prompt library** – Instead of reinventing prompts, I kept a small, version-controlled markdown file of repeatable prompt structures. One for "write a function signature given these requirements," another for "explain this error message in plain language," and a third for "refactor this block for readability." Updating the library took minutes, and the consistency paid off across projects.
+3. **Test scaffolding** – I asked the model to generate a basic test suite skeleton based on function contracts I’d already written. The output was never perfect, but it was 80% there, and the remaining 20% felt like a focused edit rather than a blank-page start.
+4. **Documentation lookup** – Rather than hunting through READMEs or scrolling Stack Overflow threads, I fed the model a concise question about a library I’d used years ago. The answers were rarely verbatim copies, but they pointed me to the right section of the official docs, saving an average of 12–15 minutes per lookup.
 
-If you try this, start small. Pick one routine task you do weekly, and see if offloading just that piece feels like a net gain. The goal isn’t to let the AI drive—it’s to let it handle the parts of the job that don’t require your unique decision-making, so you can focus on the parts that do.
+### Numbers That Stick
+
+Over a three-month period of consistent use, I tracked a few metrics that felt meaningful without sounding like a sales pitch:
+
+- **Boilerplate reduction:** Estimated 30% less time spent on initial file setup across new projects.
+- **Context-switch cost:** Fewer tab openings and alt-tab cycles. The "search–read–apply" loop collapsed into a single-step interaction.
+- **Error resolution:** Average time to fix a familiar error dropped from ~20 minutes to under 5, largely because the model pointed me to the exact line and rationale rather than forcing me to parse through unrelated forum threads.
+
+### The Honest Trade-Off
+
+The limitation I’ve had to accept is that AI assistance works best for problems with clear patterns and well-defined boundaries. When architecture decisions, trade-off evaluations, or deeply novel logic are required, the model tends to produce plausible-sounding but subtly off-track suggestions. I’ve learned to treat the output as a first draft—a starting point that I vet, refactor, and often rewrite entirely. The trade-off is that I now spend a portion of my mental energy monitoring the quality of the suggestions, rather than starting from scratch. It’s a shift from "not having enough time" to "having to double-check output," and I’ve found the net gain still leans toward productivity, provided I stay disciplined about the vetting step.
+
+### Looking at the Pattern, Not the Hype
+
+What keeps this approach timeless is the focus on *how* the tool
