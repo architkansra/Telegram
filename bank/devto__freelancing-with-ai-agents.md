@@ -1,41 +1,47 @@
 # Freelancing with AI agents
 
-# How I Use AI Agents to Handle Freelance Client Work
+# How I Freelance Using AI Agents
 
-I run a solo freelance business writing technical documentation and cleaning messy datasets. Most of my revenue comes from repeat clients who need the same type of deliverable on a regular schedule. I used to do every draft manually. Now I delegate the repetitive parts to AI agents.
+The first client project I ran through an AI agent was a content audit for a SaaS company. I had three days to review 120 help-center articles, flag outdated instructions, and rewrite the worst ones. Doing it manually would have eaten my entire week. Instead, I set up a small agent system that pulled each article, compared it against the current product documentation, and produced a rewrite draft with a confidence score. I reviewed and approved every output. The client paid $4,500. I finished in about ten hours.
 
-## My agent stack
+That project changed how I price and deliver freelance work. I do not sell “AI content.” I sell outcomes—audits, migrations, data cleanups, first drafts—and I use agents to handle the repeatable execution while I handle the judgment, client communication, and final quality control.
 
-I use four tools in a fixed pipeline:
+## What I mean by an agent
 
-- **Typeform** to collect client briefs
-- **n8n** to orchestrate the workflow
-- **OpenAI API** for reasoning and drafting
-- **Google Docs** for final delivery and version history
+An agent is not just a chatbot. It is a system that can plan steps, call external tools, and review its own work before handing anything to me. My typical agent setup has three roles:
 
-I also connect a Slack channel to n8n so I get notified when an agent finishes a draft or hits an error.
+1. **Research agent** – pulls data from an API, a CSV export, or a help-desk knowledge base.
+2. **Drafting agent** – turns that data into a document, email, or code snippet using a template I approve.
+3. **Review agent** – checks the draft against rules I set (brand terms, forbidden claims, formatting) and flags anything it cannot verify.
 
-## The workflow step by step
+I orchestrate them with Python and LangChain, store reference material in Chroma, and trigger runs through n8n. The large-language model calls go through Anthropic’s API, but the logic is mine.
 
-1. **Brief capture.** The client submits a Typeform with the topic, target word count, tone, and any reference URLs. Each submission triggers an n8n workflow.
-2. **Research pass.** An agent pulls the reference URLs, summarizes key points, and saves them to a Google Doc. I set a hard limit of three sources per brief to prevent scope creep.
-3. **Outline generation.** A second agent produces a five-section outline based on the research summary. The outline gets posted to my Slack channel for approval.
-4. **Draft writing.** Once I approve the outline, a third agent writes the first draft. I instruct it to output Markdown and avoid inventing statistics.
-5. **Human QA.** I read the full draft, fix hallucinations, and adjust the voice. I never send client work without reading it first.
-6. **Delivery.** I copy the final text into a Google Doc, share it with the client, and archive the n8n execution log.
+## My workflow, step by step
 
-## Numbers that matter
+**Step 1: Discovery call (human only)**  
+I talk to the client about the actual problem. If they cannot describe the input, the output, and the acceptance criteria, I do not build an agent. I take notes in Notion and turn them into a spec.
 
-Before agents, a standard 1,200-word technical article took me about five hours: one hour of research, one hour of outlining, and three hours of drafting. With the agent pipeline, I spend roughly 90 minutes total—mostly on QA and formatting. I charge $150 per article, so my effective hourly rate moved from $30 to $100. I can comfortably handle four clients on the same cycle without missing deadlines.
+**Step 2: Build the pipeline (developer time)**  
+I write a script that:
+- loads the source data,
+- chunks it if it is too large for one context window,
+- sends each chunk to the drafting agent with my system prompt,
+- passes the result to the review agent,
+- saves anything flagged to a spreadsheet for my manual review.
 
-API costs run about $1.20 to $2.00 per article depending on length, which I treat as a cost of goods sold rather than overhead.
+This step takes anywhere from two to eight hours depending on the complexity. I bill it as setup.
 
-## The honest trade-off
+**Step 3: Pilot run (shared time)**  
+I run the agent on 10 percent of the data. I read every output. If the review agent is too strict, I loosen the rules. If it is too loose, I tighten them. I usually do two or three pilot runs before I trust the system with the full batch.
 
-Agents hallucinate. They will invent case studies, misattribute quotes, and cite URLs that do not exist. The time I save on drafting is partially offset by mandatory fact-checking. I treat every agent output as an untrusted first draft, not a finished product. If I skip the QA step, I risk delivering incorrect information to a client, which damages trust faster than any speed gain repairs.
+**Step 4: Full execution (agent time)**  
+The agent processes the rest of the data. For a recent product-description project with 500 SKUs, the full run took about forty minutes of compute time. My cost was under $12 in API fees.
 
-## Pricing and positioning
+**Step 5: Human QA and delivery (human time)**  
+I review the flagged items and spot-check the rest. Then I deliver the final files, usually as CSV, Markdown, or direct CMS imports, along with a short handover document.
 
-I do not tell clients I use agents unless they ask. I sell outcomes and deadlines, not methodology. When a client requests rush delivery, the agent pipeline lets me say yes without doubling my workload. For one-off projects with highly specialized subject matter, I still work manually because building a custom agent prompt takes longer than writing the piece myself.
+## How I price it
 
-If you freelance in a repeatable niche—copywriting, data entry, basic coding tasks, transcript cleanup—an agent pipeline can protect your margins. Just budget time for quality control, and never let an agent send work to a client on its own.
+I stopped billing by the hour for agent-based work. If I charge $150 per hour and the agent does in four hours what used to take forty, I earn less for being efficient. That is backward.
+
+Instead, I price by outcome. A help-center audit is a flat project fee. A product-description rewrite is priced per SKU with a minimum engagement. I tell the client what the deliverable is, when it will be ready, and what
