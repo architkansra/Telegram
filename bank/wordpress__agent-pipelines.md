@@ -1,43 +1,81 @@
 # Agent pipelines
 
-# Building Agent Pipelines for Automated Online Earnings
+# Building Reliable Agent Pipelines: A Practical Guide to Orchestrating Autonomous AI
 
-I run three chained agent pipelines that handle topic research, article drafting, and affiliate link insertion for my niche sites. The setup costs roughly $42 per month in API fees and hosting, and it moves content from keyword to published post without me writing a single sentence.
+When I first started building agent pipelines, I treated them like simple chatbots. I’d pass a user’s query to an LLM, get a response, and call it a day. It worked for simple tasks, but as soon as I needed to fetch real-time data, format it, and then send that data to another service, the system broke. The LLM would hallucinate a JSON structure, or it would forget the context from the previous step.
 
-Here is how I built it, what tools I use, and where it breaks.
+That’s when I realized that an agent pipeline isn’t just a conversation; it’s a structured workflow. It’s a series of distinct steps where one agent (or a single agent with a strict state) hands off work to the next. If you want to build something that actually works in production—whether you’re automating lead generation, processing invoices, or managing inventory—you need to treat the pipeline like a machine, not a chat.
 
-## What an agent pipeline means here
+Here is how I structure these pipelines today, the tools I use, and the one major trade-off you have to accept.
 
-An agent pipeline is a sequence of autonomous steps where the output of one agent becomes the input for the next. I do not use one general assistant. I use specialized agents, each with one job:
+## The Core Architecture: Chain of Thought as Code
 
-1. **Intake agent** pulls a keyword list from a spreadsheet and checks search difficulty against a local database.
-2. **Research agent** scrapes the top five search results, extracts headings and frequently asked questions, and saves citations.
-3. **Drafting agent** writes a 1,200-word article using the research notes, inserts my affiliate links in predefined spots, and formats the output as HTML.
-4. **Review agent** reads the draft for broken links, keyword stuffing, and factual claims that need a source.
+The most effective agent pipelines I’ve built follow a strict sequence: **Input → Planning → Execution → Validation → Output**.
 
-If the review agent flags an issue, the draft returns to the drafting agent for a rewrite. If it passes, the pipeline pushes the post to WordPress via the REST API.
+1.  **Input:** The raw data (e.g., a PDF invoice, a customer email, or a raw text query).
+2.  **Planning:** A "planner" agent breaks the task into sub-tasks. It doesn’t solve the problem yet; it just creates a checklist.
+3.  **Execution:** Worker agents perform specific actions (e.g., "extract dates," "search database," "format JSON").
+4.  **Validation:** A critic agent checks the output against strict criteria. If it fails, it sends it back to the executor.
+5.  **Output:** The final, verified result is delivered to the user or system.
 
-## The stack I actually use
+### Tools I Use
 
-- **Orchestration:** n8n self-hosted on a $6 VPS. It triggers the pipeline on a schedule and passes JSON between agents.
-- **LLM access:** OpenAI API through a paid account. I set a hard monthly cap of $50 so a runaway loop cannot surprise me.
-- **Vector storage:** Weaviate, running in Docker on the same VPS. It stores past high-performing articles so the drafting agent can match tone and structure.
-- **CMS:** WordPress with the REST API enabled. I create posts as "draft" status so I can do a final manual look before publishing.
-- **Spreadsheet:** Google Sheets as the input queue. I drop keywords in column A, and the intake agent reads new rows.
+*   **LangChain or LlamaIndex:** These are the frameworks that make chaining these steps easy. LangChain is great for complex, custom chains, while LlamaIndex is superior if your pipeline is heavily focused on retrieving and grounding data from your own documents.
+*   **OpenAI GPT-4o or Claude 3.5 Sonnet:** For the reasoning steps, I prefer Claude 3.5 Sonnet for its longer context window and lower cost, but GPT-4o is faster for simple classification tasks.
+*   **Vector Database (Pinecone or Weaviate):** Essential for grounding the agents in your specific data so they don’t hallucinate facts.
+*   **PostgreSQL:** For storing the state of the pipeline. Every step’s output needs to be logged here so you can debug if something goes wrong.
 
-## Step-by-step build
+## Step-by-Step Implementation
 
-**Step 1: Set up the input queue.**  
-Create a Google Sheet with three columns: keyword, target word count, and status. Share it with the service account your n8n instance uses.
+Let’s say you’re building an agent pipeline to process customer support tickets.
 
-**Step 2: Build the intake agent.**  
-In n8n, add a "Google Sheets: Get All Rows" node. Filter for rows where status is empty. Pass the keyword to an HTTP request node that calls your keyword difficulty API. Save the difficulty score back to the sheet.
+### Step 1: Define the Schema
 
-**Step 3: Build the research agent.**  
-Use a Python code node in n8n to query a search API (I use Serper) for the keyword. Scrape the top results with Cheerio or BeautifulSoup. Extract H2/H3 headings and the "People also ask" section. Save this as a JSON blob in Weaviate with the keyword as the metadata key.
+Don’t let the LLM guess the output format. Define a strict JSON schema for each step. For example, the "Intake Agent" should output:
 
-**Step 4: Build the drafting agent.**  
-Prompt the LLM with a system message that defines your site voice, word count, and affiliate link rules. Feed it the research JSON from Weaviate. Ask for HTML output with specific classes for your theme. Set temperature to 0.7 so the writing stays consistent but not robotic.
+```json
+{
+  "ticket_id": "12345",
+  "sentiment": "negative",
+  "urgency": "high",
+  "summary": "Customer reports login failure after password reset."
+}
+```
 
-**Step 5: Build the review agent.**  
-Pass the HTML draft to a second LLM call with a checklist: no more than two affiliate links per 1,000 words, every health claim needs a citation, all external links open in a new tab. If the review fails, loop back to the drafting agent with the error notes. Limit the loop to three attempts so you do not burn tokens on a bad
+If the LLM returns anything else, the pipeline rejects it immediately. This prevents errors from propagating downstream.
+
+### Step 2: Build the Planner
+
+Use a small, fast model (like GPT-3.5 Turbo or Claude Haiku) to analyze the input and decide which agents to invoke. This saves money and reduces latency. The planner doesn’t need to be smart; it just needs to be accurate about *what* needs to be done.
+
+### Step 3: Execute with Tools
+
+Each worker agent should have access to specific tools. For example, the "Resolution Agent" might have access to:
+*   A `search_knowledge_base` tool.
+*   A `create_ticket` tool.
+*   A `send_email` tool.
+
+Crucially, these tools should be defined as functions with clear inputs and outputs. The LLM calls the function, gets the result, and then decides the next action.
+
+### Step 4: Validate and Loop
+
+This is the most important step. After the Resolution Agent produces a draft response, a "Critic Agent" reviews it. The critic checks:
+*   Is the tone appropriate?
+*   Did it include all necessary links?
+*   Is the JSON valid?
+
+If the critic says "no," the pipeline loops back to the Resolution Agent with feedback. This self-correction loop can happen 1-3 times before the result is accepted.
+
+## The One Honest Limitation: Latency and Cost
+
+The biggest trade-off in agent pipelines is **latency**. A simple chatbot response takes 2-3 seconds. A multi-step agent pipeline with planning, execution, validation, and tool calls can take 10-30 seconds.
+
+You are paying for multiple LLM calls per user request. If you have 1,000 users, and each triggers a 5-step pipeline, you’re making 5,000 LLM calls. This adds up quickly in cost.
+
+**My solution:** Use a small, cheap model for the planner and critic, and only use the expensive model (like GPT-4o) for the actual reasoning and generation steps. Also, implement caching. If the same query comes in twice, return the cached result.
+
+## Final Thoughts
+
+Building agent pipelines is less about writing clever prompts and more about designing robust workflows. The key is to break complex problems into small, testable steps. Start with a simple two-step pipeline (Input → Output), add validation, then add planning. Test each step in isolation before chaining them together.
+
+Remember: your pipeline is only as strong as its weakest link. If the planner makes a mistake, the whole pipeline fails. So, invest time in testing the planner’s accuracy before you build the rest.
