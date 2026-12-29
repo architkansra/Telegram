@@ -1,44 +1,20 @@
 # Automation merch quote
 
-# Automating Quote Merch for Pinterest Pins
+# How I Automate Quote Merch Pins for Pinterest
 
-I run a print-on-demand shop that sells quote-based merchandise, and Pinterest is my main traffic source. I do not design every pin by hand. Instead, I use a repeatable system that turns a list of quotes into shoppable Pinterest pins without me opening a design file for each one.
+I run a print-on-demand merch shop that lives almost entirely off Pinterest traffic. The core product is simple: text-based quote designs on apparel and mugs, pushed out as design pins that link directly to product pages. I don’t create each pin by hand anymore. I built a repeatable system that turns a single quote into a pinned product listing in under twenty minutes.
 
-## The setup
+**Step 1: Source the quote.**  
+I keep a spreadsheet of public-domain phrases and short original lines. I filter for high-save potential: under twelve words, readable on a phone screen, and niche-specific—things like early-morning runner slogans, bookstore humor, or remote-work sarcasm. If I can’t imagine someone screenshotting it, I don’t use it.
 
-I use four tools:
+**Step 2: Design the pin.**  
+I use Canva Pro with a 1000 x 1500 pixel template. White background, bold sans-serif at 180 pt for the quote, smaller attribution at 60 pt. I export the design as a PNG at 300 dpi. I also make a product mockup using the same quote on a black unisex tee through Placeit or Canva’s mockup tool.
 
-- **Canva Pro** for bulk design generation
-- **Google Sheets** as the quote database
-- **Printful** for print-on-demand fulfillment
-- **Shopify** connected to **Pinterest** via catalog sync
+**Step 3: List the product.**  
+I upload the design to Printify and push it to my Shopify store. A standard unisex tee costs me about $9.50 to produce; I list it at $27.99. After production and platform fees, that leaves roughly $12 per unit before any ad spend.
 
-I keep three master Canva templates sized at 1000 x 1500 pixels, which is the standard vertical Pinterest pin ratio. One template is for text-only quotes, one pairs a quote with a simple line illustration, and one places the quote over a muted textured background. All are set to 300 DPI, RGB color mode.
+**Step 4: Publish the pin.**  
+I create a Pinterest Pin using the product mockup as the main image and the quote graphic as an idea-pin slide. I set the destination URL to the Shopify product page. I write a keyword-rich description—“minimalist quote t-shirt for writers” or “funny coffee lover mug gift”—and schedule it through Tailwind to post to three relevant boards at once.
 
-## The workflow
-
-**Step 1: Build the quote list.**  
-I write quotes into a Google Sheet with three columns: quote text, attribution, and category. A typical batch is 50 rows. I stick to evergreen categories—discipline, creativity, morning routines, quiet boundaries—because they do not expire.
-
-**Step 2: Bulk generate designs.**  
-In Canva, I use Bulk Create to connect the spreadsheet to the master templates. Canva populates the text fields automatically. A batch of 50 quote designs generates in under ten minutes. I review them, delete any with awkward line breaks, and export the final 20 as PNG files.
-
-**Step 3: Create product mockups.**  
-I upload the top 20 designs to Printful and apply them to three products: a unisex cotton tee, a canvas tote, and a matte poster. I use the same mockup background color across all three so a Pinterest click lands on a cohesive product set rather than a random image.
-
-**Step 4: Sync to Pinterest.**  
-I push the products to Shopify, then connect Shopify to Pinterest using the catalog integration. Each product listing automatically becomes a shoppable pin. The pin image pulls from the Printful mockup, and the price and availability update without manual intervention.
-
-**Step 5: Schedule distribution.**  
-I load the pin links into a scheduler and space them out across relevant Pinterest boards. I group pins by board theme—one board for workspace quotes, another for fitness motivation—so the algorithm files them under clear interests.
-
-## The numbers I track
-
-- **Design time:** About 20 minutes per 50-quote batch after the templates are built.
-- **Product variants:** 3 products per winning design.
-- **Pin lifespan:** A single vertical pin can drive traffic for months if it is saved into a relevant board.
-- **Margin target:** I price products so the base cost plus shipping stays under 40 percent of the retail price, leaving room for ad spend or platform fees.
-
-## One honest limitation
-
-Automation makes the production fast, but it also makes the output look generic if you are not careful. I have to spend extra time selecting fonts and color palettes that feel intentional, otherwise the pins blend into thousands of other quote posts and get ignored. The trade-off is speed versus distinctiveness: the more I automate, the more I have to curate the visual style by hand to avoid looking like every other automated shop.
+**The trade-off:**  
+Automation removes the friction of making pins one by one, but it also means my catalog can fill up with designs that never sell. I’ve had months where twenty new quote listings produced zero orders, and I still paid for the mockup subscriptions and store fees regardless. The system scales output, but it doesn’t guarantee demand.
