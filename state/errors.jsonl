@@ -1,4 +1,3 @@
-{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: न्यू झीलंड राष्ट्रीय क्रिकेट संघ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T13:44:49Z"}
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-28T13:46:00Z"}
 {"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: न्यू झीलंड राष्ट्रीय क्रिकेट संघ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T13:46:23Z"}
 {"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: न्यू झीलंड राष्ट्रीय क्रिकेट संघ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T13:48:53Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: OpenRouter for Uncensored Models) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-29T18:25:25Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:HTTP429;inkli", "heal": "", "ts": "2026-12-29T18:33:48Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Cyber-attackers steal code linked to Google’s Gemini AI mode) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-29T18:34:43Z"}
+{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Niels Provos on bcrypt, honeypots, AI agents, and imagining ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-29T18:43:38Z"}
