@@ -51,7 +51,7 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "AI, energy and trade: the three forces that will shape India's 2027 - orfonline.org",
-    "until": 1798570239.529178,
+    "until": 0,
     "started_by": "telegraph",
     "used_by": [
       "telegraph",
@@ -61,17 +61,6 @@
     ]
   },
   "topic_blocklist": {
-    "forget-the-magnificent-seven-wall-street-crowns-ai-giants-as": 1798462365.9027135,
-    "social-media-platforms-must-disclose-algorithms-ai-companies": 1798463740.5962071,
-    "guns-gold-land-why-are-the-people-building-ai-reportedly-sto": 1798464496.1337986,
-    "tecnotree-named-in-the-2026-gartner-magic-quadrant-for-csp-a": 1798464529.5246458,
-    "exclusive-chinese-banks-to-raise-cybersecurity-spending-in-2": 1798464589.5451274,
-    "u-s-has-launched-military-strike-on-cuba": 1798464616.1998298,
-    "gold-price-forecast-2027": 1798464653.9229407,
-    "motilal-oswal-2027-stock-picks": 1798464706.4674716,
-    "help-i-m-in-love-with-an-ai-song-the-atlantic": 1798468610.8871045,
-    "l-t-nvidia-join-hands-to-build-gigawatt-scale-ai-factory-in-": 1798469583.9731994,
-    "bakers-bemoan-impossible-cake-designs-inspired-by-ai-the-gua": 1798470521.974619,
     "why-ai-is-moving-into-pharma-s-commercial-decisions-earlier-": 1798470580.8250124,
     "anthropic-is-stealing-researchers-work-worldwide-and-banning": 1798470631.7918143,
     "bbl-melbourne-renegades": 1798470687.524095,
@@ -133,7 +122,8 @@
     "hcltech-ai-labs-over-500-global-enterprises-seek-support-to-": 1798526041.310302,
     "check-if-claude-desktop-s-hidden-device-check-ran-on-your-co": 1798528647.7963703,
     "l-t-s-vyoma-ai-launches-nvidia-backed-ltn-compute-plans-giga": 1798537956.0108874,
-    "2026-review-bharat-goes-shopping-for-more-ai-plays-wingman-e": 1798548490.0867572
+    "2026-review-bharat-goes-shopping-for-more-ai-plays-wingman-e": 1798548490.0867572,
+    "ai-energy-and-trade-the-three-forces-that-will-shape-india-s": 1798556945.210787
   },
   "warmup": {
     "last_run": "2026-12-29 14:58",

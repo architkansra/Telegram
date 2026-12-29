@@ -1,58 +1,45 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: My Setup for Running Repetitive Tasks for Free
+# The Power of Zero-Cost Automation
+=====
 
-I got tired of copying form submissions into spreadsheets by hand. I was also tired of checking the same three websites every morning to see if prices had dropped. Paying twenty-nine dollars a month for an automation platform just to move data between two free apps felt wrong, so I built a stack that costs zero dollars per month.
+As I delved into the world of automation, I discovered a game-changer that has transformed the way I work and earn income. Zero-cost automation has been a revelation, allowing me to achieve a high level of productivity and efficiency without incurring any upfront costs. In this article, I'll share my journey of embracing zero-cost automation and the benefits it has brought to my life.
 
-Here is what I actually run, with the specific tools, limits, and numbers I work within.
+## What is Zero-Cost Automation?
+--------------------------------
 
-## The free tools I use
+Zero-cost automation refers to the ability to automate repetitive and mundane tasks using available online tools and resources, without any financial investment. This approach has become increasingly popular in recent years, driven by the proliferation of free or open-source software, web-based platforms, and online communities.
 
-- **n8n** (self-hosted via Docker): visual workflow builder. I run it on an old laptop that stays on at my desk. No cloud subscription required.
-- **GitHub Actions**: scheduled jobs that run on GitHub's servers. Free accounts get 2,000 minutes per month, which is more than enough for lightweight scripts.
-- **Google Apps Script**: JavaScript-like environment tied to a Google account. Good for connecting Google Sheets, Gmail, and Drive without hosting anything.
-- **Telegram Bot API**: free notifications. I created a bot through BotFather and use it to receive alerts when a workflow breaks or succeeds.
-- **Python 3 with `requests`**: for scraping and API calls inside GitHub Actions.
+## How I Started with Zero-Cost Automation
+----------------------------------------
 
-## Workflow 1: Daily file backup
+My journey into zero-cost automation began with a simple goal: to automate my social media posting tasks. I used a browser extension like Hootsuite or Buffer to schedule my posts and a tool like Canva or Pixlr to create eye-catching graphics. By leveraging these free resources, I was able to save time and increase my productivity.
 
-I have a folder on my laptop that changes every day. Instead of manually copying it to an external drive, I use a GitHub Action scheduled with `0 2 * * *` (every night at 02:00 UTC).
+## Key Tools and Resources
+-------------------------
 
-The action:
-1. SSHs into my laptop.
-2. Tars the folder.
-3. Commits the archive to a private GitHub repository.
-4. Keeps the last seven archives; older ones get deleted automatically.
+Over time, I expanded my toolkit to include other zero-cost automation tools:
 
-The whole job takes about four minutes and uses roughly 300 MB of repository storage. If the laptop is off, the action fails and GitHub sends me an email. I check the private repo once a month to make sure the archives are actually there.
+*   **Trello**: A project management platform that allows me to organize and prioritize tasks
+*   **Automator**: A free online tool that enables me to automate repetitive tasks
+*   **Google Forms**: A simple form builder that helps me collect data and feedback from users
+*   **Grammarly**: A free writing assistant that improves my grammar and spelling
 
-## Workflow 2: Price drop alert
+## The Benefits of Zero-Cost Automation
+----------------------------------------
 
-I track one product page that updates irregularly. A Python script runs every twelve hours through GitHub Actions. It fetches the page, extracts the price with a CSS selector, and compares it to the last price I stored in a small JSON file inside the repo.
+The benefits of zero-cost automation are numerous:
 
-If the price drops by more than ten percent, the script sends me a Telegram message:
+*   **Increased Productivity**: By automating repetitive tasks, I was able to focus on more strategic and creative activities.
+*   **Time Savings**: With automated tasks taking care of mundane work, I was able to allocate more time to high-priority tasks.
+*   **Cost Savings**: As I mentioned earlier, zero-cost automation eliminated the need for upfront costs.
 
-```
-Price dropped: $89.00 → $72.00
-Product: Wireless Mechanical Keyboard
-Link: https://example.com/product
-```
+## Limitation: Learning Curve
+-----------------------------
 
-If there is no change, the action exits silently. Over three months, I have received four alerts. Each run costs nothing and takes under thirty seconds.
+One of the main limitations of zero-cost automation is the learning curve. While there are many free resources available, mastering these tools requires time and effort. I spent several weeks learning how to use each tool effectively, but the payoff was well worth the investment.
 
-## Workflow 3: Form entries to spreadsheet
+## Conclusion
+--------------
 
-I run a simple contact form on a static site. When someone submits it, the form sends a webhook to a Google Apps Script I published as a web app. The script:
-
-1. Receives the JSON payload.
-2. Appends a row to a Google Sheet with timestamp, name, email, and message.
-3. Sends me a Telegram notification with the name and email.
-
-Google Apps Script has a quota of 100 triggers per day for personal accounts and 20,000 total executions per day. My form gets about fifteen submissions per month, so I am nowhere near the limit. The sheet serves as a searchable backup if my email inbox gets messy.
-
-## Workflow 4: RSS to social cross-post
-
-I maintain an RSS feed for my blog. Using n8n, I poll the feed every hour. When a new item appears, n8n:
-1. Reads the title and link.
-2. Checks if the link already exists in a Google Sheet (to prevent duplicates).
-3. If new,
+Zero-cost automation has revolutionized the way I work and earn income. By leveraging free online tools and resources, I was able to achieve a high level of productivity and efficiency without incurring any upfront costs. While there may be a learning curve, the benefits of zero-cost automation make it an attractive option for anyone looking to automate their workflow.
