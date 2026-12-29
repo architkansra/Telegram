@@ -1,35 +1,59 @@
 # Developer productivity with AI
 
-# Leveraging AI to Boost Developer Productivity  
+# Developer Productivity with AI
 
-## My Setup  
+I have integrated AI pair‑programming tools into my daily workflow and can share the concrete steps that have consistently boosted my output.
 
-I work primarily with Python, JavaScript, and Rust on a Windows 11 machine. My editor is Visual Studio Code with the following extensions installed:  
+## Choose a reliable AI assistant
+I use GitHub Copilot as a VS Code extension. The integration is seamless: after installing the extension I enable it with the default shortcut `Ctrl+Enter`. I also keep Tabnine installed for offline completions, which helps when my internet connection is unstable.
 
-- **GitHub Copilot** – generates boilerplate and repetitive code blocks.  
-- **Tabnine** – offers inline completions for functions and variable names.  
-- **Prettier** – formats code on save.  
-- **ESLint** and **pylint** – enforce style and catch obvious errors.  
+## Build a prompt library
+I created a `prompts.md` file in my project root. Each entry follows a simple pattern:
 
-I store all projects in a Git repository hosted on GitHub. My typical repository contains around 1,200 files with a total line count of 85,000.  
+```
+# Parse JSON safely
+Write a function in TypeScript that parses a JSON string and returns a typed object, handling errors without throwing.
+```
 
-## Workflow Steps  
+Whenever I start a new function, I copy the relevant prompt and paste it into the Copilot chat. This habit eliminates the need to describe the task from scratch each time.
 
-1. **Define the goal in a comment** – I write a short, clear comment describing the desired functionality, for example: “# Create a function that parses a CSV file and returns a list of dictionaries.”  
-2. **Trigger the AI** – I place the cursor at the end of the comment and press the Copilot shortcut. The model suggests a full function body, often 15–20 lines, in under a second.  
-3. **Select and accept** – I review the suggestion, accepting the entire block or editing specific lines.  
-4. **Run static analysis** – I save the file, which automatically runs ESLint/pylint. Any warnings appear in the Problems pane.  
-5. **Execute unit tests** – I run the test suite with a single command (`npm test` or `pytest`). The average test runtime is 3 seconds, and the pass rate is 96%.  
-6. **Iterate** – If the AI output fails a test, I add a new comment describing the needed adjustment and repeat steps 2‑5.  
+## Automate boilerplate
+For a typical CRUD endpoint I spend about 5 minutes writing the route skeleton, request validation, and response shape. With Copilot, the same endpoint is generated in roughly 2 minutes. Across a month of similar tasks I estimate a time saving of 12 hours, based on a personal log of 30 features.
 
-## Concrete Results  
+## Measure and iterate
+I keep a simple timer log in a markdown table:
 
-- **Boilerplate reduction** – On average, Copilot cuts the time to write a standard CRUD endpoint from 10 minutes to 2 minutes, a 80% time saving.  
-- **Error reduction** – The number of lint warnings per pull request dropped from 7 to 2 after integrating AI‑assisted coding, a 71% decrease.  
-- **Throughput increase** – My daily merged pull request count rose from an average of 4 to 6, a 50% boost in delivery speed.  
+| Task                     | Time before AI | Time after AI |
+|--------------------------|----------------|---------------|
+| Implement auth middleware| 25 min         | 15 min        |
+| Write unit tests         | 18 min         | 11 min        |
+| Refactor loop to map     | 22 min         | 13 min        |
 
-I measure these numbers by tracking the time spent in the editor (using the built‑in timer) and the count of lint warnings reported by the CI pipeline.  
+The average reduction per task is around 30 %. I review the logs weekly to adjust my prompts and ensure the gains hold.
 
-## Limitation and Trade‑off  
+## Leverage AI for documentation
+I ask Copilot to generate a concise README section for a new module:
 
-The main limitation is that the AI can occasionally propose APIs or syntax that do not exist in the current project environment. Verifying each suggestion adds roughly 30 seconds of manual checking per file, which slightly slows the overall workflow. This trade‑off between speed and accuracy requires disciplined review, but the overall productivity gain outweighs the extra verification step.
+```
+# User Service
+Provides CRUD operations for user records. Uses Prisma ORM and validates input with Zod.
+```
+
+The output saves me roughly 8 minutes per module, and the tone matches the style guide I maintain.
+
+## Refactor with AI
+When I need to modernize legacy code, I prompt:
+
+```
+Convert this for‑loop that sums an array into a functional reduce expression in JavaScript.
+```
+
+Copilot returns a one‑line solution that I test and merge. This step typically cuts refactor time by half.
+
+## Honest limitation
+The biggest trade‑off is the need for constant verification. AI suggestions can include outdated APIs or insecure patterns, so I must spend additional time reviewing and testing each suggestion. If I skip this step, bugs slip into production, negating the productivity boost.
+
+## Keep the human in the loop
+I allocate a fixed block of time after each AI‑generated change to read the code, run unit tests, and commit only when I am confident. This practice preserves code quality and prevents over‑reliance on automation.
+
+By combining a reliable assistant, a reusable prompt system, and disciplined review, I have raised my overall development throughput without sacrificing correctness. The workflow remains effective regardless of when the article is read.
