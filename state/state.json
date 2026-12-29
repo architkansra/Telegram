@@ -50,11 +50,11 @@
   "last_commit": "25e03fe34436b00b14276299f20f8debb8e0f67b",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Anthropic: The Terrible, Horrible, No Good, Bad Company",
+    "topic": "dominic calvert-lewin",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -117,7 +117,8 @@
     "sony-updates-playstation-privacy-policy-with-ai-rules-users-": 1798576842.8562262,
     "anthropic-removes-claude-feature-that-silently-scanned-your-": 1798577594.1636505,
     "europe-s-electricity-live": 1798577904.232034,
-    "anthropic-the-terrible-horrible-no-good-bad-company": 1798578063.6156464
+    "anthropic-the-terrible-horrible-no-good-bad-company": 1798578063.6156464,
+    "dominic-calvert-lewin": 1798578207.2272348
   },
   "warmup": {
     "last_run": "2026-12-29 20:49",
