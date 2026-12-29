@@ -24,7 +24,7 @@
     "social": 1798550667.6101024,
     "article": 1798550992.2280877,
     "devto": 1798560278.9980025,
-    "bluesky": 1798545259.3617437,
+    "bluesky": 1798560278.9980025,
     "hashnode": 1798552268.5918336,
     "mastodon": 1798552268.5918336,
     "nostr": 1798552268.5918336,
@@ -121,10 +121,10 @@
     "uk-jobs-being-devoured-by-ai-says-boss-of-recruitment-firm-r": 1798559355.4037883
   },
   "warmup": {
-    "last_run": "2026-12-29 16:04",
-    "spent": 9,
-    "queue_posts": 6,
-    "bank_posts": 1
+    "last_run": "2026-12-29 15:42",
+    "spent": 1,
+    "queue_posts": 1,
+    "bank_posts": 0
   },
   "posting_pause": false,
   "initial_fill_done": true,
