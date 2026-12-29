@@ -50,17 +50,14 @@
   "last_commit": "7d7c74394b87dac1c201bd523d7bbc3e8b247ea1",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "A Telegram bot that auto-generates and sells Canva templates for local Indian bu",
+    "topic": "Can NGOs Without Technical Expertise Apply for AI Grants? - fundsforNGOs",
     "until": 0,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode",
-      "nostr",
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
-    "nvidia-s-ai-chips-use-6-9-of-world-euv-capacity-up-from-1-in": 1798422700.5213547,
     "warriors-vs-timberwolves": 1798423683.7343593,
     "avengers-doomsday-day-11-earnings": 1798424636.7383697,
     "adalat-ai-nyaay-ai-indian-courts-have-more-than-50-million-p": 1798426773.7628736,
@@ -140,7 +137,8 @@
     "ai-weds-ai-or-what-happens-if-ai-forgets-its-tasks-businessl": 1798505044.7749145,
     "how-to-use-saanchit-agents-to-automate-local-service-booking": 1798505297.4360359,
     "online-earning-basics": 1798507017.886222,
-    "a-telegram-bot-that-auto-generates-and-sells-canva-templates": 1798508913.5639935
+    "a-telegram-bot-that-auto-generates-and-sells-canva-templates": 1798508913.5639935,
+    "can-ngos-without-technical-expertise-apply-for-ai-grants-fun": 1798509301.7169354
   },
   "warmup": {
     "last_run": "2026-12-29 01:26",

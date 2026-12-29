@@ -1,46 +1,68 @@
 # Developer productivity with AI
 
-# Stop Typing, Start Thinking: How I Reclaimed 15 Hours a Week with AI Pair Programming
+# How I Actually Use AI to Code Faster (Without Losing My Mind)
 
-I used to spend my mornings writing boilerplate. You know the kind: setting up React components, writing repetitive CRUD endpoints, or crafting the same error-handling logic for the tenth time in a week. My cursor blinked at me, waiting for me to type the same `useEffect` hook I’d written three days ago. I was productive, but I wasn’t efficient. I was busy, not effective.
+I used to think AI in coding was just about generating boilerplate code. I was wrong. The real shift wasn’t in *writing* code faster; it was in *thinking* about code differently.
 
-That changed when I stopped treating AI as a search engine and started treating it as a junior developer who reads my mind.
+Here’s how I structure my workflow to get actual developer productivity gains, not just flashy demos.
 
-Here is exactly how I integrated AI into my workflow to boost developer productivity, the specific tools I use, and the one trade-off that costs me time if I’m not careful.
+## 1. The "Context-First" Prompt Strategy
 
-## The Shift: From Autocomplete to Co-Pilot
+Most developers paste a function and ask, "Fix this." That’s inefficient. AI lacks context.
 
-The biggest mistake developers make is using AI only for code snippets. That’s like using a power drill to hammer a nail. It works, but it’s overkill and slow.
+My process:
+1. **Define the scope:** I tell the AI exactly what the function is supposed to do, including edge cases.
+2. **Provide the signature:** I give the function signature and expected input/output types.
+3. **Ask for explanation, not just code:** I ask the AI to explain *why* it chose a specific algorithm before it writes the code.
 
-I shifted my approach to **context-aware pair programming**. Instead of asking, "How do I write a fetch request?", I paste my entire component file and ask, "Refactor this to use `useQuery` from TanStack Query and handle loading states gracefully."
+**Example:**
+Instead of: *"Write a Python function to sort a list."*
+I use: *"Write a Python function to sort a list of dictionaries by a nested key 'age'. Handle missing keys gracefully. Explain the time complexity."*
 
-The AI doesn’t just give me the code; it gives me the *pattern*. It suggests imports, handles edge cases I forgot, and formats the code according to my project’s linting rules.
+This forces the AI to think through edge cases I might have missed.
 
-### My Daily Workflow
+## 2. Using AI for Test Generation, Not Just Code
 
-1.  **Boilerplate Generation**: I use **Cursor** (a VS Code fork with built-in AI) for initial scaffolding. I describe the feature in plain English, and it generates the file structure. I spend 2 minutes describing, 30 seconds reviewing.
-2.  **Complex Logic Refactoring**: When I hit a complex algorithm, I paste the function into the AI chat. I ask it to "explain this step-by-step" and then "optimize for readability." This catches logic errors before I even run the tests.
-3.  **Test Writing**: This is the biggest time-saver. I select a function and ask, "Write Jest tests for edge cases: null input, empty array, and network timeout." The AI generates 80% of the test suite. I spend my time verifying the edge cases it might have missed.
+Writing tests is tedious. AI excels at generating test cases, especially for edge cases.
 
-## The Tools I Use
+I use AI to:
+- Generate unit tests for new functions.
+- Create integration test scenarios.
+- Identify potential failure points in my code.
 
-*   **Cursor**: For IDE-level integration. It understands my entire codebase, not just the open file. This context is crucial. It reduces the "copy-paste" friction.
-*   **GitHub Copilot**: For quick inline suggestions while typing. It’s less powerful than Cursor for deep refactoring but faster for simple completions.
-*   **Notion AI**: For documenting my API specs. I paste raw JSON responses and ask it to generate clear, human-readable documentation.
+**Tool I use:** GitHub Copilot for inline test generation. It’s seamless and doesn’t break my flow.
 
-## The One Honest Trade-Off: The "Blind Spot" Risk
+**Limitation:** AI-generated tests can be overly specific or miss broader integration issues. I always review the tests to ensure they align with my project’s testing philosophy.
 
-Here is the catch: **AI is confident, not always correct.**
+## 3. Code Review as a Learning Tool
 
-When I rely on AI for boilerplate, I sometimes skip reading the imports. Last week, I merged a PR where the AI imported a library that wasn’t in `package.json`. It worked in the IDE because it had cached the dependency, but it failed in CI/CD.
+I don’t just use AI to fix code; I use it to learn.
 
-The trade-off is **verification time**. You must read every line of AI-generated code. If you don’t, you introduce subtle bugs. I’ve learned to treat AI output as a draft, not a final product. I spend 10% more time reviewing code, but I save 90% of the time writing it. The net gain is huge, but only if you stay vigilant.
+When I write a complex function, I ask AI to review it. I look for:
+- Inefficiencies.
+- Readability issues.
+- Potential bugs.
 
-## How to Start Today
+This turns every coding session into a learning opportunity. I’m not just getting code; I’m getting feedback from an experienced developer.
 
-1.  **Pick one repetitive task**: Is it writing unit tests? Is it creating API endpoints? Start there.
-2.  **Use your IDE’s AI**: Don’t open a new tab. Keep the context in your editor.
-3.  **Ask for explanations, not just code**: If the AI suggests a solution, ask "Why this approach?" This builds your understanding and helps you catch errors.
-4.  **Review meticulously**: Never paste AI code into production without reading it.
+## 4. The "One Honest Limitation"
 
-Developer productivity isn’t about typing faster. It’s about thinking clearer. AI handles the typing. You handle the thinking.
+AI is great at generating code, but it’s terrible at understanding *business logic*.
+
+If I ask AI to write a feature for my e-commerce platform, it might write perfect code that doesn’t align with my inventory system. I always verify that the AI-generated code fits into my existing architecture.
+
+**My rule:** I never trust AI-generated code without running it through my test suite first.
+
+## 5. My Daily Workflow
+
+1. **Morning:** I use AI to brainstorm solutions for complex problems.
+2. **Afternoon:** I use AI to generate tests and refactor code.
+3. **Evening:** I use AI to review my code and suggest improvements.
+
+This workflow has cut my coding time by 30% and improved code quality.
+
+## Final Thought
+
+AI isn’t replacing developers; it’s augmenting them. The key is to use it as a tool, not a crutch. Be specific, be critical, and always verify.
+
+What’s your AI coding workflow? Share it in the comments.
