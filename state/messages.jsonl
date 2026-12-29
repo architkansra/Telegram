@@ -1,5 +1,3 @@
-{"type": "brain_topic_gen", "id": "mastodon", "work": "mastodon", "detail": "brain ne bilkul naye topics bane: How to price a Notion template bundle for freelanc", "ts": "2026-12-29T00:17:13Z"}
-{"type": "campaign_start", "id": "mastodon", "work": "mastodon", "detail": "topic: How to price a Notion template bundle for freelanc - 6h window, sab content works isko use karenge", "ts": "2026-12-29T00:17:13Z"}
 {"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1531 -> 1475 chars)", "ts": "2026-12-29T00:17:56Z"}
 {"type": "gate_reject", "id": "mastodon", "work": "mastodon", "detail": "final gate reject (topic: How to price a Notion template bundle for freelancers using ) - post BLOCK", "ts": "2026-12-29T00:17:56Z"}
 {"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: How to price a Notion template bundle for freelanc", "ts": "2026-12-29T00:17:56Z"}
@@ -398,3 +396,5 @@
 {"type": "survival_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "hard-gate fail: cut-off lagta hai - sentence adhura khatam hua, poora content remake karo", "ts": "2026-12-29T03:46:04Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T03:46:26Z"}
 {"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation merch quote", "ts": "2026-12-29T03:46:26Z"}
+{"type": "ready_slot_stale", "id": "hashnode", "work": "hashnode", "detail": "slot content purana ho chuka - discard, fresh generate: Free Coffee for Anyone Who Doesn't Ask [discuss]", "ts": "2026-12-29T03:55:26Z"}
+{"type": "poster_tick", "id": "hashnode", "work": "hashnode", "detail": "poster tick 1/6", "ts": "2026-12-29T03:55:26Z"}
