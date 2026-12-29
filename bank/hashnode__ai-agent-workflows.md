@@ -1,107 +1,159 @@
 # AI agent workflows
 
-# Building Effective AI Agent Workflows: A Practical Guide
+# Building Reliable AI Agent Workflows Without Turning Everything Into an Agent
 
-I remember the first time I built an AI agent workflow that actually worked seamlessly. It was like watching pieces click together into a well-oiled machine. The efficiency gains were immediate—I went from spending hours on routine tasks to having them completed in minutes, with consistent quality every time. That's when I realized AI agent workflows aren't just about automation; they're about creating intelligent systems that can handle complex tasks with minimal human intervention.
+An AI agent is useful when a task requires a model to choose what to do next, use tools, and adjust based on the results. It is not automatically better than a script or a single model call.
 
-## What Are AI Agent Workflows?
+I use agents for bounded workflows where the input can vary but the outcome is clear: triaging a support request, gathering information from approved sources, or preparing a draft for human review. For predictable tasks, I prefer ordinary code. A rule-based script is easier to test, cheaper to run, and less likely to improvise.
 
-AI agent workflows are structured sequences of actions performed by AI systems to accomplish specific goals. Unlike simple scripts that follow rigid instructions, these workflows can adapt, make decisions, and learn from feedback. They combine multiple AI capabilities—natural language processing, data analysis, API interactions, and more—to create end-to-end solutions.
+Here is the workflow structure I reach for when an agent is justified.
 
-A well-designed AI agent workflow typically includes:
-- Input processing and understanding
-- Decision-making capabilities
-- Action execution
-- Feedback mechanisms for improvement
-- Output formatting and delivery
+## 1. Define the job and its stopping point
 
-## Building Your First AI Agent Workflow
+Start with a narrow job description. “Handle customer support” is too broad. “Classify a support message, retrieve the matching help article, and draft a response without sending it” is testable.
 
-Creating an effective AI agent workflow follows a systematic approach:
+I write down four things before choosing a model:
 
-### 1. Define Clear Objectives
-Start by articulating exactly what you want your AI agent to accomplish. Be specific:
-- What input will it receive?
-- What output should it produce?
-- What constraints must it operate within?
+- **Input:** What does the agent receive?
+- **Allowed actions:** Which tools may it call?
+- **Output:** What must it return?
+- **Stop condition:** When is the task complete, or when must it ask for help?
 
-For example, instead of "create a content assistant," define "create an AI agent that can research topics, generate outlines, draft articles, and suggest images with 95% accuracy on factual claims."
+For example, a ticket-triage agent might receive a message and a customer ID. It can search a read-only knowledge base and label the ticket. It returns a category, a short rationale, and either a draft reply or an escalation reason. It cannot change billing details or send a message.
 
-### 2. Map the Process Flow
-Visualize the sequence of tasks your AI agent needs to perform:
-1. Input reception and validation
-2. Initial analysis and task breakdown
-3. Information gathering (if needed)
-4. Content generation/processing
-5. Quality checks
-6. Output formatting
+The stop condition matters. Without one, an agent may keep searching, repeat tool calls, or produce an answer even when it lacks enough information.
 
-Use flowcharting tools or even simple whiteboarding to map this out before implementation.
+## 2. Keep the workflow small
 
-### 3. Select the Right Tools
-Your workflow will leverage multiple AI capabilities:
-- Language models (OpenAI's GPT, Anthropic's Claude, local models like LLaMA)
-- API integration platforms (Zapier, Make, n8n)
-- Vector databases for knowledge retrieval (Pinecone, Weaviate)
-- Specialized AI services for image generation, data analysis, etc.
+A useful starting workflow has three parts:
 
-I've found that starting with 2-3 core tools is more effective than trying to incorporate every available service initially.
+1. A model interprets the input and proposes an action.
+2. Application code validates and runs the action.
+3. A model or deterministic formatter turns the result into the required output.
 
-### 4. Implement Decision Points
-AI workflows need conditional logic to handle different scenarios:
-- If input quality is poor, request clarification
-- If information is insufficient, determine the best way to acquire it
-- If outputs don't meet criteria, implement revision protocols
+The model should not directly control the whole application. I keep permissions, retries, logging, and business rules in code, where they can be inspected and tested.
 
-These decision points make your workflow resilient and adaptable.
+A simple tool loop looks like this:
 
-### 5. Create Feedback Loops
-Continuous improvement requires mechanisms to learn from outcomes:
-- User feedback collection
-- Performance metrics tracking
-- Automated quality checks with clear success criteria
+```python
+MAX_STEPS = 5
 
-I measure success through specific metrics: output accuracy, task completion rate, and user satisfaction scores. Aim for at least 85% accuracy across these metrics before considering a workflow production-ready.
+for step in range(MAX_STEPS):
+    response = model.respond(
+        messages=messages,
+        tools=available_tools,
+    )
 
-## Example: Content Creation Workflow
+    if response.tool_call is None:
+        return validate_final_answer(response.text)
 
-Here's a concrete example of an AI agent workflow for content creation:
+    tool_call = validate_tool_call(response.tool_call)
+    result = run_allowed_tool(tool_call)
 
-1. **Input Reception**: The AI receives a content brief with topic, target audience, and key points
-2. **Research Phase**: Uses search APIs and internal knowledge base to gather relevant information
-3. **Outline Generation**: Creates a structured outline based on research and brief requirements
-4. **Content Drafting**: Generates initial content following the outline
-5. **Fact Verification**: Cross-checks claims against reliable sources
-6. **Style Optimization**: Adjusts tone and style for target audience
-7. **Image Suggestion**: Recommends appropriate images or generates them
-8. **Final Review**: Performs quality checks against original requirements
-9. **Output Delivery**: Formats content appropriately and delivers to designated platform
+    messages.append(response.as_message())
+    messages.append(tool_result_message(tool_call.id, result))
 
-This workflow can reduce content creation time by approximately 70% while maintaining quality comparable to human-created content.
+raise WorkflowLimitExceeded("Agent did not finish within five steps")
+```
 
-## Common Pitfalls to Avoid
+The important details are not the loop itself. They are the boundaries around it:
 
-In my experience, several mistakes frequently derail AI agent workflows:
+- `validate_tool_call` checks the tool name and arguments.
+- `run_allowed_tool` enforces permissions and applies timeouts.
+- `validate_final_answer` checks that the result matches the expected schema.
+- The step limit prevents an unbounded loop.
 
-- **Over-automation**: Attempting to automate too many steps leads to brittle systems that fail in edge cases
-- **Insufficient error handling**: Without proper fallback mechanisms, workflows break when unexpected inputs occur
-- **Ignoring context drift**: AI performance can degrade over time without regular updates and retraining
-- **Neglecting human oversight**: Completely removing human review often leads to quality issues
+I also set limits on input size, output size, and tool execution time. A workflow that cannot finish within its budget should fail clearly rather than consume resources indefinitely.
 
-## The Honest Limitation
+## 3. Give tools narrow, explicit interfaces
 
-The most significant challenge I've encountered with AI agent workflows is the trade-off between autonomy and control. Highly autonomous agents can operate independently but sometimes produce unexpected outputs that require significant human intervention to correct. This creates a dilemma: either spend time monitoring outputs to catch errors (defeating the purpose of automation) or accept occasional subpar results.
+Tool design has a large effect on agent reliability. A tool called `do_anything` gives the model too much room to act. A tool called `search_help_articles(query, limit)` is easier to reason about.
 
-In my experience, the sweet spot is about 80% autonomy—agents handle routine tasks independently while deferring complex judgment calls to human oversight. This balance typically yields 70-80% efficiency gains while maintaining quality standards.
+I prefer tools that:
 
-## Best Practices for Long-Term Success
+- Have one purpose.
+- Accept typed, validated arguments.
+- Return structured results.
+- Expose only the permissions needed for the task.
+- Fail with clear errors the workflow can handle.
 
-To ensure your AI agent workflows remain effective:
+For example, a search tool could return:
 
-1. **Regular Performance Audits**: Review output quality and completion rates quarterly
-2. **Maintain Knowledge Bases**: Keep information sources current and relevant
-3. **Implement Version Control**: Track changes to workflows to understand what improves performance
-4. **Create Feedback Channels**: Establish clear methods for users to report issues and suggest improvements
-5. **Document Everything**: Maintain clear documentation of workflows, decision points, and troubleshooting guides
+```json
+{
+  "results": [
+    {
+      "article_id": "refund-policy",
+      "title": "Refund eligibility",
+      "excerpt": "Refunds are available for qualifying purchases..."
+    }
+  ]
+}
+```
 
-AI agent workflows represent a paradigm shift in how we approach automation. By understanding their capabilities and limitations, we can build systems that genuinely enhance productivity while maintaining quality standards. The key is to start small, measure rigorously, and iterate continuously. As you gain experience, you'll discover workflows that transform how you work—just as they did for me when I first experienced
+It should not return an unfiltered dump of the entire database. Smaller, relevant results reduce noise and make the agent’s next decision easier to inspect.
+
+For any action that changes external state—sending a message, issuing a refund, deleting a record—I add a separate approval step. In many workflows, the best agent is one that prepares an action for a person rather than carrying it out.
+
+## 4. Treat model output as untrusted input
+
+A model can return malformed JSON, invent a tool name, omit a required field, or provide arguments that do not match the task. I validate every response before using it.
+
+For a structured response, define a schema such as:
+
+```json
+{
+  "category": "billing",
+  "confidence": 0.82,
+  "evidence": ["Customer asks about a duplicate charge"],
+  "next_action": "draft_reply"
+}
+```
+
+Then check that:
+
+- `category` belongs to an allowed set.
+- `confidence` is a number in the range from 0 to 1.
+- `evidence` contains text from the input or retrieved material.
+- `next_action` is permitted for this workflow.
+
+A schema check does not prove that an answer is correct. It catches structural problems and blocks some unsafe actions. I still need content-level checks, such as verifying that cited article IDs came from the search tool.
+
+## 5. Separate retrieval from reasoning
+
+When an agent needs internal information, I retrieve relevant material through an explicit search tool rather than asking the model to rely on memory. The search results become part of the workflow state and can be logged or inspected.
+
+For a small knowledge base, a basic sequence is:
+
+1. Normalize the user’s query.
+2. Search for a limited number of relevant records.
+3. Pass the records, with their IDs, to the model.
+4. Ask the model to answer only from those records.
+5. Check that any references in the response match retrieved IDs.
+
+This does not eliminate errors. The search can miss a useful document, and the model can misread a result. It does make the information path clearer: I can inspect what the agent actually saw.
+
+## 6. Add retries only for recoverable failures
+
+Retries are useful when a tool fails temporarily. They are not a general cure for a bad workflow.
+
+I distinguish between:
+
+- **Transient errors:** network timeouts or temporary service failures. A limited retry may help.
+- **Invalid requests:** malformed arguments or unsupported actions. Retrying the same request usually will not help.
+- **Insufficient information:** the agent should ask a question or escalate.
+- **Model uncertainty:** the workflow may request human review instead of producing a confident-sounding guess.
+
+For a network call, I might allow two retries with exponential backoff and a total timeout. For an invalid tool call, I return a clear error to the agent once and then stop if it repeats the mistake.
+
+I also make state-changing tools idempotent where possible. If a retry occurs after a timeout, an idempotency key can help prevent duplicate actions.
+
+## 7. Log enough to diagnose failures
+
+A useful trace records the workflow’s inputs and decisions without collecting more personal data than necessary. For each run, I want to know:
+
+- Which workflow version ran.
+- Which model and settings were used.
+- Which tools were called and with what validated arguments.
+- How long each step took.
+- Whether the run completed, failed, or
