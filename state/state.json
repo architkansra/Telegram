@@ -50,14 +50,11 @@
   "last_commit": "142bbafec01f4e648399dd6c500278f3bdca7bbd",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI, energy and trade: the three forces that will shape India's 2027 - orfonline.org",
-    "until": 0,
-    "started_by": "telegraph",
+    "topic": "UK jobs being \u2018devoured\u2019 by AI, says boss of recruitment firm Reed - The Guardian",
+    "until": 1798579944.686694,
+    "started_by": "devto",
     "used_by": [
-      "telegraph",
-      "devto",
-      "wordpress",
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
