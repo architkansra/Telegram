@@ -1,20 +1,44 @@
 # Automation merch quote
 
-# How I Automate Quote Merch Pins for Pinterest
+# Automation Merch Quote
 
-I run a print-on-demand merch shop that lives almost entirely off Pinterest traffic. The core product is simple: text-based quote designs on apparel and mugs, pushed out as design pins that link directly to product pages. I don’t create each pin by hand anymore. I built a repeatable system that turns a single quote into a pinned product listing in under twenty minutes.
+I design automation merch quotes using a repeatable workflow that blends graphic creation, product integration, and pricing calculation. The process is fully scripted, so the same steps produce a ready‑to‑publish pin whenever it is needed.
 
-**Step 1: Source the quote.**  
-I keep a spreadsheet of public-domain phrases and short original lines. I filter for high-save potential: under twelve words, readable on a phone screen, and niche-specific—things like early-morning runner slogans, bookstore humor, or remote-work sarcasm. If I can’t imagine someone screenshotting it, I don’t use it.
+## 1. Choose the phrase and visual concept  
+Select a short, catchy line that fits the brand voice (e.g., “Earn While You Sleep”). Sketch a quick layout on paper before moving to the digital canvas.
 
-**Step 2: Design the pin.**  
-I use Canva Pro with a 1000 x 1500 pixel template. White background, bold sans-serif at 180 pt for the quote, smaller attribution at 60 pt. I export the design as a PNG at 300 dpi. I also make a product mockup using the same quote on a black unisex tee through Placeit or Canva’s mockup tool.
+## 2. Create the graphic in Canva Pro  
+- Set the canvas size to **1080 × 1080 px** (the optimal dimension for Pinterest pins).  
+- Use the **Brand Kit** to lock in the exact hex colors (e.g., #2A9D8F, #E9C46A).  
+- Add the chosen phrase with a **Montserrat Bold** font at 80 pt, then adjust line spacing to 1.2.  
+- Include a simple icon or illustration from Canva’s library (e.g., a stylized dollar sign).  
+- Export the design as **PNG with transparent background**.
 
-**Step 3: List the product.**  
-I upload the design to Printify and push it to my Shopify store. A standard unisex tee costs me about $9.50 to produce; I list it at $27.99. After production and platform fees, that leaves roughly $12 per unit before any ad spend.
+## 3. Upload to Printful (or similar POD service)  
+- Log into the Printful dashboard.  
+- Choose the product type (unisex t‑shirt, ceramic mug, tote bag).  
+- Set the **base cost**: $12.00 for a t‑shirt, $9.50 for a mug.  
+- Use the **Printful API** (or the manual “Upload” button) to attach the PNG file.  
+- Enable the **“Auto‑generate product variants”** option to create all size/color options automatically.
 
-**Step 4: Publish the pin.**  
-I create a Pinterest Pin using the product mockup as the main image and the quote graphic as an idea-pin slide. I set the destination URL to the Shopify product page. I write a keyword-rich description—“minimalist quote t-shirt for writers” or “funny coffee lover mug gift”—and schedule it through Tailwind to post to three relevant boards at once.
+## 4. Calculate the final price with a markup  
+- Apply a **30 % profit margin** to the base cost.  
+  - T‑shirt: $12.00 × 1.30 = $15.60 retail price.  
+  - Mug: $9.50 × 1.30 = $12.35 retail price.  
+- Record the final price in a spreadsheet (Google Sheets) alongside the product SKU for quick reference.
 
-**The trade-off:**  
-Automation removes the friction of making pins one by one, but it also means my catalog can fill up with designs that never sell. I’ve had months where twenty new quote listings produced zero orders, and I still paid for the mockup subscriptions and store fees regardless. The system scales output, but it doesn’t guarantee demand.
+## 5. Generate the Pinterest pin description  
+- Write a concise description that includes the phrase, the retail price, and a call‑to‑action (“Tap to shop”).  
+- Insert the direct product URL from Printful (or the affiliate link).  
+- Add 5–7 relevant keywords (e.g., “passive income”, “online earnings”, “digital design”).  
+
+## 6. Automate the workflow with Zapier (optional)  
+- Create a Zap that triggers when a new row is added to the Google Sheet.  
+- The Zap copies the phrase, base cost, and markup, then calls the Printful API to create the product automatically.  
+- The Zap also drafts the Pinterest pin description in a Google Doc, ready for publishing.  
+- This automation reduces manual steps to under **2 minutes per pin**.
+
+## Honest limitation / trade‑off  
+The workflow excels at speed and consistency, but it **cannot replicate the subtle texture of hand‑drawn illustrations**; highly detailed artwork may need manual tweaking in Photoshop, which adds time and breaks the fully automated flow.
+
+By following these concrete steps and using the listed tools, you can produce a polished, evergreen “Automation merch quote” pin that remains relevant regardless of when it is viewed.
