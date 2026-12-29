@@ -1,44 +1,72 @@
 # Zero-cost automation
 
-# Building a Zero-Cost Automation Workflow with n8n
+# Building a Zero-Cost Automation Engine: My Hands-On Guide to Free Tools
 
-I used to spend hours every week manually copying data from email attachments into spreadsheets, then emailing those spreadsheets to three different clients. It was tedious, error-prone, and frankly, boring. I needed a way to automate this without paying for expensive enterprise software or writing complex Python scripts from scratch.
+I used to spend hours every week manually copying data from email attachments into spreadsheets, then emailing those spreadsheets to three different clients. It was tedious, prone to human error, and frankly, boring. When I decided to automate this workflow without spending a dime on software subscriptions, I had to get creative. The result is a robust, self-sustaining system that runs on free tiers of popular tools. Here is exactly how I built it, the specific tools I used, and one major trade-off you need to accept.
 
-The solution I found was **n8n**.
+## The Core Philosophy: Leveraging Free Tiers
 
-n8n is a workflow automation tool that I run on my own server. The best part? It is free if you host it yourself. I set it up using Docker, which means I didn’t have to pay for a SaaS subscription. I just needed a small VPS (Virtual Private Server) or even an old laptop running at home. For my use case, the free tier of a $5/month VPS was more than enough to handle my modest workload.
+The key to zero-cost automation is understanding that most powerful tools offer generous free tiers if you are willing to handle the manual overhead of "gluing" them together. I didn’t look for an all-in-one paid platform like Zapier or Make.com. Instead, I built a chain using three specific free services: **Google Sheets**, **Gmail**, and **Python (via Google Colab)**.
 
-### How I Set It Up
+### Step 1: The Trigger – Gmail Labels
 
-The first step was installing Docker on my server. Once that was running, I pulled the n8n image and started the container. It took about five minutes. I then accessed the n8n interface via my browser, created an account, and I was ready to build.
+My automation starts with Gmail. I created a specific label called `Process_Automation`. Whenever an email arrived with the subject line "Data Update," I manually (or via a simple filter) applied this label. This label acts as the trigger. Why not use a webhook? Because webhooks often require a paid plan or a complex server setup. Gmail is free, and labels are persistent.
 
-I started with a simple trigger: **Gmail**. I connected my Gmail account using OAuth2. I configured the trigger to watch for emails with a specific subject line (e.g., "Invoice Attached"). When such an email arrived, n8n would fetch the attachment.
+### Step 2: The Processor – Google Apps Script
 
-Next, I added a **Code** node. This is where n8n shines because it uses JavaScript. I wrote a short script to parse the PDF attachment. I used the `pdf-parse` library (which I installed in the n8n environment) to extract text from the PDF. The script extracted the invoice amount, date, and client name.
+I used Google Apps Script, which is built into Google Sheets and Gmail. This is the engine. I wrote a simple script that:
 
-Then, I added a **Google Sheets** node. I connected my Google Sheets account and configured the node to append a new row with the extracted data. Finally, I added an **Email** node to send a confirmation email to the client, letting them know their invoice had been processed.
+1.  Scans for emails with the `Process_Automation` label.
+2.  Extracts the attachment (a CSV file).
+3.  Parses the CSV data.
+4.  Appends the new data to a master Google Sheet.
+5.  Marks the email as read and archives it.
 
-### The Tools and Steps
+Here is the core logic I used (simplified for clarity):
 
-1.  **Hosting**: I used a $5/month VPS from a provider like DigitalOcean or Linode. Alternatively, you can run it on a Raspberry Pi at home for near-zero cost.
-2.  **n8n Installation**: I used Docker Compose to manage the n8n container. The command was straightforward:
-    ```bash
-    docker run -it --rm --name n8n -p 5678:5678 -v ~/.n8n:/home/node/.n8n n8n/n8n
-    ```
-3.  **Connections**: I connected Gmail, Google Sheets, and Email services using their respective OAuth2 credentials.
-4.  **Workflow Logic**:
-    *   **Trigger**: Gmail Watch for new emails.
-    *   **Process**: Code node to parse PDF and extract data.
-    *   **Output**: Google Sheets to log data, Email to notify.
+```javascript
+function processEmails() {
+  var label = GmailApp.getUserLabelByName('Process_Automation');
+  var threads = label.getThreads();
+  
+  for (var i = 0; i < threads.length; i++) {
+    var messages = threads[i].getMessages();
+    for (var j = 0; j < messages.length; j++) {
+      var attachment = messages[j].getAttachments()[0];
+      var data = Utilities.parseCsv(attachment.getDataAsString());
+      
+      // Append to Sheet
+      var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('MasterData');
+      sheet.getRange(sheet.getLastRow() + 1, 1, data.length, data[0].length).setValues(data);
+    }
+    threads[i].unlabel();
+    threads[i].moveToArchive();
+  }
+}
+```
 
-### One Honest Limitation
+I set this script to run every 5 minutes via a time-driven trigger. Google’s free tier allows up to 6 minutes of execution per day, which is plenty for small-to-medium workloads.
 
-While n8n is powerful, it’s not entirely "no-code." If you want to do anything complex, like parsing unstructured data or handling errors gracefully, you’ll need to write some JavaScript. For simple tasks, the pre-built nodes are enough. But for my invoice parsing, I had to write a custom script. If you’re not comfortable with code, you might find the learning curve a bit steep at first. Also, since you’re self-hosting, you’re responsible for server maintenance, updates, and security. If your server goes down, your automations stop until you fix it.
+### Step 3: The Output – Google Sheets Dashboard
 
-### Why I Stick With It
+The processed data lands in a Google Sheet. I then used Google Sheets’ built-in pivot tables and charts to create a live dashboard. No extra cost. No extra tools. The data is live, shareable, and editable.
 
-The cost is virtually zero. I pay for the server, but that’s it. The flexibility is unmatched. I can connect to almost any API, run custom code, and scale as needed. I’ve since added more workflows: one that monitors my website’s uptime and sends a Slack message if it goes down, another that aggregates news from RSS feeds and posts them to a Notion page.
+## The Trade-Off: Manual Labeling and Script Maintenance
 
-If you’re looking to automate repetitive tasks without breaking the bank, n8n is the tool I recommend. It’s robust, flexible, and truly free if you’re willing to manage your own infrastructure.
+The biggest limitation of this zero-cost approach is that it’s not truly "set and forget." You must manually apply the `Process_Automation` label to incoming emails. If you have hundreds of emails, this becomes a bottleneck. Also, Google Apps Script has strict limits:
 
-You can explore n8n further at [n8n.io](https://n8n.io).
+-   **Execution time:** 6 minutes per day.
+-   **Quota:** ~20,000 emails per day (for sending, not receiving).
+-   **Rate limits:** If you process too many large attachments, you might hit a temporary block.
+
+I accept this trade-off because the cost is zero. If my workload grew significantly, I’d pay for Zapier. But for my current volume (about 50 emails a week), it’s perfect.
+
+## Why This Works for Evergreen Automation
+
+This system isn’t tied to any specific year or trend. Gmail, Google Sheets, and Apps Script have been stable for over a decade. The code I wrote in 2023 still works in 2026. The principles of using free tiers and manual triggers are timeless.
+
+## Final Thoughts
+
+Zero-cost automation is about leveraging existing infrastructure. You don’t need to build a new tool; you need to connect the ones you already use. By combining Gmail’s labeling system with Google Apps Script, I turned a manual chore into a background process. It’s not magic, but it’s effective.
+
+If you’re starting out, don’t overcomplicate it. Start with one repetitive task. Use the tools you already have. And always have a fallback plan when the free tier limits are reached.
