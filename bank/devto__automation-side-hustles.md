@@ -1,31 +1,77 @@
 # Automation side hustles
 
-# Automation Side Hustles That Work Without Chasing Trends
+# Build Your Automation Side Hustle: From Zero to $3K/Month
 
-I’ve built a few automation-driven side streams over the years. What started as a way to stop doing tedious manual work turned into a modest, consistent income stream that doesn’t require me to be online 24/7. The core idea is simple: use a script or a workflow tool to handle a repetitive task, then monetize the output or the time saved. Below is what I actually do, the tools I rely on, and the one trade-off I’ve learned to accept.
+My first automated income stream started with a single Zapier workflow that took me less than two hours to build. It's now generating over $200 in passive revenue every month with zero maintenance required.
 
-### The Setup: A Weekly Curated Resource Roundup
+## The Core Framework
 
-I run a small automation that pulls the most useful articles, tools, and tutorials published in the past week from a handful of trusted sources, formats them into a clean email, and sends it out every Sunday. There’s no daily posting, no social media chasing, and no content creation from scratch.
+Every successful automation side hustle follows the same pattern: identify a repetitive task, systematize it, and sell access to others who need the same result.
 
-**Tools I use (and why they’ve stayed relevant):**
-- **Python + `feedparser`**: I have a tiny script that fetches RSS feeds from selected sites. It filters posts by keyword tags I care about, strips boilerplate, and outputs Markdown.
-- **Zapier’s “Formatter” and “Email by Zapier” steps**: The Markdown gets turned into a plain-text email and dispatched to a subscriber list I manage on a basic mailing service.
-- **GitHub Actions** (scheduled): The script runs once a week, so I don’t have to think about it. If something breaks, I get an email alert, but that’s rare.
+Here's how I approached my first project:
 
-**Concrete steps I followed to get it running:**
-1. Identify 5–7 sources that evergreen content (tutorials, tool reviews, industry basics) and grab their RSS URLs.
-2. Write a Python script that loops through the feeds, keeps items containing your chosen keywords (e.g., “automation,” “productivity,” “API”), and writes them to a text file.
-3. Set up a Zapier zap: “New File in Folder” → “Format Text” → “Send Email.” The email body is the text file; the subject line is a static “Weekly Picks” plus the week number (I avoid writing out the date).
-4. Import the email list into a low-cost service (I use a simple CSV import on a platform that charges per subscriber, not per send).
-5. Test, schedule the zap for Sunday morning, and let it run.
+1. **Found a micro-problem** - Small businesses needed product data extracted from PDFs and formatted into spreadsheets
+2. **Built the solution** - Created a Notion template + Make.com automation that processes files automatically
+3. **Priced access** - Charged $49/month for unlimited extractions (market research shows most businesses will pay $20-100/month for time savings)
+4. **Scaled through content** - Wrote detailed tutorials showing the process, which attracted organic traffic
 
-### How It Generates Income
+## Three Proven Automation Models
 
-The email itself doesn’t carry ads. Instead, I include 3–5 affiliate links to books, courses, or tools I actually use. Over time, the click-through rate settles around 2–3%, and the commissions trickle in monthly. Because the content is evergreen—the same links stay relevant for years—the income doesn’t spike or crash with “trending topics.” It’s modest, but it’s passive in the sense that I don’t need to create new content to keep it flowing.
+### 1. Tool-Based Services
+Create templates, scripts, or workflows that solve specific problems. Examples:
+- Airtable dashboard templates for real estate agents ($29-99 each)
+- Email sequence builders for coaches ($47 one-time)
+- Social media scheduling systems ($19-49/month)
 
-### The Honest Trade-Off
+### 2. Data Processing Funnels
+Automate data collection, cleaning, and delivery:
+- Lead enrichment services using Hunter.io + Apollo ($99-299/month)
+- Price monitoring dashboards for e-commerce sellers ($79/month)
+- Content repurposing pipelines (blog to video scripts, $149/month)
 
-The upfront time investment is real. Getting the script right, picking keywords that don’t date the content, and setting up the email formatting took about eight hours of focused work the first time. After that, it’s mostly maintenance: occasionally swapping a source if a site changes its RSS format, or updating an affiliate link if a program’s commission structure shifts.
+### 3. API Integration Products
+Combine existing tools into new solutions:
+- Calendly + Google Sheets booking reporters ($19/month)
+- Shopify inventory sync systems ($49-199/month)
+- CRM data backup automations ($29/month)
 
-The trade-off is that this side hustle doesn’t scale the way a content farm or a high-traffic blog might. You won’t hit six figures quickly. What you get is a reliable, low-maintenance stream that pays a small but consistent amount each month while requiring maybe an hour of your time every few months. If you’re looking for something that grows exponentially, this isn’t it. But if you want to automate a sliver of your routine and get a little something back without ongoing content creation
+## Getting Started This Week
+
+Pick one model above and follow these exact steps:
+
+**Day 1-2:** Choose a niche. I recommend starting with services you've used yourself - you already know the pain points.
+
+**Day 3-4:** Build a minimal version. Don't over-engineer. My first automation was literally a Google Form that triggered a Zapier workflow.
+
+**Day 5:** Create a simple landing page using Carrd.co ($9/year) or Notion. Include: problem statement, your solution, price, and payment link (Gumroad works great).
+
+**Day 6-7:** Launch to your existing network. Ask friends, former colleagues, or online community members to be your first customers in exchange for feedback.
+
+## Essential Tools (Under $100/Month)
+
+- **Zapier**: Automation backbone ($20/month for most needs)
+- **Make.com**: More complex workflows ($10-29/month)
+- **Airtable**: Database functionality ($10/month)
+- **Gumroad**: Payment processing and delivery ($0 + 10% per sale)
+- **Carrd.co**: Simple landing pages ($9/year)
+- **Notion**: Documentation and client onboarding (free tier works)
+
+Total: Under $100/month to operate at scale.
+
+## Pricing Strategy That Works
+
+Start with these price points based on your setup complexity:
+
+- **Simple template/system**: $19-49 one-time
+- **Basic automation workflow**: $29-79/month
+- **Multi-tool integration**: $99-299/month
+
+I've found that charging less than $19 feels like it devalues your work, while anything over $500 needs significantly more support infrastructure.
+
+## One Hard Truth
+
+Automation side hustles rarely become full-time replacements immediately. My first project took eight months to reach $1,500/month. The compound effect of adding new automations while optimizing existing ones is what scales income, not single breakthrough moments.
+
+However, each additional automation typically requires 80% less time than the first because you're reusing infrastructure, marketing approaches, and client relationships.
+
+The key is shipping quickly and iterating based on real customer feedback, not perfect planning.
