@@ -1,37 +1,62 @@
 # AI agent workflows
 
-# Building Autonomous AI Agent Workflows for Passive Online Income
+# Building Deterministic AI Agent Workflows That Actually Run
 
-I stopped manually checking my affiliate dashboards and writing outreach emails. Instead, I built a system of AI agents that qualify leads, draft follow-ups, and reconcile payouts while I focus on product decisions. An AI agent workflow is not just a chatbot. It is an LLM connected to tools—search, email, spreadsheets, payment APIs—running inside a loop where the model decides which tool to call next based on the result of the previous call.
+I used to chain prompts together and hope the model stayed on track. It didn’t. The output drifted, the agent called the wrong tool, and the whole thing collapsed the moment I changed one sentence in the system prompt. What fixed it was treating the AI not as a chatbot, but as one node in a directed graph.
 
-Here is the exact architecture I use, the tools I pay for, and the numbers I track.
+An agent workflow is a sequence of steps where large language models decide which tools to call, when to stop, and whether to retry. Instead of one long prompt, you split the job into specialized agents, give each one a narrow responsibility, and route data between them with explicit conditions.
 
-## The Core Stack
+Here is how I build them, the tools I use, and where they break down.
 
-I run everything through n8n for workflow orchestration. It lets me visually connect API nodes and write custom JavaScript when a built-in integration does not exist. For the language model, I use OpenAI's API with a temperature setting of 0.7 for creative tasks and 0.2 for data extraction. I store short-term memory in Airtable and long-term context in a Pinecone vector index so the agent remembers past interactions with a specific lead.
+## The architecture I use
 
-For outbound communication, I use SendGrid for email and Twilio for SMS. For money movement, Stripe handles webhooks when a commissionable sale occurs. The total monthly cost for this stack runs between $80 and $140 depending on lead volume, which is roughly 15 percent of the gross revenue the workflow touches.
+I run three core agents in a loop:
 
-## A Concrete Workflow: Lead to Payout
+1. **Planner** – Reads the goal and writes a short task list. Temperature set to 0.2 so it stays literal.
+2. **Worker** – Executes one task at a time using tools (web search, database query, calculator, email sender). Temperature 0.4.
+3. **Verifier** – Checks the worker’s output against a rubric. Returns a pass/fail score and a reason. Temperature 0.1.
 
-This is the six-step workflow I run for affiliate partner recruitment.
+If the verifier scores the output below 8 out of 10, the workflow routes back to the worker with the verifier’s notes. If it passes, the planner marks the task complete and moves to the next one. After three failed retries on a single task, the workflow pauses and flags a human.
 
-**Step 1: Trigger.** A new row appears in Airtable when someone submits a partnership inquiry form on my website. The n8n workflow triggers instantly.
+I use LangGraph for the state machine, OpenAI’s API for the models, and Pinecone for long-term memory when the agent needs to recall facts from previous runs. For orchestrating triggers and webhooks, I connect the graph to n8n.
 
-**Step 2: Research agent.** The LLM receives the lead's website URL and searches for their niche, traffic estimates, and recent content using a search API. It outputs three bullet points: audience fit, potential promotion angle, and a risk flag if the site looks inactive.
+## Step-by-step build
 
-**Step 3: Copy agent.** A second LLM prompt writes a cold outreach email. Constraints: subject line under 50 characters, body under 120 words, one clear call to action. It references the research bullets from Step 2 so the message does not look templated.
+### Step 1: Define the state schema
+Before writing any agent logic, I define what gets passed between nodes. My state object always includes:
 
-**Step 4: Human gate.** The draft lands in my inbox for approval. I edit or reject about 20 percent of drafts. If I take no action within four hours, the system sends it automatically. This gate prevents hallucinated claims from reaching a partner.
+- `goal`: the original objective
+- `tasks`: an array of pending tasks
+- `current_task`: the task being worked on
+- `task_results`: completed outputs
+- `retry_count`: integer per task
+- `human_approval_needed`: boolean
 
-**Step 5: Response monitor.** The workflow watches the same email thread for replies. If a reply contains keywords like "interested," "rates," or "media kit," it routes to the next agent.
+Without a strict schema, agents start inventing their own data structures and the graph breaks.
 
-**Step 6: Closing agent.** The LLM drafts a follow-up with a Calendly link and a one-page rate card PDF stored in Google Drive. Once the lead books a call, Airtable updates the status to "qualified."
+### Step 2: Build the planner node
+The planner receives the goal and returns a JSON array of tasks. I constrain it with a function-calling schema so it cannot return free text. Example output:
 
-When a partner generates a sale, Stripe sends a webhook to n8n. The workflow calculates my commission split, logs the transaction in Airtable, and emails the partner their payout summary. I manually approve the payout once per week.
+```json
+{
+  "tasks": [
+    {"id": 1, "description": "Find pricing for competitor X", "tool": "web_search"},
+    {"id": 2, "description": "Save pricing to spreadsheet", "tool": "sheets_append"},
+    {"id": 3, "description": "Draft summary email", "tool": "email_send"}
+  ]
+}
+```
 
-## Numbers That Matter
+### Step 3: Build tool-using worker nodes
+Each worker is a narrow function. I do not give one agent access to every tool. The search agent only gets a search tool. The spreadsheet agent only gets write access to one sheet. This limits the blast radius if the model hallucinates a parameter.
 
-Across 500 leads processed this way, my reply rate is 18 percent, compared to 6 percent when I sent generic broadcasts manually. The average time from lead submission to first contact is 12 minutes. I spend about five hours per week reviewing agent drafts and adjusting prompts, down from 20 hours when I wrote every email by hand.
+I wrap every tool call in a try/except block with a 30-second timeout. If the tool fails, the worker returns a structured error message to the state, not a crash.
 
-Cost per lead processed through the full workflow is approximately $0.40 in API and tool fees. If a lead converts to an active affiliate partner, the lifetime value to my system is usually between $30
+### Step 4: Add a verifier node with a rubric
+The verifier does not just say “looks good.” It checks specific criteria. For a research task, my rubric is:
+
+- Source cited with URL
+- Claim matches source text
+- No unsupported superlatives
+
+The verifier returns `score: number` and `feedback: string`. If `score
