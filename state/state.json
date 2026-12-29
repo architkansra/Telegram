@@ -30,7 +30,7 @@
     "nostr": 1798508074.4894087,
     "pinterest": 1798514698.9543188,
     "medium": 1798514698.9543188,
-    "telegram_channel": 1798498118.2586405,
+    "telegram_channel": 1798516526.9205885,
     "affiliate_deals": 1798498118.2586405,
     "telegraph": 1798510127.3219695,
     "stars_paid_media": 1798510127.3219695,
@@ -54,8 +54,7 @@
     "until": 1798537021.9643352,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode",
-      "telegraph"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -141,10 +140,10 @@
     "can-ngos-without-technical-expertise-apply-for-ai-grants-fun": 1798515319.3836215
   },
   "warmup": {
-    "last_run": "2026-12-29 03:54",
-    "spent": 23,
+    "last_run": "2026-12-29 02:49",
+    "spent": 13,
     "queue_posts": 6,
-    "bank_posts": 3
+    "bank_posts": 1
   },
   "posting_pause": false,
   "initial_fill_done": true,
