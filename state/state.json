@@ -47,7 +47,7 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798571533.8341064
   },
-  "last_commit": "25e03fe34436b00b14276299f20f8debb8e0f67b",
+  "last_commit": "7dbee2c294c28b53f6c8ecd07ee7af738665022d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
@@ -386,7 +386,7 @@
       "article": "2026-12-29T19:12:12Z"
     }
   },
-  "heartbeat": 1798577359.7520366,
+  "heartbeat": 1798580510.268636,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798508342.122836,
