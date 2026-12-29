@@ -1,25 +1,34 @@
 # Automation side hustles
 
-# Automating Your Side Hustle: A Practical Guide
+# Turning Repetitive Work into Recurring Income: An Evergreen Automation Side Hustle
 
-I have built a side hustle that runs largely without my constant presence. The core of the system is a set of three Python scripts that pull data from public APIs, process it, and push the results into a Google Sheet via the gspread library. The scripts are scheduled with a simple cron job on a low‑cost VPS; they execute at regular intervals and write a new row each time.
+I started automating client reporting about six years ago, looking for a way to stretch my freelance hours without stretching my workload. What began as a weekend experiment turned into a steady stream of monthly revenue, all because I stopped doing the same manual tasks twice.
 
-To connect external services, I rely on Zapier. From a trigger in Stripe (when a payment is successful), Zapier creates a new row in the same Google Sheet, then automatically sends a Slack notification to my work channel. I have also set up a Make (formerly Integromat) scenario that watches the Google Sheet for new entries, formats the data, and posts a concise summary to a Discord channel. This workflow reduces manual entry and ensures that the audience receives up‑to‑date information without me having to open a browser.
+### The Problem I Solved
+Every week, I spent roughly five hours gathering spreadsheet data, formatting charts, and emailing progress reports to three different small-business clients. It was reliable work, but it ate into the time I could spend finding new projects or actually delivering the services clients paid me for. I wanted a system that would handle the logistics so I could focus on the strategy.
 
-My tool stack includes:
-- Python 3.11 with requests, pandas, and gspread
-- A 512 MB VPS running Ubuntu 22.04, costing $5 per billing cycle
-- Zapier free tier for up to 100 tasks per month, upgraded to the Starter plan when volume grows
-- Make’s free plan for up to 1,000 operations per month
-- Google Workspace (personal) for the spreadsheet, and a Discord webhook for notifications
+### The Workflow I Built
+I identified three repetitive tasks across my client base: pulling sales data from an online dashboard, consolidating it into a single spreadsheet, and generating a one-page visual summary. Instead of doing this manually each week, I mapped the entire flow on paper first, then broke it into three stages:
 
-Steps I follow to keep the automation reliable:
-1. Write a script that fetches the required data, cleans it with pandas, and appends a row to the sheet using gspread.
-2. Test the script manually, then add it to the cron schedule (e.g., every six hours).
-3. In Zapier, create a “New Payment” trigger, map the payment fields to the spreadsheet columns, and enable the Slack action.
-4. In Make, set the watch module on the sheet, use the “Parse JSON” module to format the summary, and connect the Discord webhook.
-5. Review the execution logs weekly (about two hours) to catch any failed runs or API changes.
+1. **Data extraction** – I used an automation platform to schedule a weekly pull of raw sales numbers from each client’s dashboard API. The platform extracted the numbers, stripped unnecessary fields, and saved a clean CSV file to a dedicated folder.
+2. **Data consolidation** – A second step read those CSVs, merged the data into a single Google Sheet, and applied consistent formatting (date columns, revenue totals, percentage changes). I set conditional formatting rules so the most important metrics stood out at a glance.
+3. **Report generation** – The final step used a template within the same sheet to auto-populate a PDF summary. I scheduled the system to email the PDF to each client every Friday afternoon, with a brief, prewritten note in the body.
 
-The system delivers a steady income stream that covers the VPS fee and a portion of my living expenses, allowing me to focus on content creation rather than routine data entry.
+The entire setup took about eight hours spread over two weekends. Once it was running, the weekly time investment dropped from five minutes per client to almost zero.
 
-One honest limitation is the cost of the automation platform. As the number of tasks grows, the subscription fees for Zapier and Make can become a noticeable expense, eating into the profit margin if the volume of transactions does not increase proportionally. Balancing automation volume with platform pricing is essential to maintain a healthy side‑hustle.
+### Concrete Numbers
+- **Setup time:** ~8 hours total (one-time)
+- **Weekly time saved:** ~15 hours across three clients
+- **Monthly recurring revenue:** $450 (clients paid $150 each for the automated report service)
+- **Uptime:** The system has run without manual intervention for over 18 months
+
+### The Tools I Chose
+I stuck with platforms that have been stable for years and show no sign of disappearing soon. The automation layer runs on a no-code workflow builder that handles scheduled triggers, API calls, and file transfers. The spreadsheet work lives in Google Sheets, which requires no introduction and handles formulas, templates, and email attachments natively. For the actual data pull, I used each client’s built-in export feature, which is a standard function across most business software.
+
+### One Honest Limitation
+The system isn’t fully passive. Every few months, one of the clients updates their dashboard’s API structure or changes the field names in their export. When that happens, the automation occasionally misaligns the data, and I need to spend an hour realigning the fields. It’s a small maintenance cost, but it means the workflow requires occasional check-ins rather than running completely hands-free forever.
+
+### Why This Model Still Works
+The beauty of this approach is that it sells a result, not a tool. Clients pay for the weekly report, the cleaner data, and the time they save—not for how the report gets made. As long as businesses need regular performance summaries and have access to export features, there’s a place for this kind of automation. The setup is repeatable, the overhead is low, and the value is tangible from day one.
+
+If you have a task you do more than once a month that involves pulling numbers, formatting them, and sending them somewhere, chances are good you can automate it too. The upfront time is real, but the return comes in both saved
