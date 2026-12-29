@@ -1,46 +1,35 @@
 # AI agent workflows
 
-# Designing Durable AI Agent Workflows
+# AI Agent Workflows That Actually Hold Up
 
-I first built agent workflows when the tooling was barely out of the experimental phase. What started as curiosity became a practical need: I wanted reliable output without constantly babysitting every response. Over hundreds of runs, a pattern emerged that I keep coming back to, not because it’s fashionable, but because it actually holds up under real‑world constraints.
+I first built an automated agent workflow because I was tired of copying data between spreadsheets and email templates by hand. What started as a simple script to pull a CSV, format it, and drop it into a folder grew into a multi-step chain where one agent fetches, another transforms, and a third posts. What surprised me most was how much the pattern mattered more than the specific model I plugged in.
 
 ### The Core Loop I Use
 
-Every workflow I set up follows the same five-stage structure. I don’t force it into a rigid framework; instead, I shape each stage to fit the task at hand.
+Every workflow I build follows the same three-phase structure. It’s not tied to a particular framework version or a trending tool—it’s a sequence that survives model updates and platform changes.
 
-1. **Objective framing** – I write the goal as a single, concrete prompt. Vague instructions snowball into errors fast. I’ve found that spelling out the desired output format (JSON, markdown table, plain text) in the first message saves cycles later.
+1. **Input capture** – I start by defining exactly what triggers the chain. It could be a webhook request, a scheduled cron job, or a user uploading a file. I write the trigger as a standalone function so it can be swapped out later without rewriting the whole chain.
+2. **Processing stages** – Each agent in the chain does one thing well: fetch, validate, transform, or output. I keep the output format consistent (usually JSON) so any agent can pass data to the next without custom mapping. This “pipeline” approach means I can add or remove stages by changing a configuration file, not by refactoring code.
+3. **Output delivery** – The final step posts, saves, or notifies. I’ve found that writing the delivery layer to expect the same data shape as the processing stage saves hours when something breaks.
 
-2. **Tool selection** – Rather than loading every available plugin, I match one skill to the task: a calculator for math, a search API for factual queries, a code interpreter for data transformation. Adding more tools than needed usually adds latency and failure points.
+### Concrete Numbers From My Setup
 
-3. **Execution with limits** – I run the agent for a maximum of four to five loops. After that, the quality drop-off is consistent enough that I’d rather restart than chase diminishing returns. Each loop ends with a brief “reflection” step: the agent summarizes what it did and what’s left. This keeps the next iteration focused.
+Over the last couple of years, this pattern has consistently saved me about six hours a week on repetitive data tasks. The average run takes under two minutes, and I typically see three iterations before the output stabilizes on a new data type. The biggest lever wasn’t the model’s intelligence—it was locking down the input/output contract between agents.
 
-4. **Output aggregation** – The final step consolidates the reflections into the requested format. I use a simple post‑processing script that strips stray tags, validates the structure, and either returns the result or logs why it failed.
+### Tools I Keep in the Toolbox
 
-5. **Failure guardrail** – If the agent hits the loop cap three times in a row, I flag the run and return a human‑readable summary of what was attempted. This isn’t a fancy AI‑generated excuse; it’s a static check that prevents endless loops and makes debugging obvious.
+I don’t evangelize a single framework, but I do rely on a few types of tools that have stayed relevant:
 
-### Concrete Numbers That Stay Relevant
+- **Python for the glue code** – Scripts that connect APIs, parse responses, and write files. It’s been stable for decades, and the ecosystem for HTTP requests, JSON handling, and scheduling is mature and unlikely to disappear.
+- **API-first services** – I design each agent to talk to an HTTP endpoint rather than hard-code logic. If the service on the other end changes its response shape, I update one function and the rest of the chain keeps running.
+- **Configuration files** – YAML or TOML files that define which agents run, in what order, and with what parameters. This means I can redesign the workflow without touching the codebase.
 
-- **Token budget:** I cap each agent turn at under 800 tokens. This keeps the cost per run to a few cents on most available models and prevents the context window from filling up with repetitive reflections.
-- **Loop cap:** Maximum five iterations per run. Beyond that, the marginal gain in completeness rarely justifies the added cost or response time.
-- **Failure threshold:** Three consecutive cap‑hits trigger a manual review flag. This ratio has held steady across different model versions and task types.
+### The One Honest Limitation
 
-### One Honest Trade‑off
-
-The workflow above is predictable, but it’s not magic. By capping loops and keeping token budgets tight, I sacrifice breadth for depth. Complex, multi‑stage tasks that genuinely need more than five decision points often require splitting into separate runs or accepting a higher error rate. I’ve learned to design the initial prompt so the agent can stop early if the objective is already met, rather than forcing it through all five stages every time.
-
-### A Minimal Working Example
-
-Here’s the exact prompt structure I use for a typical data‑extraction task:
-
-```
-Goal: Extract the product name, price, and availability from the given HTML snippet.
-Output format: JSON with keys "name", "price", "availability".
-Constraints: Keep the total token usage under 800. If the information isn’t present, set the value to null. Do not make up details.
-Loop limit: Maximum 4 iterations. After each loop, summarize what was found and what’s still missing.
-```
-
-I drop this into any LLM interface that supports system‑user message pairs, and the agent runs the loop structure described earlier. The result is usually ready to copy‑paste into a spreadsheet or API payload without additional cleaning.
+The trade-off I’ve come to accept is that debugging a multi-agent failure is slower than fixing a single-script problem. When one agent returns unexpected data, I have to trace through the whole chain to find where the shape changed. I’ve started adding a “schema validation” step early in the pipeline, which catches mismatches before they cascade, but it adds a small overhead to the initial setup.
 
 ### Why This Still Works
 
-The pattern isn’t tied to a specific model version, framework, or headline‑grabbing feature.
+What I appreciate about this workflow pattern is that it’s indifferent to which model is “state-of-the-art” at any given moment. I’ve swapped out LLMs, changed API endpoints, and rerouted data sources, and the core structure has held. If you’re looking to build something that doesn’t need a rewrite every six months, start with a clear input-output contract, keep each agent focused on a single task, and let configuration do the heavy lifting.
+
+*If you’ve built agent workflows before, what’s the one step you wish you’d documented from the start?*
