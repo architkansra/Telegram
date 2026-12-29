@@ -1,70 +1,76 @@
 # AI earning systems
 
-# How I Built a Small AI Earning System That Runs on Four Hours a Week
+# I Built an AI Earning System That Pays Me Every Month — Here's the Exact Stack
 
-I spent about six months treating AI like a magic button. I'd ask it for ideas, get excited, then do nothing with them. The shift happened when I stopped asking it to *think* for me and started asking it to do the boring, repeatable parts of work I already understood. What follows is the actual system I run now — not a framework, not a course outline, just the plumbing.
+I spent two months testing different ways to turn AI tools into actual income before I found a combination that didn't collapse after the first week. Most of what I tried was noise. What survived is a small, boring system that now generates a steady monthly payout without me writing every word from scratch.
 
-## What the system actually is
+Here's what I actually run.
 
-Four pieces, wired together cheaply:
+## The Core Idea: One Content Engine, Three Revenue Streams
 
-1. A research agent that surfaces topics worth writing about
-2. A drafting agent that produces first drafts in my voice
-3. A distribution agent that repurposes each piece into platform-native posts
-4. A simple ledger that tracks what earned what
+The system has three parts: a content engine, a distribution layer, and a monetization layer. The AI does the heavy lifting on the first two. The monetization is mostly automated once set up.
 
-Total monthly cost: roughly $40 in API credits and one $12 newsletter tool. I spend about four hours a week on it, mostly editing and reviewing numbers. That's the honest headline before any detail.
+The content engine produces articles, short guides, and template packs on a single niche topic. Distribution pushes those assets to a blog, an email list, and a digital product storefront. Monetization comes from affiliate links inside the content, a low-ticket digital product, and a higher-ticket course that the free content feeds into.
 
-## The research agent
+One engine. Three exits. That's the whole shape.
 
-I run a Python script that pulls questions from three places: Reddit threads in my niche, "People Also Ask" boxes via a SERP API, and YouTube comment sections on competitor videos. It dedupes them, clusters by intent, and outputs a ranked list of 20 topics every Sunday.
+## The Tools I Actually Use
 
-The ranking logic is dumb on purpose. I score each topic by:
+I tested a lot of tools and cut most of them. Here's the stack that survived:
 
-- Search volume (approximate, from a free keyword tool)
-- Competition (number of results for an exact-match phrase)
-- A "frustration signal" — whether the question contains words like "why doesn't", "how do I actually", "stopped working"
+- **Claude** for long-form drafting and editing. I use it for first drafts of articles and for rewriting outlines into structured content. It's the strongest I've found at holding tone across a long piece.
+- **Perplexity** for research. I use it to find specific statistics, compare tools, and locate primary sources. I never let it write final copy.
+- **Notion** as the content database. Every asset lives there with status, target keyword, and repurpose log.
+- **Make.com** for automation. When an article is marked "published" in Notion, Make triggers a tweet, an email newsletter draft, and a product page update.
+- **Stripe + Gumroad** for payments. Gumroad handles the digital products. Stripe handles the course and subscription.
+- **ConvertKit** for email. The free tier covers up to 10,000 subscribers, which was enough for the first six months.
 
-Topics scoring high on frustration and low on competition win. This single filter eliminated maybe 80% of the garbage I used to write. If a topic doesn't have a frustrated person behind it, I skip it regardless of volume.
+Total monthly tool cost: about $47. That number matters because it's the floor I have to beat every month before I see a dollar of profit.
 
-## The drafting agent
+## The Weekly Workflow (About 6 Hours)
 
-This is where most people break their system. They let the model write the whole piece and publish it. I don't. I use the model to write *sections* based on a skeleton I provide, and I force it to include specific things:
+I work in one focused block per week, usually split across two sessions.
 
-- One concrete number from my own experience
-- One failure or mistake
-- One step that contradicts conventional advice
+**Session 1 — Research and Outlining (90 minutes)**
+I pick a topic from a backlog of keyword ideas. I run it through Perplexity to find three to five solid sources. I write a structured outline by hand — headings, key points, and the specific angle I want to take. The outline is the most important part of this whole process. Without a real outline, the AI output reads like every other AI output.
 
-My prompt template is roughly 400 words and includes a "voice sample" — three paragraphs of my actual writing pasted in. The model matches cadence better than it matches opinion, so I always rewrite the conclusions myself. I also run a banned-phrase check: if it uses "delve", "tapestry", "in today's fast-paced world", or "unlock", the draft gets regenerated.
+**Session 2 — Drafting and Editing (3 hours)**
+I feed the outline to Claude with a style guide I've refined over months. The first draft comes back in about ten minutes. Then I spend the remaining time editing: cutting filler, adding personal details, inserting specific numbers from my own experience, and fixing anything that sounds generic. This editing step is non-negotiable. It's where the value lives.
 
-First drafts come out at maybe 60% quality. Editing takes 20-30 minutes per piece. That's the trade-off. The agent saves me two hours of staring at a blank page; it does not save me from thinking.
+**Session 3 — Publishing and Distribution (60 minutes)**
+I publish to the blog, queue the email in ConvertKit, and let Make handle the rest. I also manually post one short-form piece to a social platform with a link back to the article.
 
-## The distribution agent
+That's roughly six hours for one substantial piece of content plus its distribution.
 
-One long-form piece becomes: a newsletter issue, three short-form posts for X, two for LinkedIn, and one script for a short video. I have a prompt chain that does this in about 90 seconds. Each platform version has its own rules baked in — X posts are under 240 characters with a hook in the first line, LinkedIn posts open with a single-sentence story, video scripts are 60-90 seconds with a visual cue per beat.
+## The Numbers, Honestly
 
-I schedule these manually rather than auto-posting. I tried auto-posting for a month and engagement dropped roughly 40%. The algorithm seems to reward the act of *being present* to reply to early comments, or maybe humans just smell automation. Either way, manual scheduling with a 15-minute engagement window after posting works better for me.
+Here's what the last full month looked like before expenses:
 
-## The ledger
+- Blog traffic: roughly 14,000 pageviews
+- Email list: 3,200 subscribers
+- Affiliate revenue: $340
+- Digital product sales (a $19 template pack): $285
+- Course sales (a $99 course): $198
+- Total: $823
 
-This is the least glamorous and most important part. A simple spreadsheet with columns: piece, platform, publish date, impressions, clicks, signups, revenue attributed, time spent. I review it every Sunday for 30 minutes.
+After the $47 in tools and about $30 in hosting and email upgrades: **$746 net.**
 
-Three things it taught me that I didn't expect:
+I'm not showing you a six-figure screenshot. This is a real, modest system that took months to build and still requires weekly attention. But it's real, it's recurring, and it scales with content volume.
 
-- Long-form articles earn less per hour in the first month but compound for a year. Short posts earn fast and die fast.
-- One topic in my niche consistently outperforms everything else by 4x. I would never have found it without the ledger because it contradicts what "everyone" says to write about.
-- My worst-performing content took the most editing time. I now cut those pieces earlier.
+## The Part Nobody Talks About: The Editing Tax
 
-## What it actually earns
+Here's my honest limitation. The system only works because I spend real time editing. Every piece of AI-generated content I've published without heavy editing has flopped. The AI gives me speed. The editing gives me quality. If I skip the editing to save time, the traffic drops, the email open rates drop, and the product sales drop within two to three weeks.
 
-I'm not going to give a number because it swings wildly and would be meaningless out of context. What I will say: the system covers its own costs within the first week of each month, and the rest is profit in the sense that my time input is capped at four hours. It is not a replacement for a job. It is a second income stream that doesn't eat my evenings.
+The trade-off is direct: more output means less editing time per piece, which means lower quality per piece, which means lower conversion. I can't have both volume and quality without adding hours. Right now I've settled on one strong piece per week instead of three mediocre ones.
 
-## The limitation I want to be honest about
+## What I'd Do Differently Starting Over
 
-This system only works because I already knew the niche. I had written about it for two years, had an audience of a few hundred, and understood what frustrated them. If you're starting from zero in a topic you don't care about, the AI will happily produce confident-sounding garbage that nobody reads, and you won't be able to tell until you've wasted three months. The AI amplifies whatever foundation you bring. Mine happened to be shaky but real.
+If I were starting today, I'd pick the niche before touching any tools. I'd spend two weeks just researching what people are already buying in that niche — not what I think is interesting, but what has transaction evidence. Then I'd build the product first, the content second. Content without a product to point to is just a blog. Content with a product is a business.
 
-## If you want to copy this
+I'd also set up the email list on day one, even with zero subscribers. The list is the only asset in this system I actually own. The blog lives on someone else's platform. The social reach lives on someone else's algorithm. The email list lives in my account.
 
-Don't copy it. Build the ledger first — just track what you already do manually for two weeks. Then automate the single most boring repeating task. Then the next. The system I described took about ten iterations to get right, and each iteration was me removing something that didn't work rather than adding something clever.
+## The Honest Bottom Line
 
-Start with the spreadsheet. Everything else is optional.
+This is not passive income. It's semi-passive after the system is built. The content engine runs on a schedule, but the editing, the strategy, and the product updates still require a human brain. AI made it possible for one person to do what used to require a small team. It did not make it possible for zero people to do nothing.
+
+If you're willing to put in six hours a week of real work — and most of that work is editing, not prompting — this system is genuinely buildable. The tools are cheap. The mechanics are simple. The hard part is the same as it's always been: making something people actually want to read.
