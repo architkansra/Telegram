@@ -1,32 +1,53 @@
 # AI agents tee design
 
-# AI Agents for Tee Design: A Practical, Automated Workflow
+# AI Agents for T-Shirt Design: My Print-on-Demand Workflow
 
-I’ve spent years running automated design systems for print-on-demand and e-commerce. What began as a purely manual sketch-and-vector process eventually became a hybrid workflow where AI agents handle the heavy lifting of concept generation and iteration, while I retain final say on execution. Here’s exactly how the system runs, the tools that make it possible, and where it still requires a human touch.
+I upload a new tee design to my shop every three days, and most of the concept work is handled by an AI agent before I ever open a design file. I run a print-on-demand store that sells graphic tees through a fulfillment partner, and I use Pinterest as the top of my funnel. Here is the exact system I use, with the tools, numbers, and steps I follow.
 
-### The Workflow
+## Step 1: Pick a narrow niche first
 
-1. **Prompt Definition**  
-   I start each cycle by writing a tight prompt framework that covers theme, style constraints, color palette, and target audience. I keep each prompt to one sentence, focusing on what to include rather than what to avoid. This keeps the agent’s output focused and reduces downstream cleanup.
+I do not start with a broad idea like "funny shirts." I start with a specific audience and a specific problem. Examples from my own shop include "left-handed guitar players," "weekend beekeepers," and "night-shift nurses." A narrow niche makes the AI prompts easier to write and the Pinterest pins easier to target.
 
-2. **Agent Iteration**  
-   Using a local large-language-model setup, I run 8 to 12 prompt variations per design theme. The agent outputs short description blurbs, which I then score on clarity, originality, and printability. This step typically takes under five minutes and replaces what would otherwise be an hour of brainstorming and rough sketching.
+I validate demand by searching Pinterest and marketplace best-seller pages for that niche. If I see at least three to five listings with visible engagement and consistent visual themes, I proceed.
 
-3. **Vector Conversion**  
-   I feed the highest-scoring description into a vector-generation tool that converts the AI’s raster concepts into SVG paths. I’ve found that adding a simple style modifier—“line-art, flat color, no gradients”—consistently produces files that require less than 10 minutes of manual cleanup.
+## Step 2: Generate the design concept with an AI agent
 
-4. **Separation & Output**  
-   The SVG is fed into a separation utility that prepares files for screen-printing or direct-to-film printing. I output two versions: a full-color proof for client review and a separated CMYK file for production. Both are ready to upload to a storefront immediately.
+I use an image-generation AI agent to produce the base artwork. My current setup uses Midjourney for illustrated styles and Ideogram when the design needs legible text inside the graphic.
 
-### Concrete Numbers & Tools
+My standard prompt structure looks like this:
 
-- **Prompt volume:** 8–12 variations per theme, averaged across 5 themes per week  
-- **Time saved:** Roughly 60% reduction in initial concept-to-sketch time compared to my pre-automation days  
-- **Cleanup time:** Average 8 minutes per file from vector output to production-ready separation  
-- **Core tools:** Local LLM for prompt generation, vector conversion utility, separation plugin for Adobe Illustrator-compatible files  
+```
+/imagine prompt: vector flat illustration of [niche object], minimal detail, bold outlines, isolated on white background, t-shirt graphic design, --ar 4:5 --v 6 --style raw
+```
 
-### One Honest Limitation
+I generate four variations per concept. From those four, I select one or two candidates and run a second pass with variations to refine line weight and composition. The whole concept phase takes me under ten minutes per design.
 
-The agent is excellent at generating visually plausible concepts, but it struggles with precise technical constraints. Neck labels, exact pantone matches, and file-naming conventions that follow specific brand guidelines still need manual enforcement. I’ve learned to treat the agent’s output as a strong first draft rather than a final production file, which adds a small but non-negotiable checkpoint before anything goes to print.
+## Step 3: Clean and prep the file for print
 
-The trade-off is clear: speed and volume go up, but the pre-press vetting step remains a human responsibility. For anyone looking to scale tee design without sacrificing quality, the sweet spot is using the agent to expand ideation while keeping a tight, repeatable quality-control loop in place.
+AI output is usually a raster image at screen resolution, which is not suitable for garment printing. I run the selected image through Vectorizer.ai to convert it to SVG, then open it in Adobe Illustrator to:
+
+- Remove stray pixels and background artifacts
+- Check that lines are at least 1 pt thick so they survive screen printing or DTG
+- Convert all text to outlines
+- Save as a transparent PNG at 300 DPI, sized at 12 x 16 inches for adult tees
+
+If I skip the vector cleanup step, the print comes out fuzzy or with a visible box around the graphic.
+
+## Step 4: Build the mockup and Pinterest pin
+
+I create two assets from the same finished design:
+
+1. **Product mockup** for the store listing. I use Smartmockups or PlaceIt to place the design on a blank Gildan Heavy Cotton tee. I export a front-view mockup and a lifestyle mockup.
+2. **Pinterest pin** for traffic. I design this in Canva at 1000 x 1500 pixels (the standard 2:3 vertical ratio). I place the tee mockup on the left third of the pin and add a bold text overlay on the right third using a readable sans-serif font. I include the niche keyword in the overlay text and again in the pin description.
+
+## Step 5: List and price the product
+
+I upload the PNG to my print-on-demand provider (I use Printful, but Printify works the same way). I select the unisex heavy cotton tee, set the print area to the chest, and assign the design to white, black, and heather gray colorways.
+
+My pricing formula is:
+
+- Base product cost: $11.50 – $14.50 depending on size and color
+- Retail price: $27.99
+- Estimated profit per sale: $13.00 – $16.00 before ad spend
+
+I do not list a design until the
