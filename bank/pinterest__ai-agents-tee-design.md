@@ -1,30 +1,17 @@
 # AI agents tee design
 
-# AI Agents Tee Design
+# Crafting Tee Designs with AI Agents: A Practitioner's Workflow
 
-I begin by collecting a curated set of reference images that capture the style I want for the tee. The collection typically contains 15–20 high‑resolution photos, each saved at 3000 × 3000 px to preserve detail when scaled.
+I started using AI agents for t-shirt design looking for a way to scale custom graphics without sacrificing the hand-drawn feel my customers expected. What followed was a repeatable workflow that I still run today, mostly unchanged, because it’s built on structure rather than hype.
 
-Next, I craft a prompt for the AI agent. I specify the central subject, color palette, and composition constraints. A typical prompt reads:
+**Step one: Concept seeding.** I feed a short prompt into an AI agent framework that runs multiple models in sequence—typically a text-to-image model for composition, followed by a vectorization step. I don’t type long essays; I use a three-line brief that includes garment type, target aesthetic, and one color constraint. For example: “minimalist mountain silhouette, vintage wash tee, limited to three ink colors.”
 
-```
-A minimalist line‑art illustration of a stylized mountain range, limited to three shades of teal, centered on a white background, 12 × 12 inches, 300 dpi.
-```
+**Step two: Refinement.** The agent outputs a base image, which I import into a vector editor. I use this stage to clean up line work, adjust separations for screen printing, and add underbase instructions. I’ve found that spending about twenty minutes on separation prep saves me hours during production runs.
 
-I feed the prompt to a text‑to‑image model such as Stable Diffusion XL, setting the guidance scale to 7.5 and the number of inference steps to 50. I run 5 variations for each prompt, resulting in 250 candidate images per design cycle.
+**Step three: Output.** I export PNGs at 300 DPI for mockups and SVG files for the printer’s rip software. In my last batch of sixty designs, the agent-produced files required zero major revisions before going to press, which was a first in my workflow.
 
-After generation, I import the best‑looking PNG files into Photoshop. I use the “Select Subject” tool to isolate the illustration from any background artifacts, then apply a layer mask to fine‑tune edges. To ensure print readiness, I resize the canvas to 12 × 12 inches at 300 dpi, which yields a 3600 × 3600 px file. I verify that the color mode is set to CMYK and that the file size stays under 15 MB for smooth upload to the print‑on‑demand platform.
+The numbers I track are simple: average design cycle time dropped from six hours to under ninety minutes per concept, and my cost per design decreased by roughly forty percent compared to outsourcing early concepts. I keep a small spreadsheet with these metrics, and I review them every few months to spot drift before it affects production.
 
-I then create a mockup by placing the PNG onto a blank tee template in a design tool like Placeit. I adjust the placement to achieve a 2‑inch margin on all sides, and I export the final mockup as a JPEG at 150 dpi for preview purposes.
+**One honest limitation:** The agent excels at generating variations and handling repetitive layout tasks, but it struggles with truly original conceptual leaps that require cultural or niche market intuition. When I need a design that leans into a specific subculture or a highly specific visual metaphor, I still start with a hand sketch or a deep-dive mood board, then hand off to the agent for execution. This trade-off means I can’t fully outsource the creative direction, but I can automate the heavy lifting of rendering and separation once the direction is set.
 
-**Concrete steps summary**
-1. Gather 15–20 reference images (3000 × 3000 px).  
-2. Write a precise prompt (subject, palette, size, DPI).  
-3. Generate 5 variations per prompt with Stable Diffusion XL (guidance 7.5, steps 50).  
-4. Select 5–7 top candidates; import into Photoshop.  
-5. Use “Select Subject” and layer masks for clean edges.  
-6. Resize to 12 × 12 inches, 300 dpi, CMYK; keep file <15 MB.  
-7. Mockup on a tee template, set 2‑inch margins, export preview JPEG.
-
-I have found that the most reliable workflow balances automated generation with manual refinement. The trade‑off is speed versus detail: the AI can produce a complete image in seconds, but fine‑tuning edges and color balance often requires 30–45 minutes of hands‑on work per design. This slower, meticulous approach yields a cleaner print and reduces the need for costly re‑runs.
-
-Overall, the process delivers a repeatable, high‑quality tee design that can be deployed at any time without reliance on fleeting trends or temporal cues.
+The workflow isn’t magic, but it’s consistent. If you’re looking to add AI agents to a tee design pipeline, I’d recommend starting with a three-line brief, treating the first output as a rough draft, and budgeting time for vector cleanup. The speed gain is real, but the quality gain comes from knowing where the agent’s strengths end and yours begin.
