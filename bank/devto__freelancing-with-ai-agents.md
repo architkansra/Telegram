@@ -1,56 +1,90 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: My Workflow and the Honest Trade-Off
+# Freelancing with AI Agents
 
-I spent six hours manually copying lead data from a directory into a spreadsheet before I built my first agent to do it. That was the moment I stopped treating AI as a chatbot and started treating it as a junior employee I could delegate to.
+I have built a freelance practice around AI agents, turning raw language models into repeatable service workflows. Below is the exact setup I use, the tools that keep the pipeline moving, and the single trade‑off I constantly balance.
 
-Here is how I run freelance projects with AI agents, what I charge, and where the system still needs me.
+---
 
-## What I mean by an agent
+## 1. Define the Service Scope
 
-I define an agent as a script that takes a goal, breaks it into steps, uses tools to complete those steps, and reports back without me clicking through every action. It is not just a prompt in a chat window. It is code that calls an LLM, reads a website, writes to a database, and loops until the task is done.
+I start by listing concrete deliverables that map to a client’s pain point. Typical services include:
 
-## My stack
+* **Copywriting** – blog posts, product descriptions, email sequences.  
+* **Data extraction** – pulling structured information from PDFs, invoices, or web pages.  
+* **Automated research** – gathering specifications, competitor pricing, or regulatory details.  
 
-I keep the stack boring so it does not break under me.
+Each service is broken into discrete steps that an AI agent can execute end‑to‑end.
 
-- **Language:** Python
-- **Browser automation:** Playwright
-- **LLM interface:** OpenAI or Anthropic API, depending on which model handles the task better
-- **Memory:** pgvector or Pinecone for storing context between runs
-- **Orchestration:** A simple cron job or n8n workflow to trigger the agent on a schedule
+---
 
-I do not use low-code agent builders for client work. I write the scripts myself so I can debug them when a website changes its markup or an API returns an error.
+## 2. Choose the Core Agent Framework
 
-## A real project example
+The framework I rely on is **LangChain**. It lets me:
 
-A client needed contact information for 500 businesses in a specific industry. Doing it by hand would have taken two days. I built an agent that:
+* Chain together LLM calls, vector store lookups, and external API requests.  
+* Store prompts and intermediate results in a **Pinecone** vector database for quick context retrieval.  
 
-1. Reads a list of target URLs from a CSV.
-2. Opens each page with Playwright.
-3. Extracts the email, phone number, and decision-maker name using an LLM.
-4. Writes the results to a Google Sheet.
-5. Flags any page it cannot parse for manual review.
+I keep the codebase in a **GitHub** repository, which makes version control and client hand‑offs straightforward.
 
-The agent processed the list in 45 minutes. I spent two hours reviewing the flagged rows and formatting the final delivery. Total billable time: three hours. I charged a flat project fee of $1,200 based on the value of the data, not on my hours.
+---
 
-## How I price agent-based freelance work
+## 3. Set Up the Language Model Access
 
-I do not charge hourly for agent work. If I did, I would earn less the faster the agent runs. Instead, I price in three parts:
+I use the **OpenAI API** (gpt‑4o) for its balance of quality and cost. My typical prompt budget is:
 
-- **Build fee:** A flat rate for writing and testing the agent. This covers my development time.
-- **Run fee:** A per-execution or per-record cost that covers API usage and compute.
-- **Maintenance retainer:** A monthly fee to monitor the agent, update selectors when sites change, and handle edge cases.
+* **$0.002 per 1,000 tokens** for input.  
+* **$0.006 per 1,000 tokens** for output.  
 
-For a standard lead-generation agent, my build fee usually starts at $800, with a $150 monthly retainer. Clients pay for the outcome, not for me to watch a browser scroll.
+With a standard blog post (≈1,500 tokens total), the cost is under $0.02, well within my pricing model.
 
-## Getting started: four steps
+---
 
-1. **Pick a repetitive task.** It must have clear inputs and outputs. Lead research, content auditing, and invoice parsing work well. Creative strategy does not.
-2. **Map the steps manually.** Do the task once by hand and write down every click, copy-paste, and decision point.
-3. **Automate one step at a time.** Start with the data extraction, then add navigation, then add the write-back to a spreadsheet or CRM.
-4. **Add a human checkpoint.** Never let an agent send emails or charge credit cards without a person approving the output first.
+## 4. Build the Agent Pipeline
 
-## The honest limitation
+### 4.1. Prompt Engineering
 
-Agents are not set-and-forget. They break when a website changes its layout, when an API rate limit kicks in, or when the LLM misreads a table. I spend roughly 20 percent of my time maintaining agents I have already deployed.
+I write a master prompt that instructs the agent to:
+
+1. **Parse** the client brief into required sections.  
+2. **Research** using a web‑search tool (e.g., SerpAPI).  
+3. **Draft** the content, then **self‑review** for length, tone, and keyword density.  
+
+I store variations in **Notion** pages, tagging each with a version number (v1, v2, …). This makes it easy to iterate without rewriting from scratch.
+
+### 4.2. Tool Integration
+
+* **SerpAPI** – for live web searches, limited to 100 queries per month.  
+* **Pinecone** – for storing client‑specific context vectors (≈5 GB free tier).  
+* **Zapier** – to trigger a Slack notification when the draft is ready for review.
+
+### 4.3. Execution Workflow
+
+1. **Ingest** the brief → embed into Pinecone.  
+2. **Retrieve** relevant context → feed to the LLM.  
+3. **Run** the agent chain → output a draft in Markdown.  
+4. **Validate** with a secondary LLM check (gpt‑3.5‑turbo) for hallucinations.  
+5. **Deliver** the final file via a shared Google Drive folder.
+
+---
+
+## 5. Pricing and Delivery Cadence
+
+I price per **deliverable unit** rather than per hour. For example:
+
+* **Blog post (1,500 words)** – $120 flat fee.  
+* **Data extraction batch (100 PDFs)** – $250 flat fee.  
+
+Turnaround is typically **48 hours** from brief receipt to final delivery, thanks to the automated chain. I schedule work in blocks of three days to maintain focus and avoid context‑switch fatigue.
+
+---
+
+## 6. The Honest Limitation
+
+The biggest trade‑off is **prompt‑engineering overhead**. Crafting a reliable prompt that consistently produces client‑ready output can take 5–10 hours of iterative testing. Once the prompt is stable, the agent runs autonomously, but any change in the client’s brief forces a fresh round of tuning. I mitigate this by maintaining a library of modular prompt components, yet the initial setup time remains a hidden cost.
+
+---
+
+## 7. Closing Thoughts
+
+Freelancing with AI agents lets me deliver high‑quality work at a fraction of the traditional time cost. By stitching together LangChain, OpenAI, Pinecone, and a handful of auxiliary tools, I run a repeatable service pipeline that scales with my capacity. The upfront investment in prompt design is the single limitation I accept, knowing that each refined prompt becomes a reusable asset for future clients. This approach has turned AI from a novelty into a dependable partner in my freelance practice.
