@@ -1,31 +1,19 @@
 # Developer productivity with AI
 
-**Unlocking Developer Productivity with AI: A Study on Efficiency and Effectiveness**
-=====
+# How I Use AI to Ship Code Faster Without Losing Context
 
-As a developer, I've spent countless hours staring at screens, typing away, and debugging code. The thrill of creating something new is exhilarating, but the monotony of repetitive tasks can be overwhelming. That's where AI comes in – a game-changer that promises to revolutionize the way we work. But does it really deliver on its promise of increased productivity?
+I treat AI as a junior pair programmer who types fast but needs constant supervision. It writes code, explains logic, and catches obvious mistakes, but it does not understand my system the way I do. My job is to decide what to build and verify that what it generates actually works.
 
-To explore this question, I've conducted a study on developer productivity with AI, examining the impact on efficiency and effectiveness. I've implemented AI-powered tools in my own workflow and gathered data on the results.
+My setup has three parts: an IDE with inline AI completion, a separate chat window for architecture questions, and a terminal for running whatever the AI suggests. I do not switch between them constantly. I open the chat when I am stuck, and I use inline completion when I know what I want but do not want to type every character.
 
-**The AI Tools I Used**
--------------------------
+Here is how I use it in practice.
 
-My journey into AI-powered productivity began with a simple yet effective tool: code completion. I've been using a code completion plugin that leverages natural language processing (NLP) to suggest code snippets and even entire lines of code. It's been a revelation – I've found myself spending up to 30% less time on coding tasks, simply because I know the right thing to type.
+## Reading unfamiliar code
 
-I've also experimented with AI-driven testing tools, which automatically generate test cases for my code. Not only does this reduce the time spent on manual testing, but it also increases the accuracy of my tests. I've noticed a significant reduction in the number of errors I've found during testing – down to 20% in some cases.
+When I open a function I did not write, I select the whole block—usually 150 to 250 lines—and ask the AI to explain what it does, where the side effects are, and which edge cases it handles. It returns a bulleted summary in seconds. Without that, I would spend 15 to 20 minutes tracing variables through nested conditionals.
 
-**The Results**
-----------------
+I never accept the summary at face value. I check each claim against the actual source. The AI saves me time on the initial read, but I still do the verification myself.
 
-My study reveals that AI-powered tools can significantly boost developer productivity. By automating repetitive tasks and reducing the time spent on coding and testing, I've managed to complete tasks up to 50% faster. This increased productivity has allowed me to take on more projects and deliver high-quality results within the same time frame.
+## Writing tests
 
-However, I must admit to a limitation – while AI can significantly improve developer productivity, it's no substitute for good old-fashioned human judgment. In some cases, I've found that AI-powered tools can suggest solutions that, while efficient, don't quite align with my original vision. This trade-off is a necessary one, as it highlights the importance of human oversight in the AI-driven development process.
-
-**Conclusion**
-----------
-
-The results of my study are clear – AI-powered tools can revolutionize developer productivity. By automating repetitive tasks and reducing the time spent on coding and testing, I've managed to complete tasks up to 50% faster. While there are trade-offs to be made, the benefits of increased productivity and efficiency far outweigh the costs.
-
-As I look to the future, I'm excited to explore more AI-powered tools and techniques for improving developer productivity. One tool I'm looking forward to trying is AI-driven code review, which promises to help identify and fix errors in code more efficiently than ever before.
-
-Whether you're a seasoned developer or just starting out, I hope this study has provided valuable insights into the potential of AI-powered productivity. By harnessing the power of AI, we can unlock new levels of efficiency and effectiveness in our work – and create something truly remarkable.
+I describe the behavior I want in plain language. For example: "Given a user with an expired subscription, when they call the export endpoint, then return a 403." The AI generates a test file with mocks and assertions. I usually delete or rewrite about half of it, but having a first draft cuts my test-writing
