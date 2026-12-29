@@ -1,78 +1,48 @@
 # AI agent workflows
 
-# Building AI Agent Workflows That Actually Ship: A Field Guide
+# How I Build AI Agent Workflows That Run Unattended
 
-I've built roughly forty agent workflows over the last couple of years — some that saved my team hundreds of hours, others that quietly burned money until I shut them down. The difference between the two was never the model. It was always the architecture around the model.
+I started by chaining prompts together and calling it a workflow. It broke the first time the model returned a JSON array when I expected an object. After a few versions, I settled on a pattern that treats the LLM as one node in a directed graph, not the whole system.
 
-This is what I wish someone had told me before I started wiring LLMs together and calling them agents.
+Here is the structure I use, the tools I reach for, and where it still falls short.
 
-## What an Agent Workflow Actually Is
+## The pattern: plan, act, observe, correct
 
-A plain LLM call is a function: prompt in, text out. An agent workflow is a loop. The model observes state, decides an action, executes it through a tool, observes the result, and decides again. That loop is the entire game. Everything else — frameworks, orchestration layers, memory stores — is scaffolding around that loop.
+Every workflow I build follows the same four-step loop. I do not let the model improvise the sequence.
 
-I now design every workflow as three layers:
+1. **Planner**: Takes the user goal and returns a list of discrete steps, each with a named tool and expected output.
+2. **Executor**: Runs one step at a time. It calls an external tool—web search, database query, file write, API request—and records the raw result.
+3. **Observer**: Checks the result against a success condition I define in advance (for example, "the response contains a valid URL" or "the CSV has exactly five columns").
+4. **Corrector**: If the observer fails, it writes a specific error note and sends the step back to the executor. I cap this at three attempts per step before escalating to a human.
 
-1. **Perception** — what information the agent can see at any moment
-2. **Decision** — the model choosing what to do next, with a constrained action space
-3. **Execution** — a deterministic function that carries out the chosen action
+This loop keeps the model from drifting. The LLM never decides the overall order of operations; it only fills in the details inside each step.
 
-The mistake I made early on was letting the model do all three. That's where hallucinated tool calls, infinite loops, and silent failures came from. Now the model only decides. Code executes. State is explicit.
+## Tools and stack I actually use
 
-## The Tool Surface Matters More Than the Model
+I write these in Python. For orchestration, I use LangGraph because it lets me define edges between nodes and persist state between runs. For the model layer, I switch between OpenAI and Anthropic depending on which has better tool-calling reliability for the task, but the workflow code stays the same.
 
-I've run the same workflow on three different models and gotten roughly equivalent results. I've also run the same model with badly designed tools and gotten garbage. The tool definitions are your real API.
+State lives in a SQLite database. Each run gets a `run_id`, and every node writes a row with:
+- `step_name`
+- `input_payload`
+- `output_payload`
+- `status` (pending, complete, failed)
+- `attempt_number`
 
-A few rules I follow religiously:
+If a run crashes at step four of seven, I can resume from step four without replaying the first three. That matters because some steps cost real money or hit rate-limited APIs.
 
-- **Each tool does one thing.** `search_issues` and `update_issue` are separate. Never `do_issue_stuff`.
-- **Parameters are typed and constrained.** Enums beat free text. `priority: ["low","medium","high","urgent"]` instead of `priority: string`.
-- **Descriptions include failure modes.** "Returns empty list if no matches found; does not throw." saves you from agents retrying nonexistent errors.
-- **Idempotency keys on every mutating tool.** Agents will retry. Your tools must survive retries.
+## A concrete example: research brief generator
 
-I keep my tool count under twelve per agent. Past that, tool selection accuracy drops noticeably. If I need more capabilities, I split into specialist agents with a router in front.
+I run a workflow that takes a topic and produces a sourced research brief.
 
-## State and Memory: Keep It Boring
+- **Step 1 (Planner)**: The model outputs three search queries and the specific fact each query should answer.
+- **Step 2 (Fetcher)**: A headless browser grabs the top two results per query and extracts the main text. I store the raw HTML and a cleaned text version.
+- **Step 3 (Synthesizer)**: The model writes a 400-word brief using only the extracted text, with inline citations pointing to source URLs.
+- **Step 4 (Reviewer)**: A second model pass checks every claim in the brief against the source text. If a claim lacks support, it flags the sentence and returns the brief to the synthesizer with a rewrite instruction.
 
-I've tried vector databases, graph stores, and episodic memory. For most workflows, a simple key-value state object passed through the loop is enough. Something like:
+I run this on a schedule with a cron trigger. The whole thing usually finishes in under two minutes and costs roughly $0.12 to $0.20 per run depending on topic length.
 
-```json
-{
-  "goal": "triage incoming support tickets",
-  "processed_ids": ["t_1024", "t_1027"],
-  "current_ticket": "t_1031",
-  "classification": null,
-  "draft_response": null,
-  "steps_taken": 4,
-  "max_steps": 15
-}
-```
+## Error handling and human handoff
 
-The `max_steps` field is non-negotiable. Every agent gets a hard step budget. When it hits the budget, it stops and escalates to a human with a summary of where it got stuck. This single field has prevented more runaway costs than anything else I've built.
+I do not trust unattended agents with destructive actions. Anything that writes to a production database, sends email, or charges a credit card requires a human approval step. My workflow pauses, writes a pending record to SQLite, and sends me a Slack message with a diff of what the agent wants to do. I reply `approve` or `reject`, and the workflow continues or aborts.
 
-Long-term memory I handle differently. Instead of stuffing conversation history into context, I write structured summaries to a database at the end of each session. Next time the agent runs, it reads the summary, not the transcript. Transcripts are noisy and expensive. Summaries are cheap and precise.
-
-## Routing: When to Use One Agent vs. Many
-
-My default is one agent with a bounded toolset. I split into multiple agents only when:
-
-- The toolsets are genuinely disjoint (a coding agent and a customer-email agent share nothing)
-- The context windows would collide (one workflow needs a 50-page spec, another needs a 200-row spreadsheet)
-- The cost of one agent's context is clearly wasteful for the other's task
-
-When I do split, I use a router agent that classifies the request and hands off to a specialist. The router never executes tools. It only decides who handles what. Keeping routing and execution separate prevents the router from drifting into doing the work itself.
-
-## Evaluation: The Part Everyone Skips
-
-I run every workflow through a golden dataset before shipping. Mine is usually 30 to 50 representative cases with expected outcomes. Not metrics — outcomes. "This ticket should be classified as billing and routed to the finance queue." Binary pass/fail.
-
-I also log every run with the full trace: perception input, decision, tool call, result. When something breaks in production — and it will — I replay the trace against my eval set to find the regression. Without traces, debugging agent failures is guessing.
-
-One number I track obsessively: **escalation rate**. What percentage of runs hit the step budget or explicitly defer to a human. If it's above 15%, my tooling or instructions are broken, not the model.
-
-## The One Honest Trade-off
-
-Agent workflows are powerful and genuinely useful. They're also expensive to run well and slow to debug. A simple LLM call with good prompt engineering solves 70% of the problems people reach for agents to solve. I've replaced more agent workflows with single calls than I've built new agents.
-
-The honest calculus: reach for an agent when the task genuinely requires sequential decisions based on intermediate results. If you can write the steps down in advance, write them down. Hard-code them. An agent is a decision engine, not a script runner. Use it for decisions.
-
-That's the whole thing. Start small, bound the loop, log everything, and resist the urge to make it autonomous before it's reliable. autonomy without reliability is just automated failure at scale.
+For non-destructive steps, I use exponential backoff: first retry after two seconds, then eight, then thirty-two. If it still fails, the run is marked `dead` and I inspect the SQLite row the next morning
