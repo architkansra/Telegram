@@ -1,4 +1,3 @@
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (CgsTDYW3xCs): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-28T11:14:43Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-28T11:17:20Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Measuring AI Pilot ROI in Pharma Marketing – with Kellen Win) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T11:18:04Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (nHXjs8V3O2Q): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-28T11:58:24Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-29T13:20:59Z"}
 {"type": "error", "work": "social", "detail": "social post gate dono baar reject: [1] This piece appears to be about the intersection of AI and neuroscience, likely arguing that AI will have a significa", "heal": "agli cycle fresh topic auto-try karegi", "ts": "2026-12-29T13:24:27Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:HTTP429;inkling-2", "heal": "", "ts": "2026-12-29T13:24:59Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-29T13:44:47Z"}
