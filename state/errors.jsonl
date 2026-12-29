@@ -1,6 +1,3 @@
-{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:HTTP429;inkling-2-sma", "heal": "", "ts": "2026-12-28T13:16:35Z"}
-{"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-28T13:20:02Z"}
-{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-28T13:23:30Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-28T13:24:22Z"}
 {"type": "error", "work": "yt_poster", "detail": "verify fail: YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN missing ya invalid", "heal": "refresh token/client creds re-check — agli run me dobara", "ts": "2026-12-28T13:26:01Z"}
 {"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-28T13:26:54Z"}
@@ -398,3 +395,6 @@
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (6gDjlxTPldo): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-29T16:28:16Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (K7G8QeJzi2o): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-29T16:28:18Z"}
 {"type": "error", "work": "social", "detail": "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-29T16:34:29Z"}
+{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Google says hackers stole code linked to Gemini AI models ov) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-29T16:37:33Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:ReadTimeout;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:HTTP429;inkli", "heal": "", "ts": "2026-12-29T16:38:35Z"}
+{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Get Ready for AI in Your Brain - WIRED) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-29T16:43:21Z"}

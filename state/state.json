@@ -50,11 +50,10 @@
   "last_commit": "4a420a7bcd78e37401b0931e7ecb8d3d88ba788c",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Google says hackers stole code linked to Gemini AI models over Christmas - The Guardian",
-    "until": 1798582657.8192666,
-    "started_by": "devto",
+    "topic": "Get Ready for AI in Your Brain - WIRED",
+    "until": 0,
+    "started_by": "hashnode",
     "used_by": [
-      "devto",
       "hashnode"
     ]
   },
@@ -118,7 +117,9 @@
     "2026-review-bharat-goes-shopping-for-more-ai-plays-wingman-e": 1798548490.0867572,
     "ai-energy-and-trade-the-three-forces-that-will-shape-india-s": 1798556945.210787,
     "semiconductor-and-ai-revolution-press-information-bureau": 1798559145.9017904,
-    "uk-jobs-being-devoured-by-ai-says-boss-of-recruitment-firm-r": 1798559355.4037883
+    "uk-jobs-being-devoured-by-ai-says-boss-of-recruitment-firm-r": 1798559355.4037883,
+    "google-says-hackers-stole-code-linked-to-gemini-ai-models-ov": 1798562253.8073971,
+    "get-ready-for-ai-in-your-brain-wired": 1798562601.7805402
   },
   "warmup": {
     "last_run": "2026-12-29 16:27",
