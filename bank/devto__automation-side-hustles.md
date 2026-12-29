@@ -1,99 +1,49 @@
 # Automation side hustles
 
-# How I Turned Automation Into a Side Hustle (and How You Can, Too)
+# Building Automation Side Hustles for Small Businesses
 
-When I first started tinkering with scripts and workflows, I never imagined they would become a reliable source of extra income. What began as a hobby for automating repetitive tasks in my day job turned into a side hustle that now pays me an extra **$2,500 a month**—and I’m still adding new streams. Below is the exact process I followed, the tools I used, and one limitation that every aspiring automation entrepreneur should know.
+I run a side business building small automations for service businesses and solo creators. I do not build enterprise workflows. I build the kind of thing that moves data between two tools a business owner already pays for, so they stop copying and pasting by hand.
 
----
+Most of my projects take between five and fifteen hours to build and test. I charge a flat setup fee plus a monthly maintenance retainer.
 
-## 1. Identify the Pain Point
+## The three automations I sell most often
 
-### 1.1 Look for Repetitive, Time‑Consuming Tasks  
-I spent hours every week manually updating spreadsheets, compiling reports, and sending follow‑up emails. Those were the perfect candidates for automation.
+**Lead form to CRM and Slack**  
+A remodeling company receives inquiries through Typeform. Previously, someone opened the notification email, copied the name and phone number, and pasted them into a Google Sheet. I connected Typeform to Airtable through Zapier, then added a Slack message so the owner gets a ping the moment a form submits.  
+Setup fee: $500. Monthly retainer: $50.
 
-### 1.2 Validate the Demand  
-I asked five colleagues in similar roles if they’d pay for a solution that saves them time. All said “yes,” with a willingness to pay **$50–$150** for a one‑time setup or a monthly subscription of **$10–$30**.
+**Invoice parsing to accounting software**  
+A freelance bookkeeper forwards vendor invoices to a dedicated Gmail address. I used Make to watch that inbox, extract line items with an email parser, and create draft bills in QuickBooks. The bookkeeper reviews and approves instead of typing every line.  
+Setup fee: $700. Monthly retainer: $75.
 
----
+**Content cross-posting**  
+A creator publishes to a WordPress blog and wants the same post shared to LinkedIn and Twitter without logging into each platform. I built an RSS trigger in Make that detects a new post, formats the text for each network, and pushes it out.  
+Setup fee: $300. Monthly retainer: $40.
 
-## 2. Choose the Right Tool Stack
+## My standard stack
 
-| Tool | Purpose | Why It Works |
-|------|---------|--------------|
-| **Python** | Core scripting language | Widely supported, rich ecosystem |
-| **Pandas** | Data manipulation | Handles large CSVs and Excel files |
-| **Requests** | API calls | Simple HTTP requests to external services |
-| **Zapier / Make (Integromat)** | Workflow automation | No‑code interface for connecting apps |
-| **Heroku / Render** | Hosting | Free tier for lightweight scripts |
-| **Stripe** | Payments | Secure, globally accepted, easy to integrate |
+I keep the toolbox small so I am not learning a new platform for every client.
 
-> **Tip:** If you’re not comfortable with code, start with Zapier or Make. They let you build complex flows in minutes.
+- **Make** for complex, multi-step workflows with conditional logic  
+- **Zapier** for simple two-tool connections when speed matters more than flexibility  
+- **Airtable** as a lightweight database when a spreadsheet is not enough  
+- **Google Sheets** for clients who want to view and edit data themselves  
+- **Gmail** and **Parser** for email-triggered automations  
 
----
+I avoid custom code unless there is no other option. Maintenance time goes up sharply the more custom scripts I add.
 
-## 3. Build a Minimum Viable Product (MVP)
+## How I price and scope work
 
-1. **Script the Core Logic**  
-   * Example: A Python script that reads a CSV of leads, filters by qualification criteria, and writes a new CSV of prospects.  
-   ```python
-   import pandas as pd
+I never charge hourly for the build. Hourly pricing punishes me for getting faster. Instead, I quote a flat project fee based on the number of steps and apps involved, then a monthly retainer that covers monitoring, fixes, and minor changes.
 
-   df = pd.read_csv('leads.csv')
-   qualified = df[df['score'] >= 80]
-   qualified.to_csv('qualified_leads.csv', index=False)
-   ```
+Before I quote, I ask for a screen recording of the manual process. If the owner cannot show me exactly what they do, step by step, I do not take the project. A vague request like "automate my admin" usually means the process is not documented, and I will spend more time figuring out the business than building the automation.
 
-2. **Wrap It in a Web Service**  
-   * Use Flask to expose a `/process` endpoint.  
-   * Deploy to Heroku; the free tier is enough for low traffic.
+## One honest limitation
 
-3. **Create a Simple Front‑End**  
-   * A single‑page app (HTML + JavaScript) where users upload a file, click “Process,” and download the result.  
-   * Host it on Netlify; it’s free and instant.
+Automations break when a platform changes its API, updates its pricing, or deprecates a connection. I am effectively on call for someone else's software stack. If Zapier changes its task pricing or Airtable modifies its automation limits, my client's workflow can stop working overnight. I build the retainer fee into the model specifically to cover this, but it means I am never fully done with a project once it is live.
 
-4. **Add Payment Integration**  
-   * Stripe Checkout: One‑click payment flow.  
-   * Set the product price to **$49** for a one‑time use or **$19/month** for recurring.
+## How I find work without a portfolio site
 
-5. **Automate the Delivery**  
-   * After payment, send a confirmation email with a download link.  
-   * Use SendGrid or Mailgun for reliable SMTP.
+I started by reaching out to local businesses that already use the tools in my stack. A search for companies listing Typeform, Airtable, or QuickBooks on their website gives me a short list of prospects. I send one email with a screen recording of a similar automation I built, a plain-English explanation of what it saves, and a flat price.
 
----
-
-## 4. Market the Service
-
-| Channel | Strategy |
-|---------|----------|
-| **LinkedIn** | Publish a short article about how I saved 8 hours a week. Include a screenshot of the before/after. |
-| **Twitter** | Share quick tips on automation; link back to the product page. |
-| **Reddit (r/SideHustle, r/Automation)** | Answer questions, provide value, and drop the link in relevant threads. |
-| **Email List** | Build a small list by offering a free 5‑minute tutorial on automating a common task. |
-
-> **Result:** Within two months of launching, I had 12 paying customers and a backlog of 30 orders.
-
----
-
-## 5. Scale and Diversify
-
-1. **Add More Templates** – Build variations for different industries (real estate, e‑commerce, marketing).  
-2. **Offer Customization** – Charge **$200–$300** for a fully tailored script.  
-3. **Create a Knowledge Base** – Host tutorials on YouTube; monetize with ads or Patreon.  
-4. **Bundle with Consulting** – Combine automation with a 30‑minute strategy session for an upsell.
-
----
-
-## 6. One Honest Limitation
-
-### The Learning Curve Is Steep  
-While the tools are powerful, mastering even the basics of Python and API integration can take several weeks of focused learning. If you’re a complete beginner, you might spend a month just getting comfortable with the language before you can deliver a polished product.  
-
-**Mitigation:** Start with no‑code platforms like Zapier. They let you prototype quickly, validate demand, and later transition to code for efficiency.
-
----
-
-## 7. Final Takeaway
-
-Automation side hustles are not a get‑rich‑quick scheme. They require identifying a real problem, building a clean, repeatable solution, and marketing it effectively. My journey taught me that consistency beats speed: the first $1,000 came after two months of daily work, not overnight. If you’re willing to invest a few hours each week, the payoff can be substantial—both in cash and in the freedom to focus on higher‑value tasks.
-
-Happy automating!
+Referrals have become the largest source of new work. One book
