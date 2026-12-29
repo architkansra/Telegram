@@ -1,42 +1,46 @@
 # Zero-cost automation
 
-# Building Zero-Cost Automation Pipelines
+# Zero-Cost Automation: My $0 Stack for Running an Online System
 
-I stopped paying for automation tools after my monthly bill reached $89 for three simple workflows. The workflows were not complex: move form submissions to a spreadsheet, send a Slack alert, and archive email attachments. I rebuilt the same system using only free tiers and self-hosted open-source tools. It has run without a subscription cost for over two years.
+I built my first automated earning system with a budget of exactly zero dollars. Not a trial, not a freemium plan that converts to paid after thirty days—zero. The trick is not finding one magic free tool. It is stitching together free tiers so their limits overlap without leaving gaps.
 
-## The zero-cost stack
+Here is the stack I use, the exact workflow, and the one trade-off you should know before you copy it.
 
-I rely on five tools. None require a credit card to start, and none charge for the volume I process.
+## The tools
 
-- **Google Apps Script**: Free with any Google account. Runs JavaScript in Google’s cloud. I use it for scheduled triggers and Gmail manipulation.
-- **Make.com**: Free tier includes 1,000 operations per month. One operation equals one module execution in a scenario.
-- **n8n**: Self-hosted via Docker. The community version is free. I run it on an old laptop with 4 GB of RAM and a 64 GB SSD.
-- **GitHub Actions**: Free for public repositories with 2,000 minutes per month. Private repositories get a smaller allotment, but it is still sufficient for lightweight scheduled jobs.
-- **Discord webhooks**: Free. I use them as a notification destination instead of paying for SMS or premium alerting services.
+I rely on five services that all have permanent free tiers:
 
-## A concrete pipeline: form submission to spreadsheet and alert
+- **Google Sheets**: Acts as the database and front-end. Free.
+- **GitHub Actions**: Runs scripts on a schedule. The free tier includes 2,000 minutes of compute time per month, which is more than enough for a few daily jobs.
+- **Make.com**: Connects the apps and moves data between them. The free plan allows 1,000 operations per month.
+- **Brevo**: Handles transactional email. The free plan allows 300 emails per day.
+- **Telegram Bot API**: Sends alerts to my phone when a human response is needed. Free.
 
-Here is the exact setup I use for a client intake form. It costs nothing per month and handles roughly 300 submissions.
+None of these require a credit card to start, and none of them force an upgrade at a specific usage level that would break the system.
 
-### Step 1: Collect the data
-I built the form with Google Forms. It is free, accepts unlimited responses, and deposits answers into a linked Google Sheet automatically. This removes the need for a separate database.
+## The workflow
 
-### Step 2: Watch for new responses
-In Make, I created a scenario with the "Google Forms: Watch Responses" module. I set the polling interval to 15 minutes. Each new response consumes one operation. At 300 submissions per month, I use 300 of my 1,000 free operations.
+This is the exact sequence I run for outreach and follow-up in an online-earning setup:
 
-### Step 3: Log and enrich
-The next module appends a row to a Google Sheet. I map the timestamp, name, email, and project budget columns directly from the form response. I added a filter so the scenario only continues if the budget field is not empty. Invalid submissions stop here and do not consume further operations.
+**Step 1: Collect leads**  
+A web form or a manual paste drops new rows into a Google Sheet. Each row has a name, email, website, and status column. I keep the sheet under 5,000 rows so lookups stay fast.
 
-### Step 4: Notify the team
-I added a Discord webhook module. Make sends a message to a private channel with the lead’s name and email. The webhook URL is free and takes two minutes to create in Discord server settings.
+**Step 2: Schedule the check**  
+A GitHub Action workflow triggers a Python script every six hours. The script reads the sheet, finds rows where status is empty, and checks that the email address is valid using a basic regex. It skips anything already marked as contacted or bounced.
 
-### Step 5: Send confirmation
-The final module sends an email through Gmail. I use a simple template that thanks the submitter and lists the next steps. Because this runs through Make’s Gmail module, it counts as one operation per email.
+**Step 3: Send the first message**  
+The script pushes valid leads to Make.com. Make creates a draft in Brevo using a plain-text template I wrote myself. No HTML, no images, just a short message and one question. Brevo sends it from a verified domain I own.
 
-Total monthly operations: approximately 900 to 1,200 depending on spam volume. I stay inside the free tier by filtering out incomplete submissions early.
+**Step 4: Log the result**  
+Make writes the message ID and timestamp back into the Google Sheet and sets the status to "sent." If the email bounces, Brevo sends a webhook back to Make, which updates the status to "bounced" so the script never retries it.
 
-## Self-hosted alternative for unlimited volume
+**Step 5: Handle replies**  
+When someone replies, Brevo forwards the email to a Make webhook. Make parses the sender address, matches it to the row in Google Sheets, and sends me a Telegram alert with the lead’s name and a link to the thread. I reply manually from there. Automation handles the volume; I handle the conversation.
 
-When I needed more than 1,000 operations per month, I moved the logic to n8n running on my old laptop. I installed Docker, pulled the n8n image, and exposed port 5678 through my router. The laptop idles at roughly 15 watts. The only cost is electricity, which is less than $3 per month where I live.
+## The numbers
 
-In n8n, I built the same workflow: a "Google Sheets" trigger node watches for new rows, an "IF" node checks the budget field, a "Discord" node posts the alert, and a "Send Email" node confirms receipt. Because it runs on my hardware, there is no operation limit. The trade-off is that if
+I run this on roughly 200 to 300 new records per week. Each GitHub Action run takes under a minute. At 300 emails per day through Brevo, I stay well inside the free limit. The Make.com operations usually land around 600 to 800 per month, leaving headroom for error retries. Total monthly cost: zero dollars.
+
+## The honest limitation
+
+The free tier of Make.com is the bottleneck. If a month spikes above 1,000 operations, the scenarios stop running until the next billing cycle. There is no automatic rollover, and there is no warning email that arrives before the halt. I have to check the operation count manually, or the system goes silent mid-month. For a low-volume system that is manageable; for anything scaling past a few hundred leads per week, the free
