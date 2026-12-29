@@ -12,7 +12,7 @@ WORK_NAME = "decepticon"
 
 def _redact(text: str) -> str:
     return re.sub(
-        r"(?i)\b[\w]*(?:token|key|secret|password|cookie)[\w]*\s*[:=]\s*[^\s,;]+",
+        r"(?i)(?<![\w-])[\"']?[\w-]*(?:token|key|secret|password|cookie)[\w-]*[\"']?\s*[:=]\s*(?:[\"'][^\"']*[\"']|[^\s,;]+)",
         "[REDACTED]",
         text,
     )
