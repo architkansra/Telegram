@@ -1,37 +1,58 @@
 # AI workflows
 
-# My AI Workflow for Client Onboarding and Invoicing
+# The AI Workflow That Runs My Content Business
 
-I used to copy client call notes from a Google Doc into an invoice template, then draft a follow-up email by hand. I did this for every new project, and it ate up a full afternoon each week. I built an automated workflow to handle the repeatable parts so I only review and approve instead of typing from scratch.
+I start every Monday by checking a spreadsheet, not a blank document. The sheet has three columns: a keyword, a target word count, and a status. When I mark a row as "ready," a chain of tools takes over and returns a finished draft to my inbox about four minutes later. I have been running this setup for several years, and it produces roughly twenty pieces of content a month for sites I own or manage.
 
-Here is the setup I run, the exact steps, and where it still needs me.
+Here is the exact workflow, tool by tool.
 
-## The tools I use
+## Step 1: The trigger lives in Google Sheets
 
-- **Airtable:** one base with a `Clients` table and a `Projects` table. When I paste raw call notes into a `Notes` field, that row becomes the trigger.
-- **Make.com:** the automation platform that watches Airtable and moves data between apps. It costs roughly $10 per month for the operations volume I use.
-- **OpenAI API:** I send the call notes to a language model with a system prompt that tells it to extract project scope, deliverables, timeline, and budget. API usage runs about $15 to $20 per month at my volume.
-- **Gmail:** Make creates a draft email, not a sent email. I review it before it goes out.
-- **QuickBooks Online:** Make pushes the finalized line items into an invoice draft.
+I keep a master list of topics in Google Sheets. Column A is the keyword. Column B is the target length. Column C is a dropdown with three options: "idea," "queued," and "published." I use Make to watch that sheet. The moment I change a cell to "queued," the automation starts.
 
-Total monthly software and API cost: around $45.
+I chose Make because it lets me string together modules visually, and it handles errors better than a simple one-step zap. If the OpenAI API times out, Make retries the module three times before flagging the row in red.
 
-## The workflow, step by step
+## Step 2: Research happens through an API
 
-1. **Trigger:** I paste client call notes into the `Notes` field in Airtable and change a status dropdown to `Ready to process`.
-2. **Extraction:** Make sends the notes to the OpenAI API with this instruction: *Extract the client name, project name, deliverables, due date, and budget. Return JSON only.* The model returns structured data in about three seconds.
-3. **Drafting:** Make takes that JSON and asks the model to write a short onboarding email and three invoice line items with descriptions and amounts.
-4. **Population:** Make writes the extracted data back into the Airtable `Projects` table and creates a draft in Gmail addressed to the client. It also creates a draft invoice in QuickBooks with the line items.
-5. **Notification:** Make sends me a Slack message: `Project draft ready for review.` The message includes links to the Airtable record, the Gmail draft, and the QuickBooks draft.
+Before any writing begins, the workflow pulls context. I send the keyword to Perplexity's API with a prompt that asks for five recent, verifiable facts and two opposing viewpoints on the topic. The response gets saved back to the sheet in a notes column.
 
-From trigger to finished drafts takes under two minutes. I process roughly ten to fifteen projects per month this way.
+This step costs roughly two cents per query. It prevents the writer from inventing statistics, which was my biggest problem when I used a language model alone.
 
-## What I actually do
+## Step 3: The first draft is written by Claude
 
-I open the Slack notification, check the Airtable record against my original notes, glance at the Gmail draft to make sure the tone matches the client, and verify the invoice totals. If everything looks right, I send the email and approve the invoice. If something is wrong, I edit the Airtable record and rerun the scenario.
+The research notes and keyword go into Claude via API. My prompt specifies:
 
-I save about five hours per week on administrative writing. The workflow does not replace my judgment; it removes the copying, formatting, and first-draft typing.
+- Word count from column B.
+- A headline under sixty characters.
+- Three subheadings.
+- No fluff introductions.
+- A citation format for any fact pulled from the research step.
+
+The output lands in an Airtable base as a new record. I set the temperature to 0.7 so the tone stays consistent but not robotic.
+
+## Step 4: A second model edits for structure
+
+Before I see anything, the draft passes through a second model—currently GPT-4 via API—with a strict editing prompt. It checks for:
+
+- Passive voice.
+- Sentences longer than twenty-five words.
+- Repeated phrases.
+- Missing subheadings.
+
+It returns a cleaned version and a confidence score from one to ten. Anything below seven gets routed to a "needs review" view in Airtable. I never publish anything below a seven without reading it myself.
+
+## Step 5: Publication goes to WordPress as a draft
+
+When I open Airtable and click "approve," Make pushes the headline, body, and meta description to WordPress as a draft post. It does not publish automatically. I get an email notification with a link to the dashboard.
+
+I still write the final paragraph by hand. It takes ninety seconds, and it is the only part of the piece that sounds like me rather than like a workflow.
+
+## The numbers behind the system
+
+Running twenty articles a month costs me about forty dollars in API fees and platform subscriptions. My time investment is roughly forty minutes total: ten minutes to fill the sheet, twenty minutes to review and approve drafts, and ten minutes to add the closing paragraphs and hit publish.
+
+Before I built this, the same volume took me about ten hours of writing and editing. The trade-off is not zero effort; it is shifted effort. I spend more time curating and less time typing.
 
 ## The honest limitation
 
-The model sometimes misreads a spoken number and puts an extra zero on an invoice line item, or it softens a direct client instruction into vague language. Because money and client trust are involved, I never let the workflow send anything automatically. The trade-off is speed versus full autonomy: I get the drafts instantly, but I still have to review every output before it leaves my inbox.
+The workflow breaks when a source website changes its structure. Perplexity may return a dead link, or the research module may pull a fact from a page that no longer exists. I have published one piece with a wrong citation because I trusted the automation too far. Now I spot-check
