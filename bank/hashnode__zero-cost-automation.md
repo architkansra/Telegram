@@ -1,85 +1,58 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation
+# Zero-Cost Automation: My Setup for Running Repetitive Tasks for Free
 
-I have built a system that runs entirely without paying for software or services. It relies only on free tiers of cloud tools and a few lightweight scripts. The whole setup can be reproduced in under an hour, and it continues to operate without any recurring expense.
+I got tired of copying form submissions into spreadsheets by hand. I was also tired of checking the same three websites every morning to see if prices had dropped. Paying twenty-nine dollars a month for an automation platform just to move data between two free apps felt wrong, so I built a stack that costs zero dollars per month.
 
-## Choosing the free tools
+Here is what I actually run, with the specific tools, limits, and numbers I work within.
 
-I selected three services that provide generous free limits:
+## The free tools I use
 
-- **GitHub Actions** – free for public repositories and for private repos up to 2,000 minutes of execution per month.  
-- **Google Apps Script** – free with a personal Google account, offering 90 minutes of runtime per day.  
-- **IFTTT** – free tier allows up to 3 applets with 15‑minute check intervals.
+- **n8n** (self-hosted via Docker): visual workflow builder. I run it on an old laptop that stays on at my desk. No cloud subscription required.
+- **GitHub Actions**: scheduled jobs that run on GitHub's servers. Free accounts get 2,000 minutes per month, which is more than enough for lightweight scripts.
+- **Google Apps Script**: JavaScript-like environment tied to a Google account. Good for connecting Google Sheets, Gmail, and Drive without hosting anything.
+- **Telegram Bot API**: free notifications. I created a bot through BotFather and use it to receive alerts when a workflow breaks or succeeds.
+- **Python 3 with `requests`**: for scraping and API calls inside GitHub Actions.
 
-Each service has a clear web interface and does not require a credit card to start.
+## Workflow 1: Daily file backup
 
-## Step‑by‑step implementation
+I have a folder on my laptop that changes every day. Instead of manually copying it to an external drive, I use a GitHub Action scheduled with `0 2 * * *` (every night at 02:00 UTC).
 
-1. **Create a GitHub repository**  
-   I logged into GitHub, clicked “New repository,” gave it a descriptive name, and left it public. The repository now hosts the automation script.
+The action:
+1. SSHs into my laptop.
+2. Tars the folder.
+3. Commits the archive to a private GitHub repository.
+4. Keeps the last seven archives; older ones get deleted automatically.
 
-2. **Add a GitHub Actions workflow**  
-   In the repository, I created a file named `.github/workflows/backup.yml` with the following content:
+The whole job takes about four minutes and uses roughly 300 MB of repository storage. If the laptop is off, the action fails and GitHub sends me an email. I check the private repo once a month to make sure the archives are actually there.
 
-   ```yaml
-   name: Daily backup
-   on:
-     schedule:
-       - cron: '0 2 * * *'   # runs once every 24 hours
-   jobs:
-     backup:
-       runs-on: ubuntu-latest
-       steps:
-         - name: Checkout code
-           uses: actions/checkout@v3
+## Workflow 2: Price drop alert
 
-         - name: Run backup script
-           run: |
-             chmod +x ./backup.sh
-             ./backup.sh
-   ```
+I track one product page that updates irregularly. A Python script runs every twelve hours through GitHub Actions. It fetches the page, extracts the price with a CSS selector, and compares it to the last price I stored in a small JSON file inside the repo.
 
-   The workflow triggers once every 24 hours, which satisfies the “daily” requirement without any cost.
+If the price drops by more than ten percent, the script sends me a Telegram message:
 
-3. **Write the backup script**  
-   I added a file called `backup.sh` at the repository root:
+```
+Price dropped: $89.00 → $72.00
+Product: Wireless Mechanical Keyboard
+Link: https://example.com/product
+```
 
-   ```bash
-   #!/bin/bash
-   # This script copies all files from the "data" folder to a Google Drive folder
-   # using Google Apps Script triggered by a webhook.
+If there is no change, the action exits silently. Over three months, I have received four alerts. Each run costs nothing and takes under thirty seconds.
 
-   DATA_DIR="/home/runner/work/_temp/data"
-   DEST_URL="https://script.google.com/macros/s/XXXXXXXX/exec"
+## Workflow 3: Form entries to spreadsheet
 
-   # Upload each file to the destination folder
-   for file in "$DATA_DIR"/*; do
-     curl -X POST -F "file=@$file" "$DEST_URL"
-   done
-   ```
+I run a simple contact form on a static site. When someone submits it, the form sends a webhook to a Google Apps Script I published as a web app. The script:
 
-   The script is executable (`chmod +x backup.sh`) and runs inside the GitHub Actions runner.
+1. Receives the JSON payload.
+2. Appends a row to a Google Sheet with timestamp, name, email, and message.
+3. Sends me a Telegram notification with the name and email.
 
-4. **Create a Google Apps Script webhook**  
-   I opened Google Drive, created a new Google Apps Script project, and added the following function:
+Google Apps Script has a quota of 100 triggers per day for personal accounts and 20,000 total executions per day. My form gets about fifteen submissions per month, so I am nowhere near the limit. The sheet serves as a searchable backup if my email inbox gets messy.
 
-   ```javascript
-   function doPost(e) {
-     var file = e.parameter.file;
-     // The script simply logs the receipt; you could store the file in Drive.
-     Logger.log('Received file: ' + file);
-     return ContentService.createTextOutput('ok');
-   }
-   ```
+## Workflow 4: RSS to social cross-post
 
-   I deployed the script as a **Web app**, set “Anyone, even anonymous” access, and copied the generated URL. This URL became the `DEST_URL` in `backup.sh`.
-
-5. **Test the flow**  
-   I placed a test file in the local `data` folder, pushed the changes to GitHub, and watched the Action run. The log showed the script executed, and the webhook received the file. No payment was required at any step.
-
-## Concrete details and numbers
-
-- **Cost:** $0. All services used are free within their generous limits.  
-- **Setup time:** Approximately 45 minutes from repository creation to first successful run.  
-- **Execution time:** Each GitHub Actions run consumes less than 5
+I maintain an RSS feed for my blog. Using n8n, I poll the feed every hour. When a new item appears, n8n:
+1. Reads the title and link.
+2. Checks if the link already exists in a Google Sheet (to prevent duplicates).
+3. If new,
