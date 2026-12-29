@@ -1,85 +1,44 @@
 # AI tools for passive income
 
-# Architecting Automated Digital Assets: How I Use AI Pipelines for Recurring Income
+# How I Use AI Tools to Build Small Passive Income Streams
 
-Most advice regarding "AI passive income" centers around low-effort digital downloads, auto-generated ebooks, or generic print-on-demand designs. In practice, these markets are saturated because the barrier to entry is virtually zero. 
+I make roughly $400 a month from digital products that I did not write, record, or design entirely by hand. That number is not passive in the sense of “set it and forget it forever.” It is passive in the sense that once a product is listed, it can sell while I sleep, but only because I spent a few hours upfront building a repeatable system around AI tools.
 
-As developers, we have a significant advantage: we can build functional systems. True automated income comes from solving programmatic problems—aggregating messy data, structuring it, enriching it with language models, and serving it behind a clean interface or an API.
+Here is the stack I use, the exact workflow, and the one trade-off you should accept before starting.
 
-Here is the exact architecture I use to run automated micro-products that generate recurring revenue without requiring daily manual input.
+## The tools in my stack
 
----
+I use five categories of tools. I name them because specificity matters more than vague recommendations, but the principles apply if you swap in alternatives later.
 
-## The Core Concept: The Programmatic Enrichment Engine
+**Writing and outlines:** I draft long-form guides and ebooks using an AI writing assistant. I prompt it for chapter outlines first, then expand section by section. A 30-page guide takes me about two hours of prompting and editing instead of two weeks of writing from scratch.
 
-The most defensible automated business model is an enriched niche directory or a micro-data API. 
+**Images and thumbnails:** I generate cover art and promotional images with an image-generation model. I use consistent style keywords so every product in a series looks like it belongs to the same brand. I spend roughly fifteen minutes per product on image generation and basic cropping.
 
-The mechanism works in three distinct stages:
-1. **Source:** Ingest raw, unstructured data from public datasets, job boards, or specialized forums.
-2. **Transform:** Use an LLM via API to classify, score, clean, and extract structured metadata (JSON).
-3. **Distribute:** Store the clean data in a database and expose it via a static frontend (for programmatic SEO revenue) or a rate-limited REST API (for B2B subscriptions).
+**Voice and video:** For faceless video content, I use a text-to-speech tool paired with a simple video editor. I paste the script, select a voice, and generate an MP3. Then I layer it over stock footage or screen recordings. A five-minute video takes under an hour to assemble.
 
-Once deployed, the pipeline runs entirely on scheduled cron jobs.
+**Automation:** I connect the tools with a no-code automation platform. When a new file lands in a specific folder, the automation renames it, creates a product listing draft, and notifies me. This removes about thirty minutes of manual admin per product.
 
-```
-[Raw Data Sources]
-       │
-       ▼
-[GitHub Action / Cron Worker] ──► [LLM API (Structured JSON)]
-       │
-       ▼
-[PostgreSQL / Supabase]
-       │
-       ├──► [Static Frontend / Next.js / Cloudflare Pages] (Ad / Affiliate Revenue)
-       └──► [FastAPI / Stripe Gateway] (B2B API Subscriptions)
-```
+**Payments and delivery:** I list products on a digital marketplace that handles file delivery and tax collection. I do not run my own checkout page because I want to spend time creating, not managing payment infrastructure.
 
----
+## My repeatable workflow
 
-## Step 1: Automated Ingestion and Structured Extraction
+I follow the same five steps for every product. Skipping any step usually leads to a product that gets no sales.
 
-Instead of writing open-ended prompts, treat the LLM strictly as a deterministic parsing engine. 
+**Step 1: Pick a narrow problem**  
+I do not target “make money online.” I target something specific, like “how to track freelance expenses in a spreadsheet” or “a meal plan for shift workers.” Narrow topics have less competition and higher purchase intent.
 
-Here is a Python blueprint using structured outputs. This script runs via a headless worker, processes incoming raw data, and validates the schema using Pydantic:
+**Step 2: Generate the core asset**  
+I write a detailed prompt for the AI writing tool. I ask for an outline, then I generate each section separately. I never paste raw AI output directly into a product. I read every paragraph, fix factual errors, and rewrite anything that sounds generic.
 
-```python
-import os
-from pydantic import BaseModel, Field
-from openai import OpenAI
+**Step 3: Create supporting media**  
+I generate a cover image and at least one preview image. If I am making a video product, I record the voiceover and edit the footage. The goal is to make the listing look professional, not perfect.
 
-client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
+**Step 4: List and price**  
+I upload the file to the marketplace. I price most digital guides between $9 and $29. Lower prices reduce buyer hesitation; higher prices require more trust than a new product usually has.
 
-class TechnicalProfile(BaseModel):
-    primary_category: str = Field(description="Primary industry classification")
-    tech_stack: list[str] = Field(description="Extracted tools, frameworks, and languages")
-    complexity_score: int = Field(description="Technical barrier to entry from 1 to 5")
-    summary: str = Field(description="A clean, two-sentence technical summary")
+**Step 5: Drive evergreen traffic**  
+I create one piece of free content that links to the product. This might be a YouTube video, a Pinterest pin, or a Medium article. I optimize it for search so it keeps bringing traffic months after I publish it.
 
-def enrich_raw_record(raw_text: str) -> TechnicalProfile:
-    completion = client.beta.chat.completions.parse(
-        model="gpt-4o-mini",
-        messages=[
-            {
-                "role": "system",
-                "content": "You are a specialized data transformation pipeline. Extract technical parameters precisely.",
-            },
-            {"role": "user", "content": raw_text},
-        ],
-        response_format=TechnicalProfile,
-    )
-    return completion.choices[0].message.parsed
-```
+## What the numbers actually look like
 
-Using a smaller, cost-efficient model (`gpt-4o-mini`, `claude-3-haiku`, or a local quantized model like `mistral-7b` via vLLM) keeps unit economics viable. Processing 1,000 incoming entries typically costs less than $0.20.
-
----
-
-## Step 2: The Storage and Serving Layer
-
-Store the enriched payloads in an edge-compatible database like Supabase (managed Postgres) or Turso (libSQL).
-
-Schema design should prioritize fast filtering and programmatic access:
-
-```sql
-CREATE TABLE enriched_records (
-    id
+My first three products earned almost nothing in their first month. My fourth product crossed $100 in monthly revenue after about six weeks. Currently, my best-performing product earns between $150 and $250 per month with zero ongoing promotion.
