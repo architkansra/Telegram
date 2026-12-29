@@ -1,33 +1,30 @@
 # Automation merch quote
 
-# How I Run an Automated Quote Merch Store Using Pinterest Design Pins
+# How I Automate Quote Merch Pins for Passive Sales
 
-I sell quote-based merchandise on autopilot. My store runs on print-on-demand, and Pinterest design pins drive the traffic. I do not hold inventory, and I do not ship anything.
+I sell quote-based merchandise through Pinterest, and I do not design every pin by hand. After losing weekends to manual uploads, I built a repeatable system that turns one quote into a full product listing and a batch of Pinterest pins. The setup runs on autopilot once the template is locked in.
 
-Here is the system I built.
+## The workflow I use
 
-**Step 1: Pick a quote niche with repeat buyers.**
+**1. Quote library**  
+I keep a spreadsheet of 300 to 500 quotes split by niche: fitness, writing, parenting, and minimalism. Each row has the quote text, author attribution, and a category tag. I only use quotes in the public domain or ones I write myself to avoid copyright strikes.
 
-I focus on three narrow niches: shift-work humor, trade-specific pride, and short stoic phrases. Broad inspirational quotes get lost. Specific audiences search for their identity. I keep a spreadsheet with 120 quote variations across those categories.
+**2. Master design template**  
+I build one master layout in Canva at 1000 by 1500 pixels, which is the standard vertical Pinterest pin ratio. The template has two text boxes: one for the quote and one for the author name. I lock the background, font pairing, and color palette so every output looks consistent.
 
-**Step 2: Generate designs in batches.**
+**3. Bulk design generation**  
+Using Canva’s Bulk Create feature, I upload the spreadsheet and map the columns to the text boxes. The tool generates 50 unique designs in under twenty minutes. I export them as PNG files and immediately create matching product mockups for t-shirts, tote bags, and posters using the same quote layout.
 
-I use Canva Pro for layout and an AI image generator for background textures when needed. Each design is 4500 x 5400 pixels, which covers most print-on-demand product placements. I set up a brand kit with two fonts and three color palettes so every design looks like it comes from the same shop. I produce 25 designs per batch.
+**4. Print-on-demand connection**  
+I push the designs to a print-on-demand provider such as Printful or Printify. When a customer buys through my shop, the order prints and ships automatically. I do not hold inventory. I price each shirt so the profit lands between eight and twelve dollars after production and shipping costs.
 
-**Step 3: Connect to print-on-demand.**
+**5. Pin batching and scheduling**  
+I upload three to five pins per product. One pin shows the quote on a plain background, one shows the mockup on a model, and one is a close-up detail shot. I schedule them in batches of thirty using Pinterest’s native scheduler or Tailwind, spacing them across different days so the same design does not cluster together.
 
-I upload the designs to Printify and push them to an Etsy shop. I choose a white unisex tee, a black mug, and a phone case for each quote. I set a base markup of 30 percent above the provider cost. A tee that costs $12.50 to produce lists for $17.50. I make about $3.50 per sale after transaction fees.
+## What the numbers look like
 
-**Step 4: Create Pinterest design pins.**
+Once the template exists, adding a new quote takes about ten minutes from spreadsheet to scheduled pins. I typically launch twenty to thirty pins per week. A single evergreen pin can keep driving traffic for months, which means the work I do today compounds instead of expiring after twenty-four hours.
 
-For every product, I make one vertical pin at 1000 x 1500 pixels. The image shows the product on a mockup with the quote large enough to read on a phone screen. I write the pin title using the exact phrase a buyer would type into search, such as "nurse shift quote t-shirt" or "funny electrician gift." I save each pin to a themed board and one niche board, then link directly to the product page.
+## The honest trade-off
 
-**Step 5: Let the system run.**
-
-Pinterest works as a search engine, not a social feed. A well-designed pin can surface months after it is saved. I add ten new pins per month and let the older pins keep working. Orders flow to Printify automatically, and the provider handles fulfillment.
-
-**The trade-off.**
-
-Profit per sale is thin because print-on-demand base costs are high. I rely on volume and evergreen search traffic rather than large margins on individual items.
-
-If you want to build this, start with one niche, twenty designs, and ten pins. The rest is repetition.
+The limitation is sameness. Because the system relies on templates and bulk generation, the output can start to look repetitive if I am not careful. I solve this by rotating color schemes every month and by retiring quotes once I see too many similar pins in the same niche feed. Automation handles the volume, but curation still requires a human eye.
