@@ -1,48 +1,27 @@
 # AI agents tee design
 
-# AI Agents for T-Shirt Design: My End-to-End Workflow
+## AI Agents Tee Design
 
-I start every tee design with a prompt, not a sketch. Over the last couple of years, I have built a repeatable pipeline where AI agents handle the heavy lifting between a niche idea and a Pinterest-ready product pin. The system works because each step has fixed inputs and outputs, so I am not guessing what to do next.
+I begin by selecting a niche that translates well to a graphic tee — something simple, bold, and instantly recognizable. For this example I chose a minimalist mountain silhouette because the shape scales cleanly and works in both light and dark fabrics.
 
-## The tool stack I use
+First I gather reference images. I pull five high‑resolution photos of mountain ranges from public domain sites and save them in a folder called “mountain_refs”. I then open a vector editor (Adobe Illustrator) and trace one of the images to create a clean black‑outline vector that will become the base of the design.
 
-- **Midjourney** for illustration and graphic concepts
-- **Ideogram** when the design needs legible text on the shirt
-- **remove.bg** for stripping backgrounds to transparent PNGs
-- **Topaz Gigapixel AI** for upscaling to print resolution
-- **Canva** for mockup assembly and Pinterest pin dimensions
-- **Printful** or **Printify** for fulfillment and mockup generation
-- **Pinterest** as the traffic layer, using 1000 x 1500 px vertical pins
+Next I move to the AI agent. I use Stable Diffusion 2.1 via the Automatic1111 web UI on my local machine. I set the resolution to 1024×1024, enable the “Euler a” sampler, and enter the prompt:
 
-## My design-to-pin workflow
+"minimalist black silhouette of a mountain range, flat design, high contrast, no background"
 
-**Step 1: Lock a micro-niche.**  
-I do not design "funny shirts." I design for "left-handed guitar repair technicians" or "night-shift librarians." A narrow niche reduces competition and makes Pinterest keywords easier to target. I write down five niche phrases before opening any AI tool.
+I run the generation three times, each time tweaking the prompt with a single adjective — “sharp”, “soft”, “stylized” — to explore variations. After each output I note the seed number (e.g., 123456789) so I can reproduce the exact result later.
 
-**Step 2: Generate 20 to 30 concept variations.**  
-I run a base prompt through Midjourney with an aspect ratio of `--ar 4:5`, which matches Pinterest’s preferred vertical format. A typical prompt looks like:  
-`vintage embroidery patch of a soldering iron and circuit board, minimalist, flat vector, white background, limited color palette --no photorealistic, text, watermark --ar 4:5`
+I select the best output, which shows a clean, balanced silhouette with a slight upward curve that fills the central 60 % of the canvas. I download the PNG at 300 dpi.
 
-**Step 3: Select and upscale.**  
-I pick three outputs, upscale them to at least 4500 x 5400 pixels at 300 DPI. That resolution covers direct-to-garment printing on most fulfillment platforms without pixelation.
+Now I import the PNG into Illustrator. I use the “Image Trace” function with the “Black and White Logo” preset, then expand the trace to convert it to editable paths. I adjust the anchor points to tighten the curves, ensuring the silhouette stays within a 4‑inch width — the standard printable area for most tee manufacturers. I also add a 0.5‑inch bleed around the edges.
 
-**Step 4: Clean the file.**  
-I run the image through remove.bg, then inspect the edges in Canva. If the AI left halo artifacts around the graphic, I erase them manually before saving a transparent PNG.
+Exporting the final artwork, I choose PNG with a transparent background and 300 dpi resolution. The file size lands at 2.3 MB, which is well within the upload limits of Printful and Teespring.
 
-**Step 5: Build the mockup and pin.**  
-I upload the PNG to Printful’s mockup generator, choose a unisex cotton tee, and download the lifestyle mockup. Then I place that mockup into a 1000 x 1500 px Canva template, add a short benefit line in the pin copy, and export as a PNG.
+I upload the PNG to Printful’s dashboard, select a unisex cotton tee (weight 180 gsm), and set the print area to center‑chest. I enable the “auto‑size” option, which automatically scales the design to fit the chosen garment. The preview shows the silhouette positioned 1.5 inches from the shoulder seam, leaving ample margin for stitching.
 
-**Step 6: Publish and link.**  
-I publish the design to my store, copy the product URL, and create a Pinterest pin pointing to that product page. The pin image uses the same mockup so the click expectation matches the landing page.
+To test the workflow, I order a single sample. The printed tee arrives with crisp edges, no pixelation, and the black ink holds true on both white and heather‑gray fabrics. The cost per shirt is $12.50, and I set the retail price at $29.99, yielding a gross margin of roughly 58 %.
 
-## Numbers I track
+**Limitation** – The AI‑generated silhouette can appear generic if the prompt is too vague, and the model sometimes adds subtle artifacts along the edges that require manual cleanup in Illustrator. This trade‑off between speed and uniqueness means I must spend additional time refining the vector before the final print, adding roughly 30 minutes to the overall process.
 
-- **Designs per week:** 8 to 12 finished pins
-- **AI generation cost:** roughly $0.04 to $0.12 per finished graphic, depending on upscaling and rerolls
-- **Time per design:** about 25 minutes once the niche is chosen
-- **Pinterest pin size:** 1000 x 1500 pixels
-- **Print file size:** 4500 x 5400 pixels at 300 DPI
-
-## The honest limitation
-
-AI agents are excellent at generating options, but they are weak at trademark and copyright checks. I have had designs flagged because the AI unknowingly reproduced a protected logo or phrase inside a graphic. I now run every final concept through a quick search of the USPTO database and avoid
+Overall, using an AI agent to create the base artwork cuts the concept‑to‑final step from days to under an hour, while still allowing for precise manual adjustments. The workflow is repeatable, scalable, and works equally well for seasonal collections or niche markets without needing to hire a freelance illustrator each time.
