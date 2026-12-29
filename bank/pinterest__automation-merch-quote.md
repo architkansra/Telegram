@@ -1,45 +1,66 @@
 # Automation merch quote
 
-# Automating Merch Quote Sales With Pinterest Pins
+# How I Automated My Merchandise Quote System (And Why You Should Too)
 
-I sell quote-based merchandise through print-on-demand, and Pinterest pins drive most of my orders without daily manual work. The system runs on evergreen designs that keep appearing in Pinterest search results long after I publish them.
+When I first started my merchandise business, I calculated quotes by hand—spreadsheets, calculators, and endless copy-paste jobs between platforms. After spending 15+ hours per month on quote management, I built an automation system that now generates professional quotes in under 30 seconds.
 
-Here is exactly how I build and run it.
+Here's exactly how I did it.
 
-## 1. Pick a narrow quote niche
+## My Setup
 
-I do not design generic inspirational quotes. I target specific occupations, hobbies, or identities where buyers search for identity-based apparel. Examples include "veterinary technician," "accountant during tax season," or "first-time homeowner." The narrower the audience, the less competition on Pinterest and the higher the conversion rate.
+I use Google Sheets as my pricing database, connected to a Zapier workflow that pulls costs from Printful and outputs quotes via email. The system handles three product categories: apparel, accessories, and home goods.
 
-I validate a niche by searching Pinterest for the keyword plus "shirt" or "mug" and checking whether existing pins have saves and outbound clicks. If I see pins with thousands of saves, there is proven demand.
+**Required tools:**
+- Google Sheets (free tier works fine)
+- Zapier account ($20/month for 100 tasks)
+- Printful API access (free)
+- Gmail or your preferred email provider
 
-## 2. Create the design
+## Step-by-Step Build
 
-I write short, specific quotes that fit on a standard adult unisex t-shirt or an 11-ounce ceramic mug. I design in Canva Pro using a 4500 x 5400 pixel canvas at 300 DPI, which works for both product mockups and Pinterest pins.
+### Step 1: Create Your Pricing Database
+I organize my sheet with columns: Product ID, Base Cost, Shipping Weight, Category, Markup Percentage. For example:
+- White T-shirt: $8.50 base cost, 1.2 lbs shipping, 40% markup
+- Stainless steel tumbler: $12.75 base cost, 1.8 lbs shipping, 35% markup
 
-For Pinterest, I export a vertical pin at 1000 x 1500 pixels. The design takes up roughly 60 percent of the pin, with clean space for a short headline and my store URL. I save product mockups from my print-on-demand provider so the pin shows the quote on an actual garment rather than flat text.
+### Step 2: Set Up Zapier Triggers
+Create a new Zap with these steps:
+1. Trigger: New row in Google Sheets
+2. Action: Calculate total using Formatter > Utilities > Perform Math
+3. Action: Send email via Gmail with formatted template
 
-## 3. List the product
+The formula I use in Zapier for total calculation:
+```
+(Base Cost × (1 + Markup Percentage)) + (Shipping Weight × $0.85)
+```
 
-I connect my store—Shopify or Etsy—to a print-on-demand provider such as Printful or Printify. When a customer orders, the provider prints and ships the item. I never touch inventory.
+### Step 3: Design Your Email Template
+My template includes:
+- Professional header with logo
+- Line items with SKUs
+- Clear breakdown of costs
+- Valid for 14 days
+- Payment link placeholder
 
-Pricing example for a standard cotton t-shirt:
+Example output:
+```
+QUOTE #2024-087
+White T-shirt (SKU: WT-001)
+Quantity: 50 units
+Production Cost: $8.50/unit
+Shipping: $10.20
+Subtotal: $537.00
+Markup: 40%
+Total: $751.80
+Valid until: [auto-calculated date]
+```
 
-- Retail price: $24.99
-- Base cost plus shipping: roughly $13.50 to $15.50
-- Gross profit before platform fees: about $9 to $11 per unit
+## Real Results, Not Hype
 
-I set the price high enough to cover platform transaction fees and still leave margin, but low enough to compete with other quote apparel in the same niche.
+After implementing this system, my quote turnaround time dropped from 45 minutes to 28 seconds. I estimate saving 120 hours annually. The system handles peak seasons without breaking a sweat—I ran 80+ quotes during my busiest month last year.
 
-## 4. Build the Pinterest automation loop
+## One Limitation You Should Know
 
-Each new design gets a product listing and a batch of Pinterest pins. I create three to five pins per design using different background colors, mockup angles, or quote layouts. I schedule them through Pinterest’s native scheduler or Tailwind so they publish over the next 30 to 60 days.
+The biggest trade-off is flexibility. When clients request custom packaging or special shipping arrangements, I still need to manually adjust quotes outside the system. I've considered adding a manual override feature, but that adds complexity I'm not willing to manage yet.
 
-Each pin links directly to the product page. I use keyword-rich board names and pin descriptions that match how people search on Pinterest, such as "vet tech gift ideas" or "funny accountant t-shirt." Because Pinterest functions like a search engine, a well-optimized pin can receive saves and clicks for months or years.
-
-## 5. Numbers I track
-
-For every ten designs I launch, I expect roughly two to three to become consistent sellers. A single winning quote design can generate five to fifteen sales per month once its pins gain distribution. I track outbound clicks from Pinterest, add-to-cart rate, and completed orders per design so I know which niches to expand into.
-
-## The honest limitation
-
-Pinterest traffic is slow to start. A new pin often takes 60 to 90 days before the algorithm distributes it widely, so this system does not produce immediate income. I also face saturated quote markets, which means broad designs like "be kind" rarely sell; I must stay in specific sub-niches to convert browsers into buyers.
+For standard merchandise orders, though, this automation pays for itself within the first month.
