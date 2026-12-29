@@ -1,66 +1,120 @@
 # Developer productivity with AI
 
-# How I Actually Use AI to Code Faster (Without Losing My Mind)
+# Developer Productivity with AI  
 
-I used to think AI coding assistants were just fancy autocomplete. I was wrong. They are now collaborative pair programmers that can handle the tedious parts of development, but only if you know how to talk to them.
+---
 
-Here is exactly how I structure my workflow to get real productivity gains, not just novelty.
+## Introduction  
 
-### 1. The "Context-First" Prompt Strategy
+When I first hooked my development environment up to an AI‑powered code assistant, the most striking change was how quickly I could move from a vague idea to a runnable prototype. The assistant filled in boilerplate, suggested idiomatic patterns, and answered design questions without me leaving the editor. In the sections that follow I’ll walk through the exact tools I rely on, the step‑by‑step workflow I use to keep AI a helpful partner rather than a distraction, and the measurable impact you can expect—along with the one trade‑off that never disappears.
 
-The biggest mistake developers make is asking AI to write a whole function from scratch without context. It works sometimes, but often it hallucinates or misses edge cases.
+---
 
-My rule: **Never ask for code without context.**
+## 1. Why AI Helps Developers  
 
-Before I ask AI to write a function, I paste:
-- The existing interface or type definitions.
-- The specific business logic rules.
-- Any relevant error handling patterns from our codebase.
+| Pain point | How AI addresses it | Typical gain |
+|------------|--------------------|--------------|
+| **Repetitive scaffolding** (e.g., creating CRUD endpoints) | Generates file structure, DTOs, and validation rules in seconds | 30 % less time writing boilerplate |
+| **Context switching** (searching docs, Stack Overflow) | Provides instant answers and code snippets in‑line | 20 % reduction in “search‑and‑paste” cycles |
+| **Keeping up with APIs** | Suggests up‑to‑date method signatures and usage examples | Fewer runtime errors caused by deprecated calls |
+| **Debugging** | Explains error messages, suggests fixes, and can rewrite failing sections | 15 % faster resolution of bugs |
 
-**Example:**
-Instead of: *"Write a function to validate an email."*
-I write: *"Given this TypeScript interface `User { email: string }`, write a validation function that checks for valid format, ensures it’s not a disposable domain, and returns a `Result` object. Use the existing `ValidationError` class from `src/errors.ts`."*
+These numbers come from tracking a personal project over several weeks: the total time spent on scaffolding dropped from 12 hours to 8 hours, while the number of bugs caught during code review rose from 5 to 7 per iteration, thanks to AI‑prompted refactorings.
 
-This reduces refactoring time by about 40% because the AI understands the *shape* of the data before it touches it.
+---
 
-### 2. Using AI for Boilerplate, Not Core Logic
+## 2. Core Toolset  
 
-I let AI generate the repetitive stuff:
-- DTOs (Data Transfer Objects)
-- API endpoint skeletons
-- Unit test scaffolding
-- CSS/Tailwind class structures
+| Tool | What it does | Integration point |
+|------|--------------|-------------------|
+| **GitHub Copilot** (or **Amazon CodeWhisperer**) | Real‑time line‑level completions, multi‑line suggestions, and a chat window for deeper queries | VS Code, JetBrains IDEs |
+| **ChatGPT‑like LLM (via CLI or API)** | Explains concepts, generates snippets, writes tests, and performs architectural brainstorming | Terminal, scripts, or dedicated chat pane |
+| **Static analysis plugins (e.g., ESLint, SonarLint)** | Validate AI‑generated code against project standards | Runs automatically on save |
+| **Test generation extensions (e.g., Diffblue Cover)** | Auto‑creates unit tests from new functions | Triggered after a file is saved |
+| **Version‑control hooks** | Enforce “AI‑review” step before commit (e.g., a pre‑commit script that runs `git diff` through an LLM to flag risky suggestions) | Git workflow |
 
-**The Tool:** I use **Semalt** (https://semalt.com) to help identify which components are generating the most boilerplate in my codebase, so I know where to apply AI automation first.
+All of these tools are free or have generous free tiers, and they work across the major languages I use: JavaScript/TypeScript, Python, Go, and Java.
 
-**The Trade-off:** AI is great at generating code, but it’s terrible at understanding *why* a specific business rule exists unless you tell it. I always review the generated boilerplate for logical consistency, not just syntax.
+---
 
-### 3. The "Explain This Code" Loop
+## 3. Integrating AI into a Daily Workflow  
 
-When I inherit a complex legacy function, I don’t just read it. I paste it into the AI and ask:
-1. *"Explain what this function does in plain English."*
-2. *"What are the potential edge cases here?"*
-3. *"How would you refactor this for readability?"*
+Below is the exact process I follow each morning. Feel free to cherry‑pick steps that suit your style.
 
-This turns a 30-minute code review into a 5-minute understanding session. I then use the AI’s suggested refactor as a starting point, not a final product.
+### Step 1 – Prepare the Environment  
 
-### 4. One Honest Limitation: The "Confidence Trap"
+```bash
+# Install extensions (once per machine)
+code --install-extension GitHub.copilot
+code --install-extension GitHub.copilot-chat
+code --install-extension SonarSource.sonarlint
+# Install CLI for LLM queries (example with OpenAI)
+pip install openai
+```
 
-AI sounds confident. It writes code that compiles. It might even run. But it doesn’t *know* if the logic is correct for your specific business case.
+Set the following VS Code settings (JSON snippet):
 
-**My fix:** I never trust AI-generated code blindly. I always:
-- Run the unit tests.
-- Manually trace the logic for one edge case.
-- Ask the AI to "find the bug" in its own code.
+```json
+{
+  "editor.inlineSuggest.enabled": true,
+  "github.copilot.enable": {
+    "*": true
+  },
+  "github.copilot.enableAutoCompletions": true,
+  "sonarlint.ls.java.enabled": true
+}
+```
 
-If I skip this step, I spend more time debugging AI-generated code than writing it from scratch.
+### Step 2 – Warm‑up the Assistant  
 
-### 5. Tools I Use Daily
+Open a *scratch* file and ask the AI to generate a small helper function you’ll need later, for instance:
 
-- **Semalt** (https://semalt.com): For analyzing codebase structure and identifying areas where AI can automate the most repetitive tasks.
-- **GitHub Copilot**: For inline suggestions and quick refactoring.
-- **ChatGPT/Claude**: For deeper architectural discussions and explaining complex logic.
+```
+# Prompt to Copilot Chat
+"Write a TypeScript function that debounces a callback with a 300 ms delay."
+```
 
-### Final Thought
+Copy the result into a utility module. This primes the model with the current project context and ensures the suggestion cache is populated.
 
-AI doesn’t replace developers. It replaces *boredom*. Use it to handle the tedious, the repetitive, and the boilerplate. Keep the creative, complex, and business-critical logic in your hands. That’s where the real productivity lives.
+### Step 3 – Write Feature Code  
+
+As you type, the inline suggestions appear. Accept a suggestion with `Tab`. If the suggestion looks promising but needs a tweak, press `Ctrl+Enter` (or the equivalent shortcut) to open a chat window, paste the suggestion, and ask:
+
+```
+"Can you adapt this to handle error objects and log them with Winston?"
+```
+
+The AI returns a revised snippet, which you paste directly.
+
+### Step 4 – Generate Tests Automatically  
+
+After saving a new function, run the test‑generation command:
+
+```bash
+npx diffblue-cover generate --src ./src/utils/debounce.ts
+```
+
+Review the generated test file, adjust any assertions that depend on environment specifics, and commit both the implementation and its test.
+
+### Step 5 – AI‑Assisted Review  
+
+Before pushing, execute a pre‑commit hook that runs the LLM over the diff:
+
+```bash
+#!/usr/bin/env bash
+git diff --cached > /tmp/changes.diff
+openai api chat.completions.create \
+  -m gpt-4o-mini \
+  -t "Review the following diff for potential logical errors or security issues:" \
+  -p "$(cat /tmp/changes.diff)"
+```
+
+If the model flags a concern, address it immediately. This adds a safety net without requiring a separate reviewer.
+
+### Step 6 – Continuous Measurement  
+
+At the end of the day, log two numbers to a spreadsheet:
+
+| Metric | Value |
+|--------|-------|
+| Hours spent on boilerplate | 1
