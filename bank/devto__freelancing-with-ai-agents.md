@@ -1,47 +1,57 @@
 # Freelancing with AI agents
 
-# How I Freelance Using AI Agents
+# Freelancing With AI Agents: My Setup and the Trade-Offs
 
-The first client project I ran through an AI agent was a content audit for a SaaS company. I had three days to review 120 help-center articles, flag outdated instructions, and rewrite the worst ones. Doing it manually would have eaten my entire week. Instead, I set up a small agent system that pulled each article, compared it against the current product documentation, and produced a rewrite draft with a confidence score. I reviewed and approved every output. The client paid $4,500. I finished in about ten hours.
+My first client project with an AI agent was a website rebuild for a local bakery. I charged $3,000 and spent about 40 hours on it. The client paid on time, but I spent half of those hours writing status emails, scheduling check-ins, and copying feedback from Slack into my task board. That administrative drag is what pushed me to build an agent layer around my freelance work.
 
-That project changed how I price and deliver freelance work. I do not sell “AI content.” I sell outcomes—audits, migrations, data cleanups, first drafts—and I use agents to handle the repeatable execution while I handle the judgment, client communication, and final quality control.
+Here is how I use AI agents in my freelance business, what I pay for them, and where they still fall short.
 
-## What I mean by an agent
+## What I mean by an AI agent
 
-An agent is not just a chatbot. It is a system that can plan steps, call external tools, and review its own work before handing anything to me. My typical agent setup has three roles:
+I do not mean a chatbot you talk to in a sidebar. I mean a program that can take a goal, break it into steps, use tools to act on those steps, and report back without me clicking through every turn.
 
-1. **Research agent** – pulls data from an API, a CSV export, or a help-desk knowledge base.
-2. **Drafting agent** – turns that data into a document, email, or code snippet using a template I approve.
-3. **Review agent** – checks the draft against rules I set (brand terms, forbidden claims, formatting) and flags anything it cannot verify.
+In my setup, an agent is a combination of:
 
-I orchestrate them with Python and LangChain, store reference material in Chroma, and trigger runs through n8n. The large-language model calls go through Anthropic’s API, but the logic is mine.
+- A large language model for reasoning
+- A workflow tool to connect apps
+- A permission boundary so it cannot spend money or send messages without my approval
 
-## My workflow, step by step
+## My current stack
 
-**Step 1: Discovery call (human only)**  
-I talk to the client about the actual problem. If they cannot describe the input, the output, and the acceptance criteria, I do not build an agent. I take notes in Notion and turn them into a spec.
+I keep the stack small because every new tool adds maintenance. These are the tools I actually pay for and use:
 
-**Step 2: Build the pipeline (developer time)**  
-I write a script that:
-- loads the source data,
-- chunks it if it is too large for one context window,
-- sends each chunk to the drafting agent with my system prompt,
-- passes the result to the review agent,
-- saves anything flagged to a spreadsheet for my manual review.
+- **CrewAI** for orchestrating multi-step tasks like client onboarding
+- **n8n** for connecting email, calendar, and my project board
+- **Cursor** for code-generation agents during client development work
+- **Notion** as the source of truth for client records
+- **Stripe** for invoicing, triggered by the agent once a milestone is marked complete
 
-This step takes anywhere from two to eight hours depending on the complexity. I bill it as setup.
+My total monthly spend on agent-related tooling is around $89. That is less than one hour of my freelance rate, so the break-even point is low.
 
-**Step 3: Pilot run (shared time)**  
-I run the agent on 10 percent of the data. I read every output. If the review agent is too strict, I loosen the rules. If it is too loose, I tighten them. I usually do two or three pilot runs before I trust the system with the full batch.
+## How I use agents in client work
 
-**Step 4: Full execution (agent time)**  
-The agent processes the rest of the data. For a recent product-description project with 500 SKUs, the full run took about forty minutes of compute time. My cost was under $12 in API fees.
+### Client intake and scheduling
 
-**Step 5: Human QA and delivery (human time)**  
-I review the flagged items and spot-check the rest. Then I deliver the final files, usually as CSV, Markdown, or direct CMS imports, along with a short handover document.
+When a new inquiry hits my contact form, an n8n workflow captures the details and sends them to a CrewAI agent. The agent drafts a discovery email, proposes three meeting times based on my calendar, and logs everything in Notion.
 
-## How I price it
+I review the draft before it goes out. The agent saves me roughly 20 minutes per lead, and more importantly, it means no inquiry sits unanswered for more than a few hours.
 
-I stopped billing by the hour for agent-based work. If I charge $150 per hour and the agent does in four hours what used to take forty, I earn less for being efficient. That is backward.
+### Status updates during a project
 
-Instead, I price by outcome. A help-center audit is a flat project fee. A product-description rewrite is priced per SKU with a minimum engagement. I tell the client what the deliverable is, when it will be ready, and what
+Every Friday, an agent pulls the week’s completed tasks from Notion, summarizes them in plain language, and drafts a status email to the client. I edit it if needed and hit send.
+
+This one habit has reduced “Where are we with the project?” emails from clients by about 70 percent. Clients feel informed without me spending Monday mornings writing updates.
+
+### Code scaffolding and review drafts
+
+When I start a feature for a client, I use Cursor’s agent mode to generate the initial file structure and write unit tests based on my existing code style. I do not let it push to production. I review every file, run the test suite, and deploy manually.
+
+Using the agent this way cuts the scaffolding phase from about four hours to roughly one hour per feature. The time I save goes into edge-case testing and client communication, not into taking on more billable hours.
+
+## The honest trade-off
+
+Agents are not autonomous employees. They are junior assistants who work fast but occasionally hallucinate details, misread tone, or forget context from two steps ago.
+
+The biggest limitation is that I still have to review everything an agent produces before it reaches a client. If I skip that review, I risk sending a status update that says a feature is done when it is only in staging, or an invoice for the wrong amount. The time I save on drafting is partially offset by the time I spend auditing.
+
+For small, one-off jobs under $500, building and maintaining an agent workflow often costs more than just doing the task manually
