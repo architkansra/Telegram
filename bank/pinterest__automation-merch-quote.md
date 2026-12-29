@@ -1,30 +1,31 @@
 # Automation merch quote
 
-# How I Automate Quote Merch Pins for Passive Sales
+# How I Automate Quote Merch Pins for Pinterest
 
-I sell quote-based merchandise through Pinterest, and I do not design every pin by hand. After losing weekends to manual uploads, I built a repeatable system that turns one quote into a full product listing and a batch of Pinterest pins. The setup runs on autopilot once the template is locked in.
+I design Pinterest pins that sell quote-based merchandise. For a long time, I made every pin one by one: open Canva, paste a quote, pick a font, upload a mockup, download, repeat. It worked, but I could not keep up with my catalog. I built an automated batch system that turns a spreadsheet of quotes into ready-to-publish Pinterest pins in one afternoon.
 
-## The workflow I use
+Here is the exact workflow I use.
 
-**1. Quote library**  
-I keep a spreadsheet of 300 to 500 quotes split by niche: fitness, writing, parenting, and minimalism. Each row has the quote text, author attribution, and a category tag. I only use quotes in the public domain or ones I write myself to avoid copyright strikes.
+## 1. Write the quotes in a spreadsheet
 
-**2. Master design template**  
-I build one master layout in Canva at 1000 by 1500 pixels, which is the standard vertical Pinterest pin ratio. The template has two text boxes: one for the quote and one for the author name. I lock the background, font pairing, and color palette so every output looks consistent.
+I keep a Google Sheet with three columns: quote, author, and product link. For one batch, I aim for 50 quotes. They all fit a single theme, such as minimalist kitchen quotes or gym motivation quotes. Keeping the theme tight means one design template works for every row without looking random.
 
-**3. Bulk design generation**  
-Using Canva’s Bulk Create feature, I upload the spreadsheet and map the columns to the text boxes. The tool generates 50 unique designs in under twenty minutes. I export them as PNG files and immediately create matching product mockups for t-shirts, tote bags, and posters using the same quote layout.
+## 2. Build one master template
 
-**4. Print-on-demand connection**  
-I push the designs to a print-on-demand provider such as Printful or Printify. When a customer buys through my shop, the order prints and ships automatically. I do not hold inventory. I price each shirt so the profit lands between eight and twelve dollars after production and shipping costs.
+I open Canva Pro and create a design at 1000 by 1500 pixels, which is the standard vertical Pinterest ratio. I set the background, choose two fonts, and place a product mockup frame where the merch will show. I leave one large text box for the quote and a smaller one for the attribution. Everything else stays fixed across the batch.
 
-**5. Pin batching and scheduling**  
-I upload three to five pins per product. One pin shows the quote on a plain background, one shows the mockup on a model, and one is a close-up detail shot. I schedule them in batches of thirty using Pinterest’s native scheduler or Tailwind, spacing them across different days so the same design does not cluster together.
+## 3. Connect the data with Bulk Create
 
-## What the numbers look like
+Canva’s Bulk Create tool lets me upload the Google Sheet and map the quote column to the quote text box, the author column to the attribution box, and the product link column to a hidden note I keep for reference. I click generate, and Canva produces 50 unique designs from the same template. The whole merge takes under ten minutes.
 
-Once the template exists, adding a new quote takes about ten minutes from spreadsheet to scheduled pins. I typically launch twenty to thirty pins per week. A single evergreen pin can keep driving traffic for months, which means the work I do today compounds instead of expiring after twenty-four hours.
+## 4. Review and export
 
-## The honest trade-off
+I scroll through the generated set and fix any quotes that wrap awkwardly or collide with the mockup frame. I export the final pins as PNG files at 2x resolution so they stay sharp on mobile feeds. A full batch of 50 pins takes me about two hours from sheet to export, compared to the ten to fifteen hours it used to take when I designed them individually.
 
-The limitation is sameness. Because the system relies on templates and bulk generation, the output can start to look repetitive if I am not careful. I solve this by rotating color schemes every month and by retiring quotes once I see too many similar pins in the same niche feed. Automation handles the volume, but curation still requires a human eye.
+## 5. Publish with product context
+
+When I upload each pin to Pinterest, I use the product link from the sheet as the destination URL. The pin description includes the quote and a short call to action, such as "Shop this design." Because the visual already matches the product niche, the click-through rate stays higher than when I used generic quote backgrounds.
+
+## The trade-off
+
+The biggest limitation is sameness. Because every pin in a batch shares the same layout, they can look repetitive on a profile grid. I solve this by rotating templates every few batches and manually redesigning the top-performing quotes after they gain traction, rather than automating everything indefinitely.
