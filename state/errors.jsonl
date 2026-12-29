@@ -1,6 +1,3 @@
-{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-28T00:02:20Z"}
-{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-28T00:02:42Z"}
-{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-28T00:05:57Z"}
 {"type": "error", "work": "brain", "detail": "dream: HTTP 404", "heal": "", "ts": "2026-12-28T00:09:34Z"}
 {"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-28T00:11:04Z"}
 {"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: How to launch a micro‑subscription AI art generator on Etsy ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T00:11:29Z"}
@@ -398,3 +395,6 @@
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-29T02:30:34Z"}
 {"type": "error", "work": "brain", "detail": "github_models: JSONDecodeError", "heal": "", "ts": "2026-12-29T02:30:34Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: AI’s Impact on Jobs Is Becoming Clearer - WSJ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-29T02:32:48Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:HTTP429;inkling-2-sma", "heal": "", "ts": "2026-12-29T03:04:18Z"}
+{"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-29T03:04:18Z"}
+{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: AI models boost early warning of grasshopper plagues - Phys.) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-29T03:04:39Z"}
