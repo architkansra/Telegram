@@ -1,164 +1,41 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: A Practical Playbook  
+# How I Use AI Agents to Handle Freelance Client Work
 
-*By a freelancer who’s been swapping notebook scribbles for code‑driven assistants for years.*
+I run a solo freelance business writing technical documentation and cleaning messy datasets. Most of my revenue comes from repeat clients who need the same type of deliverable on a regular schedule. I used to do every draft manually. Now I delegate the repetitive parts to AI agents.
 
----
+## My agent stack
 
-## Why an AI Agent Can Be Your Best Partner
+I use four tools in a fixed pipeline:
 
-When you’re juggling client calls, proposal drafts, and delivery deadlines, any extra bandwidth feels like a win. An AI agent isn’t a magic “do‑everything” bot; it’s a programmable teammate that can:
+- **Typeform** to collect client briefs
+- **n8n** to orchestrate the workflow
+- **OpenAI API** for reasoning and drafting
+- **Google Docs** for final delivery and version history
 
-| Task | What an AI agent can do | Typical impact |
-|------|------------------------|----------------|
-| Research | Summarize articles, pull stats, generate outlines | Cut research time by ~30 % |
-| Writing | Draft blog posts, write copy, generate code comments | Reduce first‑draft effort by ~40 % |
-| Project management | Auto‑populate task boards, send status updates | Trim admin overhead by ~25 % |
-| Testing & QA | Generate unit tests, spot common bugs | Increase test coverage by 15 % |
+I also connect a Slack channel to n8n so I get notified when an agent finishes a draft or hits an error.
 
-The numbers aren’t miracles, but they add up. Over a month, an agent that saves you 2‑3 hours per project can translate into an extra billable day.
+## The workflow step by step
 
----
+1. **Brief capture.** The client submits a Typeform with the topic, target word count, tone, and any reference URLs. Each submission triggers an n8n workflow.
+2. **Research pass.** An agent pulls the reference URLs, summarizes key points, and saves them to a Google Doc. I set a hard limit of three sources per brief to prevent scope creep.
+3. **Outline generation.** A second agent produces a five-section outline based on the research summary. The outline gets posted to my Slack channel for approval.
+4. **Draft writing.** Once I approve the outline, a third agent writes the first draft. I instruct it to output Markdown and avoid inventing statistics.
+5. **Human QA.** I read the full draft, fix hallucinations, and adjust the voice. I never send client work without reading it first.
+6. **Delivery.** I copy the final text into a Google Doc, share it with the client, and archive the n8n execution log.
 
-## Building Your First AI Agent – Step by Step
+## Numbers that matter
 
-Below is a concrete workflow that I use for most client engagements. Feel free to copy, tweak, or replace tools as you see fit.
+Before agents, a standard 1,200-word technical article took me about five hours: one hour of research, one hour of outlining, and three hours of drafting. With the agent pipeline, I spend roughly 90 minutes total—mostly on QA and formatting. I charge $150 per article, so my effective hourly rate moved from $30 to $100. I can comfortably handle four clients on the same cycle without missing deadlines.
 
-### 1. Define the Agent’s Scope
+API costs run about $1.20 to $2.00 per article depending on length, which I treat as a cost of goods sold rather than overhead.
 
-Start with a single, well‑bounded responsibility.  
-*Example*: “Create a research‑summary assistant for tech blog posts.”
+## The honest trade-off
 
-Write a short spec:
+Agents hallucinate. They will invent case studies, misattribute quotes, and cite URLs that do not exist. The time I save on drafting is partially offset by mandatory fact-checking. I treat every agent output as an untrusted first draft, not a finished product. If I skip the QA step, I risk delivering incorrect information to a client, which damages trust faster than any speed gain repairs.
 
-```markdown
-**Name**: BlogScout  
-**Goal**: Produce a 500‑word summary of the latest AI research papers.  
-**Inputs**: List of URLs or arXiv IDs.  
-**Outputs**: Markdown file with bullet‑pointed key takeaways and citations.  
-**Constraints**: No more than 5 sources per request; avoid copyrighted excerpts.
-```
+## Pricing and positioning
 
-### 2. Choose the Engine
+I do not tell clients I use agents unless they ask. I sell outcomes and deadlines, not methodology. When a client requests rush delivery, the agent pipeline lets me say yes without doubling my workload. For one-off projects with highly specialized subject matter, I still work manually because building a custom agent prompt takes longer than writing the piece myself.
 
-I prefer the OpenAI `gpt-4o-mini` model for cost‑efficiency when the task is straightforward summarization. For more reasoning‑heavy tasks, I bump up to `gpt-4-turbo`. The API keys can be stored securely in a `.env` file:
-
-```bash
-# .env
-OPENAI_API_KEY=sk-xxxxxx
-```
-
-### 3. Wire It Up with LangChain
-
-LangChain gives you a clean abstraction for chaining prompts, tools, and memory. Install it once:
-
-```bash
-pip install langchain openai python-dotenv
-```
-
-A minimal agent looks like this:
-
-```python
-import os
-from langchain import LLMChain, PromptTemplate
-from langchain.llms import OpenAI
-from dotenv import load_dotenv
-
-load_dotenv()
-llm = OpenAI(model="gpt-4o-mini", temperature=0.2)
-
-prompt = PromptTemplate(
-    input_variables=["urls"],
-    template="""
-    Summarize the main contributions of each paper at the following URLs.
-    Provide a concise 3‑sentence bullet for each, and include a proper citation.
-    URLs: {urls}
-    """
-)
-
-chain = LLMChain(llm=llm, prompt=prompt)
-
-def summarize(urls: str) -> str:
-    return chain.run(urls=urls)
-
-# Example usage
-print(summarize("https://arxiv.org/abs/2305.12345, https://arxiv.org/abs/2307.54321"))
-```
-
-### 4. Connect to Your Workspace
-
-I keep client deliverables in Notion, so I set up a Zapier webhook that triggers the script when I add a new “Research Request” page. The flow:
-
-1. **Trigger** – New page with tag `#research`.  
-2. **Action** – Zapier calls a small Flask endpoint that runs `summarize()`.  
-3. **Result** – The markdown output is written back into the same Notion page.
-
-No‑code platforms like Zapier or Make.com make this glue painless, and you can replace them with a custom cron job if you prefer full control.
-
-### 5. Add Memory (Optional)
-
-If you want the agent to remember past requests (e.g., to avoid summarizing the same paper twice), plug in a vector store:
-
-```bash
-pip install chromadb
-```
-
-```python
-from langchain.vectorstores import Chroma
-from langchain.embeddings import OpenAIEmbeddings
-
-embeddings = OpenAIEmbeddings()
-vectorstore = Chroma(collection_name="paper_summaries", embedding_function=embeddings)
-
-def is_duplicate(url):
-    # Very simple check: compare URL embeddings
-    query_vec = embeddings.embed_query(url)
-    results = vectorstore.similarity_search_by_vector(query_vec, k=1)
-    return len(results) > 0
-
-def summarize_if_new(urls):
-    new_urls = [u for u in urls.split(",") if not is_duplicate(u.strip())]
-    if not new_urls:
-        return "All URLs already summarized."
-    summary = summarize(",".join(new_urls))
-    # Store each URL for future duplicate detection
-    for u in new_urls:
-        vectorstore.add_texts([u])
-    return summary
-```
-
-Now the agent politely says “I’ve already covered that” instead of spitting duplicate content.
-
-### 6. Test, Iterate, and Document
-
-Run a handful of test requests. Keep a **README** for the agent that includes:
-
-- Usage example
-- Expected input format
-- Known failure modes
-- Cost estimate (e.g., ~`$0.0005` per request with `gpt-4o-mini`)
-
-Documenting early saves you from scrambling when a client asks, “Why did the summary miss X?”
-
----
-
-## Scaling Up: Multiple Agents in One Workflow
-
-Once you have a reliable summarizer, you can layer additional agents:
-
-1. **Idea Generator** – Takes a client brief and spits out 5 possible article angles.  
-2. **Outline Builder** – Uses the generated ideas to produce a structured outline.  
-3. **Draft Writer** – Expands each outline point into full paragraphs.  
-4. **Editor Bot** – Runs a style‑check prompt and flags passive voice.
-
-Each agent can be a separate LangChain chain, and you orchestrate them with a simple orchestrator script or with a tool like **Temporal** for more robust job handling.
-
----
-
-## Pricing Your AI‑Boosted Services
-
-Because the AI component has a marginal cost, you can price more competitively while maintaining margins. A straightforward model:
-
-| Service | Base Rate | AI‑boosted surcharge |
-|---------|-----------
+If you freelance in a repeatable niche—copywriting, data entry, basic coding tasks, transcript cleanup—an agent pipeline can protect your margins. Just budget time for quality control, and never let an agent send work to a client on its own.
