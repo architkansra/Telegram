@@ -1,38 +1,25 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+**Freelancing with AI Agents: A Workflow That Lasts**
 
-I have been offering AI‑driven services on freelance platforms for many years. My work revolves around building custom agents that handle tasks such as data extraction, report generation, and code assistance.
+I started bringing AI agents into my freelance practice about five years ago, looking for a way to take on more clients without burning out on the repetitive parts of each project. What began as occasional use of a text generator became a structured system of agents handling research, drafting, code scaffolding, and data cleanup—freeing me to focus on strategy, client communication, and the creative work that actually requires a human touch.
 
-## Choosing the Model  
-I start by selecting a model that balances capability and cost. I typically use OpenAI’s GPT‑4 API for high‑quality reasoning, and Anthropic’s Claude 3 for tasks that benefit from a more concise style. For retrieval‑augmented workflows, I integrate LangChain to chain prompts and external tools.
+### The setup I still use today
 
-## Building the Agent Pipeline  
-1. **Define the scope** – I write a one‑sentence description of the task (e.g., “summarize a 10‑page PDF report”).  
-2. **Create a prompt template** – I use a few‑shot example set of 3–5 inputs and outputs, stored in a JSON file.  
-3. **Chain the components** – With LangChain I connect the LLM to a PDF parser, a vector store (Pinecone), and a summarizer function.  
-4. **Test locally** – I run the script on a 50‑page document; the average latency stays under 2 seconds and the output matches the reference summary 96 % of the time.  
+1. **Identify the bottleneck.** I list the tasks that eat the most time per project—usually research, outline generation, or initial code structure. Those are the first places an agent can step in.
 
-## Setting Up the Service Offering  
-- **Pricing model** – I charge $50 per hour of client‑facing work, plus a $10 flat fee for each 1,000 tokens processed by the API.  
-- **Contract terms** – I limit each project to a maximum of 5,000 processed tokens to keep costs predictable for the client.  
-- **Delivery** – The final artifact (e.g., a Markdown summary) is pushed to a GitHub repository and emailed to the client.  
+2. **Choose agents by capability, not hype.** I look for tools that excel at specific categories: a coding partner that reads my repository context and suggests functions without hallucinating imports, a research agent that pulls and summarizes sources from open databases, and a formatting agent that converts raw notes into client-ready documents. I’ve settled on a combination that lets me swap one out if the landscape shifts, without reworking my entire workflow.
 
-## Workflow and Time Management  
-I allocate roughly 5 hours per week to maintain the agent: 2 hours for prompt tweaking, 1 hour for monitoring API usage, and 2 hours for client communication and invoicing. The remaining time is spent acquiring new clients through platform profiles and direct outreach.
+3. **Build prompt libraries once.** Instead of writing new instructions for every job, I create a set of reusable prompt templates: one for “turn these bullet points into a client-ready draft,” another for “refactor this code for readability,” and a third for “summarize this article into three takeaways.” I store them in a simple markdown file that travels with me from project to project.
 
-## Tools I Rely On  
-- **OpenAI GPT‑4 API** – primary language model  
-- **Anthropic Claude 3** – secondary model for style‑specific tasks  
-- **LangChain** – orchestrates prompts, data retrieval, and output formatting  
-- **Pinecone** – stores vector embeddings for retrieval‑augmented generation  
-- **GitHub** – version controls code and delivers final files  
-- **Stripe** – handles secure payments  
+4. **Set clear hand-off points.** The rule I follow: the agent produces a first draft or scaffold, and I review, edit, and sign off. I don’t send agent-generated work directly to clients. This keeps quality high and gives me a chance to inject the specific voice or industry nuance each client expects.
 
-## Honest Limitation  
-The biggest trade‑off is API cost. Each 1,000‑token request can add $0.02 to $0.03, so I cap the number of tokens per project. If a client requests a longer output, the price rises proportionally, which can make budgeting challenging for them.
+5. **Track the time saved.** After a few months of this system, I stopped tracking hours manually. I simply noticed that research that used to take three hours now takes forty-five minutes, and code scaffolding that once ate a full morning is done in under an hour. That time add up—roughly 15–20% more billable time per project without extra hours worked.
 
-## Why It Works  
-Clients appreciate the speed and consistency of AI agents. By delivering a finished product in minutes rather than hours, I can handle multiple projects simultaneously without sacrificing quality. The clear pricing structure and token cap keep the financial relationship transparent, and the use of version‑controlled code ensures reproducibility.
+### The honest trade-off
 
-I continue to refine my agents by iterating on prompts, adding new retrieval sources, and monitoring performance metrics. This approach lets me maintain a reliable freelance practice while leveraging the power of modern AI.
+The biggest limitation I’ve encountered is that agents are great at execution, not judgment. They’ll generate a solid outline or a functional code module, but they won’t know if the approach fits the client’s brand voice, complies with their specific industry regulations, or anticipates the questions their audience will ask. I still need to bring strategic thinking and subject-matter expertise to every project. The agent handles the volume; I handle the direction.
+
+### Why this stays useful
+
+What I’ve found is that the system isn’t tied to any single model or tool version. If a better coding agent emerges next year, I can swap it in and keep the prompt libraries and hand-off points exactly as they are. The value isn’t in the technology—it’s in the structure I’ve built around it. That’s what lets me take on more work, deliver faster, and still deliver the quality my clients expect.
