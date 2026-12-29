@@ -1,52 +1,72 @@
 # AI agent workflows
 
-# Building AI Agent Workflows That Run Without Babysitting
+# Building AI Agent Workflows That Actually Finish
 
-I stopped trusting AI agents the moment one of them spent forty-seven dollars in API credits summarizing the same three support emails five times before giving up. It had a goal, access to tools, and zero guardrails. After that, I rebuilt my approach around rigid loops, hard limits, and explicit hand-offs. Here is how I structure agent workflows so they execute unattended without burning through credits or hallucinating actions.
+I stopped treating AI agents like chatbots after one of mine spent forty dollars in API calls researching a single competitor and never produced a report. The problem was not the model. It was the workflow.
 
 ## What I mean by an agent workflow
 
-To me, an agent workflow is not a chatbot. It is a sequence where a large language model decides which tool to call, executes that tool, reads the result, and then decides the next step. The loop continues until a condition is met or a hard stop is reached.
+An agent workflow is a loop: the model plans a step, calls a tool, reads the result, and decides whether to continue or stop. It is not a single prompt. It is a program where the LLM is the runtime.
 
-I run mine on a schedule or via webhook. They do not wait for me to type a prompt. They ingest data, act on it, and log the outcome.
+A chatbot answers and ends. An agent workflow keeps going until a success condition is met or a hard limit is hit.
 
-## The stack I actually use
+## My standard stack
 
-I keep the toolbox small so I can debug failures quickly.
+I use Python, an LLM API with structured output (JSON mode), and a state file. Tools are plain functions with type hints. I avoid heavy orchestration frameworks until the logic actually needs them.
 
-- **Orchestration:** n8n for the control flow and webhooks. It handles retries, timeouts, and branching better than writing custom glue code.
-- **Agent framework:** LangGraph or CrewAI, depending on whether I need fine-grained state machines or role-based agent teams.
-- **LLM:** OpenAI or Anthropic models called directly through their APIs. I set temperature to `0` for extraction and classification, and `0.7` only for drafting text.
-- **Memory:** PostgreSQL with pgvector, or Pinecone when I need managed vector search without managing infrastructure.
-- **Actions:** Stripe API, Slack API, Gmail API, and Airtable. I never give an agent write access to production databases without a human approval step.
+My minimal setup looks like this:
 
-## A concrete workflow: triaging inbound support tickets
+- **Planner:** LLM with temperature 0.2, output forced to JSON
+- **Executor:** Python function registry
+- **Critic:** Separate LLM call that scores the result against the success criteria
+- **State:** A JSON file that stores the goal, completed steps, and remaining budget
 
-This is a workflow I run daily. It processes tickets from a form submission and either drafts a reply or escalates to a human.
+## The workflow I follow
 
-**Step 1: Ingest.**  
-A webhook in n8n receives the ticket payload: sender email, subject, body, and timestamp.
+### 1. Define the goal and the stop condition
 
-**Step 2: Classify intent.**  
-I send the ticket body to an LLM with a strict system prompt: classify as `billing`, `technical`, `feature-request`, or `spam`. Output must be JSON only. Temperature is `0`. If the model returns anything other than the four allowed keys, the workflow fails and routes to a human queue.
+Before writing code, I write down what "done" looks like. For a research task, done might mean: three verified sources, a summary under 300 words, and a CSV file saved to disk. If the agent cannot reach that state, it must stop anyway.
 
-**Step 3: Enrich context.**  
-- If `billing`: call the Stripe API to look up the customer’s last invoice and subscription status.  
-- If `technical`: query the vector database for past resolved tickets with similar error messages.  
-- If `spam`: mark as resolved and stop.
+### 2. Build the tool set
 
-**Step 4: Draft response.**  
-An LLM drafts a reply using the ticket text and the enriched context. I limit the draft to 200 tokens to keep it concise.
+Each tool is a standalone function. Examples:
 
-**Step 5: Confidence gate.**  
-The classifier also returns a confidence score. If confidence is above `0.9`, the draft is sent automatically via Gmail API. If below, the draft and context are posted to a Slack channel for a human to approve or edit.
+- `web_search(query: str) -> str`
+- `read_file(path: str) -> str`
+- `write_csv(data: list, path: str) -> bool`
+- `calculator(expression: str) -> float`
 
-**Step 6: Log.**  
-Every step—input, tool call, model output, and final disposition—is written to an Airtable base. This creates an audit trail I can search when something goes wrong.
+I give every tool a strict schema and a timeout. A web search gets thirty seconds. A file read gets five. If a tool hangs, the whole workflow does not hang with it.
 
-## Guardrails I never skip
+### 3. Run the plan-act-observe loop
 
-Agents fail in predictable ways, so I build for failure.
+The loop runs for a maximum of five iterations. Each iteration:
 
-- **Iteration cap:** No agent loop runs more than five times. If it has not resolved the task after five tool calls, it stops and escalates.
-- **
+1. The planner reads the current state and picks the next tool.
+2. The executor runs the tool and captures the output or error.
+3. The critic checks whether the goal is met.
+4. If not, the state updates and the loop repeats.
+
+If the critic says "not done" five times, the workflow aborts and returns the best partial result it has.
+
+### 4. Add memory with limits
+
+Short-term memory is the last three tool results passed back into the planner's context window. Long-term memory is a vector store of previous successful workflows, but I only query it when the planner is stuck. I keep context under 8,000 tokens to control cost and latency.
+
+### 5. Enforce a budget
+
+I track token usage and tool calls in the state file. The workflow stops automatically if it hits a dollar limit or a token ceiling. This prevents the forty-dollar competitor report from happening again.
+
+## A concrete example
+
+I once built a workflow to audit a list of fifty URLs for broken links and missing meta descriptions.
+
+- **Tool 1:** Fetch HTML (timeout 15 seconds)
+- **Tool 2:** Parse links and meta tags
+- **Tool 3:** Write results to a spreadsheet
+
+The planner processed URLs in batches of ten. After each batch, the critic checked the error rate. If more than 30 percent of fetches failed, the workflow paused and alerted me instead of blindly continuing. The full run took about eight minutes and cost under two dollars.
+
+## The honest limitation
+
+Agent workflows are non-deterministic. The same input can produce a different plan on a different run, which makes debugging
