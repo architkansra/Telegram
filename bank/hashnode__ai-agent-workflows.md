@@ -1,68 +1,59 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows
+# Building AI Agent Workflows That Actually Run Unattended
 
-I used to write one long prompt and hope the model followed instructions. It didn't. The first time I gave an LLM access to a search tool and a CRM, it looped for twelve minutes and charged me $38 before I killed the process. That taught me the difference between an LLM call and an agent workflow: a workflow is not a smarter prompt. It is a controlled loop with guardrails, state, and defined exit conditions.
+The first time I deployed an AI agent to handle a repetitive task without my supervision, it spent forty minutes calling an external API in a loop because it misread a single error message. It cost me $14 in token usage and taught me that agent workflows are not about giving an LLM more freedom. They are about building tighter guardrails around that freedom.
 
-Here is the pattern I use, the tools I run, and the numbers I track.
+I define an agent workflow as a structured loop where a language model plans an action, executes it through a tool, observes the result, and decides whether to continue or stop. Unlike a simple prompt chain, an agent workflow includes state, memory, and explicit tool boundaries. Here is the framework I use when I build them.
 
-## What an agent workflow means to me
+## 1. Define the goal and hard boundaries
 
-A single LLM call is stateless. You send text, you get text. An agent workflow wraps that call in a loop where the model can decide which tool to use, observe the result, and decide again. I treat it like a junior analyst with read-only access to a few APIs and a strict time limit.
+Before I write any agent code, I write down exactly what success looks like and what the agent is forbidden from doing. I use a simple two-column format:
 
-My standard stack looks like this:
+| Goal | Boundary |
+|------|----------|
+| Generate a monthly customer summary report | No write access to production databases |
+| Draft support ticket responses | No sending emails without approval |
+| Scrape competitor pricing pages | Maximum five requests per minute |
 
-- **Orchestration:** LangGraph (Python)
-- **Models:** Claude 3 Haiku for routing, Claude 3 Sonnet for complex reasoning
-- **State store:** Redis, with a 24-hour TTL per session
-- **Triggers and glue:** n8n for webhooks and cron jobs
-- **Tools:** Company website scraper, LinkedIn profile fetcher, internal CRM lookup, email sender
+If I cannot state the boundary in one sentence, the scope is too broad. I narrow it until it is.
 
-I cap every agent run at four tool-calling steps and a 45-second wall-clock timeout. If it does not finish, it hands off to a human queue.
+## 2. Build the tool inventory
 
-## A concrete example: qualifying inbound leads
+I give the agent a small, typed toolset rather than open-ended access. Each tool has a name, a description, and a strict input schema. For a report-generation workflow, my tool inventory looks like this:
 
-I run this workflow whenever a new contact form submission hits our website. The goal is to turn a name and email into a qualified lead record without manual research.
+- `query_database(sql: str) -> list[dict]` — read-only SQL queries
+- `format_table(data: list[dict], columns: list[str]) -> str` — markdown table rendering
+- `write_file(path: str, content: str) -> bool` — writes to a local staging folder only
+- `send_draft_email(to: str, subject: str, body: str) -> str` — creates a draft, does not send
 
-**Step 1: Trigger.**  
-n8n receives the webhook payload and pushes a job into Redis with a unique session ID.
+I implement each tool in Python and wrap it with Pydantic models so invalid arguments raise errors before they reach the LLM.
 
-**Step 2: Planner.**  
-The routing model reads the lead's email domain and company name. It decides which tools to call in what order. Usually it picks:
-1. Website scraper for the company domain
-2. LinkedIn lookup for the lead's name
-3. CRM check to see if the domain already exists
+## 3. Set up the observation loop
 
-**Step 3: Executor.**  
-The agent calls tools one at a time. After each result, it writes the output back to Redis under the session key. If a tool returns an error, it retries once with a modified query. If it fails twice, it stops and marks the record for manual review.
+An agent needs to know whether its last action worked. I build a feedback step into every loop iteration:
 
-**Step 4: Evaluator.**  
-A second model pass checks whether the collected data meets our qualification threshold (company size, industry, role seniority). If data is missing and steps remain, it loops back to the executor. If not, it writes a summary JSON to the CRM and sends a Slack notification.
+1. The agent proposes a tool call.
+2. The executor runs the tool and captures the raw output.
+3. A separate validation function checks the output against expected types and error strings.
+4. The result—success or failure—is appended to the agent's context as an observation message.
 
-**Step 5: Exit.**  
-The session key expires in Redis after 24 hours. The workflow never runs indefinitely.
+If validation fails three times in a row, the workflow halts and alerts me. I set a hard limit of five planning iterations per task to prevent infinite loops.
 
-## What the code actually looks like
+## 4. Add human checkpoints
 
-I keep the graph definition small. Here is a simplified version of the loop I use:
+I never let an agent perform irreversible actions autonomously. I insert checkpoints where the workflow pauses and waits for my approval. In practice, this means the agent writes output to a `pending/` folder and sends me a Slack message with a summary. I review the diff and move the file to `approved/` if it looks correct.
 
-```python
-from langgraph.graph import StateGraph, END
-from typing import TypedDict, List
+For lower-risk tasks, such as formatting internal data, I allow full automation. For anything touching customers or money, the human checkpoint is mandatory.
 
-class AgentState(TypedDict):
-    lead_email: str
-    company_domain: str
-    collected_data: dict
-    step_count: int
-    next_tool: str
-    finished: bool
+## 5. Log every trace
 
-def planner(state: AgentState) -> AgentState:
-    # LLM decides which tool to call next based on collected_data
-    state["step_count"] += 1
-    state["next_tool"] = "website_scraper"  # example output from model
-    return state
+Debugging an agent is harder than debugging a script because the failure might be in the planning step, not the execution step. I log:
 
-def executor(state: AgentState) -> AgentState:
-    # Call the tool, write result to state["
+- The full prompt sent to the model at each step
+- The model's raw response
+- Which tool was selected and with what arguments
+- The tool's return value
+- The final decision to continue or stop
+
+I store these logs in a structured JSON file with timestamps relative to the run start (e.g., `t+0s`, `t+12s`). When something breaks, I replay the trace to see exactly where
