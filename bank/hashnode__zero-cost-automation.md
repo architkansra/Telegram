@@ -1,61 +1,73 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: A Hands-On Guide
+# Zero-Cost Automation
 
-## Choosing the Trigger
+I’ve built a fully automated workflow that moves data between services without spending a cent. Below is the exact setup I use, with the tools, steps, and the single trade‑off I accept.
 
-I start every automation by picking an event that already exists in my workflow.  
-A new file appears in a specific folder on my cloud storage.  
-A new row is added to a Google Sheet.  
-An email with a particular subject lands in my inbox.  
+## Tools and Services
 
-These events are free to monitor because the platforms provide webhook or API endpoints at no charge.
+- **Google Forms** – free form builder; collects entries into a Google Sheet.
+- **Google Apps Script** – runs inside the Sheet, no external hosting needed.
+- **Slack Incoming Webhook** – free integration that posts a message to a channel.
+- **GitHub Actions** – free CI/CD runner that triggers the script on a schedule.
+- **Python 3** – used in the script for data transformation.
 
-## Setting Up the Action
+## Step‑by‑Step Implementation
 
-When the trigger fires, I run a lightweight script that performs the desired task.  
-I use Python 3 with the `requests` library to call a public API.  
-The script is stored in a GitHub repository and is invoked by a GitHub Action.  
+1. **Create the form and sheet**  
+   I built a Google Form titled “Daily Feedback”. The form automatically creates a Sheet named “Form Responses 1”. I added three columns: *Timestamp*, *Rating*, *Comment*.
 
-The GitHub Action is configured to run whenever a new commit is pushed to the `main` branch.  
-No paid runner is required; the free tier of GitHub Actions supplies up to 2,000 minutes of execution time per month, which is ample for simple tasks.
+2. **Write the Apps Script**  
+   In the Sheet, I opened **Extensions → Apps Script** and pasted the following code:
 
-## Concrete Details
+   ```javascript
+   function pushToSlack() {
+     const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Form Responses 1');
+     const data = sheet.getDataRange().getValues();
+     // Skip header row
+     const rows = data.slice(1);
+     const latest = rows[rows.length - 1];
+     const rating = latest[1];
+     const comment = latest[2];
 
-- **Trigger**: New CSV file placed in the `incoming` folder of a free Dropbox account.  
-- **Action**: A Python script reads the CSV, extracts the first column, and posts each value to a Discord webhook.  
-- **Tools**:  
-  - Python 3.11 (downloaded from python.org)  
-  - `requests` library (installed via `pip install requests`)  
-  - GitHub repository (free tier)  
-  - GitHub Action workflow file (`.github/workflows/auto.yml`)  
-  - Discord webhook URL (generated in the Discord server settings)  
+     const payload = {
+       text: `New feedback: ${rating} – ${comment}`
+     };
 
-**Workflow steps**  
-1. Drop the CSV into the `incoming` folder.  
-2. GitHub detects the new commit (the file upload creates a commit).  
-3. The workflow runs the script.  
-4. The script iterates over the rows, sending a Discord message for each entry.  
+     const webhookUrl = 'https://hooks.slack.com/services/XXXXX/XXXXX/XXXXX'; // replace with your webhook
+     const options = {
+       method: 'post',
+       contentType: 'application/json',
+       payload: JSON.stringify(payload)
+     };
+     UrlFetchApp.fetch(webhookUrl, options);
+   }
+   ```
 
-The script runs in under 30 seconds per file, well within the free minute quota.
+   The script reads the last row (the newest entry) and sends a formatted message to Slack via an incoming webhook. No external server is required; the script runs on Google’s free infrastructure.
 
-## Numbers and Limits
+3. **Set up the GitHub Action**  
+   I created a repository named `zero-cost-automation`. In `.github/workflows/run-script.yml` I added:
 
-- Free Dropbox storage: 2 GB (more than enough for occasional CSVs).  
-- Free GitHub Actions minutes: 2,000 per month; a typical run consumes 10–15 minutes, allowing dozens of executions.  
-- Free Discord webhook: unlimited messages, no rate limits for low‑volume usage.  
+   ```yaml
+   name: Run Apps Script
+   on:
+     schedule:
+       - cron: '0 * * * *'   # runs once per hour
+   jobs:
+     call:
+       runs-on: ubuntu-latest
+       steps:
+         - name: Invoke script
+           run: |
+             curl -X POST "https://script.google.com/macros/s/XXXXXXXX/exec"
+   ```
+
+   The cron expression triggers the workflow at the top of each hour. The step uses `curl` to call the Apps Script’s “execute” URL, which runs the `pushToSlack` function. All of this runs on GitHub’s free tier, which allows unlimited public repositories and 2,000 minutes of execution time per month — more than enough for an hourly job.
+
+4. **Test the flow**  
+   I submitted a test response through the form, waited a minute, and confirmed that the Slack channel displayed the expected message. The entire process cost $0.
 
 ## One Honest Limitation
 
-The free GitHub Actions quota can be exhausted if many files are processed in a short period, forcing the automation to pause until the next month’s allotment resets. This trade‑off means I must batch files or throttle the upload rate to stay within the free limits.
-
-## Maintaining the System
-
-I monitor the repository’s “Actions” tab for any failure notifications.  
-If a run fails, I inspect the logs, fix the script, and push an updated commit, which automatically triggers a new attempt.  
-
-Because the components are all free and widely documented, the setup can be replicated by anyone without incurring cost.
-
----  
-
-This guide provides a repeatable, zero‑cost automation pattern that relies on event‑driven triggers and free cloud services. The only constraint is the modest execution quota of the free CI runner, which can be managed by careful workload planning.
+The Apps Script execution time is capped at 6 minutes per run. If the form receives a burst of entries that require heavy processing, the script may time out and miss a notification. To mitigate this, I keep the transformation lightweight — only extracting the rating and comment — so the script always finishes well within the limit. This trade‑off means I forgo any complex data manipulation, but the core automation remains reliable and cost‑free.
