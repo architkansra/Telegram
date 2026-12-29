@@ -30,7 +30,7 @@
     "nostr": 1798583843.3214748,
     "pinterest": 1798586689.4609416,
     "medium": 1798586689.4609416,
-    "telegram_channel": 1798570373.036889,
+    "telegram_channel": 1798588180.0558877,
     "affiliate_deals": 1798570373.036889,
     "telegraph": 1798579176.5301745,
     "stars_paid_media": 1798577904.2346616,
@@ -50,14 +50,20 @@
   "last_commit": "7dbee2c294c28b53f6c8ecd07ee7af738665022d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "How AI Is Changing KPMG\u2019s Auditing Process - WSJ",
-    "until": 0,
-    "started_by": "telegraph",
+    "topic": "At Private Retreat, Meta A.I. Chief Called Humans \u2018Retards\u2019 Whom A.I. Will Supplant - The New York Times",
+    "until": 1798608555.1229765,
+    "started_by": "devto",
     "used_by": [
-      "telegraph"
+      "devto"
     ]
   },
   "topic_blocklist": {
+    "can-a-word-guessing-game-keep-ai-under-control-techcrunch": 1798499588.11792,
+    "check-if-claude-s-trojan-ran-on-your-device": 1798499717.8669786,
+    "cm": 1798500160.5904124,
+    "beyond-simple-tutorials-applying-react-to-real-engineering-p": 1798500326.7983704,
+    "finding-a-fair-caf-to-meet-at-on-sofia-s-transit-python": 1798500600.8905954,
+    "sony-takes-down-demon-slayer-ai-generated-fan-movie-due-to-c": 1798501498.4492185,
     "one-120-approval-two-refunds-tracing-the-retry-in-sentry-dev": 1798501632.7388983,
     "passive-income-systems": 1798501994.310008,
     "ai-agents": 1798502130.6973171,
@@ -116,15 +122,13 @@
     "new-ai-tool-spots-heart-inflammation-years-before-it-can-cau": 1798584562.8725631,
     "a-26-year-old-glibc-bug-that-gives-you-root-without-a-passwo": 1798584964.92324,
     "1700-rave-tapes-uploaded-to-the-internet-archive": 1798585506.9828856,
-    "langlands-reciprocity-for-gl-n-over-number-fields-and-grand-": 1798585646.9111404,
-    "at-private-retreat-meta-a-i-chief-called-humans-retards-whom": 1798587503.7778196,
-    "how-ai-is-changing-kpmg-s-auditing-process-wsj": 1798587920.198539
+    "langlands-reciprocity-for-gl-n-over-number-fields-and-grand-": 1798585646.9111404
   },
   "warmup": {
-    "last_run": "2026-12-29 23:49",
-    "spent": 31,
+    "last_run": "2026-12-29 23:08",
+    "spent": 27,
     "queue_posts": 6,
-    "bank_posts": 3
+    "bank_posts": 5
   },
   "posting_pause": false,
   "initial_fill_done": true,
