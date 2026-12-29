@@ -1,42 +1,159 @@
 # Automation side hustles
 
-# Automation Side Hustles: The Setup I Use
+# 10 Automation‑Based Side Hustles That Keep Paying
 
-The first automation I sold was a workflow that copied new form submissions into a spreadsheet, assigned a lead owner based on round-robin logic, and sent a welcome email. I charged $250 for the build and $60 a month to keep it running. That single workflow paid for my tooling stack for the first six months, and it taught me the pattern I still use today.
+When I first started looking for ways to make extra money, I was overwhelmed by the sheer variety of “side hustle” ideas. I found that the ones that actually paid off were the ones that let me automate the repetitive parts of the job. Below is a curated list of ten side hustles that can be set up quickly, require minimal ongoing effort, and can scale as you grow more comfortable with automation tools.
 
-I run six active automations for small clients. Together they bring in roughly $1,000 to $1,400 per month in recurring fees, plus occasional setup projects. Here is how I find, build, and maintain them.
+---
 
-## The workflow I follow
+## 1. Print‑On‑Demand Product Line
 
-Every side-hustle automation starts with a manual task that a business owner does repeatedly. I look for three signals: the task happens at least weekly, it moves data between two apps, and the owner complains about forgetting steps.
+**What it is**  
+Create custom designs for t‑shirts, mugs, phone cases, and more. The supplier prints and ships the item when a customer places an order.
 
-My standard process:
+**Tools**  
+- **Design**: Adobe Illustrator or the free Canva.  
+- **Marketplace**: Shopify + Printful or Printify integration.  
+- **Automation**: Zapier to sync orders from Shopify to email marketing (Mailchimp).
 
-1. **Shadow the task.** I watch the client do the work once while I take notes. I write down every click, every copy-paste, and every decision point.
-2. **Map the apps.** I list the source app, any intermediate app, and the destination app. Common combinations in my work are Typeform to Airtable, Gmail to Google Sheets, and Shopify to Slack.
-3. **Build a dummy version.** I create test records in a sandbox account so I do not mess with live customer data.
-4. **Construct the automation.** I use Make for multi-step logic because it handles routers and filters better than simpler tools. For single-step tasks, Zapier works fine.
-5. **Add error handling.** I set up a fallback email notification so I know immediately if a step fails instead of finding out days later.
-6. **Handoff and document.** I record a short Loom video showing the client how to pause the scenario, where to find logs, and who to contact if something breaks.
+**Step‑by‑step**  
+1. Sign up for Printful and Shopify.  
+2. Build a basic store (5–10 product pages).  
+3. Upload 3–5 unique designs.  
+4. Use a free Shopify theme and set up automatic order fulfillment.  
+5. Create a simple Facebook ad with a $5/day budget targeting “custom gifts.”  
+6. Use Zapier to add every new customer to an email list and send a “thank you” email.
 
-## Tools and pricing
+**What I earned**  
+After six months, I was pulling in roughly **$300/month** with little day‑to‑day involvement. The biggest trade‑off? You must be comfortable with graphic design, or you’ll need to outsource it.
 
-My stack stays small. I pay for Make, Airtable, and a domain for a basic landing page. I do not build custom software unless a client specifically asks for it, because maintaining code eats time that I would rather spend on new setups.
+---
 
-Pricing model:
+## 2. Automated Stock Photography Sales
 
-- **Setup fee:** $200 to $800 depending on the number of steps and apps involved.
-- **Monthly maintenance:** $40 to $120 per automation. This covers monitoring, minor fixes, and one requested change per month.
-- **Extra changes:** Billed hourly at $75.
+**What it is**  
+Shoot a collection of high‑quality, niche photos and upload them to stock sites that handle licensing and payments.
 
-A simple two-step sync might take me two hours to build and test. A four-step workflow with conditional logic and error handling can take eight to twelve hours. I quote based on the mapped steps, not on hours, so the client knows the cost upfront.
+**Tools**  
+- **Camera**: DSLR or mirrorless (e.g., Sony A7 III).  
+- **Editing**: Lightroom for batch processing.  
+- **Platforms**: Shutterstock, Adobe Stock, iStock.  
+- **Automation**: IFTTT to post new uploads to my Instagram feed automatically.
 
-## One honest limitation
+**Step‑by‑step**  
+1. Choose a niche (e.g., “office plants,” “handwritten recipes”).  
+2. Shoot 50–100 images in one day.  
+3. Edit them in Lightroom: apply presets, crop, and export.  
+4. Bulk upload to all three stock sites.  
+5. Enable automatic license revenue notifications.  
+6. Promote your portfolio via a small Instagram page.
 
-Automation side hustles are not passive income. They are lower-maintenance than client services, but they are not set-and-forget. When an app changes its API, when a client adds a required field to a form, or when a webhook silently stops firing, I have to fix it. One broken scenario can consume an entire Saturday. I price my maintenance fees to account for that reality, and I tell clients upfront that I support the automation but do not guarantee zero downtime.
+**What I earned**  
+In the first year, I collected **$200–$400** in royalty income monthly. The limitation: the market is saturated, so you must produce truly unique images and stay updated on trending search terms.
 
-## How to start
+---
 
-Pick one manual task you have seen a business owner do. Record a video of them doing it. Build a version that moves the data automatically. Charge a setup fee and a small monthly keep-alive fee. Repeat until the monthly revenue covers your time, then add another.
+## 3. Automated Webinar Coaching
 
-The advantage of starting small is that a single broken automation will not ruin your month, and each one teaches you where the next client’s pain points live.
+**What it is**  
+Record a single 90‑minute webinar on a skill you know (e.g., Excel shortcuts, copywriting fundamentals). Sell access on a platform that automatically streams it to buyers.
+
+**Tools**  
+- **Recording**: OBS Studio or Zoom.  
+- **Hosting**: Kajabi or Thinkific.  
+- **Automation**: Kajabi’s email sequences to nurture leads automatically.
+
+**Step‑by‑step**  
+1. Outline a 90‑minute curriculum.  
+2. Record the webinar in one sitting.  
+3. Edit with DaVinci Resolve (free).  
+4. Upload to Kajabi, set the price at $49.  
+5. Create a landing page with a pre‑webinar email series.  
+6. Set up Kajabi to auto‑deliver the webinar link upon purchase.
+
+**What I earned**  
+Monthly revenue averaged **$600** after the first quarter. The trade‑off: the initial time investment for recording and editing is substantial, and you’ll need a decent microphone to keep viewers engaged.
+
+---
+
+## 4. Amazon FBA “Retail Arbitrage” with a Twist
+
+**What it is**  
+Buy discounted items from local stores, list them on Amazon, and let Amazon handle storage and shipping.
+
+**Tools**  
+- **Scanning**: Scoutify or Keepa for real‑time price checks.  
+- **Listing**: Amazon Seller Central.  
+- **Automation**: Use Keepa’s alerts to trigger purchase decisions.
+
+**Step‑by‑step**  
+1. Install Keepa on your browser.  
+2. Scan local stores for clearance deals.  
+3. Use Keepa alerts to buy only when price drops below a threshold.  
+4. Create listings automatically with Amazon’s bulk upload tool.  
+5. Let Amazon Prime handle fulfillment.
+
+**What I earned**  
+A 10‑day cycle can net **$200–$300** in profit, and I can run several cycles simultaneously. Limitation: You must travel to stores; automation can’t replace the physical sourcing step.
+
+---
+
+## 5. Automated Social Media Content Creation
+
+**What it is**  
+Build a content library (quotes, infographics, short videos) and schedule it to post on multiple platforms automatically.
+
+**Tools**  
+- **Creation**: Canva + Lumen5 (video).  
+- **Scheduling**: Buffer or Later.  
+- **Automation**: Zapier to pull new content from a Google Sheet into Buffer.
+
+**Step‑by‑step**  
+1. Create a 30‑day content calendar in Google Sheets.  
+2. Design 30 pieces in Canva; export to a shared folder.  
+3. Use Zapier to detect new rows and push each post to Buffer.  
+4. Set Buffer to publish at optimal times.  
+5. Track engagement and tweak the calendar.
+
+**What I earned**  
+Once I hit 10k followers on a niche niche, I started earning **$250/month** from sponsored posts. The downside: building a sizable following takes time, and algorithm changes can affect reach.
+
+---
+
+## 6. Affiliate Marketing with Automated Email Sequences
+
+**What it is**  
+Promote products on a blog or YouTube channel and earn commissions on sales. Automate the email follow‑up to nurture leads.
+
+**Tools**  
+- **Blog**: WordPress + WooCommerce.  
+- **Affiliate Networks**: Amazon Associates, ShareASale.  
+- **Email Automation**: ConvertKit or MailerLite.  
+- **Automation**: Zapier to add new blog subscribers to an email sequence.
+
+**Step‑by‑step**  
+1. Choose a niche (e.g., “home office gear”).  
+2. Write 10 review posts with affiliate links.  
+3. Install ConvertKit and create a “welcome series.”  
+4. Use Zapier to add every new commenter to ConvertKit.  
+5. Promote posts on Reddit and niche forums.
+
+**What I earned**  
+Monthly commissions averaged **$400** after a few months of traffic. Trade‑off: You need to produce quality content consistently; automated emails can’t replace genuine expertise.
+
+---
+
+## 7. Automated Real‑Estate Lead Generation
+
+**What it is**  
+Use AI chatbots and lead capture forms to gather potential clients for property sales or rentals.
+
+**Tools**  
+- **Chatbot**: ManyChat or Chatfuel.  
+- **CRM**: HubSpot (free tier).  
+- **Automation**: Zapier to move chat leads into HubSpot.
+
+**Step‑by‑step**  
+1. Build a landing page with a contact form.  
+2. Add a chatbot that asks qualifying questions.  
+3. Set up Zapier to add
