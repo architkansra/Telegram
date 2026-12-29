@@ -1,33 +1,54 @@
 # AI tools for passive income
 
-# AI Tools That Generate Passive Income (Without the Hype)
+# A Practical Stack for AI-Assisted Passive Income
 
-I’ve spent years testing ways to make money while the code runs itself. Not get-rich-quick schemes, but real setups that still work years later. What follows is a timeless framework of AI tools, concrete workflows, and the honest trade-offs that come with each.
+I started my first AI-assisted niche site with a $20 monthly budget and a spreadsheet. The goal was simple: publish useful content once, then earn from display ads and affiliate links as traffic accumulated. It took about four months to reach $100 in monthly revenue, and roughly ten months to cross $500. That income is not passive in the beginning, but it becomes more passive as the library of articles grows.
 
-### Three Workflows That Still Work
+Here is the exact workflow and tool stack I use, along with the one trade-off that keeps me from calling this fully hands-off.
 
-**1. Automated Digital Product Creation**
-I use large language models to outline, write, and format simple digital goods—planners, checklists, budget templates. The process is: pick a niche problem, feed the AI a structured prompt that includes table-of-contents logic and formatting constraints, export to PDF or Notion, and list the file on a marketplace. I’ve seen steady clicks and downloads months after the initial upload, because the products answer evergreen needs (organization, productivity, personal finance).
+## The Core Model
 
-*Concrete step:* Write a prompt that asks the AI to output markdown, then pipe that through a simple converter. No coding required, just consistent formatting habits.
+I build small content sites around narrow topics—apartment gardening, budget home office setups, beginner woodworking, and similar verticals. Each article targets a specific search question. I monetize through two channels: affiliate links to products I have actually used, and display ads through a standard ad network once traffic qualifies.
 
-**2. Affiliate-First Content Networks**
-I build small sites or newsletters that answer persistent “how-to” questions—“how to organize a small workspace,” “how to track freelance taxes.” AI helps draft the initial drafts, but I review every line for accuracy and add my own examples. Then I embed affiliate links to tools I already use and trust. Because the topics aren’t tied to breaking news, the content continues to rank and earn commissions long after publication.
+The AI does not replace me. It handles the repetitive parts: outlines, first drafts, image ideas, and audio versions. I handle fact-checking, personal examples, and final edits.
 
-*Specific tool:* I use a combination of an AI writing assistant for structure, a basic static-site generator for speed, and a spreadsheet to track which affiliate links convert best.
+## My Tool Stack
 
-**3. Automated Micro-SaaS Prototypes**
-If you’re comfortable with no-code platforms, you can use AI to generate SQL queries, API integration maps, and user-flow diagrams. I’ve spun up simple tools—a quote generator, a calculator, a template renderer—and hosted them on free tiers. Traffic comes from search intent, and once the setup is live, maintenance is minimal.
+| Purpose | Tool | Approximate Monthly Cost |
+|---------|------|--------------------------|
+| Drafting and outlines | A general-purpose language model | $20 |
+| Featured images | Midjourney | $10 |
+| Audio versions of articles | ElevenLabs | $5 |
+| Newsletter and email capture | ConvertKit | Free tier, then $9+ |
+| Digital product checkout | Gumroad | Free to start, percentage per sale |
+| Site hosting | WordPress on shared hosting | $5–$10 |
 
-### Numbers I’ve Seen (and How to Interpret Them)
-- A single planner template, uploaded to a major marketplace, generated $380 in sales over 14 months with zero additional work after the initial two-week creation period.
-- A niche “budget tracker” site, built with the workflow above, averaged $22/month in affiliate revenue for over two years.
-- A no-code micro-SaaS tool I launched attracted 120 monthly active users within eight weeks, with a small recurring fee that covered hosting and added a small buffer of passive cash.
+Total fixed overhead stays under $50 per month before I add paid promotion.
 
-These aren’t guarantees, but they illustrate the kind of outcomes that’re possible when the setup is truly automated and the topic remains relevant regardless of the year.
+## Step-by-Step Workflow
 
-### The One Honest Limitation
-AI can draft and structure fast, but it doesn’t replace the need for niche validation and quality control. I’ve launched products that looked great on paper but didn’t find an audience because the problem wasn’t pressing enough, or the formatting felt generic. The trade-off is time spent upfront researching what people are actually searching for, versus the time saved by automating the creation phase. There’s no way around that initial legwork if you want steady, rather than speculative, returns.
+**Step 1: Pick a narrow topic.**  
+I choose a subject where I can write at least 30 distinct articles without repeating myself. "Indoor plants" is too broad. "Low-light plants for north-facing apartments" works better.
 
-### Final Thought
-The most sustainable passive-income setups I’ve built share three traits: they solve a problem people have year-round, they’re built on tools I can control (not closed platforms that change overnight), and they have a small, ongoing maintenance window—usually less than an hour a month. If you’re willing to invest a couple of weeks into the initial setup, the back-end can run quietly for a long time after that.
+**Step 2: Find search demand.**  
+I use a free keyword tool to look for phrases with at least 200 monthly searches and low competition. I write these down in a spreadsheet with columns for keyword, estimated traffic, and affiliate potential.
+
+**Step 3: Generate an outline.**  
+I paste the keyword into the language model and ask for an article outline with H2 and H3 headings. I delete any headings that do not directly answer the searcher's question.
+
+**Step 4: Draft and fact-check.**  
+I generate a first draft section by section. Then I verify every product claim, price, and instruction. AI can hallucinate specifications, so I check manufacturer sites before publishing.
+
+**Step 5: Add original media.**  
+I create a featured image with Midjourney using a simple prompt describing the article topic. I also take my own photos when possible, because readers trust original images more than generated ones.
+
+**Step 6: Publish and monetize.**  
+I publish on WordPress, insert affiliate links where they naturally fit, and add an email capture box offering a one-page checklist related to the article.
+
+**Step 7: Repurpose for audio.**  
+I paste the article into ElevenLabs, select a neutral voice, and generate an MP3. I embed the audio player at the top of the article and upload the file to YouTube as a static video with the article text in the description. This creates a second traffic channel from the same piece of content.
+
+**Step 8: Update quarterly.**  
+Every three months, I check which articles earn the most and refresh outdated prices or links. A 20-minute update can restore a page's ranking if a competitor has published newer content.
+
+## Realistic Numbers
