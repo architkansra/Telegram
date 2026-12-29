@@ -1,124 +1,86 @@
 # Automation side hustles
 
-# My $3,000/Month Automation Side Hustle: What I Built After Burning Out on Freelancing
+# How I Built Three Automation Side Hustles That Actually Pay the Bills
 
-I was spending 12 hours a day juggling client calls and manual data entry for small businesses. The breaking point came when I missed my daughter's school play because I was "just finishing up" one more spreadsheet cleanup. That night, I made a promise to myself: I'd build systems that work while I'm sleeping.
+I started automating things because I was tired of doing the same repetitive tasks for clients who paid me by the hour. The math never worked: I'd spend four hours on a $200 project, then another two hours invoicing and chasing payment. My effective rate hovered around $33/hour before taxes.
 
-## The Core Idea: Subscription-Based Process Automation
+Three years later, I run three automation-based income streams that generate roughly $3,200/month combined. None of them require me to be at my computer when the work happens.
 
-I started offering a package I called "Set-and-Forget Operations" for local service businesses—plumbers, electricians, landscapers, the usual crowd. Instead of charging hourly rates, I priced everything in monthly subscriptions ranging from $297 to $897 per client.
+Here's what they are, how I built them, and the trade-offs nobody talks about.
 
-Here's what typically sold:
+---
 
-**Lead Response System ($497/month)**
-- Automated SMS replies within 30 seconds using Twilio
-- Email auto-responder with booking link integration
-- Daily lead summary reports sent to the owner's phone
-- Setup time: 4-6 hours
+## Hustle 1: Form Processing for Local Businesses ($1,400/month)
 
-**Inventory Management Automation ($397/month)**
-- Google Sheets connected to Zapier for automatic reordering alerts
-- Barcode scanning via smartphone app
-- Monthly inventory reports with cost analysis
-- Setup time: 3-4 hours
+**The problem:** A friend who runs a plumbing company showed me their intake process. Customers fill out a Typeform. Someone manually copies each field into Jobber (their field service software), creates a Google Calendar event, sends a confirmation email, and logs it in a spreadsheet. Takes 12–15 minutes per lead. They get 40–60 leads a month.
 
-**Appointment Booking Stack ($297/month)**
-- Calendar integration across Google and phone
-- Automated reminder texts and emails
-- No-show follow-up sequence
-- Setup time: 2 hours
+**The build:** I used n8n (self-hosted on a $6/month DigitalOcean droplet) to connect Typeform → Jobber API → Google Calendar API → Gmail API → Google Sheets. The workflow triggers on form submission, does all five steps in parallel, and posts a summary to their Slack channel. Took me about 18 hours to build and test, including learning the Jobber API quirks.
 
-## The Tools I Actually Use (Not the Buzzwords)
+**The deal:** I charge $350/month for the workflow + $50/month for hosting/maintenance. They save ~10 hours/month of admin time. I have three similar clients now (HVAC, landscaping, pest control). Each took 6–8 hours to customize after the first one.
 
-I'm not gonna lie—there's a lot of hype around "AI-powered automation platforms." Here's what actually generated income:
+**Tools:** n8n, DigitalOcean, Typeform, Jobber, Google Workspace APIs
 
-**Zapier Pro ($39.99/month)**
-This is my bread and butter. I've got over 200 active Zaps across all clients. The key was upgrading to Pro for the multi-step workflows. Simple triggers-to-actions chains that would cost hundreds in consulting fees.
+---
 
-**Google Workspace ($12/user/month)**
-Every client needs shared folders, calendar access, and collaborative documents. I set up each business with their own Google account and manage permissions centrally.
+## Hustle 2: Etsy Order Fulfillment for Digital Products ($900/month)
 
-**Twilio ($1-5/month per client)**
-For SMS automation, I went with Twilio instead of slicker-looking alternatives because their API documentation actually makes sense. I can troubleshoot issues myself instead of waiting on support.
+**The problem:** A seller making $4K/month selling Notion templates and printable planners was manually downloading each order, renaming files based on customer name, uploading to Google Drive, generating share links, and emailing them. 8–12 minutes per order. 150+ orders/month.
 
-**Make (formerly Integromat) ($29/month)**
-For more complex workflows, Make handles what Zapier can't. I use it for the inventory management system where I need conditional logic and data transformations.
+**The build:** Built a Make (formerly Integromat) scenario: Etsy webhook → filter digital vs physical → download attachment → rename with `{{customer.last_name}}-{{order.id}}-{{product.name}}` → upload to Google Drive folder structured by product type → create share link → send via Gmail template with dynamic variables. Added a retry module for the 3% of orders where Etsy's webhook fires before the file is ready.
 
-**Notion ($8/month)**
-Client dashboards live here. Each business gets a custom page showing their automated processes, performance metrics, and contact information for escalation.
+**The deal:** $300/month flat. She saves 25+ hours/month. I have two other Etsy sellers on the same pattern. Each new client takes ~4 hours to onboard because the template is reusable.
 
-## The Actual Sales Process (Email Sequences That Convert)
+**Tools:** Make, Etsy API, Google Drive API, Gmail API
 
-Here's what I learned after sending 500+ cold emails:
+---
 
-**Day 1: The Hook**
-Subject: "How [Business Type] gets 12 new leads while sleeping"
-Body: "I automate lead responses for plumbers in [City]. Average response time: 30 seconds. That's 15-20 extra calls per week. Want me to show you how?"
+## Hustle 3: Competitor Price Monitoring for Amazon Sellers ($900/month)
 
-**Day 3: The Proof**
-"I worked with [Similar Business] last month. They went from 2 emergency calls to 14 because customers got instant replies. Here's exactly what I'd set up for you."
+**The problem:** Two FBA sellers I met at a meetup were manually checking 50–80 competitor ASINs weekly. They'd copy prices into a spreadsheet, calculate their repricing rules, update Seller Central. 3–4 hours/week each.
 
-**Day 7: The Offer**
-"Happy to audit your current process for free. Takes 15 minutes to identify where you're losing leads or money. After that, I can usually have you set up in 48 hours."
+**The build:** Python script on a scheduled GitHub Action (free tier). Uses Rainforest API ($0.002/request) to pull current prices for their tracked ASINs. Applies their repricing logic (min/max bounds, match lowest FBA, stay $0.50 above FBM, etc.). Pushes updates via SP-API. Logs everything to a Google Sheet they can audit. Runs 4x daily.
 
-The close rate? About 8% on the follow-up offers, but 23% once they see a live demo.
+**The deal:** $450/month each. They save 12–16 hours/month combined. The script handles ~320 ASINs total. My cost: ~$40/month in API calls. GitHub Actions runs free.
 
-## Real Numbers From My First Six Months
+**Tools:** Python, GitHub Actions, Rainforest API, Amazon SP-API, Google Sheets API
 
-Month 1: $1,200/month (3 clients)
-Month 2: $2,800/month (6 clients)  
-Month 3: $4,100/month (9 clients)
-Month 4: $3,900/month (8 clients - one churned, two new)
-Month 5: $5,200/month (11 clients)
-Month 6: $4,800/month (10 clients)
+---
 
-Here's what killed me initially: I was building custom solutions for every client instead of creating templates. My first three clients took 15, 18, and 22 hours respectively. By client #7, I'd standardized everything and was averaging 3.2 hours per onboarding.
+## The Stack I Actually Use
 
-## The One Limitation Everyone Ignores
+| Layer | Tool | Monthly Cost |
+|-------|------|--------------|
+| Orchestration | n8n (self-hosted) | $6 (droplet) |
+| Orchestration | Make | $29 (Core plan) |
+| Compute | GitHub Actions | Free |
+| APIs | Rainforest, Jobber, Etsy, SP-API | ~$80 total |
+| Monitoring | Uptime Kuma (self-hosted) | Included in droplet |
+| Docs/Client portals | Notion | Free personal |
 
-Automation isn't magic—it's a force multiplier. I still spend 15-20 hours per week on active client work, just not the same 12-hour days I used to. The real shift happened when I stopped selling "automation" and started selling "freedom from daily operational stress."
+Total infrastructure: ~$115/month. Revenue: ~$3,200/month. Margin: ~96%.
 
-My clients don't care about Zaps or APIs. They care about not missing calls, not running out of inventory, and not looking incompetent when their phone rings 12 times a day.
+---
 
-## How I Handle the Technical Debt
+## How I Get Clients (Without Cold Email)
 
-Every automation breaks eventually. Servers go down, API keys expire, and apparently, Twilio has a "security review" process that takes 3-5 business days (which is why I maintain backup SMS providers now).
+1. **Local meetups** — Chamber of Commerce, BNI, industry-specific groups. I go once a month, listen to people complain about spreadsheets, offer a free 30-min audit.
+2. **Upwork, but specific** — I bid only on "automate X with Y" posts where I already have a template. My proposal: "I've built this exact workflow for a [similar business]. Can show you a Loom demo. $X/month, cancel anytime."
+3. **Referrals** — Every contract includes: "If you refer someone who signs up, you get one month free." Two of my six clients came this way.
 
-Here's my maintenance routine:
+---
 
-**Monday mornings:** Check all active Zaps and Make scenarios. I use Zapier's built-in error notifications but also spot-check manually.
+## The Honest Limitation
 
-**Wednesday evenings:** Test lead response times by calling each client's automated number. Takes 20 minutes.
+**Maintenance is invisible work that doesn't feel like progress.**
 
-**First Friday of each month:** Deep dive into any error logs or failed transactions. I've got a spreadsheet tracking every issue and resolution time.
+APIs change. Etsy's webhook payload structure shifted twice in 18 months. Amazon SP-API rotated credentials and broke my token refresh logic. n8n updates occasionally break custom nodes. I spend 4–6 hours/month just keeping things running — debugging failed executions, updating selectors, renewing tokens, adjusting for rate limit changes.
 
-This maintenance eats up about 8-10 hours per week, but it's worth it. My churn rate sits at 8% annually, which means I'm replacing roughly one client every 15 months.
+That time doesn't scale. If I add two more clients, maintenance becomes 10–12 hours/month. I've thought about hiring a junior dev to handle it, but the context switching cost is high — they'd need to understand six different business logics, not just code.
 
-## Scaling Without Selling My Soul
+The trade-off: **high margin, low scale ceiling.** I'm comfortable at $3–4K/month. Past that, the model breaks unless I productize one workflow into a SaaS (which introduces its own problems: support, churn, marketing, infrastructure).
 
-I hit a wall at 12 clients when I realized I was just a glorified systems administrator. The breakthrough came when I started documenting everything in Notion so thoroughly that I could hand off onboarding to a virtual assistant.
+---
 
-Now I've got two VA's who handle the first 48 hours with new clients. My role shifted to:
-- Strategy calls (2 hours/week)
-- Complex troubleshooting (3-4 hours/week)  
-- New tool evaluation (2 hours/week)
-- Client relationship maintenance (3 hours/week)
+## What I'd Tell My Past Self
 
-Total: 10-11 hours/week vs. the 60+ I was putting in before.
-
-## The Setup I Wish Someone Had Told Me About
-
-I wasted $2,400 on tools in my first two months because I kept upgrading plans "just in case." Here's the minimum viable stack:
-
-- Zapier Starter ($19.99/month) - actually covers 90% of use cases
-- Google Workspace ($12/month) - non-negotiable
-- Basic Twilio account ($0 + pay-per-use) - start here, upgrade later
-- Free Notion plan - works fine until you need advanced permissions
-
-The fancy stuff? Save it for when you have 15+ active clients generating consistent revenue.
-
-## My Exact First Client Onboarding Process
-
-1. **Discovery Call (30 minutes)**
-   - What's their biggest daily headache?
-   - Where are they losing money/time?
+- **Charge monthly, not per project.** Recurring revenue lets you say no to bad clients. Per-project work pulls you back
