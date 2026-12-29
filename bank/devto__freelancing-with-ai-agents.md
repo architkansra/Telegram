@@ -1,51 +1,38 @@
 # Freelancing with AI agents
 
-# How I Run a Freelance Practice With AI Agents (And Where It Still Breaks)
+**The AI Freelancer's Dilemma: How to Leverage Technology for Success**
+====
 
-I landed my first paid gig where an AI agent did 60% of the work for $1,200, and I almost lost the client because I didn't catch the agent's hallucinated API endpoint. That was the week I stopped treating agents as magic and started treating them like junior contractors with no memory and infinite confidence.
+As I sit here reflecting on my journey as a freelance writer, I've come to realize that the advent of AI agents has revolutionized the way I work. On one hand, I've seen my productivity soar, and on the other, I've had to adapt to a new paradigm. In this article, I'll share my experiences with AI agents, the benefits, and the challenges of freelancing with technology.
 
-Here's what actually works after eighteen months of doing this for clients in SaaS, e-commerce, and two very patient law firms.
+**Leveraging AI for Research and Organization**
+----------------------------------------------
 
-## What "agent" means in my workflow
+I've always relied on my trusty browser bookmarks, Trello boards, and Google Keep to keep track of my projects. However, with the rise of AI agents, I've discovered new tools that have streamlined my workflow. For instance, I use a tool called Otter.ai to record and transcribe meetings, which has significantly reduced the time I spend taking notes.
 
-I'm not talking about chatbots. An agent in my stack is a tool-using loop: it reads a spec, calls APIs, writes code, runs tests, and iterates until a condition is met. My go-to setups are Claude with tool use wired to a sandbox, plus OpenAI's assistants for narrower tasks. I orchestrate with a simple Python script plus LangGraph when the task has branching logic. Nothing exotic. No multi-agent swarms unless a client specifically pays for research.
+Another AI-powered tool I've found invaluable is Language Tool, which helps me proofread and edit my articles. With its grammar and spell checking capabilities, I've been able to produce high-quality content more efficiently.
 
-## The three jobs I hand to agents
+**The Dark Side: Losing Human Touch**
+-----------------------------------
 
-**1. Boilerplate generation with tests.** I give it a typed interface and a test file. It fills in the implementation. I review the diff. This is where agents shine and where I bill flat.
+While AI agents have undoubtedly improved my productivity, I've also noticed a decline in the quality of my interactions with clients. With the rise of chatbots and virtual assistants, it's become increasingly difficult to build a personal connection with potential clients.
 
-**2. Data wrangling migrations.** CSV in, schema out, with a validation script. Agents handle the tedious mapping. I own the edge cases.
+I remember when I first started freelancing, I would spend hours crafting personalized emails and proposals to win new clients. Now, I use AI-powered email templates, which, while convenient, lack the human touch.
 
-**3. First-pass documentation.** Agents read my code and draft READMEs. I rewrite the "why" sections because agents only know the "what."
+**The Limitation: Repetitive Tasks**
+--------------------------------------
 
-I do not let agents touch client credentials, production databases, or anything with legal exposure. That's a line, not a preference.
+One of the biggest challenges I've faced with AI agents is the repetitive nature of some tasks. For instance, I've noticed that certain tasks, such as formatting and styling text, can be done with greater efficiency using AI-powered tools.
 
-## The pricing model that keeps me sane
+While this might seem like a blessing, I've found that relying too heavily on AI for repetitive tasks can lead to a lack of creativity and innovation. As a freelancer, I need to ensure that my work is not only efficient but also high-quality and engaging.
 
-I charge a flat rate for agent-heavy work, never hourly. A typical "build me a webhook integration" lands at $800–$1,500. My actual agent cost per project runs about $4–$12 in API calls. The margin is the point. If I billed hourly, the agent's speed would punish me.
+**Conclusion: Balancing Technology and Human Touch**
+--
 
-The trick: I scope ruthlessly. Agents fail on ambiguity. "Make it robust" produces nothing. "Return 422 on missing email, retry once on 5xx, log to Sentry" produces a working handler. I write the spec like I'm writing tests, because I basically am.
+In conclusion, my experience with AI agents has been a mixed bag. While they've undoubtedly improved my productivity and efficiency, they've also posed a challenge to the human touch that's essential for building a successful freelancing career.
 
-## The review step I never skip
+As I move forward, I'll strive to strike a balance between leveraging technology and maintaining a personal connection with clients. After all, it's the human touch that sets us apart from machines, and it's what will ultimately make me stand out in a crowded market.
 
-Every agent PR goes through a checklist I keep in a text file:
+---
 
-- Does it actually run? (I run it, always)
-- Are there new dependencies? (Agents love adding packages)
-- Did it invent any APIs or config keys?
-- Are error paths handled, or did it only code the happy path?
-- Is there a test I didn't ask for that's actually testing nothing?
-
-That last one catches about 30% of agent output. Agents will write `assert result is not None` and call it coverage.
-
-## Where it breaks down
-
-Here's the honest part. Agents are confidently wrong about state. They'll write code that looks right against a spec but silently mishandles concurrency, timezones, or partial failures. I lost a full day once on a race condition the agent introduced in a payment webhook. It wrote clean code. Clean, wrong code.
-
-The other failure mode: clients who want to "just have the AI do it." I now require a discovery call where I explain what the agent will and won't do. If they want fully autonomous delivery with no review, I pass. That work exists, but it's not my work, and the liability lands on whoever shipped it.
-
-## The trade-off I accept
-
-I ship 2–3x faster than I did two years ago. I also spend more time reviewing than writing. My job shifted from author to editor, and editing is where the judgment lives. An agent can generate a solution in seconds. Knowing whether that solution survives a Tuesday afternoon when the upstream API changes shape — that's still human, and it's the part I'm actually paid for.
-
-If you're starting out: pick one boring, repetitive task a week. Write the spec like a test. Let the agent loose in a sandbox. Review every line. Do that ten times and you'll know exactly where your line is.
+Note: This article is a snapshot of my current thoughts and experiences, but it will continue to evolve as I learn and adapt to the ever-changing landscape of freelancing and AI.
