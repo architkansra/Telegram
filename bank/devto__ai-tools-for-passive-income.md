@@ -1,74 +1,44 @@
 # AI tools for passive income
 
-# Building a Hands-Off Income Stream with AI Tools
+# Building Passive Income with AI Tools: My Actual Workflow
 
-I run three small income streams that together bring in roughly $1,200 to $1,800 per month. I did not build them by trading hours for dollars. I built them by connecting AI tools to distribution channels and letting them run with minimal daily attention.
+I sell digital products that earn money while I sleep. Not a course about making money—actual templates, checklists, and small automation scripts. I use AI to draft, design, and distribute them without hiring a team. This is how the system works, and what it actually costs in time.
 
-Here is the actual stack I use, the specific steps, and the numbers behind each stream.
+## The product type I choose
 
-## 1. Niche content site with AI-assisted articles
+I stick to low-overhead digital assets: Notion templates, PDF checklists, and short email courses. AI writes the first draft; I edit for voice and accuracy. Physical inventory and shipping are out of the equation, which keeps margins high.
 
-I maintain a content site in a narrow B2B niche. The site earns money through display ads and affiliate links to software tools.
+## Writing with AI
 
-**Tools**
-- WordPress hosted on a $12/month VPS
-- OpenAI API (GPT-4) for drafting
-- Perplexity API for source research
-- Make (formerly Integromat) for workflow automation
-- Google Sheets as the content queue
+I use Claude for long-form drafting and Copy.ai for short sales copy. My process is always structure first, then content. I ask the AI for an outline, approve the sections, then generate each piece separately. A 15-page budgeting checklist took me about four hours total—one hour prompting, three hours editing. I list it for $19 on Gumroad.
 
-**Workflow**
-1. I keep a Google Sheet with a list of keywords and target publication dates.
-2. Make watches the sheet for new rows.
-3. When a row is added, Make calls Perplexity to gather recent source material on the topic.
-4. The research is passed to the OpenAI API with a prompt that outlines article structure, tone, and internal linking rules.
-5. The output is pushed to WordPress as a draft post.
-6. I spend about ten minutes editing the draft, adding images, and hitting publish.
+## Visuals and audio
 
-**Numbers**
-- The site averages 15,000 monthly visitors.
-- It earns roughly $600 per month between ads and affiliate commissions.
-- Ongoing maintenance is about two hours per week, mostly editing and keyword research.
+For cover images, I generate artwork in Midjourney and assemble mockups in Canva. When I need voiceover for a mini-course, I use ElevenLabs. I never publish AI output raw. Every image, paragraph, and audio file gets a human edit pass before it goes live.
 
-## 2. API wrapper micro-product
+## Delivery and payments
 
-I built a single-purpose tool that solves one problem: grading resumes against job descriptions. Users upload a PDF, paste a job description, and receive a score with improvement suggestions.
+I host files on Gumroad and connect it to Stripe for payouts. Email sequences run through ConvertKit. When someone buys, Zapier adds them to my email list and triggers a welcome sequence. The initial setup took one afternoon. Ongoing maintenance is under 30 minutes per week.
 
-**Tools**
-- Next.js frontend hosted on Vercel (free tier)
-- OpenAI API for text extraction and analysis
-- Stripe for one-time payments
-- Supabase for storing job descriptions and results
+## Traffic without chasing trends
 
-**Build steps**
-1. Create a Next.js page with a file upload input and a text area for the job description.
-2. Add an API route that receives the PDF, extracts text, and sends both texts to the OpenAI API with a scoring rubric.
-3. Return a JSON response with a score from 1 to 100 and three bullet-point suggestions.
-4. Connect Stripe Checkout so users pay $9 per report before seeing results.
-5. Deploy to Vercel and link a custom domain.
+I publish one search-friendly article per week on my site and cross-post a shortened version to dev.to. Each article links to a relevant free checklist, which captures email addresses. From there, the email sequence introduces the paid products. This works because the content answers specific problems people search for, not because it rides a trend.
 
-**Numbers**
-- Development took one weekend.
-- The product earns between $300 and $500 per month with almost no support overhead.
-- The only recurring cost is the OpenAI API usage, which runs about $40 per month at current volume.
+## My current stack
 
-## 3. Digital products with AI drafting
+| Purpose | Tool |
+|---------|------|
+| Long-form writing | Claude |
+| Sales copy | Copy.ai |
+| Images | Midjourney |
+| Design and mockups | Canva |
+| Voiceover | ElevenLabs |
+| Payments and delivery | Gumroad |
+| Email | ConvertKit |
+| Automation | Zapier |
 
-I sell templates and short guides for developers through Gumroad. AI handles the first draft of the copy, the email sequence, and the FAQ section.
+## The honest limitation
 
-**Tools**
-- OpenAI API for drafting product copy and email sequences
-- Canva for layout and PDF export
-- Gumroad for product delivery and payments
-- Make for sending post-purchase emails
+AI handles the first draft, but it does not handle trust. Buyers still expect accuracy, useful design, and real support. I spend as much time fact-checking and refining as I do prompting. Passive income from AI tools is real, but it is front-loaded work, not instant money.
 
-**Workflow**
-1. I outline a product, such as a React component library or a SQL interview checklist.
-2. I use the OpenAI API to generate the introduction, feature descriptions, and email onboarding sequence.
-3. I paste the copy into Canva, design the PDF, and upload it to Gumroad.
-4. Make watches Gumroad for new sales and triggers a welcome email with the download link.
-
-**Numbers**
-- Each product takes about four hours to produce from idea to listing.
-- The catalog earns roughly $400 per month across five products.
--
+If you are starting, pick one asset type, build it end-to-end once, and automate the delivery before you add a second product.
