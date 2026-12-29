@@ -47,7 +47,7 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798483110.749613
   },
-  "last_commit": "5266374cd002fd749e8645ab87a3d6f55da3f853",
+  "last_commit": "c04e42a1a965f2f6c4d033dad96e6cd8a612eb42",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Looking back at emerging trends in AI use cases during elections | Elections and Technology Reader Issue No. 12 - Asian Network for Free Elections",
@@ -57,7 +57,8 @@
       "hashnode",
       "devto",
       "telegraph",
-      "wordpress"
+      "wordpress",
+      "mastodon"
     ]
   },
   "topic_blocklist": {
@@ -403,7 +404,7 @@
       "article": "2026-12-29T05:42:04Z"
     }
   },
-  "heartbeat": 1798533117.400922,
+  "heartbeat": 1798535732.229136,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798508342.122836,
@@ -412,6 +413,7 @@
     "hashnode": 1798294955.276434,
     "affiliate_deals": 1798295375.2897444,
     "devto": 1798416692.7976503,
-    "mastodon": 1798520081.4688535
+    "mastodon": 1798536921.4552276,
+    "social": 1798536501.3902528
   }
 }
