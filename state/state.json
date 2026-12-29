@@ -33,7 +33,7 @@
     "telegram_channel": 1798552268.5918336,
     "affiliate_deals": 1798552268.5918336,
     "telegraph": 1798554989.5217311,
-    "stars_paid_media": 1798532226.6836562,
+    "stars_paid_media": 1798554989.5217311,
     "wordpress": 1798527741.6840703,
     "buttondown": 1798527741.6840703,
     "star_subscriptions": 1798516526.9205885,
@@ -136,8 +136,8 @@
     "2026-review-bharat-goes-shopping-for-more-ai-plays-wingman-e": 1798548490.0867572
   },
   "warmup": {
-    "last_run": "2026-12-29 14:35",
-    "spent": 8,
+    "last_run": "2026-12-29 14:14",
+    "spent": 1,
     "queue_posts": 1,
     "bank_posts": 0
   },
