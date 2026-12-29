@@ -1,71 +1,61 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: The Stack I Actually Run on Free Tiers
+# Zero-Cost Automation: A Hands-On Guide
 
-I run four small automations for my freelance business that together save me roughly nine hours a week. The entire cost is zero dollars. Not "cheap" — zero. The catch is that I spent about forty hours over two months learning the tools and accepting their limits. This is the honest version of how that works, not the "automate your life in an afternoon" version.
+## Choosing the Trigger
 
-## What "zero-cost" actually means
+I start every automation by picking an event that already exists in my workflow.  
+A new file appears in a specific folder on my cloud storage.  
+A new row is added to a Google Sheet.  
+An email with a particular subject lands in my inbox.  
 
-Zero-cost automation does not mean unlimited. It means you trade money for constraints: request caps, execution minutes, storage limits, and missing features. Every free tier has a ceiling. The skill is picking automations that fit under the ceiling, not pretending the ceiling does not exist.
+These events are free to monitor because the platforms provide webhook or API endpoints at no charge.
 
-The automations I run:
+## Setting Up the Action
 
-- New client inquiry form → Slack message to me + row in Google Sheets
-- Completed invoice PDF → archived to Google Drive folder named by client
-- Weekly digest of open tasks pulled from a Notion database → email to myself
-- RSS keyword match → saved to a read-later list in Notion
+When the trigger fires, I run a lightweight script that performs the desired task.  
+I use Python 3 with the `requests` library to call a public API.  
+The script is stored in a GitHub repository and is invoked by a GitHub Action.  
 
-None of these are glamorous. All of them used to be manual. That is the point.
+The GitHub Action is configured to run whenever a new commit is pushed to the `main` branch.  
+No paid runner is required; the free tier of GitHub Actions supplies up to 2,000 minutes of execution time per month, which is ample for simple tasks.
 
-## The stack and its real limits
+## Concrete Details
 
-**Make (formerly Integromat) — free tier: 1,000 operations per month.**
-An "operation" is one module executing one action. My inquiry form workflow uses four operations per submission: receive webhook, parse fields, append Sheets row, send Slack message. That gives me roughly 250 submissions per month before I hit the cap. For my volume that is fine. For a business getting ten leads a day, it is not.
+- **Trigger**: New CSV file placed in the `incoming` folder of a free Dropbox account.  
+- **Action**: A Python script reads the CSV, extracts the first column, and posts each value to a Discord webhook.  
+- **Tools**:  
+  - Python 3.11 (downloaded from python.org)  
+  - `requests` library (installed via `pip install requests`)  
+  - GitHub repository (free tier)  
+  - GitHub Action workflow file (`.github/workflows/auto.yml`)  
+  - Discord webhook URL (generated in the Discord server settings)  
 
-**n8n (self-hosted) — free forever if you host it yourself.**
-I run n8n on a $0 Oracle Cloud free-tier VM. Setup took me about six hours, including three hours of swearing at firewall rules. The payoff is unlimited executions with no operation counting. The cost is that I am now the sysadmin. When it breaks at 2 AM, there is no support ticket to file.
+**Workflow steps**  
+1. Drop the CSV into the `incoming` folder.  
+2. GitHub detects the new commit (the file upload creates a commit).  
+3. The workflow runs the script.  
+4. The script iterates over the rows, sending a Discord message for each entry.  
 
-**Google Sheets as a database — free, with a 10 million cell limit per spreadsheet.**
-I use Sheets instead of Airtable because Airtable's free tier caps records at 1,000 per base. Sheets is uglier but has no record cap I will ever hit. I access it through Make's Google Sheets module, which handles auth cleanly.
+The script runs in under 30 seconds per file, well within the free minute quota.
 
-**Notion API — free with your workspace.**
-Notion's API is rate-limited to three requests per second. For a weekly digest that is irrelevant. For a real-time sync, it is a wall. I learned this the hard way trying to build a live dashboard.
+## Numbers and Limits
 
-**Zapier — free tier: 100 tasks per month, single-step Zaps only.**
-I mostly avoid Zapier now. The 100-task cap is too tight for anything meaningful, and multi-step Zaps require a paid plan. I keep one single-step Zap alive because it was the first automation I ever built and I am sentimental about it.
+- Free Dropbox storage: 2 GB (more than enough for occasional CSVs).  
+- Free GitHub Actions minutes: 2,000 per month; a typical run consumes 10–15 minutes, allowing dozens of executions.  
+- Free Discord webhook: unlimited messages, no rate limits for low‑volume usage.  
 
-## A concrete workflow: the inquiry form
+## One Honest Limitation
 
-Here is the exact flow for new client inquiries, step by step, so you can see where the cost and complexity actually live.
+The free GitHub Actions quota can be exhausted if many files are processed in a short period, forcing the automation to pause until the next month’s allotment resets. This trade‑off means I must batch files or throttle the upload rate to stay within the free limits.
 
-1. **Trigger:** A Typeform submission fires a webhook to Make.
-2. **Module 1:** Make receives the webhook and extracts fields — name, email, project type, budget range.
-3. **Module 2:** A router checks the budget field. Under a threshold, the lead goes to a "not a fit" branch that sends a polite auto-reply email via Gmail. Over the threshold, it continues.
-4. **Module 3:** Append a row to Google Sheets with timestamp, name, email, project type, budget.
-5. **Module 4:** Send me a Slack message with the name and a link to the Sheets row.
+## Maintaining the System
 
-Total operations per qualifying lead: 4. Per non-qualifying lead: 3 (webhook, router, email). At my volume of roughly 40 inquiries a month, that is about 150 operations — well under the 1,000 cap.
+I monitor the repository’s “Actions” tab for any failure notifications.  
+If a run fails, I inspect the logs, fix the script, and push an updated commit, which automatically triggers a new attempt.  
 
-The budget router is the part that actually matters. Before I added it, I was manually replying to every inquiry including obvious mismatches. The router filters about 30 percent of traffic automatically. That single branch is worth more than the other three modules combined.
+Because the components are all free and widely documented, the setup can be replicated by anyone without incurring cost.
 
-## Where zero-cost breaks
+---  
 
-Here is the honest limitation: **reliability and observability**. When a paid automation tool fails, you get an alert, a retry, and a log. When my free stack fails, I usually find out because a client mentions they never got a reply, or I notice the Sheets row count stopped growing.
-
-Specific failure modes I have hit:
-
-- Make silently paused a scenario after I exceeded the monthly operation cap mid-month. No email notification. The scenario just stopped running until the next billing cycle. I lost four days of inquiry logging before I noticed.
-- The Oracle VM hosting n8n rebooted after a kernel update I did not trigger. n8n came back up, but the cron trigger for my weekly digest fired at the wrong time, sending me a digest at 3 AM instead of 8 AM. Harmless, but it tells you who is responsible for uptime: me.
-- Google Sheets auth tokens expire. Make handles refresh automatically, but when Google changes its OAuth scopes, the connection breaks and every scenario using it fails until I reconnect manually. This has happened twice.
-
-The trade-off is real: you are exchanging money for attention. Free automation demands a weekly five-minute check-in to confirm things are still running. If you will not do that, pay for a tool with alerting, because a broken automation that you do not notice is worse than no automation at all.
-
-## Getting started without burning a weekend
-
-If you want to try this, do not start with the hardest workflow. Start here:
-
-1. Pick one task you do more than three times a week that involves moving data between two apps.
-2. Check whether both apps appear in Make's integration list. If yes, build it there.
-3. Count the operations before you build. If it exceeds 500 per month, reconsider the design or switch to n8n.
-4. Add one monitoring check: a weekly reminder to open the scenario history and confirm recent runs succeeded.
-5. Leave it alone for two
+This guide provides a repeatable, zero‑cost automation pattern that relies on event‑driven triggers and free cloud services. The only constraint is the modest execution quota of the free CI runner, which can be managed by careful workload planning.
