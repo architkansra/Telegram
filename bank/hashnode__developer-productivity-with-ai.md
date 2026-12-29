@@ -1,34 +1,47 @@
 # Developer productivity with AI
 
-# Developer Productivity with AI: A Practical, Timeless Workflow
+# How I Use AI to Ship Code Faster Without Breaking Everything
 
-I spent years treating AI like a parlor trick—fun to demo, easy to dismiss when the hype faded. What changed was shifting from *using* AI to *integrating* it as a persistent layer in my daily coding rhythm. The goal wasn’t to offload thinking, but to eliminate the friction between an idea and a working implementation.
+I used to spend entire afternoons writing the same CRUD controllers, mapping request bodies to database models, and hand-writing unit tests for every getter and setter. Now I start most of those files with an AI suggestion, review it, and move on to the parts that actually require thinking.
 
-### The Shift From Experiment to Routine
+## The tools I keep open
 
-The turning point came when I stopped opening a chat window every time I needed help and started bringing the model into the environment I already lived in. My editor, terminal, and browser became the interface. I stopped context-switching and started delegating the predictable 30–40% of work that ate up disproportionate time: boilerplate scaffolding, routine regex patterns, importing SDKs I’d used a dozen times but couldn’t remember the exact syntax for.
+I run three tools side by side during a normal work session:
 
-### Concrete Tools and Workflow Steps
+- **GitHub Copilot** inside VS Code for inline autocomplete as I type.
+- **Cursor** for refactoring across multiple files and asking questions about the local codebase.
+- **Claude** or **ChatGPT** in a browser tab for architecture decisions, regex generation, and explaining legacy code I did not write.
 
-I settled on a setup that feels agnostic enough to remain useful regardless of model updates:
+I pay for the individual plans. The combined cost is roughly the same as one dinner out per month, and I consider it part of my tooling budget like a JetBrains license or a cloud database.
 
-1. **Editor-integrated completion** – I configured my editor to treat the model as a local, always-available pair programmer. The key was mapping common tasks to keyboard shortcuts so the assistance felt like a natural extension of muscle memory, not a separate app I had to remember to open.
-2. **Prompt library** – Instead of reinventing prompts, I kept a small, version-controlled markdown file of repeatable prompt structures. One for "write a function signature given these requirements," another for "explain this error message in plain language," and a third for "refactor this block for readability." Updating the library took minutes, and the consistency paid off across projects.
-3. **Test scaffolding** – I asked the model to generate a basic test suite skeleton based on function contracts I’d already written. The output was never perfect, but it was 80% there, and the remaining 20% felt like a focused edit rather than a blank-page start.
-4. **Documentation lookup** – Rather than hunting through READMEs or scrolling Stack Overflow threads, I fed the model a concise question about a library I’d used years ago. The answers were rarely verbatim copies, but they pointed me to the right section of the official docs, saving an average of 12–15 minutes per lookup.
+## My daily workflow
 
-### Numbers That Stick
+Step 1: Write a failing test first. I describe the behavior in plain English, then ask the AI to generate the test case in the project's existing style. I paste it in, run it, and watch it fail.
 
-Over a three-month period of consistent use, I tracked a few metrics that felt meaningful without sounding like a sales pitch:
+Step 2: Ask the AI to implement the function that makes the test pass. I paste the test file into the chat and specify the language, framework, and any constraints, such as "do not use external dependencies" or "return a 409 conflict if the record already exists."
 
-- **Boilerplate reduction:** Estimated 30% less time spent on initial file setup across new projects.
-- **Context-switch cost:** Fewer tab openings and alt-tab cycles. The "search–read–apply" loop collapsed into a single-step interaction.
-- **Error resolution:** Average time to fix a familiar error dropped from ~20 minutes to under 5, largely because the model pointed me to the exact line and rationale rather than forcing me to parse through unrelated forum threads.
+Step 3: Review every line. I do not accept a suggestion just because it compiles. I check for off-by-one errors, hardcoded secrets, and missing null checks. If something looks unfamiliar, I ask the AI to explain it before I merge it.
 
-### The Honest Trade-Off
+Step 4: Run the full test suite and the linter. AI-written code often passes the immediate test but breaks a different test three files away.
 
-The limitation I’ve had to accept is that AI assistance works best for problems with clear patterns and well-defined boundaries. When architecture decisions, trade-off evaluations, or deeply novel logic are required, the model tends to produce plausible-sounding but subtly off-track suggestions. I’ve learned to treat the output as a first draft—a starting point that I vet, refactor, and often rewrite entirely. The trade-off is that I now spend a portion of my mental energy monitoring the quality of the suggestions, rather than starting from scratch. It’s a shift from "not having enough time" to "having to double-check output," and I’ve found the net gain still leans toward productivity, provided I stay disciplined about the vetting step.
+Step 5: Commit with a message that describes what changed, not that AI wrote it. My git history should read like a human maintained it.
 
-### Looking at the Pattern, Not the Hype
+## Where the time actually goes
 
-What keeps this approach timeless is the focus on *how* the tool
+The biggest win is boilerplate. A standard Express route with validation, error handling, and database calls used to take me twenty to thirty minutes. With AI generating the first draft, I can have a working version in under five minutes, most of which is spent correcting assumptions about my schema.
+
+Unit tests are the second big win. I can generate five to ten test cases in the time it used to take me to write one, which means I actually test edge cases instead of skipping them because I was tired.
+
+Regex is a smaller but frequent time-saver. Instead of spending twenty minutes on a Stack Overflow rabbit hole, I describe the pattern I need and paste the result into a tester before it touches production code.
+
+Documentation is faster too. I feed a function to the AI and ask for a README-style explanation. It is not perfect, but it gives me a first draft that I edit rather than stare at a blank page.
+
+## The honest limitation
+
+AI writes code that looks correct but fails under conditions I did not think to test. I have merged AI-generated functions that handled the happy path perfectly but crashed when the database returned an empty array or when the API responded with a 429. Because the code reads cleanly, it is easier to overlook during review. I treat every AI suggestion as untrusted legacy code until the test suite proves otherwise.
+
+There is also a trade-off in muscle memory. When I let the AI write every loop and every type definition, I find myself slower when I have to code on a whiteboard or debug in a bare terminal without autocomplete. I still write small functions by hand on purpose so I do not forget how the pieces fit together.
+
+## Rules I follow
+
+- Never paste production secrets, API keys, or real customer data into a
