@@ -1,66 +1,69 @@
 # Developer productivity with AI
 
-# How I Cut My Feature Delivery Time in Half with AI (Without Losing Code Quality)
+# How I Use AI to Ship Code Faster Without Losing My Mind
 
-I spent most of last year treating AI coding assistants as fancy autocomplete. I'd accept suggestions, sometimes they'd work, sometimes they'd break my build, and I'd move on. Then I changed how I used them — not the tools, the workflow. That shift is what actually moved the needle.
+I spent three years treating AI coding tools as a novelty. Then I started using them deliberately, and my weekly throughput roughly doubled. Not because the AI writes perfect code—it doesn't—but because I stopped spending my best hours on the boring 60%.
 
-Here's what I did and where it still falls short.
+Here's the system I landed on after a lot of trial and error.
 
-## The Before: Where My Time Actually Went
+## The Workflow That Actually Works
 
-Before changing anything, I tracked a week of my own hours across two features. The breakdown wasn't what I expected:
+**1. Use AI for the first draft, never the final version.**
 
-- Reading and understanding existing code: ~6 hours
-- Writing new code: ~4 hours
-- Writing tests: ~3 hours
-- Debugging and fixing: ~4 hours
-- Documentation and PR descriptions: ~1.5 hours
+When I get a ticket, I spend five minutes writing a spec in plain English. What does this endpoint do? What are the edge cases? What's the expected shape of the response? Then I paste that spec into Claude or Copilot and ask for an implementation.
 
-The "writing code" part was already the smallest slice. AI wouldn't help much there if I just used it as autocomplete. But the reading, testing, and debugging slices? Those were enormous.
+The key insight: I'm not asking it to "write code." I'm asking it to translate my spec into syntax. That distinction matters because it puts me in the reviewer role, not the typist role.
 
-## What I Changed: Three Concrete Workflows
+**2. Keep a "skeleton" prompt template.**
 
-### 1. Code archaeology with structured prompts
+I maintain a text file with my standing instructions:
 
-Instead of asking "what does this do?", I started pasting a function or module and asking a specific question: "List the side effects of this function, the inputs it assumes are non-null, and any implicit ordering dependencies."
+```
+Stack: Node.js 20, TypeScript strict mode, Prisma ORM, Jest for tests.
+Style: Functional where possible, explicit error handling, no implicit any.
+Pattern: Controller → Service → Repository. Tests live next to source files.
+```
 
-That format matters. Vague questions get vague answers. Specific structural questions get answers I can verify against the code. I'd say this alone saved me 2-3 hours per feature on understanding unfamiliar modules.
+I paste this at the top of every new conversation. It takes ten seconds and eliminates the "why did it use Express patterns in my Fastify app" problem.
 
-### 2. Test generation with a review gate
+**3. Ask for tests first, then implementation.**
 
-I stopped writing tests from scratch. Instead, I'd write the implementation first, then prompt: "Write unit tests for this function covering happy path, null inputs, and boundary values. Do not mock the database layer — use the existing test fixtures in `tests/fixtures/`."
+This is the single highest-leverage habit I've found. I prompt: "Write failing tests for this spec. Don't write implementation yet." Once the tests exist and I've reviewed them, I follow up with: "Now implement to make these pass."
 
-The key detail: I always specify the fixtures directory and the no-mock constraint. Without that, the model invents mock setups that don't match my project's patterns, and I waste time rewriting them.
+The tests become my contract. I rarely catch logic bugs now because the AI has to satisfy assertions I already approved.
 
-I still review every generated test. I've caught hallucinated assertions — tests that assert a value the code doesn't actually produce, which would pass green and mean nothing. That review step is non-negotiable.
+## Where I Actually Save Time
 
-### 3. PR description drafts from diffs
+- **Boilerplate**: CRUD endpoints, DTOs, migration files. Easily 4-5 hours per week.
+- **Regex**: I describe the pattern in English, get three candidate expressions, test them against sample strings. What used to take 30 minutes takes 4.
+- **Refactoring**: "Convert this callback-based module to async/await, preserving all error paths." I review the diff carefully, but the mechanical transformation is done.
+- **Documentation**: JSDoc comments generated from the code, then edited for accuracy. Saves roughly an hour per PR.
 
-This sounds trivial but it's where I gained the most consistent time. After finishing a feature, I'd paste the diff and ask for a PR description following our team's template: summary, motivation, testing steps, risk notes. I'd edit maybe 30% of the output. What used to take 20-30 minutes now takes 5.
+## Where I Don't Use It
 
-## The Numbers
+**Architecture decisions.** AI is great at "how do I build X" but mediocre at "should I build X this way." It will confidently generate a microservices architecture for a problem that needs a single function. I decide the shape; AI fills in the details.
 
-After six weeks of this workflow across four features:
+**Performance-critical paths.** I once had it optimize a hot loop, and it introduced a subtle bug with floating-point accumulation that would have taken weeks to surface in production. Now I write performance-sensitive code by hand and benchmark it.
 
-- Average feature cycle: 14 days → 7 days
-- Hours spent on understanding existing code: ~6 → ~2.5
-- Test writing time: ~3 → ~1
-- PR description time: ~0.5 → ~0.1
+**Security review.** I use AI to *generate* code, never to *approve* it. Authentication flows, input validation, and authorization checks get manual review every single time.
 
-Total coding time didn't drop as much as I expected — maybe 10%. The gains were mostly in the surrounding work: comprehension, testing, documentation.
+## The Honest Trade-off
 
-## The Honest Limitation
+The biggest risk isn't bad code. It's **skill atrophy**. After six months of heavy AI use, I noticed I was slower writing raw SQL from scratch. My muscle memory for certain patterns had degraded.
 
-Here's where I have to be straight with you. AI is genuinely bad at one thing that matters: knowing what *not* to change.
+My fix: one "no-AI" day per week where I write everything by hand. It's slower, but it keeps the fundamentals sharp. Think of it like a musician practicing scales without a metronome—deliberate and slightly uncomfortable.
 
-When I ask it to refactor a function, it will happily "improve" unrelated parts — renaming variables for consistency, adding null checks that change behavior, inlining helpers I wanted separate. The output looks cleaner, so it's easy to merge without noticing the scope creep. I've introduced two subtle bugs this way, both caught in review, both embarrassing.
+## Numbers From My Last Quarter
 
-My fix: I now scope every AI task with an explicit constraint — "only modify the function `processOrder`. Do not change signatures, imports, or other functions." Even then, I diff carefully. The tool doesn't respect boundaries unless you state them, and even then, only mostly.
+- Average PR size: down 40% (smaller, more focused changes)
+- Review cycle time: down from 2.1 days to 0.8 days
+- Bugs escaping to staging: roughly flat (slight decrease)
+- Time spent on tests: up (I write more tests now because generation is cheap)
 
-## What I'd Tell Someone Starting Out
+## Getting Started
 
-Don't start with code generation. Start with code comprehension. Ask AI to explain unfamiliar code in your own codebase — you'll learn the tool's failure modes on low-stakes tasks before you trust it with production changes. Then add test generation with a mandatory review gate. Then documentation.
+If you're new to this, don't boil the ocean. Pick one low-stakes task—maybe writing unit tests for an existing module—and use AI for that exclusively for two weeks. Build the habit of reviewing every line before accepting it. Once the review habit is automatic, expand to boilerplate, then refactoring, then greenfield features.
 
-Skip the "vibe coding" phase entirely. The productivity gains come from structured, constrained, verifiable tasks — not from letting the model free-roam through your repo.
+The developers who struggle with AI tools are the ones who treat them as oracles. The ones who thrive treat them as very fast, very confident junior developers who need supervision.
 
-The ceiling on this approach is real: it's faster human review, not replacement of human judgment. If your review discipline is weak, AI will make you faster at shipping bugs. That's the trade-off nobody advertises.
+That's the whole game.
