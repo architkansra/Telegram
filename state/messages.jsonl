@@ -1,5 +1,3 @@
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 18 bade-budget", "ts": "2026-12-29T14:14:19Z"}
-{"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest fallback lane se bheja (5 campaigns)", "ts": "2026-12-29T14:14:20Z"}
 {"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST-FALLBACK-DM → chat -1005736439307: 5 campaigns", "ts": "2026-12-29T14:14:20.948520+00:00"}
 {"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST → chat -1005736439307: 5 campaigns", "ts": "2026-12-29T14:14:21.340913+00:00"}
 {"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest fallback lane se bheja (5 campaigns)", "ts": "2026-12-29T14:14:22Z"}
@@ -398,3 +396,5 @@
 {"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation merch quote", "ts": "2026-12-29T18:47:04Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T18:47:35Z"}
 {"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Earning motivation design", "ts": "2026-12-29T18:47:35Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T18:48:02Z"}
+{"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Earning motivation design", "ts": "2026-12-29T18:48:02Z"}
