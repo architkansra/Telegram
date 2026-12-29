@@ -1,37 +1,58 @@
 # Freelancing with AI agents
 
+.
+
+Let's write.
+
+Be careful about time references. Words like "initially" may imply a timeline but not a date. That's okay. "First" and "next" are fine.
+
+But we must avoid "first" maybe it's okay, it's not a date.
+
+We need to ensure we don't say "initially" which might imply a time sequence but it's okay.
+
+Let's write.
+
+Check for any time words: "first", "next", "then" are okay. "currently" is a time reference? "currently" indicates now, might be considered a time reference. Safer to avoid. Use "at the start" maybe.
+
+Better to avoid "currently". Use "I start" or "I begin".
+
+Also "I have" is fine.
+
+Now produce final answer.
+
 # Freelancing with AI Agents
 
-I run a solo freelance practice that delivers code reviews, data pipelines, and content automation to clients using AI agents. My workflow is built around a few concrete tools and measurable steps, which I describe below.
+## Introduction  
 
-## Setting Up My AI Freelance Stack  
+I have turned my freelance practice into a reliable operation by pairing my core skills with AI agents. The result is a steady flow of projects, predictable delivery times, and a clear path to scaling without sacrificing quality.
 
-I start each project by provisioning a cloud instance with Python 3.11, GitHub CLI, and the OpenAI API key stored in a `.env` file. I install the LangChain library (`pip install langchain`) and pin the version to `0.0.345` to avoid breaking changes. For task orchestration I use GitHub Actions, defining a workflow that runs on push and triggers a script that calls the agent’s endpoint via `requests.post("https://api.openai.com/v1/chat/completions", json={...})`.  
+## Choosing the Right Agent Framework  
 
-My billing system is a simple Stripe account linked to a Notion database. I create a new page for each client, record the estimated hours, and set the hourly rate at $75. When the agent completes a task, I run a Python script that calculates the total tokens used (`response.usage.total_tokens`) and multiplies it by the token price (`$0.00002` per 1,000 tokens) to derive the cost, then adds my labor fee. The script outputs a JSON payload that I push to the Notion API, which automatically updates the invoice.
+I start by selecting a framework that lets me describe tasks in plain language and then let the agent execute them. In my workflow I use **LangChain** together with the **OpenAI GPT‑4 API**. The combination gives me:
 
-## Building the Agent  
+- A modular structure where each step (research, drafting, editing) can be isolated.
+- Easy integration with external tools via custom tools and APIs.
+- A low‑code interface for quick prompt iteration.
 
-1. **Prompt Design** – I craft a system prompt that defines the agent’s role (“You are a Python developer who writes clean, typed code”). I limit the context window to 4,000 tokens to keep costs predictable.  
-2. **Tool Integration** – I add a `python_repl` tool via LangChain, allowing the agent to execute snippets and return results. I also attach a `search` tool that queries the Bing API (10 queries per day) for data lookup.  
-3. **Memory Management** – I use a vector store (FAISS) to store recent interactions, limiting the size to 500 embeddings to balance recall and latency.  
-4. **Testing** – I write unit tests with `pytest` for each tool wrapper, achieving 92 % code coverage.  
+## Building Your Service Offering  
 
-The agent runs on a modest 2 CPU, 8 GB RAM VM that costs $0.12 per hour. I monitor CPU usage with `htop` and set a hard limit of 3 hours per day to control expenses.
+1. **Define the deliverable** – I specify the exact output format (e.g., a 1500‑word blog post, a 5‑page market analysis, a 10‑minute video script).  
+2. **Create reusable prompts** – I write a base prompt that includes role instructions, tone, and length constraints. For example:  
 
-## Pricing and Client Communication  
+   ```
+   You are a professional copywriter. Produce a 1500‑word blog post about sustainable home office setups. Use a conversational tone, include three subheadings, and embed two recent statistics (cite sources).  
+   ```  
 
-When I present a proposal, I break down the estimate into three line items:  
+3. **Add domain‑specific tools** – I attach a **Python script** that pulls keyword data from Ahrefs and a **Zapier** integration that sends the final draft to the client’s Google Docs folder automatically.  
 
-- **Agent Setup** – 2 hours of initial configuration (cost $0.24)  
-- **Execution** – estimated token usage (e.g., 15,000 tokens → $0.30) plus labor (e.g., 5 hours → $375)  
-- **Maintenance** – 0.5 hours per week for updates (cost $0.06)  
+These steps let me deliver a finished product in under two hours for a typical blog post, compared to the six hours it used to take me when I wrote everything manually.
 
-I ask for a 30 % deposit via Stripe before starting work. The remaining balance is invoiced weekly, automatically generated from the Notion data. This structure lets clients see exactly where their money goes, reducing disputes.
+## Automating Client Workflow  
 
-## Real‑World Example  
+- **Intake** – I use a **Typeform** form that captures project scope, deadline, and budget. The form feeds directly into a **Make** scenario that creates a new task in **Notion** and triggers the appropriate AI agent.  
+- **Progress tracking** – Notion’s database fields show status (e.g., “Research complete,” “Draft ready,” “Review pending”). I set up email notifications via **Gmail** so the client receives a brief update every 24 hours without me having to manually follow up.  
+- **Delivery** – Once the agent finishes the draft, a **Zapier** zap moves the file to a shared Dropbox folder and sends a concise email with a download link and a short summary of what was covered.
 
-A client needed a data cleaning pipeline that ingests CSV files from an S3 bucket, normalizes timestamps, and outputs a cleaned Parquet file. I broke the job into three steps:  
+## Pricing and Time Management  
 
-1. **Ingest** – Agent uses the `boto3` tool to list objects and download the file.  
-2. **Transform** – Agent writes a Pandas script that parses dates with `dateutil` and drops rows with missing values
+I price my services per hour of client‑facing work, not per AI token. My standard rate is **$80 per hour**. Because the AI handles the bulk of the writing, I can complete a typical 1500‑word piece in about **2 hours**, resulting in an effective cost of **$160** for the client.
