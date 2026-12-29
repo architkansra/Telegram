@@ -27,7 +27,7 @@
     "bluesky": 1798545259.3617437,
     "hashnode": 1798534737.989897,
     "mastodon": 1798552268.5918336,
-    "nostr": 1798537391.3486085,
+    "nostr": 1798552268.5918336,
     "pinterest": 1798550992.2331095,
     "medium": 1798550992.237549,
     "telegram_channel": 1798534737.989897,
@@ -136,8 +136,8 @@
     "2026-review-bharat-goes-shopping-for-more-ai-plays-wingman-e": 1798548490.0867572
   },
   "warmup": {
-    "last_run": "2026-12-29 13:50",
-    "spent": 5,
+    "last_run": "2026-12-29 13:14",
+    "spent": 8,
     "queue_posts": 1,
     "bank_posts": 0
   },
