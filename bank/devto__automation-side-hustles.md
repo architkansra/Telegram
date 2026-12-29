@@ -1,20 +1,48 @@
 # Automation side hustles
 
-# Automating Your Side Hustle Income
+# How I Run an Automation Side Hustle Alongside a Full-Time Job
 
-I started by mapping out the repetitive tasks that ate up my limited free time. The first step was to create a simple workflow that pulls product listings from an e‑commerce API and writes the data to a Google Sheet. Using Python’s `requests` library and the `gspread` client, I wrote a script that fetches 200 items in under a minute and appends them to the sheet. The whole process runs on a $5 DigitalOcean droplet, which I access via SSH and let the script execute as a background job.
+I started charging for automation work after I built a script that copied new web-form entries into a Google Sheet and pinged a Slack channel. The client paid me $300 for a build that took me an afternoon and now runs itself while I sleep. That was the moment I realized small businesses will pay to remove repetitive manual work, even if the technical setup is simple.
 
-Next, I connected the sheet to a Zapier automation. When a new row appears, Zapier triggers a Slack notification and updates a Trello card. This eliminates the need to manually check the sheet several times a day. In my experience, the Zapier workflow saves roughly five hours of manual checking each month.
+An automation side hustle means building small workflows that move data between tools so a business owner stops doing it by hand. You do not need to be a software engineer. You need to understand how apps talk to each other and where a human is currently copying and pasting.
 
-To add a revenue stream, I built a small Python service that monitors price changes on five competitor sites. The script uses `BeautifulSoup` to scrape the relevant HTML elements and stores the current price in the same Google Sheet. When the price drops more than 10 %, the service sends an email via SendGrid, prompting me to list the item on a marketplace. Over the past three months, this approach has generated an extra $250 in sales, with minimal ongoing effort.
+## The stack I actually use
 
-A concrete limitation I’ve encountered is that any change in the API structure of the source sites can break the scraping logic, requiring me to adjust selectors and retest the script. This maintenance overhead is the trade‑off for the automation’s scalability; the system works smoothly as long as the underlying pages stay consistent.
+I keep my toolbox small. Learning ten platforms is a trap; mastering three is profitable.
 
-The tools I rely on are:
+- **Make.com** (formerly Integromat): My main workflow builder. It handles webhooks, data transformation, and multi-step logic better than most alternatives for complex sequences.
+- **Zapier**: I use it when a client already pays for it or when I need a dead-simple two-step integration and do not want to debug Make.
+- **Airtable**: Acts as a lightweight database for clients who outgrew spreadsheets but do not want SQL.
+- **Google Apps Script**: Free, lives inside Google Workspace, and ideal for sheet-based automations that need custom logic.
+- **Python with Selenium or BeautifulSoup**: Reserved for scraping or browser-based tasks when no API exists.
+- **Tally or Typeform**: Intake forms that trigger the automations.
 
-- Python 3.11 with `requests`, `gspread`, `beautifulsoup4`, and `sendgrid`
-- Google Sheets as the central data store
-- Zapier for connecting the sheet to Slack and Trello
-- A low‑cost DigitalOcean droplet for hosting the script
+## A concrete example: lead intake automation
 
-By breaking the workflow into discrete, automated steps and using the above tools, I’ve turned a handful of manual chores into a self‑sustaining side income. The main drawback is the need for periodic checks when a source site updates its layout, but the time saved on the core tasks far outweighs that occasional upkeep.
+One of my repeat clients runs a local service business. They were getting inquiries through a website form, manually copying the details into a spreadsheet, emailing the lead, and posting a note in their team chat. I replaced that with a five-step workflow:
+
+1. A visitor submits the Tally form.
+2. Tally sends a webhook to Make.
+3. Make creates a record in Airtable with the lead name, service type, and contact info.
+4. Make sends a Slack message to the sales channel with a link to the Airtable record.
+5. Make sends a confirmation email through Gmail using a template.
+
+Setup fee: $900. Monthly maintenance retainer: $150. I spend about two hours a month checking logs and fixing broken connections when the client changes a form field.
+
+## Pricing and finding work
+
+I bill builds as flat projects and ongoing work as retainers. My current range is:
+
+- Simple two-app automation: $400–$800
+- Multi-step workflow with Airtable and conditional logic: $900–$2,200
+- Monthly retainer for monitoring and fixes: $100–$300 per client
+
+I usually carry three to four retainers at a time, which brings in predictable baseline revenue. The rest comes from one-off builds.
+
+For clients, I look at service businesses that still use email and spreadsheets to run operations: property managers, cleaning companies, boutique agencies, and trades. I do not pitch "automation." I pitch outcomes. "I can stop you from manually entering leads every morning" lands better than "I can build a Make scenario."
+
+I find work through Upwork, direct email to local businesses, and referrals. One good client usually knows three others with the same messy process.
+
+## The honest limitation
+
+Automation is not passive income. It is maintenance income. APIs change, passwords expire, and a client will eventually add a required field to their form that breaks your webhook. When a workflow fails at night, the alert goes to me, not to a support team. I either build that support burden into my retainer price or I lose sleep fixing it.
