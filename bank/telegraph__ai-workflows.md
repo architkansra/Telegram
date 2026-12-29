@@ -1,39 +1,82 @@
 # AI workflows
 
-# AI Workflows That Run My Online Earnings
+# How I Built AI Workflows That Actually Save Time Instead of Creating More Work
 
-I run a small content operation that brings in about $4,000 a month, and most of the production happens through AI workflows I built myself. I do not write every draft from scratch anymore. I build pipelines that move a topic from idea to published article with minimal manual intervention.
+I spent six months stitching together language models, APIs, and automation tools before I realized I was solving the wrong problem. The breakthrough wasn't better prompts or fancier models—it was treating AI like a junior employee who needs clear handoffs, not a magic box.
 
-Here is the exact setup.
+Here's the system that stuck.
 
-## The tools I use
+## The Architecture That Worked
 
-- Perplexity for research and source gathering  
-- Claude for long-form drafting  
-- Make (formerly Integromat) for connecting apps and moving files  
-- Notion for tracking jobs and client feedback  
-- Google Docs for final client delivery  
+**Three layers, each with a single job:**
 
-I pay roughly $60 a month across these subscriptions. That is my entire software overhead.
+1. **Capture** — Get information into a structured format without me typing
+2. **Process** — Transform that structure using the right model for the task
+3. **Deliver** — Put the output exactly where it needs to go, formatted correctly
 
-## The workflow, step by step
+Any workflow that tries to do two of these in one step becomes brittle. I learned this after rebuilding the same content pipeline three times.
 
-**Step 1: Intake.** A client sends me a topic and a target word count through a Typeform. The response lands in a Notion database I use as my job board.
+## Capture: Stop Copy-Pasting
 
-**Step 2: Research.** I open Perplexity, paste the topic, and ask it to return five verifiable sources with quotes. I copy the best three into a research note.
+**Tools that earn their keep:**
 
-**Step 3: Outline.** I feed the research note into Claude with a prompt that asks for a blog outline with H2 headings, a target reading level of eighth grade, and a specific tone instruction based on the client’s brand voice.
+- **Obsidian + Templater plugin** for meeting notes — one keyboard shortcut creates a dated note with sections for decisions, action items, and open questions. The template forces structure I'd otherwise skip.
+- **Raycast AI commands** for quick captures — `⌘+Space`, type "capture", paste the Slack thread or email, get structured JSON back. Costs about $0.02 per capture using GPT-4o-mini.
+- **Zapier webhooks** for form submissions and CRM updates — not glamorous, but they've run 2,300+ times without me touching them.
 
-**Step 4: Drafting.** I paste the approved outline back into Claude and generate the full draft in sections—introduction, body, conclusion—so the model does not lose coherence at longer lengths.
+The rule: if I'm copying text between apps manually, the workflow is broken. I fix the pipe, not the bucket.
 
-**Step 5: Routing.** Make watches my Notion database. When I mark a draft as “ready for review,” it automatically creates a Google Doc, pastes the text, and emails the client a shareable link.
+## Process: Match Model to Task
 
-**Step 6: Payment.** The client replies with approval. I send an invoice through Stripe, and the money hits my account within two business days.
+I used to send everything to the biggest model. Waste of money and latency. Now:
 
-I process about ten articles per week using this loop. My active time per article is roughly twenty minutes—mostly fact-checking and light editing. The rest is handled by the pipeline.
+| Task | Model | Why |
+|------|-------|-----|
+| Classification, extraction, formatting | GPT-4o-mini / Claude 3 Haiku | 10x cheaper, 3x faster, accurate enough |
+| Synthesis, strategy, creative direction | GPT-4o / Claude 3.5 Sonnet | Worth the premium for judgment calls |
+| Code generation, data analysis | GPT-4o / Claude 3.5 Sonnet | Handles complexity without hallucinating APIs |
+| Bulk processing (1000+ items) | Fine-tuned 4o-mini or local Llama 3.1 70B | Predictable cost, no rate limits |
 
-## The honest limitation
+**Concrete example — weekly client report pipeline:**
 
-The trade-off is quality drift. AI drafts tend to flatten voice and repeat phrases if I do not intervene, so I spend those twenty minutes adding client-specific examples and cutting generic transitions. If I skip that step, clients notice within two revisions, and the time I saved on drafting gets eaten up by edits.
+1. Zapier pulls Jira tickets + GitHub PRs + Notion updates → single JSON
+2. Haiku extracts: decisions made, blockers, metrics changed, risks raised
+3. Sonnet writes the narrative: "Shipped X, blocked on Y, risk Z increased because..."
+4. Templater drops it into Notion with client-specific formatting
+5. Raycast command emails the stakeholder summary
 
-Build the workflow once, tune the prompts, and the system keeps running while you focus on the parts that actually require human judgment.
+Total cost: ~$0.15 per report. Time: 3 minutes of review vs 45 minutes writing.
+
+## Deliver: Format at the End
+
+The mistake everyone makes: asking the model to output "a professional email" or "a Notion page." Models hallucinate formatting. Instead:
+
+- Models output **structured data** (JSON, Markdown, CSV)
+- A deterministic step applies formatting — templates, CSS, Notion API calls
+- This step is code, not prompts. It doesn't drift.
+
+My Notion delivery script is 80 lines of Python. It handles page creation, property mapping, relation linking, and icon assignment. The LLM never sees it. When Notion changes their API, I fix 80 lines, not 50 prompts.
+
+## The Honest Limitation
+
+**This system fails on ambiguity.**
+
+If a client sends "make the dashboard faster" without context, no workflow saves me. I still need a 15-minute call to clarify: which dashboard, what "faster" means, what trade-offs are acceptable. The automation handles *execution* once the brief is clear. It doesn't replace *discovery*.
+
+I tried building a "clarification agent" that asks follow-up questions. It asked good questions but clients ignored it. Human conversation compresses context faster than any turn-based interface. I accepted this limitation and built a "brief intake" template instead — a Notion form that forces the right fields before the workflow triggers.
+
+## What I'd Build Next
+
+If I started over, I'd invest earlier in **evaluation harnesses**. Not vibe checks — automated tests that run sample inputs through the pipeline and flag regressions. Currently I have 47 test cases across 6 workflows. They've caught 12 silent failures (model behavior shifts, API changes, template breaks) that would have reached clients.
+
+The harness cost two weekends to build. It saves me roughly one "oh no" morning per month.
+
+## The Meta-Workflow
+
+Every Monday, 20 minutes:
+1. Review failed runs in the evaluation dashboard
+2. Check cost dashboard — flag any workflow >20% over baseline
+3. Scan one random output from each workflow for quality
+4. Update one prompt or template based on what annoyed me last week
+
+That's it. The system runs. I maintain it. The ratio feels right.

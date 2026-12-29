@@ -50,11 +50,11 @@
   "last_commit": "25e03fe34436b00b14276299f20f8debb8e0f67b",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "dominic calvert-lewin",
-    "until": 0,
-    "started_by": "hashnode",
+    "topic": "once upon a time in hollywood",
+    "until": 1798600130.1685398,
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
