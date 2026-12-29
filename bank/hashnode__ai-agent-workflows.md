@@ -1,63 +1,48 @@
 # AI agent workflows
 
-# How I Actually Run AI Agent Workflows Without Them Running Away
+# How I Build AI Agent Workflows That Run Unattended
 
-I've been building agent-based workflows for about eighteen months now, mostly for client automation: lead enrichment, support ticket triage, and content research pipelines. Most of what's published on "AI agents" is either hype or a five-minute LangChain demo. Here's what actually survives contact with real workloads.
+I spent three months debugging a workflow where an agent kept rewriting the same SQL query. It would plan, execute, fail, plan again, and loop until I killed the process. That taught me the difference between a single LLM call and an actual agent workflow: structure, state, and failure handling.
 
-## What I Mean by an Agent
+Here is the pattern I use now, with the specific tools, numbers, and trade-offs I have lived with.
 
-Not a chatbot. An agent is a loop: it takes a goal, picks a tool, executes, reads the result, and decides the next step. The distinction matters because a chatbot answers questions; an agent changes state in the world. My first production agent was a simple one: take a company name, look it up in Crunchbase, pull the founding date and funding, then write a one-paragraph summary into a Notion page. That's it. No reasoning theater. Three tools, a clear output, a stop condition.
+## What I mean by an agent workflow
 
-## The Architecture I Actually Use
+To me, an agent workflow is not just "prompt an AI and get an answer." It is a directed graph where one component decides what to do, another carries it out, and a third checks the result before the process ends. I keep humans out of the loop for routine runs, but I build in checkpoints so a human can step in when something breaks.
 
-I stopped using monolithic agent frameworks around month four. Too much magic, too little control over retries and costs. Now I run a dumb orchestrator with smart prompts.
+My standard layout has three node types:
 
-The stack:
+1. **Planner** — takes the input and writes a step list.
+2. **Executor** — runs one step, usually calling an API, querying a database, or transforming a file.
+3. **Verifier** — checks the output against a rule or rubric and returns pass, fail, or retry.
 
-- **Trigger**: a cron job or webhook (n8n handles this fine, or a simple Cloudflare Worker).
-- **Queue**: Redis. Every task gets a job ID. The agent pulls, processes, marks done or failed.
-- **Executor**: a Python script that calls the LLM with a system prompt defining the available tools as JSON schemas. I use Claude or GPT-4o depending on the task; tool-calling reliability beats raw reasoning for structured work.
-- **Tools**: thin HTTP wrappers. Each tool does one thing. Search, scrape, write to Notion, send email. No tool chains inside a tool.
-- **State**: Postgres. Every step writes a row: job_id, step, tool, input, output, tokens, cost, timestamp. This is the single most important decision I made. When an agent fails, I can replay from any step.
+If the verifier fails, the graph routes back to the executor with the error message attached. I cap retries at three attempts per step. After that, the workflow pauses and flags the item for manual review.
 
-## The Patterns That Earned Their Keep
+## The stack I actually use
 
-**Cap the loop.** Every agent gets a hard maximum of 12 tool calls. If it hasn't finished, it stops and writes a "stuck" status. Without this, I watched one agent spend $14 in an hour retrying a broken scraper in a loop. Twelve is arbitrary but practical for my workloads.
+I build in Python because most of the agent libraries I trust have mature Python bindings. My current stack looks like this:
 
-**Separate planning from execution.** For complex tasks I run a two-phase agent: first, a planning call that outputs a JSON list of steps and tools. Then a second loop executes them. The planner can be wrong, but it's wrong in a way I can read and correct. Single-loop agents hide their reasoning inside tool choices.
+- **LangGraph** for defining the state machine and edges between nodes
+- **PostgreSQL** with the `pgvector` extension for storing checkpoints and long-term memory
+- **Redis** for short-term session state that expires after twenty-four hours
+- **OpenAI** for the planner and verifier, using a smaller model for classification and a larger one for planning
+- **Sentry** for error tracking when a node crashes mid-run
 
-**Tool outputs get truncated.** Web pages are huge. I cap scraped text at 4,000 tokens before feeding it back to the model. Anything important is usually in the first chunk anyway, and this cut my context costs by roughly 60%.
+I do not use a no-code orchestrator for the core logic. Visual builders are fine for demos, but I need to version-control the graph, write unit tests for individual nodes, and trace exactly why a run failed. Code gives me that.
 
-**Retries are explicit, not automatic.** A failed tool call returns an error object to the model with a `retryable: true/false` flag. The model decides whether to retry. This sounds fragile but it's actually more honest than blind retries, because the model can choose a different approach.
+## A concrete example: invoice intake
 
-## A Concrete Example
+I run a workflow that ingests vendor invoices, extracts line items, matches them to purchase orders, and flags discrepancies. Here is how the nodes break down:
 
-Client: an e-commerce brand wanting daily competitive price monitoring. The agent:
+1. **Ingest node** — receives a PDF, runs OCR, and dumps raw text into a PostgreSQL table. Cost: about $0.02 per document.
+2. **Extractor node** — an LLM reads the raw text and returns JSON with vendor name, invoice number, date, and line items. I use a temperature of 0 and a strict JSON schema. Cost: about $0.04 per document.
+3. **Matcher node** — queries the purchase-order database and compares totals. If the difference is under 2 percent, it auto-approves. If not, it routes to the verifier.
+4. **Verifier node** — a second LLM call reviews the mismatch context and either approves with a note or rejects for human accounting review.
 
-1. Receives a list of 40 competitor product URLs from a Google Sheet.
-2. For each URL, scrapes the product page, extracts price and stock status.
-3. Compares against their own price from Shopify API.
-4. Writes a row to a Google Sheet: competitor, their price, our price, delta, alert flag.
-5. If delta exceeds 15%, sends a Slack message.
+Across a thousand invoices, this costs roughly $60 in API fees and completes about 880 without human intervention. The remaining 120 go to a queue where someone spends two minutes reviewing each. That trade-off is worth it for us, but it means I still need a person on payroll.
 
-That's 40 iterations of a 5-step agent. Runs in about 3 minutes. Costs around $0.40 per run in LLM calls. Before this, a VA spent four hours a day on it.
+## State management and memory
 
-## The Honest Limitation
+Agents forget unless you give them memory. I store two kinds:
 
-Agents fail silently in ways that are hard to notice. A tool returns a 200 with an empty body and the agent happily writes "price not found" to the sheet. I've lost real money to this. My mitigation is a daily audit job: it re-checks 10% of the previous day's writes by re-scraping and comparing. It's not elegant, it's not automatic recovery, it's just a human-in-the-loop check that catches drift. If you're building agents for anything with financial consequences, build the audit before you build the agent.
-
-## Cost Reality
-
-Rough numbers from my last month of runs across all clients:
-
-- Total LLM spend: $312
-- Tasks completed: ~1,800 agent runs
-- Failures requiring manual intervention: 47 (about 2.6%)
-
-Most of the 47 were tool failures, not reasoning failures. The model is rarely the problem. The scrapers, the APIs, the rate limits are the problem. Budget your time accordingly.
-
-## Where to Start
-
-Don't build a general agent. Pick one repetitive task with a clear input, a clear output, and a tolerance for occasional errors. Build the logging first. Then the tools. Then the loop. Add the planner only when the single loop starts failing in ways you can't debug.
-
-The boring advice is the right advice here.
+- **Short-term**: the current run's state (what step we are on, what the previous tool returned, how many retries remain). This lives in Redis with a

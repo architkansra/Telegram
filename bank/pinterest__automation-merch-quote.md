@@ -1,56 +1,45 @@
 # Automation merch quote
 
-# Crafting an Evergreen Automation Merch Quote Pin for Pinterest  
+# Automating Merch Quote Sales With Pinterest Pins
 
-I’ve been designing pins for an automated online‑earning system for years, and the “automation merch quote” format consistently outperforms generic product images. Below is the exact workflow I use, broken down into concrete steps, the tools I rely on, and the one limitation I’ve learned to live with.
+I sell quote-based merchandise through print-on-demand, and Pinterest pins drive most of my orders without daily manual work. The system runs on evergreen designs that keep appearing in Pinterest search results long after I publish them.
 
----
+Here is exactly how I build and run it.
 
-## 1. Choose a High‑Impact Quote  
+## 1. Pick a narrow quote niche
 
-- **Length:** 8‑12 words. Short enough to read at a glance, long enough to convey a benefit.  
-- **Content:** Focus on the core promise of the system – e.g., “Earn while you sleep with zero manual effort.”  
-- **Source:** Pull the exact wording from the product’s headline or from a testimonial; I never paraphrase to keep the message authentic.  
+I do not design generic inspirational quotes. I target specific occupations, hobbies, or identities where buyers search for identity-based apparel. Examples include "veterinary technician," "accountant during tax season," or "first-time homeowner." The narrower the audience, the less competition on Pinterest and the higher the conversion rate.
 
-## 2. Set Up the Canvas  
+I validate a niche by searching Pinterest for the keyword plus "shirt" or "mug" and checking whether existing pins have saves and outbound clicks. If I see pins with thousands of saves, there is proven demand.
 
-- **Dimensions:** 1000 × 1500 px (the optimal ratio for Pinterest).  
-- **Tool:** Canva (free version) or Adobe Express; both let you input exact pixel values.  
-- **Background:** Use a high‑resolution, royalty‑free photo that matches the niche (e.g., a laptop on a wooden desk for tech‑savvy audiences). I keep the background muted (low saturation) so the text stands out.  
+## 2. Create the design
 
-## 3. Design the Text  
+I write short, specific quotes that fit on a standard adult unisex t-shirt or an 11-ounce ceramic mug. I design in Canva Pro using a 4500 x 5400 pixel canvas at 300 DPI, which works for both product mockups and Pinterest pins.
 
-| Element | Specification | Reason |
-|---------|----------------|--------|
-| **Font** | Montserrat Bold for the quote, Montserrat Regular for the CTA | Clean, modern, highly legible on mobile |
-| **Size** | Quote: 64 pt; CTA: 36 pt | Guarantees readability at thumbnail size |
-| **Color** | Quote: pure white (#FFFFFF) with a subtle dark overlay (10 % opacity) | Contrasts on both light and dark backgrounds |
-| **Alignment** | Center‑aligned, with 10 % padding from the top edge | Creates visual balance and leaves room for a small logo |
+For Pinterest, I export a vertical pin at 1000 x 1500 pixels. The design takes up roughly 60 percent of the pin, with clean space for a short headline and my store URL. I save product mockups from my print-on-demand provider so the pin shows the quote on an actual garment rather than flat text.
 
-**Step‑by‑step in Canva:**  
-1. Create a new design with the 1000 × 1500 px dimensions.  
-2. Upload the chosen background image and set it to “Fill” so it covers the entire canvas.  
-3. Add a rectangle shape, stretch it to cover the canvas, set its color to black, and lower the transparency to 10 %. This darkens the background just enough for white text to pop.  
-4. Insert a text box, type the quote, select Montserrat Bold, set size to 64 pt, color to white, and center it vertically.  
-5. Add a second text box for the CTA (“Start your free trial →”), use Montserrat Regular, 36 pt, white, and place it near the bottom with a 5 % margin.  
+## 3. List the product
 
-## 4. Add Branding Elements  
+I connect my store—Shopify or Etsy—to a print-on-demand provider such as Printful or Printify. When a customer orders, the provider prints and ships the item. I never touch inventory.
 
-- **Logo:** Place the small logo (max 80 × 80 px) in the lower‑right corner.  
-- **Color Palette:** I stick to two brand colors – a deep teal (#006D77) for accents and the white used for text. This limited palette keeps the pin uncluttered and reinforces brand recall.  
+Pricing example for a standard cotton t-shirt:
 
-## 5. Export and Upload  
+- Retail price: $24.99
+- Base cost plus shipping: roughly $13.50 to $15.50
+- Gross profit before platform fees: about $9 to $11 per unit
 
-- **File type:** PNG (lossless) for crisp edges.  
-- **Resolution check:** Zoom to 100 % in the file explorer; the text should remain sharp.  
-- **Upload:** Directly to Pinterest via the “Create Pin” workflow; no scheduling or time‑based posting needed.  
+I set the price high enough to cover platform transaction fees and still leave margin, but low enough to compete with other quote apparel in the same niche.
 
----
+## 4. Build the Pinterest automation loop
 
-### The Honest Limitation  
+Each new design gets a product listing and a batch of Pinterest pins. I create three to five pins per design using different background colors, mockup angles, or quote layouts. I schedule them through Pinterest’s native scheduler or Tailwind so they publish over the next 30 to 60 days.
 
-The biggest trade‑off is that a standalone quote pin can feel *detached* from the full sales narrative. It works best when paired with a landing page that expands on the promise, or when the pin appears in a board that already contextualizes the offer. Without that surrounding context, click‑through rates may dip because viewers lack a clear next step beyond the visual.  
+Each pin links directly to the product page. I use keyword-rich board names and pin descriptions that match how people search on Pinterest, such as "vet tech gift ideas" or "funny accountant t-shirt." Because Pinterest functions like a search engine, a well-optimized pin can receive saves and clicks for months or years.
 
----
+## 5. Numbers I track
 
-By following these exact steps — selecting a concise, benefit‑driven quote, using a 1000 × 1500 px canvas, applying the Montserrat font hierarchy, and keeping branding minimal — you can produce an evergreen Pinterest pin that continues to attract clicks long after it’s published. The process is repeatable, requires only free design tools, and the only real constraint is the need for complementary content to convert curiosity into earnings.
+For every ten designs I launch, I expect roughly two to three to become consistent sellers. A single winning quote design can generate five to fifteen sales per month once its pins gain distribution. I track outbound clicks from Pinterest, add-to-cart rate, and completed orders per design so I know which niches to expand into.
+
+## The honest limitation
+
+Pinterest traffic is slow to start. A new pin often takes 60 to 90 days before the algorithm distributes it widely, so this system does not produce immediate income. I also face saturated quote markets, which means broad designs like "be kind" rarely sell; I must stay in specific sub-niches to convert browsers into buyers.
