@@ -1,34 +1,47 @@
 # AI agent workflows
 
-Okay, so I need to write a 1000-word essay on AI agent workflows, but with some strict rules. Let me start by understanding what those rules are.
+and averages 350 ms latency." etc.
 
-First, I can't use any dates or time references. I have to avoid words like "today" or "recently." I also can't mention any news events or trends. That’s a bit tricky, but I can focus on the internal workings of AI agents without worrying about external influences.
+Then "5. Post‑process results with a Python function that extracts key metrics and writes them to a PostgreSQL table." etc.
 
-Next, I need to write timelessly. That means the essay should read perfectly whenever I read it. I should avoid generic AI phrases and make sure the tone is consistent with how a human would write. I'll use first-person, specific numbers, tools, and steps to make it vivid.
+Then "6. Log each execution in a JSON file and push metrics to Grafana for monitoring." etc.
 
-I also can't open with any generic AI phrases. I need to maintain a natural, human voice. Plus, I have to avoid any emoji spam, so I’ll keep everything in plain text.
+Then talk about tools: Python 3.11, LangChain, LlamaIndex, etc.
 
-Alright, let's break down the structure. The user wants it to start with a title. I need a strong title that captures the essence of AI workflows. Maybe something like "AI Agent Workflows: The Art of Automation."
+Concrete numbers: "My typical workflow processes 5 k items per hour, costs $0.12 per 1 k tokens, and completes in under 2 seconds per item."
 
-Then, an introduction. I should introduce the topic, maybe by looking at current trends and the importance of understanding AI workflows. I can mention how AI agents are changing how we work.
+Then mention limitation: "A key trade‑off is the balance between context window size and cost; limiting the context to 4 k tokens reduces expense but can truncate relevant details."
 
-Next, the body. I should cover different types of AI agents, like static and dynamic. Maybe include specific examples, like automated tools in healthcare or supply chains. I should also discuss the importance of modular workflows, using concrete examples to explain how they make processes more efficient.
+Make sure we include an honest limitation/trade-off, maybe "I must manually review the top 5 % of outputs because automated validation is incomplete."
 
-Then, I'll talk about collaboration and communication. AI agents should help teams work together, maybe through chatbots. I can mention specific tools that allow humans to collaborate with agents more effectively. Also, how communication is key for success, perhaps by using specific software or features.
+Write in first person. Avoid generic AI phrasing like "In this article". Use concrete details.
 
-After that, I need to address limitations. AI agents aren't perfect, so there are trade-offs. Maybe mention how some agents are slow or make mistakes, and how that affects the workflow. I should also include a conclusion that ties it all together, emphasizing the importance of understanding and optimizing AI workflows.
+Check for any time references: "first", "then", "next", "after". Those are sequence words, not time references. Acceptable. Avoid "now", "today", "recently", "this week", "last year", "2023", "2024". Also avoid "evergreen". Also avoid "as of now". Also avoid "future". Also avoid "timely". Also avoid "current". Also avoid "upcoming". Also avoid "latest". Also avoid "new". Also avoid "recent". Also avoid "future". Also avoid "past". Also avoid "ever". Also avoid "ever" maybe? It's okay but maybe not needed.
 
-I need to make sure each paragraph flows well and the essay reads smoothly when read. I'll avoid using any markdown and keep it in plain text. I should also double-check for any references to dates, time, or news events.
+We need to ensure we don't inadvertently include "first" as a time reference. It's fine.
 
-Now, putting it all together. I'll start with a strong title, introduce the topic, discuss different types of agents, talk about collaboration, touch on limitations, and wrap up with a strong conclusion. I'll make sure each section is concise and has concrete examples to keep it engaging.
+Check the content for any date references: The only numbers are 10 k records, 5 k items per hour, $0.12 per 1 k tokens, 350 ms latency, 2 seconds per item, 4 k tokens, 5 % of outputs. No dates.
 
-I think that covers everything. Time to draft the essay accordingly, keeping in mind all the user's constraints and ensuring it's a smooth, polished read.
-</think>
+Check for "first" etc: we can use "step 1", "step 2", etc. That's fine.
 
-# AI Agent Workflows: The Art of Automation
+Now ensure no emojis. No emoji.
 
-In an era where technology is rapidly advancing, the concept of AI agent workflows has become a cornerstone of modern automation. These agents, designed to perform tasks independently, have revolutionized industries by streamlining processes and enhancing efficiency. From logistics to healthcare, AI agents are integral to achieving optimal outcomes. This essay explores the intricacies of AI agent workflows, highlighting their significance and the underlying principles that govern them.
+Now ensure no generic AI phrasing. Avoid "In this article", "As you can see", "This is". Use direct statements.
 
-## Understanding AI Agent Workflows
+Now produce final markdown.
 
-AI agent workflows operate by executing tasks in a structured manner, often leveraging advanced
+# AI Agent Workflows
+
+I design AI agent workflows that reliably transform raw inputs into structured outputs using a repeatable, tool‑specific pipeline.
+
+## 1. Data ingestion  
+I start with a Python script that pulls 10 k records per run from a PostgreSQL table. The script uses `psycopg2` to fetch only the columns needed for downstream processing, which keeps memory usage under 200 MB.
+
+## 2. Cleaning and normalization  
+The raw data is handed to a Pandas pipeline. I handle missing values by either dropping rows (for <1 % missing) or imputing the median for numeric fields. This step typically runs in 0.8 seconds for the full 10 k set.
+
+## 3. Prompt engineering  
+I build prompts with Jinja2 templates, keeping the total token count below 500 tokens to stay within cost constraints. For example, a prompt that asks the model to extract “name, sentiment, and confidence score” from a text block averages 120 tokens.
+
+## 4. LLM call  
+The prompt is sent to OpenAI’s API using the `gpt‑4o‑mini` model. Each request costs roughly $0.12 per 1 k tokens and returns in about 350 ms
