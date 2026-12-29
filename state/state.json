@@ -24,7 +24,7 @@
     "social": 1798522615.9300919,
     "article": 1798522925.6590924,
     "devto": 1798527741.6840703,
-    "bluesky": 1798510127.3219695,
+    "bluesky": 1798527741.6840703,
     "hashnode": 1798516526.9205885,
     "mastodon": 1798521053.0870986,
     "nostr": 1798522985.7078056,
@@ -47,7 +47,7 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798483110.749613
   },
-  "last_commit": "29621ed4609d90979952adaa874a357f9348dc66",
+  "last_commit": "30b108c448ae368babd9a58e702863fb0757c32d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Looking back at emerging trends in AI use cases during elections | Elections and Technology Reader Issue No. 12 - Asian Network for Free Elections",
@@ -57,9 +57,7 @@
       "hashnode",
       "devto",
       "telegraph",
-      "wordpress",
-      "bluesky",
-      "buttondown"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -173,8 +171,7 @@
       "ai-workflows"
     ],
     "wordpress": [
-      "creator-economy",
-      "agent-pipelines"
+      "creator-economy"
     ],
     "bluesky": [
       "micro-automation-tips"
@@ -220,13 +217,11 @@
       "57adebd6a689ef70"
     ],
     "wordpress": [
-      "3d9c5b2bc1def06a",
-      "25d5333d071c1a78"
+      "3d9c5b2bc1def06a"
     ],
     "bluesky": [
       "733bd8ba0bb027bf",
-      "7db32a5a37823272",
-      "92c6861f37c870c3"
+      "7db32a5a37823272"
     ],
     "buttondown": [
       "68a45ac37a782592",
@@ -316,12 +311,10 @@
       "mahadev-betting-app-case"
     ],
     "wordpress": [
-      "creator-economy",
-      "agent-pipelines"
+      "creator-economy"
     ],
     "bluesky": [
-      "micro-automation-tips-small-scripts-big-hours-saved",
-      "looking-back-at-emerging-trends-in-ai-use-cases-during-elect"
+      "micro-automation-tips-small-scripts-big-hours-saved"
     ],
     "buttondown": [
       "the-evergreen-weekly-automation-ideas-that-do-not-expire",
@@ -410,17 +403,15 @@
       "article": "2026-12-29T05:42:04Z"
     }
   },
-  "heartbeat": 1798526140.0841084,
+  "heartbeat": 1798522402.7414358,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798508342.122836,
-    "bluesky": 1798527352.5656717,
+    "bluesky": 1798417112.8035438,
     "telegram_channel": 1798257903.694978,
     "hashnode": 1798294955.276434,
     "affiliate_deals": 1798295375.2897444,
-    "devto": 1798526932.5600104,
-    "mastodon": 1798520081.4688535,
-    "wordpress": 1798527772.5778873,
-    "buttondown": 1798528004.3893347
+    "devto": 1798416692.7976503,
+    "mastodon": 1798520081.4688535
   }
 }
