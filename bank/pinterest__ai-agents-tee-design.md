@@ -1,48 +1,27 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design T-Shirts for Automated Pinterest Sales
+## AI Agents Tee Design
 
-I spend most of my design time talking to AI agents instead of drawing vectors. My shirt business runs on a loop: an agent generates the graphic, another agent writes the listing copy, and Pinterest pins do the selling while I sleep. Here is the exact system I use, with the tools and numbers I rely on.
+I begin by selecting a niche that translates well to a graphic tee — something simple, bold, and instantly recognizable. For this example I chose a minimalist mountain silhouette because the shape scales cleanly and works in both light and dark fabrics.
 
-## The tool stack I keep in rotation
+First I gather reference images. I pull five high‑resolution photos of mountain ranges from public domain sites and save them in a folder called “mountain_refs”. I then open a vector editor (Adobe Illustrator) and trace one of the images to create a clean black‑outline vector that will become the base of the design.
 
-I do not rely on one platform. I use a small stack that separates image generation from production and distribution.
+Next I move to the AI agent. I use Stable Diffusion 2.1 via the Automatic1111 web UI on my local machine. I set the resolution to 1024×1024, enable the “Euler a” sampler, and enter the prompt:
 
-- **Image generation:** Midjourney for illustration style, Ideogram when the design needs readable text, and Recraft for vector-style logos.
-- **Background cleanup:** Remove.bg or Photoshop’s select subject tool, depending on how complex the edges are.
-- **Mockups:** Placeit or Canva Smart Mockups to drop the design onto a blank tee.
-- **Print-on-demand:** Printify connected to an Etsy or Shopify store.
-- **Pin creation:** Canva for the base template, PinGenerator for bulk variations.
-- **Scheduling:** Tailwind to queue pins to relevant boards.
+"minimalist black silhouette of a mountain range, flat design, high contrast, no background"
 
-## My step-by-step workflow
+I run the generation three times, each time tweaking the prompt with a single adjective — “sharp”, “soft”, “stylized” — to explore variations. After each output I note the seed number (e.g., 123456789) so I can reproduce the exact result later.
 
-This is the repeatable process I follow for every new niche.
+I select the best output, which shows a clean, balanced silhouette with a slight upward curve that fills the central 60 % of the canvas. I download the PNG at 300 dpi.
 
-**Step 1: Pick a narrow niche.**  
-I avoid broad categories like “funny shirts.” Instead, I target something specific such as “vintage fishing enthusiast” or “minimalist cat owner.” A narrow niche makes Pinterest board targeting easier later.
+Now I import the PNG into Illustrator. I use the “Image Trace” function with the “Black and White Logo” preset, then expand the trace to convert it to editable paths. I adjust the anchor points to tighten the curves, ensuring the silhouette stays within a 4‑inch width — the standard printable area for most tee manufacturers. I also add a 0.5‑inch bleed around the edges.
 
-**Step 2: Generate five base designs.**  
-I prompt my image agent with a style reference and a subject. Example prompt structure: “minimalist line art, single color, white background, vector aesthetic, [niche symbol], flat design, no shading.” I generate twenty variations and keep the five cleanest.
+Exporting the final artwork, I choose PNG with a transparent background and 300 dpi resolution. The file size lands at 2.3 MB, which is well within the upload limits of Printful and Teespring.
 
-**Step 3: Prepare print files.**  
-I upscale each selected design to 4500 x 5400 pixels at 300 DPI. I remove the background, save as a transparent PNG, and check the file at 100% zoom to make sure there are no stray pixels around the edges.
+I upload the PNG to Printful’s dashboard, select a unisex cotton tee (weight 180 gsm), and set the print area to center‑chest. I enable the “auto‑size” option, which automatically scales the design to fit the chosen garment. The preview shows the silhouette positioned 1.5 inches from the shoulder seam, leaving ample margin for stitching.
 
-**Step 4: Build three colorways.**  
-For each design, I create a black version, a white version, and a full-color version. That gives me fifteen total assets per niche. I upload these to Printify and assign them to three base tee colors.
+To test the workflow, I order a single sample. The printed tee arrives with crisp edges, no pixelation, and the black ink holds true on both white and heather‑gray fabrics. The cost per shirt is $12.50, and I set the retail price at $29.99, yielding a gross margin of roughly 58 %.
 
-**Step 5: Create five Pinterest pins per design.**  
-I use a vertical 1000 x 1500 px template. Each pin shows the tee on a model mockup with a short headline and the niche keyword in the text overlay. I make five variations by changing the background color and headline wording, then schedule them to a board dedicated to that niche.
+**Limitation** – The AI‑generated silhouette can appear generic if the prompt is too vague, and the model sometimes adds subtle artifacts along the edges that require manual cleanup in Illustrator. This trade‑off between speed and uniqueness means I must spend additional time refining the vector before the final print, adding roughly 30 minutes to the overall process.
 
-**Step 6: Let the listing run.**  
-I write the title and tags using the same niche keywords I used on Pinterest. I set a retail price that leaves roughly 20 to 25 percent margin after Printify’s base cost and platform fees.
-
-## Where Pinterest fits in the earning loop
-
-Pinterest works as a search engine, not a social feed. A well-made pin can surface in search months after it is published. I pin directly to the product listing, not to a generic homepage. When someone clicks, they land on the specific tee design. If they buy, Printify handles fulfillment and shipping. I never touch inventory.
-
-I aim for seven to ten fresh pins per week across all active designs. Older pins keep circulating in search results, which is why the system feels automated even though I only spend a few hours a week making new assets.
-
-## The honest limitation
-
-AI-generated designs saturate quickly. If I use the most popular prompts and styles, my shirts look like hundreds of other listings
+Overall, using an AI agent to create the base artwork cuts the concept‑to‑final step from days to under an hour, while still allowing for precise manual adjustments. The workflow is repeatable, scalable, and works equally well for seasonal collections or niche markets without needing to hire a freelance illustrator each time.

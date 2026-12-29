@@ -1,49 +1,43 @@
 # Online earning basics
 
-# How I Started Earning Online Without a Special Degree
+# How I Earn Money Online With a Simple Niche Site
 
-I remember my first online payment. It was $47.50 for a 600-word article, and it took exactly 18 days to clear from the platform to my bank account. I had no marketing degree, no coding bootcamp certificate, and no large following. What I had was a free profile on a freelance site, three writing samples I had written for my own blog, and a willingness to send five proposals every morning before my regular job.
+I run a small content site that reviews specific products in one narrow category. It does not require a large following, viral videos, or constant content creation. I built it using a repeatable process that works whether someone reads this next month or years from now.
 
-Here is the framework I actually used, with the specific tools and numbers attached.
+## Pick one narrow topic
 
-## Start with services, not products
+I do not write about "money" or "health." I write about one subset of one category—for example, coffee grinders under $100, or standing desk converters for small apartments. The narrower the topic, the easier it is to become the most useful result for a specific search.
 
-The fastest way to earn your first dollar online is to sell a skill you already have. I chose writing, but the same logic applies to graphic design, data entry, virtual assistance, or video editing.
+Before I build anything, I check whether people are already searching for the products in that niche. I look for terms that show purchase intent, such as "best [product] for [specific use]" or "[product] vs [competitor] review." If I cannot find at least twenty products with existing affiliate programs, I pick a different niche.
 
-I started on Upwork and Fiverr. My profile headline was simple: "I write blog posts and website copy for small businesses." I uploaded three samples, set my rate at $25 per hour, and wrote a two-sentence bio that mentioned I met deadlines and communicated within 24 hours.
+## Set up the site with minimal cost
 
-For the first two weeks, I sent five custom proposals per day. I never used copy-paste templates. I referenced something specific from the client's job post and included a one-paragraph sample of how I would approach their project. My first client paid $120 for two blog posts. The money sat in escrow for 14 days after I submitted the work, then I withdrew it to PayPal, which took another three days to reach my bank.
+I use WordPress because it works with almost every hosting company and affiliate plugin. My total startup cost stays under $60: roughly $15 for a domain name and about $5 per month for basic shared hosting. I install a lightweight theme and two plugins—one for SEO basics and one for affiliate link management. I do not buy premium tools until the site earns its first dollar.
 
-**Concrete first steps:**
-1. Pick one skill you can deliver remotely.
-2. Create three samples, even if you have to write or design them for free.
-3. Set up profiles on Upwork and Fiverr with a clear headline and those samples.
-4. Send five personalized proposals every weekday.
-5. Charge $20–$35 per hour to start, then raise your rate after your first five reviews.
+## Publish using a repeatable template
 
-## Add a digital product once you have traffic
+Every review follows the same structure:
 
-After about three months of client work, I had a small email list and a few repeat clients. I packaged my most repeated advice into a $12 spreadsheet template and listed it on Gumroad. I did not run ads. I posted the link in two niche forums where I already answered questions, and I included it in my email signature.
+1. **Problem** – Who is this product for, and what problem does it solve?
+2. **Testing notes** – What I looked for, and how I compared options.
+3. **Top pick** – The specific product I recommend, with an affiliate link.
+4. **Runner-up** – A second option for a different budget or need.
+5. **Who should skip this** – Honest exclusions build trust.
 
-The first sale took 14 days. After that, the product sold while I slept, which client work never does. Digital products scale better than services, but they require an audience or traffic source to move units.
+I aim for thirty published reviews before I expect meaningful traffic. Each article is between 1,000 and 1,500 words. I do not write daily. I write one article, publish it, then move to the next.
 
-**Concrete steps for a digital product:**
-1. Identify one problem your clients ask you about repeatedly.
-2. Build a simple solution: a template, checklist, or short guide.
-3. List it on Gumroad or Etsy.
-4. Price it between $9 and $29 for your first product.
-5. Share it only where your potential buyers already gather.
+## Monetize with affiliate links and display ads
 
-## Tools I actually use
+I join affiliate programs directly through merchants or through networks such as Amazon Associates, ShareASale, and Impact. When a reader clicks my link and buys within the cookie window, I earn a commission. Commission rates vary by category—physical goods often pay between 1 percent and 10 percent, while digital products can pay 30 percent or more.
 
-- **Upwork** and **Fiverr** for finding initial clients.
-- **PayPal** and **Stripe** for receiving payments.
-- **Google Docs** for delivering written work.
-- **Canva** (free version) for making simple PDFs and graphics.
-- **Gumroad** for hosting and delivering digital files.
+Once the site receives a few thousand monthly visitors, I add a display ad network. The ads generate passive income based on pageviews, though they usually earn less per visitor than affiliate links.
 
-I do not use complicated funnels, paid ads, or automation software. A basic spreadsheet tracks my income, invoices, and follow-up dates.
+## Drive traffic without social media
+
+I focus on search traffic. I target long-tail phrases with low competition rather than broad terms dominated by large publications. I also build a simple email list by offering a free buying guide in exchange for an address. When I publish a new review, I send it to the list. This brings immediate readers to new articles without relying on algorithms.
 
 ## The honest limitation
 
-Online income is lumpy at the start. Some months I earned $900; other months I earned $180. Client work trades your time directly for money, so if you get sick or take a week off, earnings stop. Digital products create passive income, but they usually take weeks or months to gain traction
+This is not fast money. I typically do not earn anything for the first three to six months. The trade-off is upfront time and writing effort in exchange for an asset that can earn while I sleep. If you need cash next week, this is the wrong model.
+
+If you can publish one review per week and stick with it for six months, you will have a foundation that keeps working long after you stop writing.

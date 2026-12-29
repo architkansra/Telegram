@@ -1,46 +1,39 @@
 # Developer productivity with AI
 
-# Stop Typing, Start Thinking: How I Reclaimed 15 Hours a Week with AI Pair Programming
+# How I Use AI to Ship Code Faster Without Losing Context
 
-I used to spend my mornings writing boilerplate. You know the kind: setting up React components, writing repetitive CRUD endpoints, or crafting the same error-handling logic for the tenth time in a week. My cursor blinked at me, waiting for me to type the same `useEffect` hook I’d written three days ago. I was productive, but I wasn’t efficient. I was busy, not effective.
+I spent an afternoon refactoring a payment validation module and kept writing the same guard clauses over and over. I copied a pattern from another file, changed three variable names, and moved on. Ten minutes later I did it again. That repetition is where I started using AI not as a replacement for thinking, but as a faster way to type boilerplate I already understood.
 
-That changed when I stopped treating AI as a search engine and started treating it as a junior developer who reads my mind.
+Here is the workflow I have settled into, the tools I actually use, and where the approach breaks down.
 
-Here is exactly how I integrated AI into my workflow to boost developer productivity, the specific tools I use, and the one trade-off that costs me time if I’m not careful.
+## The tools in my daily loop
 
-## The Shift: From Autocomplete to Co-Pilot
+I run two setups depending on whether the codebase is proprietary or open.
 
-The biggest mistake developers make is using AI only for code snippets. That’s like using a power drill to hammer a nail. It works, but it’s overkill and slow.
+**Cloud IDE assistant:** GitHub Copilot in VS Code. I use it for inline completions and for the chat panel when I need to refactor a block or write a test. I do not let it write entire files from scratch. I ask it to extend or modify code I have already selected.
 
-I shifted my approach to **context-aware pair programming**. Instead of asking, "How do I write a fetch request?", I paste my entire component file and ask, "Refactor this to use `useQuery` from TanStack Query and handle loading states gracefully."
+**Local fallback:** Continue.dev connected to Ollama running a code-focused model on my machine. I use this when the repository contains authentication keys, customer data, or internal API contracts I cannot send to a cloud provider. The local model is slower and less accurate, but the code never leaves my laptop.
 
-The AI doesn’t just give me the code; it gives me the *pattern*. It suggests imports, handles edge cases I forgot, and formats the code according to my project’s linting rules.
+**Prompt habit:** I treat the AI like a pair programmer who has read the repository but does not know the business logic. Instead of saying "build a login page," I say "add a middleware function that checks for a valid JWT in the Authorization header and returns a 401 if it is missing or expired." Specific inputs get specific outputs.
 
-### My Daily Workflow
+## A repeatable workflow
 
-1.  **Boilerplate Generation**: I use **Cursor** (a VS Code fork with built-in AI) for initial scaffolding. I describe the feature in plain English, and it generates the file structure. I spend 2 minutes describing, 30 seconds reviewing.
-2.  **Complex Logic Refactoring**: When I hit a complex algorithm, I paste the function into the AI chat. I ask it to "explain this step-by-step" and then "optimize for readability." This catches logic errors before I even run the tests.
-3.  **Test Writing**: This is the biggest time-saver. I select a function and ask, "Write Jest tests for edge cases: null input, empty array, and network timeout." The AI generates 80% of the test suite. I spend my time verifying the edge cases it might have missed.
+When I start a feature, I follow this order:
 
-## The Tools I Use
+1. **Write the interface first.** I define the function signatures, types, or API endpoints before asking the AI for implementation. This forces me to think about the contract before the code exists.
+2. **Generate a failing test.** I ask the assistant to write a test for one of the signatures I just defined. I run it, watch it fail, then implement the minimum code to make it pass.
+3. **Ask for edge cases.** Once the happy path works, I prompt for common failure modes: null inputs, network timeouts, invalid enum values, rate-limit responses.
+4. **Review every suggestion line by line.** I never accept a multi-line completion without reading it. AI frequently imports a library that is not in `package.json` or calls a method that does not exist in the version we use.
+5. **Run the full test suite and a type check.** If the AI changed more than one file, I check for drift in naming conventions and error handling.
 
-*   **Cursor**: For IDE-level integration. It understands my entire codebase, not just the open file. This context is crucial. It reduces the "copy-paste" friction.
-*   **GitHub Copilot**: For quick inline suggestions while typing. It’s less powerful than Cursor for deep refactoring but faster for simple completions.
-*   **Notion AI**: For documenting my API specs. I paste raw JSON responses and ask it to generate clear, human-readable documentation.
+## What the numbers look like
 
-## The One Honest Trade-Off: The "Blind Spot" Risk
+For routine CRUD endpoints, I estimate AI cuts the time from "blank file to passing tests" by roughly 40 to 50 percent. A standard user registration route with validation, hashing, and database insertion used to take me about 45 minutes including tests. With the workflow above, it takes 20 to 25 minutes.
 
-Here is the catch: **AI is confident, not always correct.**
+For debugging, the savings are less predictable. Sometimes the assistant spots a null reference in three seconds. Sometimes it suggests three unrelated fixes and wastes 15 minutes. I count it as a net win only when I use it to narrow the search space, not to find the root cause for me.
 
-When I rely on AI for boilerplate, I sometimes skip reading the imports. Last week, I merged a PR where the AI imported a library that wasn’t in `package.json`. It worked in the IDE because it had cached the dependency, but it failed in CI/CD.
+## The honest limitation
 
-The trade-off is **verification time**. You must read every line of AI-generated code. If you don’t, you introduce subtle bugs. I’ve learned to treat AI output as a draft, not a final product. I spend 10% more time reviewing code, but I save 90% of the time writing it. The net gain is huge, but only if you stay vigilant.
+AI is excellent at pattern matching and mediocre at architecture. It will happily suggest a perfectly written React component that duplicates logic already in a hook three directories away, because it does not know your folder conventions unless you paste them into the context window. If you accept its suggestions without checking existing code, you accumulate technical debt faster than you write features.
 
-## How to Start Today
-
-1.  **Pick one repetitive task**: Is it writing unit tests? Is it creating API endpoints? Start there.
-2.  **Use your IDE’s AI**: Don’t open a new tab. Keep the context in your editor.
-3.  **Ask for explanations, not just code**: If the AI suggests a solution, ask "Why this approach?" This builds your understanding and helps you catch errors.
-4.  **Review meticulously**: Never paste AI code into production without reading it.
-
-Developer productivity isn’t about typing faster. It’s about thinking clearer. AI handles the typing. You handle the thinking.
+I treat AI as a typing accelerator and a second pair of eyes, not as a designer. The final decision on where code lives, how modules interact, and what belongs in a shared library remains

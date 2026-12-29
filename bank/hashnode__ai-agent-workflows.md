@@ -1,68 +1,63 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows
+# How I Actually Run AI Agent Workflows Without Them Running Away
 
-I used to write one long prompt and hope the model followed instructions. It didn't. The first time I gave an LLM access to a search tool and a CRM, it looped for twelve minutes and charged me $38 before I killed the process. That taught me the difference between an LLM call and an agent workflow: a workflow is not a smarter prompt. It is a controlled loop with guardrails, state, and defined exit conditions.
+I've been building agent-based workflows for about eighteen months now, mostly for client automation: lead enrichment, support ticket triage, and content research pipelines. Most of what's published on "AI agents" is either hype or a five-minute LangChain demo. Here's what actually survives contact with real workloads.
 
-Here is the pattern I use, the tools I run, and the numbers I track.
+## What I Mean by an Agent
 
-## What an agent workflow means to me
+Not a chatbot. An agent is a loop: it takes a goal, picks a tool, executes, reads the result, and decides the next step. The distinction matters because a chatbot answers questions; an agent changes state in the world. My first production agent was a simple one: take a company name, look it up in Crunchbase, pull the founding date and funding, then write a one-paragraph summary into a Notion page. That's it. No reasoning theater. Three tools, a clear output, a stop condition.
 
-A single LLM call is stateless. You send text, you get text. An agent workflow wraps that call in a loop where the model can decide which tool to use, observe the result, and decide again. I treat it like a junior analyst with read-only access to a few APIs and a strict time limit.
+## The Architecture I Actually Use
 
-My standard stack looks like this:
+I stopped using monolithic agent frameworks around month four. Too much magic, too little control over retries and costs. Now I run a dumb orchestrator with smart prompts.
 
-- **Orchestration:** LangGraph (Python)
-- **Models:** Claude 3 Haiku for routing, Claude 3 Sonnet for complex reasoning
-- **State store:** Redis, with a 24-hour TTL per session
-- **Triggers and glue:** n8n for webhooks and cron jobs
-- **Tools:** Company website scraper, LinkedIn profile fetcher, internal CRM lookup, email sender
+The stack:
 
-I cap every agent run at four tool-calling steps and a 45-second wall-clock timeout. If it does not finish, it hands off to a human queue.
+- **Trigger**: a cron job or webhook (n8n handles this fine, or a simple Cloudflare Worker).
+- **Queue**: Redis. Every task gets a job ID. The agent pulls, processes, marks done or failed.
+- **Executor**: a Python script that calls the LLM with a system prompt defining the available tools as JSON schemas. I use Claude or GPT-4o depending on the task; tool-calling reliability beats raw reasoning for structured work.
+- **Tools**: thin HTTP wrappers. Each tool does one thing. Search, scrape, write to Notion, send email. No tool chains inside a tool.
+- **State**: Postgres. Every step writes a row: job_id, step, tool, input, output, tokens, cost, timestamp. This is the single most important decision I made. When an agent fails, I can replay from any step.
 
-## A concrete example: qualifying inbound leads
+## The Patterns That Earned Their Keep
 
-I run this workflow whenever a new contact form submission hits our website. The goal is to turn a name and email into a qualified lead record without manual research.
+**Cap the loop.** Every agent gets a hard maximum of 12 tool calls. If it hasn't finished, it stops and writes a "stuck" status. Without this, I watched one agent spend $14 in an hour retrying a broken scraper in a loop. Twelve is arbitrary but practical for my workloads.
 
-**Step 1: Trigger.**  
-n8n receives the webhook payload and pushes a job into Redis with a unique session ID.
+**Separate planning from execution.** For complex tasks I run a two-phase agent: first, a planning call that outputs a JSON list of steps and tools. Then a second loop executes them. The planner can be wrong, but it's wrong in a way I can read and correct. Single-loop agents hide their reasoning inside tool choices.
 
-**Step 2: Planner.**  
-The routing model reads the lead's email domain and company name. It decides which tools to call in what order. Usually it picks:
-1. Website scraper for the company domain
-2. LinkedIn lookup for the lead's name
-3. CRM check to see if the domain already exists
+**Tool outputs get truncated.** Web pages are huge. I cap scraped text at 4,000 tokens before feeding it back to the model. Anything important is usually in the first chunk anyway, and this cut my context costs by roughly 60%.
 
-**Step 3: Executor.**  
-The agent calls tools one at a time. After each result, it writes the output back to Redis under the session key. If a tool returns an error, it retries once with a modified query. If it fails twice, it stops and marks the record for manual review.
+**Retries are explicit, not automatic.** A failed tool call returns an error object to the model with a `retryable: true/false` flag. The model decides whether to retry. This sounds fragile but it's actually more honest than blind retries, because the model can choose a different approach.
 
-**Step 4: Evaluator.**  
-A second model pass checks whether the collected data meets our qualification threshold (company size, industry, role seniority). If data is missing and steps remain, it loops back to the executor. If not, it writes a summary JSON to the CRM and sends a Slack notification.
+## A Concrete Example
 
-**Step 5: Exit.**  
-The session key expires in Redis after 24 hours. The workflow never runs indefinitely.
+Client: an e-commerce brand wanting daily competitive price monitoring. The agent:
 
-## What the code actually looks like
+1. Receives a list of 40 competitor product URLs from a Google Sheet.
+2. For each URL, scrapes the product page, extracts price and stock status.
+3. Compares against their own price from Shopify API.
+4. Writes a row to a Google Sheet: competitor, their price, our price, delta, alert flag.
+5. If delta exceeds 15%, sends a Slack message.
 
-I keep the graph definition small. Here is a simplified version of the loop I use:
+That's 40 iterations of a 5-step agent. Runs in about 3 minutes. Costs around $0.40 per run in LLM calls. Before this, a VA spent four hours a day on it.
 
-```python
-from langgraph.graph import StateGraph, END
-from typing import TypedDict, List
+## The Honest Limitation
 
-class AgentState(TypedDict):
-    lead_email: str
-    company_domain: str
-    collected_data: dict
-    step_count: int
-    next_tool: str
-    finished: bool
+Agents fail silently in ways that are hard to notice. A tool returns a 200 with an empty body and the agent happily writes "price not found" to the sheet. I've lost real money to this. My mitigation is a daily audit job: it re-checks 10% of the previous day's writes by re-scraping and comparing. It's not elegant, it's not automatic recovery, it's just a human-in-the-loop check that catches drift. If you're building agents for anything with financial consequences, build the audit before you build the agent.
 
-def planner(state: AgentState) -> AgentState:
-    # LLM decides which tool to call next based on collected_data
-    state["step_count"] += 1
-    state["next_tool"] = "website_scraper"  # example output from model
-    return state
+## Cost Reality
 
-def executor(state: AgentState) -> AgentState:
-    # Call the tool, write result to state["
+Rough numbers from my last month of runs across all clients:
+
+- Total LLM spend: $312
+- Tasks completed: ~1,800 agent runs
+- Failures requiring manual intervention: 47 (about 2.6%)
+
+Most of the 47 were tool failures, not reasoning failures. The model is rarely the problem. The scrapers, the APIs, the rate limits are the problem. Budget your time accordingly.
+
+## Where to Start
+
+Don't build a general agent. Pick one repetitive task with a clear input, a clear output, and a tolerance for occasional errors. Build the logging first. Then the tools. Then the loop. Add the planner only when the single loop starts failing in ways you can't debug.
+
+The boring advice is the right advice here.
