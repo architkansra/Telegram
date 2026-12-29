@@ -1,17 +1,32 @@
 # Automation tips
 
-# Automation Tips That Actually Pay
+# 3 Automation Shortcuts That Actually Saved Me Hours Last Quarter
 
-I run three small online products, and I only touch them when something breaks. The rest is handled by a chain of tools I set up once and rarely log into.
+I used to spend roughly 6 hours every week on tasks that were basically copy-paste with minor variations. Invoices, status updates, file organization, invoice reminders. The kind of work that feels like productivity but isn't. Here are three specific automations that stuck and what they cost me to set up.
 
-Here is the setup I use, with exact numbers.
+**1. Auto-sorting downloads into folders by file type**
 
-**Step 1: Capture the sale.** I connect Gumroad to Make using a webhook. When a purchase completes, Make adds a row to a Google Sheet with the buyer's email, product name, and amount. Setup took me 14 minutes. I check that sheet once a week to spot failed payments.
+I save maybe 40 files a week to my Downloads folder. Sorting them manually was a small annoyance that added up. I wrote a simple shell script that runs every night at 11 PM via cron:
 
-**Step 2: Deliver the product.** The same Make scenario tags the buyer in ConvertKit. That tag starts a four-email sequence spaced two days apart. I wrote the sequence one time. It now runs for every new customer without me opening my inbox.
+```
+find ~/Downloads -maxdepth 1 -type f -name "*.pdf" -exec mv {} ~/Documents/PDFs/ \;
+find ~/Downloads -maxdepth 1 -type f \( -name "*.jpg" -o -name "*.png" \) -exec mv {} ~/Pictures/ \;
+```
 
-**Step 3: Filter the noise.** I built a Zapier step that only sends me a Slack notification when a sale exceeds $50. Before that filter, I got a ping for every $4 ebook. Now I get maybe two messages a month, and they are actually worth reading.
+Setup time: 15 minutes. Maintenance: zero so far. The only catch is that it occasionally moves a file I wanted to keep in Downloads temporarily, so I learned to name those files with a "keep-" prefix and exclude that pattern.
 
-**Step 4: Keep the data clean.** Once a month, I export the Google Sheet to CSV and reconcile it against Stripe. It takes eight minutes. If I skip it, refunds and chargebacks pile up unnoticed.
+**2. Templated email replies for the same 4 questions**
 
-The honest limitation: automation handles delivery, not trust. If the product disappoints, an automated email sequence just processes refunds faster. You still need something worth buying before you automate the sale.
+I tracked my sent folder for two weeks and found I answered the same four questions repeatedly: pricing, turnaround time, availability, and "can you send that file again." I built four email templates in Gmail's built-in template feature (Settings > Advanced > Templates, free, no add-ons). Each template has placeholder brackets like [Client Name] and [Project]. Replying now takes 30 seconds instead of 3 minutes.
+
+Setup time: 20 minutes including writing the templates. Maintenance: I review them every few months to keep tone current.
+
+**3. A Zapier zap that turns a specific email into a Trello card**
+
+When a client emails with "new project" in the subject line, Zapier extracts the email body and creates a Trello card in my "Incoming Projects" list with the subject as the card title. The zap has run about 200 times without intervention.
+
+Cost: $19.99/month for Zapier Starter. That's the honest trade-off. Free tier covers 100 tasks/month, which I exceeded within the first month. I justified it because it replaced roughly 2 hours of manual data entry monthly.
+
+The limitation nobody mentions: automation breaks silently. The Zapier zap failed for three days last month because Trello changed their API auth. I only noticed when a client asked why their project wasn't in my pipeline. I now have a calendar reminder every two weeks to spot-check each automation's last-run timestamp.
+
+Start with one. Pick the task you hate most, not the one that sounds coolest to automate. The boring ones save the most time.
