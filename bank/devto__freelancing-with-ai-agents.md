@@ -1,15 +1,49 @@
 # Freelancing with AI agents
 
-# How I Freelance Using AI Agents
+# Freelancing with AI Agents: My Workflow and Where I Draw the Line
 
-I use AI agents to handle the repeatable parts of my freelance projects. Not the client relationship, not the final sign-off, and not the creative direction—just the mechanical middle that used to eat my afternoons.
+The first time I let an AI agent write a client deliverable, it sent a spreadsheet with three columns of invented data. I caught it before the client did, but it taught me the boundary I still use: agents draft, I decide.
 
-My setup is simple. I run a headless browser, a large-language-model API, and a small orchestration script written in Python. When a new inquiry arrives, the first agent parses the client brief and compares it against a folder of past project specs. It flags missing requirements before I reply, which has cut my back-and-forth emails by roughly half.
+I freelance as a technical consultant, mostly doing small web projects, lead-list enrichment, and SEO content briefs. About a year ago I started integrating AI agents into the repetitive parts of that work. I use agent frameworks such as CrewAI, AutoGen, and LangChain to chain together LLM calls with tools like web search, CSV writers, and API clients. The setup is not magic; it is basically a script that plans steps, executes them, and hands me a result.
 
-Once we agree on scope, a second agent drafts the proposal. I feed it my standard rates, the estimated hours, and the deliverables list. It produces a first draft in about thirty seconds. I edit it, send it, and move on. The agent does not close the deal; it only gets me to the signature page faster.
+Here is how I use them, what I charge, and where I stop.
 
-For delivery, I break the project into agent-sized tasks. If I am building a scraper, one agent writes the selector logic, another writes the error-handling wrapper, and a third generates test cases. I review each output before committing it. On a recent invoice-parsing job, the client needed data pulled from 500 PDFs. Doing it manually would have taken me around 40 hours. I spent six hours building the agent pipeline and about twenty minutes running it. I charged a flat $2,400. My effective rate on that project came out to roughly $390 per hour.
+## 1. I only delegate narrow, verifiable tasks
 
-The honest limitation is that agents hallucinate edge cases. They confidently invent API endpoints, misread table borders, and skip rows that look slightly different from the rest. I never ship agent output without a manual spot check, and I build a buffer into every timeline for that review. If you treat an agent as a junior subcontractor who needs supervision, it is useful. If you treat it as an autopilot, you will refund a client.
+Agents are bad at open-ended strategy. They are good at tasks where I can check the output in under ten minutes.
 
-I still do the sales calls, the architecture decisions, and the final quality gate myself. The agents handle the typing, the formatting, and the first draft of the boilerplate. That division of labor is what makes the math work.
+I delegate:
+- Building a first draft of an SEO content brief from a keyword and three competitor URLs
+- Enriching a lead list: taking a list of company domains and finding contact pages, tech stack hints, and a one-line pitch angle
+- Scaffolding boilerplate code for a small React or Python project (folder structure, README, basic API routes)
+
+I do not delegate:
+- Client communication
+- Final architectural decisions
+- Anything involving private credentials or unpublished client data
+
+## 2. My agent workflow in four steps
+
+**Step 1: Write a tight system prompt.**  
+I give the agent a role, a tool inventory, and a strict output format. For a lead-list agent, the prompt says: "Return a CSV with exactly these columns: domain, contact_url, detected_cms, pitch_angle. Do not invent emails. If you cannot verify a field, leave it blank."
+
+**Step 2: Give it tools, not autonomy.**  
+I connect the agent to a search API, a CSV writer, and sometimes a headless browser. It can look things up and write files. It cannot send emails, charge credit cards, or push to a client's GitHub repository without my approval.
+
+**Step 3: Run it in a sandbox first.**  
+I execute the agent locally or in a staging environment and inspect every output row. If the agent hallucinates a contact page, I fix the prompt or remove that source from its tool set.
+
+**Step 4: Human checkpoint before delivery.**  
+I read every line the agent produces. I rephrase the pitch angles. I verify the URLs. Then I deliver the file under my own name.
+
+## 3. What the numbers look like
+
+A lead list of 50 companies used to take me about four hours of manual searching and spreadsheet formatting. With the agent, the first draft takes roughly 40 minutes to generate and about 25 minutes to review. That is a fivefold reduction in production time.
+
+Because I bill flat project fees rather than hourly rates, that saved time stays in my margin. I do not charge less because an agent helped; I charge for the outcome. A lead-list project that I previously quoted at $300 still quotes at $300, but my effective hourly rate goes up.
+
+For code scaffolding, an agent can generate a starter repository in minutes. I still spend an hour or two reviewing dependencies, security headers, and connection strings before showing it to a client.
+
+## 4. The honest limitation
+
+The trade-off is that I spend nearly as much time reviewing and correcting agent output as I would spend doing some of the work manually from scratch. Agents are confidently wrong in subtle ways—a broken API endpoint, a outdated CMS fingerprint, a keyword stuffed into the wrong heading. If I

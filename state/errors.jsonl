@@ -1,4 +1,3 @@
-{"type": "error", "work": "yt_poster", "detail": "verify fail: YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN missing ya invalid", "heal": "refresh token/client creds re-check — agli run me dobara", "ts": "2026-12-28T13:26:01Z"}
 {"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-28T13:26:54Z"}
 {"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-28T13:26:56Z"}
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: Guns, Gold, Land: Why Are The People Building AI Reportedly ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T13:28:16Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:ReadTimeout;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:HTTP429;inkli", "heal": "", "ts": "2026-12-29T16:38:35Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Get Ready for AI in Your Brain - WIRED) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-29T16:43:21Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:ReadTimeout;minimax-m3.1-flash:HTTP429;step-5-preview:HTTP429;inkli", "heal": "", "ts": "2026-12-29T16:49:30Z"}
+{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-29T17:07:38Z"}
