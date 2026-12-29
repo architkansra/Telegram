@@ -1,20 +1,3 @@
-{"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: न्यू झीलंड राष्ट्रीय क्रिकेट संघ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T13:48:53Z"}
-{"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-28T14:06:02Z"}
-{"type": "error", "work": "brain", "detail": "router9: HTTP 429", "heal": "", "ts": "2026-12-28T14:11:25Z"}
-{"type": "error", "work": "campaign_radar", "detail": "digest send fail (-1005736439307): BadRequest: Can't parse inlinekeyboardbutton: text buttons are not allowed in the inline key", "heal": "agle run me dobara try hoga", "ts": "2026-12-28T14:15:23Z"}
-{"type": "error", "work": "source_capture", "detail": "instagram https://www.instagram.com/tjr/?hl=en: p/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U\n", "heal": "agle run me dobara try hoga", "ts": "2026-12-28T14:15:36Z"}
-{"type": "error", "work": "source_capture", "detail": "instagram https://www.instagram.com/createownruneverything: p/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U\n", "heal": "agle run me dobara try hoga", "ts": "2026-12-28T14:15:40Z"}
-{"type": "error", "work": "source_capture", "detail": "instagram https://www.instagram.com/lacy.himself: p/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U\n", "heal": "agle run me dobara try hoga", "ts": "2026-12-28T14:15:48Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (D9JUkLtrHxs): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-28T14:15:56Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (eaYPT1Remus): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-28T14:16:00Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (q6rbMy4LRmg): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-28T14:16:04Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (nHXjs8V3O2Q): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-28T14:16:09Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (xGdbtczkqck): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-28T14:16:10Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (9nehP0MMuwM): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-28T14:16:11Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (CgsTDYW3xCs): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-28T14:16:16Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (v0PUD-7ScPU): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-28T14:16:16Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (yxNvw4J80Q8): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-28T14:16:16Z"}
-{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:ReadTimeout;minimax-m3.1-flash:ReadTimeout", "heal": "", "ts": "2026-12-28T14:18:42Z"}
 {"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-28T14:20:29Z"}
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: Help! I’m in Love With an AI Song - The Atlantic) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-28T14:36:50Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:HTTP429;inkling-2", "heal": "", "ts": "2026-12-28T14:52:55Z"}
@@ -398,3 +381,20 @@
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Niels Provos on bcrypt, honeypots, AI agents, and imagining ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-29T18:43:38Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:ReadTimeout;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:HTTP429;inkling-2", "heal": "", "ts": "2026-12-29T18:46:31Z"}
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: Math’s ‘grand unified theory’ may be partly solved thanks to) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-29T18:51:53Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-29T18:59:00Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-29T18:59:00Z"}
+{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Google says attacker stole code of Gemini AI models in cyber) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-29T18:59:49Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:HTTP429;inkling-2", "heal": "", "ts": "2026-12-29T19:01:20Z"}
+{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-29T19:05:44Z"}
+{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-29T19:06:22Z"}
+{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-29T19:06:23Z"}
+{"type": "error", "work": "brain", "detail": "nim: HTTP 404", "heal": "", "ts": "2026-12-29T19:06:23Z"}
+{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-29T19:06:24Z"}
+{"type": "error", "work": "brain", "detail": "gonka: HTTP 403", "heal": "", "ts": "2026-12-29T19:06:24Z"}
+{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-29T19:06:24Z"}
+{"type": "error", "work": "brain", "detail": "sarvam: HTTP 402", "heal": "", "ts": "2026-12-29T19:06:25Z"}
+{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-29T19:06:26Z"}
+{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-29T19:06:27Z"}
+{"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-29T19:06:27Z"}
+{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-29T19:06:27Z"}
+{"type": "error", "work": "brain", "detail": "dream: HTTP 404", "heal": "", "ts": "2026-12-29T19:06:28Z"}
