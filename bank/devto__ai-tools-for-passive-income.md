@@ -1,66 +1,43 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income
+# Three Sustainable AI Workflows for Passive Income
 
-I have built a modest stream of passive income by leaning on a handful of AI‑driven tools that handle the heavy lifting of content creation, visual generation, and workflow automation. Below is the exact setup I use, the numbers that show results, and the one trade‑off I keep in mind.
+A few years ago, I found myself juggling freelance gigs and looking for ways to earn outside of active hourly work. I started experimenting with AI not as a shortcut, but as a set of tools that could handle repetitive parts of building digital products and audiences. What began as a few late-night experiments turned into three repeatable workflows that still generate income months later, without daily upkeep.
 
-## 1. Content Generation with Jasper
+### 1. Turn One Piece of Content Into a Mini-Product Library
 
-**Tool:** Jasper (Boss Mode)  
-**Why:** It produces long‑form articles that rank well when paired with proper SEO plugins.  
+The first workflow I built was simple: take a single long-form article or tutorial, run it through an AI writing assistant to extract key summaries, checklists, and swipe files, then package those into small PDFs or Notion templates sold on a platform like Gumroad.
 
-**Steps:**  
-1. I enter a keyword phrase (e.g., “low‑maintenance balcony garden”).  
-2. I set the “Focus Keyword” and request a 1500‑word draft.  
-3. Jasper returns a draft in under 5 minutes.  
+**The setup:**
+- I write one 2,000-word guide on a niche topic (e.g., "Budgeting for Freelancers").
+- Using an AI tool, I extract five checklist PDFs, three “quick-start” templates, and a set of email swipes.
+- I upload those to Gumroad, add a one-sentence sales page, and set the listing to “automatic delivery.”
 
-**Numbers:**  
-- I can generate 50 drafts per week, each requiring roughly 30 minutes of editing for tone and factual accuracy.  
-- After publishing on WordPress with the Yoast SEO plugin, my monthly AdSense revenue rose by about $200, which directly correlates with the increased volume of indexed pages.
+**Numbers I’ve seen:** One guide generated roughly $300 in its first three months with zero additional work after the initial setup. The recurring part is minimal—maybe an hour a month to update the listing or add a new traffic source.
 
-## 2. Social Media Captions with Copy.ai
+**Why it stays evergreen:** The model doesn’t depend on a specific platform’s algorithm or a trending topic. As long as people search for solutions in a niche, the workflow holds.
 
-**Tool:** Copy.ai  
-**Why:** It creates concise, platform‑specific captions that boost engagement without extra copywriting time.  
+### 2. Automate a Curated Newsletter With AI-Generated Summaries
 
-**Steps:**  
-1. I paste the headline of a new blog post into Copy.ai.  
-2. I ask for 5 caption variations for Instagram, Twitter, and LinkedIn.  
-3. I copy the captions into Buffer for scheduling.  
+The second stream came from a simple observation: people want to stay informed in their field but don’t have time to read every post. I set up a system where an AI tool pulls in RSS feeds from industry blogs, summarizes each post in 3–4 sentences, and sends a weekly digest to a small subscriber list.
 
-**Numbers:**  
-- In a typical week I receive 20 ready‑to‑post captions, cutting my manual captioning time from 2 hours to 15 minutes.  
-- The uplift in click‑through rates translates to an additional $30 of affiliate revenue each month.
+**The steps:**
+- Use an automation platform to pull new posts from 8–10 trusted blogs each week.
+- Feed those posts into an AI summarizer with a prompt like: “Summarize this article in a neutral tone, highlight the most practical takeaway, and keep it under 150 words.”
+- Paste the output into a newsletter template and schedule the send.
 
-## 3. Video Production with RunwayML
+**Concrete detail:** I started with 150 subscribers and a “pay-what-you-want” model. After the first quarter, about 20% of subscribers chose to contribute $5/month. That’s roughly $30/month with no content creation on my part beyond the initial feed selection and prompt tuning.
 
-**Tool:** RunwayML (Gen‑2)  
-**Why:** It lets me turn a script into a short video in minutes, which is ideal for YouTube Shorts and TikTok.  
+**The trade-off:** The summaries are useful, but they’re not a replacement for original reporting. I’ve learned that adding a one-sentence editor’s note each week keeps subscribers engaged and prevents the newsletter from feeling purely automated.
 
-**Steps:**  
-1. I write a 30‑second script describing a product feature.  
-2. I feed the script into RunwayML, select a realistic avatar, and let the model render the video.  
-3. I export the MP4 file and upload it to YouTube, enabling the Shorts fund.  
+### 3. Generate Market-Ready Prompt Packs for Designers and Developers
 
-**Numbers:**  
-- Each video costs about $0.10 in compute credits and takes 2 minutes to produce.  
-- With a batch of 10 videos per month, my Shorts fund earnings average $45, adding a small but steady passive layer.
+The third workflow came from a different angle: people who use AI tools but don’t know how to get consistent results. I compiled a set of carefully crafted prompts for image generation, code scaffolding, and copy editing, packaged them as a searchable Notion database, and listed it for sale.
 
-## 4. Visual Assets with Stable Diffusion
+**How I did it:**
+- Spent one weekend testing prompts across a few major image and LLM tools.
+- Documented which prompts worked best for which use case (e.g., “character design consistency,” “SQL query generator,” “cold email subject lines”).
+- Exported the prompts into a single Notion page with a brief usage guide.
+- Listed the page on a marketplace that accepts digital templates.
 
-**Tool:** Stable Diffusion (Automatic1111 web UI)  
-**Why:** I generate royalty‑free illustrations for blog posts and print‑on‑demand products without hiring a designer.  
-
-**Steps:**  
-1. I describe the desired image (“minimalist line art of a coffee mug”).  
-2. I run the prompt in the UI, tweak the seed for variation, and download the PNG.  
-3. I upload the image to Redbubble, where it becomes a t‑shirt design.  
-
-**Numbers:**  
-- I can produce 15 unique images per day, each taking roughly 3 minutes of GPU time.  
-- My Redbubble store averages $150 in monthly royalties, a figure that grows as I add more designs.
-
-## 5. Automation with Zapier
-
-**Tool:** Zapier  
-**Why:** It ties together the outputs of the
+**Earnings context:** The listing has sold at a fixed price with no marketing push
