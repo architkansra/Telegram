@@ -83,9 +83,11 @@ def _titles(res: dict, cap: int = 6) -> list[str]:
 async def radar_lines() -> list[str]:
     """Radar source: curated reads se topic lines, parallel, ek bhi fail ho to baaki chalte rahenge."""
     tasks = [call(site, op, args, fields) for site, op, args, fields in _RADAR_OPS]
-    results = await asyncio.gather(*tasks)
+    results = await asyncio.gather(*tasks, return_exceptions=True)
     lines: list[str] = []
     for (site, op, _, _), res in zip(_RADAR_OPS, results):
+        if isinstance(res, BaseException):
+            continue
         for title in _titles(res):
             lines.append(f"anything {site}: {title}")
     return lines

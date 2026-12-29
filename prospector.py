@@ -216,7 +216,10 @@ async def _score_prospect(brain_budget: list, icp: str, info: dict) -> tuple:
         "judge only from the given snippet."
     )
     brain_budget[0] -= 1
-    text = await llm.brain(prompt, system=system)
+    try:
+        text = await llm.brain(prompt, system=system)
+    except Exception:
+        return -1, ""
     if not text:
         return -1, ""  # brain down — domain ko 'known' mat banao, agli cycle retry
     score_m = _SCORE_RE.search(text)
