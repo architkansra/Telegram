@@ -1,55 +1,57 @@
 # Developer productivity with AI
 
-# AI in My Daily Developer Workflow
+# How I Actually Use AI to Ship Code Faster (And Where It Slows Me Down)
 
-I used to spend hours writing the same boilerplate: controller files, database migrations, unit test skeletons, and README sections. Now I start most tasks by describing the goal to an AI assistant and editing its output instead of typing from a blank file.
+A payment-webhook handler that once took me a week now takes two days. The framework did not change. The difference was that I stopped treating my AI assistant like a search engine and started treating it like a junior developer who needs a written spec.
 
-Here is how I use AI across my development cycle, the tools I reach for, and where it still falls short.
+Here is the workflow I run on real features, plus the part that still costs me time.
 
-## Scaffolding new features
+## 1. Write the spec before the prompt
 
-When I begin a new feature, I give the assistant three things: the tech stack, an example of an existing similar feature in my codebase, and a one-paragraph description of what I need.
+I keep a `SPEC.md` in the repo root for any feature larger than a bugfix. Three sections, nothing fancy:
 
-For example, if I am adding a webhook endpoint in a Python FastAPI project, I paste an existing endpoint and say:
+- **Inputs/outputs** — request shape, response shape, status codes.
+- **Invariants** — "amount must be non-negative", "idempotent on retry".
+- **Out of scope** — what I am explicitly not building.
 
-> "Create a new POST /webhook/stripe handler that validates the signature, inserts the event into PostgreSQL using SQLAlchemy, and enqueues a background task. Follow the error-handling pattern in the attached file."
+Then my first prompt is boring on purpose:
 
-The assistant returns a route file, a service module, and a test stub. I review it, adjust the SQLAlchemy model imports to match my project, and run the test suite. Writing this from scratch used to take me twenty to thirty minutes. With AI, it takes two to five minutes of prompting and editing.
+> Implement `handleWebhook` per `SPEC.md`. Do not add retry logic or logging beyond what the spec lists. Show me the diff only.
 
-I keep a snippet library of my most common prompts so I do not rewrite them every time. One prompt handles React component scaffolding with TypeScript and Tailwind. Another handles Dockerfile generation for a Go service. Reusing these keeps the output consistent with my team's style.
+The "do not" line matters more than anything else. Without it, the model happily invents a retry queue, a metrics emitter, and a dead-letter table I never asked for. Spec-first keeps the diff small and reviewable.
 
-## Reading legacy code
+## 2. Feed context, not vibes
 
-Joining an existing project means reading code written by someone else months ago. I copy a single function or class into a chat window and ask the assistant to explain it in plain language, including side effects and edge cases.
+Pasting a single file and asking "why is this slow?" gets a generic lecture. I instead give three things:
 
-I find this most useful for:
+1. The function.
+2. Its callers (one or two levels up).
+3. A concrete failure: input, expected output, actual output.
 
-- Regular expressions buried in validation logic
-- Database queries with multiple joins
-- State management slices in a frontend application
+That is it. No "please analyze deeply" fluff. A prompt that includes a failing test case plus the call site gets a useful answer roughly four out of five times in my experience. A prompt with just the file gets a useful answer maybe one in three.
 
-Instead of interrupting a teammate, I get a first-pass understanding in seconds. I treat the explanation as a hypothesis, not documentation. I verify it by running the code with a debugger or writing a small test that exercises the path I am curious about.
+For multi-file edits I use an editor that can hold several files in context at once. The rule I follow: if I cannot fit the relevant files on one screen of context, the feature is too big to delegate in one shot. I split it.
 
-## Debugging stack traces
+## 3. Let it draft tests first
 
-When an error appears in production, I paste the full stack trace and the surrounding source code into the assistant. I ask it to list the most likely causes and suggest a fix.
+This is the single biggest unlock. I write the test names and edge cases by hand, then ask the model to fill in the bodies.
 
-It often spots things I missed: a null pointer on a specific line, a mismatched type in a function argument, or a missing environment variable. I do not apply the suggestion blindly. I reproduce the error locally first, then apply the fix and confirm the test passes.
+```
+// tests/webhook.test.ts
+describe("handleWebhook", () => {
+  it("returns 200 on valid payload", async () => {});
+  it("returns 400 when amount is negative", async () => {});
+  it("is idempotent on duplicate event id", async () => {});
+  it("returns 500 and logs when downstream DB is down", async () => {});
+});
+```
 
-This works best when I include context: the operating system, the language version, and the dependency versions I am using. Without that, the assistant tends to guess based on the most common version of a library, which may not match mine.
+I hand it that skeleton and say: "Implement these tests using the existing test helpers. Do not modify production code." Then I run them — they fail, as expected. Then I ask it to make them pass, one test at a time, checking the diff each round.
 
-## Writing tests
+Why this order? Because generated tests written *after* the code tend to assert what the code does, not what it should do. Writing the assertions myself keeps the model honest.
 
-I write the implementation first, then ask the assistant to generate unit tests for it. I paste the function and say:
+## 4. Use it for the boring seventy percent
 
-> "Write pytest cases for this function. Cover the happy path, an empty input, a malformed input, and a network timeout."
+Where I consistently get real speedups:
 
-The assistant usually produces ten to fifteen test cases. I keep the ones that make sense, delete duplicates, and add assertions for business rules the assistant could not know about.
-
-For integration tests, I ask it to generate the test data fixtures and the setup/teardown logic. This is where I save the most time, because fixture boilerplate is repetitive and easy to get wrong.
-
-## Commit messages and documentation
-
-After a feature is done, I paste the diff into the assistant and ask for a conventional commit message and a short changelog entry. I edit the output to match my repository's conventions before committing.
-
-For internal documentation, I use AI to draft the "how to run this service"
+- **Glue code** — mapping one DTO to another, writing the Zod schema from a TypeScript type, generating migration boiler
