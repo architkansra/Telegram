@@ -51,18 +51,14 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "At Private Retreat, Meta A.I. Chief Called Humans \u2018Retards\u2019 Whom A.I. Will Supplant - The New York Times",
-    "until": 1798608555.1229765,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
-      "devto"
+      "devto",
+      "hashnode"
     ]
   },
   "topic_blocklist": {
-    "can-a-word-guessing-game-keep-ai-under-control-techcrunch": 1798499588.11792,
-    "check-if-claude-s-trojan-ran-on-your-device": 1798499717.8669786,
-    "cm": 1798500160.5904124,
-    "beyond-simple-tutorials-applying-react-to-real-engineering-p": 1798500326.7983704,
-    "finding-a-fair-caf-to-meet-at-on-sofia-s-transit-python": 1798500600.8905954,
     "sony-takes-down-demon-slayer-ai-generated-fan-movie-due-to-c": 1798501498.4492185,
     "one-120-approval-two-refunds-tracing-the-retry-in-sentry-dev": 1798501632.7388983,
     "passive-income-systems": 1798501994.310008,
@@ -122,7 +118,8 @@
     "new-ai-tool-spots-heart-inflammation-years-before-it-can-cau": 1798584562.8725631,
     "a-26-year-old-glibc-bug-that-gives-you-root-without-a-passwo": 1798584964.92324,
     "1700-rave-tapes-uploaded-to-the-internet-archive": 1798585506.9828856,
-    "langlands-reciprocity-for-gl-n-over-number-fields-and-grand-": 1798585646.9111404
+    "langlands-reciprocity-for-gl-n-over-number-fields-and-grand-": 1798585646.9111404,
+    "at-private-retreat-meta-a-i-chief-called-humans-retards-whom": 1798587503.7778196
   },
   "warmup": {
     "last_run": "2026-12-29 23:08",
