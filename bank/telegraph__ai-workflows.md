@@ -1,37 +1,50 @@
 # AI workflows
 
-# My AI Workflow for Automated Online Earnings
+# How I Run an AI Content Workflow Without Touching Each Piece
 
-I used to spend four hours every Monday manually formatting client briefs, researching prospects, and drafting outreach emails. That changed when I stopped treating AI as a chatbot and started treating it as an assembly line.
+I used to copy every article I wrote into five different formats by hand. It took hours, and half the time I forgot to post somewhere. Now I have a workflow that takes one finished draft and turns it into a newsletter, three social posts, a short-video script, and a search-optimized summary—without me opening each platform.
 
-Here is the exact workflow I run, the tools I use, and the numbers behind it.
+Here is the exact setup I use.
 
-## The workflow in five steps
+## The stack
+
+- **Trigger:** Google Sheets. I add one row with the article title, URL, and target audience.
+- **Automation engine:** n8n. It watches the sheet and moves data between tools.
+- **Research:** Perplexity API. It pulls three supporting facts or statistics for the topic.
+- **Writing:** OpenAI GPT-4 API. I use one prompt for the long-form rewrite and separate prompts for each platform.
+- **Storage:** Notion. Every output lands in a database with status, platform, and publish date fields.
+- **Notification:** Gmail. I get one email when the batch is complete.
+
+## The workflow, step by step
 
 **Step 1: Capture.**  
-A prospect fills out a Tally form on my site. The submission lands instantly in an Airtable base with columns for name, website, budget, and project type. This is the trigger. No manual copying.
+I paste the article link into a Google Sheet row. The sheet has four columns: title, URL, audience, and status. I set status to "pending."
 
-**Step 2: Enrich.**  
-Make watches that Airtable base. When a new row appears, it sends the prospect's website URL to Perplexity with a prompt asking for three specific details: what the company does, who their main competitors are, and one recent pain point I can reference. Perplexity returns a short summary, which Make writes back into Airtable.
+**Step 2: Research enrichment.**  
+n8n sends the title to Perplexity with this instruction: "Find three verifiable facts or statistics related to this topic. Return them as a bulleted list with sources." The response gets saved back to the sheet.
 
-**Step 3: Draft.**  
-The enriched row triggers an OpenAI API call. I use a saved prompt that instructs the model to write a 120-word outreach email in my voice, referencing the pain point from Step 2, offering one specific audit idea, and ending with a low-friction call to action. The draft lands in a separate Airtable view labeled "Needs Review."
+**Step 3: Draft generation.**  
+The sheet row, now enriched with facts, goes to the OpenAI API. I run four prompts in parallel:
+1. Rewrite the article as a 400-word newsletter with a personal opening and one call to action.
+2. Write a LinkedIn post: hook in under 10 words, two short paragraphs, one line break between each.
+3. Write an X thread: five tweets, each under 280 characters, no hashtags.
+4. Write a 60-second short-video script: visual direction on the left, spoken copy on the right.
 
-**Step 4: Approve.**  
-I open that view once per day, usually with coffee. I read each draft, change anything that sounds off, and flip a single-status field to "Ready to Send." This human checkpoint takes about eight minutes for ten prospects.
+**Step 4: Distribution prep.**  
+n8n writes each output to a separate Notion page inside a database called "Content Pipeline." I tag each page with the platform and set the status to "ready for review."
 
-**Step 5: Send and track.**  
-Make sends the approved draft through Gmail using my actual inbox (not a generic SMTP blast). It logs the sent date in Airtable and sets a reminder to follow up in four days if there is no reply.
+**Step 5: Review and publish.**  
+I open Notion once a day, read the four outputs, make small edits, and copy them into the actual platforms. The whole batch takes about 12 minutes from sheet row to finished drafts.
 
-## The numbers
+## Numbers that matter
 
-- **Time spent:** I cut weekly outreach from four hours to roughly forty minutes.
-- **Volume:** The workflow handles forty prospects per week without me writing a single first draft from scratch.
-- **Cost:** Tally (free tier), Airtable (free tier), Make ($9/month), Perplexity ($20/month), and OpenAI API usage (~$3–$8/month at my volume). Total: under forty dollars per month.
-- **Reply rate:** Roughly 18 percent, which is only slightly below what I got when I wrote every email by hand, but at five times the volume.
+- Setup time: about 90 minutes the first time, including API keys and n8n nodes.
+- Ongoing cost: roughly $18 to $25 per month across Perplexity, OpenAI, and n8n cloud, depending on volume.
+- Time saved: approximately three hours per article compared to manual repurposing.
+- Error rate: roughly one in ten outputs needs a factual correction before publishing.
 
 ## The honest limitation
 
-The AI still hallucinates company details or misses subtle tone cues. If I remove the human review step and let it send automatically, my reply rate drops by about half because the emails feel generic or get facts wrong. I trade full automation for accuracy. That checkpoint is non-negotiable.
+Automation does not remove the need for human judgment. The AI drafts are structurally sound but often sound generic or miss nuance, and they occasionally confidently state a wrong date or figure. I never publish anything directly from the workflow without reading it first. The trade-off is that I save production time but still spend editing time; the workflow multiplies output, it does not replace taste or accountability.
 
-If you want to replicate this, start with just two steps: capture and draft. Add enrichment and auto-send only after you have edited enough AI output to know exactly where it fails.
+If you are building this yourself, start with one platform only. Get a single article moving from Google Sheets to Notion before you add social posts or video scripts. A broken automation with five outputs is worse than a manual process with one.
