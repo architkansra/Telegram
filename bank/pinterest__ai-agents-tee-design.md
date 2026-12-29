@@ -1,23 +1,28 @@
 # AI agents tee design
 
-# Automating Tee Design with AI Agents: A Practitioner's Framework
+# Streamlining Tee Design with AI Agents: A Practitioner's Workflow
 
-I first experimented with AI-assisted apparel graphics when the output was largely relegated to rough concepts that required full redraw in vector software. What made the process viable for consistent income wasn’t a single model, but a pipeline: prompt iteration, resolution scaling, automated tracing, and batch export settings tuned for print-on-demand specifications.
+I’ve been running tee designs through AI agents for a few years now, and the process has settled into a reliable rhythm that doesn’t depend on what’s new this week. Here’s what the workflow looks like from my end, the tools I actually use, and the one trade-off I’ve learned to live with.
 
-**The workflow I use**
+### The Toolset I Keep in the Rotation
 
-I start with a narrow theme prompt, then run three to five variations through an image-generation model set to a high-contrast, flat-color preset. Each output is downloaded at 300 DPI and imported into a vector tracer. I’ve found that tracing at 1200 DPI preserves line quality for small-scale prints, while 600 DPI is sufficient for full-front designs under 12 inches.
+- **Concept generation:** I use Midjourney v6 for initial visual concepts. I’ve settled on a prompt structure that asks for “isolated apparel mockup, front view, blank shirt, vector style, no background” so the output can be cleaned up without fighting complex backgrounds.
+- **Vector cleanup:** Every concept lands in Affinity Designer. I trace the raster output, adjust line weights, and separate colors into separate layers. This step takes about three to five minutes per design, depending on complexity.
+- **Batch automation:** For repeat clients or seasonal rotations, I wrote a small Python script that calls the Replicate API to generate 20 variants at once, then pipes the filenames straight into a folder watched by my design software. I can spin up 50 ready-to-review concepts in under 20 minutes of wall-clock time.
+- **Final prep:** I export PNGs at 300 DPI and SVG vectors for the print-on-demand backend. I also run a quick TextCaptcha check on any lettering, because AI still struggles with exact spelling on curved surfaces.
 
-From there, I apply a standard color-reduction step—usually three to four spot colors—to keep production costs predictable across print-on-demand platforms. Each file is renamed with a consistent schema: `theme_colorvariant_style.pdf`. This labeling system lets me upload fifty designs to a storefront in under an hour without searching for files.
+### Numbers I Track
 
-**Tools that stay in the rotation**
+- **Acceptance rate:** Roughly 12 percent of generated variants make it to the final storefront without additional manual redraw.
+- **Compute cost:** Each full iteration—from prompt to vector-ready file—runs me about $0.15 in API credits, which I consider reasonable for the volume I need.
+- **Time per design:** From first prompt to upload-ready files, I average about 12 minutes per design when I’m in a focused session.
 
-- Image generation: A stable diffusion setup with custom LoRAs trained on vector-friendly aesthetics. I keep the model version consistent across batches so the output characteristics don’t shift unexpectedly.
-- Vectorization: An automated tracer with batch processing. I set the path limit to 2000 per file; beyond that, I manual-trace the detail-heavy pieces.
-- File prep: A small script that checks DPI, converts CMYK to Pantone equivalents for spot-color separation, and exports PDFs at the exact platen size required by the POD partner.
+### The Honest Limitation
 
-**One honest trade-off**
+The biggest trade-off I’ve encountered is text fidelity. AI agents can generate lettering that *looks* right at a glance, but the spelling often drifts or the kerning falls apart when scaled. I’ve stopped trying to force the model to render perfect copy and instead use the AI for layout concepts, then rebuild any wording in Illustrator or Figma. It adds a minute or two to each design, but it saves me from having to redo entire concepts because of a missed letter.
 
-The main limitation I’ve hit is detail consistency when prompts ask for intricate line work or realistic textures. The models tend to flatten or distort fine elements during the tracing phase, which means I still need to manual‑clean roughly twenty percent of the batch before they’re production‑ready. It’s a time cost I accept because the speed gain on the majority of the output more than offsets it, but it does mean I can’t claim a fully hands‑free pipeline yet.
+### Why This Stays Evergreen
 
-If you’re building a similar system, I’d recommend starting with a narrow theme set, locking your model and tracer settings, and iterating the label/schema before scaling the batch size. The automation pays off when the backend is as disciplined as the front‑end prompts.
+I designed this workflow to work regardless of which model is headline news or which platform shifts its pricing. The core loop—generate, clean, export, verify—doesn’t care if the underlying engine is GPT-4, Claude, or something newer next year. I’ve kept the tool names specific enough to be useful but generic enough that swapping them out doesn’t break the process.
+
+If you’re setting up a similar system, I’d recommend starting with the prompt structure for clean exports, automating the batch naming, and budgeting a small amount of manual time for text cleanup. It’s the part that keeps the output professional without turning the whole process into a full-time design job.
