@@ -1,76 +1,86 @@
 # Automation side hustles
 
-# How I Built Three Automation Side Hustles That Actually Pay the Bills
+# How I Built a $2,300/Month Automation Side Hustle Without Writing Code
 
-I've been building automation tools for clients since 2019. Most of what I see sold as "passive income automation" is either snake oil or requires way more maintenance than advertised. Here's what actually worked for me, the numbers behind each, and where I still lose sleep.
+I've been building automation workflows for small businesses for three years now. The first six months brought in $400 total. Month seven hit $1,100. By month twelve I was clearing $2,300 monthly working maybe ten hours a week.
 
-## The Three That Stuck
+Here's exactly how it works, what tools I use, and where it breaks down.
 
-### 1. Invoice Processing for Creative Agencies
+## The Business Model
 
-**What it does:** Watches a shared Google Drive folder, extracts line items from PDF invoices using OCR, matches them against project codes in Airtable, and pushes clean data to QuickBooks via Zapier.
+Small businesses have repetitive manual processes they hate but can't afford enterprise solutions for. They'll pay $300–$800 for a one-time build plus $50–$150/month for maintenance. I target three specific niches:
 
-**Stack:** Google Apps Script + Tesseract.js (self-hosted on a $5 DigitalOcean droplet) + Airtable API + Zapier webhooks.
+**E-commerce order processing** — Shopify stores moving orders to Google Sheets, then to shipping software, then updating tracking back to Shopify. Average build: 4 hours. Charge: $450 setup + $75/month.
 
-**Revenue:** $2,800/month from 14 agencies on a $200/month retainer each. Churn is near zero because switching costs are high—they'd have to retrain their whole accounts payable person.
+**Lead routing for agencies** — Facebook lead forms → Airtable → Slack notifications → HubSpot. Average build: 3 hours. Charge: $350 setup + $50/month.
 
-**The catch:** OCR accuracy on handwritten receipts hovers around 78%. I built a manual review queue in Airtable that flags low-confidence extractions. My VA spends 3-4 hours/week clearing it. That's the hidden labor nobody mentions in the "passive" pitch.
+**Content repurposing pipelines** — YouTube transcript → blog post → LinkedIn posts → Twitter threads → newsletter. Average build: 5 hours. Charge: $600 setup + $100/month.
 
-### 2. Etsy Listing Generator for Print-on-Demand Sellers
+## My Stack (Total Cost: $87/month)
 
-**What it does:** Takes a CSV of design concepts (niche, style, color palette), hits Midjourney API for variations, runs them through a background removal service, generates SEO titles/tags using a fine-tuned GPT-3.5 model, and pushes draft listings to Etsy via their API.
+| Tool | Purpose | Cost |
+|------|---------|------|
+| Make (formerly Integromat) | Workflow engine | $29/mo (Core plan) |
+| Airtable | Database/logic layer | $20/mo (Pro) |
+| Google Workspace | Sheets, Docs, Forms | $12/mo |
+| PhantomBuster | Scraping/enrichment | $26/mo (Growth) |
 
-**Stack:** Python on Railway ($20/month) + Midjourney API (unofficial, $30/month) + Remove.bg API + custom OpenAI fine-tune ($0.008/1K tokens) + Etsy API.
+I tried Zapier first. Couldn't justify $73/month for the Team plan when Make handles complex branching and error handling better. The learning curve is steeper — expect 20 hours to get comfortable — but the visual scenario builder pays off fast.
 
-**Revenue:** $1,650/month from 11 sellers at $150/month. One seller at $500/month for unlimited designs.
+## Finding Clients Without Cold Outreach
 
-**The catch:** Etsy's API rate limits are brutal—10 requests/second per app, but they count *draft creation* as 3 requests each. I queue everything with BullMQ and a Redis instance. Still hit 429 errors during holiday rushes. Had to build exponential backoff with jitter and a dead-letter queue for manual retry. Not "set and forget."
+I don't do Upwork, Fiverr, or cold email. Three channels work:
 
-### 3. LinkedIn Lead Enrichment for B2B Consultants
+**1. Facebook groups for niche business owners** — "Shopify Store Owners," "Real Estate Investors," "Marketing Agency Owners." I answer automation questions for free. When someone posts "I spend 3 hours daily copying orders to my spreadsheet," I DM: "I built a workflow that does this automatically. Happy to show you a Loom video if useful." Conversion rate: ~1 in 4.
 
-**What it does:** Takes a CSV of LinkedIn profile URLs, scrapes public data (headline, company, location, recent posts), enriches with Apollo.io for verified emails, scores leads against an ICP rubric, and outputs a prioritized Airtable base with outreach templates.
+**2. Referral flywheel** — Every contract includes: "If you refer someone who signs up, you get one month free maintenance." Three of my twelve current clients came this way.
 
-**Stack:** Puppeteer on a dedicated VPS ($40/month for 4 cores/8GB RAM) + Apollo API ($49/month) + custom scoring algorithm in Node.js.
+**3. Template marketplace** — I sell pre-built Make scenarios on Gumroad for $47–$97. Buyers often hire me to customize. Passive income: ~$300/month. Also builds credibility.
 
-**Revenue:** $3,200/month from 8 consultants at $400/month. Highest ticket, lowest volume.
+## A Real Project Walkthrough
 
-**The catch:** LinkedIn's anti-scraping gets smarter every quarter. I rotate residential proxies ($120/month for 50GB via Bright Data), randomize delays, mimic human scroll patterns, and still lose 2-3 accounts per month to permanent bans. Budget for account replacement is built into pricing. If LinkedIn rolls out hard CAPTCHA on profile views, this entire hustle dies overnight.
+**Client:** Mid-size Amazon FBA seller (2,000 orders/month)
 
-## The Pattern Nobody Talks About
+**Problem:** Manual process — download Amazon orders CSV → upload to ShipStation → print labels → copy tracking numbers back to Amazon → update inventory spreadsheet. Two hours daily.
 
-Every automation side hustle that survives past six months has three things in common:
+**Solution:** Make scenario triggered by Amazon SP-API (required developer approval, took 3 weeks). Pulls new orders every 15 minutes → creates ShipStation orders via API → polls for tracking → updates Amazon → adjusts Airtable inventory base.
 
-1. **Human-in-the-loop is a feature, not a bug.** The 20% of edge cases that break your automation? That's where your margin lives. Clients pay for the *reliability* of the 80%, but they *stay* for how you handle the 20%.
+**Build time:** 18 hours over two weeks (API docs are painful).
 
-2. **Distribution > technology.** My invoice processor uses boring tech. The agency that referred 6 of my 14 clients? I met their ops director at a boring local Chamber of Commerce breakfast in 2021. Cold email conversion for this niche: 0.8%. Warm intro conversion: 34%.
+**Pricing:** $800 setup + $150/month maintenance.
 
-3. **Platform risk is real and uninsurable.** Etsy API changes, LinkedIn lawsuit, QuickBooks deprecates an endpoint. I keep 3 months of operating expenses in reserve specifically for "platform broke my shit" scenarios. Has saved me twice.
+**Maintenance reality:** Amazon changes API fields quarterly. ShipStation updates break webhooks twice a year. I spend ~2 hours/month fixing things. That's the honest trade-off: **maintenance is not passive.** Budget 10–15% of setup fee monthly for ongoing fixes.
 
-## Numbers Summary
+## The Limitation Nobody Talks About
 
-| Hustle | Monthly Revenue | Monthly Costs | Net | Hours/Week Maintenance |
-|--------|----------------|---------------|-----|------------------------|
-| Invoice Processing | $2,800 | $420 | $2,380 | 4-5 |
-| Etsy Generator | $1,650 | $380 | $1,270 | 6-8 |
-| LinkedIn Enrichment | $3,200 | $650 | $2,550 | 8-10 |
-| **Total** | **$7,650** | **$1,450** | **$6,200** | **18-23** |
+You're selling reliability, not automation. When a client's workflow breaks at 11 PM on Black Friday, they text you. I've had three "emergency" incidents in three years. Two were API changes I should have monitored. One was a Make platform outage.
 
-That's not passive. That's a part-time job with better margins and zero meetings.
+I now charge a $200/month "priority support" add-on for 4-hour response SLA. Two clients bought it. The rest accept next-business-day fixes.
+
+## Numbers After 36 Months
+
+- **12 active retainer clients** ($50–$150/mo each)
+- **$2,300/month recurring** (maintenance + priority support)
+- **$1,100/month average** from new builds (lumpy — some months $0, some $3,500)
+- **~10 hours/week** active work (builds + maintenance + sales)
+- **$87/month tool costs** (fixed regardless of client count)
 
 ## What I'd Do Differently
 
-I built all three as custom solutions for the first client, then productized. That meant rewriting the invoice processor *twice* because the first version hardcoded too many agency-specific workflows. The Etsy tool still has a "custom prompt" field per client that creates technical debt every time someone wants a new tag format.
+Start with one niche. I spread across three for the first year and had to relearn each domain's quirks. Pick one — e-commerce, agencies, or creators — and own the workflow patterns cold.
 
-If I started over: build the *core engine* as a proper multi-tenant SaaS from day one, even if you only have one customer. The migration pain later costs 5x what the upfront architecture costs now.
+Also: document everything in Notion from day one. My first five clients have zero documentation. When I get hit by a bus (or take a vacation), those workflows are black boxes.
 
-## The Honest Limitation
+## Getting Started This Weekend
 
-**I cannot scale past ~$10K/month without hiring.**
+1. **Pick your niche** — Where do you already understand the business logic?
+2. **Build three portfolio pieces** — Use free tiers. Document with Loom videos.
+3. **Join five Facebook groups** — Answer questions daily for two weeks.
+4. **Post one case study** — "How I saved [niche] owner 10 hours/week" on LinkedIn.
+5. **Quote your first project at $350** — Undercharge deliberately. Get the testimonial.
 
-The LinkedIn hustle especially—proxy management, account warming, ban appeals, client onboarding calls—hits a hard ceiling at 12-15 clients solo. I've tried subcontracting the VA work. Quality drops, clients notice, churn spikes. The automation *code* scales infinitely. The *business* around it doesn't.
-
-That's the trade-off nobody sells you: automation side hustles cap out at "very nice salary" unless you accept becoming an agency owner. Which is a different job entirely.
+The market isn't saturated. Most "automation experts" sell courses, not implementations. Businesses need someone who'll actually build and maintain the thing.
 
 ---
 
-*Currently running all three. The invoice processor is on year 3. Etsy tool survived the 2023 API migration. LinkedIn tool is one policy change
+*Questions? Drop them below. I'll answer what I can without giving away specific client configs.*
