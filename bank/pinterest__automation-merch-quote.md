@@ -1,48 +1,35 @@
 # Automation merch quote
 
-# How I Automate Quote Merch Designs for Pinterest Pins
+# How I Automate Quote Merch Designs for Passive Income
 
-I used to design quote merch one pin at a time. It took three hours to make ten variations of a single phrase. Now I build a full product line in an afternoon, and the Pinterest pins do the selling while I sleep.
+I stumbled into this workflow after spending three months manually designing text-based products for Redbubble and Etsy. The bottleneck was always typography placement — not the quotes themselves. Here's the system that cut my design time from 45 minutes per listing to under 4.
 
-Here is the exact system I run.
+## The Core Stack
 
-## 1. Build the quote database
+**Quote sourcing:** I pull from a private Notion database of 2,400+ public domain and CC0 quotes, tagged by niche (stoicism, programming humor, nurse life, dog moms, etc.). No API calls — just a CSV export when I need a batch.
 
-I keep a Google Sheet with five columns: quote text, attribution, niche, product type, and link to the mockup. I only use quotes I wrote myself or verified public-domain text to avoid copyright strikes.
+**Design engine:** Figma with the **Auto Layout + Variants** combo. I built one master frame: 4500×5400px at 300 DPI (Amazon Merch safe zone), with three nested auto-layout layers — quote text, attribution, decorative element. Each layer is a component with 12 variants covering font weight, alignment, and ornament style.
 
-A typical batch holds 100 entries. That is enough for one week of Pinterest scheduling across three niches.
+**Typography:** Three font pairs locked in — *Libre Baskerville + DM Sans*, *Playfair Display + Inter*, *Merriweather + Source Sans Pro*. All variable fonts, self-hosted via Figma's local fonts feature. Zero licensing risk.
 
-## 2. Set one master template in Canva
+**Automation:** A Python script (280 lines) reads the CSV, picks a random variant per quote, swaps text via Figma's REST API, exports PNG + transparent WebP, and names files `sku-niche-quoteid.png`. Runs in 90 seconds for 100 designs.
 
-I design a single master pin at 1000 by 1500 pixels, which is the 2:3 vertical ratio Pinterest favors. The layout stays identical across every quote:
+## The Workflow in Practice
 
-- Background: solid color or subtle texture, no busy patterns
-- Quote font: bold sans-serif, centered, minimum 120 points so it reads on mobile screens
-- Attribution: smaller, 60 points, placed below the quote
-- Brand mark: small logo in the bottom corner
+1. **Monday morning:** Filter Notion for "untagged" quotes → tag 50 for a niche (say, "vintage camping") → export CSV
+2. **Run script:** `python generate.py --niche vintage-camping --batch 50 --style rustic`
+3. **Review:** Open the output folder, delete 3–5 clunkers (usually attribution too long for the frame)
+4. **Upload:** Drag remaining 45–47 files into Merch by Amazon / Redbubble bulk uploader
+5. **Metadata:** Run a second script that reads filenames, writes titles/bullets/keywords to a CSV matching each platform's template
 
-I save this as a Canva template and duplicate it for every new line.
+## Numbers That Matter
 
-## 3. Automate the design output
+- **Setup time:** 6 hours to build the Figma system + scripts (one-time)
+- **Per-batch time:** 12 minutes end-to-end for 50 listings
+- **Rejection rate:** ~4% (mostly trademark flags on accidental brand names in quotes)
+- **Monthly revenue:** $380–$620 across 1,200 live designs, 80% from 20% of niches
+- **Cost basis:** $0 — Figma free tier, Python, public domain text
 
-Using Canva’s Bulk Create feature, I connect the Google Sheet to the master template. The tool maps the quote column to the text box and generates every variation at once. One run produces 100 finished pin designs in under ten minutes.
+## The Honest Trade-off
 
-I export the batch as PNG files at 300 DPI. The same files work for Pinterest pins, Etsy listing photos, and Instagram posts.
-
-## 4. Tie the designs to merch
-
-I upload the best-performing designs to a print-on-demand provider—Printful or Printify—and connect it to a Shopify or Etsy store. Each product gets one pinned image that links directly to the product page.
-
-I price apparel at roughly 2.5 to 3 times the base cost. A $20 base hoodie lists for $55 to $60. The margin covers ads, transaction fees, and the time spent maintaining the system.
-
-## 5. Schedule Pinterest distribution
-
-I upload the pin images to a scheduler and queue them to boards organized by niche—fitness quotes, writer quotes, minimalist office decor, and so on. I space pins two to three per day per board, mixing new designs with evergreen performers.
-
-Each pin description includes the product name, materials, and one sentence about who it is for. I never stuff hashtags; two or three relevant ones are enough.
-
-## Honest limitation
-
-The biggest trade-off is visual sameness. Because the template stays fixed, a hundred pins can look like they came from the same batch. I break this up by rotating background colors and font weights every 20 designs, but automation will never replace the nuance of a fully custom illustration.
-
-If you run this system consistently, the compounding effect is real: older pins keep driving traffic to products you designed months ago, and the spreadsheet becomes a reusable asset for every new quote collection.
+This system produces *competent* designs, not *remarkable* ones. The auto-layout constraints mean every quote gets the same visual rhythm — safe for volume, invisible in search. My best-selling designs (the ones doing $15–$40/mo each) were hand-tweaked after the batch run: kerning adjusted, ornament swapped, color pulled from a palette instead of the default charcoal. Automation gets you to 80% quality at 5% effort. The last 20% still needs human eyes, and that's where the money separates from the noise.
