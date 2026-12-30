@@ -1,5 +1,3 @@
-{"type": "gate_reject", "id": "mastodon", "work": "mastodon", "detail": "final gate reject (topic: Microsoft AI CEO Mustafa Suleyman shares '15 predictions for) - post BLOCK", "ts": "2026-12-30T11:47:45Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Microsoft AI CEO Mustafa Suleyman shares '15 predi", "ts": "2026-12-30T11:47:45Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Microsoft AI CEO Mustafa Suleyman shares '15 predi", "ts": "2026-12-30T11:47:45Z"}
 {"type": "gate_bridge", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-30T11:47:45Z"}
 {"type": "campaign_start", "id": "mastodon", "work": "mastodon", "detail": "topic: Claude Opus 5.6 silently sabotaged project over it - 6h window, sab content works isko use karenge", "ts": "2026-12-30T11:47:45Z"}
@@ -398,3 +396,5 @@
 {"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T16:16:06Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T16:19:56Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-30T16:19:56Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T16:21:47Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-30T16:21:47Z"}
