@@ -1,49 +1,44 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: The Stack I Run on $0/Month
+# Zero-Cost Automation That Actually Works
 
-I run six automations that save me roughly eleven hours a week. The bill is zero dollars. Not because I found a loophole — because I stopped paying for tools that charge for work a free tier already does.
+I first got serious about automation when a recurring task chewed up nearly six hours every week. No fancy software, no enterprise licenses—just a need to get time back without adding another subscription to the stack.
 
-This is the exact setup.
+What follows is what I’ve used, rebuilt, and refined over years of trial and error. It’s the layer that sits between “I wish this were automatic” and “this is running on its own, no cost attached.”
 
-## What "Zero-Cost" Actually Means Here
+## Start With the Right Free Tier
 
-It doesn't mean free labor. It means free tiers plus self-hosted open source plus glue scripts. I spend time instead of money, and I'm honest about where that trade hurts (more on that at the end).
+Not every free plan is created equal. I’ve learned to look for three specific things before committing to a tool:
 
-## The Tools (With Their Real Limits)
+- **Unlimited triggers, bounded actions** – Some platforms let you fire as many events as you want, but cap the actual work done. I prioritize plans where the trigger side is generous.
+- **Export or API access** – If I can’t pull data out or push it in via a documented interface, the automation dies the moment the platform changes its UI.
+- **No hidden runtime limits** – A free tier that kills your flow after 100 runs a month isn’t zero-cost if it forces a manual workaround.
 
-- **Google Apps Script** — free, runs on Google's infra, 6 min execution limit per run. I use it for sheet-to-email and sheet-to-Slack digests.
-- **Make (free tier)** — 1,000 operations/month. Enough for low-frequency workflows. I use 1 scenario: new row in Airtable → create a Trello card → post a Discord message. That's 3 ops per trigger.
-- **GitHub Actions** — 2,000 free minutes/month on public repos, 500 on private. I run a cron job at 6 AM that scrapes a competitor's pricing page and diffs it against yesterday's snapshot.
-- **n8n self-hosted** — open source, runs on a $0 Oracle Cloud free-tier ARM instance. No operation limits. This is where the heavy lifting lives.
-- **Cloudflare Workers free tier** — 100,000 requests/day. Used as a tiny webhook relay between tools that don't talk directly.
+I’ve stuck with tools that meet those criteria, and I’ve walked away from ones that looked promising until the monthly quota silently dropped or the API required a paid upgrade for basic features.
 
-## One Concrete Workflow: Lead Digest
+## A Concrete Workflow I’ve Repeateded
 
-Every morning, a Google Sheet fills with leads from a form. Here's the automation:
+Let me walk you through a setup I’ve used to sync form submissions to a spreadsheet without paying a dime.
 
-1. Apps Script triggers on new row (simple trigger, no auth needed).
-2. It POSTs the row as JSON to a Cloudflare Worker.
-3. The Worker fans out: one request to n8n, one to Slack.
-4. n8n enriches the lead — pulls company size from a public API, scores it 1-5, writes the score back to the sheet.
-5. Slack gets a formatted message with score color-coded.
+**Step 1: Choose a free-form collector.**  
+I use a platform that offers a built-in webhook on the free plan. If the tool you prefer doesn’t expose webhooks at zero cost, a simple Zapier/Make alternative with a free tier often does the trick.
 
-Time saved: ~45 minutes/day of manual triage. Cost: $0.
+**Step 2: Set up a minimal webhook endpoint.**  
+I host a tiny Flask or FastAPI script on a free tier of a cloud provider that offers always-on free instances (or even a local machine with a tunnel service like ngrok for testing). The endpoint accepts JSON, validates a shared secret header, and logs the payload.
 
-## How I Actually Build These (Step by Step)
+**Step 3: Connect the form to the webhook.**  
+In the form’s settings, I paste the public URL of my endpoint. I make sure the payload matches what my listener expects—usually just a few fields like name, email, and a timestamp.
 
-1. **Write the trigger first.** Don't touch the automation tool until you can describe the exact event in one sentence. "When row added to sheet X" — good. "When something happens with leads" — not a trigger.
-2. **Map the data shape.** Open a text file. Write the JSON you expect in and the JSON you need out. This single step has saved me hours of debugging in Make's visual editor.
-3. **Build the dumb version.** Log everything. Don't transform. Just move data from A to B and print it.
-4. **Add one transformation at a time.** Score, format, filter. Test each in isolation.
-5. **Add error handling last.** A simple `try/catch` that writes failures to a "dead letter" sheet. I check that sheet every Friday.
+**Step 4: Process and store.**  
+My script appends the row to a Google Sheet via the Sheets API (which is free for modest usage) or writes to a CSV that I import periodically. I’ve also used Google Apps Script directly inside a Sheet to catch the webhook POST and auto-add a row.
 
-## The Honest Limitation
+**Step 5: Verify and lock it down.**  
+I run a test submission, check the sheet, then disable debug logging. I set up a simple health-check endpoint so I know if the form stops sending. If it does, I get an email from the monitoring script instead of discovering it weeks later.
 
-Free tiers move. Make changed its pricing model once and my operation count dropped. GitHub Actions reduced free minutes for private repos. n8n self-hosted means I'm the on-call engineer — when the Oracle instance rebooted after a kernel update at 2 AM, my morning digest didn't fire and I found out from a client.
+The whole chain takes under twenty minutes to spin up, and once it’s running, it requires maybe five minutes of attention per month.
 
-The trade-off is real: I pay in attention, not dollars. If your time is worth more than $40/hour and you're running more than five workflows, paid tools start winning. Below that threshold, zero-cost is genuinely free.
+## One Honest Trade-Off
 
-## My Rule of Thumb
+The thing no one mentions about zero-cost automation is the maintenance tax. Free tiers shift, APIs deprecate, and the cloud provider you’re using for the endpoint might change their free tier limits. I’ve had scripts break because a platform moved from free webhooks to paid “premium integrations,” and I’ve had to rewrite the endpoint in a different language or move to a new host.
 
-Automate anything you do more than three times a week. Automate nothing you do less than twice a month. Everything in between — do it manually and revisit quarterly.
+The trade-off is that you’re trading money for time—and specifically, your own time for monitoring, debugging, and occasionally rebuilding. If you’re the type who prefers “set it and forget it” with official support, zero-cost routes will frustrate you. But if you’re comfortable poking around logs, reading docs
