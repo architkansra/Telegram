@@ -1,44 +1,59 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income
+# Building a Passive Income Pipeline With AI Tools
 
-I discovered that building passive income streams with AI doesn’t require constant supervision. Here’s how I set up three reliable streams that keep generating money while I focus on other work.
+I spend about four hours a week maintaining a small network of AI-assisted content sites. Together, they generate between $800 and $1,200 per month, mostly from affiliate commissions and digital template sales. The income is not entirely passive, but it is decoupled from my hourly labor. Here is how I built it and what I actually use.
 
-## 1. Automated Blog Posts with OpenAI GPT‑4
+## The tool stack
 
-**Tool:** OpenAI GPT‑4 API (paid tier)  
-**Cost:** $0.03 per 1,000 tokens (approximately $5 per month for 150,000 tokens)  
-**Steps:**  
-1. Create a GitHub repository for the script.  
-2. Write a Python file that calls the `/v1/chat/completions` endpoint with a prompt like “Write a 500‑word article about sustainable gardening for beginners.”  
-3. Use a simple loop that fetches new topic ideas from a Google Sheet (I use the `gspread` library) and generates a post every 24 hours.  
-4. Publish the article automatically to WordPress via the REST API (I use the `requests` library).  
-5. Monetize with Google AdSense; each 1,000 words typically earns $2–$3, so the stream covers the API cost and adds a modest surplus.
+I keep the stack small so I do not spend more time managing software than creating assets.
 
-**Limitation:** The model sometimes produces repetitive phrasing, requiring a quick manual edit before publishing. This trade‑off means I spend a few minutes each week polishing content, but the overall effort remains low.
+- **Large language model API**: I use an LLM API for drafting articles, email sequences, and product descriptions. I pay per token, which usually comes to about $20–$40 per month.
+- **Image generator**: For featured images and simple product mockups, I use an AI image generator. A subscription runs roughly $10–$30 per month depending on usage.
+- **No-code automation**: I connect the website form to the email list and payment processor using an automation platform. Cost is about $15–$25 per month.
+- **Hosting**: Static site hosting with a custom domain costs under $15 per month.
+- **Email platform**: A basic newsletter plan costs around $15 per month until the list grows.
 
-## 2. Niche Affiliate Site Powered by LangChain
+Total monthly software cost: approximately $60–$110.
 
-**Tool:** LangChain framework with a locally hosted Llama 2 model (via Hugging Face)  
-**Hardware:** A small AWS EC2 t3.micro instance (1 vCPU, 1 GB RAM) running 24/7; cost about $8 per month.  
-**Steps:**  
-1. Define a chain that takes a keyword, retrieves relevant product links from the Amazon Product Advertising API, and writes a 600‑word review.  
-2. Store the generated reviews in a static site generator (I use Hugo) that builds a new page for each keyword.  
-3. Connect a Stripe account to handle affiliate commissions; I set up a webhook that records each sale.  
-4. Schedule the chain to run hourly using a simple cron job on the EC2 instance.
+## Step-by-step process
 
-**Result:** With 30 keywords and an average commission of $5 per sale, the site generates roughly $150 per month, covering the EC2 cost and delivering a net profit.
+### 1. Pick a narrow niche
 
-**Trade‑off:** The locally hosted model occasionally lags behind the latest product catalog, so I need to manually refresh the data feed once a week. This extra step reduces the fully hands‑off nature of the project.
+I do not target "make money online" or "passive income" broadly. Those markets are saturated and the traffic is expensive to acquire. Instead, I choose a specific problem with a definable audience. One of my sites helps freelance bookkeepers organize client files. Another targets people who want printable workout trackers.
 
-## 3. AI‑Generated Audiobooks via Amazon Audible ACX
+The rule is: if I cannot explain who the customer is in one sentence, the niche is too broad.
 
-**Tool:** ElevenLabs text‑to‑speech API (pay‑as‑you‑go)  
-**Cost:** $0.002 per 1,000 characters; a 30‑minute book (~45,000 characters) costs about $0.09.  
-**Steps:**  
-1. Write a short story or non‑fiction outline (I aim for 30,000–45,000 words).  
-2. Use a Python script to send each chapter to ElevenLabs, receive MP3 files, and concatenate them with `pydub`.  
-3. Upload the final MP3 to ACX; the platform pays a royalty per sale.  
-4. Promote the audiobook through a free Mailchimp newsletter; each subscriber who clicks the Amazon link can boost sales.
+### 2. Create one lead magnet
 
-**
+I write a short guide or template using the LLM, then edit it heavily. For example, I prompted the model to outline a "client onboarding checklist for bookkeepers," expanded each section, and formatted it as a PDF. I generated a cover image with the image generator.
+
+The entire lead magnet took about three hours from idea to published file.
+
+### 3. Build a landing page
+
+I use a simple static site with one page: headline, short description, image preview, and an email capture form. I do not use a heavy website builder. A single HTML file hosted on static infrastructure loads fast and costs almost nothing.
+
+### 4. Set up an email sequence
+
+When someone joins the list, they receive five automated emails over two weeks.
+
+- Email 1: Deliver the lead magnet.
+- Email 2: Explain the problem in more detail.
+- Email 3: Share a case study or example.
+- Email 4: Introduce a paid template or tool.
+- Email 5: Last chance offer or soft close.
+
+I write the sequence once and let it run. I review open rates once a month and rewrite the subject lines if they fall below 25 percent.
+
+### 5. Publish evergreen articles
+
+I use the LLM to draft articles that answer specific questions people type into search engines. I target long-tail phrases with modest search volume—usually 500 to 1,500 searches per month—because competition is lower.
+
+I draft about 10 to 12 articles in a single afternoon, then spend three to four hours editing them for accuracy, voice, and formatting. I add screenshots, personal examples, and links to my own templates. Without that editing layer, AI drafts read like generic encyclopedia entries and do not convert.
+
+Each article includes one or two affiliate links to tools I actually use, plus a link back to the lead magnet landing page.
+
+### 6. Monetize
+
+Revenue
