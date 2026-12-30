@@ -1,86 +1,93 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design T-Shirts That Actually Sell
+# How I Use AI Agents to Create Print-Ready T-Shirt Designs That Actually Sell
 
-I've been selling print-on-demand shirts for three years. The first two were mostly manual — I'd sketch concepts in Procreate, hire freelancers on Fiverr for $15-30 per design, wait 3-5 days, then iterate. My catalog grew to maybe 40 designs. Last year I started experimenting with AI agents instead of single prompts. The difference isn't magic. It's workflow.
+I've generated over 2,000 t-shirt designs using AI agents in the last eighteen months. About 340 of them have made at least one sale. The rest sit in my archive—some because the niche was too crowded, some because the design quality wasn't there, and some because I never got around to listing them.
 
-## What an Agent Actually Does vs. a Prompt
+Here's the exact workflow that produces the keepers.
 
-A prompt gives you one image. An agent runs a loop: generate → evaluate → refine → generate again. I use a local setup with ComfyUI and a custom node pack that handles the iteration. The agent takes a design brief, produces 12 variations, scores them against criteria I set (contrast, text readability at 300 DPI, color count under 8 for screen printing), then feeds the top 3 back in with specific revision notes.
+## The Agent Stack I Actually Use
 
-My typical run: 4 minutes, 36 generations, 3 final files ready for upload.
+**Primary generation:** Midjourney v6 (Discord) for concept exploration, then Stable Diffusion XL (local, Automatic1111) for controlled iterations. I don't use DALL-E 3 for apparel—it struggles with text placement and vector-friendly edges.
 
-## My Concrete Stack
+**Upscaling:** Topaz Gigapixel AI (paid) for final 2× upscale. It preserves line work better than the built-in Midjourney upscalers, especially on distressed textures.
 
-**Hardware:** RTX 4070 12GB, 32GB RAM. Local inference only — no API costs after setup.
+**Background removal:** Adobe Express (free tier) for batch processing. It handles semi-transparent edges on distressed designs better than remove.bg.
 
-**Software:** ComfyUI with these custom nodes:
-- `ComfyUI-Impact-Pack` for masking and regional editing
-- `ComfyUI-LayerStyle` for non-destructive text effects
-- `was-node-suite-comfyui` for batch processing
-- `comfyui-controlnet-aux` for pose/edge guidance
+**Vector conversion:** Vectorizer.ai (paid) for designs that need to scale to 18×24 inches without quality loss. I only vectorize about 15% of designs—most print-on-demand providers accept 4500×5400 px PNGs at 300 DPI.
 
-**Models:** 
-- Base: `juggernautXL_v9` for photorealistic elements
-- LoRA: `tee-design-v2` (trained on 2,000 vintage shirt scans, 15 epochs)
-- Upscaler: `4x-UltraSharp` for final 4500×5400 output
+**Color separation for screen print prep:** Separation Studio (trial version, then paid when a design hits 50+ sales). Most POD is DTG, but a few of my better sellers moved to screen print runs.
 
-**Agent logic:** A Python script that wraps the ComfyUI API. It reads a JSON brief, runs the graph, evaluates with CLIP aesthetic score + custom heuristics (text legibility via OCR, color palette analysis), writes revision notes, loops.
+## The Prompt Template That Works
 
-## A Real Design Brief I Used Last Month
+I don't write fresh prompts every time. I use a structured template with variables:
 
-```json
-{
-  "concept": "retro camping badge",
-  "style": "1970s national park patch",
-  "text": "MOUNTAINS CALLING\nEST. 1973",
-  "colors": ["#2D5016", "#8FBC8F", "#F5F5DC", "#1A1A1A"],
-  "constraints": {
-    "max_colors": 6,
-    "min_text_height_px": 180,
-    "no_gradients": true,
-    "transparent_background": true
-  },
-  "iterations": 3,
-  "variations_per_iteration": 12
-}
+```
+[style] [subject] [composition] [color palette] [technical specs] --ar 3:4 --stylize [250-750] --v 6.0
 ```
 
-The agent produced 36 total images. I kept 3. One sells 8-12 units/week at $21.99 on a Gildan 18000 blank.
+**Real example that produced a design selling 12 units/month:**
 
-## The Part Nobody Talks About: Prep Work
+```
+vintage screen print aesthetic, retro camping scene with pine trees and tent, centered composition with negative space for text placement, limited palette: forest green, cream, burnt orange, dark brown --ar 3:4 --stylize 400 --v 6.0
+```
 
-The agent is only as good as the assets you feed it. I maintain a local library of 340 vetted vector elements — pine trees, mountain silhouettes, banner ribbons, distressed textures — all SVG, organized by tag. The agent pulls from this library via ControlNet reference images instead of hallucinating shapes from scratch.
+Key variables I adjust:
+- **--stylize 250-400** for clean, vector-friendly line work
+- **--stylize 500-750** for artistic, textured, "hand-drawn" feel
+- **--ar 3:4** matches standard t-shirt print area (most POD platforms)
+- **Negative space callout** in prompt saves hours of manual editing later
 
-Building that library took 40 hours over two weekends. It saves me roughly 2 hours per design now.
+## The 7-Step Production Pipeline
 
-## One Honest Limitation
+### 1. Batch Generation (30 minutes)
+Run 20-30 variations of a concept in Midjourney. Use `--repeat 4` with slight prompt variations. I target 4-6 usable concepts per batch.
 
-**Typography still fails 40% of the time.** The agent can place text on a curve, apply distress, match vintage kerning — but it hallucinates ligatures, drops ascenders on 'h' and 'k', or spaces "MOUNTAINS" as "MOUN TAINS" on iteration 3 after nailing it on iteration 1.
+### 2. Culling (10 minutes)
+Delete anything with:
+- Extra fingers, mutated anatomy
+- Text artifacts (Midjourney still hallucinates fake words)
+- Composition that won't center on a chest print
+- Color counts above 6 (DTG handles more, but screen print costs scale with color count)
 
-My fix: I generate text separately in Affinity Designer (2 minutes), export as transparent PNG, feed it to the agent as a ControlNet reference with `strength: 0.85`. The agent then builds the illustration *around* locked text. Adds a step. Worth it.
+### 3. Upscale & Clean (20 minutes per design)
+Topaz Gigapixel 2× → Adobe Express background removal → manual cleanup in Photoshop (clone stamp for stray artifacts, levels adjustment for pure white background).
 
-## Upload Pipeline
+### 4. Text Integration (15 minutes per design)
+I add text *after* AI generation. Midjourney v6 handles short words okay, but kerning is unreliable. I use:
+- **Font:** Bebas Neue (free) for bold headlines, Montserrat for body
+- **Placement:** 1.5 inches below collar seam, centered horizontally
+- **Stroke:** 2-3 px white stroke on dark designs, 2 px black on light designs—ensures readability on any shirt color
 
-Final files go through a tiny QA script:
-1. `magick identify -format "%w %h %[colorspace]"` — confirms 4500×5400, sRGB
-2. `python check_transparency.py` — verifies no stray white pixels
-3. `python palette_count.py` — confirms ≤8 colors for screen print compatibility
-4. Rename: `SKU-{niche}-{style}-{colorway}.png`
-5. Bulk upload via Merch Informer CSV template (15 designs at once)
+### 5. Color Profile & Specs (5 minutes)
+Convert to sRGB IEC61966-2.1. Export 4500×5400 px PNG at 300 DPI, transparent background. File size typically 12-18 MB.
+
+### 6. Mockup Generation (10 minutes)
+Placeit (subscription) for lifestyle mockups. I generate 5 angles per design: front, back, detail, flat lay, model wearing. This is where most people skip effort—and it shows in click-through rates.
+
+### 7. Listing & Tagging (15 minutes)
+Title format: `[Primary Keyword] [Style] [Niche] T-Shirt | [Secondary Keyword]`
+Tags: 13 tags max (Merch by Amazon limit). I pull from MerchantWords data—target keywords with 500-5000 monthly searches, competition under 5000 results.
 
 ## Numbers That Matter
 
-| Metric | Manual (Old) | Agent (Now) |
-|--------|--------------|-------------|
-| Designs/week | 3-4 | 12-15 |
-| Cost/design | $15-30 | $0.08 (electricity) |
-| Revisions/design | 2-3 rounds | 0-1 (built into agent) |
-| Time to live listing | 4-6 days | 45 minutes |
-| Monthly revenue | $1,200 | $4,800 |
+| Metric | My Average | Threshold to Keep Design Active |
+|--------|------------|--------------------------------|
+| Designs per niche tested | 12 | — |
+| Designs listed per niche | 4-6 | — |
+| Days to first sale (winners) | 3-14 | >60 days = archive |
+| Monthly revenue per winning design | $18-85 | <$5/mo after 90 days = archive |
+| Time per finished listing | 55 min | — |
+| Designs archived monthly | ~60% | — |
 
-The revenue jump isn't just volume — it's that I can test 5 niches simultaneously instead of betting on one. Three niches flopped. Two stuck. That's the real advantage.
+## The Honest Limitation
 
-## If You're Starting Today
+**AI agents cannot reliably produce cohesive design *systems*.** 
 
-Don't buy a course. Install ComfyUI. Run the `tee-design-v2` LoRA on 50 test generations. Study which prompts produce clean edges at 300 DPI. Build your vector library. Write your first agent script in 100 lines of Python. The stack is free. The learning curve is real. The compounding starts at week 3.
+If you need a collection where 12 designs share a consistent line weight, color palette, and illustration style—say, for a brand launch—you'll spend more time forcing consistency through img2img and ControlNet than you would hiring an illustrator for 20 hours. I've tried. The "style drift" across generations is real, and ControlNet reference images only go so far.
+
+For one-off designs in proven niches? Unbeatable speed-to-market. For building a recognizable brand visual language? Still needs human hands.
+
+## What I'd Tell My Past Self
+
+Start with one niche. Generate 50 designs. List 20. Expect 2-3 to sell. Reinforce *those* styles with 20 more variations. Archive the rest. Don't chase trends—chase search volume with manageable competition. And never, ever skip the mockup step. A mediocre design with great mockups outperforms a great design with lazy mockups every time.
