@@ -62,5 +62,6 @@ blood/
     ├── publish_adapter.blood
     ├── duplicate.blood
     ├── works.blood
-    └── expiry.blood
+    ├── expiry.blood
+    └── posting_state.blood
 ```

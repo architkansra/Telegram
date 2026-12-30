@@ -1,0 +1,112 @@
+namespace telegram_core
+
+pub struct FailureRecord {
+    brand: str,
+    reason: str,
+    ts: str,
+}
+
+pub struct PostingState {
+    day: str,
+    pointer: u64,
+    queue_len: u64,
+    slots_posted: u64,
+    batch: Vec<str>,
+    posted_today: Map<str, str>,
+    failed_campaigns: Map<str, FailureRecord>,
+    attempted_today: Vec<str>,
+    pending_approval: bool,
+    pending_yt: bool,
+    pending_ig: bool,
+    last_post_at: Option<f64>,
+}
+
+pub fn PostingState.new() -> PostingState {
+    PostingState {
+        day: "",
+        pointer: 0,
+        queue_len: 0,
+        slots_posted: 0,
+        batch: Vec.new(),
+        posted_today: Map.new(),
+        failed_campaigns: Map.new(),
+        attempted_today: Vec.new(),
+        pending_approval: false,
+        pending_yt: false,
+        pending_ig: false,
+        last_post_at: .None,
+    }
+}
+
+pub fn PostingState.with_pointer(pointer: u64) -> PostingState {
+    PostingState { pointer, ..PostingState.new() }
+}
+
+pub fn new_day(mut state: PostingState, today: str, queue_len: u64) {
+    state.day = today.clone()
+    state.pointer = state.pointer % std.num.max(queue_len, 1)
+    state.queue_len = queue_len
+    state.slots_posted = 0
+    state.batch.clear()
+    state.posted_today = Map.new()
+    state.failed_campaigns = Map.new()
+    state.attempted_today.clear()
+    state.pending_approval = false
+    state.pending_yt = false
+    state.pending_ig = false
+}
+
+fn record_attempt(mut state: PostingState, key: str) {
+    if !state.attempted_today.contains(key) {
+        state.attempted_today.push(key.clone())
+    }
+}
+
+pub fn record_failure(mut state: PostingState, key: str, failure: FailureRecord) {
+    state.failed_campaigns.insert(key.clone(), failure.clone())
+    record_attempt(mut state, key)
+}
+
+pub fn record_success(mut state: PostingState, key: str, result: str, now: f64) {
+    state.posted_today.insert(key.clone(), result.clone())
+    let _ = state.failed_campaigns.remove(key.clone())
+    record_attempt(mut state, key)
+    state.last_post_at = .Some(now)
+}
+
+pub fn state_already_posted(state: PostingState, key: str) -> bool {
+    state.posted_today.contains(key)
+}
+
+pub fn state_failed(state: PostingState, key: str) -> bool {
+    state.failed_campaigns.contains(key)
+}
+
+test "posting failure and success update state" {
+    let state = PostingState.new()
+    record_failure(mut state, "camp", FailureRecord { brand: "Brand", reason: "failed", ts: "2026-12-30" })
+    assert state_failed(state, "camp")
+    assert state.attempted_today.contains("camp")
+    record_success(mut state, "camp", "live", 1000.0)
+    assert state_already_posted(state, "camp")
+    assert !state_failed(state, "camp")
+    assert state.posted_today.lookup("camp") == .Some("live")
+    assert state.last_post_at == .Some(1000.0)
+}
+
+test "new day resets daily state and preserves last post" {
+    let state = PostingState.with_pointer(3)
+    record_failure(mut state, "camp", FailureRecord { brand: "Brand", reason: "failed", ts: "2026-12-30" })
+    record_success(mut state, "camp", "live", 1000.0)
+    record_failure(mut state, "other", FailureRecord { brand: "Other", reason: "failed", ts: "2026-12-30" })
+    new_day(mut state, "2026-12-31", 2)
+    assert state.day == "2026-12-31"
+    assert state.pointer == 1
+    assert state.queue_len == 2
+    assert state.slots_posted == 0
+    assert state.posted_today.len() == 0
+    assert state.failed_campaigns.len() == 0
+    assert state.attempted_today.len() == 0
+    assert !state.pending_approval && !state.pending_yt && !state.pending_ig
+    assert state.last_post_at == .Some(1000.0)
+}
