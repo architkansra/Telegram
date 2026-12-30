@@ -50,11 +50,11 @@
   "last_commit": "fb7c925b6e943063dcc7550b67fd86236b6e6e4f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "women&apos;s super smash",
+    "topic": "wtc final qualification scenarios india",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -108,7 +108,8 @@
     "premier-league-standings": 1798588870.3627613,
     "content-automation": 1798589182.596389,
     "google-says-hacker-stole-code-of-two-gemini-ai-models-in-dat": 1798589905.7839048,
-    "women-apos-s-super-smash": 1798590182.4214616
+    "women-apos-s-super-smash": 1798590182.4214616,
+    "wtc-final-qualification-scenarios-india": 1798590685.7430408
   },
   "warmup": {
     "last_run": "2026-12-30 00:06",
