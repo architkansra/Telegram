@@ -1,9 +1,66 @@
 # AI workflows
 
-## The Enduring Value of a Rigorous AI Workflow
+# AI Workflows: Building Efficient Systems for Automated Tasks
 
-When I first built my AI processing pipeline through years of iterative refinement, I prioritized stability over speed. The core of my system runs on Python 3.10 with pandas for data cleaning, handling 10,000+ rows daily without crashing. I use OpenRefine to standardize formats — a step taking 10 minutes per batch that eliminates 80% of formatting errors before AI processing begins.
+The first time I ran a complete AI workflow end-to-end, I spent six hours cleaning data instead of the two hours I'd planned. That mistake taught me that efficiency in AI workflows comes not from speed alone, but from deliberate design at every stage.
 
-My workflow executes on a dedicated AWS EC2 instance (t3.medium), costing $45 monthly, with processing time consistently under 2 minutes per 100 documents. I deploy fine-tuned BERT models via Hugging Face Transformers, processing 500 documents in 8 minutes flat. The final validation stage employs a custom Python script checking for statistical outliers, catching 95% of critical issues before export.
+My current approach follows a five-step process that I've refined across dozens of projects. Here's how I structure reliable AI workflows:
 
-The most significant trade-off remains the 15-minute manual review step per 100 documents. While this slows throughput slightly, it prevents the 2-hour rework I’ve observed when automated systems fail to catch subtle inconsistencies in training data. This human-in-the-loop checkpoint ensures reliability without sacrificing the system’s core efficiency. Every component — from the $0.02-per-page cloud compute cost to the precise pandas DataFrame filtering — has been stress-tested across thousands of iterations to maintain this balance.
+## Step 1: Data Pipeline Setup
+
+I always start with data preparation because garbage in produces garbage out. I use Python scripts with pandas and requests libraries to pull data from APIs or scrape websites. For example, when processing customer feedback, I write a 50-line script that handles authentication, pagination, and basic deduplication before anything hits the model.
+
+Key tools in my pipeline:
+- `pandas` for data manipulation
+- `requests` for API calls
+- `sqlite3` for local storage during development
+- Custom validation functions to catch anomalies early
+
+## Step 2: Model Selection and Integration
+
+Rather than jumping to the most complex model, I match the task to appropriate tools. For text classification, I often use Hugging Face's transformers library with a pre-trained model like `distilbert-base-uncased`. This gives me 85% of the performance of larger models with a fraction of the compute cost.
+
+Here's a simplified example of how I structure model calls:
+
+```python
+from transformers import pipeline
+
+classifier = pipeline("text-classification", 
+                     model="distilbert-base-uncased-finetuned-sst-2-english")
+
+def classify_feedback(text):
+    result = classifier(text[:512])  # Truncate to model limit
+    return result[0]['label'], result[0]['score']
+```
+
+## Step 3: Validation and Quality Control
+
+I never trust automated outputs without verification. My workflows include three layers of validation:
+
+1. **Automated checks**: Confidence thresholds, format validation, and consistency tests
+2. **Random sampling**: Manual review of 5-10% of outputs
+3. **Business logic verification**: Domain-specific rules that catch nonsensical results
+
+For a recent content moderation project, I built a validation function that flags any output containing keywords like "urgent" or "immediately" for additional review, since these often indicate model hallucination.
+
+## Step 4: Output Processing and Storage
+
+Raw model outputs rarely match production requirements exactly. I spend significant time here formatting responses, handling edge cases, and ensuring compatibility with downstream systems.
+
+My standard approach includes:
+- JSON schema validation
+- Database insertion with error handling
+- Logging for audit trails
+- Error queue for manual intervention
+
+## Step 5: Monitoring and Iteration
+
+I instrument every workflow with logging and metrics collection. Using tools like Weights & Biases or custom dashboards, I track accuracy drift, processing time, and error rates. This lets me catch issues before they compound.
+
+## The Trade-off: Automation vs. Control
+
+Here's the honest limitation I've learned to live with: highly automated workflows are brittle, while manually controlled ones don't scale. My current sweet spot involves automating the majority of processing while maintaining human checkpoints at critical decision points.
+
+For instance, I let AI handle initial categorization and data extraction, but route uncertain cases to human review. This gives me 90% automation coverage with 99% accuracy—a compromise that actually works in production.
+
+The most valuable skill I've developed isn't mastering any single tool, but building workflows that balance speed, reliability, and maintainability. Every project teaches me something new about where to draw these lines.
