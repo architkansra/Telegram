@@ -1,41 +1,52 @@
 # Automation side hustles
 
-# Leveraging Automation for Passive Income: A Guide to Side Hustles
-=====
+# The Unsexy Automation Side Hustle That Pays Me $350 Per Client
 
-As I sit down to write this article, I'm reminded of the countless hours I spent setting up automated systems to generate passive income streams. From web scraping to AI-powered chatbots, the world of automation has opened up a plethora of opportunities for those willing to invest time and effort.
+I don't build apps. I don't write code. I connect things.
 
-## The Power of Automation
+That's the entire pitch when a small business owner asks what I do. I take the software they already pay for — their contact form, their CRM, their invoicing tool, their email — and I make them talk to each other so nobody on staff has to copy-paste between tabs.
 
-Automation is not a new concept, but its applications have become increasingly sophisticated in recent years. With the rise of cloud computing and machine learning algorithms, it's now easier than ever to create automated systems that can perform tasks with precision and speed.
+It's not glamorous. Nobody has ever said "wow" at a dinner party when I explain it. But it's the most reliable side income I've built, because the customers are small businesses with money and a specific, annoying problem.
 
-For those looking to earn a side income, automation offers a level of flexibility and scalability that traditional side hustles often can't match. With an automated system in place, you can earn money while you sleep, travel, or focus on other projects.
+## What I actually sell
 
-## My Journey to Automation
+I sell "you will never manually enter a lead into your CRM again" as a productized service. Concretely: I charge a setup fee between $300 and $500 to build one automation workflow, plus $50 to $100 per month to keep it running and fix it when it breaks.
 
-I began my automation journey a few years ago, when I decided to create an online store to sell print-on-demand t-shirts. With the help of tools like Oberlo and Shopify, I was able to automate the process of finding designs, setting up products, and fulfilling orders. Within a few months, my store was generating a steady stream of revenue, and I was able to scale my business to reach a wider audience.
+I'm not an engineer. I learned Zapier and Make (formerly Integromat) by reading their docs and breaking things on purpose. The skill ceiling is low. The trust ceiling — that is, how much a client trusts you with their lead flow — is the real moat, and that only comes from showing up when something breaks at 9pm.
 
-## Automation Tools and Techniques
+## The tools
 
-So, what tools and techniques can you use to automate your side hustle? Here are a few of my favorites:
+- **Make** for anything with branching logic, error handling, or more than three steps. Its visual router beats Zapier for complex flows.
+- **Zapier** for one-step "if X then Y" jobs where the client wants to edit it themselves later. Zapier's UI is less intimidating to a non-technical owner.
+- **Airtable** as the "database" for clients who outgrew Google Sheets but won't pay for a real CRM.
+- **Google Sheets** as the reporting layer. Every client wants a spreadsheet. Give them one.
+- **Calendly + Gmail + Stripe** is the holy trinity of small business plumbing. Learn those three deeply.
 
-* **Web scraping**: Use tools like Scrapy or ParseHub to extract data from websites and convert it into a format that can be used for automated tasks.
-* **AI-powered chatbots**: Use platforms like Dialogflow or ManyChat to create chatbots that can interact with customers and respond to their queries.
-* **Task automation**: Use tools like Zapier or Automator to automate repetitive tasks, such as data entry or social media posting.
+I deliberately don't touch custom code, webhooks I have to maintain, or anything hosted on a VPS. The whole point is that the client owns the accounts and I only touch the connectors.
 
-## Limitations and Trade-Offs
+## A real workflow, end to end
 
-While automation offers many benefits, it's not without its limitations. One of the biggest trade-offs is the initial time and effort required to set up automated systems. Additionally, automation often requires a high level of technical expertise, which can be a barrier for some entrepreneurs.
+Take a one-person accounting firm I worked with. Before: a lead fills out a contact form on their site, someone on staff reads the email, types the name into QuickBooks, sends a welcome email, and books a call in Calendly. Four manual steps per lead, roughly 12 minutes each.
 
-However, for those willing to invest the time and effort, the rewards can be significant. With the right tools and techniques, you can create automated systems that generate passive income streams, freeing you up to focus on other projects and pursuits.
+After:
 
-## Getting Started
+1. Form submission (Typeform) triggers a scenario in Make.
+2. Make creates a contact in QuickBooks and tags it "New Lead".
+3. Make posts a message to a Slack channel: "New lead: [name], [email], [service requested]".
+4. Make drafts — not sends — a welcome email in Gmail with the intake questions pre-filled, signature attached.
+5. Make appends a row to a Google Sheet tracking lead source and date.
 
-If you're interested in exploring automation for your side hustle, here are a few steps to get you started:
+Total manual time: zero. The owner reviews the drafted email and hits send. That's the one human step I kept on purpose, because accountants want to approve wording before it goes to a prospect.
 
-1. **Identify your goals**: Determine what you want to achieve with your side hustle, and what kind of automated system will help you get there.
-2. **Assess your technical skills**: Take an inventory of your technical expertise and identify any gaps that need to be filled.
-3. **Research automation tools and techniques**: Look into the different tools and techniques available, and choose the ones that best fit your needs.
-4. **Start small**: Begin with small, low-risk projects, and gradually scale up as you gain more experience and confidence.
+Build time: about four hours including testing. Billed at $400 setup. Maintenance retainer: $75/month.
 
-By following these steps and embracing the power of automation, you can create passive income streams that will help you achieve your financial goals.
+## How I find clients
+
+I don't cold email. I ask three questions of business owners I already know: "What do you type into two different programs more than once a day?" The ones who pause and sigh are my customers. The ones who say "nothing" are not, and I leave them alone.
+
+My pipeline is almost entirely referrals from the first six clients. Each one has a friend who runs a similar business and has the same "I'm drowning in data entry" problem. I've never run an ad.
+
+## Pricing that doesn't make me miserable
+
+- Setup: $300–$500 per workflow, scoped to one clear outcome ("every form submission becomes a CRM contact and a Slack ping"). I do not quote hourly. Hourly makes clients watch the clock and makes me rush.
+- Maintenance: $50–$100/month per client, covering monitoring, one revision per month, and break-fix. I cap revisions at one per
