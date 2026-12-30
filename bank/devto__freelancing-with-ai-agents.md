@@ -1,34 +1,52 @@
 # Freelancing with AI agents
 
-**The AI Freelancer's Dilemma: Weighing Creativity and Efficiency**
-===========
+# How I Run My Freelance Business With AI Agents (And What Still Needs Me)
 
-As a seasoned freelancer, I've had the privilege of working with various tools and technologies to streamline my workflow and boost productivity. One such tool that has gained significant attention in recent years is AI-powered agents. These intelligent assistants have the potential to revolutionize the way we freelance, but they also raise important questions about the role of creativity and human judgment in the freelance process.
+I charge $1,200 for a content audit that used to take me three weeks. Today the same audit takes me two days, and the margin is better than it has ever been. The difference is not that I work faster. It is that I stopped doing the work alone.
 
-**The Benefits of AI-Powered Agents**
--------------------------------------
+Here is exactly how I have wired AI agents into a solo freelance practice, what broke along the way, and the one part I refuse to automate.
 
-AI-powered agents can be incredibly useful tools for freelancers. They can automate tasks such as data entry, research, and even some forms of writing, freeing up more time for higher-level tasks like strategy and creativity. For example, I've used AI-powered writing tools to generate outline structures and even entire drafts of articles. These tools have saved me countless hours of research and writing time, allowing me to focus on the more critical aspects of my work.
+## What I mean by "agent"
 
-One of the most notable AI-powered writing tools I've used is the language model developed by AI2. This tool uses natural language processing to generate human-like text, often indistinguishable from text written by humans. While it's not perfect, the AI2 language model has been instrumental in helping me generate high-quality content quickly and efficiently.
+For this article I am not talking about a chatbot you paste prompts into. I mean a small system with three parts: an input trigger, a model that can decide what to do next, and a tool it can act with. A chatbot answers a question. An agent completes a job.
 
-**The Trade-Off: Creativity and Human Judgment**
------------------------------------------------
+My simplest agent is a research bot. It takes a URL, fetches the page, pulls the top twenty search results for a keyword, and returns a structured brief: title, angle, gap, and three source links. I built it in n8n with a Claude node doing the reasoning. It is not magic. It is a pipeline with a model in the middle deciding which step comes next.
 
-While AI-powered agents have their benefits, there's a significant trade-off when it comes to creativity and human judgment. As a freelancer, I've always prided myself on being able to think outside the box and come up with innovative solutions to complex problems. However, AI-powered agents can often produce results that are formulaic and lacking in nuance.
+## The three agents that pay my rent
 
-For example, I recently used an AI-powered writing tool to generate a comprehensive guide on a complex topic. While the results were accurate and well-researched, the final product lacked the personality and flair that I would have brought to the project. In the end, I had to go back and manually edit the content to make it more engaging and human-like.
+**1. The intake agent.** When a prospect fills my form, an n8n workflow triggers. It reads the company URL, checks their blog, summarizes their last five posts, and drafts a reply email proposing a scope and price. I read the draft, adjust one or two sentences, and send. This alone saved me roughly six hours a week of unpaid business development.
 
-**Limitations of AI-Powered Agents**
-------------------------------------
+**2. The research agent.** For any SEO or content project, I feed it the target keyword and competitor URLs. It returns a brief with entities, questions people ask, and content gaps. I used to do this by hand in a spreadsheet. Now it is a JSON file I review in twenty minutes.
 
-There's also a significant limitation to using AI-powered agents: they're only as good as the data they're trained on. If the data is biased or incomplete, the results will be reflected in the final product. For example, I once used an AI-powered content analysis tool to generate a report on a client's social media presence. However, the tool's training data was limited to Western-centric data, which resulted in a skewed analysis that didn't accurately reflect the client's global audience.
+**3. The QA agent.** Before delivery, I run the finished draft through a second agent that checks brand voice consistency, factual claims against my source list, and readability. It returns a numbered list of issues. I fix the real ones and ignore the rest.
 
-**Integrating AI-Powered Agents into Your Workflow**
----
+Total cost to run all three: about $40 a month in API calls. Total time saved: roughly fifteen hours a week. At my rate, that is the difference between a part-time income and a full-time one.
 
-So, how can you integrate AI-powered agents into your freelance workflow without sacrificing creativity and human judgment? Here are a few tips:
+## The workflow I actually follow
 
-1.  **Use AI-powered agents as a tool, not a replacement**: AI-powered agents are incredibly useful for automating tasks and freeing up time for higher-level work. However, they should never be used as a replacement for human judgment and creativity.
-2.  **Use multiple AI-powered agents**: I've found that using multiple AI-powered agents with different strengths and weaknesses can be incredibly effective. For example, I use a language model to generate outline structures and then use a content analysis tool to analyze the final product.
-3.  **Be aware of the limitations**: As mentioned earlier, AI-powered agents are only as good as the data they
+1. Client fills the intake form.
+2. Intake agent produces a draft proposal. I edit and send.
+3. On approval, research agent produces the brief. I read it and mark what feels wrong.
+4. I write the deliverable myself, using the brief as scaffolding.
+5. QA agent reviews it. I fix what matters.
+6. I send the final file plus a short Loom video explaining the choices.
+
+Notice step four. The writing is still mine. The agents handle collection, comparison, and checking. The judgment stays with me, and that is the part clients are actually paying for.
+
+## What broke
+
+The first version of my research agent confidently invented statistics. I shipped one audit with a fabricated search-volume number because I skimmed instead of verified. The client caught it. I refunded half the invoice and rewrote my process so every number now has a source URL attached, and I click through at least the top three before anything leaves my desk.
+
+I also tried a fully autonomous agent for writing first drafts. It produced fluent, empty prose. Clients could not tell it was AI, but they could tell it was not good. I stopped using it for anything a human would read.
+
+## The honest limitation
+
+Agents are excellent at tasks with a clear correct answer and terrible at tasks where the answer depends on taste. They can gather, compare, and check. They cannot tell a client that their real problem is positioning, not content. That conversation is the job, and it is the reason my rate has gone up rather than down.
+
+## What I would tell you to do first
+
+Do not build an agent. Build the manual process first, document every step, then replace one step with an agent. I wasted two weeks automating a workflow I had never actually done by hand, and the result automated the wrong thing. Start with a spreadsheet and a checklist. Automate only after you know what good looks like.
+
+If you want a place to start, n8n has a free self-hosted tier, Claude and OpenAI both expose agent-friendly APIs, and Perplexity is the best research tool I have found for quick grounded answers. Budget one weekend to wire your first agent, then a month to learn where it lies to you.
+
+The freelancers who will do well in the next few years are not the ones who replace themselves with agents. They are the ones who use agents to buy back the hours they spend on collection, so they can spend those hours on the thinking clients cannot get anywhere else.
