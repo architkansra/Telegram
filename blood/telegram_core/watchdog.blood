@@ -1,0 +1,97 @@
+namespace telegram_core
+
+pub fn watchdog_heartbeat_age(heartbeat: Option<f64>, now: f64) -> Option<f64> {
+    if heartbeat is .Some(value) {
+        if value != 0.0 {
+            .Some(std.num.max(0.0, now - value))
+        } else {
+            .None
+        }
+    } else {
+        .None
+    }
+}
+
+@derive(Copy, std.Eq, std.Show)
+pub enum WatchdogHealth { NoHeartbeat, Stale, Alive }
+
+pub fn watchdog_health(age: Option<f64>) -> WatchdogHealth {
+    if age is .Some(value) {
+        if value > 7200.0 {
+            .Stale
+        } else {
+            .Alive
+        }
+    } else {
+        .NoHeartbeat
+    }
+}
+
+@derive(Copy, std.Eq, std.Show)
+pub enum WatchdogMissed { Disabled, Never, Missed, OnTime }
+
+pub fn watchdog_missed(last_run: Option<f64>, interval: f64, now: f64) -> WatchdogMissed {
+    if interval <= 0.0 {
+        return .Disabled
+    }
+    if last_run is .Some(value) {
+        if value == 0.0 {
+            return .Never
+        }
+        if now - value > interval * 1.5 {
+            return .Missed
+        }
+        return .OnTime
+    }
+    .Never
+}
+
+@derive(Copy, std.Eq, std.Show)
+pub enum WatchdogResurrect { Unknown, Active, Dispatch }
+
+pub fn watchdog_resurrect_decision(active: Option<bool>) -> WatchdogResurrect {
+    if active is .Some(value) {
+        if value {
+            .Active
+        } else {
+            .Dispatch
+        }
+    } else {
+        .Unknown
+    }
+}
+
+pub fn watchdog_queued_problem(queued: u64) -> bool {
+    queued >= 3
+}
+
+test "watchdog heartbeat age handles missing zero and future values" {
+    assert watchdog_heartbeat_age(.None, 1000.0) == .None
+    assert watchdog_heartbeat_age(.Some(0.0), 1000.0) == .None
+    assert watchdog_heartbeat_age(.Some(500.0), 1000.0) == .Some(500.0)
+    assert watchdog_heartbeat_age(.Some(1500.0), 1000.0) == .Some(0.0)
+}
+
+test "watchdog health uses the strict stale threshold" {
+    assert watchdog_health(.None) == .NoHeartbeat
+    assert watchdog_health(.Some(7200.0)) == .Alive
+    assert watchdog_health(.Some(7200.1)) == .Stale
+    assert watchdog_health(.Some(0.0)) == .Alive
+}
+
+test "watchdog missed classification covers disabled never and overdue runs" {
+    assert watchdog_missed(.Some(100.0), 0.0, 1000.0) == .Disabled
+    assert watchdog_missed(.None, 100.0, 1000.0) == .Never
+    assert watchdog_missed(.Some(0.0), 100.0, 1000.0) == .Never
+    assert watchdog_missed(.Some(100.0), 100.0, 1000.0) == .Missed
+    assert watchdog_missed(.Some(100.0), 100.0, 250.0) == .OnTime
+    assert watchdog_missed(.Some(100.0), 100.0, 251.0) == .Missed
+}
+
+test "watchdog resurrection fails closed when run state is unknown" {
+    assert watchdog_resurrect_decision(.None) == .Unknown
+    assert watchdog_resurrect_decision(.Some(true)) == .Active
+    assert watchdog_resurrect_decision(.Some(false)) == .Dispatch
+    assert !watchdog_queued_problem(2)
+    assert watchdog_queued_problem(3)
+}

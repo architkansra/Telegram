@@ -21,7 +21,7 @@ This plan does not claim that the live project has been completely rewritten in 
 | State, synchronization, and reminders | `state.blood`, `state_queue.blood`, `state_persistence.blood`, `state_guard.blood`, `reminder.blood` helpers | `state_store.py`, `reminder.py`, full `state_guard.py` JSON/Git sync |
 | Publishing | `publishing.blood`, `manager.blood` | `executors.py` and platform API clients |
 | Posting, clips, alarms, and campaign updates | `posting.blood`, `clip.blood`, `campaign.blood`, `universal_video.blood`, `source_capture.blood`, `source_direct.blood`, `alarm.blood`, `campaign_update.blood` | `posting_schedule.py`, `clip_pipeline.py`, `alarm.py`, `campaign_alarm.py`, media/audio tools |
-| Scheduling and workflows | `scheduler.blood`, `warmup.blood` | GitHub Actions and existing workflow adapters |
+| Scheduling, workflows, and watchdog | `scheduler.blood`, `warmup.blood`, `watchdog.blood` | GitHub Actions, `watchdog.py`, and existing workflow adapters |
 
 ## Security Gates
 

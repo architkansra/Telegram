@@ -56,6 +56,7 @@ blood/
     ├── trend.blood
     ├── prospector.blood
     ├── reminder.blood
+    ├── watchdog.blood
     ├── research.blood
     ├── quality.blood
     ├── warmup.blood
