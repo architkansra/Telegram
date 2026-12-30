@@ -1,0 +1,142 @@
+namespace telegram_core
+
+pub fn same_content_twice(fingerprints: Vec<str>) -> bool {
+    fingerprints.len() >= 2
+        && fingerprints[fingerprints.len() - 1] == fingerprints[fingerprints.len() - 2]
+}
+
+pub fn publish_link_allowed(link: str) -> bool {
+    link.contains("medium.com")
+        || link.contains("dev.to")
+        || link.contains("wordpress")
+        || link.contains("raw.githubusercontent.com")
+        || link.contains("hashnode")
+        || link.contains("substack")
+        || link.contains("blogspot")
+        || link.contains("github.io")
+        || link.contains("buttondown")
+        || link.contains("itch.io")
+        || link.contains("pinterest.com")
+        || link.contains("bsky.app")
+        || link.contains("linkedin.com")
+        || link.contains("facebook.com")
+        || link.contains("instagram.com")
+}
+
+@derive(Copy, std.Eq, std.Show)
+pub enum AccountLinkState { NotChecked, RateLimited, Alive, Dead }
+
+pub fn account_link_state(http_status: Option<u64>) -> AccountLinkState {
+    if http_status is .Some(status) {
+        if status == 429 {
+            .RateLimited
+        } else if status < 400 {
+            .Alive
+        } else {
+            .Dead
+        }
+    } else {
+        .Dead
+    }
+}
+
+@derive(Copy, std.Eq, std.Show)
+pub struct AccountWatchDecision {
+    duplicate: bool,
+    dead_post: bool,
+    rate_limited: bool,
+    non_publish_link: bool,
+    dupe_regen: bool,
+    problem: bool,
+    repost_required: bool,
+    clean: bool,
+    link_state: AccountLinkState,
+}
+
+pub fn account_watch_decision(
+    fingerprints: Vec<str>,
+    link: str,
+    http_status: Option<u64>,
+    dupe_regen: bool,
+) -> AccountWatchDecision {
+    let duplicate = same_content_twice(fingerprints)
+    let non_publish_link = !link.is_empty() && !publish_link_allowed(link)
+    let link_state = if link.is_empty() || non_publish_link {
+        AccountLinkState.NotChecked
+    } else {
+        account_link_state(http_status)
+    }
+    let dead_post = link_state == .Dead
+    let rate_limited = link_state == .RateLimited
+    let problem = duplicate || dead_post
+    let repost_required = duplicate || dead_post
+    let clean = !duplicate && !dead_post && !rate_limited && !non_publish_link && !dupe_regen
+    AccountWatchDecision {
+        duplicate,
+        dead_post,
+        rate_limited,
+        non_publish_link,
+        dupe_regen,
+        problem,
+        repost_required,
+        clean,
+        link_state,
+    }
+}
+
+test "account watcher detects only consecutive duplicate fingerprints" {
+    assert !same_content_twice([])
+    assert !same_content_twice(["a"])
+    assert same_content_twice(["a", "a"])
+    assert same_content_twice(["a", "b", "b"])
+    assert !same_content_twice(["a", "b", "c"])
+}
+
+test "account watcher recognizes the existing publish domains" {
+    assert publish_link_allowed("https://medium.com/post")
+    assert publish_link_allowed("https://dev.to/post")
+    assert publish_link_allowed("https://raw.githubusercontent.com/owner/repo/main/post")
+    assert publish_link_allowed("https://bsky.app/profile/example/post/1")
+    assert !publish_link_allowed("https://example.com/post")
+    assert !publish_link_allowed("")
+}
+
+test "account link status fails closed and separates rate limits" {
+    assert account_link_state(.Some(200)) == .Alive
+    assert account_link_state(.Some(399)) == .Alive
+    assert account_link_state(.Some(429)) == .RateLimited
+    assert account_link_state(.Some(404)) == .Dead
+    assert account_link_state(.Some(500)) == .Dead
+    assert account_link_state(.None) == .Dead
+}
+
+test "account watch decisions drive problem and repost flags" {
+    let clean = account_watch_decision(["a", "b"], "https://medium.com/post", .Some(200), false)
+    assert clean.clean
+    assert clean.link_state == .Alive
+    assert !clean.problem
+    assert !clean.repost_required
+    let duplicate = account_watch_decision(["a", "a"], "", .None, false)
+    assert duplicate.duplicate
+    assert duplicate.problem
+    assert duplicate.repost_required
+    assert !duplicate.clean
+    let dead = account_watch_decision(["a", "b"], "https://dev.to/post", .Some(500), false)
+    assert dead.dead_post
+    assert dead.problem
+    assert dead.repost_required
+    let rate = account_watch_decision(["a", "b"], "https://dev.to/post", .Some(429), false)
+    assert rate.rate_limited
+    assert !rate.problem
+    assert !rate.repost_required
+    assert !rate.clean
+    let non_publish = account_watch_decision(["a", "b"], "https://example.com/post", .Some(200), false)
+    assert non_publish.non_publish_link
+    assert non_publish.link_state == .NotChecked
+    assert !non_publish.problem
+    assert !non_publish.clean
+    let regen = account_watch_decision(["a", "b"], "https://dev.to/post", .Some(200), true)
+    assert regen.dupe_regen
+    assert !regen.clean
+    assert !regen.problem
+}

@@ -52,6 +52,7 @@ blood/
     ├── router.blood
     ├── alarm.blood
     ├── campaign_update.blood
+    ├── account_watch.blood
     ├── research.blood
     ├── quality.blood
     ├── warmup.blood
