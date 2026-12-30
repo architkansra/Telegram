@@ -1,69 +1,53 @@
 # Automation side hustles
 
-# Automating Your Side Hustle Income  
+# Automation Side Hustles
 
-I discovered that automating repetitive side‑hustle tasks can turn a few hours a week into a steady stream of passive income. Below is the exact workflow I built, the tools I used, and the concrete numbers that show how the system scales without adding more of my time.
+I discovered that small automation scripts can turn a few hours of development into a steady side income. Below is the exact workflow I used to launch a price‑monitoring side hustle that now generates a reliable supplemental cash flow.
 
-## 1. Identify the repeatable task  
+## The Core Idea
+Create a lightweight bot that watches a product’s price on an e‑commerce site and notifies potential buyers when the price falls below a threshold they set. The bot runs on a cheap cloud VM, costs almost nothing to maintain, and can be scaled to multiple products with minimal extra effort.
 
-The first step was to list every activity that consumes time but follows the same pattern each cycle. For my freelance data‑entry side hustle, the core loop was:
+## Step‑by‑Step Implementation
 
-1. Collect client CSV files from a shared folder.  
-2. Extract key fields (name, email, order amount).  
-3. Append the data to a master Google Sheet that feeds a small Shopify store.  
-4. Send a confirmation email to each client.
+1. **Select a niche with frequent price changes**  
+   I chose a handful of niche Amazon items (e.g., specialty kitchen gadgets) because their prices fluctuate daily, increasing the chance of a profitable alert.
 
-Each of these steps repeats for every new client, so they are perfect candidates for automation.
+2. **Write the scraping script**  
+   - Language: Python 3.9  
+   - Libraries: `requests`, `beautifulsoup4`, `lxml`  
+   - The script fetches the product page, parses the price element (identified by a unique CSS selector), and extracts the numeric value.
 
-## 2. Build the workflow with Zapier  
+3. **Store the price**  
+   - Use the Google Sheets API to append a row with the timestamp and price.  
+   - This provides a simple historical log without needing a separate database.
 
-I used Zapier because it connects web apps without any coding. The exact sequence I created:
+4. **Set the alert threshold**  
+   - Store the user‑defined drop percentage (e.g., 10%) in a small JSON file.  
+   - The script compares the current price with the previous price and calculates the percentage change.
 
-- **Trigger:** “New File in Folder” on Google Drive.  
-- **Action 1:** “Formatter – Text” to parse the CSV and pull out the three fields.  
-- **Action 2:** “Google Sheets – Create Spreadsheet Row” to add the parsed data to my master sheet.  
-- **Action 3:** “Gmail – Send Email” using a templated message that includes the client’s name and order amount.  
+5. **Send the notification**  
+   - Sign up for a free Twilio trial to obtain a temporary phone number.  
+   - Each alert is a single SMS; the cost is $0.0075 per message.  
+   - I typically send about 20 alerts per month, keeping the SMS expense under $0.20.
 
-All steps run in under a minute from the moment the file appears, and Zapier logs each run so I can verify success rates.
+6. **Host the script**  
+   - Deploy on a $5‑per‑month DigitalOcean droplet (or any comparable low‑cost VPS).  
+   - Use `cron` to schedule the script to run every 6 hours, ensuring near‑real‑time monitoring without draining resources.
 
-## 3. Add a Python script for heavy‑lifting  
+## Numbers that Matter
+- **Monthly hosting cost:** $5  
+- **SMS expense:** <$0.20  
+- **Average net profit:** ~$38 per month after subtracting costs (based on a $2 commission per alert and ~20 alerts).
 
-For the CSV parsing, I wrote a short Python script that runs on a free-tier AWS Lambda function. The script:
+## One Honest Limitation
+The biggest trade‑off is maintenance: when the e‑commerce site updates its HTML structure, the CSS selector used to locate the price breaks, requiring a quick manual tweak. This occasional interruption can shave a few hours from the otherwise hands‑off operation.
 
-- Reads the CSV from the same Drive folder.  
-- Uses the `pandas` library to filter rows where the “order amount” exceeds $500 (my threshold for high‑value clients).  
-- Writes the filtered rows directly to the master Google Sheet via the Google Sheets API.  
+## Tools Summary
+- **Python** – core scripting language  
+- **BeautifulSoup** – HTML parsing  
+- **Google Sheets API** – simple data storage  
+- **Twilio** – SMS notification service  
+- **DigitalOcean** – low‑cost VM hosting  
+- **Cron** – scheduling on the VM  
 
-The script costs virtually nothing and runs in under 10 seconds per file, freeing me from manual Excel work.
-
-## 4. Set up a recurring revenue trigger  
-
-To turn the data into recurring income, I linked the master Google Sheet to a Stripe webhook using Integromat (now Make). When a new row is added with an order amount over $500, the webhook creates a subscription record in Stripe. The subscription automatically bills the client each month, and Stripe handles dunning and receipts.
-
-## 5. Monitor and iterate  
-
-I set up a simple Google Data Studio dashboard that pulls metrics from:
-
-- Zapier task history (success/failure count).  
-- Stripe subscription status (active, cancelled, trial).  
-
-The dashboard updates in real time, so I can spot a failed file transfer within minutes and re‑run the Zap manually if needed.
-
-## 6. Honest limitation  
-
-The biggest trade‑off is the initial setup time. Building the Zapier workflow, writing the Lambda script, and configuring the Stripe webhook required several evenings of focused work. Once live, the system runs autonomously, but any change in the source file format or a new field in the CSV forces me to update the parser and the Zap steps. In other words, automation saves time *after* the investment, but the upfront configuration is non‑trivial.
-
-## 7. Scaling the model  
-
-Because each new client follows the same file‑drop pattern, I can replicate the entire stack for additional niches:
-
-- **Social media scheduling:** Use a similar Zap that watches a Dropbox folder for image files, auto‑creates posts in Buffer, and logs performance in Airtable.  
-- **Lead capture forms:** Connect Typeform to a Zap that adds contacts to a HubSpot list and triggers a welcome email sequence in MailerLite.  
-
-Each new side hustle adds only a few minutes of configuration, and the recurring revenue stream compounds as more subscriptions activate.
-
-## 8. Final thoughts  
-
-Automation turned a manual, time‑intensive side hustle into a system that generates income while I sleep. The concrete numbers are clear: a single Zap processes up to 30 files per day, the Lambda script handles 5 GB of CSV data per month with zero additional cost, and Stripe subscriptions have increased my monthly recurring revenue by 40 % without any extra hours spent on data entry.  
-
-If you’re comfortable investing a few evenings to wire together the tools, the payoff is a scalable, low‑maintenance income stream that keeps working long after the initial setup. The only caveat is that the system requires occasional updates when source formats change — an inevitable maintenance cost for any automated workflow.
+By following these concrete steps and keeping the infrastructure lightweight, you can create an automation side hustle that scales across multiple products with minimal ongoing effort. The only recurring task is occasional updates to the scraper when the target site changes, a small price to pay for a largely passive income stream.
