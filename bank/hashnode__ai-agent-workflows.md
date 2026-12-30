@@ -1,56 +1,67 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows  
+# Building AI Agent Workflows That Actually Ship
 
-I design AI agent workflows that can run unattended for months while still delivering consistent results. Below is the exact process I follow, with the tools, numbers, and steps that keep the system stable.
+I spent six months last year debugging a multi-agent system that was supposed to automate our content pipeline. The architecture looked beautiful on the whiteboard: a planner agent, a researcher agent, a writer agent, and a reviewer agent passing structured JSON between them. In production, it hallucinated citations 40% of the time and got stuck in infinite loops when the researcher returned empty results.
 
-## 1. Define a Clear, Bounded Task  
-I start by writing a one‑sentence description of the agent’s purpose, for example “summarize a product review and extract the star rating.” The scope is limited so the agent knows when to stop.
+Here's what I rebuilt, and what actually works.
 
-## 2. Choose a Stable Large Language Model  
-I use the OpenAI GPT‑4 model via the official API. The pricing is predictable at $0.02 per 1,000 tokens, and the service level agreement guarantees 99.9 % uptime, which I treat as a baseline for reliability.
+## The Architecture That Survived Production
 
-## 3. Build a Prompt Template with Placeholders  
-I create a prompt that contains three placeholders:  
-- `{{INPUT}}` – the raw text the agent receives  
-- `{{INSTRUCTION}}` – the specific task description  
-- `{{OUTPUT_FORMAT}}` – e.g., “return a JSON object with fields `summary` and `rating`”
+**Three agents, not five.** Every additional agent adds a failure mode. My current pipeline:
 
-The template is stored in a file called `prompt_template.txt` and version‑controlled in Git. This eliminates drift when the workflow is revisited later.
+1. **Orchestrator** — receives the task, breaks it into steps, manages state
+2. **Executor** — runs the actual work (API calls, file ops, code execution)
+3. **Validator** — checks output against criteria, returns pass/fail + specific issues
 
-## 4. Add Structured Memory  
-I implement a vector store using Pinecone. Each interaction is broken into chunks of 200 characters, embedded with the `text-embedding-3‑small` model, and stored under a unique session ID. Retrieval‑augmented generation (RAG) feeds the most relevant chunks back to the LLM, keeping context consistent across long runs.
+That's it. The orchestrator holds the plan in a SQLite database with a `status` column (`pending` | `running` | `done` | `failed` | `retrying`). Each step gets a `retry_count` capped at 3. When validation fails, the orchestrator feeds the validator's feedback back to the executor with the original context — not a new prompt, the *exact same context* plus the error message.
 
-## 5. Integrate External Tools  
-For tasks that require data beyond the LLM’s knowledge, I add a lightweight Python script as a tool. The script:  
+## Concrete Tool Choices
 
-- Calls a REST endpoint on a public API (e.g., a product database)  
-- Returns JSON that the agent can parse  
+**State management:** SQLite with `sqlite-utils` CLI for inspection. I tried Redis, Postgres, and in-memory dicts. SQLite wins for debuggability — I can `SELECT * FROM steps WHERE status='failed'` and see exactly what happened. The database file travels with the project. No infra.
 
-I register the tool with LangChain’s `Tool` class and expose it to the agent via the `agents` module. The agent decides at runtime whether to invoke the tool, which reduces unnecessary LLM calls and keeps latency under 300 ms for most operations.
+**Inter-agent communication:** JSON over stdout/stdin. Each agent is a standalone Python script. The orchestrator spawns subprocesses. This means I can run any agent manually for debugging: `python executor.py '{"task": "summarize", "input": "..."}'`. No message broker, no serialization surprises.
 
-## 6. Test Exhaustively with Synthetic Data  
-Before deployment I generate 10,000 synthetic inputs covering edge cases (empty strings, extreme length, malformed JSON). I run the full pipeline in a Docker container and assert that:  
+**Validation:** JSON Schema + a small LLM call for semantic checks. The schema catches structure errors (missing fields, wrong types) before the expensive LLM call. The LLM validator only sees the output and a rubric — "Does this summary capture the main argument? Score 1-5." Returns structured JSON: `{"score": 4, "issues": ["missed the counterargument in paragraph 3"]}`.
 
-- No uncaught exception occurs  
-- The output conforms to the expected schema (validated with `pydantic`)  
-- The average cost stays below $0.03 per 1,000 tokens  
+**Model routing:** I route by task complexity. `gpt-4o-mini` for extraction and classification (~$0.15/1M tokens). `gpt-4o` for planning and validation (~$5/1M tokens). `claude-3.5-sonnet` for code generation. Hardcoded in a `MODEL_MAP` dict. No dynamic routing logic — that's a debugging nightmare.
 
-These tests are part of a GitHub Actions workflow that runs on every push.
+## A Real Workflow: Technical Blog Post Generation
 
-## 7. Deploy with Containerization  
-I package the entire stack — Python 3.11, LangChain, OpenAI client, Pinecone client, and the Dockerfile — into an image named `ai‑agent:latest`. The container runs on a modest VM with 2 CPU cores and 4 GB RAM, costing roughly $15 per month. Resource limits prevent runaway processes and keep the monthly budget predictable.
+Input: a GitHub PR URL.
 
-## 8. Monitor Key Metrics  
-In production I log three metrics to a simple Prometheus endpoint:  
+**Step 1 — Orchestrator plans:**
+```json
+[
+  {"id": "fetch_pr", "tool": "github_api", "args": {"url": "..."}},
+  {"id": "extract_changes", "tool": "diff_parser", "args": {"depends_on": "fetch_pr"}},
+  {"id": "draft_outline", "tool": "llm", "args": {"prompt": "outline_prompt", "depends_on": "extract_changes"}},
+  {"id": "write_sections", "tool": "llm", "args": {"prompt": "section_prompt", "depends_on": "draft_outline", "parallel": true}},
+  {"id": "assemble", "tool": "markdown_joiner", "args": {"depends_on": "write_sections"}},
+  {"id": "validate", "tool": "validator", "args": {"rubric": "blog_rubric", "depends_on": "assemble"}}
+]
+```
 
-- **Success rate** – percentage of requests that finish without error (target > 99 %)  
-- **Latency** – 95th‑percentile response time (target < 350 ms)  
-- **Cost** – daily token consumption (target < $0.50)  
+**Step 2 — Executor runs each step.** The diff parser is deterministic code (zero LLM cost). The outline and section prompts are versioned in a `prompts/` directory — `outline_v3.txt`, `section_v2.txt`. When I tweak a prompt, I bump the version. The orchestrator logs which version ran.
 
-If any metric deviates, an alert is sent to a Slack channel, prompting a manual review.
+**Step 3 — Validator scores the draft.** Rubric checks: technical accuracy (does the code compile?), completeness (all changed files covered?), tone (conversational but precise). Score < 4 triggers retry with the validator's issues appended to the section prompt.
 
-## 9. Honest Limitation  
-The main trade‑off is **autonomy versus reliability**. When the agent is given full freedom to choose sub‑tasks, occasional loops or mis‑classifications appear, requiring human curation of the prompt template. I accept this because the cost of constant supervision outweighs the occasional manual tweak.
+**Step 4 — Output.** Final markdown written to `output/{pr_number}.md`. Metadata (model used, token count, duration, validator score) logged to the SQLite DB.
 
-By following these concrete steps — clear task definition, stable LLM access, structured prompts, memory, tool integration, rigorous testing, container deployment, and lightweight monitoring — I have built AI agent workflows that remain functional and cost‑effective long after the initial launch, regardless of when they are read.
+Average run: 2 minutes 40 seconds. Cost: ~$0.12. Success rate (validator score ≥ 4 on first pass): 78%. Retries handle the rest.
+
+## The Honest Limitation
+
+**This architecture fails on open-ended exploration.** If the task is "research the best vector database for our use case," the planner can't decompose it into discrete steps upfront because the steps *depend on what you discover*. I've tried recursive planning (planner calls itself), but the error compounds — a bad sub-plan produces garbage that the validator can't distinguish from "hard problem."
+
+For exploration tasks, I fall back to a single agent with a tool loop (search, read, think, search again) and a hard step limit (15). It's slower, more expensive, and less predictable. But the multi-agent pipeline simply doesn't work there.
+
+## What I'd Tell My Past Self
+
+- **Start with one agent.** Add a second only when you have a measurable bottleneck (cost, latency, quality) that a specialized agent solves.
+- **Version your prompts like code.** Git history on prompts has saved me more than once.
+- **Make every agent runnable from CLI.** If you can't debug it manually, you don't understand it.
+- **Log everything to a local DB.** The first time you ask "why did this fail?" you'll be glad you did.
+- **Accept that some problems need a human in the loop.** My validator flags low-confidence outputs for review. That 22% retry rate? Most become human edits. The system knows its limits.
+
+The pipeline runs every weekday on a cron job. It's processed 340 PRs. I check the dashboard once a week. That's the goal — boring reliability.
