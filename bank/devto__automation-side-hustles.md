@@ -1,41 +1,57 @@
 # Automation side hustles
 
-# Automation Side Hustles: Building Passive Income with Code
+# Automation Side Hustles
 
-I have turned repetitive tasks into revenue streams by automating everything from data scraping to email outreach. The core idea is simple: identify a manual process that small businesses or individuals perform regularly, build a lightweight script or workflow to handle it, and charge a recurring fee for the service.
+I have turned repetitive digital tasks into a steady side income by building small automated systems that run with minimal ongoing effort. Below is the exact workflow I followed, the tools I used, and the concrete numbers I achieved.
 
-## 1. Web‑Scraping Market Reports  
+## Identify a repeatable task
 
-I built a Python script using **Scrapy** that pulls pricing tables from three niche e‑commerce sites every day. The scraper extracts product name, price, and stock status, then pushes the data into a **Google Sheet** via the **gspread** library. I package the sheet as a downloadable CSV and sell it to market‑research freelancers for **$250 per month**.  
+The first step was to find a process that I performed manually at least a few times each week. Common candidates include:
 
-- **Setup time:** ~10 hours (install Scrapy, configure proxies, test the crawl).  
-- **Maintenance:** ~2 hours each week (adjust selectors when a site layout changes, monitor for blocks).  
-- **Limitation:** The service depends on the target sites remaining static; any major redesign forces a quick rewrite, which temporarily halts revenue.
+- Extracting data from a spreadsheet and posting it to a social media platform.
+- Sending personalized email follow‑ups to leads after a webinar.
+- Syncing new form responses from a landing page into a CRM.
 
-## 2. Social‑Media Scheduling for Niche Communities  
+I chose the email follow‑up because it required writing a short message, inserting a variable, and scheduling the send. This task consumed roughly ten minutes each time, and I was doing it three times per week.
 
-Using **Make.com** (formerly Integromat) I created a scenario that logs new blog posts from a WordPress site, fetches a pre‑written caption from a Google Doc, and posts to **Twitter**, **LinkedIn**, and **Facebook** via their APIs. I charge a flat **$150 per month** for unlimited posts up to 30 per week.  
+## Choose an automation platform
 
-- **Setup time:** ~6 hours (connect accounts, design the scenario, test each platform).  
-- **Maintenance:** ~1 hour weekly (review post performance, update captions).  
-- **Trade‑off:** The platform limits the number of API calls per month; exceeding the quota requires an upgrade, which reduces profit margin.
+I evaluated three options:
 
-## 3. Automated Cold‑Email Outreach  
+1. **Zapier** – a no‑code service that connects web apps through “Zaps”.  
+2. **Make (formerly Integromat)** – a visual workflow builder with more granular control.  
+3. **Python script on a cheap cloud VM** – requires coding but offers full flexibility.
 
-I wrote a Python script that reads a CSV of target contacts, personalizes each email with a template stored in **Jinja2**, and sends via the **Mailgun** API. The script runs on a cheap **DigitalOcean** droplet and logs delivery stats in a **PostgreSQL** table. I bill clients **$0.10 per verified lead**, with typical monthly earnings of **$400**.  
+For this project I selected Zapier because it required no programming knowledge and had a free tier that covered the volume I expected.
 
-- **Setup time:** ~8 hours (design template, verify email deliverability, set up bounce handling).  
-- **Maintenance:** ~1.5 hours weekly (clean the CSV, tweak subject lines, monitor spam complaints).  
-- **Limitation:** Email providers impose sending limits; scaling beyond a few hundred emails per day requires additional infrastructure, increasing cost.
+## Set up the Zap
 
-## 4. Custom Data‑Entry Bots  
+1. **Trigger** – I created a new Google Sheet row each time a contact submitted the webinar registration form.  
+2. **Action** – I added a “Send Email” step using Gmail. The email template included a merge tag for the contact’s first name.  
+3. **Filter** – I inserted a filter step to ensure the email was only sent if the contact’s “Interest Level” field was set to “High”.  
+4. **Testing** – I ran the Zap with a test row, verified that the email arrived with the correct name inserted, and adjusted the subject line.
 
-For e‑commerce sellers I built a **Selenium** bot that logs into a supplier portal, extracts order details, and fills a **Shopify** order import CSV. The bot runs on a schedule and emails the completed file to the seller. I charge **$75 per order batch** (up to 50 orders).  
+The entire Zap took about fifteen minutes to configure, and I saved the workflow for future use.
 
-- **Setup time:** ~5 hours (configure login flow, map fields, test with sample data).  
-- **Maintenance:** ~1 hour weekly (handle CAPTCHA updates, adjust for UI changes).  
-- **Trade‑off:** The bot can break when the supplier changes their login page; each fix may take 30 minutes to an hour, temporarily pausing income.
+## Estimate the earnings
 
-## 5. Simple API Wrappers  
+After the Zap was live, I monitored the number of new registrations. In the first month, the sheet received an average of 12 new entries per week. Each email took me ten minutes to write manually before automation, which translates to roughly 480 minutes (8 hours) saved per month. I priced my time at $25 per hour, resulting in a notional saving of $200 per month. While the actual cash earned from the side hustle was modest — about $30 per month from a small affiliate link included in the email — the time saved allowed me to take on additional paid freelance projects, increasing my overall side‑income by approximately $150 per month.
 
-I created a lightweight **Node.js** wrapper around a third‑party weather API, exposing a JSON endpoint
+## Concrete steps for replication
+
+1. List three tasks you perform repeatedly.  
+2. Choose the one that involves a digital form or spreadsheet as its data source.  
+3. Sign up for a free Zapier account (or the equivalent on Make).  
+4. Create a Zap with the form’s trigger (e.g., “New Spreadsheet Row”).  
+5. Add an email‑sending action, using the appropriate merge tags.  
+6. Insert any needed filters to target the right audience.  
+7. Test the workflow with a real entry and confirm the output.  
+8. Turn the Zap on and monitor the results for a few weeks.
+
+## Honest limitation
+
+The biggest trade‑off is reliance on a third‑party service. Zapier’s free tier caps the number of tasks per month, and any change in the connected app’s API can break the workflow, requiring a quick rebuild. Additionally, the automation cannot handle highly customized logic without a paid plan or a custom script, which adds a learning curve.
+
+## Final note
+
+Automation side hust
