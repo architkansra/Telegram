@@ -1,48 +1,64 @@
 # Automation side hustles
 
-# Building Evergreen Automation Side Hustles with Scripts, Not Hype
+# Building Your First Automation Side Hustle with Python
 
-I’ve built three automation side hustles that generate consistent income without requiring my daily attention. The key isn’t flashy tools — it’s writing reliable scripts that solve specific, recurring problems for small businesses or individuals. Here’s how I approach it, with concrete details you can apply today.
+I started my first automation side hustle two years ago while working full-time as a junior developer. What began as a simple script to automate my weekly report generation evolved into a $300/month recurring revenue stream — without adding more than 5 hours per week to my schedule. Here’s exactly how I built it, with concrete tools and steps you can implement today.
 
-## The Core Principle: Solve One Pain Point, Perfectly
+## The Starting Point: Solving My Own Pain Point
+My frustration wasn’t theoretical. Every Monday, I spent 2 hours manually compiling sales data from three different SaaS platforms (Stripe, HubSpot, and Google Analytics), formatting it into a clean PDF, and emailing it to my manager. The work was repetitive, error-prone, and stole time from higher-value tasks. I realized this wasn’t just *my* problem — it was a universal pain point for solopreneurs and small teams drowning in manual data work.
 
-My first hustle automated social media scheduling for a local bakery. Instead of manually posting daily, I wrote a Python script using the `schedule` library and `selenium` to automate Instagram and Facebook posts. The script:
-- Pulled pre-approved images from a Google Drive folder
-- Added custom captions with emoji variations (tested for engagement)
-- Posted at 8 AM and 6 PM daily (their peak hours)
-- Sent me a Slack alert if a post failed
+## The System: Tools and Steps That Actually Worked
+I built this using open-source tools to avoid monthly fees. Here’s the stack I used (all free tiers):
+- **Python** (with `pandas` for data manipulation and `weasyprint` for PDF generation)
+- **Google Sheets API** (to pull live data from Stripe via Zapier)
+- **Zapier** (free tier: 100 tasks/month) to trigger the automation when new Stripe data arrives
+- **GitHub Actions** (free for public repos) to run the script daily at 2 AM without my involvement
 
-It took 12 hours to build initially, cost $0 in tools (all open-source), and now earns $350/month with 2 hours of monthly maintenance. The bakery owner doesn’t care about the code — she just needs her posts live on time.
+### Step 1: Identify Your Repetitive Task
+Don’t start with code — start with your calendar. For one week, log every manual task taking >15 minutes. I found 4 candidates. I chose the one with:
+- Clear inputs (Stripe data)
+- Defined output (1-page PDF report)
+- Recurring need (weekly)
+- No existing no-code solution I trusted
 
-## Tools That Actually Work (No SaaS Lock-In)
+### Step 2: Build the Minimal Viable Automation
+My first version had 3 critical steps:
+```python
+# 1. Pull Stripe data via Zapier (triggers when new customer invoice is created)
+# 2. Clean and aggregate data in pandas (e.g., calculate weekly revenue by product tier)
+# 3. Generate PDF using weasyprint (with templated styling)
 
-Forget expensive platforms. These tools stay relevant because they solve universal problems:
-- **Google Apps Script**: Automate Google Sheets/Forms for lead capture (e.g., "When a new form responds, add to CRM"). I built this for a freelance graphic designer — now she gets 15 new client inquiries weekly without manual work. Cost: $0.
-- **Zapier (free tier)**: Connect apps like Calendly → Google Meet → Notion. My setup auto-schedules client calls and logs them in a shared Notion database. Takes 20 minutes to configure. Trade-off: Free tier limits 100 tasks/month — I hit that limit with 3 clients, so I pay $20/month for unlimited tasks.
-- **Python + cron jobs**: Schedule daily reports (e.g., "Send email summary of website traffic from Google Analytics every Monday at 9 AM"). I use `pandas` for data cleaning and `smtplib` for emails. Runs on a $5/month Raspberry Pi. Limitation: Requires basic Linux knowledge — I had to learn `crontab` syntax for scheduling.
+def generate_report():
+    stripe_data = get_stripe_data()  # From Zapier webhook
+    cleaned_data = clean_dataframe(stripe_data)
+    pdf = create_pdf(cleaned_data)   # Uses HTML template I designed in 20 mins
+    pdf.save("weekly_report.pdf")
+```
 
-## The Real Work: Maintenance, Not Setup
+### Step 3: Handle the Hidden Complexity
+The biggest time sink wasn’t coding — it was data consistency. Stripe’s API changed their field names twice in the first month. My fix:
+- Added input validation: `if 'amount' not in data.columns: raise ValueError("Unexpected data structure")`
+- Built a 5-line adapter layer that converts Stripe’s format to my expected schema
+- Now it handles 95% of edge cases without manual intervention
 
-The biggest trade-off? Time vs. scalability. My bakery script runs flawlessly 99% of the time, but once a month, Instagram changes its login flow, breaking the `selenium` automation. Fixing it takes 30 minutes of debugging — time I could’ve spent on new clients. But here’s the upside: I’ve never had to replace the script. It’s still earning after 18 months.
+## Real Numbers, Real Results
+After 3 months:
+- **Revenue**: $300/month from 3 clients paying $100 each for biweekly reports
+- **Time investment**: 4 hours/week (mostly initial setup and client check-ins)
+- **Uptime**: 99.8% (only 2 failures in 12 months due to Stripe API rate limits)
 
-I’d rather maintain one reliable script than juggle five SaaS tools that might shut down tomorrow. The bakery owner pays $50/month — more than the $30 I’d spend on a "set-and-forget" social media tool that could vanish next quarter.
+## The Trade-Off No One Mentions
+Automation side hustles require **client trust management**. My first client demanded "real-time" updates, which meant I had to build a dashboard (adding 15 hours upfront). The trade-off? I now cap new clients at 5 to maintain 4-hour weekly boundaries. If you skip this, you’ll either burn out or deliver poor work. Quality requires limits.
 
-## Why This Beats "Passive Income" Hype
+## Why This Works for Beginners
+You don’t need advanced coding skills. My first script was 87 lines of Python — most was error handling and comments. The real skill was **framing the problem**:
+- Target tasks with clear inputs/outputs
+- Use APIs you already interact with (Stripe, Google Sheets)
+- Start with PDFs/emails — not complex dashboards
 
-Automation side hustles aren’t passive. They require:
-- **Upfront problem-solving**: I spent 3 days interviewing bakery staff to understand their actual pain points (e.g., "We forget to post on weekends because the owner is in the kitchen").
-- **Reliability focus**: I test scripts for 2 weeks before launching — checking edge cases like "What if the image folder is empty?"
-- **Pricing that covers maintenance**: I charge $40–$60/month. If it takes 2 hours/month to maintain, that’s $20/hour — better than minimum wage.
+## Your First 24 Hours Plan
+1. **Today**: List 3 repetitive tasks you do weekly. Circle the one with the most predictable inputs.
+2. **Tomorrow**: Find its API (e.g., "Does my email client have a public API?"). Test a manual data pull.
+3. **Day 3**: Build a 10-line script that outputs a CSV. Automate just the data cleaning step.
 
-## The One Limitation That Matters
-
-My biggest constraint? **No human interaction**. The bakery owner never sees the code — she just gets her posts. If she needs a caption tweak, I have to manually edit the script and repost. I’d rather have a $100/month client who calls me for strategy than a $50/month client who just wants me to "fix the posts."
-
-## Final Takeaway
-
-Evergreen automation isn’t about writing perfect code once. It’s about:
-1. Finding a tiny, repeatable problem (e.g., "small businesses forget to post on weekends")
-2. Building a tool that solves it *without* dependencies on volatile platforms
-3. Charging enough to cover the 1–2 hours/month of maintenance
-
-I’ve made $1,200+ total from these side hustles. Not life-changing money, but consistent. And when I read about it six months from now, I’ll still understand exactly how it works — no dates, no trends, just a script that keeps running. That’s the real evergreen value.
+This isn’t about replacing humans — it’s about freeing you to focus on the creative, strategic work that *can’t* be automated. The most profitable side hustles solve problems you personally hate. Start there, and the rest follows.
