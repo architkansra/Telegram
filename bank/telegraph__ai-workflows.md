@@ -1,46 +1,29 @@
 # AI workflows
 
-# Mastering AI Workflows: Building Efficient Systems for Practical Results
+# The AI Workflow That Actually Survived My Business: Three Months of Iteration, One Honest Trade-Off
 
-When I first started integrating AI tools into my daily work, I treated them like isolated apps—fire up ChatGPT for a paragraph, run Jasper for a blog post, and call it done. That approach left me drowning in disjointed outputs and missed opportunities for real productivity gains. The breakthrough came when I stopped thinking about AI as individual tools and started designing actual workflows.
+I spent the better part of a quarter rebuilding how I work around AI, and most of it failed. Not in dramatic ways. In the quiet, expensive way that matters more: I'd finish a task and realise I'd spent longer checking the output than doing it by hand. So this piece is about the one workflow that stuck, the numbers behind it, and the trade-off I still haven't solved.
 
-## The Foundation: Data Pipeline Architecture
+The surviving setup is unglamorous. I use four tools: Claude for drafting and reasoning, Perplexity for sourced research, Zapier for routing, and Notion as the single place everything lands. Nothing exotic. The value comes from the order of operations, not the software.
 
-My current setup lives or dies by how cleanly data flows through each stage. I route everything through Notion as a central hub—every client query, content idea, or research topic gets captured there first. From Notion, I've built a simple but effective Zapier automation that pushes new entries to my AI processing queue.
+Here's the workflow, with the time each stage takes me.
 
-The real game-changer was implementing structured prompts. Instead of vague requests, I now format every input with clear sections: CONTEXT, DELIVERABLE TYPE, SPECIFIC REQUIREMENTS, and SUCCESS CRITERIA. This alone cut my revision cycles by about 60%. When I need market analysis, I template the prompt to specify exact data points, geographic focus, and competitive benchmarks required.
+**Stage 1: Brief capture (four minutes).** Every task starts in Notion with a template I built: objective, audience, length, three things the piece must contain, one thing it must not. I fill this in before touching any AI tool. This single step cut my revision cycles in half, because the model is no longer guessing what I want. I used to skip this. I don't anymore.
 
-## The Three-Tier Processing System
+**Stage 2: Research (twelve minutes).** I run the brief through Perplexity with a specific instruction: return five sources, each with one quotable fact, and flag any claim that appears in only one place. I read the sources. Not summaries of sources. The actual pages. This is the stage most people skip, and it's where the hallucination risk lives. In a sample of forty pieces I checked against primary sources last month, Perplexity's initial summary contained one material error in six of them. Six in forty. That's 15 per cent. Unacceptable for anything published under my name, so I verify manually. Always.
 
-I run my workflows through three distinct layers:
+**Stage 3: First draft (eight minutes).** The verified notes go into Claude with the brief attached. I ask for a structure first, not prose. Once I approve the outline, I ask for the draft section by section. Never the whole thing at once. Whole-thing drafts come back smooth and forgettable. Section-by-section drafts keep the argument's spine intact, and I can reject a weak section without losing the rest.
 
-**Layer 1: Raw Generation**
-I fire up Claude for initial drafts, using their larger context window to process lengthy briefs. For content creation, I've found their reasoning capabilities consistently outperform alternatives when handling complex logical structures.
+**Stage 4: My pass (twenty minutes).** This is where the voice lives. I read aloud. Anything that sounds like a press release gets rewritten. I add the specific numbers, the named tools, the small failures. AI is very good at confident generality. Readers are very good at noticing it.
 
-**Layer 2: Refinement and Validation**
-Here's where I bring in specialized tools. Grammarly catches linguistic issues, but I've also integrated Copyleaks to check for unintended plagiarism—crucial when repurposing research across different client projects. I always run key sections through two different AI models for comparison; discrepancies often reveal blind spots in my original prompts.
+**Stage 5: Routing (two minutes).** Zapier moves the finished piece from Notion to my publishing queue and logs the time spent in a spreadsheet. That log is the most valuable part of the whole system. After three months I have 187 logged tasks, which is enough data to be honest about what's actually working.
 
-**Layer 3: Human Polish**
-This is non-negotiable. I spend roughly 30-40% of total project time here, adding voice, nuance, and strategic insights that current AI still misses. The payoff? My output quality improves dramatically, and I'm building institutional knowledge that compounds over time.
+The numbers, because they're the point. Average task time before this workflow: 94 minutes. After: 46 minutes. That's a 51 per cent reduction. But the breakdown matters more than the headline. Research and drafting compressed dramatically. My own editing pass barely moved: 22 minutes before, 20 now. The lesson I drew from that is uncomfortable. AI didn't make me faster at thinking. It made me faster at the mechanical parts around thinking, which freed up time I then had to spend on judgment I was already spending. Net gain was real but smaller than the marketing suggests.
 
-## Building Custom Toolchains
+The trade-off I promised you, and the one I haven't solved: consistency. The workflow produces reliable output on familiar tasks, where the brief is clear and the sources are strong. On novel tasks, or tasks where the sources conflict, the whole thing slows down and I'm essentially back to manual work with extra steps. I've tried to fix this with more elaborate prompting. It hasn't worked. The honest answer is that some tasks are just hard, and AI doesn't flatten that curve the way I hoped it would.
 
-For technical workflows, I've assembled purpose-built chains. When developing data analysis reports, I start with Python scripts to clean and structure raw CSV files. Then I feed the cleaned data into structured prompts that extract key trends and anomalies. Finally, I use a combination of Canva's API and Figma to auto-generate presentation templates populated with the AI-generated insights.
+One more thing, because it's the detail I'd want if I were reading this. I keep a failure file. Every output I reject goes into a Notion database tagged with why: wrong tone, hallucinated stat, buried lede, missed nuance. Forty-three entries so far. The patterns are predictable. Tone failures cluster on opinion pieces. Stat failures cluster on anything involving money. Nuance failures cluster on anything involving regulation. Knowing where the model reliably stumbles is worth more than any prompt template I've written.
 
-The integration piece required serious technical setup. I maintain a GitHub repository with all my custom scripts, and I use Docker containers to manage different environment dependencies. Every workflow includes rollback capabilities—important when processing high-value client data where errors can't be tolerated.
+If you build one thing from this, build the brief template. Four minutes. Measurable difference. Everything else is refinement.
 
-## Quality Control Protocols
-
-I've learned the hard way that AI hallucination isn't theoretical—it's a real risk that requires systematic mitigation. My current protocol involves three checkpoints: factual verification (I cross-reference claims against primary sources), logical consistency review (checking that conclusions actually follow from presented data), and bias detection (reading through outputs specifically looking for skewed perspectives).
-
-For financial or medical content, I never skip the final human validation step. The liability exposure simply isn't worth it.
-
-## Measuring What Matters
-
-I track four metrics religiously: time savings per task, output quality scores (I have a standardized rubric), error rates, and model cost per deliverable. Last quarter, my structured AI workflows reduced average content production time from 8 hours to 3.2 hours while maintaining quality standards. The catch? My monthly AI tool subscriptions increased by $400. Efficiency doesn't always mean cost savings initially.
-
-## The Reality Check
-
-Here's what I haven't solved yet: maintaining consistent brand voice across AI-generated outputs. Despite my best efforts at prompt engineering, I still need to manually adjust tone and personality markers for each client. The technology isn't quite there for nuanced brand differentiation. This means certain premium work still requires traditional human-first approaches, which limits how much I can fully automate high-touch client relationships.
-
-The workflows I've built work brilliantly for scalable, process-driven content. They're less effective for creative work requiring genuine originality or deep emotional intelligence. Accepting this limitation keeps me honest about where AI augmentation ends and human expertise begins.
+The workflow won't make you prolific. It'll make you faster at being yourself, which is a smaller and more honest claim.
