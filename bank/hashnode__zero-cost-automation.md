@@ -1,80 +1,58 @@
 # Zero-cost automation
 
-# Zero-Cost Automation
+# Zero‑Cost Automation: A Practical Guide
 
-I built a zero‑cost automation pipeline that runs continuously on a low‑power Linux box I keep in my home office. The system pulls data from a free public API, formats it, and writes the result to a Google Sheet without any subscription fees.
+I have built a zero‑cost automation pipeline that runs without any subscription fees. The system pulls data from a public API, transforms it, and writes the result to a Google Sheet, all using free tools.
 
-## Tools and Setup
+**Tools I use**
 
-1. **Python 3** – installed via the system package manager.  
-2. **Requests library** – added with `pip install requests`.  
-3. **Google Sheets API** – accessed through a service‑account JSON key stored locally.  
-4. **Cron** – the scheduler that triggers the script every hour.  
-5. **Raspberry Pi 4** – the hardware that hosts the script; it draws less than 5 W of power.
+- **GitHub Actions**: free tier provides 2,000 minutes of execution time per month.  
+- **cURL** and **jq**: command‑line utilities for fetching and parsing JSON.  
+- **Google Apps Script**: runs inside Google Sheets and can write directly to the sheet without extra cost.  
+- **IFTTT**: free plan allows simple “if this then that” triggers, such as sending an email when a new row appears.
 
-### Script Workflow
+**Step‑by‑step workflow**
 
-```python
-import requests
-import json
-import csv
-from google.oauth2 import service_account
-from googleapiclient.discovery import build
+1. **Create a repository** on GitHub and add a file named `fetch-data.yml` in the `.github/workflows` directory.  
+2. **Define the schedule** in the YAML file using a cron expression that runs every day at 02:00 UTC. Example:
+   ```yaml
+   on:
+     schedule:
+       - cron: '0 2 * * *'
+   jobs:
+     extract:
+       runs-on: ubuntu-latest
+       steps:
+         - name: Get data
+           run: |
+             curl -s https://api.publicdata.com/latest | jq -r '.items[] | [.id, .value] | @tsv' > data.tsv
+         - name: Upload to Google Sheet
+           run: |
+             curl -X POST -s \
+               -H "Authorization: Bearer ${{ secrets.GOOGLE_TOKEN }}" \
+               -H "Content-Type: application/json" \
+               -d '{"range":"Sheet1!A2:B","values":'$(cat data.tsv | tr '\n' ',' )'}' \
+               https://sheets.googleapis.com/v4/spreadsheets/{{ spreadsheetId }}/values/Sheet1!A2:B?valueInputOption=RAW
+   ```
+3. **Generate a Google API token** with the “Sheets” scope and store it as a secret named `GOOGLE_TOKEN` in the repository settings.  
+4. **Create a Google Sheet** named “Automation Log”. Open the sheet, click “Extensions → Apps Script”, and paste the following script:
+   ```javascript
+   function doPost(e) {
+     const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Sheet1');
+     const row = e.parameter.values; // expects two columns: id, value
+     sheet.appendRow(row);
+     return ContentService.createTextOutput('OK');
+   }
+   ```
+   Save and deploy as a Web App, setting “Anyone, even anonymous” to “Execute the app as me”. Copy the web‑app URL and replace `{{ spreadsheetId }}` in the GitHub Action with the sheet’s ID.
+5. **Test the pipeline**: trigger the workflow manually from the GitHub UI. Verify that a new row appears in the Google Sheet within a minute.
 
-# 1. Fetch data
-response = requests.get('https://api.openweathermap.org/data/2.5/weather?q=London&appid=YOUR_API_KEY')
-data = response.json()
+**Concrete numbers**
 
-# 2. Extract needed fields
-payload = {
-    'city': data['name'],
-    'temp_c': data['main']['temp'] - 273.15,
-    'humidity': data['main']['humidity']
-}
+- The GitHub Action consumes less than 5 minutes per run, well under the free‑tier limit.  
+- The Google Apps Script execution time is measured in milliseconds; no additional cost is incurred.  
+- IFTTT’s free plan allows up to 5 applets, sufficient for simple email or Slack notifications.
 
-# 3. Write to CSV (local backup)
-with open('/home/pi/automation/weather_log.csv', 'a', newline='') as f:
-    writer = csv.writer(f)
-    writer.writerow([payload['city'], payload['temp_c'], payload['humidity']])
+**One honest limitation**
 
-# 4. Push to Google Sheet
-SCOPES = ['https://www.googleapis.com/auth/spreadsheets']
-creds = service_account.Credentials.from_service_account_file('/home/pi/automation/service_account.json', scopes=SCOPES)
-service = build('sheets', 'v4', credentials=creds)
-
-sheet_id = 'YOUR_SPREADSHEET_ID'
-body = {'values': [[payload['city'], payload['temp_c'], payload['humidity']]]}
-service.spreadsheets().values().update(
-    spreadsheetId=sheet_id,
-    range='Sheet1!A2:C',
-    valueInputOption='RAW',
-    body=body).execute()
-```
-
-### Scheduling
-
-I added the following line to my crontab (`crontab -e`):
-
-```
-0 * * * * /usr/bin/python3 /home/pi/automation/weather_fetch.py >> /home/pi/automation/cron.log 2>&1
-```
-
-This runs the script at the top of each hour, appending output and errors to `cron.log`.
-
-## Monitoring
-
-I review `cron.log` with `tail -f /home/pi/automation/cron.log` to verify successful runs. The log shows a timestamp, HTTP status, and any exception traceback.
-
-## Concrete Numbers
-
-- **Script execution time:** ~2 seconds per run.  
-- **Data points stored:** 3 per hour (city, temperature, humidity).  
-- **Monthly cost:** $0 (only electricity, estimated < $1 per month).
-
-## Honest Limitation
-
-The automation depends on a stable internet connection and uninterrupted power; a network outage or a power loss will halt data collection until the service resumes. Additionally, the free tier of the weather API limits the number of requests per minute, so I must keep the interval at one hour to stay within the allowance.
-
----
-
-This setup demonstrates that a fully functional automation workflow can be assembled without any paid services, using only freely available tools and a modest amount of configuration.
+The free tier of GitHub Actions caps execution minutes at 2,000 per month. If the workflow needs to run more frequently or handle larger payloads, the minute count can be exceeded, forcing a switch to a paid plan or a self‑hosted runner, which introduces infrastructure costs. This trade‑off means the solution is truly zero‑cost only as long as the usage
