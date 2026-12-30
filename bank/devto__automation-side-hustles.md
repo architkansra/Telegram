@@ -1,54 +1,41 @@
 # Automation side hustles
 
-# Building Repeatable Automation Side Hustles for Small Businesses
+# Automation Side Hustles: Building Passive Income with Code
 
-I spend about five hours a week maintaining automations I built for three small businesses. Each one started as a single manual task someone was doing by hand: copying form submissions into a spreadsheet, emailing PDF invoices, or moving leads from a website contact form into a CRM.
+I have turned repetitive tasks into revenue streams by automating everything from data scraping to email outreach. The core idea is simple: identify a manual process that small businesses or individuals perform regularly, build a lightweight script or workflow to handle it, and charge a recurring fee for the service.
 
-The side hustle is simple. I find a repetitive digital workflow, rebuild it with no-code tools, and charge a one-time build fee plus a small monthly maintenance retainer. It is not passive income, but it is repeatable, and the barrier to entry is lower than most people expect.
+## 1. Web‑Scraping Market Reports  
 
-## The stack I use
+I built a Python script using **Scrapy** that pulls pricing tables from three niche e‑commerce sites every day. The scraper extracts product name, price, and stock status, then pushes the data into a **Google Sheet** via the **gspread** library. I package the sheet as a downloadable CSV and sell it to market‑research freelancers for **$250 per month**.  
 
-I keep the toolbox small so I do not spend more time learning software than building solutions.
+- **Setup time:** ~10 hours (install Scrapy, configure proxies, test the crawl).  
+- **Maintenance:** ~2 hours each week (adjust selectors when a site layout changes, monitor for blocks).  
+- **Limitation:** The service depends on the target sites remaining static; any major redesign forces a quick rewrite, which temporarily halts revenue.
 
-- **Make.com** (formerly Integromat) for the workflow logic
-- **Airtable** as a lightweight database when a spreadsheet is not enough
-- **Google Sheets** for simple row-based tracking
-- **Gmail** and **Slack** for notifications and outgoing messages
-- **Tally** or **Typeform** for client intake forms
+## 2. Social‑Media Scheduling for Niche Communities  
 
-Everything connects through webhooks or native modules. I do not write custom code unless a client needs something the visual builder cannot handle, which happens less often than I expected.
+Using **Make.com** (formerly Integromat) I created a scenario that logs new blog posts from a WordPress site, fetches a pre‑written caption from a Google Doc, and posts to **Twitter**, **LinkedIn**, and **Facebook** via their APIs. I charge a flat **$150 per month** for unlimited posts up to 30 per week.  
 
-## A real workflow example
+- **Setup time:** ~6 hours (connect accounts, design the scenario, test each platform).  
+- **Maintenance:** ~1 hour weekly (review post performance, update captions).  
+- **Trade‑off:** The platform limits the number of API calls per month; exceeding the quota requires an upgrade, which reduces profit margin.
 
-One client was a local cleaning service. New booking requests arrived through a website form. The owner was manually copying each submission into a Google Sheet, checking availability against a shared calendar, and emailing a confirmation with a payment link.
+## 3. Automated Cold‑Email Outreach  
 
-I built a five-step automation:
+I wrote a Python script that reads a CSV of target contacts, personalizes each email with a template stored in **Jinja2**, and sends via the **Mailgun** API. The script runs on a cheap **DigitalOcean** droplet and logs delivery stats in a **PostgreSQL** table. I bill clients **$0.10 per verified lead**, with typical monthly earnings of **$400**.  
 
-1. New Tally submission triggers the scenario.
-2. Make searches the Airtable base for open time slots on the requested date.
-3. If a slot exists, Make creates a record in Airtable and sends a Gmail confirmation with a Stripe payment link.
-4. If no slot exists, Make sends a polite waitlist email instead.
-5. A summary post goes to a private Slack channel so the team sees the new job without checking email.
+- **Setup time:** ~8 hours (design template, verify email deliverability, set up bounce handling).  
+- **Maintenance:** ~1.5 hours weekly (clean the CSV, tweak subject lines, monitor spam complaints).  
+- **Limitation:** Email providers impose sending limits; scaling beyond a few hundred emails per day requires additional infrastructure, increasing cost.
 
-The owner said it saved them roughly four hours per week during peak season. I charged $700 to build it and $75 per month to monitor the scenario and fix breaks.
+## 4. Custom Data‑Entry Bots  
 
-## How I price these projects
+For e‑commerce sellers I built a **Selenium** bot that logs into a supplier portal, extracts order details, and fills a **Shopify** order import CSV. The bot runs on a schedule and emails the completed file to the seller. I charge **$75 per order batch** (up to 50 orders).  
 
-I use two numbers: a build fee and a maintenance fee.
+- **Setup time:** ~5 hours (configure login flow, map fields, test with sample data).  
+- **Maintenance:** ~1 hour weekly (handle CAPTCHA updates, adjust for UI changes).  
+- **Trade‑off:** The bot can break when the supplier changes their login page; each fix may take 30 minutes to an hour, temporarily pausing income.
 
-- Build fee: $500 to $1,200 depending on how many apps are involved and whether I need to clean up the client's existing data first.
-- Maintenance fee: $50 to $150 per month. This covers checking scenario logs, fixing broken connections when an app updates its API, and making small logic tweaks.
+## 5. Simple API Wrappers  
 
-Most of my clients pay the maintenance fee because they do not want to log into Make and debug an error scenario themselves. That recurring piece is what turns a one-off project into a side hustle.
-
-## Finding the first client
-
-I started by looking at businesses I already interacted with—my gym, a local bookkeeper, a friend's landscaping company. I asked one question: what do you copy and paste between two different apps every day?
-
-When they named a task, I recorded a three-minute Loom video showing the manual process and a second video showing how an automation could handle it. I sent both videos with a short email. I did not use a sales deck or a proposal template. The video was the proposal.
-
-After the first client paid, I asked for an introduction to one other business owner. That referral chain has produced every client since.
-
-## The honest limitation
-
-Automations break. A vendor changes an API endpoint, a client renames a column in their spreadsheet, or an email provider flags a template as spam. When that happens, the scenario stops running and I get an alert. I cannot set it and forget it forever. The maintenance retainer exists because someone has to watch the logs, and that someone is usually me.
+I created a lightweight **Node.js** wrapper around a third‑party weather API, exposing a JSON endpoint
