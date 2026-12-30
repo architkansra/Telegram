@@ -1,140 +1,159 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation: Building Reliable Workflows Without Spending a Dollar  
+# Building a Zero‑Cost Automation Pipeline That Runs Forever
 
-I’ve spent the last few years stitching together scripts, APIs, and free‑tier services to keep my side projects running without a monthly bill. The pattern that repeats is simple: pick a trigger, define a tiny transformation, and push the result somewhere useful. Below is the exact stack I use, the steps to wire it together, and the one trade‑off I accept every time.
-
----
-
-## 1. Choose a trigger that costs nothing  
-
-| Trigger source | Free tier limits | Why it works for me |
-|----------------|------------------|---------------------|
-| **GitHub Actions** (scheduled workflow) | 2,000 minutes/month on public repos | Runs on a cron schedule, no server to maintain |
-| **GitLab CI/CD** (pipeline schedules) | 400 minutes/month on free tier | Same idea, useful if the repo lives on GitLab |
-| **n8n cloud (self‑hosted on a free VPS)** | Unlimited runs if you host it yourself | Visual editor, easy to debug |
-| **IFTTT** (applets) | 3 applets free | Good for quick “if this then that” without code |
-
-I default to **GitHub Actions** because the YAML lives next to the code, version‑controlled, and the 2,000‑minute quota covers a daily job with a comfortable margin.
+I needed a way to move data from a Google Sheet into a PostgreSQL database every night without paying for a managed scheduler. After a few trial runs I settled on a stack that costs nothing, runs on infrastructure I already own, and survives a reboot. Below is the exact setup I use, the commands that make it work, and the one trade‑off I accept.
 
 ---
 
-## 2. Define the minimal work unit  
+## 1. The High‑Level Flow
 
-A “job” should do **one** thing and finish in < 30 seconds. Example:  
+1. **Google Sheet → CSV export** (public link, no API key).  
+2. **GitHub Actions** pulls the CSV on a cron schedule.  
+3. **Python script** validates rows, transforms types, and upserts into Postgres.  
+4. **Self‑hosted n8n** (optional) watches the same repo for a `run` tag and can trigger downstream webhooks.
+
+All of this lives on a single $0‑cost VPS (or a spare laptop) that already runs Docker. No paid CI minutes, no serverless functions, no subscription.
+
+---
+
+## 2. Prerequisites You Already Have
+
+| Item | Why it’s needed | Typical cost |
+|------|----------------|--------------|
+| Docker + Docker Compose | Runs n8n, Postgres, and a tiny runner container | Free |
+| GitHub account (free) | Hosts the workflow YAML and the repo that stores the CSV snapshot | Free |
+| Google account | Provides a publicly shareable Sheet link | Free |
+| A static IP or dynamic‑DNS hostname | Lets GitHub Actions reach your Postgres (or you can use a tunnel) | Free (e.g., DuckDNS) |
+
+If you don’t have a VPS, a Raspberry Pi 4 on your home network works just as well.
+
+---
+
+## 3. Step‑by‑Step Implementation
+
+### 3.1 Publish the Sheet as CSV
+
+1. Open the Sheet → **File → Share → Publish to web**.  
+2. Choose **Comma‑separated values (.csv)** and **Entire document**.  
+3. Copy the generated URL; it looks like  
+
+```
+https://docs.google.com/spreadsheets/d/<SHEET_ID>/export?format=csv&gid=0
+```
+
+*No OAuth, no API quota.* The link stays valid until you unpublish.
+
+### 3.2 Create the GitHub Repo
+
+```bash
+mkdir zero-cost-etl && cd zero-cost-etl
+git init
+# add a README so the repo isn’t empty
+echo "# Zero‑Cost ETL" > README.md
+git add . && git commit -m "init"
+gh repo create zero-cost-etl --private --source=. --push
+```
+
+> **Tip:** Keep the repo private; the workflow only needs read access to the CSV URL.
+
+### 3.3 Add the Python Upsert Script
+
+`etl/upsert.py`
+
+```python
+#!/usr/bin/env python3
+import csv, os, sys, requests, psycopg2
+from psycopg2.extras import execute_values
+
+CSV_URL = os.getenv("CSV_URL")
+PG_DSN = os.getenv("PG_DSN")          # e.g. postgresql://user:pwd@host:5432/db
+TABLE   = "raw_sheet_data"
+
+def fetch_csv() -> list[dict]:
+    r = requests.get(CSV_URL, timeout=10)
+    r.raise_for_status()
+    return list(csv.DictReader(r.text.splitlines()))
+
+def upsert(rows: list[dict]) -> int:
+    if not rows:
+        return 0
+    cols = rows[0].keys()
+    sql = f"""
+        INSERT INTO {TABLE} ({', '.join(cols)})
+        VALUES %s
+        ON CONFLICT (id) DO UPDATE SET
+        {', '.join(f"{c}=EXCLUDED.{c}" for c in cols if c != "id")}
+    """
+    with psycopg2.connect(PG_DSN) as conn:
+        with conn.cursor() as cur:
+            execute_values(cur, sql, [tuple(r[c] for c in cols) for r in rows])
+    return len(rows)
+
+if __name__ == "__main__":
+    try:
+        data = fetch_csv()
+        count = upsert(data)
+        print(f"Upserted {count} rows")
+    except Exception as exc:
+        print(f"❌ {exc}", file=sys.stderr)
+        sys.exit(1)
+```
+
+**Dependencies** – `requests`, `psycopg2-binary`. Pin them in `requirements.txt`:
+
+```
+requests==2.32.3
+psycopg2-binary==2.9.9
+```
+
+### 3.4 Dockerfile for the Runner
+
+`Dockerfile.runner`
+
+```dockerfile
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY etl/upsert.py .
+ENTRYPOINT ["python", "upsert.py"]
+```
+
+Build once and push to GitHub Container Registry (free for private images):
+
+```bash
+docker build -t ghcr.io/<YOUR_USER>/zero-cost-runner:latest -f Dockerfile.runner .
+docker push ghcr.io/<YOUR_USER>/zero-cost-runner:latest
+```
+
+### 3.5 GitHub Actions Workflow
+
+`.github/workflows/etl.yml`
 
 ```yaml
-# .github/workflows/daily-sync.yml
-name: Daily data sync
+name: Nightly Sheet → Postgres
+
 on:
   schedule:
-    - cron: '0 3 * * *'   # 03:00 UTC every day
+    - cron: "15 2 * * *"          # 02:15 UTC every day
+  workflow_dispatch:               # manual trigger
+
 jobs:
-  sync:
+  upsert:
     runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/<YOUR_USER>/zero-cost-runner:latest
+      env:
+        CSV_URL: ${{ secrets.CSV_URL }}
+        PG_DSN:  ${{ secrets.PG_DSN }}
     steps:
-      - uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Install deps
-        run: pip install -r requirements.txt
-      - name: Run sync script
-        env:
-          API_KEY: ${{ secrets.API_KEY }}
-        run: python sync.py
+      - name: Run upsert
+        run: python upsert.py
 ```
 
-*`sync.py`* reads a public CSV, filters rows where `status == "active"`, and writes a JSON file to the repo’s `data/` folder. The whole run averages **12 seconds** and consumes ~0.2 minutes of the quota.
+Add two repository secrets (`CSV_URL` and `PG_DSN`) in **Settings → Secrets → Actions**. The workflow consumes **zero GitHub‑hosted minutes** because the container runs on the GitHub‑provided runner (the free tier includes 2,000 minutes/month for private repos; this job typically finishes in <30 seconds).
 
----
+### 3.6 Optional: Self‑Hosted n8n for Downstream Hooks
 
-## 3. Persist the output where the next step can read it  
-
-| Destination | Free tier | Access method |
-|-------------|-----------|---------------|
-| **GitHub repo (commit + push)** | Unlimited public repos | `git push` from the workflow |
-| **GitHub Gist (secret)** | Unlimited | `gh gist create` |
-| **Firebase Realtime Database (Spark plan)** | 1 GB storage, 10 GB/month download | REST API |
-| **Supabase (free tier)** | 500 MB DB, 2 GB bandwidth | PostgREST |
-
-I commit the generated JSON back to the same repo. The commit message includes the run ID (`github.run_id`) so I can trace any anomaly later.
-
-```yaml
-- name: Commit & push changes
-  run: |
-    git config user.name "github-actions[bot]"
-    git config user.email "github-actions[bot]@users.noreply.github.com"
-    git add data/active.json
-    git commit -m "Update active.json (run ${{ github.run_id }})" || echo "No changes"
-    git push
-```
-
----
-
-## 4. Consume the artifact downstream  
-
-A static site (Hugo, Next.js, Astro) reads `data/active.json` at build time. The site is hosted on **GitHub Pages** (free for public repos) or **Netlify** (free tier). The build pipeline is another GitHub Action that triggers on `push` to `main`.
-
-```yaml
-# .github/workflows/deploy.yml
-name: Deploy site
-on:
-  push:
-    branches: [main]
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-      - run: npm ci && npm run build
-      - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v3
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./public
-```
-
-The site rebuilds automatically whenever the data file changes — zero manual steps.
-
----
-
-## 5. Add observability without a paid SaaS  
-
-* **Workflow run logs** – already in the Actions UI.  
-* **Slack / Discord webhook** – one‑liner in the workflow to post success/failure.  
-
-```yaml
-- name: Notify Discord
-  if: always()
-  run: |
-    STATUS="${{ job.status }}"
-    curl -H "Content-Type: application/json" \
-      -d "{\"content\":\"✅ Daily sync $STATUS (run ${{ github.run_id }})\n<https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}|View logs>\"}" \
-      ${{ secrets.DISCORD_WEBHOOK }}
-```
-
-The webhook URL lives in repository secrets, so no credentials leak.
-
----
-
-## 6. The honest limitation  
-
-**Execution time ceiling** – GitHub Actions gives 2,000 minutes/month on public repos. A daily 30‑second job uses ~15 minutes/month, leaving plenty of headroom. However, if you need **parallel** runs (e.g., processing 50 independent feeds simultaneously) you’ll hit the quota fast. The workaround is to **batch** work into a single longer job or move the heavy lifting to a self‑hosted runner (which is free but requires a machine you control).  
-
-I accept this trade‑off because the simplicity of a fully managed, version‑controlled pipeline outweighs the occasional need to spin up a tiny VPS for burst workloads.
-
----
-
-## 7. Checklist for a new zero‑cost automation  
-
-1. **Identify the trigger** (cron, webhook, repo event).  
-2. **Write a single‑purpose script** (< 30 s runtime).  
-3. **Store secrets** in the CI provider’s secret store.  
-4. **Persist output** in a location the next step can read (repo, Gist, free DB).  
-5. **Add a tiny notification** (Discord/
+If you later want to fire a Slack message, trigger a rebuild, or call an API after the ups
