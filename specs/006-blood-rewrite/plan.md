@@ -55,6 +55,7 @@ blood/
     ├── account_watch.blood
     ├── trend.blood
     ├── prospector.blood
+    ├── reminder.blood
     ├── research.blood
     ├── quality.blood
     ├── warmup.blood

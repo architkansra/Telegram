@@ -82,13 +82,14 @@ The safe hybrid boundary keeps existing Python live adapters for network, AI, du
 - **FR-030**: Port pure account-watch duplicate detection, publish-link filtering, HTTP status classification, and repost/problem decisions without network checks.
 - **FR-031**: Port pure trend topic dedupe, cache validity, and bounded research-line formatting without provider network calls.
 - **FR-032**: Port pure prospector banned-domain, seed-keyword, cursor, budget, score, and contact decisions without search, LLM, contact, or file writes.
+- **FR-033**: Port pure reminder ensure/update, due-item, digest, mark-reminded, and done-lookup helpers without state-file writes.
 
 ## Success Criteria
 
 ### Measurable Outcomes
 
 - **SC-001**: `blood check` and `blood lint` pass.
-- **SC-002**: All current Blood tests pass with `blood test --engine native --offline` (112 tests).
+- **SC-002**: All current Blood tests pass with `blood test --engine native --offline` (116 tests).
 - **SC-003**: The existing Python regression suite passes, including offline Git/state-sync and AI/publishing/media/workflow adapter tests.
 - **SC-004**: The change is delivered through the existing focused draft pull request without merging PR #68.
 
