@@ -1,44 +1,41 @@
 # AI agents tee design
 
-**Designing AI Agents: A Guide to Creating Tee Designs**
-===========
+# AI Agents for T-Shirt Design: My Production Workflow
 
-As a designer, I've always been fascinated by the potential of artificial intelligence (AI) to revolutionize the way we create and interact with art. One area where AI can truly shine is in the world of graphic design, particularly when it comes to creating unique and eye-catching tee designs. In this article, we'll explore the world of AI-powered design and provide a step-by-step guide on how to create stunning AI-generated tee designs.
+I open my design file with a specific niche in mind, not a vague hope that something will go viral. My process treats AI agents as production staff rather than creative directors. I give them narrow instructions, review the output, and move the winning assets through a repeatable pipeline until they are listed on a print-on-demand store and pinned to Pinterest.
 
-**Why AI-Generated Tee Designs?**
--------------------------------
+Here is how I run it, with the exact tools, dimensions, and numbers I use.
 
-In the past, designing custom t-shirts required a significant amount of time, effort, and creativity. However, with the advent of AI-powered design tools, we can now generate custom designs in a fraction of the time. AI algorithms can analyze vast amounts of data, identify patterns, and create unique and visually stunning designs. This makes it the perfect solution for artists, small businesses, and individuals looking to create custom t-shirts without the hassle of manual design.
+## The setup
 
-**Tools and Software**
-----------------------
+I run a small print-on-demand operation. The core loop is: generate tee artwork, prepare print-ready files, create Pinterest pins, and drive traffic to the listing. I do not rely on a single AI tool. I use a chain of them:
 
-There are several AI-powered design tools available that can help you create stunning tee designs. Some popular options include:
+- **Midjourney** for base illustrations and graphic concepts
+- **Adobe Photoshop** for cleanup, color correction, and text placement
+- **Remove.bg** for background isolation
+- **Canva** for mockup composition and Pinterest pin design
+- **Printful** for fulfillment and mockup generation
+- **Etsy or Shopify** as the storefront, depending on the niche
 
-* Adobe Fresco: A drawing and painting app that uses AI to help you create realistic brushstrokes and textures.
-* Prisma: A mobile app that uses AI to transform your photos into works of art in the style of famous artists.
-* Deep Dream Generator: A web-based tool that uses AI to generate surreal and dreamlike images.
+## Print-ready specifications
 
-For this article, we'll be using a custom-built AI-powered design tool that uses a combination of machine learning algorithms and image processing techniques to generate unique and eye-catching designs.
+Every file I upload meets these standards so I do not get rejected by the printer:
 
-**Step-by-Step Guide**
-----------------------
+- **Dimensions:** 4500 x 5400 pixels
+- **Resolution:** 300 DPI
+- **Color profile:** sRGB
+- **File format:** PNG with transparent background
+- **Max file size:** Under 25 MB for most upload portals
 
-Creating an AI-generated tee design is relatively simple. Here's a step-by-step guide to get you started:
+I generate 10 to 15 variations per prompt in Midjourney, upscale the best three, and usually finalize one design per niche per session.
 
-1. **Choose a Design Style**: Before you begin, it's essential to choose a design style that you're comfortable with. You can choose from a variety of styles, including minimalist, abstract, and illustrative.
-2. **Select a Color Scheme**: Choose a color scheme that complements your design style. You can choose from a range of colors, including bright and bold, pastel, and monochromatic.
-3. **Upload Your Image**: Upload an image that you'd like to use as the basis for your design. This can be a photo, illustration, or even a text-based design.
-4. **Adjust the AI Settings**: Adjust the AI settings to control the level of detail, contrast, and saturation. This will help you achieve the desired level of realism and visual appeal.
-5. **Run the AI Algorithm**: Run the AI algorithm to generate a design based on your input. This may take a few seconds or minutes, depending on the complexity of the design.
-6. **Edit and Refine**: Once the AI has generated a design, edit and refine it to your liking. You can adjust the color palette, add text, or modify the composition.
+## My step-by-step workflow
 
-**Limitation and Trade-Off**
----------------------------
+**Step 1: Pick a micro-niche.**  
+I avoid broad categories like "funny shirts." Instead, I target something specific such as "vintage fly-fishing humor" or "bookkeeping puns for accountants." A narrow audience makes the Pinterest targeting clearer and the competition thinner.
 
-While AI-powered design tools offer a range of benefits, there is one significant limitation to consider. AI-generated designs may lack the nuance and humanity of a hand-drawn design. While this can be a trade-off, it can also be a strength. AI-generated designs can offer a unique and modern aesthetic that is perfect for creating eye-catching tee designs.
+**Step 2: Generate the base art.**  
+I write a prompt that describes the illustration style, subject, and composition. I use a 4:5 aspect ratio because it fits both tee layouts and vertical Pinterest pins. I generate a batch, select the strongest composition, and upscale it.
 
-**Conclusion**
---------------
-
-Designing AI agents is a
+**Step 3: Clean and isolate.**  
+I bring the upscaled image into Photoshop. I remove artifacts, adjust contrast so the print pops on dark and light fabrics, and run it through Remove.bg to get a clean transparent PNG. If the design
