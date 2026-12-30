@@ -1,64 +1,44 @@
 # AI tools for passive income
 
-# Leveraging AI for Sustainable Passive Income
+# Building Low-Maintenance Revenue Streams with LLM APIs: A Developer's Architecture
 
-I have explored several AI‑driven workflows that generate revenue without constant hands‑on effort. Below is a step‑by‑step account of the systems I run, the tools I use, and the concrete numbers I see.
+Most discussions around automated income reduce down to generic advice about spinning up dropshipping stores or churning out unedited blog posts. If you have engineering skills, both paths are inefficient uses of your time. 
 
-## 1. Automated Blog Posts
+The real leverage comes from building tiny, highly targeted utilities where an AI model does the continuous transformation work while your code handles distribution, billing, and caching.
 
-**Toolchain**  
-- Large language model API (GPT‑3.5) for article generation.  
-- Python script that calls the API with a prompt template.  
-- WordPress site hosted on a low‑cost shared server.  
-- Google AdSense and Amazon Associates for monetization.
+Over the past several release cycles of major model providers, I have settled on three specific micro-architectures that generate recurring software revenue while requiring under two hours of monthly maintenance. Here is how they work, the exact tools involved, and the engineering trade-offs required to keep them running autonomously.
 
-**Workflow**  
-1. I define a niche (e.g., “budget travel tips”).  
-2. The script receives a list of target keywords (10‑15 per batch).  
-3. The API returns a 500‑word draft in roughly 2 minutes per article.  
-4. I run a quick readability check with Hemingway Editor and publish the post.  
-5. Internal links are added automatically via a Zapier integration that pulls related posts from the same category.
+---
 
-**Results**  
-- The blog now publishes 30 articles per month.  
-- Monthly AdSense earnings average about $200, while Amazon referral clicks add another $50.  
-- The total passive cash flow from this single site is roughly $250 per month.
+## Pattern 1: Programmatic Data Extraction APIs
 
-## 2. AI‑Generated Video Shorts
+The simplest way to earn automated revenue is by selling cleaned, enriched data to niche businesses that lack in-house technical resources. 
 
-**Toolchain**  
-- Text‑to‑video service (RunwayML) that turns scripts into 60‑second clips.  
-- AI voice synthesis (ElevenLabs) for narration.  
-- YouTube Shorts channel linked to a royalty‑free music library.
+Instead of building a massive scraping operation, you isolate a single unstructured public data source—such as county building permits, regional tender listings, or niche job boards—and expose it as a validated, enriched JSON feed.
 
-**Workflow**  
-1. I write a concise script (≈120 words) that outlines a single tip or fact.  
-2. The script is uploaded to RunwayML, which generates a video in about 5 minutes.  
-3. The AI voice adds the narration, and I select a royalty‑free background track.  
-4. The final clip is uploaded to YouTube Shorts with a description that includes affiliate links.
+### The Stack
+- **Ingestion:** A headless Playwright script running inside an AWS Lambda function triggered on a daily cron schedule.
+- **Normalization:** The Anthropic or OpenAI API using structured JSON schema mode.
+- **Database:** Supabase (PostgreSQL) with a read-replica for customer queries.
+- **Billing & Auth:** Zuplo or Unkey for API key management and usage-based Stripe metered billing.
 
-**Results**  
-- The channel posts 2 videos per week.  
-- Monthly views exceed 10,000, translating to roughly $150 in AdSense revenue and $80 in affiliate commissions.  
-- The combined passive income from this channel is about $230 per month.
+### Implementation Workflow
+1. The Lambda function runs once every 24 hours, pulling raw HTML or unstructured PDFs from the target source.
+2. The payload is chunked and sent to an LLM with strict JSON schema enforcement to extract key entities (dates, monetary amounts, organization names, contact details).
+3. The extracted records are deduplicated against existing database keys using a SHA-256 hash of the core entity fields.
+4. Subscribers pay a monthly subscription ($29 to $99 per month) to access the clean endpoint via their API keys.
 
-## 3. AI‑Powered Course Creation
+Because the data processing is deterministic and runs on serverless infrastructure, running costs stay below $15 a month for up to 50,000 processed items, provided you cache LLM prompt prefixes.
 
-**Toolchain**  
-- AI outline generator (ChatGPT) to structure a 4‑week curriculum.  
-- Screen‑recording software (OBS) for video capture.  
-- Hosting on Udemy with automatic pricing rules.
+---
 
-**Workflow**  
-1. I feed the AI a topic (“intro to data visualization”). It produces a week‑by‑week outline.  
-2. I record each lecture (≈10 minutes) using OBS, then let the AI transcribe the audio.  
-3. The transcript is edited for clarity, then uploaded as course material.  
-4. Udemy’s promotional pricing runs automatically, driving steady enrollments.
+## Pattern 2: The Static Programmatic Knowledge Base
 
-**Results**  
-- The course has enrolled 150 students in the first quarter.  
-- After Udemy’s revenue share, the net monthly earnings are approximately $300.
+Search engines favor deep, structured documentation over generic articles. By combining an LLM's summarization capabilities with a static site generator, you can build self-updating directories that monetize through targeted affiliate integrations or sponsored directory listings.
 
-## 4. Honest Limitation
+A concrete example: a technical comparison engine that tracks library updates, benchmarking metrics, and integration steps across a specific developer ecosystem (such as database drivers or payment SDKs).
 
-All of these systems rely on high‑quality input. The AI can produce grammatically correct text, but occasional factual inaccuracies or repetitive phrasing appear. I spend about 10‑15 minutes per article editing the AI output, which eats into the “hands‑off
+### The Stack
+- **Extraction:** GitHub REST API to pull changelogs, commit diffs, and release notes.
+- **Synthesis:** An LLM pipeline that turns raw diffs into human-readable "Breaking Changes" and "Upgrade Guides."
+- **Build Engine:** Astro or Next.js static site generation (SSG).
