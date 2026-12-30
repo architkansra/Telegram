@@ -1,0 +1,7 @@
+namespace telegram_core
+
+test "OpenSSL backend can be provided without network" {
+    provide { tls.openssl.Sys, tls.openssl.Live } {
+        assert true
+    }
+}
