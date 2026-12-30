@@ -1,5 +1,3 @@
-{"type": "error", "work": "brain", "detail": "nim: HTTP 404", "heal": "", "ts": "2026-12-29T19:06:23Z"}
-{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-29T19:06:24Z"}
 {"type": "error", "work": "brain", "detail": "gonka: HTTP 403", "heal": "", "ts": "2026-12-29T19:06:24Z"}
 {"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-29T19:06:24Z"}
 {"type": "error", "work": "brain", "detail": "sarvam: HTTP 402", "heal": "", "ts": "2026-12-29T19:06:25Z"}
@@ -398,3 +396,5 @@
 {"type": "error", "work": "brain", "detail": "gonka: HTTP 403", "heal": "", "ts": "2026-12-30T20:13:31Z"}
 {"type": "error", "work": "brain", "detail": "dream: HTTP 404", "heal": "", "ts": "2026-12-30T20:13:31Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: 10 AI Predictions For 2027 - Forbes) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-30T20:37:56Z"}
+{"type": "error", "work": "brain", "detail": "kilo: HTTP 404", "heal": "", "ts": "2026-12-30T20:48:59Z"}
+{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: india vs south africa) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-30T20:50:41Z"}

@@ -67,15 +67,15 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "india vs south africa",
-    "until": 1798673424.740435,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
       "devto",
-      "hashnode"
+      "hashnode",
+      "telegraph"
     ]
   },
   "topic_blocklist": {
-    "sony-updates-playstation-privacy-policy-with-ai-rules-users-": 1798576842.8562262,
     "anthropic-removes-claude-feature-that-silently-scanned-your-": 1798577594.1636505,
     "europe-s-electricity-live": 1798577904.232034,
     "anthropic-the-terrible-horrible-no-good-bad-company": 1798578063.6156464,
@@ -124,7 +124,8 @@
     "ask-hn-is-requiring-full-disk-access-for-a-coding-test-norma": 1798650260.1514182,
     "ladybird-is-now-available-for-windows": 1798655783.3629472,
     "how-elon-musk-copied-anthropic-s-a-i-and-got-caught-the-new-": 1798660670.7237394,
-    "10-ai-predictions-for-2027-forbes": 1798663076.4774241
+    "10-ai-predictions-for-2027-forbes": 1798663076.4774241,
+    "india-vs-south-africa": 1798663841.1072009
   },
   "warmup": {
     "last_run": "2026-12-30 20:04",
