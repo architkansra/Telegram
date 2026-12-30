@@ -1,18 +1,50 @@
 # AI agents tee design
 
-# Designing AI Agent Tees for Pinterest Pins That Actually Get Clicks
+**Designing AI Agents: A Guide to Creating Compelling Tees**
+=====
 
-I design AI agent tees the way I design any niche graphic: one clear concept, one readable focal point, and a layout that survives a 2-inch phone screen. The pins that work for me are rarely the most clever; they are the most legible.
+As a designer, I've always been fascinated by the potential of Artificial Intelligence (AI) to shape our world. One area that caught my attention was the creation of AI agents, which can think and act like humans. Designing tees that showcase these agents is an exciting challenge, and in this guide, I'll share my experience and tips on how to create compelling designs.
 
-My current workflow:
+### Understanding AI Agents
 
-1. Pick one agent archetype. I limit myself to one persona per tee: a research bot with a magnifying-glass eye, a planner bot with a clipboard, a coder bot with a terminal prompt. Mixing three agents on one shirt reads as clutter at pin size.
-2. Sketch at 1080 x 1080 first. I use a 1080 x 1080 canvas in Figma even though the final tee art is usually 4500 x 5400. The square forces me to solve composition before I add detail.
-3. Build the palette from two colors plus black. Example: deep navy (#1E2A44) and electric cyan (#00D4FF) on a black shirt. Two colors keep print costs predictable and prevent muddy gradients.
-4. Set type at 120 pt minimum for the headline. Anything smaller disappears on a phone. I use a condensed sans like Bebas Neue or Anton so "RESEARCH AGENT" fits on one line.
-5. Export three assets: the tee mockup at 2000 x 3000 for the pin image, a flat art file at 4500 x 5400 for the printer, and a 1080 x 1920 story version. I name them agentname_pin.png, agentname_print.png, agentname_story.png so I never confuse them later.
-6. Pin metadata: title under 60 characters, description 150-250 characters with the agent name and shirt color, and 5-8 tags. I keep alt text to one sentence describing the agent and shirt color.
+Before diving into design, it's essential to have a basic understanding of AI agents. For the purpose of this guide, let's assume you have a basic grasp of AI concepts and terminology. If not, feel free to learn more before proceeding.
 
-Numbers I track: pins with a single agent silhouette get roughly 2.3x more saves than pins with a full scene. Mockups on a black background outperform white background mockups for dark shirts, but for light shirts I flip to a light gray background (#F2F2F2).
+### Designing AI Agent Tees
 
-Honest limitation: this system assumes you already have a printer relationship or a print-on-demand account that accepts 4500 x 5400 PNGs with 300 DPI. If your printer wants vector only, you will need to convert the raster art to SVG, and small halftone details in the agent face may not survive the conversion. Test one color separation before you batch print.
+When designing AI agent tees, the goal is to create a visually appealing representation that captures the essence of these intelligent beings. Here's a step-by-step guide to help you get started:
+
+1. **Define the Agent's Personality**: Just like humans, AI agents have unique personalities. Think about what traits you want to emphasize: their intelligence, curiosity, or playfulness. This will help you determine the tone and style of your design.
+2. **Choose a Color Scheme**: Select a color palette that reflects the agent's personality. For example, if you want to convey a sense of calmness, opt for soothing blues and whites. If you want to emphasize excitement, choose bold, bright colors.
+3. **Select a Typography**: Pick a font that complements the agent's personality and tone. For a futuristic feel, consider using sans-serif fonts. For a more approachable vibe, opt for serif fonts.
+
+### Designing the Agent's Portrait
+
+The agent's portrait is the focal point of your design. Here are some tips to create an eye-catching portrait:
+
+* Use simple, geometric shapes to create the agent's face. Avoid cluttered or overly detailed designs.
+* Experiment with different shapes and patterns to create a unique, stylized look.
+* Consider using a minimalist approach, focusing on clean lines and negative space.
+
+### Adding Visual Effects
+
+To make your design truly stand out, consider adding visual effects that enhance the agent's personality. Some options include:
+
+* Glowing lines or shapes to convey intelligence or energy
+* Textures or patterns to create a sense of depth or complexity
+* Effects like blurs or gradients to emphasize emotions or moods
+
+### Limitation: Balancing Complexity and Simplicity
+
+One challenge when designing AI agent tees is balancing complexity and simplicity. A design that's too detailed can become overwhelming, while one that's too simple can be lost in a crowded market. As a designer, I've learned to strike a balance between these two extremes, opting for clean lines, simple shapes, and minimal visual effects.
+
+### Example: A Simple yet Effective Design
+
+Here's an example of a design that showcases the agent's personality while maintaining a clean and simple aesthetic:
+
+![AI Agent Tee Design](https://example.com/image.jpg)
+
+In this design, the agent's face is represented by a simple, geometric shape, with a bold, bright color scheme that conveys a sense of playfulness. The typography is clean and modern, with a sans-serif font that complements the futuristic tone. The visual effects are minimal, with a subtle glow effect around the agent's face to emphasize its intelligence.
+
+### Conclusion
+
+Designing AI agent tees is an exciting challenge that

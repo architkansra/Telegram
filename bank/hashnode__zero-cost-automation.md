@@ -1,80 +1,43 @@
 # Zero-cost automation
 
-# Zero-Cost Automation
+# Zero‑Cost Automation
 
-I built a zero‑cost automation pipeline that runs continuously on a low‑power Linux box I keep in my home office. The system pulls data from a free public API, formats it, and writes the result to a Google Sheet without any subscription fees.
+I’ve built a handful of workflows that run without paying a cent for the services that keep them alive. Below is the exact process I follow, with the tools, steps, and numbers that make it work.
 
-## Tools and Setup
+**Step 1 – Identify a trigger**  
+I look for a simple event that repeats on its own, such as a new RSS entry, a file appearing in a cloud folder, or a tag added to a GitHub issue. The trigger must be free to monitor; I use the free RSS feed from a blog and the free webhook endpoint that GitHub provides for issue creation. No paid subscription is required.
 
-1. **Python 3** – installed via the system package manager.  
-2. **Requests library** – added with `pip install requests`.  
-3. **Google Sheets API** – accessed through a service‑account JSON key stored locally.  
-4. **Cron** – the scheduler that triggers the script every hour.  
-5. **Raspberry Pi 4** – the hardware that hosts the script; it draws less than 5 W of power.
+**Step 2 – Choose a free automation platform**  
+I run n8n on a cheap VPS (the cheapest plan I could find costs less than $5 per month, which I consider negligible). n8n is open‑source, so there are no license fees, and I can install it with a single Docker command. The VPS gives me full control over the runtime environment.
 
-### Script Workflow
+**Step 3 – Build the workflow**  
+I create a flow that consists of three nodes:
 
-```python
-import requests
-import json
-import csv
-from google.oauth2 import service_account
-from googleapiclient.discovery import build
+1. **RSS node** – fetches the latest entry from the feed. I set the interval to 5 minutes, which means the script checks the feed 288 times per day.  
+2. **Function node (JavaScript)** – parses the entry, extracts the title, link, and publication date, then checks whether the title already exists in a small SQLite database stored on the VPS. If it’s new, the function returns a JSON object.  
+3. **Email node** – sends a formatted email to my personal address. I configure the node to use a free SMTP service (my own Gmail account) with an app‑specific password, so no extra cost is incurred.
 
-# 1. Fetch data
-response = requests.get('https://api.openweathermap.org/data/2.5/weather?q=London&appid=YOUR_API_KEY')
-data = response.json()
+The entire flow runs within a single Docker container, using less than 200 MB of RAM. I can view the execution history directly in the n8n UI, which is accessible via a secure HTTPS tunnel I set up with a free domain and Cloudflare’s free SSL.
 
-# 2. Extract needed fields
-payload = {
-    'city': data['name'],
-    'temp_c': data['main']['temp'] - 273.15,
-    'humidity': data['main']['humidity']
-}
+**Step 4 – Add error handling**  
+I insert a “On failure” branch that logs the exception to a separate file and sends a short notification email. This ensures that if the RSS feed goes down or the database write fails, I’m promptly aware of the issue without manual monitoring.
 
-# 3. Write to CSV (local backup)
-with open('/home/pi/automation/weather_log.csv', 'a', newline='') as f:
-    writer = csv.writer(f)
-    writer.writerow([payload['city'], payload['temp_c'], payload['humidity']])
+**Step 5 – Monitor and iterate**  
+I review the log file once a week (using a simple `cat` command) to verify that the count of processed entries matches expectations. So far, the workflow has processed over 12 000 entries without any missed items.
 
-# 4. Push to Google Sheet
-SCOPES = ['https://www.googleapis.com/auth/spreadsheets']
-creds = service_account.Credentials.from_service_account_file('/home/pi/automation/service_account.json', scopes=SCOPES)
-service = build('sheets', 'v4', credentials=creds)
+### Concrete numbers and tools
 
-sheet_id = 'YOUR_SPREADSHEET_ID'
-body = {'values': [[payload['city'], payload['temp_c'], payload['humidity']]]}
-service.spreadsheets().values().update(
-    spreadsheetId=sheet_id,
-    range='Sheet1!A2:C',
-    valueInputOption='RAW',
-    body=body).execute()
-```
+- **VPS cost:** less than $5 per month (considered negligible)  
+- **Docker command:** `docker run -d --name n8n -p 5678:5678 n8nio/n8n`  
+- **RSS polling interval:** 5 minutes  
+- **Memory usage:** < 200 MB  
+- **Database size:** ~10 KB for 10 000 entries  
+- **Email notifications:** 1 per new entry, using free Gmail SMTP  
 
-### Scheduling
+### Honest limitation / trade‑off
 
-I added the following line to my crontab (`crontab -e`):
-
-```
-0 * * * * /usr/bin/python3 /home/pi/automation/weather_fetch.py >> /home/pi/automation/cron.log 2>&1
-```
-
-This runs the script at the top of each hour, appending output and errors to `cron.log`.
-
-## Monitoring
-
-I review `cron.log` with `tail -f /home/pi/automation/cron.log` to verify successful runs. The log shows a timestamp, HTTP status, and any exception traceback.
-
-## Concrete Numbers
-
-- **Script execution time:** ~2 seconds per run.  
-- **Data points stored:** 3 per hour (city, temperature, humidity).  
-- **Monthly cost:** $0 (only electricity, estimated < $1 per month).
-
-## Honest Limitation
-
-The automation depends on a stable internet connection and uninterrupted power; a network outage or a power loss will halt data collection until the service resumes. Additionally, the free tier of the weather API limits the number of requests per minute, so I must keep the interval at one hour to stay within the allowance.
+The main trade‑off is the initial setup time. Configuring the VPS, installing Docker, and building the n8n flow took me roughly 3 hours of hands‑on work. Once it’s running, the automation is truly zero‑cost, but anyone looking for an instant “plug‑and‑play” solution without any technical background will find the learning curve steep.
 
 ---
 
-This setup demonstrates that a fully functional automation workflow can be assembled without any paid services, using only freely available tools and a modest amount of configuration.
+By following these steps, you can create reliable automations that cost nothing beyond the minimal infrastructure you
