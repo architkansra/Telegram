@@ -1,0 +1,75 @@
+namespace telegram_core
+
+pub fn max_update_offset(values: Vec<i64>) -> Option<i64> {
+    loop (i: u64 = 0, best: i64 = 0, found: bool = false) {
+        if i >= values.len() {
+            if found { break .Some(best) } else { break .None }
+        }
+        let value = values.get_cloned(i) ?? 0
+        if !found || value > best {
+            continue(i + 1, value, true)
+        } else {
+            continue(i + 1, best, found)
+        }
+    }
+}
+
+pub struct TodayStats {
+    counts: Map<str, u64>,
+    posted: Map<str, u64>,
+    failed: Map<str, u64>,
+    draft: Map<str, u64>,
+    last_link: Map<str, str>,
+}
+
+pub fn TodayStats.new() -> TodayStats {
+    TodayStats {
+        counts: Map.new(),
+        posted: Map.new(),
+        failed: Map.new(),
+        draft: Map.new(),
+        last_link: Map.new(),
+    }
+}
+
+fn increment(mut counts: Map<str, u64>, work: str) {
+    let next = (counts.lookup(work) ?? 0) + 1
+    counts.insert(work.clone(), next)
+}
+
+pub fn record_tick(mut stats: TodayStats, work: str) {
+    increment(mut stats.counts, work)
+}
+
+pub fn record_result(mut stats: TodayStats, work: str, status: str, link: str) {
+    if status == "failed" {
+        increment(mut stats.failed, work)
+    } else if status == "draft" {
+        increment(mut stats.draft, work)
+    } else {
+        increment(mut stats.posted, work)
+    }
+    if !link.is_empty() {
+        stats.last_link.insert(work.clone(), link.clone())
+    }
+}
+
+test "update offset ignores empty input and finds maximum" {
+    assert max_update_offset(Vec.new()) == .None
+    assert max_update_offset([20, 10]) == .Some(20)
+    assert max_update_offset([-4, -9]) == .Some(-4)
+}
+
+test "daily state records ticks and result buckets" {
+    let stats = TodayStats.new()
+    record_tick(mut stats, "article")
+    record_result(mut stats, "article", "posted", "https://example.com/post")
+    record_result(mut stats, "article", "failed", "")
+    record_result(mut stats, "article", "draft", "")
+    record_result(mut stats, "article", "unknown", "")
+    assert stats.counts.lookup("article") == .Some(1)
+    assert stats.posted.lookup("article") == .Some(2)
+    assert stats.failed.lookup("article") == .Some(1)
+    assert stats.draft.lookup("article") == .Some(1)
+    assert stats.last_link.lookup("article") == .Some("https://example.com/post")
+}

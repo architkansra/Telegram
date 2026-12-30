@@ -1,0 +1,117 @@
+namespace telegram_core
+
+fn raw_embed_marker(text: str) -> str {
+    if text.contains("tgwidget") {
+        "tgwidget"
+    } else if text.contains("telegram-widget") {
+        "telegram-widget"
+    } else if text.contains("widget.js") {
+        "widget.js"
+    } else if text.contains("<iframe") {
+        "<iframe"
+    } else if text.contains("<script") {
+        "<script"
+    } else if text.contains("{{count}}") {
+        "{{count}}"
+    } else {
+        ""
+    }
+}
+
+fn tail_line(text: str) -> str {
+    if std.text.ascii_lower_str(text).ends_with("```") {
+        return ""
+    }
+    let lines = text.split("\n")
+    let last = lines.get_cloned(lines.len() - 1) ?? ""
+    let line = last.trim_start().trim_end()
+    if line.starts_with("|") || line.starts_with("#") || line.starts_with("-")
+        || line.starts_with("*") || line.starts_with(">") {
+        return ""
+    }
+    if line.len() > 2 && line.byte(0) >= '0' && line.byte(0) <= '9' && line.byte(1) == '.' {
+        return ""
+    }
+    line
+}
+
+fn has_sentence_end(text: str) -> bool {
+    text.ends_with(".") || text.ends_with("!") || text.ends_with("?")
+        || text.ends_with("।") || text.ends_with(":") || text.ends_with("”")
+}
+
+fn has_hard_trunc_tail(text: str) -> bool {
+    text.ends_with(",") || text.ends_with(";") || text.ends_with("(")
+        || text.ends_with("[") || text.ends_with("{") || text.ends_with(" -")
+        || text.ends_with("…") || text.ends_with("...")
+}
+
+fn has_word_tail(text: str) -> bool {
+    text.ends_with(" and") || text.ends_with(" the") || text.ends_with(" with")
+        || text.ends_with(" for") || text.ends_with(" of") || text.ends_with(" in")
+        || text.ends_with(" to") || text.ends_with(" a") || text.ends_with(" an")
+        || text.ends_with(" is") || text.ends_with(" was") || text.ends_with(" or")
+        || text.ends_with(" but") || text.ends_with(" aur") || text.ends_with(" phir")
+        || text.ends_with(" hum") || text.ends_with(" hai") || text.ends_with(" ka")
+        || text.ends_with(" ki") || text.ends_with(" ke") || text.ends_with(" me")
+        || text.ends_with(" par") || text.ends_with(" bhi") || text.ends_with(" jo")
+        || text.ends_with(" ye") || text.ends_with(" vo")
+}
+
+pub fn hard_gate(content: str) -> str {
+    let text = content.trim()
+    if text.len() < 40 {
+        return "content khali/bahut chhota hai - post karne layak nahi"
+    }
+    let low = std.text.ascii_lower_str(text)
+    let marker = raw_embed_marker(low)
+    if !marker.is_empty() {
+        return "raw embed/widget code content me dikh raha hai (${marker}) - reader-friendly nahi"
+    }
+    let tail = tail_line(text)
+    if !tail.is_empty() && tail.len() >= 40 {
+        let lower_tail = std.text.ascii_lower_str(tail)
+        if has_hard_trunc_tail(lower_tail) {
+            return "cut-off lagta hai - sentence adhura khatam hua, poora content remake karo"
+        }
+        if !has_sentence_end(tail) && has_word_tail(lower_tail) {
+            return "cut-off lagta hai - sentence adhura khatam hua, poora content remake karo"
+        }
+    }
+    ""
+}
+
+pub fn promo_footer() -> str {
+    "\n\n---\n\n🤖 *Ye content AI agents ne khud banaya aur publish kiya.* Roz automation + earning tips ke liye follow karo: [@saanchitagents](https://t.me/saanchitagents) | 📬 Free newsletter: [buttondown.email/saanchit](https://buttondown.email/saanchit)"
+}
+
+pub fn with_promo(kind: str, content: str) -> str {
+    let public = kind == "article" || kind == "post" || kind == "digest"
+        || kind == "deal" || kind == "design" || kind == "product" || kind == "ebook"
+    if !public || content.is_empty() || content.contains("t.me/saanchitagents") {
+        content.clone()
+    } else {
+        "${content.trim_end()}${promo_footer()}"
+    }
+}
+
+test "hard gate rejects short and embed content" {
+    assert !hard_gate("too short").is_empty()
+    let embed = "This is a sufficiently long article body with <script>alert(1)</script> embedded in it."
+    assert hard_gate(embed).contains("raw embed")
+}
+
+test "hard gate accepts complete content and rejects cut off" {
+    let complete = "This is a complete article with enough useful detail and a proper ending."
+    assert hard_gate(complete).is_empty()
+    let cut = "This is a long article body that ends abruptly with and"
+    assert hard_gate(cut).contains("cut-off")
+}
+
+test "promo footer is added once for public content" {
+    let content = "A complete public article with enough text for readers."
+    let promoted = with_promo("article", content)
+    assert promoted.contains("saanchitagents")
+    assert with_promo("article", promoted) == promoted
+    assert with_promo("premium", content) == content
+}

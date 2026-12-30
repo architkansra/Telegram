@@ -4,7 +4,7 @@
 
 ## Summary
 
-Start an incremental pure-Blood rewrite with typed Telegram commands, approvals, callback validation, credential redaction, and result/retry rules.
+Build an incremental pure-Blood rewrite covering Telegram control flow and the pure pipeline rules, while preserving Python until each replacement has parity tests.
 
 ## Technical Context
 
@@ -12,14 +12,14 @@ Start an incremental pure-Blood rewrite with typed Telegram commands, approvals,
 
 **Primary Dependencies**: Blood standard library only; no new packages or FFI
 
-**Testing**: `blood check`, `blood lint`, and `blood test --engine vm` from `blood/`
+**Testing**: `blood check`, `blood lint`, and `blood test --engine vm` from `blood/`, plus the existing offline Python suite where relevant
 
 ## Constitution Check
 
 - Owner approval remains fail-closed; unknown callback actions cannot resolve proposals.
 - Secrets remain dummy test values only; no real credentials or publishing are used.
 - Existing Python files remain intact until their Blood replacements are verified.
-- Delivery uses a focused branch and draft pull request; merging requires explicit owner approval.
+- Delivery uses the existing focused branch and draft pull request; merging requires explicit owner approval.
 
 ## Project Structure
 
@@ -35,5 +35,14 @@ blood/
     ├── package.blood
     ├── lib.blood
     ├── callback.blood
-    └── result.blood
+    ├── result.blood
+    ├── scheduler.blood
+    ├── state.blood
+    ├── research.blood
+    ├── quality.blood
+    ├── warmup.blood
+    ├── publishing.blood
+    ├── content.blood
+    ├── manager.blood
+    └── campaign.blood
 ```

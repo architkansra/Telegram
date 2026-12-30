@@ -1,0 +1,102 @@
+namespace telegram_core
+
+pub fn slugify(text: str) -> str {
+    let lower = std.text.ascii_lower_str(text)
+    loop (i: u64 = 0, out: str = "", dash: bool = false) {
+        if i >= lower.len() || out.len() >= 60 {
+            break out
+        }
+        let b = lower.byte(i)
+        let alnum = (b >= 'a' && b <= 'z') || (b >= '0' && b <= '9')
+        if alnum {
+            let with_dash = if dash && !out.is_empty() { "${out}-" } else { out }
+            let next = "${with_dash}${std.text.from_scalar(b.to_u32())}"
+            continue(i + 1, next, false)
+        } else {
+            continue(i + 1, out, true)
+        }
+    }
+}
+
+pub fn file_slug(work: str, filename: str) -> str {
+    let prefix = "${work}__"
+    if filename.starts_with(prefix) && filename.ends_with(".md") {
+        filename[prefix.len()..filename.len() - 3].clone()
+    } else {
+        ""
+    }
+}
+
+pub fn normalize_content(text: str) -> str {
+    std.text.join(std.text.ascii_lower_str(text).split_whitespace(), " ")
+}
+
+pub fn bank_content_valid(content: str) -> bool {
+    let body = content.trim()
+    !body.is_empty() && body.len() >= 200
+}
+
+pub struct BankItem {
+    filename: str,
+    slug: str,
+    body: str,
+}
+
+pub fn bank_item_eligible(item: BankItem, taken: Vec<str>, used: Vec<str>) -> bool {
+    !item.slug.is_empty()
+        && !taken.contains(item.slug.clone())
+        && !used.contains(item.slug.clone())
+        && bank_content_valid(item.body)
+}
+
+pub fn eligible_bank_items(items: Vec<BankItem>, taken: Vec<str>, used: Vec<str>) -> Vec<BankItem> {
+    let eligible = Vec.new()
+    for item in items {
+        if bank_item_eligible(item, taken, used) {
+            eligible.push(item.clone())
+        }
+    }
+    eligible
+}
+
+pub fn select_pop(items: Vec<BankItem>, taken: Vec<str>, used: Vec<str>, keep_floor: u64) -> Option<BankItem> {
+    let eligible = eligible_bank_items(items, taken, used)
+    if eligible.len() <= keep_floor {
+        .None
+    } else {
+        eligible.get_cloned(0)
+    }
+}
+
+pub fn select_pick(items: Vec<BankItem>, taken: Vec<str>, used: Vec<str>) -> Option<BankItem> {
+    eligible_bank_items(items, taken, used).get_cloned(0)
+}
+
+test "slug and filename helpers match bank naming" {
+    assert slugify(" Hello,   AI_world! ") == "hello-ai-world"
+    assert file_slug("article", "article__hello-world.md") == "hello-world"
+    assert file_slug("article", "other__hello-world.md") == ""
+    assert normalize_content("  Hello\n   WORLD\t") == "hello world"
+}
+
+test "bank selection respects taken used and minimum body size" {
+    let body = std.text.repeat("x", 200)
+    let items: Vec<BankItem> = [
+        BankItem { filename: "article__one.md", slug: "one", body: body.clone() },
+        BankItem { filename: "article__two.md", slug: "two", body },
+        BankItem { filename: "article__short.md", slug: "short", body: "short" },
+    ]
+    let eligible = eligible_bank_items(items, ["one"], [])
+    assert eligible.len() == 1
+    if eligible.get_cloned(0) is .Some(item) {
+        assert item.slug == "two"
+    } else {
+        assert false
+    }
+    if select_pop(items, [], [], 1) is .Some(item) {
+        assert item.slug == "one"
+    } else {
+        assert false
+    }
+    assert select_pop(items, [], [], 2).is_none()
+}

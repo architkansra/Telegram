@@ -33,3 +33,62 @@ test "rejects unknown or malformed callbacks" {
     assert parse_approval_callback("p1").is_none()
     assert parse_approval_callback(":p1").is_none()
 }
+
+@derive(Copy, std.Eq, std.Show)
+pub enum ClipDecision { Approve, Reject }
+
+@derive(std.Eq, std.Show)
+pub struct ClipCallback {
+    decision: ClipDecision,
+    approval_id: str,
+}
+
+pub fn parse_clip_callback(raw: str) -> Option<ClipCallback> {
+    let at = raw.find(":") ?? raw.len()
+    if at >= raw.len() || at + 1 >= raw.len() {
+        return .None
+    }
+    let action = raw[..at]
+    let decision: ClipDecision = if action == "clipapprove" {
+        .Approve
+    } else if action == "clipreject" {
+        .Reject
+    } else {
+        return .None
+    }
+    .Some(ClipCallback { decision, approval_id: raw[at + 1..].clone() })
+}
+
+@derive(Copy, std.Eq, std.Show)
+pub enum CampaignDecision { Join, Skip }
+
+@derive(std.Eq, std.Show)
+pub struct CampaignCallback {
+    decision: CampaignDecision,
+    campaign_id: str,
+}
+
+pub fn parse_campaign_callback(raw: str) -> Option<CampaignCallback> {
+    let at = raw.find(":") ?? raw.len()
+    if at >= raw.len() || at + 1 >= raw.len() {
+        return .None
+    }
+    let action = raw[..at]
+    let decision: CampaignDecision = if action == "crjoin" {
+        .Join
+    } else if action == "crskip" {
+        .Skip
+    } else {
+        return .None
+    }
+    .Some(CampaignCallback { decision, campaign_id: raw[at + 1..].clone() })
+}
+
+test "clip and campaign callbacks use separate strict paths" {
+    assert parse_clip_callback("clipapprove:clip-1") == .Some(ClipCallback { decision: .Approve, approval_id: "clip-1" })
+    assert parse_clip_callback("clipreject:clip-2") == .Some(ClipCallback { decision: .Reject, approval_id: "clip-2" })
+    assert parse_clip_callback("approve:clip-1").is_none()
+    assert parse_campaign_callback("crjoin:campaign-1") == .Some(CampaignCallback { decision: .Join, campaign_id: "campaign-1" })
+    assert parse_campaign_callback("crskip:campaign-2") == .Some(CampaignCallback { decision: .Skip, campaign_id: "campaign-2" })
+    assert parse_campaign_callback("crjoin:").is_none()
+}

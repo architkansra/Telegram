@@ -1,0 +1,41 @@
+namespace telegram_core
+
+pub fn campaign_active(until: f64, now: f64) -> bool {
+    now <= until
+}
+
+pub fn campaign_candidate_allowed(candidate: str, previous: str, seen: Vec<str>, blocks: Map<str, f64>, now: f64) -> bool {
+    let slug = slugify(candidate)
+    !slug.is_empty()
+        && slug != slugify(previous)
+        && !seen.contains(slug.clone())
+        && !is_topic_blocked(blocks, slug, now)
+}
+
+pub fn campaign_join_allowed(work_name: str, used_by: Vec<str>, topic: str, seen: Vec<str>, blocks: Map<str, f64>, now: f64, until: f64) -> bool {
+    let slug = slugify(topic)
+    campaign_active(until, now)
+        && !slug.is_empty()
+        && !used_by.contains(work_name.clone())
+        && !seen.contains(slug.clone())
+        && !is_topic_blocked(blocks, slug, now)
+}
+
+test "campaign window and candidate exclusions" {
+    let blocks = Map.new()
+    blocks.insert("blocked", 1000.0)
+    assert campaign_active(2000.0, 2000.0)
+    assert !campaign_active(2000.0, 2001.0)
+    assert campaign_candidate_allowed("Fresh topic", "Old topic", [], blocks, 1000.0)
+    assert !campaign_candidate_allowed("Old topic", "Old topic", [], blocks, 1000.0)
+    assert !campaign_candidate_allowed("Fresh topic", "Old topic", ["fresh-topic"], blocks, 1000.0)
+    assert !campaign_candidate_allowed("Blocked", "Old topic", [], blocks, 1000.0)
+}
+
+test "campaign join is limited to one use per work" {
+    let blocks = Map.new()
+    assert campaign_join_allowed("article", [], "Shared topic", [], blocks, 1000.0, 2000.0)
+    assert !campaign_join_allowed("article", ["article"], "Shared topic", [], blocks, 1000.0, 2000.0)
+    assert !campaign_join_allowed("article", [], "Shared topic", ["shared-topic"], blocks, 1000.0, 2000.0)
+    assert !campaign_join_allowed("article", [], "Shared topic", [], blocks, 3000.0, 2000.0)
+}

@@ -1,0 +1,67 @@
+namespace telegram_core
+
+pub fn missing_keys(keys: Vec<str>, values: Map<str, str>) -> Vec<str> {
+    let missing = Vec.new()
+    for key in keys {
+        if (values.lookup(key) ?? "").is_empty() {
+            missing.push(key.clone())
+        }
+    }
+    missing
+}
+
+pub fn key_missing(job: str, keys: Vec<str>) -> str {
+    let listing = std.text.join(keys, ", ")
+    "${job} approved, par publish nahi hua: ${listing} key(s) missing hai. Repo Settings > Secrets > Actions me add karo, agli approval pe live chalega."
+}
+
+pub fn archived(message: str, path: str) -> str {
+    if path.is_empty() {
+        message.clone()
+    } else {
+        "${message}\nArchive: ${path}"
+    }
+}
+
+pub struct ArchiveParts {
+    job: str,
+    date: str,
+    stamp: str,
+    slug: str,
+}
+
+pub fn archive_path(parts: ArchiveParts) -> str {
+    "drafts/${parts.job}/${parts.date}-${parts.stamp}-${parts.slug}.md"
+}
+
+pub fn executor_registered(job: str) -> bool {
+    job == "telegraph" || job == "teepublic" || job == "itchio"
+        || job == "devto" || job == "hashnode" || job == "pinterest"
+        || job == "bluesky" || job == "wordpress" || job == "buttondown"
+        || job == "telegram_channel" || job == "stars_paid_media"
+        || job == "star_subscriptions" || job == "affiliate_deals"
+        || job == "medium" || job == "mastodon" || job == "nostr"
+        || job == "decepticon"
+}
+
+test "missing keys preserve requested order" {
+    let values = Map.new()
+    values.insert("DEVTO_API_KEY", "dummy")
+    values.insert("MEDIUM_TOKEN", "")
+    let missing = missing_keys(["DEVTO_API_KEY", "MEDIUM_TOKEN", "MASTODON_TOKEN"], values)
+    assert missing == ["MEDIUM_TOKEN", "MASTODON_TOKEN"]
+    assert key_missing("dev.to", missing).contains("MEDIUM_TOKEN, MASTODON_TOKEN")
+}
+
+test "archive messages and paths are deterministic" {
+    assert archive_path(ArchiveParts { job: "devto", date: "2026-12-30", stamp: "093000", slug: "post" }) == "drafts/devto/2026-12-30-093000-post.md"
+    assert archived("saved", "drafts/devto/post.md") == "saved\nArchive: drafts/devto/post.md"
+    assert archived("saved", "") == "saved"
+}
+
+test "executor registry matches the current map" {
+    assert executor_registered("devto")
+    assert executor_registered("decepticon")
+    assert !executor_registered("apify")
+    assert !executor_registered("unknown")
+}

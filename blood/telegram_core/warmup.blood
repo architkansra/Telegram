@@ -1,0 +1,62 @@
+namespace telegram_core
+
+pub fn ready_queue_max() -> u64 { 5 }
+
+pub fn bank_cap() -> u64 { 4 }
+
+pub fn remaining_timeout(deadline: f64, now: f64, call_timeout: f64) -> f64 {
+    let remaining = deadline - now
+    if remaining <= 0.0 {
+        0.0
+    } else {
+        std.num.min(call_timeout, remaining)
+    }
+}
+
+pub fn queue_needs_fill(queue_len: u64, spent: u64, budget: u64, timeout: f64) -> bool {
+    queue_len < ready_queue_max() && spent < budget && timeout > 0.0
+}
+
+pub fn bank_needs_fill(bank_count: u64, spent: u64, budget: u64, timeout: f64) -> bool {
+    bank_count < bank_cap() && spent < budget && timeout > 0.0
+}
+
+pub fn all_full(queue_lengths: Vec<u64>, bank_counts: Vec<u64>) -> bool {
+    if queue_lengths.len() != bank_counts.len() {
+        return false
+    }
+    for i in 0..queue_lengths.len() {
+        if (queue_lengths.get_cloned(i) ?? 0) < ready_queue_max()
+            || (bank_counts.get_cloned(i) ?? 0) < bank_cap() {
+            return false
+        }
+    }
+    true
+}
+
+pub fn retire_pause() -> (bool, bool) {
+    (false, true)
+}
+
+test "warmup timeout respects deadline and call cap" {
+    assert remaining_timeout(110.0, 100.0, 240.0) == 10.0
+    assert remaining_timeout(1000.0, 100.0, 240.0) == 240.0
+    assert remaining_timeout(110.0, 111.0, 240.0) == 0.0
+}
+
+test "warmup caps and budget gates" {
+    assert queue_needs_fill(4, 0, 40, 10.0)
+    assert !queue_needs_fill(5, 0, 40, 10.0)
+    assert bank_needs_fill(3, 0, 40, 10.0)
+    assert !bank_needs_fill(4, 0, 40, 10.0)
+    assert !queue_needs_fill(0, 40, 40, 10.0)
+    assert !queue_needs_fill(0, 0, 40, 0.0)
+}
+
+test "all full requires both queues and banks" {
+    assert all_full([5, 5], [4, 4])
+    assert !all_full([5, 4], [4, 4])
+    assert !all_full([5, 5], [4, 3])
+    assert !all_full([5], [4, 4])
+    assert retire_pause() == (false, true)
+}
