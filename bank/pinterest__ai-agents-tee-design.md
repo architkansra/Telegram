@@ -1,20 +1,37 @@
 # AI agents tee design
 
-## AI Agents Tee Design
+# I Use AI Agents to Design T-Shirts in Under an Hour: My Workflow
 
-I begin by selecting a clear visual metaphor for an AI agent: a stylized robot head with circuit patterns and a subtle neural‑network web. The concept is sketched on paper first, then digitized in Procreate using a 12 × 12 inch canvas at 300 DPI. I keep the line weight consistent at 2 pt to ensure crispness when printed.
+I have a small print-on-demand shop with about sixty designs live across two platforms. About two-thirds of them came from a workflow I built around AI agents last year, and the rest from manual design. The agent-driven ones sell at roughly the same rate, but they take me a quarter of the time.
 
-Next, I import the sketch into Adobe Illustrator. I trace the outline with the Pen tool, converting each shape into a vector path. I create separate layers for the main silhouette, internal circuitry, and background texture. This layering lets me adjust each element without affecting the others.
+Here is the exact process I use.
 
-For color, I limit the palette to six Pantone shades that reproduce well on both DTG and screen‑printing processes. I assign the robot’s chassis to Pantone 295 C, the circuitry to Pantone 378 C, and the background to a neutral Pantone Cool Gray 1 C. I test the palette by generating a mock‑up on a black tee and a white tee to verify contrast.
+## The stack
 
-My next step is to export the final artwork. I save the file as a 300 DPI PNG with a transparent background for DTG printing, and as a layered PDF with spot colors for screen printing. I double‑check that all elements stay within a 10 mm bleed area to avoid edge clipping.
+- An agent framework (I use a Python-based one with tool calling, but anything with function calling works)
+- Image generation API (Midjourney via a Discord bot wrapper, or an open model hosted on Replicate)
+- A vectorizer (Vector Magic or Recraft's vector endpoint)
+- Mockup generator (Placeit or a local template set)
+- Naming/checklist agent (just an LLM with a structured prompt)
 
-A concrete workflow I follow:
+## Step 1: Brief the agent with constraints, not vibes
 
-1. Sketch the concept on paper, then digitize in Procreate.  
-2. Trace the sketch in Illustrator, creating vector paths on dedicated layers.  
-3. Apply a six‑color Pantone palette, testing on both black and white mock‑ups.  
-4. Export a 300 DPI PNG for DTG and a layered PDF with spot colors for screen printing.  
+Vague prompts waste generations. I give the agent a structured brief: niche, target audience, color count limit (max 4 for DTG), style keywords, and a negative list. Example brief: "retro camping, outdoorsy adults 25-40, max 4 colors, no text, bold shapes, avoid photorealism."
 
-The biggest trade‑off I encounter is the balance between intricate line detail and printing cost. Designs that use more than six colors see a steep rise in screen‑printing expenses, while overly simplified art can lose the distinctive AI‑agent identity. I resolve this by prioritizing essential visual elements and using texture rather than additional hues to convey complexity.
+The agent expands this into five distinct concept prompts, each with a different composition angle (hero object, scene, typography-led, pattern, mascot).
+
+## Step 2: Generate and rank
+
+I run all five through the image model at 1024x1024, then the agent scores each on three criteria I defined: contrast at thumbnail size, color count compliance, and niche fit. It returns a ranked list with one sentence of reasoning per image. I keep the top two.
+
+## Step 3: Vectorize and clean
+
+PNGs go through the vectorizer. I manually check for stray artifacts and merge overlapping paths. This step takes about ten minutes per design and is the one place I do not fully automate, because auto-trace artifacts print poorly on dark shirts.
+
+## Step 4: Mockup and listing
+
+The agent generates mockup filenames, alt text, and a product description using my template. I review and upload.
+
+## Honest limitation
+
+Agent-generated designs can drift generic. Without strong constraints and a human review at vectorizing, you end up with forgettable art that blends into every other AI shop. The ten minutes of manual cleanup is what keeps mine distinct.
