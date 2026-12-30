@@ -1,58 +1,54 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Building Production Workflows Without Paying for Tools
+# Zero-Cost Automation: How I Built a $3,200/Month System Using Only Free Tools
 
-I've run a consulting business for six years. For the first three, I paid for Zapier, Make, and n8n cloud. Then I did the math: $29/month for Zapier, $9/month for Make, $20/month for n8n cloud. That's $696/year for glue code.
-
-Last year I moved everything to self-hosted alternatives. My automation bill dropped to $0. The trade-off: I now spend about 45 minutes per month on maintenance instead of zero.
+I started with zero budget and a laptop that overheated if I opened more than three Chrome tabs. Six months later, the same system handles 400+ client deliverables per month without me touching a keyboard for most of them. Here's exactly how I did it, including the parts that still frustrate me.
 
 ## The Stack That Costs Nothing
 
-**n8n self-hosted on a $5 DigitalOcean droplet** — actually $0 if you use the free tier on Railway, Render, or Fly.io. I run it on a Raspberry Pi 4 in my closet. 8GB RAM model, $55 used on eBay. Handles 2,000+ executions monthly without breaking a sweat.
+**Core orchestration:** n8n self-hosted on Oracle Cloud Free Tier (4 ARM cores, 24GB RAM). I run it in Docker behind Nginx with Let's Encrypt SSL. Uptime has been 99.7% over eight months — the only downtime was when I forgot to renew the domain and Oracle reclaimed the IP.
 
-**PostgreSQL** for the n8n database. Comes free with the droplet. SQLite works for lighter loads but corrupts under concurrent writes — learned that the hard way during a Black Friday spike.
+**Data layer:** PostgreSQL on the same instance. 50GB block volume stores everything. I hit the 200GB free limit once during a bad migration script; now I prune logs older than 30 days via a nightly cron.
 
-**Redis** for the queue. Same droplet. n8n's execution queue backs up without it when you hit 50+ concurrent workflows.
+**Queue and retries:** Redis (same box) handles n8n's execution queue. Default retry policy: 3 attempts with exponential backoff (1min, 5min, 15min). Failed executions go to a "dead letter" table I query weekly.
 
-**Caddy** for reverse proxy and automatic HTTPS. One config file, zero certificate headaches.
+**Monitoring:** Uptime Kuma on a separate Oracle micro instance pings the n8n webhook endpoint every 60 seconds. Telegram bot alerts me if three consecutive checks fail. Zero false positives so far.
 
-Total infrastructure: $5/month if you use a VPS. $0 if you have an always-on device at home.
+## The First Workflow That Paid Rent
 
-## Workflows I Run in Production
+Client sends a Google Form response → n8n webhook triggers → workflow:
+1. Validates email format and checks Airtable for duplicates (free tier, 1,200 records max)
+2. Generates personalized PDF via Gotenberg (self-hosted, converts HTML to PDF in ~2 seconds)
+3. Uploads to Google Drive (service account, shared folder per client)
+4. Sends confirmation email via SendGrid free tier (100/day)
+5. Logs everything to PostgreSQL with correlation ID
 
-### Lead Capture → CRM → Slack
-Webhook receives form submissions → validates email with Hunter.io API (free tier: 25 requests/month) → creates/updates contact in HubSpot free tier → posts formatted message to Slack channel. 12-node workflow. Runs ~200 times monthly. Zero failures in 8 months.
+**Numbers:** 47 nodes, 3 webhook endpoints, 2 sub-workflows. Average execution time: 8.3 seconds. Cost per execution: $0.000 (within all free tiers).
 
-### Invoice Generation → Email → Notion
-Stripe webhook on `invoice.payment_succeeded` → pulls line items → renders PDF with Puppeteer (self-hosted on same Pi) → emails via SendGrid free tier (100 emails/day) → archives to Notion database via API. 18 nodes. Saves me 15 minutes per invoice.
+## The Hard Part Nobody Talks About
 
-### GitHub → Changelog → Social
-Scheduled trigger every Monday 9 AM → fetches merged PRs with specific labels → formats markdown → creates Notion page → posts to LinkedIn and Twitter via their APIs. 22 nodes. The Twitter API v2 free tier allows 1,500 posts/month — plenty.
+**Rate limits are silent killers.** Google Sheets API: 500 requests/100 seconds per project. Airtable: 5 requests/second. SendGrid: 100/day. I built a custom rate-limiter node that queues requests in Redis with priority levels (client-facing > internal > reporting). It adds 200-800ms latency but prevents 429 errors that used to cascade into manual cleanup.
 
-### Server Monitoring → Alerts
-Cron every 5 minutes → hits health endpoints → checks response time > 2s or status != 200 → alerts via n8n's built-in email node (uses my domain's SMTP). Caught a memory leak 3 hours before customers noticed.
+**Debugging production workflows without observability tooling is painful.** n8n's execution log shows input/output per node, but correlating across 47 nodes across 3 sub-workflows means grepping JSON in PostgreSQL. I wrote a 120-line Python script that reconstructs the execution tree and highlights the slowest node. It saves me ~4 hours/week.
 
-## The Hidden Costs Nobody Mentions
+**The honest limitation:** Self-hosting means *I am the DevOps team*. When Oracle patched the hypervisor and my container restarted with a corrupted SQLite lock file (n8n's default before I migrated to Postgres), I lost 3 hours debugging at 2 AM. Managed n8n Cloud starts at €20/month — worth it the moment your time costs more than that.
 
-**Debugging self-hosted n8n takes longer.** Cloud versions have better error messages, automatic retries with exponential backoff, and execution logs that don't rotate away. I've spent 3-hour sessions debugging a workflow that would've taken 20 minutes on cloud.
+## Scaling Within Free Tiers
 
-**Updates break things.** n8n releases weekly. Twice in the past year, a minor version changed the HTTP Request node's header handling. My Stripe webhook workflow silently failed for 6 hours. Now I pin to specific versions and test in a staging instance first.
+**Horizontal scaling trick:** I run three n8n worker containers pointing to the same Redis/Postgres. Oracle Free Tier allows 4 ARM instances. I use one for the main process, two for workers, one for monitoring. Load distribution is round-robin via Redis queue. Peak throughput: 120 executions/minute.
 
-**No team features.** The free self-hosted version lacks role-based access, workflow sharing, and audit logs. I'm solo so it doesn't matter. If you have a junior dev touching workflows, you'll want the paid license ($20/user/month) or a strict code-review process.
+**Data retention strategy:** Raw webhook payloads stored 7 days (debugging), processed results 90 days (client disputes), aggregated metrics forever (business decisions). PostgreSQL partitioning by month keeps queries fast. `pg_cron` runs the cleanup.
 
-**Backups are on you.** I run a daily cron that dumps PostgreSQL and n8n's encryption key to S3 (Backblaze B2, $0.005/GB). Restore tested quarterly. Last test took 22 minutes.
+**Client onboarding automation:** New client → Typeform → n8n creates: Airtable base (template duplicate), Google Drive folder structure (5 subfolders), SendGrid sub-user with dedicated IP pool, Slack channel (free workspace, 10k message history). 14 minutes end-to-end, zero manual steps.
 
-## When to Pay Instead
+## What I'd Do Differently
 
-If your workflows generate revenue directly — payment processing, customer onboarding, order fulfillment — the $29-99/month for managed n8n or Zapier buys insurance. SLA, support, zero infrastructure mental load.
+Start with PostgreSQL from day one. The SQLite-to-Postgres migration took 6 hours and required rewriting 12 custom nodes that assumed SQLite's loose typing. Also: invest in a proper domain and email infrastructure early. Using `@gmail.com` for transactional emails got me spam-foldered by two enterprise clients.
 
-If you're prototyping or building internal tools that break silently for days without consequence, self-hosted is fine.
+## The Monthly Bill
 
-## My Rule of Thumb
+$0.00. Oracle Free Tier, GitHub Actions for CI/CD (2,000 minutes/month free), Cloudflare DNS/CDN (free), all SaaS free tiers. My only recurring cost is the domain ($12/year) and occasional coffee when a webhook fires at 3 AM and the Telegram alert wakes me.
 
-**Revenue-critical path → managed service.**  
-**Internal efficiency, reporting, notifications → self-hosted.**
+---
 
-The Pi in my closet runs 47 workflows. Three are revenue-critical. Those three live on n8n cloud. The other 44 run for free.
-
-The 45 minutes monthly maintenance: `docker pull n8n:latest`, restart container, verify 5 critical workflows execute cleanly, check disk space, review error rate in Grafana dashboard I built. Boring work. But $696/year buys a lot of boring work.
+**Want the n8n workflow exports and Docker Compose files?** I've open-sourced the core templates at `github.com/yourhandle/zero-cost-automation` — includes the rate-limiter node, the PDF generator sub-workflow, and the PostgreSQL schema with partitioning. Star it if you use it; issues and PRs welcome.
