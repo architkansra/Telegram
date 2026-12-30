@@ -1,8 +1,3 @@
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T04:23:10Z"}
-{"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agents tee design", "ts": "2026-12-30T04:23:10Z"}
-{"type": "offline_brain_used", "id": "llama_cpp", "work": "llama_cpp", "detail": "saare online brains fail - agla offline layer ne bacha liya (zero quota)", "ts": "2026-12-30T04:24:43Z"}
-{"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Earning motivation design", "ts": "2026-12-30T04:24:43Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 10/40, queue total 8, bank total 1", "ts": "2026-12-30T04:24:46Z"}
 {"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-30T04:25:28Z"}
 {"type": "poster_tick", "id": "pinterest", "work": "pinterest", "detail": "poster tick 1/6", "ts": "2026-12-30T04:25:28Z"}
 {"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-30T04:25:36Z"}
@@ -398,3 +393,8 @@
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-30T07:00:20Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-30T07:00:23Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-30T07:00:27Z"}
+{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: Google says cutting-edge AI code stolen in Christm - 6h window, sab content works isko use karenge", "ts": "2026-12-30T07:00:31Z"}
+{"type": "offline_brain_used", "id": "extractive_brain", "work": "extractive_brain", "detail": "neural offline layers fail - extractive (TF-IDF) brain ne bacha liya", "ts": "2026-12-30T07:02:55Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-30T07:02:55Z"}
+{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: No concrete, checkable detail — all claims are generic (e.g., 'Google confirmed,' 'during Christmas period') with no spe - usi waqt remake", "ts": "2026-12-30T07:04:13Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 8/30, queue total 3, bank total 0", "ts": "2026-12-30T07:04:35Z"}
