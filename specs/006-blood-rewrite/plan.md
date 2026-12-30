@@ -53,6 +53,7 @@ blood/
     ├── alarm.blood
     ├── campaign_update.blood
     ├── account_watch.blood
+    ├── trend.blood
     ├── research.blood
     ├── quality.blood
     ├── warmup.blood

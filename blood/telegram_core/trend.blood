@@ -1,0 +1,67 @@
+namespace telegram_core
+
+pub fn trend_cache_valid(at: f64, now: f64, topics_len: u64) -> bool {
+    topics_len > 0 && now - at < 21600.0
+}
+
+pub fn trend_dedupe(topics: Vec<str>) -> Vec<str> {
+    let seen = Vec.new()
+    let out = Vec.new()
+    for topic in topics {
+        let clean = topic.trim()
+        if clean.len() < 25 {
+            continue
+        }
+        let lower = std.text.ascii_lower_str(clean)
+        let end = std.num.min(60, lower.len())
+        let key = lower[..std.text.floor_char_boundary(lower, end)].clone()
+        if seen.contains(key.clone()) {
+            continue
+        }
+        seen.push(key)
+        out.push(clean.clone())
+    }
+    if out.len() > 30 {
+        out.slice(0, 30)
+    } else {
+        out
+    }
+}
+
+pub fn trend_research_lines(topics: Vec<str>, limit: u64) -> Vec<str> {
+    let lines = Vec.new()
+    let count = std.num.min(limit, topics.len())
+    for i in 0..count {
+        lines.push("[trend] ${topics[i]}")
+    }
+    lines
+}
+
+test "trend dedupe trims filters and normalizes keys" {
+    let topics: Vec<str> = [
+        "  AI tools to make money online  ",
+        "ai tools to make money online",
+        "short",
+        "free automation tools trending",
+    ]
+    let deduped = trend_dedupe(topics)
+    assert deduped.len() == 2u64
+    assert deduped[0] == "AI tools to make money online"
+    assert deduped[1] == "free automation tools trending"
+}
+
+test "trend dedupe is bounded to thirty topics" {
+    let topics = Vec.new()
+    for i in 0..35 {
+        topics.push("Topic ${i} with a sufficiently long title")
+    }
+    assert trend_dedupe(topics).len() == 30u64
+}
+
+test "trend cache and research lines respect limits" {
+    assert trend_cache_valid(1000.0, 1000.0 + 21599.0, 1)
+    assert !trend_cache_valid(1000.0, 1000.0 + 21600.0, 1)
+    assert !trend_cache_valid(1000.0, 1001.0, 0)
+    assert trend_research_lines(["one", "two", "three"], 2) == ["[trend] one", "[trend] two"]
+    assert trend_research_lines(["one"], 0).len() == 0u64
+}

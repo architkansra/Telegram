@@ -17,7 +17,7 @@ This plan does not claim that the live project has been completely rewritten in 
 | Area | Blood pure logic | Live adapter retained in Python |
 |---|---|---|
 | Telegram commands, approvals, and message routes | `lib.blood`, `callback.blood`, `router.blood` | `main.py` transport, owner checks, Telegram API, `router.py` persistence/delivery |
-| Research, AI, and account watch | `research.blood`, `quality.blood`, `result.blood`, `ai_adapter.blood`, `account_watch.blood` | `radar.py`, `llm.py`, `account_watcher.py`, provider/link network calls |
+| Research, AI, account watch, and trends | `research.blood`, `quality.blood`, `result.blood`, `ai_adapter.blood`, `account_watch.blood`, `trend.blood` | `radar.py`, `llm.py`, `account_watcher.py`, `trend_engine.py`, provider/link network calls |
 | State and synchronization | `state.blood`, `state_queue.blood`, `state_persistence.blood`, `state_guard.blood` helpers | `state_store.py`, full `state_guard.py` JSON/Git sync |
 | Publishing | `publishing.blood`, `manager.blood` | `executors.py` and platform API clients |
 | Posting, clips, alarms, and campaign updates | `posting.blood`, `clip.blood`, `campaign.blood`, `universal_video.blood`, `source_capture.blood`, `source_direct.blood`, `alarm.blood`, `campaign_update.blood` | `posting_schedule.py`, `clip_pipeline.py`, `alarm.py`, `campaign_alarm.py`, media/audio tools |

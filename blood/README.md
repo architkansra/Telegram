@@ -17,6 +17,7 @@ Implemented in `telegram_core` and `telegram_live`:
 - Pure alarm raise/update, capacity, stop selectors, due rings, and 120-minute auto-stop transitions
 - Campaign-update entry creation, pending filtering, and submitted ledger transitions
 - Account-watch duplicate fingerprints, publish-link filtering, HTTP status classification, and repost decisions
+- Trend topic dedupe, six-hour cache validity, and bounded research-line formatting
 - Multi-source topic ranking and 24-hour topic blocks
 - Hard QA gates and promo-footer duplicate protection
 - Warmup deadline, queue, bank, and pause rules
@@ -52,7 +53,7 @@ Verification from this directory:
 /tmp/blood-toolchain/blood test --engine native --offline
 ```
 
-Current result: **105 native tests passed** offline; lint has **0 findings**. Python regression tests also pass **172/172**, including **22 Git/state-sync** and **47 AI/publishing/media/workflow adapter** tests. `blood/package.lock` pins six first-party v0.0.27 dependencies. Upstream OpenSSL tests also passed **16/16**. The real transport and missing-token path (`exit=2`) are verified; no live `getMe` was performed because `TELEGRAM_BOT_TOKEN` is absent. Python live adapters are preserved; actual Blood Git subprocess synchronization, remaining live adapter replacements, controlled live `getMe`, and production approval remain pending.
+Current result: **108 native tests passed** offline; lint has **0 findings**. Python regression tests also pass **172/172**, including **22 Git/state-sync** and **47 AI/publishing/media/workflow adapter** tests. `blood/package.lock` pins six first-party v0.0.27 dependencies. Upstream OpenSSL tests also passed **16/16**. The real transport and missing-token path (`exit=2`) are verified; no live `getMe` was performed because `TELEGRAM_BOT_TOKEN` is absent. Python live adapters are preserved; actual Blood Git subprocess synchronization, remaining live adapter replacements, controlled live `getMe`, and production approval remain pending.
 
 Live entrypoint: `blood run telegram_live.main`. It reads `TELEGRAM_BOT_TOKEN` from the environment, never prints it, and performs only `getMe`.
 
