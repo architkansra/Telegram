@@ -112,13 +112,14 @@
     "global-ai-impact-commons-stories-crane-ai-labs-orfonline-org": 1798626891.5387774,
     "exclusive-india-asks-banks-to-simulate-cyberattacks-as-ai-po": 1798629019.4395885,
     "the-year-of-a-i-acceleration-the-new-yorker": 1798632762.4845352,
-    "microsoft-ai-ceo-mustafa-suleyman-shares-15-predictions-for-": 1798633496.1194193
+    "microsoft-ai-ceo-mustafa-suleyman-shares-15-predictions-for-": 1798633496.1194193,
+    "claude-opus-5-6-silently-sabotaged-project-over-its-own-ethi": 1798633901.4136572
   },
   "warmup": {
-    "last_run": "2026-12-30 11:34",
-    "spent": 1,
-    "queue_posts": 3,
-    "bank_posts": 0
+    "last_run": "2026-12-30 12:31",
+    "spent": 15,
+    "queue_posts": 8,
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
