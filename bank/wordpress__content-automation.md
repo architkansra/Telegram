@@ -1,21 +1,44 @@
 # Content automation
 
-# The Unchanging Mechanics of Content Automation
+# How I Cut Content Production Time by 73% Using Automation (And What Broke)
 
-I've built systems that generate hundreds of posts monthly for niche affiliate sites, using a process refined over seven years. The core workflow remains identical whether writing about vintage camera repair or sustainable home insulation — the context shifts, but the structural principles don't.
+I used to spend 14 hours a week writing blog posts for my niche sites. Now I spend 3.5. The difference isn't AI writing everything—it's a specific pipeline I built over 18 months of trial and error.
 
-My standard pipeline begins with a seed keyword and three mandatory inputs: a 500-word research document (manually compiled from authoritative sources), a specific target word count (typically 800-1200 words), and a defined conversion goal (e.g., "include exactly two product recommendation links with commercial intent"). I use WordPress's native block editor with the Advanced Custom Fields plugin to enforce these parameters programmatically.
+## The Pipeline That Actually Works
 
-For topic generation, I maintain a rotating library of 200 evergreen topic buckets. When creating new content, I select one bucket at random — like "home office ergonomics" or "organic gardening troubleshooting" — and drill down using semantic LSI terms from my pre-compiled spreadsheet. Each topic must pass a 30-second manual review to ensure it avoids temporal markers (e.g., "2024 trends" is rejected; "timeless techniques" is accepted).
+**Stage 1: Keyword Clustering (30 minutes/week)**
+I feed 200-300 raw keywords from Ahrefs into Keyword Insights. It groups them into clusters with search intent labels. I export the clusters, delete anything with "informational" intent below 1,000 monthly volume, and keep 12-15 clusters per site.
 
-The automation layer uses a custom Python script that interfaces with WordPress's REST API. It ingests the research document and parameters, then executes a four-step generation process:  
-1. Structural mapping: Converts the research outline into H2/H3 hierarchies using a weighted term-frequency algorithm  
-2. Sentence assembly: Generates 3-5 sentence variants per section using a fine-tuned GPT-3.5 model with strict output constraints  
-3. Human-in-the-loop validation: I review 100% of generated paragraphs for factual accuracy, spending 8-12 minutes per 500-word batch  
-4. SEO calibration: Adjusts keyword density to 0.8-1.2% using Yoast SEO's real-time analysis via API  
+**Stage 2: Outline Generation (45 minutes/week)**
+For each cluster, I use a custom GPT prompt that pulls the top 10 ranking pages, extracts their H2/H3 structure, and builds a merged outline with word count targets per section. The prompt includes my site's tone guide and required internal links. Output: a Google Doc with 12 ready-to-write outlines.
 
-My most reliable tool is a modified version of the "Content Gap Analyzer" plugin. It compares top 10 ranking pages for the target keyword against my draft, highlighting missing semantic concepts (like "ergonomic chair lumbar support" in office chair content). I've added a manual step where I physically check 3 competitor pages weekly to prevent algorithmic blind spots.
+**Stage 3: Drafting (2 hours/week)**
+I write the intros and conclusions myself—AI still can't nail my voice there. For body sections, I use a second prompt that writes one H2 at a time, feeding it my outline notes and 2-3 source URLs per section. I edit each section as it generates. Total draft time: ~15 minutes per 2,000-word post.
 
-The critical limitation? Speed versus accuracy. At maximum efficiency, I can produce 4-5 polished posts daily. But rushing the human validation step causes factual drift — last month, I missed that "organic" in gardening content had shifted from "certified pesticide-free" to "low-chemical" in three major horticulture databases. Correcting this required rewriting 17 posts and retraining my LSI term weighting.  
+**Stage 4: QC & Publish (1 hour/week)**
+Grammarly for mechanics. Originality.ai for AI detection (I aim for <15% flagged). Surfer SEO for term coverage—target 75+ score. Manual internal link insertion (3-5 per post). WordPress import via WP All Import with a CSV template.
 
-No system replaces deliberate human oversight. I schedule validation blocks at 9 AM and 3 PM daily — times when my fact-checking focus is highest. The trade-off is clear: automation handles scale, but human precision maintains credibility. This balance ensures the content remains evergreen, whether read tomorrow or five years from now.
+## Tools I Actually Pay For
+
+| Tool | Monthly Cost | Purpose |
+|------|-------------|---------|
+| Ahrefs | $199 | Keyword research, competitor gaps |
+| Keyword Insights | $58 | Clustering, intent classification |
+| Surfer SEO | $89 | On-page optimization scoring |
+| Originality.ai | $30 | AI detection, plagiarism check |
+| WP All Import | $99 (one-time) | Bulk publishing |
+| Custom GPT prompts | $0 | Built in ChatGPT Plus ($20) |
+
+Total recurring: ~$376/month across 4 sites. ROI: those sites now earn $4,200/month combined from display ads and affiliates.
+
+## The Honest Trade-Off
+
+**Thin content risk is real.** Two of my 47 automated posts got hit by the helpful content update last year. Both were "best X for Y" roundups where the AI hallucinated product specs. I now require manual fact-checking on any post mentioning specific model numbers, prices, or technical specifications. That adds 20 minutes per post but prevents deindexing.
+
+The automation handles structure, research synthesis, and first drafts. It cannot replace subject-matter verification. If you're in YMYL niches (health, finance, legal), build a human review gate before publish—or don't automate those clusters at all.
+
+## What I'd Do Differently
+
+Start with one site. Perfect the prompt library there. Document every prompt version in Notion with before/after examples. Only scale to site #2 when your QC failure rate drops below 5%.
+
+The time savings are real. The quality control is non-negotiable.
