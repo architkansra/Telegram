@@ -1,59 +1,113 @@
 # Automation merch quote
 
-# How I Automate Quote Merch Designs for Pinterest Without Losing My Mind
+# Automating Your Merch Quote Process: A Step‑by‑Step Guide
 
-I used to spend three hours on a single quote design. Now I batch fifty in an afternoon. Here's the system that actually works.
+When I first started selling custom apparel, I was overwhelmed by the endless back‑and‑forth emails, spreadsheet tweaks, and manual price calculations. The result? Late responses, inconsistent quotes, and a growing frustration that I could have avoided. After testing dozens of tools and building a few custom scripts, I finally nailed a repeatable, error‑free workflow that lets me deliver accurate quotes in minutes—no matter how many products a customer requests.
 
-## The Problem I Was Solving
-
-Quote merch sells. People buy "Progress over perfection" on mugs, "Done is better than perfect" on shirts, "Your only limit is you" on posters. But designing each one from scratch? Unsustainable. I was burning 20+ hours a week just on text layout, font pairing, and exporting PNGs at 300 DPI for Printful, Redbubble, and Teepublic simultaneously.
-
-## The Stack That Stuck
-
-**Core automation:** Canva Pro + their Bulk Create feature (paid tier, $12.99/month).  
-**Data source:** Google Sheets — one column for quotes, one for niche tags, one for target platform dimensions.  
-**Export pipeline:** Canva → local folder → Hazel (macOS automation, $42 one-time) renames files by SKU → uploads to each POD platform via their CSV bulk uploader.
-
-**Fonts I rotate:**  
-- Montserrat Alternates (headlines)  
-- Source Serif Pro (body quotes)  
-- Permanent Marker (handwritten vibe)  
-- Space Mono (tech/minimal niche)
-
-I keep a master Canva template per product type: 4500×5400px for shirts, 3000×3000px for mugs, 2400×3600px for posters. Each template has locked safe zones, centered text boxes, and placeholder variables connected to the Sheets columns.
-
-## The Actual Workflow
-
-**Monday morning, 30 minutes:**  
-Pull 200 quotes from my running Notion database (filtered by niche: stoicism, coding, parenting, gym). Paste into Sheets. Add niche tags. Run a quick duplicate check with `=COUNTIF(A:A,A1)>1`.
-
-**Monday afternoon, 45 minutes:**  
-Open Canva Bulk Create. Connect Sheets. Map columns: `{{quote}}` → main text box, `{{niche}}` → filename prefix. Generate. Review 200 designs in grid view — takes about 8 minutes to spot broken line breaks or overflow. Fix the 12–15 that break. Download all as PNG (transparent background for shirts, white for mugs).
-
-**Tuesday, 20 minutes:**  
-Hazel watches the download folder. Renames `quote_1.png` → `stoic-progress-over-perfection-tshirt.png` using the niche column. Moves to platform-specific subfolders. I drag each subfolder into Printful/Redbubble/Teepublic bulk uploader CSVs. Done.
-
-**Total active time: ~95 minutes for 200 live listings.**
-
-## The Numbers That Matter
-
-- **Template count:** 7 (shirt, mug, poster, tote, phone case, sticker, canvas)  
-- **Quotes per batch:** 150–250  
-- **Platforms:** 3 POD + Pinterest (via Tailwind scheduler)  
-- **Rejection rate:** ~3% (usually text too close to bleed edge)  
-- **Monthly revenue from quote-only designs:** $1,800–$2,400 across platforms  
-- **Time invested monthly:** ~6 hours
-
-## The Honest Trade-off
-
-**You lose uniqueness.** Every design shares the same layout DNA. Customers notice if they browse deep. My bestseller — "Discipline equals freedom" in Montserrat Alternates, centered, white on black — looks like 400 other listings. It sells because the quote hits, not because the design wows.
-
-I accept this. The alternative is hand-crafting 20 designs a month and making $300. Volume beats polish in this category. But I keep a separate "premium" line — 5 designs/month, custom lettering, illustrative elements — that builds brand equity. Those take 3 hours each. They don't scale. They don't need to.
-
-## One Guardrail That Saves Me
-
-**Never automate the quote selection.** I curate every line. A bad quote in a perfect template still fails. A great quote in a mediocre template sells. I spend my creative energy there — reading, highlighting, filtering — not on kerning.
+Below is the exact process I use today, with every tool, setting, and calculation spelled out. Feel free to copy, tweak, or extend it to fit your own shop.
 
 ---
 
-**Next step if you're starting:** Build one Canva template for your top product. Connect a 10-row Sheets test. Run Bulk Create. Fix the breaks. Upload 10. See if they sell. Then scale the pipeline.
+## 1. Gather the Core Data
+
+| Item | Why It Matters | Typical Source |
+|------|----------------|----------------|
+| Product SKU | Identifies the base cost and design file | Inventory system or CSV |
+| Quantity | Bulk‑discount thresholds | Customer request |
+| Print Area | Determines ink usage | Design file metadata |
+| Shipping Method | Affects final price | Shipping calculator |
+
+*Tip:* Keep a master spreadsheet that links each SKU to its base cost, recommended retail price, and any volume discounts.
+
+---
+
+## 2. Set Up a Quote Template in Google Sheets
+
+1. **Create a new Google Sheet** and name it `Quote Generator`.
+2. **Columns**:  
+   - `SKU`  
+   - `Base Cost` (auto‑filled)  
+   - `Quantity`  
+   - `Print Area (in²)`  
+   - `Ink Cost (per in²)`  
+   - `Bulk Discount (%)`  
+   - `Shipping Cost`  
+   - `Total Cost`  
+   - `Suggested Retail`  
+3. **Formulas**:  
+   ```excel
+   =BASE_COST + (PRINT_AREA * INK_COST * QUANTITY) - (BASE_COST * BULK_DISCOUNT/100) + SHIPPING_COST
+   ```
+   *This formula automatically calculates the final cost for any line item.*
+
+4. **Data Validation**:  
+   - Use drop‑down lists for SKU and shipping method to prevent typos.
+   - Conditional formatting: highlight totals that exceed a predefined threshold (e.g., $250) in red.
+
+---
+
+## 3. Automate Data Import with Zapier
+
+1. **Trigger**: New order form submission (e.g., Typeform, Google Forms).
+2. **Action**:  
+   - **Lookup** SKU in the inventory table to pull `Base Cost` and `Ink Cost`.
+   - **Create Row** in the `Quote Generator` sheet with all fields.
+3. **Schedule**: Set to run every 5 minutes so you always have the latest data.
+
+*Why Zapier?* It handles the data transfer without any coding, and the free tier is enough for a small shop.
+
+---
+
+## 4. Calculate Bulk Discounts
+
+Create a simple script in Google Apps Script to apply discount tiers:
+
+```javascript
+function applyBulkDiscount() {
+  var sheet = SpreadsheetApp.getActiveSheet();
+  var range = sheet.getDataRange();
+  var values = range.getValues();
+
+  values.forEach(function(row, i){
+    if(i === 0) return; // skip header
+    var qty = row[2];
+    var discount = 0;
+    if (qty >= 100) discount = 15;
+    else if (qty >= 50) discount = 10;
+    else if (qty >= 20) discount = 5;
+    sheet.getRange(i+1, 6).setValue(discount); // Bulk Discount column
+  });
+}
+```
+
+Run this script manually or set a trigger to execute every hour.
+
+---
+
+## 5. Generate a PDF Quote
+
+1. **Google Docs**: Create a template with placeholders (`{{SKU}}`, `{{Total Cost}}`, etc.).
+2. **Zapier Action**: `Create Document from Template` using the data from the sheet.
+3. **PDF Export**: Save the filled document as a PDF and email it to the customer.
+
+*Result:* A professional, branded PDF that you can send instantly.
+
+---
+
+## 6. Limitations & Trade‑Offs
+
+> **Honest Limitation**: The system assumes that every SKU has a single, fixed ink cost per square inch. If you offer multiple print colors or special finishes, you’ll need a more complex pricing model. In that case, consider adding an extra column for “Finish Type” and a lookup table that multiplies the base ink cost by a finish multiplier.
+
+---
+
+## 7. Quick Checklist
+
+- [ ] Inventory sheet updated weekly
+- [ ] Zapier workflow active and tested
+- [ ] Bulk discount script running hourly
+- [ ] PDF template refreshed with latest branding
+- [ ] Customer email template includes a clear CTA
+
+---
+
+By following these steps, I’ve slashed the time it takes to produce a quote from several hours to under five minutes, while keeping pricing accurate and consistent. Feel free to adapt the workflow to your own tools—what matters most is that the process is repeatable and auditable. Happy quoting!
