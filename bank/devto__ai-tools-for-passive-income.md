@@ -1,59 +1,62 @@
 # AI tools for passive income
 
-# Building a Passive Income Pipeline With AI Tools
+# How I Built Three Passive Income Streams With AI Tools — And What Actually Paid Off
 
-I spend about four hours a week maintaining a small network of AI-assisted content sites. Together, they generate between $800 and $1,200 per month, mostly from affiliate commissions and digital template sales. The income is not entirely passive, but it is decoupled from my hourly labor. Here is how I built it and what I actually use.
+I spent about six months experimenting with AI tools to build income that doesn't require me to show up every day. Not "make $10,000 overnight" stuff. Real, boring, incremental experiments. Some worked. One didn't at all. Here's the honest breakdown of the three streams I kept, with actual numbers and the specific tools I used.
 
-## The tool stack
+## Stream 1: A template pack on Gumroad
 
-I keep the stack small so I do not spend more time managing software than creating assets.
+The idea was simple: package Notion templates for freelancers and sell them. I used Claude to draft the copy for the listing, the FAQ, and the email delivery sequence. For the templates themselves, I built them in Notion over a weekend, then used ChatGPT to generate 20 variations of the cover images which I refined in Canva.
 
-- **Large language model API**: I use an LLM API for drafting articles, email sequences, and product descriptions. I pay per token, which usually comes to about $20–$40 per month.
-- **Image generator**: For featured images and simple product mockups, I use an AI image generator. A subscription runs roughly $10–$30 per month depending on usage.
-- **No-code automation**: I connect the website form to the email list and payment processor using an automation platform. Cost is about $15–$25 per month.
-- **Hosting**: Static site hosting with a custom domain costs under $15 per month.
-- **Email platform**: A basic newsletter plan costs around $15 per month until the list grows.
+**Tools:** Notion, Claude, ChatGPT, Canva, Gumroad
+**Time invested:** ~12 hours total
+**Price:** $19 per pack
+**Result:** ~$340/month after three months, mostly from Twitter and one Reddit post
 
-Total monthly software cost: approximately $60–$110.
+The honest part: the templates aren't clever. They're a slightly better-organized version of what already exists. The AI helped me ship faster, but the sales came from the niche being specific — freelancers who track client work — not from the product being groundbreaking.
 
-## Step-by-step process
+## Stream 2: A niche site with affiliate links
 
-### 1. Pick a narrow niche
+I picked a narrow topic (standing desk accessories), bought a domain, and wrote 30 articles using a workflow: keyword research in Ahrefs (the free-tier limits forced discipline), outline in Claude, full draft in Claude, then heavy manual editing by me. AI generated the drafts in about 20 minutes each. My editing took another 40 minutes.
 
-I do not target "make money online" or "passive income" broadly. Those markets are saturated and the traffic is expensive to acquire. Instead, I choose a specific problem with a definable audience. One of my sites helps freelance bookkeepers organize client files. Another targets people who want printable workout trackers.
+**Tools:** Ahrefs, Claude, WordPress, Rank Math
+**Time invested:** ~60 hours over two months
+**Monthly cost:** ~$15 hosting + $0 for AI (free tier + API credits)
+**Result:** ~$180/month in affiliate revenue at month six
 
-The rule is: if I cannot explain who the customer is in one sentence, the niche is too broad.
+The trade-off here is real: I could have published 30 articles in a week with raw AI output. They would have been thin, interchangeable, and probably penalized. The editing is what made them rank. If you skip the human pass, you're building a liability, not an asset.
 
-### 2. Create one lead magnet
+## Stream 3: Print-on-demand wall art
 
-I write a short guide or template using the LLM, then edit it heavily. For example, I prompted the model to outline a "client onboarding checklist for bookkeepers," expanded each section, and formatted it as a PDF. I generated a cover image with the image generator.
+This one surprised me. I used Midjourney to generate abstract geometric prints, cleaned them up in Photoshop, and uploaded to Printful connected to an Etsy shop. Midjourney's strength is that it produces things that look intentional even when they're not.
 
-The entire lead magnet took about three hours from idea to published file.
+**Tools:** Midjourney, Photoshop, Printful, Etsy
+**Time invested:** ~8 hours to build a catalog of 40 designs
+**Price:** $28-42 per print
+**Result:** ~$220/month, inconsistent month to month
 
-### 3. Build a landing page
+The catch: Etsy is a grind. You need tags, titles, and consistent uploads. AI made the art; it did not make the shop. I spend about 2 hours a week on SEO tweaks and new uploads to keep revenue stable.
 
-I use a simple static site with one page: headline, short description, image preview, and an email capture form. I do not use a heavy website builder. A single HTML file hosted on static infrastructure loads fast and costs almost nothing.
+## What didn't work: AI voiceover course
 
-### 4. Set up an email sequence
+I tried creating a short course with AI-generated voiceover (ElevenLabs) and slides. The voice was fine. The content was fine. Nobody bought it. The problem wasn't the AI — it was that I had no audience and no distribution. I listed it on Udemy and it sat there. Lesson: AI speeds up production, it doesn't solve distribution.
 
-When someone joins the list, they receive five automated emails over two weeks.
+## The pattern I noticed
 
-- Email 1: Deliver the lead magnet.
-- Email 2: Explain the problem in more detail.
-- Email 3: Share a case study or example.
-- Email 4: Introduce a paid template or tool.
-- Email 5: Last chance offer or soft close.
+Across the three that worked, AI did one of two things:
+- Reduced the time to create the first version (templates, articles)
+- Generated variations I couldn't have made myself (art)
 
-I write the sequence once and let it run. I review open rates once a month and rewrite the subject lines if they fall below 25 percent.
+In all three cases, the constraint was me — my taste, my editing, my willingness to do the boring operational work (SEO, tags, customer emails). AI is a multiplier, not a replacement. If the underlying thing is bad, AI makes bad faster.
 
-### 5. Publish evergreen articles
+## Honest limitations
 
-I use the LLM to draft articles that answer specific questions people type into search engines. I target long-tail phrases with modest search volume—usually 500 to 1,500 searches per month—because competition is lower.
+1. **Saturation is real.** The Notion template space is crowded. My edge was a specific niche and decent copy. Generic "AI-generated" anything is a race to the bottom.
+2. **Platform risk.** Etsy changes fees. Gumroad changed pricing. Affiliate programs cut rates. None of these income streams are "set and forget."
+3. **Quality ceiling.** AI drafts need human judgment. The articles that rank are the ones I rewrote substantially. The ones I barely touched are on page four and staying there.
 
-I draft about 10 to 12 articles in a single afternoon, then spend three to four hours editing them for accuracy, voice, and formatting. I add screenshots, personal examples, and links to my own templates. Without that editing layer, AI drafts read like generic encyclopedia entries and do not convert.
+## If I were starting over
 
-Each article includes one or two affiliate links to tools I actually use, plus a link back to the lead magnet landing page.
+I'd pick one stream and go deeper instead of spreading across three. Probably the niche site — it has the highest ceiling and the most compounding effect. I'd also build an email list from day one instead of relying on platform algorithms.
 
-### 6. Monetize
-
-Revenue
+The total across all three streams lands around $740/month. Not life-changing, but it covers my hosting, tool subscriptions, and groceries. And it keeps working while I sleep, which was the actual goal.
