@@ -19,7 +19,7 @@ This plan does not claim that the live project has been completely rewritten in 
 | Telegram commands, approvals, and message routes | `lib.blood`, `callback.blood`, `router.blood` | `main.py` transport, owner checks, Telegram API, `router.py` persistence/delivery |
 | Research, AI, account watch, trends, and prospects | `research.blood`, `quality.blood`, `result.blood`, `ai_adapter.blood`, `account_watch.blood`, `trend.blood`, `prospector.blood` | `radar.py`, `llm.py`, `account_watcher.py`, `trend_engine.py`, `prospector.py`, provider/link network calls |
 | State, synchronization, and reminders | `state.blood`, `state_queue.blood`, `state_persistence.blood`, `state_guard.blood`, `reminder.blood` helpers | `state_store.py`, `reminder.py`, full `state_guard.py` JSON/Git sync |
-| Publishing | `publishing.blood`, `manager.blood` | `executors.py` and platform API clients |
+| Publishing and live manager | `publishing.blood`, `manager.blood`, `live_manager.blood` | `executors.py`, `live_manager.py`, and platform API clients |
 | Posting, clips, alarms, and campaign updates | `posting.blood`, `clip.blood`, `campaign.blood`, `universal_video.blood`, `source_capture.blood`, `source_direct.blood`, `alarm.blood`, `campaign_update.blood` | `posting_schedule.py`, `clip_pipeline.py`, `alarm.py`, `campaign_alarm.py`, media/audio tools |
 | Scheduling, workflows, and watchdog | `scheduler.blood`, `warmup.blood`, `watchdog.blood` | GitHub Actions, `watchdog.py`, and existing workflow adapters |
 

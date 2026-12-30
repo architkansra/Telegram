@@ -57,6 +57,7 @@ blood/
     ├── prospector.blood
     ├── reminder.blood
     ├── watchdog.blood
+    ├── live_manager.blood
     ├── research.blood
     ├── quality.blood
     ├── warmup.blood
