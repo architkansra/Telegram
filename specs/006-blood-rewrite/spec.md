@@ -74,13 +74,14 @@ The safe hybrid boundary keeps existing Python live adapters for network, AI, du
 - **FR-022**: Port pure universal-video media helpers with an HTTPS host allowlist, yt-dlp command construction, and mocked metadata parsing; real media download/network execution remains separately gated.
 - **FR-023**: Port pure source-capture helpers for clip ranges, direct social/direct-video URL parsing, and ready-video selection; live source capture/network retrieval remains separately gated.
 - **FR-024**: Port pure AI adapter helpers for header sanitization, status cooldowns, daily budgets, and healthy rotation; live provider execution remains separately gated.
+- **FR-025**: Port pure bounded resend/repost queue and consume-once state helpers; durable file persistence remains separately gated.
 
 ## Success Criteria
 
 ### Measurable Outcomes
 
 - **SC-001**: `blood check` and `blood lint` pass.
-- **SC-002**: All current Blood tests pass with `blood test --engine native --offline` (87 tests).
+- **SC-002**: All current Blood tests pass with `blood test --engine native --offline` (89 tests).
 - **SC-003**: The existing Python regression suite passes, including offline Git/state-sync and AI/publishing/media/workflow adapter tests.
 - **SC-004**: The change is delivered through the existing focused draft pull request without merging PR #68.
 
