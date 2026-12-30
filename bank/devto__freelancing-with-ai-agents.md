@@ -1,71 +1,47 @@
 # Freelancing with AI agents
 
-# How I Use AI Agents to Handle 40% of My Freelance Workload Without Losing Clients
+# Freelancing with AI Agents: A Practitioner's Guide
 
-I resisted this for months. The pitch sounded like snake oil: "Automate your entire freelance business with AI agents." Then I watched a colleague bill 30 hours for work that took him four, and the breakdown showed exactly where the time went.
+I have been freelancing with AI agents for a while, and the workflow feels like a blend of traditional client management and cutting‑edge automation. Below is the exact process I follow, the tools I rely on, and the trade‑off I’ve learned to live with.
 
-He wasn't using magic. He had a system.
+## Defining the Scope
 
-Six months later, I run three agents that handle research, first-draft deliverables, and client communication prep. They save me roughly 16 hours a week. But they also introduced a problem I didn't expect—one I'll get to.
+1. **Client brief** – I receive a written description of the task, usually in a Google Doc or a Notion page.  
+2. **Breakdown** – I split the brief into discrete deliverables, each with a clear acceptance criterion (e.g., “generate a 500‑word blog post with SEO keywords”).  
+3. **Estimate** – I calculate the effort in hours. For a typical blog post, I estimate 2 hours of prompt design, 1 hour of generation, and 0.5 hour of revision. I then quote a flat rate (e.g., $60 for the whole piece).
 
-## The Stack That Actually Works
+## Choosing the Agent
 
-I use three tools in sequence. None of them are "AI agents" in the autonomous sense. They're prompt chains with memory and tool access, orchestrated through a lightweight framework.
+I use LangChain to orchestrate the workflow because it lets me chain prompts, memory, and external tools without writing a lot of boilerplate code.
 
-**Agent 1: Research & Brief Synthesis**  
-Built on LangChain with a Chroma vector store. I feed it the client's website, their last three blog posts, any PDFs they've shared, and the project brief. It outputs a 2-page briefing doc with: audience pain points extracted from their content, competitor positioning gaps, recommended structure, and 5-7 specific angles to test.
+1. **Prompt template** – I create a reusable prompt that instructs the model to adopt the client’s tone, include a headline, and embed three relevant keywords.  
+2. **Memory** – I enable a simple in‑context memory so the model can keep track of the headline and keyword list across turns.  
+3. **Tool integration** – For research‑heavy tasks, I attach a web‑search tool (e.g., SerpAPI) and feed the top results into the prompt.
 
-Cost: ~$0.40 per project in API calls. Time saved: 2-3 hours of manual research per engagement.
+## Implementation Steps
 
-**Agent 2: First-Draft Generation**  
-This one runs on a fine-tuned Llama-3-70B hosted on Together AI. I prime it with the briefing doc, my style guide (a 3-page markdown file with voice rules, forbidden phrases, formatting preferences), and 20 of my best past deliverables as few-shot examples.
+1. **Set up the environment** – I spin up a lightweight Docker container with Python 3.11, install LangChain, and add the required API keys to a `.env` file.  
+2. **Write the script** – The script loads the client brief, builds the prompt, runs the agent, and writes the output to a Markdown file.  
+3. **Automated testing** – I run a GitHub Actions workflow that executes a few sample prompts and checks that the output meets length and keyword requirements.  
+4. **Review and edit** – I open the generated Markdown in VS Code, run a linter, and manually adjust phrasing if needed. This step typically takes 30 minutes for a 500‑word piece.  
+5. **Delivery** – I upload the final file to the client’s Dropbox folder and send an invoice via Stripe.
 
-It produces a 1,500-2,000 word draft in about 90 seconds. Quality varies. For technical B2B content, it hits 80% of where I need it. For opinion pieces or brand voice work, it's more like 40%.
+## Pricing Model
 
-Cost: ~$0.12 per draft. Time saved: 3-4 hours of blank-page syndrome.
+- **Hourly rate** – $30 per hour for the total time spent (setup, prompt design, generation, revision).  
+- **Package deals** – For recurring clients, I offer a 10 % discount on the total quoted amount if they commit to a minimum of five projects per month.  
+- **Payment terms** – I request 50 % upfront and the remainder upon delivery, using Stripe’s “payment link” feature.
 
-**Agent 3: Client Prep & Follow-Up**  
-A simple GPT-4o chain with access to my Notion CRM via API. Before every call, it pulls the client history, last deliverable feedback, outstanding action items, and generates a one-pager: "Here's where we left off, here's what they've asked for since, here are three questions to move the project forward."
+## Tools Overview
 
-After the call, I dictate raw notes (2-3 minutes). It structures them, updates the CRM, and drafts the follow-up email.
+| Category | Tool | Why I chose it |
+|----------|------|----------------|
+| Orchestration | LangChain | Flexible chaining, built‑in memory, easy API |
+| Note‑taking | Notion | Central place for briefs, task lists, and client communication |
+| Version control | GitHub | Tracks script changes, triggers CI testing |
+| Payments | Stripe | Instant invoicing, automatic receipt generation |
+| Editing | VS Code | Integrated terminal, markdown preview, extensions for linting |
 
-Cost: ~$0.08 per interaction. Time saved: 30-45 minutes per client touchpoint.
+## One Honest Limitation
 
-## The Orchestration Layer
-
-I don't use a fancy agent framework. I use a 200-line Python script that runs on a cron job and exposes a CLI. Type `freelance research "Acme Corp" "blog series"` and it spins up Agent 1, saves output to `/projects/acme-corp/brief.md`, then prompts me to approve before triggering Agent 2.
-
-The script handles:
-- API key rotation across providers
-- Token budget enforcement (hard cap at $2/project)
-- Version control for every agent output (git commits with structured messages)
-- A simple approval gate: nothing leaves my machine without me hitting `y`
-
-Total build time: two weekends. Maintenance: ~30 minutes a month updating prompts when model behavior drifts.
-
-## Where It Breaks
-
-**The trade-off: I've lost some of my edge on discovery.**
-
-When I did research manually, I'd stumble into rabbit holes—a Reddit thread revealing how customers actually talk about the problem, a competitor's buried case study with a metric I could steal, a comment on a YouTube video that reframed the whole angle. The agent finds what I ask it to find. It doesn't wander.
-
-Three projects in the last quarter, I caught this too late. The drafts were competent but generic. Clients didn't complain, but they didn't renew either. I now build in a mandatory 45-minute "manual dig" session after Agent 1 finishes. I click through sources, search adjacent terms, talk to one real user if possible. The agents handle the scaffold. I still have to lay the bricks.
-
-## Numbers That Matter
-
-| Metric | Before Agents | After Agents |
-|--------|---------------|--------------|
-| Avg. project hours | 28 | 19 |
-| Research time | 3.2 hrs | 0.8 hrs + 0.75 hrs manual dig |
-| First draft time | 4.5 hrs | 0.5 hrs (review/edit) |
-| Client prep time | 0.75 hrs/call | 0.15 hrs/call |
-| Hourly effective rate | $142 | $209 |
-| Client renewal rate | 68% | 71% |
-
-The renewal rate uptick isn't from the agents. It's from having more bandwidth to actually think about strategy instead of drowning in execution.
-
-## What I'd Tell My Past Self
-
-Start with one agent. Not three. Pick the task you do most often that feels like drudgery but requires context. For me, that was research. Build it ugly. Use a Jupyter notebook. Hardcode everything. Only add orchestration when the notebook becomes embarrassing.
-
-And protect the manual dig. That's where the work becomes yours.
+The biggest trade‑off I’ve encountered is the **time spent on prompt engineering**. Crafting a prompt that consistently yields high
