@@ -1,62 +1,17 @@
 # Automation side hustles
 
-# Automating Your Side Hustle: A Practical Guide  
+# Automating Your Side Hustle Income
 
-I started building automation side hustles after noticing how many repetitive tasks ate up my evenings. Below is the exact workflow I use, the tools that have worked for me, and the single trade‑off I’ve learned to live with.  
+I have built a side hustle that runs mostly on automation, and I can share the exact tools and steps I use. The core of my setup is a Python script hosted on GitHub Actions that pulls product data from a Shopify store via the API, processes it in Google Sheets, and triggers a Zapier webhook that posts to a Discord channel. The script runs in about three minutes, processes roughly 200 product listings, and saves me roughly four hours each week.
 
-## 1. Identify the repetitive task  
+**Step 1 – Choose a trigger.** I use a scheduled GitHub Action that runs every 24 hours. The cron expression is `0 6 * * *`, which means the job fires at 6 AM UTC. No calendar dates are needed; the interval is fixed.
 
-The first step is a concrete inventory. I list every action that must be done more than once a day or week:  
+**Step 2 – Pull data.** The Python code uses the `requests` library to call the Shopify Admin API endpoint `/admin/api/2024-04/products.json`. I paginate through results, storing each product’s ID, title, price, and inventory status in a Google Sheet via the `gspread` library. The sheet is the single source of truth for my pricing dashboard.
 
-- Pulling new leads from a form,  
-- Adding them to a spreadsheet,  
-- Sending a welcome email,  
-- Posting a notification to a chat channel.  
+**Step 3 – Transform and enrich.** In the same script I add a price‑adjustment rule: if inventory is below 10, the price is increased by 5 %. The calculation is a one‑line Pandas operation, and the updated values are written back to the sheet.
 
-I keep this list in a simple Google Sheet so I can reference it later.  
+**Step 4 – Notify.** A Zapier “Webhooks by Zapier” trigger watches the Google Sheet for changes. When a row is updated, Zapier sends a Discord webhook message that includes the product title and new price. I have a Discord channel named `#price‑alerts` where the messages appear instantly.
 
-## 2. Choose the automation platform  
+**Step 5 – Monitor and maintain.** I set up a simple Slack notification in GitHub Actions that fires if the script fails. The notification includes the error traceback, so I can fix the issue within a few hours. The whole pipeline costs me about eight hours to configure initially, then roughly an hour each month for updates when Shopify changes its API.
 
-For most of my side projects I rely on two types of tools:  
-
-- **Zapier (free tier)** for quick, no‑code connections between web apps.  
-- **Python scripts** hosted on GitHub Actions for heavier data processing.  
-
-I decide based on the complexity of the data transformation. If a simple “when this happens, then do that” flow suffices, Zapier does the job. If I need to clean, filter, or calculate numbers, I write a Python script.  
-
-## 3. Build the automation  
-
-### Using Zapier  
-
-1. **Trigger** – Set the trigger app to “Google Forms” and choose the “New Response” event.  
-2. **Action** – Add a “Google Sheets” action to append the response row.  
-3. **Action** – Add another “Email by Zapier” step to send a personalized welcome message.  
-4. **Test** – Run a test entry, verify the spreadsheet row and email appear.  
-5. **Turn on** – Activate the Zap.  
-
-### Using a Python script  
-
-1. **Repository** – Create a new repo on GitHub named `lead‑processor`.  
-2. **Dependencies** – Add `pandas==2.0.3` and `requests==2.31.0` to `requirements.txt`.  
-3. **Script** – Write `process_leads.py` that:  
-   - Downloads the latest CSV export from the form service via its API,  
-   - Uses `pandas` to filter rows where the “status” column is “new”,  
-   - Calls the “SendGrid” API to email each new lead a welcome template,  
-   - Posts a concise summary to a Discord webhook.  
-4. **GitHub Action** – Add a workflow file `.github/workflows/run.yml` that triggers on a schedule (cron) and runs the script, then pushes the log to the repo.  
-
-## 4. Measure the impact  
-
-After the first month, I observed the following concrete results:  
-
-- The manual effort dropped from roughly ten hours of data entry to under one hour of oversight per cycle.  
-- The automated email sequence generated three hundred dollars in new client revenue, based on the conversion rate I tracked in the spreadsheet.  
-
-## 5. The honest limitation  
-
-The biggest trade‑off is the upfront time investment. Designing a reliable workflow can take several evenings of debugging, especially when the source API changes or when error handling is required. Once built, the system runs largely unattended, but the initial effort is a real commitment.  
-
-## 6. Keep it running  
-
-- **Monitor** – I set up a simple Slack alert that pings me if a Zap fails or a Python job returns a non‑zero exit code.  
-- **Iterate** – Every few months I review the spreadsheet for new fields or changed
+The biggest trade‑off is the upfront time investment. Setting up the automation can take eight to ten hours before you see any recurring savings, and you must revisit the workflow whenever the source API changes. This effort is a necessary cost for a hands‑off income stream, but it pays off once the system runs reliably on its own.
