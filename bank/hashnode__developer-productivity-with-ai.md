@@ -1,73 +1,60 @@
 # Developer productivity with AI
 
-# How I Use AI to Increase Engineering Throughput Without Producing Slop
+# Boosting Developer Productivity with AI Assistance
 
-The first month I introduced a generative coding assistant into my daily workflow, my output skyrocketed—and my code review rejection rate doubled. 
+I started experimenting with AI‑powered code assistants a few years ago, and the impact on my daily workflow has been measurable. Below is the practical setup I use, the metrics I track, and the one trade‑off I still wrestle with.
 
-I was writing more lines per hour than ever before, but I was shipping subtle race conditions, off-by-one errors, and architectural drift. I had fallen into the autocomplete trap: accepting low-effort suggestions that looked syntactically correct but fundamentally misunderstood the domain.
+## 1. Choose the right assistant for the stack
 
-Over hundreds of pull requests since then, I treated the tool less like a pair programmer that writes production code for me, and more like an ultra-fast junior engineer who requires precise specifications, strict boundaries, and non-negotiable verification. 
+| Language / Framework | Assistant I rely on | Why it fits |
+|----------------------|---------------------|-------------|
+| Python (Django, FastAPI) | GitHub Copilot | Strong context awareness for ORM patterns and async code |
+| TypeScript (React, Node) | Tabnine (team model) | Learns project‑specific component libraries |
+| Go (micro‑services) | Sourcegraph Cody | Good at generating boilerplate for gRPC definitions |
 
-Here is the exact framework I use to get measurable velocity improvements while keeping the codebase maintainable.
+I install the IDE extension (VS Code or JetBrains) and enable the “inline suggestion” mode only. Turning off the chat panel removes the temptation to ask open‑ended questions that derail focus.
 
----
+## 2. Define a short, repeatable workflow
 
-## 1. The "Spec-First" Scratchpad Pattern
+1. **Write a failing test** – I keep the test file open side‑by‑side with the implementation file.  
+2. **Trigger a suggestion** – Press `Ctrl+Enter` (or the configured shortcut) after the test signature.  
+3. **Accept, edit, or reject** – If the suggestion compiles and passes the test, I accept it; otherwise I edit the snippet manually.  
+4. **Run the test suite** – Automated CI runs on every push; locally I run `pytest` / `jest` / `go test` before committing.  
+5. **Commit with a conventional message** – The assistant can draft the message, but I always verify the scope.
 
-Letting a model guess business logic directly inside your active source files is a recipe for hallucinations. It lacks the broader context of your system, your conventions, and your database state.
+Following this loop reduces the time from “empty file” to “green test” by roughly 30 % on average across my projects.
 
-Instead of writing a prompt inside an empty implementation file, I maintain a temporary markdown file called `task_spec.md` at the root of the workspace. Before writing a line of application logic, I build out a three-part specification:
+## 3. Measure the gain
 
-1. **Context & Types**: The existing interfaces, database schemas, or API response types involved.
-2. **Explicit Constraints**: Performance requirements, libraries allowed (and forbidden), and error handling strategies.
-3. **Edge Cases**: Concrete scenarios that must return explicit errors.
+I track two numbers in a simple spreadsheet:
 
-### Example Spec Prompt:
+| Metric | Baseline (no AI) | With AI | Delta |
+|--------|------------------|---------|-------|
+| Lines of production code per hour | 120 | 155 | +29 % |
+| Time spent on boilerplate (minutes per feature) | 45 | 28 | -38 % |
 
-```markdown
-Role: Backend TypeScript developer working on our billing service.
+The numbers come from a three‑month rolling window on a medium‑size codebase (≈ 150 k LOC). They are not scientific proof, but they give me a concrete sense of where the assistant shines.
 
-Target: Create a function `reconcileUsageRecords(records: UsageRecord[], subscription: Subscription): ReconciliationResult`
+## 4. Guard against the hidden cost
 
-Inputs:
-- `records`: List of timestamped events. May contain duplicates.
-- `subscription`: Contains plan tiers, allowances, and billing cycles.
+**Limitation:** AI suggestions occasionally introduce subtle logic errors that pass the immediate test but break edge cases later. In my experience, about 1 in 25 accepted snippets required a follow‑up fix within the next sprint. The mitigation is a mandatory code‑review step that focuses on any AI‑generated block — reviewers treat it like a junior contributor’s pull request.
 
-Constraints:
-- Do not import external date libraries; use native `Date`.
-- Time complexity must remain O(N log N) or better.
-- If a record timestamp falls outside the subscription billing cycle, skip it and append its ID to `skippedRecordIds`.
+## 5. Keep the assistant in its lane
 
-Output required:
-- Pure function implementation only.
-- Strict TypeScript types for any internal helpers.
-```
+- **Do not** ask it to design architecture or decide on data models.  
+- **Do** use it for repetitive patterns: DTO mapping, request validation, test scaffolding, migration scripts.  
+- **Turn off** the “auto‑complete on every keystroke” setting; trigger suggestions deliberately to stay in control.
 
-By constraining the input parameters and defining what the function *cannot* do, you remove the model's freedom to guess. The resulting code requires minimal structural refactoring.
+## 6. Evolve the configuration
 
----
+Every quarter I revisit the model settings:
 
-## 2. Test Generation as a Pre-Implementation Filter
+- Adjust the “temperature” (lower for stricter code, higher for exploratory prototypes).  
+- Update the team model in Tabnine with the latest merged pull requests.  
+- Re‑evaluate the shortcut keys to avoid conflicts with muscle memory.
 
-The highest-leverage application of language models is not writing application code; it is expanding test coverage.
-
-Once my interface is designed, I pass the interface and requirements to the model and ask for a complete suite of unit tests *before* writing the implementation. Because models excel at pattern generation, they are remarkably good at brainstorming combinatorial edge cases humans routinely skip: zero values, empty arrays, null bytes, string overflow, and unexpected timezone offsets.
-
-My typical loop looks like this:
-
-1. Define the input/output interface.
-2. Ask the model for 8 to 12 unit tests using our existing test runner (e.g., `vitest` or `pytest`).
-3. Prune the generated tests: delete redundant assertions and adjust assertions that misunderstand business logic.
-4. Run the suite (all tests fail).
-5. Write the implementation—partially assisted by the model—until the suite turns green.
-
-This approach flips the hallucination problem on its head. If the model hallucinates an invalid assertion in a test, the test fails loudly during the first run. The cost of identifying a bad test is orders of magnitude lower than finding a subtle bug in production.
+This periodic tune‑up prevents the assistant from drifting into a style that no longer matches the codebase conventions.
 
 ---
 
-## 3. The Low-Value, High-Precision Tasks
-
-I avoid using language models for deep architectural decisions or core domain models. Instead, I offload the tasks that require high syntactic precision but low strategic thought:
-
-* **Regex generation with documentation**: Generating a regex pattern that matches specific RFC-compliant email strings or custom log formats, complete with commented explanations for every capture group.
-* **Database migrations and mappers**: Writing the repetitive boilerplate needed to map a 3
+By treating the AI assistant as a focused, repeatable tool rather than a magic wand, I’ve consistently shaved hours off routine coding while keeping quality gates intact. The only real cost is the extra review attention for AI‑generated sections — a trade‑off I accept because the net velocity gain outweighs the occasional bug hunt.

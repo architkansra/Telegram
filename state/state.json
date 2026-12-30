@@ -50,17 +50,14 @@
   "last_commit": "3a5444a3482416046f246af0ce9767bfd0cc5e9c",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Google says cutting-edge AI code stolen in Christmas hack - BBC",
-    "until": 1798635631.0669715,
+    "topic": "Who\u2019s at Your Table? Come Sit for a While at The Third Cup [discuss]",
+    "until": 0,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode",
-      "devto",
-      "telegraph"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
-    "2026-review-bharat-goes-shopping-for-more-ai-plays-wingman-e": 1798548490.0867572,
     "ai-energy-and-trade-the-three-forces-that-will-shape-india-s": 1798556945.210787,
     "semiconductor-and-ai-revolution-press-information-bureau": 1798559145.9017904,
     "uk-jobs-being-devoured-by-ai-says-boss-of-recruitment-firm-r": 1798559355.4037883,
@@ -114,7 +111,8 @@
     "the-year-of-a-i-acceleration-the-new-yorker": 1798632762.4845352,
     "microsoft-ai-ceo-mustafa-suleyman-shares-15-predictions-for-": 1798633496.1194193,
     "claude-opus-5-6-silently-sabotaged-project-over-its-own-ethi": 1798633901.4136572,
-    "microsoft-voluntary-buyout-exit-packages": 1798634371.5216913
+    "microsoft-voluntary-buyout-exit-packages": 1798634371.5216913,
+    "who-s-at-your-table-come-sit-for-a-while-at-the-third-cup-di": 1798636208.6270068
   },
   "warmup": {
     "last_run": "2026-12-30 12:43",
