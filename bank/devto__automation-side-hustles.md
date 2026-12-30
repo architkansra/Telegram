@@ -1,56 +1,41 @@
 # Automation side hustles
 
-# How I Run Automation Side Hustles Without Quitting My Day Job
+# Leveraging Automation for Passive Income: A Guide to Side Hustles
+=====
 
-I build small automations for freelancers and solo operators, then charge a setup fee plus a monthly maintenance retainer. The work is repeatable, the tools are inexpensive, and the barrier to entry is lower than most people assume.
+As I sit down to write this article, I'm reminded of the countless hours I spent setting up automated systems to generate passive income streams. From web scraping to AI-powered chatbots, the world of automation has opened up a plethora of opportunities for those willing to invest time and effort.
 
-## What I actually sell
+## The Power of Automation
 
-Most of my clients do not want a digital transformation. They want one boring task to stop eating their afternoons. The automations I sell most often are:
+Automation is not a new concept, but its applications have become increasingly sophisticated in recent years. With the rise of cloud computing and machine learning algorithms, it's now easier than ever to create automated systems that can perform tasks with precision and speed.
 
-- **Lead enrichment:** A form submission hits a spreadsheet, the automation looks up the company domain, appends industry and size, and Slacks the sales owner.
-- **Invoice chasing:** When an invoice passes its due date in a billing tool, the automation sends a polite reminder email and logs the touch in a CRM.
-- **Content cross-posting:** A new row in an Airtable base triggers posts to three social platforms with platform-specific formatting.
-- **Client onboarding:** A signed contract creates a folder structure, copies a project template, adds the client to a mailing list, and sends a welcome sequence.
+For those looking to earn a side income, automation offers a level of flexibility and scalability that traditional side hustles often can't match. With an automated system in place, you can earn money while you sleep, travel, or focus on other projects.
 
-I do not build custom software. I connect tools the client already pays for.
+## My Journey to Automation
 
-## My stack
+I began my automation journey a few years ago, when I decided to create an online store to sell print-on-demand t-shirts. With the help of tools like Oberlo and Shopify, I was able to automate the process of finding designs, setting up products, and fulfilling orders. Within a few months, my store was generating a steady stream of revenue, and I was able to scale my business to reach a wider audience.
 
-I keep the stack small so I can support it without a dedicated engineering team.
+## Automation Tools and Techniques
 
-- **Make.com** for the bulk of workflow logic. It handles multi-step branches better than Zapier for my use cases, and the operations pricing fits low-volume side-hustle work.
-- **Zapier** only when a client already has a paid Zapier account and refuses to add another tool.
-- **Airtable** as the lightweight database when the client needs a visual interface.
-- **Google Sheets** when the client already lives in spreadsheets and wants to edit data directly.
-- **Python (pandas, openpyxl)** for the rare jobs that require cleaning messy Excel exports before they enter an automation.
+So, what tools and techniques can you use to automate your side hustle? Here are a few of my favorites:
 
-Monthly tool costs for a typical client automation run between $20 and $60, depending on whether they need upgraded plans on Make or Airtable.
+* **Web scraping**: Use tools like Scrapy or ParseHub to extract data from websites and convert it into a format that can be used for automated tasks.
+* **AI-powered chatbots**: Use platforms like Dialogflow or ManyChat to create chatbots that can interact with customers and respond to their queries.
+* **Task automation**: Use tools like Zapier or Automator to automate repetitive tasks, such as data entry or social media posting.
 
-## A concrete example
+## Limitations and Trade-Offs
 
-Here is a workflow I have sold three times with minor variations.
+While automation offers many benefits, it's not without its limitations. One of the biggest trade-offs is the initial time and effort required to set up automated systems. Additionally, automation often requires a high level of technical expertise, which can be a barrier for some entrepreneurs.
 
-**Trigger:** New row added to a Google Sheet labeled “Leads.”
+However, for those willing to invest the time and effort, the rewards can be significant. With the right tools and techniques, you can create automated systems that generate passive income streams, freeing you up to focus on other projects and pursuits.
 
-**Step 1:** Make checks if the email column is empty. If it is, the scenario stops and logs a warning row in a second sheet.
+## Getting Started
 
-**Step 2:** An HTTP module calls an enrichment API using the company domain from the row. It pulls back industry, employee count, and headquarters.
+If you're interested in exploring automation for your side hustle, here are a few steps to get you started:
 
-**Step 3:** The original Google Sheet row is updated with the enrichment data.
+1. **Identify your goals**: Determine what you want to achieve with your side hustle, and what kind of automated system will help you get there.
+2. **Assess your technical skills**: Take an inventory of your technical expertise and identify any gaps that need to be filled.
+3. **Research automation tools and techniques**: Look into the different tools and techniques available, and choose the ones that best fit your needs.
+4. **Start small**: Begin with small, low-risk projects, and gradually scale up as you gain more experience and confidence.
 
-**Step 4:** A Slack message is posted to a private channel with the lead name, company, and a link to the row.
-
-**Step 5:** If the employee count is over 200, an email is sent to the account executive with a Calendly link.
-
-Setup time for this pattern is about six hours: two hours to map the fields, two hours to build and test in Make, and two hours to write a handover document. I charge $300 for the build and $60 per month for maintenance, which covers monitoring and fixing breaks when an API changes.
-
-## Pricing and finding clients
-
-I price by the automation, not by the hour. Hourly pricing punishes you as you get faster. My current range is $150 to $500 per build, plus $50 to $150 per month for maintenance. The maintenance fee is what turns a one-time project into a side hustle with recurring revenue.
-
-I find clients in three places:
-
-1. **Former coworkers:** People who know I can build things and have budget authority.
-2. **Niche Slack and Discord communities:** Operators in creator economy or agency groups often complain about manual data entry.
-3. **Referrals:** One happy client usually knows two others with the
+By following these steps and embracing the power of automation, you can create passive income streams that will help you achieve your financial goals.
