@@ -1,46 +1,56 @@
 # Automation side hustles
 
-# How I Run a Small Automation Side Hustle Without Burning Out
+# How I Run Automation Side Hustles Without Quitting My Day Job
 
-I started this side hustle by charging $150 to connect a Typeform to a Google Sheet and send a Slack message. That first build took me three hours. I now charge between $300 and $900 per setup, plus a $50 to $150 monthly maintenance fee, and I cap my client list at twelve active accounts.
+I build small automations for freelancers and solo operators, then charge a setup fee plus a monthly maintenance retainer. The work is repeatable, the tools are inexpensive, and the barrier to entry is lower than most people assume.
 
-Here is how the business actually works, what I charge, and where it breaks down.
+## What I actually sell
 
-## What I sell
+Most of my clients do not want a digital transformation. They want one boring task to stop eating their afternoons. The automations I sell most often are:
 
-Most small businesses have one process that someone copies and pastes between two apps every morning. It is usually not exciting. Common examples:
+- **Lead enrichment:** A form submission hits a spreadsheet, the automation looks up the company domain, appends industry and size, and Slacks the sales owner.
+- **Invoice chasing:** When an invoice passes its due date in a billing tool, the automation sends a polite reminder email and logs the touch in a CRM.
+- **Content cross-posting:** A new row in an Airtable base triggers posts to three social platforms with platform-specific formatting.
+- **Client onboarding:** A signed contract creates a folder structure, copies a project template, adds the client to a mailing list, and sends a welcome sequence.
 
-- New website form submissions need to be added to a CRM, logged in a spreadsheet, and announced in a Slack channel.
-- Invoices from a vendor inbox need to be renamed, uploaded to cloud storage, and entered into accounting software.
-- E-commerce orders need to be checked against inventory, then the customer gets a shipping update and the warehouse gets a pick list.
-
-I do not build custom software. I connect tools that already exist using no-code automation platforms. The value is not in the code; it is in knowing which tools to connect and how to handle the edge cases that break the flow.
+I do not build custom software. I connect tools the client already pays for.
 
 ## My stack
 
-I keep the tool list short so I am not supporting five different ecosystems.
+I keep the stack small so I can support it without a dedicated engineering team.
 
-- **Make.com** for the bulk of multi-step workflows. It handles complex logic better than Zapier for my use cases, and the operations pricing fits smaller clients.
-- **Zapier** only when a client already pays for it and needs a single two-app connection.
-- **Airtable** as a lightweight database when the client needs more structure than a spreadsheet but less than a SQL database.
-- **Google Sheets** for clients who want to see and edit the data themselves.
-- **Gmail, Slack, QuickBooks Online, Stripe, and Typeform** as the most common triggers and destinations.
+- **Make.com** for the bulk of workflow logic. It handles multi-step branches better than Zapier for my use cases, and the operations pricing fits low-volume side-hustle work.
+- **Zapier** only when a client already has a paid Zapier account and refuses to add another tool.
+- **Airtable** as the lightweight database when the client needs a visual interface.
+- **Google Sheets** when the client already lives in spreadsheets and wants to edit data directly.
+- **Python (pandas, openpyxl)** for the rare jobs that require cleaning messy Excel exports before they enter an automation.
 
-I rarely write custom code. If a workflow needs something Make cannot do, I use a small Python script hosted on a $5-per-month VPS, but I try to avoid that because it adds maintenance I do not want.
+Monthly tool costs for a typical client automation run between $20 and $60, depending on whether they need upgraded plans on Make or Airtable.
 
-## Pricing and packaging
+## A concrete example
 
-I sell in two parts: a setup fee and a retainer.
+Here is a workflow I have sold three times with minor variations.
 
-- **Setup fee:** $300 for a simple two-step workflow (for example, form submission to spreadsheet). $600 to $900 for a four- to six-step workflow with conditional logic, error handling, and a client handoff document.
-- **Monthly retainer:** $50 to $150 depending on how many tasks run per month and how quickly I need to respond to breakages. This covers monitoring, fixing broken connections when an app updates its API, and minor tweaks.
+**Trigger:** New row added to a Google Sheet labeled “Leads.”
 
-I do not offer unlimited support. The retainer includes one workflow and up to two change requests per month. Anything beyond that is billed at $75 per hour.
+**Step 1:** Make checks if the email column is empty. If it is, the scenario stops and logs a warning row in a second sheet.
 
-## A typical build, step by step
+**Step 2:** An HTTP module calls an enrichment API using the company domain from the row. It pulls back industry, employee count, and headquarters.
 
-1. **Discovery call.** I ask the client to record a five-minute Loom video showing me the manual process they want to automate. I watch it once and map the steps on paper.
-2. **Data inventory.** I list every field that moves between apps. If the client says "customer name," I confirm exactly where it lives in the source app and where it must land in the destination app.
-3. **Build in Make.** I create a scenario with dummy data. I test it with at least five variations, including missing fields and duplicate entries.
-4. **Error handling.** I add a route that sends me an email if a module fails. I do not let failures go silent.
-5. **Client handoff.** I record a five-minute screen recording showing them how to turn the scenario on and off, where to find the logs, and what
+**Step 3:** The original Google Sheet row is updated with the enrichment data.
+
+**Step 4:** A Slack message is posted to a private channel with the lead name, company, and a link to the row.
+
+**Step 5:** If the employee count is over 200, an email is sent to the account executive with a Calendly link.
+
+Setup time for this pattern is about six hours: two hours to map the fields, two hours to build and test in Make, and two hours to write a handover document. I charge $300 for the build and $60 per month for maintenance, which covers monitoring and fixing breaks when an API changes.
+
+## Pricing and finding clients
+
+I price by the automation, not by the hour. Hourly pricing punishes you as you get faster. My current range is $150 to $500 per build, plus $50 to $150 per month for maintenance. The maintenance fee is what turns a one-time project into a side hustle with recurring revenue.
+
+I find clients in three places:
+
+1. **Former coworkers:** People who know I can build things and have budget authority.
+2. **Niche Slack and Discord communities:** Operators in creator economy or agency groups often complain about manual data entry.
+3. **Referrals:** One happy client usually knows two others with the
