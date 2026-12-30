@@ -2,48 +2,30 @@
 
 # Automation Side Hustles
 
-I built my first side hustle by creating a Python scraper that collected pricing data from niche e‑commerce sites and delivered alerts to a private Slack channel. The workflow is repeatable, requires modest upfront investment, and can be scaled without a full‑time commitment.
+I built a side hustle that runs a Python price‑monitoring script on a cheap cloud server, scrapes product listings, stores the data in a Google Sheet, and sends alerts to a Telegram channel. I charge a small monthly fee to subscribers who want real‑time price change notifications. Below is the exact workflow I followed, the tools I used, the numbers I tracked, and the honest limitation that comes with this model.
 
-## Step 1: Choose a data‑rich niche
-I targeted small‑business owners who needed real‑time price comparisons for their products. Using a list of 150 supplier URLs, I identified price fields that updated daily, giving a clear value proposition: “Never miss a price drop again.”
+## The Core Idea
+Create an automated service that continuously watches a list of product URLs on a marketplace, detects price changes, and notifies paying users via a messaging app. The service runs without manual intervention, so the time investment is limited to initial setup and occasional maintenance.
 
-## Step 2: Build the scraper
-- **Language:** Python 3.11  
-- **Libraries:** `requests`, `BeautifulSoup4`, `Selenium` (for JavaScript‑heavy pages)  
-- **Hosting:** A $5/month DigitalOcean droplet running Ubuntu 22.04  
-- **Schedule:** A cron job executes the script at 02:00 UTC every day, ensuring fresh data without manual intervention.
+## Tools and Services
+- **Programming language:** Python 3.9  
+- **Web‑scraping library:** BeautifulSoup 4.12 (for static pages) and Scrapy 2.11 (for more complex sites)  
+- **Cloud host:** DigitalOcean Droplet, $5 USD per month, 1 CPU, 1 GB RAM, Ubuntu 22.04 LTS  
+- **Task scheduler:** cron (installed on the droplet) – runs the script at 02:00 UTC each day  
+- **Data storage:** Google Sheets API (using gspread) – writes price rows to a dedicated sheet  
+- **Notification channel:** Telegram Bot API – sends a message when a price moves more than 5 %  
+- **Payment processing:** Stripe (subscription product, $10 USD per month) – linked to the Telegram channel via a webhook  
+- **Version control:** GitHub repository (private) – tracks script changes and provides a simple rollback point  
 
-The script parses each page, extracts the product name, current price, and timestamp, then writes the results to a CSV file stored on the droplet.
-
-## Step 3: Automate distribution
-I connected the CSV to a Make (Integromat) scenario that:
-1. Reads the new rows,
-2. Formats a concise Slack message,
-3. Posts the message to a private channel where subscribers receive alerts.
-
-Make’s visual workflow lets me adjust filters (e.g., only notify when price drops ≥ 10 %) without touching code.
-
-## Step 4: Monetize the service
-- **Subscription model:** $15 per month per subscriber, offering unlimited alerts for up to 10 products.
-- **Initial uptake:** 8 subscribers in the first month, generating $120 monthly revenue.
-- **Scaling:** Adding 4 more subscribers raised monthly income to $240, while the operational cost remained $5 for the server and $10 for Make’s free tier (upgraded to $20 after 500 operations).
-
-## Concrete numbers & tools summary
-| Item                     | Cost (per month) | Output / Revenue |
-|--------------------------|------------------|------------------|
-| DigitalOcean droplet     | $5               | –                |
-| Make (Integromat)        | $20 (after 500 ops) | –            |
-| Domain (optional)        | $1               | –                |
-| **Total expense**        | **$26**          | –                |
-| **Monthly revenue**      | –                | $240 (16 subscribers) |
-| **Net profit**           | –                | **$214** |
-
-## One honest limitation
-The biggest trade‑off is maintenance. When a supplier redesigns their site, the XPath selectors in the scraper break, requiring me to spend 2–4 hours updating the script. This intermittent upkeep can temporarily halt alerts, affecting subscriber trust.
-
-## Why it works as a side hustle
-- **Low time commitment:** After the initial setup, I spend roughly 2 hours per week monitoring logs and handling minor fixes.
-- **Scalable demand:** More niches (e.g., stock inventory levels, domain renewal dates) can be added with the same codebase.
-- **Minimal customer support:** Alerts are automated, and subscribers only need to manage their subscription.
-
-If you have a niche where data changes regularly and you can deliver timely insights, building a lightweight scraper paired with an automation platform can create a reliable side income stream. The key is to keep the code simple, host it cheaply, and stay vigilant for site changes that require quick updates.
+## Step‑by‑Step Build Process
+1. **Select a niche** – I chose “home‑goods” products on a popular e‑commerce site because the pages load quickly and the price element has a consistent class name.  
+2. **Provision the server** – launched a $5 droplet, added my SSH key, and installed Python, pip, and git.  
+3. **Write the scraper** – created a Python file `price_watcher.py`. The script:  
+   - Loads a list of URLs from a local text file (`urls.txt`).  
+   - Requests each page, parses the price with BeautifulSoup, and converts it to a float.  
+   - Compares the new price with the previous value stored in a local CSV (`price_log.csv`).  
+   - If the price differs by more than 5 %, it appends a new row to `price_log.csv` and triggers the Telegram webhook.  
+4. **Set up Google Sheets** – enabled the Google Cloud project, downloaded the service‑account JSON, installed `gspread` and `oauth2client`, and wrote a small function that appends the new price row to a sheet named “Price Alerts”.  
+5. **Configure the Telegram bot** – created a bot via BotFather, obtained the token, and added the bot to a private channel where subscribers receive alerts. The webhook function posts a concise message: “📉 {product_name} dropped from ${old_price} to ${new_price}.”  
+6. **Implement Stripe subscription** – created a Stripe product “Price Alert Subscription”, set the price to $10 USD per month, and generated a webhook endpoint on the droplet (using Flask) that verifies the signature and records the subscriber’s Telegram user ID in a `subscribers.csv` file.  
+7. **Schedule the daily run** – added a cron entry: `0 2 * * * /usr/bin/python3
