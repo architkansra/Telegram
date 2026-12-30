@@ -1,91 +1,76 @@
 # Automation side hustles
 
-# How I Built a Consistent Automation Side Hustle With No‑Code Tools  
+# How I Built a $400/Month Automation Side Hustle With No Audience
 
-I started looking for a way to turn the repetitive tasks I already do for clients into a product I could sell repeatedly. The goal was simple: create a system that runs on its own, requires only a few hours of upkeep each month, and brings in a reliable income stream. Below is the exact path I took, the tools I chose, the numbers that matter, and the one trade‑off I still live with.
+I didn't start with a newsletter or a Twitter following. I started with a spreadsheet, a Zapier account, and a client who refused to manually copy form submissions into their CRM ever again.
 
----
+That was the seed. What grew from it is a small but consistent side income I've maintained for roughly two years: about $400 a month across five clients, roughly six hours of work per month once the builds were done. This article is the playbook I wish I'd had on day one.
 
-## 1. Pick a repeatable problem you already solve  
+## What "automation side hustle" actually means
 
-**My trigger:** Every week I received a CSV export from a client’s CRM, cleaned the data in Excel, and uploaded the cleaned file to their email marketing platform.  
-**Why it worked:** The same three‑step flow appeared for five different clients, each paying $300‑$500 per month for the manual work.
+Let me be specific, because the term gets abused. I'm not talking about faceless YouTube channels or "automated dropshipping." I'm talking about building small, boring automations for small businesses and solopreneurs who are drowning in manual data entry.
 
-**Action step:** Write down every manual workflow you perform for at least two clients. Look for a pattern of *input → transform → output* that can be expressed as a series of API calls or file moves.
+A typical engagement: a real estate agent collects leads through a website form, then manually types them into a spreadsheet, then manually texts each one. I build a workflow that does all three steps in under a second. I charge $150 to build it and $20/month to maintain and monitor it.
 
----
+Five of those clients, and you're at $400/month in recurring revenue with about six hours of monthly touch time.
 
-## 2. Choose a no‑code automation platform  
+## The tech stack that actually works
 
-| Platform | Monthly cost (USD) | Free tier limits | Why I picked it |
-|----------|-------------------|------------------|-----------------|
-| **Zapier** | $29 (Starter) | 100 tasks/mo | Largest app directory, easy UI |
-| **Make (formerly Integromat)** | $9 (Core) | 1,000 operations/mo | Visual scenario builder, cheaper at scale |
-| **n8n (self‑hosted)** | $0 (host on $5 VPS) | Unlimited | Full control, no per‑task fees |
+After trying too many tools, here's what I settled on:
 
-I started on **Make** because the visual scenario editor let me prototype in under an hour and the $9 plan covered the volume I needed (≈2,500 operations/month). When the volume grew, I migrated the heavy‑lifting scenarios to a self‑hosted **n8n** instance on a $5 DigitalOcean droplet, eliminating per‑task fees entirely.
+- **n8n** (self-hosted on a $5/month DigitalOcean droplet) for workflows where clients don't need a GUI and I want unlimited executions.
+- **Zapier** for clients who want to see and tweak their own automations. The 750-tasks-per-month tier covers most small clients.
+- **Make** (formerly Integromat) when I need complex branching logic or scenario scheduling.
+- **Airtable** as the default "database" for clients who outgrow Google Sheets.
+- **Twilio** for SMS, **Resend** for transactional email, **OpenAI API** for the occasional classification or summarization step.
 
-**Action step:** Sign up for the free tier of two platforms, build a 5‑step test scenario (e.g., “Google Sheets → Filter → SendGrid”), and compare latency and error handling. Choose the one that feels most stable for your specific apps.
+I charge more when a client wants me to self-host. The $5 droplet becomes a $15/month line item I pass through.
 
----
+## How I find clients (the unglamorous truth)
 
-## 3. Build the core workflow  
+No cold email sequences. No LinkedIn outreach campaigns. Two methods, in order of effectiveness:
 
-**Scenario outline (Make example)**  
+**1. Local Facebook groups.** I searched for "small business owners [city name]" and found three active groups. I didn't pitch. I posted a short video showing me automate a Google Form → Slack notification → Google Sheet append in 45 seconds. Three DMs in 24 hours. Two became paying clients.
 
-1. **Watch folder** – Trigger when a new CSV lands in a shared Google Drive folder.  
-2. **Parse CSV** – Use the built‑in CSV parser to turn rows into bundles.  
-3. **Filter / enrich** – Apply a JavaScript snippet that removes duplicates, adds a “source” tag, and looks up a custom field via an internal API.  
-4. **Batch upload** – Send cleaned bundles to the client’s SendGrid list using the “Add contacts” action (batch size 500).  
-5. **Notify** – Post a summary to a private Slack channel (rows processed, errors, timestamp).
+**2. Upwork, filtered aggressively.** I only bid on jobs with words like "repetitive," "manual," "copy paste," or "every day I have to." I price slightly above the median bid and include a 90-second Loom showing exactly how I'd build it. My conversion rate on those specific bids is around 35%, versus maybe 8% on generic automation jobs.
 
-**Time to first working version:** 3 hours (including reading the API docs for SendGrid).  
-**Iterations:** 2 more hours to add retry logic and a dead‑letter Google Sheet for failed rows.
+## The pricing model I landed on
 
-**Action step:** Replicate the outline above with your own apps. Keep each step atomic; that makes debugging and later scaling trivial.
+After undercharging for months, I use this structure now:
 
----
+- **Discovery call:** free, 20 minutes, no exceptions.
+- **Build fee:** $100–$300 flat, depending on complexity. Never hourly. Hourly punishes me for being fast.
+- **Monthly maintenance:** $15–$30/month per workflow, includes monitoring, error handling, and one small change request per month.
+- **Change requests beyond the included one:** $25 each, batched.
 
-## 4. Package the automation as a service  
+The monthly retainer is the whole game. Builds are one-time money. Retainers compound.
 
-| Package | What the client gets | Price (USD/mo) | My effort |
-|---------|----------------------|----------------|-----------|
-| **Basic** | One source → one destination, up to 5 k rows | $150 | 15 min monitoring |
-| **Pro** | Up to 3 sources, custom enrichment, Slack alerts | $350 | 30 min monitoring |
-| **Enterprise** | Dedicated n8n instance, SLA, custom webhooks | $800 | 1 hr monitoring + quarterly review |
+## A real workflow I built (numbers included)
 
-I listed the packages on my personal site and on Upwork/Fiverr as “Automation‑as‑a‑Service”. The first paying client signed a Pro plan within two weeks of publishing the page.
+One client: a wedding photographer. Every booking inquiry came through her website form. She manually copied name, date, venue, and budget into a spreadsheet, then emailed a pricing PDF, then logged the lead in her studio management tool.
 
-**Action step:** Write a one‑page PDF that explains the input format, output guarantees, and SLA (e.g., “99.9 % successful runs per month”). Use that PDF in proposals and onboarding emails.
+I built this:
 
----
+1. Webhook from form submission → n8n
+2. Parse and validate fields (budget under $2,000 gets a polite decline email automatically)
+3. Create record in Airtable with a status column
+4. Send personalized pricing PDF via Resend, with the client's name merged in
+5. Create a task in her studio tool with a 48-hour follow-up reminder
 
-## 5. Automate the business side  
+Total build time: 4 hours. Build fee: $250. Monthly: $25. Her time saved: roughly 45 minutes per inquiry, and she gets about 30 inquiries a month. That's 22.5 hours a month returned to her for $25. The ROI pitch practically writes itself.
 
-| Task | Tool | Setup time |
-|------|------|------------|
-| Invoicing & recurring billing | Stripe Billing + Zapier → Google Sheets | 45 min |
-| Client onboarding form | Typeform → Make → Create Google Drive folder + Slack channel | 30 min |
-| Usage reporting | n8n scheduled workflow → Email summary (PDF via PDFMonkey) | 1 hr |
+## The honest limitation
 
-Once these were live, the only manual work left was a weekly 15‑minute health check of the n8n logs.
+Here's the trade-off nobody mentions: **you become the single point of failure for a client's business process.** When an API changes its auth flow at 2am, or Zapier has an outage, or a field name in their form changes and breaks the mapping, you get the panicked message. I've had a client's entire lead pipeline stall for six hours because Google quietly renamed a column header in their sheet.
 
----
+You can mitigate this with monitoring (I use Uptime Kuma pinging webhook endpoints, plus n8n's built-in error workflows that Slack me), but you cannot eliminate it. This is not passive income. It's a small, recurring obligation that requires you to be reachable and competent on demand. If you want truly set-and-forget money, this isn't it.
 
-## 6. Numbers that matter (after 6 months)  
+## Where I'd start if I were beginning now
 
-| Metric | Value |
-|--------|-------|
-| Monthly recurring revenue (MRR) | **$2,150** |
-| Average client lifetime | 9 months |
-| Time spent on maintenance | **≈2 hrs / month** |
-| Tool cost (Make + n8n VPS + Stripe) | **$34 / month** |
-| Net profit margin | **≈98 %** |
+1. Pick one tool. n8n if you're technical, Zapier if you're not. Don't learn three at once.
+2. Automate your own life first: invoice reminders, social cross-posting, expense categorization. You'll hit every edge case as a user before you hit it as a paid builder.
+3. Build three portfolio automations on spec for friends or local businesses, free of charge, in exchange for a testimonial and permission to screenshot the workflow.
+4. Post one 60-second screen recording of one of those automations in a small business Facebook group. Not a pitch. Just the recording and "happy to explain how if anyone's curious."
+5. Charge $150 for the first paid build. Raise prices every third client until someone pushes back.
 
-The revenue comes from three Pro clients and one Enterprise client. The Basic tier is a lead magnet; most upgrade after the first month.
-
----
-
-## 7. The honest limitation  
-
-**API‑rate‑limit dependency** – Every workflow ultimately calls a third‑party API (SendGrid, HubSpot, Google Sheets). When a provider tightens limits or introduces breaking changes, the automation stalls until I rewrite the affected step.
+The ceiling on this is real. I don't think I'll ever clear $2,000/month from it without hiring, and I've chosen not to. But as a side income that teaches you how real businesses actually operate, pays for itself in tooling and education, and occasionally produces a client who refers three more, it's been worth more than the money.
