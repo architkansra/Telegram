@@ -55,7 +55,8 @@
     "started_by": "hashnode",
     "used_by": [
       "hashnode",
-      "devto"
+      "devto",
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -111,10 +112,10 @@
     "global-ai-impact-commons-stories-crane-ai-labs-orfonline-org": 1798626891.5387774
   },
   "warmup": {
-    "last_run": "2026-12-30 09:46",
-    "spent": 2,
-    "queue_posts": 3,
-    "bank_posts": 0
+    "last_run": "2026-12-30 10:38",
+    "spent": 13,
+    "queue_posts": 8,
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
