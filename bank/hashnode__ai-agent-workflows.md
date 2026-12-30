@@ -1,49 +1,47 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows for Real-World Tasks
+# I Replaced a 6-Hour Weekly Reporting Task With a 14-Minute Agent Loop
 
-When I began developing AI agents for client projects, I quickly realized that scattered approaches lead to brittle systems that fail under real-world pressure. After deploying numerous agents across e-commerce, logistics, and content workflows, I've refined a consistent methodology that prioritizes resilience over complexity. Here's what actually works in production environments.
+The task was boring in the worst way: every Monday I pulled numbers from four sources, reformatted them, wrote a short narrative, and dropped the result into a Slack channel. Six hours. Every week. For two years.
 
-## Core Workflow Structure
-My agents follow a four-phase cycle that remains effective regardless of task complexity:
+I didn't automate it with a script first because each source had a slightly different schema, and the narrative part needed actual judgment — "Sales are up but churn spiked, here's probably why." A plain ETL pipeline couldn't write that sentence.
 
-1. **Trigger Management**  
-   I use a dual-trigger system: a primary scheduled event (e.g., "daily at 00:00 UTC") paired with a secondary change-detection trigger. For the scheduled runs, I implement a 15-minute pre-warm period where the agent checks system health via a lightweight API call before full execution. This prevents wasted cycles when upstream services are unstable.
+So I built an agent workflow instead. Here's the exact shape of it, what broke, and what I'd do differently.
 
-2. **Dynamic Planning**  
-   The planning phase leverages a structured prompt template that outputs executable JSON. For example:  
-   ```json
-   {
-     "steps": [
-       {"action": "verify_website_availability", "timeout": 30000},
-       {"action": "scrape_product_data", "max_pages": 10},
-       {"action": "update_google_sheet", "api_key": "xxx"}
-     ],
-     "success_criteria": ["all steps completed", "data volume > 50 records"]
-   }
-   ```
-   I enforce a strict 2-minute planning limit using a token-capped LLM call. If planning exceeds this, the agent aborts and logs the overflow for human review.
+## The architecture: three agents, one router
 
-3. **Execution with Guardrails**  
-   Critical execution controls I implement:
-   - **Timeout hierarchy**: Primary API calls (5s), secondary operations (15s), and irreversible actions (60s)
-   - **State persistence**: All intermediate results saved to AWS S3 with 24-hour expiration
-   - **Atomic step execution**: Each step runs in isolated containers (Docker) with resource limits (1 CPU, 512MB RAM)
+I split the work into three specialized agents plus a tiny router that decides which one runs next.
 
-4. **Error Recovery Protocol**  
-   My agents use a tiered failure response system:
-   - Level 1 (Transient error): 2 exponential backoff retries (1s → 4s)
-   - Level 2 (Permanent error): Log detailed context, trigger Slack alert, and execute fallback task
-   - Level 3 (Critical failure): Full reset with fresh authentication tokens
+1. **Collector** — pulls raw data from the four sources: Stripe, HubSpot, our internal Postgres DB, and a Google Sheet that the CS team still insists on maintaining. Each tool call returns JSON. The Collector doesn't interpret anything; it just fetches and stores structured output.
+2. **Analyst** — reads the Collector's output and produces a findings list: metric, value, delta vs. prior period, and a one-line hypothesis for any movement over 10%.
+3. **Writer** — takes the findings list and drafts the Slack message in our house style, including a "watch item" section at the bottom.
 
-## Concrete Implementation Example
-I built a price monitoring agent that processes 200+ e-commerce product pages daily. The workflow handles 15,000+ monthly requests with 99.2% success rate. Key details:
-- **Scraping**: Playwright with rotating residential proxies (100+ endpoints)
-- **Data Validation**: JSON Schema checks at step completion (e.g., "price must be numeric > 0")
-- **Cost Control**: Strict 0.5¢ per scraping operation cap via LLM routing
-- **Throughput**: Processes 8 products/minute on a $4.50/month AWS Lambda instance
+The router is a simple if/then loop in Python, not an LLM. It checks whether each agent's output validates against a Pydantic schema. If validation fails, it retries that agent once with the error message appended. If it fails twice, it halts and pages me.
 
-## Honest Limitation
-The trade-off I accept is increased latency for complex reasoning tasks. When handling multi-step negotiations (e.g., contract reviews), I prioritize accuracy over speed by adding 2-3 minute processing windows. This means clients receive updates within 5 minutes instead of 30 seconds, but the error rate drops from 22% to 3.7% in high-stakes scenarios. I mitigate this by clearly communicating timing expectations upfront in the service description.
+That retry-with-error pattern is the single most useful trick I learned. Most "agent failures" are schema mismatches, and feeding the validation error back to the model fixes roughly 80% of them on the second pass.
 
-This workflow has remained stable through 18+ months of continuous deployment across 12 client environments. The consistency comes from rigid adherence to the core structure while allowing
+## The numbers that actually matter
+
+- **Time per run:** ~14 minutes wall-clock, of which ~11 minutes is waiting on the LLM. The actual tool calls total about 40 seconds.
+- **Cost per run:** $0.18 in API calls. The Analyst is the expensive one because it receives the full findings context.
+- **Accuracy on the narrative:** I spot-checked 20 consecutive runs. 17 were publish-ready. 2 needed a one-line tweak. 1 misattributed a churn spike to pricing when it was actually a billing bug. I caught that one before it went out.
+- **Time to build:** about 3 evenings, mostly spent on prompt iteration and schema design, not code.
+
+## The step I almost skipped: evaluation
+
+I initially had no eval. I'd run it, read the output, think "looks fine," and ship. After the pricing-vs-billing miss, I built a tiny eval: 12 historical weeks where I already knew the "correct" narrative. I run the Analyst against those weekly and track a rubric — did it mention the right driver, did it flag the right anomaly, did it avoid inventing numbers.
+
+That eval has caught two regressions when I changed models. Without it I would've shipped both silently.
+
+## The honest limitation
+
+The Writer agent is the fragile part. It's the one that sounds like a person, which means it's the one that can hallucinate a confident-sounding causal claim. I've mitigated this by constraining its inputs — it may only reference findings the Analyst produced, and the final message gets a generated "sources" footer listing which data points each sentence used. But the model still occasionally smooths over uncertainty ("churn rose due to pricing pressure" reads cleaner than "churn rose and pricing is one possible factor"). I re-read every draft before it posts. That review takes about 90 seconds and it's the one human step I haven't been able to remove.
+
+## What I'd tell you if you're starting
+
+- Start with the dumbest possible router. A Python function with if/else is more debuggable than a "planner" agent, and you'll spend your first week debugging anyway.
+- Define schemas before prompts. I wrote the Pydantic models first and the prompts after. The prompts became much shorter because the schema carried the structure.
+- Give each agent one job. The temptation to make one agent "just handle everything" is strong and it always ends with a prompt that's 2,000 tokens of hedging.
+- Budget for eval early. Even 10 hand-labeled examples will save you from a model swap that quietly breaks your workflow.
+
+The Monday reporting task still runs. It just takes me 90 seconds of review now instead of six hours of assembly. The remaining human step isn't laziness on my part — it's the one place where the cost of a wrong sentence is higher than the cost of reading it.
