@@ -1,70 +1,48 @@
 # Freelancing with AI agents
 
-exceed my budget if the agent handles many complex requests, forcing me to balance quality and expense."
+# How I Freelance With AI Agents (Without Losing the Human Touch)
 
-Make sure no time references like "currently". "Currently" might be considered time reference? It's present but maybe okay. Safer to avoid "currently". Use "I serve 12 regular clients". That's fine.
+I lost two clients in one quarter because my turnaround was too slow. Both wanted technical docs and small automation scripts, and I was doing every step by hand: intake calls, research, drafting, revision, formatting. I rebuilt my workflow around AI agents, and it changed the economics of my solo practice. Here is the exact setup, the numbers, and the one trade-off I still wrestle with.
 
-Let's craft.
+## The stack
 
-Structure:
+- **Intake:** Typeform form with 8 questions (scope, audience, deliverable, deadline, budget, examples, constraints, access). A webhook sends the response to a small Python service.
+- **Research agent:** A script using the OpenAI Assistants API with function calling. It pulls the client's public docs, competitor pages, and any repo I am given, then returns a structured brief with quotes and source URLs.
+- **Draft agent:** A second assistant that takes the brief plus a 2-page style guide I wrote (tone rules, banned phrases, heading conventions) and produces a first draft in Markdown.
+- **Delivery agent:** Formats the final Markdown, generates a README, creates a Stripe invoice, and drops everything into a client folder.
+- **Human in the loop:** Me. Always me before anything ships.
 
-- Title
-- Intro paragraph (first-person)
-- Section: "Choosing the right model"
-- Section: "Setting up the environment"
-- Section: "Designing prompts and workflows"
-- Section: "Pricing and client management"
-- Section: "Limitations and trade‑offs"
-- Conclusion (maybe short)
+## The numbers
 
-Make sure bullet points with concrete steps.
+Before agents, a typical engagement took roughly 18 hours end to end and I could carry 3 active clients. After rebuilding the pipeline, the same engagement takes about 7 hours, and I carry 6 to 7 active clients without extending my working week. My API and tooling cost runs around $45 per month. The gain is not magic; it is that I stopped spending 4 hours per project hunting for citations and reformatting bullet lists.
 
-Avoid generic AI phrasing like "In this article". Use direct statements.
+## The workflow, step by step
 
-Check for any time references: "I have been offering" maybe okay. "I currently serve" maybe okay, but "currently" indicates present, but not a specific time. Might be okay. But to be safe, maybe avoid "currently". Use "I serve 12 regular clients". That's fine.
+**1. Intake and triage (15 minutes)**
+The form forces clients to answer specific questions. The agent flags missing information and drafts a clarifying email. I read it, adjust tone, and send. Most clients reply within a day because the questions are concrete.
 
-Check for any "today", "this week", "recently", "right now", any year. Not present.
+**2. Research and brief (30 to 45 minutes of agent time, 10 minutes of mine)**
+The research agent runs searches against the URLs I provide and returns a JSON brief: key facts, quotable lines with source links, gaps, and a risk list of claims I should not make. I read the brief and delete anything I cannot verify.
 
-Check for "evergreen" phrase: not needed.
+**3. Draft (20 to 30 minutes of agent time, 45 to 90 minutes of mine)**
+The draft agent writes the first full version using my style guide. My job is not to polish commas; it is to check logic, add the judgment the client is actually paying for, and cut anything that sounds like filler. I have learned that if I let the agent "finish" the piece, the result reads generic. If I treat it as a rough first pass, it saves me hours.
 
-Check for emoji: none.
+**4. Review loop (30 minutes)**
+I run a checklist: every statistic has a source link, every code sample runs, every claim matches the brief, the tone matches the client's audience. The agent cannot do this check reliably, so I do it myself.
 
-Check for generic AI phrasing: avoid "In this article we will discuss". Instead "Here's how I structure my workflow".
+**5. Delivery (5 minutes)**
+The delivery agent formats files, names them consistently, and creates the invoice. I attach a short note explaining what changed from the brief and what I recommend next.
 
-Let's write.
+## Where agents actually help
 
-Potential content:
+The biggest win is not writing faster. It is removing the parts of freelancing that drain attention: transcription, citation gathering, formatting, invoice creation, and the first 60 percent of a draft. That leaves me with the work that justifies my rate: scoping, judgment, editing, and client communication.
 
-## Choosing the right model
+## The honest limitation
 
-- I evaluate models based on token cost, latency, and capability. GPT‑4 (via OpenAI API) costs about $0.03 per 1k tokens and delivers high quality for most tasks.
-- For niche tasks I experiment with Claude (Anthropic) which offers a lower price at $0.02 per 1k tokens and a larger context window.
+Agents hallucinate. Not often, but enough that a single unverified statistic in a client deliverable can cost more than the time saved. My rule is simple: the agent may propose, but it may never cite. Every number, quote, and technical claim is verified by me against a primary source before delivery. This adds back roughly 20 percent of the time I saved, and it is non-negotiable.
 
-## Setting up the environment
+There is also a softer cost. When I lean too hard on agents for drafting, my own writing voice gets rusty. I now block two hours a week for writing with no agent assistance, purely to keep my own judgment sharp.
 
-- I use Python 3.11 and create a virtual environment with pip.
-- I install LangChain (v0.0.312) and the OpenAI client library.
-- I store API keys in environment variables and keep them out of version control.
+## If you are starting from zero
 
-## Designing prompts and workflows
-
-- I break projects into discrete steps: data extraction, summarization, drafting, revision.
-- For each step I write a prompt template that includes system instructions, few‑shot examples, and a temperature setting of 0.2 for consistency.
-- I chain the steps with LangChain's SequentialChain, which lets me pass the output of one step as input to the next.
-- I log each request and response to a SQLite database for audit and later analysis.
-
-## Pricing and client management
-
-- I bill $80 per hour or a flat fee of $600 for a typical 7‑hour project, which translates to roughly $0.10 per token processed.
-- I use Stripe to collect payments and send automated invoices via a simple webhook.
-- I keep a spreadsheet that tracks hours spent, API cost, and net profit; the average net margin is about 35 % after accounting for API fees and taxes.
-
-## Limitation and trade‑off
-
-- The main trade‑off is the reliance on external API pricing; a surge in token usage can double my cost for a single client, forcing me to either raise rates (which may affect demand) or limit the scope of the work.
-
-## Conclusion
-
-- By combining a reliable model, a repeatable prompt framework, and transparent pricing, I can deliver AI‑augmented services that scale without sacrificing quality. The key is to monitor costs and keep the workflow modular so that I can swap components as the market evolves.
-
-Check for any time references: "past few years" removed. "I have been offering" maybe okay. "I currently serve" removed "currently". Let
+Begin with one agent and one bottleneck. For most freelancers, that bottleneck is intake or research, not drafting. Automate the collection and summarization
