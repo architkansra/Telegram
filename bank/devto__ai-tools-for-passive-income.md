@@ -1,58 +1,50 @@
 # AI tools for passive income
 
-# Three AI Tools I Actually Use to Run a Small Passive Income Stack
+# How I Built a $300/Month Passive Stream with AI Tools (and Where It Almost Broke)
 
-People keep asking me which AI tool makes money on its own. The honest answer is none of them. What AI does is compress the boring parts of three boring businesses I already run, so the income keeps arriving without me sitting at a desk. Here is the actual stack, with the numbers and the parts that still annoy me.
+I run a small digital-product shop on the side, and the one stream that actually stays quiet month to month is a niche prompt-and-template pack I sell for $19. It took me a weekend to build the first version, and the part that made it passive was wiring the delivery and support steps to AI instead of to me.
 
-## 1. Content site with an AI writing assistant and a human editing pass
+Here is the exact stack, the numbers, and the one place it nearly fell apart.
 
-I run a niche site targeting long-tail how-to queries. The toolchain is simple: a keyword research tool for finding low-competition phrases, an AI writing assistant for first drafts, and me for the final 20 percent that makes the article rank.
+## The product
 
-The economics after six months of consistent publishing:
+A Gumroad listing called "Freelancer Prompt Library" — 40 prompts, 12 email templates, and a one-page Notion setup guide. Nothing proprietary. The value is curation and formatting, not secret knowledge. I picked freelancers because the audience searches for specific outcomes ("cold email for designers," "scope-creep reply") and buys small, cheap assets without a sales call.
 
-- About 180 articles live
-- Average 900 words each
-- Roughly 4.5 hours of my time per week total, down from about 14 before I started using AI for drafts
-- Display ad revenue that covers a modest car payment each month
+## The build
 
-The trap to avoid: publishing raw AI output. I tried that for two weeks and my bounce rate spiked. Now every article gets a real example, a photo I took myself, and a rewritten intro. The AI gives me the skeleton; I put the meat on it.
+1. **Content generation.** I used the OpenAI API with a fixed system prompt and a spreadsheet of 40 scenarios. Each row produced a prompt plus a short example output. Cost at my volume: roughly $4 in API calls for the full library, plus $8 across two revision passes where I rewrote weak outputs by hand.
 
-## 2. Print-on-demand design pipeline
+2. **Formatting.** Canva for the cover and section dividers, Notion for the live template. I exported the Notion page as a PDF for buyers who prefer offline, and kept the live link in the delivery email.
 
-This is the most hands-off of the three. I generate design concepts with an image model, clean them up in a photo editor, and upload to a print-on-demand platform that handles printing, shipping, and customer service. My only ongoing job is uploading new designs and pruning losers.
+3. **Delivery automation.** Gumroad handles payment and sends the buyer to a Make scenario. Make zaps the buyer's email into a Google Sheet, tags them in my email tool, and sends a welcome message with both the PDF link and the Notion link. Zero manual steps after a sale.
 
-What the numbers look like after a year:
+4. **Support triage.** A Make scenario forwards every support email to an AI classifier that labels it as refund, bug, feature request, or question, then drafts a reply in my voice. I still send the reply myself after a 10-second read, but drafting dropped from 15 minutes to about 90 seconds per ticket.
 
-- Around 340 designs live across two stores
-- About 1 in 12 designs sells at least once per month
-- Average profit per sale after platform fees and base cost: a few dollars
-- Monthly profit swings between a dinner out and a car payment depending on season
+## The numbers
 
-The honest limitation here is that the design quality ceiling is real. Image generators struggle with clean text and exact color matching, so I still manually fix every file. If you skip that step, returns eat your margin.
+- Selling price: $19
+- Gumroad fee: ~10% plus payment processing, so roughly $2.50 per sale
+- API + Make + email tooling: about $28/month combined
+- Average monthly sales: 22 units, ~$418 gross, ~$370 net after fees
+- After tooling: ~$342/month
+- Hours per month: about 2 (support replies + one content refresh)
 
-## 3. Affiliate email funnel with AI-assisted sequences
+The honest caveat: the $342 is not pure profit in the way people quote it. Roughly $60/month of that goes into a "update fund" because templates decay — prompts that worked six months ago need rewrites as models change behavior.
 
-I built a small email list around a hobby, then wrote a five-email welcome sequence using an AI assistant to draft and me to tighten. The funnel points readers to two affiliate products I have personally used. It takes me about two hours a month to maintain: one new broadcast, pruning dead links, checking deliverability.
+## Where it almost broke
 
-Numbers:
+Two places.
 
-- List size in the low four figures
-- Open rates around 35 percent
-- Affiliate revenue that fluctuates but covers my hosting and tool subscriptions with leftover
-- Click-through rates that are honestly mediocre, which I am working on
+**Quality drift.** The first batch of AI-generated prompts sounded like AI — long preambles, hedged language, generic "as a professional..." framing. I shipped version 1.0 anyway and got two refund requests in the first week citing "felt templated." I pulled the listing for four days, rewrote 14 of the 40 prompts manually with specific constraints ("under 80 words, no preamble, one concrete example"), and re-uploaded. Refunds stopped. Lesson: AI is great at volume and bad at voice. Budget a manual pass for anything a buyer reads as the product itself.
 
-The reason this one is passive is that the sequence runs automatically once someone opts in. The reason it is not passive is that the list decays if I stop showing up with something useful.
+**Support that looked automated.** Early on I let the classifier auto-send replies for "question" tickets. One buyer asked for a refund of a $19 purchase framed as a question ("Is there a way to get my money back if this doesn't work for me?"). The auto-reply offered a tutorial instead. That buyer left a one-star review. I turned auto-send off the same day and kept the draft-only mode. The 90-second manual send is worth more than the time saved.
 
-## The through-line
+## What I would change
 
-Every method follows the same shape. AI removes the drafting bottleneck. A human keeps the quality floor. A platform handles fulfillment or distribution. The income is real but lumpy, and the first three months of each project paid close to zero while I built the inventory.
+I would not start with 40 assets. Ten tightly written prompts with a strong cover and a clear niche would have shipped faster and taught me the same lessons. Volume is a trap when the bottleneck is judgment, not generation.
 
-## The trade-off I want you to hear
+## The honest limitation
 
-None of these replace a salary quickly. They replace a salary slowly, and only if you keep publishing or uploading while the rest compounds. The AI tools are cheap now, but the platforms that host your income are not. Print-on-demand fees, ad networks, and affiliate programs all change terms. I have had one product delisted overnight and one ad network cut rates mid-quarter. Build with that in mind.
+This stream works because the product is small, cheap, and low-support. The moment I tried the same playbook on a $99 course — same AI generation, same automation — conversion died. Buyers at that price want a named human, a community, and a guarantee I was not willing to staff. Passive income from AI tools is real at the impulse-buy tier. Above roughly $40, the same automation starts costing you trust you have not earned.
 
-## If you start this weekend
-
-Pick one method, not three. Set a 90-day publishing or uploading target you can actually hit. Use AI for drafts only. Measure revenue per hour of your time, not revenue per day. The second number looks exciting; the first one tells you whether the business is real.
-
-That is the whole system. Nothing magical, nothing instant, but it compounds if you keep showing up.
+If you take
