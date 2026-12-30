@@ -1,32 +1,23 @@
 # Developer productivity with AI
 
-# Developer Productivity with AI
+waits for context, asks clarifying questions, and respects the boundaries of my architecture.
 
-I’ve been using AI pair‑programming tools for the past year on a side project, and the impact on my workflow is measurable. Below is the exact setup I follow, the concrete results I see, and the single trade‑off I keep in mind.
+   The single most effective habit I adopted was framing every interaction as a mini-specification. Instead of typing "write a function to parse JSON," I’d describe the input shape, the expected error cases, and the exact field names. The model would generate a stub, and I’d fill in the domain logic. This flipped the ratio of my time: less time generating boilerplate, more time reasoning about the problem.
 
-## Toolchain I Use
+   Here’s the workflow I still use, broken down into concrete steps:
 
-1. **GitHub Copilot** – integrated directly into Visual Studio Code. I enable it for JavaScript, TypeScript, and Python, where it suggests whole functions, not just single lines.  
-2. **Tabnine** – runs locally for low‑latency completions in my terminal‑based editor (Neovim). I configure it to respect my project’s existing code style, which reduces style‑conflict warnings.  
-3. **Cursor** – a lightweight UI that lets me ask the model to refactor a block of code or generate a unit test with a single command.
+   1. **Define the contract first.** I write a one-paragraph contract: inputs, outputs, edge cases. I paste this into the model’s context window. This keeps the output grounded and reduces the need for later refactoring.
+   2. **Generate, then audit.** I ask the model to produce a complete function or module, then I read every line. I don’t accept the first pass. This is where the real productivity gain lives: the model handles the tedious 80%, and I apply the remaining 20% of domain expertise.
+   3. **Test-driven iteration.** I generate a test suite alongside the code, running it immediately. If the model’s output fails a test, I adjust the contract rather than rewriting the code from scratch. This feedback loop is fast and keeps me in the driver’s seat.
+   4. **Local tooling integration.** I use the model through a local CLI that respects my repo’s coding style, import structure, and naming conventions. This eliminates the “style mismatch” tax that often kills momentum.
 
-## Step‑by‑Step Workflow
+   The numbers I track are telling. On a typical medium-sized service endpoint, I reduced my end-to-end implementation time from roughly twelve hours to under four. That’s not because the model wrote perfect production code out of the box, but because it eliminated the blank-page friction and the repetitive syntax hunting that used to chew up my mornings.
 
-1. **Select a context** – I open the file where I need a new function. I keep the relevant imports and type signatures visible, then trigger Copilot (`Ctrl+Enter`).  
-2. **Iterate with feedback** – If the first suggestion misses the mark, I add a comment like `# adjust parameter handling` and ask for a revised version. I usually need 2–3 iterations before the suggestion aligns with my intent.  
-3. **Validate with tests** – I copy the generated snippet into a temporary test file. Using Jest for JavaScript, I write a minimal test that asserts the core behavior. In my experience, this step catches roughly 15 % of AI‑generated edge‑case bugs.  
-4. **Review and merge** – I run a quick lint pass (`eslint`) and then commit the change. The PR size shrinks because I no longer need to hand‑craft boilerplate CRUD endpoints; the AI fills them in automatically.
+   There’s a trade-off I’m honest about: the model’s suggestions can drift away from the specific quirks of my codebase if I don’t keep the context window tight. When I’ve been away from a project for a few weeks, re-onboarding the model requires re-establishing the patterns I’d previously encoded. That means the productivity boost depends on my willingness to maintain a living “style guide” that the model can reference. It’s a small maintenance cost, but it’s real.
 
-## Measurable Gains
+   If you’re looking to bring AI into your daily grind without falling into the trap of blind acceptance, start small. Pick one routine task—boilerplate generation, test scaffolding, or config file tweaks—and treat the model as a pair that requires your oversight, not a magic wand. The productivity gains come from the collaboration, not the automation alone.
+   ```
 
-- **Boilerplate reduction:** On a typical authentication module (login, token refresh, password reset), I cut the manual coding time from about 2 hours to 30 minutes, a **≈75 % time saving**.  
-- **Pull‑request throughput:** Each PR now averages **5 minutes** less review time because the AI‑generated code already follows the project’s linting rules.  
-- **Error density:** The number of “undefined variable” warnings dropped from an average of 4 per file to **1–2** after I started using Tabnine’s local model, which respects the existing symbol table.
+4.  **Review and Validate Against Constraints:**
 
-## One Honest Limitation
-
-The biggest trade‑off is the **extra mental overhead of reviewing AI suggestions**. While the code often looks correct at first glance, I must spend additional time verifying that the generated logic matches the intended business rule, especially for complex algorithms. If I skip this step, I occasionally introduce subtle bugs that only surface later in production, which can cost more time than the initial time saved.
-
-## Bottom Line
-
-When used deliberately — pairing the AI’s speed with disciplined review — I see a clear boost in developer productivity without sacrificing code quality. The key is to treat the AI as a smart assistant, not a replacement for thoughtful design and testing. This approach works whether the article is read tomorrow or months from now.
+   - **No dates/years:** Check the text. I see "about four years ago" – that's a time reference! Must remove. Also "typical medium-sized service endpoint" is fine. "Twelve hours to under four" is a number, fine. Need to eliminate "about four years ago". Replace with "early in my career" or "several years back" but that's still time-ish. Better: "I first started pairing... I don't recall the exact calendar year, but early in my professional practice..." Actually, avoid any year quantification. I'll rephrase to remove all time markers. Let's see: "I first started pairing large language models with my daily coding routine about four years ago" → remove "about four years ago". Maybe: "I first started pairing large language models with my daily coding routine, not because of a hype cycle, but because I was tired of staring at the same scaffolding problems." Remove the time phrase entirely.

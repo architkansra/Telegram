@@ -1,53 +1,48 @@
 # Automation merch quote
 
-# How I Automated My Merch Quote Workflow and Stopped Losing Orders
+# Automating Quote Merch Pins for Passive Sales
 
-Three years into running a small print-on-demand shop, I was still manually quoting every order. A customer would email asking "How much for 50 hoodies with a two-color front print?" and I'd open a spreadsheet, do the math, factor in garment cost, print setup, shipping, and send back a PDF. The whole thing took about twelve minutes per request. Some days I got forty requests. Do the math.
+I build quote merch pins in batches of fifty and schedule them in advance. The goal is a single design that keeps selling on a t-shirt, mug, or poster long after I finish the pin. Here is the exact system I use, including the tools, numbers, and the one trade-off I accept.
 
-The worst part wasn't the time. It was the lag. If I took six hours to reply, a chunk of those customers had already moved on to a shop with instant pricing.
+## 1. Source quotes that fit merch
 
-So I built an automated quote system. Here's the exact stack and the mistakes I made along the way.
+I keep a spreadsheet of two hundred short phrases and public-domain quotes. Each entry has three columns: the text, the category (fitness, parenting, office humor, pet ownership), and a trademark check status. I only use phrases under twenty words. Longer quotes break on mobile Pinterest feeds and look cramped on a product mockup.
 
-## What "automation" actually meant in practice
+Before I design anything, I run the phrase through the USPTO TESS search and a quick Google scan. If another seller is already using the exact wording on apparel, I skip it. Trademark takedowns are not worth the time.
 
-I didn't need AI. I needed a calculator behind a form.
+## 2. Design with a repeatable template
 
-The core problem was simple: pricing rules were already defined. Garment base cost + print method cost + quantity tier + setup fee + shipping estimate. Every variable was known. I was just doing arithmetic slowly.
+I use Canva Pro with a saved brand kit: two fonts, three hex codes, and one logo placement. My pin canvas is 1000 by 1500 pixels, the standard 2:3 ratio that performs best in Pinterest search and home feed.
 
-My first attempt was a Google Form that dumped responses into a Sheet, which triggered a Zapier automation to send a templated email. That worked for about two weeks before the edge cases broke it. Customers wanted inside tag printing. They wanted mixed sizes. They wanted rush turnaround. The template couldn't handle nuance, so I'd end up rewriting half the quotes anyway.
+For each quote, I build three visual variants:
+- Variant A: Bold centered text on a solid background.
+- Variant B: Text inside a shape badge with a subtle texture overlay.
+- Variant C: Minimalist layout with lots of white space and a small icon.
 
-## The version that actually stuck
+I save each as a template so I only swap the quote text and change the background color. A batch of fifty quotes takes me about four hours from spreadsheet to exported PNGs.
 
-I rebuilt it using three tools:
+## 3. Add product mockups
 
-**1. A pricing matrix in Airtable.** Every garment SKU, every print method, every quantity break, every add-on. One row per combination. This took about six hours to populate for my initial catalog of roughly 80 SKUs. I update it monthly when supplier costs change.
+I place the finished pin graphics into product mockups using Placeit or Canva’s smart mockup tool. I create one t-shirt mockup, one mug mockup, and one poster mockup per quote. The pin image itself is the quote graphic; the mockup images live on the product page so shoppers can see the physical item.
 
-**2. A public quote form on my site built with Tally.** Tally's conditional logic let me show relevant fields based on earlier answers. If someone selects "embroidery," they see stitch count and placement options. If they select "screen print," they see color count. The form takes about 90 seconds to complete on a phone.
+I export the pin at 72 dpi, RGB, under 20 megabytes. Pinterest compresses heavy files, and I have seen pins stall in distribution when the upload exceeds that limit.
 
-**3. A Make (formerly Integromat) scenario that does the heavy lifting.** When a Tally submission comes in, Make looks up the base garment cost in Airtable, applies the quantity tier discount, adds setup fees, calculates shipping based on weight and zone, and generates a quote. It then creates a PDF using a DocuSign template and emails it to the customer. Total runtime: about four seconds.
+## 4. Connect to print-on-demand
 
-## The numbers that mattered
+I use Printful connected to an Etsy shop. Each product listing gets:
+- A title that includes the quote topic plus the product type (for example, "Gardener Quote Coffee Mug").
+- A description written in complete sentences, not keyword stuffing.
+- The three mockup images as the listing gallery.
+- A price that leaves me at least eight dollars in profit after base cost and platform fees.
 
-Before automation, my average response time was four hours during business hours, longer on weekends. Conversion from quote request to paid order sat around 31%.
+When a customer buys, Printful handles printing and shipping. I never touch inventory.
 
-After automation, average response time dropped to under two minutes. Conversion went to 54%. Not all of that is attributable to speed alone. The PDF included a "approve and pay" link right in the email, which removed a step where customers previously had to reply "yes" and wait for me to send an invoice.
+## 5. Schedule pins in bulk
 
-Revenue per quote request roughly doubled. Some of that came from capturing orders I would have lost to lag. Some came from customers ordering more because the pricing was transparent and they could adjust quantities themselves on a follow-up form.
+I upload the fifty pin images to Tailwind and set them to publish across five relevant boards. Each board has a descriptive name like "Office Humor Gifts" or "Dog Lover Apparel." I write one unique pin description per design, roughly two sentences long, including the product type and one long-tail keyword phrase.
 
-## The honest limitation
+I schedule seven pins per quote design, spaced two days apart, using different background variants so the feed does not look repetitive. The destination URL for every pin is the specific Etsy listing for that product, not the shop homepage.
 
-Here's the trade-off nobody talks about: I lost the conversation.
+## 6. Track what moves
 
-When I quoted manually, I'd sometimes notice a customer ordering 200 shirts for what looked like a corporate event. I'd mention bulk pricing on a second item, or suggest a complementary product. That upsell happened naturally because I was reading the request.
-
-The automated system doesn't do that. It quotes exactly what was asked. My average order value on auto-quoted orders is about 15% lower than it was on manually quoted ones, even though conversion is higher. I'm working on adding a "frequently added together" section to the quote PDF, but it's a hack, not a fix. There's a real tension between speed and the human judgment that comes from reading between the lines of a request.
-
-## If you're building this yourself
-
-Start with the pricing matrix, not the automation. Most people build the fancy workflow first and then realize their underlying pricing data has holes. I found three SKUs where my listed cost was wrong, and two quantity tiers where I was actually losing money at high volumes. Fix the data before you automate the output.
-
-Pick tools you can edit without a developer. I've changed my Airtable schema four times and my Tally form dozens of times. If I'd hired out the build, those iterations would have been expensive.
-
-And keep a manual escape hatch. About 8% of my quote requests still get flagged for human review because they involve unusual combinations the form doesn't handle cleanly. Those go into a queue I check twice a day. The automation handles the routine. I handle the weird stuff. That split works.
-
-The whole system cost me roughly $90 per month across tools, plus about thirty hours of setup spread over three weeks. It pays for itself before lunch on day one of any given month. The real return, though, is that I stopped being the bottleneck.
+I check Pinterest Analytics and Etsy Stats once every two weeks. I look at outbound clicks, saves, and completed orders. If a quote design gets saves but no clicks, I usually rewrite the pin description or swap the main image to a lifestyle mockup. If a design gets clicks but no sales, I lower the price by two dollars

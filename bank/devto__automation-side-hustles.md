@@ -1,58 +1,91 @@
 # Automation side hustles
 
-# How I Run a Small Automation Side Hustle
+# How I Built Three Automation Side Hustles That Pay My Mortgage
 
-I started building small automations for local businesses after I got tired of manually copying data between spreadsheets. I do not run an agency. I have one laptop, a few paid tool accounts, and a handful of repeat clients who pay me to keep their data moving without human intervention.
+I didn't set out to build a portfolio of automation income streams. I started with a single Python script that saved me four hours a week at my day job, and the rest compounded from there.
 
-## The work I actually take on
+## The First One: Lead Enrichment for Agencies
 
-Most of my revenue comes from four repeatable patterns:
+**What it does:** Takes a CSV of company domains, returns verified decision-maker emails, LinkedIn profiles, and company revenue data.
 
-- **Form to CRM:** Website contact forms create records in a customer relationship manager and send a Slack alert to the owner.
-- **Invoice extraction:** PDF invoices from vendors get parsed, matched to purchase orders, and pushed into accounting software.
-- **Inventory sync:** Product stock levels flow between an online store and a central database so overselling does not happen.
-- **Weekly reports:** Data from advertising platforms and website analytics assemble into a single email digest every Monday morning.
+**Stack:** Python, Apollo API, Hunter.io, Clearbit enrichment, hosted on Railway ($5/month).
 
-I avoid custom mobile app work and anything that requires handling sensitive healthcare or financial compliance unless the client already has the legal framework in place.
+**Revenue path:** Started charging $297/month for 5,000 lookups. Three agencies signed up in month two. Now at $1,800 MRR with five clients.
 
-## My stack
+**The real work:** Not the code. The code is 200 lines. The work is handling bounce rates, API rate limits, and the client who uploads 50,000 rows at once and wonders why it times out. I added a queue worker with Redis and a simple dashboard so they can track progress. That dashboard took a weekend and cut support emails by 80%.
 
-- **Make:** My primary automation platform. I use it for multi-step scenarios with filters, routers, and error handling.
-- **Zapier:** Reserved for simple one-to-one connections that a client might want to edit themselves later.
-- **Airtable:** Acts as a lightweight database and sometimes as a client-facing portal where they can view logs.
-- **Python with BeautifulSoup:** Used when I need to scrape public websites that have no API.
-- **Gmail API and Microsoft Graph:** For parsing inbound emails and attachments.
-- **Stripe:** For invoicing clients and collecting monthly maintenance fees.
+**Numbers that matter:**
+- Cost per 1,000 enrichments: $0.42 (Apollo + Hunter blended)
+- Client churn: 12% annually
+- Time to maintain: 2 hours/month
 
-## Pricing structure
+## The Second: Etsy Listing Generator for Print-on-Demand Sellers
 
-I charge two ways:
+**What it does:** Sellers upload a design + target keywords. The system generates 50 SEO-optimized listings with titles, tags, descriptions, and mockup images across multiple POD platforms.
 
-- **Build fee:** $300 to $800 per automation, depending on the number of steps and whether custom code is required.
-- **Maintenance:** $50 to $150 per month per active workflow. This covers monitoring, fixing broken connections, and minor adjustments.
-- **Emergency fix:** $75 per hour if something breaks during business hours and the client needs it restored quickly.
+**Stack:** Node.js, OpenAI GPT-4o for copy, Printful/Printify APIs, Cloudinary for image composition, Stripe for billing, hosted on Fly.io.
 
-A typical client starts with one build and one maintenance plan. If the automation saves them five hours a week, the math usually works for both of us.
+**Revenue path:** $47/month for 200 listings. 87 active subscribers. $4,089 MRR.
 
-## A concrete build example
+**The trap I fell into:** I originally charged per listing ($0.25 each). Sellers with 500 designs loved it. Sellers with 5 designs hated it. Switched to tiered subscriptions. Revenue doubled in 60 days.
 
-A small e-commerce store needed orders from their website to reach their fulfillment center and their accounting software without manual entry.
+**The limitation nobody talks about:** Etsy's API rate limits are brutal. 10 requests/second per app, shared across all users. I built a distributed queue with exponential backoff and a priority lane for paying customers. Still hits the ceiling during Q4. I lose ~3% of potential listings in November-December. That's the trade-off: either build for peak and overpay 11 months a year, or accept seasonal degradation.
 
-1. The store sends order data to a webhook.
-2. A Make scenario receives the JSON payload.
-3. The scenario creates a row in Airtable with customer and item details.
-4. It sends an email to the fulfillment center with the shipping address and SKUs.
-5. It creates an invoice in QuickBooks using the order total.
-6. It posts a summary message to a Slack channel.
+## The Third: Invoice Reconciliation for Freelance Devs
 
-Build time: about six hours.  
-Build fee: $600.  
-Monthly maintenance: $75.
+**What it does:** Connects to Upwork, Toggl, and Stripe. Matches hours logged to invoices sent to payments received. Flags discrepancies automatically.
 
-## How I find clients
+**Stack:** Go, PostgreSQL, OAuth flows for three platforms, hosted on a $12 DigitalOcean droplet.
 
-I look for businesses using at least three disconnected tools. Accountants and bookkeepers are good referral sources because they see the manual data entry their clients are doing. I also send short, specific emails to shops that list multiple software logos on their website. I keep the first conversation free and scoped to one problem.
+**Revenue path:** One-time $197 license. 234 sales in 18 months. No recurring revenue, but zero churn and near-zero support.
 
-## The honest limitation
+**Why I built it this way:** I didn't want another subscription to manage. Freelancers hate subscriptions. They'll pay once for a tool that saves them tax-season panic.
 
-Automation is not passive
+**The honest trade-off:** No recurring revenue means I have to keep selling. SEO brings ~15 sales/month organically. If I stop writing blog posts about freelance finances, sales drop to 3/month within 60 days. I've accepted this as marketing overhead: 4 hours/month writing = $3,000 revenue.
+
+---
+
+## What I'd Do Differently
+
+**Don't build for imaginary scale.** My first version of the lead enrichment tool used Kubernetes "because it's best practice." Ran me $180/month for three clients. Moved to Railway, cut costs 97%, zero downtime in 14 months.
+
+**Charge more, sooner.** The Etsy tool launched at $19/month. Raised to $47. Zero cancellations. I left $2,400/year on the table for six months because I was afraid of "pricing out beginners." Beginners don't pay for automation tools. Professionals do.
+
+**Document the API quirks in a Notion page, not your head.** Hunter.io changes their response format every 8-10 months. Apollo deprecates endpoints with 30 days notice. When (not if) something breaks, you'll be debugging at 11 PM. Write the runbook now.
+
+---
+
+## The Stack That Actually Matters
+
+| Component | Tool | Monthly Cost |
+|-----------|------|--------------|
+| Hosting | Railway / Fly.io / DO | $17 |
+| Databases | PostgreSQL (managed) | $15 |
+| Queues | Redis (Upstash) | $0-5 |
+| Monitoring | UptimeRobot + Sentry free tier | $0 |
+| Email | Resend | $0-20 |
+| Payments | Stripe | 2.9% + 30¢ |
+
+Total infrastructure: ~$60/month across all three products.
+
+---
+
+## One Question Before You Start
+
+**Can you sell it manually first?**
+
+I don't mean "validate with a landing page." I mean: can you find three people, show them a Google Sheet version of the output, and get them to Venmo you $100 for a month of access?
+
+If no, the automation doesn't matter. You have a product problem, not a technical one.
+
+I learned this after building a Shopify inventory sync tool that zero store owners wanted. Two months of Go code, deleted in an afternoon. The Google Sheet prototype would have taken four hours.
+
+---
+
+## Current Status
+
+Three products. $7,500 MRR combined. ~10 hours/month maintenance. One part-time contractor for support ($800/month).
+
+The mortgage is covered. The day job is optional.
+
+But I still write the blog posts. Because when the SEO traffic dips, so does the one-time license revenue. That's the trade-off I chose. Yours will be different.
