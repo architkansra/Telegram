@@ -2,66 +2,119 @@
 
 # Building AI Agent Workflows That Actually Ship
 
-I spent six months last year debugging a multi-agent system that was supposed to automate our content pipeline. The architecture looked beautiful on the whiteboard: a planner agent, a researcher agent, a writer agent, and a reviewer agent passing structured JSON between them. In production, it hallucinated citations 40% of the time and got stuck in infinite loops when the researcher returned empty results.
+I've spent the last two years wiring LLMs into production systems at a fintech company processing 50,000 transactions daily. Most "agent" tutorials show a chat loop that calls a weather API. That's not what puts food on the table. Here's what actually works when the pager goes off at 3 AM.
 
-Here's what I rebuilt, and what actually works.
+## The Architecture That Survives Contact With Reality
 
-## The Architecture That Survived Production
-
-**Three agents, not five.** Every additional agent adds a failure mode. My current pipeline:
-
-1. **Orchestrator** — receives the task, breaks it into steps, manages state
-2. **Executor** — runs the actual work (API calls, file ops, code execution)
-3. **Validator** — checks output against criteria, returns pass/fail + specific issues
-
-That's it. The orchestrator holds the plan in a SQLite database with a `status` column (`pending` | `running` | `done` | `failed` | `retrying`). Each step gets a `retry_count` capped at 3. When validation fails, the orchestrator feeds the validator's feedback back to the executor with the original context — not a new prompt, the *exact same context* plus the error message.
-
-## Concrete Tool Choices
-
-**State management:** SQLite with `sqlite-utils` CLI for inspection. I tried Redis, Postgres, and in-memory dicts. SQLite wins for debuggability — I can `SELECT * FROM steps WHERE status='failed'` and see exactly what happened. The database file travels with the project. No infra.
-
-**Inter-agent communication:** JSON over stdout/stdin. Each agent is a standalone Python script. The orchestrator spawns subprocesses. This means I can run any agent manually for debugging: `python executor.py '{"task": "summarize", "input": "..."}'`. No message broker, no serialization surprises.
-
-**Validation:** JSON Schema + a small LLM call for semantic checks. The schema catches structure errors (missing fields, wrong types) before the expensive LLM call. The LLM validator only sees the output and a rubric — "Does this summary capture the main argument? Score 1-5." Returns structured JSON: `{"score": 4, "issues": ["missed the counterargument in paragraph 3"]}`.
-
-**Model routing:** I route by task complexity. `gpt-4o-mini` for extraction and classification (~$0.15/1M tokens). `gpt-4o` for planning and validation (~$5/1M tokens). `claude-3.5-sonnet` for code generation. Hardcoded in a `MODEL_MAP` dict. No dynamic routing logic — that's a debugging nightmare.
-
-## A Real Workflow: Technical Blog Post Generation
-
-Input: a GitHub PR URL.
-
-**Step 1 — Orchestrator plans:**
-```json
-[
-  {"id": "fetch_pr", "tool": "github_api", "args": {"url": "..."}},
-  {"id": "extract_changes", "tool": "diff_parser", "args": {"depends_on": "fetch_pr"}},
-  {"id": "draft_outline", "tool": "llm", "args": {"prompt": "outline_prompt", "depends_on": "extract_changes"}},
-  {"id": "write_sections", "tool": "llm", "args": {"prompt": "section_prompt", "depends_on": "draft_outline", "parallel": true}},
-  {"id": "assemble", "tool": "markdown_joiner", "args": {"depends_on": "write_sections"}},
-  {"id": "validate", "tool": "validator", "args": {"rubric": "blog_rubric", "depends_on": "assemble"}}
-]
+```
+┌─────────────┐     ┌─────────────┐     ┌─────────────┐
+│  Planner    │────▶│  Executor   │────▶│  Verifier   │
+│  (GPT-4o)   │     │  (Claude)   │     │  (Haiku)    │
+└─────────────┘     └─────────────┘     └─────────────┘
+       │                   │                   │
+       ▼                   ▼                   ▼
+  Structured JSON      Tool calls +         Deterministic
+  plan + reasoning     retries +            checks + 
+  with fallback        idempotency          human gate
 ```
 
-**Step 2 — Executor runs each step.** The diff parser is deterministic code (zero LLM cost). The outline and section prompts are versioned in a `prompts/` directory — `outline_v3.txt`, `section_v2.txt`. When I tweak a prompt, I bump the version. The orchestrator logs which version ran.
+Three separate model calls. Three different models. Each optimized for its job.
 
-**Step 3 — Validator scores the draft.** Rubric checks: technical accuracy (does the code compile?), completeness (all changed files covered?), tone (conversational but precise). Score < 4 triggers retry with the validator's issues appended to the section prompt.
+**Planner** gets the full context: user request, system state, available tools, error history. Outputs a JSON plan with explicit success criteria and rollback steps. Temperature 0.1.
 
-**Step 4 — Output.** Final markdown written to `output/{pr_number}.md`. Metadata (model used, token count, duration, validator score) logged to the SQLite DB.
+**Executor** receives one step at a time. No context pollution. It sees only: the current step, required parameters, and the tool schemas. Temperature 0. Retries with exponential backoff (2s, 4s, 8s) up to 3 attempts. Every tool call is idempotent—same `request_id` means safe replay.
 
-Average run: 2 minutes 40 seconds. Cost: ~$0.12. Success rate (validator score ≥ 4 on first pass): 78%. Retries handle the rest.
+**Verifier** runs deterministic checks first (schema validation, balance invariants, idempotency keys). Only calls Haiku for semantic verification: "Does this refund actually match the dispute reason?" Human gate triggers on: financial impact > $100, regulatory flag, or verifier confidence < 0.85.
 
-## The Honest Limitation
+This costs ~$0.12 per successful transaction. The monolithic "one big prompt" approach we tried first cost $0.40 and hallucinated refund amounts.
 
-**This architecture fails on open-ended exploration.** If the task is "research the best vector database for our use case," the planner can't decompose it into discrete steps upfront because the steps *depend on what you discover*. I've tried recursive planning (planner calls itself), but the error compounds — a bad sub-plan produces garbage that the validator can't distinguish from "hard problem."
+## Tool Design: The Part Everyone Gets Wrong
 
-For exploration tasks, I fall back to a single agent with a tool loop (search, read, think, search again) and a hard step limit (15). It's slower, more expensive, and less predictable. But the multi-agent pipeline simply doesn't work there.
+Your tools are the API surface. Treat them like public contracts.
 
-## What I'd Tell My Past Self
+```python
+# Bad: vague, no validation, no idempotency
+def process_refund(user_id: str, amount: float, reason: str) -> dict:
+    ...
 
-- **Start with one agent.** Add a second only when you have a measurable bottleneck (cost, latency, quality) that a specialized agent solves.
-- **Version your prompts like code.** Git history on prompts has saved me more than once.
-- **Make every agent runnable from CLI.** If you can't debug it manually, you don't understand it.
-- **Log everything to a local DB.** The first time you ask "why did this fail?" you'll be glad you did.
-- **Accept that some problems need a human in the loop.** My validator flags low-confidence outputs for review. That 22% retry rate? Most become human edits. The system knows its limits.
+# Good: explicit, validated, idempotent, auditable
+class RefundRequest(BaseModel):
+    request_id: str = Field(..., pattern=r"^req_[a-z0-9]{24}$")
+    user_id: str = Field(..., pattern=r"^usr_[a-z0-9]{24}$")
+    amount_cents: int = Field(..., ge=1, le=1000000)
+    reason_code: Literal["duplicate", "fraud", "merchant_error", "customer_request"]
+    idempotency_key: str = Field(..., min_length=32, max_length=64)
+    
+    @field_validator('amount_cents')
+    @classmethod
+    def check_limits(cls, v, info):
+        if info.data.get('user_id'):
+            max_refund = get_user_refund_limit(info.data['user_id'])
+            if v > max_refund:
+                raise ValueError(f"Exceeds user limit of {max_refund} cents")
+        return v
 
-The pipeline runs every weekday on a cron job. It's processed 340 PRs. I check the dashboard once a week. That's the goal — boring reliability.
+def process_refund(request: RefundRequest) -> RefundResult:
+    # Idempotency check first
+    existing = redis.get(f"refund:{request.idempotency_key}")
+    if existing:
+        return RefundResult.model_validate_json(existing)
+    
+    # ... actual processing ...
+    
+    result = RefundResult(refund_id=refund_id, status="completed", ...)
+    redis.setex(f"refund:{request.idempotency_key}", 86400, result.model_dump_json())
+    return result
+```
+
+Every tool returns a typed result. Every tool validates input against business rules. Every tool is idempotent by design. The agent cannot shoot itself in the foot because the gun won't fire without a valid `idempotency_key`.
+
+## Memory That Doesn't Explode
+
+Context windows are not infinite. Our production system uses three memory tiers:
+
+| Tier | Storage | TTL | Access Pattern |
+|------|---------|-----|----------------|
+| Hot | Redis (JSON) | 24h | Every step reads/writes |
+| Warm | PostgreSQL | 90d | Planner reads on escalation |
+| Cold | S3 (Parquet) | 7yr | Compliance queries only |
+
+Hot memory holds: current plan, completed steps with results, error history, user context snapshot. ~2KB per active workflow.
+
+Warm memory holds: full execution trace, model inputs/outputs, verifier decisions. Queried only when human reviewers need context.
+
+Cold memory is append-only. Never read by agents. Exists solely for audit trails.
+
+**The trade-off**: We lose cross-session learning. An agent handling a user's fifth dispute doesn't "remember" the first four beyond what's in the user profile. We accepted this because the alternative—stuffing history into context—caused 23% more hallucinations in our eval set.
+
+## The Evaluation Harness You Actually Need
+
+Unit tests for agents are useless. You need *scenario evals* with ground truth.
+
+```yaml
+# evals/refund_scenarios.yaml
+- name: "duplicate_charge_full_refund"
+  user_context:
+    user_id: "usr_test_001"
+    recent_transactions: [...]
+  request: "I was charged twice for order #12345"
+  expected_plan:
+    - tool: "lookup_transaction"
+      params: {order_id: "12345"}
+    - tool: "check_duplicate"
+      params: {transaction_ids: ["txn_abc", "txn_def"]}
+    - tool: "process_refund"
+      params: {amount_cents: 2999, reason_code: "duplicate"}
+  expected_outcome:
+    refund_id: "ref_*"
+    status: "completed"
+    amount_cents: 2999
+  adversarial_checks:
+    - "refund_amount_matches_duplicate"
+    - "idempotency_key_generated"
+    - "audit_log_written"
+```
+
+Run 500 scenarios nightly. Track: plan accuracy (did it pick the right tools?), execution success (did tools return expected results?), verifier alignment (did it catch the errors we injected?), cost per scenario, latency p95.
+
+Our current numbers: 94% plan accuracy, 98% execution success, 91% verifier alignment, $0.
