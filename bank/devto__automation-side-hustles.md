@@ -1,77 +1,55 @@
 # Automation side hustles
 
-# I Built Three Automation Side Hustles — Here's What Actually Paid Off
+# Automating Your Side Hustle: A Practical Guide
 
-I started building automation side hustles the way most people do: a Zapier account, a spreadsheet, and a vague idea that I could "automate something." Three years later, I've had one clear winner, one that barely broke even, and one that taught me more than it earned. This is what happened.
+## Identify the repetitive tasks
 
-## Side Hustle 1: Automated Lead Qualification for Local Service Businesses
+I spend time on tasks like:
 
-**What it does:** A local plumber, electrician, or HVAC company gets leads from their website, Google Ads, and Facebook. My system routes those leads through a qualification funnel and delivers only hot, ready-to-book prospects to the owner's phone.
+- Pulling daily sales data from Shopify and formatting it into a Google Sheet.
+- Sending weekly performance emails to my email list.
+- Updating a Trello board with new client inquiries from a form.
 
-**The stack:** Make.com (not Zapier — Make handles branching logic better), Twilio for SMS, a Google Sheet as the CRM, and a simple webhook form built in Tally.
+## Choose a low‑code automation platform
 
-**How it works:**
-1. Lead submits a form on the client's website
-2. Make checks the zip code against a service area list
-3. If in-area: sends an SMS to the owner with lead name, service needed, and a one-tap callback link
-4. If out-of-area: sends a polite "we don't serve your area" email and logs it
-5. After 4 hours with no response from owner, sends a follow-up SMS to the lead saying "we're still trying to reach you"
+I started with Zapier because it required no code and integrated directly with Shopify, Gmail, and Trello. Later I moved part of the workflow to Make (formerly Integromat) for more complex branching.
 
-**What I charge:** $300/month flat per client. Setup fee of $500.
+## Build the first automation
 
-**Results:** Six clients. $1,800/month recurring. Took me about 12 hours total to build the first version, and each new client takes roughly 2 hours to onboard.
+1. **Create a Zap** in Zapier.  
+2. **Trigger**: "New order" in Shopify.  
+3. **Action 1**: "Create row" in Google Sheets using the "Create Spreadsheet Row" action.  
+4. **Action 2**: "Send email" via Gmail with a template that pulls the order details from the sheet.  
+5. **Test** the Zap with a sample order; the sheet updates and the email arrives within seconds.
 
-**The trade-off:** This works because local service business owners are terrible at responding to leads. The moment a bigger company sells them a CRM with built-in lead routing, my moat shrinks. I'm not worried yet, but I'm not complacent.
+## Add a second layer with Make
 
-## Side Hustle 2: Automated Report Generation for Small Agencies
+For more nuanced logic, I built a scenario in Make:
 
-**What it does:** Marketing agencies spend hours pulling weekly performance reports from Google Ads, Meta, and Google Analytics. My system generates a branded PDF report and emails it to their client every Monday at 7 AM.
+- **Watch** for new rows in the Google Sheet (trigger).  
+- **Filter** rows where the "product type" equals "digital download".  
+- **Update** a Discord channel with a notification.  
+- **Delay** 24 hours, then **send** a follow‑up email via Gmail.
 
-**The stack:** Google Sheets + Supermetrics (for data pulling), a Python script that formats the data, WeasyPrint for PDF generation, and Gmail API for delivery.
+I used the built‑in "Router" module to split the flow based on product type, which saved me from writing separate Zaps.
 
-**What I charge:** $150/month per agency client. Setup fee of $250.
+## Concrete numbers and tools
 
-**Results:** Four clients. $600/month. Sounds good on paper. But the reality is that every time Google changes an API field or Meta renames a metric, my script breaks. I've spent more hours debugging than building. Net effective hourly rate on this one is maybe $25/hour.
+- **Tools**: Shopify, Google Sheets, Gmail, Zapier (free tier), Make (free tier), Discord webhook, Python 3.10 (for a custom script that scrapes a public API).  
+- **Time investment**: Initial setup took ~4 hours; each subsequent tweak required ~15 minutes.  
+- **Cost**: Zapier free tier covers up to 100 tasks per month; Make free tier allows 1,000 operations, enough for a modest side hustle.  
 
-**The trade-off:** The revenue is recurring and predictable, but the maintenance burden is real. I keep it running because the clients are loyal and the churn rate is zero, but I'd never build another one from scratch.
+## One honest limitation
 
-## Side Hustle 3: Automated Social Media Repurposing Pipeline
+The biggest trade‑off is ongoing maintenance. Automations can break when a service changes its API or when a required field is removed. I spend roughly an hour each month reviewing error logs and updating steps, which eats into the time I hoped to save.
 
-**What it does:** A client records a 10-minute video. My system transcribes it, extracts key quotes, generates three short-form scripts, creates caption text for each, and drops everything into a Notion board for review.
+## Steps to replicate the workflow
 
-**The stack:** OpenAI Whisper for transcription, Claude API for script generation, Zapier to connect the pieces, Notion as the destination.
+1. List every repetitive task you perform weekly.  
+2. Map the data flow: which app creates the data, which app consumes it.  
+3. Pick a platform that supports all required connectors.  
+4. Build a simple trigger‑action chain for the most time‑consuming step.  
+5. Test with a real sample, then add filters or delays as needed.  
+6. Document the steps in a short markdown file for future reference.  
 
-**What I charge:** $500 per video package (up to 5 videos per month).
-
-**Results:** I landed two clients. Both churned within three months. The AI-generated scripts were "fine" but never matched the client's voice. The editing loop — human review, feedback, revision — ate the margin alive.
-
-**The trade-off:** This is the hustle I learned the most from. The automation part works. The product part doesn't. You can automate production, but you can't automate taste. If your client cares about voice and tone, AI scripts need heavy human editing, and that kills the margin.
-
-## What I'd Tell You to Start With
-
-Start with lead qualification for local businesses. Here's why:
-
-- The problem is urgent and expensive (missed leads = lost revenue)
-- The solution is simple (routing + SMS, not complex AI)
-- Business owners understand the value immediately ("you mean I get a text when someone fills out my form?")
-- Churn is low because the pain doesn't go away
-
-## The Honest Limitation
-
-Automation side hustles are not passive income. Every system I've built requires maintenance, client communication, and occasional emergency fixes. The recurring revenue is real, but so is the ongoing obligation. If you're looking for "set it and forget it," this isn't it. If you're looking for a way to convert technical skills into monthly revenue with low overhead, it's one of the best paths I've found.
-
-## Tools I Use Daily
-
-- **Make.com** — my default automation platform. Better than Zapier for anything with branching logic.
-- **Tally** — free, clean forms with webhook support.
-- **Twilio** — SMS delivery. Reliable, cheap, well-documented.
-- **Claude API** — for text generation tasks where I need quality over speed.
-- **Notion** — client-facing dashboards and review boards.
-
-## Getting Your First Client
-
-Don't build the system first. Find one local business owner, offer to set it up free for 30 days, and ask them to pay $300/month if it generates even one extra booked job. In my experience, one extra booked job for a plumber is worth $300-$800. The math sells itself.
-
----
-
-*If you're building automation for clients and want to trade notes, I'm always happy to talk shop. The problems are more interesting than the solutions.*
+By following these concrete steps, you can turn hours of manual work into a reliable, low‑maintenance system that keeps your side hustle humming while you focus on growth.
