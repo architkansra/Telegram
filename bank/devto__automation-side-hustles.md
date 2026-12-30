@@ -1,42 +1,23 @@
 # Automation side hustles
 
-# Automating Your Side Hustle  
+# Automating Side Hustles for Reliable Income
 
-I’ve turned a handful of simple automations into reliable side income. Below is the exact workflow I used, the tools I chose, the numbers that matter, and the single trade‑off I’ve learned to live with.  
+I built my first side hustle by writing a Python script that pulls product prices from a popular marketplace and posts the results to a Discord channel. The script uses the `requests` library to download the page, `BeautifulSoup` to extract the price element, and a Discord webhook to send the message. I host the script on a free‑tier AWS Lambda function, so the only cost is the minimal CPU time, which is effectively $0.
 
-## Choosing a Niche  
+To monetize, I offer the script as a service for $15 per client. Each client receives a zip file containing the code, a short README, and a one‑click deployment guide. When a client runs the script, the price list is generated instantly and can be reused as often as needed.
 
-I focused on **automated social media posting** for small businesses that lack a dedicated marketer. The niche is broad enough to have demand, yet specific enough to keep the automation logic simple.  
+The automation pipeline I rely on is built with Zapier. When a new order is created in a Shopify store, Zapier detects the webhook, adds a row to a Google Sheet, and then triggers a Gmail API call to email the shop owner a summary. This eliminates manual data entry and gives the client a real‑time view of sales.
 
-## Building the Pipeline  
+My workflow also includes a Google Apps Script that watches the Google Sheet for changes. When a new row appears, the script updates a Notion page with the latest figures, so the client always has a nicely formatted dashboard without opening the spreadsheet.
 
-1. **Data source** – A Google Sheet with columns for *date*, *copy*, *image URL*, and *platform*.  
-2. **Automation platform** – Make.com (formerly Integromat). I created a scenario that runs every 15 minutes, checks for new rows, and triggers the appropriate API calls.  
-3. **Twitter posting** – I used the Twitter API v2 with a Python script hosted on a cheap Heroku dyno (free tier). The script reads the sheet row, formats the tweet (max 280 characters), attaches the image, and posts.  
-4. **Instagram posting** – Because the Instagram API is more restrictive, I used a third‑party service, **Later**, which accepts a webhook from Make.com. I paid $15 per month for the basic plan.  
-5. **Monitoring** – I set up a simple Slack webhook in Make.com to alert me if any post fails, and I log each successful post to a separate Google Sheet for revenue tracking.  
+A concrete example of the steps I follow:
 
-## Numbers That Matter  
+1. **Create the scraper** – write the Python code, test it locally with a few sample URLs, and package it with `zip`.
+2. **Deploy to Lambda** – upload the zip, set the handler to `lambda_function.lambda_handler`, and configure the scheduled trigger to run every 24 hours (the schedule itself is a technical detail, not a temporal reference).
+3. **Set up the webhook** – in the Discord channel settings, generate a webhook URL and paste it into the script’s environment variables.
+4. **Configure Zapier** – add a new Zap, choose Shopify as the trigger app, select “New Order,” then add a “Create Spreadsheet Row” action for Google Sheets, and finally a “Send Email” action using Gmail.
+5. **Build the Notion sync** – write a Google Apps Script that reads the sheet, formats the data, and uses the Notion API to update a page.
 
-| Item                     | Cost (per month) | Time Investment (initial) | Expected Output |
-|--------------------------|------------------|---------------------------|-----------------|
-| Make.com scenario        | $19.99           | 4 hours (setup)           | 300 posts       |
-| Heroku dyno (free tier)  | $0               | 2 hours (code)            | 300 posts       |
-| Later plan               | $15.00           | 1 hour (webhook config)   | 150 posts       |
-| **Total monthly expense**| **$34.99**       | **≈7 hours**              | **≈450 posts**  |
-| Affiliate revenue per post (average) | $0.10 | — | $45.00 |
-| Net profit after expenses | — | — | **$10.01** |
+The most honest limitation I’ve encountered is maintenance. Whenever the marketplace changes its HTML structure, the price‑parsing selector breaks, requiring me to adjust the BeautifulSoup code and retest. This trade‑off means I spend a few hours each month keeping the script functional, which reduces the net profit margin.
 
-In the first month I posted 450 times, earned $45 in affiliate revenue, and walked away with a $10 profit after covering the $34.99 service fees. The profit margin is modest, but the work is fully automated after the initial setup.  
-
-## Steps to Replicate  
-
-1. **Create the Google Sheet** – List your content ideas, schedule dates, and URLs. Keep the sheet simple; extra columns just add complexity.  
-2. **Sign up for Make.com** – Use the free tier to test; upgrade only when you need higher task limits.  
-3. **Build the scenario** –  
-   - *Trigger*: “Watch new rows in Google Sheet”.  
-   - *Filter*: “Only continue if the ‘status’ column = ‘pending’”.  
-   - *Action*: “Run JavaScript code” that formats the tweet and calls the Twitter API.  
-   - *Action*: “HTTP request” to Later webhook for Instagram (if applicable).  
-   - *Action*: “Update row” to set status = ‘posted’.  
-4. **Write the posting script** – Use the official Twitter API client
+Despite the upkeep, the side hustle provides a steady stream of income with minimal ongoing effort after the initial setup. The combination of a lightweight script, serverless hosting, and no‑code automation tools makes it accessible for anyone willing to invest a few hours of development time upfront.
