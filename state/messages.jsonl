@@ -1,7 +1,3 @@
-{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-30T19:40:08Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T19:41:02Z"}
-{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-30T19:41:02Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T19:41:37Z"}
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-30T19:41:37Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T19:42:02Z"}
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-30T19:42:02Z"}
@@ -398,3 +394,7 @@
 {"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Passive income systems", "ts": "2026-12-30T22:47:14Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T22:47:33Z"}
 {"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Online earning basics", "ts": "2026-12-30T22:47:33Z"}
+{"type": "offline_brain_used", "id": "extractive_brain", "work": "extractive_brain", "detail": "neural offline layers fail - extractive (TF-IDF) brain ne bacha liya", "ts": "2026-12-30T22:48:12Z"}
+{"type": "campaign_start", "id": "wordpress", "work": "wordpress", "detail": "topic: changelog-bot v1.0.0 Is Here!! 🎉🤖 [opensource] - 6h window, sab content works isko use karenge", "ts": "2026-12-30T22:48:12Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T22:49:27Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 16/40, queue total 8, bank total 5", "ts": "2026-12-30T22:49:41Z"}
