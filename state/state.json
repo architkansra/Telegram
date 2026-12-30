@@ -50,15 +50,11 @@
   "last_commit": "517a18c8b784ac7ad442dfe0f06d40b342afb805",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Why is everyone making the same game?",
-    "until": 0,
-    "started_by": "wordpress",
+    "topic": "Ask HN: Best short but information dense books?",
+    "until": 1798626991.8677819,
+    "started_by": "devto",
     "used_by": [
-      "wordpress",
-      "devto",
-      "stars_paid_media",
-      "hashnode",
-      "star_subscriptions"
+      "devto"
     ]
   },
   "topic_blocklist": {

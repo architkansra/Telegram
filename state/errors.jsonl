@@ -1,5 +1,3 @@
-{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-29T00:54:25Z"}
-{"type": "error", "work": "brain", "detail": "nim: HTTP 404", "heal": "", "ts": "2026-12-29T00:54:25Z"}
 {"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-29T00:54:26Z"}
 {"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-29T00:54:26Z"}
 {"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-29T00:54:26Z"}
@@ -398,3 +396,5 @@
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (-4A0GXOGeGk): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-30T03:57:48Z"}
 {"type": "error", "work": "star_subscriptions", "detail": "brains ne approve nahi kiya (topic: Why is everyone making the same game?) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-30T04:03:32Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:HTTP429;inkling-2", "heal": "", "ts": "2026-12-30T04:05:36Z"}
+{"type": "error", "work": "brain", "detail": "moondream: HTTP 401", "heal": "", "ts": "2026-12-30T04:37:00Z"}
+{"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-30T04:38:13Z"}
