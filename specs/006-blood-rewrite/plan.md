@@ -19,6 +19,7 @@ Build an incremental pure-Blood rewrite covering Telegram control flow and pure 
 - Blood modules own deterministic parsing, validation helpers, scheduling, state transitions, QA, and decision rules.
 - Existing Python modules remain responsible for Telegram HTTPS, AI providers, durable JSON/Git synchronization, real publishing executors, media processing, and workflows.
 - No production connectivity is claimed from offline tests. A Blood replacement for a live adapter requires security review and parity tests first.
+- The detailed adapter ownership, security gates, phase exits, and completion criteria are in [adapter-security-plan.md](./adapter-security-plan.md).
 
 ## Constitution Check
 

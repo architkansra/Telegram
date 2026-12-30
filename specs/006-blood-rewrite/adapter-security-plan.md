@@ -1,0 +1,64 @@
+# Safe Hybrid Adapter and Security Plan
+
+**Status**: Approved recommended path; implementation remains incremental
+
+**Branch**: `vibe/blood-rewrite-88dab2`
+
+**Date**: 2026-12-30
+
+## Decision
+
+Use a safe hybrid architecture. Blood owns deterministic, offline-testable logic. The existing Python implementation remains the live adapter layer until each Blood replacement has security review, parity tests, and explicit production verification.
+
+This plan does not claim that the live project has been completely rewritten in Blood.
+
+## Adapter Ownership
+
+| Area | Blood pure logic | Live adapter retained in Python |
+|---|---|---|
+| Telegram commands and approvals | `lib.blood`, `callback.blood` | `main.py` transport, owner checks, Telegram API |
+| Research and AI | `research.blood`, `quality.blood`, `result.blood` | `radar.py`, `llm.py`, provider network calls |
+| State and synchronization | `state.blood`, `state_guard.blood` helpers | `state_store.py`, full `state_guard.py` JSON/Git sync |
+| Publishing | `publishing.blood`, `manager.blood` | `executors.py` and platform API clients |
+| Posting and clips | `posting.blood`, `clip.blood`, `campaign.blood` | `posting_schedule.py`, `clip_pipeline.py`, media tools |
+| Scheduling and workflows | `scheduler.blood`, `warmup.blood` | GitHub Actions and existing workflow adapters |
+
+## Security Gates
+
+1. Do not execute the Blood skill installer or add `Grant`, `--allow-ffi`, `--allow-callback`, or persistent toolchain/PATH changes without explicit approval.
+2. Do not use Blood crypto/TLS in production. Any future HTTPS adapter requires a separately reviewed stack.
+3. Keep secrets only in GitHub Secrets or gitignored local configuration. Never put credentials in code, tests, state, commits, or pull requests.
+4. Preserve owner-only Yes/No approval, stranger rejection, fail-closed QA, and missing-key draft archiving.
+5. Keep state validation fail-closed. Do not scrub conflicts, overwrite remote state, or bypass branch protection.
+6. Offline tests must use dummy data and must not perform real publishing or claim production connectivity.
+
+## Phase Gates
+
+### Phase A — Pure Blood core and pipeline
+
+- **Status**: Complete for the current modules.
+- **Exit evidence**: `blood check`, zero lint findings, and 41 VM tests passing.
+
+### Phase B — Safe hybrid verification
+
+- **Status**: Current increment.
+- **Exit evidence**: Python regression suite passes, adapter ownership is documented, and the diff contains no secrets or unrelated state changes.
+
+### Phase C — Adapter review
+
+For each live adapter, record its trust boundary, dependencies, failure modes, mocked contract tests, and security owner before replacing Python code.
+
+### Phase D — Production verification
+
+Require explicit owner approval, GitHub Secrets configuration, staged dry runs, and real connectivity evidence. Do not merge or publish automatically.
+
+## Completion Criteria
+
+The hybrid migration is complete only when every live adapter has an owner, security review, parity tests, and production verification evidence. Until then, the project remains **in progress**.
+
+## Current Next Actions
+
+- Keep full JSON/JSONL merge and Git synchronization in the reviewed Python layer.
+- Keep Telegram, AI, publishing, and media network adapters in the Python layer.
+- Add adapter-specific reviews before any future Blood replacement.
+- Re-run Blood and Python suites after every increment.

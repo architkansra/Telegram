@@ -17,10 +17,12 @@ description: "Ordered tasks for the incremental Blood hybrid rewrite"
 
 ## Phase 2: Safe hybrid completion
 
-- [ ] T007 Keep and verify full JSON/JSONL merge and Git synchronization in the reviewed Python adapter layer
-- [ ] T008 Keep and verify Telegram network, AI, publishing, and media adapters in the Python hybrid layer
-- [ ] T009 Run Python regression tests and Blood tests together before replacing any Python implementation
-- [ ] T010 Review the complete diff and update the existing draft pull request
+- [x] T007 Finalize the recommended adapter/security plan
+- [ ] T008 Keep and verify full JSON/JSONL merge and Git synchronization in the reviewed Python adapter layer
+- [ ] T009 Keep and verify Telegram network, AI, publishing, and media adapters in the Python hybrid layer
+- [ ] T010 Complete adapter-specific security and parity reviews
+- [ ] T011 Run Python regression tests and Blood tests together before replacing any Python implementation
+- [ ] T012 Review the complete diff and update the existing draft pull request
 
 ## Convergence result
 

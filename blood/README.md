@@ -31,3 +31,5 @@ Verification from this directory:
 ```
 
 Current result: **41 tests passed**. No external Blood packages, FFI, callbacks, real credentials, or live publishing are used. The Python live adapters are preserved; no production connectivity is claimed by these offline tests. Full JSON/JSONL merge and Git sync, network/AI adapters, real executors, media pipelines, workflows, and SHA fingerprinting remain pending review/migration.
+
+The recommended adapter ownership, security gates, and completion criteria are documented in `specs/006-blood-rewrite/adapter-security-plan.md`.
