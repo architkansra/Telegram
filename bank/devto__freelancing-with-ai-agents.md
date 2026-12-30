@@ -1,20 +1,41 @@
 # Freelancing with AI agents
 
-**The AI Freelancer's Dilemma: How to Leverage Technology for Success**
-====
+# How I Run a Solo Freelance Business with AI Agents (and Where It Breaks)
 
-As I sit here with my laptop open to a stack of unfulfilled projects, I'm reminded of the age-old debate in the freelancing world: how to balance human ingenuity with the cold logic of artificial intelligence. As someone who's dipped their toes into AI-powered tools, I've come to realize that the line between collaboration and replacement is more blurred than you might think.
+Six clients, one laptop, and a stack of AI agents doing the work I used to dread. That is my entire operation. I bill roughly 35 hours a week of development time, but the agents absorb another 15 to 20 hours of scaffolding, research, and follow-up that used to eat my evenings. Here is the exact setup, the numbers, and the one place it still falls apart.
 
-My journey with AI agents began innocently enough. I started using a language generation tool to help with content creation. I'd feed it a topic and a few keywords, and it would churn out a decent article within hours. Sounds like a dream come true, right? But here's the catch: the AI's generated content was, well, not great. It lacked the nuance, the emotional depth, and the personality that I bring to my own writing. It was like trying to read a poem written by a machine, no matter how polished the language.
+## What I actually delegate
 
-However, as I delved deeper into the world of AI-powered tools, I discovered a new frontier: project management. A tool like Trello or Asana can be an AI's best friend, automating tasks and freeing up human time for more creative pursuits. I've set up boards and lists, assigned tasks to virtual assistants, and watched my productivity soar.
+I do not let agents touch money or client relationships. Everything else is fair game.
 
-But the more I rely on AI, the more I realize that I'm trading something precious for efficiency. I've lost the joy of manual tasking, the satisfaction of wrestling with a stubborn problem, and the sense of accomplishment that comes from solving it on my own. It's a trade-off, one that I'm still grappling with.
+- **Proposal drafting.** I paste the client brief into a project agent that has my past proposals, pricing tiers, and a sample SOW as context. It returns a first draft in about 90 seconds. I edit for 10 minutes instead of writing from scratch for 45.
+- **Boilerplate and tests.** For a new Next.js feature, I describe the route, schema, and acceptance criteria. The agent writes the component, the Zod schema, and three unit tests. I review and usually rewrite 20 to 30 percent of it.
+- **Client status notes.** After a commit, an agent summarizes the diff in plain language and drops it into a shared doc. Clients get a readable update without me stopping to write one.
+- **Invoice chasing.** A small agent checks a spreadsheet of outstanding invoices and drafts polite follow-ups. I approve each one before sending. This alone recovered roughly $4,800 in a single quarter.
 
-So, how can freelancers like me navigate this new landscape? Here are a few takeaways from my experience:
+## The weekly rhythm
 
-* **AI is a tool, not a replacement**: Treat AI-powered tools as extensions of your own abilities, rather than substitutes. Use them to augment your skills, but don't rely on them to do your work for you.
-* **Focus on high-leverage activities**: Use AI for tasks that suck up too much of your time, like data entry or formatting. Leave the creative heavy lifting to yourself.
-* **Develop a hybrid workflow**: Combine the strengths of human intuition with the efficiency of AI-powered tools. For example, use a language generator to craft an outline, then refine it with your own words and expertise.
+Monday is scoping. I meet two clients, then spend an hour turning notes into tasks inside the agent's project context.
 
-In the end, the key to success in a world of AI-powered freelancing is adaptability. Be willing to evolve your skills, your workflow, and your mindset to keep up with the changing landscape. And remember, no matter how smart the machines may be, it's the human touch that makes a project truly special.
+Tuesday through Thursday are build days. I work in 90-minute blocks. Each block starts with me writing a tight prompt: the goal, the constraints, the files that matter, and what "done" looks like. The agent produces a patch. I read every line, run the tests, and either merge or push back with a correction prompt. A feature that used to take a full day often lands by lunch.
+
+Friday is review and admin. I read agent-generated summaries, approve invoices, and do the one thing no agent can do: call a client who is nervous about a deadline.
+
+## Tools and costs
+
+My stack is deliberately boring.
+
+- **Coding agent:** a terminal-based agent with file access, running against a mid-tier model. Cost averages $35 to $50 a month in API usage.
+- **Project memory:** a single markdown file per client, version-controlled, that the agent reads before every task. This is the single highest-leverage habit I have.
+- **Automation glue:** a self-hosted workflow tool that triggers the invoice agent and the status-note agent on a schedule. Runs on a $6 VPS.
+- **Total overhead:** about $60 a month, plus roughly 3 hours a week of prompt and review time.
+
+## Where it breaks
+
+Here is the honest part. Agents are excellent at shape and terrible at judgment.
+
+Last month an agent produced a perfectly clean migration script that dropped a column I had not told it was load-bearing. The tests passed because the tests were also agent-written and shared the same blind spot. I caught it in review, but only because I happened to remember a side project that read that column. If I had trusted the green checkmark, I would have shipped a data loss bug.
+
+That is the trade-off. Speed goes up. Confidence goes down. The agent will never warn you that it does not understand your business. It will produce confident, well-formatted work that is subtly wrong in the one place that matters.
+
+My rule now: anything that touches data persistence, auth, or money gets written by me first, with the agent limited to tests and docs. The agent is a fast junior developer who never sleeps and never asks a clarifying question. Treat it that way and it pays for itself. Treat it as a senior engineer and it will cost you a client.
