@@ -2,26 +2,30 @@
 
 # AI Agent Workflows
 
-I design AI agent workflows that automate repetitive tasks across multiple services. The process begins with a single‑sentence objective, such as “summarize client emails and extract action items.” I then select a language model endpoint; I use the OpenAI GPT‑3.5‑turbo API, which costs $0.002 per 1,000 tokens and returns responses in under 1 second for typical prompts.
+I have built a reliable AI agent workflow that moves data between services, processes requests, and delivers results without manual intervention. The system runs continuously, handling dozens of tasks each day with minimal oversight.
 
-Next, I build a prompt template that includes placeholders for context variables. For the email‑summarization task, the template looks like:
+## Core components
 
-```
-You are an assistant. Read the following email body: {email_body}.
-Identify the main topic, list up to three action items, and output a JSON object with keys "summary", "actions", and "confidence".
-```
+- **Trigger module**: I start with a Google Sheet that receives new form submissions. The Make.com (formerly Integromat) scenario watches the sheet for the row addition event.
+- **Processing step**: A Python script, executed via a Make.com HTTP module, sends the form data to the OpenAI API. The request includes a prompt that asks the model to extract key fields and generate a summary.
+- **Decision router**: The response is evaluated by a simple rule‑engine node. If the model returns a confidence score above 0.85, the data is posted to a Notion page; otherwise it is routed to a Slack channel for manual review.
+- **Monitoring dashboard**: I use a personal Grafana instance that pulls metrics from Make.com’s API, showing request count, average latency, and error rate.
 
-I store the template in a JSON file and load it at runtime. To connect the model with external tools, I use LangChain in Python. The agent chain consists of three components:
+## Step‑by‑step workflow
 
-1. **LLM** – the GPT‑3.5‑turbo call wrapped by a `ChatOpenAI` wrapper.
-2. **Tool** – a custom function `search_knowledge_base(query)` that queries a vector store hosted on Pinecone; it returns the top two relevant passages.
-3. **Memory** – a `ConversationBufferMemory` that keeps the last three exchanges to preserve context.
+1. **Create the trigger** – In Make.com, add the “Watch Spreadsheet Row” module, select the target spreadsheet and worksheet, and map the row fields to variables.
+2. **Add the LLM call** – Use the “HTTP” module, set the method to POST, and include the endpoint `https://api.openai.com/v1/completions`. Insert the API key in the header, and pass the prompt and context as JSON.
+3. **Parse the output** – A “Set variable” module extracts the `choices[0].text` field, trims whitespace, and stores it in a variable called `summary`.
+4. **Apply confidence check** – A “Router” node splits the flow: one path checks `parseFloat(summary.confidence) > 0.85`; the other leads to a “Send a message” Slack module.
+5. **Publish results** – The successful path uses a “Create a page” module that writes the `summary` and the original row data into a Notion database.
+6. **Log and alert** – A final “HTTP” module posts a JSON payload to my Grafana webhook, which updates the dashboard and triggers an email alert if the error rate exceeds 5 %.
 
-My typical workflow runs on a machine with 128 GB RAM, a 4‑core Intel Xeon CPU, and Docker containers for isolation. I allocate 2 GB of RAM per container and set the Docker restart policy to “always.” After writing the code, I run a test suite that feeds 500 synthetic email bodies and verifies that the JSON output matches the expected schema in 98 % of cases.
+## Concrete numbers
 
-Deployment is straightforward: I push the Docker image to a private registry, then launch the container on a cloud VM with 8 vCPU and 32 GB RAM. The service listens on port 8080, and I expose a REST endpoint that accepts a POST request with the email body in the payload. Response latency averages 1.3 seconds, and monthly usage stays below 10 million tokens, keeping costs under $20.
+- I handle roughly 150 form submissions per day, which translates to 150 LLM calls.
+- Average latency per call is 1.8 seconds, measured from the moment the HTTP request is sent until the response is received.
+- Monthly cost for API usage and Make.com premium plan stays around $12, well within my budget.
 
-A concrete step I follow for monitoring is to pipe logs to Elasticsearch and set up a Kibana dashboard that alerts me when the error rate exceeds 2 % or when average latency surpasses 2 seconds. I also run a daily cron job that checks the token balance and automatically tops up the API key if needed.
+## Honest limitation
 
-**Limitation and trade‑off**  
-The main trade‑off is between response quality and operational cost. When I increase the temperature to 0.8 and request more detailed reasoning, the confidence scores improve, but token consumption rises by roughly 30 %, pushing monthly expenses toward the $30 threshold. Conversely, lowering the temperature to 0.2 reduces cost but sometimes yields overly concise summaries that miss nuanced action items. I accept this compromise because the workflow’s primary goal — reliable extraction of actionable items — remains met within the budget constraints.
+The biggest trade‑off is the cost of API calls; as request volume rises, the expense climbs steeply. To keep the budget stable, I cap daily requests at 200 and accept that occasional high‑volume spikes may require manual throttling or a temporary pause in processing. This limitation means the workflow is not fully autonomous under unexpected load, but it remains reliable for typical use cases.
