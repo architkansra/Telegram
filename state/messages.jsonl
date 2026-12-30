@@ -1,9 +1,3 @@
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-29T22:35:37Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-29T22:35:37Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T22:35:56Z"}
-{"type": "topic_pool_exhausted", "id": "nostr", "work": "nostr", "detail": "charo sources se naya nahi mila - evergreen month-edition last resort (posting nahi rukegi)", "ts": "2026-12-29T22:35:56Z"}
-{"type": "campaign_start", "id": "nostr", "work": "nostr", "detail": "topic: AI agents - Dec 2026 edition - 6h window, sab content works isko use karenge", "ts": "2026-12-29T22:35:56Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T22:36:17Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-29T22:36:38Z"}
 {"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2720 -> 2720 chars)", "ts": "2026-12-29T22:36:38Z"}
 {"type": "gate_reject", "id": "nostr", "work": "nostr", "detail": "final gate reject (topic: AI agents - Dec 2026 edition) - post BLOCK", "ts": "2026-12-29T22:36:38Z"}
@@ -398,3 +392,9 @@
 {"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agents tee design", "ts": "2026-12-30T01:32:21Z"}
 {"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agents tee design", "ts": "2026-12-30T01:32:31Z"}
 {"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agents tee design", "ts": "2026-12-30T01:32:41Z"}
+{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: shah rukh khan king movie box office - 6h window, sab content works isko use karenge", "ts": "2026-12-30T01:32:44Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-30T01:32:57Z"}
+{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: shah rukh khan king movie box office) - post BLOCK", "ts": "2026-12-30T01:33:19Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: shah rukh khan king movie box office", "ts": "2026-12-30T01:33:19Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): shah rukh khan king movie box office", "ts": "2026-12-30T01:33:19Z"}
+{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Online earning basics", "ts": "2026-12-30T01:33:28Z"}

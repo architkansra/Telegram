@@ -50,11 +50,11 @@
   "last_commit": "fb7c925b6e943063dcc7550b67fd86236b6e6e4f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "anthony davis golden state warriors",
+    "topic": "shah rukh khan king movie box office",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -109,7 +109,8 @@
     "ai-powered-dropshipping-automating-product-research-and-mark": 1798591663.2780175,
     "passive-income-systems": 1798591918.304548,
     "five-things-i-ve-learned-about-bringing-ai-fluency-to-an-org": 1798594032.2145696,
-    "anthony-davis-golden-state-warriors": 1798594196.8151126
+    "anthony-davis-golden-state-warriors": 1798594196.8151126,
+    "shah-rukh-khan-king-movie-box-office": 1798594399.9885828
   },
   "warmup": {
     "last_run": "2026-12-30 00:56",
