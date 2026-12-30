@@ -1,53 +1,159 @@
 # AI agent workflows
 
-**Designing Efficient AI Agent Workflows**
-=====
+# Building Reliable AI Agent Workflows Without Turning Everything Into an Agent
 
-As I delve into the realm of AI agent development, I've come to realize the importance of optimizing workflows to achieve maximum efficiency and productivity. In this article, I'll share my experience designing and implementing effective AI agent workflows, highlighting the key considerations, tools, and trade-offs involved.
+An AI agent is useful when a task requires a model to choose what to do next, use tools, and adjust based on the results. It is not automatically better than a script or a single model call.
 
-**Understanding the Components**
---------------------------------
+I use agents for bounded workflows where the input can vary but the outcome is clear: triaging a support request, gathering information from approved sources, or preparing a draft for human review. For predictable tasks, I prefer ordinary code. A rule-based script is easier to test, cheaper to run, and less likely to improvise.
 
-Before diving into workflow design, it's essential to understand the components that make up an AI agent workflow. These include:
+Here is the workflow structure I reach for when an agent is justified.
 
-1.  **Agent architecture**: The design of the AI agent's internal structure, including the choice of algorithms, data processing, and integration with external systems.
-2.  **Data ingestion**: The process of collecting, preprocessing, and storing data for the AI agent to learn from and make decisions based on.
-3.  **Model training**: The process of training the AI agent's model using the ingested data, often involving techniques like deep learning.
-4.  **Inference**: The process of executing the AI agent's decision-making logic, using the trained model to generate output.
+## 1. Define the job and its stopping point
 
-**Designing the Workflow**
----------------------------
+Start with a narrow job description. “Handle customer support” is too broad. “Classify a support message, retrieve the matching help article, and draft a response without sending it” is testable.
 
-When designing an AI agent workflow, several factors come into play:
+I write down four things before choosing a model:
 
-1.  **Scalability**: The ability of the workflow to handle large volumes of data and scale to meet the needs of the AI agent.
-2.  **Latency**: The time it takes for the AI agent to process and respond to input data, which is critical for real-time applications.
-3.  **Flexibility**: The ability of the workflow to accommodate changing requirements and adapt to new data sources.
+- **Input:** What does the agent receive?
+- **Allowed actions:** Which tools may it call?
+- **Output:** What must it return?
+- **Stop condition:** When is the task complete, or when must it ask for help?
 
-To address these challenges, I've found the following design principles to be effective:
+For example, a ticket-triage agent might receive a message and a customer ID. It can search a read-only knowledge base and label the ticket. It returns a category, a short rationale, and either a draft reply or an escalation reason. It cannot change billing details or send a message.
 
-### 1.  **Microservices Architecture**
+The stop condition matters. Without one, an agent may keep searching, repeat tool calls, or produce an answer even when it lacks enough information.
 
-By breaking down the AI agent workflow into smaller, independent microservices, it's possible to scale and deploy individual components separately, reducing overall latency and improving flexibility.
+## 2. Keep the workflow small
 
-### 2.  **Event-Driven Architecture**
+A useful starting workflow has three parts:
 
-Using an event-driven architecture allows the AI agent to respond to external events and data in a more efficient and scalable manner.
+1. A model interprets the input and proposes an action.
+2. Application code validates and runs the action.
+3. A model or deterministic formatter turns the result into the required output.
 
-### 3.  **Containerization**
+The model should not directly control the whole application. I keep permissions, retries, logging, and business rules in code, where they can be inspected and tested.
 
-Containerization using tools like Docker enables easy deployment and management of the AI agent's components, reducing the complexity of workflow orchestration.
+A simple tool loop looks like this:
 
-### 4.  **Monitoring and Logging**
+```python
+MAX_STEPS = 5
 
-Implementing robust monitoring and logging mechanisms ensures the workflow can be optimized and debugged efficiently.
+for step in range(MAX_STEPS):
+    response = model.respond(
+        messages=messages,
+        tools=available_tools,
+    )
 
-### 5.  **Automated Testing**
+    if response.tool_call is None:
+        return validate_final_answer(response.text)
 
-Automated testing of the AI agent's workflow and individual components ensures the system is reliable and fault-tolerant.
+    tool_call = validate_tool_call(response.tool_call)
+    result = run_allowed_tool(tool_call)
 
-### Limitation and Trade-Off
+    messages.append(response.as_message())
+    messages.append(tool_result_message(tool_call.id, result))
 
-While designing efficient AI agent workflows is crucial, there's an inherent limitation: **over-engineering**. When the workflow becomes too complex, it can become difficult to maintain and debug, introducing unnecessary latency and overhead. To mitigate this, it's essential to strike a balance between design complexity and practicality, ensuring the workflow remains scalable, flexible, and maintainable.
+raise WorkflowLimitExceeded("Agent did not finish within five steps")
+```
 
-By applying these design principles and considering the trade-offs involved, it's possible to create efficient AI agent workflows that drive business value and improve decision-making capabilities.
+The important details are not the loop itself. They are the boundaries around it:
+
+- `validate_tool_call` checks the tool name and arguments.
+- `run_allowed_tool` enforces permissions and applies timeouts.
+- `validate_final_answer` checks that the result matches the expected schema.
+- The step limit prevents an unbounded loop.
+
+I also set limits on input size, output size, and tool execution time. A workflow that cannot finish within its budget should fail clearly rather than consume resources indefinitely.
+
+## 3. Give tools narrow, explicit interfaces
+
+Tool design has a large effect on agent reliability. A tool called `do_anything` gives the model too much room to act. A tool called `search_help_articles(query, limit)` is easier to reason about.
+
+I prefer tools that:
+
+- Have one purpose.
+- Accept typed, validated arguments.
+- Return structured results.
+- Expose only the permissions needed for the task.
+- Fail with clear errors the workflow can handle.
+
+For example, a search tool could return:
+
+```json
+{
+  "results": [
+    {
+      "article_id": "refund-policy",
+      "title": "Refund eligibility",
+      "excerpt": "Refunds are available for qualifying purchases..."
+    }
+  ]
+}
+```
+
+It should not return an unfiltered dump of the entire database. Smaller, relevant results reduce noise and make the agent’s next decision easier to inspect.
+
+For any action that changes external state—sending a message, issuing a refund, deleting a record—I add a separate approval step. In many workflows, the best agent is one that prepares an action for a person rather than carrying it out.
+
+## 4. Treat model output as untrusted input
+
+A model can return malformed JSON, invent a tool name, omit a required field, or provide arguments that do not match the task. I validate every response before using it.
+
+For a structured response, define a schema such as:
+
+```json
+{
+  "category": "billing",
+  "confidence": 0.82,
+  "evidence": ["Customer asks about a duplicate charge"],
+  "next_action": "draft_reply"
+}
+```
+
+Then check that:
+
+- `category` belongs to an allowed set.
+- `confidence` is a number in the range from 0 to 1.
+- `evidence` contains text from the input or retrieved material.
+- `next_action` is permitted for this workflow.
+
+A schema check does not prove that an answer is correct. It catches structural problems and blocks some unsafe actions. I still need content-level checks, such as verifying that cited article IDs came from the search tool.
+
+## 5. Separate retrieval from reasoning
+
+When an agent needs internal information, I retrieve relevant material through an explicit search tool rather than asking the model to rely on memory. The search results become part of the workflow state and can be logged or inspected.
+
+For a small knowledge base, a basic sequence is:
+
+1. Normalize the user’s query.
+2. Search for a limited number of relevant records.
+3. Pass the records, with their IDs, to the model.
+4. Ask the model to answer only from those records.
+5. Check that any references in the response match retrieved IDs.
+
+This does not eliminate errors. The search can miss a useful document, and the model can misread a result. It does make the information path clearer: I can inspect what the agent actually saw.
+
+## 6. Add retries only for recoverable failures
+
+Retries are useful when a tool fails temporarily. They are not a general cure for a bad workflow.
+
+I distinguish between:
+
+- **Transient errors:** network timeouts or temporary service failures. A limited retry may help.
+- **Invalid requests:** malformed arguments or unsupported actions. Retrying the same request usually will not help.
+- **Insufficient information:** the agent should ask a question or escalate.
+- **Model uncertainty:** the workflow may request human review instead of producing a confident-sounding guess.
+
+For a network call, I might allow two retries with exponential backoff and a total timeout. For an invalid tool call, I return a clear error to the agent once and then stop if it repeats the mistake.
+
+I also make state-changing tools idempotent where possible. If a retry occurs after a timeout, an idempotency key can help prevent duplicate actions.
+
+## 7. Log enough to diagnose failures
+
+A useful trace records the workflow’s inputs and decisions without collecting more personal data than necessary. For each run, I want to know:
+
+- Which workflow version ran.
+- Which model and settings were used.
+- Which tools were called and with what validated arguments.
+- How long each step took.
+- Whether the run completed, failed, or
