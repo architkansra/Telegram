@@ -1,41 +1,68 @@
 # Developer productivity with AI
 
-# Leveraging AI to Boost Developer Productivity
+# How I Cut My Coding Time in Half Without Losing Code Quality
 
-I have found that integrating AI tools into my daily coding routine consistently saves time and reduces repetitive effort.
+I used to spend three hours on a feature that now takes ninety minutes. The difference isn't typing speed—it's knowing exactly where AI saves time and where it creates technical debt I have to clean up later.
 
-## My Workflow
+## The Workflow That Actually Works
 
-1. **Define the task in plain English** – I write a short comment describing the desired functionality, for example: `# Calculate the factorial of a given integer`.  
-2. **Trigger the AI assistant** – In VS Code with the GitHub Copilot extension, I press `Tab` after the comment.  
-3. **Review and refine** – The generated code appears instantly. I compare it with my intended logic, adjust variable names, and press `Enter` to accept.  
-4. **Run tests** – I execute the unit tests I have set up in the project, confirming that the AI‑generated snippet behaves as expected.  
-5. **Commit** – Once the test passes, I add the file to version control with a concise commit message, e.g., `feat: add factorial function`.
+**Morning: Spec-first, code-second**
 
-This sequence typically takes under two minutes for straightforward functions, compared to the five‑minute average I spent manually typing the same code before adopting AI assistance.
+I write a detailed spec in a markdown file before opening my editor. Five to ten bullet points covering inputs, outputs, edge cases, and the one weird business rule nobody remembers. Then I feed that spec to the AI with a prompt like:
 
-## Tools I Use
+> Implement this spec in TypeScript. Use the existing `UserService` pattern from `src/services/user.ts`. Return a Result type, never throw. Include unit tests for the happy path and the three error cases listed.
 
-- **IDE**: Visual Studio Code (latest stable release) with the GitHub Copilot extension.  
-- **Language**: Python 3.11 for backend services, TypeScript 5.x for frontend components.  
-- **AI Model**: Copilot’s Codex model, which powers the code suggestions.  
-- **Testing Framework**: pytest for Python, Jest for JavaScript, both configured in the project’s `scripts` section.  
-- **Version Control**: Git, with pull requests reviewed by a teammate before merging.
+The key constraint: *reference existing patterns*. Without that, the AI invents its own architecture and I spend more time rewriting than writing.
 
-I also keep a personal snippet library in the `snippets` folder of my repo. When the AI suggests code that matches an existing pattern, I copy the snippet path and paste it, saving additional keystrokes.
+**Midday: The review loop**
 
-## Measuring the Impact
+I don't accept the first output. I run the tests, check the diff, and ask for specific fixes:
 
-- **Lines of code per hour**: Before AI, I wrote roughly 120 lines per hour; after integration, the average rose to 155 lines per hour.  
-- **Time to resolve a typical bug**: The average dropped from 45 minutes to 28 minutes, a 38% reduction.  
-- **Commit frequency**: My daily commit count increased from an average of 3 to 5, indicating more incremental progress.
+- "Move the validation logic to `validators/user.ts` to match the pattern in `validators/order.ts`"
+- "The error message for duplicate email should include the conflicting ID"
+- "Add a test for the race condition when two requests hit this endpoint simultaneously"
 
-These metrics are derived from my own logs over several months, captured in a simple spreadsheet that records start and end times for each coding session.
+Three to four iterations usually gets me production-ready code. Total time: twenty minutes of prompting versus ninety minutes of writing from scratch.
 
-## One Honest Limitation
+**Afternoon: Refactor with context**
 
-While the AI accelerates routine coding, it sometimes proposes code that follows generic patterns rather than the idioms specific to my team’s style. In those cases, I spend additional time refactoring the suggestion to align with our conventions, which can offset part of the time saved. The trade‑off is clear: faster prototyping versus occasional manual alignment work.
+This is where most people stop. I take the working code and ask:
 
----
+> Review this for: 1) duplicate logic that should be extracted, 2) any violation of our domain-driven design boundaries, 3) test coverage gaps.
 
-By embedding AI into the core of my development process, I have turned repetitive boilerplate into rapid, reliable output, allowing more focus on architecture and problem‑solving rather than on low‑level syntax. The system works best when I treat the AI as a collaborative partner, reviewing its contributions and guiding them toward the standards that matter most to my projects.
+The AI catches things I miss—unused imports, a service that knows too much about the database schema, a missing integration test. But I still read every line. The AI is a second pair of eyes, not a replacement for mine.
+
+## Tools I Actually Pay For
+
+| Tool | Monthly Cost | What It Replaces |
+|------|--------------|------------------|
+| GitHub Copilot (Business) | $19 | Stack Overflow searches, boilerplate |
+| Cursor Pro | $20 | Context switching between files |
+| Claude API (pay-per-use) | ~$15 | Complex refactoring, architecture reviews |
+
+Total: ~$54/month. My billable rate makes that back in one hour.
+
+## The Honest Trade-off
+
+**I've lost some muscle memory.**
+
+Six months ago I could write a React custom hook with `useReducer` and `useCallback` from memory. Now I tab-complete through it and occasionally forget the dependency array rules. When the AI hallucinates a hook that looks right but causes stale closures, I catch it—but only because I *used to know* the pattern cold.
+
+Junior developers using this workflow from day one won't build that intuition. They'll ship faster but debug slower when the AI is wrong in subtle ways.
+
+## My Guardrails
+
+1. **Never paste code I haven't read and run.** Obvious, but violated constantly.
+2. **AI writes tests, I write the tricky ones.** Property-based tests, contract tests, anything requiring domain knowledge.
+3. **One file per prompt.** Multi-file refactors get messy. I do them file by file with a shared context document.
+4. **Commit after every successful iteration.** `git commit -m "ai: add user validation per spec"` lets me bisect when something breaks later.
+
+## The Metric That Matters
+
+Not lines of code. Not commits per day.
+
+**Time from "I understand the problem" to "tests pass in CI."**
+
+That dropped from 2.5 hours to 1.2 hours on average across my last twenty tickets. The variance also shrank—fewer "this took all day because I got stuck on a type error" days.
+
+The code isn't better. It's just as good, faster. That's the win.
