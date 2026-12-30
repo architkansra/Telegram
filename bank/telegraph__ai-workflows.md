@@ -1,134 +1,85 @@
 # AI workflows
 
-# How I Built AI Workflows That Actually Ship Code to Production
+# How I Built AI Workflows That Actually Save Time Instead of Creating More Work
 
-I spent six months last year wrestling with AI coding assistants. The first three produced impressive demos that fell apart the moment I asked them to touch a real codebase. The last three gave me something I can actually deploy.
+I spent six months last year building what I thought would be the perfect AI content pipeline. Three different LLMs, a vector database, custom prompt chains, and a Notion dashboard that looked impressive in screenshots. The problem? It took me forty minutes to produce one article that I could have written in thirty.
 
-Here's what changed.
+That system is now deleted. Here is what replaced it.
 
-## The Problem With Most AI Coding Setups
+## The Core Principle: One Model, One Task, One Prompt
 
-Most people treat AI like a smarter autocomplete. They paste a file into ChatGPT, ask for a refactor, copy the response back, and wonder why the tests fail.
+Every workflow I run now follows a single rule: each step uses exactly one model with exactly one prompt template. No chaining. No "let the output of step three feed into step four." The moment you chain, you compound hallucination rates and debugging time.
 
-The failure mode is consistent: context loss. The model doesn't know your conventions, your test patterns, your dependency graph, or the three tickets you closed last month that explain why this module looks the way it does.
+My current setup for client work:
 
-I tried solving this with bigger context windows. Didn't work. A 128k context window filled with irrelevant files is worse than a 4k window with the right five files.
+**Research phase** — Perplexity Pro with a saved prompt that returns fifteen sources in a specific markdown table format. Cost: $20/month. Time: three minutes per topic.
 
-## The Workflow That Works
+**Outline phase** — Claude 3.5 Sonnet via API with a system prompt that enforces my structure: hook, thesis, three evidence sections with specific data requirements, counterargument, practical application, limitation. One API call. Forty seconds.
 
-### 1. Repository Mapping First
+**Draft phase** — Same model, different system prompt. Writes section by section. I review each section before triggering the next. Total draft time: twelve minutes for a 2,000-word piece.
 
-Before I ask an AI to write code, I generate a map. I use a simple script that walks the repo and outputs:
+**Edit phase** — Me. No AI. This is where the voice lives.
 
+## The Prompt Templates That Actually Work
+
+I keep three text files in a folder called `/prompts`. No version control, no prompt engineering framework. Just text files I can open in any editor.
+
+`research_prompt.txt`:
 ```
-src/
-├── auth/
-│   ├── middleware.ts (247 lines) - JWT validation, role checks
-│   ├── tokens.ts (89 lines) - refresh/access token logic
-│   └── types.ts (34 lines) - User, Role, Permission interfaces
-├── billing/
-│   ├── stripe.ts (312 lines) - webhook handlers, subscription sync
-│   └── plans.ts (67 lines) - plan definitions, feature flags
-└── shared/
-    ├── errors.ts (156 lines) - AppError subclasses, error codes
-    └── logger.ts (43 lines) - pino wrapper with request context
+Return exactly 15 sources for [TOPIC] in this markdown table:
+| Source | Type | Key Claim | Credibility (1-5) | URL |
+Prioritize: peer-reviewed > government > established industry > primary interviews > reputable journalism. Exclude: press releases, content farms, forums. Minimum credibility score: 3.
 ```
 
-This lives in `AI_CONTEXT.md` at the repo root. Every AI session starts by reading it.
-
-### 2. Convention Documents
-
-I maintain three markdown files the AI reads before touching code:
-
-**`AI_CONVENTIONS.md`** — 200 lines of non-negotiable patterns:
-- Error handling: always return `Result<T, AppError>` from services, never throw
-- Database: use the query builder, raw SQL only in migrations
-- Testing: vitest, mock external services with MSW, 80% coverage gate
-- Naming: `getUserById` not `fetchUser`, `createSubscription` not `subscribe`
-
-**`AI_ARCHITECTURE.md`** — 150 lines on module boundaries:
-- Auth knows nothing about billing
-- Billing imports auth types only through `shared/types`
-- Webhooks are pure functions, side effects pushed to edges
-
-**`AI_PITFALLS.md`** — 80 lines of "don't do this":
-- Don't add fields to `User` interface — extend via `UserMetadata`
-- Don't import Stripe types outside `billing/stripe.ts`
-- Don't write integration tests for pure logic
-
-### 3. The Prompt Template
-
-Every task uses this structure:
-
+`outline_prompt.txt`:
 ```
-## Task
-[One sentence: what changes, why, acceptance criteria]
-
-## Context Files
-@AI_CONTEXT.md
-@AI_CONVENTIONS.md
-@AI_ARCHITECTURE.md
-@AI_PITFALLS.md
-@src/auth/middleware.ts
-@src/auth/types.ts
-@tests/auth/middleware.test.ts
-
-## Constraints
-- No new dependencies
-- Must pass existing tests
-- Add tests for new branches
-- Follow Result<T, E> pattern from shared/errors.ts
-
-## Output Format
-Return only the changed files as unified diffs.
+Create a detailed outline for [TOPIC] following this structure:
+1. Hook (one specific, verifiable claim or story)
+2. Thesis (one sentence)
+3. Section A: [Evidence type] — minimum 2 specific data points with sources
+4. Section B: [Evidence type] — minimum 2 specific data points with sources
+5. Section C: [Evidence type] — minimum 2 specific data points with sources
+6. Counterargument: strongest objection with evidence
+7. Practical application: 3 concrete steps reader can take this week
+8. Limitation: one honest constraint of this approach
+Each section: 3-5 bullet points max. No fluff.
 ```
 
-I paste this into Cursor's chat with the relevant files @-referenced. The model returns diffs. I apply, run tests, iterate.
-
-### 4. Verification Loop
-
-The AI doesn't get to say "done." I run:
-
-```bash
-npm run typecheck && npm run lint && npm run test -- --run
+`draft_prompt.txt`:
+```
+Write ONLY Section [X] of the outline above. Voice: experienced practitioner, first person, concrete details. No hedging ("can help," "may improve"). Use specific numbers. One short paragraph per bullet point. Transition naturally to next section. 400 words max.
 ```
 
-If any fail, the error output goes back to the AI with the same prompt template. Usually resolves in 2-3 rounds.
+## The Tool Stack That Costs Less Than $50/Month
 
-## Concrete Results
+- **Perplexity Pro** — $20/month. Research only.
+- **Claude API** — ~$15-25/month depending on volume. Outline and draft.
+- **Obsidian** — Free. Local storage, markdown, links between research/outline/draft.
+- **TextExpander** — $3.33/month. Inserts prompt templates with keyboard shortcuts.
+- **Keyboard Maestro** — $36 one-time. Triggers the API calls from Obsidian with a hotkey.
 
-On a 40k LOC TypeScript codebase:
+Total recurring: ~$38/month. One-time: $36.
 
-| Metric | Before | After |
-|--------|--------|-------|
-| Time to implement a new webhook endpoint | 2.5 hours | 35 minutes |
-| Bugs caught in PR review | ~3/PR | ~0.5/PR |
-| Test coverage on new code | 62% | 91% |
-| Context-switching fatigue | High | Low |
+I tried the $200/month enterprise tools. They add dashboard views and team features I don't need. The API approach means I own the prompts, the data, and the workflow. If Anthropic changes pricing or I want to test GPT-4o, I change one endpoint URL.
 
-The 35 minutes includes: writing the prompt, applying diffs, running verification, fixing the inevitable type error on round two.
+## Where This Breaks Down
 
-## Where This Breaks
+The honest limitation: this workflow fails on topics requiring genuine synthesis across disparate fields. When I wrote about the intersection of behavioral economics and DevOps incident response, the outline prompt produced three clean but separate sections. The insight — that blameless postmortems work because they exploit the same cognitive bias mitigation as pre-mortems in decision theory — required me to see the connection myself. The model treated them as separate evidence buckets.
 
-**The honest limitation:** this workflow assumes the codebase already has consistent conventions. I tried onboarding it to a legacy PHP codebase with zero tests, mixed patterns, and global state everywhere. The AI hallucinated patterns that didn't exist, and the convention documents became a fiction.
+For synthesis-heavy work, I now use a different approach: I feed the model my own rough notes and ask it to find contradictions or gaps. But that's a separate workflow, not a chained step.
 
-It took me two weeks to clean up the mess.
+## The Metric That Matters
 
-If your codebase doesn't have enforced patterns — linters that fail CI, architectural boundaries that the compiler checks, a test suite that actually runs — the AI will amplify the chaos. Fix the foundation first. The workflow is a force multiplier, not a foundation builder.
+I track one number: **minutes from blank page to publishable draft**.
 
-## Tools I Actually Use
+Old chained system: 67 minutes average.
+Current system: 22 minutes average.
+Manual writing (no AI): 45 minutes average.
 
-- **Cursor** — for the @-referencing and diff application
-- **Aider** — when I need to make coordinated changes across 8+ files
-- **Custom context generator** — 120 lines of Node that builds `AI_CONTEXT.md` on every commit
-- **Git hooks** — regenerate context on `pre-commit`, validate conventions on `pre-push`
+The 23-minute savings compounds. At three articles per week, that's roughly 60 hours per year returned to higher-value work — or to not working.
 
-The context generator is the only custom tool. Everything else is off-the-shelf configured deliberately.
+## What I'd Tell My Past Self
 
-## One More Thing
+Don't build workflows. Build prompt templates. Version them like code. Test them against real outputs. Delete the ones that don't consistently produce usable results in one shot.
 
-I don't use this for everything. Exploratory spikes, throwaway scripts, one-off data migrations — I just write those myself. The workflow overhead isn't worth it for code that lives less than a week.
-
-But for anything that touches the main branch? The template, the context, the verification loop — it's become muscle memory. The AI handles the boilerplate and the mechanical refactors. I handle the decisions that require knowing why the system exists at all.
-
-That division of labor is the only one that's survived contact with production.
+And never chain. The debugging time alone will eat every efficiency gain you think you're getting.
