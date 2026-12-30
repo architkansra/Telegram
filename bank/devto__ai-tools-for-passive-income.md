@@ -1,74 +1,97 @@
 # AI tools for passive income
 
-# Building a $300/Month Micro-SaaS with AI Coding Assistants: What Actually Worked
+# How I Built Three AI-Powered Income Streams That Actually Pay Rent
 
-I didn't set out to build a passive income stream. I set out to solve a specific annoyance: manually converting JSON to TypeScript interfaces every time I integrated a new API. That annoyance became a weekend project. The weekend project became a tool I used daily. Six months later, it pays for my coffee habit and occasional server costs.
+I've been building small software products for eight years. For the first six, every dollar came from trading time for money—freelance contracts, consulting retainers, hourly rates. Then I spent eighteen months experimenting with AI tooling to create products that could run without my daily involvement. Three of them now cover my mortgage.
 
-Here's the honest breakdown of what I built, which AI tools actually saved time versus which ones created more work, and the one trade-off I still navigate.
+Here's what worked, what didn't, and the specific stack I use.
 
-## The Product: json2ts.com
+## The Constraint That Changed Everything
 
-A dead-simple web app. Paste JSON, get TypeScript interfaces. Handles nested objects, arrays, optional fields, unions for mixed-type arrays. No auth, no database, no user accounts. Deployed on Vercel's free tier. Costs me $0/month to run.
+I didn't want another job. I wanted assets. That meant:
 
-Revenue: ~$300/month from a single Carbon Ads placement and a "buy me a coffee" link that surprisingly converts at 0.8% of unique visitors.
+- No client calls
+- No support queues I personally manage
+- No feature requests that require my approval
+- Deployment and monitoring that run on autopilot
 
-Traffic: 45k unique visitors/month, almost entirely organic search for "json to typescript converter" and long-tail variations.
+This constraint eliminated 90% of the "AI business ideas" I see floating around. Most require constant human intervention. I only kept ideas where the AI could handle the full loop: input → processing → output → delivery → billing.
 
-## The Stack That Worked
+## Stream 1: Automated SEO Content Site ($1,200–1,800/month)
 
-**Cursor** — This was the genuine accelerator. Not Copilot, not ChatGPT in the browser. Cursor's composer mode let me describe the entire transformation logic in one prompt and get a working AST-based parser in ~20 minutes. The key was feeding it the TypeScript compiler API documentation as context. Without that, it hallucinated deprecated APIs.
+**What it does:** Generates 200–300 programmatic pages per month targeting long-tail keywords in the home improvement niche. Each page answers a specific question like "how much does it cost to replace a toilet flange in Chicago" with localized pricing data, code requirements, and a contractor comparison table.
 
-**Vercel + Next.js 14 (App Router)** — Zero config deployment. Edge functions for the conversion endpoint mean sub-100ms response times globally. The free tier handles my traffic with room to spare.
+**The stack:**
+- **Data collection:** Custom Python scrapers pulling from 40+ municipal permit databases, supplier APIs, and contractor directories
+- **Content generation:** GPT-4o with a 12,000-token system prompt that enforces structure, tone, and factual grounding
+- **Fact-checking pass:** Second LLM call (Claude 3.5 Sonnet) that cross-references claims against source documents
+- **Publishing:** WordPress REST API with custom fields for schema markup
+- **Monitoring:** UptimeRobot + custom script that alerts if publish success rate drops below 95%
 
-**Tailwind CSS + shadcn/ui** — I'm not a designer. shadcn gave me accessible, copy-pasteable components that look professional without design decisions on my part.
+**Numbers:**
+- 2,840 published pages as of last check
+- 67% indexed in Google within 14 days
+- RPM (revenue per thousand visits) averages $42 from Mediavine + Amazon Associates
+- 4–6 hours/month maintenance (mostly adding new data sources)
 
-**Plausible Analytics** — $9/month. Privacy-friendly, no cookie banner needed, and I can see exactly which search terms drive conversions.
+**The hard part nobody talks about:** Data freshness. Municipal permit fees change quarterly. Supplier pricing shifts monthly. I built a diffing system that re-runs scrapers weekly and flags pages where source data changed >5%. Still requires manual review for 15–20 pages per cycle.
 
-## The AI Workflow That Actually Saved Time
+## Stream 2: Micro-SaaS for Shopify Merchants ($800–1,400/month)
 
-**1. Specification first, code second.** I wrote a 200-line SPEC.md before touching Cursor. Edge cases: circular references, 50MB input limits, handling `null` vs `undefined`, union type generation for heterogeneous arrays. Cursor implemented the spec faithfully because the requirements were unambiguous.
+**What it does:** Analyzes a store's order history and generates personalized win-back email sequences with predicted optimal send times, subject lines, and product recommendations. Merchants install the app, connect their store, and it runs in the background.
 
-**2. Test-driven prompting.** I pasted 50 real-world JSON samples into a test file first. Then prompted: "Write a parser that passes all tests in tests/fixtures/*.json." Cursor's first pass failed 12 tests. I pasted the failures back, it fixed 10. Two more iterations got 100% pass rate. Total time: 45 minutes.
+**The stack:**
+- **Backend:** FastAPI on Railway (auto-scaling, $0–$20/month depending on load)
+- **ML:** Scikit-learn models trained on anonymized order data (churn prediction, LTV estimation, product affinity)
+- **LLM layer:** GPT-4o-mini for copy generation—cheaper than 3.5 Sonnet, good enough for formulaic email copy
+- **Shopify integration:** Official Python SDK + webhook handlers for real-time order ingestion
+- **Billing:** Shopify Billing API (handles trials, upgrades, cancellations automatically)
 
-**3. Incremental refactoring, not big bangs.** When I needed to add JSDoc comment generation, I didn't ask for the whole feature. I asked: "Add a `generateJSDoc` function that takes a TSType node and returns a string. Here's the existing AST visitor pattern." Small, scoped tasks = fewer hallucinations.
+**Numbers:**
+- 340 active installs
+- 12% monthly churn (industry average for this category is 15–20%)
+- LTV ~$180
+- 2–3 hours/month: mostly reviewing support tickets that the FAQ didn't cover
 
-**4. Documentation as context.** The TypeScript compiler API is poorly documented. I downloaded the official docs as markdown, dropped them in a `/docs` folder, and referenced `@docs/typescript-compiler-api.md` in prompts. This alone prevented ~80% of the API hallucinations I'd seen in earlier experiments.
+**The trade-off:** Shopify takes 20% of revenue. I accepted this because their distribution channel (App Store search) delivers qualified installs without me running ads. If I moved to a standalone billing system, CAC would likely exceed the 20% savings.
 
-## Where AI Created More Work
+## Stream 3: API Wrapper for Niche Data ($400–900/month)
 
-**UI polish.** Cursor is terrible at "make it look good." It generates Tailwind classes that technically work but feel off — inconsistent spacing, weird hover states, mobile breakpoints that break at 320px. I spent 3x longer fixing AI-generated UI than writing it myself from shadcn components.
+**What it does:** Exposes a cleaned, normalized API for a messy public dataset that developers in a specific vertical (commercial HVAC) need but hate parsing themselves. Think: equipment efficiency ratings, refrigerant phase-out schedules, regional code amendments.
 
-**SEO content.** I tried having Claude write the landing page copy targeting "json to typescript converter." It produced grammatically perfect, conversion-free marketing fluff. I rewrote it myself in 30 minutes: clear headline, live demo above the fold, one-sentence value prop, social proof (GitHub stars). The human version converts at 2.3%; the AI version was at 0.4%.
+**The stack:**
+- **Ingestion:** Monthly cron job (GitHub Actions) that downloads PDFs/CSVs from 12 government/industry sources
+- **Parsing:** pdfplumber + custom regex + GPT-4o for the unstructured sections
+- **Validation:** Pydantic models with strict schemas; failed records go to a dead-letter queue for manual review
+- **API:** FastAPI + Redis caching (99% of requests served from cache)
+- **Auth/rate limiting:** API keys with tiered limits (free: 100/day, paid: 10k/day)
+- **Billing:** Stripe Billing Portal (self-serve upgrades/downgrades/cancellations)
 
-**Error handling edge cases.** The AI consistently missed: malformed JSON that crashes the parser, 50MB payloads that timeout edge functions, recursive structures that blow the call stack. I had to write defensive code manually. The AI's happy-path bias is real.
+**Numbers:**
+- 87 paying developers/agencies
+- 99.2% uptime over 14 months
+- 1–2 hours/month: mostly adding new data fields when subscribers request them
 
-## The Honest Trade-Off
+**Why this works:** The data is public but painful. My moat isn't the data—it's the normalization, the uptime guarantee, and the documentation. Competitors could replicate it in 2–3 weeks. But they'd have to maintain it forever. Most won't.
 
-**Zero moat.** Anyone with Cursor and a weekend can clone this. The parser logic isn't proprietary — it's a thin wrapper around the TypeScript compiler API. My defensibility is entirely SEO position and the compounding effect of 18 months of content updates (adding React PropTypes output, Zod schema generation, Python dataclasses).
+## The Meta-Lesson: AI Is the Least Important Part
 
-If Google's algorithm shifts or a better-funded competitor enters, revenue drops to near zero overnight. I accept this because the maintenance burden is ~2 hours/month. But I don't kid myself that this is a "business" in any durable sense. It's a cash-flowing asset with an expiration date I can't predict.
+Notice what's missing from the stacks above? "AI agents," "autonomous workflows," "RAG pipelines," "vector databases." The LLM calls are discrete, bounded, and replaceable. I could swap GPT-4o for Claude or a fine-tuned Llama 3.1 70B in an afternoon.
 
-## Numbers That Matter
+The real work—and the real defensibility—is in:
+- **Data pipelines** that don't break when a source changes format
+- **Validation layers** that catch hallucinations before they hit users
+- **Monitoring** that wakes you up at 3 AM when something actually matters
+- **Billing/ops** that run without you
 
-| Metric | Value |
-|--------|-------|
-| Build time (initial) | 14 hours over 3 weekends |
-| Monthly maintenance | 2 hours |
-| Server costs | $0 (Vercel free tier) |
-| Analytics | $9/month (Plausible) |
-| Domain | $12/year |
-| Monthly revenue | $280–$320 |
-| Profit margin | ~96% |
-| Churn risk | 100% dependent on Google traffic |
+AI is just a cheaper, faster way to do the transformation step. The engineering around it is what makes it a business instead of a demo.
 
 ## What I'd Do Differently
 
-**Start with distribution, not code.** I got lucky with SEO. If I rebuilt, I'd spend week one writing 10 technical articles targeting long-tail keywords ("convert json to zod schema," "typescript interfaces from api response") and submitting to relevant newsletters/Reddit communities. Code is the easy part; traffic is the constraint.
+I spent four months building a "universal content engine" that could spin up any niche site. Over-engineered. The home improvement site works because I know the data sources, the keyword patterns, and the monetization mechanics. The next two niches I tried failed because I didn't.
 
-**Charge from day one.** Even $3/month for "pro" features (batch conversion, API access, custom type mappings) would've validated willingness to pay. The donation model leaves money on the table and creates zero switching costs.
+**Start with one vertical you understand deeply. Automate only what you've done manually at least 20 times.**
 
-**Build an email capture.** 45k monthly visitors, zero email addresses collected. That's 500k+ missed touchpoints annually. A simple "get notified when we add Python/Rust/Go output" form would compound.
+## The Honest Limitation
 
-## The Real Passive Income Insight
-
-The "passive" part only exists because I built something **boring** that solves a **repetitive, well-defined problem** for developers who **search for solutions**. AI accelerated the build by ~60%, but it didn't find the opportunity
+These streams require **ongoing data maintenance**. The SEO site dies in six months if permit fees go stale. The Shopify app degrades if I don't retrain models on new
