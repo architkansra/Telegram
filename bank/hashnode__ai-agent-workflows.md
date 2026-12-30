@@ -1,120 +1,50 @@
 # AI agent workflows
 
-# Building AI Agent Workflows That Actually Ship
+# How I Build AI Agent Workflows That Actually Ship Work
 
-I've spent the last two years wiring LLMs into production systems at a fintech company processing 50,000 transactions daily. Most "agent" tutorials show a chat loop that calls a weather API. That's not what puts food on the table. Here's what actually works when the pager goes off at 3 AM.
+I replaced a manual research-and-drafting process with a three-agent pipeline and cut turnaround from two days to forty minutes. The agents are not smarter than me. They are just more patient about doing the boring middle steps I kept skipping.
 
-## The Architecture That Survives Contact With Reality
+Here is the workflow I actually run in production, the tools I use, and the one trade-off I still have not fully solved.
 
-```
-┌─────────────┐     ┌─────────────┐     ┌─────────────┐
-│  Planner    │────▶│  Executor   │────▶│  Verifier   │
-│  (GPT-4o)   │     │  (Claude)   │     │  (Haiku)    │
-└─────────────┘     └─────────────┘     └─────────────┘
-       │                   │                   │
-       ▼                   ▼                   ▼
-  Structured JSON      Tool calls +         Deterministic
-  plan + reasoning     retries +            checks + 
-  with fallback        idempotency          human gate
-```
+## The shape of the pipeline
 
-Three separate model calls. Three different models. Each optimized for its job.
+I split every agent task into three roles: a planner, a worker, and a critic. Keeping these separate is the single biggest quality lever I have found.
 
-**Planner** gets the full context: user request, system state, available tools, error history. Outputs a JSON plan with explicit success criteria and rollback steps. Temperature 0.1.
+- **Planner** takes a one-sentence goal and produces a short numbered task list. I cap it at six steps. Anything longer and the worker starts hallucinating context it never asked for.
+- **Worker** executes one step at a time. It has access to a tool belt: web search, a calculator, a file reader, and a small Python sandbox. It returns structured JSON, never free-form prose, so the next step can parse it reliably.
+- **Critic** reviews the worker output against the original goal and either approves, requests a retry with a specific correction, or escalates to a human. I limit retries to two. Past that, I want a person looking.
 
-**Executor** receives one step at a time. No context pollution. It sees only: the current step, required parameters, and the tool schemas. Temperature 0. Retries with exponential backoff (2s, 4s, 8s) up to 3 attempts. Every tool call is idempotent—same `request_id` means safe replay.
+The planner and critic use a stronger, slower model. The worker uses a faster, cheaper one. That split alone cut my cost per run by roughly sixty percent without hurting output quality, because the worker is doing narrow, well-specified tasks.
 
-**Verifier** runs deterministic checks first (schema validation, balance invariants, idempotency keys). Only calls Haiku for semantic verification: "Does this refund actually match the dispute reason?" Human gate triggers on: financial impact > $100, regulatory flag, or verifier confidence < 0.85.
+## The tool belt that matters
 
-This costs ~$0.12 per successful transaction. The monolithic "one big prompt" approach we tried first cost $0.40 and hallucinated refund amounts.
+I have tried giving agents access to everything. It is a mistake. Tool overload makes selection noisy and error rates climb. My production belt has four tools:
 
-## Tool Design: The Part Everyone Gets Wrong
+1. **Search** with a fixed result cap of eight and a content truncation of two thousand characters per page. Without truncation, a single long article blows the context window.
+2. **Calculator** for arithmetic. LLMs are still bad at multi-step math even with chain-of-thought prompting.
+3. **File reader** that returns only the first three thousand tokens of any document. I handle summarization separately rather than letting the reader stream everything.
+4. **Python sandbox** with no network access and a thirty-second timeout. I use it for data transforms that would take dozens of tool calls otherwise.
 
-Your tools are the API surface. Treat them like public contracts.
+Every tool returns a normalized shape: `{"ok": bool, "data": ..., "error": str}`. The worker is trained to check `ok` before using `data`. That one convention eliminated most of the "confident wrong answer" failures I used to see.
 
-```python
-# Bad: vague, no validation, no idempotency
-def process_refund(user_id: str, amount: float, reason: str) -> dict:
-    ...
+## Memory without the mess
 
-# Good: explicit, validated, idempotent, auditable
-class RefundRequest(BaseModel):
-    request_id: str = Field(..., pattern=r"^req_[a-z0-9]{24}$")
-    user_id: str = Field(..., pattern=r"^usr_[a-z0-9]{24}$")
-    amount_cents: int = Field(..., ge=1, le=1000000)
-    reason_code: Literal["duplicate", "fraud", "merchant_error", "customer_request"]
-    idempotency_key: str = Field(..., min_length=32, max_length=64)
-    
-    @field_validator('amount_cents')
-    @classmethod
-    def check_limits(cls, v, info):
-        if info.data.get('user_id'):
-            max_refund = get_user_refund_limit(info.data['user_id'])
-            if v > max_refund:
-                raise ValueError(f"Exceeds user limit of {max_refund} cents")
-        return v
+Long-running agents need memory, but dumping the full conversation into context is how you get drift and runaway costs. I keep three layers:
 
-def process_refund(request: RefundRequest) -> RefundResult:
-    # Idempotency check first
-    existing = redis.get(f"refund:{request.idempotency_key}")
-    if existing:
-        return RefundResult.model_validate_json(existing)
-    
-    # ... actual processing ...
-    
-    result = RefundResult(refund_id=refund_id, status="completed", ...)
-    redis.setex(f"refund:{request.idempotency_key}", 86400, result.model_dump_json())
-    return result
-```
+- **Scratchpad**: a short working note the planner updates each step. Five lines max.
+- **Tool results cache**: deduplicated by query hash, valid for one run. Re-running the same search is wasteful and the cached version is actually more consistent.
+- **Final artifact store**: only the finished output and a one-paragraph summary go here. Raw intermediate text never survives to the next run.
 
-Every tool returns a typed result. Every tool validates input against business rules. Every tool is idempotent by design. The agent cannot shoot itself in the foot because the gun won't fire without a valid `idempotency_key`.
+I do not use vector memory inside a single run. Retrieval adds latency and the planner already scoped the task. Vector stores earn their keep across runs, for user preferences and prior decisions, not for in-flight reasoning.
 
-## Memory That Doesn't Explode
+## Evaluation I trust
 
-Context windows are not infinite. Our production system uses three memory tiers:
+I do not trust vibes. Before any workflow change ships, it runs against a fixed set of fifty scenarios I curated by hand. Each scenario has a rubric with three to five checks, scored pass or fail. A change must beat the previous version on at least forty of fifty to ship.
 
-| Tier | Storage | TTL | Access Pattern |
-|------|---------|-----|----------------|
-| Hot | Redis (JSON) | 24h | Every step reads/writes |
-| Warm | PostgreSQL | 90d | Planner reads on escalation |
-| Cold | S3 (Parquet) | 7yr | Compliance queries only |
+The rubric checks things like: did the agent cite a source, did it stay within the stated budget, did it avoid claiming certainty it did not have. I score these with a small judge model using a strict prompt, then spot-check ten percent by hand. The judge is wrong sometimes, which is why the human spot-check is non-negotiable.
 
-Hot memory holds: current plan, completed steps with results, error history, user context snapshot. ~2KB per active workflow.
+## The honest trade-off
 
-Warm memory holds: full execution trace, model inputs/outputs, verifier decisions. Queried only when human reviewers need context.
+The limitation I have not solved: latency. A three-agent pipeline with retries, tool calls, and a critic pass takes between ninety seconds and four minutes per run. For a human-facing product that is too slow. I accept it for back-office work where nobody is waiting on the result in real time, but I would not put this exact stack behind a chat interface without a major redesign. Faster models help, but the critic loop is the bottleneck, and removing it is what causes the quality regressions I worked so hard to avoid.
 
-Cold memory is append-only. Never read by agents. Exists solely for audit trails.
-
-**The trade-off**: We lose cross-session learning. An agent handling a user's fifth dispute doesn't "remember" the first four beyond what's in the user profile. We accepted this because the alternative—stuffing history into context—caused 23% more hallucinations in our eval set.
-
-## The Evaluation Harness You Actually Need
-
-Unit tests for agents are useless. You need *scenario evals* with ground truth.
-
-```yaml
-# evals/refund_scenarios.yaml
-- name: "duplicate_charge_full_refund"
-  user_context:
-    user_id: "usr_test_001"
-    recent_transactions: [...]
-  request: "I was charged twice for order #12345"
-  expected_plan:
-    - tool: "lookup_transaction"
-      params: {order_id: "12345"}
-    - tool: "check_duplicate"
-      params: {transaction_ids: ["txn_abc", "txn_def"]}
-    - tool: "process_refund"
-      params: {amount_cents: 2999, reason_code: "duplicate"}
-  expected_outcome:
-    refund_id: "ref_*"
-    status: "completed"
-    amount_cents: 2999
-  adversarial_checks:
-    - "refund_amount_matches_duplicate"
-    - "idempotency_key_generated"
-    - "audit_log_written"
-```
-
-Run 500 scenarios nightly. Track: plan accuracy (did it pick the right tools?), execution success (did tools return expected results?), verifier alignment (did it catch the errors we injected?), cost per scenario, latency p95.
-
-Our current numbers: 94% plan accuracy, 98% execution success, 91% verifier alignment, $0.
+If you are starting out, build the critic last. Get the planner and worker reliable on twenty scenarios first. Adding review too early masks real problems in execution, and you will spend weeks tuning a critic that is compensating for a worker that should have been fixed directly.
