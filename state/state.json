@@ -21,7 +21,7 @@
   ],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798635074.0150564,
+    "social": 1798648060.8442523,
     "article": 1798635158.706183,
     "devto": 1798641238.3453012,
     "bluesky": 1798641238.3453012,
@@ -33,7 +33,7 @@
     "telegram_channel": 1798646692.579906,
     "affiliate_deals": 1798646692.579906,
     "telegraph": 1798646692.579906,
-    "stars_paid_media": 1798624953.965157,
+    "stars_paid_media": 1798648114.868785,
     "wordpress": 1798615865.0909455,
     "buttondown": 1798615865.0909455,
     "star_subscriptions": 1798603412.321885,
@@ -47,15 +47,14 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798571533.8341064
   },
-  "last_commit": "b579294a1e71589ac0efa0e2c281516404bc0546",
+  "last_commit": "c3c1b8aae3a52480e1c7dacfafaa4c4d9d63f5d0",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI will bring \u2018magical\u2019 medical advances in 2027 but humans run risk of losing control, says expert - The Guardian",
+    "topic": "Google says cutting-edge AI code stolen in Christmas hack - BBC",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "stars_paid_media",
     "used_by": [
-      "devto",
-      "hashnode"
+      "stars_paid_media"
     ]
   },
   "topic_blocklist": {
@@ -113,7 +112,8 @@
     "who-s-at-your-table-come-sit-for-a-while-at-the-third-cup-di": 1798636208.6270068,
     "harry-potter-hbo-series": 1798638452.9601963,
     "mistral-crash-dynamics-crashtral-physics-foundation-model-mi": 1798643223.619767,
-    "ai-will-bring-magical-medical-advances-in-2027-but-humans-ru": 1798647893.097673
+    "ai-will-bring-magical-medical-advances-in-2027-but-humans-ru": 1798647893.097673,
+    "google-says-cutting-edge-ai-code-stolen-in-christmas-hack-bb": 1798648114.8662732
   },
   "warmup": {
     "last_run": "2026-12-30 16:25",
@@ -381,9 +381,10 @@
     "date": "2026-12-30",
     "counts": {
       "article": 3,
-      "social": 3,
+      "social": 4,
       "star_subscriptions": 1,
-      "teepublic": 1
+      "teepublic": 1,
+      "stars_paid_media": 1
     },
     "posted": {
       "article": 3
@@ -398,7 +399,7 @@
       "teepublic": "2026-12-30T04:03:45Z"
     }
   },
-  "heartbeat": 1798637742.161249,
+  "heartbeat": 1798647936.305539,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798508342.122836,
@@ -408,7 +409,6 @@
     "affiliate_deals": 1798295375.2897444,
     "devto": 1798416692.7976503,
     "mastodon": 1798536921.4552276,
-    "telegraph": 1798578158.181861,
-    "stars_paid_media": 1798600734.1612313
+    "telegraph": 1798578158.181861
   }
 }
