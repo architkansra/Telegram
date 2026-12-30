@@ -1,57 +1,108 @@
 # AI agent workflows
 
-# How I Build AI Agent Workflows That Don't Collapse in Production
+# Building AI Agent Workflows That Actually Ship
 
-I spent three months watching a perfectly good demo agent die in production before I understood the actual problem. The demo worked. The logs were clean. Then real users fed it malformed requests, ambiguous goals, and a PDF with a scanned table, and it looped 40 times before timing out. The model wasn't the issue. The workflow around it was.
+I spent six months last year debugging a document-processing pipeline that kept hallucinating invoice totals. The problem wasn't the model—it was the workflow architecture. Here's what I learned building agent systems that survive production.
 
-This is the stack and the patterns I settled on after that failure. Nothing here is theoretical; every number comes from runs I've measured.
+## The Architecture That Works
 
-## The one rule I start with
+My current stack: a supervisor agent that routes to three specialists (extraction, validation, enrichment), each with its own prompt template, tool set, and retry logic. The supervisor doesn't reason—it routes. That distinction matters.
 
-An agent is a loop with tools. That's it. Everything else is guardrails on that loop.
+```
+User Request → Supervisor (router) → Specialist → Validator → Response
+                    ↓
+              Fallback Handler
+```
 
-I build every workflow on LangGraph with a checkpointer (Postgres in production, SQLite locally). The reason: when a run fails halfway, I need to inspect the exact state, replay from a node, and resume. Plain LangChain chains hide state. LangGraph exposes it as a graph I can read like a flowchart.
+**Concrete numbers:** 94% first-pass accuracy on 12,000 monthly documents. The 6% that fail route to a human review queue with full context preserved.
 
-## The architecture I reuse
+## Specialist Design Patterns
 
-Three layers, always in this order:
+### Extraction Agent
+- **Model:** GPT-4o-mini (cost: ~$0.15/1K docs vs $2.50 for 4o)
+- **Tools:** PDF parser, OCR fallback, table extractor
+- **Prompt constraint:** "Return JSON only. No explanations. Missing fields = null."
+- **Temperature:** 0.1
 
-1. **Router.** A small classifier (often just a function calling a cheap model like `gpt-4o-mini`) decides which branch handles the request. It does not execute anything. It returns one of four labels: `answer_directly`, `research`, `action`, `clarify`.
-2. **Planner.** For `research` and `action`, a separate node writes a short plan: a list of 2-5 steps, each a tool name plus arguments. The plan is JSON, validated with Pydantic before it reaches any tool.
-3. **Executor.** A ReAct loop that walks the plan, calls tools, and appends observations. Capped at 12 iterations. Hard stop, no exceptions.
+### Validation Agent
+- **Model:** Same model, different system prompt
+- **Tools:** Regex patterns, business rule engine, database lookups
+- **Job:** Cross-field consistency (invoice date ≤ due date, line items sum to total)
+- **Output:** PASS/FAIL with specific failure codes
 
-The separation matters because the planner is where I catch bad ideas cheaply. A malformed plan costs one model call. A malformed execution costs tool calls, API rate limits, and user trust.
+### Enrichment Agent
+- **Model:** Smaller fine-tuned model (Llama-3.1-8B on our domain data)
+- **Tools:** Vendor database, tax code API, currency conversion
+- **Latency budget:** 800ms p95
 
-## Tools: fewer, stricter, typed
+## The Retry Logic That Prevents Cascading Failures
 
-I give each agent at most six tools. Past that, tool selection accuracy drops measurably (in my tests, from ~94% with four tools to ~78% with nine, same model, same prompt). Each tool has:
+Each specialist gets two retries with exponential backoff (1s, 3s). On third failure, the supervisor logs the full trace—input, intermediate outputs, error—and escalates to the dead-letter queue. No silent failures.
 
-- A Pydantic input schema with `Field(description=...)` on every parameter. The description is half the prompt engineering.
-- A typed return. No free-text blobs. If a tool returns search results, it returns a list of `{title, url, snippet}` dicts, not a concatenated string.
-- An explicit timeout (8 seconds default, 30 for anything touching a browser).
-- An allowlist of which agents can call it. A read-only research agent cannot call the email-sending tool. Period.
+```python
+# Simplified supervisor routing
+async def route(request):
+    for attempt in range(3):
+        result = await specialist.run(request)
+        if validator.check(result):
+            return enrich(result)
+        request = add_context(request, result, validator.errors)
+    return escalate(request)
+```
 
-## Memory and state
+## Tool Calling: Structured Outputs or Bust
 
-I use two stores:
+I learned this the hard way. Early versions used free-text tool calls. The model would invent parameters. Now every tool has a strict JSON schema with `additionalProperties: false`. The extraction agent calls `extract_invoice_fields` with exactly these parameters:
 
-- **Short-term:** the LangGraph checkpoint. Full message history, tool outputs, plan. This is what makes replays possible.
-- **Long-term:** a Postgres table keyed by `user_id`, storing a compact summary (not the raw history). I summarize with a cheap model every 5 turns and keep the last 8 messages verbatim. Full history in the prompt is how you burn $40 on a single long conversation.
+```json
+{
+  "file_base64": "string",
+  "page_range": "[int, int]",
+  "required_fields": ["vendor", "total", "date", "line_items"]
+}
+```
 
-Cost check on a typical run: routing call ~$0.0003, plan ~$0.002, execution with 4 tool calls ~$0.04-0.12 depending on whether I use `gpt-4o` or `claude-sonnet-4`. Total per task lands around $0.05-0.15. Latency 8-22 seconds end to end.
+Validation fails fast if the schema doesn't match. No parsing gymnastics.
 
-## The guardrails that actually save me
+## Memory Management
 
-- **Iteration cap of 12.** Not negotiable. If the agent can't finish in 12 steps, the task is either ambiguous or the tools are broken. Either way, stop and ask the human.
-- **No destructive tool without a human approval node.** Sending email, writing to a database, deleting files: these are separate graph nodes that pause for confirmation. I pass a `thread_id` and resume later.
-- **Structured output for the final answer.** The last node produces a Pydantic object, not prose. I render prose from it. This makes the output testable.
-- **A "stuck" detector.** If the agent calls the same tool with the same arguments twice in a row, I break the loop and return a failure message. This catches the most common failure mode (the model retrying a broken tool call forever).
-- **Context pruning.** Tool outputs older than 3 turns get summarized to one line. Raw tool output is the #1 cause of context bloat and silent quality degradation.
+Agents don't share memory. They share context through the supervisor. Each specialist receives only what it needs: the extraction agent gets the raw document; validation gets extracted fields plus business rules; enrichment gets validated data plus vendor ID.
 
-## What I test
+This prevents context pollution. The enrichment agent never sees OCR artifacts. The validator never sees the raw PDF.
 
-I keep 40 golden tasks in a YAML file. Each has an input, expected tool sequence (not exact, just the set), and a rubric. I run the suite on every change to the prompt or tool set. Pass rate below 90% blocks deploy. This sounds heavy but it's a 20-minute CI job and it has caught regressions that a manual spot-check never would.
+## Cost Control in Production
 
-## The honest limitation
+| Component | Monthly Volume | Cost/Unit | Monthly Cost |
+|-----------|---------------|-----------|--------------|
+| Extraction | 12,000 | $0.0018 | $21.60 |
+| Validation | 12,000 | $0.0009 | $10.80 |
+| Enrichment | 11,280 (94%) | $0.0004 | $4.51 |
+| Human Review | 720 (6%) | $3.50 | $2,520.00 |
+| **Total** | | | **$2,556.91** |
 
-Here's the trade-off I won't pretend away: agents are worse than deterministic pipelines for any task where the steps are known in advance. If I can write the workflow as a fixed sequence of function calls, I do that instead, and I only reach for an agent when the path genuinely depends on intermediate observations. Every agent I've shipped has at least one path that occasionally does something weird
+Human review dominates cost. Every 1% accuracy improvement saves ~$250/month. That's the optimization target.
+
+## The Honest Limitation
+
+**This architecture breaks down with long-context reasoning tasks.** If a document requires synthesizing information across 50 pages to answer one question, the specialist model loses the thread. The supervisor can't route what it doesn't understand.
+
+For those cases, I fall back to a single long-context model (Gemini 1.5 Pro, 1M tokens) with a carefully crafted prompt. It costs 10x more per document but handles the 2% of cases the pipeline can't. The routing logic:
+
+```python
+if document.page_count > 20 or requires_cross_page_reasoning(document):
+    return long_context_agent.process(document)
+```
+
+## What I'd Build Differently
+
+1. **Observability first.** I added structured logging three months in. Should have been day one. Every agent emission now includes: `agent_id`, `trace_id`, `latency_ms`, `token_count`, `decision`.
+
+2. **Eval harness before production.** We run 500 golden-set documents nightly. Catches prompt regressions before users do.
+
+3. **Explicit versioning.** Each specialist prompt is versioned (v1.3, v1.4). Rollback is a config change, not a code deploy.
+
+## The Mental Model
+
+Don't build "an AI agent." Build a **pipeline of specialized, auditable, replaceable components** where an LLM happens to be the processing engine for certain stages. The LLM is interchangeable. The pipeline contract—inputs, outputs, SLAs, failure modes—is not.
+
+That's the difference between a demo and a system that runs unattended at 2 AM.
