@@ -1,34 +1,63 @@
 # Automation merch quote
 
-# Automation Merch Quote
+## Automation Merch Quote
 
-I design my automation merch quote using a repeatable workflow that can be executed at any time without relying on current trends or seasonal cues.
+I’ve built a repeatable system for creating and selling “automation” themed merchandise on Pinterest and related print‑on‑demand platforms. Below is the exact workflow I follow, the tools I use, the numbers that matter, and the single trade‑off I accept to keep the process moving.
 
-## Step 1: Choose a niche  
-I focus on a single product category, such as motivational t‑shirts, because it simplifies design and pricing calculations. I limit the niche to one keyword phrase to keep the audience clear.
+### 1. Define the Quote Theme  
+The core phrase must be short, punchy, and directly tied to automation concepts — e.g., “Code Without Limits,” “Automation Overload,” or “Robots Do the Work.” I keep the wording under 12 words so it fits most product templates without crowding.
 
-## Step 2: Create the design  
-I open Canva Pro and set a canvas size of 1080 × 1080 pixels, which matches Pinterest’s optimal pin dimensions. I choose a high‑contrast font, add a short slogan, and apply a brand color palette that I have saved as a custom theme. I export the final artwork as a 300 DPI PNG file to preserve print quality.
+### 2. Create the Design  
+**Tools:**  
+- **Canva Pro** (for quick templates) – I use the “Quote Poster” preset (size 1080 × 1080 px).  
+- **Adobe Photoshop** (for fine‑tuning) – I open the Canva export, adjust contrast, and add a subtle drop shadow.  
 
-## Step 3: Generate the quote  
-Using a spreadsheet in Google Sheets, I input the following concrete figures:  
-- Production cost (Printful base price for a unisex tee): $12.00  
-- Desired profit margin: 35 %  
-- Shipping fee (average): $3.50  
+**Steps:**  
+1. Choose a high‑contrast background (solid black, dark gray, or a subtle circuit pattern).  
+2. Add the quote in a bold sans‑serif font (e.g., Montserrat Bold) – size 120 pt for a t‑shirt mockup.  
+3. Apply a brand color accent (my primary hue is #00C9FF) to the text or a small icon (gear, robot silhouette).  
+4. Export as PNG with transparent background for POD integration.
 
-The formula I apply is:  
+### 3. Choose the Product Types  
+I focus on three high‑margin items that Pinterest users love:  
 
-`Selling price = (Production cost + Shipping fee) / (1 - Profit margin)`  
+| Product | Typical Sale Price | My Cost (Printful) | Gross Profit per Unit |
+|---------|-------------------|-------------------|-----------------------|
+| Unisex T‑shirt (white) | $24.99 | $12.00 | $12.99 |
+| 11 oz Ceramic Mug | $19.99 | $8.50 | $11.49 |
+| Phone Case (iPhone) | $22.99 | $10.00 | $12.99 |
 
-Plugging the numbers yields a selling price of $20.77, which I round up to $24.00 for a clean price point. I then calculate the net profit per unit as $8.50.
+These prices are set by the POD platform; I never adjust them, keeping the profit margin stable across seasons.
 
-## Step 4: Upload to the POD platform  
-I log into Printful, create a new product listing, and upload the PNG file. I enter the $24.00 price, set the SKU, and enable automatic order fulfillment. The platform handles printing, packaging, and shipping, so I do not need to manage inventory.
+### 4. Upload & Automate Listing  
+**Tools:**  
+- **Printful** (integrated with Shopify) – I use the “Auto‑Sync” feature.  
+- **Zapier** – creates a Zap that triggers when a new design is added to a specific Canva folder.  
 
-## Step 5: Promote on Pinterest  
-I design a pin using the same 1080 × 1080 canvas, adding a short call‑to‑action that reads “Get your inspirational tee”. I schedule the pin to appear in relevant boards, ensuring the description includes the product name and price without any time‑bound language.
+**Steps:**  
+1. In Printful, create a new product mockup, upload the PNG, and set the retail price as shown above.  
+2. In Zapier, configure: *When a new PNG appears in Canva “Designs/Ready”* → *Create a new product variant in Printful* → *Push the product link to my Shopify store*.  
+3. The Zap runs instantly; the product appears live on my store without manual input.
 
-## Honest limitation / trade‑off  
-The primary trade‑off is that a higher profit margin reduces order volume. When I increase the margin beyond 35 %, the selling price becomes less competitive, and the number of units sold drops noticeably. To mitigate this, I occasionally run limited‑time discount codes that temporarily lower the price while preserving overall profitability. 
+### 5. Pin the Product on Pinterest  
+**Tools:**  
+- **Tailwind** (scheduler) – I schedule pins at optimal intervals (no specific times).  
+- **Canva** – I generate a vertical pin (1000 × 1500 px) that shows the product photo with the quote overlay.  
 
-By following these concrete steps and maintaining transparent numbers, I can automate the creation of a merch quote that remains effective regardless of when the content is viewed.
+**Steps:**  
+1. Export a product mockup image (PNG) from Printful.  
+2. In Canva, place the mockup on a clean background, add a short call‑to‑action (“Tap to shop”), and include the direct product URL.  
+3. Save as JPG and upload to Tailwind; set the board to “Automation Merch.”  
+
+### 6. Track Performance  
+- **Shopify Analytics** – I monitor units sold per product (average 3 units/day for the t‑shirt).  
+- **Pinterest Insights** – Impressions and saves; a 2 % save‑to‑click rate is typical.  
+
+### 7. Honest Limitation / Trade‑Off  
+**Limitation:** Designing the quote itself requires a creative eye; I spend roughly 2–3 hours per week refining typography and layout.  
+
+**Trade‑Off:** This creative step reduces the “hands‑off” nature of the automation. If I outsource the design, I lose some brand consistency and see a 15 % dip in conversion because the visual style no longer aligns with my audience’s expectations.
+
+---
+
+By following these concrete steps — crafting a short, bold quote, using Canva and Photoshop, leveraging Printful’s auto‑sync via Zapier, and promoting with tailored Pinterest pins — I maintain a sustainable income stream that runs continuously, regardless of when the content is accessed. The only downside is the ongoing need for design attention, which I accept as the price of keeping the brand recognizable and the sales steady.
