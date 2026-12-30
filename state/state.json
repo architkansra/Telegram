@@ -50,11 +50,11 @@
   "last_commit": "fb7c925b6e943063dcc7550b67fd86236b6e6e4f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "North Korea\u2019s Hackers Used American AI to Steal Faces, Files and Crypto - WSJ",
+    "topic": "An Open-Source Rust GPU Driver in Early Alpha Runs Gemma 4 Within 5% of NVIDIA's [gemma]",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "bluesky",
     "used_by": [
-      "wordpress"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -111,7 +111,8 @@
     "five-things-i-ve-learned-about-bringing-ai-fluency-to-an-org": 1798594032.2145696,
     "anthony-davis-golden-state-warriors": 1798594196.8151126,
     "shah-rukh-khan-king-movie-box-office": 1798594399.9885828,
-    "north-korea-s-hackers-used-american-ai-to-steal-faces-files-": 1798594515.4879827
+    "north-korea-s-hackers-used-american-ai-to-steal-faces-files-": 1798594515.4879827,
+    "an-open-source-rust-gpu-driver-in-early-alpha-runs-gemma-4-w": 1798594580.875314
   },
   "warmup": {
     "last_run": "2026-12-30 00:56",
