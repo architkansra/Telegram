@@ -1,0 +1,65 @@
+namespace telegram_core
+
+@derive(Copy, std.Eq, std.Show)
+pub enum AiProvider { Nvidia, Gemini, Groq, Offline }
+
+pub struct AiRequest {
+    provider: AiProvider,
+    api_key_present: bool,
+    timeout_ms: u64,
+    prompt: str,
+}
+
+pub fn ai_provider_allowed(provider: AiProvider, api_key_present: bool) -> bool {
+    provider == .Offline || api_key_present
+}
+
+pub fn ai_request_allowed(request: AiRequest) -> bool {
+    !request.prompt.is_empty()
+        && request.timeout_ms > 0
+        && request.timeout_ms <= 240000
+        && ai_provider_allowed(request.provider, request.api_key_present)
+}
+
+pub fn ai_timeout_clamped(requested: u64) -> u64 {
+    std.num.clamp(requested, 1, 240000)
+}
+
+test "AI request validation requires prompt, timeout, and provider credentials" {
+    assert ai_request_allowed(AiRequest {
+        provider: .Offline,
+        api_key_present: false,
+        timeout_ms: 1000,
+        prompt: "dummy prompt",
+    })
+    assert !ai_request_allowed(AiRequest {
+        provider: .Groq,
+        api_key_present: false,
+        timeout_ms: 1000,
+        prompt: "dummy prompt",
+    })
+    assert !ai_request_allowed(AiRequest {
+        provider: .Offline,
+        api_key_present: false,
+        timeout_ms: 1000,
+        prompt: "",
+    })
+    assert !ai_request_allowed(AiRequest {
+        provider: .Offline,
+        api_key_present: false,
+        timeout_ms: 0,
+        prompt: "dummy prompt",
+    })
+    assert !ai_request_allowed(AiRequest {
+        provider: .Offline,
+        api_key_present: false,
+        timeout_ms: 240001,
+        prompt: "dummy prompt",
+    })
+}
+
+test "AI timeout is bounded" {
+    assert ai_timeout_clamped(0) == 1
+    assert ai_timeout_clamped(5000) == 5000
+    assert ai_timeout_clamped(500000) == 240000
+}
