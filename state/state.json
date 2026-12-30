@@ -50,11 +50,11 @@
   "last_commit": "fb7c925b6e943063dcc7550b67fd86236b6e6e4f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Passive income systems",
-    "until": 0,
-    "started_by": "telegraph",
+    "topic": "Five Things I\u2019ve Learned About Bringing AI Fluency To An Organization - Forbes",
+    "until": 1798613751.59125,
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -111,8 +111,8 @@
     "passive-income-systems": 1798591918.304548
   },
   "warmup": {
-    "last_run": "2026-12-30 00:35",
-    "spent": 18,
+    "last_run": "2026-12-30 00:56",
+    "spent": 8,
     "queue_posts": 6,
     "bank_posts": 5
   },
