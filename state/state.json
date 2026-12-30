@@ -66,11 +66,10 @@
   "last_commit": "f18fecd658eea69083f9d2f7490a283d43b24747",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "SpaceX used Anthropic AI to train Grok",
-    "until": 0,
-    "started_by": "telegraph",
+    "topic": "What happened to AI that made it so good at math this year? - Scientific American",
+    "until": 1798693147.2881403,
+    "started_by": "devto",
     "used_by": [
-      "telegraph",
       "devto"
     ]
   },
