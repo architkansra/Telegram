@@ -1,7 +1,3 @@
-{"type": "offline_brain_used", "id": "extractive_brain", "work": "extractive_brain", "detail": "neural offline layers fail - extractive (TF-IDF) brain ne bacha liya", "ts": "2026-12-30T07:02:55Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-30T07:02:55Z"}
-{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: No concrete, checkable detail — all claims are generic (e.g., 'Google confirmed,' 'during Christmas period') with no spe - usi waqt remake", "ts": "2026-12-30T07:04:13Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 8/30, queue total 3, bank total 0", "ts": "2026-12-30T07:04:35Z"}
 {"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 17 bade-budget", "ts": "2026-12-30T07:04:44Z"}
 {"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest fallback lane se bheja (5 campaigns)", "ts": "2026-12-30T07:04:45Z"}
 {"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST-FALLBACK-DM → chat -1005736439307: 5 campaigns", "ts": "2026-12-30T07:04:45.499987+00:00"}
@@ -398,3 +394,7 @@
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-30T09:41:04Z"}
 {"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T09:41:28Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-30T09:41:28Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T09:45:52Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T09:46:15Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4273 -> 3487 chars)", "ts": "2026-12-30T09:46:15Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 2/30, queue total 3, bank total 0", "ts": "2026-12-30T09:46:50Z"}
