@@ -51,15 +51,14 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Ask HN: Is requiring Full Disk Access for a coding test normal now?",
-    "until": 1798670975.6645658,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
-      "devto"
+      "devto",
+      "hashnode"
     ]
   },
   "topic_blocklist": {
-    "google-says-hackers-stole-code-linked-to-gemini-ai-models-ov": 1798562253.8073971,
-    "get-ready-for-ai-in-your-brain-wired": 1798562601.7805402,
     "google-system-breached-by-hacker-who-stole-gemini-ai-model-c": 1798564871.2315567,
     "cyber-attackers-steal-code-linked-to-google-s-gemini-ai-mode": 1798569283.8231292,
     "google-says-attacker-stole-code-of-gemini-ai-models-in-cyber": 1798570789.0049224,
@@ -113,7 +112,8 @@
     "harry-potter-hbo-series": 1798638452.9601963,
     "mistral-crash-dynamics-crashtral-physics-foundation-model-mi": 1798643223.619767,
     "ai-will-bring-magical-medical-advances-in-2027-but-humans-ru": 1798647893.097673,
-    "google-says-cutting-edge-ai-code-stolen-in-christmas-hack-bb": 1798648114.8662732
+    "google-says-cutting-edge-ai-code-stolen-in-christmas-hack-bb": 1798648114.8662732,
+    "ask-hn-is-requiring-full-disk-access-for-a-coding-test-norma": 1798650260.1514182
   },
   "warmup": {
     "last_run": "2026-12-30 16:25",
