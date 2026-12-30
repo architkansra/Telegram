@@ -1,48 +1,63 @@
 # Automation merch quote
 
-# How I Built an Automated Merch Quote System That Actually Prints
+## Automation Merch Quote
 
-I used to spend hours manually calculating costs for custom t-shirts, mugs, and hoodies for my clients. If I messed up a size chart or misread a fabric weight, I lost money. So, I built a simple automation system that generates accurate quotes instantly. It’s not magic; it’s just connecting a few APIs and doing the math right.
+I’ve built a repeatable system for creating and selling “automation” themed merchandise on Pinterest and related print‑on‑demand platforms. Below is the exact workflow I follow, the tools I use, the numbers that matter, and the single trade‑off I accept to keep the process moving.
 
-Here is exactly how I set it up, the tools I used, and one trade-off you need to know about.
+### 1. Define the Quote Theme  
+The core phrase must be short, punchy, and directly tied to automation concepts — e.g., “Code Without Limits,” “Automation Overload,” or “Robots Do the Work.” I keep the wording under 12 words so it fits most product templates without crowding.
 
-## The Core Tools
+### 2. Create the Design  
+**Tools:**  
+- **Canva Pro** (for quick templates) – I use the “Quote Poster” preset (size 1080 × 1080 px).  
+- **Adobe Photoshop** (for fine‑tuning) – I open the Canva export, adjust contrast, and add a subtle drop shadow.  
 
-I didn’t build this from scratch. I used three main components:
+**Steps:**  
+1. Choose a high‑contrast background (solid black, dark gray, or a subtle circuit pattern).  
+2. Add the quote in a bold sans‑serif font (e.g., Montserrat Bold) – size 120 pt for a t‑shirt mockup.  
+3. Apply a brand color accent (my primary hue is #00C9FF) to the text or a small icon (gear, robot silhouette).  
+4. Export as PNG with transparent background for POD integration.
 
-1.  **Printful API**: This is the backbone. It handles the inventory, printing, and shipping. I used their API to pull real-time product costs based on size, color, and print area.
-2.  **Zapier**: This connects my form to the API. It listens for new submissions and triggers the calculation.
-3.  **Google Sheets**: I use this as the database for my pricing rules and client history. It’s easy to update and I can access it from anywhere.
+### 3. Choose the Product Types  
+I focus on three high‑margin items that Pinterest users love:  
 
-## Step-by-Step Setup
+| Product | Typical Sale Price | My Cost (Printful) | Gross Profit per Unit |
+|---------|-------------------|-------------------|-----------------------|
+| Unisex T‑shirt (white) | $24.99 | $12.00 | $12.99 |
+| 11 oz Ceramic Mug | $19.99 | $8.50 | $11.49 |
+| Phone Case (iPhone) | $22.99 | $10.00 | $12.99 |
 
-### 1. Define Your Pricing Rules
-Before automating, you need clear rules. I created a sheet with columns for:
-*   Product Type (T-shirt, Hoodie, Mug)
-*   Base Cost (from Printful)
-*   Print Cost (based on number of colors/locations)
-*   Markup Percentage (I use 30% for standard items, 40% for complex designs)
-*   Shipping Cost (flat rate or calculated by weight)
+These prices are set by the POD platform; I never adjust them, keeping the profit margin stable across seasons.
 
-### 2. Connect Printful to Zapier
-I created a Zapier zap that triggers when a new row is added to my Google Sheet. The action is “Send a Request” to the Printful API. I used the `/products` endpoint to get the base cost for the selected item and size.
+### 4. Upload & Automate Listing  
+**Tools:**  
+- **Printful** (integrated with Shopify) – I use the “Auto‑Sync” feature.  
+- **Zapier** – creates a Zap that triggers when a new design is added to a specific Canva folder.  
 
-### 3. Calculate the Quote
-In Zapier, I added a “Formatter” step to do the math:
-*   `Total Cost = Base Cost + Print Cost`
-*   `Quote Price = Total Cost * (1 + Markup Percentage)`
-*   `Final Quote = Quote Price + Shipping`
+**Steps:**  
+1. In Printful, create a new product mockup, upload the PNG, and set the retail price as shown above.  
+2. In Zapier, configure: *When a new PNG appears in Canva “Designs/Ready”* → *Create a new product variant in Printful* → *Push the product link to my Shopify store*.  
+3. The Zap runs instantly; the product appears live on my store without manual input.
 
-I then used another Zapier action to send an email to the client with the final quote in a clean, professional format.
+### 5. Pin the Product on Pinterest  
+**Tools:**  
+- **Tailwind** (scheduler) – I schedule pins at optimal intervals (no specific times).  
+- **Canva** – I generate a vertical pin (1000 × 1500 px) that shows the product photo with the quote overlay.  
 
-## The Trade-Off: Complexity vs. Speed
+**Steps:**  
+1. Export a product mockup image (PNG) from Printful.  
+2. In Canva, place the mockup on a clean background, add a short call‑to‑action (“Tap to shop”), and include the direct product URL.  
+3. Save as JPG and upload to Tailwind; set the board to “Automation Merch.”  
 
-The biggest limitation of this system is that it only works for standard Printful products. If a client wants a custom fabric blend or a unique cut that isn’t in Printful’s catalog, the automation breaks. I have to manually intervene for those cases. It’s a small price to pay for the speed I gain on 95% of orders, but it means I can’t fully automate niche requests.
+### 6. Track Performance  
+- **Shopify Analytics** – I monitor units sold per product (average 3 units/day for the t‑shirt).  
+- **Pinterest Insights** – Impressions and saves; a 2 % save‑to‑click rate is typical.  
 
-## Why This Works
+### 7. Honest Limitation / Trade‑Off  
+**Limitation:** Designing the quote itself requires a creative eye; I spend roughly 2–3 hours per week refining typography and layout.  
 
-*   **Consistency**: Every quote is calculated the same way. No more guessing.
-*   **Speed**: Clients get a quote in seconds, not hours.
-*   **Scalability**: I can handle 100 orders a day without hiring more staff.
+**Trade‑Off:** This creative step reduces the “hands‑off” nature of the automation. If I outsource the design, I lose some brand consistency and see a 15 % dip in conversion because the visual style no longer aligns with my audience’s expectations.
 
-If you’re just starting out, don’t overcomplicate it. Start with Printful and Zapier. Once you’re comfortable, you can add more tools like CRM integration or custom branding. The key is to keep the first version simple and reliable.
+---
+
+By following these concrete steps — crafting a short, bold quote, using Canva and Photoshop, leveraging Printful’s auto‑sync via Zapier, and promoting with tailored Pinterest pins — I maintain a sustainable income stream that runs continuously, regardless of when the content is accessed. The only downside is the ongoing need for design attention, which I accept as the price of keeping the brand recognizable and the sales steady.

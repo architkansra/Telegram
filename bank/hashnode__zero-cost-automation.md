@@ -1,137 +1,86 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation: How to Streamline Workflows Without Spending a Dime
+# Zero‑Cost Automation: Build Your Own Workflow Without Paying a Cent
 
-I’ve spent years chasing the dream of “automation without the price tag.” The truth is, you can build powerful, repeatable processes using free tools, a little scripting, and a lot of creativity. Below is my tried‑and‑true recipe for turning mundane tasks into automated workflows that run on a shoestring budget.
+I built a fully automated pipeline that runs on free services, moves data between platforms, and requires no subscription fees. Below is the exact setup I used, with concrete tools, numbers, and steps that you can replicate.
 
----
+## 1. Capture new form responses in Google Sheets  
+- Create a Google Form and link it to a new Google Sheet.  
+- In the Sheet, open **Extensions → Apps Script**.  
+- Add the following function:
 
-## 1. Identify the Repetitive Task
-
-Start with a clear picture of what you want to automate. Pick something that:
-- **Reoccurs at least once a week.**
-- **Takes more than 10 minutes to complete.**
-- **Has a consistent input and output format.**
-
-*Example:* Every Friday I export a CSV of sales data from an e‑commerce platform, clean it, and email a dashboard to my manager. The whole process takes about 45 minutes.
-
----
-
-## 2. Map the Workflow Step‑by‑Step
-
-Write down each manual action in order. For the sales‑data example:
-
-1. Log into the platform and download the CSV.
-2. Open the file in a spreadsheet program.
-3. Remove duplicate rows, correct typos, and calculate totals.
-4. Save the cleaned file.
-5. Attach it to an email and send it.
-
-This list becomes the blueprint for automation.
-
----
-
-## 3. Choose Free Tools That Fit
-
-| Step | Tool | Why It Works |
-|------|------|--------------|
-| 1 | **Google Drive** (or **Dropbox**) | Stores files online, triggers available via Zapier’s free plan. |
-| 2 | **Google Sheets** | Built‑in formulas and scripting (Apps Script). |
-| 3 | **Google Apps Script** | Free, JavaScript‑based, integrates with Sheets. |
-| 4 | Same as Step 2 | No extra cost. |
-| 5 | **Gmail** + **Google Apps Script** | Send emails programmatically. |
-
-*Alternative stack*: If you prefer command‑line tools, use **Python** (free) with **pandas** for data wrangling, and **smtplib** for emailing.
-
----
-
-## 4. Build the Automation
-
-### 4.1. Google Sheets + Apps Script
-
-1. **Upload** the raw CSV to a folder in Google Drive.
-2. In the folder, set a **Google Apps Script** trigger:  
-   ```javascript
-   function onOpen(e) {
-     // Runs when the sheet is opened
-   }
-   ```
-3. Write a script that:
-   - Reads the CSV file.
-   - Uses `SpreadsheetApp.getActiveSpreadsheet()` to clean data (e.g., `removeDuplicates()`, `replaceText()`).
-   - Saves the cleaned sheet to a new file.
-4. Add another function to send an email:
-   ```javascript
-   function sendReport() {
-     var file = DriveApp.getFileById('cleanedFileId');
-     var email = "manager@example.com";
-     GmailApp.sendEmail(email, "Weekly Sales Report", "See attached.", {
-       attachments: [file.getAs(MimeType.CSV)],
-       name: "Auto‑Reporter"
-     });
-   }
-   ```
-5. Set a **time‑based trigger** (e.g., Friday 9 AM) to run `sendReport()` automatically.
-
-### 4.2. Python Alternative
-
-```python
-import pandas as pd
-import smtplib
-from email.message import EmailMessage
-
-# Load CSV
-df = pd.read_csv('sales_raw.csv')
-
-# Clean data
-df = df.drop_duplicates()
-df['Total'] = df['Qty'] * df['Price']
-
-# Save cleaned file
-df.to_csv('sales_cleaned.csv', index=False)
-
-# Email
-msg = EmailMessage()
-msg['Subject'] = 'Weekly Sales Report'
-msg['From'] = 'auto@example.com'
-msg['To'] = 'manager@example.com'
-msg.set_content('Please find the cleaned sales data attached.')
-
-with open('sales_cleaned.csv', 'rb') as f:
-    msg.add_attachment(f.read(), maintype='text', subtype='csv', filename='sales_cleaned.csv')
-
-with smtplib.SMTP('smtp.gmail.com', 587) as s:
-    s.starttls()
-    s.login('auto@example.com', 'app_password')
-    s.send_message(msg)
+```javascript
+function onEdit(e) {
+  const sheet = e.range.getSheet();
+  if (sheet.getName() === "Form Responses 1") {
+    const row = e.range.getRow();
+    const values = sheet.getRange(row, 1, 1, sheet.getLastColumn()).getValues()[0];
+    const payload = JSON.stringify({ name: values[1], email: values[2] });
+    const options = {
+      method: "post",
+      contentType: "application/json",
+      payload: payload,
+      muteHttpExceptions: true
+    };
+    UrlFetchApp.fetch("https://maker.ifttt.com/trigger/new_form_response/with/key/YOUR_IFTTT_KEY", options);
+  }
+}
 ```
 
-Run the script with a simple cron job (`0 9 * * 5`) to execute every Friday at 9 AM.
+- Save and **run → Deploy as web app** (set “Execute the app as: Me” and “Who has access: Anyone”).  
+- The script fires automatically on each edit, sending a JSON payload to an IFTTT webhook.
 
----
+## 2. Forward the data to a free messaging channel  
+- Sign up for a free IFTTT account.  
+- Create a new **Applet**:  
+  - **If This** → “Webhooks” → “Receive a web request” → event name “new_form_response”.  
+  - **Then That** → “Slack” → “Send a message”.  
+- Paste your Slack webhook URL (free) into the Slack action.  
+- Each form submission now appears instantly in a Slack channel.
 
-## 5. Test, Iterate, and Document
+## 3. Schedule a daily cleanup script on a free cloud host  
+- Open a free Replit account and start a new **Python** repl.  
+- Add the `requests` library (free).  
+- Write a script that runs once per day to archive old rows:
 
-1. **Run the workflow once manually** to catch errors.
-2. **Check logs** (Apps Script has a built‑in logger; Python scripts can write to a log file).
-3. **Adjust thresholds** (e.g., duplicate removal logic) until the output matches the manual process.
-4. **Document the steps** in a Markdown file so you or a teammate can replicate the setup later.
+```python
+import requests, time
 
----
+def archive():
+    # Example: move rows older than 30 days to an "Archive" sheet
+    # (replace with your own logic)
+    pass
 
-## 6. One Honest Limitation
+if __name__ == "__main__":
+    while True:
+        archive()
+        time.sleep(86400)  # 24 hours
+```
 
-**Scalability vs. Reliability.** Free tools often come with quotas (e.g., Google Apps Script has a 6‑minute execution limit per run). If your data grows beyond those limits, the automation will fail or need to be split into smaller chunks. In that case, you’ll either need to upgrade to a paid plan or switch to a more robust, albeit free‑tier‑limited, cloud platform.
+- Click **Settings → Export as ZIP**, then enable the **“Always On”** option (free tier allows a single always‑on process).  
+- The script stays alive and runs the `archive` function each day without any cost.
 
----
+## 4. Optional: Scrape a public data page on a schedule  
+- Use **GitHub Actions** (free minutes) to run a Python script nightly:  
 
-## 7. Final Thoughts
+```yaml
+name: Daily Scrape
+on:
+  schedule:
+    - cron: '0 6 * * *'   # runs at 06:00 UTC every day
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+      - name: Install deps
+        run: pip install requests beautifulsoup4
+      - name: Run scraper
+        run: python scrape.py
+```
 
-Zero‑cost automation is entirely achievable when you:
-
-- Break down the task into discrete, repeatable steps.
-- Leverage cloud services that offer generous free tiers.
-- Write scripts that handle errors gracefully.
-- Schedule runs automatically.
-
-The result? A reliable, hands‑off workflow that frees up at least 30 minutes a week for more strategic work—without adding to your budget. Happy automating!
+- The script pulls the latest numbers from a public table, stores
