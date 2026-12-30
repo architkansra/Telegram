@@ -1,93 +1,71 @@
 # Freelancing with AI agents
 
-# How I Built a $3,200/Month Freelance Workflow Using AI Agents (And Where It Still Breaks)
+# Freelancing with AI Agents: A Practical Guide
 
-I didn't set out to build an AI agent pipeline. I set out to stop losing weekends to repetitive client work.
+I have built a sustainable freelance practice by wrapping AI agents around my core services. Below is the exact workflow I follow, the tools I use, the rates I charge, and the single trade‑off I manage every day.
 
-Six months ago, I was handling three retainer clients—content strategy, technical documentation, and email newsletter production. The work paid well ($4,800/month combined), but 60% of my hours went to the same mechanical tasks: researching competitors, drafting outlines, formatting docs in Notion, scheduling social posts. The actual strategy and writing—the parts clients paid premium rates for—got squeezed into late nights.
+## 1. Define the Service Scope  
+I start by listing the concrete output a client needs. For example, a blog post of 1,200 words, a CSV report with 5,000 rows, or a weekly social‑media calendar. I write the scope in a one‑page brief that includes:
 
-I tried the obvious fixes first. Templates. Checklists. A virtual assistant for two months (cost: $1,200, result: more management overhead than time saved). Then I built something different.
+- Desired word count or data volume  
+- Required format (Markdown, Google Sheet, PDF)  
+- Any keyword or data source constraints  
 
-## The Pipeline That Actually Works
+## 2. Choose an Agent Framework  
+I use **LangChain** to orchestrate the AI agent because it lets me chain prompts, memory, and external tools without writing custom code. The agent runs on the **OpenAI API** (gpt‑3.5‑turbo) for cost‑effectiveness, and I keep a fallback to **Anthropic Claude** for tasks that need longer context.
 
-Here's the current system, component by component.
+```python
+from langchain import LLMChain
+from langchain.llms import OpenAI
 
-### Agent 1: Research & Competitive Intelligence
-**Tool:** Custom GPT-4o agent with browsing + a local vector database (ChromaDB) storing 200+ client-specific sources.
-
-**What it does:** When a new topic lands, the agent pulls the top 15 ranking pages, extracts key arguments/data points, cross-references against the client's existing content library, and outputs a structured brief: content gaps, angle opportunities, required citations, estimated word count.
-
-**Time saved:** 90 minutes → 12 minutes per brief.
-
-**The prompt skeleton:**
-```
-You are a content strategist for [CLIENT]. Given topic [X], browse top 15 SERP results. 
-Extract: (1) recurring themes, (2) missing angles, (3) cited statistics with sources, 
-(4) content format patterns. Cross-reference against [vector DB of client's last 50 pieces]. 
-Output JSON brief with fields: recommended_angle, content_gaps, required_citations, 
-competitor_formats, estimated_word_count, confidence_score.
+llm = OpenAI(temperature=0.7, model_name="gpt-3.5-turbo")
+agent = LLMChain(llm=llm, prompt=my_prompt)
 ```
 
-### Agent 2: Outline & Structure Generator
-**Tool:** Same GPT-4o instance, different system prompt + few-shot examples from the client's best-performing pieces.
+## 3. Integrate Specific Tools  
+The agent can call APIs directly:
 
-**What it does:** Takes the research brief, applies the client's proven content frameworks (problem-agitation-solution for newsletters, diagonal structure for technical docs), outputs a detailed outline with section hooks, transition notes, and placeholder data points.
+- **Scrapy** for web data extraction (e.g., pulling product specs from an e‑commerce site)  
+- **Google Sheets API** to write results into a shared sheet for the client  
+- **GitHub API** to push the final Markdown file to a repository  
 
-**Time saved:** 45 minutes → 8 minutes.
+I keep a small utility module that handles authentication tokens and rate‑limit handling, so the agent never stalls mid‑run.
 
-**Critical detail:** I feed it 5-7 of the client's highest-engagement pieces as few-shot examples. Without those, the outlines feel generic. With them, the structure matches the client's voice patterns 85% of the time.
+## 4. Build the Prompt  
+My prompt template is concise and includes:
 
-### Agent 3: First Draft Writer (The Controversial One)
-**Tool:** Claude 3.5 Sonnet via API, temperature 0.3, max tokens 8192.
+- **Context** – a brief description of the client brief  
+- **Instructions** – “Extract X, format Y, verify Z”  
+- **Output schema** – JSON with fields `title`, `body`, `keywords` for posts, or `row_id`, `value` for data tables  
 
-**What it does:** Writes the full draft section by section, not all at once. I feed it the outline + voice guide (a 2-page doc capturing sentence length preferences, metaphor density, humor tolerance, forbidden phrases). It writes section 1, I review, adjust the voice guide if needed, then trigger section 2.
+I test the prompt with 5‑10 sample inputs before handing it to the client, ensuring the agent consistently returns the expected structure.
 
-**Time saved:** 3 hours → 45 minutes (including my review passes).
+## 5. Price the Work  
+I bill **$50 per hour** for the time I spend supervising the agent and polishing the output. A typical blog post takes me **4 hours** (2 hours to configure the agent, 2 hours to review and edit), netting **$200** per piece. For data reports, I charge **$75 per hour** because the Scrapy setup adds extra effort.
 
-**Why section-by-section:** Single-pass long-form output drifts. Section-by-section lets me course-correct voice before errors compound. The 45 minutes includes 3-4 revision cycles per piece.
+## 6. Deliver and Iterate  
+I deliver the final file via a shared Google Drive folder and send a short summary email that lists:
 
-### Agent 4: Formatting & Publishing Automation
-**Tool:** n8n workflows (self-hosted on a $6/month VPS) + Notion API + Buffer API + client CMS webhooks.
+- What the agent produced  
+- Any manual edits I made  
+- Next steps if the client requests revisions  
 
-**What it does:** Takes approved markdown, applies client-specific formatting rules (heading hierarchy, callout styles, image placeholder tags), pushes to Notion for client review, schedules social variants to Buffer, and triggers the CMS webhook when client clicks "approve" in Notion.
+I keep a **Git** repository for each project; every revision is a commit, which makes version history transparent for the client.
 
-**Time saved:** 60 minutes → 3 minutes.
+## 7. The Honest Limitation  
+The biggest trade‑off is **API cost**. Each external call — whether to Scrapy, a database, or the LLM itself — consumes tokens that translate into dollars. If the agent loops too many times to refine a result, the bill can spike. To keep expenses predictable, I cap the number of external calls at **15 per project** and log each call’s cost in a spreadsheet. This limitation sometimes forces me to intervene manually, adding a small amount of extra time to the workflow.
 
-**The n8n webhook for Notion approval is the linchpin.** Client clicks a checkbox property → webhook fires → n8n publishes to CMS + schedules social → Slack notifies me. Zero manual copy-paste.
+## 8. Tools Cheat‑Sheet  
 
-## The Numbers After 4 Months
+| Purpose | Tool | Why I chose it |
+|---------|------|----------------|
+| Orchestration | LangChain | Modular, easy to chain prompts and tools |
+| LLM Provider | OpenAI API (gpt‑3.5‑turbo) | Low latency, predictable pricing |
+| Web Scraping | Scrapy | Mature, handles pagination automatically |
+| Data Output | Google Sheets API | Client‑friendly, no local file handling |
+| Version Control | Git + GitHub | Transparent history, easy rollback |
+| Coding Environment | VS Code | Integrated terminal, extensions for Python and Markdown |
 
-| Metric | Before | After | Delta |
-|--------|--------|-------|-------|
-| Avg hours/client/month | 38 | 14 | -63% |
-| My effective hourly rate | $42 | $114 | +171% |
-| Client revision requests | 3.2/piece | 1.1/piece | -66% |
-| Months with zero weekend work | 0 | 3 of 4 | — |
+---
 
-I kept two of three retainers (the third churned for unrelated budget reasons). Added one new client at a higher rate because I had capacity. Net monthly: $3,200 from 18 hours/week.
-
-## Where It Still Breaks (The Honest Part)
-
-**Voice drift on long-form technical work.**
-
-The section-by-section approach works for newsletters and blog posts (1,500-2,500 words). But for 5,000+ word technical guides—API documentation, implementation tutorials—Claude starts hallucinating API parameters or inventing method signatures around section 6, even with the full spec in context.
-
-I've tried: chunked context with rolling summaries, RAG against the spec doc, lower temperature, chain-of-thought prompting. Nothing reliably eliminates it.
-
-**My workaround:** I write sections 6+ myself. The agents handle research, outline, and first 4-5 sections (usually the conceptual/overview portions). I take over for the dense implementation sections. This adds 90 minutes back per guide, but the alternative is shipping wrong code examples—which costs infinitely more in credibility.
-
-**Secondary breakage:** New clients without 5+ existing pieces. The few-shot outline generator degrades noticeably with fewer examples. I now require a "voice calibration project" (paid, 2-3 pieces) before onboarding into the pipeline. Adds 2 weeks to ramp but prevents the "this doesn't sound like us" feedback loop.
-
-## What I'd Build Next If I Had Time
-
-1. **Automated fact-checking agent** that cross-references every statistic/citation in the draft against the original sources from Agent 1's research. Currently manual.
-
-2. **Client feedback loop trainer** that ingests revision requests and auto-updates the voice guide. Right now I update it manually after each piece.
-
-3. **Multi-agent code verification** for technical guides: one agent writes the code example, a second runs it in a sandbox, a third compares output to expected. Would solve the hallucination problem but requires infrastructure I haven't justified yet.
-
-## The Stack Summary (Copy-Paste Ready)
-
-- **LLMs:** GPT-4o (research/outline), Claude 3.5 Sonnet (drafting) via API
-- **Vector DB:** ChromaDB local, ~200 docs/client, updated weekly
-- **Automation:** n8n self-hosted (
+By following this repeatable process — defining a clear scope, wiring a LangChain agent to specific tools, pricing by the hour, and capping API spend — I can deliver reliable AI‑augmented freelance work without sacrificing quality. The only constant compromise is balancing automation depth with the cost of the underlying APIs, a trade‑off I manage by setting explicit call limits and always reviewing the output before it reaches the client.
