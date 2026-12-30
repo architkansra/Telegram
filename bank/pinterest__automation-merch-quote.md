@@ -1,25 +1,15 @@
 # Automation merch quote
 
-# Automation Merch Quote for Pinterest Design Pins
+# Automation Merch Quote for Pinterest Design Pin  
 
-I design a merch quote for Pinterest pins that can be printed on mugs, t‑shirts, or stickers. I use Canva, set the canvas to 1080×1080 pixels, choose a bold sans‑serif font like Montserrat, set the text size to 80 pt, add a subtle background gradient, and export as PNG at 300 DPI.
+I begin by opening a new canvas in Canva set to 1080 × 1920 px, the standard vertical size that performs best on Pinterest. The background color is a deep navy, hex #2C3E50, applied as a solid fill.  
 
-**Steps I follow**
+Next, I import a high‑resolution product photo of the merch item – a white T‑shirt with the automation logo – and place it at the top third of the canvas. The image is resized to 800 × 800 px, maintaining the original aspect ratio, and centered horizontally.  
 
-- Choose a short, punchy quote: “Automation fuels the online earning engine.”
-- Open Canva → create custom dimensions → 1080×1080 px.
-- Add a rectangle background → apply a gradient from #2C3E50 to #3498DB.
-- Insert a text box → type the quote → set font to Montserrat Bold, size 80 pt, color white.
-- Center the text both horizontally and vertically.
-- Export → select PNG → set resolution to 300 DPI → download.
+For the quote text, I use Montserrat Bold, 60 pt, line spacing 1.2, in a light gray shade, hex #ECF0F1. The exact wording I write is: “Automation turns effort into earnings.” I center the text block both horizontally and vertically within the remaining space, leaving a 150 px margin on the left and right edges.  
 
-**Tools and numbers I rely on**
+To add branding, I insert a small logo in the lower‑right corner, 120 × 120 px, using the brand’s teal accent, hex #1ABC9C. The logo is placed 80 px above the bottom edge and 80 px from the right edge.  
 
-- Canva (free tier) for layout and export.
-- Montserrat Bold font, 80 pt size.
-- 1080×1080 px canvas, 300 DPI output.
-- Hex color codes #2C3E50 and #3498DB for the gradient.
+I then apply a subtle drop shadow to the text (5 px offset, 20 % opacity) to improve readability on mobile screens. After reviewing the composition, I export the design as a PNG file with a transparent background for the logo layer, ensuring the file size stays under 2 MB for quick loading.  
 
-**One honest limitation**
-
-The high‑resolution PNG file (300 DPI) can be large, which may slow down page loading on Pinterest. I balance this by keeping the file under 2 MB while preserving enough clarity for print, accepting a slight compromise between image weight and visual sharpness.
+**Limitation and trade‑off**: The high‑contrast navy background and light gray text create strong visual impact, but on smaller phone screens the text can appear too thin. To mitigate this, I sometimes reduce the background saturation by 15 % and increase the text weight to 70 pt, which slightly reduces the sleekness of the design but improves legibility.
