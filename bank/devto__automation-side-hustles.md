@@ -1,150 +1,46 @@
 # Automation side hustles
 
-# Automation Side Hustles: Turn Your Technical Skills Into a Reliable Income Stream
+# How I Run a Small Automation Side Hustle Without Burning Out
 
-I’ve spent the last few years turning repetitive chores into automated workflows. What started as a hobby for saving time has become a steady side income that covers my freelance projects and gives me extras for travel and learning. Below, I outline the most reproducible automation side hustles, the exact tools I use, and the concrete steps to launch each one. There’s a trade‑off I’ll be honest about, and the pay‑off is worth the effort.
+I started this side hustle by charging $150 to connect a Typeform to a Google Sheet and send a Slack message. That first build took me three hours. I now charge between $300 and $900 per setup, plus a $50 to $150 monthly maintenance fee, and I cap my client list at twelve active accounts.
 
----
+Here is how the business actually works, what I charge, and where it breaks down.
 
-## 1. Build Tiny Bots for Small Businesses
+## What I sell
 
-### Why It Works
-Small companies often lack the budget for dedicated IT staff; they’re willing to outsource micro‑tasks that would otherwise eat up an employee’s time.
+Most small businesses have one process that someone copies and pastes between two apps every morning. It is usually not exciting. Common examples:
 
-### Tools
-| Tool | Description |
-|------|-------------|
-| **Zapier** | Connects over 3,000 apps; intuitive visual editor |
-| **Make (formerly Integromat)** | More granular logic; cost‑effective for heavy workflows |
-| **Python + `requests`** | When you need heavy custom logic or API work |
-| **Google Sheets** | Simple data store & reporting interface |
+- New website form submissions need to be added to a CRM, logged in a spreadsheet, and announced in a Slack channel.
+- Invoices from a vendor inbox need to be renamed, uploaded to cloud storage, and entered into accounting software.
+- E-commerce orders need to be checked against inventory, then the customer gets a shipping update and the warehouse gets a pick list.
 
-### Steps
-1. **Identify a Repetitive Task**  
-   Ask around local shops: “Do you email every new lead automatically?” or “Do you upload images to Instagram after posting on Facebook?”  
-   *Example:* A boutique owner needs to email a welcome series whenever a new customer signs up through their Shopify store.
+I do not build custom software. I connect tools that already exist using no-code automation platforms. The value is not in the code; it is in knowing which tools to connect and how to handle the edge cases that break the flow.
 
-2. **Map the Workflow**  
-   Draw a quick diagram: Trigger → Action(s) → End.  
-   *Trigger:* New Shopify order.  
-   *Actions:*  
-   - `Send Email` via Gmail (custom subject, body, and attachment).  
-   - `Add Row` to Google Sheet (order details for audit).  
-   - `Post Message` to Slack channel.
+## My stack
 
-3. **Set Up in Zapier**  
-   a. Create a new Zap.  
-   b. Connect Shopify → “New Order” trigger.  
-   c. Add Gmail action → “Send Email”.  
-   d. Add Google Sheets action → “Create Spreadsheet Row”.  
-   e. Test with a sandbox order.
+I keep the tool list short so I am not supporting five different ecosystems.
 
-4. **Deploy & Charge**  
-   - Package the Zap with clear instructions.  
-   - Use **Zapier’s** “Zap Export” feature to share the workflow.  
-   - Charge $200–$400 per bot, depending on complexity, plus a monthly maintenance retainer ($50–$100).
+- **Make.com** for the bulk of multi-step workflows. It handles complex logic better than Zapier for my use cases, and the operations pricing fits smaller clients.
+- **Zapier** only when a client already pays for it and needs a single two-app connection.
+- **Airtable** as a lightweight database when the client needs more structure than a spreadsheet but less than a SQL database.
+- **Google Sheets** for clients who want to see and edit the data themselves.
+- **Gmail, Slack, QuickBooks Online, Stripe, and Typeform** as the most common triggers and destinations.
 
-5. **Support & Iterate**  
-   Offer 30‑day support. If the client’s tools change, re‑configure the Zap. The learning curve for each new client is around 3–5 hours—worth it for the recurring income.
+I rarely write custom code. If a workflow needs something Make cannot do, I use a small Python script hosted on a $5-per-month VPS, but I try to avoid that because it adds maintenance I do not want.
 
-### Honest Limitation
-Automation can break if an API changes. I mitigate this by building in error notifications (e.g., a Slack alert) and maintaining a small “quick‑fix” budget ($20–$30 extra for troubleshooting).
+## Pricing and packaging
 
----
+I sell in two parts: a setup fee and a retainer.
 
-## 2. Automate Content Creation & Distribution
+- **Setup fee:** $300 for a simple two-step workflow (for example, form submission to spreadsheet). $600 to $900 for a four- to six-step workflow with conditional logic, error handling, and a client handoff document.
+- **Monthly retainer:** $50 to $150 depending on how many tasks run per month and how quickly I need to respond to breakages. This covers monitoring, fixing broken connections when an app updates its API, and minor tweaks.
 
-### Why It Works
-Content creators need more output without burning out. Automating the repetitive parts of the workflow frees up their creative energy.
+I do not offer unlimited support. The retainer includes one workflow and up to two change requests per month. Anything beyond that is billed at $75 per hour.
 
-### Tools
-| Tool | Description |
-|------|-------------|
-| **ChatGPT / GPT‑4 API** | Generate blog outlines, social media captions, or email newsletters. |
-| **Canva API / Design Automation** | Create branded graphics from templates. |
-| **Buffer / Hootsuite** | Schedule social posts automatically. |
-| **WordPress REST API** | Publish posts directly from a spreadsheet or JSON file. |
-| **Google Drive** | Store drafts and version history. |
+## A typical build, step by step
 
-### Steps
-1. **Define the Content Pillars**  
-   Work with the creator to list 5–10 pillar topics. Each pillar becomes a “content bucket”.
-
-2. **Template the Output**  
-   *Example:* Blog post markdown template
-   ```markdown
-   # {Title}
-   ## Introduction
-   {Intro}
-   ## Main Point 1
-   {Point1}
-   ## Main Point 2
-   {Point2}
-   ## Conclusion
-   {Conclusion}
-   ```
-
-3. **Generate Drafts with GPT‑4**  
-   ```python
-   import openai
-   openai.api_key = "YOUR_KEY"
-
-   prompt = f"Generate a 600-word blog post outline on '{topic}'."
-   response = openai.ChatCompletion.create(
-       model="gpt-4",
-       messages=[{"role":"user","content":prompt}],
-   )
-   outline = response.choices[0].message.content
-   ```
-
-4. **Automate Social Media Posts**  
-   - Use **Make** to pull the draft from a Google Sheet.  
-   - Split content into 5 Instagram stories.  
-   - Generate captions with GPT‑3.5.  
-   - Queue posts in Buffer.
-
-5. **Schedule Publishing**  
-   - Use the WordPress REST API to push a draft.  
-   - Set a `publish_date` field so the post is auto‑published on the chosen day.
-
-6. **Charge**  
-   - Retainer model: $800–$1,200 per month for full automation of 8–10 posts.  
-   - One‑time set‑up fee: $300–$500.
-
-### Honest Trade‑Off
-The creative control can feel diluted for the client. I keep the “creative review” step: the client receives the raw draft and can tweak it fully before it’s posted. This preserves authenticity while still saving time.
-
----
-
-## 3. Offer “Export‑to‑Spreadsheet” Automation for Data‑Heavy Clients
-
-### Why It Works
-Researchers, fundraisers, and sales teams often collect data in multiple tools (forms, CRMs, e‑commerce). Consolidating into a single sheet removes duplication.
-
-### Tools
-| Tool | Description |
-|------|-------------|
-| **Google Forms / Typeform** | Data collection. |
-| **Airtable** | Relational database. |
-| **Make** | Pull data from multiple sources. |
-| **Python + Pandas** | Data transformation. |
-| **Sheetgo** | Continuous sync between Google Sheets. |
-
-### Steps
-1. **Audit Existing Data**  
-   Map where each data point lives: sign‑ups in Typeform, sales in Shopify, support tickets in Zendesk.
-
-2. **Create a Master Sheet**  
-   Use Google Sheets as a single source of truth. Structure columns: `Date`, `Client ID`, `Lead Source`, `Status`.
-
-3. **Build Make Scenarios**  
-   - **Scenario 1**: Typeform → Google Sheet (new row).  
-   - **Scenario 2**: Shopify → Google Sheet (new order).  
-   - **Scenario 3**: Zendesk → Google Sheet (ticket open).
-
-4. **Data Cleaning Pipeline**  
-   Run a scheduled Python script on a server (e.g., DigitalOcean droplet) that:
-   - Reads the Google Sheet.  
-   - Normalizes date formats.  
-   - Removes duplicates.  
-   -
+1. **Discovery call.** I ask the client to record a five-minute Loom video showing me the manual process they want to automate. I watch it once and map the steps on paper.
+2. **Data inventory.** I list every field that moves between apps. If the client says "customer name," I confirm exactly where it lives in the source app and where it must land in the destination app.
+3. **Build in Make.** I create a scenario with dummy data. I test it with at least five variations, including missing fields and duplicate entries.
+4. **Error handling.** I add a route that sends me an email if a module fails. I do not let failures go silent.
+5. **Client handoff.** I record a five-minute screen recording showing them how to turn the scenario on and off, where to find the logs, and what
