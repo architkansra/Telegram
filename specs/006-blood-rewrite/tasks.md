@@ -13,7 +13,7 @@ description: "Ordered tasks for the incremental Blood hybrid rewrite"
 - [x] T003 Implement proposal queue, strict callbacks, redaction, and result/retry rules
 - [x] T004 Implement scheduler, state, research, QA, warmup, publishing, content, manager, and campaign pure logic
 - [x] T005 Implement state-guard helpers, errorbox checks, posting rules, and clipping pure logic
-- [x] T006 Run `blood check`, `blood lint`, and native offline tests (62 passing)
+- [x] T006 Run `blood check`, `blood lint`, and native offline tests (65 passing)
 
 ## Phase 2: Safe hybrid completion
 
@@ -43,7 +43,9 @@ description: "Ordered tasks for the incremental Blood hybrid rewrite"
 - [x] T030 Add and verify the mocked HTTP request/response adapter contract
 - [x] T031 Implement the real Blood HTTP transport and controlled `getMe` entrypoint
 - [ ] T032 Run controlled live `getMe` after a secure `TELEGRAM_BOT_TOKEN` is configured
+- [x] T033 Add and verify the Blood JSON value merge subset (65 passing)
+- [ ] T034 Complete full JSONL/manifest merge and Git synchronization in Blood
 
 ## Convergence result
 
-The verified pure core, pipeline layer, real Blood HTTP transport, and safe hybrid boundary are complete. The controlled live `getMe` call remains pending a secure token; no Python implementation has been removed, no live publishing is claimed, and remaining adapter parity/production approval work is still pending.
+The verified pure core, pipeline layer, real Blood HTTP transport, JSON value merge subset, and safe hybrid boundary are complete. The controlled live `getMe` call remains pending a secure token; full JSONL/manifest merge and Git synchronization, remaining adapter parity, and production approval work are still pending.

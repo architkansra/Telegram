@@ -1,0 +1,192 @@
+namespace telegram_core
+
+@derive(Copy, std.Eq, std.Show)
+pub enum MergeError { Conflict }
+
+fn json_number(value: f64) -> std.json.Value {
+    if value.is_finite() && value.trunc() == value && value >= -9_000_000_000_000_000_000.0 && value <= 9_000_000_000_000_000_000.0 {
+        return std.json.Value.from_i64(value.to_i64())
+    }
+    std.json.Value.from_f64(value)
+}
+
+fn number_or_none(value: Option<std.json.Value>) -> Option<f64> {
+    let .Some(v) = value else { return .None }
+    v.as_f64()
+}
+
+fn both_numbers(left: Option<f64>, right: Option<f64>) -> Option<(f64, f64)> {
+    let .Some(l) = left else { return .None }
+    let .Some(r) = right else { return .None }
+    .Some((l, r))
+}
+
+fn object_member(value: std.json.Value, key: str) -> Option<std.json.Value> {
+    let .Some(member) = value.get_view(key) else { return .None }
+    .Some(member.to_owned())
+}
+
+fn optional_object_member(value: Option<std.json.Value>, key: str) -> Option<std.json.Value> {
+    let .Some(object) = value else { return .None }
+    object_member(object, key)
+}
+
+fn append_object_keys(mut out: Vec<str>, value: std.json.Value) {
+    let .Object { keys, .. } = value else { return }
+    for i in 0..keys.len() {
+        let key = keys.get(i).clone()
+        if !out.contains(key) {
+            out.push(key)
+        }
+    }
+}
+
+fn append_optional_object_keys(mut out: Vec<str>, value: Option<std.json.Value>) {
+    let .Some(object) = value else { return }
+    append_object_keys(mut out, object)
+}
+
+fn merge_object_values(
+    base: Option<std.json.Value>,
+    local: std.json.Value,
+    remote: std.json.Value,
+    path: str,
+) -> Option<std.json.Value> fails { MergeError } {
+    let keys: Vec<str> = []
+    append_optional_object_keys(mut keys, base)
+    append_object_keys(mut keys, local)
+    append_object_keys(mut keys, remote)
+    let builder = std.json.object()
+    for key in keys {
+        let merged = merge_json_value(
+            optional_object_member(base, key),
+            object_member(local, key),
+            object_member(remote, key),
+            "${path}.${key}",
+        )?
+        let .Some(value) = merged else { continue }
+        builder.push(key, value)
+    }
+    .Some(builder.finish())
+}
+
+pub fn merge_json_value(
+    base: Option<std.json.Value>,
+    local: Option<std.json.Value>,
+    remote: Option<std.json.Value>,
+    path: str,
+) -> Option<std.json.Value> fails { MergeError } {
+    if local == remote {
+        return local.clone()
+    }
+    if local == base {
+        return remote.clone()
+    }
+    if remote == base {
+        return local.clone()
+    }
+    let normalized = std.text.replace(path, "\\", "/")
+    if normalized.starts_with("state/brain_cooldowns.json.") {
+        if local is .None && number_or_none(remote) is .Some {
+            return remote.clone()
+        }
+        if remote is .None && number_or_none(local) is .Some {
+            return local.clone()
+        }
+    }
+    let numeric = both_numbers(number_or_none(local), number_or_none(remote))
+    if numeric is .Some {
+        let .Some((left, right)) = numeric else { fail MergeError.Conflict }
+        let base_number = number_or_none(base)
+        if normalized.ends_with(".update_offset") || normalized.ends_with(".heartbeat") {
+            return .Some(json_number(std.num.max(left, right)))
+        }
+        if normalized.ends_with(".last_run") || normalized.contains(".last_run.") || normalized.contains(".retry_after.") || (normalized.contains(".usage.") && normalized.ends_with(".date")) {
+            return .Some(json_number(std.num.max(left, right)))
+        }
+        if normalized.contains(".usage.") && (normalized.ends_with(".calls") || normalized.ends_with(".ok") || normalized.ends_with(".fail")) {
+            if base_number is .Some {
+                let .Some(base_value) = base_number else { fail MergeError.Conflict }
+                if left < base_value || right < base_value {
+                    return .Some(json_number(std.num.max(left, right)))
+                }
+                return .Some(json_number(left + right - base_value))
+            }
+            return .Some(json_number(left + right))
+        }
+        if normalized.starts_with("state/brain_cooldowns.json.") {
+            return .Some(json_number(std.num.max(left, right)))
+        }
+        if normalized.ends_with(".cursor") && normalized.contains("brain_load.json") {
+            return .Some(json_number(std.num.max(left, right)))
+        }
+        if normalized.contains(".warmup.") && (normalized.ends_with(".spent") || normalized.ends_with(".queue_posts") || normalized.ends_with(".bank_posts")) {
+            return .Some(json_number(std.num.max(left, right)))
+        }
+    }
+    if local is .Some && remote is .Some {
+        let .Some(left_value) = local.clone() else { fail MergeError.Conflict }
+        let .Some(right_value) = remote.clone() else { fail MergeError.Conflict }
+        if left_value is .Object && right_value is .Object {
+            return merge_object_values(base, left_value, right_value, path)?
+        }
+    }
+    fail MergeError.Conflict
+}
+
+test "JSON merge handles independent object changes and numeric rules" {
+    let base = std.json.Value.parse("{\"update_offset\":10,\"nested\":{\"x\":1}}")?
+    let local = std.json.Value.parse("{\"update_offset\":20,\"nested\":{\"x\":1,\"local\":true}}")?
+    let remote = std.json.Value.parse("{\"update_offset\":15,\"nested\":{\"x\":1,\"remote\":true}}")?
+    let merged = merge_json_value(.Some(base), .Some(local), .Some(remote), "state/state.json")?.get()?
+    assert merged.get("update_offset")?.as_i64() == .Some(20)
+    assert merged.get("nested")?.get("local")?.as_bool() == .Some(true)
+    assert merged.get("nested")?.get("remote")?.as_bool() == .Some(true)
+}
+
+test "JSON scalar conflict fails closed" {
+    let failed = try {
+        let _ = merge_json_value(
+            .Some(std.json.Value.parse("{\"pointer\":1}")?),
+            .Some(std.json.Value.parse("{\"pointer\":2}")?),
+            .Some(std.json.Value.parse("{\"pointer\":3}")?),
+            "state/test.json.pointer",
+        )?
+        false
+    } catch { MergeError.Conflict => true, std.json.Bad { .. } => false }
+    assert failed
+}
+test "JSON merge preserves brain counters, cooldowns, and numeric timestamps" {
+    let base = std.json.Value.parse("{\"cursor\":1,\"usage\":{\"router9\":{\"calls\":10,\"ok\":5,\"fail\":5}}}")?
+    let local = std.json.Value.parse("{\"cursor\":2,\"usage\":{\"router9\":{\"calls\":12,\"ok\":6,\"fail\":6}}}")?
+    let remote = std.json.Value.parse("{\"cursor\":3,\"usage\":{\"router9\":{\"calls\":13,\"ok\":5,\"fail\":8}}}")?
+    let merged = merge_json_value(.Some(base), .Some(local), .Some(remote), "state/brain_load.json")?.get()?
+    assert merged.get("cursor")?.as_i64() == .Some(3)
+    assert merged.get("usage")?.get("router9")?.get("calls")?.as_i64() == .Some(15)
+    assert merged.get("usage")?.get("router9")?.get("ok")?.as_i64() == .Some(6)
+    assert merged.get("usage")?.get("router9")?.get("fail")?.as_i64() == .Some(9)
+
+    let cooldown = merge_json_value(
+        .Some(std.json.Value.parse("{\"blockrun\":100}")?),
+        .Some(std.json.Value.parse("{\"blockrun\":200}")?),
+        .Some(std.json.Value.parse("{\"blockrun\":150}")?),
+        "state/brain_cooldowns.json",
+    )?.get()?
+    assert cooldown.get("blockrun")?.as_i64() == .Some(200)
+    let deleted_vs_updated = merge_json_value(
+        .Some(std.json.Value.parse("{\"blockrun\":100}")?),
+        .Some(std.json.Value.parse("{}")?),
+        .Some(std.json.Value.parse("{\"blockrun\":150}")?),
+        "state/brain_cooldowns.json",
+    )?.get()?
+    assert deleted_vs_updated.get("blockrun")?.as_i64() == .Some(150)
+
+    let timestamps = merge_json_value(
+        .Some(std.json.Value.parse("{\"last_run\":{\"article\":10},\"retry_after\":{}}")?),
+        .Some(std.json.Value.parse("{\"last_run\":{\"article\":12},\"retry_after\":{\"social\":100}}")?),
+        .Some(std.json.Value.parse("{\"last_run\":{\"article\":11},\"retry_after\":{\"social\":200}}")?),
+        "state/state.json",
+    )?.get()?
+    assert timestamps.get("last_run")?.get("article")?.as_i64() == .Some(12)
+    assert timestamps.get("retry_after")?.get("social")?.as_i64() == .Some(200)
+}
