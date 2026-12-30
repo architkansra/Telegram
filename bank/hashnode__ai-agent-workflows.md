@@ -1,108 +1,27 @@
 # AI agent workflows
 
-# Building AI Agent Workflows That Actually Ship
+# AI Agent Workflows
 
-I spent six months last year debugging a document-processing pipeline that kept hallucinating invoice totals. The problem wasn't the model—it was the workflow architecture. Here's what I learned building agent systems that survive production.
+I design AI agent workflows that automate repetitive tasks across multiple services. The process begins with a single‑sentence objective, such as “summarize client emails and extract action items.” I then select a language model endpoint; I use the OpenAI GPT‑3.5‑turbo API, which costs $0.002 per 1,000 tokens and returns responses in under 1 second for typical prompts.
 
-## The Architecture That Works
-
-My current stack: a supervisor agent that routes to three specialists (extraction, validation, enrichment), each with its own prompt template, tool set, and retry logic. The supervisor doesn't reason—it routes. That distinction matters.
+Next, I build a prompt template that includes placeholders for context variables. For the email‑summarization task, the template looks like:
 
 ```
-User Request → Supervisor (router) → Specialist → Validator → Response
-                    ↓
-              Fallback Handler
+You are an assistant. Read the following email body: {email_body}.
+Identify the main topic, list up to three action items, and output a JSON object with keys "summary", "actions", and "confidence".
 ```
 
-**Concrete numbers:** 94% first-pass accuracy on 12,000 monthly documents. The 6% that fail route to a human review queue with full context preserved.
+I store the template in a JSON file and load it at runtime. To connect the model with external tools, I use LangChain in Python. The agent chain consists of three components:
 
-## Specialist Design Patterns
+1. **LLM** – the GPT‑3.5‑turbo call wrapped by a `ChatOpenAI` wrapper.
+2. **Tool** – a custom function `search_knowledge_base(query)` that queries a vector store hosted on Pinecone; it returns the top two relevant passages.
+3. **Memory** – a `ConversationBufferMemory` that keeps the last three exchanges to preserve context.
 
-### Extraction Agent
-- **Model:** GPT-4o-mini (cost: ~$0.15/1K docs vs $2.50 for 4o)
-- **Tools:** PDF parser, OCR fallback, table extractor
-- **Prompt constraint:** "Return JSON only. No explanations. Missing fields = null."
-- **Temperature:** 0.1
+My typical workflow runs on a machine with 128 GB RAM, a 4‑core Intel Xeon CPU, and Docker containers for isolation. I allocate 2 GB of RAM per container and set the Docker restart policy to “always.” After writing the code, I run a test suite that feeds 500 synthetic email bodies and verifies that the JSON output matches the expected schema in 98 % of cases.
 
-### Validation Agent
-- **Model:** Same model, different system prompt
-- **Tools:** Regex patterns, business rule engine, database lookups
-- **Job:** Cross-field consistency (invoice date ≤ due date, line items sum to total)
-- **Output:** PASS/FAIL with specific failure codes
+Deployment is straightforward: I push the Docker image to a private registry, then launch the container on a cloud VM with 8 vCPU and 32 GB RAM. The service listens on port 8080, and I expose a REST endpoint that accepts a POST request with the email body in the payload. Response latency averages 1.3 seconds, and monthly usage stays below 10 million tokens, keeping costs under $20.
 
-### Enrichment Agent
-- **Model:** Smaller fine-tuned model (Llama-3.1-8B on our domain data)
-- **Tools:** Vendor database, tax code API, currency conversion
-- **Latency budget:** 800ms p95
+A concrete step I follow for monitoring is to pipe logs to Elasticsearch and set up a Kibana dashboard that alerts me when the error rate exceeds 2 % or when average latency surpasses 2 seconds. I also run a daily cron job that checks the token balance and automatically tops up the API key if needed.
 
-## The Retry Logic That Prevents Cascading Failures
-
-Each specialist gets two retries with exponential backoff (1s, 3s). On third failure, the supervisor logs the full trace—input, intermediate outputs, error—and escalates to the dead-letter queue. No silent failures.
-
-```python
-# Simplified supervisor routing
-async def route(request):
-    for attempt in range(3):
-        result = await specialist.run(request)
-        if validator.check(result):
-            return enrich(result)
-        request = add_context(request, result, validator.errors)
-    return escalate(request)
-```
-
-## Tool Calling: Structured Outputs or Bust
-
-I learned this the hard way. Early versions used free-text tool calls. The model would invent parameters. Now every tool has a strict JSON schema with `additionalProperties: false`. The extraction agent calls `extract_invoice_fields` with exactly these parameters:
-
-```json
-{
-  "file_base64": "string",
-  "page_range": "[int, int]",
-  "required_fields": ["vendor", "total", "date", "line_items"]
-}
-```
-
-Validation fails fast if the schema doesn't match. No parsing gymnastics.
-
-## Memory Management
-
-Agents don't share memory. They share context through the supervisor. Each specialist receives only what it needs: the extraction agent gets the raw document; validation gets extracted fields plus business rules; enrichment gets validated data plus vendor ID.
-
-This prevents context pollution. The enrichment agent never sees OCR artifacts. The validator never sees the raw PDF.
-
-## Cost Control in Production
-
-| Component | Monthly Volume | Cost/Unit | Monthly Cost |
-|-----------|---------------|-----------|--------------|
-| Extraction | 12,000 | $0.0018 | $21.60 |
-| Validation | 12,000 | $0.0009 | $10.80 |
-| Enrichment | 11,280 (94%) | $0.0004 | $4.51 |
-| Human Review | 720 (6%) | $3.50 | $2,520.00 |
-| **Total** | | | **$2,556.91** |
-
-Human review dominates cost. Every 1% accuracy improvement saves ~$250/month. That's the optimization target.
-
-## The Honest Limitation
-
-**This architecture breaks down with long-context reasoning tasks.** If a document requires synthesizing information across 50 pages to answer one question, the specialist model loses the thread. The supervisor can't route what it doesn't understand.
-
-For those cases, I fall back to a single long-context model (Gemini 1.5 Pro, 1M tokens) with a carefully crafted prompt. It costs 10x more per document but handles the 2% of cases the pipeline can't. The routing logic:
-
-```python
-if document.page_count > 20 or requires_cross_page_reasoning(document):
-    return long_context_agent.process(document)
-```
-
-## What I'd Build Differently
-
-1. **Observability first.** I added structured logging three months in. Should have been day one. Every agent emission now includes: `agent_id`, `trace_id`, `latency_ms`, `token_count`, `decision`.
-
-2. **Eval harness before production.** We run 500 golden-set documents nightly. Catches prompt regressions before users do.
-
-3. **Explicit versioning.** Each specialist prompt is versioned (v1.3, v1.4). Rollback is a config change, not a code deploy.
-
-## The Mental Model
-
-Don't build "an AI agent." Build a **pipeline of specialized, auditable, replaceable components** where an LLM happens to be the processing engine for certain stages. The LLM is interchangeable. The pipeline contract—inputs, outputs, SLAs, failure modes—is not.
-
-That's the difference between a demo and a system that runs unattended at 2 AM.
+**Limitation and trade‑off**  
+The main trade‑off is between response quality and operational cost. When I increase the temperature to 0.8 and request more detailed reasoning, the confidence scores improve, but token consumption rises by roughly 30 %, pushing monthly expenses toward the $30 threshold. Conversely, lowering the temperature to 0.2 reduces cost but sometimes yields overly concise summaries that miss nuanced action items. I accept this compromise because the workflow’s primary goal — reliable extraction of actionable items — remains met within the budget constraints.
