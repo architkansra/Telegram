@@ -50,11 +50,11 @@
   "last_commit": "fb7c925b6e943063dcc7550b67fd86236b6e6e4f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Google System Breached by Hacker Who Stole AI Model Code - Bloomberg",
-    "until": 0,
-    "started_by": "hashnode",
+    "topic": "Ask HN: Best short but information dense books?",
+    "until": 1798618017.3817015,
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -112,10 +112,10 @@
     "google-system-breached-by-hacker-who-stole-ai-model-code-blo": 1798596215.4573503
   },
   "warmup": {
-    "last_run": "2026-12-30 00:56",
-    "spent": 8,
+    "last_run": "2026-12-30 02:09",
+    "spent": 17,
     "queue_posts": 6,
-    "bank_posts": 5
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
