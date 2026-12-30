@@ -1,33 +1,67 @@
 # Freelancing with AI agents
 
-for style check → Return final text.”  
-3. **Automation glue** – Zapier connects my booking form (Google Forms) to a Notion database that tracks each project’s status, and then triggers a Slack notification when the deliverable is ready.  
-4. **Version control** – All prompt files live in a private GitHub repository; I tag each version with a semantic label (e.g., “v1‑summarize‑client‑A”). This makes it easy to roll back if a change introduces unwanted behavior.
+# How I Actually Freelance With AI Agents (Without Losing Quality or Clients)
 
-## Defining the Service and Pricing
+I've been freelancing for about seven years, and for the last two I've rebuilt most of my workflow around AI agents. Not as a gimmick. As a second set of hands that never gets tired of boilerplate. I still write every line of code that ships, but the shape of my day has changed dramatically.
 
-I position myself as a “AI‑augmented content specialist.” My standard package delivers a 1,500‑word blog post with SEO metadata, a headline, and three social‑media snippets. I price this at $300 per piece, which translates to roughly $20 per hour when I factor in the 15 hours I spend on prompt design, testing, and quality checks. For larger projects, I quote a flat fee based on word count: $0.15 per word, capped at $1,200 for anything over 8,000 words.
+This is what that looks like in practice, including the parts that are worse.
 
-## End‑to‑End Workflow
+## What "agent" means in my workflow
 
-1. **Client intake** – I send a short questionnaire that captures the topic, target audience, and desired tone. The responses are stored in Notion, and I copy the key points into a prompt template called “ProjectBrief.”  
-2. **Prompt engineering** – I spend about 2 hours crafting a prompt that tells the AI to adopt the client’s brand voice, include keyword density, and output the required sections. I test three variations and pick the one that yields the most consistent style.  
-3. **Execution** – I run the chain in a Jupyter notebook on my local machine. The notebook logs the token count and the time each step takes; typical total runtime is 6–8 minutes for a 1,500‑word post.  
-4. **Human review** – I read the output, flag any factual errors, and re‑run the “fact‑check” sub‑chain that uses a separate GPT‑4 call to verify statements against a list of trusted sources I maintain in a Google Sheet. This step consumes roughly 1 hour.  
-5. **Delivery** – The final text is exported as a Google Doc, and I share a view‑only link with the client. I also provide a short “process note” that explains which AI components were used, which helps build transparency.
+I'm not talking about chatbots where I paste a snippet and get a snippet back. I mean agents that can read my repository, run commands, edit multiple files, and execute a test suite before handing control back to me. Concretely, that's tools like Claude Code, Cursor's agent mode, and Aider. They share a few traits that matter: they operate inside my project directory, they can see git history, and they can iterate against a failing test rather than just guessing once.
 
-## Managing Revisions
+That last point is the difference between useful and useless. A model that proposes code and stops is a autocomplete on steroids. A model that proposes code, runs `npm test`, reads the failure, and tries again is doing something I'd otherwise do myself forty times a day.
 
-Clients usually request 1–2 rounds of edits. Because my prompts are deterministic, I can reproduce the same output by re‑running the notebook with a modified “tone” variable. Each revision round adds about 30 minutes of my time, which I include in the hourly rate.
+## A concrete example from last month
 
-## The Honest Limitation
+A client needed a webhook ingestion service: receive events from a third-party API, validate signatures, dedupe by event ID, write to Postgres, and expose a retry queue for failed processing. Straightforward, maybe 12-15 hours of focused work the old way.
 
-The biggest trade‑off is the need for constant prompt refinement. AI agents can hallucinate details or misinterpret nuanced instructions, which means I must spend additional time verifying facts and polishing the text. This verification step can double the overall project time, especially for technical topics where accuracy is critical. I’ve learned to mitigate this by building a “fact‑check” sub‑chain and by keeping a curated list of reliable source URLs, but the extra effort is unavoidable.
+I started by writing the contract myself: an OpenAPI-ish spec in a markdown file, the database schema, and a `README` section describing failure modes. That took 90 minutes and is the part I would never delegate, because it's where judgment lives.
 
-## Why This Model Works
+Then I pointed the agent at the repo with a prompt like: "Implement the webhook handler per `docs/webhook-spec.md`. Use the existing Express app structure in `src/app.ts`. Add tests in `tests/webhook/`. Run `pnpm test` after each meaningful change."
 
-- **Scalability** – The same prompt library serves multiple clients; I only adjust a few variables.  
-- **Predictable pricing** – Because the workflow is repeatable, I can estimate hours accurately and avoid surprise overruns.  
-- **Transparency** – Providing a process note shows clients that the work is AI‑assisted but human‑reviewed, which builds trust.
+It produced a working first pass in about six minutes. The signature verification was correct, the dedupe logic was correct, and it had added a transaction around the insert that I hadn't explicitly asked for. Good agent.
 
-In practice, freelancing with AI agents
+Then the honest part: I spent two hours reviewing. It had used `any` in three places, the retry queue used an in-memory array instead of the Redis instance we already had configured, and it invented a config key that didn't match the rest of the codebase. None of these were catastrophic. All of them would have been embarrassing to ship.
+
+I fixed them, tightened the types, pointed it at the Redis module with a follow-up prompt, and had it rewrite the tests to cover the signature failure case it had missed. Total elapsed: roughly three hours. Client billed at my normal rate. I didn't discount.
+
+## The workflow I actually use
+
+**1. I write the spec first.** Always. A page of markdown describing inputs, outputs, error cases, and constraints. If I can't write it, I don't understand the task yet, and no agent will save me from that.
+
+**2. Small, scoped prompts.** "Implement the webhook handler" works if the spec is good. "Build me the whole feature" does not. I break work into pieces the agent can verify: one endpoint, one migration, one test file.
+
+**3. Verification is mandatory.** Every change goes through tests, typecheck, and lint. I have a `pnpm verify` script that runs `tsc --noEmit`, `eslint`, and the full test suite. The agent runs it. I run it again after. Trust, but run the checks yourself.
+
+**4. I read every diff.** Line by line. This is non-negotiable and it's where my real time goes. The agent is fast at writing; I am slow at reading carefully, and that's the correct allocation.
+
+**5. Commit in small chunks.** One logical change per commit, authored by me. If something breaks in production, I want a clean git bisect, not a 400-line agent commit titled "implement webhook".
+
+## What it's actually good at
+
+- Boilerplate I've written a hundred times: CRUD endpoints, Zod schemas, migration files, test scaffolding.
+- Refactors with a clear mechanical rule: "rename `userId` to `accountId` across `src/` and update tests."
+- Exploring an unfamiliar codebase: "where does request authentication happen, and what does the middleware attach to the request object?"
+- Generating the boring parts of documentation: parameter tables, example payloads.
+
+## What it's bad at
+
+- Knowing what the client actually wants. It will build exactly what I describe, including my mistakes.
+- Architecture decisions that depend on future requirements. It optimizes for the spec in front of it.
+- Performance work. It writes correct O(n²) code cheerfully.
+- Anything touching money, auth, or data deletion without heavy supervision.
+
+## The honest limitation
+
+The trade-off no one mentions: **the agent shifts effort from typing to reviewing, and reviewing is cognitively more expensive than it looks.** After a long session of agent-assisted work, I'm more drained than after writing the same code by hand, because I'm constantly auditing output I didn't generate. My mitigation is to cap agent-heavy work at about four hours a day and do manual, design-heavy work in the remainder. If I push past that, my review quality drops and I start approving things I shouldn't.
+
+There's also a client-trust dimension. I don't tell clients "an AI wrote this" as a selling point, and I don't hide it either. If asked directly, I say I use AI-assisted tooling the same way I'd use a powerful IDE, and that I review everything. The ones who care about quality have never objected. The ones who would have objected were probably going to be difficult clients anyway.
+
+## Pricing and positioning
+
+I haven't lowered my rates. The time I save doesn't go to the client as a discount; it goes to me as margin, and partly to doing better work (more tests, better docs) than I could afford to do before. I'm careful not to sell speed as the value proposition. The value is that a solo freelancer can now deliver what used to require a small team, with the same quality bar. That's a genuine, durable advantage, and it's the reason I'm not worried about the work drying up.
+
+## If you're starting out
+
+Pick one tool and learn it deeply. Claude Code if you live in the terminal, Cursor if you want
