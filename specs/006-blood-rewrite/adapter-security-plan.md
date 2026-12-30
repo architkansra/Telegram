@@ -63,4 +63,4 @@ The hybrid migration is complete only when every live adapter has an owner, secu
 - Add adapter-specific reviews before any future Blood replacement.
 - Re-run Blood and Python suites after every increment.
 
-The read-only Blood live adapter findings are recorded in [blood-live-adapter-review.md](./blood-live-adapter-review.md). The `tls.openssl` source review, offline scaffold, and production checklist are recorded in [openssl-ffi-checklist.md](./openssl-ffi-checklist.md). The offline scaffold is verified; production implementation remains blocked pending separate owner approval and target-environment security review.
+The read-only Blood live adapter findings are recorded in [blood-live-adapter-review.md](./blood-live-adapter-review.md). The `tls.openssl` source review, real HTTP transport, locked dependencies, and live-call checklist are recorded in [openssl-ffi-checklist.md](./openssl-ffi-checklist.md). The real transport is implemented and offline-verified; the controlled live `getMe` call remains pending a secure `TELEGRAM_BOT_TOKEN`, and production publishing/deployment requires separate approval.

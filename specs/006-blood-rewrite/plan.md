@@ -38,7 +38,8 @@ specs/006-blood-rewrite/
 
 blood/
 ├── workspace.blood
-└── telegram_core/
+├── package.lock
+├── telegram_core/
     ├── package.blood
     ├── lib.blood
     ├── callback.blood
@@ -64,7 +65,9 @@ blood/
     ├── works.blood
     ├── expiry.blood
     ├── posting_state.blood
-    ├── tls_adapter.blood
-    ├── http_adapter.blood
-    └── vendor/
+    └── http_adapter.blood
+├── telegram_live/
+    ├── package.blood
+    ├── live.blood
+    └── tls_adapter.blood
 ```

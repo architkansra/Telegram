@@ -2,7 +2,7 @@
 
 Incremental pure-Blood rewrite of the Telegram bot with a safe hybrid boundary: Blood owns verified pure logic, while the existing Python implementation remains the live adapter layer for network, AI, durable Git/state synchronization, publishing, media, and workflows.
 
-Implemented in `telegram_core`:
+Implemented in `telegram_core` and `telegram_live`:
 
 - Telegram command parsing with malformed-input handling
 - Proposal storage and one-time approval resolution
@@ -29,7 +29,7 @@ Implemented in `telegram_core`:
 - Current 17-work catalog, owner-approval flags, effective intervals, and public-kind rules
 - Key-expiry classification and action thresholds
 - Posting new-day reset, failure/success recording, attempted keys, pointer, and last-post state
-- Offline OpenSSL 3 TLS 1.3 backend scaffold with vendored v0.0.27 source and explicit FFI wiring
+- Real `telegram_live` HTTP/`tls.openssl` transport with pinned v0.0.27 dependencies and controlled `getMe` entrypoint
 - Mocked HTTP request validation and injectable transport contract
 
 Verification from this directory:
@@ -40,6 +40,8 @@ Verification from this directory:
 /tmp/blood-toolchain/blood test --engine native --offline
 ```
 
-Current result: **60 native tests passed** offline. The workspace vendors the exact v0.0.27 TLS/OpenSSL runtime source with an explicit FFI scaffold; upstream OpenSSL tests also passed **16/16**. No `.Net` capability, real credentials, live publishing, or production connectivity is used. Python live adapters are preserved; full JSON/JSONL merge and Git sync, live HTTP/AI adapters, real executors, media pipelines, workflows, and SHA fingerprinting remain pending review/migration.
+Current result: **62 native tests passed** offline; lint has **0 findings**. `blood/package.lock` pins six first-party v0.0.27 dependencies. Upstream OpenSSL tests also passed **16/16**. The real transport and missing-token path (`exit=2`) are verified; no live `getMe` was performed because `TELEGRAM_BOT_TOKEN` is absent. Python live adapters are preserved; remaining AI/publishing/media/Git/workflow adapters and production approval remain pending.
 
-The recommended adapter ownership, security gates, and completion criteria are documented in `specs/006-blood-rewrite/adapter-security-plan.md`. The read-only Blood live adapter security findings are in `specs/006-blood-rewrite/blood-live-adapter-review.md`. The OpenSSL/FFI review, vendored provenance, and production gate are in `specs/006-blood-rewrite/openssl-ffi-checklist.md` and `blood/vendor/README.md`.
+Live entrypoint: `blood run telegram_live.main`. It reads `TELEGRAM_BOT_TOKEN` from the environment, never prints it, and performs only `getMe`.
+
+The recommended adapter ownership, security gates, and completion criteria are documented in `specs/006-blood-rewrite/adapter-security-plan.md`. The read-only Blood live adapter security findings are in `specs/006-blood-rewrite/blood-live-adapter-review.md`. The OpenSSL/FFI review, locked dependency provenance, and remaining live-call gate are in `specs/006-blood-rewrite/openssl-ffi-checklist.md` and `blood/package.lock`.

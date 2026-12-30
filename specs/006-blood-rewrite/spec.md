@@ -55,10 +55,10 @@ The safe hybrid boundary keeps existing Python live adapters for network, AI, du
 - **FR-003**: Implement strict approval, clip, and campaign callback parsing and credential redaction.
 - **FR-004**: Implement result classification and bounded retry decisions.
 - **FR-005**: Preserve the existing Python implementation during this incremental rewrite.
-- **FR-006**: Add no external Blood packages, FFI, callbacks, or persistent toolchain changes.
+- **FR-006**: Keep the pure core standard-library-only; use pinned first-party packages and explicit FFI only in the approved `telegram_live` adapter package.
 - **FR-007**: Port the pure scheduler, state, research, QA, warmup, publishing, content, manager, campaign, state-guard, errorbox, posting, and clipping rules.
 - **FR-008**: Do not claim network, AI, durable persistence, executor, clipping, or workflow parity until those adapters are implemented and verified.
-- **FR-009**: Keep full JSON/JSONL merge, Git synchronization, and live network adapters in the reviewed Python hybrid layer until a safe Blood replacement exists.
+- **FR-009**: Keep Python live adapters until their Blood replacements are implemented and verified; do not claim parity from offline tests alone.
 - **FR-010**: Enforce the step-1 adapter policy gate: offline by default, live only with owner approval and credentials, and Crypto/TLS denied.
 - **FR-011**: Add the step-2 Telegram URL allowlist, method validation, message limits, and response guards without network access.
 - **FR-012**: Add the step-3 AI request validation, provider key checks, offline fallback, and bounded timeout policy.
@@ -67,7 +67,7 @@ The safe hybrid boundary keeps existing Python live adapters for network, AI, du
 - **FR-015**: Port the current 17-work catalog, owner-approval flags, effective interval rules, and public-kind checks.
 - **FR-016**: Add key-expiry classification and action thresholds without live credential access.
 - **FR-017**: Port posting new-day reset, failure/success recording, attempted keys, pointer, and last-post state without live side effects.
-- **FR-018**: Add the offline vendored `tls.openssl` scaffold with explicit FFI wiring and no `.Net` capability; production use remains separately gated.
+- **FR-018**: Add the real `telegram_live` HTTP/`tls.openssl` transport with pinned v0.0.27 dependencies, explicit FFI wiring, and a controlled `getMe` entrypoint; production publishing remains separately gated.
 - **FR-019**: Add a mocked HTTP request/response adapter contract with Telegram HTTPS validation and no real transport.
 
 ## Success Criteria
@@ -75,7 +75,7 @@ The safe hybrid boundary keeps existing Python live adapters for network, AI, du
 ### Measurable Outcomes
 
 - **SC-001**: `blood check` and `blood lint` pass.
-- **SC-002**: All current Blood tests pass with `blood test --engine native --offline` (60 tests).
+- **SC-002**: All current Blood tests pass with `blood test --engine native --offline` (62 tests).
 - **SC-003**: The existing Python regression suite passes.
 - **SC-004**: The change is delivered through the existing focused draft pull request without merging PR #68.
 
@@ -83,4 +83,5 @@ The safe hybrid boundary keeps existing Python live adapters for network, AI, du
 
 - The full Python-to-Blood migration is incremental; this feature records verified pure logic and a safe hybrid adapter boundary, not a claim of complete live migration.
 - Offline tests use dummy data and no real Telegram or publishing credentials.
+- The controlled live `getMe` call has not run because `TELEGRAM_BOT_TOKEN` is absent from the environment and dotenv configuration.
 - Cryptographic fingerprinting remains pending security review.
