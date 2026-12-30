@@ -37,7 +37,7 @@
   ],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798648060.8442523,
+    "social": 1798669320.827225,
     "article": 1798658496.0798416,
     "devto": 1798656947.1425383,
     "bluesky": 1798656947.1425383,
@@ -63,20 +63,17 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798658496.4343302
   },
-  "last_commit": "567163e560a27e7d64a3a46bd17fded8ed6fb936",
+  "last_commit": "f18fecd658eea69083f9d2f7490a283d43b24747",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Think 2026 Was Chaotic for AI? Just Wait - Time Magazine",
-    "until": 0,
-    "started_by": "devto",
+    "topic": "SpaceX used Anthropic AI to train Grok",
+    "until": 1798691085.961498,
+    "started_by": "telegraph",
     "used_by": [
-      "devto",
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
-    "dev-gave-me-a-one-year-badge-i-made-some-for-you-ai": 1798582676.8867369,
-    "project-overview-12-predictions-for-ai-2027-mit-media-lab": 1798582967.1101458,
     "new-ai-tool-spots-heart-inflammation-years-before-it-can-cau": 1798584562.8725631,
     "a-26-year-old-glibc-bug-that-gives-you-root-without-a-passwo": 1798584964.92324,
     "1700-rave-tapes-uploaded-to-the-internet-archive": 1798585506.9828856,
@@ -117,7 +114,9 @@
     "india-vs-south-africa": 1798663841.1072009,
     "hacker-steals-google-s-powerful-ai-code-feds-search-for-atta": 1798664644.4515662,
     "ai-s-impact-on-jobs-is-becoming-clearer-wsj": 1798668715.8868625,
-    "think-2026-was-chaotic-for-ai-just-wait-time-magazine": 1798668175.2161713
+    "think-2026-was-chaotic-for-ai-just-wait-time-magazine": 1798668175.2161713,
+    "how-llms-work-an-intuitive-and-visual-guide": 1798669438.735996,
+    "i-d-like-to-speak-to-a-human-in-california-that-will-soon-be": 1798669485.9570198
   },
   "warmup": {
     "last_run": "2026-12-30 22:20",
@@ -385,7 +384,7 @@
     "date": "2026-12-30",
     "counts": {
       "article": 4,
-      "social": 4,
+      "social": 5,
       "star_subscriptions": 1,
       "teepublic": 1,
       "stars_paid_media": 1,
@@ -404,7 +403,7 @@
       "teepublic": "2026-12-30T04:03:45Z"
     }
   },
-  "heartbeat": 1798657974.5204613,
+  "heartbeat": 1798669259.3799906,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798508342.122836,
@@ -414,6 +413,6 @@
     "affiliate_deals": 1798295375.2897444,
     "devto": 1798416692.7976503,
     "mastodon": 1798536921.4552276,
-    "telegraph": 1798578158.181861
+    "telegraph": 1798670040.8584745
   }
 }
