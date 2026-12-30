@@ -66,11 +66,11 @@
   "last_commit": "f18fecd658eea69083f9d2f7490a283d43b24747",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI is Only as Useful as the Consumer Intelligence Behind It\u200b - Numerator",
+    "topic": "EXCLUSIVE: Anthropic saw unsuccessful hacking attempts around same time as Google AI breach, source says - Reuters",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -115,7 +115,8 @@
     "i-d-like-to-speak-to-a-human-in-california-that-will-soon-be": 1798669485.9570198,
     "spacex-used-anthropic-ai-to-train-grok": 1798669813.5610764,
     "what-happened-to-ai-that-made-it-so-good-at-math-this-year-s": 1798672084.7183993,
-    "ai-is-only-as-useful-as-the-consumer-intelligence-behind-it-": 1798674197.6383789
+    "ai-is-only-as-useful-as-the-consumer-intelligence-behind-it-": 1798674197.6383789,
+    "exclusive-anthropic-saw-unsuccessful-hacking-attempts-around": 1798674615.2535572
   },
   "warmup": {
     "last_run": "2026-12-30 23:08",
