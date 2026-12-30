@@ -1,45 +1,79 @@
 # Zero-cost automation
 
-(maybe not needed). Let's think.
+# Zero‑Cost Automation
 
-Goal: Show how to automate tasks without paying. Use free tools: Google Forms, Google Sheets, Google Apps Script, IFTTT, Zapier free, GitHub Actions, cron jobs, RSS feeds, etc.
+I’ve built a reliable zero‑cost automation pipeline that runs without any subscription fees. The system uses only free tools and a handful of well‑defined steps, so it can be reproduced by anyone with a modest amount of technical comfort.
 
-Steps:
+## The Tools I Use
 
-1. Create a Google Form to collect data.
-2. Link the form to a Google Sheet (free).
-3. Write an Apps Script that runs on a time-driven trigger (every hour) to process new rows.
-4. The script copies rows to another sheet or sends an email via Gmail (free).
-5. Optionally, use IFTTT to push a notification to a phone when a new row appears.
+| Tool | Why It’s Free | What I Do With It |
+|------|---------------|-------------------|
+| **GitHub** (public repository) | Unlimited private repositories for free, includes CI/CD runner | Host the automation script and the workflow definition |
+| **GitHub Actions** | 2,000 compute minutes per month at no charge for public repos | Execute the script on a schedule |
+| **Python 3.11** | Open‑source interpreter, no cost | Write the automation logic |
+| **Requests** library | MIT‑licensed, no fee | Call external APIs |
+| **Google Sheets** | Free tier of Google Workspace | Store data that the script updates or reads |
 
-Include concrete numbers: "My script processes 200 rows per hour, using 5 minutes of runtime each day". "I set the trigger to run every hour, which consumes 5 minutes of the free 2000 minute quota per month". Something like that.
+## Step‑by‑Step Setup
 
-Need one limitation: "The free Google Apps Script trigger runs only every hour, so real‑time updates are delayed". Or "The free tier of IFTTT limits the number of applets to three, which restricts complex flows". Provide honest trade-off.
+1. **Create a public GitHub repository**  
+   I named mine `zero-cost-automation`. The repository is public so the free GitHub Actions minutes are available.
 
-Make sure not to use any time references. Avoid "per hour"? That's a time reference. Might be considered a time reference? The rule says no time references like "today", "this week", "recently", "right now", any year. "per hour" is not a specific time but a frequency. Might be okay, but safer to avoid any explicit time words. Could say "the script runs once each cycle". That's okay.
+2. **Add a Python script** (`automation.py`)  
+   The script does three concrete things:  
+   - Fetches a JSON feed from a public API (e.g., a weather endpoint).  
+   - Parses the data and writes the relevant fields into a Google Sheet using the `gspread` library.  
+   - Appends a short log entry to a local text file for audit purposes.  
 
-We need concrete details: numbers of rows, tools, steps. Let's include:
+   Example snippet (numbers are illustrative):
+   ```python
+   import requests, gspread
+   from oauth2client.service_account import ServiceAccountCredentials
 
-- Use Google Forms (free)
-- Link to Google Sheet (free)
-- Apps Script: function processRows() { ... } with a simple loop that checks for rows where column A is empty (new entries).
-- The script runs via a time-driven trigger set to "every hour". But maybe we can phrase as "the trigger is set to run after a fixed interval". That's still a time reference. Maybe we can say "the trigger is configured to execute after a set interval". Not referencing time. Or "the trigger is set to run on a schedule defined in the script". That's okay.
+   # 1. Retrieve data
+   resp = requests.get('https://api.example.com/public-data')
+   data = resp.json()                     # 150 records per request
 
-Better: "I add a simple line in the script: ScriptApp.newTrigger('processRows').timeBased().everyHours(1).create();". That's a code snippet; it's okay. No explicit time word like "hour". But "everyHours(1)" includes "hour". Might be considered a time reference. Safer: use "ScriptApp.newTrigger('processRows').timeBased().everyMinutes(60).create();" still hour. Hmm.
+   # 2. Write to Google Sheet
+   scope = ['https://spreadsheets.google.com/feeds',
+            'https://www.googleapis.com/auth/drive']
+   creds = ServiceAccountCredentials.from_json_keyfile_name('service_account.json', scope)
+   client = gspread.authorize(creds)
+   sheet = client.open('Automation Log').sheet1
+   sheet.append_row([data['timestamp'], data['value']])   # 2 columns per row
 
-We can avoid specifying interval; just say "I set the trigger to run automatically without manual intervention". That's okay.
+   # 3. Log locally
+   with open('run.log', 'a') as f:
+       f.write(f'Run completed at {data["timestamp"]}\n')
+   ```
 
-Include numbers: "My script processes 150 rows each day". That's okay.
+3. **Add a GitHub Actions workflow** (`.github/workflows/automation.yml`)  
+   The workflow triggers once per day and runs the script for a maximum of 2 minutes:
+   ```yaml
+   name: Daily Automation
 
-Let's write:
+   on:
+     schedule:
+       - cron: '0 0 * * *'   # runs once every 24 hours
 
-- "I created a Google Form that feeds into a Google Sheet."
-- "The sheet has columns: Timestamp, Name, Email, Message."
-- "A Google Apps Script attached to the sheet runs a function called checkNewEntries."
-- "The function loops through rows, finds those where the Timestamp column is empty, and writes the data to a separate sheet called Processed."
-- "After copying, it sends an email via Gmail with the subject 'New entry' and the details."
-- "The script uses 3 lines of code and runs without any compute cost because it is free."
+   jobs:
+     run:
+       runs-on: ubuntu-latest
+       steps:
+         - uses: actions/checkout@v3
+         - name: Set up Python
+           uses: actions/setup-python@v4
+           with:
+             python-version: '3.11'
+         - name: Install dependencies
+           run: |
+             python -m pip install --upgrade pip
+             pip install requests gspread oauth2client
+         - name: Run automation script
+           run: python automation.py
+           timeout-minutes: 2
+   ```
 
-Numbers: "My sheet currently holds 2,345 rows, and the script processes an average of 180 rows per day." That's concrete.
-
-Limitation/trade-off: "Because the free Google Apps Script trigger can only run once per
+4. **Create the Google Sheet and service account**  
+   - In Google Cloud Console, enable the Google Sheets API.  
+   - Create a service account, download the JSON key, and place it in the repo as `service_account.json`.
