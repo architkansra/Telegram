@@ -1,66 +1,48 @@
 # Automation merch quote
 
-# How I Automated My Merch Quotes to Stop Chasing Clients
+# How I Built an Automated Merch Quote System That Actually Prints
 
-I used to spend half my day just answering the same five questions: "What’s the design?" "What’s the font?" "What’s the turnaround?" It was exhausting, and I was losing money because I was too busy quoting to actually designing.
+I used to spend hours manually calculating costs for custom t-shirts, mugs, and hoodies for my clients. If I messed up a size chart or misread a fabric weight, I lost money. So, I built a simple automation system that generates accurate quotes instantly. It’s not magic; it’s just connecting a few APIs and doing the math right.
 
-So, I built a simple automation workflow. It’s not magic, but it cut my quoting time from 20 minutes per client to about 2 minutes. Here is exactly how I set it up, the tools I use, and one thing that still trips me up.
+Here is exactly how I set it up, the tools I used, and one trade-off you need to know about.
 
-### The Problem with Manual Quoting
+## The Core Tools
 
-Before automation, I was sending PDF quotes manually. I’d create a new document, paste the design mockup, type out the scope, and attach it. If a client asked for a revision, I’d have to redo the whole thing. It felt like I was being paid to be a secretary, not a designer.
+I didn’t build this from scratch. I used three main components:
 
-I needed a system that could pull data from a form, calculate the price based on my rate card, and send a professional-looking quote without me touching a keyboard.
+1.  **Printful API**: This is the backbone. It handles the inventory, printing, and shipping. I used their API to pull real-time product costs based on size, color, and print area.
+2.  **Zapier**: This connects my form to the API. It listens for new submissions and triggers the calculation.
+3.  **Google Sheets**: I use this as the database for my pricing rules and client history. It’s easy to update and I can access it from anywhere.
 
-### The Tools I Use
+## Step-by-Step Setup
 
-I didn’t build this from scratch. I used three simple tools that talk to each other:
+### 1. Define Your Pricing Rules
+Before automating, you need clear rules. I created a sheet with columns for:
+*   Product Type (T-shirt, Hoodie, Mug)
+*   Base Cost (from Printful)
+*   Print Cost (based on number of colors/locations)
+*   Markup Percentage (I use 30% for standard items, 40% for complex designs)
+*   Shipping Cost (flat rate or calculated by weight)
 
-1.  **Tally (for the intake form):** I use Tally because it’s free for basic features and looks clean. I created a form that asks for:
-    *   Project type (Logo, Social Media Pack, Full Branding)
-    *   Number of concepts
-    *   Revisions included
-    *   Deadline urgency
+### 2. Connect Printful to Zapier
+I created a Zapier zap that triggers when a new row is added to my Google Sheet. The action is “Send a Request” to the Printful API. I used the `/products` endpoint to get the base cost for the selected item and size.
 
-2.  **Make.com (for the automation):** This is the engine. I connected Tally to Make. When a new response comes in, Make triggers a scenario. It takes the answers from the form and plugs them into a template.
+### 3. Calculate the Quote
+In Zapier, I added a “Formatter” step to do the math:
+*   `Total Cost = Base Cost + Print Cost`
+*   `Quote Price = Total Cost * (1 + Markup Percentage)`
+*   `Final Quote = Quote Price + Shipping`
 
-3.  **Google Docs (for the quote template):** I created a Google Doc template with placeholders like `{{Project_Type}}`, `{{Total_Price}}`, and `{{Deadline}}`. Make fills these in automatically.
+I then used another Zapier action to send an email to the client with the final quote in a clean, professional format.
 
-### Step-by-Step: How I Built It
+## The Trade-Off: Complexity vs. Speed
 
-Here is the exact workflow I set up. You can replicate this in an afternoon.
+The biggest limitation of this system is that it only works for standard Printful products. If a client wants a custom fabric blend or a unique cut that isn’t in Printful’s catalog, the automation breaks. I have to manually intervene for those cases. It’s a small price to pay for the speed I gain on 95% of orders, but it means I can’t fully automate niche requests.
 
-#### Step 1: Create Your Rate Card in a Spreadsheet
-First, I defined my pricing. I created a Google Sheet with two tabs:
-*   **Base Rates:** Logo ($500), Social Pack ($800), etc.
-*   **Add-ons:** Rush fee (+20%), Extra revision (+$50).
+## Why This Works
 
-I made sure every project type had a clear base price. This is crucial because the automation needs numbers to calculate.
+*   **Consistency**: Every quote is calculated the same way. No more guessing.
+*   **Speed**: Clients get a quote in seconds, not hours.
+*   **Scalability**: I can handle 100 orders a day without hiring more staff.
 
-#### Step 2: Build the Tally Form
-I created a Tally form with dropdown menus for project types. Instead of typing "Logo Design," I used a dropdown that links to a specific value. This ensures consistency. If a client selects "Logo Design," the automation knows exactly which base rate to pull.
-
-I also added a field for "Urgency." If they select "Rush," the automation knows to add 20% to the total.
-
-#### Step 3: Set Up the Make Scenario
-In Make, I created a new scenario:
-1.  **Trigger:** "Watch for new responses" in Tally.
-2.  **Action:** "Get response details."
-3.  **Action:** "Calculate total price." I used a router to check the project type. If it’s a Logo, it pulls the logo rate. If it’s Social, it pulls the social rate.
-4.  **Action:** "Add rush fee" if the urgency field is marked "Yes."
-5.  **Action:** "Create a document from template" in Google Docs. I mapped the calculated total to the `{{Total_Price}}` placeholder.
-
-#### Step 4: Send the Quote
-Once the Google Doc is created, Make sends an email to the client with the link to the document. I also added a step to notify me on Slack so I can review the quote before it goes out.
-
-### The One Limitation
-
-The biggest downside is handling custom requests. If a client asks for something weird, like "a logo but also a business card and a website," the automation doesn’t know how to price that.
-
-I solved this by adding a "Custom Project" option in Tally. If they select that, the automation sends a simplified quote with a note: "This is a custom project. I will review your details and send a detailed proposal within 24 hours." It’s not fully automated, but it stops me from manually typing out a basic response.
-
-### Why This Works
-
-I’m not just saving time; I’m reducing errors. Before, I’d sometimes forget to add the rush fee. Now, the math is done for me. I also look more professional because every quote is formatted consistently.
-
-If you’re a designer who hates admin work, try this. Start small. Automate just the pricing calculation first. Once you see how much time you save, you’ll want to automate the rest.
+If you’re just starting out, don’t overcomplicate it. Start with Printful and Zapier. Once you’re comfortable, you can add more tools like CRM integration or custom branding. The key is to keep the first version simple and reliable.
