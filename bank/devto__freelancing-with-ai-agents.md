@@ -1,75 +1,132 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: My Journey from Solo Operator to Workflow Architect
+# How I Use AI Agents to Handle the Boring 60% of Freelance Work
 
-When I first experimented with AI coding assistants, I thought I was just adding a nice productivity boost to my freelance practice. Six months later, I'd completely restructured how I work—and my income.
+The pitch for AI agents usually sounds like magic: "Automate your entire business while you sleep." The reality is messier and more useful.
 
-## The Reality Check That Changed Everything
+I've spent the last two years integrating agents into my freelance development practice. Not the flashy "autonomous CEO" demos you see on Twitter. The actual, unglamorous work: research, specification writing, test generation, documentation, client communication drafts, invoice follow-ups.
 
-I was juggling three client projects simultaneously when I realized I was spending 40% of my time on repetitive tasks: code formatting, documentation updates, basic debugging. The actual creative and strategic work—the parts clients paid premium rates for—was getting squeezed.
+Here's what actually works, what doesn't, and the specific setup I use.
 
-My first breakthrough came from asking an AI agent to handle my entire onboarding process for new clients. Instead of explaining my workflow repeatedly, I trained the agent to:
+## The Mental Model Shift
 
-1. Generate customized discovery questionnaires
-2. Create project timelines with milestone tracking
-3. Produce initial scope documents
-4. Set up project management boards automatically
+Stop thinking of agents as junior developers. Think of them as **infinite interns who never sleep but have zero context**.
 
-This single automation saved me 8-10 hours per week. But here's the constraint I had to accept: I couldn't scale this further without building my own agent infrastructure, which required technical skills I didn't possess.
+An intern you hire once and they learn your codebase, your clients, your preferences. An agent starts fresh every session unless you build the context infrastructure. That infrastructure is the real work.
 
-## Building My First AI Freelance Pipeline
+## My Agent Stack (Specific Tools, Real Costs)
 
-I started small with tools I could implement immediately:
+**Primary: Claude Code (Anthropic's CLI agent)**
+- $20/month for Pro, ~$5-15/month in API usage for heavy weeks
+- Best at: reading large codebases, writing tests, refactoring with context
+- Weakness: no persistent memory between sessions
 
-**Client Communication Layer**: I used a combination of ChatGPT API and Zapier to create automated but personalized email responses. Not generic templates—actual conversations that referenced specific project details pulled from my CRM.
+**Secondary: Cursor with custom agents**
+- $20/month
+- Best at: inline editing, quick refactors, "write me a test for this function"
+- I've built 12 custom agents for repetitive patterns
 
-**Code Generation Engine**: For my web development clients, I built a library of AI prompts that generate boilerplate code, component structures, and even basic styling. I estimate this saves 15-20 hours monthly on routine development tasks.
+**Orchestration: Custom Python scripts + cron**
+- Runs nightly: checks GitHub issues, drafts PR descriptions, updates changelog, pings stale PRs
+- Cost: ~$3/month in API calls
 
-**Quality Assurance Assistant**: I trained an agent on my past code reviews and client feedback to automatically check my deliverables before sending them out. It catches inconsistencies I'd typically miss after working 12+ hours straight.
+**Communication: GPT-4o via API for email drafts**
+- Feeds client emails + project context → outputs reply drafts
+- I review every single one. Never auto-send.
+- Cost: ~$2/month
 
-## The Pricing Evolution
+Total: ~$45-55/month. Pays for itself if it saves me 2 hours.
 
-Once I had reliable AI assistance, I experimented with different pricing models. Initially, I kept my standard hourly rates but reduced delivery times significantly. Clients noticed and started requesting faster turnaround without additional cost.
+## Workflow 1: Specification Writing (Saves 3-4 Hours/Project)
 
-This pushed me toward project-based pricing, where I could leverage automation to increase margins. A project that previously cost me 40 hours now takes 25 hours of my time, but I still charge the same client-facing rate.
+Clients send vague requests: "Make the dashboard faster" or "Add user roles."
 
-However, there's a trade-off: I've had to become more selective about which projects I accept. Not every client's workflow benefits from AI integration, and I don't want to waste time setting up automation for one-off $500 jobs.
+Old way: 2-3 hours of back-and-forth, then writing a spec myself.
 
-## Managing Client Expectations
+New way:
+```
+1. Dump client email + relevant codebase files into Claude Code
+2. Prompt: "Write a technical spec for this feature. Include: data model changes, API endpoints, 
+   migration strategy, edge cases, and test scenarios. Ask me 3 clarifying questions before finalizing."
+3. Review the 3 questions, answer them
+4. Agent produces complete spec with checkboxes
+5. Send to client for approval
+```
 
-Transparency has been crucial. I explain my process to clients like this: "I use AI tools to handle the repetitive technical work, which allows me to focus on the creative strategy and quality assurance that actually moves your project forward."
+The spec quality is 85% of what I'd write. The remaining 15% is institutional knowledge the agent can't have: "Client's legacy auth system chokes on nullable foreign keys" or "Their DevOps guy rejects any migration that requires downtime."
 
-Some clients love this explanation. Others prefer a more traditional approach and want to speak directly with a human for every decision. For those cases, I maintain separate, lower-tier offerings that involve less AI assistance.
+I add those manually. Total time: 45 minutes instead of 3 hours.
 
-## My Current Toolkit (December 2024)
+## Workflow 2: Test Generation (Saves 5-8 Hours/Project)
 
-- **Primary AI Agent Framework**: AutoGen for complex multi-step processes
-- **API Integration**: LangChain for connecting various services
-- **Prompt Library**: 150+ specialized prompts organized by service type
-- **Automation Platform**: n8n for workflow orchestration
-- **Custom Scripts**: 12 Python scripts I wrote to handle edge cases
+I hate writing tests. I know they matter. Agents don't hate anything.
 
-## The Hard Truth About Scalability
+```
+1. Point agent at a module: "Generate comprehensive pytest suite. Cover happy paths, 
+   edge cases, error conditions. Use our existing fixtures in tests/conftest.py. 
+   Follow the arrange-act-assert pattern in tests/utils/test_helpers.py"
+2. Agent writes 80-150 tests in 2-3 minutes
+3. I run them, fix the 10-15% that hallucinate wrong assertions
+4. Commit
+```
 
-Here's my biggest limitation: AI agents work brilliantly for repeatable processes, but they struggle with the unique, creative challenges that justify premium freelance rates. When a client needs genuine strategic thinking or faces an unprecedented technical problem, I'm still the one solving it.
+Real numbers from last project: 147 tests generated, 18 needed fixes, 4 caught actual bugs in my implementation. Net time: 1.5 hours vs 6-8 hours manual.
 
-This means my AI integration works best for established service types where I can create templates and workflows. It's less helpful for experimental projects or completely novel challenges.
+**Critical detail**: You must feed the agent your *existing* test patterns. Otherwise it writes generic pytest that doesn't match your conventions and you spend more time fixing style than writing from scratch.
 
-## What I'd Do Differently
+## Workflow 3: Client Communication (Saves 2-3 Hours/Week)
 
-If I started over, I'd invest in learning agent development frameworks earlier. Right now, I'm patching together existing tools, but building custom agents would give me much more control and efficiency.
+I built a simple pipeline:
 
-I'd also establish clearer boundaries about when AI assistance applies. Some clients expect AI-level speed on everything, and managing those expectations has become its own time sink.
+```
+Incoming email → Extract: client name, project, urgency, technical details
+                → Pull: last 5 emails, current sprint status, open issues
+                → Generate: 3 response options (formal, casual, technical)
+                → Present to me in a simple CLI menu
+                → I pick one, edit, send
+```
 
-## Getting Started This Week
+Example from last month:
+> Client: "The export feature is broken again"
+> 
+> Agent draft option 1: "I've identified the root cause — the CSV parser fails on UTF-8 characters in the new supplier names. Fix deployed, will monitor."
+> 
+> Agent draft option 2: "Thanks for flagging. Looking into it now — appears to be an encoding issue with the new data. Will have an update within 2 hours."
+> 
+> Agent draft option 3: "Fixed. The issue was special characters in supplier names breaking the CSV export. Deployed a patch and added validation to prevent regression."
 
-You don't need to build a full AI agency to see benefits. Try this approach:
+I picked option 2, added "Root cause: UTF-8 BOM in supplier CSV upload. Patch includes validation + test case." Sent.
 
-1. Identify your most time-consuming repetitive task
-2. Create a simple prompt that automates 50% of it
-3. Measure time saved over one week
-4. Gradually expand to related tasks
+The agent doesn't know the fix. It knows *how to communicate* while I'm debugging. That separation matters.
 
-The key is starting with something specific rather than trying to automate your entire practice at once. I've seen freelancers add 10-15 hours back to their weeks using this incremental approach.
+## Workflow 4: Invoice Follow-ups (Saves Awkward Conversations)
 
-My income has grown 35% since implementing AI agents, but more importantly, I've stopped feeling exhausted at the end of every workday. That alone makes the learning curve worthwhile.
+```
+Cron runs every Monday 9 AM:
+1. Query FreshBooks API for invoices > 14 days overdue
+2. For each: generate polite escalation email with context
+   - Invoice number, amount, days overdue
+   - Previous communication history
+   - Project status (active/paused/done)
+3. Save as drafts in Gmail, label "Review: Invoice Follow-up"
+4. I review Tuesday morning, send or adjust
+```
+
+Zero awkward "hey just checking on this" emails written by me in 18 months. The agent handles the emotional labor of escalation language. I handle the relationship decisions.
+
+## The Limitation No One Talks About
+
+**Context rot.**
+
+Agents don't remember. Every session starts blank. My custom agents have system prompts with my preferences, but they don't know:
+- That client X's staging environment caches aggressively
+- That the `UserService` refactor from March broke `NotificationService` in a way the tests don't catch
+- That the PM prefers Jira tickets over GitHub issues for billing-tracked work
+
+I've tried every "memory" solution: vector databases, knowledge graphs, Notion sync, custom RAG. They all fail the same way — **retrieval precision drops below usefulness after ~2 weeks**.
+
+My compromise: **Living context documents.**
+
+```
+/context
+  ├── client-acme.md          # Updated
