@@ -1,5 +1,3 @@
-{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-29T17:07:38Z"}
-{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Google System Breached by Hacker Who Stole Gemini AI Model C) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-29T17:21:11Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:HTTP429;inkling-2", "heal": "", "ts": "2026-12-29T17:59:12Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (nzChHXgqGLQ): hem\nERROR: [youtube] nzChHXgqGLQ: Requested format is not available. Use --list-formats for a list of available formats\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-29T18:03:54Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:ReadTimeout;nemotron-3.5-bolt:ReadTimeout;minimax-m3.1-flash:HTTP429;step-5-preview:HTTP429;inkli", "heal": "", "ts": "2026-12-29T18:06:16Z"}
@@ -398,3 +396,5 @@
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (byhoiHfNlyc): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-30T19:43:25Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: How Elon Musk Copied Anthropic’s A.I. and Got Caught - The N) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-30T19:57:50Z"}
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-30T19:57:51Z"}
+{"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-30T20:00:51Z"}
+{"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-30T20:00:52Z"}
