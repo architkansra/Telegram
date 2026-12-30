@@ -1,5 +1,3 @@
-{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Online earning basics", "ts": "2026-12-30T02:46:00Z"}
-{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Passive income systems", "ts": "2026-12-30T02:46:37Z"}
 {"type": "campaign_start", "id": "wordpress", "work": "wordpress", "detail": "topic: Why is everyone making the same game? - 6h window, sab content works isko use karenge", "ts": "2026-12-30T02:46:40Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 32/40, queue total 6, bank total 5", "ts": "2026-12-30T02:47:13Z"}
 {"type": "bank_publish", "id": "mastodon", "work": "mastodon", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): Earning online", "ts": "2026-12-30T02:47:58Z"}
@@ -398,3 +396,5 @@
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-30T05:47:14Z"}
 {"type": "offline_brain_used", "id": "llama_cpp", "work": "llama_cpp", "detail": "saare online brains fail - agla offline layer ne bacha liya (zero quota)", "ts": "2026-12-30T05:50:03Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-30T05:50:03Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T05:51:04Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-30T05:51:04Z"}

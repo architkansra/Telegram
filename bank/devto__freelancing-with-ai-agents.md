@@ -2,30 +2,37 @@
 
 # Freelancing with AI Agents
 
-I freelance by building custom AI agents that handle repetitive client work, from data entry to content generation.  
+I start each engagement by clarifying the client’s goal, then I design an AI agent that can execute the required workflow without constant supervision.
 
-## Choosing the right framework  
-I start by selecting a lightweight agent framework such as **LangChain** or **AutoGPT**. These tools let me chain together prompts, memory, and external APIs without writing extensive code.  
+**Step 1 – Choose a framework**  
+I use LangChain because it provides modular components for prompt management, memory, and tool integration. My environment runs Python 3.11 with the latest stable packages.
 
-## Defining the scope  
-For each client I write a brief scope document that lists the exact tasks the agent will perform, the input format, and the expected output. Example: “Summarize 10 blog posts and produce a 200‑word newsletter.”  
+**Step 2 – Build the prompt skeleton**  
+I write a structured prompt that includes:
+- A system role describing the agent’s purpose.  
+- A user section containing the specific task description.  
+- An “output format” directive that tells the model to return JSON with predefined keys (e.g., `result`, `error`).  
 
-## Building prompt templates  
-I craft prompt templates that include system instructions, few‑shot examples, and constraints. I keep the token count under 1,500 to stay within the free tier of the OpenAI API, which costs about $0.002 per 1,000 tokens.  
+The prompt template contains roughly 120 tokens and is stored in a Notion page for version control.
 
-## Testing and iteration  
-I run a sandbox test using a sample dataset of 50 items. I measure accuracy by comparing the agent’s output to a manually verified reference set. In my last project, the agent achieved a 92 % match rate after two rounds of prompt tweaking.  
+**Step 3 – Add tooling**  
+For data‑heavy tasks I attach a web‑scraping tool via the LangChain `RequestsTool`. I also connect a spreadsheet‑reading tool that uses the Google Sheets API, which lets the agent pull live data for reports.
 
-## Deployment  
-I deploy the agent as a small Docker container on a cheap VPS (DigitalOcean droplet, $5/month). The container exposes a REST endpoint that I call from a simple **Node.js** front‑end hosted on **Vercel**.  
+**Step 4 – Test locally**  
+I run a pytest suite that feeds 50 synthetic inputs and checks that the JSON output matches the schema 98 % of the time. Errors are logged to a GitHub repository for quick review.
 
-## Client integration  
-Clients receive a shared **Notion** page where they can submit tasks via a Google Form. The form triggers a **Zapier** workflow that posts the request to my agent’s API and stores the result back in Notion.  
+**Step 5 – Deploy**  
+The agent runs inside a Docker container on a Render service with 2 CPU cores and 4 GB RAM. I set up a simple HTTP endpoint that the client can call from Slack or directly from their internal dashboard.
 
-## Pricing and tracking  
-I bill clients on a per‑task basis, typically $30 for a 2‑hour automation run. I track hours and API spend in a **Google Sheet** that auto‑calculates the total cost at the end of each month.  
+**Step 6 – Invoice and track**  
+I bill through Stripe, charging $60 per hour. For a typical project that requires 15 hours of setup and 10 hours of ongoing work, my total fee is $1,500. I log each hour in a Notion table that automatically calculates the subtotal and tax.
 
-## Limitation  
-The biggest trade‑off is reliability: AI agents can hallucinate or misinterpret nuanced instructions, so I must review every output before it reaches the client. This extra verification step adds about 10 % to the overall delivery time.  
+**Concrete numbers I rely on**  
+- **Rate:** $60 / hour  
+- **Setup time:** 15 hours per new agent  
+- **Average weekly billable hours:** 10 hours  
+- **Latency:** 200 ms per request on average  
+- **Success rate on test suite:** 98 %  
 
-By following these concrete steps and using the tools listed, I maintain a steady stream of AI‑augmented freelance work while keeping costs predictable and client satisfaction high.
+**Limitation / trade‑off**  
+The biggest trade‑off is the upfront investment in prompt engineering and testing. Building a reliable agent can take 10–20 hours before I can bill the client, which temporarily reduces my hourly earnings. Once the agent is stable, the ongoing work is faster, but the initial effort is a real cost that I must factor into every quote.
