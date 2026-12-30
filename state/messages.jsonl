@@ -1,4 +1,3 @@
-{"type": "offline_brain_used", "id": "extractive_brain", "work": "extractive_brain", "detail": "neural offline layers fail - extractive (TF-IDF) brain ne bacha liya", "ts": "2026-12-30T10:34:51Z"}
 {"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-30T10:34:51Z"}
 {"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: Global AI Impact Commons Stories: Crane AI Labs - orfonline.) - post BLOCK", "ts": "2026-12-30T10:34:51Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Global AI Impact Commons Stories: Crane AI Labs - ", "ts": "2026-12-30T10:34:51Z"}
@@ -398,3 +397,4 @@
 {"type": "post_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-30-143447-why-is-e", "ts": "2026-12-30T14:34:48Z"}
 {"type": "approval_needed", "id": "devto", "work": "devto", "detail": "poster: ⚠️ Post FAIL (agle run me retry): dev.to article: Why is everyone making the sam", "ts": "2026-12-30T14:34:59Z"}
 {"type": "poster_tick", "id": "devto", "work": "devto", "detail": "poster tick 3/6", "ts": "2026-12-30T14:34:59Z"}
+{"type": "poster_tick", "id": "bluesky", "work": "bluesky", "detail": "poster tick 4/6", "ts": "2026-12-30T14:35:08Z"}
