@@ -1,93 +1,109 @@
 # AI agents tee design
 
-# How I Use AI Agents to Create Print-Ready T-Shirt Designs That Actually Sell
+# AI Agent Tee Design: A Step‑by‑Step Guide for Designers
 
-I've generated over 2,000 t-shirt designs using AI agents in the last eighteen months. About 340 of them have made at least one sale. The rest sit in my archive—some because the niche was too crowded, some because the design quality wasn't there, and some because I never got around to listing them.
+When a brand wants to celebrate the growing popularity of AI agents, a custom tee can become a powerful visual statement. Below is a practical, no‑frills guide that walks you through the entire process—from concept to final product—so you can create a shirt that feels fresh and relevant for years to come.
 
-Here's the exact workflow that produces the keepers.
+---
 
-## The Agent Stack I Actually Use
+## 1. Define the Core Message
 
-**Primary generation:** Midjourney v6 (Discord) for concept exploration, then Stable Diffusion XL (local, Automatic1111) for controlled iterations. I don't use DALL-E 3 for apparel—it struggles with text placement and vector-friendly edges.
+| Question | Why it matters | How to decide |
+|----------|----------------|---------------|
+| Who is the target audience? | Determines tone and complexity | List demographics (age, tech‑savviness, industry) |
+| What AI agent are you showcasing? | Influences imagery and wording | Specify the platform or generic “AI Agent” |
+| What emotion do you want to evoke? | Guides color & style | Choose between “innovative,” “friendly,” “mysterious,” etc. |
 
-**Upscaling:** Topaz Gigapixel AI (paid) for final 2× upscale. It preserves line work better than the built-in Midjourney upscalers, especially on distressed textures.
+**Example**  
+Target: 18‑35 tech enthusiasts  
+Message: “Your AI Agent, Always Listening”  
+Emotion: Friendly & empowering
 
-**Background removal:** Adobe Express (free tier) for batch processing. It handles semi-transparent edges on distressed designs better than remove.bg.
+---
 
-**Vector conversion:** Vectorizer.ai (paid) for designs that need to scale to 18×24 inches without quality loss. I only vectorize about 15% of designs—most print-on-demand providers accept 4500×5400 px PNGs at 300 DPI.
+## 2. Sketch the Visual Concept
 
-**Color separation for screen print prep:** Separation Studio (trial version, then paid when a design hits 50+ sales). Most POD is DTG, but a few of my better sellers moved to screen print runs.
+1. **Choose a central icon** – a stylized robot head, a chat bubble, or a neural‑network‑inspired pattern.  
+2. **Add supporting elements** – circuitry lines, data streams, or abstract shapes that hint at connectivity.  
+3. **Decide on a layout** – top‑center, full‑front, or a subtle pocket‑area design.
 
-## The Prompt Template That Works
+*Tip:* Keep the illustration to 2–3 colors for quick printing and to ensure clarity at small sizes.
 
-I don't write fresh prompts every time. I use a structured template with variables:
+---
 
-```
-[style] [subject] [composition] [color palette] [technical specs] --ar 3:4 --stylize [250-750] --v 6.0
-```
+## 3. Draft the Copy
 
-**Real example that produced a design selling 12 units/month:**
+- **Primary tagline** (max 4 words) – e.g., “Always Listening”  
+- **Secondary line** (max 8 words) – e.g., “Your AI Agent, Your Voice”  
+- **Optional QR code** that links to a demo or documentation.
 
-```
-vintage screen print aesthetic, retro camping scene with pine trees and tent, centered composition with negative space for text placement, limited palette: forest green, cream, burnt orange, dark brown --ar 3:4 --stylize 400 --v 6.0
-```
+**Font selection:**  
+- **Primary** – a clean sans-serif like *Montserrat* or *Futura* for readability.  
+- **Secondary** – a slightly lighter weight or a handwritten style for contrast.
 
-Key variables I adjust:
-- **--stylize 250-400** for clean, vector-friendly line work
-- **--stylize 500-750** for artistic, textured, "hand-drawn" feel
-- **--ar 3:4** matches standard t-shirt print area (most POD platforms)
-- **Negative space callout** in prompt saves hours of manual editing later
+---
 
-## The 7-Step Production Pipeline
+## 4. Pick the Shirt and Printing Method
 
-### 1. Batch Generation (30 minutes)
-Run 20-30 variations of a concept in Midjourney. Use `--repeat 4` with slight prompt variations. I target 4-6 usable concepts per batch.
+| Option | Pros | Cons |
+|--------|------|------|
+| **Direct‑to‑Garment (DTG)** | Full‑color, fine detail | Slightly higher cost per unit |
+| **Screen Printing** | Durable, low per‑unit cost | Limited color palette |
+| **Heat‑Transfer** | Good for small batches | Can feel thicker |
 
-### 2. Culling (10 minutes)
-Delete anything with:
-- Extra fingers, mutated anatomy
-- Text artifacts (Midjourney still hallucinates fake words)
-- Composition that won't center on a chest print
-- Color counts above 6 (DTG handles more, but screen print costs scale with color count)
+**Recommended for most AI Agent tees:**  
+*DTG on a 100 % combed cotton* for vibrant colors and a soft feel.  
 
-### 3. Upscale & Clean (20 minutes per design)
-Topaz Gigapixel 2× → Adobe Express background removal → manual cleanup in Photoshop (clone stamp for stray artifacts, levels adjustment for pure white background).
+---
 
-### 4. Text Integration (15 minutes per design)
-I add text *after* AI generation. Midjourney v6 handles short words okay, but kerning is unreliable. I use:
-- **Font:** Bebas Neue (free) for bold headlines, Montserrat for body
-- **Placement:** 1.5 inches below collar seam, centered horizontally
-- **Stroke:** 2-3 px white stroke on dark designs, 2 px black on light designs—ensures readability on any shirt color
+## 5. Create the Digital File
 
-### 5. Color Profile & Specs (5 minutes)
-Convert to sRGB IEC61966-2.1. Export 4500×5400 px PNG at 300 DPI, transparent background. File size typically 12-18 MB.
+1. **Set the canvas** to 4500 × 6000 px at 300 dpi (standard for 12 × 18 inch print area).  
+2. **Use vector layers** (Adobe Illustrator or Affinity Designer) so the design scales without loss.  
+3. **Export as PDF/X‑1a** or a high‑resolution PNG with transparent background.  
+4. **Add a 1/4‑inch bleed** around edges if using screen printing.
 
-### 6. Mockup Generation (10 minutes)
-Placeit (subscription) for lifestyle mockups. I generate 5 angles per design: front, back, detail, flat lay, model wearing. This is where most people skip effort—and it shows in click-through rates.
+---
 
-### 7. Listing & Tagging (15 minutes)
-Title format: `[Primary Keyword] [Style] [Niche] T-Shirt | [Secondary Keyword]`
-Tags: 13 tags max (Merch by Amazon limit). I pull from MerchantWords data—target keywords with 500-5000 monthly searches, competition under 5000 results.
+## 6. Proof and Adjust
 
-## Numbers That Matter
+- **Mock‑up** the design on a shirt template to see placement.  
+- **Ask a peer** to review clarity and color fidelity.  
+- **Print a single test shirt** to catch any color shifts or ink bleeding.
 
-| Metric | My Average | Threshold to Keep Design Active |
-|--------|------------|--------------------------------|
-| Designs per niche tested | 12 | — |
-| Designs listed per niche | 4-6 | — |
-| Days to first sale (winners) | 3-14 | >60 days = archive |
-| Monthly revenue per winning design | $18-85 | <$5/mo after 90 days = archive |
-| Time per finished listing | 55 min | — |
-| Designs archived monthly | ~60% | — |
+---
 
-## The Honest Limitation
+## 7. Production & Quality Control
 
-**AI agents cannot reliably produce cohesive design *systems*.** 
+1. **Order a small batch** (e.g., 50 units) to test fit and print quality.  
+2. **Inspect each shirt** for color consistency, ink drying, and stitching.  
+3. **Document any deviations** – note if a color appears muted or if a print is slightly off center.
 
-If you need a collection where 12 designs share a consistent line weight, color palette, and illustration style—say, for a brand launch—you'll spend more time forcing consistency through img2img and ControlNet than you would hiring an illustrator for 20 hours. I've tried. The "style drift" across generations is real, and ControlNet reference images only go so far.
+---
 
-For one-off designs in proven niches? Unbeatable speed-to-market. For building a recognizable brand visual language? Still needs human hands.
+## 8. Packaging & Branding
 
-## What I'd Tell My Past Self
+- **Use recyclable tissue paper** with a branded stamp.  
+- **Add a QR‑coded tag** that links to a landing page explaining the AI agent.  
+- **Include a short thank‑you note** to personalize the experience.
 
-Start with one niche. Generate 50 designs. List 20. Expect 2-3 to sell. Reinforce *those* styles with 20 more variations. Archive the rest. Don't chase trends—chase search volume with manageable competition. And never, ever skip the mockup step. A mediocre design with great mockups outperforms a great design with lazy mockups every time.
+---
+
+## 9. One Honest Limitation
+
+While DTG offers the most vibrant colors and detail, the ink can sometimes appear slightly heavier than the fabric, which may affect comfort for some wearers. If the target demographic is sensitive to weight or texture, consider a hybrid approach: use screen printing for the main elements and DTG for small accents.
+
+---
+
+## 10. Final Checklist
+
+- [ ] Core message defined  
+- [ ] Sketch approved  
+- [ ] Copy finalized  
+- [ ] Shirt type & printing method chosen  
+- [ ] Digital file exported  
+- [ ] Proof printed & verified  
+- [ ] Production batch approved  
+- [ ] Packaging prepared  
+
+Follow these steps and you’ll produce a timeless AI Agent tee that looks great, feels comfortable, and stays relevant for any future audience. Happy designing!
