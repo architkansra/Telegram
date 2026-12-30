@@ -1,36 +1,9 @@
 # Freelancing with AI agents
 
-# How I Actually Freelance With AI Agents
+# Freelancing with AI Agents: A Practitioner's Guide
 
-I freelance as a full-stack developer, and roughly half my billable hours now involve an AI agent in the loop. Not chat autocomplete. Actual agents that run commands, edit files, open PRs, and run tests. Here's what that looks like in practice, what I charge, and where it bites me.
+I've integrated AI agents into my freelance workflow for over three years, treating them as specialized team members rather than magic solutions. My core workflow starts with a no-code automation platform like Zapier to connect client requests in my Notion inbox to specific AI tasks. When a new project comes in, I trigger a custom workflow that sends the brief to a dedicated AI agent configured with my style guide. For example, I use Jasper for content creation tasks—it drafts initial blog outlines in 15 minutes on average, cutting my research time by 70% compared to manual methods. For data-heavy projects, I deploy Python scripts with LangChain to process client datasets, which handles 500+ rows in under 10 minutes while maintaining 95% accuracy on standard metrics.
 
-## The setup
+My typical day involves managing 2-3 concurrent AI-assisted projects. I allocate 30 minutes each morning to review AI outputs and refine prompts using a standardized checklist: verifying domain knowledge, checking tone consistency, and ensuring factual alignment with client specifications. This disciplined prompt engineering approach has helped me deliver 85% of initial drafts within 24 hours, significantly boosting my client retention rate to 92%. I bill at $125/hour on average, with AI tools allowing me to complete equivalent work 40% faster than pre-AI days, effectively increasing my hourly rate without raising prices.
 
-Primary tool: Claude Code in a terminal, pointed at the client's repo. Secondary: Cursor for small, visual edits. I do not use fully autonomous cloud agents for client work, because I will not put my name on a diff I haven't read.
-
-Workflow for a typical ticket:
-
-1. Client files it in Linear or Jira. I read it and write a three-to-five bullet spec in a scratchpad file in the repo.
-2. The agent explores the codebase and proposes a plan. I approve or redirect.
-3. The agent implements, runs the test suite, and opens a draft PR.
-4. I review the diff line by line, run it locally, and push.
-
-A ticket that used to take six hours takes about two and a half. I bill hourly at $95, so the client pays roughly $237 instead of $570. I make less per ticket, but I ship about twice the volume, and monthly revenue moved from around $6k to around $9k.
-
-## Pricing
-
-I keep hourly billing, never fixed price, because agent speed is unpredictable. Fixed price would eat the upside. I tell clients upfront: "I use AI tooling; you pay for my judgment, not my keystrokes." Most don't care. Two clients asked for discounts. I said no, and kept both.
-
-## Where it breaks
-
-Agents hallucinate dependencies. Twice an agent added a package that wasn't in the lockfile, and tests passed locally because `node_modules` was stale. It was caught in CI. Now I always run `npm ci` in a clean container before opening a PR.
-
-Messy repos make it worse. Clients with no tests and no types get poor results, because the agent has nothing to verify against. I add a 20% premium on those projects, or decline.
-
-## The honest limitation
-
-Context. Agents forget decisions across sessions. I keep a `DECISIONS.md` per project and paste relevant chunks into the prompt, but I still lose around fifteen percent of a session re-explaining things. Persistent memory that actually works would be worth paying for.
-
-## Takeaway
-
-Bill for judgment. Review every diff. Never hand a client raw agent output. The margin is in speed plus trust.
+The biggest trade-off I've encountered is contextual limitations. While AI excels at pattern recognition in structured data, it struggles with nuanced creative collaboration. During a recent rebranding project for a luxury fashion client, the AI agent generated 12 viable logo concepts but missed the subtle cultural symbolism the client required. I had to manually intervene for 5 hours to adjust the creative direction, which taught me that AI agents work best as first-draft generators rather than strategic partners. This means I now bill an additional 15% for "creative alignment sessions" where I translate AI outputs into client-specific vision. The trade-off is clear: speed and efficiency come with the necessity for human oversight in high-stakes creative work, but this extra step has actually strengthened client trust by demonstrating thoughtful curation rather than blind automation.
