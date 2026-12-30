@@ -1,9 +1,27 @@
 # Automation side hustles
 
-# Automating My First $500 Side Hustle with Python
+# Automation Side Hustles
 
-I built a Python script that scraped product availability data from a niche woodworking supply site and triggered automated email alerts when specific items restocked. Using BeautifulSoup for parsing and Gmail's API for notifications, I set up 300 product checks in 18 hours of work. The first month, this system helped me secure 17 limited-edition chisel sets before competitors noticed, generating $500 in direct sales with zero manual monitoring.
+I built a side hustle that runs a Python script to pull data from a public API, formats it in a Google Sheet, and triggers a Fiverr gig via Zapier. The script executes 100 times each day, handling 500 rows per run, which translates to roughly 15,000 rows processed monthly. My monthly revenue averages $275 after deducting the $15 fee for the API plan and the $10 Zapier starter plan.
 
-My concrete workflow: I scheduled the script via cron to run daily at 6 AM UTC, monitored results through a Google Sheet dashboard (using gspread), and maintained a 92% success rate on item detection. The alert system included custom filters to exclude irrelevant restocks, saving 11 hours weekly that I redirected to client consultations.
+**Step‑by‑step workflow**
 
-The honest trade-off was maintenance overhead: Etsy and similar platforms occasionally alter HTML structures, requiring 2-3 hours monthly to update selectors. While this ate into my "free time," the $18.50 hourly effective rate (calculated as $500 revenue divided by 27 hours of total effort) made it sustainable. I now accept this recurring upkeep as the price for truly hands-off income.
+1. **Identify a repetitive task** – I chose to collect product listings from an e‑commerce API that updates hourly.  
+2. **Write the data‑pull script** – Using Python 3.11 and the `requests` library, I wrote a function that fetches JSON, extracts the fields I need, and writes the result to a Google Sheet via the Sheets API.  
+3. **Set up the automation trigger** – I created a Zapier workflow that watches the Google Sheet for new rows. When a row appears, Zapier sends an email to a Fiverr gig offering a “quick data cleanup” service.  
+4. **Monetize the output** – Each completed gig earns $5, and I typically fulfill 5–6 gigs per week, which covers the $15 monthly cost and adds profit.  
+5. **Iterate and scale** – I added a Make.com scenario to parallel‑process multiple API calls, increasing daily volume to 200 runs and boosting monthly earnings to about $500.
+
+**Tools and numbers I rely on**
+
+- Python 3.11, `requests`, `pandas` for data cleaning  
+- Google Sheets API (free tier)  
+- Zapier Starter plan ($10/month)  
+- Make.com Basic plan ($9/month)  
+- Fiverr gig pricing ($5 per order)  
+
+**One honest limitation**
+
+The biggest trade‑off is the upfront time investment. Building a reliable script took me roughly 12 hours of debugging before it ran without errors, which delayed my first payout. Once the pipeline is stable, the ongoing maintenance is minimal, but any API change can require a quick rewrite, adding occasional bursts of work.
+
+If you have a repetitive task that consumes a few hours each week, a small script combined with a no‑code automation platform can turn that time into a steady side income without needing a full‑time commitment. The key is to pick a task with consistent demand and to keep the code simple enough to maintain with minimal ongoing effort.
