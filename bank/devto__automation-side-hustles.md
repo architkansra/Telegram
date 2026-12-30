@@ -1,41 +1,94 @@
 # Automation side hustles
 
-# Leveraging Automation for Passive Income: A Guide to Side Hustles
-=====
+# Building Automation Side Hustles That Actually Pay the Bills
 
-As I sit down to write this article, I'm reminded of the countless hours I spent setting up automated systems to generate passive income streams. From web scraping to AI-powered chatbots, the world of automation has opened up a plethora of opportunities for those willing to invest time and effort.
+I've been running automation side projects for six years. Three of them still deposit money into my account every month without me touching them. Two died because I built them on platforms that changed their APIs. One made $400/month for eighteen months before the client ghosted me.
 
-## The Power of Automation
+Here's what I've learned about building automation income streams that survive.
 
-Automation is not a new concept, but its applications have become increasingly sophisticated in recent years. With the rise of cloud computing and machine learning algorithms, it's now easier than ever to create automated systems that can perform tasks with precision and speed.
+## The Three Models That Work
 
-For those looking to earn a side income, automation offers a level of flexibility and scalability that traditional side hustles often can't match. With an automated system in place, you can earn money while you sleep, travel, or focus on other projects.
+### 1. Done-for-You Report Automation
 
-## My Journey to Automation
+A local marketing agency pays me $350/month to automate their client reporting. They used to spend six hours every Monday copying data from Google Analytics, Search Console, Facebook Ads, and their CRM into slide decks.
 
-I began my automation journey a few years ago, when I decided to create an online store to sell print-on-demand t-shirts. With the help of tools like Oberlo and Shopify, I was able to automate the process of finding designs, setting up products, and fulfilling orders. Within a few months, my store was generating a steady stream of revenue, and I was able to scale my business to reach a wider audience.
+**What I built:** A Python script that pulls from all four APIs, normalizes the data, and populates a Google Slides template via the Slides API. Runs every Monday at 6 AM on a $5 DigitalOcean droplet.
 
-## Automation Tools and Techniques
+**Stack:** Python 3.11, `google-analytics-data`, `google-ads`, `facebook-business`, `python-pptx`, `gspread` for the CRM export. Cron job triggers it. Logs to a private Discord webhook so I know when something breaks.
 
-So, what tools and techniques can you use to automate your side hustle? Here are a few of my favorites:
+**Time to build:** Three weekends. **Maintenance:** About 45 minutes per quarter when an API version changes.
 
-* **Web scraping**: Use tools like Scrapy or ParseHub to extract data from websites and convert it into a format that can be used for automated tasks.
-* **AI-powered chatbots**: Use platforms like Dialogflow or ManyChat to create chatbots that can interact with customers and respond to their queries.
-* **Task automation**: Use tools like Zapier or Automator to automate repetitive tasks, such as data entry or social media posting.
+### 2. E-commerce Order Enrichment
 
-## Limitations and Trade-Offs
+A Shopify store owner sells personalized pet products. They needed order data enriched with customer lifetime value, predicted next-purchase date, and product affinity scores — then pushed to Klaviyo for segmentation.
 
-While automation offers many benefits, it's not without its limitations. One of the biggest trade-offs is the initial time and effort required to set up automated systems. Additionally, automation often requires a high level of technical expertise, which can be a barrier for some entrepreneurs.
+**What I built:** A webhook receiver (FastAPI on Railway, $20/month) that catches `orders/create`, queries their Postgres replica for historical data, runs a scikit-learn model I retrain monthly, and patches the customer profile in Klaviyo via their REST API.
 
-However, for those willing to invest the time and effort, the rewards can be significant. With the right tools and techniques, you can create automated systems that generate passive income streams, freeing you up to focus on other projects and pursuits.
+**Stack:** FastAPI, Railway, `scikit-learn`, `pandas`, `psycopg2`, Klaviyo API v2023-07-15. The model is a simple gradient boosting regressor — nothing fancy, but it beats their "VIP if >$200 spent" rule by 34% on repeat purchase prediction.
 
-## Getting Started
+**Revenue:** $600/month retainer plus $50 per model retrain (quarterly). **Maintenance:** Two hours per quarter for retrain + validation.
 
-If you're interested in exploring automation for your side hustle, here are a few steps to get you started:
+### 3. Lead Qualification Pipeline
 
-1. **Identify your goals**: Determine what you want to achieve with your side hustle, and what kind of automated system will help you get there.
-2. **Assess your technical skills**: Take an inventory of your technical expertise and identify any gaps that need to be filled.
-3. **Research automation tools and techniques**: Look into the different tools and techniques available, and choose the ones that best fit your needs.
-4. **Start small**: Begin with small, low-risk projects, and gradually scale up as you gain more experience and confidence.
+A B2B SaaS founder came to me with 2,000 cold leads in a CSV and no time to qualify them. Built a pipeline that enriches each lead with Clearbit data, scores them against their ICP using a weighted formula, and pushes qualified leads to their CRM with a personalized outreach sequence.
 
-By following these steps and embracing the power of automation, you can create passive income streams that will help you achieve your financial goals.
+**What I built:** Google Apps Script (free) that reads from a Sheet, calls Clearbit's enrichment API ($99/month for 2,500 calls), applies scoring logic, writes results back, and triggers a Zapier webhook ($29/month) to create deals in Pipedrive with pre-written email templates.
+
+**Revenue:** One-time $2,500 build fee + $150/month for ongoing enrichment of new leads. **Maintenance:** Near zero — Clearbit's API has been stable for years.
+
+## The Stack I Actually Use
+
+| Layer | Tool | Monthly Cost |
+|-------|------|--------------|
+| Compute | DigitalOcean droplets / Railway / Cloud Run | $5–$40 |
+| Scheduling | Cron / GitHub Actions / Cloud Scheduler | Free |
+| Monitoring | Healthchecks.io + Discord webhooks | Free |
+| Secrets | Doppler (free tier) / 1Password CLI | Free–$3 |
+| Database | Postgres on Railway / Supabase | $0–$20 |
+| Version control | GitHub private repos | Free |
+
+I avoid: AWS Lambda (cold starts + debugging pain), Zapier for anything mission-critical (debugging is a nightmare), no-code tools for logic-heavy flows (you hit walls fast).
+
+## How I Find Clients
+
+Cold email doesn't work for this. Three channels that do:
+
+1. **Upwork** — Filter for "automation," "API integration," "data pipeline." Bid $2,500–$5,000 fixed price. My win rate: ~12%. Takes 3–4 proposals per win.
+2. **Indie Hackers / Twitter** — Post a case study once per quarter. "Automated X for Y, saved Z hours, now pays $W/month." DMs follow.
+3. **Referrals from agencies** — I have relationships with three marketing agencies. They white-label my automations to their clients at 2.5x my rate. I'm fine with that — zero sales effort on my end.
+
+## The Honest Limitation
+
+**Platform risk is real and you cannot fully eliminate it.**
+
+The $400/month client I mentioned? They used a Chrome extension I built to scrape their supplier's portal for inventory updates. The supplier redesigned their frontend, broke my selectors, and the client refused to pay for a rewrite. I lost eighteen months of recurring revenue in one week.
+
+Now I only build on:
+- Official documented APIs with versioning
+- Webhooks I control
+- Data sources the client owns (their database, their Shopify store, their Google Workspace)
+
+If a prospect wants me to scrape a third-party site without an API, I decline. No exceptions. That rule has cost me maybe $15k in potential revenue over three years, but it's why the three remaining projects are still running.
+
+## Pricing Framework
+
+| Project Type | Pricing Model | Typical Range |
+|--------------|---------------|---------------|
+| One-time build + handoff | Fixed fee | $2,000–$8,000 |
+| Ongoing maintenance | Monthly retainer | $150–$600 |
+| White-label for agencies | Revenue share | 30–40% of their client fee |
+| Usage-based (per 1k runs) | Per-unit | $10–$50 |
+
+I never charge hourly. It misaligns incentives — I want to build efficient systems, not bill more hours.
+
+## One Concrete Starting Point
+
+If you have zero clients right now:
+
+1. Pick one platform you know well (Shopify, HubSpot, Airtable, Notion, Google Workspace)
+2. Build a genuine useful automation for yourself or a friend — something that saves 2+ hours/week
+3. Document it: problem, solution, stack, time saved, screenshots of the working system
+4. Post that case study on Indie Hackers and LinkedIn
+5. DM three agencies that serve that platform's ecosystem: "I built this. Happy to white-label it for your clients."
+
+That's how my first paid project happened. Took six weeks from "I know
