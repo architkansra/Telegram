@@ -25,6 +25,58 @@ pub fn ai_timeout_clamped(requested: u64) -> u64 {
     std.num.clamp(requested, 1, 240000)
 }
 
+pub fn ai_clean_header_value(value: str) -> str {
+    let cleaned = std.text.replace(std.text.replace(value, "\r", " "), "\n", " ")
+    std.text.join(cleaned.split_whitespace(), " ")
+}
+
+pub fn ai_status_cooldown_seconds(status: u16) -> u64 {
+    if status == 400 || status == 401 || status == 402 || status == 403 || status == 404 || status == 410 {
+        21600
+    } else if status == 429 {
+        1800
+    } else {
+        300
+    }
+}
+
+pub fn ai_budget_left(calls: u64, date: str, today: str, max_calls: u64) -> bool {
+    date != today || calls < max_calls
+}
+
+pub fn ai_next_healthy_index(rotation_len: u64, cursor: u64, healthy: Vec<bool>) -> Option<u64> {
+    if rotation_len == 0 || healthy.len() < rotation_len {
+        return .None
+    }
+    for i in 0..rotation_len {
+        let index = (cursor + i) % rotation_len
+        if healthy.get_cloned(index) ?? false {
+            return .Some(index)
+        }
+    }
+    .None
+}
+
+test "AI header cleanup and status cooldowns match the Python adapter" {
+    assert ai_clean_header_value("  abc\r\n def  ") == "abc def"
+    assert ai_status_cooldown_seconds(400) == 21600
+    assert ai_status_cooldown_seconds(401) == 21600
+    assert ai_status_cooldown_seconds(403) == 21600
+    assert ai_status_cooldown_seconds(429) == 1800
+    assert ai_status_cooldown_seconds(500) == 300
+}
+
+test "AI daily budget and healthy rotation fail closed" {
+    assert ai_budget_left(0, "2026-12-30", "2026-12-30", 40)
+    assert ai_budget_left(40, "2026-12-29", "2026-12-30", 40)
+    assert !ai_budget_left(40, "2026-12-30", "2026-12-30", 40)
+    assert ai_next_healthy_index(3, 0, [false, false, true]) == .Some(2)
+    assert ai_next_healthy_index(3, 2, [true, false, true]) == .Some(2)
+    assert ai_next_healthy_index(3, 0, [false, false, false]).is_none()
+    assert ai_next_healthy_index(0, 0, []).is_none()
+    assert ai_next_healthy_index(3, 0, [true]).is_none()
+}
+
 test "AI request validation requires prompt, timeout, and provider credentials" {
     assert ai_request_allowed(AiRequest {
         provider: .Offline,

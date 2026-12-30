@@ -17,7 +17,7 @@ This plan does not claim that the live project has been completely rewritten in 
 | Area | Blood pure logic | Live adapter retained in Python |
 |---|---|---|
 | Telegram commands and approvals | `lib.blood`, `callback.blood` | `main.py` transport, owner checks, Telegram API |
-| Research and AI | `research.blood`, `quality.blood`, `result.blood` | `radar.py`, `llm.py`, provider network calls |
+| Research and AI | `research.blood`, `quality.blood`, `result.blood`, `ai_adapter.blood` | `radar.py`, `llm.py`, provider network calls |
 | State and synchronization | `state.blood`, `state_guard.blood` helpers | `state_store.py`, full `state_guard.py` JSON/Git sync |
 | Publishing | `publishing.blood`, `manager.blood` | `executors.py` and platform API clients |
 | Posting and clips | `posting.blood`, `clip.blood`, `campaign.blood`, `universal_video.blood`, `source_capture.blood`, `source_direct.blood` | `posting_schedule.py`, `clip_pipeline.py`, media tools |

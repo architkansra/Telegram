@@ -26,6 +26,7 @@ Implemented in `telegram_core` and `telegram_live`:
 - Live-adapter policy gate: offline by default, live only with owner approval and credentials, Crypto/TLS denied
 - Telegram URL allowlist, method validation, message limits, and response guards
 - AI request validation, provider key checks, offline fallback, and bounded timeouts
+- AI header sanitization, status cooldowns, daily budgets, and healthy brain rotation
 - Publishing draft/live decisions, approval gates, and safe URL checks
 - Normalized content duplicate detection and ready-slot slug/fingerprint guards
 - Current 17-work catalog, owner-approval flags, effective intervals, and public-kind rules
@@ -45,7 +46,7 @@ Verification from this directory:
 /tmp/blood-toolchain/blood test --engine native --offline
 ```
 
-Current result: **85 native tests passed** offline; lint has **0 findings**. Python regression tests also pass **172/172**, including **22 Git/state-sync** and **47 AI/publishing/media/workflow adapter** tests. `blood/package.lock` pins six first-party v0.0.27 dependencies. Upstream OpenSSL tests also passed **16/16**. The real transport and missing-token path (`exit=2`) are verified; no live `getMe` was performed because `TELEGRAM_BOT_TOKEN` is absent. Python live adapters are preserved; actual Blood Git subprocess synchronization, remaining live adapter replacements, controlled live `getMe`, and production approval remain pending.
+Current result: **87 native tests passed** offline; lint has **0 findings**. Python regression tests also pass **172/172**, including **22 Git/state-sync** and **47 AI/publishing/media/workflow adapter** tests. `blood/package.lock` pins six first-party v0.0.27 dependencies. Upstream OpenSSL tests also passed **16/16**. The real transport and missing-token path (`exit=2`) are verified; no live `getMe` was performed because `TELEGRAM_BOT_TOKEN` is absent. Python live adapters are preserved; actual Blood Git subprocess synchronization, remaining live adapter replacements, controlled live `getMe`, and production approval remain pending.
 
 Live entrypoint: `blood run telegram_live.main`. It reads `TELEGRAM_BOT_TOKEN` from the environment, never prints it, and performs only `getMe`.
 

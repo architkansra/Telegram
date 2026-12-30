@@ -4,7 +4,7 @@
 
 ## Scope
 
-This increment verified the existing Python live-adapter layer without replacing it and added pure Blood Git synchronization decision helpers, universal-video media helpers, and source-capture helpers. It did not make a real Telegram, AI, publishing, media, GitHub, deployment, or production publishing request.
+This increment verified the existing Python live-adapter layer without replacing it and added pure Blood Git synchronization decision helpers, universal-video/source-capture helpers, and AI adapter helpers. It did not make a real Telegram, AI, publishing, media, GitHub, deployment, or production publishing request.
 
 ## Evidence
 
@@ -13,11 +13,11 @@ This increment verified the existing Python live-adapter layer without replacing
 - `python3 -m unittest discover -s tests` — **172 tests passed**.
 - `blood check --offline` — passed.
 - `blood lint` — **0 findings**.
-- `blood test --engine native --offline` — **85 tests passed**, including pure Git decision, universal-video, and source-capture helpers.
+- `blood test --engine native --offline` — **87 tests passed**, including pure Git decision, media/source-capture, and AI adapter helpers.
 
 ## Trust Boundary
 
-The Python implementations remain the live adapter layer. Blood owns deterministic validation and decision logic. The new Blood helpers do not execute Git subprocesses, media downloads, or source-capture network requests, read credentials, push branches, or modify remote state.
+The Python implementations remain the live adapter layer. Blood owns deterministic validation and decision logic. The new Blood helpers do not execute Git subprocesses, media downloads, source-capture network requests, or AI provider calls, read credentials, push branches, or modify remote state.
 
 Offline tests use temporary directories, local repositories, dummy values, and mocks. They do not prove production connectivity, credential validity, publishing safety, or deployment readiness.
 
@@ -25,6 +25,6 @@ Offline tests use temporary directories, local repositories, dummy values, and m
 
 - A controlled live `getMe` requires an approved secure `TELEGRAM_BOT_TOKEN` configuration. The token is absent from the shell environment and `.env`; it must not be pasted into chat.
 - Replacing Python network, AI, publishing, media, or Git subprocess adapters with Blood requires adapter-specific security review, parity tests, and explicit approval.
-- Real `yt-dlp`/media download and live source-capture execution remain pending adapter-specific review and approval.
+- Real `yt-dlp`/media download, live source-capture, and AI provider execution remain pending adapter-specific review and approval.
 - Real Git push synchronization, production publishing, deployment, and merge require separate owner approval and target-environment review.
 - Cryptographic fingerprinting remains pending security review.
