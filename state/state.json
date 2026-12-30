@@ -47,7 +47,7 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798571533.8341064
   },
-  "last_commit": "fb7c925b6e943063dcc7550b67fd86236b6e6e4f",
+  "last_commit": "edb1572f080ce3f5da589023e9f10aa8b3e9bc9b",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Ask HN: Best short but information dense books?",
@@ -371,7 +371,7 @@
       "article": "2026-12-30T00:15:03Z"
     }
   },
-  "heartbeat": 1798589219.183198,
+  "heartbeat": 1798596557.1137218,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798508342.122836,
@@ -382,6 +382,6 @@
     "devto": 1798416692.7976503,
     "mastodon": 1798536921.4552276,
     "telegraph": 1798578158.181861,
-    "social": 1798589993.16522
+    "social": 1798597318.8914995
   }
 }
