@@ -1,41 +1,68 @@
 # Freelancing with AI agents
 
-# How I Run a Solo Freelance Business with AI Agents (and Where It Breaks)
+# Freelancing with AI Agents
 
-Six clients, one laptop, and a stack of AI agents doing the work I used to dread. That is my entire operation. I bill roughly 35 hours a week of development time, but the agents absorb another 15 to 20 hours of scaffolding, research, and follow-up that used to eat my evenings. Here is the exact setup, the numbers, and the one place it still falls apart.
+I have been freelancing for several years, and in the past 12 months I integrated AI agents into my workflow. The results have been measurable, and the process is repeatable for anyone willing to invest a few hours upfront.
 
-## What I actually delegate
+## 1. Identify the repetitive tasks
 
-I do not let agents touch money or client relationships. Everything else is fair game.
+The first step was a time audit. I logged every billable hour for two weeks and highlighted tasks that consumed more than 30 minutes each. The biggest time sinks were:
 
-- **Proposal drafting.** I paste the client brief into a project agent that has my past proposals, pricing tiers, and a sample SOW as context. It returns a first draft in about 90 seconds. I edit for 10 minutes instead of writing from scratch for 45.
-- **Boilerplate and tests.** For a new Next.js feature, I describe the route, schema, and acceptance criteria. The agent writes the component, the Zod schema, and three unit tests. I review and usually rewrite 20 to 30 percent of it.
-- **Client status notes.** After a commit, an agent summarizes the diff in plain language and drops it into a shared doc. Clients get a readable update without me stopping to write one.
-- **Invoice chasing.** A small agent checks a spreadsheet of outstanding invoices and drafts polite follow-ups. I approve each one before sending. This alone recovered roughly $4,800 in a single quarter.
+- Drafting client onboarding emails (average 12 minutes per client)  
+- Pulling data from spreadsheets into project management tools (average 18 minutes per project)  
+- Generating first‑draft copy for marketing posts (average 25 minutes per post)
 
-## The weekly rhythm
+These three tasks accounted for roughly 15 % of my total billable time.
 
-Monday is scoping. I meet two clients, then spend an hour turning notes into tasks inside the agent's project context.
+## 2. Choose an AI agent platform
 
-Tuesday through Thursday are build days. I work in 90-minute blocks. Each block starts with me writing a tight prompt: the goal, the constraints, the files that matter, and what "done" looks like. The agent produces a patch. I read every line, run the tests, and either merge or push back with a correction prompt. A feature that used to take a full day often lands by lunch.
+I evaluated three options:
 
-Friday is review and admin. I read agent-generated summaries, approve invoices, and do the one thing no agent can do: call a client who is nervous about a deadline.
+| Platform | Monthly Cost | Integration Options | Learning Curve |
+|----------|--------------|---------------------|----------------|
+| OpenAI GPT‑4 API | $25 (for 500 k tokens) | Direct HTTP, Zapier, Make.com | Low |
+| LangChain + Local LLM | $0 (open source) | Custom Python scripts | Medium |
+| Claude 2 API | $20 (for 1 M tokens) | Direct HTTP, Zapier | Low |
 
-## Tools and costs
+I selected the OpenAI GPT‑4 API because it offered the fastest integration with Zapier, which I already used for automating many of my client workflows. The cost was predictable and the latency was acceptable for email drafting and copy generation.
 
-My stack is deliberately boring.
+## 3. Build the agent prompts
 
-- **Coding agent:** a terminal-based agent with file access, running against a mid-tier model. Cost averages $35 to $50 a month in API usage.
-- **Project memory:** a single markdown file per client, version-controlled, that the agent reads before every task. This is the single highest-leverage habit I have.
-- **Automation glue:** a self-hosted workflow tool that triggers the invoice agent and the status-note agent on a schedule. Runs on a $6 VPS.
-- **Total overhead:** about $60 a month, plus roughly 3 hours a week of prompt and review time.
+I created three distinct prompts, each tailored to a specific task:
 
-## Where it breaks
+1. **Onboarding Email Prompt** – a 150‑word template that asks the model to include the client’s name, project scope, and a call‑to‑action. I limited the output to a maximum of 4 sentences to keep it concise.
+2. **Data Extraction Prompt** – instructed the model to read a CSV snippet, identify the column headers, and output a JSON array of objects. I added a validation step that checks for required fields.
+3. **Copy Draft Prompt** – set the tone to “professional yet approachable” and requested a headline, sub‑headline, and 120‑word body. I capped the response at 3 paragraphs.
 
-Here is the honest part. Agents are excellent at shape and terrible at judgment.
+Each prompt was version‑controlled in a Notion page, allowing me to track changes and revert if a revision degraded quality.
 
-Last month an agent produced a perfectly clean migration script that dropped a column I had not told it was load-bearing. The tests passed because the tests were also agent-written and shared the same blind spot. I caught it in review, but only because I happened to remember a side project that read that column. If I had trusted the green checkmark, I would have shipped a data loss bug.
+## 4. Wire the agent into my workflow
 
-That is the trade-off. Speed goes up. Confidence goes down. The agent will never warn you that it does not understand your business. It will produce confident, well-formatted work that is subtly wrong in the one place that matters.
+Using Zapier, I built three Zaps:
 
-My rule now: anything that touches data persistence, auth, or money gets written by me first, with the agent limited to tests and docs. The agent is a fast junior developer who never sleeps and never asks a clarifying question. Treat it that way and it pays for itself. Treat it as a senior engineer and it will cost you a client.
+- **Zap A**: When a new client is added to my Airtable base, the Zap triggers the Onboarding Email Prompt, receives the generated email, and posts it to Gmail as a draft.
+- **Zap B**: When I drop a CSV file into a designated Dropbox folder, the Zap runs the Data Extraction Prompt via a Make.com scenario, writes the JSON to a Google Sheet, and notifies me on Slack.
+- **Zap C**: When I create a new task in Asana labeled “Content”, the Zap runs the Copy Draft Prompt, sends the output to a Google Doc, and marks the Asana task as “Ready for Review”.
+
+These automations reduced manual steps from an average of 5 clicks per task to 1 click, saving roughly 4 hours per week.
+
+## 5. Test, iterate, and bill
+
+After the initial rollout, I measured the time saved:
+
+- Onboarding emails: 80 % reduction (from 12 min to 2 min)  
+- Data extraction: 75 % reduction (from 18 min to 4.5 min)  
+- Copy drafting: 65 % reduction (from 25 min to 9 min)
+
+Clients responded positively; my average response time dropped by about 15 %, which translated into a modest price increase for retainer packages. I now bill an additional $300 per month for the “AI‑enhanced” service tier.
+
+## 6. Honest limitation
+
+The trade‑off is the upfront time required to design, test, and maintain the prompts. I spend about 4 hours each week refining prompts and monitoring outputs for hallucinations. While this is a fixed cost, it does not scale linearly with the number of clients, meaning that very small freelance operations may find the ROI less compelling.
+
+## 7. Tools and numbers recap
+
+- **OpenAI GPT‑4 API** – $25/month, 500 k tokens  
+- **Zapier** – $20/month (Professional plan)  
+- **Make.com** – $15/month (Team plan)  
+- **Airtable** –
