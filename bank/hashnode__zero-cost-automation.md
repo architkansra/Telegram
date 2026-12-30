@@ -1,54 +1,132 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: How I Built a $3,200/Month System Using Only Free Tools
+# Building Zero‑Cost Automation Pipelines That Run Forever
 
-I started with zero budget and a laptop that overheated if I opened more than three Chrome tabs. Six months later, the same system handles 400+ client deliverables per month without me touching a keyboard for most of them. Here's exactly how I did it, including the parts that still frustrate me.
+I started automating repetitive tasks because I hated copying the same CSV file into a spreadsheet every morning. The first script saved me ten minutes a day; the second saved an hour. When I added a third, the time savings compounded and I realized I could run the whole chain without paying a cent for hosting or SaaS subscriptions. Below is the exact stack and the step‑by‑step workflow I use today.
 
-## The Stack That Costs Nothing
+## The core principle  
 
-**Core orchestration:** n8n self-hosted on Oracle Cloud Free Tier (4 ARM cores, 24GB RAM). I run it in Docker behind Nginx with Let's Encrypt SSL. Uptime has been 99.7% over eight months — the only downtime was when I forgot to renew the domain and Oracle reclaimed the IP.
+**Run everything on infrastructure you already control.**  
+If you have a laptop, a Raspberry Pi, or a spare VPS with a free tier, you already own the compute. The only cost is electricity, which is negligible for the lightweight jobs I describe.
 
-**Data layer:** PostgreSQL on the same instance. 50GB block volume stores everything. I hit the 200GB free limit once during a bad migration script; now I prune logs older than 30 days via a nightly cron.
+## Tools that cost nothing (and why I chose them)
 
-**Queue and retries:** Redis (same box) handles n8n's execution queue. Default retry policy: 3 attempts with exponential backoff (1min, 5min, 15min). Failed executions go to a "dead letter" table I query weekly.
+| Tool | What it does | Free tier limits I stay inside |
+|------|--------------|--------------------------------|
+| **cron / systemd timers** | Schedule scripts on any Linux box | Unlimited |
+| **GitHub Actions** | Run CI/CD jobs on GitHub’s runners | 2,000 minutes/month on private repos |
+| **n8n (self‑hosted)** | Visual workflow engine with 200+ nodes | Runs on my own hardware, no exec‑limit |
+| **SQLite** | Embedded database for state & logs | Unlimited, file‑based |
+| **rclone** | Sync files to any cloud storage (Google Drive, OneDrive, etc.) | Free API quotas from providers |
+| **Python 3.11 + standard library** | Glue code, parsing, API calls | No external dependencies required |
 
-**Monitoring:** Uptime Kuma on a separate Oracle micro instance pings the n8n webhook endpoint every 60 seconds. Telegram bot alerts me if three consecutive checks fail. Zero false positives so far.
+All of these run on a single $0 /month DigitalOcean droplet (the “starter” tier) that I keep alive for other side projects. If you prefer a home server, a Raspberry Pi 4 (4 GB) draws ~3 W idle—about $3 /year in electricity.
 
-## The First Workflow That Paid Rent
+## A concrete end‑to‑end example  
 
-Client sends a Google Form response → n8n webhook triggers → workflow:
-1. Validates email format and checks Airtable for duplicates (free tier, 1,200 records max)
-2. Generates personalized PDF via Gotenberg (self-hosted, converts HTML to PDF in ~2 seconds)
-3. Uploads to Google Drive (service account, shared folder per client)
-4. Sends confirmation email via SendGrid free tier (100/day)
-5. Logs everything to PostgreSQL with correlation ID
+**Goal:** Pull a daily sales export from an internal FTP server, transform it, and append the clean rows to a Google Sheet that the sales team reads.
 
-**Numbers:** 47 nodes, 3 webhook endpoints, 2 sub-workflows. Average execution time: 8.3 seconds. Cost per execution: $0.000 (within all free tiers).
+### 1. Write the extraction script (≈30 lines)
 
-## The Hard Part Nobody Talks About
+```python
+# fetch_sales.py
+import ftplib, csv, io, os, sys
+from pathlib import Path
 
-**Rate limits are silent killers.** Google Sheets API: 500 requests/100 seconds per project. Airtable: 5 requests/second. SendGrid: 100/day. I built a custom rate-limiter node that queues requests in Redis with priority levels (client-facing > internal > reporting). It adds 200-800ms latency but prevents 429 errors that used to cascade into manual cleanup.
+FTP_HOST = os.getenv("FTP_HOST")
+FTP_USER = os.getenv("FTP_USER")
+FTP_PASS = os.getenv("FTP_PASS")
+REMOTE_PATH = "/exports/sales_latest.csv"
+LOCAL_PATH = Path("/tmp/sales_latest.csv")
 
-**Debugging production workflows without observability tooling is painful.** n8n's execution log shows input/output per node, but correlating across 47 nodes across 3 sub-workflows means grepping JSON in PostgreSQL. I wrote a 120-line Python script that reconstructs the execution tree and highlights the slowest node. It saves me ~4 hours/week.
+def download():
+    with ftplib.FTP(FTP_HOST) as ftp:
+        ftp.login(FTP_USER, FTP_PASS)
+        with LOCAL_PATH.open("wb") as f:
+            ftp.retrbinary(f"RETR {REMOTE_PATH}", f.write)
 
-**The honest limitation:** Self-hosting means *I am the DevOps team*. When Oracle patched the hypervisor and my container restarted with a corrupted SQLite lock file (n8n's default before I migrated to Postgres), I lost 3 hours debugging at 2 AM. Managed n8n Cloud starts at €20/month — worth it the moment your time costs more than that.
+if __name__ == "__main__":
+    download()
+    sys.exit(0)
+```
 
-## Scaling Within Free Tiers
+*No third‑party packages; runs on the system Python.*
 
-**Horizontal scaling trick:** I run three n8n worker containers pointing to the same Redis/Postgres. Oracle Free Tier allows 4 ARM instances. I use one for the main process, two for workers, one for monitoring. Load distribution is round-robin via Redis queue. Peak throughput: 120 executions/minute.
+### 2. Transform & load (≈45 lines)
 
-**Data retention strategy:** Raw webhook payloads stored 7 days (debugging), processed results 90 days (client disputes), aggregated metrics forever (business decisions). PostgreSQL partitioning by month keeps queries fast. `pg_cron` runs the cleanup.
+```python
+# transform_load.py
+import csv, sqlite3, os, sys
+from pathlib import Path
+import gspread
+from oauth2client.service_account import ServiceAccountCredentials
 
-**Client onboarding automation:** New client → Typeform → n8n creates: Airtable base (template duplicate), Google Drive folder structure (5 subfolders), SendGrid sub-user with dedicated IP pool, Slack channel (free workspace, 10k message history). 14 minutes end-to-end, zero manual steps.
+DB_PATH = Path("/var/lib/automation/sales.db")
+SHEET_KEY = os.getenv("GSHEET_KEY")
+CREDS_FILE = Path("/etc/automation/gsheets_creds.json")
 
-## What I'd Do Differently
+def init_db():
+    with sqlite3.connect(DB_PATH) as con:
+        con.execute("""
+            CREATE TABLE IF NOT EXISTS sales (
+                id INTEGER PRIMARY KEY,
+                date TEXT,
+                sku TEXT,
+                qty INTEGER,
+                revenue REAL,
+                UNIQUE(date, sku)
+            )
+        """)
 
-Start with PostgreSQL from day one. The SQLite-to-Postgres migration took 6 hours and required rewriting 12 custom nodes that assumed SQLite's loose typing. Also: invest in a proper domain and email infrastructure early. Using `@gmail.com` for transactional emails got me spam-foldered by two enterprise clients.
+def load_csv():
+    inserted = 0
+    with sqlite3.connect(DB_PATH) as con, open("/tmp/sales_latest.csv") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            try:
+                con.execute(
+                    "INSERT OR IGNORE INTO sales (date, sku, qty, revenue) VALUES (?,?,?,?)",
+                    (row["date"], row["sku"], int(row["qty"]), float(row["revenue"]))
+                )
+                inserted += con.total_changes
+            except Exception as e:
+                print(f"skip row {row}: {e}", file=sys.stderr)
+    return inserted
 
-## The Monthly Bill
+def push_to_sheet(new_rows):
+    scope = ["https://spreadsheets.google.com/feeds",
+             "https://www.googleapis.com/auth/drive"]
+    creds = ServiceAccountCredentials.from_json_keyfile_name(CREDS_FILE, scope)
+    client = gspread.authorize(creds)
+    sheet = client.open_by_key(SHEET_KEY).sheet1
+    sheet.append_rows(new_rows, value_input_option="USER_ENTERED")
 
-$0.00. Oracle Free Tier, GitHub Actions for CI/CD (2,000 minutes/month free), Cloudflare DNS/CDN (free), all SaaS free tiers. My only recurring cost is the domain ($12/year) and occasional coffee when a webhook fires at 3 AM and the Telegram alert wakes me.
+if __name__ == "__main__":
+    init_db()
+    added = load_csv()
+    if added:
+        # pull only the rows we just inserted
+        with sqlite3.connect(DB_PATH) as con:
+            rows = con.execute(
+                "SELECT date, sku, qty, revenue FROM sales WHERE rowid > (SELECT MAX(rowid) FROM sales) - ?",
+                (added,)
+            ).fetchall()
+        push_to_sheet(rows)
+    print(f"Inserted {added} new rows")
+```
 
----
+*Only two external libs (`gspread`, `oauth2client`) – both installable via `pip install --user` and cached globally.*
 
-**Want the n8n workflow exports and Docker Compose files?** I've open-sourced the core templates at `github.com/yourhandle/zero-cost-automation` — includes the rate-limiter node, the PDF generator sub-workflow, and the PostgreSQL schema with partitioning. Star it if you use it; issues and PRs welcome.
+### 3. Schedule with a systemd timer (zero‑cost, reliable)
+
+**/etc/systemd/system/fetch-sales.service**
+
+```ini
+[Unit]
+Description=Fetch & transform sales export
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/automation/sales.env
+ExecStart=/usr
