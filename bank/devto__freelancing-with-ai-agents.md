@@ -1,28 +1,48 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# How I Freelance With AI Agents (Without Losing the Human Touch)
 
-I specialize in creating custom AI agents that handle repetitive client tasks such as data extraction, report generation, and content scheduling.  
+I lost two clients in one quarter because my turnaround was too slow. Both wanted technical docs and small automation scripts, and I was doing every step by hand: intake calls, research, drafting, revision, formatting. I rebuilt my workflow around AI agents, and it changed the economics of my solo practice. Here is the exact setup, the numbers, and the one trade-off I still wrestle with.
 
-## Define the service  
-I ask prospects if they spend more than two hours per week on a single repetitive task. When the answer is yes, I propose an agent that automates that exact workflow. My first client example was a marketing agency that needed weekly SEO reports; I built an agent that pulls rankings from three APIs, compiles a PDF, and emails it every Monday.  
+## The stack
 
-## Choose the model and API  
-I use the OpenAI API for language understanding and a fine‑tuned LLaMA 2 model hosted on a t3.medium AWS instance for local execution. The OpenAI token cost is $0.002 per 1,000 characters, which for a typical 5,000‑character prompt costs about $0.01. The LLaMA instance costs $0.04 per hour, and I keep it running only during active client sessions, limiting my monthly compute expense to under $30.  
+- **Intake:** Typeform form with 8 questions (scope, audience, deliverable, deadline, budget, examples, constraints, access). A webhook sends the response to a small Python service.
+- **Research agent:** A script using the OpenAI Assistants API with function calling. It pulls the client's public docs, competitor pages, and any repo I am given, then returns a structured brief with quotes and source URLs.
+- **Draft agent:** A second assistant that takes the brief plus a 2-page style guide I wrote (tone rules, banned phrases, heading conventions) and produces a first draft in Markdown.
+- **Delivery agent:** Formats the final Markdown, generates a README, creates a Stripe invoice, and drops everything into a client folder.
+- **Human in the loop:** Me. Always me before anything ships.
 
-## Build the agent stack  
-I start with a Python virtual environment, install LangChain, and connect the two APIs. For stateful memory, I store conversation context in Pinecone, paying $0.01 per thousand vectors; a typical client uses about 500,000 vectors, which translates to roughly $5 per month. I containerize the agent with Docker, set up a systemd service on the EC2 instance, and monitor logs with CloudWatch.  
+## The numbers
 
-## Automate delivery  
-I connect a Google Form to Zapier, which triggers a webhook when a new request is submitted. The webhook starts a Docker container on my server, runs the agent, and posts the result back to the form confirmation page. For clients who prefer email, I add a Gmail API call that sends the generated PDF directly to their inbox.  
+Before agents, a typical engagement took roughly 18 hours end to end and I could carry 3 active clients. After rebuilding the pipeline, the same engagement takes about 7 hours, and I carry 6 to 7 active clients without extending my working week. My API and tooling cost runs around $45 per month. The gain is not magic; it is that I stopped spending 4 hours per project hunting for citations and reformatting bullet lists.
 
-## Set pricing and boundaries  
-I charge $80 per hour for the initial design and deployment phase, and $45 per hour for ongoing maintenance. I include a cap of 10 hours per month in the retainer to prevent scope creep. The trade‑off is that the upfront configuration time can delay the first delivery; I typically spend 5–7 hours setting up the agent before the client sees any output.  
+## The workflow, step by step
 
-## Market and iterate  
-I promote my services on LinkedIn and through niche Slack communities, highlighting the measurable time savings — my agents have reduced client report generation time by an average of 65%. I collect feedback after each project, update the prompt templates, and redeploy via GitHub Actions to keep the agent current without downtime.  
+**1. Intake and triage (15 minutes)**
+The form forces clients to answer specific questions. The agent flags missing information and drafts a clarifying email. I read it, adjust tone, and send. Most clients reply within a day because the questions are concrete.
 
-## Honest limitation  
-The main limitation is the need for high‑quality prompt engineering; poorly crafted prompts lead to inconsistent outputs, requiring additional tuning time that can erode profit margins.  
+**2. Research and brief (30 to 45 minutes of agent time, 10 minutes of mine)**
+The research agent runs searches against the URLs I provide and returns a JSON brief: key facts, quotable lines with source links, gaps, and a risk list of claims I should not make. I read the brief and delete anything I cannot verify.
 
-By following these concrete steps and pricing structures, freelancers can reliably integrate AI agents into their service offerings while managing cost and client expectations.
+**3. Draft (20 to 30 minutes of agent time, 45 to 90 minutes of mine)**
+The draft agent writes the first full version using my style guide. My job is not to polish commas; it is to check logic, add the judgment the client is actually paying for, and cut anything that sounds like filler. I have learned that if I let the agent "finish" the piece, the result reads generic. If I treat it as a rough first pass, it saves me hours.
+
+**4. Review loop (30 minutes)**
+I run a checklist: every statistic has a source link, every code sample runs, every claim matches the brief, the tone matches the client's audience. The agent cannot do this check reliably, so I do it myself.
+
+**5. Delivery (5 minutes)**
+The delivery agent formats files, names them consistently, and creates the invoice. I attach a short note explaining what changed from the brief and what I recommend next.
+
+## Where agents actually help
+
+The biggest win is not writing faster. It is removing the parts of freelancing that drain attention: transcription, citation gathering, formatting, invoice creation, and the first 60 percent of a draft. That leaves me with the work that justifies my rate: scoping, judgment, editing, and client communication.
+
+## The honest limitation
+
+Agents hallucinate. Not often, but enough that a single unverified statistic in a client deliverable can cost more than the time saved. My rule is simple: the agent may propose, but it may never cite. Every number, quote, and technical claim is verified by me against a primary source before delivery. This adds back roughly 20 percent of the time I saved, and it is non-negotiable.
+
+There is also a softer cost. When I lean too hard on agents for drafting, my own writing voice gets rusty. I now block two hours a week for writing with no agent assistance, purely to keep my own judgment sharp.
+
+## If you are starting from zero
+
+Begin with one agent and one bottleneck. For most freelancers, that bottleneck is intake or research, not drafting. Automate the collection and summarization

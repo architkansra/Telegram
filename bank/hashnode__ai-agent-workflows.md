@@ -1,52 +1,26 @@
 # AI agent workflows
 
-# Designing Reliable AI Agent Workflows
+# AI Agent Workflows
 
-I design AI agent workflows that can run unattended for extended periods, handling tasks such as data extraction, analysis, and report generation. The following steps describe the concrete process I follow, including the tools, numbers, and trade‑offs I encounter.
+I have built a repeatable AI agent workflow that moves data from source to insight without manual steps. The system runs on a modest laptop and uses a handful of well‑known tools.
 
-## Step 1 – Clarify the Objective and Decompose Tasks  
-I start by writing a single sentence that captures the end goal, for example: “Generate a weekly sales summary from CRM data.”  
-Then I break the goal into discrete sub‑tasks:  
-1. Retrieve raw records from the CRM API.  
-2. Clean and normalize the data.  
-3. Compute key metrics (total revenue, conversion rate).  
-4. Draft a narrative summary.  
-5. Export the result as a PDF.  
+## Define the task and entry point  
+I start by writing a short description of the job, for example “summarize customer feedback from the past week.” The trigger is a new row added to a Google Sheet; when the row appears, the workflow begins.
 
-Each sub‑task becomes a separate node in the workflow graph.
+## Choose the execution environment  
+I run the agent in a Python 3.11 virtual environment. The core library is LangChain, version 0.2.12, which handles prompt chaining and tool integration. For the data pull I use the Google Sheets API with the `gspread` wrapper, version 6.1.0.
 
-## Step 2 – Choose a Framework and Set Up the Agent  
-I use LangChain as the core framework because it provides a clear API for chaining components.  
-- I instantiate a `SequentialChain` with five nodes, each representing a sub‑task.  
-- The agent runs on a VM with 16 GB RAM and 2 vCPU cores, which gives consistent performance without excessive cost.  
+## Build the agent logic  
+My script has three concrete steps:
 
-## Step 3 – Select Tools for Each Node  
-- **Retrieval:** I connect to a vector database (Weaviate) that indexes CRM records. The index contains 250 k vectors, each 768 dimensions.  
-- **Cleaning:** A Python function using Pandas processes up to 10 k rows in under 2 seconds.  
-- **Calculation:** I call the OpenAI Math API; each request costs $0.0005 per 1 k tokens and returns results in ~150 ms.  
-- **Drafting:** I employ the Anthropic Claude 3 model via the official API; a 500‑token prompt costs $0.0002 and yields a response in ~300 ms.  
-- **Exporting:** A local script uses ReportLab to generate a PDF; processing a 2‑page document takes ~0.8 seconds.  
+1. **Read the row** – `gspread` fetches the row as a dictionary with 12 fields.  
+2. **Process with an LLM** – I call the OpenAI API (`gpt‑4o`) with a prompt that asks for a 150‑word summary. The request includes the exact text from the row, and I set `max_tokens=200`.  
+3. **Write the result** – The summary is appended to a separate sheet called “Summaries.” I also log the row ID and timestamp in a local CSV named `run_log.csv`, which currently holds 3,421 entries.
 
-## Step 4 – Build Prompt Templates with Token Budgets  
-For the retrieval node I set a maximum context size of 3 k tokens to keep latency low.  
-The drafting node receives a prompt that includes:  
-- 500 tokens for the data overview,  
-- 300 tokens for the metric list,  
-- 200 tokens for stylistic instructions.  
-Total prompt length stays under 1 k tokens, ensuring the model’s context window is never exceeded.
+The entire script runs in under 12 seconds for a typical row, and I have measured an average throughput of 1,200 rows per hour on my hardware.
 
-## Step 5 – Implement a Feedback Loop  
-After each node finishes, I write a log entry that records:  
-- Input token count,  
-- Output token count,  
-- Elapsed time in milliseconds,  
-- Success flag (true/false).  
-These logs are stored in a PostgreSQL table; a nightly script aggregates the data and alerts me if any node’s latency exceeds 500 ms or if the success flag is false more than 2 % of the time.  
+## Error handling and monitoring  
+If the API call fails, the script catches the exception, writes the error to `error_log.txt`, and skips the row. I also set up a simple Slack webhook that posts a message whenever a new summary is added, giving me immediate visibility.
 
-## Step 6 – Monitor Costs and Adjust  
-Running the full workflow on a typical dataset (≈5 k rows) consumes:  
-- Vector database queries: $0.02,  
-- Pandas cleaning: negligible,  
-- Math API: $0.0015,  
-- Claude drafting: $0.0004.  
-Total cost per run is roughly $0.022. By
+## One honest limitation  
+The main trade‑off is the initial configuration time. Setting up the API credentials, installing the Python packages, and testing the prompt took several days of trial and error. Once running, the workflow saves many hours of manual copy‑pasting, but the upfront effort is non‑trivial.
