@@ -1,0 +1,158 @@
+namespace telegram_core
+
+pub struct CampaignUpdateDetails {
+    title: str,
+    join_url: str,
+    quality_check_url: str,
+    ts: str,
+}
+
+pub struct CampaignUpdate {
+    campaign: str,
+    title: str,
+    platform: str,
+    link: str,
+    join_url: str,
+    quality_check_url: str,
+    availability: str,
+    cr_status: str,
+    ts: str,
+    submitted_ts: str,
+}
+
+pub struct CampaignUpdateTable {
+    entries: Vec<CampaignUpdate>,
+}
+
+pub fn CampaignUpdateTable.new() -> CampaignUpdateTable {
+    CampaignUpdateTable { entries: Vec.new() }
+}
+
+fn title_120(title: str) -> str {
+    if title.len() > 120 {
+        title[..std.text.floor_char_boundary(title, 120)].clone()
+    } else {
+        title.clone()
+    }
+}
+
+pub fn record_update(
+    mut table: CampaignUpdateTable,
+    campaign: str,
+    platform: str,
+    link: str,
+    details: CampaignUpdateDetails,
+) -> CampaignUpdate {
+    let quality_url = if details.quality_check_url.is_empty() {
+        details.join_url.clone()
+    } else {
+        details.quality_check_url.clone()
+    }
+    let entry = CampaignUpdate {
+        campaign: campaign.clone(),
+        title: title_120(details.title),
+        platform: platform.clone(),
+        link: link.clone(),
+        join_url: details.join_url.clone(),
+        quality_check_url: quality_url.clone(),
+        availability: if quality_url.is_empty() { "n/a" } else { "pending_quality_check" },
+        cr_status: if details.join_url.is_empty() { "n/a" } else { "pending" },
+        ts: details.ts.clone(),
+        submitted_ts: "",
+    }
+    table.entries.push(entry.clone())
+    entry
+}
+
+pub fn pending_submits(table: CampaignUpdateTable) -> Vec<CampaignUpdate> {
+    let pending = Vec.new()
+    for i in 0..table.entries.len() {
+        if table.entries[i].cr_status == "pending" {
+            pending.push(table.entries[i].clone())
+        }
+    }
+    pending
+}
+
+pub fn mark_submitted(
+    mut table: CampaignUpdateTable,
+    campaign: str,
+    link: str,
+    submitted_ts: str,
+) -> bool {
+    let changed = false
+    for i in 0..table.entries.len() {
+        if table.entries[i].campaign == campaign
+            && table.entries[i].link == link
+            && table.entries[i].cr_status == "pending" {
+            table.entries[i].cr_status = "submitted"
+            table.entries[i].availability = "submitted"
+            table.entries[i].submitted_ts = submitted_ts.clone()
+            changed = true
+        }
+    }
+    changed
+}
+
+test "campaign updates derive quality and CR status from supplied URLs" {
+    let table = CampaignUpdateTable.new()
+    let entry = record_update(mut table, "Brand", "instagram", "https://example.com/post", CampaignUpdateDetails {
+        title: "Title",
+        join_url: "https://example.com/join",
+        quality_check_url: "",
+        ts: "2026-12-30T00:00:00Z",
+    })
+    assert entry.title == "Title"
+    assert entry.quality_check_url == "https://example.com/join"
+    assert entry.availability == "pending_quality_check"
+    assert entry.cr_status == "pending"
+    assert entry.submitted_ts == ""
+    let no_join = record_update(mut table, "Other", "youtube", "https://example.com/other", CampaignUpdateDetails {
+        title: "Other",
+        join_url: "",
+        quality_check_url: "",
+        ts: "2026-12-30T00:00:00Z",
+    })
+    assert no_join.availability == "n/a"
+    assert no_join.cr_status == "n/a"
+}
+
+test "campaign update titles are bounded and pending entries are selectable" {
+    let table = CampaignUpdateTable.new()
+    let long_title = ""
+    for i in 0..130 {
+        long_title.push("x")
+    }
+    let entry = record_update(mut table, "Brand", "instagram", "https://example.com/post", CampaignUpdateDetails {
+        title: long_title,
+        join_url: "https://example.com/join",
+        quality_check_url: "https://example.com/quality",
+        ts: "2026-12-30T00:00:00Z",
+    })
+    assert entry.title.len() <= 120u64
+    assert entry.quality_check_url == "https://example.com/quality"
+    assert pending_submits(table).len() == 1u64
+}
+
+test "mark submitted changes only matching pending ledger entries" {
+    let table = CampaignUpdateTable.new()
+    record_update(mut table, "Brand", "instagram", "https://example.com/post", CampaignUpdateDetails {
+        title: "Title",
+        join_url: "https://example.com/join",
+        quality_check_url: "",
+        ts: "2026-12-30T00:00:00Z",
+    })
+    record_update(mut table, "Brand", "instagram", "https://example.com/other", CampaignUpdateDetails {
+        title: "Other",
+        join_url: "https://example.com/join",
+        quality_check_url: "",
+        ts: "2026-12-30T00:00:00Z",
+    })
+    assert mark_submitted(mut table, "Brand", "https://example.com/post", "2026-12-30T00:05:00Z")
+    assert table.entries[0].cr_status == "submitted"
+    assert table.entries[0].availability == "submitted"
+    assert table.entries[0].submitted_ts == "2026-12-30T00:05:00Z"
+    assert table.entries[1].cr_status == "pending"
+    assert pending_submits(table).len() == 1u64
+    assert !mark_submitted(mut table, "Brand", "https://example.com/post", "2026-12-30T00:06:00Z")
+}

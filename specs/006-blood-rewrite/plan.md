@@ -51,6 +51,7 @@ blood/
     ├── state_persistence.blood
     ├── router.blood
     ├── alarm.blood
+    ├── campaign_update.blood
     ├── research.blood
     ├── quality.blood
     ├── warmup.blood
