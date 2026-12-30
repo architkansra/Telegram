@@ -1,87 +1,36 @@
 # Freelancing with AI agents
 
-# How I Use AI Agents to Handle 40% of My Freelance Workload Without Losing Clients
+# Freelancing with AI Agents: My Setup and What It Actually Costs
 
-I've been freelancing for seven years. For the first five, I did everything myself—proposals, code, debugging, documentation, client emails, invoicing. Last year I started delegating specific tasks to AI agents. Not "using AI to help." Actually delegating. There's a difference.
+The first proposal my AI agent sent to a client was for a $2,400 website audit. I was sitting at my kitchen table watching the Slack notification arrive, waiting to see if the client would reply thinking a human had written it. They did. We closed the deal two days later.
 
-Here's what that looks like in practice, what broke, and what I'd tell my past self.
+I run a solo freelance business doing technical SEO and website migrations. Before I added an agent to my workflow, I spent roughly ten hours every week just triaging inbound emails, scoping projects, and writing proposals. Most of that time went to inquiries that never turned into paid work. I built an agent to handle the front end of my sales process so I could spend more time on billable client work and less time on admin.
 
-## The Setup That Actually Works
+Here is the exact setup I use, what it costs, and where it still falls short.
 
-I run three agents through a local orchestration layer (LangGraph, self-hosted). Each has a narrow, well-defined job:
+## The workflow
 
-**Agent 1: Proposal Drafter**
-- Input: Client brief + my portfolio CSV + rate card
-- Output: First-pass proposal with scoped deliverables, timeline, and pricing
-- My edit time: 12 minutes average (down from 45)
+My agent lives on a $6-per-month virtual private server running n8n. It connects to my Gmail inbox, a Google Sheet that lists my services and pricing, and Slack. When a new inquiry arrives, this is what happens:
 
-**Agent 2: Code Reviewer**
-- Input: PR diff + project conventions doc + my "common issues" list
-- Output: Annotated review with severity tags
-- Catches: ~60% of the issues I'd find manually, plus some I miss
-- False positive rate: ~15% (I still read every comment)
+1. **Trigger.** n8n watches for new emails in a dedicated Gmail label called `inquiries`.
+2. **Extraction.** The email body and any attachments are sent to an LLM API with a prompt that pulls out the client's budget, timeline, tech stack, and scope of work.
+3. **Qualification.** The agent compares those details against my service sheet. If the request is outside what I do—for example, a request for social media management—it sends a polite decline and stops.
+4. **Pricing.** For valid inquiries, the agent calculates a price range using my base rates plus a complexity multiplier. A standard migration starts at $1,800; enterprise migrations with custom staging environments start at $4,500.
+5. **Drafting.** The agent writes a proposal in Google Docs using a template I created. It includes a cover note, deliverables, timeline, and payment terms (50% upfront, 50% on delivery).
+6. **Review.** The draft lands in a private Slack channel with an approve button. I read it, make changes if needed, and click approve.
+7. **Delivery.** Once approved, the agent sends the proposal from my email address and creates a Trello card with the client details.
 
-**Agent 3: Documentation Maintainer**
-- Input: Merged PRs + existing docs + changelog template
-- Output: Updated README sections, API docs, changelog entries
-- My edit time: 5 minutes per PR (down from 20)
+The whole process takes under ten minutes from inbound email to sent proposal. I used to spend forty-five minutes on that same sequence manually.
 
-None of these are magic. They're prompt chains with memory, tool access, and eval loops I built over six weeks of evenings.
+## Numbers that matter
 
-## The Numbers That Matter
+- **Volume:** I receive between twelve and twenty inbound inquiries per month. The agent now triages about 80% of them without me touching the email.
+- **Time saved:** I went from roughly twelve hours per week on proposals and admin to about four hours per week, mostly just reviewing agent drafts.
+- **API costs:** I spend roughly $35 to $50 per month on LLM tokens, depending on how complex the inquiries are.
+- **Response time:** Clients get a first reply in under ten minutes instead of the six to twelve hours it took when I was managing everything manually.
 
-| Task | Before (hrs/mo) | After (hrs/mo) | Quality Change |
-|------|-----------------|----------------|----------------|
-| Proposals | 8 | 2.5 | Same win rate |
-| Code review | 12 | 4 | Fewer production bugs |
-| Documentation | 6 | 1.5 | More consistent |
-| **Total** | **26** | **8** | — |
+## Pricing strategy with an agent
 
-That's 18 hours back per month. At my rate, that's roughly $4,500 of billable time I can redirect to actual development work—or not work at all.
+I do not let the agent quote a single fixed price. It always sends a range, and I retain final approval before anything goes to a client. This matters because a range protects me if the client's brief is vague. If a client says they need a "website move" but doesn't mention a custom checkout integration, the agent quotes the low end of the range. I review the draft, spot the missing detail, and adjust upward before sending.
 
-## What Broke (And What I Fixed)
-
-**Proposal agent hallucinated a tech stack.** Client asked for Rails. Agent proposed Node because the brief mentioned "JavaScript" once. Fix: Added a "stack confirmation" step where the agent lists detected technologies and asks me to verify before drafting.
-
-**Code reviewer flagged my own patterns as issues.** I use early returns heavily. Agent called them "nested complexity." Fix: Fed it 50 of my PRs as few-shot examples. False positives dropped from 35% to 15%.
-
-**Documentation agent invented API endpoints.** It extrapolated from naming patterns. Fix: Gave it read-only access to the actual OpenAPI spec. Now it only documents what exists.
-
-**The honest limitation:** These agents cannot handle ambiguity. If a client says "make it fast" without metrics, the proposal agent either guesses wrong or stalls. I still do all discovery calls myself. That 30-minute conversation saves 4 hours of back-and-forth later.
-
-## The Stack (Boring On Purpose)
-
-- **Orchestration:** LangGraph (self-hosted on a $20/mo VPS)
-- **Models:** Claude 3.5 Sonnet for reasoning, GPT-4o-mini for classification/extraction
-- **Memory:** SQLite + vector store (Chroma) for project context
-- **Eval:** Custom test harness—50 golden examples per agent, run nightly
-- **Human-in-the-loop:** Simple CLI that pauses for my approval on anything client-facing
-
-Total monthly cost: ~$180 (API + hosting). Payback period: 3 days.
-
-## What I Won't Delegate
-
-- Client relationship management (trust is non-transferable)
-- Architecture decisions (trade-offs require context no agent has)
-- Pricing strategy (market positioning is judgment, not calculation)
-- Hiring/subcontracting (I've tried. Agents can't evaluate soft skills.)
-
-## Starting Small: A 2-Week Plan
-
-If you're curious but overwhelmed, don't build three agents. Build one.
-
-**Week 1:** Pick your most repetitive, well-defined task. For me it was proposals. Write the prompt that produces 80% of what you'd write. Add a verification step. Measure edit time.
-
-**Week 2:** Add memory. Feed it your last 20 examples. Build a tiny eval (5 test cases, pass/fail). Iterate until edit time drops 50%.
-
-That's it. One agent. Two weeks. If it saves you 2 hours a month, build the second.
-
-## The Meta Lesson
-
-The agents didn't make me a better developer. They made me a better *editor*. I spend more time reviewing, directing, and deciding. Less time typing.
-
-The freelancers who thrive aren't the ones who code fastest. They're the ones who decide what's worth coding—and what's worth delegating to a system they trust because they built it, tested it, and know exactly where it fails.
-
----
-
-*Want the prompt templates and eval harness? I've open-sourced the skeleton at [github.com/yourhandle/freelance-agents](https://github.com/yourhandle/freelance-agents)—MIT licensed, no warranty, works on my machine.*
+I also use the agent to follow up. If a proposal sits unread for four days, the agent sends a short check-in email. That single automation has recovered at least
