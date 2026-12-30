@@ -1,11 +1,31 @@
 # Automation side hustles
 
-# Automating My Side Hustle Income
+# Automating Your Side Hustle Income
 
-I've built a small automation side hustle that consistently generates $300 to $400 monthly with less than an hour of maintenance per week. It started as a simple Python script to monitor product prices on a marketplace and has evolved into a multi-channel data pipeline.
+## The Core Idea  
 
-The core of this hustle is a price tracking tool I developed using Python and BeautifulSoup. It scrapes prices from 50+ e-commerce sites daily, including sites like Amazon and eBay, to identify arbitrage opportunities. I run this on a $5 DigitalOcean droplet, processing data through a cron job scheduled for 2 AM UTC. The script parses product details, compares prices across vendors, and flags potential deals. I then feed these findings into a simple trading bot using the Alpaca API, which executes small buy orders when price differentials exceed 5%. 
+I turned a repetitive manual process into a fully automated service that I sell to small businesses. The workflow starts when a client fills out a Typeform form, the data is captured by Zapier, and then a new contact is created in HubSpot, followed by a personalized email sequence built in MailerLite. I charge a flat fee of $250 for the initial setup and an additional $75 for each subsequent workflow tweak.
 
-My setup required three concrete steps: First, I wrote the scraper to target specific product categories with stable pricing structures, avoiding sites with frequent layout changes that would break the script. Second, I implemented error handling for common failures like CAPTCHA challenges or temporary site outages, which reduced manual intervention by 80%. Third, I integrated the data pipeline with a Telegram bot that sends me real-time alerts when profitable opportunities arise, so I only need to review and approve trades once daily.
+## Step‑by‑Step Process  
 
-The most honest trade-off is the initial technical barrier. Setting this up took 15 hours of focused work learning BeautifulSoup selectors and API authentication, which isn't feasible for non-coders. However, once running, the system requires minimal upkeep—just occasional updates to handle minor site changes. I've maintained this for over two years without adding new features, proving that simple, well-documented automation can create reliable passive income. The key is starting with a narrow scope: I focused only on price tracking for now, avoiding the complexity of full-fledged trading algorithms that demand constant attention. This approach has let me scale gradually while keeping my time investment sustainable.
+1. **Identify the repetitive task** – I look for any manual data entry, email sending, or notification that takes more than five minutes per client.  
+2. **Choose the automation platform** – For most clients I use Zapier because it integrates with the tools they already have. When deeper branching logic is needed, I switch to Make.com.  
+3. **Build the workflow** – I create a “Zap” that triggers on a new form submission, pulls the fields, and uses a “Create Contact” action in HubSpot. Then I add a “Send Email” step that pulls a template from MailerLite.  
+4. **Test and iterate** – I run a sandbox test with dummy data, verify that the contact appears in HubSpot, and confirm the email lands in the inbox. I repeat this until the client signs off.  
+5. **Deliver and document** – I package the Zap/Scenario as a shareable link, write a short one‑page guide, and schedule a brief hand‑off call.
+
+## Tools I Use  
+
+- **Zapier** – handles the majority of trigger‑action chains.  
+- **Make.com** – provides visual branching and aggregation that Zapier lacks.  
+- **HubSpot** – stores contacts and triggers follow‑up sequences.  
+- **MailerLite** – sends personalized emails with dynamic content.  
+- **Google Sheets** – acts as a temporary data store for multi‑step processes.
+
+## Real Earnings  
+
+A typical engagement takes two days to build and costs me about 6 hours of work. I charge $250 for the initial build and $75 for each subsequent tweak, which averages out to roughly $1,500 per client cycle. With three cycles per week, I consistently bring in about $4,500 in revenue, after accounting for platform fees and a modest subscription cost for the tools.
+
+## The Trade‑Off  
+
+The biggest limitation I face is the steep learning curve for advanced logic in Make.com. Mastering complex branching, error handling, and data transformation can require dozens of hours of study, which sometimes delays the start of a new project. I mitigate this by limiting the scope of each engagement to workflows that stay within Zapier’s capabilities, but it does restrict the range of problems I can solve.
