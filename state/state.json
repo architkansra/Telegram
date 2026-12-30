@@ -21,13 +21,13 @@
   ],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798600008.3558922,
+    "social": 1798614767.7677324,
     "article": 1798589703.831078,
     "devto": 1798611228.3796687,
     "bluesky": 1798611228.3796687,
     "hashnode": 1798607281.2197168,
-    "mastodon": 1798598878.1442647,
-    "nostr": 1798598878.1442647,
+    "mastodon": 1798615094.7473273,
+    "nostr": 1798615448.8814073,
     "pinterest": 1798604728.0038092,
     "medium": 1798604728.0038092,
     "telegram_channel": 1798607281.2197168,
@@ -47,18 +47,17 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798571533.8341064
   },
-  "last_commit": "517a18c8b784ac7ad442dfe0f06d40b342afb805",
+  "last_commit": "2d66160838e619cfa3eb056d60c69fe903a77ad5",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Google says cutting-edge AI code stolen in Christmas hack - BBC",
-    "until": 1798635631.0669715,
-    "started_by": "hashnode",
+    "topic": "trending tool: alma \u2014 AI agent harness and the GUI client for herdr on macOS, Windows, Linux",
+    "until": 1798637359.0077698,
+    "started_by": "wordpress",
     "used_by": [
-      "hashnode"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
-    "check-if-claude-desktop-s-hidden-device-check-ran-on-your-co": 1798528647.7963703,
     "l-t-s-vyoma-ai-launches-nvidia-backed-ltn-compute-plans-giga": 1798537956.0108874,
     "2026-review-bharat-goes-shopping-for-more-ai-plays-wingman-e": 1798548490.0867572,
     "ai-energy-and-trade-the-three-forces-that-will-shape-india-s": 1798556945.210787,
@@ -104,7 +103,21 @@
     "five-things-i-ve-learned-about-bringing-ai-fluency-to-an-org": 1798596053.652669,
     "google-system-breached-by-hacker-who-stole-ai-model-code-blo": 1798596215.4573503,
     "why-is-everyone-making-the-same-game": 1798603412.31902,
-    "ask-hn-best-short-but-information-dense-books": 1798613459.6731858
+    "ask-hn-best-short-but-information-dense-books": 1798613459.6731858,
+    "google-says-cutting-edge-ai-code-stolen-in-christmas-hack-bb": 1798614831.2012959,
+    "google-says-hackers-stole-code-from-gemini-ai-models-al-jaze": 1798614867.8138285,
+    "spirit-movie-prabhas-sandeep-vanga": 1798614898.1065402,
+    "22k-gold-rate-december-30": 1798615029.3717108,
+    "who-s-at-your-table-come-sit-for-a-while-at-the-third-cup-di": 1798615091.838365,
+    "an-open-source-rust-gpu-driver-in-early-alpha-runs-gemma-4-w": 1798615142.1274679,
+    "ai-agents": 1798615219.4785817,
+    "automation-tips": 1798615307.9441414,
+    "earning-online": 1798615352.1017075,
+    "ai-allegations-against-award-winning-australian-writer-promp": 1798615448.8776648,
+    "my-ai-agent-said-it-cleared-two-queues-it-never-made-the-cal": 1798615516.7512398,
+    "openai-s-researchers-couldn-t-say-what-their-own-ai-agents-d": 1798615596.7821205,
+    "pip-gets-a-toolbelt-a-storybook-guide-to-ai-agent-tools-mcp-": 1798615655.745117,
+    "trending-tool-smooth-a-bar-home-panel-start-and-window-switc": 1798615759.0045524
   },
   "warmup": {
     "last_run": "2026-12-30 07:04",
@@ -143,6 +156,9 @@
     ],
     "telegram_channel": [
       "three-automation-habits"
+    ],
+    "mastodon": [
+      "automation-tips"
     ]
   },
   "content_hashes": {
@@ -243,6 +259,10 @@
     ],
     "nostr": [
       "264b1ea4ad8672a0"
+    ],
+    "mastodon": [
+      "0578dcb17415d547",
+      "dcdc3275bae0312a"
     ]
   },
   "posted_slugs": {
@@ -313,6 +333,9 @@
     ],
     "nostr": [
       "sam-altman-proposes-a-new-federal-agency-says-ai-safety-requ"
+    ],
+    "mastodon": [
+      "automation-tips"
     ]
   },
   "ready_queue": {
@@ -372,34 +395,40 @@
     "date": "2026-12-30",
     "counts": {
       "article": 1,
-      "social": 1,
+      "social": 2,
       "star_subscriptions": 1,
-      "teepublic": 1
+      "teepublic": 1,
+      "mastodon": 1,
+      "nostr": 1
     },
     "posted": {
-      "article": 1
+      "article": 1,
+      "mastodon": 1
     },
     "failed": {},
     "draft": {
       "teepublic": 1
     },
-    "last_link": {},
+    "last_link": {
+      "mastodon": "https://mastodon.social/@Sanchitkansra_1/117874038713008541"
+    },
     "last_result_ts": {
       "article": "2026-12-30T00:15:03Z",
-      "teepublic": "2026-12-30T04:03:45Z"
+      "teepublic": "2026-12-30T04:03:45Z",
+      "mastodon": "2026-12-30T07:18:14Z"
     }
   },
-  "heartbeat": 1798603016.8247423,
+  "heartbeat": 1798614278.017383,
   "pending_reminders": {},
   "retry_after": {
-    "nostr": 1798508342.122836,
     "bluesky": 1798417112.8035438,
     "telegram_channel": 1798257903.694978,
     "hashnode": 1798294955.276434,
     "affiliate_deals": 1798295375.2897444,
     "devto": 1798416692.7976503,
-    "mastodon": 1798536921.4552276,
     "telegraph": 1798578158.181861,
-    "stars_paid_media": 1798600734.1612313
+    "stars_paid_media": 1798600734.1612313,
+    "article": 1798615043.9943693,
+    "wordpress": 1798616123.996962
   }
 }
