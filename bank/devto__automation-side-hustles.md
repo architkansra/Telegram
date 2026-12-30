@@ -1,50 +1,42 @@
 # Automation side hustles
 
-# Automation Side Hustles: A Repeatable Playbook
+# Leveraging Automation for a Passive Income Stream
+====
 
-I started my first automation side hustle with a $19 Zapier plan and a spreadsheet of 400 leads. The client paid me $500 to stop manually copying data from web forms into their CRM. That took me four hours to build and runs without me touching it.
+As a developer, I've always been fascinated by the potential of automation to simplify and optimize our daily lives. When it comes to generating passive income, automation is a game-changer. By automating repetitive tasks, you can free up time to focus on high-leverage activities, such as strategy, creativity, and personal growth. In this article, I'll share my experiences with automation side hustles and provide actionable tips to help you get started.
 
-Since then I have sold small automations to solo founders, agencies, and local service businesses. The work always follows the same shape: find a repetitive manual task, connect two tools the client already pays for, and hand them a system that works without daily attention.
+## My Automation Journey
 
-## The stack I actually use
+My journey into automation side hustles began when I was working full-time as a developer. I wanted to supplement my income and explore alternative ways to earn money. After conducting research, I identified several automation opportunities that aligned with my skills and interests.
 
-I do not build custom software for these clients. I glue existing tools together. My standard stack costs less than $100 per month in total tool fees, and most clients already own at least half of it.
+One of my first experiments was creating a simple script using Python and the `schedule` library to fetch data from a public API. I used this script to fetch and scrape data from a website, which I then sold to clients. Although it wasn't a full-time income, it was a promising start.
 
-- **Make** (formerly Integromat): the main workflow builder. I use it when I need multiple steps, filters, or math between apps. The free tier handles many starter automations; the Core plan covers most client work.
-- **Zapier**: simpler two-step connections when the client wants to edit the workflow themselves later. Easier interface, higher price per task.
-- **Airtable**: lightweight database for storing leads, inventory, or job records. Clients can view and edit it like a spreadsheet.
-- **Google Sheets**: fallback when the client refuses to learn Airtable. Slower at scale, but universally understood.
-- **Python**: only when I need to scrape a site or parse unstructured text that no connector handles. I keep these scripts under 100 lines so they remain maintainable.
+## Automation Ideas for Passive Income
 
-## Three repeatable service models
+Here are some automation ideas for passive income that I've found successful:
 
-I have sold the same three patterns repeatedly. Each one takes under a day to build and sells for a flat project fee plus an optional monthly maintenance retainer.
+1. **Creating and selling digital products**: If you have expertise in a particular area, you can create digital products, such as ebooks, courses, or software, and sell them through an online platform.
+2. **Automated affiliate marketing**: You can use automation tools to promote products and earn commissions. This can be done using platforms like Amazon Associates or Commission Junction.
+3. **Renting out digital assets**: If you have a talent for creating digital content, such as graphics, videos, or audio files, you can rent them out to clients through platforms like Upwork or Freelancer.
+4. **Building and selling an online course**: If you're an expert in a particular area, you can create an online course and sell it through platforms like Udemy or Teachable.
+5. **Creating a mobile app or game**: You can create a mobile app or game that generates revenue through in-app purchases or advertising.
 
-### 1. Lead enrichment and routing
-A web form submission arrives. The automation looks up the company domain, appends company size and industry, scores the lead, and routes it to the right salesperson in the CRM. Slack notifies the owner if the score is above a threshold.
+## Tools and Resources
 
-Tools: Typeform or Tally → Make → Clearbit or Hunter → HubSpot or Pipedrive → Slack.
-Typical project fee: $600–$1,200.
-Optional retainer: $100–$200 per month for monitoring and error fixes.
+To get started with automation side hustles, you'll need a few tools and resources:
 
-### 2. Content cross-posting
-A client publishes a blog post or YouTube video. The automation pulls the title, URL, and thumbnail, then formats platform-specific posts for LinkedIn, X, and a newsletter. The client reviews drafts in Airtable before anything goes live.
+* **Programming languages**: Python, JavaScript, and Ruby are popular choices for automation tasks.
+* **Automation libraries**: The `schedule` library in Python, `node-schedule` in Node.js, and `Ruby`'s `schedule` library are excellent choices for scheduling tasks.
+* **APIs**: APIs like Twitter API, Google Maps API, and Amazon Product Advertising API can be used to fetch data and perform automation tasks.
+* **Online platforms**: Platforms like Upwork, Freelancer, and Fiverr can be used to sell digital products and services.
 
-Tools: RSS feed or YouTube API → Make → Airtable (approval queue) → LinkedIn API, X API, MailerLite.
-Typical project fee: $800–$1,500.
-Optional retainer: $150–$300 per month.
+## Limitation and Trade-off
 
-### 3. Invoice reconciliation
-A client downloads CSVs from their payment processor and bank, then matches them by hand. The automation imports both files, matches transactions by amount and date, flags mismatches, and exports a clean summary.
+One limitation I've found with automation side hustles is the need for ongoing maintenance and updates. If you're not careful, your automation script can become outdated and stop generating income. To mitigate this, I recommend:
 
-Tools: Google Drive or Dropbox → Make → Google Sheets → email summary.
-Typical project fee: $500–$1,000.
-Optional retainer: $75–$150 per month.
+* **Regularly reviewing and updating your automation script**: This will ensure that your script remains relevant and continues to generate income.
+* **Using automation frameworks**: Frameworks like Zapier or IFTTT can help you automate tasks and reduce the need for manual maintenance.
 
-## A concrete build: lead routing
+## Conclusion
 
-Here is the exact sequence I use for a lead enrichment automation:
-
-1. Create a Typeform that captures name, email, company, and website.
-2. Connect Typeform to Make using a webhook trigger.
-3. Add an HTTP module to query Clearbit with the email address. Capture company name, employee count, and industry.
+Automation side hustles offer a promising way to generate passive income. By leveraging automation tools and platforms, you can simplify and optimize your workflow, freeing up time to focus
