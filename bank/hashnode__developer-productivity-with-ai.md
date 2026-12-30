@@ -1,68 +1,73 @@
 # Developer productivity with AI
 
-# How I Actually Use AI to Write Software Faster (Without Wrecking Code Quality)
+# How I Use AI to Increase Engineering Throughput Without Producing Slop
 
-My editor autocompletes roughly 35% of the characters in my pull requests, but typing speed was never the bottleneck in software engineering. The bottleneck has always been context switching, syntax recall, and the mechanical translation of intent into syntax.
+The first month I introduced a generative coding assistant into my daily workflow, my output skyrocketed—and my code review rejection rate doubled. 
 
-Over the past few years of integrating language models into my day-to-day development workflow, I have watched my habits shift. I do not let an assistant design distributed systems or write domain models unprompted, but treating an LLM like an over-caffeinated junior engineer with instant recall of every standard library has made me substantially faster.
+I was writing more lines per hour than ever before, but I was shipping subtle race conditions, off-by-one errors, and architectural drift. I had fallen into the autocomplete trap: accepting low-effort suggestions that looked syntactically correct but fundamentally misunderstood the domain.
 
-Here is the exact framework I use to extract genuine productivity from developer AI tools while keeping technical debt under control.
+Over hundreds of pull requests since then, I treated the tool less like a pair programmer that writes production code for me, and more like an ultra-fast junior engineer who requires precise specifications, strict boundaries, and non-negotiable verification. 
+
+Here is the exact framework I use to get measurable velocity improvements while keeping the codebase maintainable.
 
 ---
 
-## 1. The High-Leverage Tasks
+## 1. The "Spec-First" Scratchpad Pattern
 
-Most developers try to generate entire features with a single prompt, get a broken mess, and decide the tool is useless. The real productivity multiplier lives in discrete, high-context utility tasks.
+Letting a model guess business logic directly inside your active source files is a recipe for hallucinations. It lacks the broader context of your system, your conventions, and your database state.
 
-### Generating Type Definitions and Validation Schemas
-Writing runtime validation schemas is repetitive work. If I have an existing SQL table or JSON payload, writing the corresponding Zod schema or TypeScript interface by hand is a waste of time.
+Instead of writing a prompt inside an empty implementation file, I maintain a temporary markdown file called `task_spec.md` at the root of the workspace. Before writing a line of application logic, I build out a three-part specification:
 
-Instead of writing it manually, I pipe the raw schema or response directly into my editor's inline assistant:
+1. **Context & Types**: The existing interfaces, database schemas, or API response types involved.
+2. **Explicit Constraints**: Performance requirements, libraries allowed (and forbidden), and error handling strategies.
+3. **Edge Cases**: Concrete scenarios that must return explicit errors.
 
-```sql
--- Input: SQL Table
-CREATE TABLE user_profiles (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    account_id UUID NOT NULL REFERENCES accounts(id),
-    display_name VARCHAR(64) NOT NULL,
-    metadata JSONB DEFAULT '{}'::jsonb,
-    is_active BOOLEAN NOT NULL DEFAULT true,
-    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
-);
+### Example Spec Prompt:
+
+```markdown
+Role: Backend TypeScript developer working on our billing service.
+
+Target: Create a function `reconcileUsageRecords(records: UsageRecord[], subscription: Subscription): ReconciliationResult`
+
+Inputs:
+- `records`: List of timestamped events. May contain duplicates.
+- `subscription`: Contains plan tiers, allowances, and billing cycles.
+
+Constraints:
+- Do not import external date libraries; use native `Date`.
+- Time complexity must remain O(N log N) or better.
+- If a record timestamp falls outside the subscription billing cycle, skip it and append its ID to `skippedRecordIds`.
+
+Output required:
+- Pure function implementation only.
+- Strict TypeScript types for any internal helpers.
 ```
 
-**Prompt:**  
-`Convert this SQL table into a Zod schema. Ensure nullable fields match, use strict UUID validation, and infer the TypeScript type.`
-
-The resulting output is 99% correct on the first pass, saving three to five minutes of tedious keystrokes and catching types I might have lazily marked as `any`.
-
-### Writing Deterministic Unit Tests
-Writing tests for pure functions is the highest-ROI application of AI autocomplete. Pure functions have explicit inputs and explicit outputs—ideal constraints for a model.
-
-When I finish writing a parser, a string manipulator, or a math utility, I feed the function into the model and ask for edge cases:
-
-* Null and undefined values
-* Empty collections and zero-length strings
-* Max integer boundaries
-* Ill-formed UTF-8 inputs
-
-The model routinely generates parameterized tests (using tools like `test.each` in Vitest or `pytest.mark.parametrize`) covering edge cases that would have taken me twenty minutes of manual typing to map out.
-
-### Translating Query Dialects and Complex Regex
-Writing a complex regular expression or translating a Postgres query into an equivalent Elasticsearch query used to mean digging through documentation and testing in isolation for an hour. 
-
-Now, I write the plain English requirements:
-> "Write a PCRE regular expression that extracts the domain name from an email address only if it does not belong to a list of disposable domains (.temp, .fake), ignoring subdomains."
-
-I still test the output on Regex101, but the initial draft takes four seconds instead of fifteen minutes.
+By constraining the input parameters and defining what the function *cannot* do, you remove the model's freedom to guess. The resulting code requires minimal structural refactoring.
 
 ---
 
-## 2. The Golden Rule: Inverted Context
+## 2. Test Generation as a Pre-Implementation Filter
 
-The primary reason AI completions fail is lack of context. If you open a blank file and ask for a complete service, the model guesses.
+The highest-leverage application of language models is not writing application code; it is expanding test coverage.
 
-Instead, I work in what I call **Inverted Context**:
+Once my interface is designed, I pass the interface and requirements to the model and ask for a complete suite of unit tests *before* writing the implementation. Because models excel at pattern generation, they are remarkably good at brainstorming combinatorial edge cases humans routinely skip: zero values, empty arrays, null bytes, string overflow, and unexpected timezone offsets.
 
-1. **Write the interfaces and types first.** Define your inputs, outputs, errors, and database contracts yourself. 
-2. **
+My typical loop looks like this:
+
+1. Define the input/output interface.
+2. Ask the model for 8 to 12 unit tests using our existing test runner (e.g., `vitest` or `pytest`).
+3. Prune the generated tests: delete redundant assertions and adjust assertions that misunderstand business logic.
+4. Run the suite (all tests fail).
+5. Write the implementation—partially assisted by the model—until the suite turns green.
+
+This approach flips the hallucination problem on its head. If the model hallucinates an invalid assertion in a test, the test fails loudly during the first run. The cost of identifying a bad test is orders of magnitude lower than finding a subtle bug in production.
+
+---
+
+## 3. The Low-Value, High-Precision Tasks
+
+I avoid using language models for deep architectural decisions or core domain models. Instead, I offload the tasks that require high syntactic precision but low strategic thought:
+
+* **Regex generation with documentation**: Generating a regex pattern that matches specific RFC-compliant email strings or custom log formats, complete with commented explanations for every capture group.
+* **Database migrations and mappers**: Writing the repetitive boilerplate needed to map a 3
