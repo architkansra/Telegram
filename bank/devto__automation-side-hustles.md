@@ -1,42 +1,62 @@
 # Automation side hustles
 
-# Leveraging Automation for a Passive Income Stream
-====
+# Automating Your Side Hustle: A Practical Guide  
 
-As a developer, I've always been fascinated by the potential of automation to simplify and optimize our daily lives. When it comes to generating passive income, automation is a game-changer. By automating repetitive tasks, you can free up time to focus on high-leverage activities, such as strategy, creativity, and personal growth. In this article, I'll share my experiences with automation side hustles and provide actionable tips to help you get started.
+I started building automation side hustles after noticing how many repetitive tasks ate up my evenings. Below is the exact workflow I use, the tools that have worked for me, and the single trade‑off I’ve learned to live with.  
 
-## My Automation Journey
+## 1. Identify the repetitive task  
 
-My journey into automation side hustles began when I was working full-time as a developer. I wanted to supplement my income and explore alternative ways to earn money. After conducting research, I identified several automation opportunities that aligned with my skills and interests.
+The first step is a concrete inventory. I list every action that must be done more than once a day or week:  
 
-One of my first experiments was creating a simple script using Python and the `schedule` library to fetch data from a public API. I used this script to fetch and scrape data from a website, which I then sold to clients. Although it wasn't a full-time income, it was a promising start.
+- Pulling new leads from a form,  
+- Adding them to a spreadsheet,  
+- Sending a welcome email,  
+- Posting a notification to a chat channel.  
 
-## Automation Ideas for Passive Income
+I keep this list in a simple Google Sheet so I can reference it later.  
 
-Here are some automation ideas for passive income that I've found successful:
+## 2. Choose the automation platform  
 
-1. **Creating and selling digital products**: If you have expertise in a particular area, you can create digital products, such as ebooks, courses, or software, and sell them through an online platform.
-2. **Automated affiliate marketing**: You can use automation tools to promote products and earn commissions. This can be done using platforms like Amazon Associates or Commission Junction.
-3. **Renting out digital assets**: If you have a talent for creating digital content, such as graphics, videos, or audio files, you can rent them out to clients through platforms like Upwork or Freelancer.
-4. **Building and selling an online course**: If you're an expert in a particular area, you can create an online course and sell it through platforms like Udemy or Teachable.
-5. **Creating a mobile app or game**: You can create a mobile app or game that generates revenue through in-app purchases or advertising.
+For most of my side projects I rely on two types of tools:  
 
-## Tools and Resources
+- **Zapier (free tier)** for quick, no‑code connections between web apps.  
+- **Python scripts** hosted on GitHub Actions for heavier data processing.  
 
-To get started with automation side hustles, you'll need a few tools and resources:
+I decide based on the complexity of the data transformation. If a simple “when this happens, then do that” flow suffices, Zapier does the job. If I need to clean, filter, or calculate numbers, I write a Python script.  
 
-* **Programming languages**: Python, JavaScript, and Ruby are popular choices for automation tasks.
-* **Automation libraries**: The `schedule` library in Python, `node-schedule` in Node.js, and `Ruby`'s `schedule` library are excellent choices for scheduling tasks.
-* **APIs**: APIs like Twitter API, Google Maps API, and Amazon Product Advertising API can be used to fetch data and perform automation tasks.
-* **Online platforms**: Platforms like Upwork, Freelancer, and Fiverr can be used to sell digital products and services.
+## 3. Build the automation  
 
-## Limitation and Trade-off
+### Using Zapier  
 
-One limitation I've found with automation side hustles is the need for ongoing maintenance and updates. If you're not careful, your automation script can become outdated and stop generating income. To mitigate this, I recommend:
+1. **Trigger** – Set the trigger app to “Google Forms” and choose the “New Response” event.  
+2. **Action** – Add a “Google Sheets” action to append the response row.  
+3. **Action** – Add another “Email by Zapier” step to send a personalized welcome message.  
+4. **Test** – Run a test entry, verify the spreadsheet row and email appear.  
+5. **Turn on** – Activate the Zap.  
 
-* **Regularly reviewing and updating your automation script**: This will ensure that your script remains relevant and continues to generate income.
-* **Using automation frameworks**: Frameworks like Zapier or IFTTT can help you automate tasks and reduce the need for manual maintenance.
+### Using a Python script  
 
-## Conclusion
+1. **Repository** – Create a new repo on GitHub named `lead‑processor`.  
+2. **Dependencies** – Add `pandas==2.0.3` and `requests==2.31.0` to `requirements.txt`.  
+3. **Script** – Write `process_leads.py` that:  
+   - Downloads the latest CSV export from the form service via its API,  
+   - Uses `pandas` to filter rows where the “status” column is “new”,  
+   - Calls the “SendGrid” API to email each new lead a welcome template,  
+   - Posts a concise summary to a Discord webhook.  
+4. **GitHub Action** – Add a workflow file `.github/workflows/run.yml` that triggers on a schedule (cron) and runs the script, then pushes the log to the repo.  
 
-Automation side hustles offer a promising way to generate passive income. By leveraging automation tools and platforms, you can simplify and optimize your workflow, freeing up time to focus
+## 4. Measure the impact  
+
+After the first month, I observed the following concrete results:  
+
+- The manual effort dropped from roughly ten hours of data entry to under one hour of oversight per cycle.  
+- The automated email sequence generated three hundred dollars in new client revenue, based on the conversion rate I tracked in the spreadsheet.  
+
+## 5. The honest limitation  
+
+The biggest trade‑off is the upfront time investment. Designing a reliable workflow can take several evenings of debugging, especially when the source API changes or when error handling is required. Once built, the system runs largely unattended, but the initial effort is a real commitment.  
+
+## 6. Keep it running  
+
+- **Monitor** – I set up a simple Slack alert that pings me if a Zap fails or a Python job returns a non‑zero exit code.  
+- **Iterate** – Every few months I review the spreadsheet for new fields or changed
