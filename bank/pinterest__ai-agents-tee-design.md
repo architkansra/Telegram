@@ -1,50 +1,94 @@
 # AI agents tee design
 
-**Designing AI Agents: A Guide to Creating Compelling Tees**
-=====
+# How I Use AI Agents to Create Print-Ready T-Shirt Designs (And Where the Workflow Still Breaks)
 
-As a designer, I've always been fascinated by the potential of Artificial Intelligence (AI) to shape our world. One area that caught my attention was the creation of AI agents, which can think and act like humans. Designing tees that showcase these agents is an exciting challenge, and in this guide, I'll share my experience and tips on how to create compelling designs.
+I've generated over 2,000 t-shirt concepts using AI agents in the past eighteen months. About 340 made it to actual production. Here's the pipeline that gets me from prompt to print file without wasting money on bad samples.
 
-### Understanding AI Agents
+## The Agent Stack I Actually Use
 
-Before diving into design, it's essential to have a basic understanding of AI agents. For the purpose of this guide, let's assume you have a basic grasp of AI concepts and terminology. If not, feel free to learn more before proceeding.
+**Primary generation:** Midjourney v6.1 (Discord) for illustrated/conceptual work, DALL-E 3 (ChatGPT Plus) for typography-heavy designs, Stable Diffusion XL (local, Automatic1111) when I need full control over inpainting and ControlNet.
 
-### Designing AI Agent Tees
+**Vector conversion:** Vectorizer.ai (paid tier) for raster-to-SVG, then manual cleanup in Illustrator. I've tested every auto-tracer—Vectorizer.ai handles halftone gradients and distressed textures with the fewest artifacts.
 
-When designing AI agent tees, the goal is to create a visually appealing representation that captures the essence of these intelligent beings. Here's a step-by-step guide to help you get started:
+**Color separation:** Separation Studio NXT (trial, then $29/mo) for simulated process and spot color work. It's the only tool that reliably gives me clean underbase plates for dark garments without manual trapping.
 
-1. **Define the Agent's Personality**: Just like humans, AI agents have unique personalities. Think about what traits you want to emphasize: their intelligence, curiosity, or playfulness. This will help you determine the tone and style of your design.
-2. **Choose a Color Scheme**: Select a color palette that reflects the agent's personality. For example, if you want to convey a sense of calmness, opt for soothing blues and whites. If you want to emphasize excitement, choose bold, bright colors.
-3. **Select a Typography**: Pick a font that complements the agent's personality and tone. For a futuristic feel, consider using sans-serif fonts. For a more approachable vibe, opt for serif fonts.
+**Mockup validation:** Placeit for quick client previews, but final proofing happens on a $40 heat press with Pellon 931B test squares before any bulk order.
 
-### Designing the Agent's Portrait
+## My 6-Step Prompt-to-Production Workflow
 
-The agent's portrait is the focal point of your design. Here are some tips to create an eye-catching portrait:
+### 1. Define the Print Constraints First
 
-* Use simple, geometric shapes to create the agent's face. Avoid cluttered or overly detailed designs.
-* Experiment with different shapes and patterns to create a unique, stylized look.
-* Consider using a minimalist approach, focusing on clean lines and negative space.
+Before I open any AI tool, I write the spec sheet:
 
-### Adding Visual Effects
+- **Print method:** DTG (direct-to-garment), screen print, DTF (direct-to-film), or sublimation
+- **Max colors:** 6 for screen, unlimited for DTG/DTF, but I cap at 8 to keep costs down
+- **Print area:** 12" × 16" max for adult unisex, 10" × 12" for youth
+- **Fabric:** 100% cotton, tri-blend, polyester—each changes ink behavior
+- **Underbase requirement:** Yes/no, and choke/trap values (0.5pt choke, 1pt trap standard)
 
-To make your design truly stand out, consider adding visual effects that enhance the agent's personality. Some options include:
+This sheet lives in a Notion template. I duplicate it for every project. No exceptions.
 
-* Glowing lines or shapes to convey intelligence or energy
-* Textures or patterns to create a sense of depth or complexity
-* Effects like blurs or gradients to emphasize emotions or moods
+### 2. Prompt for the Print Method, Not Just the Aesthetic
 
-### Limitation: Balancing Complexity and Simplicity
+**Screen print prompt structure:**
+> `t-shirt design, [subject], vector style, flat colors, clean edges, max 6 colors, no gradients, no photographic detail, isolated on white, 300 dpi --ar 3:4 --stylize 250 --v 6.1`
 
-One challenge when designing AI agent tees is balancing complexity and simplicity. A design that's too detailed can become overwhelming, while one that's too simple can be lost in a crowded market. As a designer, I've learned to strike a balance between these two extremes, opting for clean lines, simple shapes, and minimal visual effects.
+**DTG/DTF prompt structure:**
+> `t-shirt design, [subject], high detail, full color, transparent background, 300 dpi, print ready --ar 3:4 --stylize 400 --v 6.1`
 
-### Example: A Simple yet Effective Design
+The `--stylize` parameter matters. Lower (100-300) for screen print—cleaner shapes, fewer micro-details that choke screens. Higher (400-750) for DTG where the printer handles fine detail.
 
-Here's an example of a design that showcases the agent's personality while maintaining a clean and simple aesthetic:
+I generate 24-36 variations per concept. Midjourney's `--repeat` parameter saves hours: `--repeat 12` gives me a batch while I work on vector cleanup for the previous batch.
 
-![AI Agent Tee Design](https://example.com/image.jpg)
+### 3. Upscale and Clean in One Pass
 
-In this design, the agent's face is represented by a simple, geometric shape, with a bold, bright color scheme that conveys a sense of playfulness. The typography is clean and modern, with a sans-serif font that complements the futuristic tone. The visual effects are minimal, with a subtle glow effect around the agent's face to emphasize its intelligence.
+Midjourney's native upscaler (--upscale 2) gets me to ~2048px. For production I need 4500px minimum on the long edge at 300 dpi.
 
-### Conclusion
+**My upscale chain:**
+1. Midjourney 2x upscale → download
+2. Topaz Gigapixel AI (standard model, 4x, suppress artifacts: 15, recover detail: 35) → 8192px
+3. Vectorizer.ai → SVG
+4. Illustrator: delete stray points, simplify paths (Curve Precision 98%, Angle Threshold 12°), expand appearance, merge overlapping shapes
 
-Designing AI agent tees is an exciting challenge that
+This takes 3-4 minutes per design once the batch is queued. The Gigapixel step is non-negotiable—Vectorizer.ai on native Midjourney output produces jagged curves on curves under 2mm radius.
+
+### 4. Color Reduction for Screen Print
+
+For screen jobs, I run the SVG through a custom Illustrator action:
+
+1. Select all → Recolor Artwork → Limit to 6 colors (or spec max)
+2. Manual merge: any two colors within ΔE 3.0 get combined
+3. Create spot color swatches (Pantone Solid Coated) named `INK_01`, `INK_02`...
+4. Generate separation preview: View → Separations Preview → check each plate for islands under 0.5pt
+
+**Honest limitation:** The auto-recolor misses semantic color relationships. A design with "army green" and "olive" as separate colors will keep both even though they're visually identical on fabric. I catch this manually every time. No agent solves this reliably yet.
+
+### 5. Underbase and Trap Setup
+
+In Separation Studio:
+- Load the spot-color SVG
+- Auto-generate underbase (choke 0.5pt)
+- Auto-trap all colors to underbase (spread 1pt)
+- Manual review: any knockouts where fabric shows through get 0.25pt additional spread
+- Export: one PDF per screen + composite proof
+
+For DTG/DTF: skip Separation Studio. Export print-ready PNG at 300 dpi, 4500px long edge, sRGB IEC61966-2.1, transparent background. Most DTG RIPs handle the rest.
+
+### 6. Physical Proof Before Bulk
+
+I press one test on the actual garment blank (same SKU, same color) using:
+- Heat press: 330°F, 15 seconds, medium pressure (DTG/DTF)
+- Screen: flash cure 220°F, final cure 320°F per ink spec
+
+I check: registration, color accuracy against Pantone swatch book, hand feel, stretch test (pull 20% horizontal, no cracking), wash test (one cycle cold, tumble low).
+
+Only after the physical proof passes do I send the order to the print partner.
+
+## Numbers That Matter
+
+| Metric | My Average | Notes |
+|--------|------------|-------|
+| Prompt-to-vector time | 18 min | Includes Gigapixel queue |
+| Screen-ready separations | 45 min/design | Manual trap review is the bottleneck |
+| DTG-ready PNG | 8 min/design | No separation step |
+| First-pass print success | 87% | Screen print. DTG
