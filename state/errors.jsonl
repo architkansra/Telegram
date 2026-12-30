@@ -1,7 +1,3 @@
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (7-mFsGm1uvQ): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-29T06:36:32Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (QMm2aqdsrOU): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-29T06:36:37Z"}
-{"type": "error", "work": "brain", "detail": "pollinations: HTTP 402", "heal": "", "ts": "2026-12-29T06:42:11Z"}
-{"type": "error", "work": "brain", "detail": "github_models: JSONDecodeError", "heal": "", "ts": "2026-12-29T06:42:11Z"}
 {"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-29T06:55:12Z"}
 {"type": "error", "work": "brain", "detail": "nim: HTTP 404", "heal": "", "ts": "2026-12-29T06:55:12Z"}
 {"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-29T06:55:12Z"}
@@ -398,3 +394,7 @@
 {"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-30T07:40:50Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-30T07:40:51Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Google says hackers stole code from Gemini AI models - Al Ja) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-30T07:55:31Z"}
+{"type": "error", "work": "brain", "detail": "gonka: HTTP 403", "heal": "", "ts": "2026-12-30T08:02:52Z"}
+{"type": "error", "work": "brain", "detail": "dream: HTTP 404", "heal": "", "ts": "2026-12-30T08:02:53Z"}
+{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: AI allegations against award-winning Australian writer promp) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-30T08:03:34Z"}
+{"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-30T08:05:34Z"}
