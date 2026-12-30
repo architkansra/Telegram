@@ -1,54 +1,77 @@
 # Automation side hustles
 
-# Automating Your Side Hustle
+# How I Turned Repetitive Tasks Into a Four-Figure Monthly Side Hustle
 
-I discovered that a handful of simple automations can turn a modest side project into a steady stream of extra income. Below is the exact workflow I use to run a niche affiliate site that earns commissions without daily manual effort.
+When I first automated my own expense reports, I saved roughly six hours a week. A friend saw the result and asked how I did it. That conversation became my first paid automation job, and eventually a side hustle that reliably clears four figures a month. The work is not glamorous, but it is remarkably consistent: small businesses and solo founders have endless repetitive tasks and almost no time to fix them.
 
-## Identify the repetitive task  
-The core of my side hustle is publishing product reviews that contain affiliate links. Each week I need to:
-- Find the latest price and availability for a set of 20 products.
-- Write a short review that includes the current price.
-- Update the article with the new data.
+Here is the playbook I wish I had when I started.
 
-Doing this manually takes several hours each week.  
+## What the Hustle Actually Looks Like
 
-## Build the data‑scraping script  
-I wrote a Python script that:
-- Uses the `requests` library to call a product‑information API.
-- Parses JSON to extract price and stock status.
-- Writes the values to a CSV file named `product_data.csv`.
+An automation side hustle is simple in concept: you observe a manual process, build a system that does it without human effort, and charge for the time saved. In practice, the deliverable is usually one of three things:
 
-The script runs in under two minutes on my laptop. I schedule it with a simple cron job that triggers at midnight, ensuring fresh data is always available.
+- A workflow connecting existing tools (form to spreadsheet to email to CRM)
+- A script that cleans, transforms, or moves data on a schedule
+- A lightweight internal tool that replaces a spreadsheet someone updates by hand every day
 
-## Automate the content update  
-The article is a Markdown file stored in a GitHub repository. I added a second Python script that:
-- Reads `product_data.csv`.
-- Locates the placeholder comment `<!-- PRICE PLACEHOLDER -->` in each article file.
-- Replaces the comment with the latest price using string substitution.
-- Commits the changes and pushes them back to GitHub.
+You are rarely building software from scratch. You are gluing together things that already exist.
 
-The script runs automatically after the data‑scraping step, so the article is updated without any manual editing.
+## The Tools I Actually Use
 
-## Publish and earn  
-Once the article is updated, the affiliate network automatically records clicks and commissions. I monitor earnings through the affiliate dashboard, which shows a steady increase as the content stays current.
+I keep the stack boring on purpose. Fancy tools impress no one if they break at 2 a.m.
 
-## Tools and numbers  
-- **Python 3.11** with `requests` and `pandas`.
-- **GitHub Actions** for continuous integration (optional, but useful for testing).
-- **Zapier** to send a Slack notification when a new article is published.
-- **Initial setup cost:** 12 hours of work.
-- **Monthly earnings:** $250–$400 after the first month, depending on traffic.
+- **Make (formerly Integromat)** for visual workflows. Faster than Zapier for complex branching, and cheaper at volume.
+- **n8n** when a client wants self-hosting or data kept in-house.
+- **Zapier** only when the client already pays for it and wants to own the account.
+- **Python with pandas and requests** for data transformation and anything API-heavy.
+- **Google Sheets and Airtable** as the database layer for small clients.
+- **Cron + a cheap VPS** for scheduled jobs that do not need a visual editor.
 
-## One honest limitation  
-The biggest trade‑off is the upfront time investment. Building the first automation pipeline took about 12 hours, which delayed the first commission by a week. Once the system is in place, maintenance is minimal, but any change to the API or the website layout requires a quick script update.
+Make handles about seventy percent of my projects. Python handles the rest.
 
-## Scaling the idea  
-If you have a different side hustle, you can adapt the same pattern:
-1. Identify a repetitive manual step.
-2. Write a script that fetches or processes the needed data.
-3. Automate the insertion or update of the relevant file or platform.
-4. Set a trigger (cron, Zapier, Make) to run the script on a schedule.
+## How I Find Clients
 
-The key is to keep the workflow simple enough that the time spent building it is recouped within a few months.
+I do not run ads. I ask one question in communities where operators hang out: "What is the task you do every week that you wish would just do itself?" The answers are predictable and valuable.
 
-By automating the data collection and content update, I free up hours each week to focus on outreach and content promotion, which directly boosts earnings. The process is repeatable, requires only a few inexpensive tools, and can be launched with minimal upfront cost.
+Common requests I have fulfilled:
+
+- Lead intake from a form, routed to Slack, logged to a sheet, and emailed to the right person based on territory
+- Invoice reminders triggered by due dates
+- Daily scraping of competitor pricing into a dashboard
+- Onboarding checklists generated when a new hire is added to a spreadsheet
+
+The pattern is always the same: someone is copying data between two systems and calling it work.
+
+## A Concrete Build and Its Price
+
+A realistic example: a small agency wanted every new lead from their contact form to create a CRM record, notify the assigned salesperson in Slack, and send a personalized follow-up email. I built it in Make in about four hours, including testing and documentation. I charged $350 for the build plus $60 per month for monitoring and small changes. It saves them roughly ten hours a week.
+
+Pricing I have settled on over time:
+
+- Simple two-step workflow: $100 to $200
+- Multi-branch workflow with conditions and error handling: $300 to $600
+- Custom Python job with a scheduled run: $500 to $1,200
+- Monthly retainer for monitoring and tweaks: $50 to $200
+
+I charge more for workflows that touch money or customer data, because the downside of a silent failure is higher.
+
+## The Part That Actually Makes Money
+
+The build is not the business. The retainer is. Clients will happily pay $80 a month so that someone else notices when a webhook stops firing. I learned this the hard way after delivering a beautiful workflow, walking away, and getting a panicked email three weeks later because a field name changed upstream and every new lead silently vanished.
+
+Now every paid build includes a short maintenance agreement. It is honest, it is cheap, and it is where most of my recurring revenue comes from.
+
+## The Honest Limitation
+
+Here is the trade-off nobody advertises: you become the on-call person for other people's broken processes. When an API changes, when a password expires, when a client renames a column in their sheet, the workflow stops and you get the message. If you price only for the build, you will resent the work. If you price for ownership, you will sleep fine.
+
+I now refuse projects where the client will not agree to a maintenance plan or at least a documented handover with a clear boundary on what I support. That single rule removed most of the stress from the hustle.
+
+## Starting This Weekend
+
+If you want to test the waters without quitting anything:
+
+1. Pick one repetitive task in your own life and automate it end to end.
+2. Write down the hours it saves and the tools involved.
+3. Post that result, with permission, in a community where your target clients spend time.
+4. Offer to replicate it for
