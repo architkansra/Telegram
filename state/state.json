@@ -50,13 +50,11 @@
   "last_commit": "edb1572f080ce3f5da589023e9f10aa8b3e9bc9b",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Ask HN: Best short but information dense books?",
+    "topic": "Equities end lower as AI worries, rising yields stir caution - Reuters",
     "until": 0,
     "started_by": "telegraph",
     "used_by": [
-      "telegraph",
-      "devto",
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -110,7 +108,8 @@
     "passive-income-systems": 1798591918.304548,
     "five-things-i-ve-learned-about-bringing-ai-fluency-to-an-org": 1798596053.652669,
     "google-system-breached-by-hacker-who-stole-ai-model-code-blo": 1798596215.4573503,
-    "ask-hn-best-short-but-information-dense-books": 1798598174.7347548
+    "ask-hn-best-short-but-information-dense-books": 1798598174.7347548,
+    "equities-end-lower-as-ai-worries-rising-yields-stir-caution-": 1798598597.5872126
   },
   "warmup": {
     "last_run": "2026-12-30 02:09",
