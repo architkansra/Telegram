@@ -1,14 +1,3 @@
-{"type": "error", "work": "social", "detail": "3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: The Mind of a DeepSeek Engineer", "heal": "agle cycle me fresh topic + fresh draft auto-try hoga", "ts": "2026-12-29T05:36:55Z"}
-{"type": "error", "work": "brain", "detail": "pollinations: HTTP 413", "heal": "", "ts": "2026-12-29T06:02:39Z"}
-{"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-29T06:04:10Z"}
-{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: AI Stocks Recover From Early Selling Pressure: How Nvidia, B) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-29T06:05:19Z"}
-{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: HCLTech AI Labs: Over 500 global enterprises seek support to) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-29T06:34:01Z"}
-{"type": "error", "work": "brain", "detail": "gonka: HTTP 403", "heal": "", "ts": "2026-12-29T06:34:02Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (tQIrUmQK6Rw): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-29T06:36:14Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (IoX-yuM54BA): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-29T06:36:18Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (uPWrFOYmlqQ): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-29T06:36:26Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (cxrLRbkOwKs): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-29T06:36:27Z"}
-{"type": "error", "work": "brain", "detail": "dream: HTTP 404", "heal": "", "ts": "2026-12-29T06:36:29Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (ppMCFLf678Y): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-29T06:36:31Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (7-mFsGm1uvQ): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-29T06:36:32Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (QMm2aqdsrOU): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-29T06:36:37Z"}
@@ -398,3 +387,14 @@
 {"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-30T07:27:36Z"}
 {"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: trending tool: smooth — A bar, home panel, Start and window ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-30T07:29:19Z"}
 {"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-30T07:29:39Z"}
+{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-30T07:40:46Z"}
+{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-30T07:40:46Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-30T07:40:47Z"}
+{"type": "error", "work": "brain", "detail": "sarvam: HTTP 402", "heal": "", "ts": "2026-12-30T07:40:47Z"}
+{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-30T07:40:48Z"}
+{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-30T07:40:49Z"}
+{"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-30T07:40:49Z"}
+{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-30T07:40:49Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-30T07:40:50Z"}
+{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-30T07:40:50Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-30T07:40:51Z"}
