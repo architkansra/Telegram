@@ -49,7 +49,7 @@
     "telegram_channel": 1798666137.3620954,
     "affiliate_deals": 1798666137.3620954,
     "telegraph": 1798671012.1643238,
-    "stars_paid_media": 1798648149.2928455,
+    "stars_paid_media": 1798671012.1643238,
     "wordpress": 1798615865.0909455,
     "buttondown": 1798615865.0909455,
     "star_subscriptions": 1798603412.321885,
@@ -66,11 +66,12 @@
   "last_commit": "f18fecd658eea69083f9d2f7490a283d43b24747",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "changelog-bot v1.0.0 Is Here!! \ud83c\udf89\ud83e\udd16 [opensource]",
-    "until": 1798692492.123329,
-    "started_by": "wordpress",
+    "topic": "SpaceX used Anthropic AI to train Grok",
+    "until": 0,
+    "started_by": "telegraph",
     "used_by": [
-      "wordpress"
+      "telegraph",
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -117,15 +118,13 @@
     "think-2026-was-chaotic-for-ai-just-wait-time-magazine": 1798668175.2161713,
     "how-llms-work-an-intuitive-and-visual-guide": 1798669438.735996,
     "i-d-like-to-speak-to-a-human-in-california-that-will-soon-be": 1798669485.9570198,
-    "spacex-used-anthropic-ai-to-train-grok": 1798669813.5610764,
-    "what-happened-to-ai-that-made-it-so-good-at-math-this-year-s": 1798670495.2006922,
-    "a-list-of-websites-that-are-closed-for-the-holidays": 1798670821.3004308
+    "spacex-used-anthropic-ai-to-train-grok": 1798669813.5610764
   },
   "warmup": {
-    "last_run": "2026-12-30 22:49",
-    "spent": 16,
-    "queue_posts": 8,
-    "bank_posts": 5
+    "last_run": "2026-12-30 22:20",
+    "spent": 3,
+    "queue_posts": 2,
+    "bank_posts": 0
   },
   "posting_pause": false,
   "initial_fill_done": true,
