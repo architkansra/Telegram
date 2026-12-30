@@ -2,73 +2,69 @@
 
 # How I Cut My Coding Time in Half Without Losing Code Quality
 
-I used to spend six hours on a feature that now takes me two and a half. The difference isn't typing speed—it's knowing exactly where AI helps and where it actively hurts.
+I used to spend six hours on a feature that now takes me two and a half. The difference isn't typing speed—it's knowing exactly where AI saves time and where it creates more work than it solves.
 
 ## The Setup That Actually Works
 
-I use Cursor as my daily driver with Claude 3.5 Sonnet as the default model. For architectural decisions, I switch to GPT-4o in a separate chat window. My rule: never more than two models active at once. Context switching between three or more LLMs destroys more time than it saves.
+I run Cursor as my daily driver with Claude 3.5 Sonnet as the primary model. For context-heavy refactoring, I switch to GPT-4o. I keep a local Ollama instance running CodeLlama-34B for offline work and sensitive codebases.
 
-My `.cursorrules` file is 147 lines. The most important section:
+My `.cursorrules` file is 200 lines. It encodes our team conventions: TypeScript strict mode, Zod for validation, React Query for server state, testing with Vitest and React Testing Library. Every AI suggestion passes through this filter.
 
-```
-- Never generate tests without me asking
-- Always show the diff before applying
-- Prefer explicit types over inference
-- Flag any new dependency with "DEPENDENCY:" prefix
-```
+## Where the Time Goes
 
-This prevents the "AI adds three npm packages you didn't need" problem that cost me a debugging afternoon last month.
+**Boilerplate elimination: 40% time savings**
 
-## Where AI Saves Me Hours
+Creating a new API endpoint used to take 45 minutes: route definition, Zod schema, service layer, repository pattern, error handling, tests, OpenAPI docs. Now I write a three-line comment describing the endpoint and hit Tab. The first pass is 80% complete. I spend 8 minutes reviewing and fixing the inevitable off-by-one errors in the validation logic.
 
-**Boilerplate elimination.** I type `// TODO: create user service with CRUD, validation, and error handling` and get 80 lines of structured code. I still review every line, but the skeleton is done in seconds instead of twenty minutes.
+**Test generation: 60% time savings**
 
-**Regex and parsing logic.** Give me a sample input and expected output, and I'll write the parser in thirty seconds. Doing it manually takes me ten minutes with edge case testing.
+I feed the AI a component and ask for "happy path, edge cases, and error boundary tests." It produces 150 lines of Vitest code in 30 seconds. I delete the 30% that tests implementation details instead of behavior, add two missing error scenarios the AI missed, and commit. What took two hours now takes 45 minutes.
 
-**Refactoring across files.** "Extract the authentication logic from these three controllers into a middleware" — Cursor handles the multi-file edit correctly about 85% of the time. The 15% failure rate is why I always review diffs.
+**Refactoring large files: 50% time savings**
 
-**Documentation generation.** I feed it a complex function and get decent JSDoc with examples. Not perfect, but 70% there. I fix the rest.
+A 2,000-line legacy service class needed splitting into domain services. I pasted the file, described the target architecture, and got a reasonable first cut. The AI created circular dependencies in three places and missed a transaction boundary. Fixing those took longer than writing from scratch would have for a junior dev, but for me it was a 3-hour job instead of 6.
 
-## Where AI Costs Me Time
+## The Workflow That Sticks
 
-**Complex business logic.** I spent forty minutes watching Cursor hallucinate a pricing calculation with tiered discounts, volume breaks, and regional adjustments. Deleted it all. Wrote it myself in twelve minutes. The model doesn't understand your domain. It predicts tokens.
+**Morning: Context loading (15 minutes)**
 
-**Debugging unfamiliar codebases.** AI suggests fixes for code it didn't write and doesn't fully comprehend. I've learned to use it only for "explain this stack trace" or "what does this function do?" — never "fix this bug."
+I open the PR I'm working on, paste the relevant files into a new Cursor chat, and write a one-paragraph spec. "Add pagination to the user search endpoint. Cursor-based, max 50 per page, sort by created_at desc. Return total count in header." This context stays active all day.
 
-**Test generation for edge cases.** It writes happy-path tests beautifully. The boundary conditions, race conditions, and failure modes? Those require human thinking. I write those myself.
+**Implementation loop (2-3 hours)**
 
-## My Actual Workflow
+I work in 25-minute blocks. Write spec → generate → review → test → commit. The review step is non-negotiable. I've caught SQL injection vulnerabilities, missing authorization checks, and N+1 queries that the AI introduced confidently.
 
-1. **Plan in markdown first.** I write a `PLAN.md` with acceptance criteria, data models, and API contracts. Five to fifteen minutes. This forces clarity before any code exists.
+**Afternoon: Integration and cleanup (1 hour)**
 
-2. **Feed the plan to AI.** "Implement this plan. Follow the cursorrules. Stop and ask before adding dependencies."
-
-3. **Review every diff.** Cursor shows changes in a side-by-side view. I accept, modify, or reject each hunk. This takes 3-8 minutes per feature.
-
-4. **Run tests manually.** AI doesn't run my test suite. I do. If tests fail, I paste the error back with context.
-
-5. **Refactor in a second pass.** First pass makes it work. Second pass makes it clean. AI helps with the second pass—renaming, extracting, simplifying—because the logic is already verified.
-
-## The Numbers
-
-| Task | Before AI | After AI | Time Saved |
-|------|-----------|----------|------------|
-| CRUD service + tests | 45 min | 12 min | 73% |
-| Regex/parsing | 10 min | 0.5 min | 95% |
-| Multi-file refactor | 30 min | 8 min | 73% |
-| Complex business logic | 60 min | 55 min* | -8% |
-| Debugging unknown code | 40 min | 45 min* | -12% |
-
-*Negative savings = AI slowed me down. I don't use it for these anymore.
+Run the full test suite. Fix the three integration failures caused by AI-generated mocks that don't match real database behavior. Update the OpenAPI spec if the AI drifted from the contract.
 
 ## The Honest Trade-off
 
-**You lose deep code familiarity.** When AI writes the first draft, you don't build the same mental model as writing it yourself. Six months later, debugging that module takes longer because you didn't wrestle with every decision.
+**Debugging AI-generated code takes a different mental model.**
 
-I mitigate this by rewriting critical paths myself—authentication, payment processing, data integrity logic. The rest? I'll take the speed and accept the shallower ownership.
+When I write code myself, I hold the execution path in my head. When AI writes it, I have to reconstruct the logic from the output. For familiar patterns—CRUD endpoints, form components, data fetching hooks—this is fast. For novel algorithms or complex state machines, I spend 2x longer understanding the AI's approach than I would writing my own.
 
-## What I'd Tell My Past Self
+I learned this the hard way on a WebSocket reconnection handler. The AI produced elegant-looking exponential backoff with jitter. It took me four hours to trace a race condition where rapid connect/disconnect cycles leaked event listeners. Writing it myself would have taken two hours with zero leaks.
 
-Start with a strict `.cursorrules` file. Treat AI like a junior developer who types fast but needs constant supervision. Never let it make architectural decisions. And for the love of maintainability, **read the diff before you accept it.**
+**Rule of thumb:** If I can't explain the algorithm to a junior dev in two sentences, I write it myself.
 
-The productivity gain is real. But it comes from discipline, not magic.
+## Tools I Actually Pay For
+
+- **Cursor Pro** ($20/month) — the tab completion alone justifies this
+- **GitHub Copilot** ($10/month) — better for inline suggestions in VS Code when I'm not in Cursor
+- **Raycast AI** ($8/month) — quick questions without leaving the keyboard
+
+Total: $38/month. My employer covers it. If they didn't, I'd keep Cursor and drop the other two.
+
+## What I Stopped Doing
+
+- Writing JSDoc comments (AI generates accurate ones from function signatures)
+- Manually creating migration files (AI reads the schema diff and writes safe migrations)
+- Hand-rolling API clients (Orval generates typed clients from OpenAPI specs)
+- Formatting PR descriptions (AI summarizes commits into conventional changelog format)
+
+## The Metric That Matters
+
+My PR cycle time dropped from 3.2 days to 1.8 days. Code review feedback shifted from "missing error handling" and "add tests" to "consider extracting this logic" and "this variable name is unclear." The baseline quality floor rose. The ceiling—architectural decisions, domain modeling, performance optimization—still requires me.
+
+AI didn't make me a better engineer. It removed the drudgery so I can focus on the parts that actually require engineering judgment.
