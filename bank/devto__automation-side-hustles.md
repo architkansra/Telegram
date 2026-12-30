@@ -1,84 +1,42 @@
 # Automation side hustles
 
-# The Side Hustle That Pays Me Monthly: Building One Automation at a Time
+# Leveraging Automation for a Passive Income Stream
+====
 
-I build small automations for people who are drowning in manual work, and I charge for it. Not as an agency, not with a team — just me, a laptop, and a handful of tools I've gotten fast with over the years. This is the part that surprised me: most of my income doesn't come from the initial build. It comes from the monthly retainer clients pay to keep the thing running.
+As a developer, I've always been fascinated by the potential of automation to simplify and optimize our daily lives. When it comes to generating passive income, automation is a game-changer. By automating repetitive tasks, you can free up time to focus on high-leverage activities, such as strategy, creativity, and personal growth. In this article, I'll share my experiences with automation side hustles and provide actionable tips to help you get started.
 
-Here's how I actually do it, what I charge, and where it's fallen apart.
+## My Automation Journey
 
-## What I Actually Sell
+My journey into automation side hustles began when I was working full-time as a developer. I wanted to supplement my income and explore alternative ways to earn money. After conducting research, I identified several automation opportunities that aligned with my skills and interests.
 
-The pitch is simple: "I'll automate the boring part of your week." That's it. No "digital transformation," no "AI-powered solutions." I find one repetitive task, remove it, and hand back hours.
+One of my first experiments was creating a simple script using Python and the `schedule` library to fetch data from a public API. I used this script to fetch and scrape data from a website, which I then sold to clients. Although it wasn't a full-time income, it was a promising start.
 
-Common ones that have worked for me:
+## Automation Ideas for Passive Income
 
-- **Lead routing**: form submission → CRM entry → Slack ping → email autoresponder, wired together in Make or n8n
-- **Invoice chasing**: parse incoming invoices from email, log to a sheet, send reminders at day 7 and day 14, escalate at day 30
-- **Report generation**: pull data from three sources (API + database + spreadsheet), format a PDF, email it to stakeholders every Monday
-- **Onboarding sequences**: new hire added to a sheet → create accounts, send welcome email, schedule 30/60/90 check-in calendar invites
+Here are some automation ideas for passive income that I've found successful:
 
-Notice none of these are glamorous. That's the point. Glamorous automations get built once and forgotten. Unglamorous ones run daily and break in interesting ways, which is where the retainer comes from.
+1. **Creating and selling digital products**: If you have expertise in a particular area, you can create digital products, such as ebooks, courses, or software, and sell them through an online platform.
+2. **Automated affiliate marketing**: You can use automation tools to promote products and earn commissions. This can be done using platforms like Amazon Associates or Commission Junction.
+3. **Renting out digital assets**: If you have a talent for creating digital content, such as graphics, videos, or audio files, you can rent them out to clients through platforms like Upwork or Freelancer.
+4. **Building and selling an online course**: If you're an expert in a particular area, you can create an online course and sell it through platforms like Udemy or Teachable.
+5. **Creating a mobile app or game**: You can create a mobile app or game that generates revenue through in-app purchases or advertising.
 
-## My Tool Stack
+## Tools and Resources
 
-I've tried to keep this boring on purpose:
+To get started with automation side hustles, you'll need a few tools and resources:
 
-- **n8n** (self-hosted on a $6/month VPS) for anything touching client data I shouldn't route through third parties
-- **Make** for clients who want a visual editor they can peek at without panicking
-- **Zapier** only when a client already has a Zapier account and refuses to switch — I charge a 15% premium for the headache
-- **Airtable** as the lightweight database for 80% of clients
-- **Google Sheets** when the client's entire company already lives in it and I'd be fighting culture to move them
-- **Puppeteer/Playwright** for the occasional "there's no API, so I'm scraping it" job, which I scope very carefully
+* **Programming languages**: Python, JavaScript, and Ruby are popular choices for automation tasks.
+* **Automation libraries**: The `schedule` library in Python, `node-schedule` in Node.js, and `Ruby`'s `schedule` library are excellent choices for scheduling tasks.
+* **APIs**: APIs like Twitter API, Google Maps API, and Amazon Product Advertising API can be used to fetch data and perform automation tasks.
+* **Online platforms**: Platforms like Upwork, Freelancer, and Fiverr can be used to sell digital products and services.
 
-I keep a folder of reusable modules: a Slack notifier, an error handler that posts to a Discord webhook, a rate-limit wrapper, a retry-with-backoff helper. Each new build starts at maybe 40% done because of these.
+## Limitation and Trade-off
 
-## Pricing That Actually Works
+One limitation I've found with automation side hustles is the need for ongoing maintenance and updates. If you're not careful, your automation script can become outdated and stop generating income. To mitigate this, I recommend:
 
-I started at $200 per automation. That was a mistake. Too cheap to care about, too cheap to maintain, and clients treated them as disposable.
+* **Regularly reviewing and updating your automation script**: This will ensure that your script remains relevant and continues to generate income.
+* **Using automation frameworks**: Frameworks like Zapier or IFTTT can help you automate tasks and reduce the need for manual maintenance.
 
-Current structure:
+## Conclusion
 
-- **Discovery + design**: $400 flat, credited toward the build if they proceed
-- **Build**: $800–$2,500 depending on integrations and edge cases
-- **Monthly retainer**: $75–$200/month for monitoring, fixing, and small changes
-
-The retainer is the real business. A client paying $120/month for three years is $4,320 — far more than the original build. I have 14 retainer clients right now. Do the math and you'll see why I stopped chasing new builds as my primary focus.
-
-I charge retainers by *complexity of the automation*, not by hours. A simple email router is $75. A five-step pipeline touching a payment system is $200. Clients understand this because they can map it to "how much would it hurt if this broke."
-
-## How I Find Clients
-
-Not cold outreach. I've tried it. It converts terribly for this kind of work because trust matters enormously when you're about to be inside someone's business systems.
-
-What works:
-
-1. **I automate something for myself first, then show it.** A workflow that takes my own messy inbox and turns it into a tidy daily digest. I show the before/after. People who have the same problem reach out.
-2. **Referrals from existing clients**, which only started flowing once I'd done 5–6 good builds. Word of mouth in small business communities is strong; I now get 2–3 inbound leads a month I didn't solicit.
-3. **Answering questions in communities** where operators hang out. Not pitching — actually answering. "Here's how I'd wire that up" with a screenshot. Half the time they ask if I'd do it for them.
-
-I keep a simple spreadsheet of every person who's ever expressed interest, with a "last touched" column. I follow up every 90 days with something useful — a template, a teardown of a workflow I built, a freebie. No pressure.
-
-## The Honest Part: What Breaks
-
-Here's the trade-off nobody mentions in the "passive income automation" content: **automations break, and you are the person who gets the call.**
-
-APIs change. A vendor updates their auth flow. A client renames a column in their spreadsheet and the whole pipeline silently stops. A rate limit you didn't anticipate bites you at 2am on a Tuesday.
-
-I now build with these guardrails by default:
-
-- **Dead-letter logging**: every failed run writes to a sheet with the payload and the error, so I can replay it
-- **Idempotency**: rerunning a step twice shouldn't create duplicate records. I use unique keys everywhere, usually a hash of the source record ID + date
-- **Alerting on silence**: if an automation that should run daily hasn't fired in 26 hours, I get pinged. Silence is worse than noise because nobody notices until the client does
-- **Graceful degradation**: if the CRM is down, the lead goes to a fallback inbox with a clear subject line, not into the void
-
-Even with all of this, I spend roughly 4–6 hours a week maintaining existing client automations. That's the cost of the retainer model. If I tried to do this with 30 clients I'd be underwater.
-
-## The Ceiling I Hit
-
-At around 12 retainer clients I realized I was the bottleneck. Each client's setup lived in my head. Onboarding a new client took 2–3 weeks. Offboarding or handing off to someone else was nearly impossible because nothing was documented.
-
-I've started fixing this: every automation now has a one-page runbook — what it does, what credentials it uses, what to check first when it breaks, who to contact. Written for a stranger. It takes an extra hour per build and has already paid for itself twice when I was sick for a week and a client's automation needed a small fix that my notes made trivial.
-
-## If You're Starting
-
-Build one automation for yourself this weekend. Something that annoys you personally — expense tracking, email triage, a weekly summary of something. Get it working end to end. Then put it in front of three
+Automation side hustles offer a promising way to generate passive income. By leveraging automation tools and platforms, you can simplify and optimize your workflow, freeing up time to focus
