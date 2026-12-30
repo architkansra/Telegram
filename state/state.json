@@ -50,15 +50,14 @@
   "last_commit": "fb7c925b6e943063dcc7550b67fd86236b6e6e4f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Five Things I\u2019ve Learned About Bringing AI Fluency To An Organization - Forbes",
-    "until": 1798613751.59125,
-    "started_by": "wordpress",
+    "topic": "anthony davis golden state warriors",
+    "until": 0,
+    "started_by": "hashnode",
     "used_by": [
-      "wordpress"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
-    "online-earning-basics": 1798507017.886222,
     "a-telegram-bot-that-auto-generates-and-sells-canva-templates": 1798511369.25351,
     "ai-s-impact-on-jobs-is-becoming-clearer-wsj": 1798511568.8526158,
     "ai-models-boost-early-warning-of-grasshopper-plagues-phys-or": 1798513479.5003963,
@@ -108,7 +107,9 @@
     "wtc-final-qualification-scenarios-india": 1798590685.7430408,
     "i-evolved-prompts-on-google-cloud-and-a-single-reflection-di": 1798590768.2660825,
     "ai-powered-dropshipping-automating-product-research-and-mark": 1798591663.2780175,
-    "passive-income-systems": 1798591918.304548
+    "passive-income-systems": 1798591918.304548,
+    "five-things-i-ve-learned-about-bringing-ai-fluency-to-an-org": 1798594032.2145696,
+    "anthony-davis-golden-state-warriors": 1798594196.8151126
   },
   "warmup": {
     "last_run": "2026-12-30 00:56",
