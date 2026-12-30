@@ -50,11 +50,11 @@
   "last_commit": "fb7c925b6e943063dcc7550b67fd86236b6e6e4f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Google says hacker stole code of two Gemini AI models in data breach - Reuters",
+    "topic": "women&apos;s super smash",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -107,7 +107,8 @@
     "how-ai-is-changing-kpmg-s-auditing-process-wsj": 1798588812.9391675,
     "premier-league-standings": 1798588870.3627613,
     "content-automation": 1798589182.596389,
-    "google-says-hacker-stole-code-of-two-gemini-ai-models-in-dat": 1798589905.7839048
+    "google-says-hacker-stole-code-of-two-gemini-ai-models-in-dat": 1798589905.7839048,
+    "women-apos-s-super-smash": 1798590182.4214616
   },
   "warmup": {
     "last_run": "2026-12-30 00:06",
