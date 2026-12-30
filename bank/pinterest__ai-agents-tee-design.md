@@ -1,31 +1,26 @@
 # AI agents tee design
 
-# AI Agents Tee Design
+# AI Agents for T-Shirt Design
 
-I have been designing tee graphics with AI agents, and the workflow stays consistent no matter when the design is viewed.
+I begin every project by sketching a quick concept on paper, then translate that idea into a digital prompt for an AI image generator. My workflow is built around three core tools: **Midjourney**, **Stable Diffusion**, and **Adobe Photoshop**.  
 
-## Concept and Constraints  
-First I clarify the theme – for example a stylized pine tree combined with a minimalist mountain silhouette. I set a maximum of three color layers to keep printing costs low and define the target print size as 12 × 12 inches at 300 dpi, which equals 3600 × 3600 pixels. The final file must be saved as a CMYK‑ready PNG with a transparent background.
+**1. Define the visual brief**  
+I write a concise description that includes subject, style, color palette, and composition. A typical brief looks like: “a minimalist line‑art fox wearing a vintage baseball cap, muted teal and orange, centered composition, flat illustration.”  
 
-## Prompt Engineering  
-I craft a prompt that includes style, composition, and technical details. A typical prompt reads:  
+**2. Choose the generator and set parameters**  
+- **Midjourney**: I use the “–ar 1:1” aspect ratio for square tees and the “–v 5” model version.  
+- **Stable Diffusion**: I load the “sd‑xl‑base‑1.0” checkpoint, set the sampler to “Euler a”, and adjust the CFG scale to 7.5.  
 
-```
-minimalist line art of a pine tree with a mountain silhouette, flat pastel gradient background, 3000 × 3000 px, vector‑ready, CMYK, three color layers
-```  
+**3. Generate the base image**  
+I run the prompt through the chosen engine and wait for the output. On a RTX 4090 workstation, a 12 × 12 inch canvas at 300 DPI (3600 × 3600 pixels) usually renders in 6–8 minutes. I keep the prompt length between 25 and 35 words to stay within the token limit while preserving detail.  
 
-I use the Stable Diffusion XL model via the Automatic1111 web UI, setting the sampler to Euler a, steps to 50, and CFG scale to 7. The seed is locked at 123456 to allow reproducibility.
+**4. Refine in Photoshop**  
+After the AI delivers the raw file, I open it in Photoshop. I crop to the exact tee dimensions (12 × 12 inches) and increase the resolution to 300 DPI if needed. I then add a transparent background layer, adjust line weight, and apply a subtle color overlay that matches the garment’s fabric tone.  
 
-## Generation and Refinement  
-I run the prompt and select the four best outputs. Each output is upscaled with the "Real‑ESRGAN" extension to reach 3600 × 3600 px while preserving edge sharpness. I then open the upscaled image in Adobe Photoshop, convert the color mode to CMYK, and apply a slight curves adjustment to ensure the three color layers stay distinct after printing.
+**5. Export for production**  
+Finally, I export the design as a PNG with a transparent background and a separate high‑resolution PDF for the printer. The PNG file size averages 4.2 MB, well within most print‑on‑demand platforms’ limits.  
 
-## File Preparation  
-I export the final design as a PNG with a transparent background, embed the ICC profile for US Web Coated (SWOP) paper, and name the file using a simple code: `tree_mtn_01.png`. I also generate a vector version in Adobe Illustrator by tracing the raster image with the "Image Trace" preset set to "High Fidelity Photo," then save it as an SVG for screen‑printing vendors that require vector artwork.
+**Limitation and trade‑off**  
+The primary trade‑off is the balance between prompt specificity and generation speed. When I add many fine‑grained descriptors — such as exact line thickness, fabric texture, and lighting direction — the AI takes longer to compute and occasionally introduces unwanted elements that require manual correction in Photoshop. Reducing detail speeds up the process but can result in a less precise final artwork.  
 
-## Test Print and Iteration  
-Before committing to a full production run, I order a single sample from a local screen‑printing shop. I compare the printed colors to the on‑screen CMYK values, noting that the teal shade appears slightly muted. I adjust the cyan value in Photoshop by +5 % and re‑export. The revised file passes the shop’s color check, confirming that the trade‑off between prompt detail and color fidelity has been resolved.
-
-## Honest Limitation  
-The main trade‑off is the time required to fine‑tune the model versus the speed of using off‑the‑shelf services; generating a custom‑trained model can take days of GPU compute, while a ready‑made service delivers results in minutes but may limit stylistic control.
-
-With these concrete steps, specific tools, and measurable numbers, the AI‑driven tee design process remains reliable and adaptable for any future audience.
+Overall, this repeatable process lets me produce a polished tee design in under an hour from concept to print‑ready file, while staying within the technical constraints of typical print‑on‑demand services.
