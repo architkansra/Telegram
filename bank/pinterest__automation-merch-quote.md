@@ -1,67 +1,59 @@
 # Automation merch quote
 
-# Automation Merch Quote: Your Step-by-Step Guide to Setting Up Print-on-Demand
+# How I Automate Quote Merch Designs for Pinterest Without Losing My Mind
 
-When I first jumped into automation merch, I spent three weeks staring at blank design files and wondering why nothing was selling. The breakthrough came when I stopped designing randomly and started treating it like a business—starting with proper quoting and setup.
+I used to spend three hours on a single quote design. Now I batch fifty in an afternoon. Here's the system that actually works.
 
-## Step 1: Calculate Your True Costs
+## The Problem I Was Solving
 
-Before you design anything, you need to know what you're actually working with. Here's my standard calculation method:
+Quote merch sells. People buy "Progress over perfection" on mugs, "Done is better than perfect" on shirts, "Your only limit is you" on posters. But designing each one from scratch? Unsustainable. I was burning 20+ hours a week just on text layout, font pairing, and exporting PNGs at 300 DPI for Printful, Redbubble, and Teepublic simultaneously.
 
-- Base product cost: Check your POD supplier's catalog (I use Printful's API to pull real-time pricing)
-- Shipping tier costs: Domestic ($4.50-6.50), International ($8-15)
-- Platform fees: Etsy (6.5%), Shopify (2%), Amazon (15%)
-- Payment processing: Stripe/PayPal (2.9% + $0.30 per transaction)
+## The Stack That Stuck
 
-My rule of thumb: Total landed cost should be 40-50% of your target retail price. If your supplier charges $12 for a shirt including shipping, and you want a $24 retail price, you need to make sure your margins cover everything else.
+**Core automation:** Canva Pro + their Bulk Create feature (paid tier, $12.99/month).  
+**Data source:** Google Sheets — one column for quotes, one for niche tags, one for target platform dimensions.  
+**Export pipeline:** Canva → local folder → Hazel (macOS automation, $42 one-time) renames files by SKU → uploads to each POD platform via their CSV bulk uploader.
 
-## Step 2: Create Your Product Matrix
+**Fonts I rotate:**  
+- Montserrat Alternates (headlines)  
+- Source Serif Pro (body quotes)  
+- Permanent Marker (handwritten vibe)  
+- Space Mono (tech/minimal niche)
 
-I build mine in Google Sheets with these columns:
+I keep a master Canva template per product type: 4500×5400px for shirts, 3000×3000px for mugs, 2400×3600px for posters. Each template has locked safe zones, centered text boxes, and placeholder variables connected to the Sheets columns.
 
-| Product Type | Supplier SKU | Base Cost | Shipping | Total Cost | Target Price | Projected Profit |
-|--------------|--------------|-----------|----------|------------|--------------|------------------|
-| Unisex Tee | PLT-001 | $8.50 | $5.25 | $13.75 | $24.00 | $10.25 |
-| Hoodie | PLT-002 | $18.75 | $7.80 | $26.55 | $45.00 | $18.45 |
+## The Actual Workflow
 
-This matrix saves me from pricing errors. I update it monthly when supplier costs shift.
+**Monday morning, 30 minutes:**  
+Pull 200 quotes from my running Notion database (filtered by niche: stoicism, coding, parenting, gym). Paste into Sheets. Add niche tags. Run a quick duplicate check with `=COUNTIF(A:A,A1)>1`.
 
-## Step 3: Design for Your Best-Selling Products
+**Monday afternoon, 45 minutes:**  
+Open Canva Bulk Create. Connect Sheets. Map columns: `{{quote}}` → main text box, `{{niche}}` → filename prefix. Generate. Review 200 designs in grid view — takes about 8 minutes to spot broken line breaks or overflow. Fix the 12–15 that break. Download all as PNG (transparent background for shirts, white for mugs).
 
-From my experience, focus on these three items first:
+**Tuesday, 20 minutes:**  
+Hazel watches the download folder. Renames `quote_1.png` → `stoic-progress-over-perfection-tshirt.png` using the niche column. Moves to platform-specific subfolders. I drag each subfolder into Printful/Redbubble/Teepublic bulk uploader CSVs. Done.
 
-1. **Standard tees** (Gildan 5000 or equivalent) - 60% of my sales
-2. **Premium tees** (Bella + Canvas 3001) - 25% of sales, higher profit margin
-3. **Tote bags** - Easy to design, 15% profit margins consistently
+**Total active time: ~95 minutes for 200 live listings.**
 
-I limit my initial designs to one concept per product type. My first successful collection had just five designs across three products. More felt overwhelming and diluted what worked.
+## The Numbers That Matter
 
-## Step 4: Set Up Your Store Infrastructure
+- **Template count:** 7 (shirt, mug, poster, tote, phone case, sticker, canvas)  
+- **Quotes per batch:** 150–250  
+- **Platforms:** 3 POD + Pinterest (via Tailwind scheduler)  
+- **Rejection rate:** ~3% (usually text too close to bleed edge)  
+- **Monthly revenue from quote-only designs:** $1,800–$2,400 across platforms  
+- **Time invested monthly:** ~6 hours
 
-Here's what I actually use:
+## The Honest Trade-off
 
-- **Store platform**: Shopify (paid plan, $29/month)
-- **Design software**: Canva Pro ($12.99/month) for basic layouts, Adobe Illustrator ($20.99/month) for detailed work
-- **Mockup generator**: Placeit (subscription $15/month)
-- **Analytics**: Google Analytics + built-in Shopify reports
+**You lose uniqueness.** Every design shares the same layout DNA. Customers notice if they browse deep. My bestseller — "Discipline equals freedom" in Montserrat Alternates, centered, white on black — looks like 400 other listings. It sells because the quote hits, not because the design wows.
 
-I know Shopify seems expensive when starting, but the integrated apps and reliable uptime make it worth it over Etsy's commission structure.
+I accept this. The alternative is hand-crafting 20 designs a month and making $300. Volume beats polish in this category. But I keep a separate "premium" line — 5 designs/month, custom lettering, illustrative elements — that builds brand equity. Those take 3 hours each. They don't scale. They don't need to.
 
-## Step 5: Test Before You Scale
+## One Guardrail That Saves Me
 
-This is where most people mess up. Test sequence:
-
-1. Upload one design to one product
-2. Run $50 worth of ads targeting your ideal customer avatar
-3. Track conversion rate (I aim for 2-3% minimum)
-4. Only expand if ROAS (return on ad spend) hits 3:1 or better
-
-I learned this the hard way—spent $300 on designs for 20 products before testing one properly. Lost money fast.
-
-## The One Trade-Off You Need to Accept
-
-Here's the honest limitation: You'll probably hate the first 20 designs you create. Every designer I know goes through this. The creative urge is to keep designing, but the business approach is to stop at 5-10 solid concepts and test them. Your ego will thank you later.
+**Never automate the quote selection.** I curate every line. A bad quote in a perfect template still fails. A great quote in a mediocre template sells. I spend my creative energy there — reading, highlighting, filtering — not on kerning.
 
 ---
 
-**Ready to start your automation merch?** Begin with one product, one design, and proper costing. Everything else builds from that foundation.
+**Next step if you're starting:** Build one Canva template for your top product. Connect a 10-row Sheets test. Run Bulk Create. Fix the breaks. Upload 10. See if they sell. Then scale the pipeline.

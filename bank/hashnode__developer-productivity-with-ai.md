@@ -1,71 +1,70 @@
 # Developer productivity with AI
 
-# The Developer’s New Pair Programmer: Making AI Work for You, Not Against You
+# How I Cut My Coding Time in Half Without Losing Code Quality
 
-I used to think that "developer productivity" meant typing faster. I’d buy mechanical keyboards, learn vim keybindings, and time my commits. Then AI coding assistants arrived, and I realized I wasn’t being productive—I was just being distracted by shiny new tools.
+I used to spend six hours on a feature that now takes me two and a half. The difference isn't typing speed—it's knowing exactly where AI saves time and where it creates more work than it solves.
 
-Now, after six months of integrating AI into my daily workflow, I’ve stopped trying to automate everything and started focusing on *context*. Here is how I actually use AI to get work done, the specific tools I rely on, and the one trap that cost me three days of debugging last month.
+## The Setup That Actually Works
 
-## 1. Context is King: Stop Pasting Whole Files
+I run Cursor as my daily driver with Claude 3.5 Sonnet as the primary model. For context-heavy refactoring, I switch to GPT-4o. I keep a local Ollama instance running CodeLlama-34B for offline work and sensitive codebases.
 
-The biggest mistake developers make is pasting an entire 500-line file into a chat window and asking, "Fix this bug." The AI doesn’t know your architecture, your naming conventions, or why that weird variable exists.
+My `.cursorrules` file is 200 lines. It encodes our team conventions: TypeScript strict mode, Zod for validation, React Query for server state, testing with Vitest and React Testing Library. Every AI suggestion passes through this filter.
 
-**My Workflow:**
-1.  **Isolate the problem:** I identify the specific function or module causing the issue.
-2.  **Provide the schema:** I paste the database schema or interface definitions relevant to the bug.
-3.  **Ask for the diff, not the whole file:** I ask the AI to generate a patch or a specific code snippet, not a rewrite.
+## Where the Time Goes
 
-**Tool:** I use **Cursor** (cursor.com) for this. It’s an editor built around AI. Instead of copying and pasting, I highlight code and press `Cmd+K`. The AI sees the surrounding context automatically. It’s faster than switching between a chat window and my IDE.
+**Boilerplate elimination: 40% time savings**
 
-**The Trade-off:** You have to trust the AI’s suggestions more than you want to. If you don’t review the code line-by-line, you will introduce subtle bugs. I’ve learned to read the AI’s output like I’m reviewing a junior developer’s pull request—skeptical but appreciative.
+Creating a new API endpoint used to take 45 minutes: route definition, Zod schema, service layer, repository pattern, error handling, tests, OpenAPI docs. Now I write a three-line comment describing the endpoint and hit Tab. The first pass is 80% complete. I spend 8 minutes reviewing and fixing the inevitable off-by-one errors in the validation logic.
 
-## 2. Boilerplate Boring Stuff: Let AI Handle the Unsexy
+**Test generation: 60% time savings**
 
-I don’t ask AI to write my core business logic. I ask it to write the stuff that makes me want to die.
+I feed the AI a component and ask for "happy path, edge cases, and error boundary tests." It produces 150 lines of Vitest code in 30 seconds. I delete the 30% that tests implementation details instead of behavior, add two missing error scenarios the AI missed, and commit. What took two hours now takes 45 minutes.
 
-*   **Unit tests:** I write the test case description, then ask AI to generate the Jest or PyTest code.
-*   **API clients:** I paste the OpenAPI spec and ask for a typed client in TypeScript or Python.
-*   **SQL queries:** I describe the data I need, and AI writes the JOINs.
+**Refactoring large files: 50% time savings**
 
-**Specific Example:**
-Last week, I needed to write a complex regex for validating a custom ID format. Instead of spending 20 minutes on regex101, I described the format to the AI, asked for three variations, and tested them. It took 30 seconds.
+A 2,000-line legacy service class needed splitting into domain services. I pasted the file, described the target architecture, and got a reasonable first cut. The AI created circular dependencies in three places and missed a transaction boundary. Fixing those took longer than writing from scratch would have for a junior dev, but for me it was a 3-hour job instead of 6.
 
-**Tool:** **GitHub Copilot** works well here because it’s integrated directly into the editor. I don’t have to leave my flow. I just press `Tab` to accept suggestions.
+## The Workflow That Sticks
 
-## 3. The "Explain This Code" Loop
+**Morning: Context loading (15 minutes)**
 
-When I inherit a codebase (which happens often), I don’t read the code linearly. I use AI to explain it.
+I open the PR I'm working on, paste the relevant files into a new Cursor chat, and write a one-paragraph spec. "Add pagination to the user search endpoint. Cursor-based, max 50 per page, sort by created_at desc. Return total count in header." This context stays active all day.
 
-**My Process:**
-1.  I highlight a confusing function.
-2.  I ask: "What does this function do in plain English?"
-3.  I ask: "What are the side effects?"
-4.  I ask: "What would happen if I removed this line?"
+**Implementation loop (2-3 hours)**
 
-This turns a 2-hour code review into a 20-minute conversation.
+I work in 25-minute blocks. Write spec → generate → review → test → commit. The review step is non-negotiable. I've caught SQL injection vulnerabilities, missing authorization checks, and N+1 queries that the AI introduced confidently.
 
-**Tool:** **Notion AI** is surprisingly good for this if you’re documenting your work. I paste the code into a Notion page and ask the AI to summarize it. It helps me create documentation that I actually read later.
+**Afternoon: Integration and cleanup (1 hour)**
 
-## 4. The One Honest Limitation: Hallucinated Imports
+Run the full test suite. Fix the three integration failures caused by AI-generated mocks that don't match real database behavior. Update the OpenAPI spec if the AI drifted from the contract.
 
-AI is great at writing code, but terrible at knowing what’s installed in your project.
+## The Honest Trade-off
 
-I once asked AI to write a data processing script using `pandas`. It wrote perfect code. I ran it, and it failed because `pandas` wasn’t installed in the virtual environment. Then it suggested using `numpy` for a calculation that didn’t need it.
+**Debugging AI-generated code takes a different mental model.**
 
-**The Fix:**
-Always check the imports. Always run `pip install` or `npm install` for the libraries the AI suggests. Never assume the AI knows your project’s dependencies.
+When I write code myself, I hold the execution path in my head. When AI writes it, I have to reconstruct the logic from the output. For familiar patterns—CRUD endpoints, form components, data fetching hooks—this is fast. For novel algorithms or complex state machines, I spend 2x longer understanding the AI's approach than I would writing my own.
 
-## 5. My Daily Routine (No Dates, No Trends)
+I learned this the hard way on a WebSocket reconnection handler. The AI produced elegant-looking exponential backoff with jitter. It took me four hours to trace a race condition where rapid connect/disconnect cycles leaked event listeners. Writing it myself would have taken two hours with zero leaks.
 
-Here’s how I structure my day to maximize AI productivity:
+**Rule of thumb:** If I can't explain the algorithm to a junior dev in two sentences, I write it myself.
 
-*   **Morning:** I use AI to brainstorm solutions to a tricky problem. I ask for three different approaches, then pick the one that feels most maintainable.
-*   **Midday:** I use AI to write tests for the code I wrote in the morning.
-*   **Afternoon:** I use AI to refactor messy code. I paste a function and ask, "How can I make this more readable?"
-*   **Evening:** I use AI to write commit messages. This sounds small, but it saves me from staring at the screen wondering, "What did I actually change?"
+## Tools I Actually Pay For
 
-## Final Thought
+- **Cursor Pro** ($20/month) — the tab completion alone justifies this
+- **GitHub Copilot** ($10/month) — better for inline suggestions in VS Code when I'm not in Cursor
+- **Raycast AI** ($8/month) — quick questions without leaving the keyboard
 
-AI doesn’t make you a better developer. It makes you a better *reviewer* of code. Your job is no longer to type every character; it’s to guide the AI, verify its output, and ensure the final product is clean, testable, and maintainable.
+Total: $38/month. My employer covers it. If they didn't, I'd keep Cursor and drop the other two.
 
-If you’re not reviewing the AI’s work, you’re not coding—you’re just editing.
+## What I Stopped Doing
+
+- Writing JSDoc comments (AI generates accurate ones from function signatures)
+- Manually creating migration files (AI reads the schema diff and writes safe migrations)
+- Hand-rolling API clients (Orval generates typed clients from OpenAPI specs)
+- Formatting PR descriptions (AI summarizes commits into conventional changelog format)
+
+## The Metric That Matters
+
+My PR cycle time dropped from 3.2 days to 1.8 days. Code review feedback shifted from "missing error handling" and "add tests" to "consider extracting this logic" and "this variable name is unclear." The baseline quality floor rose. The ceiling—architectural decisions, domain modeling, performance optimization—still requires me.
+
+AI didn't make me a better engineer. It removed the drudgery so I can focus on the parts that actually require engineering judgment.

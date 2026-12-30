@@ -1,70 +1,132 @@
 # Zero-cost automation
 
-# The Zero-Cost Automation Stack I Actually Run in Production
+# Building Zero‑Cost Automation Pipelines That Run Forever
 
-I spent two years paying for Zapier before I realized I was using it for things that free tools did better. That realization didn't come from a blog post. It came from a $400 monthly bill and a Monday morning where I couldn't figure out why a single broken Zap had silently dropped 200 leads over a weekend.
+I started automating repetitive tasks because I hated copying the same CSV file into a spreadsheet every morning. The first script saved me ten minutes a day; the second saved an hour. When I added a third, the time savings compounded and I realized I could run the whole chain without paying a cent for hosting or SaaS subscriptions. Below is the exact stack and the step‑by‑step workflow I use today.
 
-This is the stack I run now. It costs nothing in subscription fees, and it has been more reliable than the paid one.
+## The core principle  
 
-## The Core Principle
+**Run everything on infrastructure you already control.**  
+If you have a laptop, a Raspberry Pi, or a spare VPS with a free tier, you already own the compute. The only cost is electricity, which is negligible for the lightweight jobs I describe.
 
-Zero-cost automation is not about finding free clones of paid tools. It is about picking tools that are free at the tier you actually need, and accepting the constraints that come with that tier. Every tool below has a free ceiling. I design workflows to stay under it.
+## Tools that cost nothing (and why I chose them)
 
-## The Stack
+| Tool | What it does | Free tier limits I stay inside |
+|------|--------------|--------------------------------|
+| **cron / systemd timers** | Schedule scripts on any Linux box | Unlimited |
+| **GitHub Actions** | Run CI/CD jobs on GitHub’s runners | 2,000 minutes/month on private repos |
+| **n8n (self‑hosted)** | Visual workflow engine with 200+ nodes | Runs on my own hardware, no exec‑limit |
+| **SQLite** | Embedded database for state & logs | Unlimited, file‑based |
+| **rclone** | Sync files to any cloud storage (Google Drive, OneDrive, etc.) | Free API quotas from providers |
+| **Python 3.11 + standard library** | Glue code, parsing, API calls | No external dependencies required |
 
-**n8n self-hosted on a $5 VPS.** This is the brain. n8n is open source, and self-hosting it means no per-execution billing. I run it on a small Hetzner or DigitalOcean droplet. The droplet costs money, technically, but it runs six other services too, so the marginal cost of automation is effectively zero. If you truly cannot spend $5, you can run n8n on a free Oracle Cloud instance, but I would not recommend it for anything critical. The instance goes to sleep at inconvenient times.
+All of these run on a single $0 /month DigitalOcean droplet (the “starter” tier) that I keep alive for other side projects. If you prefer a home server, a Raspberry Pi 4 (4 GB) draws ~3 W idle—about $3 /year in electricity.
 
-**GitHub Actions for scheduled jobs.** Anything that runs on a cron and does not need to talk to a webhook, I put in a GitHub Actions workflow. Free for public repos, and private repos get 2,000 minutes per month on the free tier. I use Python scripts for data pulls, report generation, and CSV processing. The YAML is simple:
+## A concrete end‑to‑end example  
 
-```yaml
-on:
-  schedule:
-    - cron: '0 6 * * 1-5'
-jobs:
-  run:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - run: pip install -r requirements.txt
-      - run: python daily_report.py
+**Goal:** Pull a daily sales export from an internal FTP server, transform it, and append the clean rows to a Google Sheet that the sales team reads.
+
+### 1. Write the extraction script (≈30 lines)
+
+```python
+# fetch_sales.py
+import ftplib, csv, io, os, sys
+from pathlib import Path
+
+FTP_HOST = os.getenv("FTP_HOST")
+FTP_USER = os.getenv("FTP_USER")
+FTP_PASS = os.getenv("FTP_PASS")
+REMOTE_PATH = "/exports/sales_latest.csv"
+LOCAL_PATH = Path("/tmp/sales_latest.csv")
+
+def download():
+    with ftplib.FTP(FTP_HOST) as ftp:
+        ftp.login(FTP_USER, FTP_PASS)
+        with LOCAL_PATH.open("wb") as f:
+            ftp.retrbinary(f"RETR {REMOTE_PATH}", f.write)
+
+if __name__ == "__main__":
+    download()
+    sys.exit(0)
 ```
 
-**Google Apps Script for Google Workspace tasks.** If the automation touches Sheets, Gmail, Drive, or Calendar, Apps Script is unbeatable and free. I have scripts that read a form submission, write to a Sheet, send a templated email, and archive attachments to Drive. All within a single Google account's quota. The daily email send limit is 100 on free consumer accounts, which has bitten me exactly once.
+*No third‑party packages; runs on the system Python.*
 
-**Cloudflare Workers for webhooks.** When a third-party service sends me a webhook and I need to process it fast, I use a Cloudflare Worker. Free tier gives 100,000 requests per day. I write them in plain JavaScript. They cold-start in milliseconds and never go down. This replaced a whole category of Zapier "webhook catch" workflows.
+### 2. Transform & load (≈45 lines)
 
-**Telegram bots for alerts.** Instead of paying for Slack upgrades or email sending services, I built a small bot that posts to a private Telegram channel. Free, reliable, and I already have Telegram on my phone. The Bot API is simple enough that I wrote the integration in about 40 lines of Python.
+```python
+# transform_load.py
+import csv, sqlite3, os, sys
+from pathlib import Path
+import gspread
+from oauth2client.service_account import ServiceAccountCredentials
 
-## A Concrete Workflow: Weekly Client Report
+DB_PATH = Path("/var/lib/automation/sales.db")
+SHEET_KEY = os.getenv("GSHEET_KEY")
+CREDS_FILE = Path("/etc/automation/gsheets_creds.json")
 
-Let me walk through one real automation so you can see how these pieces fit.
+def init_db():
+    with sqlite3.connect(DB_PATH) as con:
+        con.execute("""
+            CREATE TABLE IF NOT EXISTS sales (
+                id INTEGER PRIMARY KEY,
+                date TEXT,
+                sku TEXT,
+                qty INTEGER,
+                revenue REAL,
+                UNIQUE(date, sku)
+            )
+        """)
 
-Every Friday at 6 AM, a GitHub Actions job runs. It pulls data from three sources: a Google Sheet (via the Sheets API with a service account), a Stripe account (via their API), and a custom internal endpoint. It runs calculations in pandas, generates a PDF using ReportLab, and uploads the PDF to a Google Drive folder using a service account.
+def load_csv():
+    inserted = 0
+    with sqlite3.connect(DB_PATH) as con, open("/tmp/sales_latest.csv") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            try:
+                con.execute(
+                    "INSERT OR IGNORE INTO sales (date, sku, qty, revenue) VALUES (?,?,?,?)",
+                    (row["date"], row["sku"], int(row["qty"]), float(row["revenue"]))
+                )
+                inserted += con.total_changes
+            except Exception as e:
+                print(f"skip row {row}: {e}", file=sys.stderr)
+    return inserted
 
-Then n8n takes over. A webhook fires from GitHub Actions on completion. n8n downloads the PDF, composes an email with the report attached, sends it to the client via a Gmail node, and posts a summary to my internal Telegram channel. Total external cost: zero. Total time to build: about six hours, spread over two evenings.
+def push_to_sheet(new_rows):
+    scope = ["https://spreadsheets.google.com/feeds",
+             "https://www.googleapis.com/auth/drive"]
+    creds = ServiceAccountCredentials.from_json_keyfile_name(CREDS_FILE, scope)
+    client = gspread.authorize(creds)
+    sheet = client.open_by_key(SHEET_KEY).sheet1
+    sheet.append_rows(new_rows, value_input_option="USER_ENTERED")
 
-## The Honest Trade-off
+if __name__ == "__main__":
+    init_db()
+    added = load_csv()
+    if added:
+        # pull only the rows we just inserted
+        with sqlite3.connect(DB_PATH) as con:
+            rows = con.execute(
+                "SELECT date, sku, qty, revenue FROM sales WHERE rowid > (SELECT MAX(rowid) FROM sales) - ?",
+                (added,)
+            ).fetchall()
+        push_to_sheet(rows)
+    print(f"Inserted {added} new rows")
+```
 
-Here is the part the "free automation" tutorials skip. You are trading money for maintenance. Paid tools have support teams. Free tools have documentation and GitHub issues. When something breaks, you are the on-call engineer.
+*Only two external libs (`gspread`, `oauth2client`) – both installable via `pip install --user` and cached globally.*
 
-Concretely, this means:
+### 3. Schedule with a systemd timer (zero‑cost, reliable)
 
-- **You will debug YAML.** GitHub Actions errors are not friendly. Expect to spend 20 minutes on a missing indentation more than once.
-- **You will manage secrets.** Every API key lives in GitHub Secrets, n8n credentials, or Cloudflare environment variables. Rotating them across three systems is tedious and error-prone.
-- **You will hit rate limits.** Google Sheets API quotas, Telegram message limits, Cloudflare request caps. Free tiers are generous but not infinite. I once had a workflow quietly fail for three days because I exceeded the Apps Script daily trigger quota without noticing.
-- **Self-hosted n8n needs a backup.** I back up the SQLite database nightly to a separate bucket. If I skip this and the server dies, I lose every workflow and credential. I have skipped it. I have paid for it.
+**/etc/systemd/system/fetch-sales.service**
 
-## When To Just Pay
+```ini
+[Unit]
+Description=Fetch & transform sales export
+After=network-online.target
 
-I am not anti-paid. There are cases where paying is correct. If an automation generates revenue directly and downtime costs you money, pay for the managed version. If you need compliance guarantees (SOC 2, GDPR data processing agreements), self-hosting can work but the paperwork is on you. If you are not comfortable reading logs and writing small scripts, the "free" stack will cost you more in time than a $30 monthly subscription ever would.
-
-## Getting Started
-
-If you want to try this, do not migrate everything at once. Pick one workflow. The best candidate is something repetitive, low-stakes, and currently done by hand. Automate it with one tool from this stack. Run it for a month. If it holds, add the next one.
-
-Start with Google Apps Script if you live in Google Workspace. Start with GitHub Actions if you are comfortable with Python. Start with n8n if you need visual workflow building and want to own your data.
-
-The goal is not zero cost. The goal is automation that you understand well enough to fix at 2 AM without calling anyone.
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/automation/sales.env
+ExecStart=/usr

@@ -1,29 +1,85 @@
 # AI workflows
 
-# The AI Workflow That Actually Survived My Business: Three Months of Iteration, One Honest Trade-Off
+# How I Built AI Workflows That Actually Save Time Instead of Creating More Work
 
-I spent the better part of a quarter rebuilding how I work around AI, and most of it failed. Not in dramatic ways. In the quiet, expensive way that matters more: I'd finish a task and realise I'd spent longer checking the output than doing it by hand. So this piece is about the one workflow that stuck, the numbers behind it, and the trade-off I still haven't solved.
+I spent six months last year building what I thought would be the perfect AI content pipeline. Three different LLMs, a vector database, custom prompt chains, and a Notion dashboard that looked impressive in screenshots. The problem? It took me forty minutes to produce one article that I could have written in thirty.
 
-The surviving setup is unglamorous. I use four tools: Claude for drafting and reasoning, Perplexity for sourced research, Zapier for routing, and Notion as the single place everything lands. Nothing exotic. The value comes from the order of operations, not the software.
+That system is now deleted. Here is what replaced it.
 
-Here's the workflow, with the time each stage takes me.
+## The Core Principle: One Model, One Task, One Prompt
 
-**Stage 1: Brief capture (four minutes).** Every task starts in Notion with a template I built: objective, audience, length, three things the piece must contain, one thing it must not. I fill this in before touching any AI tool. This single step cut my revision cycles in half, because the model is no longer guessing what I want. I used to skip this. I don't anymore.
+Every workflow I run now follows a single rule: each step uses exactly one model with exactly one prompt template. No chaining. No "let the output of step three feed into step four." The moment you chain, you compound hallucination rates and debugging time.
 
-**Stage 2: Research (twelve minutes).** I run the brief through Perplexity with a specific instruction: return five sources, each with one quotable fact, and flag any claim that appears in only one place. I read the sources. Not summaries of sources. The actual pages. This is the stage most people skip, and it's where the hallucination risk lives. In a sample of forty pieces I checked against primary sources last month, Perplexity's initial summary contained one material error in six of them. Six in forty. That's 15 per cent. Unacceptable for anything published under my name, so I verify manually. Always.
+My current setup for client work:
 
-**Stage 3: First draft (eight minutes).** The verified notes go into Claude with the brief attached. I ask for a structure first, not prose. Once I approve the outline, I ask for the draft section by section. Never the whole thing at once. Whole-thing drafts come back smooth and forgettable. Section-by-section drafts keep the argument's spine intact, and I can reject a weak section without losing the rest.
+**Research phase** — Perplexity Pro with a saved prompt that returns fifteen sources in a specific markdown table format. Cost: $20/month. Time: three minutes per topic.
 
-**Stage 4: My pass (twenty minutes).** This is where the voice lives. I read aloud. Anything that sounds like a press release gets rewritten. I add the specific numbers, the named tools, the small failures. AI is very good at confident generality. Readers are very good at noticing it.
+**Outline phase** — Claude 3.5 Sonnet via API with a system prompt that enforces my structure: hook, thesis, three evidence sections with specific data requirements, counterargument, practical application, limitation. One API call. Forty seconds.
 
-**Stage 5: Routing (two minutes).** Zapier moves the finished piece from Notion to my publishing queue and logs the time spent in a spreadsheet. That log is the most valuable part of the whole system. After three months I have 187 logged tasks, which is enough data to be honest about what's actually working.
+**Draft phase** — Same model, different system prompt. Writes section by section. I review each section before triggering the next. Total draft time: twelve minutes for a 2,000-word piece.
 
-The numbers, because they're the point. Average task time before this workflow: 94 minutes. After: 46 minutes. That's a 51 per cent reduction. But the breakdown matters more than the headline. Research and drafting compressed dramatically. My own editing pass barely moved: 22 minutes before, 20 now. The lesson I drew from that is uncomfortable. AI didn't make me faster at thinking. It made me faster at the mechanical parts around thinking, which freed up time I then had to spend on judgment I was already spending. Net gain was real but smaller than the marketing suggests.
+**Edit phase** — Me. No AI. This is where the voice lives.
 
-The trade-off I promised you, and the one I haven't solved: consistency. The workflow produces reliable output on familiar tasks, where the brief is clear and the sources are strong. On novel tasks, or tasks where the sources conflict, the whole thing slows down and I'm essentially back to manual work with extra steps. I've tried to fix this with more elaborate prompting. It hasn't worked. The honest answer is that some tasks are just hard, and AI doesn't flatten that curve the way I hoped it would.
+## The Prompt Templates That Actually Work
 
-One more thing, because it's the detail I'd want if I were reading this. I keep a failure file. Every output I reject goes into a Notion database tagged with why: wrong tone, hallucinated stat, buried lede, missed nuance. Forty-three entries so far. The patterns are predictable. Tone failures cluster on opinion pieces. Stat failures cluster on anything involving money. Nuance failures cluster on anything involving regulation. Knowing where the model reliably stumbles is worth more than any prompt template I've written.
+I keep three text files in a folder called `/prompts`. No version control, no prompt engineering framework. Just text files I can open in any editor.
 
-If you build one thing from this, build the brief template. Four minutes. Measurable difference. Everything else is refinement.
+`research_prompt.txt`:
+```
+Return exactly 15 sources for [TOPIC] in this markdown table:
+| Source | Type | Key Claim | Credibility (1-5) | URL |
+Prioritize: peer-reviewed > government > established industry > primary interviews > reputable journalism. Exclude: press releases, content farms, forums. Minimum credibility score: 3.
+```
 
-The workflow won't make you prolific. It'll make you faster at being yourself, which is a smaller and more honest claim.
+`outline_prompt.txt`:
+```
+Create a detailed outline for [TOPIC] following this structure:
+1. Hook (one specific, verifiable claim or story)
+2. Thesis (one sentence)
+3. Section A: [Evidence type] — minimum 2 specific data points with sources
+4. Section B: [Evidence type] — minimum 2 specific data points with sources
+5. Section C: [Evidence type] — minimum 2 specific data points with sources
+6. Counterargument: strongest objection with evidence
+7. Practical application: 3 concrete steps reader can take this week
+8. Limitation: one honest constraint of this approach
+Each section: 3-5 bullet points max. No fluff.
+```
+
+`draft_prompt.txt`:
+```
+Write ONLY Section [X] of the outline above. Voice: experienced practitioner, first person, concrete details. No hedging ("can help," "may improve"). Use specific numbers. One short paragraph per bullet point. Transition naturally to next section. 400 words max.
+```
+
+## The Tool Stack That Costs Less Than $50/Month
+
+- **Perplexity Pro** — $20/month. Research only.
+- **Claude API** — ~$15-25/month depending on volume. Outline and draft.
+- **Obsidian** — Free. Local storage, markdown, links between research/outline/draft.
+- **TextExpander** — $3.33/month. Inserts prompt templates with keyboard shortcuts.
+- **Keyboard Maestro** — $36 one-time. Triggers the API calls from Obsidian with a hotkey.
+
+Total recurring: ~$38/month. One-time: $36.
+
+I tried the $200/month enterprise tools. They add dashboard views and team features I don't need. The API approach means I own the prompts, the data, and the workflow. If Anthropic changes pricing or I want to test GPT-4o, I change one endpoint URL.
+
+## Where This Breaks Down
+
+The honest limitation: this workflow fails on topics requiring genuine synthesis across disparate fields. When I wrote about the intersection of behavioral economics and DevOps incident response, the outline prompt produced three clean but separate sections. The insight — that blameless postmortems work because they exploit the same cognitive bias mitigation as pre-mortems in decision theory — required me to see the connection myself. The model treated them as separate evidence buckets.
+
+For synthesis-heavy work, I now use a different approach: I feed the model my own rough notes and ask it to find contradictions or gaps. But that's a separate workflow, not a chained step.
+
+## The Metric That Matters
+
+I track one number: **minutes from blank page to publishable draft**.
+
+Old chained system: 67 minutes average.
+Current system: 22 minutes average.
+Manual writing (no AI): 45 minutes average.
+
+The 23-minute savings compounds. At three articles per week, that's roughly 60 hours per year returned to higher-value work — or to not working.
+
+## What I'd Tell My Past Self
+
+Don't build workflows. Build prompt templates. Version them like code. Test them against real outputs. Delete the ones that don't consistently produce usable results in one shot.
+
+And never chain. The debugging time alone will eat every efficiency gain you think you're getting.
