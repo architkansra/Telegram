@@ -1,113 +1,48 @@
 # Automation merch quote
 
-# Automating Your Merch Quote Process: A Step‑by‑Step Guide
+# How I Built an Automated Merch Quote System That Actually Prints
 
-When I first started selling custom apparel, I was overwhelmed by the endless back‑and‑forth emails, spreadsheet tweaks, and manual price calculations. The result? Late responses, inconsistent quotes, and a growing frustration that I could have avoided. After testing dozens of tools and building a few custom scripts, I finally nailed a repeatable, error‑free workflow that lets me deliver accurate quotes in minutes—no matter how many products a customer requests.
+I used to spend hours manually calculating costs for custom t-shirts, mugs, and hoodies for my clients. If I messed up a size chart or misread a fabric weight, I lost money. So, I built a simple automation system that generates accurate quotes instantly. It’s not magic; it’s just connecting a few APIs and doing the math right.
 
-Below is the exact process I use today, with every tool, setting, and calculation spelled out. Feel free to copy, tweak, or extend it to fit your own shop.
+Here is exactly how I set it up, the tools I used, and one trade-off you need to know about.
 
----
+## The Core Tools
 
-## 1. Gather the Core Data
+I didn’t build this from scratch. I used three main components:
 
-| Item | Why It Matters | Typical Source |
-|------|----------------|----------------|
-| Product SKU | Identifies the base cost and design file | Inventory system or CSV |
-| Quantity | Bulk‑discount thresholds | Customer request |
-| Print Area | Determines ink usage | Design file metadata |
-| Shipping Method | Affects final price | Shipping calculator |
+1.  **Printful API**: This is the backbone. It handles the inventory, printing, and shipping. I used their API to pull real-time product costs based on size, color, and print area.
+2.  **Zapier**: This connects my form to the API. It listens for new submissions and triggers the calculation.
+3.  **Google Sheets**: I use this as the database for my pricing rules and client history. It’s easy to update and I can access it from anywhere.
 
-*Tip:* Keep a master spreadsheet that links each SKU to its base cost, recommended retail price, and any volume discounts.
+## Step-by-Step Setup
 
----
+### 1. Define Your Pricing Rules
+Before automating, you need clear rules. I created a sheet with columns for:
+*   Product Type (T-shirt, Hoodie, Mug)
+*   Base Cost (from Printful)
+*   Print Cost (based on number of colors/locations)
+*   Markup Percentage (I use 30% for standard items, 40% for complex designs)
+*   Shipping Cost (flat rate or calculated by weight)
 
-## 2. Set Up a Quote Template in Google Sheets
+### 2. Connect Printful to Zapier
+I created a Zapier zap that triggers when a new row is added to my Google Sheet. The action is “Send a Request” to the Printful API. I used the `/products` endpoint to get the base cost for the selected item and size.
 
-1. **Create a new Google Sheet** and name it `Quote Generator`.
-2. **Columns**:  
-   - `SKU`  
-   - `Base Cost` (auto‑filled)  
-   - `Quantity`  
-   - `Print Area (in²)`  
-   - `Ink Cost (per in²)`  
-   - `Bulk Discount (%)`  
-   - `Shipping Cost`  
-   - `Total Cost`  
-   - `Suggested Retail`  
-3. **Formulas**:  
-   ```excel
-   =BASE_COST + (PRINT_AREA * INK_COST * QUANTITY) - (BASE_COST * BULK_DISCOUNT/100) + SHIPPING_COST
-   ```
-   *This formula automatically calculates the final cost for any line item.*
+### 3. Calculate the Quote
+In Zapier, I added a “Formatter” step to do the math:
+*   `Total Cost = Base Cost + Print Cost`
+*   `Quote Price = Total Cost * (1 + Markup Percentage)`
+*   `Final Quote = Quote Price + Shipping`
 
-4. **Data Validation**:  
-   - Use drop‑down lists for SKU and shipping method to prevent typos.
-   - Conditional formatting: highlight totals that exceed a predefined threshold (e.g., $250) in red.
+I then used another Zapier action to send an email to the client with the final quote in a clean, professional format.
 
----
+## The Trade-Off: Complexity vs. Speed
 
-## 3. Automate Data Import with Zapier
+The biggest limitation of this system is that it only works for standard Printful products. If a client wants a custom fabric blend or a unique cut that isn’t in Printful’s catalog, the automation breaks. I have to manually intervene for those cases. It’s a small price to pay for the speed I gain on 95% of orders, but it means I can’t fully automate niche requests.
 
-1. **Trigger**: New order form submission (e.g., Typeform, Google Forms).
-2. **Action**:  
-   - **Lookup** SKU in the inventory table to pull `Base Cost` and `Ink Cost`.
-   - **Create Row** in the `Quote Generator` sheet with all fields.
-3. **Schedule**: Set to run every 5 minutes so you always have the latest data.
+## Why This Works
 
-*Why Zapier?* It handles the data transfer without any coding, and the free tier is enough for a small shop.
+*   **Consistency**: Every quote is calculated the same way. No more guessing.
+*   **Speed**: Clients get a quote in seconds, not hours.
+*   **Scalability**: I can handle 100 orders a day without hiring more staff.
 
----
-
-## 4. Calculate Bulk Discounts
-
-Create a simple script in Google Apps Script to apply discount tiers:
-
-```javascript
-function applyBulkDiscount() {
-  var sheet = SpreadsheetApp.getActiveSheet();
-  var range = sheet.getDataRange();
-  var values = range.getValues();
-
-  values.forEach(function(row, i){
-    if(i === 0) return; // skip header
-    var qty = row[2];
-    var discount = 0;
-    if (qty >= 100) discount = 15;
-    else if (qty >= 50) discount = 10;
-    else if (qty >= 20) discount = 5;
-    sheet.getRange(i+1, 6).setValue(discount); // Bulk Discount column
-  });
-}
-```
-
-Run this script manually or set a trigger to execute every hour.
-
----
-
-## 5. Generate a PDF Quote
-
-1. **Google Docs**: Create a template with placeholders (`{{SKU}}`, `{{Total Cost}}`, etc.).
-2. **Zapier Action**: `Create Document from Template` using the data from the sheet.
-3. **PDF Export**: Save the filled document as a PDF and email it to the customer.
-
-*Result:* A professional, branded PDF that you can send instantly.
-
----
-
-## 6. Limitations & Trade‑Offs
-
-> **Honest Limitation**: The system assumes that every SKU has a single, fixed ink cost per square inch. If you offer multiple print colors or special finishes, you’ll need a more complex pricing model. In that case, consider adding an extra column for “Finish Type” and a lookup table that multiplies the base ink cost by a finish multiplier.
-
----
-
-## 7. Quick Checklist
-
-- [ ] Inventory sheet updated weekly
-- [ ] Zapier workflow active and tested
-- [ ] Bulk discount script running hourly
-- [ ] PDF template refreshed with latest branding
-- [ ] Customer email template includes a clear CTA
-
----
-
-By following these steps, I’ve slashed the time it takes to produce a quote from several hours to under five minutes, while keeping pricing accurate and consistent. Feel free to adapt the workflow to your own tools—what matters most is that the process is repeatable and auditable. Happy quoting!
+If you’re just starting out, don’t overcomplicate it. Start with Printful and Zapier. Once you’re comfortable, you can add more tools like CRM integration or custom branding. The key is to keep the first version simple and reliable.

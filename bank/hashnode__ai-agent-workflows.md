@@ -1,128 +1,159 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: A Practical Guide to Orchestration and Error Handling
+# Building AI Agent Workflows That Keep Working
 
-When I first started building AI agents, I treated them like simple chatbots. You type a prompt, the model gives an answer, and you’re done. That works for a greeting bot, but it falls apart the moment you need an agent to actually *do* something—like querying a database, calling an API, and then formatting the result for a user. The gap between "talking" and "acting" is where most projects fail.
+When I first started designing AI agents, I imagined a simple “if‑then” loop: gather data, feed it to a model, output a result. That was fine for a proof‑of‑concept, but real problems need more structure. Below is a practical guide I use every time I build or refine an AI agent workflow. It covers the core building blocks, how to stitch them together, and a trade‑off that often trips people up.
 
-The solution isn’t a smarter model; it’s a better workflow.
+---
 
-An AI agent workflow is a structured sequence of steps where an LLM (Large Language Model) makes decisions, calls tools, and handles errors in a loop. Instead of a single prompt, you define a state machine. The agent observes the current state, decides on an action, executes it, observes the result, and repeats until the goal is reached.
+## 1. Define the Goal and Scope
 
-Here is how I build these workflows to ensure they are reliable, predictable, and actually useful in production.
+| Step | What to do | Why it matters |
+|------|------------|----------------|
+| 1.1 | Write a single‑sentence objective. | Keeps the workflow focused. |
+| 1.2 | List the inputs you will receive and the exact output you need. | Prevents scope creep. |
+| 1.3 | Decide on success metrics (latency < 500 ms, accuracy > 90 %, cost < $0.05 per request). | Gives you a yardstick for evaluation. |
 
-## 1. Define the State Machine
+> **Tip:** Document the objective in a one‑page README. That page is the anchor for every future change.
 
-The core of any robust agent is a clear definition of states. Don’t let the LLM guess what it should do next. Instead, define explicit states such as `IDLE`, `RESEARCHING`, `FORMATTING`, and `FINALIZING`.
+---
 
-In my projects, I use a simple state machine library (like `xstate` for JavaScript or `transitions` for Python) to manage these states. The LLM doesn’t control the flow; it controls the *transition* between states.
+## 2. Choose the Right AI Models
 
-For example:
-- **State:** `IDLE`
-- **Action:** User submits a query.
-- **Transition:** Move to `RESEARCHING`.
+| Model | Typical Use | Trade‑off |
+|-------|-------------|-----------|
+| LLM (e.g., GPT‑4) | Natural language generation, summarisation | High compute cost |
+| Vision model (e.g., CLIP, ViT) | Image classification, object detection | Requires GPU |
+| Retrieval‑augmented model | Knowledge‑based answers | Needs a vector store |
 
-This separation of concerns is critical. The LLM provides the intelligence (what to do next), but the code provides the structure (ensuring the step happens in the right order). Without this, you get "hallucinated" steps where the agent tries to format data before it has been retrieved.
+> I usually pair a retrieval‑augmented LLM with a small, domain‑specific vector index. The LLM does the heavy lifting, while the index keeps the response grounded in recent data.
 
-## 2. Tool Definition and Schema Validation
+---
 
-Agents need tools. These are functions the LLM can call, such as `search_web`, `get_weather`, or `update_database`. The key to reliability is strict schema validation.
+## 3. Design the Workflow Skeleton
 
-When I define a tool, I don’t just pass a description. I define a strict JSON schema for the input parameters. If the LLM calls `search_web` with a missing `query` parameter, the workflow engine catches the error before the LLM even sees it.
+1. **Input Normalisation** – clean, tokenize, or encode.
+2. **Pre‑processing** – run quick checks, filter noise.
+3. **Inference Engine** – the core AI call.
+4. **Post‑processing** – format, round‑off, add context.
+5. **Feedback Loop** – capture user feedback or automatic quality checks.
 
-Here’s a typical tool definition in Python using a library like `LangChain` or `LlamaIndex`:
+Use a directed acyclic graph (DAG) to visualize dependencies. Tools like Airflow, Prefect, or even a simple Python dict can represent the graph.
 
-```python
-from langchain.tools import tool
+---
 
-@tool
-def search_web(query: str, max_results: int = 5) -> str:
-    """Search the web for information.
-    
-    Args:
-        query: The search query string.
-        max_results: Number of results to return.
-    """
-    # Actual implementation here
-    return perform_search(query, max_results)
-```
+## 4. Build the Core Components
 
-By enforcing types and required fields, you reduce the chance of the LLM passing malformed data. I’ve seen agents fail because they passed a string where an integer was expected, causing the API call to crash. Schema validation prevents this at the source.
-
-## 3. The ReAct Loop: Reasoning and Acting
-
-The most common pattern for agent workflows is ReAct (Reason + Act). The agent follows this cycle:
-
-1. **Thought:** The LLM reasons about what to do next.
-2. **Action:** The agent executes a tool.
-3. **Observation:** The agent receives the result of the tool.
-4. **Repeat:** The LLM reasons again based on the observation.
-
-This loop continues until the agent decides to output a final answer.
+### 4.1 Input Normalisation
 
 ```python
-while not agent.is_done():
-    thought = llm.generate_thought(current_state)
-    action = agent.parse_action(thought)
-    observation = agent.execute_tool(action)
-    current_state = agent.update_state(observation)
+def normalize(text: str) -> str:
+    text = text.strip()
+    text = re.sub(r'\s+', ' ', text)
+    return text.lower()
 ```
 
-The power of ReAct is that it allows the agent to handle uncertainty. If a tool returns an error, the agent can reason about why and try a different approach. For example, if a web search returns no results, the agent might decide to try a different keyword or switch to a knowledge base.
+### 4.2 Pre‑processing
 
-## 4. Error Handling and Fallbacks
+```python
+def filter_keywords(text: str, banned: set) -> str:
+    words = [w for w in text.split() if w not in banned]
+    return ' '.join(words)
+```
 
-No tool is perfect. APIs fail. Networks drop. LLMs hallucinate. A robust workflow must handle these failures gracefully.
+### 4.3 Inference Engine
 
-I implement three layers of error handling:
+```python
+from openai import OpenAI
 
-1. **Tool-level retries:** If a tool call fails due to a network error, retry it up to three times with exponential backoff.
-2. **Agent-level fallbacks:** If a tool fails after retries, the agent can switch to a fallback tool. For example, if a specific search API is down, switch to a general web search.
-3. **User-level notification:** If all else fails, inform the user with a clear message, not just an error code.
+client = OpenAI()
 
-In one project, I built a workflow that pulled data from a CRM. The API often timed out. By implementing retries and a fallback to a cached version of the data, the agent’s success rate jumped from 70% to 98%.
+def query_llm(prompt: str, model: str = "gpt-4") -> str:
+    resp = client.chat.completions.create(
+        model=model,
+        messages=[{"role": "user", "content": prompt}],
+        temperature=0.2,
+        max_tokens=256,
+    )
+    return resp.choices[0].message.content.strip()
+```
 
-## 5. Monitoring and Observability
+### 4.4 Post‑processing
 
-You can’t improve what you can’t measure. Every agent workflow should log:
+```python
+def postprocess(output: str) -> str:
+    # Example: strip leading/trailing quotes
+    return output.strip('"\'')
 
-- **Input prompts:** What was the user’s query?
-- **Tool calls:** Which tools were called, with what arguments?
-- **LLM responses:** What did the model output?
-- **Execution time:** How long did each step take?
+def format_response(output: str, title: str) -> str:
+    return f"**{title}**\n\n{output}"
+```
 
-I use tools like LangSmith or custom logging to track these metrics. This data is invaluable for debugging. If an agent is failing, you can see exactly where it went wrong. Did it call the wrong tool? Did it misinterpret the result? Did it loop too many times?
+### 4.5 Feedback Loop
 
-## 6. A Concrete Example: Travel Itinerary Builder
+```python
+def log_feedback(user_id: str, input_text: str, output: str, rating: int):
+    # Store in a simple SQLite DB or a logging service
+    pass
+```
 
-Let’s put this all together. Imagine an agent that builds a travel itinerary.
+---
 
-**States:**
-- `SEARCH_FLIGHTS`
-- `SEARCH_HOTELS`
-- `COMPILE_ITINERARY`
+## 5. Orchestrate with a Scheduler
 
-**Tools:**
-- `search_flights(origin, destination, date)`
-- `search_hotels(destination, date, budget)`
-- `format_itinerary(flights, hotels)`
+For batch jobs or scheduled runs, a simple cron job is enough. For event‑driven workflows, use a message queue (e.g., RabbitMQ, SQS). The key is to decouple the trigger from the processing.
 
-**Workflow:**
-1. Agent starts in `SEARCH_FLIGHTS`.
-2. LLM decides to call `search_flights`.
-3. Tool returns flight options.
-4. Agent moves to `SEARCH_HOTELS`.
-5. LLM decides to call `search_hotels`.
-6. Tool returns hotel options.
-7. Agent moves to `COMPILE_ITINERARY`.
-8. LLM calls `format_itinerary`.
-9. Agent outputs the final itinerary.
+```python
+# Example of a lightweight event loop
+def on_message(msg):
+    raw = msg['text']
+    cleaned = normalize(raw)
+    filtered = filter_keywords(cleaned, banned={"spam"})
+    result = query_llm(filtered)
+    final = postprocess(result)
+    send_to_user(msg['user_id'], format_response(final, "Your Summary"))
+```
 
-If the flight search fails, the agent can retry or notify the user. If the hotel search returns no results, the agent can expand the search radius.
+---
 
-## The Trade-off: Complexity vs. Control
+## 6. Monitoring and Maintenance
 
-The main trade-off in building AI agent workflows is complexity. A simple chatbot is easy to build but limited. A complex agent workflow is harder to build but far more capable.
+| Metric | Tool | Action |
+|--------|------|--------|
+| Latency | Prometheus + Grafana | Tune batch size or switch to a cheaper model |
+| Error rate | Sentry | Investigate root cause |
+| Cost | Cloud cost manager | Review usage patterns, adjust token limits |
 
-I’ve found that the sweet spot is to start simple. Build a single-step agent. Then, add one tool. Then, add a second step. Gradually increase the complexity. Don’t try to build a full workflow from day one.
+Set up alerts for anomalies. A 10 % spike in latency often signals an upstream data quality issue.
 
-Also, be prepared for debugging. LLMs are
+---
+
+## 7. Honest Limitation: Model Drift
+
+Even the best workflow collapses if the underlying data changes. A model trained on last‑year news will misinterpret today’s slang. I mitigate drift by:
+
+1. **Scheduled Re‑training** – every 30 days on the latest corpus.
+2. **Online Learning** – fine‑tune a few steps with recent feedback.
+3. **Versioning** – tag each model with a semantic version and keep a changelog.
+
+**Trade‑off:** Re‑training adds compute cost and downtime, but it keeps the agent relevant.
+
+---
+
+## 8. Wrap‑up Checklist
+
+- [ ] Objective documented.
+- [ ] Input/output spec finalized.
+- [ ] Model(s) chosen and licensed.
+- [ ] DAG drawn.
+- [ ] Components coded and unit‑tested.
+- [ ] Scheduler or queue set up.
+- [ ] Monitoring alerts active.
+- [ ] Feedback loop implemented.
+- [ ] Drift mitigation plan in place.
+
+---
+
+### Final Thought
+
+An AI agent workflow isn’t a single function; it’s a living system. Treat it like a product: iterate, monitor, and adapt. When you follow the steps above, the agent will not only work today but continue to deliver value for years to come.

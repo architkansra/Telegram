@@ -1,85 +1,62 @@
 # AI workflows
 
-# How I Built AI Workflows That Actually Save Time Instead of Creating More Work
+# Building AI Workflows That Actually Save You Time
 
-I spent six months last year building what I thought would be the perfect AI content pipeline. Three different LLMs, a vector database, custom prompt chains, and a Notion dashboard that looked impressive in screenshots. The problem? It took me forty minutes to produce one article that I could have written in thirty.
+I used to think "AI workflow" meant just pasting a prompt into a chat window and hoping for the best. It didn’t. It was messy, inconsistent, and I ended up doing more editing than the AI was doing for me. The real shift happened when I stopped treating AI like a magic box and started treating it like a junior assistant that needs a very specific desk setup.
 
-That system is now deleted. Here is what replaced it.
+Here is how I structure my AI workflows to get consistent, usable output without spending hours on refinement.
 
-## The Core Principle: One Model, One Task, One Prompt
+### 1. Define the Input Format Strictly
 
-Every workflow I run now follows a single rule: each step uses exactly one model with exactly one prompt template. No chaining. No "let the output of step three feed into step four." The moment you chain, you compound hallucination rates and debugging time.
+The biggest mistake people make is giving AI vague context. I don’t just say, "Write a blog post about coffee." I feed it a structured input.
 
-My current setup for client work:
+I use a simple template in my notes app (I use Notion, but any tool works) that forces me to provide:
+*   **Target Audience:** Who is reading this? (e.g., "Beginners who are intimidated by espresso machines.")
+*   **Key Points:** A bulleted list of 3-5 specific things to cover.
+*   **Tone:** (e.g., "Conversational but authoritative.")
+*   **Constraints:** (e.g., "Under 800 words. No jargon without explanation.")
 
-**Research phase** — Perplexity Pro with a saved prompt that returns fifteen sources in a specific markdown table format. Cost: $20/month. Time: three minutes per topic.
+When the AI receives this structured data, it doesn’t have to guess. It just fills in the blanks. This alone cuts my revision time in half.
 
-**Outline phase** — Claude 3.5 Sonnet via API with a system prompt that enforces my structure: hook, thesis, three evidence sections with specific data requirements, counterargument, practical application, limitation. One API call. Forty seconds.
+### 2. Use a Multi-Step Process, Not One Giant Prompt
 
-**Draft phase** — Same model, different system prompt. Writes section by section. I review each section before triggering the next. Total draft time: twelve minutes for a 2,000-word piece.
+Don’t ask the AI to write, edit, and format in one go. It tends to rush. I break it down:
 
-**Edit phase** — Me. No AI. This is where the voice lives.
+*   **Step 1: Outlining.** I ask the AI to generate an outline based on my key points. I review the outline. If it looks logical, I approve it.
+*   **Step 2: Drafting.** I ask the AI to write the content section by section, using the approved outline. This keeps the AI focused and prevents it from rambling.
+*   **Step 3: Refinement.** I ask the AI to critique its own draft. "What’s missing? Is the tone consistent?" Then I ask it to rewrite based on that critique.
 
-## The Prompt Templates That Actually Work
+This step-by-step approach mimics how a human editor works, and it yields a much higher quality first draft.
 
-I keep three text files in a folder called `/prompts`. No version control, no prompt engineering framework. Just text files I can open in any editor.
+### 3. Automate the Repetitive Parts
 
-`research_prompt.txt`:
-```
-Return exactly 15 sources for [TOPIC] in this markdown table:
-| Source | Type | Key Claim | Credibility (1-5) | URL |
-Prioritize: peer-reviewed > government > established industry > primary interviews > reputable journalism. Exclude: press releases, content farms, forums. Minimum credibility score: 3.
-```
+Once I have a workflow that works, I automate the repetitive parts. I use a tool like **Zapier** or **Make** to connect my AI tool to other apps.
 
-`outline_prompt.txt`:
-```
-Create a detailed outline for [TOPIC] following this structure:
-1. Hook (one specific, verifiable claim or story)
-2. Thesis (one sentence)
-3. Section A: [Evidence type] — minimum 2 specific data points with sources
-4. Section B: [Evidence type] — minimum 2 specific data points with sources
-5. Section C: [Evidence type] — minimum 2 specific data points with sources
-6. Counterargument: strongest objection with evidence
-7. Practical application: 3 concrete steps reader can take this week
-8. Limitation: one honest constraint of this approach
-Each section: 3-5 bullet points max. No fluff.
-```
+For example, when I finish a blog post, I can set up a zap that:
+1.  Takes the final text.
+2.  Generates a meta description using AI.
+3.  Creates a draft in WordPress.
+4.  Sends me a Slack notification.
 
-`draft_prompt.txt`:
-```
-Write ONLY Section [X] of the outline above. Voice: experienced practitioner, first person, concrete details. No hedging ("can help," "may improve"). Use specific numbers. One short paragraph per bullet point. Transition naturally to next section. 400 words max.
-```
+This means I only have to do the creative work. The technical heavy lifting happens in the background.
 
-## The Tool Stack That Costs Less Than $50/Month
+### 4. The Human-in-the-Loop Check
 
-- **Perplexity Pro** — $20/month. Research only.
-- **Claude API** — ~$15-25/month depending on volume. Outline and draft.
-- **Obsidian** — Free. Local storage, markdown, links between research/outline/draft.
-- **TextExpander** — $3.33/month. Inserts prompt templates with keyboard shortcuts.
-- **Keyboard Maestro** — $36 one-time. Triggers the API calls from Obsidian with a hotkey.
+AI is great, but it hallucinates. I never publish AI-generated content without a human review. My rule is simple: I read every word. I check for:
+*   **Factual accuracy:** Does the data make sense?
+*   **Brand voice:** Does it sound like me?
+*   **Flow:** Are the transitions smooth?
 
-Total recurring: ~$38/month. One-time: $36.
+I treat the AI output as a first draft, not the final product. This honesty about the limitation—AI is a tool, not a replacement for judgment—keeps my content high-quality.
 
-I tried the $200/month enterprise tools. They add dashboard views and team features I don't need. The API approach means I own the prompts, the data, and the workflow. If Anthropic changes pricing or I want to test GPT-4o, I change one endpoint URL.
+### 5. Iterate and Improve
 
-## Where This Breaks Down
+My workflows aren’t static. Every month, I look at which steps took the longest or produced the worst output. I tweak the prompts, add more constraints, or change the order of steps.
 
-The honest limitation: this workflow fails on topics requiring genuine synthesis across disparate fields. When I wrote about the intersection of behavioral economics and DevOps incident response, the outline prompt produced three clean but separate sections. The insight — that blameless postmortems work because they exploit the same cognitive bias mitigation as pre-mortems in decision theory — required me to see the connection myself. The model treated them as separate evidence buckets.
+For instance, I used to ask for the meta description at the end. Now I ask for it at the beginning, because it helps the AI understand the core message earlier in the process. Small changes like this compound over time.
 
-For synthesis-heavy work, I now use a different approach: I feed the model my own rough notes and ask it to find contradictions or gaps. But that's a separate workflow, not a chained step.
+### The Bottom Line
 
-## The Metric That Matters
+AI workflows aren’t about replacing your brain. They’re about offloading the mechanical parts of your job so you can focus on the creative and strategic ones. Start small. Pick one task. Build a simple workflow. Test it. Refine it. Then automate it.
 
-I track one number: **minutes from blank page to publishable draft**.
-
-Old chained system: 67 minutes average.
-Current system: 22 minutes average.
-Manual writing (no AI): 45 minutes average.
-
-The 23-minute savings compounds. At three articles per week, that's roughly 60 hours per year returned to higher-value work — or to not working.
-
-## What I'd Tell My Past Self
-
-Don't build workflows. Build prompt templates. Version them like code. Test them against real outputs. Delete the ones that don't consistently produce usable results in one shot.
-
-And never chain. The debugging time alone will eat every efficiency gain you think you're getting.
+The goal isn’t to do everything with AI. It’s to do the right things with AI, and do them well.
