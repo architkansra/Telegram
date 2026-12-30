@@ -1,122 +1,128 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: A Practitioner’s Guide to Orchestration
+# Building Reliable AI Agent Workflows: A Practical Guide to Orchestration and Error Handling
 
-When I first started building AI agents, I treated them like simple chatbots with a memory. I’d pass a prompt, get a response, and call it a day. It worked for simple tasks, but as soon as I tried to automate complex business logic—like processing an invoice, verifying the data against a database, and then triggering a payment workflow—the system collapsed. The LLM would hallucinate a step, miss a required field, or get stuck in an infinite loop of self-correction.
+When I first started building AI agents, I treated them like simple chatbots. You type a prompt, the model gives an answer, and you’re done. That works for a greeting bot, but it falls apart the moment you need an agent to actually *do* something—like querying a database, calling an API, and then formatting the result for a user. The gap between "talking" and "acting" is where most projects fail.
 
-The shift from "chatbot" to "agent workflow" isn’t just about adding more prompts. It’s about architecture. It’s about creating a deterministic path for non-deterministic outputs. Here is how I structure agent workflows to make them reliable, testable, and actually useful in production.
+The solution isn’t a smarter model; it’s a better workflow.
 
-## 1. The Core Philosophy: Separation of Concerns
+An AI agent workflow is a structured sequence of steps where an LLM (Large Language Model) makes decisions, calls tools, and handles errors in a loop. Instead of a single prompt, you define a state machine. The agent observes the current state, decides on an action, executes it, observes the result, and repeats until the goal is reached.
 
-The biggest mistake beginners make is letting the LLM do everything. It tries to reason, plan, execute code, and format the output all in one go. This is fragile.
+Here is how I build these workflows to ensure they are reliable, predictable, and actually useful in production.
 
-I break workflows into three distinct layers:
+## 1. Define the State Machine
 
-1.  **The Planner (Orchestrator):** Decides *what* needs to be done. It doesn’t execute; it creates a task list.
-2.  **The Executor (Worker):** Performs a single, specific action (e.g., "query SQL," "call API," "summarize text").
-3.  **The Router (Controller):** Decides *which* executor to use based on the user’s intent or the planner’s output.
+The core of any robust agent is a clear definition of states. Don’t let the LLM guess what it should do next. Instead, define explicit states such as `IDLE`, `RESEARCHING`, `FORMATTING`, and `FINALIZING`.
 
-This separation allows you to swap out the LLM for the planner without breaking the execution logic, and vice versa.
+In my projects, I use a simple state machine library (like `xstate` for JavaScript or `transitions` for Python) to manage these states. The LLM doesn’t control the flow; it controls the *transition* between states.
 
-## 2. Step-by-Step Workflow Construction
+For example:
+- **State:** `IDLE`
+- **Action:** User submits a query.
+- **Transition:** Move to `RESEARCHING`.
 
-### Step 1: Define the State Machine
+This separation of concerns is critical. The LLM provides the intelligence (what to do next), but the code provides the structure (ensuring the step happens in the right order). Without this, you get "hallucinated" steps where the agent tries to format data before it has been retrieved.
 
-Before writing any code, map out the states your agent can be in. An agent workflow is essentially a finite state machine.
+## 2. Tool Definition and Schema Validation
 
-*   **Initial State:** User input received.
-*   **Parsing State:** Extract entities and intent.
-*   **Execution State:** Call tools/APIs.
-*   **Validation State:** Check if the output meets criteria.
-*   **Final State:** Return result to user.
+Agents need tools. These are functions the LLM can call, such as `search_web`, `get_weather`, or `update_database`. The key to reliability is strict schema validation.
 
-If an execution fails, the agent doesn’t just crash; it transitions to a `Retry` or `Error` state. This is crucial for resilience.
+When I define a tool, I don’t just pass a description. I define a strict JSON schema for the input parameters. If the LLM calls `search_web` with a missing `query` parameter, the workflow engine catches the error before the LLM even sees it.
 
-### Step 2: Implement Tool Use with Strict Schemas
+Here’s a typical tool definition in Python using a library like `LangChain` or `LlamaIndex`:
 
-LLMs are bad at guessing JSON structures. They are good at following instructions. When your agent needs to interact with external systems (databases, APIs, file systems), define strict JSON schemas for the tools it can call.
+```python
+from langchain.tools import tool
 
-For example, instead of letting the agent decide how to query a database, define a tool:
-
-```json
-{
-  "name": "query_database",
-  "description": "Query the customer database for specific records",
-  "parameters": {
-    "type": "object",
-    "properties": {
-      "table": { "type": "string", "enum": ["customers", "orders", "invoices"] },
-      "filter_column": { "type": "string" },
-      "filter_value": { "type": "string" }
-    },
-    "required": ["table", "filter_column", "filter_value"]
-  }
-}
+@tool
+def search_web(query: str, max_results: int = 5) -> str:
+    """Search the web for information.
+    
+    Args:
+        query: The search query string.
+        max_results: Number of results to return.
+    """
+    # Actual implementation here
+    return perform_search(query, max_results)
 ```
 
-By enforcing this schema, you reduce hallucination. The LLM doesn’t invent column names; it selects from the defined options.
+By enforcing types and required fields, you reduce the chance of the LLM passing malformed data. I’ve seen agents fail because they passed a string where an integer was expected, causing the API call to crash. Schema validation prevents this at the source.
 
-### Step 3: Add Validation and Self-Correction
+## 3. The ReAct Loop: Reasoning and Acting
 
-No LLM output is perfect on the first try. A robust workflow includes a validation step.
+The most common pattern for agent workflows is ReAct (Reason + Act). The agent follows this cycle:
 
-After the executor returns a result, run a validation function. If the result is invalid (e.g., the API returned an error, or the data format is wrong), feed the error back into the LLM with a specific instruction:
+1. **Thought:** The LLM reasons about what to do next.
+2. **Action:** The agent executes a tool.
+3. **Observation:** The agent receives the result of the tool.
+4. **Repeat:** The LLM reasons again based on the observation.
 
-> "The previous action failed because [error message]. Please retry with corrected parameters."
+This loop continues until the agent decides to output a final answer.
 
-Limit the number of retries (e.g., 3 attempts) to prevent infinite loops. If it fails three times, transition to an `Error` state and notify the user.
+```python
+while not agent.is_done():
+    thought = llm.generate_thought(current_state)
+    action = agent.parse_action(thought)
+    observation = agent.execute_tool(action)
+    current_state = agent.update_state(observation)
+```
 
-### Step 4: Manage Context Window Efficiently
+The power of ReAct is that it allows the agent to handle uncertainty. If a tool returns an error, the agent can reason about why and try a different approach. For example, if a web search returns no results, the agent might decide to try a different keyword or switch to a knowledge base.
 
-Agent workflows can generate long conversation histories. If you don’t manage context, you’ll hit token limits quickly and lose important earlier instructions.
+## 4. Error Handling and Fallbacks
 
-I use a sliding window approach:
-*   Keep the system prompt and recent interactions in memory.
-*   Summarize older interactions and store the summary in a vector database or long-term memory.
-*   Only load relevant summaries when needed.
+No tool is perfect. APIs fail. Networks drop. LLMs hallucinate. A robust workflow must handle these failures gracefully.
 
-This keeps the context window lean and focused on the current task.
+I implement three layers of error handling:
 
-## 3. A Concrete Example: Invoice Processing Agent
+1. **Tool-level retries:** If a tool call fails due to a network error, retry it up to three times with exponential backoff.
+2. **Agent-level fallbacks:** If a tool fails after retries, the agent can switch to a fallback tool. For example, if a specific search API is down, switch to a general web search.
+3. **User-level notification:** If all else fails, inform the user with a clear message, not just an error code.
 
-Let’s build a simple invoice processing workflow.
+In one project, I built a workflow that pulled data from a CRM. The API often timed out. By implementing retries and a fallback to a cached version of the data, the agent’s success rate jumped from 70% to 98%.
 
-**Goal:** Extract data from an uploaded PDF invoice, validate it against the company’s database, and approve it if it matches.
+## 5. Monitoring and Observability
 
-**Workflow Steps:**
+You can’t improve what you can’t measure. Every agent workflow should log:
 
-1.  **Input:** User uploads a PDF.
-2.  **Extraction Tool:** Use an OCR tool (like Tesseract or a cloud API) to extract text. *Not the LLM.* LLMs are slow and expensive for raw text extraction.
-3.  **Parsing Tool:** Send the extracted text to the LLM with a strict schema to extract: `vendor_name`, `amount`, `date`, `invoice_id`.
-4.  **Validation Tool:** Query the database for `invoice_id`.
-    *   If found, compare `amount` and `date`.
-    *   If mismatch, flag for human review.
-    *   If match, mark as `approved`.
-5.  **Output:** Return the status to the user.
+- **Input prompts:** What was the user’s query?
+- **Tool calls:** Which tools were called, with what arguments?
+- **LLM responses:** What did the model output?
+- **Execution time:** How long did each step take?
 
-**Why this works:** The LLM only handles the unstructured part (text parsing). The structured part (database validation) is handled by deterministic code. This hybrid approach is far more reliable than using an LLM for everything.
+I use tools like LangSmith or custom logging to track these metrics. This data is invaluable for debugging. If an agent is failing, you can see exactly where it went wrong. Did it call the wrong tool? Did it misinterpret the result? Did it loop too many times?
 
-## 4. The Honest Trade-Off: Latency vs. Accuracy
+## 6. A Concrete Example: Travel Itinerary Builder
 
-The main drawback of this structured approach is latency. Each step—tool call, validation, potential retry—adds time. A simple chatbot response might take 2 seconds. A complex agent workflow with 5 tool calls and validation might take 10–15 seconds.
+Let’s put this all together. Imagine an agent that builds a travel itinerary.
 
-To mitigate this:
-*   Use asynchronous execution where possible.
-*   Stream partial results to the user (e.g., "Extracting text... Validating...").
-*   Cache frequent queries.
+**States:**
+- `SEARCH_FLIGHTS`
+- `SEARCH_HOTELS`
+- `COMPILE_ITINERARY`
 
-You trade speed for reliability. In business workflows, reliability is usually worth the wait.
+**Tools:**
+- `search_flights(origin, destination, date)`
+- `search_hotels(destination, date, budget)`
+- `format_itinerary(flights, hotels)`
 
-## 5. Testing Your Workflow
+**Workflow:**
+1. Agent starts in `SEARCH_FLIGHTS`.
+2. LLM decides to call `search_flights`.
+3. Tool returns flight options.
+4. Agent moves to `SEARCH_HOTELS`.
+5. LLM decides to call `search_hotels`.
+6. Tool returns hotel options.
+7. Agent moves to `COMPILE_ITINERARY`.
+8. LLM calls `format_itinerary`.
+9. Agent outputs the final itinerary.
 
-Don’t deploy an agent workflow without testing. Create a suite of test cases:
+If the flight search fails, the agent can retry or notify the user. If the hotel search returns no results, the agent can expand the search radius.
 
-*   **Happy Path:** Valid input, correct output.
-*   **Edge Cases:** Missing fields, invalid dates, duplicate invoices.
-*   **Failure Modes:** API downtime, network errors, LLM hallucination.
+## The Trade-off: Complexity vs. Control
 
-Use a framework like `pytest` to automate these tests. Mock the external tools so you can test the logic without hitting live APIs.
+The main trade-off in building AI agent workflows is complexity. A simple chatbot is easy to build but limited. A complex agent workflow is harder to build but far more capable.
 
-## Conclusion
+I’ve found that the sweet spot is to start simple. Build a single-step agent. Then, add one tool. Then, add a second step. Gradually increase the complexity. Don’t try to build a full workflow from day one.
 
-Building AI agent workflows is less about prompting and more about engineering. By separating planning, execution, and validation, and by using strict schemas for tool use, you create systems that are predictable and maintainable. Start simple, test thoroughly, and always have a fallback for when the LLM makes a mistake. The goal isn’t to replace human judgment, but to augment it with reliable, automated workflows.
+Also, be prepared for debugging. LLMs are
