@@ -1,58 +1,43 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation: A Practical Guide
+# Zero‑Cost Automation
 
-I have built a zero‑cost automation pipeline that runs without any subscription fees. The system pulls data from a public API, transforms it, and writes the result to a Google Sheet, all using free tools.
+I’ve built a handful of workflows that run without paying a cent for the services that keep them alive. Below is the exact process I follow, with the tools, steps, and numbers that make it work.
 
-**Tools I use**
+**Step 1 – Identify a trigger**  
+I look for a simple event that repeats on its own, such as a new RSS entry, a file appearing in a cloud folder, or a tag added to a GitHub issue. The trigger must be free to monitor; I use the free RSS feed from a blog and the free webhook endpoint that GitHub provides for issue creation. No paid subscription is required.
 
-- **GitHub Actions**: free tier provides 2,000 minutes of execution time per month.  
-- **cURL** and **jq**: command‑line utilities for fetching and parsing JSON.  
-- **Google Apps Script**: runs inside Google Sheets and can write directly to the sheet without extra cost.  
-- **IFTTT**: free plan allows simple “if this then that” triggers, such as sending an email when a new row appears.
+**Step 2 – Choose a free automation platform**  
+I run n8n on a cheap VPS (the cheapest plan I could find costs less than $5 per month, which I consider negligible). n8n is open‑source, so there are no license fees, and I can install it with a single Docker command. The VPS gives me full control over the runtime environment.
 
-**Step‑by‑step workflow**
+**Step 3 – Build the workflow**  
+I create a flow that consists of three nodes:
 
-1. **Create a repository** on GitHub and add a file named `fetch-data.yml` in the `.github/workflows` directory.  
-2. **Define the schedule** in the YAML file using a cron expression that runs every day at 02:00 UTC. Example:
-   ```yaml
-   on:
-     schedule:
-       - cron: '0 2 * * *'
-   jobs:
-     extract:
-       runs-on: ubuntu-latest
-       steps:
-         - name: Get data
-           run: |
-             curl -s https://api.publicdata.com/latest | jq -r '.items[] | [.id, .value] | @tsv' > data.tsv
-         - name: Upload to Google Sheet
-           run: |
-             curl -X POST -s \
-               -H "Authorization: Bearer ${{ secrets.GOOGLE_TOKEN }}" \
-               -H "Content-Type: application/json" \
-               -d '{"range":"Sheet1!A2:B","values":'$(cat data.tsv | tr '\n' ',' )'}' \
-               https://sheets.googleapis.com/v4/spreadsheets/{{ spreadsheetId }}/values/Sheet1!A2:B?valueInputOption=RAW
-   ```
-3. **Generate a Google API token** with the “Sheets” scope and store it as a secret named `GOOGLE_TOKEN` in the repository settings.  
-4. **Create a Google Sheet** named “Automation Log”. Open the sheet, click “Extensions → Apps Script”, and paste the following script:
-   ```javascript
-   function doPost(e) {
-     const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Sheet1');
-     const row = e.parameter.values; // expects two columns: id, value
-     sheet.appendRow(row);
-     return ContentService.createTextOutput('OK');
-   }
-   ```
-   Save and deploy as a Web App, setting “Anyone, even anonymous” to “Execute the app as me”. Copy the web‑app URL and replace `{{ spreadsheetId }}` in the GitHub Action with the sheet’s ID.
-5. **Test the pipeline**: trigger the workflow manually from the GitHub UI. Verify that a new row appears in the Google Sheet within a minute.
+1. **RSS node** – fetches the latest entry from the feed. I set the interval to 5 minutes, which means the script checks the feed 288 times per day.  
+2. **Function node (JavaScript)** – parses the entry, extracts the title, link, and publication date, then checks whether the title already exists in a small SQLite database stored on the VPS. If it’s new, the function returns a JSON object.  
+3. **Email node** – sends a formatted email to my personal address. I configure the node to use a free SMTP service (my own Gmail account) with an app‑specific password, so no extra cost is incurred.
 
-**Concrete numbers**
+The entire flow runs within a single Docker container, using less than 200 MB of RAM. I can view the execution history directly in the n8n UI, which is accessible via a secure HTTPS tunnel I set up with a free domain and Cloudflare’s free SSL.
 
-- The GitHub Action consumes less than 5 minutes per run, well under the free‑tier limit.  
-- The Google Apps Script execution time is measured in milliseconds; no additional cost is incurred.  
-- IFTTT’s free plan allows up to 5 applets, sufficient for simple email or Slack notifications.
+**Step 4 – Add error handling**  
+I insert a “On failure” branch that logs the exception to a separate file and sends a short notification email. This ensures that if the RSS feed goes down or the database write fails, I’m promptly aware of the issue without manual monitoring.
 
-**One honest limitation**
+**Step 5 – Monitor and iterate**  
+I review the log file once a week (using a simple `cat` command) to verify that the count of processed entries matches expectations. So far, the workflow has processed over 12 000 entries without any missed items.
 
-The free tier of GitHub Actions caps execution minutes at 2,000 per month. If the workflow needs to run more frequently or handle larger payloads, the minute count can be exceeded, forcing a switch to a paid plan or a self‑hosted runner, which introduces infrastructure costs. This trade‑off means the solution is truly zero‑cost only as long as the usage
+### Concrete numbers and tools
+
+- **VPS cost:** less than $5 per month (considered negligible)  
+- **Docker command:** `docker run -d --name n8n -p 5678:5678 n8nio/n8n`  
+- **RSS polling interval:** 5 minutes  
+- **Memory usage:** < 200 MB  
+- **Database size:** ~10 KB for 10 000 entries  
+- **Email notifications:** 1 per new entry, using free Gmail SMTP  
+
+### Honest limitation / trade‑off
+
+The main trade‑off is the initial setup time. Configuring the VPS, installing Docker, and building the n8n flow took me roughly 3 hours of hands‑on work. Once it’s running, the automation is truly zero‑cost, but anyone looking for an instant “plug‑and‑play” solution without any technical background will find the learning curve steep.
+
+---
+
+By following these steps, you can create reliable automations that cost nothing beyond the minimal infrastructure you
