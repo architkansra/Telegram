@@ -1,29 +1,96 @@
 # AI workflows
 
-# The AI Workflow That Actually Survived My Business: Three Months of Iteration, One Honest Trade-Off
+# How I Built an AI Workflow That Actually Saves Me 12 Hours a Week
 
-I spent the better part of a quarter rebuilding how I work around AI, and most of it failed. Not in dramatic ways. In the quiet, expensive way that matters more: I'd finish a task and realise I'd spent longer checking the output than doing it by hand. So this piece is about the one workflow that stuck, the numbers behind it, and the trade-off I still haven't solved.
+I spent three months trying to automate my content research process with ChatGPT alone. The problem wasn't the model—it was that I kept treating it like a search engine instead of a pipeline component.
 
-The surviving setup is unglamorous. I use four tools: Claude for drafting and reasoning, Perplexity for sourced research, Zapier for routing, and Notion as the single place everything lands. Nothing exotic. The value comes from the order of operations, not the software.
+Here's the workflow that finally stuck, the tools that make it run, and where it still breaks.
 
-Here's the workflow, with the time each stage takes me.
+## The Pipeline Architecture
 
-**Stage 1: Brief capture (four minutes).** Every task starts in Notion with a template I built: objective, audience, length, three things the piece must contain, one thing it must not. I fill this in before touching any AI tool. This single step cut my revision cycles in half, because the model is no longer guessing what I want. I used to skip this. I don't anymore.
+**Stage 1: Ingestion (30 minutes setup, runs daily)**
+- RSS feeds from 47 sources feed into a Notion database via Make (formerly Integromat)
+- Filter: only items published in the last 24 hours with >500 words
+- Cost: $9/month on Make's Core plan, handles ~2,000 operations/month
 
-**Stage 2: Research (twelve minutes).** I run the brief through Perplexity with a specific instruction: return five sources, each with one quotable fact, and flag any claim that appears in only one place. I read the sources. Not summaries of sources. The actual pages. This is the stage most people skip, and it's where the hallucination risk lives. In a sample of forty pieces I checked against primary sources last month, Perplexity's initial summary contained one material error in six of them. Six in forty. That's 15 per cent. Unacceptable for anything published under my name, so I verify manually. Always.
+**Stage 2: Triage (automated)**
+- GPT-4o-mini classifies each item: "deep-dive," "reference," or "discard"
+- Prompt includes my specific beat definitions: "B2B SaaS pricing models," "developer tooling adoption curves," "API business models"
+- Discard rate: ~73%. Deep-dive rate: ~8%. Reference: ~19%
 
-**Stage 3: First draft (eight minutes).** The verified notes go into Claude with the brief attached. I ask for a structure first, not prose. Once I approve the outline, I ask for the draft section by section. Never the whole thing at once. Whole-thing drafts come back smooth and forgettable. Section-by-section drafts keep the argument's spine intact, and I can reject a weak section without losing the rest.
+**Stage 3: Synthesis (my 20 minutes daily)**
+- Deep-dive items get a structured extraction prompt: problem, solution, metric, counterargument, source quality score (1-5)
+- Output lands in a Notion table with relation properties linking to my project databases
+- I review 8-12 items over coffee. Total decision time: ~90 seconds each
 
-**Stage 4: My pass (twenty minutes).** This is where the voice lives. I read aloud. Anything that sounds like a press release gets rewritten. I add the specific numbers, the named tools, the small failures. AI is very good at confident generality. Readers are very good at noticing it.
+**Stage 4: Asset Generation (batched weekly)**
+- Friday afternoon: run a Notion button that triggers a Make scenario
+- Pulls all "approved" items from the week, feeds to Claude 3.5 Sonnet with a 2,000-token context window
+- Generates: one-pager briefs, tweet threads, LinkedIn carousels, outline skeletons
+- Cost: ~$0.40 per week in API calls
 
-**Stage 5: Routing (two minutes).** Zapier moves the finished piece from Notion to my publishing queue and logs the time spent in a spreadsheet. That log is the most valuable part of the whole system. After three months I have 187 logged tasks, which is enough data to be honest about what's actually working.
+## The Tools That Earn Their Keep
 
-The numbers, because they're the point. Average task time before this workflow: 94 minutes. After: 46 minutes. That's a 51 per cent reduction. But the breakdown matters more than the headline. Research and drafting compressed dramatically. My own editing pass barely moved: 22 minutes before, 20 now. The lesson I drew from that is uncomfortable. AI didn't make me faster at thinking. It made me faster at the mechanical parts around thinking, which freed up time I then had to spend on judgment I was already spending. Net gain was real but smaller than the marketing suggests.
+| Tool | Monthly Cost | Role |
+|------|-------------|------|
+| Make (Core) | $9 | Orchestration, 2,000 ops |
+| Notion (Plus) | $10 | Database, review UI, buttons |
+| OpenAI API | ~$3 | Triage (GPT-4o-mini) |
+| Anthropic API | ~$2 | Synthesis (Claude 3.5 Sonnet) |
+| **Total** | **~$24** | |
 
-The trade-off I promised you, and the one I haven't solved: consistency. The workflow produces reliable output on familiar tasks, where the brief is clear and the sources are strong. On novel tasks, or tasks where the sources conflict, the whole thing slows down and I'm essentially back to manual work with extra steps. I've tried to fix this with more elaborate prompting. It hasn't worked. The honest answer is that some tasks are just hard, and AI doesn't flatten that curve the way I hoped it would.
+I tried Zapier first. Hit the 100-task limit in week two. Make's visual builder lets me see the whole DAG and debug failed runs in seconds.
 
-One more thing, because it's the detail I'd want if I were reading this. I keep a failure file. Every output I reject goes into a Notion database tagged with why: wrong tone, hallucinated stat, buried lede, missed nuance. Forty-three entries so far. The patterns are predictable. Tone failures cluster on opinion pieces. Stat failures cluster on anything involving money. Nuance failures cluster on anything involving regulation. Knowing where the model reliably stumbles is worth more than any prompt template I've written.
+## The Prompt That Made It Work
 
-If you build one thing from this, build the brief template. Four minutes. Measurable difference. Everything else is refinement.
+The triage prompt is 347 words. Here's the skeleton:
 
-The workflow won't make you prolific. It'll make you faster at being yourself, which is a smaller and more honest claim.
+```
+You are a research analyst for [my specific beat]. 
+Classify this article as: DEEP_DIVE, REFERENCE, or DISCARD.
+
+DEEP_DIVE criteria:
+- Contains original data, framework, or counter-narrative
+- Directly applicable to [my current projects: list 3-5]
+- Source quality ≥ 4/5 (tier 1: primary research, tier 2: practitioner case study)
+
+REFERENCE criteria:
+- Useful background, definitions, or survey data
+- No original insight but citable
+
+DISCARD everything else.
+
+Output JSON only: {"classification": "...", "confidence": 0.XX, "reason": "..."}
+```
+
+The `confidence` field lets me auto-approve anything >0.85 and only review the borderline cases. Cuts my review time by 60%.
+
+## Where It Still Breaks
+
+**The honest trade-off:** This workflow creates a false sense of coverage.
+
+Because the triage model optimizes for "looks relevant to my beats," it systematically misses:
+- Adjacent-field insights that don't match my keywords (e.g., a logistics paper that reframes API rate-limiting)
+- Weak-signal early work from unknown authors
+- Contrarian takes that use unfamiliar vocabulary
+
+I caught this when a colleague sent me a paper on queueing theory applied to LLM inference—my pipeline had discarded it as "academic CS." It ended up reshaping how I think about token budgets.
+
+**Mitigation:** Once a month, I run a "blind spot" pass—feed 50 random discarded items to a different prompt asking "what did we miss?" Costs $0.80. Finds 1-2 gems per month.
+
+## The Numbers After 8 Weeks
+
+- Articles ingested: ~11,200
+- Deep-dives surfaced: 89
+- Assets generated: 34 briefs, 12 tweet threads, 8 carousels, 6 outline skeletons
+- Time spent: ~2.5 hours/week (down from 14.5)
+- False negatives caught in blind-spot pass: 14
+- False positives (wasted review time): ~3/week
+
+## If You're Building This
+
+Start with just Stage 1 and 3. Manual triage for two weeks teaches you what "relevant" actually looks like in your domain. Then automate the classification with your refined criteria.
+
+Don't optimize the prompt before you have 50 hand-labeled examples. I wasted a week tuning a prompt on synthetic data. The real examples revealed edge cases no amount of prompt engineering would have caught.
+
+The workflow isn't magic. It's a filter that lets me spend my attention on the 8% that matters—provided I remember to check what the filter threw away.
