@@ -65,13 +65,14 @@ The safe hybrid boundary keeps existing Python live adapters for network, AI, du
 - **FR-013**: Add the step-4 publishing draft/live decisions, approval gates, and safe URL checks.
 - **FR-014**: Add the step-5 normalized content duplicate and ready-slot slug/fingerprint guards without implementing unreviewed crypto.
 - **FR-015**: Port the current 17-work catalog, owner-approval flags, effective interval rules, and public-kind checks.
+- **FR-016**: Add key-expiry classification and action thresholds without live credential access.
 
 ## Success Criteria
 
 ### Measurable Outcomes
 
 - **SC-001**: `blood check` and `blood lint` pass.
-- **SC-002**: All current Blood tests pass with `blood test --engine vm` (54 tests).
+- **SC-002**: All current Blood tests pass with `blood test --engine vm` (55 tests).
 - **SC-003**: The existing Python regression suite passes.
 - **SC-004**: The change is delivered through the existing focused draft pull request without merging PR #68.
 

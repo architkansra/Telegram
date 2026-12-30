@@ -13,7 +13,7 @@ description: "Ordered tasks for the incremental Blood hybrid rewrite"
 - [x] T003 Implement proposal queue, strict callbacks, redaction, and result/retry rules
 - [x] T004 Implement scheduler, state, research, QA, warmup, publishing, content, manager, and campaign pure logic
 - [x] T005 Implement state-guard helpers, errorbox checks, posting rules, and clipping pure logic
-- [x] T006 Run `blood check`, `blood lint`, and VM tests (54 passing)
+- [x] T006 Run `blood check`, `blood lint`, and VM tests (55 passing)
 
 ## Phase 2: Safe hybrid completion
 
@@ -30,8 +30,9 @@ description: "Ordered tasks for the incremental Blood hybrid rewrite"
 - [x] T017 Add and verify the step-3 AI request validation and timeout policy
 - [x] T018 Add and verify the step-4 publishing approval and payload guard
 - [x] T019 Add and verify the step-5 content duplicate guard
-- [x] T020 Port and verify the 17-work catalog and scheduling rules (54 passing)
-- [ ] T021 Complete the next adapter-specific implementation step only after its approval gate
+- [x] T020 Port and verify the 17-work catalog and scheduling rules
+- [x] T021 Add and verify key-expiry classification (55 passing)
+- [ ] T022 Complete the next adapter-specific implementation step only after its approval gate
 
 ## Convergence result
 
