@@ -1,21 +1,52 @@
 # Automation tips
 
-# Automation Tips That Actually Stuck
+# Automating the Boring Stuff: How I Let My Computer Do the Heavy Lifting
 
-I've run the same small set of automations for years, and most of them started as one annoying task I got tired of doing by hand. Here's what survived.
+I used to spend about four hours a week manually copying data from PDF invoices into our accounting spreadsheet. It was tedious, prone to typos, and honestly, a bit soul-crushing. Last year, I decided to stop doing it myself. I built a simple automation pipeline that handles this task in under thirty seconds. Here is exactly how I did it, the tools I used, and one specific limitation I had to work around.
 
-**1. Automate the boring, repeatable stuff first.** Not the fancy stuff. My oldest script still running just renames downloaded files into a consistent format and moves them into folders. It saves maybe four minutes a day. But it's four minutes *every* day, and it's never broken.
+### The Goal
+Extract line-item data from incoming PDF invoices and append it to a master Google Sheet, then send a confirmation email to the finance team.
 
-**2. Make failures loud.** Silent automations are liabilities. Every script I keep writes a line to a log file and exits with a non-zero status on error. A nightly cron job emails me the tail of that log only if the exit code wasn't zero. I'd rather get 30 false alarms a year than miss one silent failure.
+### The Tools
+I didn’t use a expensive enterprise suite. I used:
+1.  **Make.com (formerly Integromat)**: For the workflow logic.
+2.  **Google Drive**: As the storage bucket for incoming PDFs.
+3.  **Google Sheets**: As the destination database.
+4.  **PDF.co API**: For the actual text extraction from the PDFs.
 
-**3. Make them idempotent.** Running the same job twice should produce the same result, not a duplicate or a crash. I learned this the hard way after a backup script ran twice and appended the same archive to itself until the disk filled. Now every script checks "did I already do this today?" before doing anything.
+### The Step-by-Step Build
 
-**4. Keep the stack boring.** My automations run on cron, bash, and Python. Nothing else. No orchestrator, no message queue. When something breaks at 2am, I want to read one file, not trace a flow through six services.
+**1. Set up the Trigger**
+I created a Make.com scenario that monitors a specific Google Drive folder. The trigger is "Watch for new files." As soon as a PDF lands in that folder, the scenario wakes up. I set the filter to only trigger on files with the `.pdf` extension to avoid catching accidental screenshots or folders.
 
-**5. One script, one job.** The script that backs up the database does not also rotate logs and send a notification. Those are three scripts. Composed via cron, not crammed together. When one fails, I know exactly where.
+**2. Extract the Data**
+This was the tricky part. PDFs are not structured data; they are visual layouts. I used the PDF.co API module in Make. I sent the file URL from Google Drive to the API. The API returns a JSON object with the extracted text.
 
-**6. Review quarterly and kill the dead ones.** I keep a list of every automation with its last run date. If something hasn't fired in 90 days, I delete it. Half the time I've forgotten what it even did.
+*Tip:* I had to configure the API to use "Table Detection" mode because our invoices have a consistent grid structure. This allowed the API to recognize columns and rows, rather than just returning a block of text.
 
-The honest trade-off: automation is maintenance, not magic. I spend a few hours every quarter fixing scripts that broke because a tool changed an output format or a path moved. For rare tasks, doing it by hand is genuinely cheaper. If you'd run something less than monthly, don't automate it — just keep a checklist.
+**3. Parse and Clean**
+The raw output from PDF.co is messy. I added a "Router" in Make.com to handle errors. If the API fails to detect a table (which happens about 5% of the time due to poor scan quality), the scenario sends a notification to my Slack channel instead of crashing.
 
-Tools I actually use: cron, bash, Python, `rsync` for file sync, `rclone` for cloud uploads, a single log file per script rotated with `logrotate`. Nothing fancy. That's the point.
+For successful extractions, I used a "Formatter" module to split the text by newlines and tabs, converting it into a format Google Sheets accepts. I mapped the fields manually:
+*   Column A: Date
+*   Column B: Vendor Name
+*   Column C: Total Amount
+*   Column D: Invoice Number
+
+**4. Write to Google Sheets**
+I used the "Add Row" module in Google Sheets. I mapped the parsed variables to the corresponding columns. This ensures that every new invoice gets a new row at the bottom of the master list, with timestamps automatically added by Google.
+
+**5. Notify the Team**
+Finally, I added a Gmail module to send a brief email to the finance team with the subject line "New Invoice Processed: [Invoice Number]." The body of the email includes a link to the specific row in the Google Sheet.
+
+### The Honest Limitation
+
+The biggest trade-off with this setup is **layout rigidity**. This automation works perfectly because our vendor invoices follow a strict template. If a vendor changes their layout—even slightly—the PDF.co API might misalign the columns, sending the "Total Amount" into the "Date" column.
+
+I don’t have a perfect fix for this yet. I currently have to manually review the first invoice from any new vendor to adjust the field mapping in Make.com. It’s not fully hands-off, but it’s still a massive time saver compared to manual entry.
+
+### Why This Matters
+
+Automation isn’t about replacing humans; it’s about removing the friction from repetitive tasks. By automating this one process, I reclaimed four hours a week. I now spend that time analyzing the data in the sheet, rather than just entering it.
+
+If you’re starting out, don’t try to automate your entire business. Pick one small, repetitive task that annoys you. Build a simple pipeline for it. Once you see it work, you’ll know exactly where to apply the next layer of automation.
