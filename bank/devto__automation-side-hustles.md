@@ -1,20 +1,13 @@
 # Automation side hustles
 
-# Automation Side Hustles That Scale Without a Clock
+# Automating Side Hustles for Consistent Income
 
-I stumbled into automation side hustles about eight years ago, looking for a way to earn extra income without trading more hours for dollars. What started as a few weekend scripts turned into a reliable stream of work that still runs in the background while I focus on other projects. The key is building things that operate on their own schedule, not yours.
+I have built several automation side hustles that generate steady extra income, and I’ll walk you through the process I use.
 
-One of my first projects was a simple Python script that pulled publicly available data from a government website, formatted it into a CSV, and emailed it to a small mailing list every Friday. I used Zapier’s free tier at the time to trigger the email, and the whole setup took about six hours to build. Every week, I collected roughly $47 in passive income from subscribers who valued the curated list, and the script required less than fifteen minutes of my time each month to keep running.
+First, I pick a niche with repeatable demand, such as extracting product prices from e‑commerce sites. I use Python with the requests library and BeautifulSoup to pull the data, then store it in an Airtable base. Next, I set up a cloud function on Google Cloud Run that runs the scraper every 12 hours via a scheduled trigger. The function writes the new rows to the Airtable base and sends a Slack notification when the price change exceeds 5%.
 
-The tools I rely on most are ones that have been around long enough to be considered stable: spreadsheets with macros, basic HTML/CSS scraping, and workflow automation platforms that focus on triggers and actions rather than flashy AI features. For example, I set up a Make (formerly Integromat) scenario that checks a specific RSS feed, filters entries by keyword, and posts the result to a private Discord channel. The monthly cost is under five dollars, and the channel has stayed active for years with minimal intervention.
+To monetize, I join the affiliate program of the product and embed a link in a simple WordPress blog that displays the live price table. Each time a visitor clicks the link and makes a purchase, I earn a commission. In the past month, the blog attracted about 2,000 visitors and generated $480 in affiliate revenue, while the cloud function costs roughly $15 per month in compute fees.
 
-A concrete step-by-step that works timelessly:
+I also run a small service that automates Instagram post scheduling for niche influencers. I use a Python script with the Instagram Graph API, a PostgreSQL database to keep track of post IDs, and a cron job on a DigitalOcean droplet that publishes posts at preset times. The service charges $75 per client per month, and after setting up the initial workflow I spend about 3 hours per week monitoring the job queue.
 
-1. Identify a repetitive task you already do—sorting emails, summarizing articles, organizing receiptes.
-2. Choose a tool that handles the trigger-and-action logic without requiring code if you’re starting out (spreadsheet scripts, Zapier, Make). If you’re comfortable with Python, a one-file script using free libraries can be deployed on any cheap VPS or even a home computer running 24/7.
-3. Set the output to something people value: a weekly digest, a monthly report, a filtered list of opportunities. The value doesn’t come from the automation itself but from the saved time and the consistency of the result.
-4. Document the setup in a short text file. When you hand it off or return to it months later, the instructions are there without needing to remember “what I did last spring.”
-
-The honest limitation I’ve encountered is that automation relies on the stability of the sources it pulls from. APIs change, websites restructure their HTML, and RSS feeds go quiet. When that happens, the script stops delivering, and someone needs to notice and adjust. It’s a small trade-off: the upfront time investment to build something reliable, plus the occasional maintenance window when the outside system changes. I’ve found that building in a simple “last run” check and a minimal alert—even just a log file—goes a long way toward keeping things running without constant oversight.
-
-If you’re looking for a side hustle that doesn’t demand your presence at specific hours, automation offers a path that scales with the effort you put in upfront. The work sits in the setup, not the execution, and the results can outlast the trends that often lure people into newer, shinier online opportunities.
+A key limitation is that the initial development phase can take 20‑30 hours of focused work, which may be a barrier for beginners. The trade‑off is that once the pipeline is live, maintenance is minimal, but any API policy change can break the scraper and require a quick fix.
