@@ -1,87 +1,52 @@
 # Freelancing with AI agents
 
-# How I Use AI Agents to Handle 40% of My Freelance Workflow (And Where They Still Fall Short)
+# Freelancing with AI Agents: What Actually Pays and What Doesn't
 
-I've been freelancing full-time for seven years. Two years ago, I started experimenting with AI agents—not chatbots, not copilots, but actual autonomous agents that can plan, execute, and iterate on tasks. Today they handle roughly 40% of my billable workflow. Here's the breakdown of what works, what doesn't, and the specific setup I use.
+I've been freelancing for six years. Two of those years involved AI agents in my daily workflow, and the last six months I stopped pretending agents make every task faster. Some tasks they compress from days to hours. Others they quietly triple in review time. This is the honest version.
 
-## The Agent Stack That Actually Works
+## What I actually sell
 
-**Primary: LangGraph + custom state machines**  
-I built a wrapper around LangGraph that manages multi-step workflows with persistent state. Each agent type has a defined state schema, toolset, and escalation path. Not flashy, but reliable.
+I'm a backend/infra freelancer. My Upwork profile lists three services: API integrations, data pipeline builds, and codebase modernization. None of them say "AI." Clients don't buy AI. They buy a working Stripe-to-QuickBooks sync, a nightly ETL that doesn't break, or a Django 2.x app dragged into the current decade.
 
-**Secondary: CrewAI for research-heavy tasks**  
-When a client needs competitive analysis or technical deep-dives, I spin up a 3-agent crew: researcher → synthesizer → formatter. Takes 12–18 minutes end-to-end vs. 3–4 hours manually.
+The agents are invisible infrastructure. Claude Code handles the boring scaffolding. Cursor handles the in-editor refactors. Aider handles the cases where I want a diff reviewed before it lands. I rotate between them depending on the repo.
 
-**Orchestration: n8n self-hosted**  
-All agents trigger via webhook from n8n. I can chain them, add human-in-the-loop gates, and log everything to Postgres for audit trails. Costs me $12/month on a Hetzner VPS.
+## The workflow that actually saves money
 
-## What I Delegate (With Numbers)
+For a typical integration job (say, syncing Shopify orders into a Postgres table on a nightly cron), my old process was roughly 16 hours billed across two days. With agents it's closer to 6 hours, and the difference isn't typing speed. It's that I stopped hand-writing boilerplate: OAuth token refresh logic, retry with exponential backoff, idempotency keys, the pydantic models for the Shopify webhook payload.
 
-| Task Type | Time Before | Time Now | Quality Delta |
-|-----------|-------------|----------|---------------|
-| API spec generation from requirements | 2.5 hrs | 22 min | ±5% (catches edge cases I miss) |
-| Boilerplate project scaffolding | 45 min | 4 min | Identical |
-| First-draft technical blog posts | 3 hrs | 35 min | -15% (needs voice pass) |
-| Test suite generation for legacy code | 4 hrs | 55 min | +10% (better coverage) |
-| Client status report compilation | 30 min | 3 min | Identical |
+My current sequence:
 
-The 40% figure comes from toggling agent-assisted vs. manual tracking in my time logger (Toggl, tagged `#agent-assisted`) over the last 14 months.
+1. Write a one-page spec in markdown. Inputs, outputs, failure modes, the one thing that must never happen (duplicate charge, missed order, etc.).
+2. Hand the spec to Claude Code with the repo already cloned. Ask for the scaffold only — models, client class, retry wrapper. Not the business logic.
+3. Read every line of what it generated. I've caught it inventing a `ShopifyClient.get_orders` method that doesn't exist in the real SDK more than once.
+4. Write the business logic myself, using Cursor's inline edit for the fiddly parts.
+5. Ask Aider to write the test suite against my spec, then I delete half of them because they assert implementation details instead of behavior.
+6. Deploy to a staging box, run for 48 hours with real traffic, then ship.
 
-## The Prompt Architecture That Prevents Hallucination
+Step 6 is the one I refused to skip even when the agent made me feel invincible. It has saved me three times.
 
-I don't use system prompts. I use **structured context injection**:
+## Pricing and margins
 
-```yaml
-# agent-context.yaml
-project:
-  id: "acme-api-v3"
-  stack: ["FastAPI", "PostgreSQL", "Redis", "Celery"]
-  conventions:
-    - "async/await everywhere"
-    - "pydantic v2 for all schemas"
-    - "pytest + pytest-asyncio"
-    - "type hints mandatory, mypy strict"
-  existing_patterns:
-    - "services/user_service.py:120-180"
-    - "repositories/base.py"
-constraints:
-  - "no external dependencies without approval"
-  - "max 200 lines per module"
-  - "all public functions need docstrings"
-```
+I charge $95/hour for integration work. Before agents, a $1,500 job took me 16 hours, so my effective rate was about $94/hour once I ate the overage. Now the same job takes 6 hours and I bill 10 because I'm not going to charge a client for my tooling advantage in a way that invites renegotiation. Net: I make $950 on 6 hours of work instead of $1,520 on 16. The hourly is worse on paper. The hourly is vastly better on my sleep schedule, and I can run two of these in parallel because the agent is doing the waiting.
 
-Every agent invocation loads this YAML + relevant file slices (via `ast-grep` extraction) into the context window. The agent *cannot* see the full codebase—only what's relevant. This cut hallucinated imports by ~90%.
+I stopped tracking "hours saved" as a metric. The useful metric is how many jobs I can deliver per week without a regression. That went from two to four.
 
-## The Human Gates I Still Enforce
+## Where agents cost me money
 
-Three non-negotiable checkpoints:
+Three honest cases.
 
-1. **Architecture decisions** — Agents propose; I approve. I've had agents suggest Redis for a 50-user app. Hard no.
-2. **Client-facing deliverables** — Every document, email, or demo script gets my edit pass. Voice matters.
-3. **Security-sensitive code** — Auth, payments, PII handling. I write or line-by-line review.
+**Legacy codebases with no tests.** Agents generate plausible code against a codebase they can't run. I've had Claude Code confidently refactor a 4,000-line module into something that passed linting and failed in production because an import side effect it didn't see got removed. On untested legacy work I now bill the old way and use agents only for explanation, not generation.
 
-## The Honest Trade-off
+**Anything with security implications.** I once let an agent write a JWT validation path. It used `jwt.decode` without verifying the signature in one branch. The code looked right. I caught it in review, but only because I was looking. Now auth code is hand-written, agent-reviewed, never agent-generated.
 
-**Debugging agent-generated code takes longer than debugging my own.**
+**Client communication.** Agents write terrible status emails. They over-explain, they hedge, they sound like a vendor. I write my own.
 
-When I write something, I hold the mental model. When an agent writes it, I have to reconstruct the model *from the code*. For complex async flows or recursive logic, that reconstruction cost exceeds the generation savings. I've started adding a `complexity_threshold` flag to my orchestrator—anything scoring >7/10 on cyclomatic complexity + async depth gets routed to me directly.
+## The trade-off I live with
 
-## One Concrete Workflow: New Feature Spec → PR
+The honest limitation: my skills are atrophying in specific spots. I used to be fast at writing pydantic models from scratch. I'm not anymore — I read them faster than I write them, and that's a different skill. If the tools disappeared tomorrow I'd be slower for a month. I've decided that's acceptable because the leverage is real, but I keep one project a quarter where I write everything by hand to stay sharp. Last quarter it was a small CLI tool. It took twice as long as it should have. That's the point.
 
-1. Client sends requirements (Slack/email)
-2. n8n webhook triggers `spec-agent` with context YAML
-3. Agent produces OpenAPI spec + acceptance criteria → posted to Linear
-4. I review in Linear (5–15 min), approve or comment
-5. On approval, `scaffold-agent` generates: route handlers, service stubs, repository methods, test files, migration
-6. `test-agent` writes pytest cases covering happy path + 3 edge cases per endpoint
-7. CI runs. Failures → `fix-agent` gets failure logs + relevant files, attempts patch (max 2 retries)
-8. PR opens with summary, test results, and `review-checklist.md` for me
-9. I merge or request changes
+## If you're starting out
 
-End-to-end: 40–70 minutes for a 5-endpoint feature. Manual: 3–5 hours.
+Don't sell "AI freelancing." Sell outcomes. Pick one boring niche — Shopify integrations, WordPress migrations, data cleanup — and become the person who delivers it reliably. Add agents to your workflow privately. Raise your rates when your turnaround time drops, not when your tooling gets fancier.
 
-## What I'd Tell My Past Self
-
-Start with **one** agent doing **one** painful, repetitive task. Mine was test generation. Measure. Then add the next. Don't build a platform—build a solution to a specific time sink.
-
-The agents haven't replaced my judgment. They've just stopped me from typing the same boilerplate for the 200th time. That's the win.
+The clients who pay well don't care what generated the code. They care that it works on Monday morning.
