@@ -1,45 +1,66 @@
 # Automation side hustles
 
-# Automating Your Side Hustle Income
+# How I Built a Side Hustle Automating Boring Work for Small Businesses
 
-I have built a few side hustles that run largely on automation, freeing up my evenings for other projects. The core of my system is a combination of low‑code platforms and simple scripts that handle repetitive tasks without constant manual input.
+I run a small automation consulting side hustle that nets me roughly $1,200 to $1,800 a month for about eight hours of work per week. It started by accident: a friend who owns a cleaning company asked me to stop his office manager from spending two hours every Friday copying leads from a web form into a spreadsheet and then into a scheduling tool. I built the fix in an afternoon with Make (formerly Integromat) and a Google Sheets trigger. He offered to pay me $200 a month to maintain it. That was the seed.
 
-**Workflow Overview**
+This article is the playbook I wish I'd had, written from the practitioner side, not the guru side.
 
-1. **Data Capture** – I connect my e‑commerce platform (Shopify) to a Google Sheet using Zapier. Every new order creates a row automatically, so I never have to export CSVs manually. The Zap runs on a schedule that checks for new orders every 5 minutes.
+## What the work actually is
 
-2. **Processing** – A Python script hosted on AWS Lambda pulls the new rows from the sheet, calculates profit margins, and updates a Notion database. The script runs on a 15‑minute cron schedule, processing roughly 1,200 orders per month. It uses the `pandas` library for quick calculations and returns a JSON payload to Notion via its API.
+Most of what I sell is not "AI" or anything fancy. It's plumbing. Small businesses have five or six tools that don't talk to each other, and a human is doing the talking by hand. My job is to make the tools talk so the human doesn't have to.
 
-3. **Notification** – When a product’s inventory falls below a threshold of 20 units, the script sends a Slack message via a webhook, prompting me to reorder stock.
+Common jobs I've done:
 
-**Tools and Costs**
+- A real estate agent: new lead emails from Zillow get parsed, a contact created in HubSpot, a task assigned in Todoist, and a welcome SMS sent via Twilio. Previously took 12 minutes per lead. Now zero.
+- A bookkeeper: bank transaction CSVs dropped in a Google Drive folder get split, categorized by vendor rules, and appended to a Notion database. Saved about four hours a week.
+- An e-commerce seller: Shopify orders over $100 trigger a Slack message to the fulfillment team and a row in Airtable. Orders under $100 go straight to fulfillment silently.
 
-- **Zapier**: Free tier handles up to 100 tasks per month; I stay within this limit by batching order checks.
-- **AWS Lambda**: Free tier covers 1 million requests and 400,000 GB‑seconds; my script uses less than 0.5 % of the allowance.
-- **Notion API**: Free plan supports up to 1,000 API calls per month, sufficient for my order volume.
-- **Slack webhook**: No cost beyond the Slack subscription I already have.
+None of these required code. All of them used Make, Zapier, or n8n.
 
-**Step‑by‑Step Implementation**
+## The stack I actually use
 
-1. Set up a Zapier trigger on Shopify’s “New Order” event.
-2. Add an action that appends the order data to a Google Sheet.
-3. In the Google Sheet, create a column for “Processed” that the script will update.
-4. Write a Python function that:
-   - Reads rows where “Processed” is empty.
-   - Calculates net profit (sale price minus fees and shipping).
-   - Updates the Notion database with the new profit value.
-   - Sets “Processed” to “yes” for those rows.
-5. Deploy the function to AWS Lambda and configure a CloudWatch event rule for a 15‑minute interval.
-6. Add a Slack webhook URL to the script and include a conditional check for low inventory, sending a message when needed.
+I keep the toolset narrow on purpose. More tools means more things that break at 2am.
 
-**Concrete Results**
+- **Make** for complex multi-step flows with branching and error handling. This is my workhorse. The scenario editor is visual, which clients actually like seeing in a Loom video.
+- **Zapier** when a client already has a Zapier account or when I need a trigger that only Zapier supports. More expensive per task, so I reserve it.
+- **n8n** (self-hosted on a $6/mo Hetzner VPS) for clients who want to own their data or who have high task volumes. I charge a setup fee for this and hand over the instance.
+- **Google Sheets** as the universal fallback database. Everyone understands a spreadsheet. When in doubt, write to a sheet.
+- **Loom** for recording walkthroughs. Every deliverable gets a 3-5 minute video. This single habit cuts support questions by about 80%.
 
-- Time saved: Approximately 8 hours per week that would otherwise be spent on manual data entry and profit calculations.
-- Revenue impact: Consistent processing of orders has increased my net margin by about 5 % due to fewer human errors.
-- Scalability: Adding a new product line only requires updating the SKU list in the script; no additional manual work is needed.
+I deliberately do not touch custom Python scripts for clients. The moment something breaks, I become the only person who can fix it, and that is a trap.
 
-**Limitation and Trade‑off**
+## How I find clients
 
-The main drawback is reliance on third‑party APIs. If Shopify changes its webhook structure or Zapier alters its task limits, the workflow can break until I adjust the integration. This means I must allocate a few hours each month to monitor API documentation and test the Zapier‑Lambda connection, which reduces the “set‑and‑forget” feel of the system.
+Cold outreach works, but only if it's specific. "I automate things" gets ignored. "I noticed your contact form emails go to a shared inbox and someone replies manually within 24 hours, here's a 90-second video of how I'd auto-route them" gets replies.
 
-Overall, automating these side hustle tasks has turned a repetitive chore into a reliable, low‑maintenance income stream. The upfront setup required learning a few new tools and writing a short script, but the ongoing effort is minimal, allowing me to focus on growth and creativity rather than routine admin work.
+My channels, ranked by what actually converts:
+
+1. Local Facebook groups and Nextdoor for service businesses (cleaners, landscapers, pet groomers). Low competition, high trust.
+2. Upwork, but only for fixed-scope "build me a Zap" gigs. Hourly Upwork work in automation turns into endless scope creep.
+3. LinkedIn posts showing a before/after workflow. I post one a month. Not viral, but two or three warm leads per post.
+4. Referrals. Once I've done one good job for a client, asking "who else in your industry has this problem" works about half the time.
+
+I aim for five new conversations a week. Two convert to a paid scoping call. One converts to a build. That ratio has held steady.
+
+## Pricing
+
+I price on value, not hours, but I anchor to hours internally so I don't work for free.
+
+- **Scoping call**: free, 30 minutes, ends with a written proposal.
+- **Small automation** (one trigger, 2-4 actions, no branching): $250-$400 flat fee.
+- **Medium automation** (branching, error handling, multiple apps): $600-$1,200 flat fee.
+- **Monthly retainer** for monitoring and small tweaks: $75-$200/month depending on complexity.
+
+The retainer is where the real money is. A single automation breaks every few months when an API changes or a client changes a form field name. Without a retainer, I'd be doing free support forever. With it, I'm paid to notice.
+
+My rule: never quote hourly. Clients will nitpick every minute. Flat fees reward me for being fast.
+
+## A real example with numbers
+
+A dental office wanted new patient intake forms (JotForm) to create a patient record in their practice management software (which has a clunky API), send a welcome email, and notify the front desk on Slack.
+
+- Build time: about 9 hours spread over a week, mostly debugging the practice management API's weird authentication.
+- Billed: $900.
+- Effective hourly: $100/hr.
+- Retainer
