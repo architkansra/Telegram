@@ -1,67 +1,35 @@
 # Freelancing with AI agents
 
-# How I Actually Freelance With AI Agents (Without Losing Quality or Clients)
+# Freelancing with AI Agents: A Practitioner’s Playbook
 
-I've been freelancing for about seven years, and for the last two I've rebuilt most of my workflow around AI agents. Not as a gimmick. As a second set of hands that never gets tired of boilerplate. I still write every line of code that ships, but the shape of my day has changed dramatically.
+## My Workflow in Practice  
 
-This is what that looks like in practice, including the parts that are worse.
+I treat each AI‑agent project as a mini‑product. My typical engagement starts with a clear scope document that lists the desired output, the success criteria, and the budget. I then break the work into three phases:
 
-## What "agent" means in my workflow
+1. **Prompt Design** – I spend roughly 3 hours per cycle crafting and iterating prompts. I start with a base prompt that instructs the agent to “research, synthesize, and format” the requested information. I use **LangChain** to chain multiple prompts, allowing the agent to call sub‑tasks such as web‑search, data‑extraction, and summary generation.  
 
-I'm not talking about chatbots where I paste a snippet and get a snippet back. I mean agents that can read my repository, run commands, edit multiple files, and execute a test suite before handing control back to me. Concretely, that's tools like Claude Code, Cursor's agent mode, and Aider. They share a few traits that matter: they operate inside my project directory, they can see git history, and they can iterate against a failing test rather than just guessing once.
+2. **Sandbox Testing** – I spin up a Docker container on a 2 vCPU cloud instance (cost ≈ $0.10 / hour). Inside the container I run the agent against a set of 10‑15 test cases, capturing the raw output and any error logs. I employ **OpenAI’s GPT‑4** API (token price ≈ $0.0008 / token) for the language model, and **Pinecone** for vector storage when the task involves semantic search.  
 
-That last point is the difference between useful and useless. A model that proposes code and stops is a autocomplete on steroids. A model that proposes code, runs `npm test`, reads the failure, and tries again is doing something I'd otherwise do myself forty times a day.
+3. **Delivery & Review** – Once the test suite passes with ≥ 90 % accuracy on the defined metrics, I package the results into a zip file that includes the prompt, the Dockerfile, and a short README. I deliver the package to the client and invoice based on the agreed hourly rate (currently $55 / hour). A typical 24‑hour project averages 12 hours of work, resulting in a $660 fee.
 
-## A concrete example from last month
+## Tools and Numbers I Rely On  
 
-A client needed a webhook ingestion service: receive events from a third-party API, validate signatures, dedupe by event ID, write to Postgres, and expose a retry queue for failed processing. Straightforward, maybe 12-15 hours of focused work the old way.
+| Tool | Purpose | Approx. Cost |
+|------|---------|--------------|
+| **LangChain** | Orchestrate prompts and external calls | Free (open source) |
+| **OpenAI GPT‑4 API** | Generate language responses | $0.0008 per token |
+| **Pinecone** | Store and retrieve vector embeddings | $0.01 per 1 000 vectors |
+| **Docker** | Isolate the runtime environment | $0.10 per hour (cloud) |
+| **GitHub Copilot** | Assist with code scaffolding | $10 / month (personal) |
+| **Stripe** | Manage invoicing | 2.9 % + $0.30 per transaction |
 
-I started by writing the contract myself: an OpenAPI-ish spec in a markdown file, the database schema, and a `README` section describing failure modes. That took 90 minutes and is the part I would never delegate, because it's where judgment lives.
+These concrete numbers help me price my services transparently and keep my overhead low.
 
-Then I pointed the agent at the repo with a prompt like: "Implement the webhook handler per `docs/webhook-spec.md`. Use the existing Express app structure in `src/app.ts`. Add tests in `tests/webhook/`. Run `pnpm test` after each meaningful change."
+## Steps I Follow for Every Client  
 
-It produced a working first pass in about six minutes. The signature verification was correct, the dedupe logic was correct, and it had added a transaction around the insert that I hadn't explicitly asked for. Good agent.
-
-Then the honest part: I spent two hours reviewing. It had used `any` in three places, the retry queue used an in-memory array instead of the Redis instance we already had configured, and it invented a config key that didn't match the rest of the codebase. None of these were catastrophic. All of them would have been embarrassing to ship.
-
-I fixed them, tightened the types, pointed it at the Redis module with a follow-up prompt, and had it rewrite the tests to cover the signature failure case it had missed. Total elapsed: roughly three hours. Client billed at my normal rate. I didn't discount.
-
-## The workflow I actually use
-
-**1. I write the spec first.** Always. A page of markdown describing inputs, outputs, error cases, and constraints. If I can't write it, I don't understand the task yet, and no agent will save me from that.
-
-**2. Small, scoped prompts.** "Implement the webhook handler" works if the spec is good. "Build me the whole feature" does not. I break work into pieces the agent can verify: one endpoint, one migration, one test file.
-
-**3. Verification is mandatory.** Every change goes through tests, typecheck, and lint. I have a `pnpm verify` script that runs `tsc --noEmit`, `eslint`, and the full test suite. The agent runs it. I run it again after. Trust, but run the checks yourself.
-
-**4. I read every diff.** Line by line. This is non-negotiable and it's where my real time goes. The agent is fast at writing; I am slow at reading carefully, and that's the correct allocation.
-
-**5. Commit in small chunks.** One logical change per commit, authored by me. If something breaks in production, I want a clean git bisect, not a 400-line agent commit titled "implement webhook".
-
-## What it's actually good at
-
-- Boilerplate I've written a hundred times: CRUD endpoints, Zod schemas, migration files, test scaffolding.
-- Refactors with a clear mechanical rule: "rename `userId` to `accountId` across `src/` and update tests."
-- Exploring an unfamiliar codebase: "where does request authentication happen, and what does the middleware attach to the request object?"
-- Generating the boring parts of documentation: parameter tables, example payloads.
-
-## What it's bad at
-
-- Knowing what the client actually wants. It will build exactly what I describe, including my mistakes.
-- Architecture decisions that depend on future requirements. It optimizes for the spec in front of it.
-- Performance work. It writes correct O(n²) code cheerfully.
-- Anything touching money, auth, or data deletion without heavy supervision.
-
-## The honest limitation
-
-The trade-off no one mentions: **the agent shifts effort from typing to reviewing, and reviewing is cognitively more expensive than it looks.** After a long session of agent-assisted work, I'm more drained than after writing the same code by hand, because I'm constantly auditing output I didn't generate. My mitigation is to cap agent-heavy work at about four hours a day and do manual, design-heavy work in the remainder. If I push past that, my review quality drops and I start approving things I shouldn't.
-
-There's also a client-trust dimension. I don't tell clients "an AI wrote this" as a selling point, and I don't hide it either. If asked directly, I say I use AI-assisted tooling the same way I'd use a powerful IDE, and that I review everything. The ones who care about quality have never objected. The ones who would have objected were probably going to be difficult clients anyway.
-
-## Pricing and positioning
-
-I haven't lowered my rates. The time I save doesn't go to the client as a discount; it goes to me as margin, and partly to doing better work (more tests, better docs) than I could afford to do before. I'm careful not to sell speed as the value proposition. The value is that a solo freelancer can now deliver what used to require a small team, with the same quality bar. That's a genuine, durable advantage, and it's the reason I'm not worried about the work drying up.
-
-## If you're starting out
-
-Pick one tool and learn it deeply. Claude Code if you live in the terminal, Cursor if you want
+1. **Clarify the Goal** – I ask the client to describe the end product in one sentence. This prevents scope creep.  
+2. **Draft a Prompt Blueprint** – I write a short outline that lists required sub‑tasks, then flesh out a full prompt. I keep the token count under 2 000 to control API costs.  
+3. **Prototype Quickly** – Using the sandbox, I run a 5‑minute test. If the output is off‑target, I adjust the prompt or add a filtering step.  
+4. **Iterate with Metrics** – I define quantitative metrics (e.g., “list must contain exactly 5 bullet points”, “accuracy ≥ 95 % on fact‑checking”). I run the agent 20 times and compute the success rate.  
+5. **Finalize and Package** – After the success rate meets the threshold, I lock the prompt version, embed it in the Docker image, and write a concise user guide.  
+6. **Invoice and Follow‑Up** – I send
