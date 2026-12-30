@@ -1,0 +1,83 @@
+namespace telegram_core
+
+pub struct Work {
+    name: str,
+    label: str,
+    interval_seconds: u64,
+    kind: str,
+    owner_approval: bool,
+}
+
+pub fn work_catalog() -> Vec<Work> {
+    [
+        Work { name: "devto", label: "dev.to article", interval_seconds: 14400, kind: "article", owner_approval: false },
+        Work { name: "hashnode", label: "Hashnode article", interval_seconds: 17280, kind: "article", owner_approval: false },
+        Work { name: "pinterest", label: "Pinterest design pin", interval_seconds: 17280, kind: "design", owner_approval: true },
+        Work { name: "telegraph", label: "Telegraph article", interval_seconds: 21600, kind: "article", owner_approval: false },
+        Work { name: "wordpress", label: "WordPress post", interval_seconds: 17280, kind: "article", owner_approval: false },
+        Work { name: "bluesky", label: "Bluesky post", interval_seconds: 14400, kind: "post", owner_approval: false },
+        Work { name: "medium", label: "Medium article", interval_seconds: 17280, kind: "article", owner_approval: false },
+        Work { name: "mastodon", label: "Mastodon post", interval_seconds: 14400, kind: "post", owner_approval: false },
+        Work { name: "nostr", label: "Nostr post", interval_seconds: 14400, kind: "post", owner_approval: false },
+        Work { name: "buttondown", label: "Newsletter issue", interval_seconds: 86400, kind: "digest", owner_approval: false },
+        Work { name: "telegram_channel", label: "Telegram channel post", interval_seconds: 17280, kind: "post", owner_approval: false },
+        Work { name: "stars_paid_media", label: "Stars paid content", interval_seconds: 21600, kind: "premium", owner_approval: false },
+        Work { name: "star_subscriptions", label: "Subscriber-only post", interval_seconds: 86400, kind: "premium", owner_approval: false },
+        Work { name: "affiliate_deals", label: "Affiliate deal post", interval_seconds: 17280, kind: "deal", owner_approval: false },
+        Work { name: "teepublic", label: "TeePublic design", interval_seconds: 86400, kind: "design", owner_approval: false },
+        Work { name: "itchio", label: "itch.io product", interval_seconds: 86400, kind: "product", owner_approval: false },
+        Work { name: "decepticon", label: "Decepticon commander", interval_seconds: 86400, kind: "commander", owner_approval: true },
+    ]
+}
+
+pub fn owner_approval_required(work_name: str) -> bool {
+    for work in work_catalog() {
+        if work.name == work_name {
+            return work.owner_approval
+        }
+    }
+    false
+}
+
+pub fn work_interval(work_name: str) -> Option<u64> {
+    for work in work_catalog() {
+        if work.name == work_name {
+            return .Some(work.interval_seconds)
+        }
+    }
+    .None
+}
+
+pub fn effective_interval(base: u64, override_seconds: Option<u64>) -> u64 {
+    if override_seconds is .Some(value) && value >= 60 {
+        value
+    } else {
+        base
+    }
+}
+
+pub fn public_kind(kind: str) -> bool {
+    kind == "article" || kind == "post" || kind == "digest"
+        || kind == "deal" || kind == "design" || kind == "product" || kind == "ebook"
+}
+
+test "work catalog contains the current 17 entries and approval flags" {
+    assert work_catalog().len() == 17
+    assert owner_approval_required("pinterest")
+    assert owner_approval_required("decepticon")
+    assert !owner_approval_required("devto")
+    assert !owner_approval_required("unknown")
+    assert work_interval("devto") == .Some(14400)
+    assert work_interval("decepticon") == .Some(86400)
+    assert work_interval("unknown").is_none()
+}
+
+test "effective interval and public kind rules" {
+    assert effective_interval(14400, .Some(60)) == 60
+    assert effective_interval(14400, .Some(30)) == 14400
+    assert effective_interval(14400, .None) == 14400
+    assert public_kind("article")
+    assert public_kind("product")
+    assert !public_kind("premium")
+    assert !public_kind("commander")
+}
