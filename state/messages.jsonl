@@ -1,10 +1,3 @@
-{"type": "campaign_start", "id": "nostr", "work": "nostr", "detail": "topic: An Open-Source Rust GPU Driver in Early Alpha Runs - 6h window, sab content works isko use karenge", "ts": "2026-12-30T07:18:15Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T07:18:40Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T07:19:02Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3299 -> 3151 chars)", "ts": "2026-12-30T07:19:02Z"}
-{"type": "gate_reject", "id": "nostr", "work": "nostr", "detail": "final gate reject (topic: An Open-Source Rust GPU Driver in Early Alpha Runs Gemma 4 W) - post BLOCK", "ts": "2026-12-30T07:19:02Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: An Open-Source Rust GPU Driver in Early Alpha Runs", "ts": "2026-12-30T07:19:02Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): An Open-Source Rust GPU Driver in Early Alpha Runs", "ts": "2026-12-30T07:19:02Z"}
 {"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-30T07:19:02Z"}
 {"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-30T07:19:02Z"}
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-30T07:19:02Z"}
@@ -398,3 +391,10 @@
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-30T10:31:44Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T10:32:12Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-30T10:32:12Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T10:32:41Z"}
+{"type": "offline_brain_used", "id": "extractive_brain", "work": "extractive_brain", "detail": "neural offline layers fail - extractive (TF-IDF) brain ne bacha liya", "ts": "2026-12-30T10:34:51Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-30T10:34:51Z"}
+{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: Global AI Impact Commons Stories: Crane AI Labs - orfonline.) - post BLOCK", "ts": "2026-12-30T10:34:51Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Global AI Impact Commons Stories: Crane AI Labs - ", "ts": "2026-12-30T10:34:51Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T10:35:54Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-30T10:35:54Z"}
