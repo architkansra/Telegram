@@ -1,31 +1,82 @@
 # AI agent workflows
 
-# AI Agent Workflows
+# How I Structure AI Agent Workflows That Actually Finish the Job
 
-I have built a reliable AI agent workflow that moves data between services, processes requests, and delivers results without manual intervention. The system runs continuously, handling dozens of tasks each day with minimal oversight.
+I spent the first three months of building with AI agents chasing one failure mode: the agent would start confidently, do three things, then quietly stop making progress while pretending it was still working. No error. No crash. Just a loop of "let me try that again" with no real output.
 
-## Core components
+That's the problem I want to talk about, because most agent tutorials stop at "give it tools and a goal." That's enough for a demo. It's not enough for work I'd trust.
 
-- **Trigger module**: I start with a Google Sheet that receives new form submissions. The Make.com (formerly Integromat) scenario watches the sheet for the row addition event.
-- **Processing step**: A Python script, executed via a Make.com HTTP module, sends the form data to the OpenAI API. The request includes a prompt that asks the model to extract key fields and generate a summary.
-- **Decision router**: The response is evaluated by a simple rule‑engine node. If the model returns a confidence score above 0.85, the data is posted to a Notion page; otherwise it is routed to a Slack channel for manual review.
-- **Monitoring dashboard**: I use a personal Grafana instance that pulls metrics from Make.com’s API, showing request count, average latency, and error rate.
+## The shape I use now
 
-## Step‑by‑step workflow
+Every agent workflow I run has four parts, in this order:
 
-1. **Create the trigger** – In Make.com, add the “Watch Spreadsheet Row” module, select the target spreadsheet and worksheet, and map the row fields to variables.
-2. **Add the LLM call** – Use the “HTTP” module, set the method to POST, and include the endpoint `https://api.openai.com/v1/completions`. Insert the API key in the header, and pass the prompt and context as JSON.
-3. **Parse the output** – A “Set variable” module extracts the `choices[0].text` field, trims whitespace, and stores it in a variable called `summary`.
-4. **Apply confidence check** – A “Router” node splits the flow: one path checks `parseFloat(summary.confidence) > 0.85`; the other leads to a “Send a message” Slack module.
-5. **Publish results** – The successful path uses a “Create a page” module that writes the `summary` and the original row data into a Notion database.
-6. **Log and alert** – A final “HTTP” module posts a JSON payload to my Grafana webhook, which updates the dashboard and triggers an email alert if the error rate exceeds 5 %.
+1. A single, narrow goal statement (one sentence, no "and")
+2. A tool allowlist (only the tools that goal needs)
+3. An explicit exit condition the agent can check itself
+4. A human checkpoint before anything irreversible
 
-## Concrete numbers
+Let me walk through why each one matters and how I actually implement them.
 
-- I handle roughly 150 form submissions per day, which translates to 150 LLM calls.
-- Average latency per call is 1.8 seconds, measured from the moment the HTTP request is sent until the response is received.
-- Monthly cost for API usage and Make.com premium plan stays around $12, well within my budget.
+## 1. The goal statement is the contract
 
-## Honest limitation
+"Research competitors and write a market report" is not a goal. It's two goals stitched together, and the agent will usually do the first half well and the second half badly.
 
-The biggest trade‑off is the cost of API calls; as request volume rises, the expense climbs steeply. To keep the budget stable, I cap daily requests at 200 and accept that occasional high‑volume spikes may require manual throttling or a temporary pause in processing. This limitation means the workflow is not fully autonomous under unexpected load, but it remains reliable for typical use cases.
+I write goals like: "Return a list of 5 competitors with pricing, source URLs, and one sentence on positioning, saved to `competitors.json`."
+
+Notice what's in there: a count (5), a schema (pricing, source URLs, positioning), a format (JSON), and a destination (filename). The agent can check itself against every item. When I leave any of these out, quality drops. When I leave the count out, I get 12 entries, 3 of which are hallucinated.
+
+## 2. Tool allowlists beat "give it everything"
+
+I used to hand agents 15 tools and let them pick. They picked wrong. Not often, but enough that I couldn't trust outputs.
+
+Now I group tools into profiles and pass only the profile the task needs:
+
+- `read_only`: web search, file read, calculator
+- `write_local`: file write, append, CSV
+- `write_external`: email send, API post, database insert
+
+The read-only profile is the default. I escalate deliberately. This sounds obvious, but it took me two incidents — one where an agent "cleaned up" files it shouldn't have touched — to make it a rule rather than a preference.
+
+One concrete number: switching from "all tools available" to scoped profiles cut my retry rate from roughly 1 in 4 runs to about 1 in 15.
+
+## 3. Exit conditions the agent can verify itself
+
+This is the piece most people skip. I give the agent a checklist it must complete before declaring done:
+
+```
+Before finishing, verify:
+- Output file exists and is valid JSON
+- Exactly 5 entries
+- Each entry has all 4 required fields
+- No field is empty
+- Source URLs resolve (HTTP 200)
+```
+
+I put this in the system prompt and also check it myself in code after the run. The agent's self-check catches obvious failures early. My code check catches the subtle ones. Both are needed — the agent overestimates its own success roughly 30% of the time in my experience.
+
+## 4. The human checkpoint
+
+Anything that leaves my machine or costs money goes through a checkpoint. The agent prepares the action, writes it to a `pending_actions.json` file, and stops. I review, approve or edit, then a separate script executes.
+
+This adds maybe 2 minutes per workflow. It has saved me from three bad emails and one wrong API call that would have overwritten production data.
+
+## A real example end-to-end
+
+Here's a workflow I run weekly to monitor a competitor's pricing page:
+
+1. Agent gets goal: "Extract current pricing tiers from [URL], compare to `last_known.json`, output diff to `pricing_diff.json`."
+2. Tools: `read_only` profile only (fetch URL, read file, write file).
+3. Exit check: file exists, valid JSON, diff has `added`, `removed`, `changed` arrays.
+4. Checkpoint: I review the diff. If a price dropped more than 20%, I get a Slack message instead of auto-posting.
+
+Total runtime: about 90 seconds. My involvement: 30 seconds of review. Failure rate in the last four months: zero complete failures, two cases where the diff was wrong because the page layout changed (caught at step 4).
+
+## The honest limitation
+
+This structure works for tasks with a clear, checkable output. It falls apart for open-ended work — "improve this codebase," "make the copy better," "research what's happening in this space." For those, I still use agents, but I break them into sub-goals manually and review more often. I haven't found a way to automate the judgment part, and I'm skeptical of anyone who claims they have.
+
+## What I'd start with
+
+If you're building your first agent workflow, don't start with a complex one. Pick a task you already do manually that has a clear output format — a data extraction, a report, a file transformation. Give it a goal statement with a count and a schema. Scope the tools. Add the exit checklist. Run it 10 times before you trust it.
+
+The agents that work aren't smarter than the ones that fail. They're just more constrained.
