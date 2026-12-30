@@ -1,0 +1,63 @@
+namespace telegram_core
+
+pub struct SuggestionFocus {
+    key: str,
+    label: str,
+}
+
+pub fn suggestion_focus_topics() -> Vec<SuggestionFocus> {
+    [
+        SuggestionFocus { key: "system_scan", label: "HEAD-TO-TOE SYSTEM SCAN" },
+        SuggestionFocus { key: "market_update", label: "WORLD/MARKET RADAR" },
+        SuggestionFocus { key: "tech_update", label: "DAILY TECH UPDATE - duniya ki nayi AI/tech/tools jo system ko better kar sakti hain" },
+        SuggestionFocus { key: "customer_growth", label: "CUSTOMER GROWTH" },
+        SuggestionFocus { key: "money_making", label: "HANDS-FREE MONEY MAKING" },
+        SuggestionFocus { key: "bug_hunt", label: "BUG HUNT" },
+        SuggestionFocus { key: "mistake_proof", label: "0% MISTAKE PROOFING" },
+    ]
+}
+
+pub fn suggestion_focus(cursor: u64) -> SuggestionFocus {
+    let topics = suggestion_focus_topics()
+    topics[cursor % topics.len()].clone()
+}
+
+pub fn suggestion_next_cursor(cursor: u64) -> u64 {
+    cursor + 1
+}
+
+pub fn suggestion_needs_market(key: str) -> bool {
+    key == "market_update"
+}
+
+pub fn suggestion_report_text(text: str) -> str {
+    if text.len() > 900 {
+        text[..std.text.floor_char_boundary(text, 900)].clone()
+    } else {
+        text.clone()
+    }
+}
+
+test "suggestion focus rotates through all seven topics" {
+    assert suggestion_focus_topics().len() == 7u64
+    assert suggestion_focus(0).key == "system_scan"
+    assert suggestion_focus(1).key == "market_update"
+    assert suggestion_focus(6).key == "mistake_proof"
+    assert suggestion_focus(7).key == "system_scan"
+    assert suggestion_next_cursor(7) == 8u64
+}
+
+test "suggestion market brief is requested only for market updates" {
+    assert suggestion_needs_market("market_update")
+    assert !suggestion_needs_market("system_scan")
+    assert !suggestion_needs_market("tech_update")
+}
+
+test "suggestion report text is bounded" {
+    assert suggestion_report_text("short") == "short"
+    let long_text = ""
+    for i in 0..1000 {
+        long_text.push("x")
+    }
+    assert suggestion_report_text(long_text).len() == 900u64
+}

@@ -58,6 +58,7 @@ blood/
     ├── reminder.blood
     ├── watchdog.blood
     ├── live_manager.blood
+    ├── suggestion.blood
     ├── research.blood
     ├── quality.blood
     ├── warmup.blood
