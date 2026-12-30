@@ -36,7 +36,8 @@ description: "Ordered tasks for the incremental Blood hybrid rewrite"
 - [ ] T023 Complete the next adapter-specific implementation step only after its approval gate
 - [x] T024 Attempt the read-only `tls.openssl` dry-run and record the package-source 403 blocker
 - [x] T025 Restore source access through `gh` and review the exact v0.0.27 OpenSSL package/shim
-- [ ] T026 Provide approved OpenSSL 3 development headers and run upstream mocked tests before implementation
+- [ ] T026 Run upstream mocked tests after Clang 16+ and `lld` are available
+- [ ] T027 Obtain explicit approval to install Clang 16+ and `lld`
 
 ## Convergence result
 

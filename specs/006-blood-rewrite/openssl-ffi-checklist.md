@@ -29,9 +29,17 @@
 ## Native Environment
 
 - OpenSSL runtime libraries `libssl.so.3` and `libcrypto.so.3` are present.
-- OpenSSL development headers `/usr/include/openssl/ssl.h` and `opensslv.h` are missing.
-- `pkg-config` is missing.
-- Therefore the upstream native OpenSSL tests cannot be compiled in the current environment yet.
+- With explicit approval, `libssl-dev` was installed; OpenSSL 3.5.10 headers now exist at `/usr/include/openssl/ssl.h` and `opensslv.h`.
+- `pkg-config` remains missing.
+- Clang 16+ and `lld` are missing; native lowering cannot start without them.
+
+## Test Attempts
+
+- `blood check --offline pkg/tls/openssl/` passed.
+- `blood lint pkg/tls/openssl/` returned only an upstream advice finding.
+- Native tests were refused because Clang 16+ is unavailable.
+- VM tests were refused because these host-effect tests require native execution.
+- No upstream test executed; no test failure in project code was observed.
 
 ## Current State
 
@@ -41,7 +49,7 @@
 
 ## Required Checklist Before Implementation
 
-1. Provide approved OpenSSL 3 development headers and native link files, or explicit approved include/library paths.
+1. Provide Clang 16+ and `lld` with explicit approval, or an approved compatible compiler path.
 2. Run the upstream `tls.openssl` mocked tests with dummy fixtures before adding the adapter to Telegram.
 3. Review OpenSSL provenance, exact native links, FFI symbols, and least-privilege capabilities.
 4. Require TLS certificate/hostname verification, bounded timeouts, and secret redaction.
@@ -49,4 +57,4 @@
 
 ## Next Gate
 
-OpenSSL development headers or an approved native include/library path are required before native tests and adapter implementation.
+Clang 16+ and `lld` are required before native tests and adapter implementation.
