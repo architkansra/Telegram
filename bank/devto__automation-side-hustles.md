@@ -1,16 +1,46 @@
 # Automation side hustles
 
-# My Timeless Automation Side Hustles
+# Automation Side Hustles: How I Sell Small Workflows to Local Businesses
 
-I've built three automation side hustles that run steadily without constant attention, each with concrete setups and measurable results. These aren't trendy experiments — they're systems I've refined over months that continue generating value without seasonal dips or time-sensitive dependencies.
+I started selling automations after I got tired of copying form submissions into spreadsheets by hand. My first paying client was a landscaping company that wanted new job requests to go straight from their website into their scheduling board. I built it in one afternoon using a form tool, a database, and a simple automation connector. They paid me $150. That single project taught me the pattern I still use: find a manual task, document the steps, automate the boring part, and charge for the result.
 
-## Social Media Scheduling for Niche Communities
-I automated content scheduling for a small photography community using Zapier and Google Sheets. First, I created a shared Google Sheet with columns for post ideas, platform (Instagram/Twitter), and scheduled dates. Then, I built a Zapier workflow that triggers when new rows are added: it pulls the content and automatically schedules posts via Buffer. The setup took 4 hours total. It now saves me 3-4 hours weekly by eliminating manual posting. The cost is $0 with Zapier's free tier or $15/month for unlimited Zaps. The main limitation is that I must consistently add new content ideas to the sheet — without fresh input, the automation runs dry. But once the system is populated, it requires near-zero maintenance.
+## The workflow I repeat
 
-## Local Business Lead Generation
-I created a Python script that scrapes local business directories (like Yelp) for plumbers and electricians in specific zip codes. The script uses BeautifulSoup to extract business names, addresses, and phone numbers, then saves the data to a Google Sheet. I run this daily via a free GitHub Actions cron job — no server costs. The sheet auto-populates with 50-70 new leads weekly. I monetize this by selling verified leads to local marketing agencies for $5 per lead. My setup cost $0 beyond my existing Python environment, and I've earned $200+ monthly with 4 hours of weekly maintenance. The trade-off is ethical: I only scrape publicly listed data and honor robots.txt rules, but some directories block aggressive scraping. I limit requests to 100/day to avoid disruption.
+I do not build custom software. I connect tools that already exist. My standard stack is:
 
-## Freelance Task Automation
-I automate repetitive freelance tasks using Make.com (formerly Integromat) and Google Workspace. For example, when a client sends a contract via email, Make detects the attachment, extracts key terms using Google's Document AI, and auto-fills a Notion template with payment details. This cuts my admin time from 2 hours to 15 minutes per contract. The initial setup took 6 hours, costing $10/month for Make's starter plan. The honest trade-off is that complex tasks require manual review — Make handles 80% of the workflow, but I still need to verify legal terms. However, once configured, it processes 10+ contracts monthly with no ongoing effort.
+- **Tally** or **Typeform** for intake forms
+- **Airtable** or **Google Sheets** as the database
+- **Zapier** or **Make** to move data between them
+- **Gmail** or **Slack** for notifications
+- **Stripe** for payments when the client wants to collect money through the same flow
 
-These systems prove automation side hustles thrive on simplicity and consistency. They demand upfront time investment but deliver steady returns without chasing fleeting trends. The real value isn't in the tools — it's in designing workflows that outlive their creators.
+Here are three specific automations I have sold, with the tools I used and what I charged.
+
+### 1. Lead intake for a cleaning service
+A local cleaning business was losing inquiries because emails were buried in a shared inbox. I connected their website contact form to Airtable, then added a Zapier step that posted a message to a dedicated Slack channel the moment a new lead arrived. I also set up an automatic confirmation email to the customer.
+
+- Build time: 4 hours
+- Setup fee: $300
+- Monthly maintenance: $50
+
+### 2. Invoice reminders for a freelance bookkeeper
+The bookkeeper was manually checking Stripe every Monday and emailing clients with unpaid invoices. I used Make to watch for new Stripe payments, compare them against a Google Sheet of outstanding invoices, and send a Gmail reminder when something was overdue by more than seven days.
+
+- Build time: 6 hours
+- Setup fee: $400 flat
+- Monthly maintenance: $0 (the client handles their own sheet)
+
+### 3. Social cross-posting for a boutique gym
+The gym wanted new blog posts shared to Twitter and LinkedIn without someone copying links by hand. I connected their RSS feed to Make, which pushed each new post to both platforms with a short caption template.
+
+- Build time: 3 hours
+- Setup fee: $250
+- Monthly maintenance: $25
+
+## How I find work without a marketplace
+
+I avoid bidding sites where everyone competes on price. Instead, I look for businesses with visible manual processes—things like contact forms that clearly feed into spreadsheets, or Facebook pages where someone is answering the same question over and over.
+
+My outreach is simple. I record a two-minute Loom video showing the client’s current process, then a second screen recording showing how the automation would work. I email that video to the owner or operations manager with a short note: “I noticed you’re doing X manually. Here is a 90-second version of what it could look like automated.”
+
+I send about 10 of these emails per week. Usually one or two people reply
