@@ -1,50 +1,48 @@
 # AI agent workflows
 
-# How I Build AI Agent Workflows That Actually Ship Work
+# Building AI Agent Workflows That Actually Finish the Job
 
-I replaced a manual research-and-drafting process with a three-agent pipeline and cut turnaround from two days to forty minutes. The agents are not smarter than me. They are just more patient about doing the boring middle steps I kept skipping.
+I spent four months running a single AI agent workflow that was supposed to triage support tickets, draft replies, and route edge cases to a human. It worked beautifully in demos. In production it stalled on the third step for 11% of tickets and nobody noticed for three weeks. That gap between "looks great in a notebook" and "finishes the job in production" is the entire subject of this post.
 
-Here is the workflow I actually run in production, the tools I use, and the one trade-off I still have not fully solved.
+## What I Mean by "Agent Workflow"
 
-## The shape of the pipeline
+An agent workflow is not a chatbot. A chatbot answers a question and stops. An agent workflow takes a goal, breaks it into steps, calls tools, checks intermediate results, and decides what to do next until the goal is done or it hands off. The difference matters because chatbots are stateless and agent workflows are stateful, and stateful systems fail in stateful ways.
 
-I split every agent task into three roles: a planner, a worker, and a critic. Keeping these separate is the single biggest quality lever I have found.
+The workflow I run now has five stages: intake, classify, retrieve context, draft, verify. Each stage writes its output to a shared state object. The next stage reads from that state. If any stage fails, the whole run pauses and waits for a human review queue instead of silently producing garbage.
 
-- **Planner** takes a one-sentence goal and produces a short numbered task list. I cap it at six steps. Anything longer and the worker starts hallucinating context it never asked for.
-- **Worker** executes one step at a time. It has access to a tool belt: web search, a calculator, a file reader, and a small Python sandbox. It returns structured JSON, never free-form prose, so the next step can parse it reliably.
-- **Critic** reviews the worker output against the original goal and either approves, requests a retry with a specific correction, or escalates to a human. I limit retries to two. Past that, I want a person looking.
+## The Example: Support Ticket Triage
 
-The planner and critic use a stronger, slower model. The worker uses a faster, cheaper one. That split alone cut my cost per run by roughly sixty percent without hurting output quality, because the worker is doing narrow, well-specified tasks.
+Here is the concrete workflow, because abstractions without numbers are useless.
 
-## The tool belt that matters
+- Intake parses the ticket into structured fields: customer tier, product area, sentiment score, requested action.
+- Classify maps it to one of 14 categories using a small model (I use a fine-tuned 7B parameter model for this, not a frontier model, because it is 8x cheaper and the accuracy gap is 3%).
+- Retrieve context pulls the last 5 relevant knowledge base articles and the customer's account history.
+- Draft writes a reply using a larger model with the retrieved context injected.
+- Verify checks the draft against a checklist: correct product name, no hallucinated features, tone matches tier, includes next step. If it fails, it loops back to Draft once. If it fails again, it escalates.
 
-I have tried giving agents access to everything. It is a mistake. Tool overload makes selection noisy and error rates climb. My production belt has four tools:
+The verify stage is the piece I added last and it cut my escalation review time from 40 minutes per day to 6. That single addition is worth more than every model upgrade I have ever done.
 
-1. **Search** with a fixed result cap of eight and a content truncation of two thousand characters per page. Without truncation, a single long article blows the context window.
-2. **Calculator** for arithmetic. LLMs are still bad at multi-step math even with chain-of-thought prompting.
-3. **File reader** that returns only the first three thousand tokens of any document. I handle summarization separately rather than letting the reader stream everything.
-4. **Python sandbox** with no network access and a thirty-second timeout. I use it for data transforms that would take dozens of tool calls otherwise.
+## Three Design Principles I Learned the Hard Way
 
-Every tool returns a normalized shape: `{"ok": bool, "data": ..., "error": str}`. The worker is trained to check `ok` before using `data`. That one convention eliminated most of the "confident wrong answer" failures I used to see.
+**1. Separate the planner from the executor.** Early versions had one model decide the plan AND call tools. It would confidently call a tool with wrong arguments and then rationalize the result. Splitting into a planner that outputs a structured plan (JSON with allowed tools enumerated) and an executor that validates each call against a schema cut tool errors by roughly 70%.
 
-## Memory without the mess
+**2. Make failure loud, not silent.** My first workflow logged errors to a file nobody read. Now every failed stage writes a row to a queue table with the ticket ID, stage name, and the model's reasoning. A human reviews the queue twice a day. Silence is the enemy.
 
-Long-running agents need memory, but dumping the full conversation into context is how you get drift and runaway costs. I keep three layers:
+**3. Cap the loop.** Agent loops that can retry indefinitely will retry indefinitely on ambiguous inputs. I cap each stage at 2 retries and the whole workflow at 5 total model calls. After that it escalates. This single rule prevented a runaway loop that once generated 340 draft attempts on one ticket before I killed it manually.
 
-- **Scratchpad**: a short working note the planner updates each step. Five lines max.
-- **Tool results cache**: deduplicated by query hash, valid for one run. Re-running the same search is wasteful and the cached version is actually more consistent.
-- **Final artifact store**: only the finished output and a one-paragraph summary go here. Raw intermediate text never survives to the next run.
+## Tools I Actually Use
 
-I do not use vector memory inside a single run. Retrieval adds latency and the planner already scoped the task. Vector stores earn their keep across runs, for user preferences and prior decisions, not for in-flight reasoning.
+- Orchestration: a plain Python state machine with explicit transitions. I tried two framework options and found them both added debugging time I did not have. The state machine is 200 lines of code I fully understand.
+- Models: small classifier (7B, self-hosted) + large drafter (frontier API). Routing by task, not by default.
+- Storage: Postgres for state, Redis for short-lived locks.
+- Observability: every run logs stage timings, token counts, and retry counts to a metrics table. I review p95 latency weekly.
 
-## Evaluation I trust
+## The Honest Limitation
 
-I do not trust vibes. Before any workflow change ships, it runs against a fixed set of fifty scenarios I curated by hand. Each scenario has a rubric with three to five checks, scored pass or fail. A change must beat the previous version on at least forty of fifty to ship.
+Here is the trade-off nobody puts in the headline: agent workflows are only as good as the verifier. If your verify stage is weak, you have built a very expensive way to produce wrong answers confidently. My verify stage is a checklist of 9 rules, and it misses things a human catches. Specifically, it does not catch tone mismatches that are subtle, and it cannot tell when a customer is angry in a way that requires a human even if the draft is technically correct. I accept this. The workflow handles 83% of tickets end to end, and the remaining 17% go to humans. That number has not improved in two months despite three prompt iterations on the verify stage.
 
-The rubric checks things like: did the agent cite a source, did it stay within the stated budget, did it avoid claiming certainty it did not have. I score these with a small judge model using a strict prompt, then spot-check ten percent by hand. The judge is wrong sometimes, which is why the human spot-check is non-negotiable.
+## Where I Would Start If I Were Doing This Again
 
-## The honest trade-off
+Start with the verify stage, not the draft stage. Write down the 5-10 rules a good human reviewer applies. Turn those into checks. Then build the draft stage to satisfy them. Then add classification and retrieval. The workflow will be worse at the start and you will know exactly why, because you defined "good" before "fast."
 
-The limitation I have not solved: latency. A three-agent pipeline with retries, tool calls, and a critic pass takes between ninety seconds and four minutes per run. For a human-facing product that is too slow. I accept it for back-office work where nobody is waiting on the result in real time, but I would not put this exact stack behind a chat interface without a major redesign. Faster models help, but the critic loop is the bottleneck, and removing it is what causes the quality regressions I worked so hard to avoid.
-
-If you are starting out, build the critic last. Get the planner and worker reliable on twenty scenarios first. Adding review too early masks real problems in execution, and you will spend weeks tuning a critic that is compensating for a worker that should have been fixed directly.
+If you build in the opposite order, you will ship something that looks impressive and quietly fails on edge cases for weeks. I know because I did exactly that.
