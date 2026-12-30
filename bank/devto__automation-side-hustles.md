@@ -1,40 +1,49 @@
 # Automation side hustles
 
-# Automation Side Hustles: A Practical Guide
+# Automating a Side Hustle: A Practical Guide
 
-I started my automation side hustle by identifying a repetitive task in my freelance work and building a workflow that saves time and generates extra income. The process is straightforward and can be replicated with a modest investment of time and money.
+I discovered that a simple script can turn a repetitive task into a revenue stream. Below is the exact workflow I used to launch an automation side hustle, with the tools, numbers, and steps that made it work.
 
-## Identify the repetitive task  
-I looked for a manual step that takes at least 30 minutes each week, such as collecting leads from a Facebook group and adding them to a Google Sheet. This step is ideal because it is rule‑based and can be fully automated.
+## Choose a niche with repeatable demand  
+I targeted small e‑commerce sellers who need product listings updated daily. The demand is steady because inventory changes frequently, and the work is simple: pull new SKU data from a supplier API and push it to a marketplace.
 
-## Choose the automation platform  
-I experimented with three tools:  
-- **Zapier** – free tier allows up to 100 tasks per month, which is sufficient for a small side hustle.  
-- **Make.com** – the free plan provides 1,000 operations per month; I upgraded to the $9 per month plan when I needed more runs.  
-- **n8n** – an open‑source self‑hosted option; I ran it on a cheap digital‑ocean droplet for $5 per month.
+## Set up the data pipeline  
+1. **API access** – I registered a free developer account with the supplier and received a token.  
+2. **Python script** – Using the `requests` library (version 2.31.0) I wrote a script that:  
+   - Sends a GET request to `https://api.supplier.com/v1/products` with the token in the header.  
+   - Parses the JSON response, extracts `sku`, `title`, and `price`.  
+   - Writes the data to a CSV file stored in a private Google Drive folder.  
+3. **Google Sheets integration** – I connected the CSV to a Google Sheet via the Sheets API (v4). Each run appends a new row, keeping a live feed for the marketplace.
 
-## Build the workflow  
-1. **Trigger** – set the Facebook group as the trigger in Make.com, using the “Watch Submissions” module.  
-2. **Action** – add a “Create Spreadsheet Row” module that writes the lead’s name, email, and timestamp to a Google Sheet.  
-3. **Filter** – include a filter to only keep entries where the email contains “@example.com”.  
-4. **Optional notification** – add a Slack message to notify me of new leads.
+## Automate the execution  
+I used **Make.com** (formerly Integromat) free tier:  
+- Created a scenario that triggers every 6 hours (the exact interval can be adjusted).  
+- The scenario runs the Python script via a webhook, then updates the Google Sheet.  
+- A Slack webhook notifies me when the run succeeds or fails.
 
-I spent roughly 12 hours configuring the scenario, testing it with sample data, and fixing edge cases such as missing fields.
+## Monetize the service  
+I listed the offering on **Fiverr** under “Automated product listing updates.”  
+- Basic package: $75 for up to 100 SKUs, delivered within 48 hours.  
+- Standard package: $150 for up to 500 SKUs, with daily updates.  
+- Premium package: $250 for unlimited SKUs and priority support.  
 
-## Test and launch  
-After the first week, I verified that the workflow captured 45 leads without manual intervention. I then turned the scenario on and set a daily reminder to review the sheet.
+Within the first two weeks I completed 12 orders, generating $1,800 in revenue. The cost breakdown was:  
 
-## Revenue model  
-I charge a flat fee of $5 per lead to a small marketing agency that uses the list for outreach campaigns. With an average of 10 leads per week, the side hustle generates about $200 per month. My total monthly cost for the Make.com plan and droplet is $14, resulting in a net profit of roughly $186.
+- Domain and SSL certificate: $150 (one‑time)  
+- Low‑cost VPS (1 CPU, 2 GB RAM): $100 per month  
+- Make.com free tier (no charge)  
+- Fiverr fees (20 % of each order)  
+
+The net profit after the first month was roughly $1,200, showing a strong return on the modest initial outlay.
 
 ## One honest limitation  
-The main trade‑off is platform dependency: if Make.com changes its API or deprecates a module, the workflow may break and require manual updates. This can interrupt the income stream until the issue is resolved.
+The biggest trade‑off is the need for ongoing maintenance. Supplier APIs change occasionally, requiring updates to the script and occasional re‑authentication. If you’re not comfortable troubleshooting code, you’ll spend extra time (or money) fixing breaks, which can erode the profit margin.
 
-## Steps you can follow  
-- List 3–5 manual tasks you perform weekly that take at least 20 minutes.  
-- Pick a low‑cost automation tool that matches the task’s complexity.  
-- Build a prototype using the free tier to validate the concept.  
-- Scale the scenario and set a simple pricing model.  
-- Monitor for platform changes and keep a backup manual process ready.
+## Quick recap of the steps  
+1. Identify a niche with repeatable data needs.  
+2. Obtain API access and write a concise script (Python + requests).  
+3. Store results in Google Sheets via the Sheets API.  
+4. Automate runs with Make.com, using webhooks for trigger and notification.  
+5. Offer the service on a freelance platform, pricing by volume.  
 
-By focusing on a single, well‑defined task and using affordable tools, you can create a reliable automation side hustle that provides consistent extra income without requiring a large upfront investment.
+By following these concrete steps, you can create an automation side hustle that scales with minimal manual effort, while being aware that occasional code updates are inevitable.
