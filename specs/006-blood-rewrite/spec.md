@@ -72,13 +72,14 @@ The safe hybrid boundary keeps existing Python live adapters for network, AI, du
 - **FR-020**: Add Blood JSON and JSONL merge helpers with recursive objects, numeric counters/cooldowns/timestamps, manifest/keyed/event rules, 400-row event trimming, pure Git conflict-text validation, and fail-closed conflicts; actual Git subprocess synchronization remains a separate pending adapter step.
 - **FR-021**: Verify the existing Python hybrid adapters with offline mocked/local tests and pure Blood Git decision helpers without claiming production connectivity or replacing live adapters without approval.
 - **FR-022**: Port pure universal-video media helpers with an HTTPS host allowlist, yt-dlp command construction, and mocked metadata parsing; real media download/network execution remains separately gated.
+- **FR-023**: Port pure source-capture helpers for clip ranges, direct social/direct-video URL parsing, and ready-video selection; live source capture/network retrieval remains separately gated.
 
 ## Success Criteria
 
 ### Measurable Outcomes
 
 - **SC-001**: `blood check` and `blood lint` pass.
-- **SC-002**: All current Blood tests pass with `blood test --engine native --offline` (81 tests).
+- **SC-002**: All current Blood tests pass with `blood test --engine native --offline` (85 tests).
 - **SC-003**: The existing Python regression suite passes, including offline Git/state-sync and AI/publishing/media/workflow adapter tests.
 - **SC-004**: The change is delivered through the existing focused draft pull request without merging PR #68.
 

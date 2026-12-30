@@ -63,6 +63,8 @@ blood/
     ├── posting.blood
     ├── clip.blood
     ├── universal_video.blood
+    ├── source_capture.blood
+    ├── source_direct.blood
     ├── adapter.blood
     ├── telegram_api.blood
     ├── ai_adapter.blood

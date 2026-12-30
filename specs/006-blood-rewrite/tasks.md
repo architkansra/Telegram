@@ -48,7 +48,8 @@ description: "Ordered tasks for the incremental Blood hybrid rewrite"
 - [x] T035 Add and verify pure Blood JSONL/manifest/event merge, 400-row trimming, and mocked Git conflict-text helpers (78 passing); actual Git subprocess synchronization remains T034
 - [x] T036 Add pure Blood Git retry/merge/path helpers and record offline Python adapter verification (79 passing); live replacement and production gates remain
 - [x] T037 Port pure universal-video URL/command/metadata helpers with fail-closed HTTPS validation (81 passing); real media execution remains gated
+- [x] T038 Port pure source-clip/direct-URL/ready-video helpers (85 passing); live source capture remains gated
 
 ## Convergence result
 
-The verified pure core, pipeline layer, real Blood HTTP transport, JSON/JSONL merge helpers, pure Git conflict-text and decision helpers, pure universal-video media helpers, offline Python hybrid-adapter verification, and safe hybrid boundary are complete. The controlled live `getMe` call remains pending a secure token; actual Blood Git subprocess synchronization, live adapter replacement/parity approval, real media execution, and production approval work are still pending.
+The verified pure core, pipeline layer, real Blood HTTP transport, JSON/JSONL merge helpers, pure Git conflict-text and decision helpers, pure universal-video and source-capture media helpers, offline Python hybrid-adapter verification, and safe hybrid boundary are complete. The controlled live `getMe` call remains pending a secure token; actual Blood Git subprocess synchronization, live adapter replacement/parity approval, real media/source capture execution, and production approval work are still pending.
