@@ -22,7 +22,7 @@
   "last_run": {
     "report": 1797733484.4035747,
     "social": 1798574371.4289842,
-    "article": 1798571533.516073,
+    "article": 1798589703.831078,
     "devto": 1798575095.8312528,
     "bluesky": 1798575095.8312528,
     "hashnode": 1798588180.0558877,
@@ -47,7 +47,7 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798571533.8341064
   },
-  "last_commit": "7dbee2c294c28b53f6c8ecd07ee7af738665022d",
+  "last_commit": "fb7c925b6e943063dcc7550b67fd86236b6e6e4f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Content automation",
@@ -219,8 +219,6 @@
       "537403ed0237d1b9"
     ],
     "article": [
-      "22e6854c7bc27239",
-      "73a1b302646f44bd",
       "074d1c82bdab9846",
       "475da42904c62635",
       "b80d09b91d3a82a3",
@@ -238,7 +236,9 @@
       "9a2e27e6f9262b99",
       "05a03092bb4f2e19",
       "aae5ce763fb1d17a",
-      "93b9f093c53ea2e0"
+      "93b9f093c53ea2e0",
+      "0d9858c28b6bb7df",
+      "39c2a2383f7d1c1b"
     ],
     "social": [
       "6c521ef2ac985d63",
@@ -358,26 +358,21 @@
     "telegram_channel": []
   },
   "today": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "counts": {
-      "article": 4,
-      "social": 4,
-      "pinterest": 1,
-      "medium": 1,
-      "decepticon": 1,
-      "stars_paid_media": 1
+      "article": 1
     },
     "posted": {
-      "article": 4
+      "article": 1
     },
     "failed": {},
     "draft": {},
     "last_link": {},
     "last_result_ts": {
-      "article": "2026-12-29T19:12:12Z"
+      "article": "2026-12-30T00:15:03Z"
     }
   },
-  "heartbeat": 1798580510.268636,
+  "heartbeat": 1798589219.183198,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798508342.122836,
@@ -387,6 +382,7 @@
     "affiliate_deals": 1798295375.2897444,
     "devto": 1798416692.7976503,
     "mastodon": 1798536921.4552276,
-    "telegraph": 1798578158.181861
+    "telegraph": 1798578158.181861,
+    "social": 1798589993.16522
   }
 }
