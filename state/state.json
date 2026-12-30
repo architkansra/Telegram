@@ -37,7 +37,7 @@
   ],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798648060.8442523,
+    "social": 1798661189.7876322,
     "article": 1798658496.0798416,
     "devto": 1798656947.1425383,
     "bluesky": 1798656947.1425383,
@@ -63,7 +63,7 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798658496.4343302
   },
-  "last_commit": "567163e560a27e7d64a3a46bd17fded8ed6fb936",
+  "last_commit": "6532d9bc65286312b143ac1084841229cb70a78f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "india vs south africa",
@@ -71,7 +71,9 @@
     "started_by": "devto",
     "used_by": [
       "devto",
-      "hashnode"
+      "hashnode",
+      "mastodon",
+      "nostr"
     ]
   },
   "topic_blocklist": {
@@ -393,7 +395,7 @@
     "date": "2026-12-30",
     "counts": {
       "article": 4,
-      "social": 4,
+      "social": 5,
       "star_subscriptions": 1,
       "teepublic": 1,
       "stars_paid_media": 1,
@@ -412,16 +414,16 @@
       "teepublic": "2026-12-30T04:03:45Z"
     }
   },
-  "heartbeat": 1798657974.5204613,
+  "heartbeat": 1798661101.919241,
   "pending_reminders": {},
   "retry_after": {
-    "nostr": 1798508342.122836,
+    "nostr": 1798662329.852213,
     "bluesky": 1798417112.8035438,
     "telegram_channel": 1798257903.694978,
     "hashnode": 1798294955.276434,
     "affiliate_deals": 1798295375.2897444,
     "devto": 1798416692.7976503,
-    "mastodon": 1798536921.4552276,
+    "mastodon": 1798661909.836377,
     "telegraph": 1798578158.181861
   }
 }
