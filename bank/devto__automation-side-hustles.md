@@ -1,66 +1,132 @@
 # Automation side hustles
 
-# How I Built a Side Hustle Automating Boring Work for Small Businesses
+# Automation Side Hustles: Build Small Systems That Save Someone Time
 
-I run a small automation consulting side hustle that nets me roughly $1,200 to $1,800 a month for about eight hours of work per week. It started by accident: a friend who owns a cleaning company asked me to stop his office manager from spending two hours every Friday copying leads from a web form into a spreadsheet and then into a scheduling tool. I built the fix in an afternoon with Make (formerly Integromat) and a Google Sheets trigger. He offered to pay me $200 a month to maintain it. That was the seed.
+I started thinking about automation as a side hustle when I noticed how much time a small business spent copying the same details between a website form, a spreadsheet, and an email inbox.
 
-This article is the playbook I wish I'd had, written from the practitioner side, not the guru side.
+The problem wasn’t a lack of sophisticated software. It was a repetitive task that happened dozens of times a week. A simple workflow could handle it—and the business owner was happy to pay for a reliable fix.
 
-## What the work actually is
+That’s the practical opportunity in automation: find a routine task, reduce the manual steps, and charge for building or maintaining the system.
 
-Most of what I sell is not "AI" or anything fancy. It's plumbing. Small businesses have five or six tools that don't talk to each other, and a human is doing the talking by hand. My job is to make the tools talk so the human doesn't have to.
+## What counts as an automation side hustle?
 
-Common jobs I've done:
+An automation side hustle uses software to connect steps that would otherwise require someone to do them by hand. Common examples include:
 
-- A real estate agent: new lead emails from Zillow get parsed, a contact created in HubSpot, a task assigned in Todoist, and a welcome SMS sent via Twilio. Previously took 12 minutes per lead. Now zero.
-- A bookkeeper: bank transaction CSVs dropped in a Google Drive folder get split, categorized by vendor rules, and appended to a Notion database. Saved about four hours a week.
-- An e-commerce seller: Shopify orders over $100 trigger a Slack message to the fulfillment team and a row in Airtable. Orders under $100 go straight to fulfillment silently.
+- Sending form submissions to a spreadsheet or customer database
+- Creating follow-up tasks when a customer places an order
+- Sending appointment reminders
+- Sorting incoming support requests by topic
+- Generating a weekly report from sales data
+- Renaming and organizing uploaded files
+- Turning a payment notification into an invoice draft
 
-None of these required code. All of them used Make, Zapier, or n8n.
+You don’t need to build a new platform. Tools such as Zapier, Make, n8n, Google Sheets, Airtable, and email services can handle many small-business workflows. For tasks involving custom logic or data cleanup, a short Python script may be a better fit.
 
-## The stack I actually use
+The value is not the automation itself. It is the time saved, mistakes avoided, or missed follow-ups prevented.
 
-I keep the toolset narrow on purpose. More tools means more things that break at 2am.
+## Start with one narrow problem
 
-- **Make** for complex multi-step flows with branching and error handling. This is my workhorse. The scenario editor is visual, which clients actually like seeing in a Loom video.
-- **Zapier** when a client already has a Zapier account or when I need a trigger that only Zapier supports. More expensive per task, so I reserve it.
-- **n8n** (self-hosted on a $6/mo Hetzner VPS) for clients who want to own their data or who have high task volumes. I charge a setup fee for this and hand over the instance.
-- **Google Sheets** as the universal fallback database. Everyone understands a spreadsheet. When in doubt, write to a sheet.
-- **Loom** for recording walkthroughs. Every deliverable gets a 3-5 minute video. This single habit cuts support questions by about 80%.
+Broad offers like “I automate your business” are hard to understand and harder to sell. A narrow offer gives a potential client a clear picture of the outcome.
 
-I deliberately do not touch custom Python scripts for clients. The moment something breaks, I become the only person who can fix it, and that is a trap.
+For example:
 
-## How I find clients
+> “I connect your website contact form to a spreadsheet and send the customer an acknowledgment email, so every inquiry is recorded and answered consistently.”
 
-Cold outreach works, but only if it's specific. "I automate things" gets ignored. "I noticed your contact form emails go to a shared inbox and someone replies manually within 24 hours, here's a 90-second video of how I'd auto-route them" gets replies.
+That offer names the trigger, the steps, and the result. It also sets boundaries. It does not promise to automate every part of the business.
 
-My channels, ranked by what actually converts:
+To find a useful first problem, ask a business owner:
 
-1. Local Facebook groups and Nextdoor for service businesses (cleaners, landscapers, pet groomers). Low competition, high trust.
-2. Upwork, but only for fixed-scope "build me a Zap" gigs. Hourly Upwork work in automation turns into endless scope creep.
-3. LinkedIn posts showing a before/after workflow. I post one a month. Not viral, but two or three warm leads per post.
-4. Referrals. Once I've done one good job for a client, asking "who else in your industry has this problem" works about half the time.
+1. What task do you repeat every day or every week?
+2. Where do you copy information from one tool to another?
+3. What gets forgotten when work becomes busy?
+4. What takes longer than it should, but follows predictable rules?
 
-I aim for five new conversations a week. Two convert to a paid scoping call. One converts to a build. That ratio has held steady.
+Listen for specific workflows, not general frustration. “I spend an hour organizing new leads on Monday” is more actionable than “our operations are messy.”
 
-## Pricing
+## Build a small, testable workflow
 
-I price on value, not hours, but I anchor to hours internally so I don't work for free.
+A workflow can be described as a sequence:
 
-- **Scoping call**: free, 30 minutes, ends with a written proposal.
-- **Small automation** (one trigger, 2-4 actions, no branching): $250-$400 flat fee.
-- **Medium automation** (branching, error handling, multiple apps): $600-$1,200 flat fee.
-- **Monthly retainer** for monitoring and small tweaks: $75-$200/month depending on complexity.
+**Trigger → conditions → actions → error handling**
 
-The retainer is where the real money is. A single automation breaks every few months when an API changes or a client changes a form field name. Without a retainer, I'd be doing free support forever. With it, I'm paid to notice.
+For a basic inquiry workflow:
 
-My rule: never quote hourly. Clients will nitpick every minute. Flat fees reward me for being fast.
+1. **Trigger:** A customer submits a web form.
+2. **Condition:** The email address is present and valid.
+3. **Action:** Add the inquiry to a Google Sheet.
+4. **Action:** Send an acknowledgment email.
+5. **Action:** Notify the business owner.
+6. **Error handling:** Record failed submissions and send an alert.
 
-## A real example with numbers
+Before connecting real customer data, test with at least 10 sample submissions. Include ordinary cases and awkward ones: a missing phone number, an unusual name, a duplicate email, or a message containing punctuation that could break a field mapping.
 
-A dental office wanted new patient intake forms (JotForm) to create a patient record in their practice management software (which has a clunky API), send a welcome email, and notify the front desk on Slack.
+I also check whether the workflow can be run twice without creating duplicates. That property, called idempotency, matters when a service retries a failed step. Without it, one form submission might create two records or send two emails.
 
-- Build time: about 9 hours spread over a week, mostly debugging the practice management API's weird authentication.
-- Billed: $900.
-- Effective hourly: $100/hr.
-- Retainer
+## Package the work so the price is clear
+
+There are several ways to charge:
+
+### Fixed-price setup
+
+This works well for a defined workflow with a clear scope. For example, the price might cover one form, one spreadsheet, two notifications, testing, and a short handoff guide.
+
+### Monthly maintenance
+
+A recurring fee can cover monitoring, small adjustments, and help when an external service changes. Define what is included, such as one hour of support per month, rather than promising unlimited availability.
+
+### Audit and recommendation
+
+Some clients need a workflow reviewed before they are ready to implement it. You can map the current process, identify failure points, and provide a prioritized improvement plan.
+
+For a first project, I prefer a small fixed scope. It is easier for both sides to understand, and it prevents an inexpensive setup from quietly growing into a full operations rebuild.
+
+Write down the boundaries before work begins:
+
+- Which tools are included?
+- How many workflows are being built?
+- Who owns the accounts and credentials?
+- What happens if a third-party service changes?
+- What support is included after handoff?
+
+## Make reliability part of the deliverable
+
+A workflow that succeeds in a demo but fails silently in production is not a useful product. I treat monitoring and documentation as part of the build.
+
+For each automation, I record:
+
+- The trigger and expected input
+- The destination for each piece of data
+- How errors are reported
+- How to pause the workflow
+- How to test it after a change
+- Which account or service controls it
+
+I avoid putting passwords or API keys in a shared document. Whenever possible, the client should own the software accounts, and access should be granted through the service’s permission system.
+
+I also ask what should happen when an automation fails. An alert to an owner, a saved error log, or a manual review queue is usually better than silently losing an order or customer inquiry.
+
+## A simple way to find your first client
+
+You can start with businesses where repetitive admin work is visible: tutors, independent shops, consultants, local service providers, and small online sellers.
+
+Choose one type of business and prepare a short example workflow. It could be a diagram, a recorded walkthrough using sample data, or a working demo with a fake form and test spreadsheet.
+
+Then contact a few people with a specific observation and a modest offer:
+
+> “I noticed new booking requests arrive by email and then get copied into your calendar manually. I can map that process and show you a small automation that records each request and sends a confirmation. If it looks useful, we can agree on a fixed setup scope.”
+
+Keep the sample data fictional unless you have permission to use real information. Avoid asking for account access before there is a clear project and an agreed way to handle credentials.
+
+## Watch the economics
+
+The best automation side hustle is not necessarily the one with the most complex technology. It is the one where the client’s benefit comfortably exceeds the cost of building and maintaining it.
+
+Suppose a workflow saves a team 20 minutes per business day. Across 20 working days, that is about 6 hours and 40 minutes of staff time. That estimate can help frame the value, but it is not a guaranteed cash saving: the freed time only becomes valuable if the business can use it productively.
+
+Track your own work, too. If a project takes 8 hours to build, 3 hours to revise, and another 2 hours to support, price it based on the total effort—not just the time spent in the automation editor.
+
+## The trade-off I plan for
+
+Automation introduces a dependency on other systems. A form provider can change its fields, a connection can expire, or an API can behave differently than expected. More steps create more places for a workflow to fail.
+
+For that reason, I don’t automate a process until I understand its exceptions. Some judgment-heavy tasks are better left for a person, with automation handling only the predictable parts. A human review step can be a sensible design
