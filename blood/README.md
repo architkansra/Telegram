@@ -31,7 +31,9 @@ Implemented in `telegram_core` and `telegram_live`:
 - Posting new-day reset, failure/success recording, attempted keys, pointer, and last-post state
 - Real `telegram_live` HTTP/`tls.openssl` transport with pinned v0.0.27 dependencies and controlled `getMe` entrypoint
 - Mocked HTTP request validation and injectable transport contract
-- JSON value merge subset with recursive objects, numeric counters/cooldowns/timestamps, and fail-closed conflicts
+- JSON value merge with recursive objects, numeric counters/cooldowns/timestamps, list/campaign rules, and fail-closed conflicts
+- JSONL manifest, keyed-row, event-prefix merge, and 400-row event trimming
+- Pure Git conflict-text validation and mocked base/local/remote JSON/JSONL merge helpers
 
 Verification from this directory:
 
@@ -41,7 +43,7 @@ Verification from this directory:
 /tmp/blood-toolchain/blood test --engine native --offline
 ```
 
-Current result: **65 native tests passed** offline; lint has **0 findings**. `blood/package.lock` pins six first-party v0.0.27 dependencies. Upstream OpenSSL tests also passed **16/16**. The real transport and missing-token path (`exit=2`) are verified; no live `getMe` was performed because `TELEGRAM_BOT_TOKEN` is absent. Python live adapters are preserved; remaining AI/publishing/media/Git/workflow adapters and production approval remain pending.
+Current result: **78 native tests passed** offline; lint has **0 findings**. Python regression tests also pass **172/172**. `blood/package.lock` pins six first-party v0.0.27 dependencies. Upstream OpenSSL tests also passed **16/16**. The real transport and missing-token path (`exit=2`) are verified; no live `getMe` was performed because `TELEGRAM_BOT_TOKEN` is absent. Python live adapters are preserved; actual Git subprocess synchronization, remaining AI/publishing/media/workflow adapters, controlled live `getMe`, and production approval remain pending.
 
 Live entrypoint: `blood run telegram_live.main`. It reads `TELEGRAM_BOT_TOKEN` from the environment, never prints it, and performs only `getMe`.
 

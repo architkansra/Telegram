@@ -45,7 +45,8 @@ description: "Ordered tasks for the incremental Blood hybrid rewrite"
 - [ ] T032 Run controlled live `getMe` after a secure `TELEGRAM_BOT_TOKEN` is configured
 - [x] T033 Add and verify the Blood JSON value merge subset (65 passing)
 - [ ] T034 Complete full JSONL/manifest merge and Git synchronization in Blood
+- [x] T035 Add and verify pure Blood JSONL/manifest/event merge, 400-row trimming, and mocked Git conflict-text helpers (78 passing); actual Git subprocess synchronization remains T034
 
 ## Convergence result
 
-The verified pure core, pipeline layer, real Blood HTTP transport, JSON value merge subset, and safe hybrid boundary are complete. The controlled live `getMe` call remains pending a secure token; full JSONL/manifest merge and Git synchronization, remaining adapter parity, and production approval work are still pending.
+The verified pure core, pipeline layer, real Blood HTTP transport, JSON/JSONL merge helpers, pure Git conflict-text helpers, and safe hybrid boundary are complete. The controlled live `getMe` call remains pending a secure token; actual Git subprocess synchronization, remaining adapter parity, and production approval work are still pending.

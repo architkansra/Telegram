@@ -12,7 +12,7 @@ Build an incremental pure-Blood rewrite covering Telegram control flow and pure 
 
 **Primary Dependencies**: Blood standard library only for new Blood code; no new Blood packages or FFI
 
-**Testing**: `blood check`, `blood lint`, and `blood test --engine vm` from `blood/`, plus `python3 -m unittest discover -s tests`
+**Testing**: `blood check --offline`, `blood lint`, and `blood test --engine native --offline` from `blood/`, plus `python3 -m unittest discover -s tests`
 
 ## Hybrid Boundary
 
@@ -55,6 +55,9 @@ blood/
     ├── campaign.blood
     ├── state_guard.blood
     ├── json_merge.blood
+    ├── jsonl_merge.blood
+    ├── jsonl_trim.blood
+    ├── git_conflict.blood
     ├── errorbox.blood
     ├── posting.blood
     ├── clip.blood

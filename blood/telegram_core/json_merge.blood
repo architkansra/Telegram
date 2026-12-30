@@ -70,6 +70,163 @@ fn merge_object_values(
     .Some(builder.finish())
 }
 
+fn optional_is_object(value: Option<std.json.Value>) -> bool {
+    let .Some(object) = value else { return false }
+    object is .Object
+}
+
+fn iso_date_valid(bytes: [u8]) -> bool {
+    if bytes.len < 10 { return false }
+    for i in [0u64, 1, 2, 3, 5, 6, 8, 9] {
+        if bytes[i] < '0' || bytes[i] > '9' { return false }
+    }
+    bytes[4] == '-' && bytes[7] == '-'
+}
+
+fn iso_timestamp_valid(text: str) -> bool {
+    let bytes: [u8] = text
+    if !iso_date_valid(bytes) { return false }
+    if bytes.len == 10 { return true }
+    if bytes.len == 11 && bytes[10] == 'Z' { return true }
+    if bytes.len != 16 && bytes.len != 19 && bytes.len != 20 { return false }
+    if bytes[10] != ' ' && bytes[10] != 'T' { return false }
+    if bytes[13] != ':' { return false }
+    for i in [11u64, 12, 14, 15] {
+        if bytes[i] < '0' || bytes[i] > '9' { return false }
+    }
+    if bytes.len >= 19 {
+        if bytes[16] != ':' { return false }
+        for i in [17u64, 18] {
+            if bytes[i] < '0' || bytes[i] > '9' { return false }
+        }
+    }
+    bytes.len != 20 || bytes[19] == 'Z'
+}
+
+fn latest_timestamp(local: std.json.Value, remote: std.json.Value) -> Option<std.json.Value> {
+    let left = local.as_f64()
+    let right = remote.as_f64()
+    if left is .Some && right is .Some {
+        let .Some(l) = left else { return .None }
+        let .Some(r) = right else { return .None }
+        if l >= r {
+            return .Some(local.clone())
+        }
+        return .Some(remote.clone())
+    }
+    let .Some(left_text) = local.as_str() else { return .None }
+    let .Some(right_text) = remote.as_str() else { return .None }
+    if !iso_timestamp_valid(left_text) || !iso_timestamp_valid(right_text) { return .None }
+    if left_text >= right_text {
+        .Some(local.clone())
+    } else {
+        .Some(remote.clone())
+    }
+}
+
+fn json_campaign_until(campaign: std.json.Value) -> f64 {
+    let .Some(until) = object_member(campaign, "until") else { return 0.0 }
+    let .Some(value) = until.as_f64() else { return 0.0 }
+    std.num.max(0.0, value)
+}
+
+fn object_with_member(
+    keys: buf<str>,
+    values: buf<std.json.Value>,
+    key: str,
+    value: std.json.Value,
+) -> std.json.Value {
+    let builder = std.json.object()
+    let count = std.num.min(keys.len(), values.len())
+    for i in 0..count {
+        let current_key = keys.get(i).clone()
+        if current_key == key {
+            builder.push(current_key, value)
+            return builder.finish()
+        }
+        builder.push(current_key, values.get(i).clone())
+    }
+    builder.push(key, value)
+    builder.finish()
+}
+
+fn list_contains(items: buf<std.json.Value>, wanted: std.json.Value) -> bool {
+    for i in 0..items.len() {
+        if items.get(i) == wanted { return true }
+    }
+    false
+}
+
+fn append_list_unique(mut out: buf<std.json.Value>, items: buf<std.json.Value>) {
+    for i in 0..items.len() {
+        let item = items.get(i).clone()
+        if !list_contains(out, item) {
+            out.push(item)
+        }
+    }
+}
+
+fn merge_list_values(
+    base: Option<std.json.Value>,
+    local: std.json.Value,
+    remote: std.json.Value,
+) -> Option<std.json.Value> fails { MergeError } {
+    let base_value = base ?? .List { items: std.buf.new<std.json.Value>() }
+    let base_owned = base_value
+    let local_owned = local.clone()
+    let remote_owned = remote.clone()
+    let .List { items: base_items } = base_owned else { fail MergeError.Conflict }
+    let .List { items: local_items } = local_owned else { fail MergeError.Conflict }
+    let .List { items: remote_items } = remote_owned else { fail MergeError.Conflict }
+    if local_items.len() < base_items.len() || remote_items.len() < base_items.len() {
+        fail MergeError.Conflict
+    }
+    for i in 0..base_items.len() {
+        if local_items.get(i) != base_items.get(i) || remote_items.get(i) != base_items.get(i) {
+            fail MergeError.Conflict
+        }
+    }
+    let result = std.buf.new<std.json.Value>()
+    for i in 0..local_items.len() {
+        result.push(local_items.get(i).clone())
+    }
+    append_list_unique(mut result, remote_items)
+    .Some(.List { items: result })
+}
+
+fn append_used_by(mut result: buf<std.json.Value>, campaign: std.json.Value) fails { MergeError } {
+    let .Some(used_by) = object_member(campaign, "used_by") else { return }
+    let .List { items } = used_by else { fail MergeError.Conflict }
+    append_list_unique(mut result, items)
+}
+
+fn merge_campaign_values(
+    base: Option<std.json.Value>,
+    local: std.json.Value,
+    remote: std.json.Value,
+) -> Option<std.json.Value> fails { MergeError } {
+    if base is .Some && !optional_is_object(base) { fail MergeError.Conflict }
+    let local_until = json_campaign_until(local)
+    let remote_until = json_campaign_until(remote)
+    let same_topic = object_member(local, "topic") == object_member(remote, "topic")
+    let same_starter = object_member(local, "started_by") == object_member(remote, "started_by")
+    if local_until == remote_until && !(same_topic && same_starter) {
+        fail MergeError.Conflict
+    }
+    let winner = if local_until >= remote_until { local.clone() } else { remote.clone() }
+    let .Some(topic) = object_member(winner, "topic") else { fail MergeError.Conflict }
+    let .Some(topic_text) = topic.as_str() else { fail MergeError.Conflict }
+    if topic_text.trim().is_empty() { fail MergeError.Conflict }
+    if !same_topic {
+        return .Some(winner)
+    }
+    let result = std.buf.new<std.json.Value>()
+    append_used_by(mut result, local)?
+    append_used_by(mut result, remote)?
+    let .Object { keys, values } = winner else { fail MergeError.Conflict }
+    .Some(object_with_member(keys, values, "used_by", .List { items: result }))
+}
+
 pub fn merge_json_value(
     base: Option<std.json.Value>,
     local: Option<std.json.Value>,
@@ -101,9 +258,6 @@ pub fn merge_json_value(
         if normalized.ends_with(".update_offset") || normalized.ends_with(".heartbeat") {
             return .Some(json_number(std.num.max(left, right)))
         }
-        if normalized.ends_with(".last_run") || normalized.contains(".last_run.") || normalized.contains(".retry_after.") || (normalized.contains(".usage.") && normalized.ends_with(".date")) {
-            return .Some(json_number(std.num.max(left, right)))
-        }
         if normalized.contains(".usage.") && (normalized.ends_with(".calls") || normalized.ends_with(".ok") || normalized.ends_with(".fail")) {
             if base_number is .Some {
                 let .Some(base_value) = base_number else { fail MergeError.Conflict }
@@ -124,10 +278,47 @@ pub fn merge_json_value(
             return .Some(json_number(std.num.max(left, right)))
         }
     }
+    if normalized.contains(".retry_after.") {
+        if local is .None && remote is .Some {
+            let .Some(value) = remote.clone() else { fail MergeError.Conflict }
+            if latest_timestamp(value, value) is .Some {
+                return remote.clone()
+            }
+        }
+        if remote is .None && local is .Some {
+            let .Some(value) = local.clone() else { fail MergeError.Conflict }
+            if latest_timestamp(value, value) is .Some {
+                return local.clone()
+            }
+        }
+    }
     if local is .Some && remote is .Some {
         let .Some(left_value) = local.clone() else { fail MergeError.Conflict }
         let .Some(right_value) = remote.clone() else { fail MergeError.Conflict }
+        if normalized.contains(".retry_after.") || normalized.ends_with(".last_run") || normalized.contains(".last_run.") || (normalized.contains(".usage.") && normalized.ends_with(".date")) {
+            let latest = latest_timestamp(left_value, right_value)
+            if latest is .Some {
+                return latest
+            }
+        }
+        if normalized.contains("manifest.jsonl") && normalized.ends_with(".status") && left_value is .Str && right_value is .Str {
+            let .Some(left_status) = left_value.as_str() else { fail MergeError.Conflict }
+            let .Some(right_status) = right_value.as_str() else { fail MergeError.Conflict }
+            if (left_status == "ready_to_post" && right_status == "posted") || (left_status == "posted" && right_status == "ready_to_post") {
+                return .Some(.Str { value: "posted" })
+            }
+            if (left_status == "ready_to_post" && right_status == "rejected") || (left_status == "rejected" && right_status == "ready_to_post") {
+                return .Some(.Str { value: "rejected" })
+            }
+        }
+        if normalized.ends_with(".campaign") && left_value is .Object && right_value is .Object {
+            return merge_campaign_values(base, left_value, right_value)?
+        }
+        if left_value is .List && right_value is .List {
+            return merge_list_values(base, left_value, right_value)?
+        }
         if left_value is .Object && right_value is .Object {
+            if base is .Some && !optional_is_object(base) { fail MergeError.Conflict }
             return merge_object_values(base, left_value, right_value, path)?
         }
     }
@@ -189,4 +380,75 @@ test "JSON merge preserves brain counters, cooldowns, and numeric timestamps" {
     )?.get()?
     assert timestamps.get("last_run")?.get("article")?.as_i64() == .Some(12)
     assert timestamps.get("retry_after")?.get("social")?.as_i64() == .Some(200)
+}
+
+test "JSON merge handles list suffixes and campaign windows" {
+    let list = merge_json_value(
+        .Some(std.json.Value.parse("[1,2]")?),
+        .Some(std.json.Value.parse("[1,2,3]")?),
+        .Some(std.json.Value.parse("[1,2,4]")?),
+        "state/items",
+    )?.get()?
+    assert list.len() == 4u64
+    assert list.at(2u64)?.as_i64() == .Some(3)
+    assert list.at(3u64)?.as_i64() == .Some(4)
+
+    let campaign = merge_json_value(
+        .Some(std.json.Value.parse("{\"campaign\":{\"until\":10,\"topic\":\"a\",\"started_by\":\"u\",\"used_by\":[\"x\"]}}")?),
+        .Some(std.json.Value.parse("{\"campaign\":{\"until\":20,\"topic\":\"a\",\"started_by\":\"u\",\"used_by\":[\"x\",\"y\"]}}")?),
+        .Some(std.json.Value.parse("{\"campaign\":{\"until\":15,\"topic\":\"a\",\"started_by\":\"u\",\"used_by\":[\"x\",\"z\"]}}")?),
+        "state/campaigns.json",
+    )?.get()?
+    let used_by = campaign.get("campaign")?.get("used_by")?
+    assert used_by.len() == 3u64
+    assert used_by.at(1u64)?.as_str() == .Some("y")
+    assert used_by.at(2u64)?.as_str() == .Some("z")
+}
+
+test "JSON merge handles ISO timestamps, retry deletion, and manifest status" {
+    let timestamps = merge_json_value(
+        .Some(std.json.Value.parse("{\"last_run\":{\"article\":\"2026-01-01T00:00:00Z\"}}")?),
+        .Some(std.json.Value.parse("{\"last_run\":{\"article\":\"2026-01-03T00:00:00Z\"}}")?),
+        .Some(std.json.Value.parse("{\"last_run\":{\"article\":\"2026-01-02T00:00:00Z\"}}")?),
+        "state/state.json",
+    )?.get()?
+    assert timestamps.get("last_run")?.get("article")?.as_str() == .Some("2026-01-03T00:00:00Z")
+
+    let retry = merge_json_value(
+        .Some(std.json.Value.parse("{\"retry_after\":{\"social\":100}}")?),
+        .Some(std.json.Value.parse("{\"retry_after\":{}}")?),
+        .Some(std.json.Value.parse("{\"retry_after\":{\"social\":200}}")?),
+        "state/state.json",
+    )?.get()?
+    assert retry.get("retry_after")?.get("social")?.as_i64() == .Some(200)
+
+    let status = merge_json_value(
+        .Some(std.json.Value.parse("\"scheduled\"")?),
+        .Some(std.json.Value.parse("\"ready_to_post\"")?),
+        .Some(std.json.Value.parse("\"posted\"")?),
+        "state/manifest.jsonl:row.status",
+    )?.get()?
+    assert status.as_str() == .Some("posted")
+}
+
+test "JSON merge rejects invalid bases and preserves the winning timestamp value" {
+    let invalid_base = try {
+        let _ = merge_json_value(
+            .Some(std.json.Value.parse("1")?),
+            .Some(std.json.Value.parse("{\"x\":1}")?),
+            .Some(std.json.Value.parse("{\"x\":2}")?),
+            "state/state.json",
+        )?
+        false
+    } catch { MergeError.Conflict => true, std.json.Bad { .. } => false }
+    assert invalid_base
+
+    let timestamp = merge_json_value(
+        .Some(std.json.Value.parse("{\"last_run\":{\"article\":8}}")?),
+        .Some(std.json.Value.parse("{\"last_run\":{\"article\":10.0}}")?),
+        .Some(std.json.Value.parse("{\"last_run\":{\"article\":9}}")?),
+        "state/state.json",
+    )?.get()?
+    assert timestamp.get("last_run")?.get("article")?.as_i64().is_none()
+    assert timestamp.get("last_run")?.get("article")?.as_f64() == .Some(10.0)
 }

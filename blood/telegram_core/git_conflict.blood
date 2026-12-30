@@ -1,0 +1,126 @@
+namespace telegram_core
+
+fn git_unique_json(value: std.json.Value) -> bool {
+    if value is .Object {
+        let .Object { keys, values } = value else { return false }
+        for i in 0..keys.len() {
+            for j in i + 1..keys.len() {
+                if keys[i] == keys[j] { return false }
+            }
+            if !git_unique_json(values[i]) { return false }
+        }
+        return true
+    }
+    if value is .List {
+        let .List { items } = value else { return false }
+        for i in 0..items.len() {
+            if !git_unique_json(items[i]) { return false }
+        }
+    }
+    true
+}
+
+fn git_optional_json(source: Option<str>) -> Option<std.json.Value> fails { std.json.Bad } {
+    let .Some(text) = source else { return .None }
+    .Some(std.json.Value.parse(text)?)
+}
+
+fn git_optional_unique(value: Option<std.json.Value>) -> bool {
+    let .Some(object) = value else { return true }
+    git_unique_json(object)
+}
+
+pub fn validate_state_text(path: str, text: str) -> Option<str> {
+    if has_conflict_markers(text) {
+        return .Some("conflict markers")
+    }
+    if path.ends_with(".json") {
+        let parsed = try {
+            std.json.Value.parse(text)?
+        } catch { std.json.Bad { .. } => return .Some("invalid JSON") }
+        if !git_unique_json(parsed) {
+            return .Some("duplicate object key")
+        }
+        return .None
+    }
+    if path.ends_with(".jsonl") {
+        for line in text.lines() {
+            if line.trim().is_empty() { continue }
+            let parsed = try {
+                std.json.Value.parse(line)?
+            } catch { std.json.Bad { .. } => return .Some("invalid JSONL") }
+            if !git_unique_json(parsed) {
+                return .Some("duplicate object key")
+            }
+        }
+    }
+    .None
+}
+
+pub fn merge_conflicted_text(
+    path: str,
+    base_text: Option<str>,
+    local_text: Option<str>,
+    remote_text: Option<str>,
+) -> Option<str> fails { MergeError, std.json.Bad } {
+    if local_text is .None && remote_text is .None {
+        fail MergeError.Conflict
+    }
+    if path.ends_with(".json") {
+        let base = git_optional_json(base_text)?
+        let local = git_optional_json(local_text)?
+        let remote = git_optional_json(remote_text)?
+        if !git_optional_unique(base) || !git_optional_unique(local) || !git_optional_unique(remote) {
+            fail MergeError.Conflict
+        }
+        let merged = merge_json_value(base, local, remote, path)?
+        if merged is .None {
+            return .None
+        }
+        let .Some(value) = merged else { fail MergeError.Conflict }
+        let output = std.json.encode_pretty(value)
+        output.push("\n")
+        return .Some(output)
+    }
+    if path.ends_with(".jsonl") {
+        return .Some(merge_jsonl_text(path, base_text, local_text, remote_text)?)
+    }
+    fail MergeError.Conflict
+}
+
+test "Git conflict helper merges mocked JSON revisions" {
+    let merged = merge_conflicted_text(
+        "state/state.json",
+        .Some("{\"a\":1,\"nested\":{\"x\":1}}"),
+        .Some("{\"a\":2,\"nested\":{\"x\":1,\"local\":true}}"),
+        .Some("{\"a\":1,\"nested\":{\"x\":1,\"remote\":true}}"),
+    )?.get()?
+    assert merged.contains("\"a\": 2")
+    assert merged.contains("\"local\": true")
+    assert merged.contains("\"remote\": true")
+    assert merged.ends_with("\n")
+}
+
+test "Git conflict helper dispatches JSONL and rejects unsupported paths" {
+    let merged = merge_conflicted_text(
+        "state/rows.jsonl",
+        .Some("{\"id\":\"a\",\"value\":1}\n"),
+        .Some("{\"id\":\"a\",\"value\":2}\n"),
+        .Some("{\"id\":\"a\",\"value\":1}\n"),
+    )?.get()?
+    assert merged.contains("\"value\":2")
+
+    let unsupported = try {
+        let _ = merge_conflicted_text("state/notes.txt", .Some("a"), .Some("b"), .Some("c"))?
+        false
+    } catch { MergeError.Conflict => true, std.json.Bad { .. } => false }
+    assert unsupported
+}
+
+test "Git state validation rejects conflicts, malformed JSON, and duplicate keys" {
+    assert validate_state_text("state/state.json", "{\"a\":1}").is_none()
+    assert validate_state_text("state/state.json", "{\"a\":1,\"a\":2}").is_some()
+    assert validate_state_text("state/state.json", "{\"a\":1}\n<<<<<<< HEAD").is_some()
+    assert validate_state_text("state/rows.jsonl", "not-json\n").is_some()
+    assert validate_state_text("state/rows.jsonl", "{\"id\":\"a\"}\n").is_none()
+}
