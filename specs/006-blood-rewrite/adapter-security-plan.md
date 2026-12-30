@@ -63,4 +63,4 @@ The hybrid migration is complete only when every live adapter has an owner, secu
 - Add adapter-specific reviews before any future Blood replacement.
 - Re-run Blood and Python suites after every increment.
 
-The read-only Blood live adapter findings are recorded in [blood-live-adapter-review.md](./blood-live-adapter-review.md). Implementation remains blocked pending explicit approval of a specific reviewed adapter.
+The read-only Blood live adapter findings are recorded in [blood-live-adapter-review.md](./blood-live-adapter-review.md). The `tls.openssl` dry-run and package-source access result are recorded in [openssl-ffi-checklist.md](./openssl-ffi-checklist.md). Implementation remains blocked pending package-source access and the checklist gates.

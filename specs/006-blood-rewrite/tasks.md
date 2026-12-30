@@ -34,6 +34,8 @@ description: "Ordered tasks for the incremental Blood hybrid rewrite"
 - [x] T021 Add and verify key-expiry classification
 - [x] T022 Port and verify posting state transitions (57 passing)
 - [ ] T023 Complete the next adapter-specific implementation step only after its approval gate
+- [x] T024 Attempt the read-only `tls.openssl` dry-run and record the package-source 403 blocker
+- [ ] T025 Restore approved package-source access and complete the OpenSSL/FFI checklist before implementation
 
 ## Convergence result
 
