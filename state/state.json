@@ -50,11 +50,11 @@
   "last_commit": "edb1572f080ce3f5da589023e9f10aa8b3e9bc9b",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Equities end lower as AI worries, rising yields stir caution - Reuters",
-    "until": 0,
-    "started_by": "telegraph",
+    "topic": "Why is everyone making the same game?",
+    "until": 1798620400.6880555,
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -112,10 +112,10 @@
     "equities-end-lower-as-ai-worries-rising-yields-stir-caution-": 1798598597.5872126
   },
   "warmup": {
-    "last_run": "2026-12-30 02:09",
-    "spent": 17,
+    "last_run": "2026-12-30 02:47",
+    "spent": 32,
     "queue_posts": 6,
-    "bank_posts": 3
+    "bank_posts": 5
   },
   "posting_pause": false,
   "initial_fill_done": true,
