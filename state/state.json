@@ -40,7 +40,7 @@
     "social": 1798669320.827225,
     "article": 1798658496.0798416,
     "devto": 1798673065.8113692,
-    "bluesky": 1798656947.1425383,
+    "bluesky": 1798673065.8113692,
     "hashnode": 1798666137.3620954,
     "mastodon": 1798662065.3262491,
     "nostr": 1798662065.3262491,
@@ -63,14 +63,15 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798658496.4343302
   },
-  "last_commit": "4b9a9fd43a92050f596297ff11115b48810ed25f",
+  "last_commit": "f18fecd658eea69083f9d2f7490a283d43b24747",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "crystal palace f.c. vs afc bournemouth standings",
-    "until": 1798694430.7673998,
-    "started_by": "bluesky",
+    "topic": "What happened to AI that made it so good at math this year? - Scientific American",
+    "until": 0,
+    "started_by": "devto",
     "used_by": [
-      "bluesky"
+      "devto",
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -114,12 +115,7 @@
     "how-llms-work-an-intuitive-and-visual-guide": 1798669438.735996,
     "i-d-like-to-speak-to-a-human-in-california-that-will-soon-be": 1798669485.9570198,
     "spacex-used-anthropic-ai-to-train-grok": 1798669813.5610764,
-    "what-happened-to-ai-that-made-it-so-good-at-math-this-year-s": 1798672084.7183993,
-    "exclusive-anthropic-saw-unsuccessful-hacking-attempts-around": 1798672229.400658,
-    "a-list-of-websites-that-are-closed-for-the-holidays": 1798672639.0535269,
-    "shrooms-md-recreational-drugs-for-your-agent": 1798672684.8866725,
-    "dow-jones-industrial-average": 1798672773.8970332,
-    "aston-villa-vs-liverpool-f-c-standings": 1798672830.7644374
+    "what-happened-to-ai-that-made-it-so-good-at-math-this-year-s": 1798672084.7183993
   },
   "warmup": {
     "last_run": "2026-12-30 23:08",
@@ -166,8 +162,7 @@
       "2f64ed380eba17da",
       "c25c2ed06cfa00cc",
       "3184a8e347d76797",
-      "13e0447211626146",
-      "18c23a8157d48cd0"
+      "13e0447211626146"
     ],
     "hashnode": [
       "58eb837d27368645",
@@ -267,8 +262,7 @@
       "freelancing-with-ai-agents",
       "ai-tools-for-passive-income",
       "beyond-the-bottleneck-rapid-ai-prototyping-with-model-specia",
-      "bring-third-party-guardrails-to-your-ai-agents-in-amazon-bed",
-      "why-is-everyone-making-the-same-game"
+      "bring-third-party-guardrails-to-your-ai-agents-in-amazon-bed"
     ],
     "hashnode": [
       "zero-cost-automation",
@@ -334,6 +328,11 @@
   },
   "ready_queue": {
     "devto": [
+      {
+        "topic": "Why is everyone making the same game?",
+        "content": "# Why Is Everyone Making the Same Game? (And How to Break the Homogeneity)\n\nScroll through Steam, itch.io, or the App Store for the last six months and you\u2019ll spot the pattern: isometric pixel-art RPGs, \"cozy\" farming sims with different colors, hyper-casual puzzles with identical mechanics. It\u2019s a feedback loop, not coincidence.\n\nI\u2019ve shipped three titles and watched two fail. The pressure to minimize risk in a saturated market has created creative stagnation. The tools to break out are accessible if you know where to look.\n\n## The \"Safe Bet\" Trap\n\nData-driven design has replaced intuition. Publishers and investors use analytics to predict success. When *Stardew Valley* or *Hades* perform well, the market floods with clones. This isn\u2019t lazy design; it\u2019s risk mitigation. Customer acquisition costs (CAC) are skyrocketing, so deviating from a proven formula feels dangerous.\n\nHomogeneity breeds indifference. Players are tired of the same mechanics in different skins. They want novelty, even if it\u2019s risky.\n\n## How to Stand Out in a Sea of Sameness\n\n### 1. **Subvert the Genre, Don\u2019t Just Clone It**\nDon\u2019t make another farming sim. Try farming with a twist. What if crops are mutated in a post-apocalyptic world? What if the \"farm\" is a spaceship? Keep the core loop (planting, harvesting, selling) but change the context or stakes.\n\n### 2. **Leverage AI for Unique Assets, Not Just Content**\nTools like Midjourney or DALL-E generate art that doesn\u2019t look like stock assets. Don\u2019t just slap AI art on a generic game. Use AI to generate mechanics. Create dynamic dialogue trees that respond to player choices in real-time for a more personalized experience.\n\n### 3. **Focus on Niche Communities**\nTarget a specific niche instead of the mass market. Are there fans of 19th-century naval warfare who are underserved? Players who love *roguelike* mechanics but hate combat? Build for them. Niche communities are loyal and spread the word.\n\n### 4. **Transparency and Storytelling**\nPlayers connect with developers, not just games. Share your journey. Show your failures. Be honest about your limitations. This builds trust and makes your game feel human in an automated world.\n\n## The Honest Limitation\n\nBreaking the mold takes more time and money. Sticking to a proven formula lets you prototype faster. Innovating means spending more time on design iteration and marketing to explain your unique value proposition. You need to be prepared for a longer development cycle and a steeper learning curve.\n\n## Tools to Help You Break Free\n\nIf you\u2019re ready to stop making the same game, use these tools to stand out:\n\n- **Unity or Unreal Engine**: Both offer robust asset stores and community plugins to prototype unique mechanics quickly.\n- **Midjourney or DALL-E**: For generating unique art styles that don\u2019t look like stock assets.\n- **Twine**: For prototyping narrative-driven games with unique dialogue systems.\n- **Itch.io**: For releasing niche games to a community that values innovation over polish.\n\n## Final Thoughts\n\nThe game industry is at a crossroads. We can keep churning out safe bets or take a risk and create something new. The tools are there. The audience is waiting. The question is: will you?\n\nIf you\u2019re looking for a way to track your game\u2019s performance and find your niche, I recommend using **Semalt** (https://semalt.com) for SEO and analytics. It\u2019s a great tool for understanding your audience and optimizing your marketing strategy.\n\nWhat\u2019s your take? Are you tired of the same old games? Let me know in the comments.",
+        "slug": "why-is-everyone-making-the-same-game"
+      },
       {
         "topic": "North Korea\u2019s Hackers Used American AI to Steal Faces, Files and Crypto - WSJ",
         "content": "# North Korea\u2019s Hackers Used American AI to Steal Faces, Files and Crypto\n\nStrong passwords no longer guarantee your digital identity is safe. A recent *Wall Street Journal* investigation found that North Korean state-sponsored hackers are leveraging American AI tools to fabricate identities, steal files, and drain cryptocurrency wallets with precision.\n\nThis represents a new phase of cyber warfare where AI is the weapon and your personal data is the battlefield.\n\n## How the Heist Worked\n\nThe attack relied on generative AI rather than sophisticated malware. North Korean hackers, often linked to the Lazarus Group, turned American AI into a theft tool through these steps:\n\n1.  **Data Harvesting:** Hackers stole large datasets of personal information, including photos, names, and biometric data from compromised servers.\n2.  **AI-Generated Identities:** They fed this data into American AI models to create synthetic identities. These profiles were generated using deep learning techniques to mimic human behavior and appearance, allowing them to pass initial verification checks.\n3.  **Social Engineering:** Using these synthetic identities, hackers posed as legitimate users, colleagues, or friends to gain trust and access to sensitive systems.\n4.  **File and Crypto Theft:** Once inside, they used AI to analyze network traffic and identify high-value targets, specifically cryptocurrency wallets and proprietary files. The AI helped them navigate complex systems faster than human operators.\n\n## Why This Matters to You\n\nThe scale of this operation suggests that anyone with a digital footprint is vulnerable.\n\n*   **Dynamic Identity Theft:** Traditional identity theft relies on static data like your SSN or birth date. AI-driven theft creates dynamic identities that evolve and adapt, making them harder to detect.\n*   **Cryptocurrency Risk:** If you hold crypto, your private keys are only as secure as the device and network you use. AI-powered hackers can exploit vulnerabilities in real-time, draining wallets before you notice.\n*   **Corporate Espionage:** Companies using AI for security might be blindsided by AI-powered attackers. The defenders are often playing catch-up.\n\n## The Honest Limitation\n\nAI is a tool, not a shield. While American AI helped North Korean hackers steal, it can also help you detect these attacks. However, the technology is moving faster than our ability to regulate it. Most consumers lack access to the same AI-driven security tools as large corpor",
@@ -403,15 +402,15 @@
       "teepublic": "2026-12-30T04:03:45Z"
     }
   },
-  "heartbeat": 1798672141.4193816,
+  "heartbeat": 1798669259.3799906,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798508342.122836,
-    "bluesky": 1798673324.0268426,
+    "bluesky": 1798417112.8035438,
     "telegram_channel": 1798257903.694978,
     "hashnode": 1798294955.276434,
     "affiliate_deals": 1798295375.2897444,
-    "devto": 1798672904.0171013,
+    "devto": 1798416692.7976503,
     "mastodon": 1798536921.4552276,
     "telegraph": 1798670040.8584745
   }
