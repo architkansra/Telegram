@@ -1,7 +1,3 @@
-{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-30T04:25:28Z"}
-{"type": "poster_tick", "id": "pinterest", "work": "pinterest", "detail": "poster tick 1/6", "ts": "2026-12-30T04:25:28Z"}
-{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-30T04:25:36Z"}
-{"type": "poster_tick", "id": "medium", "work": "medium", "detail": "poster tick 2/6", "ts": "2026-12-30T04:25:36Z"}
 {"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-30T04:36:18Z"}
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-30T04:36:19Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-30T04:36:19Z"}
@@ -398,3 +394,7 @@
 {"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-30T07:02:55Z"}
 {"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: No concrete, checkable detail — all claims are generic (e.g., 'Google confirmed,' 'during Christmas period') with no spe - usi waqt remake", "ts": "2026-12-30T07:04:13Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 8/30, queue total 3, bank total 0", "ts": "2026-12-30T07:04:35Z"}
+{"type": "bank_publish", "id": "mastodon", "work": "mastodon", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): Automation tips", "ts": "2026-12-30T07:31:05Z"}
+{"type": "drafted", "id": "mastodon", "work": "mastodon", "detail": "Mastodon post: Automation tips", "ts": "2026-12-30T07:31:05Z"}
+{"type": "approval_needed", "id": "mastodon", "work": "mastodon", "detail": "poster: ✅ Posted: Mastodon post: Automation tips", "ts": "2026-12-30T07:31:06Z"}
+{"type": "poster_tick", "id": "mastodon", "work": "mastodon", "detail": "poster tick 1/6", "ts": "2026-12-30T07:31:06Z"}
