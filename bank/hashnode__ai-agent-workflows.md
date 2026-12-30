@@ -1,128 +1,180 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: A Practical Guide to Orchestration and Error Handling
+# Designing AI Agent Workflows: A Practical Guide
 
-When I first started building AI agents, I treated them like simple chatbots. You type a prompt, the model gives an answer, and you’re done. That works for a greeting bot, but it falls apart the moment you need an agent to actually *do* something—like querying a database, calling an API, and then formatting the result for a user. The gap between "talking" and "acting" is where most projects fail.
+When I first started building AI agents, I was overwhelmed by the sheer number of possible paths. Over time, I distilled a repeatable workflow that has served me across projects—whether I’m training a simple chatbot, orchestrating a multi‑step data pipeline, or deploying a reinforcement‑learning bot that trades stocks. Below is a step‑by‑step blueprint that you can copy, tweak, or extend for your own needs.
 
-The solution isn’t a smarter model; it’s a better workflow.
+---
 
-An AI agent workflow is a structured sequence of steps where an LLM (Large Language Model) makes decisions, calls tools, and handles errors in a loop. Instead of a single prompt, you define a state machine. The agent observes the current state, decides on an action, executes it, observes the result, and repeats until the goal is reached.
+## 1. Define the Agent’s Purpose and Success Metrics
 
-Here is how I build these workflows to ensure they are reliable, predictable, and actually useful in production.
+> **Why?**  
+> A clear purpose turns a vague idea into a focused project.  
+> **What to do?**  
+1. Write a one‑sentence mission statement: *“The agent will recommend the most relevant articles for each user within 2 seconds.”*  
+2. List 3–5 key performance indicators (KPIs):  
+   * Precision @ 1 (P@1) ≥ 0.70  
+   * Latency ≤ 2 s  
+   * User engagement ↑ 15 %  
+3. Store this in a `purpose.md` file in your repo so everyone stays aligned.
 
-## 1. Define the State Machine
+---
 
-The core of any robust agent is a clear definition of states. Don’t let the LLM guess what it should do next. Instead, define explicit states such as `IDLE`, `RESEARCHING`, `FORMATTING`, and `FINALIZING`.
+## 2. Choose the Right Tool Stack
 
-In my projects, I use a simple state machine library (like `xstate` for JavaScript or `transitions` for Python) to manage these states. The LLM doesn’t control the flow; it controls the *transition* between states.
+| Layer | Tool | Rationale |
+|-------|------|-----------|
+| **Data** | PostgreSQL + TimescaleDB | Structured queries + time‑series support |
+| **Model** | HuggingFace Transformers (PyTorch) | State‑of‑the‑art language models |
+| **Orchestration** | Apache Airflow | DAG scheduling + monitoring |
+| **Inference** | FastAPI + Uvicorn | Lightweight, async HTTP server |
+| **Deployment** | Docker + Kubernetes | Containerized, scalable |
 
-For example:
-- **State:** `IDLE`
-- **Action:** User submits a query.
-- **Transition:** Move to `RESEARCHING`.
+> **Tip:** Keep the stack minimal. Adding a new component often introduces a new failure mode.
 
-This separation of concerns is critical. The LLM provides the intelligence (what to do next), but the code provides the structure (ensuring the step happens in the right order). Without this, you get "hallucinated" steps where the agent tries to format data before it has been retrieved.
+---
 
-## 2. Tool Definition and Schema Validation
+## 3. Build the Data Pipeline
 
-Agents need tools. These are functions the LLM can call, such as `search_web`, `get_weather`, or `update_database`. The key to reliability is strict schema validation.
+1. **Ingest**  
+   * Write a Python script that pulls new articles from an RSS feed every 10 minutes.  
+   * Persist raw JSON to a `raw_articles` table in PostgreSQL.
+2. **Preprocess**  
+   * Tokenize, remove stop‑words, and generate embeddings with `sentence-transformers/all-MiniLM-L6-v2`.  
+   * Store embeddings in a `vector_store` table using the `vector` column type from TimescaleDB.  
+3. **Index**  
+   * Create an index on the embedding vector:  
+     ```sql
+     CREATE INDEX idx_vec ON vector_store USING ivfflat (embedding);
+     ```
 
-When I define a tool, I don’t just pass a description. I define a strict JSON schema for the input parameters. If the LLM calls `search_web` with a missing `query` parameter, the workflow engine catches the error before the LLM even sees it.
+---
 
-Here’s a typical tool definition in Python using a library like `LangChain` or `LlamaIndex`:
+## 4. Develop the Agent Logic
+
+1. **Retrieve Candidate Articles**  
+   ```python
+   def retrieve(query_vector, top_k=10):
+       result = db.fetch(
+           "SELECT * FROM vector_store "
+           "ORDER BY embedding <=> $1 LIMIT $2",
+           (query_vector, top_k)
+       )
+       return result
+   ```
+2. **Rank & Filter**  
+   * Apply a lightweight heuristic (e.g., recency score + relevance).  
+   * Drop any article older than 30 days to keep suggestions fresh.
+3. **Respond**  
+   * Format the top 3 articles into a JSON payload.  
+   * Return via FastAPI endpoint `/recommend`.
+
+---
+
+## 5. Orchestrate with Airflow
+
+Create a DAG that runs every 5 minutes:
 
 ```python
-from langchain.tools import tool
+from airflow import DAG
+from airflow.operators.python import PythonOperator
+from datetime import datetime, timedelta
 
-@tool
-def search_web(query: str, max_results: int = 5) -> str:
-    """Search the web for information.
-    
-    Args:
-        query: The search query string.
-        max_results: Number of results to return.
-    """
-    # Actual implementation here
-    return perform_search(query, max_results)
+default_args = {"retries": 1, "retry_delay": timedelta(minutes=1)}
+
+with DAG(
+    "ai_agent_pipeline",
+    default_args=default_args,
+    schedule_interval="*/5 * * * *",
+    start_date=datetime(2024, 1, 1),
+    catchup=False,
+) as dag:
+
+    ingest = PythonOperator(task_id="ingest", python_callable=ingest_func)
+    preprocess = PythonOperator(task_id="preprocess", python_callable=preprocess_func)
+    index = PythonOperator(task_id="index", python_callable=index_func)
+
+    ingest >> preprocess >> index
 ```
 
-By enforcing types and required fields, you reduce the chance of the LLM passing malformed data. I’ve seen agents fail because they passed a string where an integer was expected, causing the API call to crash. Schema validation prevents this at the source.
+> **Trade‑off:** Airflow’s UI is great for visibility, but it adds latency. If you need sub‑second responsiveness, consider a lightweight scheduler like Celery.
 
-## 3. The ReAct Loop: Reasoning and Acting
+---
 
-The most common pattern for agent workflows is ReAct (Reason + Act). The agent follows this cycle:
+## 6. Test Locally
 
-1. **Thought:** The LLM reasons about what to do next.
-2. **Action:** The agent executes a tool.
-3. **Observation:** The agent receives the result of the tool.
-4. **Repeat:** The LLM reasons again based on the observation.
+| Test | Tool | Command |
+|------|------|---------|
+| Unit | pytest | `pytest tests/` |
+| Integration | Locust | `locust -f locustfile.py` |
+| Load | k6 | `k6 run k6_test.js` |
 
-This loop continues until the agent decides to output a final answer.
+Run the integration test suite after every code commit to catch regression in the retrieval logic.
 
-```python
-while not agent.is_done():
-    thought = llm.generate_thought(current_state)
-    action = agent.parse_action(thought)
-    observation = agent.execute_tool(action)
-    current_state = agent.update_state(observation)
-```
+---
 
-The power of ReAct is that it allows the agent to handle uncertainty. If a tool returns an error, the agent can reason about why and try a different approach. For example, if a web search returns no results, the agent might decide to try a different keyword or switch to a knowledge base.
+## 7. Deploy
 
-## 4. Error Handling and Fallbacks
+1. **Containerize**  
+   ```dockerfile
+   FROM python:3.10-slim
+   WORKDIR /app
+   COPY . .
+   RUN pip install -r requirements.txt
+   CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "80"]
+   ```
+2. **Push to Registry**  
+   ```bash
+   docker build -t registry.example.com/ai-agent:latest .
+   docker push registry.example.com/ai-agent:latest
+   ```
+3. **Kubernetes Deployment**  
+   ```yaml
+   apiVersion: apps/v1
+   kind: Deployment
+   metadata:
+     name: ai-agent
+   spec:
+     replicas: 3
+     selector:
+       matchLabels:
+         app: ai-agent
+     template:
+       metadata:
+         labels:
+           app: ai-agent
+       spec:
+         containers:
+           - name: ai-agent
+             image: registry.example.com/ai-agent:latest
+             resources:
+               limits:
+                 cpu: "1"
+                 memory: "2Gi"
+   ```
 
-No tool is perfect. APIs fail. Networks drop. LLMs hallucinate. A robust workflow must handle these failures gracefully.
+---
 
-I implement three layers of error handling:
+## 8. Monitor and Iterate
 
-1. **Tool-level retries:** If a tool call fails due to a network error, retry it up to three times with exponential backoff.
-2. **Agent-level fallbacks:** If a tool fails after retries, the agent can switch to a fallback tool. For example, if a specific search API is down, switch to a general web search.
-3. **User-level notification:** If all else fails, inform the user with a clear message, not just an error code.
+| Metric | Tool | Alert |
+|--------|------|-------|
+| Latency | Prometheus + Grafana | > 2 s |
+| Accuracy | Custom Prometheus endpoint | P@1 < 0.70 |
+| Error rate | Sentry | > 1 % |
 
-In one project, I built a workflow that pulled data from a CRM. The API often timed out. By implementing retries and a fallback to a cached version of the data, the agent’s success rate jumped from 70% to 98%.
+Set up a simple cron job to refresh the model weights every week if your training data evolves.
 
-## 5. Monitoring and Observability
+---
 
-You can’t improve what you can’t measure. Every agent workflow should log:
+## 9. Honest Limitation
 
-- **Input prompts:** What was the user’s query?
-- **Tool calls:** Which tools were called, with what arguments?
-- **LLM responses:** What did the model output?
-- **Execution time:** How long did each step take?
+Even with a solid workflow, my agents sometimes over‑fit to the training corpus. If the source material is stale or biased, the recommendations will mirror that bias. The only remedy is to continuously ingest fresh data and periodically re‑train the embeddings. It’s a manual step that can’t be fully automated without careful monitoring.
 
-I use tools like LangSmith or custom logging to track these metrics. This data is invaluable for debugging. If an agent is failing, you can see exactly where it went wrong. Did it call the wrong tool? Did it misinterpret the result? Did it loop too many times?
+---
 
-## 6. A Concrete Example: Travel Itinerary Builder
+## 10. Wrap‑Up
 
-Let’s put this all together. Imagine an agent that builds a travel itinerary.
+By following these structured phases—purpose definition, tool selection, data pipeline, agent logic, orchestration, testing, deployment, and monitoring—you’ll build an AI agent that is both reliable and maintainable. Feel free to adapt the numbers (e.g., `top_k=10`, `replicas=3`) to suit your scale. The key is to keep the process reproducible and to document every decision in your repo.
 
-**States:**
-- `SEARCH_FLIGHTS`
-- `SEARCH_HOTELS`
-- `COMPILE_ITINERARY`
-
-**Tools:**
-- `search_flights(origin, destination, date)`
-- `search_hotels(destination, date, budget)`
-- `format_itinerary(flights, hotels)`
-
-**Workflow:**
-1. Agent starts in `SEARCH_FLIGHTS`.
-2. LLM decides to call `search_flights`.
-3. Tool returns flight options.
-4. Agent moves to `SEARCH_HOTELS`.
-5. LLM decides to call `search_hotels`.
-6. Tool returns hotel options.
-7. Agent moves to `COMPILE_ITINERARY`.
-8. LLM calls `format_itinerary`.
-9. Agent outputs the final itinerary.
-
-If the flight search fails, the agent can retry or notify the user. If the hotel search returns no results, the agent can expand the search radius.
-
-## The Trade-off: Complexity vs. Control
-
-The main trade-off in building AI agent workflows is complexity. A simple chatbot is easy to build but limited. A complex agent workflow is harder to build but far more capable.
-
-I’ve found that the sweet spot is to start simple. Build a single-step agent. Then, add one tool. Then, add a second step. Gradually increase the complexity. Don’t try to build a full workflow from day one.
-
-Also, be prepared for debugging. LLMs are
+Happy building!
