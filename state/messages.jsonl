@@ -1,5 +1,3 @@
-{"type": "evergreen_topic", "id": "telegraph", "work": "telegraph", "detail": "work ke evergreen topics me se naya: Passive income systems", "ts": "2026-12-30T00:49:40Z"}
-{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: Passive income systems - 6h window, sab content works isko use karenge", "ts": "2026-12-30T00:49:40Z"}
 {"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-30T00:51:42Z"}
 {"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: Passive income systems) - post BLOCK", "ts": "2026-12-30T00:51:58Z"}
 {"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Passive income systems", "ts": "2026-12-30T00:51:58Z"}
@@ -398,3 +396,5 @@
 {"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Ask HN: Best short but information dense books?", "ts": "2026-12-30T04:45:33Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T04:46:01Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 3/30, queue total 3, bank total 0", "ts": "2026-12-30T04:46:18Z"}
+{"type": "ready_slot_stale", "id": "hashnode", "work": "hashnode", "detail": "slot content purana ho chuka - discard, fresh generate: Free Coffee for Anyone Who Doesn't Ask [discuss]", "ts": "2026-12-30T05:08:01Z"}
+{"type": "poster_tick", "id": "hashnode", "work": "hashnode", "detail": "poster tick 1/6", "ts": "2026-12-30T05:08:01Z"}
