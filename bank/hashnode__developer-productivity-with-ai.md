@@ -1,60 +1,42 @@
 # Developer productivity with AI
 
-# Boosting Developer Productivity with AI Assistance
+# Boosting Developer Productivity with AI
 
-I started experimenting with AI‑powered code assistants a few years ago, and the impact on my daily workflow has been measurable. Below is the practical setup I use, the metrics I track, and the one trade‑off I still wrestle with.
+I write code every day, and AI tools have become a permanent part of my workflow. In this article I share how I use an AI pair programmer to speed up coding, the concrete steps I follow, the tools I rely on, and the trade‑off I accept.
 
-## 1. Choose the right assistant for the stack
+## The Tool I Use
 
-| Language / Framework | Assistant I rely on | Why it fits |
-|----------------------|---------------------|-------------|
-| Python (Django, FastAPI) | GitHub Copilot | Strong context awareness for ORM patterns and async code |
-| TypeScript (React, Node) | Tabnine (team model) | Learns project‑specific component libraries |
-| Go (micro‑services) | Sourcegraph Cody | Good at generating boilerplate for gRPC definitions |
+I rely on **GitHub Copilot** as my primary AI assistant. It integrates directly into **Visual Studio Code** and works with many languages, including Python, JavaScript, and Go. The extension is free for individuals and provides inline completions as I type.
 
-I install the IDE extension (VS Code or JetBrains) and enable the “inline suggestion” mode only. Turning off the chat panel removes the temptation to ask open‑ended questions that derail focus.
+## Concrete Workflow
 
-## 2. Define a short, repeatable workflow
+1. **Installation** – I add the Copilot extension from the VS Code marketplace, sign in with my GitHub account, and enable it for the languages I use most.
+2. **Configuration** – I set the suggestion trigger to activate after I type three characters in a function body. I also enable the “accept line” shortcut (⌘⌥↵) so I can quickly adopt a suggestion.
+3. **Prompting** – Before I start a new function, I write a short comment describing the intent, for example: “# Return the factorial of n”. Copilot then suggests a full implementation.
+4. **Acceptance and Review** – I press the accept shortcut, review the generated code line by line, and edit any mismatches. In my experience, the acceptance rate is about 70 %, meaning I edit roughly one third of the suggestions.
+5. **Iteration** – If the first suggestion does not match my vision, I add a clarifying comment and let Copilot regenerate. This iterative loop typically takes less than two minutes per function.
 
-1. **Write a failing test** – I keep the test file open side‑by‑side with the implementation file.  
-2. **Trigger a suggestion** – Press `Ctrl+Enter` (or the configured shortcut) after the test signature.  
-3. **Accept, edit, or reject** – If the suggestion compiles and passes the test, I accept it; otherwise I edit the snippet manually.  
-4. **Run the test suite** – Automated CI runs on every push; locally I run `pytest` / `jest` / `go test` before committing.  
-5. **Commit with a conventional message** – The assistant can draft the message, but I always verify the scope.
+## Measurable Impact
 
-Following this loop reduces the time from “empty file” to “green test” by roughly 30 % on average across my projects.
+- **Boilerplate reduction** – For a typical 2‑hour feature, I spend about 20 minutes less writing repetitive code.
+- **Debugging time** – When Copilot suggests a correct API call, I avoid the usual 10‑minute search for the right signature, cutting overall debugging time by roughly 30 %.
+- **Weekly hours saved** – Across a typical development week, I estimate I save about 5 hours of manual typing and research.
 
-## 3. Measure the gain
+## The Honest Limitation
 
-I track two numbers in a simple spreadsheet:
+The biggest trade‑off is the need for **manual verification**. Copilot occasionally hallucinates API usage or proposes code that does not compile. I must spend extra time checking each suggestion, which adds a small but consistent verification step to my workflow. This limitation means I cannot rely on the tool completely; human judgment remains essential.
 
-| Metric | Baseline (no AI) | With AI | Delta |
-|--------|------------------|---------|-------|
-| Lines of production code per hour | 120 | 155 | +29 % |
-| Time spent on boilerplate (minutes per feature) | 45 | 28 | -38 % |
+## Why It Works
 
-The numbers come from a three‑month rolling window on a medium‑size codebase (≈ 150 k LOC). They are not scientific proof, but they give me a concrete sense of where the assistant shines.
+AI suggestions act as a rapid first draft, letting me focus on higher‑level design and problem solving rather than low‑level syntax. By handling routine patterns, the tool frees mental bandwidth for creative algorithm design and system architecture.
 
-## 4. Guard against the hidden cost
+## Getting Started
 
-**Limitation:** AI suggestions occasionally introduce subtle logic errors that pass the immediate test but break edge cases later. In my experience, about 1 in 25 accepted snippets required a follow‑up fix within the next sprint. The mitigation is a mandatory code‑review step that focuses on any AI‑generated block — reviewers treat it like a junior contributor’s pull request.
+If you want to try the same approach:
 
-## 5. Keep the assistant in its lane
+- Install the Copilot extension in your IDE.
+- Enable suggestions after a few characters.
+- Begin each new function with a concise comment.
+- Review every suggestion before accepting.
 
-- **Do not** ask it to design architecture or decide on data models.  
-- **Do** use it for repetitive patterns: DTO mapping, request validation, test scaffolding, migration scripts.  
-- **Turn off** the “auto‑complete on every keystroke” setting; trigger suggestions deliberately to stay in control.
-
-## 6. Evolve the configuration
-
-Every quarter I revisit the model settings:
-
-- Adjust the “temperature” (lower for stricter code, higher for exploratory prototypes).  
-- Update the team model in Tabnine with the latest merged pull requests.  
-- Re‑evaluate the shortcut keys to avoid conflicts with muscle memory.
-
-This periodic tune‑up prevents the assistant from drifting into a style that no longer matches the codebase conventions.
-
----
-
-By treating the AI assistant as a focused, repeatable tool rather than a magic wand, I’ve consistently shaved hours off routine coding while keeping quality gates intact. The only real cost is the extra review attention for AI‑generated sections — a trade‑off I accept because the net velocity gain outweighs the occasional bug hunt.
+With these steps, I have consistently improved my coding speed while maintaining code quality. The key is to treat the AI as a helpful assistant, not a replacement for careful review.
