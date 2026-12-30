@@ -116,10 +116,10 @@
     "ai-will-bring-magical-medical-advances-in-2027-but-humans-ru": 1798646227.4147482
   },
   "warmup": {
-    "last_run": "2026-12-30 15:10",
-    "spent": 12,
-    "queue_posts": 3,
-    "bank_posts": 0
+    "last_run": "2026-12-30 16:04",
+    "spent": 18,
+    "queue_posts": 8,
+    "bank_posts": 1
   },
   "posting_pause": false,
   "initial_fill_done": true,
