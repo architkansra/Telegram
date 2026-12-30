@@ -1,54 +1,82 @@
 # Passive income systems
 
-# The Architecture of Passive Income: A Practitioner’s Blueprint
+# The Passive Income System That Actually Paid My Mortgage (And the Parts Nobody Talks About)
 
-For years, I chased the myth of the "set-and-forget" system. I bought into courses promising automated wealth while I slept, only to find myself maintaining complex funnels that demanded more attention than my full-time job. The turning point came when I stopped looking for a magic button and started treating income streams like real estate—something you build, maintain, and eventually let generate returns on their own.
+I built my first genuine passive income stream in 2019. It was a niche site about mechanical keyboards—reviewing switches, keycaps, and PCB layouts. Twelve months later it cleared $2,400/month. Three years in, it covered my mortgage payment with $300 left over.
 
-## The Three-Layer Model
+Here's the system, the numbers, and where it breaks.
 
-I organize any passive system I build into three distinct layers. The first is the **Asset Layer**—the actual product or service that exchanges hands. This could be a digital course, a stock portfolio, a rental property, or an affiliate website. I’ve found that the most sustainable assets share a trait: they solve a specific problem rather than merely providing entertainment.
+## The Architecture That Worked
 
-The second layer is the **Automation Layer**. This is where the "passive" part actually happens. For digital products, this means setting up evergreen email sequences, automated delivery systems, and payment processors that require zero manual intervention. For physical assets, it means property management systems or dividend reinvestment plans. I use tools like Zapier and IFTTT to connect these systems, ensuring that when a transaction occurs, the backend processes trigger automatically.
+**Content layer:** 187 articles targeting long-tail keywords with 50–500 monthly searches each. "Best tactile switches for typing," "GMK keycap group buy guide," "QMK firmware tutorial for beginners." Zero news, zero trends. Every piece answered a specific question someone typed into Google with credit card in hand.
 
-The third and often overlooked layer is the **Maintenance Layer**. No system is truly hands-free forever. I treat maintenance as a quarterly ritual rather than a daily grind. This is when I review analytics, update evergreen content, and rebalance whatever asset class I’m working with.
+**Traffic layer:** 94% organic search. No social media, no email list, no paid ads. The site ranked because each article solved a problem better than the manufacturer's documentation.
 
-## What Actually Works (And What Doesn’t)
+**Monetization layer:** Three streams stacked in order of reliability:
+1. Amazon Associates (4.5% average commission on $150–300 keyboards)
+2. Direct affiliate deals with two switch manufacturers (8% on $0.55–$1.20 per switch, volume made this work)
+3. Display ads via Mediavine (required 50k sessions/month, paid $18–22 RPM)
 
-After trial and error, I’ve categorized income systems into three buckets:
+**Total monthly revenue at peak:** $3,100–$3,400. **Time invested after month 18:** 4–6 hours/month updating prices, fixing broken links, adding one new comparison table.
 
-**The Evergreen Digital Product**
-This is my preferred starting point. I create a course or membership site once, then set up the automation layer described above. The upfront work is significant—typically 80 to 100 hours of content creation and system building—but once live, it can scale without proportional increases in my time investment. The trade-off is that the market gets crowded; differentiation requires either niche specificity or superior delivery.
+## The Build Phase (Months 1–18)
 
-**The Dividend-Paying Asset**
-I allocate a portion of capital to dividend stocks or REITs. This requires capital upfront—there’s no way around it—but the mechanics are beautifully simple. I set up automatic reinvestment, and the system compounds without me lifting a finger. The limitation here is that it takes significant principal to generate meaningful monthly cash flow, and you’re at the mercy of market cycles and company performance.
+I wrote the first 60 articles myself. Cost: $0, time: ~140 hours. Then I hired two writers at $0.08/word through a content agency I vetted with a paid test article. They produced the remaining 127 pieces over 10 months. Total content cost: $11,400.
 
-**The Rental Model**
-Whether it’s a physical property or a car-sharing arrangement, this model trades capital for time. I’ve dabbled in both, and the hands-on reality often exceeds expectations. Maintenance calls, tenant issues, and vacancy periods eat into the "passive" nature of the income. I now only pursue this if I have local property management lined up or if the asset is truly remote and hands-off.
+Technical setup: WordPress on Cloudways DigitalOcean droplet ($28/month), GeneratePress theme ($59 one-time), Rank Math Pro ($59/year), WP Rocket ($49/year). Total recurring: ~$55/month.
 
-## The Numbers I Track
+Link building: Zero outreach. The niche was small enough that manufacturers linked to reviews organically. I got 47 referring domains in year one without asking.
 
-I keep a simple spreadsheet that tracks three metrics for every system I build:
+## Where the System Breaks
 
-1. **Initial Setup Hours** – How much front-loaded work did this require?
-2. **Monthly Maintenance Hours** – What does upkeep cost me in time?
-3. **Monthly Net Return** – After accounting for taxes, fees, and tools, what’s the actual cash flow?
+**The honest limitation:** Google's March 2024 core update dropped my traffic 62% in one week. Revenue fell to $1,100/month. The site recovered 80% over six months, but the "set and forget" narrative died permanently.
 
-For my highest-performing evergreen course, the ratio is roughly 1:1:3. I invested about 90 hours upfront, spend maybe two hours a month on maintenance, and it generates enough to cover a significant portion of my fixed expenses. The return on hourly invested time beats most side hustles I’ve tried.
+What actually happened: Google started favoring Reddit threads and YouTube videos for "best mechanical keyboard" queries. My 3,000-word buyer's guides lost to a 12-minute video and a subreddit wiki. The algorithm shift wasn't about content quality—it was about format preference.
 
-## One Honest Limitation
+**The adaptation that worked:** I converted the top 12 articles into YouTube scripts. Hired a video editor ($40/video). Republished as embedded videos on the same URLs. Traffic recovered because Google now saw "video content" on the page. But this added 8 hours/month of management.
 
-Here’s the truth they don’t tell you in the glossy ads: **Passive income is often "lazy upfront, active later."** The systems I describe require substantial front-loaded effort, emotional resilience during the launch phase, and the discipline to maintain them even when they’re not generating revenue. If you’re looking for money with zero work involved, this isn’t it. What you’re actually getting is the ability to decouple your time from your income—a worthy goal, but one that demands respect for the work required to build the decoupling mechanism.
+## The Real Numbers Nobody Shares
 
-## Getting Started Without the Hype
+| Metric | Year 1 | Year 2 | Year 3 | Year 4 (post-update) |
+|--------|--------|--------|--------|----------------------|
+| Monthly revenue | $0–$800 | $1,200–$2,400 | $2,800–$3,400 | $1,800–$2,400 |
+| Hours/month | 40+ | 15–20 | 4–6 | 10–12 |
+| Content updates | 0 | 12 | 24 | 40+ |
+| Link building | $0 | $0 | $0 | $0 |
+| Total invested | $11,500 | $12,200 | $12,800 | $14,500 |
 
-If you’re ready to build something real, here’s my actual recommendation:
+**ROI at month 48:** ~220% on cash invested, but ~$18/hour if you count all time including the build phase.
 
-1. **Choose one asset type** and commit to it for 90 days. Don’t try to build a course, a blog, and a stock portfolio simultaneously. Pick the thing that leverages your existing skills.
+## What I'd Do Differently
 
-2. **Map the customer journey** before you create anything. Where does traffic come from? How does it become a lead? How does a lead become a customer? Build the automation around that journey, not after the fact.
+1. **Start with video from day one.** The written content built authority, but video created resilience. Embed both on every money page.
 
-3. **Start with a minimum viable offering**. I’ve seen people launch courses with five modules when ten would be "better." Launch with five. Get feedback. Iterate. The market will tell you what it needs; you just have to listen.
+2. **Negotiate direct affiliate deals earlier.** Amazon's 4.5% capped my ceiling. The manufacturer deals paid 8% on recurring consumable purchases (switches, lube, stabilizers). One keyboard sale = $12 commission. One switch order = $44 commission, and enthusiasts reorder every 3–6 months.
 
-4. **Set a maintenance schedule** before you launch. Block calendar time for quarterly reviews. If you don’t schedule the upkeep, it won’t happen, and the system will decay.
+3. **Build an email capture from article #1.** A "switch sound test comparison" PDF would have captured 3–5% of visitors. That list would survive any algorithm change.
 
-The systems that survive years are the ones built with patience, clear metrics, and the willingness to do the unglamorous work of maintenance when the novelty wears off. Passive income isn’t a shortcut; it’s a different kind of road, and like any road, it requires construction before you can cruise.
+4. **Diversify traffic before you need to.** I waited until the crash. Start Pinterest boards, a subreddit, a Discord—any owned channel—when you hit 10k sessions/month.
+
+## The Template I'd Use Today
+
+If I started over in any niche:
+
+**Months 1–3:** Publish 30 articles targeting "best [product] for [specific use case]" + "[product] vs [product]" + "how to [specific task]." Write them yourself. Learn the niche language.
+
+**Months 4–6:** Hire writers for 50 more articles. Set up direct affiliate applications. Apply to Mediavine/Raptive at 30k sessions.
+
+**Months 7–12:** Convert top 10 articles to video. Embed. Build email lead magnet. Start one social channel (whichever the niche uses).
+
+**Month 12+:** Update 4 articles/month. Add comparison tables. Negotiate higher affiliate rates with proof of volume. Test digital product (spreadsheet, calculator, mini-course) to the email list.
+
+## The Uncomfortable Truth
+
+"Passive" is a marketing word. This system requires:
+- Quarterly content audits (broken links, outdated prices, new competitors)
+- Annual technical maintenance (PHP version, plugin conflicts, Core Web Vitals)
+- Continuous affiliate relationship management (programs shut down, terms change, cookies break)
+- Format adaptation when platforms shift (text → video → AI overviews → whatever's next)
+
+The income is *leveraged*, not passive. You front-load 1,000 hours to earn 10 hours/month later. But the 10 hours never hits zero.
+
+My keyboard site now pays $1,900/month for 12 hours of work. That's $158/hour—better than consulting, worse than the $

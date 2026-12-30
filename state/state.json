@@ -66,11 +66,11 @@
   "last_commit": "f18fecd658eea69083f9d2f7490a283d43b24747",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "What happened to AI that made it so good at math this year? - Scientific American",
+    "topic": "A list of websites that are closed for the holidays",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -118,7 +118,8 @@
     "how-llms-work-an-intuitive-and-visual-guide": 1798669438.735996,
     "i-d-like-to-speak-to-a-human-in-california-that-will-soon-be": 1798669485.9570198,
     "spacex-used-anthropic-ai-to-train-grok": 1798669813.5610764,
-    "what-happened-to-ai-that-made-it-so-good-at-math-this-year-s": 1798670495.2006922
+    "what-happened-to-ai-that-made-it-so-good-at-math-this-year-s": 1798670495.2006922,
+    "a-list-of-websites-that-are-closed-for-the-holidays": 1798670821.3004308
   },
   "warmup": {
     "last_run": "2026-12-30 22:20",
