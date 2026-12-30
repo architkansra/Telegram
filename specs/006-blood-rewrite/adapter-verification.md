@@ -4,7 +4,7 @@
 
 ## Scope
 
-This increment verified the existing Python live-adapter layer without replacing it and added pure Blood Git synchronization decision helpers, media/source-capture helpers, AI adapter helpers, and state-queue helpers. It did not make a real Telegram, AI, publishing, media, GitHub, deployment, or production publishing request.
+This increment verified the existing Python live-adapter layer without replacing it and added pure Blood Git synchronization decision helpers, media/source-capture helpers, AI adapter helpers, state-queue helpers, and state-persistence helpers. It did not make a real Telegram, AI, publishing, media, GitHub, deployment, or production publishing request.
 
 ## Evidence
 
@@ -13,7 +13,7 @@ This increment verified the existing Python live-adapter layer without replacing
 - `python3 -m unittest discover -s tests` — **172 tests passed**.
 - `blood check --offline` — passed.
 - `blood lint` — **0 findings**.
-- `blood test --engine native --offline` — **89 tests passed**, including pure Git decision, media/source-capture, AI adapter, and state-queue helpers.
+- `blood test --engine native --offline` — **91 tests passed**, including pure Git decision, media/source-capture, AI adapter, state-queue, and state-persistence helpers.
 
 ## Trust Boundary
 
