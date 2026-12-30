@@ -59,5 +59,6 @@ blood/
     ├── adapter.blood
     ├── telegram_api.blood
     ├── ai_adapter.blood
-    └── publish_adapter.blood
+    ├── publish_adapter.blood
+    └── duplicate.blood
 ```

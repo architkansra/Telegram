@@ -25,6 +25,7 @@ Implemented in `telegram_core`:
 - Telegram URL allowlist, method validation, message limits, and response guards
 - AI request validation, provider key checks, offline fallback, and bounded timeouts
 - Publishing draft/live decisions, approval gates, and safe URL checks
+- Normalized content duplicate detection and ready-slot slug/fingerprint guards
 
 Verification from this directory:
 
@@ -34,6 +35,6 @@ Verification from this directory:
 /tmp/blood-toolchain/install/blood test --engine vm
 ```
 
-Current result: **50 tests passed**. No external Blood packages, FFI, callbacks, real credentials, or live publishing are used. The Python live adapters are preserved; no production connectivity is claimed by these offline tests. Full JSON/JSONL merge and Git sync, network/AI adapters, real executors, media pipelines, workflows, and SHA fingerprinting remain pending review/migration.
+Current result: **52 tests passed**. No external Blood packages, FFI, callbacks, real credentials, or live publishing are used. The Python live adapters are preserved; no production connectivity is claimed by these offline tests. Full JSON/JSONL merge and Git sync, network/AI adapters, real executors, media pipelines, workflows, and SHA fingerprinting remain pending review/migration.
 
 The recommended adapter ownership, security gates, and completion criteria are documented in `specs/006-blood-rewrite/adapter-security-plan.md`. The read-only Blood live adapter security findings are in `specs/006-blood-rewrite/blood-live-adapter-review.md`.
