@@ -29,7 +29,7 @@
     "mastodon": 1798615865.0909455,
     "nostr": 1798615865.0909455,
     "pinterest": 1798622710.7595947,
-    "medium": 1798604728.0038092,
+    "medium": 1798622710.7595947,
     "telegram_channel": 1798607281.2197168,
     "affiliate_deals": 1798607281.2197168,
     "telegraph": 1798601704.196905,
@@ -108,14 +108,13 @@
     "google-says-hackers-stole-code-from-gemini-ai-models-al-jaze": 1798617331.4892604,
     "ai-allegations-against-award-winning-australian-writer-promp": 1798617814.9162757,
     "lok-sabha-8th-cpc-pension": 1798619055.0295107,
-    "shah-rukh-khan-king-box-office": 1798619779.654149,
-    "exclusive-india-asks-banks-to-simulate-cyberattacks-as-ai-po": 1798622125.1053164
+    "shah-rukh-khan-king-box-office": 1798619779.654149
   },
   "warmup": {
-    "last_run": "2026-12-30 09:24",
-    "spent": 16,
-    "queue_posts": 8,
-    "bank_posts": 1
+    "last_run": "2026-12-30 09:03",
+    "spent": 7,
+    "queue_posts": 2,
+    "bank_posts": 0
   },
   "posting_pause": false,
   "initial_fill_done": true,
