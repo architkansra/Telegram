@@ -66,20 +66,14 @@
   "last_commit": "567163e560a27e7d64a3a46bd17fded8ed6fb936",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "india vs south africa",
+    "topic": "Hacker steals Google's powerful AI code, feds search for attacker - NPR",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto",
-      "hashnode",
-      "telegraph"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
-    "anthropic-removes-claude-feature-that-silently-scanned-your-": 1798577594.1636505,
-    "europe-s-electricity-live": 1798577904.232034,
-    "anthropic-the-terrible-horrible-no-good-bad-company": 1798578063.6156464,
-    "dominic-calvert-lewin": 1798578207.2272348,
     "once-upon-a-time-in-hollywood": 1798578884.5721018,
     "why-anthropic-is-a-bad-company": 1798579976.230385,
     "marlin-4b-2-6-gb-model-beating-mistral-24b-and-gemma-12b-at-": 1798580141.022311,
@@ -125,7 +119,8 @@
     "ladybird-is-now-available-for-windows": 1798655783.3629472,
     "how-elon-musk-copied-anthropic-s-a-i-and-got-caught-the-new-": 1798660670.7237394,
     "10-ai-predictions-for-2027-forbes": 1798663076.4774241,
-    "india-vs-south-africa": 1798663841.1072009
+    "india-vs-south-africa": 1798663841.1072009,
+    "hacker-steals-google-s-powerful-ai-code-feds-search-for-atta": 1798664644.4515662
   },
   "warmup": {
     "last_run": "2026-12-30 20:55",
