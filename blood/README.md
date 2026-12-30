@@ -21,6 +21,7 @@ Implemented in `telegram_core`:
 - Errorbox cooldown, missed-work, diagnoses, and platform-link checks
 - Posting availability, 90-minute gap, round-robin, and ready-ratio rules
 - Clipping source, cookie-failure, slug, file, and manifest-readiness rules
+- Live-adapter policy gate: offline by default, live only with owner approval and credentials, Crypto/TLS denied
 
 Verification from this directory:
 
@@ -30,6 +31,6 @@ Verification from this directory:
 /tmp/blood-toolchain/install/blood test --engine vm
 ```
 
-Current result: **41 tests passed**. No external Blood packages, FFI, callbacks, real credentials, or live publishing are used. The Python live adapters are preserved; no production connectivity is claimed by these offline tests. Full JSON/JSONL merge and Git sync, network/AI adapters, real executors, media pipelines, workflows, and SHA fingerprinting remain pending review/migration.
+Current result: **44 tests passed**. No external Blood packages, FFI, callbacks, real credentials, or live publishing are used. The Python live adapters are preserved; no production connectivity is claimed by these offline tests. Full JSON/JSONL merge and Git sync, network/AI adapters, real executors, media pipelines, workflows, and SHA fingerprinting remain pending review/migration.
 
 The recommended adapter ownership, security gates, and completion criteria are documented in `specs/006-blood-rewrite/adapter-security-plan.md`. The read-only Blood live adapter security findings are in `specs/006-blood-rewrite/blood-live-adapter-review.md`.

@@ -59,13 +59,14 @@ The safe hybrid boundary keeps existing Python live adapters for network, AI, du
 - **FR-007**: Port the pure scheduler, state, research, QA, warmup, publishing, content, manager, campaign, state-guard, errorbox, posting, and clipping rules.
 - **FR-008**: Do not claim network, AI, durable persistence, executor, clipping, or workflow parity until those adapters are implemented and verified.
 - **FR-009**: Keep full JSON/JSONL merge, Git synchronization, and live network adapters in the reviewed Python hybrid layer until a safe Blood replacement exists.
+- **FR-010**: Enforce the step-1 adapter policy gate: offline by default, live only with owner approval and credentials, and Crypto/TLS denied.
 
 ## Success Criteria
 
 ### Measurable Outcomes
 
 - **SC-001**: `blood check` and `blood lint` pass.
-- **SC-002**: All current Blood tests pass with `blood test --engine vm` (41 tests).
+- **SC-002**: All current Blood tests pass with `blood test --engine vm` (44 tests).
 - **SC-003**: The existing Python regression suite passes.
 - **SC-004**: The change is delivered through the existing focused draft pull request without merging PR #68.
 

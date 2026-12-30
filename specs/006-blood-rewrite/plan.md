@@ -55,5 +55,6 @@ blood/
     ├── state_guard.blood
     ├── errorbox.blood
     ├── posting.blood
-    └── clip.blood
+    ├── clip.blood
+    └── adapter.blood
 ```
