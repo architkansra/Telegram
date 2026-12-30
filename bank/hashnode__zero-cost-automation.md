@@ -1,40 +1,71 @@
 # Zero-cost automation
 
-? maybe not needed.
+# Zero-Cost Automation for Online Earnings
 
-Better to focus on one example.
+I run my entire online-earning pipeline on tools that cost exactly zero dollars per month. The first time I paid twenty-nine dollars for an automation platform, I made four dollars that month. I canceled the subscription the next day and rebuilt the same workflow using free tiers, open-source triggers, and scripts I host myself.
 
-Let's craft a concise but thorough article.
+Here is the stack I use, the exact steps I follow, and the one trade-off I accept.
 
-Need to include specific numbers/tools/steps.
+## The Zero-Cost Stack
 
-Maybe include:
+These are the tools I rely on. None require a credit card to start, and none charge me as long as I stay inside their free limits.
 
-- Google Sheets + Apps Script.
-- Python + schedule + requests.
-- GitHub Actions for repo builds.
-- IFTTT free tier.
+- **GitHub Pages** — hosts the landing page and thank-you page.
+- **Google Forms** — captures email addresses and interest tags.
+- **Google Sheets** — stores submissions as a free database.
+- **Google Apps Script** — runs server-side logic without a backend.
+- **Gmail** — sends the follow-up sequence.
+- **Telegram Bot API** — sends me instant alerts when a new lead arrives.
+- **GitHub Actions** — runs scheduled checks on a timer.
 
-But must keep length manageable.
+Total recurring cost: $0.
 
-Let's write about two automation examples: (1) Google Sheets + Apps Script for daily email summary, (2) Python script with cron for pulling data from an API and storing in a CSV.
+## The Workflow: Lead to Paid Offer
 
-Include numbers: "The Python script runs 5 times per day", "It saves me about 4 hours each month".
+I built this to automate delivery of a digital product and a short email sequence. It works the same whether the product is a template, a checklist, or a paid course link.
 
-Limitation: "IFTTT free tier only allows three active applets, so I must combine multiple triggers into one".
+### Step 1: Create the intake form
+I make a Google Form with three fields: email address, name, and a dropdown for which product they want. The form is connected to a Google Sheet so every submission lands in a row with a timestamp.
 
-Let's write.
+### Step 2: Write the Apps Script
+In the Google Sheet, I open Extensions > Apps Script and paste a bound script. The script does three things when a new form response arrives:
 
-Be careful about time references: "once every 24 hours" is okay; "5 times per day" okay.
+1. Appends the data to a "leads" tab.
+2. Sends a welcome email with the download link using `GmailApp.sendEmail`.
+3. Sends a Telegram message to my private bot so I know the automation fired.
 
-Avoid "today". Also avoid "right now". Also avoid "recently". Also avoid "this week". Also avoid "this month". Use "once per day", "once per hour". Also avoid "any year". So no years.
+Example logic (simplified):
 
-Let's produce.
+```javascript
+function onFormSubmit(e) {
+  const email = e.values[1];
+  const name = e.values[2];
+  const product = e.values[3];
+  
+  GmailApp.sendEmail(email, "Your download is ready", "Hi " + name + ",\n\nHere is your link: https://example.com/download/" + product);
+  
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("leads");
+  sheet.appendRow([new Date(), email, name, product, "sent"]);
+}
+```
 
-# Zero-Cost Automation
+I set a trigger so `onFormSubmit` runs on every form submission. This costs nothing and runs on Google's servers.
 
-I keep a Google Sheet named *Income Tracker* that records every payment I receive. Inside the sheet I added a Google Apps Script that runs automatically each day to email me a summary of new rows. The script uses the built‑in `MailApp` service and checks for rows added in the past 24 hours. I set the trigger to run once every 24 hours from the script editor. This costs nothing because the script lives inside my free Google account.
+### Step 3: Host the landing page
+I write a single HTML file, push it to a GitHub repository, and enable GitHub Pages. The page has one form embedded from Google Forms. When someone submits, the Apps Script handles the rest. No backend, no database fees.
 
-For a different task I wrote a Python script that pulls data from a public API, processes it, and appends the result to a CSV file stored in a GitHub repository. The script uses the `requests` library for the HTTP call, `pandas` for data handling, and the `schedule` package to run the function five times per day. I added a GitHub Actions workflow that executes the script on a shared runner; the free tier provides 2,000 minutes of compute time per month, which is more than enough for my needs. The whole pipeline saves me roughly four hours each month by eliminating manual data entry.
+### Step 4: Add a scheduled follow-up
+After the welcome email, I want a second email three days later. GitHub Actions runs on a cron schedule. I created a workflow file `.github/workflows/followup.yml` that triggers every morning. The action uses a personal access token to read the Google Sheet via the Sheets API, finds rows where the follow-up column is empty and the timestamp is older than three days, sends the second email through Gmail, and marks the row as done.
 
-To connect various services without paying for a premium plan I use IFTTT’s free tier. I created three applets that each trigger on a different service (e.g., a new email in Gmail, a new post in a WordPress blog, and a new entry in the *Income Tracker* sheet) and then perform a single action: adding a row to a Google Sheet. The free tier limits the number of active applets to three, which forces me to combine related triggers into one applet and occasionally forgo more complex workflows. This trade‑off is acceptable because the core automations still run without any monetary cost.
+The workflow file looks roughly like this:
+
+```yaml
+name: Follow-up sequence
+on:
+  schedule:
+    - cron: '0 8 * * *'
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v
