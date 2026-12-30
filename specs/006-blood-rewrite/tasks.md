@@ -24,7 +24,7 @@ description: "Ordered tasks for the incremental Blood hybrid rewrite"
 - [ ] T011 Run Python regression tests and Blood tests together before replacing any Python implementation
 - [ ] T012 Review the complete diff and update the existing draft pull request
 - [x] T013 Complete the read-only Blood HTTP/TLS/FFI security review
-- [ ] T014 Obtain explicit approval for a specific reviewed live adapter before implementation
+- [x] T014 Obtain explicit approval for the `tls.openssl` step-by-step review/implementation path (production approval remains separate)
 - [x] T015 Add and verify the step-1 live-adapter policy gate
 - [x] T016 Add and verify the step-2 Telegram URL/request validation contract
 - [x] T017 Add and verify the step-3 AI request validation and timeout policy
@@ -35,7 +35,8 @@ description: "Ordered tasks for the incremental Blood hybrid rewrite"
 - [x] T022 Port and verify posting state transitions (57 passing)
 - [ ] T023 Complete the next adapter-specific implementation step only after its approval gate
 - [x] T024 Attempt the read-only `tls.openssl` dry-run and record the package-source 403 blocker
-- [ ] T025 Restore approved package-source access and complete the OpenSSL/FFI checklist before implementation
+- [x] T025 Restore source access through `gh` and review the exact v0.0.27 OpenSSL package/shim
+- [ ] T026 Provide approved OpenSSL 3 development headers and run upstream mocked tests before implementation
 
 ## Convergence result
 
