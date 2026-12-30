@@ -56,5 +56,6 @@ blood/
     ├── errorbox.blood
     ├── posting.blood
     ├── clip.blood
-    └── adapter.blood
+    ├── adapter.blood
+    └── telegram_api.blood
 ```

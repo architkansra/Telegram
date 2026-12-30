@@ -13,7 +13,7 @@ description: "Ordered tasks for the incremental Blood hybrid rewrite"
 - [x] T003 Implement proposal queue, strict callbacks, redaction, and result/retry rules
 - [x] T004 Implement scheduler, state, research, QA, warmup, publishing, content, manager, and campaign pure logic
 - [x] T005 Implement state-guard helpers, errorbox checks, posting rules, and clipping pure logic
-- [x] T006 Run `blood check`, `blood lint`, and VM tests (44 passing)
+- [x] T006 Run `blood check`, `blood lint`, and VM tests (46 passing)
 
 ## Phase 2: Safe hybrid completion
 
@@ -25,8 +25,9 @@ description: "Ordered tasks for the incremental Blood hybrid rewrite"
 - [ ] T012 Review the complete diff and update the existing draft pull request
 - [x] T013 Complete the read-only Blood HTTP/TLS/FFI security review
 - [ ] T014 Obtain explicit approval for a specific reviewed live adapter before implementation
-- [x] T015 Add and verify the step-1 live-adapter policy gate (44 passing)
-- [ ] T016 Complete the next adapter-specific implementation step only after its approval gate
+- [x] T015 Add and verify the step-1 live-adapter policy gate
+- [x] T016 Add and verify the step-2 Telegram URL/request validation contract (46 passing)
+- [ ] T017 Complete the next adapter-specific implementation step only after its approval gate
 
 ## Convergence result
 
