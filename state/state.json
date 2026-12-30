@@ -51,16 +51,15 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Ask HN: Best short but information dense books?",
-    "until": 1798618017.3817015,
+    "until": 0,
     "started_by": "telegraph",
     "used_by": [
       "telegraph",
-      "devto"
+      "devto",
+      "hashnode"
     ]
   },
   "topic_blocklist": {
-    "a-telegram-bot-that-auto-generates-and-sells-canva-templates": 1798511369.25351,
-    "ai-s-impact-on-jobs-is-becoming-clearer-wsj": 1798511568.8526158,
     "ai-models-boost-early-warning-of-grasshopper-plagues-phys-or": 1798513479.5003963,
     "can-ngos-without-technical-expertise-apply-for-ai-grants-fun": 1798515319.3836215,
     "edge-ai-wearables-key-trends-and-expectations-from-ces-2027-": 1798520004.6890802,
@@ -110,7 +109,8 @@
     "ai-powered-dropshipping-automating-product-research-and-mark": 1798591663.2780175,
     "passive-income-systems": 1798591918.304548,
     "five-things-i-ve-learned-about-bringing-ai-fluency-to-an-org": 1798596053.652669,
-    "google-system-breached-by-hacker-who-stole-ai-model-code-blo": 1798596215.4573503
+    "google-system-breached-by-hacker-who-stole-ai-model-code-blo": 1798596215.4573503,
+    "ask-hn-best-short-but-information-dense-books": 1798598174.7347548
   },
   "warmup": {
     "last_run": "2026-12-30 02:09",
