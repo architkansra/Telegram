@@ -21,8 +21,8 @@
   ],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798618876.3364012,
-    "article": 1798618822.971942,
+    "social": 1798635074.0150564,
+    "article": 1798635158.706183,
     "devto": 1798625703.25098,
     "bluesky": 1798625703.25098,
     "hashnode": 1798624953.965157,
@@ -47,7 +47,7 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798571533.8341064
   },
-  "last_commit": "3182c086f1404e5ca924316c367236b41936a38a",
+  "last_commit": "3a5444a3482416046f246af0ce9767bfd0cc5e9c",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Google says cutting-edge AI code stolen in Christmas hack - BBC",
@@ -226,8 +226,6 @@
       "537403ed0237d1b9"
     ],
     "article": [
-      "b80d09b91d3a82a3",
-      "1c1df8fd87262891",
       "716a7f2637ff9f9a",
       "80a5b51cc4743ae9",
       "2c5f3eac063a7205",
@@ -245,7 +243,9 @@
       "0d9858c28b6bb7df",
       "39c2a2383f7d1c1b",
       "fcf9e450ee4501b9",
-      "18ea0dd50e26e107"
+      "18ea0dd50e26e107",
+      "a05e4de08ff73ca0",
+      "f4678a01d66f440b"
     ],
     "social": [
       "6c521ef2ac985d63",
@@ -381,13 +381,13 @@
   "today": {
     "date": "2026-12-30",
     "counts": {
-      "article": 2,
-      "social": 2,
+      "article": 3,
+      "social": 3,
       "star_subscriptions": 1,
       "teepublic": 1
     },
     "posted": {
-      "article": 2
+      "article": 3
     },
     "failed": {},
     "draft": {
@@ -395,11 +395,11 @@
     },
     "last_link": {},
     "last_result_ts": {
-      "article": "2026-12-30T08:20:22Z",
+      "article": "2026-12-30T12:52:37Z",
       "teepublic": "2026-12-30T04:03:45Z"
     }
   },
-  "heartbeat": 1798621399.9029078,
+  "heartbeat": 1798634642.3789353,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798508342.122836,
