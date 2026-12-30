@@ -67,19 +67,14 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Think 2026 Was Chaotic for AI? Just Wait - Time Magazine",
-    "until": 1798688899.819075,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
-      "devto"
+      "devto",
+      "hashnode"
     ]
   },
   "topic_blocklist": {
-    "once-upon-a-time-in-hollywood": 1798578884.5721018,
-    "why-anthropic-is-a-bad-company": 1798579976.230385,
-    "marlin-4b-2-6-gb-model-beating-mistral-24b-and-gemma-12b-at-": 1798580141.022311,
-    "times-the-us-military-tried-to-shoot-down-the-planet-venus": 1798580673.162958,
-    "southampton-vs-west-ham": 1798581014.6011317,
-    "quadrantids-meteor-shower": 1798581497.903602,
     "dev-gave-me-a-one-year-badge-i-made-some-for-you-ai": 1798582676.8867369,
     "project-overview-12-predictions-for-ai-2027-mit-media-lab": 1798582967.1101458,
     "new-ai-tool-spots-heart-inflammation-years-before-it-can-cau": 1798584562.8725631,
@@ -120,7 +115,8 @@
     "how-elon-musk-copied-anthropic-s-a-i-and-got-caught-the-new-": 1798660670.7237394,
     "10-ai-predictions-for-2027-forbes": 1798663076.4774241,
     "india-vs-south-africa": 1798663841.1072009,
-    "hacker-steals-google-s-powerful-ai-code-feds-search-for-atta": 1798664644.4515662
+    "hacker-steals-google-s-powerful-ai-code-feds-search-for-atta": 1798664644.4515662,
+    "think-2026-was-chaotic-for-ai-just-wait-time-magazine": 1798668175.2161713
   },
   "warmup": {
     "last_run": "2026-12-30 21:07",
