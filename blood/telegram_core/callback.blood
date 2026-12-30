@@ -1,0 +1,35 @@
+namespace telegram_core
+
+@derive(std.Eq, std.Show)
+pub struct ApprovalCallback {
+    decision: Decision,
+    proposal_id: str,
+}
+
+pub fn parse_approval_callback(raw: str) -> Option<ApprovalCallback> {
+    let at = raw.find(":") ?? raw.len()
+    if at >= raw.len() || at + 1 >= raw.len() {
+        return .None
+    }
+    let action = raw[..at]
+    let decision: Decision = if action == "approve" {
+        .Approve
+    } else if action == "reject" {
+        .Reject
+    } else {
+        return .None
+    }
+    .Some(ApprovalCallback { decision, proposal_id: raw[at + 1..].clone() })
+}
+
+test "parses approval callbacks" {
+    assert parse_approval_callback("approve:p1") == .Some(ApprovalCallback { decision: .Approve, proposal_id: "p1" })
+    assert parse_approval_callback("reject:p2") == .Some(ApprovalCallback { decision: .Reject, proposal_id: "p2" })
+}
+
+test "rejects unknown or malformed callbacks" {
+    assert parse_approval_callback("clipapprove:p1").is_none()
+    assert parse_approval_callback("approve:").is_none()
+    assert parse_approval_callback("p1").is_none()
+    assert parse_approval_callback(":p1").is_none()
+}
