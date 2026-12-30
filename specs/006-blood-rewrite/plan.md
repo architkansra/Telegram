@@ -50,6 +50,7 @@ blood/
     ├── state_queue.blood
     ├── state_persistence.blood
     ├── router.blood
+    ├── alarm.blood
     ├── research.blood
     ├── quality.blood
     ├── warmup.blood

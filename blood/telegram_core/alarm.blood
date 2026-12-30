@@ -1,0 +1,208 @@
+namespace telegram_core
+
+pub fn alarm_default_interval_min() -> u64 { 5 }
+
+pub fn alarm_max_ring_seconds() -> f64 { 7200.0 }
+
+pub fn alarm_max_alarms() -> u64 { 10 }
+
+pub fn alarm_age_expired(created_at: f64, now: f64) -> bool {
+    now - created_at > alarm_max_ring_seconds()
+}
+
+pub fn alarm_next_ring(now: f64, interval_min: u64) -> f64 {
+    now + interval_min.to_f64() * 60.0
+}
+
+pub fn alarm_due(active: bool, next_ring_ts: f64, now: f64) -> bool {
+    active && now >= next_ring_ts
+}
+
+pub struct AlarmRecord {
+    id: str,
+    text: str,
+    chat_id: i64,
+    interval_min: u64,
+    next_ring_ts: f64,
+    created_at: f64,
+    rings: u64,
+    active: bool,
+    auto_stopped: bool,
+}
+
+pub struct AlarmTable {
+    alarms: Vec<AlarmRecord>,
+}
+
+pub fn AlarmTable.new() -> AlarmTable {
+    AlarmTable { alarms: Vec.new() }
+}
+
+fn find_alarm(table: AlarmTable, id: str) -> Option<u64> {
+    for i in 0..table.alarms.len() {
+        if table.alarms[i].id == id {
+            return .Some(i)
+        }
+    }
+    .None
+}
+
+fn active_alarm_count(table: AlarmTable) -> u64 {
+    let count = 0
+    for i in 0..table.alarms.len() {
+        if table.alarms[i].active {
+            count += 1
+        }
+    }
+    count
+}
+
+pub fn raise_alarm(
+    mut table: AlarmTable,
+    id: str,
+    text: str,
+    chat_id: i64,
+    interval_min: u64,
+    now: f64,
+) -> bool {
+    let existing = find_alarm(table, id)
+    if existing is .Some(index) {
+        if table.alarms[index].active {
+            table.alarms[index].text = text.clone()
+            if chat_id != 0 {
+                table.alarms[index].chat_id = chat_id
+            }
+            return false
+        }
+    }
+    if active_alarm_count(table) >= alarm_max_alarms() {
+        return false
+    }
+    let record = AlarmRecord {
+        id: id.clone(),
+        text: text.clone(),
+        chat_id,
+        interval_min,
+        next_ring_ts: now,
+        created_at: now,
+        rings: 0,
+        active: true,
+        auto_stopped: false,
+    }
+    if existing is .Some(index) {
+        table.alarms[index] = record
+    } else {
+        table.alarms.push(record)
+    }
+    true
+}
+
+pub fn stop_alarm(mut table: AlarmTable, alarm_id: Option<str>, prefix: str) -> u64 {
+    let stopped = 0
+    for i in 0..table.alarms.len() {
+        let id_matches = if alarm_id is .Some(wanted) {
+            table.alarms[i].id == wanted
+        } else {
+            false
+        }
+        let prefix_matches = !prefix.is_empty() && table.alarms[i].id.starts_with(prefix)
+        if (id_matches || prefix_matches) && table.alarms[i].active {
+            table.alarms[i].active = false
+            stopped += 1
+        }
+    }
+    stopped
+}
+
+pub fn active_alarm_ids(table: AlarmTable) -> Vec<str> {
+    let ids = Vec.new()
+    for i in 0..table.alarms.len() {
+        if table.alarms[i].active {
+            ids.push(table.alarms[i].id.clone())
+        }
+    }
+    ids
+}
+
+pub struct AlarmTick {
+    ring_ids: Vec<str>,
+    changed: bool,
+}
+
+pub fn tick_alarms(mut table: AlarmTable, now: f64) -> AlarmTick {
+    let ring_ids = Vec.new()
+    let changed = false
+    for i in 0..table.alarms.len() {
+        if !table.alarms[i].active {
+            continue
+        }
+        if alarm_age_expired(table.alarms[i].created_at, now) {
+            table.alarms[i].active = false
+            table.alarms[i].auto_stopped = true
+            changed = true
+            continue
+        }
+        if !alarm_due(true, table.alarms[i].next_ring_ts, now) {
+            continue
+        }
+        ring_ids.push(table.alarms[i].id.clone())
+        table.alarms[i].rings += 1
+        table.alarms[i].next_ring_ts = alarm_next_ring(now, table.alarms[i].interval_min)
+        changed = true
+    }
+    AlarmTick { ring_ids, changed }
+}
+
+test "alarm scheduling uses strict age and due thresholds" {
+    assert alarm_default_interval_min() == 5u64
+    assert alarm_max_alarms() == 10u64
+    assert alarm_next_ring(1000.0, 5) == 1300.0
+    assert alarm_due(true, 1000.0, 1000.0)
+    assert !alarm_due(true, 1001.0, 1000.0)
+    assert !alarm_due(false, 1000.0, 1000.0)
+    assert !alarm_age_expired(0.0, 7200.0)
+    assert alarm_age_expired(0.0, 7200.1)
+}
+
+test "raising an active alarm updates text without resetting its schedule" {
+    let table = AlarmTable.new()
+    assert raise_alarm(mut table, "a", "first", 10, 5, 1000.0)
+    assert !raise_alarm(mut table, "a", "updated", 20, 5, 1001.0)
+    assert table.alarms.len() == 1u64
+    assert table.alarms[0].text == "updated"
+    assert table.alarms[0].chat_id == 20
+    assert table.alarms[0].next_ring_ts == 1000.0
+    assert table.alarms[0].rings == 0u64
+}
+
+test "alarm capacity and stop selectors are bounded" {
+    let table = AlarmTable.new()
+    assert raise_alarm(mut table, "a", "first", 10, 5, 1000.0)
+    for i in 0..9 {
+        assert raise_alarm(mut table, "b${i}", "alarm", 10, 5, 1000.0)
+    }
+    assert !raise_alarm(mut table, "overflow", "alarm", 10, 5, 1000.0)
+    assert active_alarm_ids(table).len() == 10u64
+    assert stop_alarm(mut table, .Some("a"), "") == 1u64
+    assert stop_alarm(mut table, .None, "b") == 9u64
+    assert active_alarm_ids(table).len() == 0u64
+    assert stop_alarm(mut table, .None, "") == 0u64
+}
+
+test "alarm ticks ring once and auto stop old records" {
+    let table = AlarmTable.new()
+    assert raise_alarm(mut table, "a", "alarm", 10, 5, 1000.0)
+    let first = tick_alarms(mut table, 1000.0)
+    assert first.ring_ids == ["a"]
+    assert first.changed
+    assert table.alarms[0].rings == 1u64
+    assert table.alarms[0].next_ring_ts == 1300.0
+    let waiting = tick_alarms(mut table, 1200.0)
+    assert waiting.ring_ids.len() == 0u64
+    assert !waiting.changed
+    let expired = tick_alarms(mut table, 9000.0)
+    assert expired.ring_ids.len() == 0u64
+    assert !table.alarms[0].active
+    assert table.alarms[0].auto_stopped
+    assert expired.changed
+}

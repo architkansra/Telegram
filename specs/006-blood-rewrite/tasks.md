@@ -53,7 +53,8 @@ description: "Ordered tasks for the incremental Blood hybrid rewrite"
 - [x] T040 Port pure bounded state queue and consume-once helpers (89 passing); durable persistence remains gated
 - [x] T041 Port pure UTC expiry timestamp and in-memory expiry-map helpers (91 passing); state-file writes remain gated
 - [x] T042 Port pure message-route bindings, fallback routing, and send decisions (94 passing); network delivery remains gated
+- [x] T043 Port pure alarm lifecycle, due-ring, capacity, and auto-stop helpers (98 passing); audio/delivery and persistence remain gated
 
 ## Convergence result
 
-The verified pure core, pipeline layer, real Blood HTTP transport, JSON/JSONL merge helpers, pure Git conflict-text and decision helpers, pure universal-video, source-capture, AI adapter, state-queue, state-persistence, and message-routing helpers, offline Python hybrid-adapter verification, and safe hybrid boundary are complete. The controlled live `getMe` call remains pending a secure token; actual Blood Git subprocess synchronization, live adapter replacement/parity approval, real media/source capture/provider execution, durable persistence, and production approval work are still pending.
+The verified pure core, pipeline layer, real Blood HTTP transport, JSON/JSONL merge helpers, pure Git conflict-text and decision helpers, pure universal-video, source-capture, AI adapter, state-queue, state-persistence, message-routing, and alarm lifecycle helpers, offline Python hybrid-adapter verification, and safe hybrid boundary are complete. The controlled live `getMe` call remains pending a secure token; actual Blood Git subprocess synchronization, live adapter replacement/parity approval, real media/source capture/provider execution, durable persistence, and production approval work are still pending.
