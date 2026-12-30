@@ -1,86 +1,120 @@
 # AI tools for passive income
 
-# The AI Tools I Actually Use to Build Passive Income (And the One That Didn't Work)
+# How I Built a $400/Month Passive Income Stack Using AI Tools (And Where It Breaks)
 
-I've been building small digital-income streams on the side for about three years. Most of them failed. The ones that survived share a pattern: they started with a boring, unglamorous job that I automated with AI, and they paid me while I slept because the work had already been done.
+I didn't set out to build a passive income empire. I just wanted to stop trading hours for dollars on freelance writing gigs that paid $0.03 per word.
 
-This is not a list of "AI will make you rich" tools. It's the stack I settled on after wasting money on twelve different subscriptions, plus the one expensive experiment I'd skip if I started over.
+Six months in, the stack generates roughly $400/month across three channels. It's not life-changing money. It *is* money that arrives while I sleep, built on systems I can explain in a single sitting.
 
-## What "passive" actually means in my experience
+Here's the actual stack, the numbers, and where it falls apart.
 
-Passive income is a misnomer. What it really means is front-loaded work with a long tail. I spend two intense weeks building an asset, then maybe four hours a month maintaining it. The AI tools below are the ones that compress those two weeks into four days.
+---
 
-My current streams, roughly:
+## The Three Pillars
 
-- A small portfolio of niche utility websites (Adsense + affiliate)
-- Two Notion template packs on Gumroad
-- A weekly newsletter with a paid tier
-- One dormant SaaS that still trickles in a few hundred dollars a month
+### 1. Micro-SaaS Templates (Gumroad + Notion + GPT-4)
 
-All four were built with the same small set of tools.
+**Monthly revenue: ~$180**
 
-## The stack
+I noticed indie hackers kept asking the same questions in Discord: "How do I structure a Stripe integration?" "What's the cleanest way to handle auth in Next.js?" "Can someone share a working Supabase schema for subscriptions?"
 
-### Claude (Anthropic) — research and first drafts
+Instead of answering repeatedly, I packaged answers as Notion templates with copy-paste code blocks.
 
-I use Claude for the unsexy middle of every project: synthesizing twenty tabs of research into an outline, turning messy bullet notes into structured content, and writing the boring glue code that connects things.
+**The AI workflow:**
+1. GPT-4 writes the initial boilerplate (Next.js 14, TypeScript, Tailwind, Prisma, Stripe webhooks)
+2. I test locally, fix the inevitable hallucinations (wrong import paths, deprecated APIs)
+3. Package as a Notion page with a "Duplicate to workspace" button
+4. List on Gumroad at $29–$49
 
-Specific example: for one niche site, I needed comparison pages for forty products. I fed Claude the raw spec sheets as CSV, and it produced structured Markdown comparison tables with consistent formatting. That saved me roughly six hours per batch. Over forty products, that's a full workweek.
+**Tools:** Cursor (IDE), Gumroad (payments), Notion (delivery), ConvertKit (email capture)
 
-Cost: $20/month for the Pro tier. It's the one subscription I'd keep if I cancelled everything else.
+**Reality check:** 60% of buyers never open the template. 15% ask for refunds because "it doesn't work" — usually they skipped the `npm install` step. I now include a 3-minute Loom walkthrough. Refunds dropped to 3%.
 
-### Midjourney — product thumbnails and hero images
+---
 
-I sell digital templates. Nobody buys a template with an ugly cover. Midjourney v6 generates the cover art and the mockup backgrounds I use in my listing images.
+### 2. Niche Content Sites (Astro + Contentlayer + Claude)
 
-Specific workflow: I prompt for "clean flat lay of a desk with a laptop showing a Notion dashboard, soft natural light, minimal, muted palette" and get four options. I pick one, upscale, and drop it into a Canva template sized for Gumroad's 1280x720 cover requirement.
+**Monthly revenue: ~$140 (Mediavine + affiliate)**
 
-Cost: $10/month basic plan. Pays for itself on the first sale of a $12 template.
+Two sites: one comparing mechanical keyboard switches, one reviewing ergonomic mice for programmers. Combined ~18K sessions/month.
 
-### Cursor — the boring code glue
+**The AI workflow:**
+1. Keyword research via Ahrefs (manual — AI still hallucinates search volume)
+2. Claude writes 2,000-word "best X for Y" articles from my outline
+3. I inject real photos, measurement tables, and personal experience
+4. Publish via Astro + Contentlayer (static, fast, zero server costs)
 
-I'm not a strong developer, but I can read code and I know what I want. Cursor lets me describe a feature ("add a newsletter signup that posts to my ConvertKit list via their API") and get working code I can paste and test.
+**Tools:** Ahrefs ($99/mo), Astro, Cloudflare Pages (free), Mediavine (requires 50K sessions — took 14 months), Amazon Associates
 
-The real value isn't speed. It's that I actually finish projects now. Before Cursor, I'd stall on the integration layer for weeks. Now the integration takes an afternoon.
+**Reality check:** The first 8 months earned $0. Mediavine acceptance was the inflection point. Without it, AdSense paid $12/month on the same traffic. The "passive" part only exists *after* the authority threshold.
 
-Cost: $20/month.
+---
 
-### Make.com — the actual automation
+### 3. Digital Asset Packs (Figma + Midjourney + Etsy)
 
-This is where "passive" becomes real. Make connects my tools so the asset runs without me.
+**Monthly revenue: ~$80**
 
-My newsletter workflow: a subscriber fills out a Typeform → Make creates a record in Airtable, adds them to ConvertKit, and sends me a Slack ping. Zero manual steps. I built it once in about ninety minutes.
+Cursor icon sets, Notion cover packs, VS Code theme bundles. Sold as $7–$12 digital downloads.
 
-The mistake I made early: building automations for things I did weekly but not daily. Automation has a maintenance cost. Now I only automate tasks I perform at least three times a week. Anything less, I just do by hand.
+**The AI workflow:**
+1. Midjourney v6 generates base assets (prompt: "minimalist cursor icons, 32x32, consistent stroke weight, transparent background --no shading gradients")
+2. Batch upscale via Topaz Gigapixel
+3. Clean up in Figma (align strokes, rename layers, export SVG + PNG)
+4. Bundle as ZIP with license.txt
 
-Cost: free tier covers most of my volume. I'm on the $9/month Core plan for one high-volume scenario.
+**Tools:** Midjourney ($30/mo), Figma (free tier), Topaz ($99 one-time), Etsy ($0.20/listing + 6.5% fee)
 
-### Notion + Gumroad — the storefront
+**Reality check:** Etsy SEO is opaque. My bestseller ("Tokyo Night VS Code Theme") ranks #3 for "dark theme vscode" but #47 for "vscode theme." No logic. I refresh listings quarterly; sales drop 40% if I don't.
 
-Notion for the product itself, Gumroad for checkout and delivery. Gumroad takes 10% + payment processing. It's expensive compared to Stripe, but it handles tax compliance, EU VAT, and delivery emails. For a side project, that trade is worth it.
+---
 
-## The experiment I'd skip
+## The Actual Stack Diagram
 
-I paid $297 for a course on "AI faceless YouTube channels." The premise: use AI to generate scripts, voiceovers, and stock footage, then monetize with ads.
+```
+┌─────────────┐     ┌─────────────┐     ┌─────────────┐
+│   IDEAS     │────▶│   BUILD     │────▶│  DISTRIBUTE │
+├─────────────┤     ├─────────────┤     ├─────────────┤
+│ Discord     │     │ Cursor      │     │ Gumroad     │
+│ Reddit      │     │ Claude      │     │ Etsy        │
+│ Ahrefs      │     │ Midjourney  │     │ ConvertKit  │
+│ Search      │     │ Figma       │     │ Cloudflare  │
+│ Console     │     │ Astro       │     │ Mediavine   │
+└─────────────┘     └─────────────┘     └─────────────┘
+       ▲                                    │
+       │                                    ▼
+       └──────────── FEEDBACK ──────────────┘
+              (reviews, support emails, analytics)
+```
 
-I ran it for six weeks. I produced eight videos. Total revenue: $4.12. The channel got no traction because YouTube's algorithm in 2024 heavily favored channels with a consistent human face and voice. The course creator's case studies were from 2022, when the platform behaved differently.
+---
 
-The lesson: AI can compress production, but it can't manufacture audience trust. Platforms reward humans. Use AI to help a human be consistent, not to replace the human entirely.
+## Monthly Maintenance (3–4 Hours Total)
 
-## The honest limitation
+| Task | Time | Tool |
+|------|------|------|
+| Update dependencies (npm audit fix) | 45 min | Dependabot + manual |
+| Refresh 2–3 Etsy listings | 30 min | Etsy seller app |
+| Answer support emails | 60 min | Gmail filters + templates |
+| Check analytics, fix broken links | 30 min | Plausible + Search Console |
+| Write 1 new article / asset | 90 min | Claude + manual edit |
 
-Every one of these tools has a learning curve that nobody talks about. Claude is useless if you can't write a good prompt. Midjourney is frustrating until you understand aspect ratios, stylize values, and the `--v 6` flag. Make.com's interface looks simple and then you hit a 404 on a webhook and spend an hour debugging.
+---
 
-Budget two weeks of awkward, unproductive fumbling before any of these feel natural. If you're expecting to install a subscription on Monday and have passive income by Friday, you'll quit on Wednesday.
+## The Honest Limitation
 
-## Where I'd start if I were beginning today
+**This stops working the moment I stop paying attention.**
 
-1. Pick one product you can make in a weekend. A template, a checklist, a short guide. Not a course.
-2. Use Claude to research the niche and draft the content.
-3. Use Midjourney for the cover.
-4. List it on Gumroad at $9-$19.
-5. Write three genuinely helpful posts on Reddit or a niche forum linking to it. Not spam. Actual answers to actual questions, with the product mentioned at the end.
+Not "the moment I stop working" — the moment I stop *paying attention*. Dependencies rot. Stripe changes webhook signatures. Mediavine tweaks RPM algorithms. Midjourney v7 breaks my prompt structure. Etsy hides my listings.
 
-Don't build the automation first. Don't build the website first. Sell one thing to one stranger. Then automate.
+The "passive" label is marketing. The reality: **low-maintenance, high-leverage systems that degrade without monitoring.**
 
-The AI tools are multipliers. They multiply whatever you bring to them. Bring a clear, small, finished product and they'll multiply your time. Bring a vague idea and they'll multiply your confusion.
+I learned this when a Stripe API update silently broke checkout on two templates for 11 days. $340 in lost sales. Now I have a cron job that pings `/health` endpoints weekly and emails me on 5xx.
+
+---
+
+## What I'd Do Differently
+
+1. **Start with distribution, not product.** I built three templates before validating demand. The fourth (Supabase auth) sold 40 copies in week one because I pre-sold to a waitlist.
+2. **Charge more, support less.** $29 templates attract tire-kickers. $79 templates attract builders who read docs.
+3. **Own the channel.** Gumroad takes 10% + fees. Next time: Lemon Squeezy (merchant of record, handles EU VAT) or self-hosted Stripe + webhook.
+4. **Document the build process.** The "how I built this" posts drive more
