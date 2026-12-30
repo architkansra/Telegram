@@ -51,7 +51,7 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "AI will bring \u2018magical\u2019 medical advances in 2027 but humans run risk of losing control, says expert - The Guardian",
-    "until": 1798658747.5868733,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
       "devto",
@@ -59,9 +59,6 @@
     ]
   },
   "topic_blocklist": {
-    "ai-energy-and-trade-the-three-forces-that-will-shape-india-s": 1798556945.210787,
-    "semiconductor-and-ai-revolution-press-information-bureau": 1798559145.9017904,
-    "uk-jobs-being-devoured-by-ai-says-boss-of-recruitment-firm-r": 1798559355.4037883,
     "google-says-hackers-stole-code-linked-to-gemini-ai-models-ov": 1798562253.8073971,
     "get-ready-for-ai-in-your-brain-wired": 1798562601.7805402,
     "google-system-breached-by-hacker-who-stole-gemini-ai-model-c": 1798564871.2315567,
@@ -115,11 +112,12 @@
     "microsoft-voluntary-buyout-exit-packages": 1798634371.5216913,
     "who-s-at-your-table-come-sit-for-a-while-at-the-third-cup-di": 1798636208.6270068,
     "harry-potter-hbo-series": 1798638452.9601963,
-    "mistral-crash-dynamics-crashtral-physics-foundation-model-mi": 1798643223.619767
+    "mistral-crash-dynamics-crashtral-physics-foundation-model-mi": 1798643223.619767,
+    "ai-will-bring-magical-medical-advances-in-2027-but-humans-ru": 1798647893.097673
   },
   "warmup": {
-    "last_run": "2026-12-30 15:10",
-    "spent": 12,
+    "last_run": "2026-12-30 16:25",
+    "spent": 3,
     "queue_posts": 3,
     "bank_posts": 0
   },
