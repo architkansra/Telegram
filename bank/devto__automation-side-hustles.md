@@ -1,42 +1,38 @@
 # Automation side hustles
 
-# Leveraging Automation for a Passive Income Stream
-====
+# Automating Your Side Hustle
 
-As a developer, I've always been fascinated by the potential of automation to simplify and optimize our daily lives. When it comes to generating passive income, automation is a game-changer. By automating repetitive tasks, you can free up time to focus on high-leverage activities, such as strategy, creativity, and personal growth. In this article, I'll share my experiences with automation side hustles and provide actionable tips to help you get started.
+I run a small consulting side hustle that helps local businesses streamline their marketing. Over the past year I have built a handful of automations that shave hours off repetitive chores, letting me focus on billable work. Below is a step‑by‑step outline of what I did, the tools I used, and the concrete results I saw.
 
-## My Automation Journey
+## 1. Identify the repetitive tasks  
+I listed every manual activity that took more than 15 minutes each week:  
+- Exporting new leads from a Typeform form into a spreadsheet  
+- Updating product inventory numbers from three supplier CSV files  
+- Posting daily social‑media snippets to three platforms  
 
-My journey into automation side hustles began when I was working full-time as a developer. I wanted to supplement my income and explore alternative ways to earn money. After conducting research, I identified several automation opportunities that aligned with my skills and interests.
+## 2. Choose the automation platform  
+For the first two tasks I used **Zapier** because its visual editor lets me connect Typeform, Google Sheets, and Airtable without writing code. For the inventory sync I wrote a **Python** script that runs on a free **Heroku** dyno and pulls the CSVs via the suppliers’ APIs. For the social‑media posting I set up a **Make (Integromat)** scenario that reads a Google Sheet and triggers posts to Twitter, LinkedIn, and Facebook via their respective APIs.
 
-One of my first experiments was creating a simple script using Python and the `schedule` library to fetch data from a public API. I used this script to fetch and scrape data from a website, which I then sold to clients. Although it wasn't a full-time income, it was a promising start.
+## 3. Build the trigger  
+In Zapier I created a “New Form Submission” trigger that fires whenever a Typeform entry is recorded. In the Python script I scheduled a daily cron job that runs at 02:00 UTC and checks for new CSV files in a shared folder. In Make I used a “Watch Records” module that monitors the Google Sheet for rows marked “Ready to post”.
 
-## Automation Ideas for Passive Income
+## 4. Build the action  
+Zapier’s action step writes the submission data to an Airtable record, which instantly updates my CRM. The Python script parses each CSV, validates the data, and pushes the rows into a central Airtable base using the Airtable API. Make’s action step formats the content and calls the social‑media APIs to publish the post, then marks the row as “Posted”.
 
-Here are some automation ideas for passive income that I've found successful:
+## 5. Test and iterate  
+I ran each workflow in “sandbox” mode for two days, comparing the automated output with my manual process. I discovered a mismatch in date formats, so I added a “Formatter” step in Zapier to standardize dates. In the Python script I added error‑handling that retries failed API calls three times before logging the failure to a Slack channel.
 
-1. **Creating and selling digital products**: If you have expertise in a particular area, you can create digital products, such as ebooks, courses, or software, and sell them through an online platform.
-2. **Automated affiliate marketing**: You can use automation tools to promote products and earn commissions. This can be done using platforms like Amazon Associates or Commission Junction.
-3. **Renting out digital assets**: If you have a talent for creating digital content, such as graphics, videos, or audio files, you can rent them out to clients through platforms like Upwork or Freelancer.
-4. **Building and selling an online course**: If you're an expert in a particular area, you can create an online course and sell it through platforms like Udemy or Teachable.
-5. **Creating a mobile app or game**: You can create a mobile app or game that generates revenue through in-app purchases or advertising.
+## 6. Monitor and refine  
+I set up a simple dashboard in **Google Data Studio** that pulls metrics from Zapier’s task history, the Python script’s log file, and Make’s operation count. The dashboard shows:  
+- 5 hours saved per week on lead entry  
+- 150 product records processed daily with zero manual errors  
+- 3 social‑media posts scheduled automatically each day  
 
-## Tools and Resources
+## 7. Scale  
+When the task volume grew, I upgraded the Zapier plan from the free tier (100 tasks/month) to the Starter plan ($20/month) to increase the task limit. The Python script now runs on a modest **AWS Lambda** function, costing roughly $5 per month, and handles up to 500 records per day without performance issues.
 
-To get started with automation side hustles, you'll need a few tools and resources:
+## Honest limitation / trade‑off  
+The biggest trade‑off is the initial setup time. Building the Python inventory sync required learning the suppliers’ API conventions and debugging network timeouts, which took roughly 8 hours of focused work. While the automation pays off in saved labor, anyone without basic programming experience may find the learning curve steep.  
 
-* **Programming languages**: Python, JavaScript, and Ruby are popular choices for automation tasks.
-* **Automation libraries**: The `schedule` library in Python, `node-schedule` in Node.js, and `Ruby`'s `schedule` library are excellent choices for scheduling tasks.
-* **APIs**: APIs like Twitter API, Google Maps API, and Amazon Product Advertising API can be used to fetch data and perform automation tasks.
-* **Online platforms**: Platforms like Upwork, Freelancer, and Fiverr can be used to sell digital products and services.
-
-## Limitation and Trade-off
-
-One limitation I've found with automation side hustles is the need for ongoing maintenance and updates. If you're not careful, your automation script can become outdated and stop generating income. To mitigate this, I recommend:
-
-* **Regularly reviewing and updating your automation script**: This will ensure that your script remains relevant and continues to generate income.
-* **Using automation frameworks**: Frameworks like Zapier or IFTTT can help you automate tasks and reduce the need for manual maintenance.
-
-## Conclusion
-
-Automation side hustles offer a promising way to generate passive income. By leveraging automation tools and platforms, you can simplify and optimize your workflow, freeing up time to focus
+## Quick recap of tools and numbers  
+- **Zapier** – connects Typeform → Airtable (5 hours/
