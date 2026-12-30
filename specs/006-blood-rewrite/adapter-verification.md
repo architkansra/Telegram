@@ -1,0 +1,29 @@
+# Offline Adapter Verification
+
+**Status**: Offline hybrid-adapter verification complete; production verification remains gated
+
+## Scope
+
+This increment verified the existing Python live-adapter layer without replacing it and added pure Blood Git synchronization decision helpers. It did not make a real Telegram, AI, publishing, media, GitHub, deployment, or production publishing request.
+
+## Evidence
+
+- `python3 -m unittest tests.test_state_guard tests.test_state_sync` — **22 tests passed**. This includes temporary local Git repositories, conflict resolution, JSON/JSONL merging, and mocked push behavior.
+- `python3 -m unittest tests.test_brain_chain tests.test_poster tests.test_clipping_delivery tests.test_universal_video tests.test_workflow_regressions tests.test_ig_poster tests.test_youtube_clipping_skills` — **47 tests passed** with mocked network/process boundaries and dummy data.
+- `python3 -m unittest discover -s tests` — **172 tests passed**.
+- `blood check --offline` — passed.
+- `blood lint` — **0 findings**.
+- `blood test --engine native --offline` — **79 tests passed**, including pure Git push-retry, merge-outcome, and conflicted-path helpers.
+
+## Trust Boundary
+
+The Python implementations remain the live adapter layer. Blood owns deterministic validation and decision logic. The new Blood helpers do not execute Git subprocesses, read credentials, push branches, or modify remote state.
+
+Offline tests use temporary directories, local repositories, dummy values, and mocks. They do not prove production connectivity, credential validity, publishing safety, or deployment readiness.
+
+## Remaining Gates
+
+- A controlled live `getMe` requires an approved secure `TELEGRAM_BOT_TOKEN` configuration. The token is absent from the shell environment and `.env`; it must not be pasted into chat.
+- Replacing Python network, AI, publishing, media, or Git subprocess adapters with Blood requires adapter-specific security review, parity tests, and explicit approval.
+- Real Git push synchronization, production publishing, deployment, and merge require separate owner approval and target-environment review.
+- Cryptographic fingerprinting remains pending security review.

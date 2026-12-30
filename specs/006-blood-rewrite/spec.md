@@ -70,14 +70,15 @@ The safe hybrid boundary keeps existing Python live adapters for network, AI, du
 - **FR-018**: Add the real `telegram_live` HTTP/`tls.openssl` transport with pinned v0.0.27 dependencies, explicit FFI wiring, and a controlled `getMe` entrypoint; production publishing remains separately gated.
 - **FR-019**: Add a mocked HTTP request/response adapter contract with Telegram HTTPS validation and no real transport.
 - **FR-020**: Add Blood JSON and JSONL merge helpers with recursive objects, numeric counters/cooldowns/timestamps, manifest/keyed/event rules, 400-row event trimming, pure Git conflict-text validation, and fail-closed conflicts; actual Git subprocess synchronization remains a separate pending adapter step.
+- **FR-021**: Verify the existing Python hybrid adapters with offline mocked/local tests and pure Blood Git decision helpers without claiming production connectivity or replacing live adapters without approval.
 
 ## Success Criteria
 
 ### Measurable Outcomes
 
 - **SC-001**: `blood check` and `blood lint` pass.
-- **SC-002**: All current Blood tests pass with `blood test --engine native --offline` (78 tests).
-- **SC-003**: The existing Python regression suite passes.
+- **SC-002**: All current Blood tests pass with `blood test --engine native --offline` (79 tests).
+- **SC-003**: The existing Python regression suite passes, including offline Git/state-sync and AI/publishing/media/workflow adapter tests.
 - **SC-004**: The change is delivered through the existing focused draft pull request without merging PR #68.
 
 ## Assumptions

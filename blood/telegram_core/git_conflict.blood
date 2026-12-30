@@ -1,5 +1,34 @@
 namespace telegram_core
 
+@derive(Copy, std.Eq, std.Show)
+pub enum GitMergeOutcome { Clean, Conflicted, Failed }
+
+pub fn git_push_retryable(returncode: i32, output: str) -> bool {
+    if returncode == 124 { return true }
+    output.contains("non-fast-forward")
+        || output.contains("fetch first")
+        || output.contains("rejected")
+}
+
+pub fn git_merge_outcome(returncode: i32, unmerged_output: str) -> GitMergeOutcome {
+    if returncode == 0 {
+        return .Clean
+    }
+    if unmerged_output.trim().is_empty() {
+        return .Failed
+    }
+    .Conflicted
+}
+
+pub fn git_conflicted_paths(output: str) -> Vec<str> {
+    let paths: Vec<str> = []
+    for line in output.lines() {
+        if line.trim().is_empty() { continue }
+        paths.push(line.clone())
+    }
+    paths
+}
+
 fn git_unique_json(value: std.json.Value) -> bool {
     if value is .Object {
         let .Object { keys, values } = value else { return false }
@@ -123,4 +152,19 @@ test "Git state validation rejects conflicts, malformed JSON, and duplicate keys
     assert validate_state_text("state/state.json", "{\"a\":1}\n<<<<<<< HEAD").is_some()
     assert validate_state_text("state/rows.jsonl", "not-json\n").is_some()
     assert validate_state_text("state/rows.jsonl", "{\"id\":\"a\"}\n").is_none()
+}
+
+test "Git sync decisions classify retries, merge outcomes, and conflicted paths" {
+    assert git_push_retryable(124, "")
+    assert git_push_retryable(1, "non-fast-forward")
+    assert git_push_retryable(1, "fetch first")
+    assert git_push_retryable(1, "rejected")
+    assert !git_push_retryable(1, "permission denied")
+    assert git_merge_outcome(0, "") == .Clean
+    assert git_merge_outcome(1, "state/state.json") == .Conflicted
+    assert git_merge_outcome(1, "") == .Failed
+    let paths = git_conflicted_paths("state/a.json\n\nstate/b.jsonl\n")
+    assert paths.len() == 2u64
+    assert paths[0] == "state/a.json"
+    assert paths[1] == "state/b.jsonl"
 }

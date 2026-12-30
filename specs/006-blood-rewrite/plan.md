@@ -34,7 +34,8 @@ Build an incremental pure-Blood rewrite covering Telegram control flow and pure 
 specs/006-blood-rewrite/
 ├── spec.md
 ├── plan.md
-└── tasks.md
+├── tasks.md
+└── adapter-verification.md
 
 blood/
 ├── workspace.blood

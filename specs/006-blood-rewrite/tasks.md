@@ -18,10 +18,10 @@ description: "Ordered tasks for the incremental Blood hybrid rewrite"
 ## Phase 2: Safe hybrid completion
 
 - [x] T007 Finalize the recommended adapter/security plan
-- [ ] T008 Keep and verify full JSON/JSONL merge and Git synchronization in the reviewed Python adapter layer
-- [ ] T009 Keep and verify Telegram network, AI, publishing, and media adapters in the Python hybrid layer
-- [ ] T010 Complete adapter-specific security and parity reviews
-- [ ] T011 Run Python regression tests and Blood tests together before replacing any Python implementation
+- [x] T008 Keep and verify full JSON/JSONL merge and Git synchronization in the reviewed Python adapter layer (offline/local verification; see `adapter-verification.md`)
+- [x] T009 Keep and verify Telegram network, AI, publishing, and media adapters in the Python hybrid layer (offline/mocked verification; production remains gated)
+- [x] T010 Complete adapter-specific offline security and parity reviews
+- [x] T011 Run Python regression tests and Blood tests together before replacing any Python implementation
 - [ ] T012 Review the complete diff and update the existing draft pull request
 - [x] T013 Complete the read-only Blood HTTP/TLS/FFI security review
 - [x] T014 Obtain explicit approval for the `tls.openssl` step-by-step review/implementation path (production approval remains separate)
@@ -46,7 +46,8 @@ description: "Ordered tasks for the incremental Blood hybrid rewrite"
 - [x] T033 Add and verify the Blood JSON value merge subset (65 passing)
 - [ ] T034 Complete full JSONL/manifest merge and Git synchronization in Blood
 - [x] T035 Add and verify pure Blood JSONL/manifest/event merge, 400-row trimming, and mocked Git conflict-text helpers (78 passing); actual Git subprocess synchronization remains T034
+- [x] T036 Add pure Blood Git retry/merge/path helpers and record offline Python adapter verification (79 passing); live replacement and production gates remain
 
 ## Convergence result
 
-The verified pure core, pipeline layer, real Blood HTTP transport, JSON/JSONL merge helpers, pure Git conflict-text helpers, and safe hybrid boundary are complete. The controlled live `getMe` call remains pending a secure token; actual Git subprocess synchronization, remaining adapter parity, and production approval work are still pending.
+The verified pure core, pipeline layer, real Blood HTTP transport, JSON/JSONL merge helpers, pure Git conflict-text and decision helpers, offline Python hybrid-adapter verification, and safe hybrid boundary are complete. The controlled live `getMe` call remains pending a secure token; actual Blood Git subprocess synchronization, live adapter replacement/parity approval, and production approval work are still pending.
