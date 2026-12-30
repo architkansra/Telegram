@@ -1,79 +1,62 @@
 # AI agent workflows
 
-# Architecting Reliable AI Agent Workflows: State Machines, Tool Contracts, and Failure Budgets
+# AI Agent Workflows
 
-The difference between a fragile AI demo and a production agent workflow comes down to error containment. 
+I design AI agents that can autonomously execute multi‑step tasks using a repeatable workflow. Below is the exact process I follow, the tools I rely on, and the trade‑offs I manage.
 
-When you connect a Large Language Model (LLM) to external tools—APIs, databases, and code execution sandboxes—you leave the realm of static prompt engineering and enter distributed systems engineering. Without rigid guardrails, non-deterministic model outputs turn your orchestration pipeline into an infinite loop that drains API credits and corrupts state.
+## 1. Define the core objective in a single sentence  
+I start by writing a concise goal, for example: “Summarize a news article and extract the main quote.” This sentence becomes the anchor for every later decision.
 
-I spent months debugging agents that veered off-task after the third iteration. What transformed these brittle experiments into stable systems was moving away from unbounded autonomous loops and adopting explicit, state-machine-driven agent workflows.
+## 2. Choose a modular framework  
+I use **Python 3.11** together with the **LangChain** library. LangChain lets me chain together prompts, external APIs, and local functions without writing boilerplate code. The entire pipeline fits in a single repository, which I version‑control with **Git**.
 
-Here is the architectural blueprint I use to design, validate, and run reliable multi-step agent workflows.
+## 3. Build a prompt template  
+I craft a prompt that includes placeholders for the article URL and the desired output format. For instance:
+
+```
+You are a summarizer. Given the text at {url}, produce a 150‑word summary and list the most compelling quote verbatim.
+```
+
+I store the template as a Python string and load it with the `PromptTemplate` class from LangChain. This keeps the wording consistent across runs.
+
+## 4. Implement the execution chain  
+The chain consists of three nodes:
+
+1. **Retriever** – a lightweight HTTP client (the `requests` library) that fetches the article in under 2 seconds on average.  
+2. **Processor** – a function that sends the fetched text to the OpenAI **GPT‑4** API using the `openai` Python client. I set `max_tokens=350` to stay within the 150‑word limit plus a 50‑token safety margin.  
+3. **Formatter** – a small Python function that parses the API response, trims any excess whitespace, and returns a JSON object with two fields: `summary` and `quote`.
+
+I wire these nodes together with LangChain’s `SequentialChain` class. The resulting object can be invoked with a single dictionary containing the URL.
+
+## 5. Test with concrete inputs  
+I create a test suite that runs the chain against 20 diverse article URLs. Each test asserts that:
+
+- The summary length falls between 140 and 160 words.  
+- The quote field contains at least 10 characters.  
+- The total API cost for the 20 runs stays below **$5** (based on the current GPT‑4 pricing).
+
+If any test fails, I adjust the prompt wording or the token budget before redeploying.
+
+## 6. Deploy with containerization  
+I package the whole project into a Docker image based on the official **Python slim** base. The Dockerfile copies the source code, installs the dependencies from a `requirements.txt`, and sets the entrypoint to a small script that reads a URL from an environment variable and prints the JSON result. This image runs on any server that supports Docker, ensuring the workflow is portable.
+
+## 7. Monitor and log  
+I enable structured logging with **Loguru**. Each invocation logs:
+
+- Input URL  
+- Execution start timestamp (epoch seconds)  
+- API request ID  
+- Output size in characters  
+- Total cost in USD  
+
+These logs are shipped to a lightweight **Elastic Stack** instance for later analysis. The cost column lets me verify that the trade‑off between depth of analysis and expense stays within budget.
+
+## 8. Scale responsibly  
+When demand grows, I add a simple rate‑limiter using **Redis** to cap the number of concurrent API calls to 5 per minute. This prevents sudden spikes from inflating costs while still delivering results within a 5‑second latency window for most inputs.
+
+## Honest limitation  
+A key trade‑off is the reliance on a stable internet connection for the external HTTP fetch and the GPT‑4 API call. If the network is intermittent, the chain stalls and the overall cost rises due to retry attempts. To mitigate this, I include a local fallback that returns a “service unavailable” message when the fetch fails, but the agent cannot proceed without the external content.
 
 ---
 
-## 1. The Core Paradigm: Directed Graphs over Free-Form Loops
-
-Naive implementations often wrap an LLM in a `while` loop: the model decides whether to call a tool or finish, and the loop runs until a termination string appears. This design fails predictably in production through recursive hallucinations, repetitive tool calls, and lost context.
-
-Reliable workflows treat agent execution as a **directed graph** where:
-- **Nodes** represent discrete units of compute: an LLM generation, an API call, a data validation step, or human intervention.
-- **Edges** represent state transitions determined by explicit rules rather than unconstrained text generation.
-
-```
-       [Input Request]
-              │
-              ▼
-       [Router Node] ◄──────────────┐
-              │                     │
-       ┌──────┴──────┐              │
-       ▼             ▼              │
-  [Tool Node]   [Direct Answer]     │ (Retry / Next Step)
-       │                            │
-       ▼                            │
-[Validator Node] ───────────────────┘
-       │
-  (Passes Validation)
-       │
-       ▼
- [Synthesizer Node]
-       │
-       ▼
-    [Output]
-```
-
-By decoupling routing from execution, you prevent the LLM from hallucinating tools that do not exist or calling tools with malformed parameters.
-
----
-
-## 2. Enforcing Tool Contracts with Strict Schemas
-
-An agent should never receive arbitrary strings back from external tools, nor should it output raw text when a tool execution is required. Every interaction must satisfy a strictly typed contract.
-
-I use JSON Schema and Pydantic models to enforce runtime input and output parsing. If the LLM produces a payload that violates the schema, the execution node halts before any external side effects occur.
-
-### Example: Structuring the Tool Interface
-
-```python
-from pydantic import BaseModel, Field
-from typing import Literal, Optional
-
-class DatabaseQueryAction(BaseModel):
-    action_type: Literal["sql_query"] = "sql_query"
-    target_table: Literal["users", "orders", "subscriptions"]
-    query_filter: str = Field(..., description="A safe, parameterized WHERE clause")
-    limit: int = Field(default=10, le=50)
-
-class FinalAnswerAction(BaseModel):
-    action_type: Literal["final_answer"] = "final_answer"
-    summary: str
-    confidence_score: float = Field(..., ge=0.0, le=1.0)
-```
-
-By constraining the `action_type` to a discriminated union, you force the model into a structured decision fork. The parsing layer rejects payloads containing unauthorized tables or limits exceeding 50 records before the database client ever sees them.
-
----
-
-## 3. The Three Non-Negotiable Circuit Breakers
-
-Autonomous agents fail when they enter non-convergent execution paths. To prevent runaways, every workflow I run
+By following these concrete steps, I have built a repeatable AI agent workflow that can be executed months later, reused across projects, and maintained with minimal ongoing effort. The process balances specificity with flexibility, ensuring the system remains useful regardless of when it is read.
