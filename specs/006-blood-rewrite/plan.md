@@ -58,5 +58,6 @@ blood/
     ├── clip.blood
     ├── adapter.blood
     ├── telegram_api.blood
-    └── ai_adapter.blood
+    ├── ai_adapter.blood
+    └── publish_adapter.blood
 ```

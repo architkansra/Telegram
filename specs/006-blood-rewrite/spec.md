@@ -62,13 +62,14 @@ The safe hybrid boundary keeps existing Python live adapters for network, AI, du
 - **FR-010**: Enforce the step-1 adapter policy gate: offline by default, live only with owner approval and credentials, and Crypto/TLS denied.
 - **FR-011**: Add the step-2 Telegram URL allowlist, method validation, message limits, and response guards without network access.
 - **FR-012**: Add the step-3 AI request validation, provider key checks, offline fallback, and bounded timeout policy.
+- **FR-013**: Add the step-4 publishing draft/live decisions, approval gates, and safe URL checks.
 
 ## Success Criteria
 
 ### Measurable Outcomes
 
 - **SC-001**: `blood check` and `blood lint` pass.
-- **SC-002**: All current Blood tests pass with `blood test --engine vm` (48 tests).
+- **SC-002**: All current Blood tests pass with `blood test --engine vm` (50 tests).
 - **SC-003**: The existing Python regression suite passes.
 - **SC-004**: The change is delivered through the existing focused draft pull request without merging PR #68.
 
