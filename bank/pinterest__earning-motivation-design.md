@@ -1,54 +1,61 @@
 # Earning motivation design
 
-# The Psychology of the Pin: Designing for Motivation, Not Just Aesthetics
+# Designing Pins That Make People Want to Earn
 
-I used to think that a beautiful pin was enough. I spent hours perfecting the color palette, choosing the right serif font, and ensuring the composition was balanced. But my clicks stayed flat. It wasn’t until I stopped designing for *me* and started designing for the *feeling* of accomplishment that my traffic actually moved.
+I design Pinterest graphics for a living, and the ones that actually drive clicks share one trait: they make the reward feel inevitable. Not hyped. Inevitable. Here is how I build that into a pin.
 
-Here is how I approach designing pins that trigger motivation, using specific tools and a clear mental framework.
+## The Three-Second Read
 
-### 1. The "Before and After" Visual Hook
+A pin has about three seconds to answer one question: what do I get, and how soon. I structure every design around that window.
 
-Motivation is rarely about the abstract concept of "getting fit" or "learning to code." It is about the specific relief of solving a problem.
+- **Top third:** the outcome, in plain words. Not "passive income system." Instead, "First $50 from a blog post."
+- **Middle third:** the mechanism, one step. "Write one post. Add one pin."
+- **Bottom third:** proof or a number. "Took me 4 hours total."
 
-I use **Canva** (Pro version) to create split-screen images. The rule is simple: the left side shows the pain point (chaotic, dark, confusing), and the right side shows the solution (clean, bright, organized).
+I use Canva with a 2:3 ratio (1000x1500px). Fonts: one heavy sans-serif for the headline, one readable sans for the body. Never more than two font families. Contrast matters more than color choice — dark text on light, or light on dark. I test by squinting: if the headline disappears, the contrast is too weak.
 
-*   **Concrete Step:** I take a photo of a cluttered desk. I overlay a semi-transparent black layer with white text saying "Overwhelmed?" On the next slide, I show the same desk, cleaned up, with a text overlay: "5 Minutes to Calm."
-*   **Why it works:** It creates a visual narrative of transformation. The viewer doesn't just see a pretty picture; they see a path out of their current frustration.
+## Motivation Through Specificity
 
-### 2. Typography That Demands Action
+Vague promises kill motivation because the brain cannot picture the reward. Specificity fixes that.
 
-Generic fonts feel passive. To motivate, I use high-contrast typography that feels urgent but readable.
+Compare these two headlines on a pin:
+- "Make money online"
+- "Earn $200 from 5 Pinterest pins"
 
-*   **Tool:** I stick to **Montserrat Bold** for headlines and **Open Sans** for body text. They are clean, modern, and load quickly on mobile devices.
-*   **Specific Detail:** I never use more than two font weights in a single pin. The headline is large (at least 40pt for a 1000x1500px pin) and uses a contrasting color against the background. For example, a white headline on a deep navy background. This creates immediate visual hierarchy.
-*   **The Limitation:** Overusing bold fonts can make the pin look like a clickbait ad. I limit myself to one strong headline per pin. If I need more text, I use bullet points in a smaller, lighter font.
+The second one gives a target, a method, and a quantity. The viewer can hold it in their head. I keep numbers small and achievable on the pin itself — $50, $100, 3 pins, one week of work. Big numbers belong in the article the pin links to, not on the graphic.
 
-### 3. The "One Thing" Rule
+## Progress Cues
 
-Motivation dies when the cognitive load is too high. If a pin tries to sell a course, a ebook, *and* a consultation, the viewer freezes.
+People stay motivated when they can see themselves moving. On the pin, I add one small progress element:
 
-I design every pin around a single, actionable promise.
+- A numbered list ("Step 1, 2, 3")
+- A checklist with one box checked
+- A before/after line ("0 pins → 5 pins")
 
-*   **Example:** Instead of "Learn to Bake Bread," I use "How to Make Sourdough in 3 Steps."
-*   **Tool:** I use **Adobe Express** to add subtle drop shadows to the text. This makes the text pop off the background without needing a heavy border. It feels modern and professional.
-*   **Specific Number:** I aim for 7 words or fewer in the headline. If it takes more than 3 seconds to read, I cut words.
+This signals that the process is finite and completable. I avoid open-ended framing like "learn to grow" because there is no finish line to aim at.
 
-### 4. Color Psychology for Urgency and Trust
+## Color and Emotion
 
-Colors evoke emotion, but they must be consistent with the brand. I don’t just pick "pretty" colors; I pick colors that signal action.
+I do not use red for urgency on earning pins. It reads as warning, not invitation. My palette:
 
-*   **Orange/Red:** Signals urgency and excitement. I use these for "Limited Time" or "Quick Win" pins.
-*   **Blue/Green:** Signals trust and calm. I use these for educational content or step-by-step guides.
-*   **Tool:** I use **Coolors.co** to generate a 5-color palette. I then pick one dominant color (60% of the pin), one secondary color (30%), and one accent color (10%) for the call-to-action button or text.
+- **Background:** warm off-white or soft navy
+- **Accent:** one saturated color for the number or keyword (amber, teal, or coral)
+- **Text:** near-black or white depending on background
 
-### 5. The Honest Trade-Off: Time vs. Perfection
+One accent color per pin. Two competing accents and the eye does not know where to land, which slows the three-second read.
 
-The biggest trade-off in pin design is time. Creating a custom, high-converting pin takes about 15–20 minutes if you have a template. If you start from scratch, it can take an hour.
+## The Honest Trade-off
 
-I solve this by creating a "Master Template" in Canva. I set up the dimensions (1000x1500px), the safe zones for text, and the color palette. When I have a new idea, I duplicate the template and swap the image and text. This allows me to produce 5–10 high-quality pins in the time it used to take me to make one.
+Highly specific pins convert better but attract a narrower audience. A pin promising "$200 from 5 pins" will outperform "make money online" in click-through rate, yet it will not reach people who want a different method or a different amount. I accept that trade. I would rather get fewer clicks from people who actually want the thing than many clicks from people who bounce.
 
-The limitation? Your audience might start to recognize your template. To counter this, I rotate the background images and change the accent colors every 4–6 weeks. This keeps the design fresh without requiring a complete redesign.
+## My Checklist Before Publishing
 
-### Final Thought
+1. Read the headline aloud — under 8 words
+2. Cover the image and check if the text still makes sense
+3. Zoom out to 25% — is the number still visible?
+4. Check mobile preview in Pinterest's own tool
+5. Save the Canva file with the keyword in the name for later reuse
 
-Designing for motivation isn’t about making things look expensive. It’s about making the next step feel easy. When I focus on the viewer’s desire for a better outcome, the design follows naturally. Start with the problem, end with the solution, and keep the path clear.
+I keep a folder of templates by topic: earning, productivity, design. Reusing a proven layout cuts my per-pin time from 45 minutes to about 12, which matters when you are producing at volume.
+
+The pin is not the product. It is the door. Make it specific enough that the right person walks through, and plain enough that they trust what is on the other side.
