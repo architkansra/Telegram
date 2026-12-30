@@ -158,6 +158,58 @@ async def _github_trending(client) -> list[str]:
     ][:5]
 
 
+async def _github_open_source(client) -> list[str]:
+    try:
+        response = await client.get(
+            "https://api.github.com/search/repositories?q=topic:ai-tools+license:mit&sort=stars&order=desc&per_page=6",
+            headers={"Accept": "application/vnd.github+json"},
+        )
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error(
+            "radar",
+            f"source fetch fail: {type(exc).__name__}: {str(exc)[:100]}",
+            heal="agle cycle me dobara try hoga",
+        )
+        return []
+    if response.status_code != 200:
+        _source_blocked("github-open-source", response.status_code)
+        return []
+    lines = []
+    for repo in response.json().get("items", []):
+        if not isinstance(repo, dict) or repo.get("archived") or repo.get("fork") or not repo.get("license"):
+            continue
+        name = repo.get("full_name") or repo.get("name")
+        if not name:
+            continue
+        description = str(repo.get("description") or "")[:90]
+        suffix = f" — {description}" if description else ""
+        lines.append(f"open-source candidate: {name}{suffix}")
+    return lines[:5]
+
+
+async def _arxiv(client) -> list[str]:
+    try:
+        response = await client.get(
+            "https://export.arxiv.org/api/query?search_query=cat:cs.AI&start=0&max_results=5&sortBy=submittedDate&sortOrder=descending"
+        )
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error(
+            "radar",
+            f"source fetch fail: {type(exc).__name__}: {str(exc)[:100]}",
+            heal="agle cycle me dobara try hoga",
+        )
+        return []
+    if response.status_code != 200:
+        _source_blocked("arxiv", response.status_code)
+        return []
+    titles = re.findall(r"<title>(.*?)</title>", response.text, re.DOTALL)
+    return [f"arxiv: {_clean(title)}" for title in titles[1:6] if len(_clean(title)) > 10]
+
+
 async def _trendengine(client) -> list[str]:
     try:
         import trend_engine
@@ -197,6 +249,8 @@ SOURCES = [
     ("reddit", _reddit),
     ("devto", _devto),
     ("github", _github_trending),
+    ("github_open_source", _github_open_source),
+    ("arxiv", _arxiv),
     ("trendkeys", _trendengine),
     ("anything", _anything),
 ]
