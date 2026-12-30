@@ -50,11 +50,11 @@
   "last_commit": "fb7c925b6e943063dcc7550b67fd86236b6e6e4f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "shah rukh khan king movie box office",
+    "topic": "North Korea\u2019s Hackers Used American AI to Steal Faces, Files and Crypto - WSJ",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -110,7 +110,8 @@
     "passive-income-systems": 1798591918.304548,
     "five-things-i-ve-learned-about-bringing-ai-fluency-to-an-org": 1798594032.2145696,
     "anthony-davis-golden-state-warriors": 1798594196.8151126,
-    "shah-rukh-khan-king-movie-box-office": 1798594399.9885828
+    "shah-rukh-khan-king-movie-box-office": 1798594399.9885828,
+    "north-korea-s-hackers-used-american-ai-to-steal-faces-files-": 1798594515.4879827
   },
   "warmup": {
     "last_run": "2026-12-30 00:56",
