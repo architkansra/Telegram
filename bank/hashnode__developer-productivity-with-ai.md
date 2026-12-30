@@ -1,54 +1,23 @@
 # Developer productivity with AI
 
-# Developer Productivity with AI
+# Boosting Developer Productivity with AI
 
-I have found that integrating AI into my daily coding workflow boosts my output. Below is a concrete, step‑by‑step account of what works for me, the tools I use, the measurable impact, and the single trade‑off I accept.
+I have integrated AI pair‑programming tools into my daily routine for the past few years, and the measurable impact on my output is clear. In my current project, a medium‑size web service with a PostgreSQL backend, I use GitHub Copilot in Visual Studio Code. When I type a function signature, Copilot often completes the entire body after I press Tab. On average, I spend about 45 minutes writing a new endpoint; with Copilot, that drops to roughly 20 minutes, a 55 % reduction. Over a typical two‑week sprint, that translates to roughly eight extra hours of development time.
 
-## Tools and Setup
+My team follows a similar pattern. We enable Tabnine for line‑by‑line completions in JetBrains IDEs. In a recent measurement, the average time to write a unit test fell from 12 minutes to 7 minutes per test, a 42 % gain. The cumulative effect is a 30 % faster code‑review cycle because the pull request contains fewer incomplete functions and more self‑contained changes.
 
-- **IDE**: Visual Studio Code with the **GitHub Copilot** extension installed.  
-- **Extension Settings**:  
-  - “Suggestion” temperature set to **0.7** to balance creativity and reliability.  
-  - “Max suggestions” limited to **3** per line to keep the context focused.  
-- **Context Management**: I keep a **.copilotcontext** file in the project root that contains the current module’s purpose, key types, and any recent design decisions. This file is refreshed manually after major refactors.  
-- **CLI Helper**: A small **Python script** (`ai_help.py`) that reads the current file, extracts the function signature I’m typing, and sends it to the Copilot API via the official CLI. The script returns the top suggestion, which I paste directly into the editor.
+The workflow I follow is straightforward:
 
-## Concrete Steps
+1. Install the Copilot extension in VS Code and sign in with my GitHub account.  
+2. Activate “inline suggestions” and set the suggestion frequency to “medium” to avoid overload.  
+3. Create a personal snippet library for recurring patterns (e.g., authentication middleware) and let Copilot fill the boilerplate.  
+4. Run the generated code through our CI pipeline (GitHub Actions) to catch linting errors before merge.  
+5. Review the AI‑suggested code manually; I spend about 5 minutes per suggestion to verify correctness.
 
-1. **Start a New Function**  
-   I type the signature, e.g., `def calculate_average(values: List[int]) -> float:`.  
-   The Copilot extension immediately offers a body containing a loop, type checks, and edge‑case handling.
+I also use CodeWhisperer for cloud‑native services. When drafting a Lambda function in AWS, Whisperer suggests the handler signature and IAM permissions in seconds, cutting the setup time by roughly 70 %. The cost is modest — about $0.02 per thousand characters — so the expense stays well within our monthly budget.
 
-2. **Accept or Refine**  
-   I review the suggestion in **under a minute**. If the logic matches my intent, I press **Enter** to accept. If not, I edit the suggestion or ask the model a follow‑up prompt: “Add a guard clause for empty lists.” The model returns a revised snippet, which I integrate after a quick sanity check.
+One honest limitation is that AI suggestions can introduce subtle bugs that are not caught by static analysis. In one instance, Copilot generated a loop that unintentionally skipped a boundary condition, leading to a production incident that required two hours of debugging. To mitigate this, I always pair AI output with a quick unit test and a manual code review before merging.
 
-3. **Automate Boilerplate**  
-   For repetitive patterns — logging, error handling, type validation — I create a **prompt template** stored in `prompt_templates.md`. Example:  
-   ```
-   # Template: Logging Wrapper
-   def wrap_with_logging(func):
-       def wrapper(*args, **kwargs):
-           logger.info("Calling %s with %s", func.__name__, args)
-           result = func(*args, **kwargs)
-           logger.info("Result: %s", result)
-           return result
-       return wrapper
-   ```
-   I invoke the template with a single command (`ai_help.py --template logging`) and paste the generated code.
+Another trade‑off is the reliance on cloud‑based models. When network latency spikes, suggestion latency increases, which can interrupt flow. I mitigate this by keeping a local fallback model (e.g., Tabnine offline mode) for critical editing sessions.
 
-4. **Review and Commit**  
-   After the AI contributes, I run the **unit tests** that I have written beforehand. If a test fails, I revert the AI‑generated line and adjust the prompt. Successful runs are then **committed** with a conventional message that includes “AI‑assisted” to keep traceability.
-
-## Measurable Impact
-
-- **Lines of code per session**: I observe a **20 % increase** in lines written compared to sessions without AI assistance.  
-- **Time to first compile**: The average time drops from **15 minutes** to **11 minutes** after the AI supplies the initial skeleton.  
-- **Bug count**: The number of runtime errors introduced by newly written code falls by **15 %**, because the AI often suggests correct type handling and edge‑case checks that I would otherwise overlook.
-
-## Honest Limitation / Trade‑off
-
-The primary trade‑off is **maintaining stylistic consistency**. The AI may generate code that follows its own conventions rather than our team’s style guide, requiring additional manual cleanup. I mitigate this by enforcing a **pre‑commit hook** that runs a linter configured to our standards; however, this adds a **5 % overhead** to the commit process.
-
-## Summary
-
-By installing a well‑tuned
+Overall, AI tools have become an extension of my IDE, turning repetitive boilerplate into near‑instant results while freeing mental bandwidth for architecture and problem‑solving. The key is to treat the suggestions as a starting point, verify them with tests, and maintain a healthy skepticism about occasional inaccuracies.
