@@ -50,11 +50,11 @@
   "last_commit": "fb7c925b6e943063dcc7550b67fd86236b6e6e4f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "wtc final qualification scenarios india",
+    "topic": "I Evolved Prompts on Google Cloud, and a Single Reflection Did Just as Well [ai]",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -109,7 +109,8 @@
     "content-automation": 1798589182.596389,
     "google-says-hacker-stole-code-of-two-gemini-ai-models-in-dat": 1798589905.7839048,
     "women-apos-s-super-smash": 1798590182.4214616,
-    "wtc-final-qualification-scenarios-india": 1798590685.7430408
+    "wtc-final-qualification-scenarios-india": 1798590685.7430408,
+    "i-evolved-prompts-on-google-cloud-and-a-single-reflection-di": 1798590768.2660825
   },
   "warmup": {
     "last_run": "2026-12-30 00:06",
