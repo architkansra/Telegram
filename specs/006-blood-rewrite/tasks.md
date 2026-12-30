@@ -13,7 +13,7 @@ description: "Ordered tasks for the incremental Blood hybrid rewrite"
 - [x] T003 Implement proposal queue, strict callbacks, redaction, and result/retry rules
 - [x] T004 Implement scheduler, state, research, QA, warmup, publishing, content, manager, and campaign pure logic
 - [x] T005 Implement state-guard helpers, errorbox checks, posting rules, and clipping pure logic
-- [x] T006 Run `blood check`, `blood lint`, and native offline tests (58 passing)
+- [x] T006 Run `blood check`, `blood lint`, and native offline tests (60 passing)
 
 ## Phase 2: Safe hybrid completion
 
@@ -38,8 +38,10 @@ description: "Ordered tasks for the incremental Blood hybrid rewrite"
 - [x] T025 Restore source access through `gh` and review the exact v0.0.27 OpenSSL package/shim
 - [x] T026 Run upstream offline native OpenSSL mocked tests (16 passing)
 - [x] T027 Install approved OpenSSL development headers and Clang/LLD
-- [x] T028 Vendor exact v0.0.27 TLS source and verify the offline OpenSSL provide scaffold (58 passing)
+- [x] T028 Vendor exact v0.0.27 TLS source and verify the offline OpenSSL provide scaffold
 - [ ] T029 Obtain separate production approval and target-environment security review
+- [x] T030 Add and verify the mocked HTTP request/response adapter contract (60 passing)
+- [ ] T031 Implement the real HTTP transport only after separate production approval
 
 ## Convergence result
 

@@ -68,13 +68,14 @@ The safe hybrid boundary keeps existing Python live adapters for network, AI, du
 - **FR-016**: Add key-expiry classification and action thresholds without live credential access.
 - **FR-017**: Port posting new-day reset, failure/success recording, attempted keys, pointer, and last-post state without live side effects.
 - **FR-018**: Add the offline vendored `tls.openssl` scaffold with explicit FFI wiring and no `.Net` capability; production use remains separately gated.
+- **FR-019**: Add a mocked HTTP request/response adapter contract with Telegram HTTPS validation and no real transport.
 
 ## Success Criteria
 
 ### Measurable Outcomes
 
 - **SC-001**: `blood check` and `blood lint` pass.
-- **SC-002**: All current Blood tests pass with `blood test --engine native --offline` (58 tests).
+- **SC-002**: All current Blood tests pass with `blood test --engine native --offline` (60 tests).
 - **SC-003**: The existing Python regression suite passes.
 - **SC-004**: The change is delivered through the existing focused draft pull request without merging PR #68.
 

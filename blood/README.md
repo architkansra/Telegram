@@ -30,6 +30,7 @@ Implemented in `telegram_core`:
 - Key-expiry classification and action thresholds
 - Posting new-day reset, failure/success recording, attempted keys, pointer, and last-post state
 - Offline OpenSSL 3 TLS 1.3 backend scaffold with vendored v0.0.27 source and explicit FFI wiring
+- Mocked HTTP request validation and injectable transport contract
 
 Verification from this directory:
 
@@ -39,6 +40,6 @@ Verification from this directory:
 /tmp/blood-toolchain/blood test --engine native --offline
 ```
 
-Current result: **58 native tests passed** offline. The workspace vendors the exact v0.0.27 TLS/OpenSSL runtime source with an explicit FFI scaffold; upstream OpenSSL tests also passed **16/16**. No `.Net` capability, real credentials, live publishing, or production connectivity is used. Python live adapters are preserved; full JSON/JSONL merge and Git sync, live HTTP/AI adapters, real executors, media pipelines, workflows, and SHA fingerprinting remain pending review/migration.
+Current result: **60 native tests passed** offline. The workspace vendors the exact v0.0.27 TLS/OpenSSL runtime source with an explicit FFI scaffold; upstream OpenSSL tests also passed **16/16**. No `.Net` capability, real credentials, live publishing, or production connectivity is used. Python live adapters are preserved; full JSON/JSONL merge and Git sync, live HTTP/AI adapters, real executors, media pipelines, workflows, and SHA fingerprinting remain pending review/migration.
 
 The recommended adapter ownership, security gates, and completion criteria are documented in `specs/006-blood-rewrite/adapter-security-plan.md`. The read-only Blood live adapter security findings are in `specs/006-blood-rewrite/blood-live-adapter-review.md`. The OpenSSL/FFI review, vendored provenance, and production gate are in `specs/006-blood-rewrite/openssl-ffi-checklist.md` and `blood/vendor/README.md`.

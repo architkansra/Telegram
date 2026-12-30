@@ -65,5 +65,6 @@ blood/
     ├── expiry.blood
     ├── posting_state.blood
     ├── tls_adapter.blood
+    ├── http_adapter.blood
     └── vendor/
 ```

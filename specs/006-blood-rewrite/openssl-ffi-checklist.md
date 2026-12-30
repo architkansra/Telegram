@@ -32,6 +32,7 @@
 - Upstream offline native OpenSSL suite: **16/16 passed**.
 - Telegram offline native suite: **58/58 passed**, including the new offline OpenSSL `provide` scaffold test.
 - The Telegram workspace has no `.Net` capability and no live endpoint.
+- A mocked HTTP request/response adapter contract is verified; no real HTTP transport is wired.
 
 ## Current State
 

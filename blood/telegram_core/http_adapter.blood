@@ -1,0 +1,63 @@
+namespace telegram_core
+
+pub struct HttpRequest {
+    method: str,
+    url: str,
+    body: Vec<u8>,
+}
+
+pub struct HttpResponse {
+    status: u16,
+    body: Vec<u8>,
+}
+
+@derive(Copy)
+pub struct MockTransport {
+    status: u16,
+    calls: u64,
+}
+
+pub fn MockTransport.new(status: u16) -> MockTransport {
+    MockTransport { status, calls: 0 }
+}
+
+pub fn http_request_valid(request: HttpRequest) -> bool {
+    let method_ok = request.method == "GET" || request.method == "POST"
+    let telegram_https = request.url.starts_with("https://api.telegram.org/")
+    let clean_url = !request.url.contains("@")
+        && !request.url.contains(" ")
+        && !request.url.contains("\t")
+        && !request.url.contains("\n")
+        && !request.url.contains("\r")
+    method_ok && telegram_https && clean_url && request.body.len() <= 1048576
+}
+
+pub fn mock_send(mut transport: MockTransport, request: HttpRequest) -> HttpResponse {
+    if !http_request_valid(request) {
+        return HttpResponse { status: 400, body: [] }
+    }
+    transport.calls = transport.calls + 1
+    HttpResponse { status: transport.status, body: [] }
+}
+
+test "mock HTTP adapter returns configured responses for valid Telegram requests" {
+    let transport = MockTransport.new(200)
+    let response = mock_send(mut transport, HttpRequest {
+        method: "POST",
+        url: "https://api.telegram.org/sendMessage",
+        body: [],
+    })
+    assert response.status == 200
+    assert transport.calls == 1
+}
+
+test "mock HTTP adapter rejects unsafe requests without calling transport" {
+    let transport = MockTransport.new(200)
+    let response = mock_send(mut transport, HttpRequest {
+        method: "GET",
+        url: "http://api.telegram.org/getMe",
+        body: [],
+    })
+    assert response.status == 400
+    assert transport.calls == 0
+}
