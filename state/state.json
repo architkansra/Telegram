@@ -128,10 +128,10 @@
     "india-vs-south-africa": 1798663841.1072009
   },
   "warmup": {
-    "last_run": "2026-12-30 20:04",
-    "spent": 3,
-    "queue_posts": 3,
-    "bank_posts": 0
+    "last_run": "2026-12-30 20:55",
+    "spent": 18,
+    "queue_posts": 8,
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
