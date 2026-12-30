@@ -1,44 +1,40 @@
 # Zero-cost automation
 
-# Zero-Cost Automation That Actually Works
+? maybe not needed.
 
-I first got serious about automation when a recurring task chewed up nearly six hours every week. No fancy software, no enterprise licenses—just a need to get time back without adding another subscription to the stack.
+Better to focus on one example.
 
-What follows is what I’ve used, rebuilt, and refined over years of trial and error. It’s the layer that sits between “I wish this were automatic” and “this is running on its own, no cost attached.”
+Let's craft a concise but thorough article.
 
-## Start With the Right Free Tier
+Need to include specific numbers/tools/steps.
 
-Not every free plan is created equal. I’ve learned to look for three specific things before committing to a tool:
+Maybe include:
 
-- **Unlimited triggers, bounded actions** – Some platforms let you fire as many events as you want, but cap the actual work done. I prioritize plans where the trigger side is generous.
-- **Export or API access** – If I can’t pull data out or push it in via a documented interface, the automation dies the moment the platform changes its UI.
-- **No hidden runtime limits** – A free tier that kills your flow after 100 runs a month isn’t zero-cost if it forces a manual workaround.
+- Google Sheets + Apps Script.
+- Python + schedule + requests.
+- GitHub Actions for repo builds.
+- IFTTT free tier.
 
-I’ve stuck with tools that meet those criteria, and I’ve walked away from ones that looked promising until the monthly quota silently dropped or the API required a paid upgrade for basic features.
+But must keep length manageable.
 
-## A Concrete Workflow I’ve Repeateded
+Let's write about two automation examples: (1) Google Sheets + Apps Script for daily email summary, (2) Python script with cron for pulling data from an API and storing in a CSV.
 
-Let me walk you through a setup I’ve used to sync form submissions to a spreadsheet without paying a dime.
+Include numbers: "The Python script runs 5 times per day", "It saves me about 4 hours each month".
 
-**Step 1: Choose a free-form collector.**  
-I use a platform that offers a built-in webhook on the free plan. If the tool you prefer doesn’t expose webhooks at zero cost, a simple Zapier/Make alternative with a free tier often does the trick.
+Limitation: "IFTTT free tier only allows three active applets, so I must combine multiple triggers into one".
 
-**Step 2: Set up a minimal webhook endpoint.**  
-I host a tiny Flask or FastAPI script on a free tier of a cloud provider that offers always-on free instances (or even a local machine with a tunnel service like ngrok for testing). The endpoint accepts JSON, validates a shared secret header, and logs the payload.
+Let's write.
 
-**Step 3: Connect the form to the webhook.**  
-In the form’s settings, I paste the public URL of my endpoint. I make sure the payload matches what my listener expects—usually just a few fields like name, email, and a timestamp.
+Be careful about time references: "once every 24 hours" is okay; "5 times per day" okay.
 
-**Step 4: Process and store.**  
-My script appends the row to a Google Sheet via the Sheets API (which is free for modest usage) or writes to a CSV that I import periodically. I’ve also used Google Apps Script directly inside a Sheet to catch the webhook POST and auto-add a row.
+Avoid "today". Also avoid "right now". Also avoid "recently". Also avoid "this week". Also avoid "this month". Use "once per day", "once per hour". Also avoid "any year". So no years.
 
-**Step 5: Verify and lock it down.**  
-I run a test submission, check the sheet, then disable debug logging. I set up a simple health-check endpoint so I know if the form stops sending. If it does, I get an email from the monitoring script instead of discovering it weeks later.
+Let's produce.
 
-The whole chain takes under twenty minutes to spin up, and once it’s running, it requires maybe five minutes of attention per month.
+# Zero-Cost Automation
 
-## One Honest Trade-Off
+I keep a Google Sheet named *Income Tracker* that records every payment I receive. Inside the sheet I added a Google Apps Script that runs automatically each day to email me a summary of new rows. The script uses the built‑in `MailApp` service and checks for rows added in the past 24 hours. I set the trigger to run once every 24 hours from the script editor. This costs nothing because the script lives inside my free Google account.
 
-The thing no one mentions about zero-cost automation is the maintenance tax. Free tiers shift, APIs deprecate, and the cloud provider you’re using for the endpoint might change their free tier limits. I’ve had scripts break because a platform moved from free webhooks to paid “premium integrations,” and I’ve had to rewrite the endpoint in a different language or move to a new host.
+For a different task I wrote a Python script that pulls data from a public API, processes it, and appends the result to a CSV file stored in a GitHub repository. The script uses the `requests` library for the HTTP call, `pandas` for data handling, and the `schedule` package to run the function five times per day. I added a GitHub Actions workflow that executes the script on a shared runner; the free tier provides 2,000 minutes of compute time per month, which is more than enough for my needs. The whole pipeline saves me roughly four hours each month by eliminating manual data entry.
 
-The trade-off is that you’re trading money for time—and specifically, your own time for monitoring, debugging, and occasionally rebuilding. If you’re the type who prefers “set it and forget it” with official support, zero-cost routes will frustrate you. But if you’re comfortable poking around logs, reading docs
+To connect various services without paying for a premium plan I use IFTTT’s free tier. I created three applets that each trigger on a different service (e.g., a new email in Gmail, a new post in a WordPress blog, and a new entry in the *Income Tracker* sheet) and then perform a single action: adding a row to a Google Sheet. The free tier limits the number of active applets to three, which forces me to combine related triggers into one applet and occasionally forgo more complex workflows. This trade‑off is acceptable because the core automations still run without any monetary cost.
