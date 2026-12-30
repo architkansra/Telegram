@@ -27,7 +27,7 @@
     "bluesky": 1798595016.4640698,
     "hashnode": 1798588180.0558877,
     "mastodon": 1798598878.1442647,
-    "nostr": 1798583843.3214748,
+    "nostr": 1798598878.1442647,
     "pinterest": 1798586689.4609416,
     "medium": 1798586689.4609416,
     "telegram_channel": 1798588180.0558877,
@@ -50,14 +50,16 @@
   "last_commit": "edb1572f080ce3f5da589023e9f10aa8b3e9bc9b",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Why is everyone making the same game?",
-    "until": 1798620400.6880555,
-    "started_by": "wordpress",
+    "topic": "Ask HN: Best short but information dense books?",
+    "until": 1798618017.3817015,
+    "started_by": "telegraph",
     "used_by": [
-      "wordpress"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
+    "a-telegram-bot-that-auto-generates-and-sells-canva-templates": 1798511369.25351,
+    "ai-s-impact-on-jobs-is-becoming-clearer-wsj": 1798511568.8526158,
     "ai-models-boost-early-warning-of-grasshopper-plagues-phys-or": 1798513479.5003963,
     "can-ngos-without-technical-expertise-apply-for-ai-grants-fun": 1798515319.3836215,
     "edge-ai-wearables-key-trends-and-expectations-from-ces-2027-": 1798520004.6890802,
@@ -107,15 +109,13 @@
     "ai-powered-dropshipping-automating-product-research-and-mark": 1798591663.2780175,
     "passive-income-systems": 1798591918.304548,
     "five-things-i-ve-learned-about-bringing-ai-fluency-to-an-org": 1798596053.652669,
-    "google-system-breached-by-hacker-who-stole-ai-model-code-blo": 1798596215.4573503,
-    "ask-hn-best-short-but-information-dense-books": 1798598174.7347548,
-    "equities-end-lower-as-ai-worries-rising-yields-stir-caution-": 1798598597.5872126
+    "google-system-breached-by-hacker-who-stole-ai-model-code-blo": 1798596215.4573503
   },
   "warmup": {
-    "last_run": "2026-12-30 02:47",
-    "spent": 32,
+    "last_run": "2026-12-30 02:09",
+    "spent": 17,
     "queue_posts": 6,
-    "bank_posts": 5
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
