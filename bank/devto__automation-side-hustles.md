@@ -1,91 +1,76 @@
 # Automation side hustles
 
-# How I Built Three Automation Side Hustles That Pay My Mortgage
+# I Built 7 Automation Side Hustles. Only 3 Paid Real Money.
 
-I didn't set out to build a portfolio of automation income streams. I started with a single Python script that saved me four hours a week at my day job, and the rest compounded from there.
+Last year I started treating automation as a product instead of a skill. The difference sounds small, but it changed what I built, who I sold to, and how much I earned. This is a field report on what actually worked, what quietly failed, and the one mistake I repeated four times before noticing.
 
-## The First One: Lead Enrichment for Agencies
+## What I mean by "automation side hustle"
 
-**What it does:** Takes a CSV of company domains, returns verified decision-maker emails, LinkedIn profiles, and company revenue data.
+Not "I automated my own life." That saves time but earns nothing. A real automation side hustle sells a finished system to someone else, or sells access to a system you run for them. The buyer pays for the outcome — leads captured, hours saved, errors avoided — not for the workflow diagram.
 
-**Stack:** Python, Apollo API, Hunter.io, Clearbit enrichment, hosted on Railway ($5/month).
+The three that paid: a lead-routing system for a real estate team, a reporting bot for an e-commerce brand, and a templated onboarding flow I sold as a productized service. The four that didn't: a generic "Zapier consultant" listing, a Twitter automation tool, a resume-optimization bot, and an invoice-chasing workflow I gave away too cheaply.
 
-**Revenue path:** Started charging $297/month for 5,000 lookups. Three agencies signed up in month two. Now at $1,800 MRR with five clients.
+## Hustle 1: Lead routing for a real estate team (paid $1,400)
 
-**The real work:** Not the code. The code is 200 lines. The work is handling bounce rates, API rate limits, and the client who uploads 50,000 rows at once and wonders why it times out. I added a queue worker with Redis and a simple dashboard so they can track progress. That dashboard took a weekend and cut support emails by 80%.
+A 12-agent team was losing leads because inquiries from their website, Facebook, and Zillow landed in three different inboxes. Response time averaged 4 hours.
 
-**Numbers that matter:**
-- Cost per 1,000 enrichments: $0.42 (Apollo + Hunter blended)
-- Client churn: 12% annually
-- Time to maintain: 2 hours/month
+I built a Make.com flow that normalized incoming leads into a single Airtable base, scored them by source and budget keywords, and assigned them round-robin to agents with availability flagged in a calendar sync. Each agent got a Slack ping with a 5-minute response timer.
 
-## The Second: Etsy Listing Generator for Print-on-Demand Sellers
+Build time: 11 hours. Charge: $1,400 flat plus $75/month maintenance. The maintenance is the real income — it's been 14 months.
 
-**What it does:** Sellers upload a design + target keywords. The system generates 50 SEO-optimized listings with titles, tags, descriptions, and mockup images across multiple POD platforms.
+The lesson: I didn't sell "automation." I sold "every lead answered in 5 minutes." The tool stack was invisible to the buyer.
 
-**Stack:** Node.js, OpenAI GPT-4o for copy, Printful/Printify APIs, Cloudinary for image composition, Stripe for billing, hosted on Fly.io.
+## Hustle 2: Reporting bot for e-commerce (paid $600/month)
 
-**Revenue path:** $47/month for 200 listings. 87 active subscribers. $4,089 MRR.
+A Shopify brand spent 6 hours every Monday pulling ad spend from Meta, Google, and TikTok into a spreadsheet, then emailing it to leadership.
 
-**The trap I fell into:** I originally charged per listing ($0.25 each). Sellers with 500 designs loved it. Sellers with 5 designs hated it. Switched to tiered subscriptions. Revenue doubled in 60 days.
+I built a scheduled n8n workflow that pulls each platform's API, normalizes currency and date formats, writes to Google Sheets, and emails a PDF summary. Total runtime: 4 minutes.
 
-**The limitation nobody talks about:** Etsy's API rate limits are brutal. 10 requests/second per app, shared across all users. I built a distributed queue with exponential backoff and a priority lane for paying customers. Still hits the ceiling during Q4. I lose ~3% of potential listings in November-December. That's the trade-off: either build for peak and overpay 11 months a year, or accept seasonal degradation.
+Charge: $600/month. I spend about 20 minutes a month on it when an API changes. The client renewed for 11 months straight before I finally documented the handoff so they could self-host.
 
-## The Third: Invoice Reconciliation for Freelance Devs
+The honest limitation: I underpriced the first version at $300/month. The renewal conversation to $600 was awkward. Price the maintenance window into the original quote, not as an afterthought.
 
-**What it does:** Connects to Upwork, Toggl, and Stripe. Matches hours logged to invoices sent to payments received. Flags discrepancies automatically.
+## Hustle 3: Productized onboarding flow (paid $297 × 127 sales)
 
-**Stack:** Go, PostgreSQL, OAuth flows for three platforms, hosted on a $12 DigitalOcean droplet.
+I packaged a client onboarding system — intake form, contract generation, welcome email sequence, task creation in Notion — into a buyable template. Sold through Gumroad with a 20-minute Loom walkthrough.
 
-**Revenue path:** One-time $197 license. 234 sales in 18 months. No recurring revenue, but zero churn and near-zero support.
+Total build time: 22 hours. Sales: 127 units over 8 months. Revenue: roughly $37,000 gross. Support load: about 3 emails a week, mostly "the Make.com connection expired."
 
-**Why I built it this way:** I didn't want another subscription to manage. Freelancers hate subscriptions. They'll pay once for a tool that saves them tax-season panic.
+This one worked because the buyer persona was specific: solo consultants and small agencies. Not "anyone who wants to save time." Specificity made the copy convert.
 
-**The honest trade-off:** No recurring revenue means I have to keep selling. SEO brings ~15 sales/month organically. If I stop writing blog posts about freelance finances, sales drop to 3/month within 60 days. I've accepted this as marketing overhead: 4 hours/month writing = $3,000 revenue.
+## What failed and why
 
----
+**Generic Zapier consultant listing.** I posted on Upwork offering "Zapier automations, $50/hour." Got 4 inquiries in 3 months, all asking me to fix broken zaps they'd built themselves. Low-margin rescue work. No.
 
-## What I'd Do Differently
+**Twitter automation tool.** I built a scheduler with auto-DM follow-ups. The platform's anti-spam rules tightened mid-build. I spent 3 weeks on a product the terms of service made risky to sell. Lesson: never build on a platform you don't control the rules of.
 
-**Don't build for imaginary scale.** My first version of the lead enrichment tool used Kubernetes "because it's best practice." Ran me $180/month for three clients. Moved to Railway, cut costs 97%, zero downtime in 14 months.
+**Resume-optimization bot.** Clever technically — parsed resumes, scored against job descriptions, suggested rewrites. Nobody paid. The problem: the people who needed it most had no budget, and the people with budget hired humans. Market mismatch, not a build problem.
 
-**Charge more, sooner.** The Etsy tool launched at $19/month. Raised to $47. Zero cancellations. I left $2,400/year on the table for six months because I was afraid of "pricing out beginners." Beginners don't pay for automation tools. Professionals do.
+**Invoice-chasing workflow.** This one actually worked for the client. I charged $90. That was the mistake. A system that recovers $40,000 in late invoices is worth $2,000, not $90. I anchored to "hours of work" instead of "dollars of impact."
 
-**Document the API quirks in a Notion page, not your head.** Hunter.io changes their response format every 8-10 months. Apollo deprecates endpoints with 30 days notice. When (not if) something breaks, you'll be debugging at 11 PM. Write the runbook now.
+## The repeatable playbook
 
----
+1. Find a business doing a manual process more than twice a week. Ask: "What did you do by hand on Monday?"
+2. Build the ugly version first. No error handling, no UI. Ship to one client free in exchange for a testimonial.
+3. Convert to a paid product only after three clients ask for the same thing.
+4. Price on impact, not hours. A 2-minute automation that saves 20 hours a week is worth thousands.
+5. Sell maintenance. The first build is a loss leader; the monthly retainer is the business.
 
-## The Stack That Actually Matters
+## One honest limitation
 
-| Component | Tool | Monthly Cost |
-|-----------|------|--------------|
-| Hosting | Railway / Fly.io / DO | $17 |
-| Databases | PostgreSQL (managed) | $15 |
-| Queues | Redis (Upstash) | $0-5 |
-| Monitoring | UptimeRobot + Sentry free tier | $0 |
-| Email | Resend | $0-20 |
-| Payments | Stripe | 2.9% + 30¢ |
+Automation side hustles scale poorly past roughly $8,000/month solo. Every system you run is a liability — APIs break, credentials expire, clients churn. I hit that ceiling around month 10 and had to choose between hiring help or capping growth. I chose to cap, which means my "side hustle" is intentionally not a company. If you want a business, plan for a support hire from day one. If you want income, keep the scope tight and say no to custom work that doesn't become a template.
 
-Total infrastructure: ~$60/month across all three products.
+## Tools I actually use
 
----
+- **Make.com** for client-facing builds (easier handoff than n8n for non-technical buyers)
+- **n8n** for anything I self-host
+- **Airtable** as the database layer
+- **Gumroad** for template sales
+- **Loom** for documentation I'd otherwise have to write
+- **Calendly** for scoping calls, which I run as 20-minute paid audits at $50
 
-## One Question Before You Start
+That $50 audit filters out tire-kickers and funds my coffee budget. It's the single highest-ROI change I made.
 
-**Can you sell it manually first?**
+## If you're starting this week
 
-I don't mean "validate with a landing page." I mean: can you find three people, show them a Google Sheet version of the output, and get them to Venmo you $100 for a month of access?
-
-If no, the automation doesn't matter. You have a product problem, not a technical one.
-
-I learned this after building a Shopify inventory sync tool that zero store owners wanted. Two months of Go code, deleted in an afternoon. The Google Sheet prototype would have taken four hours.
-
----
-
-## Current Status
-
-Three products. $7,500 MRR combined. ~10 hours/month maintenance. One part-time contractor for support ($800/month).
-
-The mortgage is covered. The day job is optional.
-
-But I still write the blog posts. Because when the SEO traffic dips, so does the one-time license revenue. That's the trade-off I chose. Yours will be different.
+Pick one industry. Real estate, e-commerce, agencies, legal, healthcare — pick one and learn its boring processes. Don't build anything until you've watched someone do the task by hand at least twice. The automation is the easy part. Knowing which process to automate is the actual skill.
