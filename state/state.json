@@ -33,7 +33,7 @@
     "telegram_channel": 1798607281.2197168,
     "affiliate_deals": 1798607281.2197168,
     "telegraph": 1798624953.965157,
-    "stars_paid_media": 1798601704.196905,
+    "stars_paid_media": 1798624953.965157,
     "wordpress": 1798615865.0909455,
     "buttondown": 1798615865.0909455,
     "star_subscriptions": 1798603412.321885,
@@ -47,18 +47,19 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798571533.8341064
   },
-  "last_commit": "27fbe79eddd603c53a2c32fb3e60e88fea9efc0e",
+  "last_commit": "3182c086f1404e5ca924316c367236b41936a38a",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "EXCLUSIVE: India asks banks to simulate cyberattacks as AI-powered threats mount, sources say - Reuters",
-    "until": 1798646050.524627,
-    "started_by": "telegraph",
+    "topic": "Google says cutting-edge AI code stolen in Christmas hack - BBC",
+    "until": 1798635631.0669715,
+    "started_by": "hashnode",
     "used_by": [
-      "telegraph",
-      "stars_paid_media"
+      "hashnode",
+      "devto"
     ]
   },
   "topic_blocklist": {
+    "l-t-s-vyoma-ai-launches-nvidia-backed-ltn-compute-plans-giga": 1798537956.0108874,
     "2026-review-bharat-goes-shopping-for-more-ai-plays-wingman-e": 1798548490.0867572,
     "ai-energy-and-trade-the-three-forces-that-will-shape-india-s": 1798556945.210787,
     "semiconductor-and-ai-revolution-press-information-bureau": 1798559145.9017904,
@@ -107,9 +108,7 @@
     "google-says-hackers-stole-code-from-gemini-ai-models-al-jaze": 1798617331.4892604,
     "ai-allegations-against-award-winning-australian-writer-promp": 1798617814.9162757,
     "lok-sabha-8th-cpc-pension": 1798619055.0295107,
-    "shah-rukh-khan-king-box-office": 1798619779.654149,
-    "google-says-cutting-edge-ai-code-stolen-in-christmas-hack-bb": 1798624434.4867449,
-    "global-ai-impact-commons-stories-crane-ai-labs-orfonline-org": 1798624450.520756
+    "shah-rukh-khan-king-box-office": 1798619779.654149
   },
   "warmup": {
     "last_run": "2026-12-30 09:46",
@@ -394,7 +393,7 @@
       "teepublic": "2026-12-30T04:03:45Z"
     }
   },
-  "heartbeat": 1798624012.8871388,
+  "heartbeat": 1798621399.9029078,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798508342.122836,
@@ -404,7 +403,7 @@
     "affiliate_deals": 1798295375.2897444,
     "devto": 1798416692.7976503,
     "mastodon": 1798536921.4552276,
-    "telegraph": 1798624777.3698626,
-    "stars_paid_media": 1798625197.416054
+    "telegraph": 1798578158.181861,
+    "stars_paid_media": 1798600734.1612313
   }
 }
