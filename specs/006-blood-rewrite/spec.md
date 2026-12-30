@@ -1,4 +1,4 @@
-# Feature Specification: Blood core rewrite
+# Feature Specification: Blood hybrid rewrite
 
 **Feature Branch**: `vibe/blood-rewrite-88dab2`
 
@@ -6,7 +6,7 @@
 
 **Status**: In progress
 
-**Input**: User description: Recode the existing Telegram project using the installed `anomalyco/blood` skill and Blood language.
+**Input**: User description: Recode the existing Telegram project using the installed `anomalyco/blood` skill and Blood language, using a safe hybrid boundary for live adapters.
 
 ## User Scenarios & Testing
 
@@ -36,9 +36,15 @@ Execution results must classify as posted, failed, or draft, and quota/rate-limi
 
 ### User Story 5 - Pipeline rules are ported without live side effects (Priority: P1)
 
-Scheduler, state counters, research ranking, QA gates, warmup limits, publishing decisions, content bank rules, manager classification, and campaign rules must be available as offline-tested Blood logic.
+Scheduler, state counters, research ranking, QA gates, warmup limits, publishing decisions, content bank rules, manager classification, campaign rules, state-guard helpers, errorbox checks, posting rules, and clipping rules must be available as offline-tested Blood logic.
 
 **Independent Test**: Run the pure Blood module tests with dummy data.
+
+### User Story 6 - Live adapters remain safe and explicit (Priority: P1)
+
+The safe hybrid boundary keeps existing Python live adapters for network, AI, durable Git/state synchronization, publishing, media, and workflows. Blood does not claim production connectivity or replace those adapters without reviewed security and parity tests.
+
+**Independent Test**: Run the existing Python regression suite and inspect the adapter boundary documentation.
 
 ## Requirements
 
@@ -50,19 +56,21 @@ Scheduler, state counters, research ranking, QA gates, warmup limits, publishing
 - **FR-004**: Implement result classification and bounded retry decisions.
 - **FR-005**: Preserve the existing Python implementation during this incremental rewrite.
 - **FR-006**: Add no external Blood packages, FFI, callbacks, or persistent toolchain changes.
-- **FR-007**: Port the pure scheduler, state, research, QA, warmup, publishing, content, manager, and campaign rules.
+- **FR-007**: Port the pure scheduler, state, research, QA, warmup, publishing, content, manager, campaign, state-guard, errorbox, posting, and clipping rules.
 - **FR-008**: Do not claim network, AI, durable persistence, executor, clipping, or workflow parity until those adapters are implemented and verified.
+- **FR-009**: Keep full JSON/JSONL merge, Git synchronization, and live network adapters in the reviewed Python hybrid layer until a safe Blood replacement exists.
 
 ## Success Criteria
 
 ### Measurable Outcomes
 
 - **SC-001**: `blood check` and `blood lint` pass.
-- **SC-002**: All current Blood tests pass with `blood test --engine vm` (32 tests).
-- **SC-003**: The change is delivered through the existing focused draft pull request without merging PR #68.
+- **SC-002**: All current Blood tests pass with `blood test --engine vm` (41 tests).
+- **SC-003**: The existing Python regression suite passes.
+- **SC-004**: The change is delivered through the existing focused draft pull request without merging PR #68.
 
 ## Assumptions
 
-- The full Python-to-Blood migration is incremental; this feature records verified pure logic, not a claim of complete migration.
+- The full Python-to-Blood migration is incremental; this feature records verified pure logic and a safe hybrid adapter boundary, not a claim of complete live migration.
 - Offline tests use dummy data and no real Telegram or publishing credentials.
 - Cryptographic fingerprinting remains pending security review.

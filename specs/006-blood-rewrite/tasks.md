@@ -1,27 +1,27 @@
 ---
-description: "Ordered tasks for the incremental Blood rewrite"
+description: "Ordered tasks for the incremental Blood hybrid rewrite"
 ---
 
-# Tasks: Blood rewrite
+# Tasks: Blood hybrid rewrite
 
 **Input**: `spec.md` and `plan.md`
 
-## Phase 1: Verified core and pure pipeline
+## Phase 1: Verified pure core and pipeline
 
 - [x] T001 Create the Blood workspace and `telegram_core` package
 - [x] T002 Implement Telegram command parsing and malformed-input handling
 - [x] T003 Implement proposal queue, strict callbacks, redaction, and result/retry rules
-- [x] T004 Implement scheduler, state counters, research, QA, warmup, publishing, content, manager, and campaign pure logic
-- [x] T005 Run `blood check`, `blood lint`, and VM tests (32 passing)
+- [x] T004 Implement scheduler, state, research, QA, warmup, publishing, content, manager, and campaign pure logic
+- [x] T005 Implement state-guard helpers, errorbox checks, posting rules, and clipping pure logic
+- [x] T006 Run `blood check`, `blood lint`, and VM tests (41 passing)
 
-## Phase 2: Remaining migration
+## Phase 2: Safe hybrid completion
 
-- [ ] T006 Port durable state persistence and `state_guard` validation
-- [ ] T007 Port Telegram network transport and AI/research provider adapters
-- [ ] T008 Port publishing executors and clipping/media pipelines
-- [ ] T009 Run Python regression tests and Blood tests together before removing any Python implementation
+- [ ] T007 Keep and verify full JSON/JSONL merge and Git synchronization in the reviewed Python adapter layer
+- [ ] T008 Keep and verify Telegram network, AI, publishing, and media adapters in the Python hybrid layer
+- [ ] T009 Run Python regression tests and Blood tests together before replacing any Python implementation
 - [ ] T010 Review the complete diff and update the existing draft pull request
 
 ## Convergence result
 
-The verified pure core and pipeline layer are complete. The full project migration remains in progress; no Python implementation has been removed, no live publishing or merging has been performed, and network/AI/durable-state/executor/workflow parity is still pending.
+The verified pure core, pipeline layer, and safe hybrid boundary are complete. Full live migration remains incremental: no Python implementation has been removed, no production connectivity or live publishing is claimed, and reviewed adapter parity remains pending.

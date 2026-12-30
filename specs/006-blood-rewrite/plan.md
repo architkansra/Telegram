@@ -1,18 +1,24 @@
-# Implementation Plan: Blood core rewrite
+# Implementation Plan: Blood hybrid rewrite
 
 **Branch**: `vibe/blood-rewrite-88dab2` | **Date**: 2026-12-30 | **Spec**: [spec.md](./spec.md)
 
 ## Summary
 
-Build an incremental pure-Blood rewrite covering Telegram control flow and the pure pipeline rules, while preserving Python until each replacement has parity tests.
+Build an incremental pure-Blood rewrite covering Telegram control flow and pure pipeline rules, with a safe hybrid boundary that preserves the existing Python live adapters.
 
 ## Technical Context
 
-**Language/Version**: Blood 0.0.27
+**Language/Version**: Blood 0.0.27 for pure logic; existing Python 3.12 adapters for live integrations
 
-**Primary Dependencies**: Blood standard library only; no new packages or FFI
+**Primary Dependencies**: Blood standard library only for new Blood code; no new Blood packages or FFI
 
-**Testing**: `blood check`, `blood lint`, and `blood test --engine vm` from `blood/`, plus the existing offline Python suite where relevant
+**Testing**: `blood check`, `blood lint`, and `blood test --engine vm` from `blood/`, plus `python3 -m unittest discover -s tests`
+
+## Hybrid Boundary
+
+- Blood modules own deterministic parsing, validation helpers, scheduling, state transitions, QA, and decision rules.
+- Existing Python modules remain responsible for Telegram HTTPS, AI providers, durable JSON/Git synchronization, real publishing executors, media processing, and workflows.
+- No production connectivity is claimed from offline tests. A Blood replacement for a live adapter requires security review and parity tests first.
 
 ## Constitution Check
 
@@ -44,5 +50,9 @@ blood/
     ├── publishing.blood
     ├── content.blood
     ├── manager.blood
-    └── campaign.blood
+    ├── campaign.blood
+    ├── state_guard.blood
+    ├── errorbox.blood
+    ├── posting.blood
+    └── clip.blood
 ```

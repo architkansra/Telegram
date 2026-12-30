@@ -1,0 +1,97 @@
+namespace telegram_core
+
+pub struct Campaign {
+    id: str,
+    brand: str,
+    availability: str,
+}
+
+pub fn campaign_key(campaign: Campaign) -> str {
+    if !campaign.id.is_empty() {
+        std.text.ascii_lower_str(campaign.id)
+    } else if !campaign.brand.is_empty() {
+        std.text.ascii_lower_str(campaign.brand)
+    } else {
+        "?"
+    }
+}
+
+pub fn campaign_available(campaign: Campaign) -> bool {
+    let value = std.text.ascii_lower_str(campaign.availability)
+    !value.is_empty() && value != "paused" && value != "unavailable"
+        && value != "inactive" && value != "disabled" && value != "rejected"
+        || value.is_empty()
+}
+
+pub fn already_posted(posted: Vec<str>, campaign: Campaign) -> bool {
+    posted.contains(campaign_key(campaign)) || posted.contains(std.text.ascii_lower_str(campaign.brand))
+}
+
+pub fn failed_campaign(failed: Vec<str>, campaign: Campaign) -> bool {
+    failed.contains(campaign_key(campaign)) || failed.contains(std.text.ascii_lower_str(campaign.brand))
+}
+
+pub fn next_campaign_index(queue: Vec<Campaign>, posted: Vec<str>, failed: Vec<str>, pointer: u64) -> Option<u64> {
+    if queue.len() == 0 {
+        return .None
+    }
+    let start = pointer % queue.len()
+    for offset in 0..queue.len() {
+        let index = (start + offset) % queue.len()
+        let campaign = queue.get_cloned(index) ?? Campaign { id: "", brand: "", availability: "" }
+        if !already_posted(posted, campaign) && !failed_campaign(failed, campaign) {
+            return .Some(index)
+        }
+    }
+    .None
+}
+
+pub fn gap_elapsed(last_post_at: Option<f64>, now: f64) -> bool {
+    if last_post_at is .Some(previous) {
+        now >= previous + 5400.0
+    } else {
+        true
+    }
+}
+
+pub fn round_ready_ratio(ready: Vec<bool>) -> f64 {
+    loop (i: u64 = 0, count: u64 = 0) {
+        if i >= ready.len() {
+            if ready.len() == 0 {
+                break 0.0
+            } else {
+                break count.to_f64() / ready.len().to_f64()
+            }
+        }
+        if ready.get_cloned(i) ?? false {
+            continue(i + 1, count + 1)
+        } else {
+            continue(i + 1, count)
+        }
+    }
+}
+
+test "posting availability and campaign keys" {
+    let campaign = Campaign { id: "Camp-1", brand: "Brand", availability: "available" }
+    assert campaign_key(campaign) == "camp-1"
+    assert campaign_available(campaign)
+    assert !campaign_available(Campaign { id: "", brand: "Brand", availability: "paused" })
+    assert campaign_available(Campaign { id: "", brand: "Brand", availability: "" })
+    assert already_posted(["camp-1"], campaign)
+    assert failed_campaign(["brand"], campaign)
+}
+
+test "posting gap and round robin rules" {
+    assert gap_elapsed(.None, 100.0)
+    assert !gap_elapsed(.Some(1000.0), 6399.0)
+    assert gap_elapsed(.Some(1000.0), 6400.0)
+    let queue: Vec<Campaign> = [
+        Campaign { id: "first", brand: "One", availability: "available" },
+        Campaign { id: "second", brand: "Two", availability: "available" },
+    ]
+    assert next_campaign_index(queue, ["first"], [], 0) == .Some(1)
+    assert next_campaign_index(queue, ["first", "second"], [], 0).is_none()
+    let ratio = round_ready_ratio([true, false, true])
+    assert ratio > 0.66 && ratio < 0.67
+    assert round_ready_ratio([]) == 0.0
+}

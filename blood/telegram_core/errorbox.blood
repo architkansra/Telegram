@@ -1,0 +1,99 @@
+namespace telegram_core
+
+pub fn brain_fail_allowed(last: f64, now: f64) -> bool {
+    now - last >= 600.0
+}
+
+pub fn missed_work(last: f64, interval: f64, now: f64) -> bool {
+    if interval <= 0.0 {
+        false
+    } else if last == 0.0 {
+        true
+    } else {
+        now - last > interval * 1.5
+    }
+}
+
+pub fn overdue_reset_needed(last: f64, interval: f64, now: f64) -> bool {
+    interval > 0.0 && last != 0.0 && now - last > interval * 2.0 + 3600.0
+}
+
+fn add_diagnosis(mut out: Vec<str>, text: str, needle: str, fix: str) {
+    if text.contains(needle) {
+        out.push(fix.clone())
+    }
+}
+
+pub fn diagnoses(result: str) -> Vec<str> {
+    let text = std.text.ascii_lower_str(result)
+    let out = Vec.new()
+    add_diagnosis(mut out, text, "401", "auth token expired/invalid - token refresh ya re-auth chahiye")
+    add_diagnosis(mut out, text, "403", "permission denied - bot ko admin/role chahiye")
+    add_diagnosis(mut out, text, "429", "rate limit ya quota - agle run me auto-retry hoga")
+    add_diagnosis(mut out, text, "key missing", "secret missing - GitHub secrets me add karo")
+    add_diagnosis(mut out, text, "chat not found", "chat id/username galat hai ya user ne bot /start nahi kiya")
+    add_diagnosis(mut out, text, "not a member", "bot ko channel admin banao (Post Messages ON)")
+    add_diagnosis(mut out, text, "readtimeout", "network timeout - agle run me auto-retry hoga")
+    add_diagnosis(mut out, text, "connecterror", "network unreachable - agle run me auto-retry hoga")
+    add_diagnosis(mut out, text, "exceeded your current quota", "AI brain quota khatam - agli brain pe fallback ho gaya")
+    add_diagnosis(mut out, text, "unsupported", "platform ne request reject ki - content format check karo")
+    out
+}
+
+pub fn platform_link_ok(work: str, url: str, hashnode_host: str) -> bool {
+    let low = std.text.ascii_lower_str(url)
+    if work == "hashnode" {
+        let host = std.text.ascii_lower_str(hashnode_host)
+        return low.contains("hashnode.dev") || low.contains("hashnode.com")
+            || (!host.is_empty() && low.contains(host)) || (host.is_empty() && low.contains("hashnode"))
+    }
+    let allowed = if work == "devto" {
+        low.contains("dev.to")
+    } else if work == "wordpress" {
+        low.contains("wordpress.com")
+    } else if work == "bluesky" {
+        low.contains("bsky.app")
+    } else if work == "pinterest" {
+        low.contains("pinterest.com") || low.contains("pin.it")
+    } else if work == "medium" {
+        low.contains("medium.com")
+    } else if work == "reddit" {
+        low.contains("reddit.com")
+    } else if work == "telegram_channel" || work == "stars_paid_media" || work == "star_subscriptions" {
+        low.contains("t.me") || low.contains("telegram.me")
+    } else if work == "telegraph" {
+        low.contains("telegra.ph")
+    } else if work == "itchio" {
+        low.contains("itch.io")
+    } else if work == "apify" {
+        low.contains("apify.com")
+    } else if work == "rapidapi" {
+        low.contains("rapidapi.com")
+    } else if work == "buttondown" {
+        low.contains("buttondown.com") || low.contains("buttondown.email")
+    } else if work == "article" || work == "github_sponsors" {
+        low.contains("github.com")
+    } else if work == "mini_app" {
+        low.contains("github.io") || low.contains("github.com")
+    } else {
+        true
+    }
+    allowed
+}
+
+test "errorbox cooldown and missed work rules" {
+    assert !brain_fail_allowed(1000.0, 1500.0)
+    assert brain_fail_allowed(1000.0, 1600.0)
+    assert missed_work(0.0, 3600.0, 100.0)
+    assert !missed_work(0.0, 0.0, 100.0)
+    assert missed_work(100.0, 100.0, 300.0)
+    assert overdue_reset_needed(100.0, 100.0, 10000.0)
+}
+
+test "diagnoses and platform links" {
+    assert diagnoses("HTTP 429 and key missing").len() == 2
+    assert platform_link_ok("devto", "https://dev.to/example/post", "")
+    assert !platform_link_ok("devto", "https://example.com/post", "")
+    assert platform_link_ok("hashnode", "https://custom.hashnode.dev/post", "custom.hashnode.dev")
+    assert platform_link_ok("unknown", "https://example.com", "")
+}

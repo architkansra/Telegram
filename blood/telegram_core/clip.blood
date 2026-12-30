@@ -1,0 +1,94 @@
+namespace telegram_core
+
+pub fn youtube_source(url: str) -> str {
+    let low = std.text.ascii_lower_str(url)
+    if low.contains("youtube.com") || low.contains("youtu.be") {
+        "youtube"
+    } else {
+        ""
+    }
+}
+
+pub fn cookie_related_failure(detail: str) -> bool {
+    let low = std.text.ascii_lower_str(detail)
+    if low.contains("video unavailable") || low.contains("this content isn't available")
+        || low.contains("this content isn’t available") || low.contains("private video") {
+        return false
+    }
+    low.contains("cookie") || low.contains("exporting-youtube-cookies")
+        || low.contains("sign in to confirm") || low.contains("confirm you’re not a bot")
+        || low.contains("confirm you're not a bot")
+}
+
+pub fn download_section(start: str, end: str) -> str {
+    let from = if start.is_empty() { "00:00:00" } else { start }
+    let to = if end.is_empty() { "00:02:15" } else { end }
+    "${from}-${to}"
+}
+
+pub fn clip_slug(text: str) -> str {
+    let slug = slugify(text)
+    if slug.is_empty() {
+        "campaign"
+    } else if slug.len() > 40 {
+        slug[..std.text.floor_char_boundary(slug, 40)].clone()
+    } else {
+        slug
+    }
+}
+
+pub struct ClipStatus {
+    campaign: str,
+    video_id: str,
+    status: str,
+}
+
+pub fn clip_still_ready(entries: Vec<ClipStatus>, campaign: str, video_id: str) -> bool {
+    for entry in entries {
+        if entry.campaign == campaign && entry.video_id == video_id && entry.status == "ready_to_post" {
+            return true
+        }
+    }
+    false
+}
+
+@derive(Copy)
+pub struct ClipFiles {
+    out_present: bool,
+    caption_present: bool,
+}
+
+pub fn clip_file_errors(files: ClipFiles) -> Vec<str> {
+    if !files.out_present {
+        ["clip file missing"]
+    } else if !files.caption_present {
+        ["caption file missing"]
+    } else {
+        []
+    }
+}
+
+pub fn recent_failure_blocked(reason: str, timestamp: f64, now: f64) -> bool {
+    !cookie_related_failure(reason) && now - timestamp < 86400.0
+}
+
+test "clip source and cookie failure classification" {
+    assert youtube_source("https://youtu.be/abc") == "youtube"
+    assert youtube_source("https://example.com") == ""
+    assert cookie_related_failure("sign in to confirm: cookie required")
+    assert !cookie_related_failure("private video unavailable")
+    assert download_section("", "") == "00:00:00-00:02:15"
+}
+
+test "clip readiness and file checks" {
+    assert clip_slug("") == "campaign"
+    assert clip_slug("Hello World") == "hello-world"
+    let entries: Vec<ClipStatus> = [ClipStatus { campaign: "Reach", video_id: "v1", status: "ready_to_post" }]
+    assert clip_still_ready(entries, "Reach", "v1")
+    assert !clip_still_ready(entries, "Reach", "v2")
+    assert clip_file_errors(ClipFiles { out_present: false, caption_present: true }) == ["clip file missing"]
+    assert clip_file_errors(ClipFiles { out_present: true, caption_present: false }) == ["caption file missing"]
+    assert clip_file_errors(ClipFiles { out_present: true, caption_present: true }).len() == 0
+    assert recent_failure_blocked("network error", 1000.0, 1000.0 + 1000.0)
+    assert !recent_failure_blocked("cookie error", 1000.0, 1000.0)
+}

@@ -1,6 +1,6 @@
-# Blood rewrite
+# Blood hybrid rewrite
 
-Incremental pure-Blood rewrite of the Telegram bot. The existing Python implementation is preserved while each Blood module is verified.
+Incremental pure-Blood rewrite of the Telegram bot with a safe hybrid boundary: Blood owns verified pure logic, while the existing Python implementation remains the live adapter layer for network, AI, durable Git/state synchronization, publishing, media, and workflows.
 
 Implemented in `telegram_core`:
 
@@ -17,6 +17,10 @@ Implemented in `telegram_core`:
 - Missing-key, archive, and executor-registry decisions
 - Content slugs, bank eligibility, and manager classification
 - Campaign window and join rules
+- State conflict markers and restricted merge helper rules
+- Errorbox cooldown, missed-work, diagnoses, and platform-link checks
+- Posting availability, 90-minute gap, round-robin, and ready-ratio rules
+- Clipping source, cookie-failure, slug, file, and manifest-readiness rules
 
 Verification from this directory:
 
@@ -26,4 +30,4 @@ Verification from this directory:
 /tmp/blood-toolchain/install/blood test --engine vm
 ```
 
-Current result: **32 tests passed**. No external Blood packages, FFI, callbacks, real credentials, or live publishing are used. Telegram network transport, AI providers, durable state persistence/state_guard, publishing executors, clipping/media pipelines, and workflows remain pending migration. SHA fingerprinting is intentionally not implemented until its crypto requirements are reviewed.
+Current result: **41 tests passed**. No external Blood packages, FFI, callbacks, real credentials, or live publishing are used. The Python live adapters are preserved; no production connectivity is claimed by these offline tests. Full JSON/JSONL merge and Git sync, network/AI adapters, real executors, media pipelines, workflows, and SHA fingerprinting remain pending review/migration.
