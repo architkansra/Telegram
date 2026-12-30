@@ -2,64 +2,93 @@
 
 # Building Reliable AI Agent Workflows That Actually Work in Production
 
-I've spent the last eighteen months moving AI agents from impressive demos to systems that handle real customer traffic. The gap between "it works on my machine" and "it handles 10,000 requests a day without hallucinating a refund policy" is wider than most tutorials suggest.
+I've spent the last eighteen months moving AI agents from "cool demo" to "handles our customer support tier-1 queue." The gap is wider than most tutorials suggest. Here's what I learned the hard way.
 
-## The Architecture That Survived Contact With Reality
+## The Architecture That Held Up
 
-My production agents run on a three-layer pattern I arrived at after burning through three previous architectures.
+My production system runs on three layers:
 
-**Layer 1: Deterministic Orchestration**
-LangGraph (not LangChain's older executor) manages the control flow. Every agent state transition is explicit: `RETRIEVE → VALIDATE → EXECUTE → CONFIRM`. No hidden loops. No "let the LLM decide what to do next" ambiguity. The graph compiles to a state machine I can visualize, debug, and unit test.
+**Orchestration layer**: LangGraph (not LangChain — the graph-based state machine handles loops, retries, and human-in-the-loop checkpoints natively). Each agent is a node. Edges carry structured state, not loose strings.
 
-**Layer 2: Specialized Micro-Agents**
-Each node in the graph is a focused agent with a single responsibility and a strict output schema. My order-status agent only returns `OrderStatusResponse` objects—never free text. My refund-policy agent only returns `PolicyDecision` enums. I enforce this with Pydantic models and a custom output parser that rejects anything not matching the schema, then retries once with a correction prompt.
+**Execution layer**: A pool of eight workers on Fly.io machines (2 vCPU, 4GB RAM each). They pull from a Redis queue. Average task latency: 2.3 seconds end-to-end for a typical support resolution.
 
-**Layer 3: Tool Contracts With Idempotency Keys**
-Every external call (Stripe, Shopify, internal APIs) goes through a wrapper that generates idempotency keys from the conversation ID and step number. If the agent crashes mid-refund and restarts, the wrapper sees the key already exists and returns the cached result instead of charging twice. This saved me during a Kubernetes pod OOM kill storm last quarter.
+**Observability layer**: LangSmith for traces, custom Postgres tables for business metrics (resolution rate, escalation rate, cost per ticket).
 
-## Concrete Numbers From My Logs
+## Concrete Patterns That Survived Contact With Reality
 
-- **94.2% first-pass success rate** on structured output parsing (up from 67% with raw prompting)
-- **2.3 second median latency** end-to-end for a five-step workflow (P95: 4.1s)
-- **$0.0034 average cost per resolved conversation** using GPT-4o-mini for routing and GPT-4o only for the final response synthesis
-- **Zero double-charge incidents** in six months since adding idempotency wrappers
+### 1. Explicit State Schemas, Not Implicit Context
 
-## The Prompt Pattern That Reduced Hallucinations 80%
+Every agent receives and returns a typed Pydantic model. No "stuff context into the prompt and hope." Example:
 
-Every micro-agent uses this system prompt template:
-
-```
-You are a [SPECIFIC_ROLE]. You receive [INPUT_SCHEMA] and must return ONLY [OUTPUT_SCHEMA].
-
-Rules:
-1. If information is missing, return MISSING_FIELD error with the field name.
-2. If input contradicts policy, return POLICY_VIOLATION with the rule reference.
-3. Never infer, assume, or create information not in the input.
-4. Output must validate against the provided JSON schema.
+```python
+class SupportTicketState(BaseModel):
+    ticket_id: str
+    customer_tier: Literal["free", "pro", "enterprise"]
+    conversation_history: list[Message]
+    classified_intent: Intent | None = None
+    retrieved_docs: list[Doc] = []
+    proposed_action: Action | None = None
+    requires_human: bool = False
+    retry_count: int = 0
 ```
 
-I store these prompts as versioned files in the repo, not in the database. When I need to change behavior, I open a PR, run the eval suite (200 golden cases), and deploy. No prompt engineering in production.
+The graph validates state at every edge. If an agent hallucinates a field, the run fails fast — before it reaches a customer.
 
-## Evaluation: The Part Most People Skip
+### 2. Retrieval With Guardrails
 
-I run three eval layers on every change:
+RAG is where most agents drift. My pattern:
 
-1. **Schema validation** — automated, runs in CI, fails build on any parsing error
-2. **Golden set accuracy** — 200 representative conversations with expected outputs, measured by exact-match on structured fields
-3. **Adversarial suite** — 50 hand-crafted edge cases: conflicting policies, missing data, malicious injection attempts, ambiguous pronouns
+- **Hybrid search**: BM25 + dense vectors (pgvector, cosine > 0.78 threshold)
+- **Rerank**: Cross-encoder (bge-reranker-base) on top 20 → keep top 5
+- **Citation enforcement**: Every claim in the final answer must map to a doc ID. A post-generation validator strips unsupported sentences.
 
-A change merges only if golden set accuracy stays ≥ 92% and adversarial passes 100%.
+Cost: ~$0.003 per ticket in embedding + rerank calls. Worth it — hallucination-driven escalations dropped from 12% to under 2%.
 
-## The Honest Trade-Off
+### 3. Tool Calls With Idempotency Keys
 
-This architecture adds **~40% more boilerplate** than a simple ReAct loop. You write more code: schemas, wrappers, graph definitions, eval harnesses. For a prototype or internal tool, it's overkill. I'd use a simpler pattern there.
+Agents call external APIs (refunds, subscription changes, webhook triggers). Every tool invocation gets a deterministic idempotency key: `sha256(ticket_id + tool_name + args_json)`. The tool executor checks Redis before calling. If the key exists, it returns the cached result.
 
-But for customer-facing workflows where errors cost money or trust, the boilerplate pays for itself in debuggability. When something breaks at 2 AM, I open the LangGraph Studio trace, see exactly which node failed and why, fix the schema or prompt, run evals, and deploy. No guessing what the LLM "meant to do."
+This survived a webhook retry storm when our payment provider went flaky for four hours. Zero duplicate refunds.
 
-## What I'd Build Next
+### 4. Human-in-the-Loop as a First-Class Transition
 
-If I started over, I'd invest earlier in **streaming structured outputs**. Currently I wait for each micro-agent to finish before passing to the next. Streaming partial validated objects would cut perceived latency in half for multi-step flows. The tooling (Pydantic partial validation, LangGraph streaming) exists now—it just needs wiring.
+Not an afterthought. The graph has an explicit `human_review` node. When `requires_human=True`, the run pauses, writes state to Postgres, and notifies our support leads via Slack (with a "Approve / Edit / Reject" Block Kit message). Their response resumes the graph.
+
+Median human response time: 4 minutes. 73% of escalations get approved as-is. The rest get edited — usually tone adjustments.
+
+## The Numbers That Matter
+
+| Metric | Value |
+|--------|-------|
+| Tickets fully automated | 68% |
+| Avg. cost per automated ticket | $0.047 |
+| Avg. cost per human-escalated ticket | $3.20 |
+| Customer satisfaction (automated) | 4.2 / 5 |
+| Customer satisfaction (human) | 4.6 / 5 |
+| P95 latency (automated) | 4.1s |
+| P95 latency (with human) | 6m 20s |
+
+## One Honest Limitation
+
+**The system degrades silently when the knowledge base is stale.**
+
+We update docs weekly. But product changes ship daily. When an agent confidently cites a deprecated API parameter, the citation validator *passes* — the doc exists, the quote matches — but the answer is wrong. We catch this via a nightly eval set (200 golden Q&A pairs) that flags drift. But there's a 24-hour window where customers get confident wrong answers.
+
+No architecture fix I've found solves this without a human reviewing every doc change. If you have one, I'm genuinely curious.
+
+## What I'd Build Differently
+
+1. **Eval-driven development from day one**. I added the golden set at month six. Should have been week one.
+2. **Separate "reasoning" and "action" models**. Currently using GPT-4o for both. A smaller model (Haiku, 3.5 Sonnet) for planning + a cheaper model for tool calls would cut cost ~40% with negligible quality loss.
+3. **Explicit "I don't know" training**. Fine-tuned a small classifier on "answerable vs. escalate" — 94% accuracy. Should have done this before the first LLM call.
+
+## Tools Worth the Money
+
+- **LangSmith** ($0.50/seat/day): Debugging graph runs visually pays for itself in one incident.
+- **pgvector + pg_cron**: Nightly re-embedding, zero infra.
+- **Fly.io Machines**: Cold start ~300ms, scale to zero, predictable pricing.
+- **bge-reranker-base** (local, via Ollama): No API latency, no per-call cost.
 
 ---
 
-*Running this in production? I've open-sourced the idempotency wrapper and eval harness at github.com/yourhandle/agent-workflows-core. Issues and PRs welcome.*
+The stack isn't magic. It's boring engineering: typed state, idempotency, observability, and a nightly eval that wakes you up when things drift. The LLM is just one component — and not the hardest one to get right.
