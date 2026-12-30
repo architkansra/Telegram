@@ -1,66 +1,74 @@
 # Developer productivity with AI
 
-# How I Cut My Coding Time in Half Using AI Assistants
+# How I Cut My Coding Time in Half Without Losing Code Quality
 
-I've been writing production code for twelve years. Six months ago, I started treating AI coding assistants as pair programmers rather than autocomplete tools. The difference changed how I ship features.
+I used to spend six hours on a feature that now takes me two and a half. The difference isn't typing speed—it's knowing exactly where AI helps and where it actively hurts.
 
 ## The Setup That Actually Works
 
-I use Cursor as my primary editor with Claude 3.5 Sonnet as the default model. For architectural decisions, I switch to GPT-4o in a separate chat window. I keep a local Ollama instance running CodeLlama-34B for offline work and sensitive codebases.
+I use Cursor as my daily driver with Claude 3.5 Sonnet as the default model. For architectural decisions, I switch to GPT-4o in a separate chat window. My rule: never more than two models active at once. Context switching between three or more LLMs destroys more time than it saves.
 
-My `.cursorrules` file contains project-specific context: coding standards, common patterns, database schema, and the three APIs we integrate with. This context gets injected into every prompt automatically.
-
-## Concrete Workflow Changes
-
-**Before AI:** I'd spend 45 minutes writing a GraphQL resolver with proper error handling, pagination, and type safety.
-
-**Now:** I write a comment describing the resolver's contract, hit Tab, and review the generated code. I fix the inevitable off-by-one error in pagination, add the custom validation we need, and move on. Same resolver: 12 minutes.
-
-**Refactoring a 2,000-line service class:** Previously a two-day task with high regression risk. I pasted the class into Claude with "extract the payment logic into a separate service, keep the same public interface." Got back clean separation with 95% test coverage preserved. Took three hours including manual verification.
-
-**Writing tests:** I highlight a function, press Ctrl+K, type "generate unit tests covering edge cases." The first pass catches about 70% of what I'd write. I add the remaining contract tests and integration scenarios myself.
-
-## Specific Prompts That Save Hours
+My `.cursorrules` file is 147 lines. The most important section:
 
 ```
-"Add structured logging to this function using our correlation ID pattern. Include request ID, user ID, and timing."
+- Never generate tests without me asking
+- Always show the diff before applying
+- Prefer explicit types over inference
+- Flag any new dependency with "DEPENDENCY:" prefix
 ```
 
-```
-"Convert this callback-based API to async/await. Preserve the exact error types."
-```
+This prevents the "AI adds three npm packages you didn't need" problem that cost me a debugging afternoon last month.
 
-```
-"Generate a database migration for adding these three columns with proper indexes. Use our naming convention."
-```
+## Where AI Saves Me Hours
 
-```
-"Write an OpenAPI spec for this REST endpoint based on the implementation."
-```
+**Boilerplate elimination.** I type `// TODO: create user service with CRUD, validation, and error handling` and get 80 lines of structured code. I still review every line, but the skeleton is done in seconds instead of twenty minutes.
 
-Each of these used to take 20-60 minutes. Now: 2-5 minutes of review.
+**Regex and parsing logic.** Give me a sample input and expected output, and I'll write the parser in thirty seconds. Doing it manually takes me ten minutes with edge case testing.
 
-## Where It Still Fails
+**Refactoring across files.** "Extract the authentication logic from these three controllers into a middleware" — Cursor handles the multi-file edit correctly about 85% of the time. The 15% failure rate is why I always review diffs.
 
-AI cannot reliably handle our domain-specific business logic. I asked it to implement our pricing engine — tiered discounts, volume pricing, promotional stacking rules — and it produced plausible-looking code that failed six of our eight integration tests. The rules live in tribal knowledge and scattered Jira tickets, not in the codebase.
+**Documentation generation.** I feed it a complex function and get decent JSDoc with examples. Not perfect, but 70% there. I fix the rest.
 
-I still write the pricing engine myself. AI writes the plumbing around it.
+## Where AI Costs Me Time
+
+**Complex business logic.** I spent forty minutes watching Cursor hallucinate a pricing calculation with tiered discounts, volume breaks, and regional adjustments. Deleted it all. Wrote it myself in twelve minutes. The model doesn't understand your domain. It predicts tokens.
+
+**Debugging unfamiliar codebases.** AI suggests fixes for code it didn't write and doesn't fully comprehend. I've learned to use it only for "explain this stack trace" or "what does this function do?" — never "fix this bug."
+
+**Test generation for edge cases.** It writes happy-path tests beautifully. The boundary conditions, race conditions, and failure modes? Those require human thinking. I write those myself.
+
+## My Actual Workflow
+
+1. **Plan in markdown first.** I write a `PLAN.md` with acceptance criteria, data models, and API contracts. Five to fifteen minutes. This forces clarity before any code exists.
+
+2. **Feed the plan to AI.** "Implement this plan. Follow the cursorrules. Stop and ask before adding dependencies."
+
+3. **Review every diff.** Cursor shows changes in a side-by-side view. I accept, modify, or reject each hunk. This takes 3-8 minutes per feature.
+
+4. **Run tests manually.** AI doesn't run my test suite. I do. If tests fail, I paste the error back with context.
+
+5. **Refactor in a second pass.** First pass makes it work. Second pass makes it clean. AI helps with the second pass—renaming, extracting, simplifying—because the logic is already verified.
 
 ## The Numbers
 
-- **Boilerplate reduction:** ~80% less typing for CRUD, migrations, config, DTOs
-- **Code review time:** Down from 45 minutes to 15 minutes per PR (smaller diffs, fewer style nits)
-- **Onboarding new devs:** They reach productive velocity in 3 days instead of 2 weeks — they ask the AI "how does auth work here?" instead of reading stale docs
-- **Bug rate:** No measurable change. AI introduces different bugs (hallucinated API parameters, wrong nullability) but catches my careless ones (missing null checks, off-by-one errors)
+| Task | Before AI | After AI | Time Saved |
+|------|-----------|----------|------------|
+| CRUD service + tests | 45 min | 12 min | 73% |
+| Regex/parsing | 10 min | 0.5 min | 95% |
+| Multi-file refactor | 30 min | 8 min | 73% |
+| Complex business logic | 60 min | 55 min* | -8% |
+| Debugging unknown code | 40 min | 45 min* | -12% |
 
-## One Honest Trade-off
+*Negative savings = AI slowed me down. I don't use it for these anymore.
 
-I understand the codebase less deeply. When something breaks in production at 2 AM, I sometimes need to re-read AI-generated sections to remember how they work. The mental model I'd build by writing every line myself is thinner.
+## The Honest Trade-off
 
-I mitigate this by rewriting any AI-generated code that touches core business logic or has caused incidents. The rest — controllers, mappers, config, tests — I accept as-is.
+**You lose deep code familiarity.** When AI writes the first draft, you don't build the same mental model as writing it yourself. Six months later, debugging that module takes longer because you didn't wrestle with every decision.
+
+I mitigate this by rewriting critical paths myself—authentication, payment processing, data integrity logic. The rest? I'll take the speed and accept the shallower ownership.
 
 ## What I'd Tell My Past Self
 
-Start with a single file. Add a `.cursorrules` with your project's actual conventions. Use the AI for the work you'd delegate to a junior dev who knows syntax but not your domain. Keep writing the hard parts yourself.
+Start with a strict `.cursorrules` file. Treat AI like a junior developer who types fast but needs constant supervision. Never let it make architectural decisions. And for the love of maintainability, **read the diff before you accept it.**
 
-The productivity gain is real. The understanding cost is manageable if you're deliberate about where you draw the line.
+The productivity gain is real. But it comes from discipline, not magic.
