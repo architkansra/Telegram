@@ -1,42 +1,41 @@
 # Automation side hustles
 
-# Leveraging Automation for a Passive Income Stream
-====
+# Building Repeatable Automation Side Hustles That Actually Pay
 
-As a developer, I've always been fascinated by the potential of automation to simplify and optimize our daily lives. When it comes to generating passive income, automation is a game-changer. By automating repetitive tasks, you can free up time to focus on high-leverage activities, such as strategy, creativity, and personal growth. In this article, I'll share my experiences with automation side hustles and provide actionable tips to help you get started.
+My first automation client paid me $400 to move form submissions from their website into a Google Sheet and send a Slack notification. It took me six hours to build and two hours to explain. That was four years ago, and I have since turned that same pattern into a side hustle that consistently brings in between $1,000 and $2,000 per month on top of a full-time job.
 
-## My Automation Journey
+I do not sell "AI automation" or "digital transformation." I sell one thing: removing manual data movement between tools a business already uses. The work is boring, repeatable, and easy to price.
 
-My journey into automation side hustles began when I was working full-time as a developer. I wanted to supplement my income and explore alternative ways to earn money. After conducting research, I identified several automation opportunities that aligned with my skills and interests.
+## The offer I actually sell
 
-One of my first experiments was creating a simple script using Python and the `schedule` library to fetch data from a public API. I used this script to fetch and scrape data from a website, which I then sold to clients. Although it wasn't a full-time income, it was a promising start.
+Most small businesses have a process that looks like this: someone fills out a form, an employee copies the information into a spreadsheet, then copies it again into an invoicing tool, then messages a teammate on Slack. I replace that chain with a scenario that runs itself.
 
-## Automation Ideas for Passive Income
+My standard stack is:
 
-Here are some automation ideas for passive income that I've found successful:
+- **Make.com** for the workflow logic. It is visual, which means clients can open the scenario and see what is happening without reading code.
+- **Airtable** as the backend database. Clients can add, edit, or delete records without breaking the automation.
+- **Google Sheets** for clients who refuse to learn a new tool. It is less robust than Airtable, but it works.
+- **Gmail, Slack, and Typeform/Tally** as the most common triggers and destinations.
+- **Python with Selenium or BeautifulSoup** only when a website has no API and I need to scrape data. I avoid this whenever possible because scrapers break when a site changes its layout.
 
-1. **Creating and selling digital products**: If you have expertise in a particular area, you can create digital products, such as ebooks, courses, or software, and sell them through an online platform.
-2. **Automated affiliate marketing**: You can use automation tools to promote products and earn commissions. This can be done using platforms like Amazon Associates or Commission Junction.
-3. **Renting out digital assets**: If you have a talent for creating digital content, such as graphics, videos, or audio files, you can rent them out to clients through platforms like Upwork or Freelancer.
-4. **Building and selling an online course**: If you're an expert in a particular area, you can create an online course and sell it through platforms like Udemy or Teachable.
-5. **Creating a mobile app or game**: You can create a mobile app or game that generates revenue through in-app purchases or advertising.
+Pricing is simple. I charge a setup fee of $300 to $800 depending on the number of steps, plus a monthly maintenance fee of $50 to $150. The maintenance fee covers monitoring, fixing broken connections, and minor tweaks. Without that recurring piece, the side hustle becomes a treadmill of one-off projects.
 
-## Tools and Resources
+## A real workflow I have built
 
-To get started with automation side hustles, you'll need a few tools and resources:
+Here is a concrete example of a scenario I have sold more than once:
 
-* **Programming languages**: Python, JavaScript, and Ruby are popular choices for automation tasks.
-* **Automation libraries**: The `schedule` library in Python, `node-schedule` in Node.js, and `Ruby`'s `schedule` library are excellent choices for scheduling tasks.
-* **APIs**: APIs like Twitter API, Google Maps API, and Amazon Product Advertising API can be used to fetch data and perform automation tasks.
-* **Online platforms**: Platforms like Upwork, Freelancer, and Fiverr can be used to sell digital products and services.
+1. A new submission arrives in a Tally form.
+2. Make.com checks if the email address already exists in an Airtable base.
+3. If the email is new, Make creates a record in Airtable, sends a message to a private Slack channel, and generates a draft invoice in QuickBooks Online.
+4. If the email already exists, Make updates the existing record and sends a different Slack message.
+5. The client receives a Gmail confirmation that the lead was logged.
 
-## Limitation and Trade-off
+Building this takes about three hours if I use a template I already have. I charge $500 for setup and $75 per month for maintenance. The client saves roughly five hours of manual work per week, which makes the math easy for them to accept.
 
-One limitation I've found with automation side hustles is the need for ongoing maintenance and updates. If you're not careful, your automation script can become outdated and stop generating income. To mitigate this, I recommend:
+## How I find clients
 
-* **Regularly reviewing and updating your automation script**: This will ensure that your script remains relevant and continues to generate income.
-* **Using automation frameworks**: Frameworks like Zapier or IFTTT can help you automate tasks and reduce the need for manual maintenance.
+I do not run ads or post on social media. I use two channels that have worked consistently:
 
-## Conclusion
+**Local outreach.** I look for businesses with websites that have contact forms but no obvious CRM. I record a two-minute Loom video showing their current form submission going into an inbox, then show a screen recording of what the automated version would look like. I send the video with a short email that includes a fixed price and a timeline. One in ten recipients replies, and about half of those become paying clients.
 
-Automation side hustles offer a promising way to generate passive income. By leveraging automation tools and platforms, you can simplify and optimize your workflow, freeing up time to focus
+**Upwork.** I search for keywords like "Zapier," "Make.com," "Airtable," and "workflow automation." I avoid jobs that ask for "AI-powered everything" because those clients usually want magic for $50. I bid on jobs with clear inputs and outputs, attach a screenshot of a similar Make scenario I have built, and quote a setup fee plus monthly maintenance. My win rate is roughly
