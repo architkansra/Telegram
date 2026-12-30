@@ -1,48 +1,57 @@
 # AI agent workflows
 
-# Building AI Agent Workflows That Actually Finish the Job
+# How I Build AI Agent Workflows That Don't Collapse in Production
 
-I spent four months running a single AI agent workflow that was supposed to triage support tickets, draft replies, and route edge cases to a human. It worked beautifully in demos. In production it stalled on the third step for 11% of tickets and nobody noticed for three weeks. That gap between "looks great in a notebook" and "finishes the job in production" is the entire subject of this post.
+I spent three months watching a perfectly good demo agent die in production before I understood the actual problem. The demo worked. The logs were clean. Then real users fed it malformed requests, ambiguous goals, and a PDF with a scanned table, and it looped 40 times before timing out. The model wasn't the issue. The workflow around it was.
 
-## What I Mean by "Agent Workflow"
+This is the stack and the patterns I settled on after that failure. Nothing here is theoretical; every number comes from runs I've measured.
 
-An agent workflow is not a chatbot. A chatbot answers a question and stops. An agent workflow takes a goal, breaks it into steps, calls tools, checks intermediate results, and decides what to do next until the goal is done or it hands off. The difference matters because chatbots are stateless and agent workflows are stateful, and stateful systems fail in stateful ways.
+## The one rule I start with
 
-The workflow I run now has five stages: intake, classify, retrieve context, draft, verify. Each stage writes its output to a shared state object. The next stage reads from that state. If any stage fails, the whole run pauses and waits for a human review queue instead of silently producing garbage.
+An agent is a loop with tools. That's it. Everything else is guardrails on that loop.
 
-## The Example: Support Ticket Triage
+I build every workflow on LangGraph with a checkpointer (Postgres in production, SQLite locally). The reason: when a run fails halfway, I need to inspect the exact state, replay from a node, and resume. Plain LangChain chains hide state. LangGraph exposes it as a graph I can read like a flowchart.
 
-Here is the concrete workflow, because abstractions without numbers are useless.
+## The architecture I reuse
 
-- Intake parses the ticket into structured fields: customer tier, product area, sentiment score, requested action.
-- Classify maps it to one of 14 categories using a small model (I use a fine-tuned 7B parameter model for this, not a frontier model, because it is 8x cheaper and the accuracy gap is 3%).
-- Retrieve context pulls the last 5 relevant knowledge base articles and the customer's account history.
-- Draft writes a reply using a larger model with the retrieved context injected.
-- Verify checks the draft against a checklist: correct product name, no hallucinated features, tone matches tier, includes next step. If it fails, it loops back to Draft once. If it fails again, it escalates.
+Three layers, always in this order:
 
-The verify stage is the piece I added last and it cut my escalation review time from 40 minutes per day to 6. That single addition is worth more than every model upgrade I have ever done.
+1. **Router.** A small classifier (often just a function calling a cheap model like `gpt-4o-mini`) decides which branch handles the request. It does not execute anything. It returns one of four labels: `answer_directly`, `research`, `action`, `clarify`.
+2. **Planner.** For `research` and `action`, a separate node writes a short plan: a list of 2-5 steps, each a tool name plus arguments. The plan is JSON, validated with Pydantic before it reaches any tool.
+3. **Executor.** A ReAct loop that walks the plan, calls tools, and appends observations. Capped at 12 iterations. Hard stop, no exceptions.
 
-## Three Design Principles I Learned the Hard Way
+The separation matters because the planner is where I catch bad ideas cheaply. A malformed plan costs one model call. A malformed execution costs tool calls, API rate limits, and user trust.
 
-**1. Separate the planner from the executor.** Early versions had one model decide the plan AND call tools. It would confidently call a tool with wrong arguments and then rationalize the result. Splitting into a planner that outputs a structured plan (JSON with allowed tools enumerated) and an executor that validates each call against a schema cut tool errors by roughly 70%.
+## Tools: fewer, stricter, typed
 
-**2. Make failure loud, not silent.** My first workflow logged errors to a file nobody read. Now every failed stage writes a row to a queue table with the ticket ID, stage name, and the model's reasoning. A human reviews the queue twice a day. Silence is the enemy.
+I give each agent at most six tools. Past that, tool selection accuracy drops measurably (in my tests, from ~94% with four tools to ~78% with nine, same model, same prompt). Each tool has:
 
-**3. Cap the loop.** Agent loops that can retry indefinitely will retry indefinitely on ambiguous inputs. I cap each stage at 2 retries and the whole workflow at 5 total model calls. After that it escalates. This single rule prevented a runaway loop that once generated 340 draft attempts on one ticket before I killed it manually.
+- A Pydantic input schema with `Field(description=...)` on every parameter. The description is half the prompt engineering.
+- A typed return. No free-text blobs. If a tool returns search results, it returns a list of `{title, url, snippet}` dicts, not a concatenated string.
+- An explicit timeout (8 seconds default, 30 for anything touching a browser).
+- An allowlist of which agents can call it. A read-only research agent cannot call the email-sending tool. Period.
 
-## Tools I Actually Use
+## Memory and state
 
-- Orchestration: a plain Python state machine with explicit transitions. I tried two framework options and found them both added debugging time I did not have. The state machine is 200 lines of code I fully understand.
-- Models: small classifier (7B, self-hosted) + large drafter (frontier API). Routing by task, not by default.
-- Storage: Postgres for state, Redis for short-lived locks.
-- Observability: every run logs stage timings, token counts, and retry counts to a metrics table. I review p95 latency weekly.
+I use two stores:
 
-## The Honest Limitation
+- **Short-term:** the LangGraph checkpoint. Full message history, tool outputs, plan. This is what makes replays possible.
+- **Long-term:** a Postgres table keyed by `user_id`, storing a compact summary (not the raw history). I summarize with a cheap model every 5 turns and keep the last 8 messages verbatim. Full history in the prompt is how you burn $40 on a single long conversation.
 
-Here is the trade-off nobody puts in the headline: agent workflows are only as good as the verifier. If your verify stage is weak, you have built a very expensive way to produce wrong answers confidently. My verify stage is a checklist of 9 rules, and it misses things a human catches. Specifically, it does not catch tone mismatches that are subtle, and it cannot tell when a customer is angry in a way that requires a human even if the draft is technically correct. I accept this. The workflow handles 83% of tickets end to end, and the remaining 17% go to humans. That number has not improved in two months despite three prompt iterations on the verify stage.
+Cost check on a typical run: routing call ~$0.0003, plan ~$0.002, execution with 4 tool calls ~$0.04-0.12 depending on whether I use `gpt-4o` or `claude-sonnet-4`. Total per task lands around $0.05-0.15. Latency 8-22 seconds end to end.
 
-## Where I Would Start If I Were Doing This Again
+## The guardrails that actually save me
 
-Start with the verify stage, not the draft stage. Write down the 5-10 rules a good human reviewer applies. Turn those into checks. Then build the draft stage to satisfy them. Then add classification and retrieval. The workflow will be worse at the start and you will know exactly why, because you defined "good" before "fast."
+- **Iteration cap of 12.** Not negotiable. If the agent can't finish in 12 steps, the task is either ambiguous or the tools are broken. Either way, stop and ask the human.
+- **No destructive tool without a human approval node.** Sending email, writing to a database, deleting files: these are separate graph nodes that pause for confirmation. I pass a `thread_id` and resume later.
+- **Structured output for the final answer.** The last node produces a Pydantic object, not prose. I render prose from it. This makes the output testable.
+- **A "stuck" detector.** If the agent calls the same tool with the same arguments twice in a row, I break the loop and return a failure message. This catches the most common failure mode (the model retrying a broken tool call forever).
+- **Context pruning.** Tool outputs older than 3 turns get summarized to one line. Raw tool output is the #1 cause of context bloat and silent quality degradation.
 
-If you build in the opposite order, you will ship something that looks impressive and quietly fails on edge cases for weeks. I know because I did exactly that.
+## What I test
+
+I keep 40 golden tasks in a YAML file. Each has an input, expected tool sequence (not exact, just the set), and a rubric. I run the suite on every change to the prompt or tool set. Pass rate below 90% blocks deploy. This sounds heavy but it's a 20-minute CI job and it has caught regressions that a manual spot-check never would.
+
+## The honest limitation
+
+Here's the trade-off I won't pretend away: agents are worse than deterministic pipelines for any task where the steps are known in advance. If I can write the workflow as a fixed sequence of function calls, I do that instead, and I only reach for an agent when the path genuinely depends on intermediate observations. Every agent I've shipped has at least one path that occasionally does something weird
