@@ -1,78 +1,101 @@
 # Freelancing with AI agents
 
-# How I Use AI Agents to Run a Freelancing Business Without Burning Out
+# How I Use AI Agents to Freelance Without Burning Out
 
-For years, I thought "freelancing" meant being on call 24/7. If a client had a question at 11 PM, I answered. If a deadline shifted, I worked the weekend. I was good at my craft—writing copy, managing social media, and handling basic data entry—but I was terrible at managing my own time. I was trading hours for dollars, and the hours were running out.
+I used to think "freelancing with AI" meant writing blog posts faster or generating code snippets in seconds. It was faster, sure, but it felt hollow. I was still trading hours for dollars, just with a slightly quicker cursor.
 
-That changed when I stopped treating AI as a tool I *used* and started treating it as a team member I *managed*.
+The real shift happened when I stopped treating AI as a *tool* and started treating it as a *colleague*. I began building autonomous agents—small, focused workflows that handle specific parts of a client project. Now, I don’t just deliver work; I deliver systems that *produce* the work, while I handle the strategy and quality control.
 
-I didn’t hire a new assistant. I built one. Or rather, I built a system of AI agents that handle the repetitive, low-value tasks so I can focus on the high-value, creative work. Here is exactly how I structured my workflow, the specific tools I use, and the one major trade-off I had to accept to make it work.
+Here’s exactly how I set up my AI agent workflow for client projects, the specific tools I use, and the one trade-off that keeps me up at night.
 
-## The Mindset Shift: From Operator to Manager
+## The Core Concept: Agents, Not Just Chatbots
 
-The biggest mistake freelancers make with AI is using it to do the *entire* job. You type a prompt, get a generic blog post, and send it to the client. It’s fast, but it lacks your unique voice.
+A chatbot answers questions. An agent *takes action*.
 
-Instead, I use AI agents to handle the **preparation**, **execution of repetitive tasks**, and **initial drafting**. I then step in as the editor and strategist. My role shifted from "doing everything" to "reviewing and refining."
+In my workflow, an "agent" is a sequence of steps that can read data, make decisions, and execute tasks without me holding its hand. I use **n8n** (self-hosted) and **Make.com** for the orchestration, paired with **OpenAI’s GPT-4o** for the reasoning layer.
 
-## My AI Agent Stack
+Why n8n? Because I can host it on my own server. My clients’ data doesn’t leave my infrastructure unless I say so. For simpler tasks, I use **Zapier** because it’s easier to set up, but n8n gives me the control I need for complex logic.
 
-I don’t use one giant AI for everything. I use specialized agents for specific parts of my workflow. Here is the stack I rely on:
+## Step 1: Define the "Micro-Service"
 
-### 1. The Research Agent (Perplexity AI or similar)
-Before I write a single word, I need context. I used to spend hours digging through Google. Now, I use a research-focused AI agent to gather sources, summarize industry trends, and find data points.
+I don’t sell "AI services." I sell outcomes. My most popular service is **Automated Lead Qualification**.
 
-*   **How I use it:** I give it a specific query like, "Find the top 5 emerging trends in sustainable packaging for 2024 with recent case studies." It returns cited sources and a summary.
-*   **Why it works:** It saves me 2–3 hours of research per project. I verify the sources myself, but the heavy lifting of finding them is done.
+Here’s what the agent does:
+1. **Ingests** new leads from a client’s CRM (HubSpot or Salesforce).
+2. **Analyzes** the lead’s email and website for intent signals.
+3. **Scores** the lead based on predefined criteria (budget, timeline, fit).
+4. **Drafts** a personalized outreach email.
+5. **Sends** the email via the client’s Gmail account.
+6. **Logs** the response in the CRM.
 
-### 2. The Drafting Agent (ChatGPT or Claude)
-This is my first draft generator. I don’t ask it to "write a blog post." I give it a detailed brief, including tone, target audience, key points, and word count.
+I don’t write every email. I define the *rules* and the *tone*. The agent handles the volume.
 
-*   **How I use it:** I paste my research summary and say, "Draft a 1,000-word article based on this research. Use a conversational, professional tone. Include the three case studies mentioned."
-*   **The trick:** I never accept the first draft. I use it as a skeleton. I add my personal anecdotes, adjust the voice, and ensure the flow feels human.
+## Step 2: Build the Workflow (The "How")
 
-### 3. The Formatting Agent (Markdown or Notion AI)
-Once the content is ready, it needs to be formatted for the platform. Whether it’s a blog post, a LinkedIn article, or a client report, consistency matters.
+Let’s break down the Lead Qualification agent I built for a B2B SaaS client.
 
-*   **How I use it:** I paste the raw text into a formatting agent and ask it to "Convert this to clean Markdown with H2 and H3 headers, bullet points for key takeaways, and a call-to-action at the end."
-*   **Why it works:** It eliminates the tedious work of adjusting fonts, spacing, and headers. I can spend less time on formatting and more time on strategy.
+### Tool Stack:
+- **Orchestration:** n8n (self-hosted)
+- **LLM:** OpenAI GPT-4o
+- **CRM:** HubSpot
+- **Email:** Gmail API
 
-### 4. The Outreach Agent (Custom GPTs or Zapier + AI)
-Finding clients is hard. Sending personalized emails is harder. I use AI to help me personalize outreach at scale.
+### The Workflow Logic:
+1. **Trigger:** New contact created in HubSpot.
+2. **Action 1:** Fetch contact details and website URL.
+3. **Action 2:** Send website URL to a web scraping agent (using **BeautifulSoup** in a Python script node) to extract meta tags and page content.
+4. **Action 3:** Pass the contact’s email and website content to GPT-4o with a prompt like:
+   > "Analyze this lead. Are they a good fit for our enterprise CRM solution? Score 1-10. If score > 7, draft a personalized email mentioning their specific pain points found on their website."
+5. **Action 4:** If score > 7, use the Gmail API to send the drafted email.
+6. **Action 5:** Update the contact’s status in HubSpot to "Qualified."
 
-*   **How I use it:** I feed the AI a list of potential clients and their recent news. I ask it to draft a short, personalized email referencing their latest project. I then review each email before sending.
-*   **Why it works:** It feels personal, but I can send 10 emails in the time it used to take to send one.
+This entire process takes about 30 seconds. I used to spend 15 minutes per lead doing this manually.
 
-## A Concrete Example: My Weekly Workflow
+## Step 3: Human-in-the-Loop for Quality
 
-Here’s how this looks in practice for a typical week:
+The biggest mistake I see freelancers make is fully automating everything. That’s how you send generic, soulless emails.
 
-1.  **Monday:** I use the Research Agent to gather data for three upcoming client projects. I spend 30 minutes verifying sources.
-2.  **Tuesday:** I use the Drafting Agent to create first drafts for two blog posts and one newsletter. I spend 2 hours editing, adding my voice, and refining.
-3.  **Wednesday:** I use the Formatting Agent to prepare the drafts for publication. I spend 30 minutes checking for consistency.
-4.  **Thursday:** I use the Outreach Agent to draft personalized emails to 10 potential clients. I spend 1 hour reviewing and sending.
-5.  **Friday:** I review the week’s work, invoice clients, and plan the next week’s content.
+My rule: **The agent drafts, I approve.**
 
-Total time spent on AI tools: ~4 hours.
-Total time saved on research and formatting: ~8 hours.
-Net gain: I have 4 extra hours to take a break, learn a new skill, or take on more clients.
+I set up a daily digest in Slack that lists all leads the agent marked as "Qualified." I review them, tweak the tone if needed, and hit "Send." For high-value clients, I even have the agent schedule a meeting slot in my calendar for the next day.
 
-## The One Honest Limitation: The "Uncanny Valley" of Content
+This hybrid approach gives me the speed of AI with the personal touch of a human.
 
-The biggest trade-off I’ve accepted is that AI content can feel slightly sterile. No matter how good the prompt, AI struggles with genuine human emotion, subtle humor, and personal experience.
+## Step 4: Scaling with Multiple Agents
 
-If you rely on AI too much, your work loses its soul. My solution is simple: **I always add a personal story or opinion.** I might start an article with, "When I first started freelancing, I made this same mistake..." AI can’t replicate that lived experience. I use AI for the structure and data, but I inject the humanity.
+Once I mastered one agent, I replicated the pattern. Now I have:
+- **Content Agent:** Takes blog outlines, generates drafts, checks for SEO keywords, and schedules posts in WordPress.
+- **Support Agent:** Monitors a client’s Twitter mentions, drafts responses, and flags urgent issues.
+- **Data Agent:** Cleans and formats CSV files for clients who hate Excel.
 
-## Tools I Recommend
+I don’t manage these agents daily. I monitor their output weekly. If an agent starts making mistakes, I tweak the prompt or the logic rules. It’s maintenance, not micromanagement.
 
-*   **For Research:** Perplexity AI (great for cited sources)
-*   **For Drafting:** ChatGPT (GPT-4o) or Claude (Haiku for speed, Sonnet for quality)
-*   **For Automation:** Zapier (to connect AI tools to your workflow)
-*   **For Organization:** Notion (to store your AI prompts and templates)
+## The Trade-Off: You Lose Some Control
 
-## Final Thoughts
+Here’s the honest truth: when you hand off tasks to an agent, you lose direct oversight.
 
-Freelancing with AI isn’t about replacing yourself. It’s about removing the friction so you can focus on what you do best: creating value.
+In my first month, one of my email agents sent a slightly off-tone message to a high-value prospect. The agent had misinterpreted a sarcastic comment on the prospect’s LinkedIn profile as genuine interest.
 
-Start small. Pick one repetitive task—like research or formatting—and automate it. Once you see the time savings, expand. Soon, you’ll have a team of AI agents working alongside you, letting you scale your business without scaling your stress.
+I had to apologize personally. It cost me a small amount of trust, but it taught me to add a "tone check" step in my workflow. Now, the agent runs the draft through a second LLM node specifically designed to critique tone before sending.
 
-The future of freelancing isn’t about working harder. It’s about working smarter. And AI is the smartest assistant you’ll ever hire.
+The trade-off is that you must trust the system, but you must also verify it. You’re no longer the doer; you’re the manager.
+
+## Why This Works for Freelancers
+
+1. **You Scale Without Hiring:** You can take on 3x the clients because the agents handle the repetitive work.
+2. **Higher Margins:** Your time is spent on strategy and client relationships, not data entry.
+3. **Consistency:** Agents don’t get tired. They don’t miss steps. They follow the rules you set.
+
+## Getting Started
+
+If you want to try this, don’t start with a complex workflow. Start small.
+
+1. Pick one repetitive task you do weekly (e.g., summarizing meeting notes).
+2. Use **Make.com** or **Zapier** to connect your calendar to an LLM.
+3. Set up a simple trigger: new meeting ends → send notes to LLM → summarize → save to Notion.
+4. Test it for a week. Tweak the prompt.
+5. Once it works, add it to your service offerings.
+
+Freelancing with AI agents isn’t about replacing yourself. It’s about replacing the *drudgery* so you can focus on the *value*.
+
+I’m not the best writer in the room anymore. I’m the best *architect* of the room. And that’s a much more sustainable place to be.
