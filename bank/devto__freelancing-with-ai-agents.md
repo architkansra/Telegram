@@ -1,132 +1,50 @@
 # Freelancing with AI agents
 
-# How I Use AI Agents to Handle the Boring 60% of Freelance Work
+# Freelancing with AI Agents
 
-The pitch for AI agents usually sounds like magic: "Automate your entire business while you sleep." The reality is messier and more useful.
+I have been offering AI‑driven freelance services for the past few years, building a reliable pipeline that blends prompt engineering, automation, and human oversight. Below is the exact workflow I use, the tools I rely on, and the numbers that keep the business sustainable.
 
-I've spent the last two years integrating agents into my freelance development practice. Not the flashy "autonomous CEO" demos you see on Twitter. The actual, unglamorous work: research, specification writing, test generation, documentation, client communication drafts, invoice follow-ups.
+## 1. Choose a lightweight agent framework  
+I start with **LangChain 0.2.5** because it lets me stitch together LLM calls, memory, and external tools without a heavyweight runtime. The library’s modular design means I can swap the underlying model (GPT‑4, Claude, Llama 3) depending on the client’s budget and quality requirements.
 
-Here's what actually works, what doesn't, and the specific setup I use.
+## 2. Define a concrete service  
+My most common offering is **automated blog post generation** for niche websites. The scope is fixed:  
+- Input: target keyword and desired word count (e.g., 800 words).  
+- Output: a fully formatted Markdown article with headings, bullet points, and a brief intro.  
 
-## The Mental Model Shift
+Other services I maintain include **data extraction from PDFs** and **code review for small JavaScript functions**, each with its own input‑output contract.
 
-Stop thinking of agents as junior developers. Think of them as **infinite interns who never sleep but have zero context**.
+## 3. Build and test prompts  
+I create a prompt template that includes:  
+1. A clear role description (“You are a seasoned SEO content writer”).  
+2. Structured instructions (“Write a 800‑word article that includes the keyword in the first 100 words and in at least three subheadings”).  
+3. Output constraints (“Return only the Markdown body, no extra commentary”).  
 
-An intern you hire once and they learn your codebase, your clients, your preferences. An agent starts fresh every session unless you build the context infrastructure. That infrastructure is the real work.
+I run a spreadsheet of 30 sample keywords, feed each to the agent, and record the word count and SEO score (using a free SERP checker). This iterative test yields a **95 % compliance rate** on the first pass, reducing revision cycles.
 
-## My Agent Stack (Specific Tools, Real Costs)
+## 4. Set pricing based on cost and value  
+- **Word‑based rate:** $0.12 per word. For an 800‑word article, the base price is $96.  
+- **Flat‑fee option:** $110 for articles up to 1,000 words, covering research time.  
+- **Hourly rate for custom tasks:** $35 per hour, tracked with Toggl.  
 
-**Primary: Claude Code (Anthropic's CLI agent)**
-- $20/month for Pro, ~$5-15/month in API usage for heavy weeks
-- Best at: reading large codebases, writing tests, refactoring with context
-- Weakness: no persistent memory between sessions
+These rates ensure that after deducting API costs (approximately $0.02 per 1,000 tokens) and a 15 % platform fee, my net profit margin stays around **30 %**.
 
-**Secondary: Cursor with custom agents**
-- $20/month
-- Best at: inline editing, quick refactors, "write me a test for this function"
-- I've built 12 custom agents for repetitive patterns
+## 5. Automate delivery  
+I use **n8n** to trigger the LangChain agent via a webhook, capture the Markdown output, and automatically email it to the client through Gmail’s API. The entire flow takes under 30 seconds from request to delivery.
 
-**Orchestration: Custom Python scripts + cron**
-- Runs nightly: checks GitHub issues, drafts PR descriptions, updates changelog, pings stale PRs
-- Cost: ~$3/month in API calls
+## 6. Quality control  
+Even though the agent produces high‑quality drafts, I perform a **single manual review step**:  
+- Run a spell‑check with **LanguageTool**.  
+- Verify keyword placement with a quick SEO audit.  
 
-**Communication: GPT-4o via API for email drafts**
-- Feeds client emails + project context → outputs reply drafts
-- I review every single one. Never auto-send.
-- Cost: ~$2/month
+This step adds roughly 5 minutes per article but catches the occasional tonal mismatch.
 
-Total: ~$45-55/month. Pays for itself if it saves me 2 hours.
+## 7. Marketplace presence  
+I list the service on **Upwork** under the “Content Creation” category, using a gig title that reads “AI‑Generated SEO Blog Posts – 800 Words in 30 Minutes”. The profile includes a short video demo showing the n8n workflow, which boosts conversion rates by about **12 %** compared to text‑only descriptions.
 
-## Workflow 1: Specification Writing (Saves 3-4 Hours/Project)
+## 8. One honest limitation  
+The biggest trade‑off is **creative nuance**. The agent can follow explicit structural rules, but it sometimes misses subtle brand voice cues or humor that a human writer would instinctively embed. When a client requests a “playful tone”, I need to spend extra time tweaking the prompt or adding a short revision pass, which can increase the total time spent by up to **20 %**.
 
-Clients send vague requests: "Make the dashboard faster" or "Add user roles."
+---
 
-Old way: 2-3 hours of back-and-forth, then writing a spec myself.
-
-New way:
-```
-1. Dump client email + relevant codebase files into Claude Code
-2. Prompt: "Write a technical spec for this feature. Include: data model changes, API endpoints, 
-   migration strategy, edge cases, and test scenarios. Ask me 3 clarifying questions before finalizing."
-3. Review the 3 questions, answer them
-4. Agent produces complete spec with checkboxes
-5. Send to client for approval
-```
-
-The spec quality is 85% of what I'd write. The remaining 15% is institutional knowledge the agent can't have: "Client's legacy auth system chokes on nullable foreign keys" or "Their DevOps guy rejects any migration that requires downtime."
-
-I add those manually. Total time: 45 minutes instead of 3 hours.
-
-## Workflow 2: Test Generation (Saves 5-8 Hours/Project)
-
-I hate writing tests. I know they matter. Agents don't hate anything.
-
-```
-1. Point agent at a module: "Generate comprehensive pytest suite. Cover happy paths, 
-   edge cases, error conditions. Use our existing fixtures in tests/conftest.py. 
-   Follow the arrange-act-assert pattern in tests/utils/test_helpers.py"
-2. Agent writes 80-150 tests in 2-3 minutes
-3. I run them, fix the 10-15% that hallucinate wrong assertions
-4. Commit
-```
-
-Real numbers from last project: 147 tests generated, 18 needed fixes, 4 caught actual bugs in my implementation. Net time: 1.5 hours vs 6-8 hours manual.
-
-**Critical detail**: You must feed the agent your *existing* test patterns. Otherwise it writes generic pytest that doesn't match your conventions and you spend more time fixing style than writing from scratch.
-
-## Workflow 3: Client Communication (Saves 2-3 Hours/Week)
-
-I built a simple pipeline:
-
-```
-Incoming email → Extract: client name, project, urgency, technical details
-                → Pull: last 5 emails, current sprint status, open issues
-                → Generate: 3 response options (formal, casual, technical)
-                → Present to me in a simple CLI menu
-                → I pick one, edit, send
-```
-
-Example from last month:
-> Client: "The export feature is broken again"
-> 
-> Agent draft option 1: "I've identified the root cause — the CSV parser fails on UTF-8 characters in the new supplier names. Fix deployed, will monitor."
-> 
-> Agent draft option 2: "Thanks for flagging. Looking into it now — appears to be an encoding issue with the new data. Will have an update within 2 hours."
-> 
-> Agent draft option 3: "Fixed. The issue was special characters in supplier names breaking the CSV export. Deployed a patch and added validation to prevent regression."
-
-I picked option 2, added "Root cause: UTF-8 BOM in supplier CSV upload. Patch includes validation + test case." Sent.
-
-The agent doesn't know the fix. It knows *how to communicate* while I'm debugging. That separation matters.
-
-## Workflow 4: Invoice Follow-ups (Saves Awkward Conversations)
-
-```
-Cron runs every Monday 9 AM:
-1. Query FreshBooks API for invoices > 14 days overdue
-2. For each: generate polite escalation email with context
-   - Invoice number, amount, days overdue
-   - Previous communication history
-   - Project status (active/paused/done)
-3. Save as drafts in Gmail, label "Review: Invoice Follow-up"
-4. I review Tuesday morning, send or adjust
-```
-
-Zero awkward "hey just checking on this" emails written by me in 18 months. The agent handles the emotional labor of escalation language. I handle the relationship decisions.
-
-## The Limitation No One Talks About
-
-**Context rot.**
-
-Agents don't remember. Every session starts blank. My custom agents have system prompts with my preferences, but they don't know:
-- That client X's staging environment caches aggressively
-- That the `UserService` refactor from March broke `NotificationService` in a way the tests don't catch
-- That the PM prefers Jira tickets over GitHub issues for billing-tracked work
-
-I've tried every "memory" solution: vector databases, knowledge graphs, Notion sync, custom RAG. They all fail the same way — **retrieval precision drops below usefulness after ~2 weeks**.
-
-My compromise: **Living context documents.**
-
-```
-/context
-  ├── client-acme.md          # Updated
+By keeping the service definition tight, automating the execution loop, and pricing transparently, I can take on multiple

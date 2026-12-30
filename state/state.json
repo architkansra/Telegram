@@ -66,11 +66,11 @@
   "last_commit": "567163e560a27e7d64a3a46bd17fded8ed6fb936",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Hacker steals Google's powerful AI code, feds search for attacker - NPR",
-    "until": 0,
-    "started_by": "hashnode",
+    "topic": "Think 2026 Was Chaotic for AI? Just Wait - Time Magazine",
+    "until": 1798688899.819075,
+    "started_by": "devto",
     "used_by": [
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
