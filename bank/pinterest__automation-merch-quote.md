@@ -2,27 +2,35 @@
 
 # Automation Merch Quote
 
-I create Pinterest design pins that feature a short, punchy quote for an automation‑focused merch line. The process is built around a repeatable workflow that yields a clean, click‑worthy pin every time.
+I create simple, bold quote graphics that can be sold on print‑on‑demand platforms and drive passive earnings. Below is the exact workflow I follow, with the tools, dimensions, and numbers that keep the process reliable and repeatable.
 
-## Choose a Quote  
-I keep a master list of 30 proven automation quotes in a Google Sheet, sorted by theme such as “productivity,” “growth,” and “efficiency.” When I need a new pin, I filter the sheet for the theme that matches the upcoming product and copy the exact wording into my design file. This eliminates guesswork and ensures the quote resonates with the intended audience.
+## Selecting a Quote
 
-## Set Up the Canvas  
-I open Canva Pro and create a new design with dimensions 1000 × 1500 px, which is the optimal size for Pinterest pins. I set the background color to #F5F5F5, a neutral light gray that lets the text stand out without distraction.
+1. **Keyword research** – I use Ubersuggest to find high‑search‑volume, low‑competition phrases. Typical phrases are 3‑5 words long, such as “Work smarter, not harder” or “Automation is the new hustle.”  
+2. **Length check** – I keep the text under 15 characters per word so it remains legible at small sizes.  
+3. **Emotion test** – I ask myself whether the phrase feels motivating and share‑worthy; this determines click‑through potential.
 
-## Pick Typography  
-For the headline I use Montserrat Bold at 80 pt, and for any supporting line I choose Lora Regular at 40 pt. Both fonts are free in Canva and pair well for readability on mobile screens. I keep the line spacing at 1.2 to maintain a balanced look.
+## Designing the Graphic
 
-## Apply Color Palette  
-I apply a three‑color palette: the main text in #2C3E50 (deep navy), a highlight accent in #E74C3C (vibrant red), and a subtle shadow in #95A5A6 (muted teal). These hex codes are saved in Canva’s brand kit, so I can reuse them across multiple pins without re‑entering values.
+1. **Canvas setup** – In Canva I create a custom design of **1080 × 1080 px** at **300 dpi**. This size works for both Pinterest pins and product mockups.  
+2. **Background** – I choose a solid pastel gradient (e.g., #F5F7FA to #E0E5EC) to keep the focus on the text.  
+3. **Typography** – I select **Montserrat Bold**, set the font size to **80 pt**, and center‑align the text.  
+4. **Color contrast** – The quote text is set to **#2C3E50** for strong readability against the light background.  
+5. **Export** – I download the file as a **PNG** with a maximum file size of **1.8 MB** to preserve quality while staying within platform limits.
 
-## Add Visual Elements  
-I insert a simple line‑icon of a gear or a stylized robot, sized to 120 px width, placed at the lower right corner. The icon is set to the accent color #E74C3C to create visual hierarchy. I also add a thin border around the canvas using the border tool set to 5 px and color #2C3E50.
+## Uploading to a Print‑On‑Demand Marketplace
 
-## Final Review  
-I preview the pin on both desktop and mobile views within Canva. I check that the headline is legible at 150 % zoom and that the icon does not obscure any text. Once satisfied, I download the file as a PNG with a transparent background for maximum flexibility on Pinterest.
+1. **Platform choice** – I list the design on Redbubble, where I can sell it on t‑shirts, mugs, and phone cases without handling inventory.  
+2. **Product selection** – I start with a **classic white t‑shirt** because it has the highest conversion rate in my niche.  
+3. **Pricing** – The base cost for the shirt is **$8.00**. I set a markup of **$5.00**, resulting in a final price of **$13.00**. This price point balances affordability with a healthy margin after platform fees.  
+4. **Description** – I write a concise description (≈ 120 words) that includes the exact quote, three relevant keywords (“motivational quote,” “automation,” “passive income”), and a call‑to‑action (“Tap to order your favorite quote on a shirt”).  
+5. **SEO tags** – I add five tags: “quote,” “motivation,” “automation,” “gift,” “apparel.” These tags improve discoverability without needing ongoing updates.
 
-## One Honest Limitation  
-The main trade‑off is that relying on a pre‑selected quote library can make the pins feel generic if the same phrases are used across many creators. To counter this, I occasionally spend extra time researching niche‑specific wording, which adds a small amount of effort but improves uniqueness.
+## Creating a Pinterest Pin
 
-This workflow delivers a polished, ready‑to‑publish automation merch quote pin that can be reproduced at any time without dependence on current trends or seasonal cues.
+1. **Pin dimensions** – I design a **1000 × 1500 px** pin using the same Canva file, adding a subtle border to frame the quote.  
+2. **Linking** – I attach the product URL with a UTM parameter (`?utm_source=pinterest&utm_medium=pin&utm_campaign=quote_automation`).  
+3. **Pin description** – I keep it under 200 characters, mirroring the product description and adding two hashtags (#MotivationMonday #Automation).  
+4. **Scheduling** – I pin the graphic to a dedicated “Automation Merch” board, ensuring it appears in relevant searches.
+
+## Measuring
