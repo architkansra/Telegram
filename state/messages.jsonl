@@ -1,5 +1,3 @@
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T13:52:30Z"}
-{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation", "ts": "2026-12-30T13:52:30Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T13:53:01Z"}
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-30T13:53:01Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T13:53:12Z"}
@@ -398,3 +396,5 @@
 {"type": "message", "id": "261230-192135-8d73", "target": "6168543054", "title": "✅ Posted: Publish article: At Private Retreat, Meta A.I. Chief Called Humans ‘Retards’ Whom A.I. Will Supplant - The New", "ok": true, "detail": "", "ts": "2026-12-30T19:21:36Z"}
 {"type": "drafted", "id": "decepticon", "work": "decepticon", "detail": "Decepticon self-fix: [live:telegram_channel] Replace embed code with the actual Telegram post text/me", "ts": "2026-12-30T19:21:36Z"}
 {"type": "message", "id": "261230-192136-076a", "target": "6168543054", "title": "Decepticon self-fix: [live:telegram_channel] Replace embed code with the actual Telegram post text/me", "ok": true, "detail": "", "ts": "2026-12-30T19:21:36Z"}
+{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-30T19:42:55Z"}
+{"type": "poster_tick", "id": "pinterest", "work": "pinterest", "detail": "poster tick 1/6", "ts": "2026-12-30T19:42:55Z"}
