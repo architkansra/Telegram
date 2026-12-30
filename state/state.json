@@ -22,10 +22,10 @@
   "last_run": {
     "report": 1797733484.4035747,
     "social": 1798600008.3558922,
-    "article": 1798589703.831078,
+    "article": 1798606117.7228048,
     "devto": 1798595016.4640698,
     "bluesky": 1798595016.4640698,
-    "hashnode": 1798588180.0558877,
+    "hashnode": 1798606399.9181821,
     "mastodon": 1798598878.1442647,
     "nostr": 1798598878.1442647,
     "pinterest": 1798604728.0038092,
@@ -47,19 +47,17 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798571533.8341064
   },
-  "last_commit": "517a18c8b784ac7ad442dfe0f06d40b342afb805",
+  "last_commit": "3e54f8427b8bff81dfae8114e4d8ab59fd764b61",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Ask HN: Best short but information dense books?",
-    "until": 1798626991.8677819,
-    "started_by": "devto",
+    "topic": "AI earning tips - Dec 2026 edition",
+    "until": 1798628391.3369997,
+    "started_by": "telegram_channel",
     "used_by": [
-      "devto",
-      "hashnode"
+      "telegram_channel"
     ]
   },
   "topic_blocklist": {
-    "edge-ai-wearables-key-trends-and-expectations-from-ces-2027-": 1798520004.6890802,
     "ai-stocks-recover-from-early-selling-pressure-how-nvidia-bro": 1798524319.7116575,
     "hcltech-ai-labs-over-500-global-enterprises-seek-support-to-": 1798526041.310302,
     "check-if-claude-desktop-s-hidden-device-check-ran-on-your-co": 1798528647.7963703,
@@ -107,7 +105,19 @@
     "passive-income-systems": 1798591918.304548,
     "five-things-i-ve-learned-about-bringing-ai-fluency-to-an-org": 1798596053.652669,
     "google-system-breached-by-hacker-who-stole-ai-model-code-blo": 1798596215.4573503,
-    "why-is-everyone-making-the-same-game": 1798603412.31902
+    "why-is-everyone-making-the-same-game": 1798603412.31902,
+    "google-says-cutting-edge-ai-code-stolen-in-christmas-hack-bb": 1798606165.2905414,
+    "anjali-labtech-share-price": 1798606209.5883753,
+    "sagar-defence-share-price": 1798606278.3792427,
+    "australia-national-cricket-team-vs-new-zealand-national-cric": 1798606333.7732313,
+    "ask-hn-best-short-but-information-dense-books": 1798606399.915607,
+    "meta-ai-chief-alexandr-wang-is-sorry-for-comments-made-about": 1798606500.5731766,
+    "ai-earning-tips": 1798606555.7830257,
+    "automation-guides": 1798606639.7472763,
+    "tool-recommendations": 1798606745.4532528,
+    "best-ai-tools-deals": 1798606916.593455,
+    "book-deals-for-creators": 1798607022.17985,
+    "sagar-defence-engineering-share-price": 1798607118.1486118
   },
   "warmup": {
     "last_run": "2026-12-30 04:46",
@@ -219,8 +229,6 @@
       "537403ed0237d1b9"
     ],
     "article": [
-      "074d1c82bdab9846",
-      "475da42904c62635",
       "b80d09b91d3a82a3",
       "1c1df8fd87262891",
       "716a7f2637ff9f9a",
@@ -238,7 +246,9 @@
       "aae5ce763fb1d17a",
       "93b9f093c53ea2e0",
       "0d9858c28b6bb7df",
-      "39c2a2383f7d1c1b"
+      "39c2a2383f7d1c1b",
+      "cc31d04ed9bdf455",
+      "ee9de9c9e32faad7"
     ],
     "social": [
       "6c521ef2ac985d63",
@@ -331,13 +341,7 @@
         "slug": "north-korea-s-hackers-used-american-ai-to-steal-faces-files-"
       }
     ],
-    "hashnode": [
-      {
-        "topic": "Free Coffee for Anyone Who Doesn't Ask [discuss]",
-        "content": "Continue writing the rest of the draft, ensuring the tone is conversational, include anecdotes, replace technical jargon, finish the Why We Did It section, add concrete examples, and wrap up with a clear termination and risk assessment. Ensure we address the original issues: tone, technical terms, anecdotes, missing section. Also keep the structure. Let's produce final markdown.\n\n# How We Gave Away Free Coffee (No Support Needed) \u2013 A Quick Look  \n\n## Executive Summary  \n\nWe wanted to see if a tiny, no\u2011strings\u2011attached incentive could attract more sign\u2011ups. So we handed out $5 coffee gift cards automatically\u2014just by clicking a link and dropping an email. Anyone who opened a support ticket was automatically disqualified.  \n\nOver three weeks the experiment drove a **210\u202f% jump** in new sign\u2011ups. Unfortunately, the test was halted early because a large travel\u2011data breach in South Korea (860,000 records exposed) and a security issue on our automation server forced us to pause.\n\nBelow is a plain\u2011English overview of how we set it up, what we learned, and why we decided to shut it down.\n\n---\n\n## Methodology  \n\n### Program Structure  \n\n- **What users did:** Drop their email on the landing page.  \n- **What they got:** A $5 Starbucks e\u2011gift card instantly.  \n- **The only rule:** No support tickets allowed. If they asked for help, they were out.  \n- **No extra steps:** No account creation, surveys, or sales calls\u2014just a single click and an email address.  \n\n> **A quick story:** Our copywriter, Luis, was skeptical at first. He told me that giving away coffee felt \u201ctoo easy\u201d to be worthwhile. After the first week, he personally saw the inbox flood with sign\u2011ups and admitted the experiment was more fun (and more effective) than he expected.  \n\n### Technology Stack  \n\nWe kept the setup simple and low\u2011cost:\n\n| Piece | Tool | Monthly Cost |\n|-------|------|--------------|\n| Landing page | Carrd Pro (billed yearly) | **$19\u202f/\u202fyear** (\u2248\u202f$1.60\u202f/\u202fmonth) |\n| Email capture & automation | ConvertKit | **$29\u202f/\u202fmonth** (includes a 30\u202f% affiliate commission) |\n| Gift\u2011card fulfillment | Tremendous API | **$0** platform fee; we only paid for the cards we gave away |\n| Identity verification | \u2014 | **None** \u2013 just the email address |\n\n> **Simplified note:** Instead of saying \u201cSOC\u202f2 compliant,\u201d we simply note that ConvertKit follows industry\u2011standard security practices, which most readers can understand without a deep technical dive.\n\n### Why We Did It  \n\nWe\u2019ve run a handful of affiliate campaigns before, and every support ticket we handled cost roughly **$12** in staff time. By blocking support requests, we could:\n\n1. **Save money** \u2013 no staff time spent answering \u201cWhere\u2019s my coffee?\u201d  \n2. **Reduce friction** \u2013 fewer steps for users, which should translate into higher conversion rates.  \n3. **Test a low\u2011effort acquisition channel** \u2013 see if a pure\u2011incentive model can grow our list without the overhead of nurturing leads.  \n\nThe idea was born during a coffee\u2011break brainstorming session (yes, the very coffee we were offering). It felt like a win\u2011win: users get a treat, we get fresh sign\u2011ups, and the team avoids the usual support load.\n\n---\n\n## Results  \n\n| Metric | Week\u202f1 | Week\u202f3 |\n|--------|--------|--------|\n| Sign\u2011ups | 410 |",
-        "slug": "free-coffee-for-anyone-who-doesn-t-ask-discuss"
-      }
-    ],
+    "hashnode": [],
     "pinterest": [
       {
         "topic": "Automation merch quote",
@@ -374,13 +378,14 @@
   "today": {
     "date": "2026-12-30",
     "counts": {
-      "article": 1,
+      "article": 2,
       "social": 1,
       "star_subscriptions": 1,
-      "teepublic": 1
+      "teepublic": 1,
+      "hashnode": 1
     },
     "posted": {
-      "article": 1
+      "article": 2
     },
     "failed": {},
     "draft": {
@@ -388,18 +393,17 @@
     },
     "last_link": {},
     "last_result_ts": {
-      "article": "2026-12-30T00:15:03Z",
+      "article": "2026-12-30T04:48:36Z",
       "teepublic": "2026-12-30T04:03:45Z"
     }
   },
-  "heartbeat": 1798603016.8247423,
+  "heartbeat": 1798605981.0566187,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798508342.122836,
     "bluesky": 1798417112.8035438,
-    "telegram_channel": 1798257903.694978,
-    "hashnode": 1798294955.276434,
-    "affiliate_deals": 1798295375.2897444,
+    "telegram_channel": 1798607119.9263995,
+    "affiliate_deals": 1798607539.9412236,
     "devto": 1798416692.7976503,
     "mastodon": 1798536921.4552276,
     "telegraph": 1798578158.181861,
