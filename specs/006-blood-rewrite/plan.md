@@ -54,6 +54,7 @@ blood/
     ├── campaign_update.blood
     ├── account_watch.blood
     ├── trend.blood
+    ├── prospector.blood
     ├── research.blood
     ├── quality.blood
     ├── warmup.blood
