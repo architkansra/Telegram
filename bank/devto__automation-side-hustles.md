@@ -1,58 +1,46 @@
 # Automation side hustles
 
-# Automation Side Hustles
+# Automation Side Hustles: How I Sell Small Workflows to Local Businesses
 
-I discovered a way to turn repetitive chores into a small, recurring income stream by building simple automated workflows. The process is straightforward, requires only a few tools, and can be scaled to multiple clients.
+I started selling automations after I got tired of copying form submissions into spreadsheets by hand. My first paying client was a landscaping company that wanted new job requests to go straight from their website into their scheduling board. I built it in one afternoon using a form tool, a database, and a simple automation connector. They paid me $150. That single project taught me the pattern I still use: find a manual task, document the steps, automate the boring part, and charge for the result.
 
-## Spot the Repetitive Task  
-In my freelance writing work I was spending about 3 hours each week copying data from a CSV export into a Google Sheet and then formatting it for a client report. The same 30‑minute email reply routine ate up another 2 hours weekly. Those tasks were perfect candidates for automation because they followed a clear pattern and required no creative decision‑making.
+## The workflow I repeat
 
-## Choose the Right Tools  
-I used a combination of three tools that are widely available and inexpensive:
+I do not build custom software. I connect tools that already exist. My standard stack is:
 
-1. **Python** with the `pandas` library for data cleaning.  
-2. **Google Apps Script** to write the cleaned data directly into a Google Sheet.  
-3. **Make (formerly Integromat)** to trigger the script whenever a new CSV file appears in a designated Dropbox folder.
+- **Tally** or **Typeform** for intake forms
+- **Airtable** or **Google Sheets** as the database
+- **Zapier** or **Make** to move data between them
+- **Gmail** or **Slack** for notifications
+- **Stripe** for payments when the client wants to collect money through the same flow
 
-Each tool has a free tier that covers the volume I was handling, and the total monthly cost stays under $10.
+Here are three specific automations I have sold, with the tools I used and what I charged.
 
-## Build the Workflow – Step by Step  
+### 1. Lead intake for a cleaning service
+A local cleaning business was losing inquiries because emails were buried in a shared inbox. I connected their website contact form to Airtable, then added a Zapier step that posted a message to a dedicated Slack channel the moment a new lead arrived. I also set up an automatic confirmation email to the customer.
 
-1. **Create the Python script**  
-   ```python
-   import pandas as pd
-   import gspread
-   from oauth2client.service_account import ServiceAccountCredentials
+- Build time: 4 hours
+- Setup fee: $300
+- Monthly maintenance: $50
 
-   # Load CSV
-   df = pd.read_csv('export.csv')
-   # Clean data (example: drop empty rows, fill missing values)
-   df = df.dropna(how='all').fillna('N/A')
-   # Prepare Google Sheet connection
-   scope = ['https://spreadsheets.google.com/feeds',
-            'https://www.googleapis.com/auth/drive']
-   creds = ServiceAccountCredentials.from_json_keyfile_name('creds.json', scope)
-   client = gspread.authorize(creds)
-   sheet = client.open('ClientReport').sheet1
-   # Write rows
-   sheet.clear()
-   sheet.append_rows(df.values.tolist())
-   ```
-   The script runs in under 2 minutes and processes 500 rows per execution.
+### 2. Invoice reminders for a freelance bookkeeper
+The bookkeeper was manually checking Stripe every Monday and emailing clients with unpaid invoices. I used Make to watch for new Stripe payments, compare them against a Google Sheet of outstanding invoices, and send a Gmail reminder when something was overdue by more than seven days.
 
-2. **Set up the trigger in Make**  
-   - Add a *Watch Files* module pointing to the Dropbox folder.  
-   - Connect the *Google Sheets* module to the same sheet used by the script.  
-   - Use the *Webhooks* module to send a POST request to a small Flask endpoint that executes the Python script via a cloud function (e.g., AWS Lambda).  
-   - The whole scenario finishes in about 3 minutes from file drop to sheet update.
+- Build time: 6 hours
+- Setup fee: $400 flat
+- Monthly maintenance: $0 (the client handles their own sheet)
 
-3. **Test and refine**  
-   I ran the scenario with a sample CSV containing 100 rows. The sheet reflected the updated data within 4 minutes, confirming the end‑to‑end flow worked. I then scheduled the scenario to run automatically after each file drop, eliminating manual steps.
+### 3. Social cross-posting for a boutique gym
+The gym wanted new blog posts shared to Twitter and LinkedIn without someone copying links by hand. I connected their RSS feed to Make, which pushed each new post to both platforms with a short caption template.
 
-## Turn It Into a Side Hustle  
+- Build time: 3 hours
+- Setup fee: $250
+- Monthly maintenance: $25
 
-- **Pricing model**: I charge a one‑time setup fee of $200 to configure the client’s folder, script, and Make scenario. After that, I bill $15 per month for monitoring and minor tweaks.  
-- **Client example**: A small e‑commerce store pays $200 for the initial setup and $15 monthly for the automated report. That translates to a $180 annual recurring revenue stream with only a few hours of my time each month.
+## How I find work without a marketplace
 
-## Honest Limitation  
-The biggest trade‑off is maintenance. When the source CSV format changes — adding new columns or altering delimiter — the Python script must be updated. Each revision typically consumes 2–3 hours of my time, and I need to allocate a small budget for the cloud function hosting
+I avoid bidding sites where everyone competes on price. Instead, I look for businesses with visible manual processes—things like contact forms that clearly feed into spreadsheets, or Facebook pages where someone is answering the same question over and over.
+
+My outreach is simple. I record a two-minute Loom video showing the client’s current process, then a second screen recording showing how the automation would work. I email that video to the owner or operations manager with a short note: “I noticed you’re doing X manually. Here is a 90-second version of what it could look like automated.”
+
+I send about 10 of these emails per week. Usually one or two people reply
