@@ -1,0 +1,78 @@
+namespace telegram_core
+
+pub struct ClipTeamVideo {
+    video_id: str,
+    title: str,
+}
+
+pub fn clip_team_query(video: ClipTeamVideo) -> str {
+    let title = video.title.trim()
+    if !title.is_empty() {
+        title.clone()
+    } else {
+        video.video_id.trim().clone()
+    }
+}
+
+pub fn clip_team_alternates(current_id: str, candidates: Vec<ClipTeamVideo>) -> Vec<ClipTeamVideo> {
+    let alternates = Vec.new()
+    for candidate in candidates {
+        if candidate.video_id != current_id {
+            alternates.push(candidate.clone())
+        }
+    }
+    alternates
+}
+
+pub struct ClipTeamRunning {
+    keys: Map<str, bool>,
+}
+
+pub fn ClipTeamRunning.new() -> ClipTeamRunning {
+    ClipTeamRunning { keys: Map.new() }
+}
+
+pub fn clip_team_begin(mut running: ClipTeamRunning, key: str) -> bool {
+    if running.keys.contains(key) {
+        return false
+    }
+    running.keys.insert(key.clone(), true)
+    true
+}
+
+pub fn clip_team_end(mut running: ClipTeamRunning, key: str) {
+    let _ = running.keys.remove(key)
+}
+
+pub fn clip_team_active(running: ClipTeamRunning, key: str) -> bool {
+    running.keys.contains(key)
+}
+
+test "clip team running guard prevents duplicate work and releases keys" {
+    let running = ClipTeamRunning.new()
+    assert clip_team_begin(mut running, "video-1")
+    assert !clip_team_begin(mut running, "video-1")
+    assert clip_team_active(running, "video-1")
+    assert clip_team_begin(mut running, "video-2")
+    clip_team_end(mut running, "video-1")
+    assert !clip_team_active(running, "video-1")
+    assert clip_team_begin(mut running, "video-1")
+}
+
+test "clip team query prefers trimmed title then video id" {
+    assert clip_team_query(ClipTeamVideo { video_id: "id-1", title: "  A title  " }) == "A title"
+    assert clip_team_query(ClipTeamVideo { video_id: " id-2 ", title: "   " }) == "id-2"
+    assert clip_team_query(ClipTeamVideo { video_id: "", title: "" }) == ""
+}
+
+test "clip team alternates exclude the current video" {
+    let candidates: Vec<ClipTeamVideo> = [
+        ClipTeamVideo { video_id: "original", title: "Original" },
+        ClipTeamVideo { video_id: "alternate", title: "Alternate" },
+        ClipTeamVideo { video_id: "other", title: "Other" },
+    ]
+    let alternates = clip_team_alternates("original", candidates)
+    assert alternates.len() == 2u64
+    assert alternates[0].video_id == "alternate"
+    assert alternates[1].video_id == "other"
+}

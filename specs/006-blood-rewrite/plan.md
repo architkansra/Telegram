@@ -59,6 +59,7 @@ blood/
     ├── watchdog.blood
     ├── live_manager.blood
     ├── suggestion.blood
+    ├── clip_team.blood
     ├── research.blood
     ├── quality.blood
     ├── warmup.blood
