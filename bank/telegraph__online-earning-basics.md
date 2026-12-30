@@ -1,63 +1,50 @@
 # Online earning basics
 
-# Online Earning Basics: Your First Steps to Digital Income
+# Online Earning Basics: What I Wish I'd Known Before Starting
 
-I started my online earning journey with just $50 in my bank account and zero technical skills. Three months later, I had my first $1,000 month. Here's exactly how I did it.
+I spent my first six months chasing "passive income" screenshots on social media and earned exactly £47. The problem wasn't the platforms — it was that I had no framework. This is the framework I now use, stripped of hype.
 
-## Start With What You Already Have
+## The Three Income Models
 
-Don't wait for perfect equipment or ideal conditions. I began with my decade-old laptop and free tools like Google Docs, Canva, and WhatsApp. The key is identifying existing skills you can monetize immediately.
+Every legitimate online income stream falls into one of three buckets:
 
-List three things you're reasonably good at: writing, organizing, designing, teaching, or even just being good at finding information online. These are your starting point.
+**1. Trading time for money** — Freelancing, tutoring, virtual assistance, transcription. You get paid per hour or per task. Fastest to start, slowest to scale. A beginner on Upwork can realistically land their first client within two weeks if they send 5–10 personalised proposals daily.
 
-## Choose One Platform, Not Ten
+**2. Trading skill for products** — Selling templates, courses, presets, or code on platforms like Gumroad, Etsy, or Creative Market. Higher ceiling, requires upfront creation. My first digital product (a Notion template) took 14 hours to build and has sold 312 copies at £9 each.
 
-I tried five different platforms in my first month and made nothing. Then I committed to just Upwork for writing projects. I created one detailed profile, applied to ten jobs daily, and answered every message within 12 hours.
+**3. Trading audience for attention** — Blogging, newsletters, YouTube, affiliate marketing. Longest runway, highest potential. Expect 6–12 months before meaningful income.
 
-Pick one platform that matches your skill:
-- Upwork or Fiverr for services
-- Etsy for handmade products
-- Amazon for product sales
-- YouTube or TikTok for content creation
+Most beginners try model three first. That's backwards. Start with model one to fund your life, build model two in parallel, and let model three mature on the side.
 
-## Set Up Shop in 48 Hours or Less
+## The Tools I Actually Use
 
-I wasted a week researching the "perfect" profile setup. Don't repeat this mistake.
+- **Upwork** — still the most reliable freelance marketplace for beginners despite the fees (10% platform cut)
+- **Payoneer** — for receiving international payments; Skrill works too but has higher conversion fees
+- **Notion** — project tracking, client deliverables, and product creation in one place
+- **Canva Pro** — £10.99/month, worth it for any service involving design
+- **Grammarly** — catch errors in proposals and deliverables
+- **Toggl Track** — time tracking so you know your actual hourly rate (mine was £3.40/hour for my first month, which was a wake-up call)
 
-Here's my 48-hour launch plan:
-1. Create account and basic profile (2 hours)
-2. Set competitive but realistic pricing (1 hour)
-3. Offer your first service/product (2 hours)
-4. Create 3-5 pieces of basic marketing material (3 hours)
-5. Launch and promote to 10 people you know (1 hour)
+## A Realistic First 90 Days
 
-## Price Low to Build Momentum
+**Days 1–14:** Pick one skill you already have. Write a one-page portfolio. Create profiles on Upwork and Fiverr. Apply to 10 jobs daily using customised proposals — not copy-paste templates.
 
-My first client paid $15 for a 500-word article. It felt embarrassing at the time, but that first sale built my confidence and portfolio.
+**Days 15–30:** Expect rejection. My first 23 proposals were ignored. On proposal 24, I landed a £45 data-entry task. Deliver it early, ask for a review, and let that first review anchor your profile.
 
-Start pricing 20-30% below market rate for your first 10 clients. Use these early projects to gather testimonials and improve your process.
+**Days 31–60:** Raise rates slightly with each new client. Track every hour spent. If your effective hourly rate is below minimum wage, either raise prices or reduce scope creep.
 
-## Track Everything Manually at First
+**Days 61–90:** Identify patterns in what clients request repeatedly. That pattern becomes your first digital product. I noticed three clients asking for the same report format — I turned it into a template and listed it.
 
-I used a simple spreadsheet for three months:
-- Date of each sale
-- Amount earned
-- Time spent
-- Client feedback
+## The Numbers Nobody Shows You
 
-This data revealed I spent too much time on revisions and could raise prices. Track the same metrics until you can automate them.
+- Average freelance project on Upwork: £150–£400
+- Platform fees: 10% (Upwork), 20% (Fiverr)
+- Payment processing: 2.9% + £0.30 (PayPal) or 1% (Payoneer bank transfer)
+- Tax set-aside: 20–30% depending on jurisdiction (check local rules)
+- Net from a £300 project: roughly £200–£230 after all deductions
 
-## One Hard Truth About Online Earning
+## One Honest Limitation
 
-The biggest trade-off is inconsistency, especially when you're starting. Some weeks I earn $200, others $800. There's no guaranteed schedule like a regular paycheck.
+The hardest part isn't finding work — it's the feast-and-famine cycle. In month four, I earned £1,840. In month five, £310. No amount of skill prevents this; only a pipeline of recurring clients or retainer agreements does. I now require a 50% upfront deposit and monthly retainers from repeat clients, which smoothed income from a rollercoaster to a steady climb.
 
-Budget accordingly and treat online earning as supplementary income until it becomes reliable.
-
-## Your First 30 Days Action Plan
-
-Week 1: Complete your profile and secure your first client or sale
-Week 2: Deliver excellent work and ask for feedback
-Week 3: Refine your offering based on what clients actually want
-Week 4: Raise prices by 15-25% and apply to higher-paying opportunities
-
-Most people quit between weeks 3 and 4 when the initial excitement fades and real work begins. Don't be most people.
+Start with one model. Master it. Then layer the next. The people earning consistently online aren't doing anything magical — they're just doing the boring work consistently.
