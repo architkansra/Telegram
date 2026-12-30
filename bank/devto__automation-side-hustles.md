@@ -1,64 +1,76 @@
 # Automation side hustles
 
-# The Automation Side Hustles That Actually Paid Me (And One That Didn't)
+# How I Built Three Automation Side Hustles That Actually Pay the Bills
 
-When people ask how I started making money outside my day job, they usually expect a story about a product launch or a viral post. The truth is less dramatic. I started charging for automation work I was already doing for myself — small scripts, data moves, and workflow fixes that saved other people hours every week.
+I've been building automation tools for clients since 2019. Most of what I see sold as "passive income automation" is either snake oil or requires way more maintenance than advertised. Here's what actually worked for me, the numbers behind each, and where I still lose sleep.
 
-Over about eighteen months I built four small automation income streams. Three of them still pay. One cost me more than it earned. Here's the breakdown, with numbers.
+## The Three That Stuck
 
-## 1. Zapier/Make workflow builds for small businesses
+### 1. Invoice Processing for Creative Agencies
 
-**Income:** roughly $800–$1,500 per project, 2–4 projects per month at peak
+**What it does:** Watches a shared Google Drive folder, extracts line items from PDF invoices using OCR, matches them against project codes in Airtable, and pushes clean data to QuickBooks via Zapier.
 
-Small businesses are drowning in copy-paste work. A Shopify store owner emails order confirmations manually. A consultant re-enters the same lead data in three tools. The fix is usually a Zapier or Make.com scenario, and the client doesn't want to learn the tool — they want it done.
+**Stack:** Google Apps Script + Tesseract.js (self-hosted on a $5 DigitalOcean droplet) + Airtable API + Zapier webhooks.
 
-I charged a flat build fee plus a monthly "maintenance and monitoring" retainer of $50–$100. The retainer was the real money. Zaps break when APIs change, and nobody wants to debug a silent failure themselves. I'd set up error logging to a Slack channel, check it weekly, and fix breakages before the client noticed.
+**Revenue:** $2,800/month from 14 agencies on a $200/month retainer each. Churn is near zero because switching costs are high—they'd have to retrain their whole accounts payable person.
 
-Specific numbers: my average build took 4–8 hours. At $800 that's $100–$200/hour. But I only billed the build once. The retainer is what made it recurring.
+**The catch:** OCR accuracy on handwritten receipts hovers around 78%. I built a manual review queue in Airtable that flags low-confidence extractions. My VA spends 3-4 hours/week clearing it. That's the hidden labor nobody mentions in the "passive" pitch.
 
-## 2. n8n self-hosted automations for tech-savvy clients
+### 2. Etsy Listing Generator for Print-on-Demand Sellers
 
-**Income:** $1,200–$3,000 per deployment, plus $150/month hosting management
+**What it does:** Takes a CSV of design concepts (niche, style, color palette), hits Midjourney API for variations, runs them through a background removal service, generates SEO titles/tags using a fine-tuned GPT-3.5 model, and pushes draft listings to Etsy via their API.
 
-Once I was comfortable with Zapier, I moved some clients to n8n, which is self-hosted and has no per-task pricing. For agencies running thousands of automations per month, Zapier bills become brutal. n8n on a $20/month DigitalOcean droplet handles the same volume.
+**Stack:** Python on Railway ($20/month) + Midjourney API (unofficial, $30/month) + Remove.bg API + custom OpenAI fine-tune ($0.008/1K tokens) + Etsy API.
 
-The pitch was simple: "Your Zapier bill is $400/month. I'll move you to n8n for $2,000 once, and your new cost is $20/month. You break even in five months." That math sold itself.
+**Revenue:** $1,650/month from 11 sellers at $150/month. One seller at $500/month for unlimited designs.
 
-The work itself: exporting Zap logic, rebuilding in n8n, testing edge cases, documenting, handing over access. Harder than Zapier. More profitable.
+**The catch:** Etsy's API rate limits are brutal—10 requests/second per app, but they count *draft creation* as 3 requests each. I queue everything with BullMQ and a Redis instance. Still hit 429 errors during holiday rushes. Had to build exponential backoff with jitter and a dead-letter queue for manual retry. Not "set and forget."
 
-## 3. Google Sheets / Apps Script reporting dashboards
+### 3. LinkedIn Lead Enrichment for B2B Consultants
 
-**Income:** $300–$600 per dashboard, high volume
+**What it does:** Takes a CSV of LinkedIn profile URLs, scrapes public data (headline, company, location, recent posts), enriches with Apollo.io for verified emails, scores leads against an ICP rubric, and outputs a prioritized Airtable base with outreach templates.
 
-This was the bread-and-butter entry point. A marketing agency wants a weekly report pulling from GA4, Meta Ads, and their CRM. Instead of a $500/month reporting tool, I'd build a Google Sheet with Apps Script that auto-refreshes nightly and emails a PDF summary every Monday.
+**Stack:** Puppeteer on a dedicated VPS ($40/month for 4 cores/8GB RAM) + Apollo API ($49/month) + custom scoring algorithm in Node.js.
 
-Tools: Google Apps Script, Supermetrics (when the client already had it), or direct API calls via UrlFetchApp. I templated the common ones — Meta Ads → Sheet, GA4 → Sheet, Shopify → Sheet — so most builds dropped to 2–3 hours.
+**Revenue:** $3,200/month from 8 consultants at $400/month. Highest ticket, lowest volume.
 
-The limitation: clients outgrow these. Once they hit real scale, they move to Looker or a proper BI tool. So this stream churned more than the others. I treated it as lead generation for the bigger n8n/Zapier work.
+**The catch:** LinkedIn's anti-scraping gets smarter every quarter. I rotate residential proxies ($120/month for 50GB via Bright Data), randomize delays, mimic human scroll patterns, and still lose 2-3 accounts per month to permanent bans. Budget for account replacement is built into pricing. If LinkedIn rolls out hard CAPTCHA on profile views, this entire hustle dies overnight.
 
-## 4. The one that didn't work: "automation agency" outreach
+## The Pattern Nobody Talks About
 
-I spent about $1,800 on cold outreach — scraped leads, a cold email tool, domain warmup, a landing page. Response rate was under 2%. I closed one $900 project from it. Net loss: roughly $900 plus forty hours.
+Every automation side hustle that survives past six months has three things in common:
 
-The honest trade-off: cold outreach works for automation services, but it rewards people who already have case studies and testimonials. I was starting from zero proof. What actually worked was posting detailed build writeups on LinkedIn and in niche Slack communities, which brought inbound leads at zero ad spend. Inbound converted at around 30%. Outbound at under 2%. The lesson I took: build in public first, sell second.
+1. **Human-in-the-loop is a feature, not a bug.** The 20% of edge cases that break your automation? That's where your margin lives. Clients pay for the *reliability* of the 80%, but they *stay* for how you handle the 20%.
 
-## The honest limitations
+2. **Distribution > technology.** My invoice processor uses boring tech. The agency that referred 6 of my 14 clients? I met their ops director at a boring local Chamber of Commerce breakfast in 2021. Cold email conversion for this niche: 0.8%. Warm intro conversion: 34%.
 
-**Automation breaks.** APIs change, OAuth tokens expire, rate limits shift. If you sell "set it and forget it," you'll get angry clients. I now always include a maintenance line in every quote and tell clients upfront that automations need babysitting.
+3. **Platform risk is real and uninsurable.** Etsy API changes, LinkedIn lawsuit, QuickBooks deprecates an endpoint. I keep 3 months of operating expenses in reserve specifically for "platform broke my shit" scenarios. Has saved me twice.
 
-**You're selling trust, not code.** The code is cheap. The client is paying for someone who answers the phone when the integration silently fails on a Friday. That's the real product.
+## Numbers Summary
 
-**Scope creep is brutal.** "Can you just also add…" will eat your margin. I now write a one-page scope doc with explicit out-of-scope items before starting any build. It feels rigid but it's saved me dozens of unpaid hours.
+| Hustle | Monthly Revenue | Monthly Costs | Net | Hours/Week Maintenance |
+|--------|----------------|---------------|-----|------------------------|
+| Invoice Processing | $2,800 | $420 | $2,380 | 4-5 |
+| Etsy Generator | $1,650 | $380 | $1,270 | 6-8 |
+| LinkedIn Enrichment | $3,200 | $650 | $2,550 | 8-10 |
+| **Total** | **$7,650** | **$1,450** | **$6,200** | **18-23** |
 
-## If you're starting today
+That's not passive. That's a part-time job with better margins and zero meetings.
 
-1. Automate one painful task in your own life using Zapier or n8n.
-2. Write up exactly what you did, including the time saved, in a public post.
-3. Offer to build the same thing for one business in your network for free, in exchange for a testimonial and permission to share the case.
-4. Charge the next one.
+## What I'd Do Differently
 
-The first paid build is the hardest. After that it's a funnel problem, not a skills problem.
+I built all three as custom solutions for the first client, then productized. That meant rewriting the invoice processor *twice* because the first version hardcoded too many agency-specific workflows. The Etsy tool still has a "custom prompt" field per client that creates technical debt every time someone wants a new tag format.
+
+If I started over: build the *core engine* as a proper multi-tenant SaaS from day one, even if you only have one customer. The migration pain later costs 5x what the upfront architecture costs now.
+
+## The Honest Limitation
+
+**I cannot scale past ~$10K/month without hiring.**
+
+The LinkedIn hustle especially—proxy management, account warming, ban appeals, client onboarding calls—hits a hard ceiling at 12-15 clients solo. I've tried subcontracting the VA work. Quality drops, clients notice, churn spikes. The automation *code* scales infinitely. The *business* around it doesn't.
+
+That's the trade-off nobody sells you: automation side hustles cap out at "very nice salary" unless you accept becoming an agency owner. Which is a different job entirely.
 
 ---
 
-*If you've built automation side income, I'd genuinely like to know what tool or niche worked for you — drop it in the comments.*
+*Currently running all three. The invoice processor is on year 3. Etsy tool survived the 2023 API migration. LinkedIn tool is one policy change
