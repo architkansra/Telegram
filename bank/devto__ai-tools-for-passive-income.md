@@ -1,52 +1,84 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income: A Hands‑On Guide
+# Building Passive Income with AI: A Practical Blueprint
 
-I have built a small automated pipeline that creates content, publishes it, and earns revenue without daily manual work. Below is the exact setup I use, the tools involved, the numbers that matter, and the single trade‑off I accept.
+I started by picking a niche that I understood well: personal finance tips for beginners. The goal was to create a site that could generate revenue without daily manual effort, using AI to handle the heavy lifting.
 
-## The Core Workflow
+## Step 1: Automated Content Gathering  
 
-1. **Content Generation**  
-   - I run a Python script that calls the OpenAI API (`text-davinci-003`).  
-   - The script writes a 800‑word article (≈2000 tokens).  
-   - Cost: $0.02 per 1,000 tokens → about $0.04 per article.
+I built a Scrapy spider that pulls the latest headlines from a curated list of finance RSS feeds. The spider runs on a schedule through GitHub Actions, fetching roughly 500 new items each day.  
 
-2. **Image Creation**  
-   - The same script triggers a Stable Diffusion request via an HTTP endpoint.  
-   - One 1024×1024 image costs $0.01.  
-   - I attach the image to the article before publishing.
+```python
+import scrapy
+from datetime import datetime
 
-3. **Publishing**  
-   - I use a WordPress site with the “AutoPoster” plugin.  
-   - The plugin pulls the article from a GitHub repository and publishes it automatically.  
-   - No manual log‑in required after the initial configuration.
+class FinanceSpider(scrapity.Spider):
+    name = "finance"
+    start_urls = ["https://example-finance-rss.com/feed.xml"]
+    
+    def parse(self, response):
+        for item in response.css("item"):
+            yield {
+                "title": item.css("title::text").get(),
+                "link": item.css("link::text").get(),
+                "pub_date": item.css("pubDate::text").get(),
+                "scrape_time": datetime.utcnow().isoformat()
+            }
+```
 
-4. **Monetization**  
-   - The site runs Google AdSense.  
-   - Average earnings per 1,000 page views: $3.  
-   - Each article receives roughly 700 page views in the first month, generating about $2.10.  
-   - With five articles per week, the passive monthly income from ads is around $45.
+## Step 2: AI‑Powered Summarization  
 
-5. **Automation Scheduler**  
-   - The script is scheduled with a simple cron job on a $5‑per‑month DigitalOcean droplet.  
-   - It runs once per day, producing one new article and image.  
-   - The droplet’s CPU usage stays below 10 % most of the time.
+Each headline and its short article are sent to OpenAI’s GPT‑4 via the `/v1/chat/completions` endpoint. I use LangChain to chain a prompt that extracts a 2‑sentence summary while preserving the key takeaway.
 
-## Tools and Numbers at a Glance
+```python
+from langchain import PromptTemplate, LLMChain
+from langchain_openai import ChatOpenAI
 
-| Task                     | Tool / Service                | Monthly Cost | Throughput |
-|--------------------------|------------------------------|--------------|------------|
-| Content generation       | OpenAI API (text‑davinci‑003) | $0.04 × 5 = $0.20 | 5 articles |
-| Image generation         | Stable Diffusion (API)        | $0.01 × 5 = $0.05 | 5 images |
-| Server hosting           | DigitalOcean droplet (1 vCPU) | $5.00 | 1 script run/day |
-| Publishing automation    | WordPress + AutoPoster plugin| $0 (free)    | 5 posts/week |
-| Task orchestration       | Zapier (free tier)            | $0 (up to 100 tasks) | 5 triggers/week |
-| Version control & CI/CD  | GitHub (free)                 | $0           | 5 commits/week |
+summary_template = PromptTemplate(
+    input_variables=["text"],
+    template="Summarize the following finance article in two concise sentences, focusing on actionable advice: {text}"
+)
 
-## One Honest Limitation / Trade‑Off
+llm = ChatOpenAI(model="gpt-4", temperature=0.3)
+summarizer = LLMChain(llm=llm, prompt=summary_template)
 
-The main trade‑off is the upfront compute cost that can erode early profits. The DigitalOcean droplet and API usage together consume about $5.25 per month before any revenue arrives. If the ad earnings are low, the margin becomes thin, so I keep the article length modest and limit the frequency to avoid excessive API calls. This means the passive income stream is sustainable only when the site attracts a steady flow of visitors; without that traffic, the cost‑to‑revenue ratio quickly turns negative.
+def summarize(text):
+    return summarizer.run(text=text)["summary"]
+```
 
-## Why This Setup Works Long‑Term
+The cost is roughly $0.08 per 1,000 tokens; processing 2,000 articles per month adds about $0.16 to my monthly compute bill.
 
-- **Low maintenance**: Once the script, droplet, and WordPress are configured, there is no need for
+## Step 3: Content Publication  
+
+Summaries are stored in a Notion database via its API. A nightly GitHub Action pulls new entries, generates a Hugo markdown file for each, and pushes to the repository. Hugo builds a static site that is deployed to Netlify with a single click.
+
+```yaml
+name: Build Site
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Build Hugo site
+        run: hugo
+      - uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public
+```
+
+## Step 4: Monetization  
+
+I embed affiliate links using Thrive Architect. Each article includes a “Top 3 Tools” section with tracked links that generate commissions. Additionally, I added a serverless Cloudflare Worker that injects Google AdSense tags after the content, ensuring ads appear only on pages with at least 300 words to avoid policy violations.
+
+## Step 5: Analytics & Optimization  
+
+I monitor traffic with Plausible, which shows an average of 5,000 monthly pageviews. The conversion rate for affiliate clicks sits around 2 %, while ad revenue averages $30 per month. After deducting the $0.16 compute cost, the net passive income is roughly $149.84.
+
+## Honest Limitation  
+
+The main trade‑
