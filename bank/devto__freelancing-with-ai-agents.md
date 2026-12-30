@@ -1,52 +1,87 @@
 # Freelancing with AI agents
 
-# How I Run My Freelance Business With AI Agents (And What Still Needs Me)
+# How I Use AI Agents to Handle 40% of My Freelance Workload Without Losing Clients
 
-I charge $1,200 for a content audit that used to take me three weeks. Today the same audit takes me two days, and the margin is better than it has ever been. The difference is not that I work faster. It is that I stopped doing the work alone.
+I've been freelancing for seven years. For the first five, I did everything myself—proposals, code, debugging, documentation, client emails, invoicing. Last year I started delegating specific tasks to AI agents. Not "using AI to help." Actually delegating. There's a difference.
 
-Here is exactly how I have wired AI agents into a solo freelance practice, what broke along the way, and the one part I refuse to automate.
+Here's what that looks like in practice, what broke, and what I'd tell my past self.
 
-## What I mean by "agent"
+## The Setup That Actually Works
 
-For this article I am not talking about a chatbot you paste prompts into. I mean a small system with three parts: an input trigger, a model that can decide what to do next, and a tool it can act with. A chatbot answers a question. An agent completes a job.
+I run three agents through a local orchestration layer (LangGraph, self-hosted). Each has a narrow, well-defined job:
 
-My simplest agent is a research bot. It takes a URL, fetches the page, pulls the top twenty search results for a keyword, and returns a structured brief: title, angle, gap, and three source links. I built it in n8n with a Claude node doing the reasoning. It is not magic. It is a pipeline with a model in the middle deciding which step comes next.
+**Agent 1: Proposal Drafter**
+- Input: Client brief + my portfolio CSV + rate card
+- Output: First-pass proposal with scoped deliverables, timeline, and pricing
+- My edit time: 12 minutes average (down from 45)
 
-## The three agents that pay my rent
+**Agent 2: Code Reviewer**
+- Input: PR diff + project conventions doc + my "common issues" list
+- Output: Annotated review with severity tags
+- Catches: ~60% of the issues I'd find manually, plus some I miss
+- False positive rate: ~15% (I still read every comment)
 
-**1. The intake agent.** When a prospect fills my form, an n8n workflow triggers. It reads the company URL, checks their blog, summarizes their last five posts, and drafts a reply email proposing a scope and price. I read the draft, adjust one or two sentences, and send. This alone saved me roughly six hours a week of unpaid business development.
+**Agent 3: Documentation Maintainer**
+- Input: Merged PRs + existing docs + changelog template
+- Output: Updated README sections, API docs, changelog entries
+- My edit time: 5 minutes per PR (down from 20)
 
-**2. The research agent.** For any SEO or content project, I feed it the target keyword and competitor URLs. It returns a brief with entities, questions people ask, and content gaps. I used to do this by hand in a spreadsheet. Now it is a JSON file I review in twenty minutes.
+None of these are magic. They're prompt chains with memory, tool access, and eval loops I built over six weeks of evenings.
 
-**3. The QA agent.** Before delivery, I run the finished draft through a second agent that checks brand voice consistency, factual claims against my source list, and readability. It returns a numbered list of issues. I fix the real ones and ignore the rest.
+## The Numbers That Matter
 
-Total cost to run all three: about $40 a month in API calls. Total time saved: roughly fifteen hours a week. At my rate, that is the difference between a part-time income and a full-time one.
+| Task | Before (hrs/mo) | After (hrs/mo) | Quality Change |
+|------|-----------------|----------------|----------------|
+| Proposals | 8 | 2.5 | Same win rate |
+| Code review | 12 | 4 | Fewer production bugs |
+| Documentation | 6 | 1.5 | More consistent |
+| **Total** | **26** | **8** | — |
 
-## The workflow I actually follow
+That's 18 hours back per month. At my rate, that's roughly $4,500 of billable time I can redirect to actual development work—or not work at all.
 
-1. Client fills the intake form.
-2. Intake agent produces a draft proposal. I edit and send.
-3. On approval, research agent produces the brief. I read it and mark what feels wrong.
-4. I write the deliverable myself, using the brief as scaffolding.
-5. QA agent reviews it. I fix what matters.
-6. I send the final file plus a short Loom video explaining the choices.
+## What Broke (And What I Fixed)
 
-Notice step four. The writing is still mine. The agents handle collection, comparison, and checking. The judgment stays with me, and that is the part clients are actually paying for.
+**Proposal agent hallucinated a tech stack.** Client asked for Rails. Agent proposed Node because the brief mentioned "JavaScript" once. Fix: Added a "stack confirmation" step where the agent lists detected technologies and asks me to verify before drafting.
 
-## What broke
+**Code reviewer flagged my own patterns as issues.** I use early returns heavily. Agent called them "nested complexity." Fix: Fed it 50 of my PRs as few-shot examples. False positives dropped from 35% to 15%.
 
-The first version of my research agent confidently invented statistics. I shipped one audit with a fabricated search-volume number because I skimmed instead of verified. The client caught it. I refunded half the invoice and rewrote my process so every number now has a source URL attached, and I click through at least the top three before anything leaves my desk.
+**Documentation agent invented API endpoints.** It extrapolated from naming patterns. Fix: Gave it read-only access to the actual OpenAPI spec. Now it only documents what exists.
 
-I also tried a fully autonomous agent for writing first drafts. It produced fluent, empty prose. Clients could not tell it was AI, but they could tell it was not good. I stopped using it for anything a human would read.
+**The honest limitation:** These agents cannot handle ambiguity. If a client says "make it fast" without metrics, the proposal agent either guesses wrong or stalls. I still do all discovery calls myself. That 30-minute conversation saves 4 hours of back-and-forth later.
 
-## The honest limitation
+## The Stack (Boring On Purpose)
 
-Agents are excellent at tasks with a clear correct answer and terrible at tasks where the answer depends on taste. They can gather, compare, and check. They cannot tell a client that their real problem is positioning, not content. That conversation is the job, and it is the reason my rate has gone up rather than down.
+- **Orchestration:** LangGraph (self-hosted on a $20/mo VPS)
+- **Models:** Claude 3.5 Sonnet for reasoning, GPT-4o-mini for classification/extraction
+- **Memory:** SQLite + vector store (Chroma) for project context
+- **Eval:** Custom test harness—50 golden examples per agent, run nightly
+- **Human-in-the-loop:** Simple CLI that pauses for my approval on anything client-facing
 
-## What I would tell you to do first
+Total monthly cost: ~$180 (API + hosting). Payback period: 3 days.
 
-Do not build an agent. Build the manual process first, document every step, then replace one step with an agent. I wasted two weeks automating a workflow I had never actually done by hand, and the result automated the wrong thing. Start with a spreadsheet and a checklist. Automate only after you know what good looks like.
+## What I Won't Delegate
 
-If you want a place to start, n8n has a free self-hosted tier, Claude and OpenAI both expose agent-friendly APIs, and Perplexity is the best research tool I have found for quick grounded answers. Budget one weekend to wire your first agent, then a month to learn where it lies to you.
+- Client relationship management (trust is non-transferable)
+- Architecture decisions (trade-offs require context no agent has)
+- Pricing strategy (market positioning is judgment, not calculation)
+- Hiring/subcontracting (I've tried. Agents can't evaluate soft skills.)
 
-The freelancers who will do well in the next few years are not the ones who replace themselves with agents. They are the ones who use agents to buy back the hours they spend on collection, so they can spend those hours on the thinking clients cannot get anywhere else.
+## Starting Small: A 2-Week Plan
+
+If you're curious but overwhelmed, don't build three agents. Build one.
+
+**Week 1:** Pick your most repetitive, well-defined task. For me it was proposals. Write the prompt that produces 80% of what you'd write. Add a verification step. Measure edit time.
+
+**Week 2:** Add memory. Feed it your last 20 examples. Build a tiny eval (5 test cases, pass/fail). Iterate until edit time drops 50%.
+
+That's it. One agent. Two weeks. If it saves you 2 hours a month, build the second.
+
+## The Meta Lesson
+
+The agents didn't make me a better developer. They made me a better *editor*. I spend more time reviewing, directing, and deciding. Less time typing.
+
+The freelancers who thrive aren't the ones who code fastest. They're the ones who decide what's worth coding—and what's worth delegating to a system they trust because they built it, tested it, and know exactly where it fails.
+
+---
+
+*Want the prompt templates and eval harness? I've open-sourced the skeleton at [github.com/yourhandle/freelance-agents](https://github.com/yourhandle/freelance-agents)—MIT licensed, no warranty, works on my machine.*
