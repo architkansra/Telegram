@@ -1,4 +1,3 @@
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (sT6ZuZmU8Bo): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-29T21:19:57Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (hd5_OXpPJNU): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-29T21:20:03Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Why Anthropic is a bad company) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-29T21:32:56Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-29T21:35:41Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "devto", "detail": "dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-30-232451-why-is-everyone-making-the-same-game.md", "heal": "", "ts": "2026-12-30T23:24:52Z"}
 {"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-30T23:42:31Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: AI is Only as Useful as the Consumer Intelligence Behind It​) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-30T23:43:17Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:ReadTimeout;step-5-preview:ReadTimeout;inkli", "heal": "", "ts": "2026-12-30T23:46:07Z"}
