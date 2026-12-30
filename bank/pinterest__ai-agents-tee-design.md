@@ -1,44 +1,41 @@
 # AI agents tee design
 
-# AI Agents Tee Design
+# AI Agents for T-Shirt Design: My Production Workflow
 
-I create tee designs for an automated online‑earning platform, and the process revolves around AI agents that generate, refine, and export graphics. Below is the exact workflow I follow, with the tools, numbers, and steps that keep the design consistent and ready for immediate upload.
+I open my design file with a specific niche in mind, not a vague hope that something will go viral. My process treats AI agents as production staff rather than creative directors. I give them narrow instructions, review the output, and move the winning assets through a repeatable pipeline until they are listed on a print-on-demand store and pinned to Pinterest.
 
-## 1. Define the core concept  
-I start by writing a concise prompt that captures the theme, target audience, and visual mood. For example: “minimalist mountain silhouette with bold sans‑serif text ‘Peak Performance’ on a deep navy background.” The prompt is kept under 20 words to give the model clear direction.
+Here is how I run it, with the exact tools, dimensions, and numbers I use.
 
-## 2. Choose the generation tool  
-I use **Midjourney** for the initial image because it produces high‑contrast vector‑style artwork with minimal background noise. I run the prompt with the `--v 5` model flag, which consistently delivers crisp lines at a 1:1 aspect ratio.
+## The setup
 
-## 3. Generate the base image  
-The command I issue is:  
+I run a small print-on-demand operation. The core loop is: generate tee artwork, prepare print-ready files, create Pinterest pins, and drive traffic to the listing. I do not rely on a single AI tool. I use a chain of them:
 
-```
-/imagine prompt: minimalist mountain silhouette, bold sans-serif text “Peak Performance”, deep navy background --ar 1:1 --v 5
-```
+- **Midjourney** for base illustrations and graphic concepts
+- **Adobe Photoshop** for cleanup, color correction, and text placement
+- **Remove.bg** for background isolation
+- **Canva** for mockup composition and Pinterest pin design
+- **Printful** for fulfillment and mockup generation
+- **Etsy or Shopify** as the storefront, depending on the niche
 
-The output typically arrives in 5–7 seconds and is delivered at 1080 × 1080 pixels, which matches the platform’s print‑ready dimensions.
+## Print-ready specifications
 
-## 4. Upscale and verify resolution  
-I upscale the image using the **Upscale** button in Midjourney, which multiplies the pixel count by 2. The final file is saved as a 300 DPI PNG, ensuring the print shop can reproduce the design without pixelation.
+Every file I upload meets these standards so I do not get rejected by the printer:
 
-## 5. Refine in a design editor  
-I import the PNG into **Figma**. Here I:
+- **Dimensions:** 4500 x 5400 pixels
+- **Resolution:** 300 DPI
+- **Color profile:** sRGB
+- **File format:** PNG with transparent background
+- **Max file size:** Under 25 MB for most upload portals
 
-- Add a 0.5 mm bleed around the edges (the platform requires a 3 mm safe zone, so I keep the main artwork within 2.5 mm of the edge).  
-- Adjust the color balance using the HEX values #0A1F44 (navy) and #FFFFFF (white) to match the brand palette.  
-- Apply a subtle drop shadow (5 px, 30 % opacity) to give depth without breaking the minimalist aesthetic.
+I generate 10 to 15 variations per prompt in Midjourney, upscale the best three, and usually finalize one design per niche per session.
 
-## 6. Export for upload  
-I export the final file as a 300 DPI PNG with a transparent background. The file size stays under 2 MB, which satisfies the platform’s upload limits.
+## My step-by-step workflow
 
-## 7. Test the design on a mockup  
-I place the PNG onto a mockup template in **Placeit** to see how it looks on a black, white, and heather‑gray shirt. The mockup shows the design centered 4 inches from the collar, which is the standard placement for adult tees.
+**Step 1: Pick a micro-niche.**  
+I avoid broad categories like "funny shirts." Instead, I target something specific such as "vintage fly-fishing humor" or "bookkeeping puns for accountants." A narrow audience makes the Pinterest targeting clearer and the competition thinner.
 
-## 8. Publish and monitor performance  
-The design is uploaded to the product catalog, and I track conversion rates in the platform’s dashboard. The data shows a 12 % higher click‑through rate compared with manually created graphics.
+**Step 2: Generate the base art.**  
+I write a prompt that describes the illustration style, subject, and composition. I use a 4:5 aspect ratio because it fits both tee layouts and vertical Pinterest pins. I generate a batch, select the strongest composition, and upscale it.
 
----
-
-### Honest limitation / trade‑off  
-The main trade‑off is that AI‑generated artwork often requires manual tweaking; the initial prompt may produce a composition that looks generic, so I spend additional time in Figma to adjust spacing, contrast, and brand‑specific details. This extra manual step adds roughly 10–15 minutes per design, but it guarantees a unique final product.
+**Step 3: Clean and isolate.**  
+I bring the upscaled image into Photoshop. I remove artifacts, adjust contrast so the print pops on dark and light fabrics, and run it through Remove.bg to get a clean transparent PNG. If the design

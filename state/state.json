@@ -50,15 +50,12 @@
   "last_commit": "517a18c8b784ac7ad442dfe0f06d40b342afb805",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Why is everyone making the same game?",
-    "until": 0,
-    "started_by": "wordpress",
+    "topic": "Musk, Altman among AI bosses to face US Congress as Democrats seek regulation - Reuters",
+    "until": 1798625080.6308436,
+    "started_by": "devto",
     "used_by": [
-      "wordpress",
       "devto",
-      "stars_paid_media",
-      "hashnode",
-      "star_subscriptions"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -113,10 +110,10 @@
     "why-is-everyone-making-the-same-game": 1798603412.31902
   },
   "warmup": {
-    "last_run": "2026-12-30 03:56",
-    "spent": 8,
-    "queue_posts": 3,
-    "bank_posts": 0
+    "last_run": "2026-12-30 04:24",
+    "spent": 10,
+    "queue_posts": 8,
+    "bank_posts": 1
   },
   "posting_pause": false,
   "initial_fill_done": true,
