@@ -62,3 +62,5 @@ The hybrid migration is complete only when every live adapter has an owner, secu
 - Keep Telegram, AI, publishing, and media network adapters in the Python layer.
 - Add adapter-specific reviews before any future Blood replacement.
 - Re-run Blood and Python suites after every increment.
+
+The read-only Blood live adapter findings are recorded in [blood-live-adapter-review.md](./blood-live-adapter-review.md). Implementation remains blocked pending explicit approval of a specific reviewed adapter.

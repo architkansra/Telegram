@@ -23,6 +23,8 @@ description: "Ordered tasks for the incremental Blood hybrid rewrite"
 - [ ] T010 Complete adapter-specific security and parity reviews
 - [ ] T011 Run Python regression tests and Blood tests together before replacing any Python implementation
 - [ ] T012 Review the complete diff and update the existing draft pull request
+- [x] T013 Complete the read-only Blood HTTP/TLS/FFI security review
+- [ ] T014 Obtain explicit approval for a specific reviewed live adapter before implementation
 
 ## Convergence result
 
