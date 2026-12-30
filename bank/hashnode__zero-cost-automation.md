@@ -1,33 +1,49 @@
 # Zero-cost automation
 
-# The Power of Zero-Cost Automation: Unlocking Efficiency Without Breaking the Bank
+# Zero-Cost Automation: The Stack I Run on $0/Month
 
-As I reflect on my journey to automate various aspects of my life, I've come to realize the immense potential of zero-cost automation. It's not about outsourcing tasks to a virtual assistant or investing in expensive software; it's about harnessing the power of open-source tools, leveraging free APIs, and exploiting the simplicity of scripting languages.
+I run six automations that save me roughly eleven hours a week. The bill is zero dollars. Not because I found a loophole — because I stopped paying for tools that charge for work a free tier already does.
 
-My foray into zero-cost automation began with a humble script written in Python. It was designed to automate a mundane task: backing up my files on an external hard drive. I started with a simple `rsync` command, which worked like a charm. But as I delved deeper, I discovered a world of possibilities.
+This is the exact setup.
 
-One of the most significant advantages of zero-cost automation is the scalability. As my needs grew, I could simply add more tools to the mix without worrying about the associated costs. I could use APIs like Twitter's API to fetch data, or utilize libraries like OpenCV for image processing.
+## What "Zero-Cost" Actually Means Here
 
-I've also found that zero-cost automation encourages a culture of experimentation. With the freedom to try new tools and approaches without incurring significant costs, I'm more likely to take risks and push the boundaries of what's possible. This has led to some fascinating discoveries, like using the `pyttsx3` library to create a voice assistant that can read out text to speech.
+It doesn't mean free labor. It means free tiers plus self-hosted open source plus glue scripts. I spend time instead of money, and I'm honest about where that trade hurts (more on that at the end).
 
-Of course, there are limitations to zero-cost automation. One of the most significant trade-offs is the time it takes to set up and maintain these tools. I've spent countless hours learning the intricacies of each tool, understanding the nuances of the APIs, and troubleshooting the inevitable errors that arise.
+## The Tools (With Their Real Limits)
 
-Despite this limitation, the benefits of zero-cost automation far outweigh the drawbacks. By leveraging the collective wisdom of the open-source community, I've been able to create complex systems that were previously unimaginable.
+- **Google Apps Script** — free, runs on Google's infra, 6 min execution limit per run. I use it for sheet-to-email and sheet-to-Slack digests.
+- **Make (free tier)** — 1,000 operations/month. Enough for low-frequency workflows. I use 1 scenario: new row in Airtable → create a Trello card → post a Discord message. That's 3 ops per trigger.
+- **GitHub Actions** — 2,000 free minutes/month on public repos, 500 on private. I run a cron job at 6 AM that scrapes a competitor's pricing page and diffs it against yesterday's snapshot.
+- **n8n self-hosted** — open source, runs on a $0 Oracle Cloud free-tier ARM instance. No operation limits. This is where the heavy lifting lives.
+- **Cloudflare Workers free tier** — 100,000 requests/day. Used as a tiny webhook relay between tools that don't talk directly.
 
-If you're considering diving into zero-cost automation, I'd recommend starting with a simple task. Write a script in Python or use a tool like Node.js to automate a task that's been eating away at your productivity. Don't be afraid to experiment, and don't worry if you encounter setbacks along the way. With persistence and the right mindset, you can unlock the power of zero-cost automation and transform the way you work.
+## One Concrete Workflow: Lead Digest
 
-Here's a simple example of a Python script that uses the `pyttsx3` library to create a text-to-speech system:
+Every morning, a Google Sheet fills with leads from a form. Here's the automation:
 
-```python
-import pyttsx3
+1. Apps Script triggers on new row (simple trigger, no auth needed).
+2. It POSTs the row as JSON to a Cloudflare Worker.
+3. The Worker fans out: one request to n8n, one to Slack.
+4. n8n enriches the lead — pulls company size from a public API, scores it 1-5, writes the score back to the sheet.
+5. Slack gets a formatted message with score color-coded.
 
-engine = pyttsx3.init()
+Time saved: ~45 minutes/day of manual triage. Cost: $0.
 
-def say_something(text):
-    engine.say(text)
-    engine.runAndWait()
+## How I Actually Build These (Step by Step)
 
-say_something("Hello, World!")
-```
+1. **Write the trigger first.** Don't touch the automation tool until you can describe the exact event in one sentence. "When row added to sheet X" — good. "When something happens with leads" — not a trigger.
+2. **Map the data shape.** Open a text file. Write the JSON you expect in and the JSON you need out. This single step has saved me hours of debugging in Make's visual editor.
+3. **Build the dumb version.** Log everything. Don't transform. Just move data from A to B and print it.
+4. **Add one transformation at a time.** Score, format, filter. Test each in isolation.
+5. **Add error handling last.** A simple `try/catch` that writes failures to a "dead letter" sheet. I check that sheet every Friday.
 
-In this example, we're using the `pyttsx3` library to create a simple text-to-speech system. We define a function `say_something` that takes a text input and uses the `engine.say` method to speak the text aloud. Finally, we call the function with the text "Hello, World!" to demonstrate its capabilities.
+## The Honest Limitation
+
+Free tiers move. Make changed its pricing model once and my operation count dropped. GitHub Actions reduced free minutes for private repos. n8n self-hosted means I'm the on-call engineer — when the Oracle instance rebooted after a kernel update at 2 AM, my morning digest didn't fire and I found out from a client.
+
+The trade-off is real: I pay in attention, not dollars. If your time is worth more than $40/hour and you're running more than five workflows, paid tools start winning. Below that threshold, zero-cost is genuinely free.
+
+## My Rule of Thumb
+
+Automate anything you do more than three times a week. Automate nothing you do less than twice a month. Everything in between — do it manually and revisit quarterly.
