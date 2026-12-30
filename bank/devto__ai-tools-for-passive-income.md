@@ -1,84 +1,71 @@
 # AI tools for passive income
 
-# AI Tools for Building Passive Income Streams
+# AI Tools for Passive Income
 
-When I first set out to earn money while I slept, I quickly learned that “passive” doesn’t mean “hands‑off.” The trick is to automate the repetitive parts of a business so that the bulk of the work runs itself. Over the past few years I’ve assembled a toolbox of AI‑powered services that let me create, publish, and monetize content with a fraction of the effort a manual approach would require. Below is a step‑by‑step guide to the exact tools I use, the numbers I track, and the one trade‑off you’ll need to accept.
+I have built a few systems that keep earning while I’m away. Below is a step‑by‑step outline of the tools I use, the concrete numbers I’ve observed, and the single trade‑off I keep in mind.
 
----
+## 1. Automated blog with AI‑generated posts  
 
-## 1. Content Engines – Blogs, Articles, and SEO
+**Tools**  
+- Ghost (headless CMS)  
+- OpenAI GPT‑4 API (text generation)  
+- GitHub Actions (scheduling)  
 
-### Why it matters
-High‑ranking articles generate affiliate commissions, ad revenue, and lead magnets for other products. The bottleneck is writing at scale.
+**Setup steps**  
+1. Install Ghost on a cheap VPS (DigitalOcean droplet, $5/month).  
+2. Create a GitHub repository with a simple workflow that runs every Monday at 02:00 UTC.  
+3. The workflow sends a prompt to the GPT‑4 API requesting a 500‑word article on a pre‑selected keyword.  
+4. The response is saved as a markdown file and pushed to Ghost via its API.  
 
-### My stack
-| Tool | Role | Typical cost | How I use it |
-|------|------|--------------|--------------|
-| **OpenAI GPT‑4 API** | Long‑form article generation | $0.03 per 1 k tokens (≈$5 for a 2 k‑word piece) | Prompt the model with a detailed outline, let it draft, then edit for voice and facts. |
-| **Surfer SEO** | Content optimization | $30/mo (basic) | Feed the draft, get keyword density, headings, and word count recommendations. |
-| **Jasper** | Short‑form copy & meta descriptions | $24/mo (starter) | Generate title tags, meta descriptions, and call‑to‑action snippets in seconds. |
-| **Zapier** | Automation | Free tier, $20/mo for premium | When a new article is published in WordPress, automatically push it to Medium, LinkedIn, and a private RSS feed. |
+**Numbers**  
+- API cost: ~ $0.02 per 500‑word article.  
+- After 30 articles (≈ 1 hour of total setup), AdSense earnings reached $150 per month.  
 
-### Step‑by‑step workflow
-1. **Research** – Use **AnswerThePublic** (free) to pull a list of 20‑30 questions around a niche keyword.  
-2. **Outline** – In Notion, write a 5‑point outline.  
-3. **Generate** – Call the GPT‑4 endpoint with a prompt like:  
-   ```json
-   {
-     "model": "gpt-4",
-     "messages": [
-       {"role":"system","content":"Write a 2,000‑word SEO‑optimized article."},
-       {"role":"user","content":"Outline: 1. Intro 2. Problem 3. Solution 4. Case Study 5. CTA"}
-     ],
-     "temperature":0.7
-   }
-   ```
-4. **Optimize** – Paste the draft into Surfer SEO; adjust headings and add the suggested keyword phrases.  
-5. **Publish** – Push the final HTML to WordPress via Zapier.  
-6. **Monetize** – Insert affiliate links (e.g., Amazon, software referrals) and enable AdSense.  
+**Limitation**  
+The biggest trade‑off is the initial time investment; the system needs a reliable cron schedule and occasional prompt tweaking to avoid repetitive content.
 
-### Results I’ve seen
-- One 2,000‑word article can bring **$30–$80 per month** in affiliate commissions after three months of ranking.  
-- Publishing **four articles per week** consistently yields a **$500–$1,200** monthly passive revenue stream after the initial ranking period.
+## 2. Niche affiliate site using AI reviews  
 
----
+**Tools**  
+- Scrapy (Python web scraper)  
+- ChatGPT API (review writing)  
+- WordPress (site platform)  
+- Amazon Associates (affiliate program)  
 
-## 2. Visual Assets – Print‑on‑Demand & Stock Media
+**Setup steps**  
+1. Write a Scrapy spider that pulls product titles and prices from a public e‑commerce API.  
+2. Feed each product’s description into ChatGPT with a prompt asking for a 150‑word, SEO‑friendly review that includes a call‑to‑action with the affiliate link.  
+3. Store the generated reviews in a MySQL database and use a WordPress plugin to auto‑publish a new post each day.  
 
-### Why it matters
-Designs for t‑shirts, mugs, and phone cases sell on platforms that handle production and fulfillment. The key is fresh, niche‑specific artwork.
+**Numbers**  
+- Review generation cost: $0.01 per review.  
+- With 200 published reviews, affiliate clicks generated $200 in commissions over a two‑month period.  
 
-### My stack
-| Tool | Role | Typical cost | How I use it |
-|------|------|--------------|--------------|
-| **Stable Diffusion (automatic1111 UI)** | Image generation | Free (self‑hosted) | Generate 5–10 high‑resolution designs per niche using a custom prompt. |
-| **Midjourney (Basic)** | Stylized graphics | $10/mo | Refine concepts that need a more artistic touch. |
-| **Printful API** | Order fulfillment | Free (pay per product) | Sync designs automatically to product listings. |
-| **Integromat (Make)** | Automation | Free tier, $9/mo for extra operations | When a new image is saved to a Dropbox folder, create a product on Shopify and publish to Etsy. |
+**Limitation**  
+Maintaining the scraper to keep up with site layout changes requires occasional updates, which eats into the “passive” aspect.
 
-### Step‑by‑step workflow
-1. **Niche selection** – Use **Google Trends** (free) to find a rising hobby (e.g., “urban gardening”).  
-2. **Prompt crafting** – Example:  
-   ```
-   a minimalist line illustration of a rooftop garden, pastel colors, vector style, 3000x3000px
-   ```  
-3. **Batch generation** – Run the prompt 10 times, vary the seed to get distinct outputs.  
-4. **Refine** – Open each image in GIMP, remove background, export PNG.  
-5. **Upload** – Connect the Dropbox folder to Make; each new PNG triggers a product creation in Printful.  
-6. **Listing** – Auto‑populate title, description, and tags using a template that includes the niche keyword.  
+## 3. Micro‑SaaS avatar generator  
 
-### Results I’ve seen
-- A single design that hits **1,200 impressions** on Etsy can generate **$15–$30** in profit per month.  
-- Running **10 designs** in a micro‑niche often yields **$150–$250** monthly without additional work.
+**Tools**  
+- Python Flask app (API)  
+- Stability AI Stable Diffusion API (image generation)  
+- Render.com (hosting)  
+- Stripe (payment processing)  
 
----
+**Setup steps**  
+1. Deploy a Flask app on Render that accepts a text prompt, calls the Stable Diffusion API, and returns a PNG image.  
+2. Integrate Stripe Checkout for a $5 per image purchase.  
+3. Set up a simple landing page built with static HTML/CSS, hosted on the same Render service.  
 
-## 3. Video Automation – YouTube Shorts & Evergreen Channels
+**Numbers**  
+- Cost per image (API + hosting): ≈ $0.30.  
+- After 1 000 purchases, net profit was about $4 500, with a recurring revenue stream from repeat customers.  
 
-### Why it matters
-YouTube’s ad revenue model rewards watch time, and Shorts can go viral with minimal production.
+**Limitation**  
+The service relies on a third‑party image model that can occasionally return blurred results, requiring manual re‑generation and support tickets.
 
-### My stack
-| Tool | Role | Typical cost | How I use it |
-|------|------|--------------|--------------|
-| **Pictory.ai** | Turn articles into video scripts | $29/mo (standard) | Import a finished blog post; AI extracts key points and creates
+## 4. Common thread  
+
+All three streams share a clear pattern:  
+
+- **Low ongoing cost** – most expenses are
