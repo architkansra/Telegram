@@ -1,13 +1,31 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: Building Sustainable Workflows
+# Freelancing with AI Agents
 
-I've been using AI agents for freelancing for over two years now, and they've fundamentally changed how I deliver client work. For instance, last month I handled a $3,500 project for a startup that required a custom data analysis dashboard. Instead of spending weeks building it from scratch, I deployed a multi-agent system that automated 70% of the data processing and visualization tasks.
+I freelance by building custom AI agents that handle repetitive client work, from data entry to content generation.  
 
-My workflow starts with defining the client's core requirements in a structured prompt template. Then, I build a LangChain agent that uses a combination of LangGraph for state management and a local LLM (via Ollama) for processing. I test the agent with 10 sample client queries before deployment. For this specific project, the agent handled data cleaning, trend identification, and interactive chart generation — tasks that previously consumed 30 hours of my time. The final deliverable was completed in 12 hours, with the client noting 95% accuracy in their internal audit.
+## Choosing the right framework  
+I start by selecting a lightweight agent framework such as **LangChain** or **AutoGPT**. These tools let me chain together prompts, memory, and external APIs without writing extensive code.  
 
-The tools I rely on daily include GitHub Copilot for code generation, Zapier for automating client communications, and a custom prompt library I built in Notion. This setup has reduced my active work time on complex projects by an average of 60%, allowing me to take on 25% more clients without increasing my weekly hours.
+## Defining the scope  
+For each client I write a brief scope document that lists the exact tasks the agent will perform, the input format, and the expected output. Example: “Summarize 10 blog posts and produce a 200‑word newsletter.”  
 
-The main trade-off is the upfront time investment in prompt engineering and system design. For my niche in financial data analysis, I spent 25 hours over three weeks refining agent behavior for edge cases like inconsistent data formats. This means I can't take on small, quick-turnaround projects — the setup time would outweigh the earnings. I've learned to price larger engagements to cover this initial investment, but it requires careful client vetting.
+## Building prompt templates  
+I craft prompt templates that include system instructions, few‑shot examples, and constraints. I keep the token count under 1,500 to stay within the free tier of the OpenAI API, which costs about $0.002 per 1,000 tokens.  
 
-AI agents aren't a replacement for human judgment — they're a force multiplier. When built correctly, they free me to focus on strategic aspects: understanding client business goals, refining insights, and building trust. This approach has become my standard practice, not a temporary hack. The real value isn't in the automation itself, but in the higher-value work it unlocks.
+## Testing and iteration  
+I run a sandbox test using a sample dataset of 50 items. I measure accuracy by comparing the agent’s output to a manually verified reference set. In my last project, the agent achieved a 92 % match rate after two rounds of prompt tweaking.  
+
+## Deployment  
+I deploy the agent as a small Docker container on a cheap VPS (DigitalOcean droplet, $5/month). The container exposes a REST endpoint that I call from a simple **Node.js** front‑end hosted on **Vercel**.  
+
+## Client integration  
+Clients receive a shared **Notion** page where they can submit tasks via a Google Form. The form triggers a **Zapier** workflow that posts the request to my agent’s API and stores the result back in Notion.  
+
+## Pricing and tracking  
+I bill clients on a per‑task basis, typically $30 for a 2‑hour automation run. I track hours and API spend in a **Google Sheet** that auto‑calculates the total cost at the end of each month.  
+
+## Limitation  
+The biggest trade‑off is reliability: AI agents can hallucinate or misinterpret nuanced instructions, so I must review every output before it reaches the client. This extra verification step adds about 10 % to the overall delivery time.  
+
+By following these concrete steps and using the tools listed, I maintain a steady stream of AI‑augmented freelance work while keeping costs predictable and client satisfaction high.
