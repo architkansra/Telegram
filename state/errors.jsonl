@@ -1,8 +1,3 @@
-{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-29T13:20:59Z"}
-{"type": "error", "work": "social", "detail": "social post gate dono baar reject: [1] This piece appears to be about the intersection of AI and neuroscience, likely arguing that AI will have a significa", "heal": "agli cycle fresh topic auto-try karegi", "ts": "2026-12-29T13:24:27Z"}
-{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:HTTP429;inkling-2", "heal": "", "ts": "2026-12-29T13:24:59Z"}
-{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-29T13:44:47Z"}
-{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:HTTP429;inkling-2-sma", "heal": "", "ts": "2026-12-29T14:08:43Z"}
 {"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-29T14:09:13Z"}
 {"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-29T14:09:18Z"}
 {"type": "error", "work": "campaign_radar", "detail": "digest send fail (-1005736439307): BadRequest: Can't parse inlinekeyboardbutton: text buttons are not allowed in the inline key", "heal": "agle run me dobara try hoga", "ts": "2026-12-29T14:14:20Z"}
@@ -398,3 +393,8 @@
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:ReadTimeout;inkli", "heal": "", "ts": "2026-12-30T17:41:53Z"}
 {"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-30T17:43:23Z"}
 {"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-30T18:15:52Z"}
+{"type": "error", "work": "source_capture", "detail": "instagram https://www.instagram.com/tjr/?hl=en: p/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U\n", "heal": "agle run me dobara try hoga", "ts": "2026-12-30T18:21:31Z"}
+{"type": "error", "work": "source_capture", "detail": "instagram https://www.instagram.com/createownruneverything: p/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U\n", "heal": "agle run me dobara try hoga", "ts": "2026-12-30T18:21:36Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (PK7QzaFe2Uc): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-30T18:22:02Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (O2ITbK79rTQ): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-30T18:22:07Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout;nemotron-3.5-bolt:ReadTimeout", "heal": "", "ts": "2026-12-30T18:23:35Z"}
