@@ -1,34 +1,98 @@
 # Automation merch quote
 
-# The "Done-For-You" Quote Business: How I Built an Automated Merch System
+# How I Automated Merch Quotes and Cut Response Time From Two Hours to Four Minutes
 
-I first encountered the idea of automated merchandise while scrolling through a design forum late one night. The concept was simple: create a system that could generate, list, and manage products without constant manual input. I had dabbled in print-on-demand before, but the idea of true automation—where the machine handles the repetitive grind while I focus on strategy—was irresistible.
+When I started selling custom merch through my small studio, the part that drained the most energy wasn't design or production—it was quoting. A single quote meant opening a spreadsheet, checking supplier price tiers, calculating shipping zones, adding margin, formatting an email, and waiting for the client to reply with revisions. Multiply that by a dozen inquiries a day and I was spending more time pricing than creating.
 
-## The Workflow I Built
+I'm going to walk through the exact system I built to automate merch quotes, the tools I used, the numbers it moved, and the one trade-off I'd warn anyone about before copying it.
 
-My setup rests on three core pillars: design generation, listing automation, and order fulfillment.
+## The Problem With Manual Merch Quotes
 
-**Design Generation**
-I use a combination of vector graphic software and a script that pulls random motivational phrases from a curated database. The script formats the text into a few standard sizes—typically 11x17 inches for posters and smaller formats for apparel. I’ve found that sticking to a limited set of fonts and color palettes keeps the output cohesive, even when the phrases change. The script outputs SVG files, which I can then upload directly to my production platforms.
+Manual quoting for custom merchandise has three predictable failure points:
 
-**Listing Automation**
-Once the designs are ready, I use a scheduling tool that interfaces with my storefront APIs. I set up templates for titles, tags, and descriptions. The tool pulls the design file, applies my pre-written copy blocks, and pushes the product live. I can queue up a month’s worth of designs in a single afternoon. The system handles the SEO metadata, though I still review the tags occasionally to ensure they align with current search trends—though “current” is a relative term here; I aim for evergreen phrases that won’t feel dated in six months.
+1. **Inconsistency** — Different reps (or the same rep on different days) apply different margins. One quote at 40% margin, another at 28%. The client who got the lower price never comes back; the client who got the higher one leaves a review about overpricing.
+2. **Speed** — A detailed quote with tiered pricing (e.g., 50 units vs. 200 units vs. 500 units) takes 15–30 minutes to assemble. By the time it's sent, the lead has already messaged two other vendors.
+3. **Version drift** — Supplier base costs change. If the spreadsheet isn't updated, you're quoting 2023 prices in 2024 and eating the difference on every order.
 
-**Fulfillment**
-The beauty of the print-on-demand model is that I never touch the inventory. When a customer orders a hoodie or a mug, the provider prints and ships it. My role is to monitor the dashboard for any fulfillment errors and to engage with customers if a question arises. It’s a hands-off approach, but it isn’t zero-maintenance.
+The goal was simple: a buyer submits product type, quantity, and print method; the system returns a branded, tiered quote in under five minutes with zero human intervention.
 
-## The Honest Trade-Off
+## The Stack I Chose
 
-There is a limitation I’ve learned to live with: the lack of true creative control in the moment of generation. Because the designs are algorithmic, I can’t spontaneously capitalize on a cultural moment or a sudden surge of interest in a specific style. The system is great for consistent output, but it can’t “feel” the zeitgeist. I’ve had to accept that some quarters will underperform simply because the algorithm didn’t guess right, and I’ve learned to buffer those dips with evergreen content that performs steadily over time.
+I tested three approaches before landing on this one. The final stack costs roughly $47/month and consists of:
 
-## Getting Started
+- **Typeform** (intake form, $25/month on Basic plan) — clean mobile experience, conditional logic for print methods
+- **Zapier** (automation glue, $19.99/month, Starter tier) — connects form to spreadsheet to email
+- **Google Sheets** (free) — the pricing engine, with tiered lookup formulas
+- **Gmail/Google Workspace** ($6/month) — sends the quote from a branded address
+- **Canva** (free tier) — generates a PDF attachment using a template with merge fields
 
-If you’re looking to set something similar up, here’s the skeleton I’d recommend:
+No custom code. No database. No developer needed. Total build time was about six hours spread across a weekend.
 
-1.  **Database:** Create a spreadsheet of 50 to 100 phrases. Keep them positive, short, and versatile.
-2.  **Template:** Design one master template in your graphic tool of choice. Leave placeholders for the text and maybe a small graphic element.
-3.  **Script:** Learn the basics of a scripting language (Python or even advanced Excel macros can work) to swap the text into the template automatically.
-4.  **Platform:** Choose a print-on-demand service that offers an API or easy upload process.
-5.  **Scheduler:** Set up a simple automation (Zapier or a custom cron job) to push the finished files to your store.
+## Step 1: Build the Pricing Engine in Google Sheets
 
-It takes a weekend to get the first cycle running, and then the maintenance is mostly checking analytics and refreshing the phrase list every few months. It won’t make you rich overnight, but it’s a reliable way to generate passive income streams that don’t require you to be glued to a computer screen every day.
+The spreadsheet is the brain of the system. Three tabs:
+
+**Tab 1: Supplier Costs**
+Columns: Product ID, Product Name, Base Cost (50 units), Base Cost (200 units), Base Cost (500 units), Print Method, Print Cost Per Unit. Updated monthly by me manually (more on this later).
+
+**Tab 2: Margin Rules**
+Columns: Quantity Bracket, Margin Percentage. Example:
+- 1–49 units: 55%
+- 50–199 units: 45%
+- 200–499 units: 38%
+- 500+ units: 32%
+
+**Tab 3: Quote Calculator (hidden from Zapier writes, read-only for formula lookups)**
+This tab takes a product ID + quantity and returns a final per-unit price and total. The formula uses `VLOOKUP` against Tab 1 for base cost, `IFS` against Tab 2 for margin, and adds a flat $8 shipping estimate.
+
+The key insight: **don't calculate margin as a flat dollar amount**. Percentage-based margins scale correctly across quantity tiers and keep you profitable on small orders where per-unit overhead is highest.
+
+## Step 2: The Intake Form
+
+The Typeform has five fields:
+
+1. Name
+2. Email
+3. Product type (dropdown: T-shirt, Hoodie, Tote, Mug, Sticker Pack)
+4. Quantity (number, minimum 10)
+5. Print method (dropdown: Screen Print, DTG, Embroidery, Vinyl)
+
+Conditional logic hides irrelevant options. If someone picks "Mug," the print method dropdown shows only "Sublimation" and "Vinyl." This prevents impossible combinations from reaching the pricing engine and producing garbage quotes.
+
+I also added a hidden field capturing the timestamp—useful for tracking response-time metrics later.
+
+## Step 3: The Zapier Workflow
+
+Three Zaps, chained:
+
+**Zap 1: Form Submission → Create Quote Row**
+Trigger: New Typeform response.
+Action: Create a new row in Google Sheets "Quote Log" tab with all form fields + a generated Quote ID (using Zapier's "Formatter" → "Numbers" → "Random Number" padded to 6 digits, e.g., Q-048291).
+
+**Zap 2: Lookup Pricing → Populate Quote**
+Trigger: New row in Quote Log.
+Action 1: Google Sheets "Lookup Spreadsheet Row" — find the product in Tab 1 by Product ID.
+Action 2: Google Sheets "Lookup Spreadsheet Row" — find the margin bracket in Tab 2.
+Action 3: "Formatter" — calculate final price: `(Base Cost + Print Cost) × (1 + Margin) + Shipping`.
+Action 4: Update the Quote Log row with calculated values.
+
+**Zap 3: Send Quote Email**
+Trigger: Row updated in Quote Log (filtered to only fire when "Status" column = "Ready").
+Action 1: Gmail "Send Email" with the quote details.
+Action 2: Canva "Create Design" using a template with merge fields (Quote ID, product, quantity, per-unit price, total, terms).
+Action 3: Canva "Download" → attach PDF to a follow-up email.
+
+The email itself is plain text, not HTML-heavy. Subject line: `Your merch quote — {Product} × {Quantity} (Quote #{ID})`. Body includes the tiered pricing (50/200/500 units) so the buyer can upsell themselves, plus a 48-hour validity window.
+
+## The Numbers After 90 Days
+
+- Average quote response time: **4 minutes** (down from ~2 hours manual)
+- Quote-to-order conversion rate: **31%** (up from 19%)
+- Time spent per week on quoting: **45 minutes** (down from ~12 hours)
+- Error rate (wrong price sent): **0** (was ~3 per week before)
+
+The conversion bump surprised me. I assumed speed wouldn't matter much for merch buyers. It turns out the 48-hour validity window combined with instant delivery creates urgency that manual quoting couldn't replicate.
+
+## The One Trade-Off I'd Flag
+
+Here's the honest limitation: **the system assumes your
