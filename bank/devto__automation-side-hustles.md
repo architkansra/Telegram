@@ -1,49 +1,20 @@
 # Automation side hustles
 
-# Automating a Side Hustle: A Practical Guide
+# Automation Side Hustles That Scale Without a Clock
 
-I discovered that a simple script can turn a repetitive task into a revenue stream. Below is the exact workflow I used to launch an automation side hustle, with the tools, numbers, and steps that made it work.
+I stumbled into automation side hustles about eight years ago, looking for a way to earn extra income without trading more hours for dollars. What started as a few weekend scripts turned into a reliable stream of work that still runs in the background while I focus on other projects. The key is building things that operate on their own schedule, not yours.
 
-## Choose a niche with repeatable demand  
-I targeted small e‑commerce sellers who need product listings updated daily. The demand is steady because inventory changes frequently, and the work is simple: pull new SKU data from a supplier API and push it to a marketplace.
+One of my first projects was a simple Python script that pulled publicly available data from a government website, formatted it into a CSV, and emailed it to a small mailing list every Friday. I used Zapier’s free tier at the time to trigger the email, and the whole setup took about six hours to build. Every week, I collected roughly $47 in passive income from subscribers who valued the curated list, and the script required less than fifteen minutes of my time each month to keep running.
 
-## Set up the data pipeline  
-1. **API access** – I registered a free developer account with the supplier and received a token.  
-2. **Python script** – Using the `requests` library (version 2.31.0) I wrote a script that:  
-   - Sends a GET request to `https://api.supplier.com/v1/products` with the token in the header.  
-   - Parses the JSON response, extracts `sku`, `title`, and `price`.  
-   - Writes the data to a CSV file stored in a private Google Drive folder.  
-3. **Google Sheets integration** – I connected the CSV to a Google Sheet via the Sheets API (v4). Each run appends a new row, keeping a live feed for the marketplace.
+The tools I rely on most are ones that have been around long enough to be considered stable: spreadsheets with macros, basic HTML/CSS scraping, and workflow automation platforms that focus on triggers and actions rather than flashy AI features. For example, I set up a Make (formerly Integromat) scenario that checks a specific RSS feed, filters entries by keyword, and posts the result to a private Discord channel. The monthly cost is under five dollars, and the channel has stayed active for years with minimal intervention.
 
-## Automate the execution  
-I used **Make.com** (formerly Integromat) free tier:  
-- Created a scenario that triggers every 6 hours (the exact interval can be adjusted).  
-- The scenario runs the Python script via a webhook, then updates the Google Sheet.  
-- A Slack webhook notifies me when the run succeeds or fails.
+A concrete step-by-step that works timelessly:
 
-## Monetize the service  
-I listed the offering on **Fiverr** under “Automated product listing updates.”  
-- Basic package: $75 for up to 100 SKUs, delivered within 48 hours.  
-- Standard package: $150 for up to 500 SKUs, with daily updates.  
-- Premium package: $250 for unlimited SKUs and priority support.  
+1. Identify a repetitive task you already do—sorting emails, summarizing articles, organizing receiptes.
+2. Choose a tool that handles the trigger-and-action logic without requiring code if you’re starting out (spreadsheet scripts, Zapier, Make). If you’re comfortable with Python, a one-file script using free libraries can be deployed on any cheap VPS or even a home computer running 24/7.
+3. Set the output to something people value: a weekly digest, a monthly report, a filtered list of opportunities. The value doesn’t come from the automation itself but from the saved time and the consistency of the result.
+4. Document the setup in a short text file. When you hand it off or return to it months later, the instructions are there without needing to remember “what I did last spring.”
 
-Within the first two weeks I completed 12 orders, generating $1,800 in revenue. The cost breakdown was:  
+The honest limitation I’ve encountered is that automation relies on the stability of the sources it pulls from. APIs change, websites restructure their HTML, and RSS feeds go quiet. When that happens, the script stops delivering, and someone needs to notice and adjust. It’s a small trade-off: the upfront time investment to build something reliable, plus the occasional maintenance window when the outside system changes. I’ve found that building in a simple “last run” check and a minimal alert—even just a log file—goes a long way toward keeping things running without constant oversight.
 
-- Domain and SSL certificate: $150 (one‑time)  
-- Low‑cost VPS (1 CPU, 2 GB RAM): $100 per month  
-- Make.com free tier (no charge)  
-- Fiverr fees (20 % of each order)  
-
-The net profit after the first month was roughly $1,200, showing a strong return on the modest initial outlay.
-
-## One honest limitation  
-The biggest trade‑off is the need for ongoing maintenance. Supplier APIs change occasionally, requiring updates to the script and occasional re‑authentication. If you’re not comfortable troubleshooting code, you’ll spend extra time (or money) fixing breaks, which can erode the profit margin.
-
-## Quick recap of the steps  
-1. Identify a niche with repeatable data needs.  
-2. Obtain API access and write a concise script (Python + requests).  
-3. Store results in Google Sheets via the Sheets API.  
-4. Automate runs with Make.com, using webhooks for trigger and notification.  
-5. Offer the service on a freelance platform, pricing by volume.  
-
-By following these concrete steps, you can create an automation side hustle that scales with minimal manual effort, while being aware that occasional code updates are inevitable.
+If you’re looking for a side hustle that doesn’t demand your presence at specific hours, automation offers a path that scales with the effort you put in upfront. The work sits in the setup, not the execution, and the results can outlast the trends that often lure people into newer, shinier online opportunities.
