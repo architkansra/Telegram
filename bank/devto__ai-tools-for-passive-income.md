@@ -1,104 +1,50 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income: A Hands-On Guide
+# How I Build Passive Income with AI Tools
 
-I’ve been experimenting with AI to create streams of passive income for the past few years. Below is the exact workflow I use, the tools that have worked for me, the numbers I’ve observed, and the single trade‑off I’ve learned to live with.
+I have created a small online property that generates revenue without daily hands‑on work. Below is the exact setup I use, the tools involved, and the numbers that show how it works.
 
----
+## 1. Choose a niche and secure a domain  
+I focus on “budget travel gear” because the market is evergreen and search volume stays steady. I register a .com domain through Namecheap and point it to a WordPress host on SiteGround. The annual domain and hosting cost is roughly $60.
 
-## 1. Choose a Low‑Maintenance Niche  
+## 2. Install WordPress and a lightweight theme  
+I use the Astra theme (free) because it loads quickly, which helps with SEO. After installing WordPress, I add the following plugins:  
+- **WP Auto‑Post** – schedules published posts automatically.  
+- **Smush** – compresses images to keep page weight low.  
+- **Google Site Kit** – connects the site to AdSense and analytics.
 
-Pick a topic that already has a steady flow of evergreen interest and low competition. My proven niches include:
+## 3. Generate content with the OpenAI API  
+I use the OpenAI API (GPT‑4) to write 800‑word articles.  
+- Prompt template: “Write a how‑to guide for [keyword] targeting beginners, include 2 sub‑headings and a conclusion.”  
+- Tokens used per article: ~5,000 (≈ $0.10 at $0.02 per 1,000 tokens).  
+- I run the API via a simple Python script that calls the `/v1/chat/completions` endpoint and saves the result as an HTML file.
 
-* **Personal finance tips** – people constantly search for budgeting advice.  
-* **Pet care guides** – a niche with passionate owners and frequent searches.  
-* **Micro‑software utilities** – small tools that solve a specific pain point.
+## 4. Automate publishing with Zapier  
+Zapier connects the OpenAI output folder to WordPress:  
+- Trigger: new file added to a Dropbox folder.  
+- Action: WP Auto‑Post creates a new draft, inserts the HTML, sets the status to “Scheduled”, and publishes after a 24‑hour delay.  
+- This eliminates manual upload steps.
 
-The key is to avoid time‑bound trends and focus on subjects that will remain relevant for months or years.
+## 5. Monetize with Google AdSense  
+I enable AdSense on the site and place three responsive ad units per article.  
+- Average CPM (cost per mille impressions) for travel content is about $5.  
+- With an estimated 10,000 pageviews per month, monthly earnings are roughly $50.  
+- AdSense payments are automatic once the $100 threshold is reached.
 
----
+## 6. Optional: Add AI‑generated images  
+I use Stable Diffusion (local) to create featured images.  
+- Cost: electricity and GPU time, roughly $0.05 per image.  
+- Images are saved in the same Dropbox folder, triggering the Zapier workflow to insert them into the article.
 
-## 2. Generate Content with AI  
+## 7. Workflow summary  
+1. Pick a keyword (e.g., “lightweight backpack”).  
+2. Run the Python script → generate text and image files.  
+3. Dropbox sync → Zapier creates a scheduled post.  
+4. Site publishes → AdSense serves ads → revenue accrues.
 
-### 2.1 Outline Creation  
+## 8. Honest limitation / trade‑off  
+The main trade‑off is content quality. AI‑generated articles are coherent but often lack deep expertise or unique anecdotes. I spend about 15 % of the total time reviewing and lightly editing each post to ensure accuracy and readability. This manual step reduces the “hands‑off” claim but is necessary to keep the site credible and avoid penalties from search engines.
 
-I start each piece with a concise outline. Using **OpenAI’s GPT‑3.5 API**, I prompt:
-
-```
-Create a 5‑section outline for a 1200‑word article on "How to Build a Budget for a Small Business".
-```
-
-The response is a structured list that I copy into a Google Doc. This step takes under 2 minutes and costs about **$0.01** per request.
-
-### 2.2 Full Article Draft  
-
-Next, I ask the model to write the full article:
-
-```
-Write a 1200‑word article based on the outline above, using a conversational tone. Include a bullet list of three actionable steps.
-```
-
-The output is a draft that I review for factual accuracy. Typical generation time: **3–4 minutes**. The API cost for a 1200‑word piece is roughly **$0.03**.
-
-### 2.3 Human Edit  
-
-Even though the draft is high‑quality, I spend about **15 minutes** per article editing for voice consistency and to insert personal anecdotes. This step is where the trade‑off appears (see the “Limitation” section).
-
-I publish the final article on **Medium** and **Dev.to**, both of which allow affiliate links. The platforms handle SEO basics, so I don’t need to manage separate blogs.
-
----
-
-## 3. Monetization Paths  
-
-### 3.1 Affiliate Marketing  
-
-Within the article I embed three affiliate links (e.g., budgeting software, spreadsheet templates, books). My average conversion rate is **2%**, and the average commission per sale is **$15**. With 500 monthly reads, that translates to roughly **$150** in passive earnings per article.
-
-### 3.2 Digital Product Sales  
-
-I repurpose each article into a short **e‑book** (PDF) using **Canva** (free tier). The e‑book is sold on **Gumroad** for **$9.99**. Conversion from article readers to e‑book purchases averages **1%**, yielding about **$5** per article.
-
-### 3.3 Ad Revenue  
-
-Medium’s partner program pays based on read time. Articles that exceed **5 minutes** of reading generate roughly **$2** per 1,000 views. With the average view count of **2,000** per article, I earn about **$4** monthly per piece.
-
----
-
-## 4. Automation & Scaling  
-
-### 4.1 Content Pipeline  
-
-I run a simple Python script on a **free‑tier Heroku** dyno that:
-
-1. Pulls a list of keyword ideas from **Google Trends** (no date stamps, just “interest level”).  
-2. Calls the OpenAI API to generate outlines.  
-3. Saves the outlines to a **Google Sheet**.
-
-The script executes once daily, creating a backlog of 10‑15 article ideas without any manual input.
-
-### 4.2 Publishing Automation  
-
-Using **Zapier**, I connect the Google Sheet to Medium’s API. When a new row is added, the script automatically drafts a Medium post, inserts the pre‑written affiliate links, and publishes it. This reduces manual steps to near‑zero after the initial setup.
-
-### 4.3 Cost Overview  
-
-| Item                     | Monthly Cost |
-|--------------------------|--------------|
-| OpenAI API (5 articles)  | $0.15        |
-| Heroku dyno (free tier)  | $0           |
-| Zapier (free tier)       | $0           |
-| Gumroad transaction fee  | 5% of sales  |
-| **Total**                | **≈ $0.20**  |
-
----
-
-## 5. The Honest Limitation  
-
-**Trade‑off:** The biggest limitation I’ve encountered is the **need for manual editing**. AI can produce grammatically correct text, but it often lacks the nuanced voice that builds trust with readers. Skipping the edit saves time but leads to higher bounce rates and lower conversion on affiliate links. I’ve found that spending at least **10–15 minutes** per piece is essential to maintain quality, which eats into the “passive” aspect.
-
----
-
-## 6. Quick Recap – Step‑by‑Step
-
-1. **Select an evergreen niche** (finance, pet care, micro‑tools).  
-2. **
+## 9. Tools recap (prices are approximate)  
+- Domain & hosting: $60 / year  
+- OpenAI API: $0.10 per
