@@ -75,8 +75,6 @@
     ]
   },
   "topic_blocklist": {
-    "google-system-breached-by-hacker-who-stole-gemini-ai-code-bl": 1798575457.9772131,
-    "math-s-grand-unified-theory-may-be-partly-solved-thanks-to-a": 1798576122.298924,
     "sony-updates-playstation-privacy-policy-with-ai-rules-users-": 1798576842.8562262,
     "anthropic-removes-claude-feature-that-silently-scanned-your-": 1798577594.1636505,
     "europe-s-electricity-live": 1798577904.232034,
@@ -125,7 +123,8 @@
     "google-says-cutting-edge-ai-code-stolen-in-christmas-hack-bb": 1798648114.8662732,
     "ask-hn-is-requiring-full-disk-access-for-a-coding-test-norma": 1798650260.1514182,
     "ladybird-is-now-available-for-windows": 1798655783.3629472,
-    "how-elon-musk-copied-anthropic-s-a-i-and-got-caught-the-new-": 1798660670.7237394
+    "how-elon-musk-copied-anthropic-s-a-i-and-got-caught-the-new-": 1798660670.7237394,
+    "10-ai-predictions-for-2027-forbes": 1798663076.4774241
   },
   "warmup": {
     "last_run": "2026-12-30 20:04",
