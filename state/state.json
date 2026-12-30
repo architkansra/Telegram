@@ -21,7 +21,7 @@
   ],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798574371.4289842,
+    "social": 1798600008.3558922,
     "article": 1798589703.831078,
     "devto": 1798595016.4640698,
     "bluesky": 1798595016.4640698,
@@ -47,7 +47,7 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798571533.8341064
   },
-  "last_commit": "edb1572f080ce3f5da589023e9f10aa8b3e9bc9b",
+  "last_commit": "39bc87700a68ebfc322da5224abd38037d5e7b71",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Why is everyone making the same game?",
@@ -55,7 +55,8 @@
     "started_by": "wordpress",
     "used_by": [
       "wordpress",
-      "devto"
+      "devto",
+      "stars_paid_media"
     ]
   },
   "topic_blocklist": {
@@ -371,7 +372,8 @@
   "today": {
     "date": "2026-12-30",
     "counts": {
-      "article": 1
+      "article": 1,
+      "social": 1
     },
     "posted": {
       "article": 1
@@ -383,7 +385,7 @@
       "article": "2026-12-30T00:15:03Z"
     }
   },
-  "heartbeat": 1798596557.1137218,
+  "heartbeat": 1798599631.019191,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798508342.122836,
@@ -394,6 +396,6 @@
     "devto": 1798416692.7976503,
     "mastodon": 1798536921.4552276,
     "telegraph": 1798578158.181861,
-    "social": 1798597318.8914995
+    "stars_paid_media": 1798600734.1612313
   }
 }
