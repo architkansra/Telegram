@@ -1,94 +1,77 @@
 # Automation side hustles
 
-# Building Automation Side Hustles That Actually Pay the Bills
+# I Built Three Automation Side Hustles — Here's What Actually Paid Off
 
-I've been running automation side projects for six years. Three of them still deposit money into my account every month without me touching them. Two died because I built them on platforms that changed their APIs. One made $400/month for eighteen months before the client ghosted me.
+I started building automation side hustles the way most people do: a Zapier account, a spreadsheet, and a vague idea that I could "automate something." Three years later, I've had one clear winner, one that barely broke even, and one that taught me more than it earned. This is what happened.
 
-Here's what I've learned about building automation income streams that survive.
+## Side Hustle 1: Automated Lead Qualification for Local Service Businesses
 
-## The Three Models That Work
+**What it does:** A local plumber, electrician, or HVAC company gets leads from their website, Google Ads, and Facebook. My system routes those leads through a qualification funnel and delivers only hot, ready-to-book prospects to the owner's phone.
 
-### 1. Done-for-You Report Automation
+**The stack:** Make.com (not Zapier — Make handles branching logic better), Twilio for SMS, a Google Sheet as the CRM, and a simple webhook form built in Tally.
 
-A local marketing agency pays me $350/month to automate their client reporting. They used to spend six hours every Monday copying data from Google Analytics, Search Console, Facebook Ads, and their CRM into slide decks.
+**How it works:**
+1. Lead submits a form on the client's website
+2. Make checks the zip code against a service area list
+3. If in-area: sends an SMS to the owner with lead name, service needed, and a one-tap callback link
+4. If out-of-area: sends a polite "we don't serve your area" email and logs it
+5. After 4 hours with no response from owner, sends a follow-up SMS to the lead saying "we're still trying to reach you"
 
-**What I built:** A Python script that pulls from all four APIs, normalizes the data, and populates a Google Slides template via the Slides API. Runs every Monday at 6 AM on a $5 DigitalOcean droplet.
+**What I charge:** $300/month flat per client. Setup fee of $500.
 
-**Stack:** Python 3.11, `google-analytics-data`, `google-ads`, `facebook-business`, `python-pptx`, `gspread` for the CRM export. Cron job triggers it. Logs to a private Discord webhook so I know when something breaks.
+**Results:** Six clients. $1,800/month recurring. Took me about 12 hours total to build the first version, and each new client takes roughly 2 hours to onboard.
 
-**Time to build:** Three weekends. **Maintenance:** About 45 minutes per quarter when an API version changes.
+**The trade-off:** This works because local service business owners are terrible at responding to leads. The moment a bigger company sells them a CRM with built-in lead routing, my moat shrinks. I'm not worried yet, but I'm not complacent.
 
-### 2. E-commerce Order Enrichment
+## Side Hustle 2: Automated Report Generation for Small Agencies
 
-A Shopify store owner sells personalized pet products. They needed order data enriched with customer lifetime value, predicted next-purchase date, and product affinity scores — then pushed to Klaviyo for segmentation.
+**What it does:** Marketing agencies spend hours pulling weekly performance reports from Google Ads, Meta, and Google Analytics. My system generates a branded PDF report and emails it to their client every Monday at 7 AM.
 
-**What I built:** A webhook receiver (FastAPI on Railway, $20/month) that catches `orders/create`, queries their Postgres replica for historical data, runs a scikit-learn model I retrain monthly, and patches the customer profile in Klaviyo via their REST API.
+**The stack:** Google Sheets + Supermetrics (for data pulling), a Python script that formats the data, WeasyPrint for PDF generation, and Gmail API for delivery.
 
-**Stack:** FastAPI, Railway, `scikit-learn`, `pandas`, `psycopg2`, Klaviyo API v2023-07-15. The model is a simple gradient boosting regressor — nothing fancy, but it beats their "VIP if >$200 spent" rule by 34% on repeat purchase prediction.
+**What I charge:** $150/month per agency client. Setup fee of $250.
 
-**Revenue:** $600/month retainer plus $50 per model retrain (quarterly). **Maintenance:** Two hours per quarter for retrain + validation.
+**Results:** Four clients. $600/month. Sounds good on paper. But the reality is that every time Google changes an API field or Meta renames a metric, my script breaks. I've spent more hours debugging than building. Net effective hourly rate on this one is maybe $25/hour.
 
-### 3. Lead Qualification Pipeline
+**The trade-off:** The revenue is recurring and predictable, but the maintenance burden is real. I keep it running because the clients are loyal and the churn rate is zero, but I'd never build another one from scratch.
 
-A B2B SaaS founder came to me with 2,000 cold leads in a CSV and no time to qualify them. Built a pipeline that enriches each lead with Clearbit data, scores them against their ICP using a weighted formula, and pushes qualified leads to their CRM with a personalized outreach sequence.
+## Side Hustle 3: Automated Social Media Repurposing Pipeline
 
-**What I built:** Google Apps Script (free) that reads from a Sheet, calls Clearbit's enrichment API ($99/month for 2,500 calls), applies scoring logic, writes results back, and triggers a Zapier webhook ($29/month) to create deals in Pipedrive with pre-written email templates.
+**What it does:** A client records a 10-minute video. My system transcribes it, extracts key quotes, generates three short-form scripts, creates caption text for each, and drops everything into a Notion board for review.
 
-**Revenue:** One-time $2,500 build fee + $150/month for ongoing enrichment of new leads. **Maintenance:** Near zero — Clearbit's API has been stable for years.
+**The stack:** OpenAI Whisper for transcription, Claude API for script generation, Zapier to connect the pieces, Notion as the destination.
 
-## The Stack I Actually Use
+**What I charge:** $500 per video package (up to 5 videos per month).
 
-| Layer | Tool | Monthly Cost |
-|-------|------|--------------|
-| Compute | DigitalOcean droplets / Railway / Cloud Run | $5–$40 |
-| Scheduling | Cron / GitHub Actions / Cloud Scheduler | Free |
-| Monitoring | Healthchecks.io + Discord webhooks | Free |
-| Secrets | Doppler (free tier) / 1Password CLI | Free–$3 |
-| Database | Postgres on Railway / Supabase | $0–$20 |
-| Version control | GitHub private repos | Free |
+**Results:** I landed two clients. Both churned within three months. The AI-generated scripts were "fine" but never matched the client's voice. The editing loop — human review, feedback, revision — ate the margin alive.
 
-I avoid: AWS Lambda (cold starts + debugging pain), Zapier for anything mission-critical (debugging is a nightmare), no-code tools for logic-heavy flows (you hit walls fast).
+**The trade-off:** This is the hustle I learned the most from. The automation part works. The product part doesn't. You can automate production, but you can't automate taste. If your client cares about voice and tone, AI scripts need heavy human editing, and that kills the margin.
 
-## How I Find Clients
+## What I'd Tell You to Start With
 
-Cold email doesn't work for this. Three channels that do:
+Start with lead qualification for local businesses. Here's why:
 
-1. **Upwork** — Filter for "automation," "API integration," "data pipeline." Bid $2,500–$5,000 fixed price. My win rate: ~12%. Takes 3–4 proposals per win.
-2. **Indie Hackers / Twitter** — Post a case study once per quarter. "Automated X for Y, saved Z hours, now pays $W/month." DMs follow.
-3. **Referrals from agencies** — I have relationships with three marketing agencies. They white-label my automations to their clients at 2.5x my rate. I'm fine with that — zero sales effort on my end.
+- The problem is urgent and expensive (missed leads = lost revenue)
+- The solution is simple (routing + SMS, not complex AI)
+- Business owners understand the value immediately ("you mean I get a text when someone fills out my form?")
+- Churn is low because the pain doesn't go away
 
 ## The Honest Limitation
 
-**Platform risk is real and you cannot fully eliminate it.**
+Automation side hustles are not passive income. Every system I've built requires maintenance, client communication, and occasional emergency fixes. The recurring revenue is real, but so is the ongoing obligation. If you're looking for "set it and forget it," this isn't it. If you're looking for a way to convert technical skills into monthly revenue with low overhead, it's one of the best paths I've found.
 
-The $400/month client I mentioned? They used a Chrome extension I built to scrape their supplier's portal for inventory updates. The supplier redesigned their frontend, broke my selectors, and the client refused to pay for a rewrite. I lost eighteen months of recurring revenue in one week.
+## Tools I Use Daily
 
-Now I only build on:
-- Official documented APIs with versioning
-- Webhooks I control
-- Data sources the client owns (their database, their Shopify store, their Google Workspace)
+- **Make.com** — my default automation platform. Better than Zapier for anything with branching logic.
+- **Tally** — free, clean forms with webhook support.
+- **Twilio** — SMS delivery. Reliable, cheap, well-documented.
+- **Claude API** — for text generation tasks where I need quality over speed.
+- **Notion** — client-facing dashboards and review boards.
 
-If a prospect wants me to scrape a third-party site without an API, I decline. No exceptions. That rule has cost me maybe $15k in potential revenue over three years, but it's why the three remaining projects are still running.
+## Getting Your First Client
 
-## Pricing Framework
+Don't build the system first. Find one local business owner, offer to set it up free for 30 days, and ask them to pay $300/month if it generates even one extra booked job. In my experience, one extra booked job for a plumber is worth $300-$800. The math sells itself.
 
-| Project Type | Pricing Model | Typical Range |
-|--------------|---------------|---------------|
-| One-time build + handoff | Fixed fee | $2,000–$8,000 |
-| Ongoing maintenance | Monthly retainer | $150–$600 |
-| White-label for agencies | Revenue share | 30–40% of their client fee |
-| Usage-based (per 1k runs) | Per-unit | $10–$50 |
+---
 
-I never charge hourly. It misaligns incentives — I want to build efficient systems, not bill more hours.
-
-## One Concrete Starting Point
-
-If you have zero clients right now:
-
-1. Pick one platform you know well (Shopify, HubSpot, Airtable, Notion, Google Workspace)
-2. Build a genuine useful automation for yourself or a friend — something that saves 2+ hours/week
-3. Document it: problem, solution, stack, time saved, screenshots of the working system
-4. Post that case study on Indie Hackers and LinkedIn
-5. DM three agencies that serve that platform's ecosystem: "I built this. Happy to white-label it for your clients."
-
-That's how my first paid project happened. Took six weeks from "I know
+*If you're building automation for clients and want to trade notes, I'm always happy to talk shop. The problems are more interesting than the solutions.*
