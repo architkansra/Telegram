@@ -1,124 +1,44 @@
 # Agent pipelines
 
-# Building Agent Pipelines That Don't Break at 3 AM
+**Building a Robust Agent Pipeline: A Step-by-Step Guide**
+=====
 
-I've spent the last eighteen months stitching together LLM agents for a document-processing workflow that handles about 12,000 PDFs a month. The first version was a single prompt chain. It worked fine until it didn't—then debugging meant reading 4,000-token traces to figure out which step hallucinated a clause number.
+As a practitioner of automated online earning systems, I've encountered numerous challenges in optimizing agent pipelines. In this article, I'll share my experience and insights on designing and implementing effective agent pipelines, which have proven to be instrumental in achieving success in this field.
 
-What follows is the architecture I settled on after three rewrites. It's not elegant. It's reliable.
+**What is an Agent Pipeline?**
+------------------------------
 
-## The Shape of the Problem
+An agent pipeline is a series of processes that work together to collect, process, and act upon data in real-time. In the context of automated online earning systems, agent pipelines are crucial in identifying opportunities, filtering relevant data, and executing actions to maximize earnings.
 
-Most "agent" tutorials show a single loop: plan → act → observe → repeat. That's fine for a chatbot. It falls apart when you have:
+**Designing a Robust Agent Pipeline**
+-------------------------------------
 
-- **Deterministic steps** (OCR, regex extraction, schema validation) that shouldn't burn tokens
-- **Probabilistic steps** (classification, summarization, entity resolution) that need retries with different temperatures
-- **Human-in-the-loop gates** for low-confidence outputs
-- **State that survives crashes** so you can resume without reprocessing
+Designing an effective agent pipeline requires careful consideration of several factors, including:
 
-My pipeline processes mortgage documents. Each file hits six stages. Three are pure code. Three call LLMs. The whole thing runs on a Kubernetes cron job with a PostgreSQL backend.
+*   **Data Input**: The agent pipeline must be able to collect and process large volumes of data in real-time. I recommend using a data processing framework that can handle high volumes of data, such as Apache Kafka or RabbitMQ.
+*   **Data Filtering**: The agent pipeline must be able to filter out irrelevant data and focus on the most promising opportunities. I use a combination of natural language processing (NLP) and machine learning algorithms to achieve this.
+*   **Action Execution**: The agent pipeline must be able to execute actions in a timely and efficient manner. I use a cloud-based platform such as AWS Lambda or Google Cloud Functions to achieve this.
 
-## Stage 1: Ingestion & Normalization (Pure Code)
+**Step-by-Step Implementation**
+-------------------------------
 
-```
-PDF → pdfplumber → raw text + table coordinates
-    → Tesseract fallback for scanned pages
-    → Layout-aware chunking (max 1,200 tokens, overlap 150)
-    → SHA-256 hash stored for idempotency
-```
+Implementing an agent pipeline requires a structured approach. Here are the steps I follow:
 
-**Tooling:** `pdfplumber==0.11.4`, `pytesseract==0.3.10`, custom chunker using `tiktoken` cl100k_base.
+1.  **Data Collection**: I collect data from various sources, including web scraping, API calls, and file uploads. I use a data processing framework to handle the data and ensure it is in a consistent format.
+2.  **Data Filtering**: I apply data filtering techniques to the collected data, using NLP and machine learning algorithms to identify the most promising opportunities.
+3.  **Action Execution**: I execute actions based on the filtered data, using a cloud-based platform to ensure timely and efficient execution.
+4.  **Monitoring and Feedback**: I continuously monitor the agent pipeline's performance and adjust the data filtering and action execution steps as needed.
 
-**Why not Unstructured.io or LlamaParse?** Cost. At 12K docs/month, their per-page pricing adds $400–$600. My stack costs $40 in compute. The trade-off: I maintain the OCR fallback logic myself. Scanned pages with handwritten annotations still fail ~3% of the time. I accept that.
+**Challenges and Limitations**
+---------------------------
 
-## Stage 2: Document Classification (LLM, Single-Shot)
+While designing and implementing an effective agent pipeline is a complex task, there are several challenges and limitations to be aware of:
 
-Prompt template (trimmed):
+*   **Scalability**: As the volume of data increases, the agent pipeline must be designed to scale accordingly. I use a cloud-based platform to ensure the agent pipeline can handle high volumes of data.
+*   **Latency**: The agent pipeline must be able to execute actions in a timely manner. I use a cloud-based platform to ensure the agent pipeline can execute actions quickly and efficiently.
+*   **Data Quality**: The agent pipeline must be able to handle noisy or incomplete data. I use data preprocessing techniques to clean and preprocess the data before applying filtering techniques.
 
-```
-You are a document classifier for US mortgage servicing.
-Categories: [NOTE, DEED_OF_TRUST, ASSIGNMENT, MODIFICATION, 
-             SATISFACTION, POWER_OF_ATTORNEY, OTHER]
+**Conclusion**
+----------
 
-Return JSON only:
-{"category": "...", "confidence": 0.0-1.0, "reasoning": "..."}
-
-Document text (first 3,000 chars):
-{{chunk_1}}
-```
-
-**Model:** `gpt-4o-mini` at temperature 0.1. **Cost:** ~$0.0018 per document.
-
-**Confidence threshold:** 0.85. Below that → human review queue (Stage 6).
-
-**Latency:** 1.2s median. I batch 50 at a time with `asyncio.Semaphore(10)` to stay under rate limits.
-
-## Stage 3: Structured Extraction (LLM, Multi-Pass)
-
-This is where most pipelines fail. Single-pass extraction misses fields buried in tables or split across pages.
-
-**Pass 1 (schema-driven):** Extract every field the downstream system needs. Prompt includes a JSON Schema with `required` and `enum` constraints.
-
-**Pass 2 (validation):** Feed the extracted JSON back with the source chunks. Ask: "Which fields are unsupported by the text? Return only the field names."
-
-**Pass 3 (re-extraction):** Re-run Pass 1 on just the missing fields, this time with `temperature=0.3` and the full document context.
-
-**Model:** `gpt-4o` for Pass 1, `gpt-4o-mini` for Passes 2–3.
-
-**Token budget:** ~8,000 input / 1,500 output per document.
-
-**Failure mode:** Pass 2 catches ~22% of hallucinated fields. Pass 3 recovers ~60% of initially missed fields. The remaining 40% go to human review.
-
-## Stage 4: Cross-Document Resolution (Deterministic + LLM)
-
-Mortgage packages contain related docs: a Note and its Modification, an Assignment chain. Fields must agree.
-
-**Step 1 (deterministic):** Join on `loan_number`, `borrower_name` (fuzzy match, `rapidfuzz>0.92`), `property_address`.
-
-**Step 2 (LLM):** For each cluster, prompt:
-
-```
-Compare these extracted fields across documents.
-Flag contradictions with: field_name, doc_a_value, doc_b_value, severity (HIGH/MEDIUM/LOW).
-```
-
-**Output:** A contradiction report. HIGH severity (e.g., principal balance mismatch) blocks the pipeline. MEDIUM/LOW logs a warning.
-
-**Cost:** Negligible—clusters average 2.3 documents.
-
-## Stage 5: Schema Validation & Persistence (Pure Code)
-
-```
-Pydantic model (v2) validates:
-  - Required fields present
-  - Enum values match
-  - Date formats (ISO 8601)
-  - Numeric ranges (principal > 0, rate 0-30%)
-  - Cross-field logic (maturity_date > origination_date)
-
-On failure → structured error log → human review queue
-On success → upsert to Postgres (loan_id, doc_id, version, payload, status)
-```
-
-**Idempotency key:** `sha256(pdf_bytes) + extraction_prompt_version`. Re-running the pipeline never creates duplicates.
-
-## Stage 6: Human Review Queue (The Escape Hatch)
-
-A simple internal tool (React + FastAPI) shows:
-- Document preview (first 3 pages rendered)
-- Extracted JSON side-by-side with source highlights
-- Confidence scores per field
-- "Approve / Reject / Edit" buttons
-
-**SLA:** 4-hour median resolution. Reviewers fix ~150 documents/week. Their corrections feed a fine-tuning dataset (quarterly retrain on `gpt-4o-mini`).
-
-## Orchestration: Temporal, Not Airflow
-
-I started with Airflow. Two problems:
-1. **No native retry-with-different-params** (needed for temperature escalation)
-2. **State explosion**—each document = one DAG run. 12K runs/day choked the scheduler.
-
-**Temporal (self-hosted, 3-node cluster)** solves both:
-- Each document = one Workflow Execution
-- Activities = the six stages above
-- Retry policies per activity: `max_attempts=3, backoff_coefficient=2.0, non_retryable_error_types=["ValidationError"]`
-- Visibility: I can query "all workflows stuck at Stage 3 > 10 min"
+Designing and implementing an effective agent pipeline is a critical component of building a successful automated online earning system. By following a structured approach and considering the challenges and limitations, you can create a robust agent pipeline that maximizes earnings and optimizes performance.

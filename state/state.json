@@ -51,18 +51,16 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Ask HN: Best short but information dense books?",
-    "until": 1798626991.8677819,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
       "devto",
       "hashnode",
-      "telegraph"
+      "telegraph",
+      "wordpress"
     ]
   },
   "topic_blocklist": {
-    "edge-ai-wearables-key-trends-and-expectations-from-ces-2027-": 1798520004.6890802,
-    "ai-stocks-recover-from-early-selling-pressure-how-nvidia-bro": 1798524319.7116575,
-    "hcltech-ai-labs-over-500-global-enterprises-seek-support-to-": 1798526041.310302,
     "check-if-claude-desktop-s-hidden-device-check-ran-on-your-co": 1798528647.7963703,
     "l-t-s-vyoma-ai-launches-nvidia-backed-ltn-compute-plans-giga": 1798537956.0108874,
     "2026-review-bharat-goes-shopping-for-more-ai-plays-wingman-e": 1798548490.0867572,
@@ -108,7 +106,8 @@
     "passive-income-systems": 1798591918.304548,
     "five-things-i-ve-learned-about-bringing-ai-fluency-to-an-org": 1798596053.652669,
     "google-system-breached-by-hacker-who-stole-ai-model-code-blo": 1798596215.4573503,
-    "why-is-everyone-making-the-same-game": 1798603412.31902
+    "why-is-everyone-making-the-same-game": 1798603412.31902,
+    "ask-hn-best-short-but-information-dense-books": 1798613459.6731858
   },
   "warmup": {
     "last_run": "2026-12-30 05:51",
