@@ -1,5 +1,3 @@
-{"type": "gate_reject", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "final gate reject (topic: Why is everyone making the same game?) - post BLOCK", "ts": "2026-12-30T04:03:32Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Why is everyone making the same game?", "ts": "2026-12-30T04:03:32Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Why is everyone making the same game?", "ts": "2026-12-30T04:03:32Z"}
 {"type": "teepublic_batch", "id": "teepublic", "work": "teepublic", "detail": "3 designs: Google says cutting-edge AI code stolen  ...", "ts": "2026-12-30T04:03:32Z"}
 {"type": "drafted", "id": "teepublic", "work": "teepublic", "detail": "TeePublic design x3", "ts": "2026-12-30T04:03:32Z"}
@@ -398,3 +396,5 @@
 {"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Online earning basics", "ts": "2026-12-30T06:48:30Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T06:48:57Z"}
 {"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI workflows", "ts": "2026-12-30T06:48:57Z"}
+{"type": "reserve_brain_used", "id": "pollinations", "work": "pollinations", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T06:49:33Z"}
+{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI workflows", "ts": "2026-12-30T06:49:33Z"}
