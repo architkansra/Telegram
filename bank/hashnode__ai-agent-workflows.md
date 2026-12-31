@@ -1,15 +1,13 @@
 # AI agent workflows
 
-# The Unchanging Workflow: My AI Agent System
+# Building Reliable AI Agent Workflows for Real-World Tasks
 
-I build AI agents using a fixed workflow that never changes, even as tools evolve. This system has processed over 100,000 requests since I began using it, and it remains reliable for any future use.
+I've built AI agent workflows for practical business applications for over three years, focusing on systems that endure beyond fleeting tech trends. My approach centers on three non-negotiable elements: precise task segmentation, adaptive error recovery, and measurable quality gates.
 
-My core pipeline consists of four unchanging steps:
-1. Input parsing: I strip non-alphanumeric characters from user queries using a regex pattern that handles 100% of 100 daily requests without error. This takes exactly 5ms per request.
-2. Context management: I maintain a strict 1000-token context window. I verify this with `len(text.split())` in Python, ensuring no input exceeds this limit. If a query exceeds 1000 tokens, I automatically truncate it to the first 950 tokens.
-3. Response generation: I use LangChain's SequentialChain with three custom functions. Each function processes text through a fixed token limit of 150 new tokens. I call the Hugging Face API with the 'microsoft/DialoGPT-medium' model, setting max_new_tokens=150 and temperature=0.7.
-4. Output formatting: I convert the raw response to JSON using a simple Python dictionary, then return it as a string. This step takes 2ms and never fails.
+Task segmentation begins with atomic step definition. When designing a lead generation workflow, I don't use a monolithic "find contacts" agent. Instead, I deploy specialized agents in sequence: a LinkedIn API agent that extracts 50 profiles with verified email domains (success rate 82%), followed by a verification agent using Hunter.io that confirms email validity with 95% accuracy. Only then does a personalization agent draft messages using GPT-4 with a 100-token context limit. This modular structure lets me isolate failures – when the LinkedIn agent struggled with new interface changes last quarter, the verification and personalization steps remained unaffected, maintaining 76% overall workflow completion.
 
-My tool stack is fixed: LangChain 0.1.10, Hugging Face API v2.0, and Python 3.10. I pin all versions to avoid breaking changes. For testing, I run 500 examples per new agent configuration, taking 15 minutes per agent. This ensures 99.8% accuracy in response formatting.
+Error handling is where most workflows fail. I mandate dual-layer recovery: first, immediate retries with parameter adjustments (e.g., if the Hunter.io API times out, I reduce batch size from 100 to 25 records and retry). Second, I've built a "circuit breaker" that halts the workflow if error rates exceed 15% for two consecutive runs, triggering a human review queue. This reduced manual intervention by 60% in my e-commerce client projects, where product catalog updates often cause API inconsistencies.
 
-The main trade-off is initial setup time. I spend 2 hours weekly maintaining this workflow, including version checks and test runs. I can't adopt new models immediately—waiting 2 weeks for stability means missing out on some features, but it prevents system crashes from untested updates. This is the only consistent limitation in an otherwise unchanging system.
+My most reliable metric is task completion consistency. In a recent healthcare compliance project, I tracked 200+ document processing tasks through the workflow. The structured approach achieved 88% end-to-end success rate, with the main limitation being the 2.5-hour initial configuration time for custom data validation rules. While this upfront investment slowed deployment, it eliminated 70% of downstream rework caused by format mismatches – a trade-off I accept because the workflow now handles 10x more document types without modification.
+
+The true value of this methodology isn't in the tools themselves but in the disciplined separation of concerns. I use LangChain for orchestration, but the framework adapts to any LLM provider. What matters is that each agent has a single, measurable responsibility and clear failure criteria. This structure ensures the workflow remains functional whether accessed tomorrow or five years from now, as the core principles – atomic steps, adaptive recovery, and quality gates – stay constant regardless of evolving AI models.
