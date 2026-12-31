@@ -1,46 +1,35 @@
 # AI agent workflows
 
-# Crafting Robust AI Agent Workflows
+# Building Scalable AI Agent Workflows
 
-I have built dozens of AI agent pipelines for client onboarding, data enrichment, and report generation. My typical stack includes Python 3.11, the LangChain framework, OpenAI’s GPT‑4 model via the official API, and a PostgreSQL database for state persistence. Each agent processes an average of 3,200 tokens per request and handles 150 concurrent executions on a 4‑core VM with 8 GB RAM.
+I design AI agent workflows that run automatically without human intervention. My typical setup processes around 500 tasks per day using a combination of n8n, Python scripts, and OpenAI GPT‑4 API.
 
-## 1. Define a clear trigger
-I start by defining a concrete event that launches the agent – for example, a new row added to a Google Sheet or a webhook payload from Stripe. I use Zapier to watch the Google Sheet and fire a POST request to a FastAPI endpoint. The payload contains only the fields needed for the task, keeping the request size under 500 bytes.
+## 1. Define the core task  
+I start by writing a clear description of what the agent must accomplish, such as extracting data from a public API and summarizing it. The description includes input format, expected output, and success criteria.
 
-## 2. Choose the LLM and lock parameters
-I select GPT‑4 because it reliably handles structured output; I lock the temperature to 0.2 for deterministic results. I also set a maximum token limit of 2,000 per response to control cost. The official OpenAI Python client is used with the `api_key` stored in an environment variable.
+## 2. Choose a trigger mechanism  
+I use an HTTP webhook that fires whenever a new record appears in a Google Sheet. The webhook URL is generated in n8n, and I configure it to POST a JSON payload containing the record ID.
 
-## 3. Design a prompt template
-I create a Jinja2 template that injects the incoming data into a fixed schema, then I test it with 50 sample inputs to verify consistency. The prompt includes explicit instructions such as “Return JSON with keys `id`, `summary`, and `action`” and ends with a directive to “Stop after the first valid response.” This reduces the chance of runaway generation.
+## 3. Build the agent logic  
+In n8n I add a "Python" node that runs a small script. The script:
+- Calls the target API with `requests.get`.
+- Parses the JSON response.
+- Sends the relevant fields to the OpenAI GPT‑4 endpoint for summarization.
+- Writes the summary back to the sheet via the Google Sheets API.
 
-## 4. Implement the agent logic
-In Python, I wrap the API call in a retry decorator that attempts up to 3 times with exponential backoff. I also log request IDs to a logstash server for audit. The core function looks like this:
+I keep the Python code under 30 lines, using only the `requests` and `openai` libraries.
 
-```python
-import openai
-import time
-import json
-from tenacity import retry, stop_after_attempt, wait_exponential
+## 4. Connect external services  
+For data storage I use a PostgreSQL instance hosted on a managed cloud service. The connection string is stored as an environment variable, and the n8n node reads it at runtime. For notifications I use Slack webhooks; I configure a "Slack" node that posts a message when the summary is saved.
 
-@retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=2, max=10))
-def call_llm(payload):
-    response = openai.ChatCompletion.create(
-        model="gpt-4",
-        messages=[{"role": "user", "content": payload}],
-        temperature=0.2,
-        max_tokens=2000,
-    )
-    return json.loads(response.choices[0].message.content)
-```
+## 5. Implement error handling  
+I add a "Try/Catch" block around the API call. If the request fails, the workflow retries up to three times with exponential backoff. I log each attempt to a file using the "Write Binary File" node, so I can review failures later.
 
-## 5. Add state management and idempotency
-I store intermediate results in a PostgreSQL table, using the `ON CONFLICT DO UPDATE` clause to ensure idempotency. Each transaction is committed after the agent finishes, which prevents partial updates. A separate background worker polls the table every 30 seconds to clean up completed entries.
+## 6. Monitor and iterate  
+I enable the built‑in execution history in n8n, which shows each step’s status and duration. I set up a simple Grafana dashboard that reads the execution count and error rate from the PostgreSQL logs. When the error rate exceeds 2 %, I review the logs and adjust retry settings.
 
-## 6. Deploy and monitor
-I containerize the FastAPI service with Docker and orchestrate it with Kubernetes. Health checks are configured to return 200 only when the database connection is alive. Prometheus scrapes metrics such as request latency (average 210 ms) and error rate (0.8 %). Alerts trigger if latency exceeds 500 ms for five consecutive minutes.
+## 7. Version control and deployment  
+All n8n workflow definitions are stored in a Git repository. I use Docker to containerize the Python script, ensuring the same environment runs locally and in production. Deployments are triggered by pushing a new commit to the main branch.
 
-## 7. Test end‑to‑end
-Before going live, I run a stress test with 1,000 concurrent simulated requests for 10 minutes. The test verifies that CPU utilization stays below 70 % and that no request exceeds the token ceiling. Results are recorded in a CSV file for future comparison.
-
-## Honest limitation
-The trade‑off is latency versus cost: more complex prompts increase token usage and response time, which can
+## Honest limitation and trade‑off  
+The main limitation I face is the steep learning curve for complex branching logic; adding many conditional paths makes the workflow hard to debug, which is a trade‑off for the simplicity of a linear flow. To mitigate this, I keep branching to a minimum and rely on separate sub‑workflows that can be tested independently.

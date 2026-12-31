@@ -82,12 +82,11 @@
   "last_commit": "eb22e4aef460a8d35ba1ae26093e0759a2478696",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Agent pipelines",
+    "topic": "How I turned a single AI prompt into a $9,200 digital product on Etsy by automat",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "hashnode",
     "used_by": [
-      "wordpress",
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -149,7 +148,8 @@
     "how-gemini-s-2026-workplace-agent-pilot-is-reshaping-microta": 1798755250.7465968,
     "ai-powered-micro-task-arbitrage-where-users-earn-0-02-0-05-p": 1798755705.3361912,
     "online-earning-basics": 1798756110.2364826,
-    "agent-pipelines": 1798756469.4300969
+    "agent-pipelines": 1798756469.4300969,
+    "how-i-turned-a-single-ai-prompt-into-a-9-200-digital-product": 1798756686.7589934
   },
   "warmup": {
     "last_run": "2026-12-31 22:32",
