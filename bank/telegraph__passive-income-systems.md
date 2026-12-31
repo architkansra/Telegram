@@ -2,14 +2,24 @@
 
 # Building a Sustainable Passive Income System
 
-I have built a passive income system that combines dividend investing, a small e‑commerce store, and automated digital products.  
+I have built a multi‑stream passive income system that relies on three core components: dividend investing, digital product sales, and rental real estate. Each stream is automated, requires modest ongoing maintenance, and contributes a predictable cash flow.
 
-First, I allocate $5,000 to a dividend‑focused ETF (ticker VYM). The fund distributes cash each quarter, and the current yield sits around 4%. By reinvesting those quarterly payouts, the capital compounds without any additional effort on my part.  
+**Dividend Investing**  
+I allocate $12,000 to a diversified ETF basket that tracks high‑yield U.S. equities. The chosen ETFs average a 3% dividend yield. Using Vanguard, I set the brokerage to automatically reinvest all dividend payments, which compounds the principal over time. The current annual dividend income from this portion is approximately $360, and the reinvestment schedule ensures the balance grows without additional effort.
 
-Second, I operate a niche Shopify store that sells print‑on‑demand apparel. I spend about 15 hours setting up the store, connecting the Oberlo app for supplier integration, and configuring automatic order fulfillment. Once live, the store generates an average of $300 in monthly profit after platform fees and product costs. I use the Shopify dashboard and a Zapier workflow to sync orders with the supplier, eliminating manual handling.  
+**Digital Product Sales**  
+I design printable planners in Canva and list them on Gumroad, pricing each at $9.99. After uploading an initial batch of 30 designs, I schedule a release of five new planners each month. In the first six months, average monthly sales settle around 15 units, delivering roughly $150 in revenue. The platform handles payment processing and file delivery, so the only manual step is creating the designs and uploading them.
 
-Third, I create a simple digital guide on a topic I know well, such as budgeting tools for freelancers. After writing the 10‑page PDF, I upload it to Gumroad and enable the automatic delivery feature. The guide sells for $15, and with a modest marketing push via a scheduled social‑media post, I typically see 5 sales per month, adding $75 in revenue. I track these numbers in a Google Sheets spreadsheet that updates automatically when new sales occur.  
+**Rental Real Estate**  
+I purchased a duplex for $85,000, financing 80% with a fixed‑rate mortgage at 4.2% interest. A 20% down payment of $17,000 was funded from savings. Each unit rents for $900 per month, providing a gross monthly income of $1,800. I employ a property management service that charges 10% of collected rent, covering maintenance coordination and tenant screening. After expenses, the net cash flow from the property is about $800 per month.
 
-All three streams are set on autopilot: the ETF handles dividend reinvestment, the Shopify store fulfills orders without my intervention, and the Gumroad guide delivers the product instantly after purchase. I review the spreadsheet for 30 minutes each week to ensure everything remains on track.  
+**Automation Tools**  
+- Brokerage: Vanguard (automatic dividend reinvestment)  
+- Design: Canva (template creation)  
+- Marketplace: Gumroad (digital delivery)  
+- Property Management: Local firm with online portal for rent collection and maintenance requests  
 
-The main limitation is that the dividend ETF’s payouts can vary with market conditions, so the cash flow is not completely stable. This trade‑off means I must tolerate some fluctuation in return while still benefiting from the overall passive nature of the system.
+**One Honest Limitation**  
+The primary trade‑off is the upfront time investment required to design, upload, and set up each stream. While the systems run themselves afterward, the initial creation phase can take several weeks of focused work before any cash flow begins. This delay means that the early months may show minimal returns, and the system’s true passive nature only emerges after the setup period is complete. 
+
+By balancing these three streams, I have created a resilient income network that continues to generate cash without active daily involvement. The combination of dividend growth, digital product scalability, and real estate cash flow provides both stability and the potential for gradual expansion.
