@@ -82,15 +82,14 @@
   "last_commit": "eb22e4aef460a8d35ba1ae26093e0759a2478696",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Building a $300/mo Micro-SaaS with Claude Code and Zero Employees",
+    "topic": "Using Claude Projects to write and sell 50-page digital workbooks for Shopify st",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
-    "exclusive-anthropic-saw-unsuccessful-hacking-attempts-around": 1798674615.2535572,
     "at-private-retreat-meta-a-i-chief-called-humans-retards-whom": 1798675260.547165,
     "a-list-of-websites-that-are-closed-for-the-holidays": 1798676617.2895904,
     "shrooms-md-recreational-drugs-for-your-agent": 1798676668.8058069,
@@ -149,7 +148,8 @@
     "agent-pipelines": 1798756469.4300969,
     "how-i-turned-a-single-ai-prompt-into-a-9-200-digital-product": 1798756686.7589934,
     "ai-curated-newsletters-that-monetize-telegraph-premium-exper": 1798757387.1231573,
-    "building-a-300-mo-micro-saas-with-claude-code-and-zero-emplo": 1798760866.6766267
+    "building-a-300-mo-micro-saas-with-claude-code-and-zero-emplo": 1798760866.6766267,
+    "using-claude-projects-to-write-and-sell-50-page-digital-work": 1798761155.5454953
   },
   "warmup": {
     "last_run": "2026-12-31 22:52",
