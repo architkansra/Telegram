@@ -1,56 +1,60 @@
 # Automation side hustles
 
-# How I Run an Automation Side Hustle Without Quitting My Day Job
+# I Automate Repetitive Tasks for Small Businesses: My Side Hustle Setup
 
-I do not build enterprise software. I build small, boring automations that save people five to ten hours a week, and I charge between four hundred and nine hundred dollars per setup. The work lives in the gaps between my full-time job, usually evenings and weekends.
+The first automation I sold was a workflow that captured new leads from a Typeform, added them to an Airtable base, and posted a message to a Slack channel. I charged $300 for the build and $50 monthly for upkeep. That single client paid for my Make.com subscription for the year, and it showed me that small businesses will pay to remove manual work they hate doing.
 
-Here is how it actually works.
+I run this side hustle on nights and weekends. Here is how I structure it, what I charge, and where it breaks down.
 
-## What I sell
+## Find the Right Task to Automate
 
-Most of my revenue comes from three repeatable patterns:
+I look for tasks that meet three criteria: they happen at least weekly, they move data between two apps, and they follow a fixed set of rules. Good examples include:
 
-1. **Lead capture to CRM.** A website form submission gets parsed, enriched, and dropped into Airtable or HubSpot with a task assigned to the salesperson. I charge a flat six hundred dollars for this.
-2. **Invoice processing.** Email attachments get pulled from Gmail, sent through a PDF parser, and logged into Google Sheets with a notification in Slack. This usually runs eight hundred dollars.
-3. **Appointment reminders.** A scheduling tool triggers a sequence of SMS and email reminders twenty-four hours and two hours before a meeting. I charge four hundred dollars for the first version and seventy-five dollars per hour for maintenance.
+- Copying invoice details from emails into a spreadsheet
+- Moving new website form submissions into a CRM
+- Posting the same content across three social platforms
+- Matching purchase orders to shipping notifications
 
-## My stack
+If a human is doing copy-paste work for more than five hours a month, it is usually worth automating.
 
-I keep the toolbox small so I do not spend weekends learning new platforms.
+## My Stack
 
-- **Make.com** for the core workflow logic. It handles multi-step branching better than Zapier for complex pricing.
-- **Airtable** as a lightweight database when the client does not have a CRM.
-- **Google Sheets** when the client wants to edit data themselves.
-- **Python with BeautifulSoup and Selenium** for scraping public directories when no API exists.
-- **Gmail and Google Workspace** triggers for inbox monitoring.
+I keep the toolset small so I do not spend more time managing software than building solutions.
 
-I rarely write custom backend code. If a task requires more than two hours of Python, I tell the client it is outside my side-hustle scope.
+- **Make.com** for visual workflows and multi-step logic
+- **Zapier** for simple two-app connections when speed matters more than cost
+- **Airtable** as a lightweight database when the client does not have one
+- **Python** with `pandas` and `openpyxl` for anything that requires data cleaning or Excel manipulation
+- **Gmail API** and **Google Sheets API** for custom scripts when no pre-built integration exists
 
-## How I find clients
+I rarely start with code. I build the first version in Make or Zapier so the client can see the logic without me writing a single line of Python. If the workflow needs custom calculations or file parsing, I rewrite it in Python and host it on a $5-per-month virtual private server.
 
-I do not run ads. I look for local service businesses—property managers, cleaning companies, boutique accounting firms—that still move data by copying and pasting between email and spreadsheets.
+## A Concrete Example
 
-My outreach is a short email with a Loom video showing their exact manual process and a thirty-second screen recording of how the automation would handle it. I price by the outcome, not by the hour. A client does not care if the build takes me four hours or fourteen hours; they care that they no longer spend Friday afternoons reconciling invoices.
+One client ran a property management business. Every Monday, their assistant downloaded a CSV of maintenance requests from one portal, reformatted it in Excel, and uploaded it to their accounting software. It took about four hours each week.
 
-## A build I repeat
+I built a Make scenario that:
 
-Here is the step-by-step for a standard lead-capture automation:
+1. Watched a specific folder in Dropbox for new CSVs
+2. Parsed each row and validated required fields
+3. Sent valid rows to the accounting software via API
+4. Logged errors to a Google Sheet so the assistant could fix bad data manually
 
-1. Connect the website form to Make via webhook.
-2. Use a router to check if the email already exists in Airtable.
-3. If new, create a record and tag the lead source.
-4. Send a Slack message to the owner with the lead name and phone number.
-5. Send an auto-reply email to the lead confirming receipt.
-6. Add a seven-day follow-up task to the owner’s Google Calendar.
+Setup took me about 12 hours across two weekends. I charged $1,800 for the build and $200 monthly for monitoring and fixes. The client saves roughly 16 hours of labor per month, and I net about $150 after server costs.
 
-I test every automation with dummy data for at least five cycles before handing it over. I record a five-minute Loom video explaining where to find logs if something breaks, and I include fourteen days of email support in the flat fee.
+## Pricing Model
 
-## The honest limitation
+I use a two-part pricing structure for every project:
 
-Automation is not set-and-forget. APIs change, authentication tokens expire, and clients add new fields to their forms without telling me. I spend roughly twenty percent of my billable time fixing broken connections instead of building new ones. I now charge a monthly retainer for active clients so I am not doing unplanned repair work at midnight.
+- **Build fee:** A flat rate based on estimated hours, usually between $500 and $3,000 depending on complexity
+- **Maintenance fee:** A monthly retainer, typically 10 to 15 percent of the build fee, covering API errors, app updates, and minor changes
 
-## Why this works as a side hustle
+This separates the upfront work from the ongoing responsibility. Without the retainer, I would be doing free support every time a vendor changes its API response format.
 
-The barrier to entry is low because you are selling time saved, not software architecture. You do not need a computer science degree. You need to spot a repetitive manual task, map the steps, and connect two tools the client already pays for.
+## How I Get Clients
 
-Start with one automation for a business you already know. Charge a flat fee. Document the build. Use that case study to get the next
+I do not run ads. I find work through three channels:
+
+1. **Local business groups:** I attend one meetup per month and ask people what task they do every week that feels like a waste of time.
+2. **Referrals:** After finishing a project, I ask the client for one introduction to another business owner in their industry.
+3. **LinkedIn posts:** I write short breakdowns of specific problems I solved, such as
