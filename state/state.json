@@ -82,16 +82,14 @@
   "last_commit": "eb22e4aef460a8d35ba1ae26093e0759a2478696",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI-curated newsletters that monetize Telegraph premium expertise by selling data",
+    "topic": "Building a $300/mo Micro-SaaS with Claude Code and Zero Employees",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "devto",
     "used_by": [
-      "telegraph"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "what-happened-to-ai-that-made-it-so-good-at-math-this-year-s": 1798672084.7183993,
-    "ai-is-only-as-useful-as-the-consumer-intelligence-behind-it-": 1798674197.6383789,
     "exclusive-anthropic-saw-unsuccessful-hacking-attempts-around": 1798674615.2535572,
     "at-private-retreat-meta-a-i-chief-called-humans-retards-whom": 1798675260.547165,
     "a-list-of-websites-that-are-closed-for-the-holidays": 1798676617.2895904,
@@ -150,7 +148,8 @@
     "online-earning-basics": 1798756110.2364826,
     "agent-pipelines": 1798756469.4300969,
     "how-i-turned-a-single-ai-prompt-into-a-9-200-digital-product": 1798756686.7589934,
-    "ai-curated-newsletters-that-monetize-telegraph-premium-exper": 1798757387.1231573
+    "ai-curated-newsletters-that-monetize-telegraph-premium-exper": 1798757387.1231573,
+    "building-a-300-mo-micro-saas-with-claude-code-and-zero-emplo": 1798760866.6766267
   },
   "warmup": {
     "last_run": "2026-12-31 22:52",
