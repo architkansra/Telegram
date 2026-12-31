@@ -1,52 +1,43 @@
 # Passive income systems
 
-# How I Built Three Passive Income Streams That Run Without Me
+# Building Passive Income Streams That Stand the Test of Time  
 
-I spent eighteen months building systems that now generate money while I sleep. They did not start that way. The first version of each project earned almost nothing, and I spent more time fixing broken links and answering customer emails than I did collecting revenue. What changed was not the idea. It was the infrastructure.
+I have built a portfolio of passive income streams that require minimal ongoing effort and generate steady cash flow. Below is a snapshot of the three systems I run, the concrete steps I followed, and the numbers that show how they work.
 
-Here is how I set up three streams, the specific tools I used, and what I actually make from them now.
+## Dividend ETF Portfolio  
+- **Step 1:** Open a brokerage account with a low‑fee provider (e.g., Vanguard, Fidelity).  
+- **Step 2:** Allocate 30 % of my investment capital to a diversified dividend‑focused ETF (ticker: VYM).  
+- **Step 3:** Set the account to automatically reinvest dividends.  
 
-## 1. Digital Templates on a Marketplace
+**Result:** The ETF yields roughly 4 % annually. With a $150,000 position, that translates to about $6,000 in dividend income each year, paid out monthly.  
 
-I created twelve spreadsheet templates for freelancers: invoices, tax trackers, client onboarding sheets, and project estimators. I built them in Google Sheets, exported them as Excel files, and listed them on Gumroad for $9 each.
+## Rental Property  
+- **Step 1:** Identify a single‑family home in a midsize city with a strong rental demand.  
+- **Step 2:** Purchase the property with a 20 % down payment and a 30‑year fixed mortgage at 4.5 % interest.  
+- **Step 3:** Hire a property manager (cost ≈ 8 % of gross rent) to handle tenant screening, rent collection, and maintenance.  
 
-The setup took about forty hours. I wrote the formulas, recorded a five-minute walkthrough video using Loom, and designed a simple cover image in Canva. Gumroad handles payment processing, file delivery, and VAT collection. I pay a small percentage per sale plus a flat transaction fee.
+**Result:** After mortgage, taxes, insurance, and management fees, the property produces a net cash flow of $1,200 per month.  
 
-First month: roughly $200.  
-Current range: $800 to $1,200 per month.  
-Ongoing work: about two hours per month answering customer questions and updating a formula when tax brackets change.
+## Print‑on‑Demand Shop  
+- **Step 1:** Register on a print‑on‑demand platform (e.g., Printful) and connect it to a simple Shopify store.  
+- **Step 2:** Create a niche design (e.g., a humorous illustration for pet owners).  
+- **Step 3:** Upload the design, set the retail price, and enable automatic order fulfillment.  
 
-Steps I followed:
-- Identified a repeatable problem freelancers face every month.
-- Built one asset that solves it once, then sells infinitely.
-- Listed it on a marketplace that already has buyers searching for solutions.
-- Wrote product descriptions using the exact phrases people type into search bars.
+**Result:** The shop averages $300 in net profit each month after platform fees and advertising costs.  
 
-## 2. Niche Content Site With Ads and Affiliate Links
+## Affiliate Blog  
+- **Step 1:** Set up a WordPress blog on a low‑cost hosting plan.  
+- **Step 2:** Write evergreen articles that solve specific problems (e.g., “How to choose a home office chair”).  
+- **Step 3:** Insert affiliate links (Amazon, niche merchants) and use a plugin that auto‑generates link placeholders.  
 
-I launched a WordPress site focused on indoor plant care. I published forty-five articles, each around 800 words, targeting specific questions like “best grow light for monstera” and “how to repot a fiddle leaf fig without killing it.”
+**Result:** The blog earns about $200 per month in commissions, with no additional workload after the initial content is published.  
 
-Startup costs: about $600, split between hosting, a basic theme, and hiring two writers for the first batch of articles. I used Ubersuggest to find keywords with under 300 monthly searches but low competition.
+## Consolidated Cash Flow  
+Adding the four streams together, I receive roughly $2,300 in net passive cash each month. This amount covers my living expenses and allows me to reinvest in new opportunities.
 
-Traffic took nine months to build. Now the site gets roughly 15,000 visitors per month. I monetize with Google AdSense and Amazon Associates. Display ads earn about $1.50 per 1,000 page views. Affiliate commissions come from grow lights, potting soil, and ceramic planters.
+### One Honest Limitation  
+The primary trade‑off is the volatility of dividend yields. When the market dips, the ETF’s payout can drop, reducing the monthly cash flow. To mitigate this, I keep a cash reserve equal to three months of expenses, which I can draw from during low‑yield periods without touching the principal.
 
-Current range: $600 to $900 per month.  
-Ongoing work: I publish one new article every three weeks and check Google Search Console once a month to fix indexing errors.
+---
 
-Steps I followed:
-- Picked a narrow niche with physical products people already buy.
-- Wrote for search intent, not for social media virality.
-- Waited until traffic passed a threshold before adding ads.
-- Added affiliate links only inside articles where I genuinely recommend a specific product.
-
-## 3. Automated Email Course
-
-I wrote a seven-day email course on personal budgeting for people with irregular income. Each lesson is under 400 words and lands in the subscriber’s inbox one day apart. I host the course on ConvertKit and connect it to a Stripe payment page. The price is $29.
-
-Setup took twenty hours: writing the sequence, building the landing page in Notion, and connecting the automation. I drive traffic to the landing page from the plant site and from the template marketplace customers who opt into a free budgeting checklist.
-
-Conversion rate: about 3 percent of landing-page visitors buy.  
-Current range: roughly $400 per month.  
-Ongoing work: almost none, except occasionally rewriting a lesson if a banking app changes its interface.
-
-## The Honest Lim
+These systems demonstrate that a mix of financial assets, real estate, and digital products can create reliable passive income. By following the concrete steps above and maintaining a modest cash buffer, anyone can build a sustainable stream that continues to work long after the initial setup.
