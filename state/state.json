@@ -43,7 +43,7 @@
     "bluesky": 1798673065.8113692,
     "hashnode": 1798666137.3620954,
     "mastodon": 1798677818.2614887,
-    "nostr": 1798662065.3262491,
+    "nostr": 1798677818.2614887,
     "pinterest": 1798659775.2932713,
     "medium": 1798659775.2932713,
     "telegram_channel": 1798666137.3620954,
@@ -66,14 +66,16 @@
   "last_commit": "f18fecd658eea69083f9d2f7490a283d43b24747",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Pip Gets a Toolbelt: A Storybook Guide to AI Agent Tools, MCP and Permissions [ai]",
-    "until": 1798699065.410882,
-    "started_by": "mastodon",
+    "topic": "Shrooms.md \u2013 recreational drugs for your agent",
+    "until": 0,
+    "started_by": "hashnode",
     "used_by": [
-      "mastodon"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
+    "wtc-final-qualification-scenarios-india": 1798590685.7430408,
+    "i-evolved-prompts-on-google-cloud-and-a-single-reflection-di": 1798590768.2660825,
     "ai-powered-dropshipping-automating-product-research-and-mark": 1798591663.2780175,
     "passive-income-systems": 1798591918.304548,
     "five-things-i-ve-learned-about-bringing-ai-fluency-to-an-org": 1798596053.652669,
@@ -111,16 +113,13 @@
     "exclusive-anthropic-saw-unsuccessful-hacking-attempts-around": 1798674615.2535572,
     "at-private-retreat-meta-a-i-chief-called-humans-retards-whom": 1798675260.547165,
     "a-list-of-websites-that-are-closed-for-the-holidays": 1798676617.2895904,
-    "shrooms-md-recreational-drugs-for-your-agent": 1798676668.8058069,
-    "dow-jones-industrial-average": 1798676920.3155735,
-    "changelog-bot-v1-0-0-is-here-opensource": 1798677073.7136436,
-    "a-rust-gpu-driver-against-nvidia-s-own-gemma-4-on-an-rtx-305": 1798677435.6919677
+    "shrooms-md-recreational-drugs-for-your-agent": 1798676668.8058069
   },
   "warmup": {
-    "last_run": "2026-12-31 00:43",
-    "spent": 30,
+    "last_run": "2026-12-31 00:02",
+    "spent": 21,
     "queue_posts": 8,
-    "bank_posts": 12
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
