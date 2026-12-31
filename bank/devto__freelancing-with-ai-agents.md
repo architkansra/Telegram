@@ -1,56 +1,53 @@
 # Freelancing with AI agents
 
-# How I Freelance with AI Agents
+# Freelancing with AI Agents
 
-I billed $4,200 for a project that took eleven hours. The client paid because I did not sell them a chatbot. I sold them a worker that logs in, scrapes competitor pricing, summarizes changes, and drops a brief into their Slack channel every morning. That is the difference between freelancing with AI assistants and freelancing with AI agents: assistants wait for prompts. Agents execute loops.
+I work with AI agents as a freelancer, and the combination of human judgment with automated execution has become a core part of my service offering. Below is the workflow I follow, the tools I rely on, and the concrete numbers that shape my pricing.
 
-Here is how I structure the work, what I charge, and where it breaks.
+## 1. Define the service scope
 
-## What I mean by an agent
+Before I sign a contract, I outline exactly what the AI agent will do. Typical projects include:
 
-To me, an agent is a script with three parts:
+- Generating daily content calendars for small businesses (10‑15 posts per week)  
+- Automating lead research and outreach sequences (50‑100 contacts per week)  
+- Producing short‑form video scripts for social media (3‑5 scripts per week)  
 
-1. **Trigger**: A schedule, a webhook, or a new row in a database.
-2. **Reasoning layer**: An LLM that decides what to do next based on tool outputs.
-3. **Action layer**: Code that clicks, reads, writes, or sends data to an API.
+I ask the client to specify the output format, the frequency, and any quality gates (e.g., fact‑checking, brand tone compliance). This clarity prevents scope creep and lets me estimate effort accurately.
 
-A chatbot answers questions. An agent updates a CRM, files an invoice, or monitors a vendor portal and flags anomalies.
+## 2. Pick the right platform and tool stack
 
-## My stack
+I start by selecting an API that matches the task’s complexity:
 
-I keep the stack boring so clients can hand it off.
+- **OpenAI GPT‑4** for natural language generation and reasoning.  
+- **LangChain** to chain prompts, memory, and external APIs (e.g., Google Sheets, CRM).  
+- **Zapier** or **Make** for orchestrating triggers between the AI and client tools.  
 
-- **Language**: Python
-- **Agent framework**: CrewAI or LangChain, depending on whether the workflow is sequential or needs more autonomy
-- **LLM provider**: OpenAI API or Anthropic API, chosen by task cost and context length
-- **Browser automation**: Browserbase or Playwright for sites without public APIs
-- **Search**: Serper.dev
-- **Notifications**: Slack webhooks or email via SendGrid
-- **Scheduling and glue**: n8n or cron jobs on a small VPS
-- **Invoicing**: Stripe, with a 50% deposit upfront
+For data‑heavy work, I use **Airtable** as a lightweight database and **Notion** for project tracking. All of these tools have free tiers, which keeps my overhead low while I test prototypes.
 
-## A real project example
+## 3. Build a repeatable workflow
 
-A client ran a resale business and spent roughly ten hours a week checking five competitor websites for price changes on their top 200 SKUs. They copied prices into a Google Sheet, highlighted deltas, and messaged their pricing manager.
+My standard pipeline looks like this:
 
-I built an agent that:
+1. **Prompt engineering** – I write a concise prompt that includes context, desired style, and output constraints. I keep the token count under 1,500 to stay within API limits.  
+2. **Agent configuration** – Using LangChain, I add a memory store (SQLite) so the agent can reference previous interactions without re‑prompting.  
+3. **Execution** – I run the agent via a scheduled script (cron) or a serverless function (AWS Lambda). The script logs each request and response to a CSV file for audit.  
+4. **Human review** – I set a 10 % time buffer for manual verification. For content‑heavy tasks, I run a quick fact‑check using a separate LLM call.  
+5. **Delivery** – The final output is exported to the client’s preferred format (Google Doc, CSV, or API endpoint) via a Zapier webhook.
 
-1. Runs every morning at 6:00 via a cron job.
-2. Uses Playwright to log into each competitor portal (handling cookie banners and two-factor authentication where possible).
-3. Extracts current prices and stock status for the 200 SKUs.
-4. Sends the raw data to an LLM that compares it against the previous snapshot and flags anything moved more than 5 percent.
-5. Posts a formatted summary to a private Slack channel.
-6. Logs the full history to a PostgreSQL database.
+This loop typically takes 2‑3 hours for a 10‑hour project, allowing me to handle multiple clients in a single workday.
 
-Build time: two weeks, mostly spent fighting anti-bot measures and fixing broken selectors.
+## 4. Price the service
 
-Pricing: $3,500 build fee plus $400 per month for monitoring, error handling, and minor selector updates. My effective rate on the build was roughly $175 per hour. The client’s labor cost dropped from ten hours weekly to about thirty minutes of review.
+My pricing model is based on effort and value:
 
-## My client onboarding process
+- **Content calendar**: $150 per week for up to 15 posts, with a $20 surcharge per additional post.  
+- **Lead research**: $250 per 100 contacts, plus $0.50 per extra contact.  
+- **Video scripts**: $120 per script, with a $30 discount for bundles of five or more.
 
-1. **Task audit**: I ask the client to record a Loom video of the manual task. I watch for copy-paste steps, login screens, and decision points.
-2. **Feasibility check**: I rule out tasks that require human judgment on subjective quality, tasks behind aggressive CAPTCHA walls, or tasks that violate terms of service.
-3. **Scope lock**: We agree on trigger frequency, data sources, output destination, and what constitutes a failure requiring my intervention.
-4. **Sandbox build**: I build the agent against dummy data or a staging environment first.
-5. **Human-in-the-loop gate**: For any action that writes data (creating invoices, sending emails, updating records), I add an approval step so the agent drafts but does not execute without a human click.
-6. **Deploy and document**: I write a one-page run
+I always include a “review” line item that reflects the 10 % human oversight time. For example, a $500 project will list $450 for AI execution and $50 for review.
+
+## 5. Find and retain clients
+
+I market my services on niche platforms (Upwork, Toptal) and through a simple landing page built with **Webflow**. My outreach template is short and data‑driven:
+
+> “I can automate your weekly content calendar, delivering 15 ready‑to‑post items for $150. The process includes
