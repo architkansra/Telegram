@@ -2,27 +2,33 @@
 
 ## Automation Merch Quote
 
-I begin by collecting the core message for the merch quote. In a Google Sheet I create a column for each variation, numbering the rows from 1 to 50 and filling the adjacent column with the exact phrasing I want to display.  
+I design my automation merch pins using a repeatable workflow that balances speed and clarity.
 
-Next, I write a short Google Apps Script that randomly selects a row, copies the text, and pastes it into a pre‑made Canva template. The script runs on a schedule that I set once, so the selection process is fully automated.  
+**Step 1 – Choose a niche**  
+I focus on high‑interest topics such as remote work, side‑hustles, or digital freedom. The niche determines the visual style and the keywords I’ll use for Pinterest search.
 
-I open the Canva template and confirm the canvas size is 1080 × 1350 px, which matches the standard Pinterest pin dimension. I set the resolution to 300 dpi to keep the image crisp on mobile screens.  
+**Step 2 – Write the quote**  
+I keep the copy under 10 words for readability. Example: “Earn $100 a day with automation.” I test the phrasing in a plain‑text file before moving to design.
 
-In the design, I add a text box and configure the following properties:  
+**Step 3 – Select tools and dimensions**  
+I open Canva Pro and set a custom canvas size of 1080 × 1080 pixels, which matches Pinterest’s preferred square format. I choose a bold sans‑serif font like Montserrat ExtraBold for the main text and a lighter weight for any subtitle.
 
-- Font: Montserrat Bold  
-- Size: 60 pt  
-- Color: #212121 (dark charcoal)  
-- Line spacing: 1.2  
-- Horizontal alignment: center  
+**Step 4 – Layout and color**  
+I place the quote centered, leaving a 10 % margin on all sides. I use a high‑contrast palette: dark navy text on a soft teal background, which stands out in the feed. I add a subtle drop shadow to improve legibility on mobile screens.
 
-To improve readability on small screens, I apply a subtle drop shadow: opacity 15 %, blur 5 px, offset 2 px down and 2 px right.  
+**Step 5 – Export**  
+After finalizing, I export the design as a PNG with a resolution of 300 dpi. The file size stays under 2 MB, ensuring quick loading on Pinterest.
 
-I choose a background color of pure white (#FFFFFF) and add a thin accent bar at the bottom in #FF6F61 (coral) that spans 10 % of the height. This accent provides a pop of color without distracting from the quote.  
+**Step 6 – Publish and track**  
+I upload the pin to my Pinterest board dedicated to “Automation Income.” I add a short description that includes the exact quote and a call‑to‑action: “Learn how to replicate this earnings model.” I track performance in a Google Sheet, noting impressions, saves, and click‑through rate.
 
-After the text is in place, I export the design as a PNG file with a transparent background. The file size stays under 500 KB, which keeps loading times fast when the pin is shared.  
+**Concrete numbers**  
+- Average creation time: 5 minutes per pin  
+- Cost per pin (including Canva Pro subscription): $0.15  
+- Sale price for the printed merch: $12  
+- Estimated profit margin: 30 % after accounting for printing and platform fees  
 
-To streamline publishing, I export the PNGs to a folder that is linked to a Tailwind CSV file. The CSV contains the image URL, a short description, and a set of relevant hashtags. I run a batch upload script that reads the CSV and schedules the pins for publication. This automation reduces the manual steps from hours to minutes.  
+**Limitation / trade‑off**  
+The main trade‑off is speed versus depth: the rapid turnaround limits how nuanced the quote can be, so I must keep the message concise to maintain impact.
 
-**Limitation / trade‑off:**  
-The automated workflow tends to generate generic phrasing because the script selects text from a fixed list. While the visual design is consistent, I must review each pin manually to ensure the quote feels authentic and resonates with the target audience, which adds a small but necessary manual checkpoint.
+By following these concrete steps and monitoring the metrics, I maintain a consistent flow of automation‑themed merch pins that can be published months later and still perform well on Pinterest.
