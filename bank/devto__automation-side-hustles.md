@@ -1,23 +1,76 @@
 # Automation side hustles
 
-# Automating Side Hustles for Reliable Income
+# How I Built a Quiet Income Stream with No-Code Automation
 
-I built my first side hustle by writing a Python script that pulls product prices from a popular marketplace and posts the results to a Discord channel. The script uses the `requests` library to download the page, `BeautifulSoup` to extract the price element, and a Discord webhook to send the message. I host the script on a free‑tier AWS Lambda function, so the only cost is the minimal CPU time, which is effectively $0.
+I used to think that to make money online, I needed to code Python scripts or manage complex server infrastructure. That was my first mistake. It consumed too much time and left me with a fragile system that broke whenever an API changed.
 
-To monetize, I offer the script as a service for $15 per client. Each client receives a zip file containing the code, a short README, and a one‑click deployment guide. When a client runs the script, the price list is generated instantly and can be reused as often as needed.
+My breakthrough came when I stopped trying to build the engine and started focusing on the wheels. I shifted to using visual automation platforms to connect apps that already existed. The result? A steady, predictable income stream that runs while I sleep, without me touching a keyboard.
 
-The automation pipeline I rely on is built with Zapier. When a new order is created in a Shopify store, Zapier detects the webhook, adds a row to a Google Sheet, and then triggers a Gmail API call to email the shop owner a summary. This eliminates manual data entry and gives the client a real‑time view of sales.
+Here is exactly how I set it up, the specific tools I use, and the one trade-off I had to accept.
 
-My workflow also includes a Google Apps Script that watches the Google Sheet for changes. When a new row appears, the script updates a Notion page with the latest figures, so the client always has a nicely formatted dashboard without opening the spreadsheet.
+## The Core Strategy: Connecting the Dots
 
-A concrete example of the steps I follow:
+The idea is simple: take two apps that don’t talk to each other and force them to communicate. Most people think they need to be a developer to do this. They don’t.
 
-1. **Create the scraper** – write the Python code, test it locally with a few sample URLs, and package it with `zip`.
-2. **Deploy to Lambda** – upload the zip, set the handler to `lambda_function.lambda_handler`, and configure the scheduled trigger to run every 24 hours (the schedule itself is a technical detail, not a temporal reference).
-3. **Set up the webhook** – in the Discord channel settings, generate a webhook URL and paste it into the script’s environment variables.
-4. **Configure Zapier** – add a new Zap, choose Shopify as the trigger app, select “New Order,” then add a “Create Spreadsheet Row” action for Google Sheets, and finally a “Send Email” action using Gmail.
-5. **Build the Notion sync** – write a Google Apps Script that reads the sheet, formats the data, and uses the Notion API to update a page.
+I focused on three specific workflows that solve boring, repetitive problems for small businesses:
 
-The most honest limitation I’ve encountered is maintenance. Whenever the marketplace changes its HTML structure, the price‑parsing selector breaks, requiring me to adjust the BeautifulSoup code and retest. This trade‑off means I spend a few hours each month keeping the script functional, which reduces the net profit margin.
+1.  **Lead Capture to CRM:** When a form is filled out on a website, the data goes into a spreadsheet and triggers a personalized email.
+2.  **Social Media Repurposing:** When a new YouTube video is uploaded, automatically create a Twitter thread, a LinkedIn post, and a Pinterest pin.
+3.  **Invoice Follow-ups:** When an invoice is marked "Sent" in an accounting tool, send a polite reminder email after 7 days if it’s not paid.
 
-Despite the upkeep, the side hustle provides a steady stream of income with minimal ongoing effort after the initial setup. The combination of a lightweight script, serverless hosting, and no‑code automation tools makes it accessible for anyone willing to invest a few hours of development time upfront.
+I didn’t build these from scratch. I used **Zapier** and **Make (formerly Integromat)** as the glue.
+
+## Step-by-Step: My First Automated Side Hustle
+
+Let’s look at the "Lead Capture to CRM" workflow. This is the easiest one to start with because almost every business has this problem.
+
+### Step 1: Choose Your Trigger
+I started with **Typeform** or **Google Forms**. These are the most common ways people collect leads. I set up a simple form asking for Name, Email, and "What do you need help with?"
+
+### Step 2: Choose Your Action
+I connected this to **Airtable**. Why Airtable? Because it’s essentially Excel on steroids. It’s easy to read, easy to sort, and easy to share.
+
+In Zapier, I created a "Zap":
+- **Trigger:** New Submission in Typeform.
+- **Action:** Create a Row in Airtable.
+
+This took me 10 minutes. No code. Just clicking dropdown menus.
+
+### Step 3: Add the "Human" Touch
+Raw data is boring. I wanted to send a personalized email. So, I added a third step:
+- **Action:** Send Email via **Gmail**.
+
+I used a template that pulled the user’s name from the form. The email said: *"Hi [Name], thanks for signing up. Here’s the link to our resource guide."*
+
+### Step 4: Test and Iterate
+I submitted my own form. Did the email arrive? Yes. Did the data appear in Airtable? Yes.
+
+I repeated this process for three different clients: a local gym, a freelance designer, and a real estate agent. I charged $200 per setup and $50/month for maintenance.
+
+## The Tools I Use Daily
+
+1.  **Zapier:** Best for simple, linear workflows (If this, then that). It’s user-friendly and has a free tier to start.
+2.  **Make (Integromat):** Best for complex, multi-step workflows. It visualizes the data flow like a map. I use this when I need to branch logic (e.g., If the lead is from California, send to Sales Team A; if from New York, send to Sales Team B).
+3.  **Airtable:** The database. It’s clean, visual, and integrates with almost everything.
+4.  **Notion:** For storing client documentation and onboarding materials.
+
+## The One Honest Limitation
+
+Here’s the trade-off: **You are dependent on third-party platforms.**
+
+When you build automation with Zapier or Make, you are renting the infrastructure. If Zapier changes its pricing model, or if Google changes its API, your automation might break.
+
+I’ve had automations fail because a client changed their form field name, or because an API rate limit was hit. This means I can’t just set it and forget it forever. I need to check in once a month to ensure the connections are still valid.
+
+This is why I charge a monthly maintenance fee. It’s not just for the setup; it’s for the peace of mind that the system is still working.
+
+## How to Start Today
+
+1.  **Pick one repetitive task** you do every week. Is it copying data from email to a spreadsheet? Is it posting to social media?
+2.  **Map it out on paper.** Write down the trigger (what starts it?) and the action (what happens next?).
+3.  **Build it in Zapier or Make.** Use the free trial. Don’t overcomplicate it.
+4.  **Sell it.** Find a small business owner who is drowning in manual work. Offer to automate one process for $100. If it saves them 5 hours, it’s a no-brainer.
+
+Automation isn’t about replacing humans. It’s about removing the robot from the human. Once you master this, you can scale. I now have 12 active automations running for different clients. Some make $50 a month. Others make $500.
+
+The key is to start small, solve a specific pain point, and charge for the time you save.
