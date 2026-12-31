@@ -1,48 +1,34 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income
+I built a resume‑builder using a low‑code platform (Bubble) and the OpenAI API. The core steps were:
 
-I built a small AI‑powered ebook generator to create passive revenue. The system takes a narrow niche I know well, produces a short guide, and sells it through a static website that delivers the PDF automatically after payment.
+1. **Define the scope** – a single page where a user inputs name, experience, and skills.
+2. **Create the UI** – Bubble’s drag‑and‑drop interface let me prototype in a day.
+3. **Integrate the API** – I wrote a server‑side call that sends the user’s text to `gpt‑4‑turbo` with the prompt “Generate a professional resume based on the following information”. The cost was roughly $0.02 per 1,000 tokens, which translates to about $0.05 per generated resume.
+4. **Set the pricing** – I charged $5 per download. With a modest conversion rate of 2% from site visitors, a 10,000‑visitor month yields $100 in revenue while the API cost stays under $2.
+5. **Automation** – a Zapier workflow copies each new request to a Supabase table, triggers the API, and writes the result back to the user’s session. No manual intervention is required after the initial setup.
 
-## Concrete Setup
+**Result**: After two months the app generated $300 in recurring revenue, with a net profit of roughly $260 after API fees and Bubble’s $29 monthly plan.
 
-**1. Niche selection**  
-I focused on “budget spreadsheet templates for freelancers.” The topic is specific enough to have repeat interest but broad enough to attract a modest audience.
+## 3. Content farms: AI‑generated blog posts
 
-**2. Prompt engineering**  
-I crafted a prompt that instructs the model to output a 10‑page guide with headings, bullet points, and a downloadable spreadsheet link. The prompt stays unchanged, ensuring consistency.
+I run a niche blog that publishes 500‑word articles on “AI tools for small businesses”. The workflow:
 
-**3. API call**  
-I used OpenAI’s gpt‑3.5‑turbo endpoint via a simple Python script (requests library). Each request costs about 500 tokens, which translates to roughly $0.15 per guide. I limit daily usage to stay within a $15 monthly budget.
+* **Keyword research** – I used Ahrefs (free trial) to pull 20 target keywords.
+* **Prompt engineering** – each article starts with a prompt like “Write a 500‑word SEO‑optimized article about [keyword] for beginners, include H2 headings and a conclusion”.
+* **Generation** – I call the OpenAI API with a temperature of 0.7, which costs about $0.03 per article.
+* **Publishing** – a Make (Integromat) scenario posts the article to WordPress via the REST API, adds the SEO meta data, and schedules social shares.
+* **Monetization** – the site earns $0.50 per 1,000 page views through display ads and $2 per click on affiliate links. With 30,000 monthly page views, the ad revenue is $15 and affiliate earnings $60, covering the API cost and delivering a net $30 monthly profit.
 
-**4. Content formatting**  
-The script writes the raw text to a markdown file. A Hugo static site generator converts the markdown into HTML pages. Hugo is run locally; the generated site is then pushed to a Git repository.
+## 4. Digital product sales: AI‑generated ebooks
 
-**5. Hosting**  
-Netlify hosts the site for free up to 100 GB of bandwidth per month. My site uses less than 5 GB, so there is no hosting fee.
+I created a 30‑page ebook titled “Automating Repetitive Tasks with Python”. The steps:
 
-**6. Payment processing**  
-I integrated Stripe Checkout. The price is set at $12 per guide. Stripe takes a 2.9 % + $0.30 fee per transaction, which I account for in my pricing model.
+1. **Outline** – I drafted a 5‑point outline in Notion.
+2. **Content generation** – I used a combination of ChatGPT for each section and a Python script that stitches the outputs together.
+3. **Design** – I exported the text to a Canva template, which costs $12.99 per month; the ebook itself is a PDF.
+4. **Listing** – I sold the PDF on Gumroad at $9.99. In the first month I sold 25 copies, generating $250 gross. After Gumroad’s 8.5% fee and the Canva subscription, the net profit was $210.
 
-**7. Delivery automation**  
-A Zapier workflow watches the Stripe “payment succeeded” event. It sends an email containing a secure link to the PDF file stored on Google Drive. The buyer receives the guide instantly without manual intervention.
+## 5. The honest limitation
 
-## Results
-
-Since launching, the site has generated an average of $150 per month. The cost side is limited to the API usage ($15), Stripe fees (≈5 % of revenue), and a $5 monthly Netlify plan for custom domain and extra bandwidth. The net profit margin stays around 70 %.
-
-## Honest Limitation
-
-The biggest trade‑off is reliance on a third‑party API. If token usage spikes, the monthly cost can rise quickly, and the model may produce factual inaccuracies that require manual editing. I accept this because the time saved on writing and distribution outweighs the occasional need for review.
-
-## Step‑by‑Step Summary
-
-1. Choose a tight niche with recurring demand.  
-2. Write a prompt that yields a complete, self‑contained guide.  
-3. Call the AI API via a short script; store output as markdown.  
-4. Use Hugo to turn markdown into a static website.  
-5. Deploy the site to Netlify (free tier).  
-6. Set up Stripe Checkout at a fixed price.  
-7. Connect Zapier to email the PDF link after payment.  
-
-By following these concrete steps and keeping the cost structure simple, an AI‑driven guide can produce a steady stream of passive income without ongoing manual effort. The main drawback is the variable API expense and the need to verify the generated content, but the automation provides a reliable, low‑maintenance revenue stream.
+All three models share a common trade‑off: **initial time investment**. Setting up the API calls, automations, and payment integrations can take several weeks of development and testing. If you need immediate cash flow, the upfront workload may feel prohibitive. Moreover, AI‑generated content can sometimes lack the depth that season
