@@ -122,10 +122,10 @@
     "google-treated-consent-as-a-speed-bump-in-the-ai-race-a-1bn-": 1798724512.6430662
   },
   "warmup": {
-    "last_run": "2026-12-31 12:37",
-    "spent": 8,
-    "queue_posts": 4,
-    "bank_posts": 0
+    "last_run": "2026-12-31 13:43",
+    "spent": 26,
+    "queue_posts": 10,
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
