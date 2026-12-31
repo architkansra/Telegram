@@ -66,11 +66,11 @@
   "last_commit": "f18fecd658eea69083f9d2f7490a283d43b24747",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "dow jones industrial average",
+    "topic": "changelog-bot v1.0.0 Is Here!! \ud83c\udf89\ud83e\udd16 [opensource]",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -114,7 +114,8 @@
     "at-private-retreat-meta-a-i-chief-called-humans-retards-whom": 1798675260.547165,
     "a-list-of-websites-that-are-closed-for-the-holidays": 1798676617.2895904,
     "shrooms-md-recreational-drugs-for-your-agent": 1798676668.8058069,
-    "dow-jones-industrial-average": 1798676920.3155735
+    "dow-jones-industrial-average": 1798676920.3155735,
+    "changelog-bot-v1-0-0-is-here-opensource": 1798677073.7136436
   },
   "warmup": {
     "last_run": "2026-12-31 00:02",
