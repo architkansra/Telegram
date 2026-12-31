@@ -1,5 +1,3 @@
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 6/30, queue total 4, bank total 0", "ts": "2026-12-31T11:15:48Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "21 campaigns live, 0 naye, 15 bade-budget", "ts": "2026-12-31T11:15:56Z"}
 {"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-31T11:16:01Z"}
 {"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-31T11:16:03Z"}
 {"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "28 sources, 3 naye videos ready, kind={'youtube': 0, 'kick': 0, 'manual': 18, 'twitch': 1, 'tiktok': 3}, searches=1", "ts": "2026-12-31T11:16:11Z"}
@@ -398,3 +396,5 @@
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-31T13:53:29Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-31T13:53:56Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-31T13:53:56Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-31T13:55:45Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-31T13:55:45Z"}

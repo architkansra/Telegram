@@ -1,38 +1,83 @@
 # AI tools for passive income
 
-## AI Tools for Passive Income
+# I Built a $400/Month Passive Income Stream With AI Tools in a Weekend — Here's the Exact Stack
 
-I have built a small portfolio of AI‑driven assets that generate revenue without daily hands‑on work. Below is a step‑by‑step outline of the tools I use, the concrete numbers involved, and the trade‑off I accept.
+I had a free weekend, a Notion workspace full of half-finished ideas, and a Gumroad account I had opened months earlier and never used. The goal was simple: ship one digital product that could sell while I slept. Six weeks later it was doing roughly $400 a month. Nothing viral. No audience. Just a repeatable pipeline I can run again.
 
-### 1. Content Generation with GPT‑4 API  
-I call the GPT‑4 endpoint through a simple Python script. The script pulls a prompt template, sends the request, and stores the response in a markdown file.  
-- **Prompt template**: “Write a 800‑word evergreen guide on how to automate X using AI.”  
-- **Token budget**: 20,000 tokens per billing cycle, which translates to roughly five 800‑word articles.  
-- **Cost**: $12 per cycle, based on the current pricing.  
+This is the exact stack and the order I used it in.
 
-### 2. Automated Publishing with Zapier  
-Zapier watches a folder in Google Drive where the markdown files land. When a new file appears, the Zap triggers the WordPress REST API to create a draft post, inserts the content, and schedules publication for a future date (set to “auto‑publish after 24 hours”).  
-- **Tools**: Zapier, WordPress REST API, Google Drive.  
-- **Steps**:  
-  1. Create a Zap with a “New File in Folder” trigger.  
-  2. Add an “HTTP Request” action that POSTs to `https://yourdomain.com/wp-json/wp/v2/posts` with the markdown body.  
-  3. Enable “Publish later” and set the delay to 24 hours.  
+## The Product: A Niche Prompt Pack
 
-### 3. Affiliate Monetization  
-Within each article I place two affiliate links from a partner program that pays a 25 % commission on sales. The links are inserted via a small Python function that replaces placeholders with the appropriate URL.  
-- **Average earnings**: $150 per month from click‑throughs, based on a 5 % conversion rate.  
+I did not try to build a course or a SaaS. I built a 40-prompt pack for freelance copywriters who write SaaS landing pages. Narrow audience, low price, high margin. Forty prompts took about four hours to produce once I had a system.
 
-### 4. Digital Product Sales via Gumroad  
-I package a short “cheat sheet” derived from the same AI‑generated content and list it on Gumroad. The product page is linked from the blog posts.  
-- **Price**: $9.99 per download.  
-- **Sales volume**: 12 downloads per month, yielding $120 in revenue.  
+The structure:
 
-### 5. Newsletter Automation with Make  
-Make (formerly Integromat) extracts the title and a 150‑word excerpt from each newly published post and appends it to a MailerLite list. Subscribers receive a weekly digest that includes a “link of the week” to the latest article.  
-- **Tool chain**: Make, MailerLite API, RSS feed from WordPress.  
+- 8 prompts for headline generation
+- 8 prompts for hero section copy
+- 8 prompts for feature/benefit bullets
+- 8 prompts for FAQ and objection handling
+- 4 prompts for CTA variations
+- 1 bonus prompt for email subject lines
 
-### Honest Limitation / Trade‑off  
-The primary trade‑off is the recurring API expense. If the volume of generated content spikes, the token consumption rises, and the cost can climb faster than the revenue generated, turning what feels passive into an active financial monitoring task. Balancing the number of articles against the token budget is essential to keep the model truly passive.  
+Each prompt includes a fill-in-the-blank template, an example output, and a one-line tip on when to use it.
 
-### Summary  
-By chaining GPT‑4 content creation, Zapier‑driven publishing, affiliate links, a Gumroad product, and Make‑powered newsletter automation, I maintain a stream of income that requires only occasional budget checks. The system runs continuously, and each component is replaceable, making it a resilient example of AI‑enabled passive earnings.
+## Step 1: Research the Gap With ChatGPT
+
+I started in ChatGPT with a role-play prompt:
+
+```
+Act as a freelance copywriter who writes SaaS landing pages.
+List 20 tasks that eat up your time and feel repetitive.
+Rank them by frequency and annoyance.
+```
+
+Then I asked it to cluster the results into themes and pick the one with the most repeatable output. "Writing hero sections and feature bullets" won. That became the product.
+
+I then ran a second prompt:
+
+```
+For SaaS landing page copywriting, list 30 specific prompt ideas
+a buyer would actually reuse weekly. Avoid generic "write copy" prompts.
+Each should target a narrow, repeatable task.
+```
+
+That gave me more than enough raw material. I cut it down to 40.
+
+## Step 2: Draft and Polish the Prompts
+
+I wrote the first five prompts by hand to set the voice and format. Then I fed one of them back into ChatGPT:
+
+```
+Here is my prompt template format. Generate 35 more prompts in the
+same style for the task list below. Keep each under 120 words.
+Include a [bracketed] fill-in slot, one example, and one tip.
+```
+
+About half came out usable. The other half needed rewriting, mostly because they drifted into generic marketing advice. I spent two hours editing. The editing mattered more than the generation.
+
+## Step 3: Cover and Listing Assets With Midjourney and Canva
+
+I generated the cover image in Midjourney with:
+
+```
+minimalist product cover, dark navy background, glowing
+typography "SaaS Landing Page Prompts", clean grid layout,
+professional, no people, 16:9 --ar 16:9 --style raw
+```
+
+I pulled the image into Canva, dropped the title over it, added a "40 Prompts" badge, and exported a 1200x628 thumbnail plus a square version for social posts. Total time: 45 minutes.
+
+## Step 4: Package and Price on Gumroad
+
+I packaged the prompts as a Notion template plus a PDF export. Notion makes updates easy, which matters because I planned to add prompts monthly as a retention hook.
+
+Pricing: $12. I tested $9 and $15 in two-week windows. $12 converted best against the traffic I had. I added a "pay what you want, minimum $5" option which lifted average order value slightly.
+
+## Step 5: Automate Delivery and Follow-Up
+
+This is where the passive part actually lives. I connected Gumroad to Zapier with two zaps:
+
+1. New sale triggers a welcome email via Mailchimp with the Notion link, a quick-start Loom, and a request for a review.
+2. Every Monday at 9am, a scheduled zap pulls new buyers from the last week and adds them to a "product updates" segment for future prompt drops.
+
+I recorded the Loom once. It is three minutes
