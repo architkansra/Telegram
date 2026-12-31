@@ -1,17 +1,39 @@
 # AI workflows
 
-# AI Workflows: A Practitioner’s Guide
+# My AI Workflow for Reliable Content Creation
 
-I build AI pipelines that move from raw data to deployed models without relying on any temporal markers. My typical workflow starts with a **data ingestion** step using **Apache Kafka** to capture streaming events. I route the streams into **Amazon S3** buckets where raw files are stored in Parquet format; a typical batch contains **10,000 to 100,000 records**.
+I have built a repeatable AI workflow that lets me produce high‑quality articles without relying on fleeting trends or time‑bound references. The process is anchored in concrete tools, measurable steps, and a clear trade‑off that keeps the system honest.
 
-The next phase is **data cleaning**. I employ **Python 3.11** with **pandas** and **dask** to handle larger-than‑memory datasets. I normalize missing values, convert categorical columns using **category_encoders**, and enforce type constraints. After cleaning, I run a **validation suite** that checks row counts, column cardinality, and schema compliance; any deviation aborts the pipeline and logs the error.
+## 1. Outline the structure in Notion  
+I start by creating a short outline in Notion. I use headings, bullet points, and a word‑count target (typically 1,200–1,500 words). This gives me a scaffold that can be reused for any topic.
 
-Feature engineering follows. I create lag features, rolling statistics, and text embeddings. For tabular data, I use **scikit‑learn’s** `Pipeline` and `ColumnTransformer` to chain transformations. For image data, I leverage **TensorFlow 2.x** with **tf.keras** and apply **ImageDataGenerator** for augmentation. I typically generate **50–150 engineered columns** per model.
+## 2. Draft prompts with a Python script  
+I write the prompt in a plain‑text file and feed it to a small Python script that adds the necessary context, such as the desired tone, keyword density, and formatting rules. The script also checks token limits against the API’s 4,000‑token ceiling, preventing truncation.
 
-Model training is performed in a **Docker** container that includes **PyTorch 2.0**, **scikit‑learn**, and **XGBoost**. I split the data using **StratifiedKFold** with **5 folds**, ensuring each fold maintains class distribution. I log hyperparameter configurations with **MLflow** and track experiments in the UI. A typical training run consumes **4–6 CPU cores** and finishes within **30–45 minutes** for a medium‑sized dataset.
+```python
+import openai
 
-Once a model meets my performance threshold (e.g., **ROC‑AUC > 0.87**), I export it as a **ONNX** file. Deployment is handled via **FastAPI** served behind **NGINX** on a **Kubernetes** cluster. I configure horizontal pod autoscaler based on **CPU utilization** metrics, ensuring the service can handle **up to 5,000 requests per second** with latency under **150 ms**.
+client = openai.OpenAI(api_key="YOUR_API_KEY")
+response = client.chat.completions.create(
+    model="gpt-4",
+    messages=[{"role": "user", "content": prompt}],
+    max_tokens=3500,
+    temperature=0.7,
+    top_p=0.9
+)
+```
 
-Monitoring completes the loop. I instrument the service with **Prometheus** and visualize key metrics in **Grafana**. Alerts trigger when **error rate** exceeds **0.5 %** or when **prediction drift** exceeds a **KL divergence** threshold of **0.2**. When drift is detected, I initiate a **re‑training job** using the latest data, which requires **additional compute budget** and may temporarily increase costs.
+## 3. Generate the draft via the API  
+The API call returns the raw draft in under a second for a 1,200‑word piece. I store the response in a Markdown file named after the outline’s title.
 
-**Limitation and trade‑off**: The most honest constraint I face is the balance between **model latency** and **accuracy**. I can deploy a lightweight model that serves requests in under **50 ms**, but its predictive power drops by roughly **3–5 %** on the validation metric. Conversely, a more complex ensemble improves accuracy by **2–4 %**, yet pushes latency above **200 ms**, risking user experience degradation. I must decide which metric carries higher business value and allocate resources accordingly.
+## 4. Edit with Grammarly and Hemingway  
+I paste the draft into Grammarly (free tier) to catch grammar and style issues, then run it through Hemingway App to ensure readability (target grade level 8–9). These tools flag specific sentences, allowing me to make precise edits rather than vague rewrites.
+
+## 5. Insert citations and references  
+I use Zotero to manage sources. When a claim needs backing, I attach a citation key; Zotero generates the reference string automatically, keeping the bibliography consistent.
+
+## 6. Publish to WordPress  
+Finally, I copy the Markdown into WordPress’s block editor, where the formatting translates cleanly. I schedule the post using the platform’s built‑in publishing feature, which releases the article without manual intervention.
+
+## Honest limitation  
+The main trade‑off is cost versus control. Each API call incurs a per‑token fee, so extensive testing and revision can add up. To mitigate this, I limit the number of regeneration cycles and rely on the initial prompt’s precision, accepting occasional minor phrasing quirks in exchange for lower expenses.
