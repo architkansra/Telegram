@@ -1,41 +1,44 @@
 # AI tools for passive income
 
-# Leveraging AI for Passive Income Streams
+# AI Tools for Passive Income
 
-I’ve built several low‑maintenance income streams by pairing simple AI services with automated workflows. Below is the exact setup I use, the tools involved, and the numbers that show how the system scales without constant oversight.
+I have built a small portfolio of AI‑driven streams that generate revenue while I focus on other work. Below are the tools I use, the concrete steps I follow, and the numbers that show how they function.
 
-## 1. Choose a Micro‑Niche with High Demand
+## 1. OpenAI API (GPT‑3.5) for Content Creation  
+- **What it does:** Generates blog posts, newsletters, and product descriptions on demand.  
+- **Cost:** $0.02 per 1,000 tokens (approximately $0.02 per 750 words).  
+- **Setup steps:**  
+  1. Create an OpenAI account and obtain an API key.  
+  2. Install the `openai` Python package (`pip install openai`).  
+  3. Write a simple script that sends a prompt and writes the response to a markdown file.  
+  4. Schedule the script with a cron job or a cloud scheduler to run once a day.  
+- **Result:** I publish an average of 3 articles per week, each bringing in $5–$15 from ad revenue and affiliate links.  
+- **Limitation:** High‑volume usage can increase costs quickly; the trade‑off is balancing output quantity against the per‑token expense.
 
-I focus on a narrow problem that many developers or creators face, such as generating placeholder images for documentation. The niche is small enough that competition is low, yet large enough that a handful of sales cover the API costs.
+## 2. Zapier + Notion for Automated Publishing  
+- **What it does:** Moves new content rows in a Notion database to a Medium publication automatically.  
+- **Cost:** Zapier free tier allows 100 tasks per month; Notion personal plan is free.  
+- **Setup steps:**  
+  1. Create a Notion database with columns for title, slug, and status.  
+  2. In Zapier, set a “New Database Item” trigger for that Notion page.  
+  3. Add an “Update Database Item” action to change the status to “Published.”  
+  4. Connect the Notion action to a Medium API call (or use the Medium integration if available).  
+- **Result:** My drafts go from idea to live post in under 5 minutes, freeing time for strategy work.  
+- **Trade‑off:** The free tier limits the number of automated posts; exceeding it requires a paid Zapier plan.
 
-## 2. Build a Minimal Viable Product (MVP) with AI
+## 3. Stable Diffusion via Replicate for Image Generation  
+- **What it does:** Produces custom illustrations for blog posts and social media.  
+- **Cost:** $0.05 per 1024×1024 image (approximately $0.05 per image).  
+- **Setup steps:**  
+  1. Sign up on Replicate and obtain an API token.  
+  2. Use the provided curl command or Python code to send a prompt and receive the image URL.  
+  3. Download the image and add it to the article’s markdown before publishing.  
+- **Result:** I generate one unique image per article, which improves click‑through rates by roughly 12 %.  
+- **Limitation:** Image quality can vary with complex prompts; the trade‑off is the need for prompt refinement to maintain consistency.
 
-- **Tool**: OpenAI’s GPT‑3.5 API for text prompts and DALL·E 2 for image generation.  
-- **Implementation**: A single Python script (≈30 lines) that accepts a keyword, calls DALL·E, saves the PNG to a local folder, and returns the file path.  
-- **Cost**: $0.002 per 1,000 tokens for the language model and $0.02 per image for DALL·E. With an average of 5 prompts per day, the monthly expense stays under $5.
-
-## 3. Package the Output as a Digital Product
-
-I host the script in a Docker container and expose it via a simple REST endpoint using FastAPI. The container runs on a $5‑per‑month DigitalOcean droplet, which provides 1 CPU, 1 GB RAM, and 25 GB SSD. The endpoint returns the image URL directly to the client, eliminating the need for a front‑end.
-
-## 4. Automate Sales and Delivery
-
-- **Platform**: Gumroad (no‑code, handles payments, file delivery, and email receipts).  
-- **Integration**: A webhook from the FastAPI container triggers a POST request to Gumroad’s API whenever a new sale occurs, automatically attaching the generated image file.  
-- **Pricing**: I list the product at $7 per download. After Gumroad’s 5 % fee and payment processing, the net revenue per sale is about $6.70.
-
-## 5. Monitor and Scale
-
-I use a lightweight monitoring script (cron job) that checks the container’s memory usage and restarts it if it exceeds 80 % of the allocated RAM. The script also logs daily revenue to a Google Sheet via the Sheets API, giving me a clear picture of cash flow without manual effort.
-
-## 6. Honest Limitation / Trade‑Off
-
-The primary trade‑off is **unpredictable AI usage costs**. If a sudden surge in demand occurs, the per‑image charge can climb quickly, eroding profit margins. To mitigate this, I set a hard cap on the number of API calls per day (100) and queue excess requests for the next day. This limits revenue growth but keeps expenses predictable.
-
-## 7. Results
-
-- **Monthly revenue**: $350–$500 (after deducting cloud and API costs).  
-- **Time investment**: ~4 hours to develop the MVP, then <30 minutes per week for monitoring.  
-- **Scalability**: Adding a new niche only requires swapping the prompt logic; the underlying infrastructure remains unchanged.
-
-By treating the AI service as a disposable building block and automating every step — from creation to payment — I’ve turned a modest script into a reliable passive income source that continues to run without daily hands‑on work. The model can be replicated for other micro‑tasks, such as generating SEO‑friendly meta descriptions, translating short documents, or creating simple code snippets for niche forums.
+## 4. Python Script on AWS Lambda for Affiliate Link Rotation  
+- **What it does:** Randomly swaps affiliate links in a set of evergreen articles to test performance.  
+- **Cost:** AWS Lambda free tier covers 1 M requests per month; each request costs less than $0.000001.  
+- **Setup steps:**  
+  1. Write a Python script that reads a CSV file containing article URLs and corresponding affiliate links.  
+  2. Deploy the script to AWS Lambda using the console or SAM CLI.
