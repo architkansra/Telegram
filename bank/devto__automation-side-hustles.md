@@ -1,116 +1,65 @@
 # Automation side hustles
 
-# Automation Side Hustles: Turning Repetitive Tasks Into Passive Income
+# How I Run Automation Side Hustles Without Quitting My Day Job
 
-I’ve spent the last decade turning mundane chores into a steady stream of side‑income. The trick isn’t magic—it’s a systematic approach to identifying repetitive work, automating it, and scaling the results. Below is a practical playbook you can start today, no matter your tech level.
+I sell small automations to local service businesses. My rule is simple: I only build workflows that move data between tools the client already pays for. I do not build custom software. I connect what already exists.
 
----
+## What I Actually Automate
 
-## 1. Spot the Repetitive Goldmine
+The repeatable work falls into three buckets:
 
-### 1.1 Look Where Time Is Consumed
-- **Email triage**: 30 min/day filtering newsletters, unsubscribing, forwarding to a “later” folder.
-- **Social media posting**: 2 hrs/week creating captions, scheduling posts, responding to comments.
-- **Data entry**: 10 hrs/month compiling spreadsheets, updating CRM records.
+1. **Lead intake.** A contact form submission creates a record in Airtable, pings the owner in Slack, and sends an SMS confirmation through Twilio.
+2. **Appointment reminders.** Google Calendar events trigger Gmail drafts or text messages 24 hours before a booking.
+3. **Invoice follow-up.** When a Stripe payment fails, the automation adds the customer to a Google Sheet and sends a reminder email three days later.
 
-### 1.2 Quantify the Value
-- **Hourly rate**: If you can charge $25/hr for a task that takes 2 hrs weekly, you’re looking at $200/month.
-- **Volume**: A task that takes 10 hrs/month and could be done by 5 people is a $1,250/month opportunity.
+## Tools I Use
 
----
+- **Make** (formerly Integromat) for the workflow logic
+- **Airtable** as a lightweight database
+- **Google Sheets** for client-facing dashboards they can edit
+- **Gmail** and **Slack** for notifications
+- **Twilio** for SMS
+- **Stripe** for payment handling
 
-## 2. Choose the Right Tools
+My monthly tool bill is about $130 across all clients. I pass that cost through as a line item or bake it into the monthly retainer.
 
-| Task | Automation Tool | Key Feature | Cost |
-|------|-----------------|-------------|------|
-| Email filtering | **Mailparser** | Parse incoming mail to create tasks | $15/mo |
-| Social posting | **Buffer** or **Later** | Bulk upload, auto‑scheduling | $15–$25/mo |
-| Data entry | **Zapier** + **Google Sheets** | Connect apps, auto‑populate sheets | Free tier, paid $19–$99/mo |
-| Content creation | **ChatGPT** + **Canva** | Draft copy, design templates | $20/mo (ChatGPT) + $12/mo (Canva Pro) |
+## A Concrete Example
 
-**Tip:** Start with free tiers; most platforms let you automate 5–10 tasks before you hit a paywall.
+A landscaping company wanted to stop copying form entries into a spreadsheet by hand. I built a Make scenario that watches their Typeform. When a submission arrives, it:
 
----
+- Creates an Airtable record with the lead details
+- Sends a Slack message to the owner’s phone
+- Texts the lead via Twilio: “Thanks for requesting a quote. We’ll be in touch within one business day.”
 
-## 3. Build the Automation Workflow
+I charged $500 to build it and $120 per month to keep it running. Build time was six hours spread across two days.
 
-### 3.1 Example: Automated Social Media Manager
+## Pricing and Capacity
 
-1. **Collect Content Ideas**  
-   - Use **Feedly** to scrape industry feeds into a Google Sheet (Zapier integration).  
-   - Add a column for “Status” (Idea / Draft / Scheduled).
+I cap my side hustle at three active clients. Each automation takes 5 to 10 hours to build, test, and document. I charge:
 
-2. **Draft Posts**  
-   - Trigger a **ChatGPT** prompt (“Write a 100‑word Instagram caption about X”) whenever a row changes to “Draft”.  
-   - Output lands in the same sheet.
+- **Setup fee:** $400 to $800 per workflow
+- **Maintenance:** $100 to $200 per month per client
 
-3. **Schedule**  
-   - Zapier reads the sheet, pulls rows marked “Scheduled”, and pushes them to **Buffer** with the chosen date/time.
+Across three clients, I net roughly $1,200 per month after tool costs. That is with about eight to twelve hours of work per month once the systems are live.
 
-4. **Analytics**  
-   - Buffer exports engagement metrics to the same sheet.  
-   - Set a weekly summary email (Mailparser + Gmail filter) to review performance.
+## How I Find Clients
 
-### 3.2 Example: Data Cleanup Service
+I look for businesses with visible contact forms, online booking pages, or manual spreadsheet work. My pitch is not a deck. It is a two-minute Loom video showing their current manual process and a side-by-side recording of the automated version. I send that with a short email and a proposal for one workflow.
 
-1. **Client Intake**  
-   - Use a Google Form to capture CSV uploads and desired output format.
+I do not use cold calling. I do not run ads. I email owners directly and follow up once after five days.
 
-2. **Automated Cleaning**  
-   - Zapier triggers a **Python** script (via Google Colab) that:
-     - Removes duplicates.
-     - Normalizes phone numbers.
-     - Validates email domains.
+## Getting Started
 
-3. **Delivery**  
-   - Script saves the cleaned file to a Google Drive folder and sends a download link via email.
+If you want to try this, here is the sequence I followed:
 
----
+1. Pick one task you or someone you know does manually at least twice a week.
+2. Record yourself doing it once, talking through each click.
+3. Rebuild that same sequence in Make or Zapier using fake data.
+4. Find one business that does the same task manually.
+5. Send them the video and offer to build the automation for half the fee upfront.
 
-## 4. Package and Sell
+## The Honest Limitation
 
-1. **Create a Service Listing**  
-   - Use **Fiverr**, **Upwork**, or a simple landing page (WordPress + Elementor).  
-   - Describe the problem, the automation solution, turnaround time, and price.
+The trade-off is maintenance. APIs break, spreadsheet columns get renamed, and login credentials expire. I spend roughly 20 percent of my monthly hours fixing broken flows instead of building new ones. If a client changes their software stack, the automation can stop working overnight, and I am the one they call at 9 p.m. to fix it.
 
-2. **Set Transparent Pricing**  
-   - Example: “$150 for 1000 rows cleanup + 2 hrs review.”  
-   - Offer tiered packages (Basic, Standard, Premium).
-
-3. **Build a Portfolio**  
-   - Share anonymized before‑and‑after spreadsheets.  
-   - Include a short video walkthrough (ScreenFlow or Loom).
-
----
-
-## 5. Scale the Side Hustle
-
-- **Standardize Templates**: Store reusable Zapier workflows in a shared folder.  
-- **Outsource Manual Steps**: Hire a virtual assistant for initial data entry; keep automation for the heavy lifting.  
-- **Upsell**: Add analytics dashboards (Google Data Studio) or monthly reporting for a recurring fee.
-
----
-
-## 6. Honest Limitation
-
-Automation shines when tasks are **rule‑based** and **data‑centric**. If a job requires nuanced judgment or creative flair (e.g., crafting a unique brand voice for each client), full automation will fall short. In those cases, combine automation for the grunt work with a human touch for the creative bits. This hybrid approach keeps quality high while preserving the productivity gains.
-
----
-
-## 7. Quick Start Checklist
-
-| # | Action | Tool |
-|---|--------|------|
-| 1 | Identify a repetitive task | Manual analysis |
-| 2 | Map the workflow | Flowchart (Draw.io) |
-| 3 | Set up the automation | Zapier/Make |
-| 4 | Test with a sample | Google Sheet |
-| 5 | Publish a service | Fiverr/Upwork |
-| 6 | Collect feedback | Google Form |
-| 7 | Refine and scale | Zapier templates |
-
----
-
-### Final Thought
-
-Automation side hustles aren’t about replacing jobs—they’re about freeing your time to focus on higher‑value work while earning a reliable income stream. Pick a task you know well, build a clean workflow, and watch the minutes you saved turn into dollars. Happy automating!
+I keep the business small on purpose. More clients means more broken connections to manage, and I do not want this side hustle

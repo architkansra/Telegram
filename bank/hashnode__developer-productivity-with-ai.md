@@ -1,51 +1,78 @@
 # Developer productivity with AI
 
-# How I Actually Use AI to Code Faster (Without Losing My Mind)
+# How I Systematically Use AI to Ship Code Faster (Without Review Fatigue)
 
-I used to think AI coding assistants were just fancy autocomplete. I was wrong. They are now full-fledged pair programmers that can handle the boring parts of development while I focus on architecture and logic. But if you just let them write everything, you end up with code you don’t understand. Here is exactly how I integrate AI into my workflow to boost productivity, along with the one trap I fell into early on.
+I used to treat AI coding assistants like an interactive search engine: open a chat window, paste an error trace or an architecture question, copy the answer back, and spend twenty minutes fixing hallucinated imports. That workflow barely broke even on time.
 
-### 1. The "Boilerplate Batcher" Strategy
+Real leverage came when I stopped treating models like senior engineers and started treating them like hyper-fast, junior pair programmers who excel at high-volume, low-context grunt work. By integrating AI strictly into deterministic parts of my workflow, I cut development cycles on repetitive tasks by roughly 40% while keeping code quality intact.
 
-The biggest time-sink in any project is setting up the foundation. Whether it’s a new React component, a FastAPI endpoint, or a Docker configuration, the syntax is always the same.
+Here is the exact framework I use to extract genuine productivity from AI without drowning in review debt.
 
-**My Workflow:**
-1.  I describe the goal in plain English to the AI.
-2.  I ask it to generate the skeleton code with placeholder logic.
-3.  I review the structure, not just the syntax.
-4.  I fill in the business logic.
+---
 
-**Concrete Example:**
-Instead of typing out a `try-catch` block for every database call, I prompt: *"Create a Python function that fetches user data by ID, handles a 404 error, and logs the exception using the standard `logging` module."*
+## 1. Schema-Driven Scaffolding
 
-The AI gives me the structure. I just need to ensure the database connection logic matches my specific ORM (I use SQLAlchemy). This saves me about 15–20 minutes per function. Over a week, that’s hours.
+Writing type definitions, ORM models, and data transfer objects (DTOs) by hand is necessary, tedious work. This is the single highest-return use case for an LLM because schemas follow strict mathematical transformations.
 
-### 2. Debugging with Context, Not Just Error Messages
+When I design a new service, I write the core database table in raw SQL first:
 
-Before AI, debugging meant reading stack traces line by line. Now, I paste the error message *and* the relevant code snippet into the AI.
+```sql
+CREATE TABLE billing_subscriptions (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID NOT NULL REFERENCES users(id),
+    status VARCHAR(32) NOT NULL,
+    current_period_end TIMESTAMP WITH TIME ZONE NOT NULL,
+    metadata JSONB DEFAULT '{}'::jsonb
+);
+```
 
-**The Trick:**
-Don’t just ask "What’s wrong?" Ask: *"Explain this error in the context of this specific function. What are the three most likely causes?"*
+Instead of manually typing the corresponding Go structs, TypeScript interfaces, and Pydantic validation models, I feed the SQL schema into the model with a strict prompt:
 
-This forces the AI to think critically rather than just suggesting a generic fix. I then test the top two suggestions. If they fail, I move to the third. This iterative process is much faster than guessing.
+> *"Convert this PostgreSQL schema into a TypeScript strict interface and a Zod validation schema. Do not explain anything. Output only code."*
 
-### 3. Writing Tests That Actually Matter
+Because the source of truth is explicit, the model rarely invents fields. What previously took 15 minutes of manual keystrokes and double-checking types now takes 20 seconds.
 
-I used to hate writing unit tests. They felt like busywork. AI changed that.
+---
 
-**My Process:**
-1.  I write the main function.
-2.  I ask the AI to generate unit tests for edge cases I might have missed (e.g., empty inputs, null values, extreme numbers).
-3.  I run the tests. If they fail, I fix the code. If they pass, I feel confident.
+## 2. Generating Adversarial Unit Tests
 
-**Tool I Use:** `pytest` with `AI-generated test cases`.
+Most engineers write "happy path" tests first and reluctantly add edge cases later. I reverse this with AI. 
 
-### The One Honest Limitation: The "Hallucination" Trap
+I write the core business logic function myself, ensuring the algorithm and domain rules are correct. Then, I prompt the model specifically for failure scenarios:
 
-AI doesn’t know your codebase. It doesn’t know your specific database schema or your company’s internal libraries. It guesses.
+```python
+def calculate_prorated_refund(amount_paid_cents: int, days_used: int, total_days: int) -> int:
+    if total_days <= 0:
+        raise ValueError("total_days must be positive")
+    if days_used >= total_days:
+        return 0
+    remaining_days = total_days - days_used
+    return (amount_paid_cents * remaining_days) // total_days
+```
 
-**The Trade-off:**
-You must read every line of AI-generated code. If you don’t, you’ll introduce subtle bugs that are hard to trace. I treat AI output as a *draft*, not a final product. I always run linters (like `flake8` or `eslint`) and type checkers (like `mypy`) on the generated code before committing.
+My prompt pattern:
+> *"Look at this Python function. Generate 8 pytest test cases focusing exclusively on boundary conditions, integer division edge cases, negative inputs, and zero values. Do not test the happy path."*
 
-### Final Thought
+The model will immediately return tests covering cases where `days_used` is negative, `amount_paid_cents` is zero, or inputs exceed expected bounds. It spots missing defensive guards faster than I can think through them manually.
 
-AI isn’t replacing developers; it’s replacing *slow* developers. The ones who use it to automate the mundane, review the output critically, and focus on high-level design are the ones who ship faster. Start small: use it for one boilerplate task this week. See how much time you save.
+---
+
+## 3. Translating Esoteric Syntax
+
+Nobody memorizes every tool's configuration format. Before using AI systematically, tasks like drafting complex Bash pipelines, `sed`/`awk` replacements, obscure `jq` transformations, or Nginx rewrite rules required fifteen minutes of reading Stack Overflow threads.
+
+Now, I describe the transformation input and output directly:
+
+* **Input:** A JSON payload with nested arrays.
+* **Desired Output:** A flat CSV containing only three specific keys, sorted by timestamp.
+* **Instruction:** "Give me the single `jq` command to achieve this."
+
+The feedback loop here is immediate: I run the command on sample data locally. If it works, it goes into the script. If it fails, I throw it away. Because the blast radius is tiny and easily tested in isolation, this eliminates context-switching friction.
+
+---
+
+## 4. The One Trade-off: The Cognitive Review Tax
+
+The biggest risk with AI-assisted engineering is **review fatigue**. 
+
+When an assistant generates 80 lines of code in four seconds, your brain naturally treats it as "already written
