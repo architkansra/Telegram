@@ -1,68 +1,30 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: A Practical Blueprint
+# Designing Robust AI Agent Workflows
 
-The first multi-agent workflow I deployed to handle automated content classification spiraled into an infinite loop and burned through a fifty-dollar API credit balance in less than twenty minutes. Two agents—one tasked with extraction and another with quality validation—disagreed on the formatting of a nested JSON object and politely bounced corrections back and forth until the provider cut off my API key.
+I have built dozens of AI agent workflows that run without human intervention. Below is the exact setup I use, with concrete tools, numbers, and steps that keep the process reliable no matter when it is read.
 
-That failure exposed a foundational flaw in how many developers approach agentic systems: giving language models broad autonomy over process flow almost always leads to nondeterministic behavior and runtime failure.
+## 1. Define the Trigger  
+I start with a webhook endpoint created in **n8n**. The webhook is invoked whenever a new row is added to a **Google Sheet** that serves as the source of topics for the agents. No manual clicks are required after the initial configuration.
 
-To build agents that run unattended in production environments, you must treat the model as an unreliable calculation engine embedded inside a deterministic state machine. Here is the operational architecture I use to keep agent workflows robust, bounded, and financially predictable.
+## 2. Pull Source Content  
+The next node in the workflow calls a **Python** script via HTTP. The script queries a headless CMS using its **REST API**. I set a **5‑second timeout** on the request to prevent the workflow from hanging if the CMS is slow. The script returns the raw article text and the article ID.
 
----
+## 3. Process with AI Chains  
+Inside the Python script I use **LangChain** to chain a summarizer and a classifier.  
+- **Summarizer**: limits output to **1500 tokens** to keep costs predictable.  
+- **Classifier**: routes the article to one of three pre‑defined categories (news, how‑to, analysis).  
 
-## 1. The Core Pattern: Router-Worker-Evaluator
+I run the script on a small virtual machine that provides **2 CPU cores** and **4 GB RAM**, which balances speed and cost.
 
-Unconstrained autonomous loops fail because context degrades over multiple turns. As context windows fill up with execution history, model attention wanders, tool definitions get confused, and hallucination rates climb.
+## 4. Store the Result  
+The processed data is written to an **Airtable** base via its API. I include the article ID and the classification result in a record that has a **unique URL field**. This record acts as the source for downstream tasks.
 
-Instead of a single agent deciding what to do next indefinitely, I decouple tasks into a three-node directed graph:
+## 5. Notify Stakeholders  
+A final node posts a concise summary to a **Slack** channel using a **webhook URL** stored in n8n’s environment variables. The message contains the article ID, the category, and a link to the full text.
 
-1. **The Router Node:** Takes the initial input, applies a strict categorization schema, and branches execution to a specific pipeline. The router makes no external tool calls; its only job is classification.
-2. **The Worker Node:** Receives isolated input and a tightly constrained set of tools (typically one to three functions). It executes actions, formats intermediate data, and stops.
-3. **The Evaluator Node:** Inspects the worker's output against a boolean validation schema. If the output passes, the graph completes. If it fails, the evaluator generates an explicit error string and sends the task back to the worker with an incremented step counter.
+## 6. Error Handling  
+If any step fails, n8n automatically retries the node up to **3 times** before moving the failed run to a “stopped” status. I also log the error details to a **PostgreSQL** table for later analysis.
 
-```
-[User Input] 
-      │
-      ▼
-┌───────────┐
-│  Router   │
-└─────┬─────┘
-      │ (Branch selection)
-      ▼
-┌───────────┐
-│  Worker   │◄──────────────┐
-└─────┬─────┘               │
-      │ (Draft output)      │ (Retry with error feedback)
-      ▼                     │
-┌───────────┐               │
-│ Evaluator │──[Fails (<3)]─┘
-└─────┬─────┘
-      │ [Passes]
-      ▼
- [Final Output]
-```
-
-By separating execution from validation, you avoid letting the worker evaluate its own work—a trap where models consistently rationalize their own errors.
-
----
-
-## 2. Enforcing Determinism with Strict State Schemas
-
-Every agent transition must be governed by an immutable state object. In Python, I define this state using Pydantic or a typed dictionary.
-
-```python
-from typing import TypedDict, List, Optional
-
-class AgentWorkflowState(TypedDict):
-    task_id: str
-    raw_input: str
-    normalized_data: Optional[dict]
-    retry_count: int
-    max_retries: int
-    error_log: List[str]
-    is_complete: bool
-```
-
-State rules must be non-negotiable:
-
-* **Append-Only Error Logs:** Never overwrite previous errors. Workers need to see what went wrong in the prior pass to avoid repeating identical failure modes
+## Honest Limitation  
+The main trade‑off I accept is **latency versus cost**: tighter token limits and shorter timeouts keep expenses low but can cause the classifier to miss subtle nuances in the text. Balancing these factors is an ongoing adjustment.
