@@ -2,24 +2,54 @@
 
 # AI Agents Tee Design
 
-I begin by collecting a small library of reference images that capture the style I want for the tee. The files are saved at 500 px width and organized in a dedicated folder on my computer.
+I approach each AI agents tee design as a compact, repeatable workflow that balances visual impact with production efficiency. Below is the exact process I follow, the tools I rely on, and the concrete numbers that keep the project on track.
 
-**Step 1 – Prompt creation**  
-I write a concise prompt for the AI agent, specifying the subject, color palette, and composition. Example: “minimalist mountain silhouette, teal and charcoal, centered, vector‑ready”. I limit the prompt to a single sentence to keep the output focused.
+## 1. Concept & Mood Board (2–3 hours)
 
-**Step 2 – Generation**  
-I run the prompt through Stable Diffusion on my local GPU. I set the sampling steps to 30 and the CFG scale to 7 to balance creativity with adherence to the prompt. The output is a 1024 × 1024 px PNG.
+- **Idea capture**: I write a one‑sentence brief that defines the AI agent personality (e.g., “curious explorer”, “data analyst”, “creative collaborator”).  
+- **Reference gathering**: I collect 5–7 visual references from open‑source icon libraries, sci‑fi illustrations, and minimalistic line art.  
+- **Color palette selection**: Using Adobe Color, I lock in 5 core colors plus 1 accent. The palette is saved as a .aco file for reuse.
 
-**Step 3 – Iteration**  
-I generate three variations by tweaking one element at a time – changing the color scheme, adjusting the silhouette thickness, or swapping the background shape. Each iteration takes about a minute on my setup.
+## 2. Sketch Phase (1–2 hours)
 
-**Step 4 – Refinement**  
-I import the chosen PNG into Adobe Photoshop. I convert the raster image to a vector shape using the “Image Trace” feature, then clean up stray nodes. I export the final vector at 300 dpi, ensuring the file size stays under 2 MB for easy upload to print‑on‑demand services.
+- **Canvas setup**: I create a 5000 × 5000 pixel canvas at 300 DPI in Procreate on an iPad Pro. This resolution ensures crisp printing at 12 × 12 inches.  
+- **Rough layout**: I block the central logo area (80 % of the canvas) and leave a 10 % margin for tagline text.  
+- **Iterative refinement**: I sketch 3 variations of the AI agent silhouette, each with a different pose or gear motif. I keep the line weight at 2 pt for clarity at small sizes.
 
-**Step 5 – Testing**  
-I place the vector into a mock‑up template in Affinity Designer to see how it looks on a dark‑gray tee and on a white tee. I adjust the contrast if the design disappears on the dark background.
+## 3. Vectorization & Detailing (3–5 hours)
 
-**Limitation**  
-The main trade‑off is that AI‑generated artwork often contains intricate details that need manual simplification before it prints cleanly. This extra cleanup step can add 30‑45 minutes to the overall workflow, especially for complex designs.
+- **Software switch**: I import the Procreate sketch into Affinity Designer.  
+- **Layer organization**: I separate the silhouette, gear elements, and text into distinct layers.  
+- **Precision work**: I convert the sketch to vector paths, snap to a 4 px grid, and adjust anchor points to achieve smooth curves.  
+- **Detail budget**: I limit intricate details to no more than 15 % of the total path count to avoid overly complex files that slow down printing.
 
-By following these concrete steps and using the listed tools, I consistently produce tee designs that are ready for production without relying on fleeting trends or time‑bound references.
+## 4. Color Application & Testing (1–2 hours)
+
+- **Swatch import**: I import the .aco palette into Affinity Designer.  
+- **Flat fill**: I apply the 5 base colors to the silhouette and gear, using solid fills rather than gradients to keep the file size under 2 MB.  
+- **Accent test**: I experiment with the accent color on the agent’s eye or a small symbol, checking contrast on both light and dark shirt mockups (white and black).  
+- **Contrast check**: I use a contrast analyzer to ensure the text meets WCAG AA standards, even though the final product is a graphic tee.
+
+## 5. Typography & Layout (30 minutes)
+
+- **Font choice**: I select a clean, sans‑serif typeface (e.g., Inter) that works well at small sizes.  
+- **Text placement**: I position the tagline beneath the logo, aligning it to the center baseline. I set the font size to 48 pt for a standard adult tee, which scales proportionally for kids’ sizes.  
+- **Kerning**: I adjust kerning manually to achieve visual balance; the final spacing is ±2 px from the default.
+
+## 6. Export & File Management (15 minutes)
+
+- **PNG export**: I export a 300 DPI PNG with a transparent background, naming it `ai‑agents‑logo‑white.png`.  
+- **SVG export**: I save an SVG version for scaling to larger formats, ensuring the viewBox matches the 5000 × 5000 canvas.  
+- **Backup**: I place both files in a folder named `ProjectName_YYYYMMDD` (the date is for my internal tracking only) and upload the folder to Google Drive for version control.
+
+## 7. Production Review (15 minutes)
+
+- **Mockup check**: I load the PNG into a mockup template (Placeit) to verify placement on both white and black shirt colors.  
+- **Final tweak**: If the logo appears too heavy on a dark shirt, I reduce the opacity of the accent color by 10 % and re‑export.
+
+### Honest Limitation / Trade‑off
+The biggest trade‑off is the time required to perfect line work versus meeting a tight deadline. A highly detailed vector illustration can take twice as long as a flat‑color design, and I must balance artistic quality with the need to deliver assets quickly for production partners.
+
+---
+
+Following these steps ensures each AI agents tee design is reproducible, scalable, and ready for print, no matter when the content is accessed.
