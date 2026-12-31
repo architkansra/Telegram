@@ -1,44 +1,34 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income
+# AI-Powered Passive Income: A Practical Blueprint
 
-I have built a small portfolio of AI‑driven streams that generate revenue while I focus on other work. Below are the tools I use, the concrete steps I follow, and the numbers that show how they function.
+I started looking for ways to earn money while I sleep, and I discovered that a handful of AI tools can turn a modest amount of initial work into a steady stream of passive revenue. Below is the exact workflow I use, with the tools, steps, and numbers that keep the system running.
 
-## 1. OpenAI API (GPT‑3.5) for Content Creation  
-- **What it does:** Generates blog posts, newsletters, and product descriptions on demand.  
-- **Cost:** $0.02 per 1,000 tokens (approximately $0.02 per 750 words).  
-- **Setup steps:**  
-  1. Create an OpenAI account and obtain an API key.  
-  2. Install the `openai` Python package (`pip install openai`).  
-  3. Write a simple script that sends a prompt and writes the response to a markdown file.  
-  4. Schedule the script with a cron job or a cloud scheduler to run once a day.  
-- **Result:** I publish an average of 3 articles per week, each bringing in $5–$15 from ad revenue and affiliate links.  
-- **Limitation:** High‑volume usage can increase costs quickly; the trade‑off is balancing output quantity against the per‑token expense.
+## The Toolbox
 
-## 2. Zapier + Notion for Automated Publishing  
-- **What it does:** Moves new content rows in a Notion database to a Medium publication automatically.  
-- **Cost:** Zapier free tier allows 100 tasks per month; Notion personal plan is free.  
-- **Setup steps:**  
-  1. Create a Notion database with columns for title, slug, and status.  
-  2. In Zapier, set a “New Database Item” trigger for that Notion page.  
-  3. Add an “Update Database Item” action to change the status to “Published.”  
-  4. Connect the Notion action to a Medium API call (or use the Medium integration if available).  
-- **Result:** My drafts go from idea to live post in under 5 minutes, freeing time for strategy work.  
-- **Trade‑off:** The free tier limits the number of automated posts; exceeding it requires a paid Zapier plan.
+| Purpose | Tool | Why I chose it | How I integrate it |
+|---------|------|----------------|--------------------|
+| Content generation | OpenAI GPT‑4 API (python `openai` client) | High‑quality prose, flexible prompts | I send a prompt that includes a target keyword and a word count; the API returns a draft in seconds. |
+| SEO keyword research | Ahrefs Keyword Explorer (free trial) | Data‑driven keyword volume and difficulty | I export a list of 30 keywords each month, store them in a CSV, and feed the CSV into my script. |
+| Image creation | Canva AI Image Generator | Fast, royalty‑free visuals that match the article tone | I upload the article title, let Canva produce a 1200 × 630 thumbnail, then download the PNG. |
+| Automation | Zapier (Free plan) | Connects apps without code | I set a Zap that triggers when a new Google Sheet row is added (the script writes the article draft there) and then posts the content to WordPress via the REST API. |
+| Monetization | Google AdSense plugin for WordPress | Contextual ads that run automatically | I place the ad unit at the top and bottom of each post; earnings are tracked in the AdSense dashboard. |
+| Affiliate linking | Amazon Associates link builder | Simple product recommendations | I insert a short product description with an auto‑generated Amazon link using a small Python helper function. |
 
-## 3. Stable Diffusion via Replicate for Image Generation  
-- **What it does:** Produces custom illustrations for blog posts and social media.  
-- **Cost:** $0.05 per 1024×1024 image (approximately $0.05 per image).  
-- **Setup steps:**  
-  1. Sign up on Replicate and obtain an API token.  
-  2. Use the provided curl command or Python code to send a prompt and receive the image URL.  
-  3. Download the image and add it to the article’s markdown before publishing.  
-- **Result:** I generate one unique image per article, which improves click‑through rates by roughly 12 %.  
-- **Limitation:** Image quality can vary with complex prompts; the trade‑off is the need for prompt refinement to maintain consistency.
+## Step‑by‑Step Workflow
 
-## 4. Python Script on AWS Lambda for Affiliate Link Rotation  
-- **What it does:** Randomly swaps affiliate links in a set of evergreen articles to test performance.  
-- **Cost:** AWS Lambda free tier covers 1 M requests per month; each request costs less than $0.000001.  
-- **Setup steps:**  
-  1. Write a Python script that reads a CSV file containing article URLs and corresponding affiliate links.  
-  2. Deploy the script to AWS Lambda using the console or SAM CLI.
+1. **Pick a niche** – I focus on “budget travel hacks.” The niche is broad enough to generate many keyword ideas but specific enough to attract a dedicated audience.
+
+2. **Collect keywords** – Using Ahrefs, I export 30 keywords with a minimum monthly search volume of 200. I store them in `keywords.csv` with columns: `keyword`, `volume`, `cpc`.
+
+3. **Generate articles** – My Python script reads the CSV, builds a prompt like “Write a 800‑word guide about {keyword} for a travel blog, include a catchy title and three sub‑headings,” sends it to the GPT‑4 API, and writes the response to `drafts/month.yaml`.
+
+4. **Quality check** – I run each draft through Hemingway Editor (free web version). If the readability score is below 60, I adjust the prompt and regenerate. This step takes about 5 minutes per article.
+
+5. **Create visuals** – I copy the article title into Canva’s AI image generator, download the 1200 × 630 PNG, and save it as `images/{keyword}.png`.
+
+6. **Publish automatically** – The script adds a row to a Google Sheet with fields: `title`, `content`, `image_url`, `publish_date`. Zapier watches the sheet; when a new row appears, it calls the WordPress REST API to create a draft post, attaches the image, inserts the AdSense ad unit, and publishes on the scheduled date.
+
+7. **Monetize** – Each published post contains:
+   - Two AdSense ad units (top and bottom). My average earnings are $0.03 per 1,000 page‑views.
+   - One Amazon affiliate link (average conversion rate 1 %). For a 5 %
