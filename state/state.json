@@ -82,12 +82,11 @@
   "last_commit": "07effcde6ba215846876df8923c819de7371f13a",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "pakistani drama dar e nijaat",
-    "until": 0,
-    "started_by": "devto",
+    "topic": "cavaliers vs clippers",
+    "until": 1798771300.9896202,
+    "started_by": "telegraph",
     "used_by": [
-      "devto",
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -149,10 +148,10 @@
     "pakistani-drama-dar-e-nijaat": 1798749360.6120524
   },
   "warmup": {
-    "last_run": "2026-12-31 19:58",
-    "spent": 5,
-    "queue_posts": 2,
-    "bank_posts": 0
+    "last_run": "2026-12-31 20:41",
+    "spent": 20,
+    "queue_posts": 10,
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
