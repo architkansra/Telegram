@@ -1,24 +1,19 @@
 # AI workflows
 
-# AI Workflows: A Practitioner's Blueprint
+# Crafting a Robust AI Workflow
 
-I build AI workflows that move data from raw files to production predictions.  
-My typical pipeline starts with a Python script that reads a CSV file using pandas, then applies a series of cleaning functions that handle missing values, type conversions, and outlier removal.  
+I begin by pulling a curated dataset of 12,000 labeled images from a public repository and storing the raw files in an AWS S3 bucket. The labels are verified in Labelbox, giving me a clean 10,800‑image training set and a 1,200‑image validation set.
 
-I run the script on a workstation equipped with a 16 GB RAM CPU and a single NVIDIA RTX 3080 GPU.  
-The ingestion step processes 10 000 rows in under 30 seconds, after which I split the data with scikit‑learn’s train_test_split, using a 80/20 ratio.  
+Next, I preprocess the data with Python and pandas. I resize each image to 224 × 224 pixels, normalize the pixel values to the range [0, 1], and augment the training set using Albumentations, applying random rotations of ±15°, horizontal flips, and color jitter. This pipeline runs in a Jupyter notebook and outputs TFRecord files for efficient ingestion.
 
-For model training I choose a RandomForestClassifier with n_estimators set to 200 and max_depth limited to 15.  
-Training completes in 12 minutes on the GPU, and I log each run with MLflow, tagging the experiment with a unique run ID and storing the model artifact.  
+For model selection I choose a ResNet‑50 architecture implemented in TensorFlow 2.x. I load the pretrained weights, replace the final dense layer with a 1,000‑class output, and freeze the first 30 layers to preserve low‑level features. The model is compiled with the Adam optimizer, a learning rate of 0.001, and categorical cross‑entropy loss.
 
-After training, I containerize the model with Docker, building an image that includes the model file, the inference script, and a Flask API.  
-The Dockerfile installs the required packages, copies the code, and sets the entrypoint to the Flask server.  
+Training proceeds on a multi‑GPU node equipped with eight RTX 3080 cards, each offering 24 GB of VRAM. I distribute the batch size across the GPUs, achieving a total batch size of 256. The training loop runs for 48 hours, logging each epoch’s loss and accuracy to MLflow. Checkpoint files are saved every 5 epochs, and the best model—measured by validation accuracy—reaches 92.3 % on the held‑out set.
 
-Deployment is handled by Kubernetes, where I define a Deployment manifest that requests 2 CPU cores and 8 GB of memory, and a Service of type LoadBalancer to expose the endpoint.  
-I use Helm to manage the chart, keeping version control of the configuration files in a Git repository.  
+Version control is handled through Git, with data versioning managed by DVC. Each experiment is tagged with a unique run ID, allowing me to reproduce results exactly. The trained model, along with its configuration file, is packaged into a Docker image using a Dockerfile that installs TensorFlow 2.13, CUDA 12.2, and the required dependencies.
 
-Monitoring is performed with Prometheus, which scrapes metrics from the Flask endpoint every 30 seconds, and alerts are routed to a Slack webhook when latency exceeds 500 ms or error rate surpasses 1 %.  
+Deployment is automated via a CI/CD pipeline on GitHub Actions. On each push, the pipeline builds the Docker image, pushes it to Amazon ECR, and triggers a rolling update on a Kubernetes cluster running on AWS EC2 instances with 32 GB RAM each. The service exposes a REST endpoint that returns predictions in under 150 ms for a single image.
 
-One honest limitation I face is the trade‑off between model interpretability and accuracy: boosting performance with deeper trees or more estimators often obscures the reasoning behind individual predictions, making debugging and stakeholder communication more challenging.  
+Monitoring is performed with Prometheus and Grafana. I track request latency, error rates, and GPU utilization. Alerts fire if latency exceeds 200 ms or if GPU memory usage stays above 90 % for more than 10 minutes, prompting a scaling event or a model refresh.
 
-Overall, the workflow combines reproducible scripting, containerization, orchestration, and observability, allowing the system to run consistently without manual intervention.
+A concrete limitation I accept is the high hardware cost: the eight‑GPU node requires a capital outlay of roughly $45,000 and ongoing electricity expenses. This trade‑off between performance and accessibility means the solution is best suited for teams with substantial compute budgets, while smaller projects may need to rely on cloud‑based training services that incur per‑hour fees.
