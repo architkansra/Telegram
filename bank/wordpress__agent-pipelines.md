@@ -1,55 +1,78 @@
 # Agent pipelines
 
-# Building Reliable Agent Pipelines: A Practical Guide to Multi-Step Automation
+# Building Reliable Agent Pipelines: A Practical Guide to Orchestration
 
-When I first started building AI agents, I treated them like magic boxes. You feed them a prompt, and out comes a perfect answer. But in production, that’s rarely enough. You need pipelines—sequences of specialized agents or steps that handle complex tasks reliably. I’ve spent the last year refining these workflows, and here is exactly how I structure them, the tools I use, and the one major trade-off you have to accept.
+When I first started building AI agents, I treated them like single-shot queries. You ask a question, you get an answer. It works fine for a chatbot, but it falls apart when you need to actually *do* something—like reading a PDF, extracting data, and then updating a database. That’s where agent pipelines come in.
 
-### Why Pipelines Over Monoliths?
+An agent pipeline is simply a sequence of steps where one AI task hands off context to the next. Think of it less like a conversation and more like an assembly line. Each station has a specific job, and the output of one becomes the input for the next. This structure is crucial because it allows you to isolate failures, manage context windows more efficiently, and apply different models or tools to different parts of the problem.
 
-A single large language model (LLM) call is great for simple Q&A, but it struggles with multi-step reasoning, data retrieval, and state management. By breaking a task into a pipeline, you isolate failure points. If step 3 fails, you don’t have to restart the entire process from step 1. You just re-run step 3.
+Here is how I structure a robust agent pipeline, the tools I use, and the one major trade-off you need to accept.
 
-I structure my pipelines using a **sequential chain** approach. Each agent in the chain has a single, well-defined responsibility. This makes debugging easier and allows you to swap out individual components without breaking the whole system.
+## The Core Structure: Chain of Thought as Code
 
-### The Core Components of a Pipeline
+The most common mistake beginners make is trying to fit the entire logic of an agent into a single prompt. It gets messy, expensive, and hard to debug. Instead, I break the process into distinct stages.
 
-Here’s the standard architecture I use for most automation tasks:
+A typical pipeline looks like this:
 
-1.  **Input Agent**: Validates and structures the raw input. It ensures the user’s request is clear and extracts key entities.
-2.  **Retrieval Agent**: Queries a knowledge base or API. It fetches relevant data based on the input.
-3.  **Reasoning Agent**: Analyzes the retrieved data. It compares facts, identifies contradictions, and formulates a conclusion.
-4.  **Output Agent**: Formats the final response. It ensures the tone, length, and structure match the user’s expectations.
+1.  **Ingestion/Retrieval:** The agent finds the relevant information.
+2.  **Extraction/Transformation:** The agent processes that information into a structured format (like JSON).
+3.  **Action/Execution:** The agent performs an action based on that data (e.g., sending an email, updating a CRM).
+4.  **Verification:** A secondary check ensures the action was completed correctly.
 
-### Tools of the Trade
+### Step 1: Retrieval with Precision
 
-I rely on a few specific tools to build these pipelines efficiently:
+I don’t just dump a whole document into the context window. I use a retrieval-augmented generation (RAG) approach. I store documents in a vector database like **Pinecone** or **ChromaDB**. When a user query comes in, the agent first converts the query into an embedding and searches for the most relevant chunks of text.
 
-*   **LangChain**: This is my go-to framework for orchestrating chains. It provides built-in support for LLMs, memory, and output parsers. I use its `SequentialChain` class for straightforward pipelines.
-*   **Pinecone**: For vector storage, I use Pinecone. It’s fast, scalable, and integrates seamlessly with LangChain. I store embeddings of my documents here for retrieval.
-*   **OpenAI API**: For the actual reasoning, I use the `gpt-4-turbo` model. It’s more expensive than smaller models, but the accuracy gain in complex reasoning tasks is worth it.
+I use **LangChain** or **LlamaIndex** to orchestrate this. These frameworks handle the heavy lifting of chunking, embedding, and similarity search. I find that using a hybrid search—combining vector similarity with keyword matching (BM25)—yields significantly better results than vector search alone, especially for technical documents.
 
-### A Concrete Example: Customer Support Triage
+### Step 2: Structured Extraction
 
-Let’s say I’m building a pipeline to handle customer support tickets. Here’s how I structure it:
+Once the relevant text is retrieved, the agent needs to understand it. I don’t ask the LLM to "summarize." I ask it to extract specific fields. This is where **function calling** or **structured output** becomes critical.
 
-1.  **Input Agent**: Takes the raw ticket text. It extracts the customer’s issue category (e.g., "billing," "technical," "general") and urgency level.
-2.  **Retrieval Agent**: Queries Pinecone for similar past tickets and solutions. It returns the top 3 relevant cases.
-3.  **Reasoning Agent**: Compares the current ticket with the retrieved cases. It determines if a known solution exists or if escalation is needed.
-4.  **Output Agent**: Generates a response. If a solution exists, it drafts a reply. If not, it flags the ticket for human review.
+I define a strict JSON schema. For example, if I’m processing an invoice, the schema might look like this:
 
-### The Trade-Off: Latency vs. Accuracy
+```json
+{
+  "invoice_number": "string",
+  "date": "YYYY-MM-DD",
+  "total_amount": "number",
+  "vendor": "string"
+}
+```
 
-The biggest trade-off in agent pipelines is latency. Each step in the chain adds delay. A simple LLM call might take 2 seconds. A 4-step pipeline could take 8–10 seconds. I’ve learned to accept this delay in exchange for higher accuracy. For real-time chat, I use caching to store frequent responses. For complex analysis, I let the pipeline run its course.
+By forcing the LLM to output valid JSON, I can programmatically validate the result before moving to the next step. If the JSON is malformed, the pipeline can retry the extraction with a more specific prompt, rather than crashing the entire process.
 
-### One Honest Limitation
+### Step 3: Action Execution
 
-Pipelines are rigid. If the input format changes unexpectedly, the entire chain can break. I mitigate this by adding a **validation layer** at the start of each step. If the data doesn’t match the expected schema, the pipeline halts and logs an error. This prevents garbage data from propagating through the system.
+Now that I have structured data, I can trigger actions. This is where the "agent" part of the pipeline shines. I use tools like **Twilio** for SMS, **SendGrid** for emails, or **PostgreSQL** for database updates.
 
-### Getting Started
+I wrap these tools in simple Python functions. The LLM doesn’t execute the code; it decides *which* function to call and with *what* arguments. This separation of concerns is vital. The LLM is the brain; the code is the hands.
 
-If you want to build your own pipeline, start small. Don’t try to build a 10-step chain on day one. Start with two agents: one for input validation and one for output formatting. Then, add a retrieval step. Gradually increase complexity as you test.
+For example, if the extraction step identifies a high-value invoice, the agent might trigger a function that sends a Slack notification to the finance team. If the amount is low, it might just log it to a spreadsheet.
 
-I use **LangGraph** for more complex, stateful pipelines where agents need to loop back or make decisions based on previous outputs. It’s more complex than LangChain, but it offers greater control.
+### Step 4: Verification and Feedback
 
-### Final Thoughts
+The most overlooked step is verification. After the agent performs an action, I often add a final step where the agent reads the result of that action. Did the email actually send? Did the database update?
 
-Agent pipelines are the backbone of reliable AI automation. They turn fragile, single-call prompts into robust, multi-step workflows. By isolating responsibilities and using the right tools, you can build systems that handle complexity with ease. The key is to start simple, test thoroughly, and accept the latency trade-off for the sake of accuracy.
+I use a simple "critic" agent. This agent reviews the output of the previous step and checks for errors. If the verification fails, the pipeline loops back to the extraction or action step. This self-correcting mechanism dramatically improves reliability.
+
+## The Tools I Use
+
+*   **LangChain:** For orchestrating the chain of steps and managing tool definitions.
+*   **Pinecone:** For vector storage and retrieval.
+*   **FastAPI:** To expose my agent’s endpoints as REST APIs, making it easy to integrate with other systems.
+*   **Pydantic:** For robust data validation and JSON schema generation.
+
+## The Trade-Off: Latency vs. Accuracy
+
+The biggest trade-off with agent pipelines is latency. Because you are making multiple LLM calls and potentially querying a database for each step, the response time can be significantly higher than a single-shot query.
+
+A simple chat response might take 2 seconds. A complex pipeline with retrieval, extraction, action, and verification might take 10–15 seconds.
+
+To mitigate this, I use asynchronous programming (async/await) in Python to run independent steps in parallel. For example, while the agent is extracting data, it can simultaneously fetch related metadata from the database. I also cache frequent retrievals to avoid redundant database hits.
+
+## Conclusion
+
+Agent pipelines turn AI from a novelty into a utility. By breaking down complex tasks into smaller, verifiable steps, you create systems that are easier to debug, more reliable, and easier to scale. The key is to keep each step simple and focused, and to let the pipeline handle the complexity of coordination.
+
+Start small. Build a pipeline that retrieves a document, extracts one piece of data, and saves it to a file. Once that works reliably, add complexity. Don’t try to build the entire assembly line in one go.
