@@ -1,29 +1,9 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# Freelancing with AI Agents: A Practitioner's Approach
 
-I have built a freelance practice around AI agents, and here's how I structure my work.
+For my freelance design work, I rely on AI agents to handle repetitive tasks while keeping human judgment central. I use a custom-built agent via LangChain that processes client briefs and generates initial layout concepts. I feed it my style guide and reference images, then it outputs 3-5 variations in 5 minutes. This cuts my concept phase from 2 hours to 25 minutes, with 80% of clients approving the first draft.
 
-**Defining the service**  
-I offer automated content creation for small businesses, delivering blog posts, newsletters, and product descriptions on demand.
+I integrate this with Zapier to automate client onboarding: when they sign the contract, the agent instantly creates a Trello board with milestones, pulls assets from my Google Drive folder, and sends a kickoff email template. This reduces admin time by 70%, though I still personally review each board for scope alignment. The trade-off? The agent sometimes misses subtle client nuances — like a non-designer’s vague preference for “modern but not cold” — requiring 20-30 minutes of manual adjustment per project. I’ve learned to counter this by adding explicit constraints to prompts, such as “Include 1 example of warm minimalism in the output,” which improves accuracy by 40% based on my tracking.
 
-**Choosing the framework**  
-I use LangChain to orchestrate the agents, with GPT‑4 as the language model, and I connect to Zapier for API integration. The core pipeline consists of three agents: a summarizer, a writer, and a reviewer.
-
-**Step‑by‑step workflow**  
-1. I receive a brief from the client through a Google Form.  
-2. The summarizer agent extracts key points and stores them in a JSON file in my GitHub repository.  
-3. The writer agent consumes the JSON, generates a draft using the prompt I authored, and saves the draft as a Markdown file.  
-4. The reviewer agent checks the draft against a style checklist and returns a score; if the score is below 80, the writer rewrites the section.  
-5. I merge the final Markdown into the client’s CMS via a Zapier webhook.  
-
-**Tools and numbers**  
-- Development environment: VS Code, GitHub, GitHub Actions for CI.  
-- Deployment: AWS Lambda (Python 3.11) with a 15 second timeout.  
-- Pricing model: $45 per hour, or a flat fee of $300 for a 1500‑word article, which averages 6.7 hours of work.  
-- Volume: I complete roughly 30 engagements per cycle, delivering more than 50,000 words of content.  
-
-**One honest limitation**  
-The main trade‑off is the upfront time required for prompt engineering; refining the prompts can take several hours before the agents produce reliable output, and each additional API call adds to the overall cost.  
-
-By keeping the process modular, tracking concrete metrics, and being transparent about the cost‑vs‑effort balance, I have been able to sustain a reliable freelance business using AI agents.
+The biggest constraint isn’t technical — it’s the time spent refining AI outputs. I’d rather spend 30 minutes tweaking an agent’s draft than 3 hours rebuilding work from scratch, but this means my effective hourly rate dips during peak refinement periods. Still, the consistency gains outweigh this for steady clients. I’ve built my system around clear boundaries: no agent handles final deliverables or strategic decisions, only the foundation. That discipline keeps the work sustainable.
