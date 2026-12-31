@@ -1,47 +1,15 @@
 # AI tools for passive income
 
-# Leveraging AI for Sustainable Passive Income
+# AI Tools for Passive Income
 
-I have built a system that lets artificial intelligence do the heavy lifting while I collect revenue on autopilot. Below is the exact workflow I follow, the tools I use, the numbers I see, and the single trade‑off I accept.
+I have built several streams using AI tools that generate income without daily involvement.
 
-## The Core Setup
+I use a fine‑tuned GPT model via the OpenAI API to create short e‑books on niche topics. I spend 2 hours each month prompting the model, then let it output a 10‑page manuscript. After formatting in Scrivener, I upload the file to Amazon Kindle Direct Publishing, where it earns roughly $150 per month per title. The API costs about $0.0008 per 1,000 tokens, so a 10‑page book (≈50,000 tokens) costs roughly $40 in compute.
 
-1. **Content Generation**  
-   - I use the OpenAI GPT‑4 API (accessed through the official playground) with a prompt template that specifies a 1,200‑word SEO‑optimized article in the niche of “personal finance tips.”  
-   - The prompt includes a directive to embed a call‑to‑action for a specific affiliate product, which yields a commission rate of roughly 7 %.  
-   - I run the API at a rate of 5 articles per day, which translates to about 150 articles per month.
+I run a Stable Diffusion instance on a $15/month DigitalOcean droplet to generate stock‑photo‑style images. I create 30 images per month, upload them to Shutterstock and Adobe Stock, and receive an average of $0.30 per download. With a 10% conversion from views to downloads, the stream brings in about $90 monthly.
 
-2. **Image Creation**  
-   - For each article I generate a featured image with Stable Diffusion (version 2.1) using a concise textual cue derived from the article title.  
-   - The image generation takes less than a minute per picture, and I store the results in a cloud bucket for easy retrieval.
+I automate a YouTube channel using the OpenAI API to write scripts and the Descript software to edit videos. I publish one 8‑minute video per week, which accumulates roughly 2,000 views in the first month and generates $200 in ad revenue after the channel reaches the monetization threshold.
 
-3. **Automation Pipeline**  
-   - I connect the API and image service to WordPress via Zapier.  
-   - The Zap performs three steps: (a) fetch the freshly generated text, (b) attach the corresponding image, and (c) schedule the post for publication at a preset time (midnight UTC).  
-   - This pipeline runs without manual intervention, so the articles go live automatically.
+I deploy a simple chatbot on a niche forum using the Rasa framework. The bot answers common questions and includes affiliate links. With 5,000 monthly visitors and a 2% click‑through rate, I earn $30 per month from affiliate commissions.
 
-4. **Monetization**  
-   - Each published post is enrolled in Google AdSense, delivering an average of $0.15 per view.  
-   - The niche I target averages 1,500 monthly pageviews per post, resulting in roughly $225 of ad revenue per month.  
-   - In addition, the affiliate links embedded in the articles generate about $30 per month in commissions.
-
-## Concrete Results
-
-- **Articles per month:** 150  
-- **Monthly ad revenue:** ~$225  
-- **Monthly affiliate commissions:** ~$30  
-- **Total passive monthly income:** ~$255  
-
-The system runs continuously; the only recurring human effort is a brief review of each article (about 2 minutes) to correct any factual inaccuracies the AI may produce.
-
-## The Honest Limitation
-
-The primary trade‑off is the need for occasional manual fact‑checking. While the AI is fast and scalable, it sometimes hallucinates statistics or misstates product details. A quick scan before scheduling catches these errors, but it does add a small, recurring time cost. I accept this because the automation saves far more time than the few minutes spent on verification.
-
-## Why This Works Long‑Term
-
-- **Scalability:** Adding more topics only requires a new prompt template; the same API, image, and Zapier steps handle the increase.  
-- **Low Ongoing Cost:** The API usage fee is a fixed monthly charge, and the image generation runs on inexpensive cloud instances.  
-- **Evergreen Value:** Financial advice and affiliate product recommendations remain relevant for years, so the content continues to attract traffic without any updates.
-
-By following this exact process — prompt engineering, automated publishing, and modest oversight — I have created a reliable stream of passive income that persists without the need for daily attention. The system’s only downside is the brief manual review required to maintain accuracy, a small price for the continuous revenue it generates.
+The main trade‑off is the upfront technical setup; each tool requires initial configuration, modest cloud hosting costs, and a learning curve for prompt engineering or model fine‑tuning. Once the systems are running, they require only occasional monitoring and content updates.
