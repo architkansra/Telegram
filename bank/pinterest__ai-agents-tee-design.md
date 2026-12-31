@@ -1,52 +1,48 @@
 # AI agents tee design
 
-# AI Agents Tee Design
+# How I Use AI Agents to Design T-Shirts That Sell on Pinterest
 
-I build AI agents that create tee‑design graphics for an automated online‑earning platform. The workflow is repeatable, and the tools stay the same regardless of when the content is viewed.
+I run a small print-on-demand shop where every tee starts as an AI-generated concept. My workflow uses three linked agents: one writes image prompts, one critiques them for print-readiness, and one formats the final assets for Pinterest and product listings. I do not rely on a single magic prompt. I use a system.
 
-## 1. Choose a Core Concept  
-I start with a simple, universal theme that works in any market. Examples include “minimalist mountain silhouette,” “abstract wave pattern,” or “geometric animal motif.” The concept must be described in one clear sentence so the prompt stays focused.
+Here is how I build it, step by step.
 
-## 2. Craft the Prompt  
-I use a structured prompt format that feeds directly into the image generator:
+## Step 1: Generate the base art with image AI
 
-```
-[Subject] + [Style] + [Color Palette] + [Detail Level] + [Output Specs]
-```
+I start in Midjourney with aspect ratio `--ar 4:5` and stylize `--s 250` for clean vector-style illustrations. I keep the subject centered and leave at least 20 percent empty space around the edges so the design does not get crushed by seams or hems.
 
-**Example:**  
-`"mountain silhouette, flat vector style, muted teal and charcoal palette, high detail, 3000x3000px PNG with transparent background"`
+When a design needs legible text—like a short phrase or a date—I switch to Ideogram because it handles typography better than most image models. I generate the text layer separately, then composite it in Photoshop.
 
-I keep the prompt under 25 words to avoid ambiguity. I test the prompt in a sandbox session before committing to the full generation.
+Typical specs I export:
+*   4500 x 5400 pixels
+*   300 DPI
+*   PNG with transparent background
+*   sRGB color profile
 
-## 3. Select the Generation Tool  
-My primary tool is **Stable Diffusion XL** running on a local GPU workstation. I configure the following settings:
+## Step 2: Clean up with a second agent and manual fixes
 
-- **Sampler:** Euler a  
-- **Steps:** 30  
-- **CFG Scale:** 7  
-- **Resolution:** 3000 × 3000 px  
+Before anything goes to print, I run the image through an upscaler (I use Topaz Gigapixel at 2x) and then a background remover. I inspect the output at 100 percent zoom. AI often adds stray pixels, weird halos, or soft edges that look fine on screen but look cheap on fabric.
 
-If a vector output is required, I switch to **Adobe Illustrator**’s “Image Trace” feature after the raster image is generated.
+I spend about ten minutes per design in Photoshop fixing:
+*   Jagged edges around text
+*   Muddy color transitions
+*   Elements that bleed too close to the canvas border
 
-## 4. Generate the Base Image  
-I run the prompt through the Stable Diffusion UI, saving the result as `design_v1.png`. The first pass typically yields a clean silhouette with the correct color balance. If the composition feels off, I adjust the “Detail Level” keyword (e.g., “medium detail” → “high detail”) and re‑run.
+## Step 3: Build Pinterest pins from the tee art
 
-## 5. Refine with Post‑Processing  
-1. **Upscale** – I use **Topaz Gigapixel AI** set to “Standard” 2× to sharpen edges without adding artifacts.  
-2. **Color Tuning** – In **Photoshop**, I apply a selective color adjustment layer to fine‑tune the teal and charcoal tones, ensuring they meet the brand’s Pantone specifications.  
-3. **Vector Conversion** – For print‑ready files, I open the upscaled PNG in **Illustrator**, run “Image Trace” with “Black and White Logo” preset, then expand and clean up any stray points.  
-4. **Export** – Final files are saved as PNG (transparent) and SVG (vector) with the naming convention `concept_style_vX.ext`.
+Pinterest rewards vertical imagery, so I do not pin a flat product photo. I build a 1000 x 1500 px pin in Canva. The layout is:
 
-## 6. Validate the Design  
-I run the PNG through the platform’s automated mock‑up generator, which places the tee on a model and checks for visual balance. The system flags any low‑contrast areas; I adjust the color saturation in Photoshop and repeat steps 5‑6 as needed.
+*   Top 40 percent: lifestyle mockup of the tee on a model
+*   Middle 40 percent: the isolated design on a solid background
+*   Bottom 20 percent: short title and my shop name
 
-## 7. Publish and Track  
-The final SVG is uploaded to the design library, and the PNG is attached to the product listing. I monitor conversion metrics (click‑through rate, purchase rate) in the dashboard; any dip below 2 % triggers a quick review of the prompt and post‑processing settings.
+I create three color variations of every design (cream, black, and navy usually) and make one pin per variation. That gives me multiple pins from a single concept without generating new art.
 
-## 8. Honest Limitation  
-The biggest trade‑off is **speed versus detail**. Generating a high‑detail 3000 × 3000 px image with 30 steps can take up to 45 minutes on my workstation. To meet tight deadlines, I lower the step count to 20, which reduces render time to about 15 minutes but introduces softer edges and occasional texture noise. Choosing between faster turnaround and pristine detail is a constant balancing act.
+## Step 4: Publish and sync
 
----
+I upload the final PNG to Printful, set it on a unisex cotton tee, and push it to my Shopify store. I copy the product URL into the Pinterest pin description, add three to five keyword phrases (for example, "minimalist line art tee," "graphic t shirt gift," "black cotton tee"), and schedule the pin.
 
-By following these concrete steps — clear concept, structured prompt, precise tool settings, systematic post‑processing, and rigorous validation — I produce AI‑generated tee designs that remain viable and market‑ready no matter when the content is accessed.
+I batch this work. One morning of prompt generation yields five to seven finished designs, which become fifteen to twenty pins over the following weeks.
+
+## The honest limitation
+
+AI agents excel at producing variety, but they are terrible at consistency. If I run the same prompt twice, I get two different art styles. That means my shop can end up looking like a gallery instead of a brand. I have to manually curate and often redraw elements by hand to keep a cohesive visual identity across my tee collection. The agents do the volume; I do the editing.
