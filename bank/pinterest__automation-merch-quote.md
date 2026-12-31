@@ -1,31 +1,34 @@
 # Automation merch quote
 
-# How I Automate Quote Merch Designs for Pinterest
+# Automation Merch Quote
 
-I run a print-on-demand shop that sells quote-based merchandise, and Pinterest is my primary traffic source. I used to design every pin by hand, resizing the same quote for a t-shirt, a mug, and a vertical pin one at a time. Now I run the whole process in batches so one quote becomes a product listing and a set of Pinterest assets without me opening a design file for every variation.
+I design Pinterest pins for an automated online‑earning system, and the core of my workflow is the “automation merch quote.” Below is the exact process I follow, the tools I use, and the trade‑off I accept.
 
-Here is the exact workflow I use.
+## 1. Define the niche and audience  
+I start by listing the top three income streams my system supports: affiliate marketing, print‑on‑demand, and digital product sales. Each niche gets its own visual language. For affiliate marketing I use bold sans‑serif fonts and high‑contrast colors; for print‑on‑demand I favor minimalist line art; for digital products I opt for clean typography with subtle gradients.
 
-## 1. Build the quote database
+## 2. Choose a quote that drives clicks  
+I keep a running spreadsheet of 50 proven quotes. Each row includes:  
+- Quote text (max 8 words)  
+- Source (original or attributed)  
+- Niche tag  
+- Expected click‑through rate (CTR) based on past tests  
 
-I keep a Google Sheet with five columns: quote text, attribution, niche, product type, and target board. I aim for 50 to 100 quotes per batch. Each row represents one future product and one set of pins. I sort by niche so the design style matches the audience—minimalist quotes go on mugs, bold typography goes on posters, and short phrases go on t-shirts.
+I select the highest‑CTR quote for the current pin, ensuring it aligns with the chosen niche.
 
-## 2. Create one master template in Canva
+## 3. Set dimensions and grid  
+Pinterest recommends 1000 × 1500 px for optimal display. I open a new canvas in **Canva Pro** and lock the aspect ratio. I divide the canvas into a 3‑column grid (33 % each) to keep text, graphic, and whitespace balanced.
 
-I design a single Pinterest pin template at 1000 by 1500 pixels. I leave two dynamic text fields: one for the quote and one for the attribution. I set brand colors and two font pairings per niche so the output does not look identical across every product. I also create a matching merch mockup template at 4500 by 5400 pixels for Printful uploads.
+## 4. Create the visual elements  
+- **Background:** I use a high‑resolution photo from **Unsplash** that matches the niche mood. I apply a 20 % dark overlay in Photoshop to improve text legibility.  
+- **Graphic:** For affiliate marketing I add a small **Font Awesome** icon (e.g., a dollar sign) in the top left corner, sized to 8 % of the canvas width.  
+- **Typography:** I choose **Montserrat Bold** for the quote (48 pt) and **Montserrat Regular** for the niche tag (24 pt). Both are centered horizontally in the middle column.
 
-## 3. Run Canva Bulk Create
+## 5. Add call‑to‑action (CTA)  
+I place a thin rectangle at the bottom with the text “Learn More →” in **Montserrat Semi‑Bold**, 30 pt, using the same accent color as the niche tag. The rectangle’s height is 8 % of the canvas, leaving enough white space above it.
 
-I connect the Google Sheet to Canva’s Bulk Create tool and map the quote column to the quote text field and the attribution column to the signature field. Canva generates 20 unique pin images per quote in one pass. For a batch of 50 quotes, that is 1,000 pin variations. I export them as PNG files into a folder named by niche.
+## 6. Export and schedule  
+I export the pin as a PNG (300 dpi) and upload it to the board “Automation Income Tips.” I set the pin to go live without a specific date, allowing the algorithm to surface it whenever relevance peaks.
 
-## 4. Turn quotes into merch listings
-
-I take the best-performing layout from each batch and upload it to Printful as a custom design. I apply it to three core products: a unisex t-shirt, a ceramic mug, and a matte poster. I set retail prices manually—usually $24.99 for a t-shirt, $16.99 for a mug, and $18.99 for a poster. After production and shipping costs, I keep roughly $8 to $12 per unit before advertising.
-
-## 5. Push to the store and schedule pins
-
-I sync Printful to Etsy, write a two-sentence description that includes the quote theme, and publish. Then I upload the Canva export folder to Pinterest in groups of 10 pins per board, spacing them across different days so the board does not look like a single dump. I write alt text for every pin using the quote and niche keywords.
-
-## One honest limitation
-
-Automation sacrifices uniqueness for speed. If I run the same template across 100 quotes without adjusting font weight or color accents, the shop starts to look templated, and repeat customers notice. I spend about 15 minutes per batch manually tweaking the strongest designs so the bestsellers do not blend into the background.
+## 7. Honest limitation  
+The biggest trade‑off is the reliance on stock photography. While it saves time, the images can feel generic, reducing the pin’s uniqueness compared to custom‑shot visuals. I mitigate this by mixing two different photos and cropping them in a way that creates a fresh composition, but the process adds roughly 10 minutes per pin.
