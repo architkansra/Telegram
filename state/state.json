@@ -40,7 +40,7 @@
     "social": 1798681527.6320338,
     "article": 1798678862.3483002,
     "devto": 1798718828.0833364,
-    "bluesky": 1798704127.556431,
+    "bluesky": 1798718828.0833364,
     "hashnode": 1798703345.5056007,
     "mastodon": 1798710395.717239,
     "nostr": 1798710395.717239,
@@ -66,11 +66,12 @@
   "last_commit": "72f737839204c73637897425454cfae79ef829e0",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "India, U.S. and eight other nations sign declaration to safeguard AI supply chains - News On AIR",
+    "topic": "karunya plus lottery result today",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "hashnode",
     "used_by": [
-      "wordpress"
+      "hashnode",
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -121,16 +122,13 @@
     "cryptographic-algorithm-transitions": 1798714116.5816305,
     "stock-market-holidays-2027": 1798714561.8659184,
     "in-2027-i-want-to-ask-what-happened-next-more-often-devchall": 1798715261.221839,
-    "karunya-plus-lottery-result-today": 1798717637.4894428,
-    "project-overview-12-predictions-for-ai-2027-mit-media-lab": 1798718100.2612023,
-    "government-of-jammu-and-kashmir": 1798718520.592943,
-    "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1798718747.547429
+    "karunya-plus-lottery-result-today": 1798717637.4894428
   },
   "warmup": {
-    "last_run": "2026-12-31 12:06",
-    "spent": 23,
-    "queue_posts": 10,
-    "bank_posts": 5
+    "last_run": "2026-12-31 11:15",
+    "spent": 6,
+    "queue_posts": 4,
+    "bank_posts": 0
   },
   "posting_pause": false,
   "initial_fill_done": true,
