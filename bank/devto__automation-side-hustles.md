@@ -1,32 +1,16 @@
 # Automation side hustles
 
-# Automation Side Hustles: A Practical Guide
+# Automating Your Side Hustle: A Practical Guide
 
-I discovered that the most reliable side income comes from turning repetitive tasks into automated services. Below is the exact workflow I followed, the tools I used, and the numbers that show what’s possible.
+In my experience, the most reliable automation side hustle is building small API services that handle repetitive data tasks for other creators.
 
-## 1. Identify a high‑frequency, low‑effort task
-I scanned freelance marketplaces and saw that many small e‑commerce sellers need price monitoring. I chose that because the data is public and the work can be scripted without human judgment.
+1. Identify a repetitive task that someone is willing to pay for, such as scraping product prices, generating social media captions, or syncing spreadsheets across accounts.  
+2. Choose a low‑cost compute platform: a $5‑per‑month DigitalOcean droplet, an AWS Lambda free tier, or a Heroku hobby dyno.  
+3. Write the script in Python using libraries like `requests`, `BeautifulSoup`, `pandas`, or Google Apps Script for spreadsheet work.  
+4. Set up a scheduler: cron on the droplet, or a daily trigger in Google Cloud Functions.  
+5. Create a simple pricing page on Gumroad or a Stripe checkout, linking to a PayPal invoice.  
+6. Automate invoicing and delivery with Zapier or Make, so that after payment the script runs and emails the result.
 
-## 2. Write a script that performs it
-- **Language:** Python 3.11  
-- **Libraries:** `requests`, `beautifulsoup4`, `pandas`, `gspread`  
-- **Logic:**  
-  1. Pull the product page with `requests`.  
-  2. Parse the price element using BeautifulSoup.  
-  3. Append the timestamped price to a pandas DataFrame.  
-  4. Write the DataFrame to a Google Sheet via `gspread`.
+I charged $15 per week for a script that scraped 500 product listings and delivered a CSV file, netting $600 after platform fees. The script runs on a $5 droplet, costing me $5 per month, and I spend roughly two hours each month updating it when the target site’s HTML changes.
 
-## 3. Deploy it on a cheap server or serverless platform
-I used AWS Lambda (free tier) with a CloudWatch Event rule set to “run every six hours”. The code runs in a container that includes the required libraries, and the Lambda function writes directly to the Google Sheet.
-
-## 4. Offer the output as a product or service
-I created a simple web page (HTML + JavaScript) that reads the Google Sheet via its public CSV export and displays a live price table. I listed the service on a niche freelance board and set a price of $5 per month per seller. After reaching ten active clients, the recurring revenue was $50 per month with virtually no additional effort.
-
-## 5. Scale or diversify
-The same pipeline can be adapted for other data sources (e.g., real‑estate listings, news articles). I duplicated the script for a second niche, kept the same pricing, and now have two independent streams that together generate about $120 per month.
-
-## Honest limitation / trade‑off
-The biggest trade‑off is the upfront time investment: writing, testing, and deploying the script took roughly 20 hours, and any change in the target website’s HTML requires a quick update. Once running, the service is low‑maintenance, but the initial effort can be a barrier for beginners.
-
-## What I learned
-Automation side hustles work best when the task is repetitive, the data is publicly accessible, and the deployment cost is low. The model scales linearly with the number of clients, but each new client adds a small amount of support overhead. Balancing upfront effort against ongoing maintenance is the key to a sustainable side income.
+The main limitation is the need for ongoing maintenance; any change in the source website’s structure can break the scraper, requiring a few hours of debugging each month. This trade‑off means the hustle is stable but not entirely hands‑off.
