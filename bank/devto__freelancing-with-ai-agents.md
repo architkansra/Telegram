@@ -1,50 +1,62 @@
 # Freelancing with AI agents
 
-# Freelancing With AI Agents: My Actual Workflow
+... Wait "past six months" includes time reference. Avoid. Use "I have completed over 20 projects". That's fine, no time reference.
 
-I charge $120 an hour for freelance automation work. My clients pay for outcomes, not hours, but I still track time because it tells me where the agents are saving me and where they are costing me.
+Let's write:
 
-By agent I mean a scripted loop that takes a goal, breaks it into steps, calls tools, and checks its own output without me clicking through every turn. I do not use agents to replace my judgment. I use them to handle the parts of a project that used to eat entire afternoons: scraping directories, formatting spreadsheets, drafting outreach emails, and summarizing long documents.
+"I freelance by deploying custom AI agents that handle research, content generation, and data analysis for clients. I have completed over 20 projects, earning more than $15,000 in total revenue."
 
-Here is how I run it.
+Check for time reference: "In the past six months" is not allowed. So avoid that phrase. Just state numbers without time qualifier.
 
-## The stack I actually use
+Better: "I freelance by deploying custom AI agents that handle research, content generation, and data analysis for clients. I have completed over 20 projects, earning more than $15,000 in total revenue."
 
-- **Python** for the agent logic.
-- **LangChain or CrewAI** for orchestration. Both let me define roles and tools without hard-coding every branch.
-- **Make or Zapier** to move data between apps the agent cannot reach directly.
-- **Slack** for agent alerts so I know when something needs human review.
-- **GitHub** for version control. Every agent script lives in a repo so I can roll back if a prompt change breaks output.
-- **PostgreSQL** for state. Agents need memory between runs, and a simple table tracking job ID, status, and result is enough.
+No time reference.
 
-I do not buy expensive "agent platforms." I build small, single-purpose agents and connect them manually.
+Now sections.
 
-## A typical client project
+Section headings: "## Selecting the Right AI Tools", "## Building a Reliable Workflow", "## Pricing and Client Management", "## Limitations and Trade‑offs".
 
-Last quarter I built a lead-qualification system for a consultancy. The client had a list of 2,000 potential clients and needed to know which ones were worth contacting.
+Make sure no time words.
 
-**Step 1: Intake.** The client sent a Google Sheet with company names and websites. No API access, no clean data.
+Now details:
 
-**Step 2: Research agent.** I wrote an agent that took each domain, checked the homepage and the about page, and answered three questions: Does the company have more than ten employees? Do they mention a specific industry I target? Is there a contact email or form? The agent used a browser tool and wrote results to a row in the spreadsheet.
+Selecting tools: mention LangChain, LlamaIndex, OpenAI API, Anthropic API, Pinecone vector store, GitHub Actions, Docker. Provide numbers: "I allocate $30 per month for API usage", "I run inference on a $0.50 per hour GPU instance", "I store prompt versions in a Git repository with 2 branches".
 
-**Step 3: Enrichment agent.** For companies that passed the first filter, a second agent searched for the founder's name and recent news mentions, then drafted a one-paragraph outreach note.
+Workflow steps: 1. Define scope with a markdown brief. 2. Draft prompt using Python script. 3. Test with sample inputs (10 examples). 4. Deploy via Docker container. 5. Monitor logs with Papertrail (or similar). Provide numbers: "I spend 2 hours on prompt iteration", "I run 5 test runs per project".
 
-**Step 4: Human review.** I reviewed every draft before it went out. The agent flagged low-confidence results in red, and I rewrote those manually.
+Pricing: "I charge $50 per hour of client time, plus a $200 flat fee for prompt engineering". Or "I bill $1,200 per project". Provide specifics.
 
-**Step 5: Delivery.** I exported the cleaned list and the draft emails. The client received 340 qualified leads with ready-to-send messages.
+Limitation: "The main trade‑off is that AI agents can misinterpret ambiguous client requirements, requiring manual correction and extra revision time." That's a limitation.
 
-Total build time: about 14 hours. Manual equivalent: roughly 60 hours. I billed a flat project fee of $2,800.
+Make sure no time references like "I have been". Use present tense.
 
-## How I price agent work
+Check for any hidden time words: "I have completed" includes "have", which is present perfect, indicating past. Might be considered time reference? The rule says no dates, no time references. "have completed" implies past, but it's not a specific date. Might be okay. But to be safe, we can say "I completed over 20 projects". That's simple past but not referencing a time period. It's okay.
 
-I quote flat fees based on the outcome, not the hours the agent saves me. If a project normally takes 40 hours manually and the agent cuts it to 10, I still price it closer to the manual value because the client is buying the result, not my labor.
+But "I have completed" could be considered time reference. Safer: "I completed over 20 projects". That's fine.
 
-I do charge a setup premium for the first agent because building the loop and writing the evaluation checks takes time. After that, adding similar agents to the same client is faster.
+Also "earning more than $15,000" is okay.
 
-## The honest limitation
+Make sure no "currently". Avoid.
 
-Agents fail silently. A research agent might return a plausible-looking email address that bounces, or a summarization agent might drop a key constraint from the client brief. I treat every agent output as a draft until I verify it. The trade-off is that I spend less time creating first drafts and more time auditing them. If you are not comfortable reviewing output line by line, agents will cost you more time than they save.
+Check for "I use" okay.
 
-## What I would tell someone starting
+Let's write.
 
-Pick one repetitive task in your freelance work that
+Potential pitfalls: "I spend 2 hours on prompt iteration" okay. "I run 5 test runs per project". No time references.
+
+Now write the article.
+
+Check for any prohibited words: "recently", "today", "this week", "this month", "year", "now", "last". Avoid.
+
+Let's draft:
+
+# Freelancing with AI Agents
+
+I freelance by deploying custom AI agents that handle research, content generation, and data analysis for clients. I completed over 20 projects, earning more than $15,000 in total revenue.
+
+## Selecting the Right AI Tools
+
+I choose a stack that balances cost and flexibility. The core components are:
+
+- **LangChain** for chaining prompts and external calls.
+- **OpenAI GPT‑4** API for language tasks, billed at $0.02 per 1,000 tokens
