@@ -1,9 +1,3 @@
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: How LLMs work, an intuitive and visual guide", "ts": "2026-12-30T22:23:58Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): How LLMs work, an intuitive and visual guide", "ts": "2026-12-30T22:23:58Z"}
-{"type": "gate_bridge", "id": "telegraph", "work": "telegraph", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-30T22:23:58Z"}
-{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: 'I'd like to speak to a human.' In California, tha - 6h window, sab content works isko use karenge", "ts": "2026-12-30T22:23:58Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T22:24:17Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T22:24:45Z"}
 {"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3095 -> 3132 chars)", "ts": "2026-12-30T22:24:45Z"}
 {"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: 'I'd like to speak to a human.' In California, that will soo) - post BLOCK", "ts": "2026-12-30T22:24:45Z"}
 {"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: 'I'd like to speak to a human.' In California, tha", "ts": "2026-12-30T22:24:45Z"}
@@ -398,3 +392,9 @@
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-31T01:38:35Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-31T01:38:58Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-31T01:39:30Z"}
+{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: A Rust GPU Driver Against NVIDIA's Own: Gemma 4 on - 6h window, sab content works isko use karenge", "ts": "2026-12-31T01:39:34Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5865 -> 5851 chars)", "ts": "2026-12-31T01:40:23Z"}
+{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: A Rust GPU Driver Against NVIDIA's Own: Gemma 4 on an RTX 30) - post BLOCK", "ts": "2026-12-31T01:41:55Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: A Rust GPU Driver Against NVIDIA's Own: Gemma 4 on", "ts": "2026-12-31T01:41:55Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): A Rust GPU Driver Against NVIDIA's Own: Gemma 4 on", "ts": "2026-12-31T01:41:55Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation", "ts": "2026-12-31T01:42:32Z"}

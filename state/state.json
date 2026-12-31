@@ -66,11 +66,11 @@
   "last_commit": "3343b278832c5b47d5e9e2fa33baab585f0b9781",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "NIST \u2013 Cryptographic Algorithm Transitions",
+    "topic": "A Rust GPU Driver Against NVIDIA's Own: Gemma 4 on an RTX 3050, Side by Side [gemma]",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -114,7 +114,8 @@
     "rss-is-the-best-social-media-network-platform-protocol-here-": 1798679547.2677479,
     "satish-chandra-sharma": 1798680111.1527073,
     "changelog-bot-v1-0-0-is-here-opensource": 1798680158.4350445,
-    "nist-cryptographic-algorithm-transitions": 1798680912.2786644
+    "nist-cryptographic-algorithm-transitions": 1798680912.2786644,
+    "a-rust-gpu-driver-against-nvidia-s-own-gemma-4-on-an-rtx-305": 1798681315.4950032
   },
   "warmup": {
     "last_run": "2026-12-31 01:23",
