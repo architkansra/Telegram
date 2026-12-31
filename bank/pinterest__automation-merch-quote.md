@@ -1,34 +1,37 @@
 # Automation merch quote
 
-# Automation Merch Quote
+# How I Automate Quote Merch Designs for Pinterest
 
-I design Pinterest pins for an automated online‑earning system, and the core of my workflow is the “automation merch quote.” Below is the exact process I follow, the tools I use, and the trade‑off I accept.
+I run a print-on-demand shop where most of my traffic comes from Pinterest. Instead of designing every merch quote by hand, I built a repeatable system that turns text into Pinterest-ready product pins without me opening a blank design file for every item.
 
-## 1. Define the niche and audience  
-I start by listing the top three income streams my system supports: affiliate marketing, print‑on‑demand, and digital product sales. Each niche gets its own visual language. For affiliate marketing I use bold sans‑serif fonts and high‑contrast colors; for print‑on‑demand I favor minimalist line art; for digital products I opt for clean typography with subtle gradients.
+Here is the exact workflow I use.
 
-## 2. Choose a quote that drives clicks  
-I keep a running spreadsheet of 50 proven quotes. Each row includes:  
-- Quote text (max 8 words)  
-- Source (original or attributed)  
-- Niche tag  
-- Expected click‑through rate (CTR) based on past tests  
+## Step 1: Collect short, evergreen quotes
 
-I select the highest‑CTR quote for the current pin, ensuring it aligns with the chosen niche.
+I keep a simple spreadsheet of quotes under 12 words. Shorter text stays readable on mobile Pinterest screens. I only use public domain phrases or original copy I write myself. I avoid trademarked slogans, song lyrics, or anything tied to a specific brand, because that creates copyright risk no matter how automated the process is.
 
-## 3. Set dimensions and grid  
-Pinterest recommends 1000 × 1500 px for optimal display. I open a new canvas in **Canva Pro** and lock the aspect ratio. I divide the canvas into a 3‑column grid (33 % each) to keep text, graphic, and whitespace balanced.
+## Step 2: Build one master template
 
-## 4. Create the visual elements  
-- **Background:** I use a high‑resolution photo from **Unsplash** that matches the niche mood. I apply a 20 % dark overlay in Photoshop to improve text legibility.  
-- **Graphic:** For affiliate marketing I add a small **Font Awesome** icon (e.g., a dollar sign) in the top left corner, sized to 8 % of the canvas width.  
-- **Typography:** I choose **Montserrat Bold** for the quote (48 pt) and **Montserrat Regular** for the niche tag (24 pt). Both are centered horizontally in the middle column.
+I design a single Pinterest pin template at 1000 x 1500 pixels. I use a bold sans-serif headline font, a neutral subtitle font, and plenty of whitespace around the quote. I save the colors and fonts to my brand kit so every variant looks consistent. The template includes one empty text box where the quote will go.
 
-## 5. Add call‑to‑action (CTA)  
-I place a thin rectangle at the bottom with the text “Learn More →” in **Montserrat Semi‑Bold**, 30 pt, using the same accent color as the niche tag. The rectangle’s height is 8 % of the canvas, leaving enough white space above it.
+## Step 3: Batch-generate designs
 
-## 6. Export and schedule  
-I export the pin as a PNG (300 dpi) and upload it to the board “Automation Income Tips.” I set the pin to go live without a specific date, allowing the algorithm to surface it whenever relevance peaks.
+I export my quote spreadsheet as a CSV and use Canva’s Bulk Create tool to auto-populate the text box across 50 designs in one click. I create two versions of each quote: one with a white background and one with a muted accent color. That gives me 100 design files from a single upload.
 
-## 7. Honest limitation  
-The biggest trade‑off is the reliance on stock photography. While it saves time, the images can feel generic, reducing the pin’s uniqueness compared to custom‑shot visuals. I mitigate this by mixing two different photos and cropping them in a way that creates a fresh composition, but the process adds roughly 10 minutes per pin.
+## Step 4: Apply mockups
+
+I take the exported PNGs and place them on product mockups—t-shirts, tote bags, and ceramic mugs—using Smartmockups. I export four product angles per design so each pin shows the merch in context rather than as a flat graphic. I name every file with the quote and product type so I can match it to the correct product link later.
+
+## Step 5: Schedule pins with keywords
+
+I upload the mockup images to Tailwind and schedule them to niche boards such as “Minimalist Quote Tees” or “Cozy Home Decor.” Each pin gets a title like “Black Cotton Tee With Short Quote” and a description under 200 characters that includes the product type and style. I schedule one pin per design per week, spacing them out so the same board does not get flooded at once.
+
+## Step 6: Deep-link to the product
+
+Every pin links directly to the exact product page on my Printful store, not to my homepage. When someone clicks, they land on the page where that specific quote is already printed on the selected item. This removes one step between discovery and purchase.
+
+## The honest limitation
+
+Automation saves time, but it flattens nuance. A quote that looks great in the spreadsheet can read awkwardly once it is wrapped around a curved mug mockup, and I still have to spot-check every batch because bulk tools do not catch awkward line breaks or poor contrast. I trade speed for a small amount of manual quality control; if I skip that step, I end up with pins that look cheap and do not convert.
+
+The system works because it separates production from decision-making. I decide the quotes and the template once, then let the software handle the repetition. The pins keep bringing traffic long after the batch is finished.
