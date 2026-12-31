@@ -66,17 +66,14 @@
   "last_commit": "f18fecd658eea69083f9d2f7490a283d43b24747",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Shrooms.md \u2013 recreational drugs for your agent",
+    "topic": "Down the USB-C rabbit hole",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "devto",
     "used_by": [
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "wtc-final-qualification-scenarios-india": 1798590685.7430408,
-    "i-evolved-prompts-on-google-cloud-and-a-single-reflection-di": 1798590768.2660825,
-    "ai-powered-dropshipping-automating-product-research-and-mark": 1798591663.2780175,
     "passive-income-systems": 1798591918.304548,
     "five-things-i-ve-learned-about-bringing-ai-fluency-to-an-org": 1798596053.652669,
     "google-system-breached-by-hacker-who-stole-ai-model-code-blo": 1798596215.4573503,
@@ -113,7 +110,8 @@
     "exclusive-anthropic-saw-unsuccessful-hacking-attempts-around": 1798674615.2535572,
     "at-private-retreat-meta-a-i-chief-called-humans-retards-whom": 1798675260.547165,
     "a-list-of-websites-that-are-closed-for-the-holidays": 1798676617.2895904,
-    "shrooms-md-recreational-drugs-for-your-agent": 1798676668.8058069
+    "shrooms-md-recreational-drugs-for-your-agent": 1798676668.8058069,
+    "down-the-usb-c-rabbit-hole": 1798678221.624787
   },
   "warmup": {
     "last_run": "2026-12-31 00:02",

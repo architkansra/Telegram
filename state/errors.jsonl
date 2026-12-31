@@ -1,5 +1,3 @@
-{"type": "error", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: Langlands reciprocity for GL_n over number fields and Grand ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-29T22:29:15Z"}
-{"type": "error", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: 1700 rave tapes uploaded to the Internet Archive) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-29T22:30:00Z"}
 {"type": "error", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: premier league standings) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-29T22:30:43Z"}
 {"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: How a single Telegram bot scraping Reddit communities built ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-29T22:31:30Z"}
 {"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: Nostr-based AI prompt validator that earns sats for refining) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-29T22:32:33Z"}
@@ -398,3 +396,5 @@
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-31T00:32:01Z"}
 {"type": "error", "work": "medium", "detail": "brains ne approve nahi kiya (topic: A Rust GPU Driver Against NVIDIA's Own: Gemma 4 on an RTX 30) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-31T00:37:15Z"}
 {"type": "error", "work": "mastodon_post", "detail": "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-31T00:41:43Z"}
+{"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-31T00:49:16Z"}
+{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Down the USB-C rabbit hole) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-31T00:50:21Z"}
