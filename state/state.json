@@ -119,9 +119,9 @@
     "semiconductor-and-ai-revolution-press-information-bureau": 1798685530.210045
   },
   "warmup": {
-    "last_run": "2026-12-31 02:06",
-    "spent": 26,
-    "queue_posts": 8,
+    "last_run": "2026-12-31 03:00",
+    "spent": 18,
+    "queue_posts": 9,
     "bank_posts": 3
   },
   "posting_pause": false,
