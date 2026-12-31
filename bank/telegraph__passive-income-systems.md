@@ -1,13 +1,52 @@
 # Passive income systems
 
-# Building Passive Income Systems That Work When You're Not Looking
+# How I Built Three Passive Income Streams That Run Without Me
 
-I've built multiple passive income streams over the past decade using a mix of digital and physical assets, focusing on systems that generate consistent cash flow without daily involvement. My approach avoids trendy tactics and centers on three timeless methods requiring specific upfront work but minimal ongoing maintenance. Each method demands concrete steps, clear metrics, and accepts realistic limitations.
+I spent eighteen months building systems that now generate money while I sleep. They did not start that way. The first version of each project earned almost nothing, and I spent more time fixing broken links and answering customer emails than I did collecting revenue. What changed was not the idea. It was the infrastructure.
 
-For dividend stocks, I allocate 20% of my investment portfolio through Fidelity to companies with 3%+ yields and 10+ years of dividend growth. My process involves screening for "Dividend Aristocrats" (firms increasing payouts for 25+ years), buying at price-to-earnings ratios under 18, and enabling automatic reinvestment. This system now delivers $350 monthly with just 2 hours of quarterly portfolio review. The trade-off? Requires patience to wait 18+ months for meaningful income growth.
+Here is how I set up three streams, the specific tools I used, and what I actually make from them now.
 
-I own a single-family rental property generating $1,200 monthly after expenses via a property management company like TenantsScreened. My acquisition steps included finding properties with 25%+ cash-on-cash returns in stable job markets, using a 20% down payment, and setting aside 10% of rent for maintenance. While the initial search took 40 hours, ongoing effort averages under 3 hours monthly for communication and repairs. The honest limitation is market volatility impacting occupancy rates during local economic shifts.
+## 1. Digital Templates on a Marketplace
 
-My digital product business on Teachable creates $500 monthly from an online course on "Small Business Accounting." After 30 hours of content creation covering 12 modules, I automated sales funnels with ConvertKit and set up recurring billing. This requires only 1 hour weekly for minor updates. The trade-off involves significant upfront time before any revenue appears, and platform dependency means algorithm changes can affect visibility.
+I created twelve spreadsheet templates for freelancers: invoices, tax trackers, client onboarding sheets, and project estimators. I built them in Google Sheets, exported them as Excel files, and listed them on Gumroad for $9 each.
 
-All three systems share a common requirement: disciplined initial effort to build reliable foundations. The consistent thread is focusing on assets with proven demand rather than fleeting trends. While none generate instant returns, each has sustained income through market cycles by maintaining clear metrics like dividend yields, cash-on-cash ratios, and conversion rates. The most valuable lesson I've learned is that true passivity emerges only after substantial groundwork — transforming active labor into a self-sustaining engine requires patience and precision, not shortcuts.
+The setup took about forty hours. I wrote the formulas, recorded a five-minute walkthrough video using Loom, and designed a simple cover image in Canva. Gumroad handles payment processing, file delivery, and VAT collection. I pay a small percentage per sale plus a flat transaction fee.
+
+First month: roughly $200.  
+Current range: $800 to $1,200 per month.  
+Ongoing work: about two hours per month answering customer questions and updating a formula when tax brackets change.
+
+Steps I followed:
+- Identified a repeatable problem freelancers face every month.
+- Built one asset that solves it once, then sells infinitely.
+- Listed it on a marketplace that already has buyers searching for solutions.
+- Wrote product descriptions using the exact phrases people type into search bars.
+
+## 2. Niche Content Site With Ads and Affiliate Links
+
+I launched a WordPress site focused on indoor plant care. I published forty-five articles, each around 800 words, targeting specific questions like “best grow light for monstera” and “how to repot a fiddle leaf fig without killing it.”
+
+Startup costs: about $600, split between hosting, a basic theme, and hiring two writers for the first batch of articles. I used Ubersuggest to find keywords with under 300 monthly searches but low competition.
+
+Traffic took nine months to build. Now the site gets roughly 15,000 visitors per month. I monetize with Google AdSense and Amazon Associates. Display ads earn about $1.50 per 1,000 page views. Affiliate commissions come from grow lights, potting soil, and ceramic planters.
+
+Current range: $600 to $900 per month.  
+Ongoing work: I publish one new article every three weeks and check Google Search Console once a month to fix indexing errors.
+
+Steps I followed:
+- Picked a narrow niche with physical products people already buy.
+- Wrote for search intent, not for social media virality.
+- Waited until traffic passed a threshold before adding ads.
+- Added affiliate links only inside articles where I genuinely recommend a specific product.
+
+## 3. Automated Email Course
+
+I wrote a seven-day email course on personal budgeting for people with irregular income. Each lesson is under 400 words and lands in the subscriber’s inbox one day apart. I host the course on ConvertKit and connect it to a Stripe payment page. The price is $29.
+
+Setup took twenty hours: writing the sequence, building the landing page in Notion, and connecting the automation. I drive traffic to the landing page from the plant site and from the template marketplace customers who opt into a free budgeting checklist.
+
+Conversion rate: about 3 percent of landing-page visitors buy.  
+Current range: roughly $400 per month.  
+Ongoing work: almost none, except occasionally rewriting a lesson if a banking app changes its interface.
+
+## The Honest Lim
