@@ -1,67 +1,54 @@
 # AI agent workflows
 
-# Building AI Agent Workflows: A Practitioner's Guide
+# How I Build AI Agent Workflows That Actually Ship
 
-Last month I spent four straight days debugging a customer service agent that kept escalating simple password resets to human agents. The issue wasn't the language model—it was the workflow design. What I learned fundamentally changed how I approach AI agent orchestration.
+I spent about four months building AI agent workflows for a client before I figured out the pattern that actually holds up in production. The first version of our "autonomous research agent" looked great in a demo and fell apart the moment it hit real inputs. This is the approach I settled on after that failure.
 
-## The Core Problem Most Teams Miss
+## What an Agent Workflow Actually Is
 
-Teams typically focus on individual agent capabilities rather than the flow between them. I've seen brilliant single-agents fail because their handoff points were poorly designed. The real leverage comes from treating workflows as interconnected systems, not isolated tools.
+An AI agent workflow is a pipeline where a language model makes decisions at multiple steps — not just one prompt and one response. The model reads intermediate results, decides what to do next, calls tools, and loops until some stopping condition is met.
 
-## My Standard Three-Tier Architecture
+The mistake I made early: treating the agent like a single smart function. It isn't. It's a state machine that happens to use an LLM as its router.
 
-I landed on this structure after testing dozens of variations across client projects:
+## The Architecture I Use Now
 
-**Tier 1: Input Processing**
-- Intent classification using lightweight models (I prefer distilledBERT variants)
-- Entity extraction with spaCy pipelines
-- Context sanitization to prevent prompt pollution
+I build everything as three separate layers. Mixing them is where most projects go sideways.
 
-**Tier 2: Decision Engine**
-- Rule-based routing for clear-cut cases (about 60% of interactions)
-- Similarity matching for edge cases (I use sentence-transformers/all-MiniLM-L6-v2)
-- Confidence scoring with custom thresholds
+**Layer 1: Tools.** Small, deterministic functions with narrow contracts. `search_web(query: str) -> list[Result]`, `read_url(url: str) -> str`, `write_file(path, content)`. No LLM logic inside. Each tool validates its own inputs and returns structured data, not prose.
 
-**Tier 3: Response Generation**
-- Template-based responses for common scenarios
-- Dynamic prompting for complex queries
-- Human-in-the-loop escalation triggers
+**Layer 2: The router.** The LLM. Its only job is to look at the current state, pick the next tool, and pass arguments. I constrain it hard: a fixed tool list, JSON-only output, and a max iteration count of 12. Twelve is a number I arrived at empirically — above 15, failure rates climb steeply and costs stop being predictable.
 
-## Concrete Implementation Example
+**Layer 3: The orchestrator.** Plain Python (or your language of choice). It owns the loop, holds state, enforces the iteration cap, logs every step, and decides when the agent is done versus stuck. The LLM never decides when to stop. That was my biggest lesson.
 
-Here's the workflow I deployed for a SaaS client that reduced support tickets by 34%:
+## A Concrete Example: A Content Research Agent
 
-```
-User Message → Intent Classifier (92% accuracy)
-    ↓
-If confidence > 0.85: Direct response
-    ↓
-If confidence 0.6-0.85: Query expansion + reclassification
-    ↓
-If confidence < 0.6: Human escalation with context summary
-```
+Here's a workflow I built that researches a topic and produces a structured brief. Six steps.
 
-The key insight? I built a feedback loop where escalated cases automatically retrain the classifier. After three weeks, accuracy improved to 96%.
+1. **Seed.** User gives a topic, e.g. "comparing vector databases for small teams." Orchestrator initializes state: `{topic, findings: [], sources: [], iteration: 0}`.
 
-## Critical Tooling Stack
+2. **Plan.** Router LLM gets the state and outputs a JSON plan: `{"next_tool": "search_web", "args": {"query": "vector databases comparison small teams 2024"}}`. Note I tell it to include the year in queries — recency matters for research, even if the final article stays evergreen.
 
-My current setup relies on these specific tools:
+3. **Execute.** Orchestrator calls the tool, appends results to state. One tool, one step. No parallelism in my version — I tried parallel tool calls and debugging became a nightmare.
 
-- **LangChain** for workflow orchestration (v0.1.16 works best for production)
-- **Weights & Biases** for tracking agent performance metrics
-- **Redis** for session state management (configured with 2-hour TTL)
-- **Celery** with RabbitMQ for async task processing
+4. **Reflect.** After 3-4 findings, the router gets a second prompt: "Given these findings, what's missing? Should we search more or is this enough?" It outputs either `{"action": "search", "query": ...}` or `{"action": "done"}`.
 
-I tried dozens of alternatives—direct API calls, custom state machines, even Zapier integrations—but this stack consistently delivers the reliability I need.
+5. **Synthesize.** Once done, a *different* prompt (not the router) produces the final brief from the findings list. Separating routing from writing improved quality noticeably.
 
-## One Hard Limitation I've Learned to Accept
+6. **Validate.** A cheap check: does the brief cite at least 3 distinct sources? If not, loop back to step 2 with a nudge. Hard cap of 2 validation retries.
 
-Despite all the optimization, there's one trade-off I can't eliminate: context window constraints. When conversations exceed 4,000 tokens, I lose critical information from earlier exchanges. My solution is state summarization every 1,500 tokens, but it's imperfect. Sometimes the agent makes assumptions that seem logical in isolation but create confusion when combined with earlier context.
+## Tools I Actually Use
 
-This means I still need human agents for complex, multi-hour support threads—something that initially disappointed me but now feels realistic. The goal isn't replacement; it's intelligent augmentation.
+- **LangGraph** for the orchestrator layer. State graphs map cleanly onto this mental model, and the checkpointing saved me when debugging long runs.
+- **Pydantic** for tool schemas and state validation. Every tool input and output is a model. Caught dozens of bugs where the LLM hallucinated a field name.
+- **A simple SQLite table** for run logs: `run_id, step, tool, args, result, tokens, latency_ms`. When something breaks at 2 AM, this is what you query.
+- **One model for routing, another for writing.** I route with a fast, cheap model and write with a stronger one. Routing doesn't need frontier capability; writing does.
 
-## Immediate Next Steps for Your Workflow
+## The Honest Trade-off
 
-Don't try to build everything at once. Start with a single use case where the decision path is clear. Map out every possible user input, no matter how unlikely. Then build your first feedback mechanism before you even deploy.
+Here's the limitation I have to live with: this architecture is verbose. A single-agent script with function calling is 80 lines. My version is closer to 400, plus tests. For a one-off task, that's overkill and I'd just use a single prompt. The layered approach pays off only when the workflow runs more than a few times a week, when failure modes matter, or when someone other than me has to maintain it. For exploratory work, skip it.
 
-The teams that succeed fastest are usually the ones that measure one metric obsessively—whether it's resolution accuracy, escalation rate, or user satisfaction—and adjust everything else around that single focus.
+Also — and this is the part nobody wants to hear — the iteration cap is a crutch. A well-designed agent shouldn't need 12 steps. If yours regularly hits the cap, your tools are too coarse or your prompts are vague. The cap is a safety net, not a design target. Treat every hit as a bug.
+
+## What I'd Tell Past Me
+
+Start with the orchestrator and the tool contracts before writing any prompts. I did it backwards — prompts first, then scrambled to fit structure around them — and spent two weeks refactoring. Define the state schema on day one. Make the LLM conform to it, never the other way around.
