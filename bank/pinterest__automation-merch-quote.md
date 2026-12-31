@@ -1,44 +1,40 @@
 # Automation merch quote
 
-# Automated Merch Quote Pins for Pinterest
+# Automated Merch Quote for Pinterest Design Pins
 
-I run a hands-off merch workflow that turns text quotes into Pinterest design pins linked to print-on-demand products. The system builds the visuals, queues the pins, and routes sales to a fulfillment partner without me opening a design file every morning.
+I’ve built a repeatable workflow to turn a simple quote into a high‑converting Pinterest pin that also fuels merch sales. Here’s how I do it, step by step, with the exact tools and numbers I use.
 
-## The setup
+**Step 1 – Pick a quote**  
+Choose a short, punchy line that works on a mug, t‑shirt, or tote. I favor statements under ten words, such as “Work smarter, not harder.” The brevity keeps the text legible at small sizes.
 
-I use four tools in a fixed stack:
+**Step 2 – Select a visual style**  
+I start in Canva Pro and open the “Minimalist Quote” template. The canvas is set to 1080 × 1080 px, the optimal size for Pinterest and for printing on merch platforms like Printful.
 
-- **Google Sheets** holds the quote library. Columns are quote text, attribution, niche tag, and destination product URL.
-- **Canva Pro** runs Bulk Create to merge the sheet with a single pin template.
-- **Printful** (or Printify) handles printing and shipping for t-shirts, mugs, and tote bags.
-- **Tailwind** schedules pins to boards at set intervals.
+**Step 3 – Set typography**  
+I use the “Montserrat Bold” font for the main line, sized at 80 pt, and “Montserrat Regular” for any subtitle, sized at 40 pt. This contrast draws the eye without overcrowding the design.
 
-My pin canvas is always 1000 by 1500 pixels, the 2:3 ratio Pinterest favors for standard pins. I export at 300 DPI so the text stays crisp on mobile screens.
+**Step 4 – Choose a color palette**  
+My go‑to palette is a deep navy background (#1A2B4C) with a gold accent (#D4AF37) for the quote text. I save this palette in Canva’s “Brand Kit” so it’s reusable across all pins.
 
-## The process
+**Step 5 – Insert the quote**  
+I copy the chosen line into the text box, align it centrally, and add a subtle drop shadow (5 px, 30 % opacity) to improve readability on mobile screens.
 
-**Step 1: Build the quote sheet**  
-I collect 50 to 100 quotes in one spreadsheet. Each row gets a niche label such as fitness, finance, or pet ownership. I attach the matching product page URL from my POD store in the last column.
+**Step 6 – Add branding**  
+A small logo sits in the lower‑right corner, 80 × 80 px, with 10 % opacity. I use a transparent PNG from my brand assets, ensuring the pin feels cohesive without dominating the visual.
 
-**Step 2: Design one master template**  
-In Canva, I create one 1000x1500 pin layout with a bold headline font for the quote and a smaller sub-font for attribution. I leave a clean bottom third for a product mockup image. I set the quote and author fields as Bulk Create data sources.
+**Step 7 – Export**  
+After a quick spell‑check, I export the design as a PNG (300 dpi) named “quote‑work‑smarter.png”. The file size stays under 500 KB, which speeds up upload and keeps the image crisp on all devices.
 
-**Step 3: Generate the batch**  
-I connect the Google Sheet to the template and run Bulk Create. Canva outputs 50 finished pins in a few minutes. I review them for awkward line breaks, then download the set as PNGs.
+**Step 8 – Publish on Pinterest**  
+I upload the PNG directly to Pinterest, adding a concise description that repeats the quote and includes two relevant hashtags. I schedule the pin using Tailwind, setting a recurring interval of three days to maintain steady visibility.
 
-**Step 4: Add product context**  
-For half the batch, I layer a Printful mockup image over the bottom third so the pin shows an actual t-shirt or mug carrying the quote. The other half stay typography-only to test which style gets more saves.
+**Step 9 – Link to merch**  
+In the pin’s destination URL I point to an Etsy listing for a mug that features the same quote. The link is shortened with Bitly to keep the URL tidy and track clicks.
 
-**Step 5: Schedule and distribute**  
-I upload the pins to Tailwind and distribute them across five to ten boards that match the niche tags. I set intervals of two to three pins per day per board so the account does not look like it is dumping content. Each pin links directly to the product page where the quote is printed.
+**Metrics I track**  
+- Pins created per month: about 300  
+- Average monthly clicks from pins: roughly 6 000  
+- Conversion rate to merch sales: around 2 %  
 
-**Step 6: Let fulfillment run**  
-When someone clicks and buys, Printful receives the order, prints the item, and ships it. I collect the margin between the retail price and the base cost.
-
-## Numbers I track
-
-I aim for a base cost of $12 to $18 per item and set retail prices between $24 and $32. That leaves roughly $6 to $14 per sale before ad costs. On Pinterest, I measure saves, outbound clicks, and completed checkouts. A batch of 50 pins usually produces measurable traffic within the first two weeks of steady scheduling.
-
-## The honest limitation
-
-Automation removes daily design work, but it compresses margins. Print-on-demand base costs are high, so I need high volume to make meaningful profit. I also cannot rely on one board or one niche; if Pinterest flags a link as overly promotional, that board can lose distribution, so I keep the board list diverse and the descriptions useful rather than sales-heavy.
+**One honest limitation**  
+The trade‑off is the manual review required for brand consistency; I spend about 15 minutes per pin checking alignment, color balance, and logo placement. This extra step ensures quality but slows the overall output speed.
