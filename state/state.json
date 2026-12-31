@@ -83,16 +83,15 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Passive income systems",
-    "until": 1798772066.0604792,
+    "until": 0,
     "started_by": "telegraph",
     "used_by": [
       "telegraph",
-      "wordpress"
+      "wordpress",
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "india-vs-south-africa": 1798663841.1072009,
-    "hacker-steals-google-s-powerful-ai-code-feds-search-for-atta": 1798664644.4515662,
     "ai-s-impact-on-jobs-is-becoming-clearer-wsj": 1798668715.8868625,
     "think-2026-was-chaotic-for-ai-just-wait-time-magazine": 1798668175.2161713,
     "how-llms-work-an-intuitive-and-visual-guide": 1798669438.735996,
@@ -147,7 +146,8 @@
     "every-new-democrat-in-the-house-has-campaign-money-from-peop": 1798749159.9823794,
     "pakistani-drama-dar-e-nijaat": 1798749360.6120524,
     "cavaliers-vs-clippers": 1798749848.4167838,
-    "ai-agent-workflows-dec-2026-edition": 1798750087.7781992
+    "ai-agent-workflows-dec-2026-edition": 1798750087.7781992,
+    "passive-income-systems": 1798751941.6160579
   },
   "warmup": {
     "last_run": "2026-12-31 21:03",
