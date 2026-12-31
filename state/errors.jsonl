@@ -1,7 +1,3 @@
-{"type": "error", "work": "stars_paid_media", "detail": "brains ne approve nahi kiya (topic: Google says cutting-edge AI code stolen in Christmas hack - ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-30T16:28:34Z"}
-{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:HTTP429;inkling-2", "heal": "", "ts": "2026-12-30T16:51:06Z"}
-{"type": "error", "work": "brain", "detail": "kilo: HTTP 422", "heal": "", "ts": "2026-12-30T16:51:07Z"}
-{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Ask HN: Is requiring Full Disk Access for a coding test norm) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-30T17:04:20Z"}
 {"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-30T17:30:25Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:ReadTimeout;inkli", "heal": "", "ts": "2026-12-30T17:41:53Z"}
 {"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-30T17:43:23Z"}
@@ -398,3 +394,7 @@
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: Sri Lankan 'academy' trains hundreds to flood Britain with A) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-31T16:51:11Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Top 10 healthcare AI stories of 2026: Fast-moving on all fro) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-31T17:22:32Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:ReadTimeout;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:ReadTimeout;step-5-preview:ReadTimeout", "heal": "", "ts": "2026-12-31T17:26:06Z"}
+{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-31T17:54:07Z"}
+{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: International Day of Education 2027: The Right to Education ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-31T17:54:48Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:ReadTimeout;minimax-m3.1-flash:HTTP429;step-5-preview:HTTP429;inkli", "heal": "", "ts": "2026-12-31T17:56:19Z"}
+{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: ChatGPT Desktop uploads local code with training and analyti) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-31T17:59:36Z"}
