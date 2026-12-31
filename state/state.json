@@ -42,7 +42,7 @@
     "devto": 1798704127.556431,
     "bluesky": 1798704127.556431,
     "hashnode": 1798703345.5056007,
-    "mastodon": 1798693425.0132997,
+    "mastodon": 1798710063.5510654,
     "nostr": 1798693425.0132997,
     "pinterest": 1798695867.0571892,
     "medium": 1798695867.0571892,
@@ -63,23 +63,17 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798658496.4343302
   },
-  "last_commit": "72f737839204c73637897425454cfae79ef829e0",
+  "last_commit": "6912d7a0758370403a73969ae1c92a1b6dcb3d42",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u0ba8\u0bbf\u0baf\u0bc2\u0b9a\u0bbf\u0bb2\u0bbe\u0ba8\u0bcd\u0ba4\u0bc1 \u0ba4\u0bc7\u0b9a\u0bbf\u0baf \u0b95\u0bbf\u0bb0\u0bbf\u0b95\u0bcd\u0b95\u0bc6\u0b9f\u0bcd \u0b85\u0ba3\u0bbf",
-    "until": 1798709031.401229,
-    "started_by": "hashnode",
+    "topic": "The 90-minute audit: pricing a Notion-template shop after running 25 AI-simulate",
+    "until": 1798731928.854799,
+    "started_by": "nostr",
     "used_by": [
-      "hashnode",
-      "telegraph",
-      "devto"
+      "nostr"
     ]
   },
   "topic_blocklist": {
-    "google-says-hackers-stole-code-from-gemini-ai-models-al-jaze": 1798617331.4892604,
-    "ai-allegations-against-award-winning-australian-writer-promp": 1798617814.9162757,
-    "lok-sabha-8th-cpc-pension": 1798619055.0295107,
-    "shah-rukh-khan-king-box-office": 1798619779.654149,
     "global-ai-impact-commons-stories-crane-ai-labs-orfonline-org": 1798626891.5387774,
     "exclusive-india-asks-banks-to-simulate-cyberattacks-as-ai-po": 1798629019.4395885,
     "the-year-of-a-i-acceleration-the-new-yorker": 1798632762.4845352,
@@ -122,7 +116,15 @@
     "playstation-plus-games": 1798698120.5818639,
     "microsoft-ai-chief-s-2027-predictions-read-like-science-fict": 1798699668.0288672,
     "anthropic-replaced-the-spyware-umber-finch-with-another-glis": 1798700066.9965565,
-    "how-ai-fake-news-can-shape-our-health-system-if-we-let-it-bu": 1798702216.4865954
+    "how-ai-fake-news-can-shape-our-health-system-if-we-let-it-bu": 1798702216.4865954,
+    "ai-is-so-good-at-math-that-i-solved-a-problem-no-one-could-c": 1798709787.0746553,
+    "ai-in-2027-what-experts-and-investment-banks-predict-al-jaze": 1798709944.9870305,
+    "cryptographic-algorithm-transitions": 1798709981.1078858,
+    "quadrantids-meteor-shower-peak": 1798710016.0006773,
+    "ai-agents": 1798710058.3067865,
+    "automation-tips": 1798710166.3845475,
+    "earning-online": 1798710223.3232434,
+    "how-a-nostr-powered-microtask-platform-pays-users-in-sats-fo": 1798710281.745574
   },
   "warmup": {
     "last_run": "2026-12-31 09:20",
@@ -161,6 +163,9 @@
     ],
     "telegram_channel": [
       "three-automation-habits"
+    ],
+    "mastodon": [
+      "earning-online"
     ]
   },
   "content_hashes": {
@@ -261,6 +266,10 @@
     ],
     "nostr": [
       "264b1ea4ad8672a0"
+    ],
+    "mastodon": [
+      "c405bdd4d884bee1",
+      "2066e8dee0e300a8"
     ]
   },
   "posted_slugs": {
@@ -331,6 +340,9 @@
     ],
     "nostr": [
       "sam-altman-proposes-a-new-federal-agency-says-ai-safety-requ"
+    ],
+    "mastodon": [
+      "earning-online"
     ]
   },
   "ready_queue": {
@@ -401,28 +413,34 @@
     "date": "2026-12-31",
     "counts": {
       "article": 1,
-      "social": 1
+      "social": 1,
+      "mastodon": 1
     },
     "posted": {
-      "article": 1
+      "article": 1,
+      "mastodon": 1
     },
     "failed": {},
     "draft": {},
-    "last_link": {},
+    "last_link": {
+      "mastodon": "https://mastodon.social/@Sanchitkansra_1/117880262509080440"
+    },
     "last_result_ts": {
-      "article": "2026-12-31T01:01:01Z"
+      "article": "2026-12-31T01:01:01Z",
+      "mastodon": "2026-12-31T09:41:02Z"
     }
   },
-  "heartbeat": 1798686057.7889352,
+  "heartbeat": 1798708804.5252588,
   "pending_reminders": {},
   "retry_after": {
-    "nostr": 1798508342.122836,
+    "nostr": 1798710654.7454545,
     "bluesky": 1798417112.8035438,
     "telegram_channel": 1798257903.694978,
     "hashnode": 1798294955.276434,
     "affiliate_deals": 1798295375.2897444,
     "devto": 1798416692.7976503,
-    "mastodon": 1798536921.4552276,
-    "telegraph": 1798670040.8584745
+    "telegraph": 1798670040.8584745,
+    "social": 1798709627.7303958,
+    "article": 1798710047.7361329
   }
 }
