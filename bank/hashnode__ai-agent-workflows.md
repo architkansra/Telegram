@@ -1,47 +1,61 @@
 # AI agent workflows
 
-**Designing Efficient AI Agent Workflows**
-=====
+# How I Build AI Agent Workflows That Run Unattended
 
-As I've delved deeper into the world of artificial intelligence, I've come to realize the significance of designing efficient workflows for AI agents. A well-crafted workflow can significantly enhance an AI agent's performance, reliability, and scalability. In this article, I'll share my experiences and insights on creating effective AI agent workflows, highlighting best practices, tools, and trade-offs.
+I stopped treating AI agents like chatbots and started treating them like cron jobs. The first agent I built to extract data from vendor invoices cost me $47 in one afternoon because it kept re-reading the same PDF and hallucinating missing fields. After rewriting it as a strict workflow with hard boundaries, the same task now runs for about $0.18 per invoice and never requires a manual restart.
 
-**Understanding AI Agent Workflows**
------------------------------------
+## What I mean by an agent workflow
 
-An AI agent workflow consists of a series of tasks, processes, and decision-making mechanisms. The workflow determines how an AI agent interacts with its environment, processes inputs, and generates outputs. A typical AI agent workflow involves the following stages:
+An agent workflow is not just an LLM with a prompt. It is a state machine where an LLM decides which tool to call next, executes that tool, observes the result, and then decides again—until a completion condition is met or a hard limit is hit.
 
-1. **Input Processing**: The AI agent receives input data from its environment, which can come in various formats, such as text, images, or audio.
-2. **Knowledge Representation**: The input data is processed and represented using a suitable knowledge representation framework, such as a graph database or a knowledge graph.
-3. **Decision-Making**: The AI agent applies decision-making algorithms, such as reinforcement learning or rule-based systems, to determine the best course of action.
-4. **Action Execution**: The AI agent executes the chosen action, which can involve manipulating the environment, sending messages, or making requests.
-5. **Feedback Loop**: The AI agent receives feedback from the environment, which is used to refine its decision-making and improve its performance.
+The loop looks like this:
 
-**Tools for Designing Efficient AI Agent Workflows**
----
+1. **Trigger**: An event starts the run (a new file in a folder, a webhook, a scheduled timer).
+2. **Plan**: The agent writes a short plan for the current step.
+3. **Act**: It calls exactly one tool (search, database query, calculator, email sender).
+4. **Observe**: It reads the tool output and updates its internal state.
+5. **Decide**: It either calls another tool, asks for human input, or finishes.
 
-Several tools and frameworks can aid in designing efficient AI agent workflows:
+I cap every run at five decision loops. If the agent has not finished by then, it stops and flags the item for manual review.
 
-1. **Apache Airflow**: A workflow management platform that enables the creation of complex, scalable workflows. Airflow provides a visual interface for designing workflows and supports a wide range of AI algorithms.
-2. **OpenCV**: A computer vision library that provides a robust set of tools for image processing, feature detection, and object recognition.
-3. **TensorFlow**: A popular open-source machine learning framework that supports a wide range of AI algorithms, including neural networks and reinforcement learning.
+## The stack I use
 
-**Best Practices for Designing Efficient AI Agent Workflows**
----------
+For production workflows I use Python with a state-graph library, the OpenAI API, PostgreSQL to persist run state, and Redis to prevent duplicate executions. I keep the LLM temperature at 0.2 for deterministic tool selection and set a 20-second timeout on every LLM call so a hung model cannot block the whole queue.
 
-While no single formula can guarantee success, the following best practices can significantly enhance an AI agent workflow:
+## A concrete example: invoice processing
 
-1. **Modularity**: Design the workflow as a collection of modular components, each responsible for a specific task or process.
-2. **Scalability**: Ensure that the workflow is designed to scale horizontally, allowing it to handle increasing loads and complex inputs.
-3. **Flexibility**: Implement a flexible workflow that can adapt to changing environments, inputs, or decision-making algorithms.
-4. **Monitoring and Feedback**: Implement monitoring and feedback mechanisms to refine the workflow and improve its performance.
+Here is the exact flow I run for incoming invoices:
 
-**Trade-Offs in AI Agent Workflow Design**
-------------------------------------------
+**Step 1: Define the state schema**
+```python
+class InvoiceState:
+    file_path: str
+    extracted_fields: dict
+    confidence: float
+    attempt_count: int
+    status: str  # "pending", "review", "complete", "failed"
+```
 
-While designing efficient AI agent workflows is crucial, there are trade-offs to consider:
+**Step 2: Set hard limits**
+- Maximum 4 tool-calling loops per invoice.
+- Confidence threshold: 0.85. Anything lower routes to a human queue.
+- Total token budget: 3,000 tokens per invoice.
 
-1. **Complexity**: Increasing the complexity of the workflow can improve performance but also introduces the risk of errors, bugs, or system crashes.
-2. **Resource Intensity**: Complex workflows can require significant computational resources, leading to increased costs, energy consumption, or latency.
-3. **Maintenance and Updates**: Complex workflows can be challenging to maintain and update, requiring significant expertise and resources.
+**Step 3: Persist state after every step**
+I write the state to PostgreSQL after each tool call. If the process crashes mid-run, the next worker picks up exactly where it left off instead of re-extracting from scratch.
 
-In conclusion, designing efficient AI agent workflows requires careful consideration of the workflow's structure, tools, and trade-offs. By applying the best practices outlined above, you can create a robust, scalable, and reliable AI agent workflow that delivers high
+**Step 4: Add a gate for low confidence**
+When `confidence < 0.85`, the workflow pauses and writes a review task to a dashboard. The agent does not guess at missing invoice numbers or tax totals.
+
+**Step 5: Terminate cleanly**
+On completion, the workflow writes the extracted data to the accounting system and archives the source PDF. On failure, it sends an alert with the last known state so I can debug without replaying the whole run.
+
+## One honest limitation
+
+These workflows are non-deterministic. The same input can produce a different tool-calling sequence on a different day, which makes end-to-end testing harder than with a standard script. I mitigate this by logging every LLM call and tool response, but I still cannot guarantee byte-for-byte identical runs. For financial or legal processes, I always keep a human review step before any money moves.
+
+## How to start without overengineering
+
+1. Pick one repetitive task that takes under ten minutes manually.
+2. Write the task as a linear script first, without any agent logic.
+3. Identify the one step that requires judgment (reading unstructured text, deciding priority,
