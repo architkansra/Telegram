@@ -1,19 +1,61 @@
 # AI workflows
 
-# Crafting a Robust AI Workflow
+# AI Workflows: A Practitioner's Blueprint
 
-I begin by pulling a curated dataset of 12,000 labeled images from a public repository and storing the raw files in an AWS S3 bucket. The labels are verified in Labelbox, giving me a clean 10,800‑image training set and a 1,200‑image validation set.
+In my experience, a robust AI workflow begins with a clearly defined task and a set of constraints. I treat each step as a repeatable module that can be composed, tested, and versioned.
 
-Next, I preprocess the data with Python and pandas. I resize each image to 224 × 224 pixels, normalize the pixel values to the range [0, 1], and augment the training set using Albumentations, applying random rotations of ±15°, horizontal flips, and color jitter. This pipeline runs in a Jupyter notebook and outputs TFRecord files for efficient ingestion.
+**Step 1 – Scope the work**  
+I write a short specification that lists the desired output format, required fields, and any domain‑specific rules. For example, when generating product descriptions I require exactly three sentences, each under 20 words, and a list of five bullet points.
 
-For model selection I choose a ResNet‑50 architecture implemented in TensorFlow 2.x. I load the pretrained weights, replace the final dense layer with a 1,000‑class output, and freeze the first 30 layers to preserve low‑level features. The model is compiled with the Adam optimizer, a learning rate of 0.001, and categorical cross‑entropy loss.
+**Step 2 – Select the model and access method**  
+I usually call a large language model via a cloud API. The OpenAI API (gpt‑4) is my default because it offers a straightforward REST endpoint and a Python client. I keep the API key in an environment variable and load it with `os.getenv`. For more control over prompting, I wrap the call in a LangChain `LLMChain`, which lets me chain prompts and output parsers.
 
-Training proceeds on a multi‑GPU node equipped with eight RTX 3080 cards, each offering 24 GB of VRAM. I distribute the batch size across the GPUs, achieving a total batch size of 256. The training loop runs for 48 hours, logging each epoch’s loss and accuracy to MLflow. Checkpoint files are saved every 5 epochs, and the best model—measured by validation accuracy—reaches 92.3 % on the held‑out set.
+**Step 3 – Craft the prompt**  
+I build the prompt as a single string that includes:
+- The task description.
+- The constraint list (e.g., “output must be a JSON object with keys `title`, `summary`, `tags`”).
+- A temperature setting (0.6–0.8) to balance creativity and determinism.
+- A maximum token limit (500) to keep costs predictable.
 
-Version control is handled through Git, with data versioning managed by DVC. Each experiment is tagged with a unique run ID, allowing me to reproduce results exactly. The trained model, along with its configuration file, is packaged into a Docker image using a Dockerfile that installs TensorFlow 2.13, CUDA 12.2, and the required dependencies.
+**Step 4 – Execute the call**  
+I use the following Python snippet:
 
-Deployment is automated via a CI/CD pipeline on GitHub Actions. On each push, the pipeline builds the Docker image, pushes it to Amazon ECR, and triggers a rolling update on a Kubernetes cluster running on AWS EC2 instances with 32 GB RAM each. The service exposes a REST endpoint that returns predictions in under 150 ms for a single image.
+```python
+import os
+import openai
+import json
+import pandas as pd
 
-Monitoring is performed with Prometheus and Grafana. I track request latency, error rates, and GPU utilization. Alerts fire if latency exceeds 200 ms or if GPU memory usage stays above 90 % for more than 10 minutes, prompting a scaling event or a model refresh.
+openai.api_key = os.getenv("OPENAI_API_KEY")
 
-A concrete limitation I accept is the high hardware cost: the eight‑GPU node requires a capital outlay of roughly $45,000 and ongoing electricity expenses. This trade‑off between performance and accessibility means the solution is best suited for teams with substantial compute budgets, while smaller projects may need to rely on cloud‑based training services that incur per‑hour fees.
+def query_model(prompt, model="gpt-4", temperature=0.7, max_tokens=500):
+    response = openai.Completion.create(
+        engine=model,
+        prompt=prompt,
+        temperature=temperature,
+        max_tokens=max_tokens,
+        top_p=1.0,
+        frequency_penalty=0.0,
+        presence_penalty=0.0,
+    )
+    return response.choices[0].text.strip()
+```
+
+The call typically returns within 1.5 seconds and costs about $0.02 per 1,000 tokens.
+
+**Step 5 – Parse and store**  
+I feed the raw text into a parser that attempts to extract the expected JSON structure. If parsing succeeds, I append the result to a Pandas DataFrame; otherwise I flag the row for manual review. This step ensures that downstream processes (e.g., batch export to CSV) receive clean data.
+
+**Step 6 – Iterate when needed**  
+When the output does not satisfy the constraints, I adjust either the prompt wording or the model parameters and repeat the call. In practice, I rarely exceed five iterations before reaching a satisfactory result.
+
+**Toolchain summary**  
+- **Prompt editor:** VS Code with a Markdown template.  
+- **Execution environment:** Docker container based on Python 3.11, mounted to the API credentials.  
+- **Monitoring:** Simple logging to a file, with a timestamped entry for each request and response size.  
+- **Version control:** Git repository for prompt files and scripts, enabling rollback of workflow changes.
+
+**One honest limitation**  
+The main trade‑off is the need for manual verification of the model’s output. Even with careful prompting, the model can produce plausible‑looking but factually inaccurate content, which means I must allocate additional time for a human review step. This extra effort offsets some of the speed gains from automation, especially when the volume of generated items is high.
+
+By structuring the workflow this way — defining clear success criteria, using a consistent API client, parsing results into a structured table, and budget
