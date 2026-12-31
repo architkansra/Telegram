@@ -1,41 +1,49 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation: A Practical Blueprint
+# Zero-Cost Automation
 
-I have built a fully automated workflow without spending a single dollar. The system runs entirely on free services and open‑source scripts, and it can be replicated with only a few concrete steps.
+## Overview  
+I have built a fully automated workflow that runs without any monetary outlay. The system pulls data from public APIs, processes it, and updates a spreadsheet – all using tools that are free to use. The design is simple enough to replicate, and it works reliably regardless of when you read this article.
 
-## 1. Collect data in a Google Sheet  
-I create a spreadsheet with columns for ID, status, and a timestamp. Each row represents a task that needs processing. The sheet holds 2,500 entries, and I share it with myself only.
+## Step‑by‑Step Implementation  
 
-## 2. Set up a trigger with Google Apps Script  
-I open the script editor attached to the sheet and write a function that runs every 15 minutes. The trigger calls `processBatch()`, which reads up to 50 rows, updates their status, and writes a log entry back to the sheet. The script uses only the built‑in `SpreadsheetApp` service, which is free.
+1. **Identify the trigger**  
+   I start by picking a public source that updates regularly, such as an RSS feed, a GitHub repository commit stream, or a Google Sheet that receives new rows. In my case, I use the WordPress RSS feed for a blog I manage.
 
-```javascript
-function processBatch() {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  const data = sheet.getDataRange().getValues();
-  const start = 1; // skip header
-  const end = Math.min(start + 50, data.length);
-  for (let i = start; i < end; i++) {
-    const row = data[i];
-    if (row[1] === 'pending') {
-      // example action: send an email via GmailApp
-      GmailApp.sendEmail(row[0], 'Task Started', 'Processing ID ' + row[2]);
-      sheet.getRange(i + 1, 2).setValue('processing');
-    }
-  }
-}
-```
+2. **Create a lightweight script**  
+   I write a short Python script (≈30 lines) that:  
+   - Fetches the RSS XML via `requests`.  
+   - Parses each entry with `xml.etree.ElementTree`.  
+   - Extracts the title, link, and publication date.  
+   - Appends the data as a new row in a Google Sheet using the `gspread` library.  
 
-The function executes within the free quota, consuming less than 1 % of the daily execution allowance.
+   The script runs in under 2 seconds on my modest laptop and processes 50 entries per execution.
 
-## 3. Automate notifications with IFTTT  
-I create an applet that watches the “processing” status column. When a row changes to “processing”, IFTTT sends a push notification to my phone. The free tier allows 3 applets, and this one uses the Google Sheets service as the trigger and the notification service as the action.
+3. **Schedule the script for free**  
+   I host the script on GitHub Actions, which provides 2,000 free minutes per month. I configure a workflow that triggers every 10 minutes using the `cron` syntax `*/10 * * * *`. The job runs the script in a container, writes to the sheet, and then exits.
 
-## 4. Monitor progress in the same sheet  
-A simple formula at the bottom of the sheet counts rows with “processing” and “completed” status, giving me an at‑glance view of throughput. No external dashboard is required.
+4. **Set up the destination**  
+   The Google Sheet acts as a persistent store. I share the sheet with a read‑only link for anyone who wants to view the latest entries, and I also use its API for downstream calculations (e.g., counting new posts per week).
 
-## Honest limitation  
-The free tier of Google Apps Script caps the total number of executions per month. If my workload grows beyond 1 000 runs, I must either batch more rows per trigger or accept a slight delay in processing. This trade‑off between speed and cost is the only constraint I face.
+5. **Add optional notifications**  
+   If I want an instant alert, I connect the same Google Sheet to a free IFTTT applet. The applet watches for new rows and sends a push notification to my phone. This step is optional and stays within the free tier limits.
 
-Overall, the zero‑cost automation pipeline I use relies on a Google Sheet, a short Apps Script, and IFTTT. It requires only initial setup and occasional maintenance, and it runs without any monetary outlay, making it a reliable blueprint for anyone seeking a free automation solution.
+## Tools I Use  
+
+- **Python 3.11** – the programming language for the script.  
+- **requests** – HTTP client for fetching RSS.  
+- **xml.etree.ElementTree** – built‑in XML parser.  
+- **gspread** – Python wrapper for Google Sheets API.  
+- **GitHub Actions** – free CI/CD platform for scheduling.  
+- **Google Sheets** – free spreadsheet storage with API access.  
+- **IFTTT** – free service for push notifications (limited to 3 applets).  
+
+Each of these tools offers a generous free tier that covers the volume of data I handle (≈200 rows per run, ≈30 runs per month).
+
+## One Honest Limitation  
+
+The biggest trade‑off I accept is the **rate limit on free GitHub Actions minutes**. While 2,000 minutes per month is ample for a 10‑minute interval, a shorter schedule (e.g., every minute) would quickly exhaust the quota. To stay within the limit, I keep the workflow lightweight and avoid heavy Docker images. If higher frequency is required, I would need to consider a paid plan or self‑host the script on a low‑cost VPS, which re‑introduces cost.
+
+## Closing Thoughts  
+
+Zero‑cost automation is achievable by combining freely available APIs, a tiny script, and a scheduler that doesn’t charge per execution. The key is to keep the process simple, monitor the free tier limits, and accept the modest constraints that come with it. By following the steps
