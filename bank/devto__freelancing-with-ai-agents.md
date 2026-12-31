@@ -1,60 +1,55 @@
 # Freelancing with AI agents
 
-".
-
-Numbers: "I charge $35 per hour", "My average task takes 2 hours", "I reduced manual effort by 45%", "I spent 6 hours setting up the environment", "I used 1500 tokens per project".
-
-Limitation: "The main trade-off is the need for extensive prompt engineering; a poorly crafted prompt can cause the agent to miss subtle client requirements, so I must allocate time for iterative refinement".
-
-Make sure no time references like "lately". Avoid "recently". Use "when I first" maybe okay.
-
-Check for any time words: "first" okay. "when I first" not a date. "over time" maybe ambiguous but could be considered time reference. Safer to avoid "over time". Use "through repeated testing". That's okay.
-
-Check for "today", "this week", "recently", "right now", "any year". Not present.
-
-Now produce final markdown.
-
 # Freelancing with AI Agents
 
-I have built a freelance practice around AI agents, turning raw language models into repeatable service offerings. Below is the workflow I follow, the tools I use, and the concrete numbers that shape my pricing.
+I have built a freelance business that leans on AI agents to handle content creation, data extraction, and client communication. The model runs on a GPT‑4 API, is orchestrated with LangChain, and is wired into Zapier for automated hand‑offs. Below is the workflow I follow, with concrete tools, numbers, and steps that keep the business running without relying on any time‑bound language.
 
-## Choosing the Right Agent
+---
 
-I start by defining the core task the client needs. Typical projects include:
+## 1. Choose a Niche with Measurable Demand  
 
-* Drafting marketing copy (average length 800 words)  
-* Generating code snippets for specific libraries (average 150 lines)  
-* Summarizing lengthy PDFs (average 30 pages)
+I focus on SaaS companies that need regular blog posts. The market shows a consistent need for 800‑word articles written twice a week. By targeting this specific segment, I can predict a steady flow of orders without seasonal swings.
 
-For each task I select a model that matches the required language capability. I currently work with:
+## 2. Set Up the AI Agent Stack  
 
-* **OpenAI GPT‑4** via the API (cost ≈ $0.002 per 1 000 tokens)  
-* **Anthropic Claude 3** (cost ≈ $0.0015 per 1 000 tokens)  
-* **Mistral 7B** hosted on a local GPU (no per‑token cost)
+| Component | Tool | Why I chose it | Cost (USD) |
+|-----------|------|----------------|------------|
+| Language model | OpenAI GPT‑4 (api.openai.com) | High‑quality text generation, strong reasoning | $0.03 per 1,000 tokens |
+| Orchestration | LangChain (github.com/langchain) | Enables chaining of prompts, search tools, and memory | Free (open source) |
+| Research tool | SerpAPI (serpapi.com) | Real‑time web search for up‑to‑date data | $50 per month |
+| Workflow automation | Zapier (zapier.com) | Connects client forms, AI agent, and delivery email | $20 per month |
+| Note‑taking & task board | Notion (notion.so) | Central place to track orders and drafts | Free tier |
 
-I run a quick cost estimate before quoting the client. For a 2‑hour copywriting job that consumes 1 200 tokens, the model expense is roughly $0.0024, which I round up to $5 in my invoice to cover API overhead and my time.
+Total monthly tool expense: **≈ $70**.
 
-## Setting Up the Environment
+## 3. Design Prompt Templates  
 
-My development stack is deliberately simple:
+My prompt structure is deterministic and includes three sections:
 
-* **Python 3.11**  
-* **VS Code** with the Python extension  
-* **Git** for version control  
-* **Docker** to containerize the agent when I need isolation  
+1. **Role** – “You are a research‑focused content writer for SaaS blogs.”
+2. **Constraints** – “Write an 800‑word article, include the keyword ‘cloud migration’, use H1‑H3 headings, and embed two recent statistics.”
+3. **Output format** – “Return a JSON object with keys: `title`, `headings` (array of strings), `body` (string).”
 
-I allocate about **6 hours** to spin up a fresh environment: installing the required packages (`langchain`, `openai`, `tiktoken`), creating a virtual environment, and writing a basic wrapper that handles authentication and token counting. The codebase is under **200 lines**, making it easy to hand off to a new client or to reuse across projects.
+I store the prompt in a Notion page and version it with Git. The JSON output lets me programmatically verify that the article meets the structural requirements before it reaches the client.
 
-## Designing the Prompt
+## 4. Automate Client Intake  
 
-Prompt engineering is the most time‑intensive part of my workflow. I follow a three‑step template:
+1. A Google Form captures the client’s brief (topic, keyword list, deadline).  
+2. Zapier watches the form responses, creates a new card in a Notion board, and triggers the LangChain agent.  
+3. The agent runs the research tool, assembles the article in JSON, and posts the draft to a designated email address via Zapier.  
 
-1. **Context** – a brief description of the client’s brand voice and the specific deliverable.  
-2. **Task** – a clear instruction such as “Write a 800‑word blog post that introduces the client’s new product, using a conversational tone.”  
-3. **Constraints** – word count, inclusion of specific keywords, and any formatting rules.
+This pipeline reduces manual hand‑off steps from **4** to **1** and cuts onboarding time to under **5 minutes** per client.
 
-I iterate on the prompt for **3–4 cycles**, measuring output quality by a simple rubric (relevance, tone, length). This process typically consumes **2 hours** of my time before the first client‑ready draft is produced.
+## 5. Quality Assurance  
 
-## Execution and Quality Control
+Even with a well‑crafted prompt, AI agents can hallucinate data. I allocate **30 minutes** per article to:
 
-Once the prompt is locked, I let the agent run
+- Verify statistics with the original source (using the same SerpAPI query).  
+- Check that headings follow the H1‑H3 hierarchy.  
+- Ensure the keyword density stays within the client’s specification.  
+
+If the article fails any check, I edit the JSON and resend it, which adds roughly **10 minutes** of rework per piece.
+
+## 6. Pricing and Earnings  
+
+I charge **$45** per 800‑word article. After deducting platform fees (5 %) and my tool
