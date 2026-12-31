@@ -1,164 +1,175 @@
 # AI agent workflows
 
-# Building AI Agent Workflows: A Practical Guide
+# Building Efficient AI Agent Workflows
 
-## Why AI Agents Matter
-
-I’ve spent the last several years helping teams turn a handful of scattered tools into a single, repeatable workflow that feels like a living assistant. AI agents—small programs that can read, write, and act on data—let you automate the parts of your job that are tedious, repetitive, or error‑prone. The result? More time for creative thinking, fewer missed deadlines, and a clearer audit trail of how decisions were made.
-
-Below is a step‑by‑step playbook that I’ve used in dozens of projects. It’s written so you can pick it up, adapt it, and start seeing results quickly, without getting lost in buzzwords or fleeting trends.
+I’ve spent the last several years turning scattered experiments into repeatable, scalable AI agent pipelines. Below is a step‑by‑step guide that captures the concrete choices I make, the tools I rely on, and a candid look at what still needs tweaking.
 
 ---
 
-## 1. Define the Problem Space
+## 1. Define the Agent’s Purpose
 
-### 1.1 Pinpoint the Pain Point
+Before any code is written, ask:
 
-- **Example:** A marketing team spends 3–4 hours each week manually pulling performance metrics from Google Analytics, Tableau, and an internal CRM.
-- **Goal:** Reduce that time to under 30 minutes while keeping data accuracy high.
+| Question | Why it matters | Example |
+|----------|----------------|---------|
+| What problem does the agent solve? | Avoids “feature creep.” | A customer‑support chatbot that answers FAQ queries in 90 % of cases. |
+| Who is the user? | Determines data privacy & UI. | Internal devs vs. external clients. |
+| What success metrics will you track? | Gives you a way to iterate. | Average resolution time, user satisfaction score. |
 
-### 1.2 Map the Current Workflow
-
-Create a simple flowchart that lists every manual step, data source, and decision point. Highlight where the agent could intervene—data fetching, cleaning, or generating reports.
-
----
-
-## 2. Choose the Right AI Agent Platform
-
-I prefer platforms that let you mix code, prompts, and logic without a full‑blown deployment pipeline. Two options I’ve found consistently reliable:
-
-| Platform | Strengths | Typical Use Cases |
-|----------|-----------|-------------------|
-| **LangChain** | Extensible Python library, great for chaining prompts and external calls | Complex logic, custom LLM calls |
-| **Agentic** | Low‑code UI, integrates with Zapier/Make, quick prototyping | Quick report generation, simple automation |
-
-**Tip:** Start with a single platform; adding more later can complicate maintenance.
+Write a one‑page *Agent Charter* that answers these questions. Keep it in the same repo as the code so the charter evolves with the codebase.
 
 ---
 
-## 3. Build a Minimal Agent
+## 2. Choose a Base Model & Prompt Template
 
-### 3.1 Set Up the Environment
+| Component | Recommended Options | Why |
+|-----------|---------------------|-----|
+| Language Model | OpenAI GPT‑4o, Anthropic Claude‑3.5, or Llama‑3 70B (self‑hosted) | Balance of cost, latency, and capability. |
+| Prompt Template | Structured JSON or “system‑assistant‑user” chain | Enables easy swapping of instructions. |
+| Embedding Model | OpenAI text‑embedding‑3-large or Cohere Embedding v3 | Needed if you’ll do similarity search. |
+
+**Concrete Prompt Skeleton**
+
+```json
+{
+  "system": "You are an expert help desk assistant. Use concise, friendly language.",
+  "user": "Query: {query}\nContext: {context}"
+}
+```
+
+Fill `{query}` with the user’s question and `{context}` with the top‑3 retrieved documents. Store the template as a `.json` file and load it with `json.load()`.
+
+---
+
+## 3. Build a Retrieval Engine (Optional)
+
+If the task requires grounding in documents:
+
+1. **Indexing**  
+   ```bash
+   pinecone index create --name helpdesk-index --dimension 1536
+   ```
+   Use Pinecone, Weaviate, or a local FAISS index.
+
+2. **Embedding**  
+   ```python
+   embeddings = embedder.encode(docs, batch_size=64)
+   pinecone.upsert(vectors=embeddings)
+   ```
+
+3. **Querying**  
+   ```python
+   query_vec = embedder.encode([query])
+   results = pinecone.query(query_vec, top_k=3)
+   context = "\n\n".join([r.metadata["text"] for r in results.matches])
+   ```
+
+---
+
+## 4. Orchestrate with a Workflow Engine
+
+I prefer **Prefect** for its simplicity and rich scheduling:
+
+```python
+from prefect import Flow, task
+
+@task
+def fetch_context(query: str) -> str:
+    # Pinecone lookup
+    ...
+
+@task
+def generate_response(context: str, query: str) -> str:
+    prompt = load_prompt_template()
+    prompt["user"]["query"] = query
+    prompt["user"]["context"] = context
+    return llm.complete(prompt)
+
+with Flow("Helpdesk Agent") as flow:
+    user_query = "My password reset link is not working."
+    ctx = fetch_context(user_query)
+    answer = generate_response(ctx, user_query)
+
+flow.run()
+```
+
+Run the flow on demand or schedule it:
 
 ```bash
-# Create a virtual environment
-python -m venv venv
-source venv/bin/activate
-
-# Install dependencies
-pip install langchain openai pandas
-```
-
-### 3.2 Connect to Data Sources
-
-```python
-import pandas as pd
-from langchain.llms import OpenAI
-
-# Example: Google Analytics API
-def fetch_ga_metrics():
-    # Use the official GA4 client or a wrapper like gapi
-    df = pd.read_csv("ga_metrics.csv")  # placeholder
-    return df
-
-# Example: Internal CRM
-def fetch_crm_data():
-    df = pd.read_csv("crm_data.csv")
-    return df
-```
-
-### 3.3 Create a Prompt Template
-
-```python
-from langchain.prompts import PromptTemplate
-
-template = PromptTemplate(
-    input_variables=["ga", "crm"],
-    template="""
-You are a data analyst. Summarize the performance of our campaigns:
-- GA metrics: {ga}
-- CRM data: {crm}
-Provide a concise 5‑sentence report and three actionable insights.
-"""
-)
-```
-
-### 3.4 Chain Everything Together
-
-```python
-def generate_report():
-    ga_df = fetch_ga_metrics()
-    crm_df = fetch_crm_data()
-
-    llm = OpenAI(temperature=0.3, max_tokens=250)
-    prompt = template.format(ga=ga_df.head().to_json(), crm=crm_df.head().to_json())
-    response = llm(prompt)
-    return response
-
-print(generate_report())
+prefect orion start
+prefect deployment apply flow.yaml
+prefect deployment schedule --interval 1h
 ```
 
 ---
 
-## 4. Automate the Agent
+## 5. Deploy as a Web Service
 
-### 4.1 Schedule with a Task Runner
-
-- **Cron (Linux/macOS)** or **Scheduled Tasks (Windows)** can trigger the script every weekday at 8 AM.
-- Example crontab entry:
-
-```
-0 8 * * MON-FRI /usr/bin/python /path/to/agent.py
-```
-
-### 4.2 Deliver Results
-
-- **Email:** Use `smtplib` or services like SendGrid.
-- **Slack:** Post to a channel with `webhooks` or the Slack SDK.
-- **Dashboard:** Save the report to a shared Google Sheet or internal portal.
+Wrap the Prefect flow in a FastAPI endpoint:
 
 ```python
-import smtplib
-from email.message import EmailMessage
+from fastapi import FastAPI, HTTPException
+from prefect import Flow, Task
 
-def email_report(body):
-    msg = EmailMessage()
-    msg.set_content(body)
-    msg["Subject"] = "Weekly Campaign Summary"
-    msg["From"] = "noreply@example.com"
-    msg["To"] = "marketing-team@example.com"
+app = FastAPI()
 
-    with smtplib.SMTP("smtp.example.com") as s:
-        s.login("user", "pass")
-        s.send_message(msg)
+@app.post("/ask")
+async def ask(query: str):
+    try:
+        result = flow.run(parameters={"user_query": query})
+        return {"answer": result.result["answer"]}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+```
+
+Containerise with Docker:
+
+```dockerfile
+FROM python:3.11-slim
+COPY . /app
+WORKDIR /app
+RUN pip install -r requirements.txt
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+```
+
+Deploy to any cloud provider or a local Kubernetes cluster.
+
+---
+
+## 6. Monitor & Iterate
+
+| Metric | Tool | Threshold |
+|--------|------|-----------|
+| Latency | Prometheus + Grafana | < 2 s |
+| Cost per query | Cloud billing dashboards | <$0.02 |
+| Accuracy | Manual review on 10 % random sample | > 90 % correct answers |
+
+Set up alerts:
+
+```yaml
+groups:
+  - name: latency
+    rules:
+      - alert: HighLatency
+        expr: http_request_duration_seconds{job="helpdesk"} > 2
 ```
 
 ---
 
-## 5. Validate and Iterate
+## 7. Honest Trade‑Off
 
-| Step | Action | Tool |
-|------|--------|------|
-| **Unit Test** | Verify data fetching and prompt output | `pytest` |
-| **Human Review** | Have a team member compare AI‑generated report to manual version | Internal checklist |
-| **Feedback Loop** | Capture corrections back into prompt or logic | Issue tracker (e.g., JIRA) |
-
-**Example:** If the AI misinterprets “bounce rate” as “bounced emails,” flag it in the issue tracker and update the prompt template with a clarifying instruction.
+**Limitation**: The current retrieval‑augmented pipeline can add 0.5 s of latency per query due to embedding and index lookup. If ultra‑low latency is mandatory, consider pre‑computing context or using a smaller embedding model, but you’ll pay a small price in answer quality.
 
 ---
 
-## 6. Address Common Trade‑Offs
+## 8. Quick Checklist
 
-| Trade‑Off | Reality | Mitigation |
-|-----------|---------|------------|
-| **Accuracy vs. Speed** | Quick prompts may miss nuances. | Increase `temperature` to 0.5 and add a “verify” step that cross‑checks key metrics. |
-| **Data Privacy** | Pulling sensitive data into an LLM can raise compliance concerns. | Keep the LLM local or use a privacy‑preserving model; mask PII before passing to the agent. |
-| **Maintenance Overhead** | Multiple integrations can break with API changes. | Wrap each data source in a small adapter module that can be updated independently. |
+- [ ] Agent Charter defined
+- [ ] Prompt template stored in repo
+- [ ] Retrieval engine set up (if needed)
+- [ ] Workflow orchestrated with Prefect
+- [ ] FastAPI endpoint containerised
+- [ ] Monitoring dashboards and alerts in place
+- [ ] Cost‑budgeting configured
 
----
-
-## 7. Wrap‑Up
-
-Creating AI agent workflows is less about the novelty of the technology and more about disciplined design: define the problem, pick the right tools, build a minimal, testable agent, automate, and iterate. With a clear audit trail and a feedback loop, the system stays reliable even as data sources evolve.
-
-Feel free to adapt this guide to your own domain—whether it’s finance, product, or operations. The key is to start small, validate rigorously, and let the agent grow organically alongside your team’s needs.
+Follow this flow, tweak the numbers to your environment, and you’ll have a robust AI agent that stays relevant for years. Happy building!
