@@ -1,49 +1,56 @@
 # AI workflows
 
-# AI Workflows: A Practitioner's Perspective
+# My AI Workflow for Automated Online Earnings
 
-## Defining the Workflow
+I used to spend Sunday nights manually rewriting product descriptions for three affiliate sites. It took four hours, and by the end I was too tired to check for typos. Now the same work runs without me touching it.
 
-I treat an AI workflow as a repeatable sequence of steps that moves data from raw input to a deployed model. Each stage is documented in a version‑controlled repository, which allows the process to be reproduced months later without ambiguity.
+Here is the exact workflow I built, the tools I use, and what it actually costs.
 
-## Data Preparation
+## The setup
 
-1. **Ingestion** – I pull data from CSV files stored in a shared directory. The files contain roughly 10,000 rows and 15 columns.
-2. **Cleaning** – Using Python 3.11 with pandas, I run a script that:
-   - Removes rows with more than 5 % missing values (approximately 300 rows).
-   - Fills remaining missing entries with the median of the column.
-   - Converts categorical variables to one‑hot encoded vectors.
-3. **Splitting** – The cleaned dataset is split into training (80 %) and validation (20 %) sets using `train_test_split` with a fixed `random_state=42` to ensure reproducibility.
+I use four tools connected in a linear chain:
 
-The preprocessing script processes the entire dataset in under 5 minutes on a laptop equipped with an 8‑core CPU and 16 GB RAM.
+1. **Google Sheets** – the intake queue where I paste raw product URLs.
+2. **Make.com** – the automation glue that watches the sheet and moves data between apps.
+3. **OpenAI API** – the language model that rewrites descriptions and pulls out bullet points.
+4. **WordPress** – where the finished content publishes automatically.
 
-## Model Training
+I run this for about 50 products per week. The API costs roughly $12 per month. The Make.com plan is $9 per month. Total monthly overhead: under $25.
 
-I select a gradient‑boosted tree model from scikit‑learn because it balances accuracy and interpretability.
+## The five-step workflow
 
-1. **Parameter Tuning** – I employ `GridSearchCV` with 5‑fold cross‑validation. The grid includes:
-   - `max_depth`: [3, 5, 7]
-   - `learning_rate`: [0.01, 0.1, 0.2]
-   - `n_estimators`: [100, 200, 300]
-2. **Training Time** – On a single NVIDIA RTX 3080 GPU, the best configuration (max_depth = 5, learning_rate = 0.1, n_estimators = 200) finishes in about 30 minutes.
-3. **Performance** – The trained model achieves an 87 % accuracy on the validation set, with a precision of 0.89 and recall of 0.85.
+**Step 1: Trigger**
+A new row appears in the Google Sheet with a product URL and category. Make.com watches for that row and grabs the URL.
 
-All training runs are logged with MLflow, which records parameters, metrics, and the model artifact.
+**Step 2: Scrape and enrich**
+Make.com pulls the page title and meta description from the URL. If the page is blocked, the workflow pauses and flags the row in red so I can handle it manually.
 
-## Evaluation
+**Step 3: AI rewrite**
+The scraped text goes to the OpenAI API with a prompt I wrote once and saved as a template. It returns:
+- A 150-word benefit-focused description
+- Five short bullet points
+- An SEO title under 60 characters
 
-After training, I evaluate the model on a held‑out test set that was never seen during tuning. The test set mirrors the distribution of the validation set and contains 2,000 rows. The final metrics remain within 1–2 % of the validation scores, confirming that the workflow generalizes well.
+I instruct the model not to invent specs or prices. It follows that rule about 90% of the time.
 
-## Deployment
+**Step 4: Human checkpoint**
+The output lands in an Airtable base with a status field set to "Draft." I open it, scan for hallucinations, and flip the status to "Approved." This takes about 90 seconds per item.
 
-1. **Containerization** – I wrap the model and its inference code in a Docker container based on the `python:3.11-slim` image. The Dockerfile copies the serialized model (`model.pkl`) and a Flask API script.
-2. **Orchestration** – The container is deployed to AWS SageMaker, where I configure an endpoint with a default instance type (`ml.m5.large`). The endpoint handles up to 10 requests per second with latency under 200 ms.
-3. **Monitoring** – I set up CloudWatch alarms to track error rates and latency, ensuring the system remains reliable after deployment.
+**Step 5: Publish and distribute**
+Once approved, Make.com pushes the content to WordPress as a scheduled post. It also sends the affiliate link and title to my email newsletter draft in MailerLite, where I review the weekly batch before sending.
 
-## Limitation and Trade‑off
+## What it actually does
 
-The main limitation I’ve encountered is the need for substantial compute resources. Training the gradient‑boosted model on a GPU reduces iteration speed for smaller teams, creating a trade‑off between model performance and accessibility. Teams without GPU hardware must either accept longer training times or compromise on model complexity.
+Before this workflow, I published two reviews per week. Now I publish ten. My affiliate click-through rate did not magically double, but volume did. More indexed pages mean more long-tail search traffic, which means more passive clicks while I sleep.
 
----
+The system earns its keep when I am not working. A post published at 2 a.m. can still capture a buyer searching at 6 a.m.
 
-This article captures a concrete, repeatable AI workflow that can be stored as an emergency backup and published at any time without reference to specific dates or trends.
+## The honest trade-off
+
+The workflow is not set-and-forget. When a merchant changes their website structure, the scraper breaks and I get empty fields. I spend about 30 minutes per month fixing those breaks. If you hate troubleshooting APIs, this will frustrate you.
+
+## Why it lasts
+
+This is not built around a trending app or a loophole. It connects a spreadsheet, an API, and a publishing platform—tools that have existed for years and will continue to exist. The prompt matters more than the model, and the human checkpoint keeps quality from drifting.
+
+If you have a repetitive content task that follows the same logic every time, it can probably be turned into a workflow like this. Start with one sheet, one prompt, and one destination. Add the rest only after the first piece publishes without you.

@@ -82,11 +82,11 @@
   "last_commit": "eb22e4aef460a8d35ba1ae26093e0759a2478696",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Using Claude Projects to write and sell 50-page digital workbooks for Shopify st",
+    "topic": "Opus 5.6 refuses to engage in jokes about Anthropic or Dario",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -149,7 +149,8 @@
     "how-i-turned-a-single-ai-prompt-into-a-9-200-digital-product": 1798756686.7589934,
     "ai-curated-newsletters-that-monetize-telegraph-premium-exper": 1798757387.1231573,
     "building-a-300-mo-micro-saas-with-claude-code-and-zero-emplo": 1798760866.6766267,
-    "using-claude-projects-to-write-and-sell-50-page-digital-work": 1798761155.5454953
+    "using-claude-projects-to-write-and-sell-50-page-digital-work": 1798761155.5454953,
+    "opus-5-6-refuses-to-engage-in-jokes-about-anthropic-or-dario": 1798761427.786725
   },
   "warmup": {
     "last_run": "2026-12-31 22:52",
