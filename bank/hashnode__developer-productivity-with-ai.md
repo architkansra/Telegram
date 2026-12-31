@@ -1,132 +1,147 @@
 # Developer productivity with AI
 
-# How I Cut My Coding Time in Half Without Losing Code Quality
+# How I Cut My Coding Time in Half Using AI Tools (And Where It Still Falls Short)
 
-I used to spend four hours writing a feature that now takes ninety minutes. The difference isn't working faster—it's eliminating the blank-page problem and the repetitive boilerplate that eats most of a developer's day.
+I used to spend three hours writing a REST API endpoint with proper validation, error handling, and tests. Last week I did it in 45 minutes. The difference wasn't skill—it was changing how I work with AI.
 
-Here's exactly what changed in my workflow, the tools I actually pay for, and where this approach still falls short.
+Here's the workflow that actually works for me, the tools I pay for, and the honest truth about where this breaks down.
 
-## The Baseline: What I Was Doing Before
+## My Actual Setup
 
-Six months ago, a typical feature—say, a REST endpoint with validation, database migration, tests, and documentation—looked like this:
+**Primary:** Cursor (Pro, $20/month) with Claude 3.5 Sonnet as the default model  
+**Secondary:** GitHub Copilot in VS Code ($10/month) for inline completions  
+**Occasional:** ChatGPT Plus ($20/month) for architecture discussions and debugging weird errors
 
-- 45 minutes designing the data model and API contract
-- 60 minutes writing the handler, validation, and error handling
-- 30 minutes writing the migration and model
-- 45 minutes writing unit and integration tests
-- 20 minutes updating OpenAPI specs and README
-- 30 minutes fixing linting, formatting, and CI failures
+Total: $50/month. My employer reimburses this, but I'd pay it personally—the ROI is obvious.
 
-Total: ~3.5 hours for something that felt mechanical.
+## The Workflow That Works
 
-## What Changed: The Actual Tools
+### 1. Spec First, Code Second
 
-I don't use "AI" as a monolith. I use three specific tools for three specific jobs:
-
-### 1. Cursor (IDE) — $20/month
-Replaced VS Code entirely. The `Cmd+K` inline edit and `Cmd+L` chat are where 80% of my gains come from.
-
-**Concrete example:** I need a new endpoint `/api/v1/teams/:id/members` with pagination, role filtering, and proper authorization.
-
-Old way: Write the route, controller, service, DTO, validator, test factory, and pagination logic from memory and docs.
-
-New way: Highlight the existing `teams` controller, hit `Cmd+K`, type: "Add paginated members endpoint with role filter, reuse existing auth middleware, follow the same pattern as `/projects/:id/members`"
-
-Cursor writes the handler, adds the route, creates the DTO with class-validator decorators, and stubs the service method. I review, fix the authorization logic (it missed the org-level check), and move on.
-
-**Time saved:** ~55 minutes per endpoint.
-
-### 2. GitHub Copilot Chat (included with Copilot Business) — $19/user/month
-Better for "how do I do X in this codebase?" questions than generation.
-
-**Concrete example:** I need to add a composite index to a Prisma schema but can't remember the syntax for partial indexes with `where` clauses.
-
-Old way: Search Prisma docs, find example, adapt, test migration.
-
-New way: Ask in Copilot Chat: "Prisma composite partial index syntax for Postgres where status = 'active'"
-
-Get the exact syntax, apply, migration passes first try.
-
-**Time saved:** ~15 minutes per schema change.
-
-### 3. Claude 3.5 Sonnet (API via Cursor or web) — ~$50/month in API costs
-For architecture decisions, refactoring plans, and code review.
-
-**Concrete example:** I have a 400-line service class handling webhook processing, retry logic, and idempotency. It's becoming untestable.
-
-Old way: Spend two hours reading, planning extraction, writing interfaces, moving code, fixing tests.
-
-New way: Paste the file into Claude with: "This service violates SRP. Propose a refactoring extracting webhook verification, retry policy, and idempotency into separate classes. Keep the public API identical. Show the new class structure and wiring."
-
-Get a solid plan with code. Implement in 45 minutes instead of two hours.
-
-**Time saved:** ~75 minutes per major refactor.
-
-## The New Workflow: Step by Step
-
-### 1. Spec First (10 minutes)
-Write a markdown file: `specs/teams-members-endpoint.md`
+I stopped asking AI to "build me a user service." That produces garbage. Now I write a markdown spec file in the repo:
 
 ```markdown
-## Endpoint: GET /api/v1/teams/:id/members
+# UserService Spec
 
-### Auth
-- Requires valid JWT
-- User must be member of team's organization
-- Role: admin, owner, or member (view only)
+## Endpoints
+- POST /users - Create user (email, password, name)
+- GET /users/:id - Get user by ID
+- PATCH /users/:id - Update name/email
+- DELETE /users/:id - Soft delete
 
-### Query Params
-- page (default: 1)
-- limit (default: 20, max: 100)
-- role (optional: admin | member | owner)
+## Validation
+- Email: RFC 5322 regex, unique constraint
+- Password: min 12 chars, 1 uppercase, 1 number, 1 symbol
+- Name: 2-100 chars, no HTML tags
 
-### Response
-- 200: { data: Member[], meta: { page, limit, total, totalPages } }
-- 403: Not org member
-- 404: Team not found
+## Error Responses
+- 400: Validation errors (field-level)
+- 404: User not found
+- 409: Email already exists
+- 500: Database errors (logged, not exposed)
+
+## Tests Required
+- Happy path for each endpoint
+- Validation edge cases
+- Duplicate email
+- Not found scenarios
+- Auth middleware integration
 ```
 
-### 2. Generate Scaffold (5 minutes)
-In Cursor, create `src/modules/teams/controllers/teams-members.controller.ts` and hit `Cmd+K`: "Generate controller for GET /teams/:id/members per spec in specs/teams-members-endpoint.md. Use existing pagination helper, auth guard, and validation pipe."
+Then I prompt: "Implement this spec in `src/services/user.service.ts` using our existing Prisma schema and Zod validation patterns. Follow the error handling in `src/utils/errors.ts`. Write tests in `src/services/user.service.test.ts` using Vitest."
 
-### 3. Fill Business Logic (15 minutes)
-The generated code has TODO comments. I implement the actual query—this is where domain knowledge matters. AI can't know our specific authorization rules or database quirks.
+Result: 80% complete on first pass. I fix the other 20%.
 
-### 4. Generate Tests (10 minutes)
-Highlight the controller, `Cmd+K`: "Generate integration tests for this controller. Use existing test factories. Cover: auth failure, org membership check, pagination, role filter, empty result."
+### 2. Use `@` References Relentlessly
 
-### 5. Review and Fix (15 minutes)
-Run tests. Fix the inevitable issues:
-- AI used wrong factory method name
-- Missed a required header in test setup
-- Pagination meta shape doesn't match spec
+Cursor's `@` symbol lets me reference files, folders, docs, and git history. My prompts look like:
 
-### 6. Documentation (5 minutes)
-`Cmd+K` on controller: "Update OpenAPI decorators per spec. Add examples."
+> "Add rate limiting to the auth endpoints. Reference `@src/middleware/rateLimiter.ts` for the existing pattern and `@docs/architecture.md` for our middleware conventions."
 
-**New total: ~60 minutes.** Plus 30 minutes for the migration if schema changes.
+This prevents the AI from inventing new patterns that don't match the codebase.
 
-## Where This Breaks Down: The Honest Limitation
+### 3. One File at a Time
 
-**AI cannot maintain conceptual integrity across a codebase.**
+I never ask for multiple files in one prompt. Separate prompts for:
+- The service logic
+- The controller/routes
+- The validation schemas
+- The tests
+- The migration (if needed)
 
-Three times in the last month, I accepted AI-generated code that:
-1. Introduced a circular dependency between modules because it didn't see the full import graph
-2. Duplicated a validation rule that already existed in a shared pipe, creating a maintenance burden
-3. Used a deprecated pattern (class-validator on DTOs) instead of our new Zod-based approach because the training data was outdated
+Each prompt builds on the previous output. If something goes wrong, I know exactly where.
 
-Each time, I caught it in review—but only because I knew the codebase well. A junior developer would have merged technical debt.
+### 4. Test-Driven AI Development
 
-**The trade-off:** You move faster on implementation but must spend *more* attention on architecture review. The "senior developer tax" shifts from writing code to verifying the AI didn't silently rot your design.
+I write the test file first (or have AI write it from the spec), then ask for implementation that passes those tests. This forces the AI to match my exact interface expectations.
 
-## What I Won't Delegate
+```bash
+# My loop
+npm test src/services/user.service.test.ts -- --watch
+# Fix failures, rerun, repeat
+```
 
-- **Database migrations** — One wrong `down` script costs hours. I write these by hand.
-- **Authentication/authorization logic** — Security boundaries need human intent.
-- **Public API contracts** — Breaking changes propagate to mobile apps and partners.
-- **Performance-critical paths** — AI doesn't know your query plans or cache invalidation strategy.
+### 5. The "Explain This" Sanity Check
 
-## The Numbers After Three Months
+Before committing AI-generated code, I highlight it and press `Cmd+L` → "Explain this code to me like I'm a senior dev reviewing a PR." If I can't understand the explanation in 30 seconds, I rewrite it myself.
 
-| Metric | Before | After |
-|--------|
+## Concrete Time Savings
+
+| Task | Before AI | With AI | Notes |
+|------|-----------|---------|-------|
+| CRUD endpoint + tests | 2.5-3 hrs | 35-50 min | Spec writing takes 10 min |
+| Database migration | 45 min | 12 min | AI handles Prisma syntax |
+| Refactor legacy module | 4-6 hrs | 1.5-2 hrs | Still requires manual cleanup |
+| Debug obscure TypeScript error | 30-60 min | 5-15 min | Paste error + context |
+| Write documentation | 1-2 hrs | 20 min | AI drafts, I edit |
+
+These are my actual measured times over the last 20 tasks. Your numbers will differ.
+
+## Where It Still Fails Me
+
+**The limitation:** AI cannot maintain architectural consistency across a large codebase without constant supervision.
+
+I learned this the hard way. I asked Cursor to "add a new payment provider abstraction" across our billing module. It created beautiful code—clean interfaces, proper dependency injection, comprehensive tests. But it invented a new pattern that didn't match our existing provider pattern in `src/billing/providers/`. Two weeks later, another dev (me, tired) extended the wrong abstraction. We now have two competing patterns.
+
+The fix: I now maintain an `ARCHITECTURE.md` file with explicit patterns, and I `@` reference it in every prompt that touches structure. But I still catch drift weekly.
+
+**Other failures:**
+- Complex regex (AI hallucinates edge cases)
+- Performance optimization (suggests O(n²) solutions confidently)
+- Security-sensitive code (I write auth/crypto myself)
+- Legacy codebases without types (AI gets lost)
+
+## The Meta-Skill: Prompting as Specification
+
+The real productivity gain isn't "AI writes code." It's that I now write specifications instead of implementation details. The spec *is* the prompt. This forces clarity—I can't hand-wave requirements anymore.
+
+My spec template (saved as a snippet):
+
+```markdown
+## Task: [One sentence]
+
+## Context
+- Files to reference: @file1.ts @file2.ts
+- Patterns to follow: @docs/patterns.md#section
+- Constraints: [performance, security, compatibility]
+
+## Acceptance Criteria
+- [ ] Specific measurable outcome
+- [ ] Edge case handled
+- [ ] Tests pass
+
+## Out of Scope
+- [ ] What I'm explicitly NOT doing
+```
+
+## What I'd Tell My Past Self
+
+1. **Pay for the good models.** The difference between GPT-4o and Claude 3.5 Sonnet for code is real. Don't cheap out.
+2. **Invest in context.** `@` references, spec files, architecture docs—this is where the leverage lives.
+3. **Keep your hands on the keyboard.** If you go 20 minutes without typing, you're losing context.
+4. **Review like it's a junior's PR.** Because effectively, it is.
+5. **Track your actual time.** You'll optimize what you measure.
+
+---
+
+The tools will change. The models will improve
