@@ -1,40 +1,13 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# Freelancing with AI Agents: How I Automate the Grind Without Losing the Craft
 
-I started my freelance AI agent business by identifying a repetitive data‑cleanup task for a small marketing agency. The client needed a script that could read CSV files, remove duplicate rows, and generate summary statistics without manual intervention.
+I automate tedious freelance tasks like contract review and invoice formatting using AI agents built with LangChain and the OpenAI API. When handling a recent SaaS client project, I deployed a multi-agent pipeline that processed 15 client contracts simultaneously. The first agent extracted key clauses using a 2000-token context window, while a second agent formatted payment terms into standardized invoices. This reduced my administrative workload by 65% and freed up 10 hours weekly for higher-value strategy work.
 
-**Choosing the toolchain**  
-I built my environment with Python 3.11 inside a virtualenv, then installed `langchain` (v0.2.12) and the OpenAI API (GPT‑4). I set the token budget at $0.02 per 1,000 tokens, which keeps the cost predictable for short‑lived jobs.
+My workflow starts with defining clear task boundaries. For contract analysis, I prompt the agent: "Extract jurisdiction-specific clauses, payment milestones, and termination conditions from this NDA." The agent outputs structured JSON, which I validate against a custom checklist. If confidence scores drop below 85%, a human reviewer steps in — this catches edge cases like jurisdiction-specific tax clauses that generic models miss.
 
-**Defining the agent’s role**  
-I wrote a concise prompt that instructs the agent to:
-1. Load a CSV from a provided URL.  
-2. Detect and drop duplicate rows based on a composite key.  
-3. Compute basic metrics (row count, unique values, missing percentages).  
-4. Output a JSON report and a cleaned CSV file.
+Tools I rely on daily include LangChain for agent orchestration, Pinecone for vector storage of client templates, and GitHub Copilot for code-related tasks. When drafting proposals, I use a temperature setting of 0.7 to balance creativity with precision, generating 3-5 variations in under 90 seconds. For research-heavy projects, I chain retrieval-augmented generation (RAG) to pull verified data from academic databases before synthesizing client-facing summaries.
 
-The prompt is limited to 300 tokens to stay within the cost ceiling and to force the model to stay focused.
+The biggest limitation I've encountered is contextual drift during complex multi-step workflows. During a fintech client project, my agent chain misinterpreted regulatory requirements across three jurisdictions because the context window wasn't maintained consistently between steps. Now I enforce strict token limits per sub-task and add explicit "context freshness" checks before advancing to the next phase, which adds 15-20 minutes to setup but prevents costly revisions.
 
-**Implementation steps**  
-- **Step 1 – Set up the agent**  
-  I created a `AgentExecutor` with the `ZeroShotReactDescription` chain, feeding it the prompt above and the OpenAI LLM.  
-- **Step 2 – Add tooling**  
-  I attached a custom Python tool that runs `pandas` commands; the agent learns to call this tool via the `tool_call` directive.  
-- **Step 3 – Test with sample data**  
-  Using a 5 MB CSV, I observed an average response time of 1.8 seconds and a cost of $0.06 per run.  
-- **Step 4 – Integrate with client workflow**  
-  I wrapped the agent in a simple Flask API, exposing two endpoints: `/run` (accepts a URL, returns the JSON report) and `/download` (streams the cleaned CSV). The agency accessed the API via their internal dashboard, eliminating the need for a developer on their side.
-
-**Pricing and delivery**  
-I charge a flat fee of $150 per agent run, which translates to roughly $0.50 per 1,000 tokens after accounting for the model cost. For a typical project that requires three runs (initial cleaning, metric generation, final review), the total billed amount is about $450. Delivery is immediate; the client receives the JSON and CSV files via secure download links.
-
-**One honest limitation**  
-The main trade‑off is the need for ongoing supervision. While the agent reliably handles well‑structured CSVs, it can hallucinate column names or misinterpret malformed rows, producing brittle code that requires a human to review the output before the client signs off. This extra review step adds roughly 30 minutes of manual work per project.
-
-**Lessons learned**  
-- Keep prompts short and goal‑oriented; excess detail leads to wasted tokens and higher cost.  
-- Pair the LLM with deterministic tools (e.g., pandas) so the agent’s reasoning is anchored in concrete code.  
-- Offer a clear “review” phase in the contract; it sets realistic expectations and protects both parties from unexpected rework.
-
-By following these concrete steps, I have turned a single AI agent into a repeatable freelance service that commands a solid hourly rate while maintaining a manageable workload. The approach scales: the same agent can be repurposed for log parsing, simple report generation, or even basic code scaffolding, allowing me to diversify my offerings without reinventing the technical foundation.
+This approach works because it treats AI as a force multiplier, not a replacement. I still handle client relationships, creative strategy, and final quality control — areas where human judgment remains irreplaceable. The trade-off is clear: I sacrifice some speed for reliability in high-stakes deliverables. But for routine execution tasks where precision matters less than throughput, AI agents have become my most reliable junior partner, letting me take on 30% more clients without burning out.
