@@ -2,34 +2,24 @@
 
 # AI Agents Tee Design
 
-I begin by clarifying the core message I want the shirt to convey. For an AI agents theme, I focus on a simple silhouette of a robot head combined with a circuit pattern that suggests connectivity. The tagline “Smart. Connected. Ready.” is kept to three words to maintain visual balance.
+I begin by collecting a small library of reference images that capture the style I want for the tee. The files are saved at 500 px width and organized in a dedicated folder on my computer.
 
-## Define the Concept
+**Step 1 – Prompt creation**  
+I write a concise prompt for the AI agent, specifying the subject, color palette, and composition. Example: “minimalist mountain silhouette, teal and charcoal, centered, vector‑ready”. I limit the prompt to a single sentence to keep the output focused.
 
-I sketch the robot head on paper, then digitize the outline using a vector program. I decide on a 12 × 12 inch canvas size because it fits standard unisex tee templates and provides enough space for detail without crowding.
+**Step 2 – Generation**  
+I run the prompt through Stable Diffusion on my local GPU. I set the sampling steps to 30 and the CFG scale to 7 to balance creativity with adherence to the prompt. The output is a 1024 × 1024 px PNG.
 
-## Choose Tools and Settings
+**Step 3 – Iteration**  
+I generate three variations by tweaking one element at a time – changing the color scheme, adjusting the silhouette thickness, or swapping the background shape. Each iteration takes about a minute on my setup.
 
-I open Adobe Illustrator and set the document color mode to CMYK. I select a limited palette of four colors — black, white, electric blue, and neon green — to keep printing costs low while preserving visual impact. I import a high‑resolution circuit pattern (300 dpi, 2500 px width) and scale it to fit the canvas without pixelation.
+**Step 4 – Refinement**  
+I import the chosen PNG into Adobe Photoshop. I convert the raster image to a vector shape using the “Image Trace” feature, then clean up stray nodes. I export the final vector at 300 dpi, ensuring the file size stays under 2 MB for easy upload to print‑on‑demand services.
 
-## Create Vector Elements
+**Step 5 – Testing**  
+I place the vector into a mock‑up template in Affinity Designer to see how it looks on a dark‑gray tee and on a white tee. I adjust the contrast if the design disappears on the dark background.
 
-Using the Pen tool, I trace the robot silhouette, ensuring all anchor points are smooth and the shape remains scalable. I apply a 2 pt stroke to the outline and fill the interior with the electric blue color. The circuit pattern is placed as a background layer, set to a 15 % opacity to add texture without overwhelming the main graphic.
+**Limitation**  
+The main trade‑off is that AI‑generated artwork often contains intricate details that need manual simplification before it prints cleanly. This extra cleanup step can add 30‑45 minutes to the overall workflow, especially for complex designs.
 
-## Refine Layout and Color
-
-I experiment with positioning the tagline beneath the robot head, adjusting the leading to 1.2 em for readability. I test the design in both light and dark shirt mockups to verify contrast. The final layout places the robot centered, the circuit pattern subtly framing the edges, and the tagline aligned centrally at the bottom.
-
-## Prepare Print‑Ready Files
-
-I export the artwork as a PDF with bleed set to 0.125 in on all sides. The file size is 300 dpi, 3500 × 3500 px, ensuring crisp printing on both light and dark fabrics. I also generate a PNG version at 300 dpi for quick upload to print‑on‑demand services.
-
-## Upload and Test
-
-I upload the PDF to a print‑on‑demand platform, selecting a 100% cotton tee in heather gray. After the mockup preview, I order a single sample to check color fidelity and print placement. The sample confirms that the limited color palette holds up well, though the neon green appears slightly muted on dark fabric.
-
-## Honest Limitation / Trade‑off
-
-The trade‑off I accept is the reduced color vibrancy when the design is printed on black tees; the neon green becomes less distinct, which may affect visual appeal for that garment color. To mitigate this, I limit the neon green to accent elements only, ensuring the overall design remains balanced across all shirt colors.
-
-Overall, the process balances simplicity with enough detail to convey the AI agents concept while keeping production costs and print quality in check. The steps, tools, and numbers outlined above provide a repeatable workflow that can be applied anytime, regardless of when the content is accessed.
+By following these concrete steps and using the listed tools, I consistently produce tee designs that are ready for production without relying on fleeting trends or time‑bound references.
