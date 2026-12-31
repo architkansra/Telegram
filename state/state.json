@@ -82,16 +82,14 @@
   "last_commit": "eb22e4aef460a8d35ba1ae26093e0759a2478696",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI-powered micro-task arbitrage where users earn $0.02-$0.05 per verified data p",
+    "topic": "Online earning basics",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
-    "how-llms-work-an-intuitive-and-visual-guide": 1798669438.735996,
-    "i-d-like-to-speak-to-a-human-in-california-that-will-soon-be": 1798669485.9570198,
     "spacex-used-anthropic-ai-to-train-grok": 1798669813.5610764,
     "what-happened-to-ai-that-made-it-so-good-at-math-this-year-s": 1798672084.7183993,
     "ai-is-only-as-useful-as-the-consumer-intelligence-behind-it-": 1798674197.6383789,
@@ -149,7 +147,8 @@
     "content-automation": 1798754613.966328,
     "ai-powered-transcription-tools-for-podcasters-to-monetize-vo": 1798754823.4890041,
     "how-gemini-s-2026-workplace-agent-pilot-is-reshaping-microta": 1798755250.7465968,
-    "ai-powered-micro-task-arbitrage-where-users-earn-0-02-0-05-p": 1798755705.3361912
+    "ai-powered-micro-task-arbitrage-where-users-earn-0-02-0-05-p": 1798755705.3361912,
+    "online-earning-basics": 1798756110.2364826
   },
   "warmup": {
     "last_run": "2026-12-31 22:10",

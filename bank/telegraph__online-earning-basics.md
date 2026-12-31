@@ -1,51 +1,50 @@
 # Online earning basics
 
-# My Approach to Online Earning Basics
+# How I Built a Small Online Income Stream Without Quitting My Day Job
 
-I have built a modest online income by treating each stream as a separate micro‑business. Below is the exact framework I follow, with the tools, numbers, and steps that keep the process reliable.
+I started earning money online by selling a single spreadsheet template. I did not have a course, a following, or a laptop lifestyle. I had a $12 domain name, a free email account, and a weekend to figure out how payments worked.
 
-## 1. Define the skill set you will monetize  
-I focus on three core abilities that require minimal training:  
-- **Short‑form writing** – 300‑word articles for content farms.  
-- **Data entry** – spreadsheet work for small businesses.  
-- **Micro‑consulting** – answering quick questions on platforms like Fiverr.  
+The approach below is the exact one I used. It is not a get-rich-quick system. It is a way to turn one skill into repeatable income while keeping a full-time job.
 
-## 2. Choose the right platforms  
-I allocate my time across three vetted sites, each with a clear payout structure:
+## The model that worked for me
 
-| Platform | Typical Pay per Hour | Setup Requirement | Why I Use It |
-|----------|---------------------|-------------------|--------------|
-| Amazon Mechanical Turk | $0.10–$0.30 per task (average 2 min per task) | Email verification | High volume of short tasks |
-| Upwork | $15–$25 per hour (project‑based) | Identity verification, portfolio | Direct client interaction |
-| Swagbucks | $0.05–$0.15 per survey (average 15 min) | Email + PayPal link | Passive, low‑effort earnings |
+I sell digital products—checklists, templates, and short guides—through a one-page website. Customers pay with a credit card, the file delivers automatically, and I handle customer questions when they come in. My first product was a $17 budgeting spreadsheet. I sold three copies in the first month. Right now, I average between twelve and twenty sales per month at $27 per product. After accounting for the time I spend on support emails and occasional updates, my effective rate lands around $22 per hour.
 
-## 3. Create a tracking spreadsheet  
-I use Google Sheets with the following columns:  
+That is modest money, but it arrives without me trading every hour for a paycheck.
 
-- **Date** (auto‑filled)  
-- **Platform**  
-- **Task Type**  
-- **Hours Spent**  
-- **Earnings ($)**  
-- **Notes** (e.g., “high‑pay task”, “low‑pay task”)  
+## The tools I actually use
 
-The formula `=SUMIF(Platform, "Upwork", Earnings)` lets me see which source is most profitable. I review the sheet every Sunday to adjust my time allocation.
+- **Website:** WordPress with a free theme, or Carrd if you want something simpler
+- **Payments:** Stripe (connects directly to a bank account)
+- **Email list:** MailerLite (free tier works for up to 1,000 subscribers)
+- **Product creation:** Google Docs, exported as PDF
+- **Graphics:** Canva free version
+- **Tracking:** A simple Google Sheet with columns for date, product, amount, and source
 
-## 4. Set a realistic hourly target  
-My baseline goal is **$12 per effective hour**. I calculate this by dividing total weekly earnings by total hours logged. If a task pays less than $0.05 per minute, I skip it unless it contributes to building a portfolio (e.g., a high‑rating client on Upwork).
+Total monthly cost: under $15, mostly for the domain and email marketing once the free tier is outgrown.
 
-## 5. Execute the workflow  
+## Six steps to launch
 
-1. **Morning (1 hour)** – Scan new Mechanical Turk tasks, accept those with a pay rate above $0.15 per minute, and complete them in a batch.  
-2. **Midday (2 hours)** – Work on Upwork projects. I set a timer for 25‑minute intervals (Pomodoro) to maintain focus.  
-3. **Afternoon (30 minutes)** – Complete Swagbucks surveys while watching TV; I only accept surveys that pay at least $0.10 for 15 minutes.  
+**Step 1: Pick one problem you can solve in under thirty minutes.**  
+Do not build a course. Build one tool that saves someone time—an invoice tracker, a meal-planning template, a Notion dashboard for freelancers. If you cannot explain the value in one sentence, it is too complicated.
 
-## 6. Reinforce the habit  
-I keep my workspace tidy, use a dual‑monitor setup, and have a “no‑phone” rule during work blocks. This reduces context‑switching loss, which I estimate saves about **5 minutes per hour**.
+**Step 2: Create the asset.**  
+Open Google Docs. Build the thing. Export it as a PDF. Make a cover image in Canva. That is your product.
 
-## 7. Honest limitation / trade‑off  
-The biggest trade‑off is **income volatility**. While Upwork can deliver $200 in a single week, the same platform may yield only $30 the next week due to client availability. To mitigate this, I keep the low‑pay survey stream active, ensuring a baseline of $5–$10 per week regardless of project flow.
+**Step 3: Set up a one-page sales site.**  
+Write a headline that names the problem and the result. Add a short paragraph explaining what the buyer gets. Include one screenshot or preview image. Place a single buy button below it.
 
----
+**Step 4: Connect Stripe.**  
+Create a product in Stripe, copy the payment link, and paste it behind your button. When someone clicks, they enter card details and receive the download automatically.
 
-By following these concrete steps — defining skills, selecting proven platforms, tracking every minute, and maintaining a realistic hourly target — I achieve a stable, evergreen online earnings model that works whether the article is read tomorrow or months from now.
+**Step 5: Write a three-email follow-up sequence.**  
+Email one delivers the product. Email two asks how it is working. Email three offers a related product or a referral request. Most of my repeat sales come from this sequence, not from new traffic.
+
+**Step 6: Drive traffic from one channel only.**  
+Pick one place where your buyer already hangs out—Reddit, Pinterest, LinkedIn, or a niche forum. Answer one question per day with a link to your page in your profile or signature. Do not post on five platforms at once.
+
+## The honest limitation
+
+Income is lumpy. Some months I make $300; other months I make $60. There are no paid sick days, no employer tax withholding, and no guarantee that a product will sell at all. I treat it as a supplement, not a replacement for steady employment, and I set aside a percentage of every payout for taxes.
+
+If you are looking for money next week, this is not the path. If you can spend two weekends building one asset and then maintain it
