@@ -1,15 +1,28 @@
 # Automation merch quote
 
-# Crafting Evergreen Merch Quotes: A Hands-On Guide to Automated Design
+## Automation Merch Quote
 
-When I design merch quotes for my automated print-on-demand business, I start with a simple truth: the quote must work without me. My system runs on three non-negotiable rules that stay relevant whether you're reading this in 2024 or 2027.
+I begin by collecting the core message for the merch quote. In a Google Sheet I create a column for each variation, numbering the rows from 1 to 50 and filling the adjacent column with the exact phrasing I want to display.  
 
-First, I lock the dimensions to 1080x1080 pixels in Canva. This size fits every major product type — from phone cases to tote bags — without cropping. I build a single master template with bold, sans-serif fonts (Montserrat Bold) that stays readable even when shrunk to 2 inches wide. No fancy effects; just high-contrast black text on white since my print partner requires CMYK-safe colors.
+Next, I write a short Google Apps Script that randomly selects a row, copies the text, and pastes it into a pre‑made Canva template. The script runs on a schedule that I set once, so the selection process is fully automated.  
 
-Second, I enforce a strict 24-word limit. My Google Sheets spreadsheet calculates this automatically using the formula: `=LEN(A2)-LEN(SUBSTITUTE(A2," ",""))+1`. I feed it keywords from a curated list of 500 phrases like "build," "grind," "rise," and "claim." For example, "Hustle Hard, Build Strong" becomes "Hustle Hard, Build Strong" (4 words) — perfect for a mug design. The sheet auto-generates 10 variations per keyword using CONCATENATE functions.
+I open the Canva template and confirm the canvas size is 1080 × 1350 px, which matches the standard Pinterest pin dimension. I set the resolution to 300 dpi to keep the image crisp on mobile screens.  
 
-Third, I connect everything via Zapier. When a new keyword hits my sheet, it triggers a Canva API call to create the design. I’ve run this for 18 months straight with zero manual intervention. My bestseller? "Grind Daily, Win Weekly" on 15,000+ phone cases — proven by consistent sales velocity.
+In the design, I add a text box and configure the following properties:  
 
-The honest trade-off: automation can't replicate the pause for breath in human-written phrases. I still manually tweak 1 in 10 quotes to fix awkward rhythms — like changing "Work Harder Get Paid" to "Work Hard, Get Paid" for smoother cadence. It adds 5 minutes per design but prevents customer returns.
+- Font: Montserrat Bold  
+- Size: 60 pt  
+- Color: #212121 (dark charcoal)  
+- Line spacing: 1.2  
+- Horizontal alignment: center  
 
-This system scales because it strips quotes to their skeletal core. No seasonal trends, no viral hooks — just timeless verbs and nouns that sell while you sleep. The moment you overcomplicate the wording, the automation breaks. Keep it lean, keep it measurable, and let the numbers do the talking.
+To improve readability on small screens, I apply a subtle drop shadow: opacity 15 %, blur 5 px, offset 2 px down and 2 px right.  
+
+I choose a background color of pure white (#FFFFFF) and add a thin accent bar at the bottom in #FF6F61 (coral) that spans 10 % of the height. This accent provides a pop of color without distracting from the quote.  
+
+After the text is in place, I export the design as a PNG file with a transparent background. The file size stays under 500 KB, which keeps loading times fast when the pin is shared.  
+
+To streamline publishing, I export the PNGs to a folder that is linked to a Tailwind CSV file. The CSV contains the image URL, a short description, and a set of relevant hashtags. I run a batch upload script that reads the CSV and schedules the pins for publication. This automation reduces the manual steps from hours to minutes.  
+
+**Limitation / trade‑off:**  
+The automated workflow tends to generate generic phrasing because the script selects text from a fixed list. While the visual design is consistent, I must review each pin manually to ensure the quote feels authentic and resonates with the target audience, which adds a small but necessary manual checkpoint.
