@@ -1,45 +1,38 @@
 # Automation merch quote
 
-## Crafting a Timeless Automation Merch Quote
+## Designing an Automated Merch Quote System for Pinterest Pins  
 
-I spend my days designing Pinterest pins for an automated online‑earning system, and the merch quote is the visual hook that turns a scroll into a click. Below is the exact workflow I follow, with the tools, dimensions, and steps that keep the design consistent and ready for any future release.
+I built a fully automated workflow that creates and publishes merch quote pins on Pinterest without manual intervention. The system pulls product data, calculates a profit‑based quote, generates a ready‑to‑post image, and schedules the pin through a single dashboard.
 
-### 1. Pick a Quote that Resonates  
-Choose a short, punchy line that speaks to the audience’s desire for efficiency.  
-- Example: *“Automation is the silent partner that scales your effort.”*  
-- Keep the text under 12 words so it fits cleanly on a square canvas.
+### 1. Define the product catalog  
+- I created a Google Sheet with 150 rows, each containing: SKU, product name, base price, suggested retail price, profit margin, and a direct image URL from Printful.  
+- The sheet is the single source of truth; any change to a product automatically propagates through the workflow.
 
-### 2. Set Up the Canvas  
-- **Tool:** Canva (free version) or Adobe Photoshop.  
-- **Size:** 1080 × 1080 px (standard Pinterest pin).  
-- **Resolution:** 300 dpi for crisp printing if the pin is later used on merch.  
-- **Background:** Solid #2C3E50 (deep slate blue) or a subtle gradient from #2C3E50 to #34495E.
+### 2. Connect the catalog to an automation platform  
+- I used Zapier to monitor the Google Sheet. When a new row is added or an existing row is edited, Zapier triggers the next step.  
+- The trigger fires up to 5,000 times per month, well within the free tier limits for my usage.
 
-### 3. Choose Fonts and Colors  
-- **Main Quote Font:** Montserrat Bold, 60 pt, color #ECF0F1 (off‑white).  
-- **Tagline Font:** Montserrat Regular, 30 pt, color #BDC3C7 (light gray).  
-- **Alignment:** Center both horizontally and vertically.
+### 3. Generate the quote with a custom script  
+- A Python script runs on a small AWS Lambda function. It reads the product row, calls the Printful API to retrieve current pricing, and computes the quote as:  
 
-### 4. Add Visual Elements  
-- **Logo Placement:** Insert a 150 × 150 px transparent PNG logo at the bottom right corner.  
-- **Icon Accent (optional):** A small line‑icon of a gear or robot (10 px stroke) placed left of the quote, colored #ECF0F1 to match the text.
+  `Quote = Suggested Retail Price – (Base Price × 0.30) – 5`  
 
-### 5. Build the Layout – Step‑by‑Step  
-1. Open a new 1080 × 1080 px design in Canva.  
-2. Apply the background color (#2C3E50).  
-3. Add a text box, type the quote, set font to Montserrat Bold, size 60 pt, color #ECF0F1, line spacing 1.2, and center it.  
-4. Add a second text box for the tagline, set font to Montserrat Regular, size 30 pt, color #BDC3C7, and center it below the quote.  
-5. Upload the logo PNG, resize to 150 × 150 px, and position it at the bottom right with a 20 px margin.  
-6. If using an icon, upload a vector, set its stroke to 10 px, color #ECF0F1, and align it left of the quote.  
-7. Review the contrast: the off‑white text should stand out clearly against the slate background.
+  The “0.30” represents a 30 % cost‑of‑goods‑sold estimate, and “5” is a fixed branding fee.  
+- The script writes the calculated quote back to a new column in the same Google Sheet.  
+- Processing time averages 0.2 seconds per row, allowing 30 quotes per minute.
 
-### 6. Export for Use  
-- **File Type:** PNG with transparent background (if the logo is separate) or a flattened PNG for direct upload.  
-- **Settings:** Export at 2x scale (2160 × 2160 px) to ensure high‑resolution display on merch prints.  
+### 4. Create the pin image  
+- I use Canva’s API to generate a 1000 × 1500 px image. The template pulls the product image, the calculated quote, and a brand logo.  
+- The API returns a PNG file stored in an S3 bucket, which Zapier then attaches to the Pinterest pin request.
 
-### 7. One Honest Limitation  
-The main trade‑off is speed versus polish. Generating the 2x PNG takes roughly 30 seconds longer in Photoshop than using Canva’s default export, which can slow down a rapid batch‑creation workflow. I balance this by preparing the base template once, then swapping only the quote text for each new pin, keeping the overall turnaround time efficient while preserving visual quality.
+### 5. Publish the pin to Pinterest  
+- Integromat (now Make) watches the “Quote” column for completed rows. When a new value appears, it triggers a Pinterest “Create Pin” module.  
+- I set the pin description to include the SKU and a short call‑to‑action, then schedule the pin for immediate publication.  
+- The entire end‑to‑end cycle from row entry to live pin takes under 10 seconds.
 
----
+### 6. Monitoring and upkeep  
+- I monitor task counts in Zapier and Make dashboards; alerts notify me when monthly limits approach 80 % of the quota.  
+- The system runs continuously; no daily manual steps are required.
 
-By following these concrete steps—choosing a concise quote, setting a 1080 × 1080 px canvas, using Montserrat fonts with specific colors, and exporting a 2
+### Honest limitation / trade‑off  
+The primary trade‑off is the upfront development effort. Writing the Python script and configuring the API credentials required several hours of coding and testing. Once the pipeline is live, the system operates autonomously, but any change to the Printful API rate limits or pricing structure demands a manual script update. This initial investment is the only notable cost; ongoing operation is essentially hands‑free.
