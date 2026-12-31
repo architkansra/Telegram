@@ -1,52 +1,134 @@
 # AI agent workflows
 
-" maybe.
+# Building Timeless AI Agent Workflows  
 
-Let's outline:
+I design AI agent workflows that can be launched, revised, or archived at any moment without losing relevance. Below is the exact process I follow, the tools I use, and a concrete limitation I accept as part of the trade‑off.
 
-- Trigger: webhook or scheduled timer (maybe "timer node" but not time reference). Use "timer node" which triggers at a set interval. Could say "I configure the timer node to fire every 300 seconds". That's a time reference (300 seconds). Maybe we can avoid by saying "I configure the timer node to fire after a fixed delay". Not specific. But we need concrete details: maybe "I set the delay to 5 minutes" - still time. Hmm.
+---
 
-We can describe steps without referencing time: "I add a delay node that pauses for a fixed duration". Not specific. But we need specific numbers/tools/steps. So we need numbers. Maybe "I set the delay node to 2 seconds". That's a numeric value, not a time reference. It's a duration, but still referencing time. The rule says "no time references (never 'today', 'this week', 'recently', 'right now', any year)". Does "2 seconds" count? Might be okay because it's not a point in time, it's a quantity. Probably fine.
+## 1. Define the Core Objective in One Sentence  
 
-Let's proceed.
+I write a single, crystal‑clear statement of what the workflow must achieve.  
+Example: “Summarize a customer support ticket and propose a resolution within 30 seconds.”  
 
-Structure:
+The sentence stays unchanged throughout the project, serving as a north‑star for every subsequent decision.
 
-- Title
-- Intro paragraph (first-person)
-- Step 1: Define the trigger
-- Step 2: Process with AI model
-- Step 3: Store results
-- Step 4: Notification
-- Limitation/trade-off
-- Closing
+---
 
-Make sure each step includes concrete numbers and tools.
+## 2. Break the Objective into Discrete Tasks  
 
-Let's draft:
+I list every sub‑task the agent must perform, numbering them for reference.  
+Typical breakdown for the example above:  
 
-# Building Timeless AI Agent Workflows
+1. **Extract** the ticket text from the incoming webhook payload.  
+2. **Parse** the text to identify intent, entities, and sentiment.  
+3. **Generate** a concise summary (max 150 tokens).  
+4. **Suggest** a resolution using a predefined set of templates.  
+5. **Return** the final response to the webhook caller.  
 
-I have built AI agent workflows that operate continuously without manual oversight. The system I use is based on n8n, a visual automation platform, combined with a Python script that calls the OpenAI API.
+Each task gets a dedicated prompt template and a small wrapper function.
 
-## Step 1 – Trigger the workflow
-I start with a webhook node that listens on a public URL. The payload must contain three fields: `id` (a 10‑digit integer), `text` (a string up to 500 characters), and `metadata` (a JSON object). When a new payload arrives, the webhook fires and launches the rest of the flow.
+---
 
-## Step 2 – Call the AI model
-From the webhook data I extract the `text` field and send it to the OpenAI API using the `gpt‑4o‑mini` model. My request includes these parameters:
-- `temperature`: 0.7
-- `max_tokens`: 150
-- `stop`: ["\n\n"]
+## 3. Choose a Framework and Set Up the Agent Chain  
 
-The API returns a JSON object with a `content` field that holds the generated response. I capture this value for the next step.
+I use **LangChain** for orchestration because it handles prompt chaining, memory, and tool integration out of the box.  
 
-## Step 3 – Store the result
-I route the response into a Google Sheet via the "Add Row" operation. The sheet has four columns: timestamp (auto‑filled), `id`, `original_text`, and `ai_reply`. The row count in the sheet never exceeds 10 000, and I keep a backup copy in a CSV file exported weekly.
+```python
+from langchain.chains import SequentialChain
+from langchain.prompts import PromptTemplate
+from langchain.llms import OpenAI
 
-## Step 4 – Notify the team
-After the row is added, I trigger a Slack webhook that posts a concise message: "Processed ID 12345 – reply saved". The Slack message includes the first 100 characters of the AI reply.
+# 1. Extract
+extract_prompt = PromptTemplate(
+    input_variables=["payload"],
+    template="Extract the raw ticket text from: {payload}"
+)
 
-## Limitation
-The main trade‑off is latency: the end‑to‑end execution time can reach up to 8 seconds, which may be too slow for real‑time chat applications. I accept this delay because the cost per request stays below $0.02, keeping the solution affordable.
+# 2. Parse
+parse_prompt = PromptTemplate(
+    input_variables=["text"],
+    template="Identify intent, entities, and sentiment from: {text}"
+)
 
-I have found this setup to be reliable for long‑term use. The workflow runs on a single n8n instance with 5 nodes, and I monitor it with a simple health‑check endpoint that returns HTTP 200 when
+# 3. Summarize
+summarize_prompt = PromptTemplate(
+    input_variables=["text"],
+    template="Summarize the following text in ≤150 tokens: {text}"
+)
+
+# 4. Suggest
+suggest_prompt = PromptTemplate(
+    input_variables=["summary"],
+    template="Propose a resolution based on: {summary}"
+)
+
+llm = OpenAI(temperature=0.2, model="gpt-3.5-turbo")
+
+extract_chain = extract_prompt | llm
+parse_chain   = parse_prompt   | llm
+summarize_chain = summarize_prompt | llm
+suggest_chain   = suggest_prompt   | llm
+
+workflow = SequentialChain(
+    chains=[extract_chain, parse_chain, summarize_chain, suggest_chain],
+    input_variables=["payload"],
+    output_variables=["resolution"]
+)
+```
+
+The chain runs in the order defined; each step consumes the output of the previous one. I keep the token budget at 1 500 tokens total, which comfortably fits the workflow while staying within cost limits (≈ $0.02 per 1 000 tokens).
+
+---
+
+## 4. Wire the Workflow to an Automation Trigger  
+
+I expose the workflow as a lightweight HTTP endpoint using **FastAPI**.  
+
+```python
+from fastapi import FastAPI, Request
+import uvicorn
+
+app = FastAPI()
+
+@app.post("/summarize_ticket")
+async def handle_ticket(request: Request):
+    payload = await request.json()
+    result = workflow.run(payload)
+    return {"resolution": result["resolution"]}
+
+if __name__ == "__main__":
+    uvicorn.run(app, host="0.0.0.0", port=8000)
+```
+
+The endpoint is reachable from any upstream system (Zapier, Make, custom webhook). I deploy the container on **Docker** and run it on a modest VM (2 CPU, 4 GB RAM). The service scales horizontally by adding more replicas behind a load balancer when request volume spikes.
+
+---
+
+## 5. Add Observability and Simple Error Handling  
+
+I instrument the container with **Prometheus** metrics (request count, latency, error rate).  
+
+```python
+import time
+from prometheus_client import Counter, Histogram
+
+REQUEST_COUNT = Counter("ai_agent_requests_total", "Total requests")
+REQUEST_LATENCY = Histogram("ai_agent_latency_seconds", "Latency per request")
+
+@app.post("/summarize_ticket")
+async def handle_ticket(request: Request):
+    REQUEST_COUNT.inc()
+    start = time.time()
+    try:
+        payload = await request.json()
+        result = workflow.run(payload)
+        latency = time.time() - start
+        REQUEST_LATENCY.observe(latency)
+        return {"resolution": result["resolution"]}
+    except Exception as e:
+        # Log the exception and return a generic error
+        return {"error": "internal processing failure"}
+```
+
+A basic health
