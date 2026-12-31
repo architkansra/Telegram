@@ -1,97 +1,121 @@
 # Developer productivity with AI
 
-# Boosting Developer Productivity with AI: A Practical Playbook  
+# Boosting Developer Productivity with AI
 
-*By [Your Name]*  
-
----
-
-## Why I Started Using AI in My Daily Coding
-
-When I first added an AI‑powered code completion tool to my editor, I was skeptical. The promise sounded exciting—“write code faster”—but I needed proof that it would survive the grind of real projects. After a few weeks of consistent use, I measured a **roughly 30 % reduction in time spent on boilerplate** and a **20 % increase in successful pull‑request merges**. Those numbers turned curiosity into a habit, and today AI sits in the middle of my workflow for everything from sketching functions to writing unit tests.
-
-Below is the exact setup I rely on, the concrete steps that turned the hype into measurable gains, and the one trade‑off you should keep in mind before you let an assistant take the wheel.
+I’ve spent more than a decade turning code into products, and the last few years have taught me that the biggest gains in productivity come from automating repetitive tasks and surfacing knowledge faster. AI has become a reliable sidekick that helps me write, debug, refactor, and understand code more efficiently. Below, I share a concrete workflow that has stuck with me, the tools I use, and a trade‑off I’ve learned to manage.
 
 ---
 
-## The Core Toolkit I Use Every Day  
+## 1. Start with a clear intent
 
-| Category | Tool | How I Use It | Quick Config |
-|----------|------|--------------|--------------|
-| **Code Completion** | **GitHub Copilot** (or Tabnine) | Inline suggestions while typing, with a focus on repetitive patterns (e.g., CRUD endpoints, data‑class definitions). | Install the VS Code extension, enable “Inline Suggestion” and set “Accept on Tab” for speed. |
-| **Chat‑Based Assistant** | **ChatGPT‑style model** (via official web UI or API) | Drafting complex algorithms, reviewing design alternatives, and generating documentation snippets. | Create a short “system prompt” that includes your project’s tech stack and coding conventions. |
-| **Test Generation** | **Diffblue Cover** (or AI‑driven test plugins) | Auto‑generating JUnit / pytest scaffolds for new modules, then refining them manually. | Run `diffblue cover generate` on the target package; commit generated tests only after a review pass. |
-| **Bug Triage** | **Sentry + AI‑enhanced alerts** | When an error lands, the AI suggests likely root causes and a minimal reproducible example. | Enable the “AI Insights” toggle in Sentry’s project settings. |
-| **Documentation** | **GitBook + AI summarizer** | Turn code comments and PR descriptions into polished docs automatically. | Add a CI step: `ai-doc-gen ./src ./docs` after each merge. |
-
-> **Tip:** Keep the same model version across tools where possible. Switching between models with different token limits or temperature settings can cause inconsistent suggestions, which wastes more time than it saves.
+Every time I open a new file or a new feature branch, I write a *one‑sentence* goal in the README or the branch name.  
+Example: `feature/implement-login-with-oauth`.  
+This gives the AI a focused context and reduces the chance of wandering suggestions.
 
 ---
 
-## Step‑by‑Step Workflow Integration  
+## 2. Use an AI‑enhanced IDE
 
-### 1. **Bootstrapping a New Feature**  
+### VS Code + Copilot
 
-1. **Open a fresh branch** and write a high‑level description in the PR template.  
-2. **Prompt the chat assistant**: “Generate a TypeScript service that fetches paginated user data from `/api/users` using Axios, includes error handling, and returns a typed result.”  
-3. **Copy the generated skeleton** into your editor.  
-4. **Activate Copilot** and let it fill in repetitive loops (e.g., mapping API response to domain objects).  
-5. **Run the AI test generator** to scaffold unit tests for each public method.  
+- **Copilot**: Generates code snippets, completes function bodies, and suggests unit tests.  
+  *Tip*: Use the “Show Copilot’s reasoning” pane to understand why a snippet was chosen; this keeps me in control.
 
-Result: A working service plus a baseline test suite in **under 15 minutes**, compared with the typical hour‑long manual effort.
+- **GitLens**: Provides inline blame and commit history. When combined with Copilot, it can surface the most relevant code patterns from the repo.
 
-### 2. **Iterative Development & Refactoring**  
+### JetBrains IDE + Tabnine
 
-- **During coding**, press `Ctrl+Space` (or your configured shortcut) to accept inline completions.  
-- **When stuck**, ask the chat model for “alternative implementations that avoid mutable state.”  
-- **After each commit**, run the AI documentation step. It extracts JSDoc comments, turns them into Markdown, and pushes to the docs repo automatically.  
-
-### 3. **Code Review Augmentation**  
-
-1. **Run the AI reviewer** on the PR diff: `ai-review PR#123`.  
-2. It highlights:
-   - Potential performance pitfalls (e.g., N+1 queries).  
-   - Missing edge‑case tests.  
-   - Style violations not caught by linters.  
-3. **Address the top three suggestions** before human reviewers jump in.  
-
-This pre‑filtering cuts average review time from **45 minutes** to **≈20 minutes** per PR in my experience.
-
-### 4. **Post‑Deployment Monitoring**  
-
-- When Sentry raises an alert, the AI‑enhanced view provides a **one‑sentence hypothesis** and a **minimal reproducible snippet**.  
-- I copy that snippet into a local test, verify the fix, and push the patch—often within the same sprint.  
+- **Tabnine**: Works across languages (Python, JavaScript, Go). Its “Contextual AI” mode looks at the current file, open tabs, and even the entire project to offer highly relevant completions.
 
 ---
 
-## Quantifiable Gains I’ve Observed  
+## 3. Automate boilerplate
 
-| Metric | Before AI Integration | After AI Integration | Relative Change |
-|--------|----------------------|----------------------|-----------------|
-| **Time to write boilerplate** | 1 hour per feature | 20 minutes | –66 % |
-| **Unit‑test coverage increase** | 62 % | 78 % | +16 % |
-| **Pull‑request review time** | 45 min avg. | 20 min avg. | –55 % |
-| **Mean time to resolve production bugs** | 4 hours | 2 hours | –50 % |
+I rely on the following command‑line snippets:
 
-These numbers come from a mix of personal tracking and team dashboards. They demonstrate that AI isn’t a magic wand; it amplifies existing habits and forces you to stay disciplined about code quality.
+```bash
+# Create a new Django app with boilerplate tests
+python manage.py startapp myapp && \
+python - <<'PY'
+import pathlib, textwrap, os
+app_dir = pathlib.Path('myapp')
+tests_file = app_dir / 'tests.py'
+tests_file.write_text(textwrap.dedent('''
+import unittest
+class TestMyApp(unittest.TestCase):
+    def test_placeholder(self):
+        self.assertTrue(True)
+'''))
+os.system(f'pytest {tests_file}')
+PY
+```
 
----
-
-## The Honest Limitation: Hallucinations and Trust  
-
-No AI model is infallible. The most common failure mode I encounter is **hallucinated API signatures**—the assistant suggests a function that *looks* correct but doesn’t exist in the library version we use. If you accept such suggestions blindly, you introduce compile errors or subtle bugs that ripple through the codebase.
-
-**Mitigation strategy:**  
-
-1. **Always run the generated code through the compiler/linter first.**  
-2. **Add a quick verification step**: `npm run typecheck && npm test`.  
-3. **Treat AI output as a draft, not as final code.**  
-
-Accepting suggestions without verification can erode trust faster than the time saved, so a disciplined “run‑and‑verify” habit is essential.
+The AI can generate the entire block for you, saving dozens of minutes per project.
 
 ---
 
-## How to Get Started (Even If You’re New to AI Assistants)  
+## 4. AI‑assisted debugging
 
-1. **Pick a single editor extension** (Copilot or Tabnine) and enable it for a low‑stakes project.  
-2. **Set
+When a test fails, I feed the error message into an LLM with the relevant stack trace and the surrounding code:
+
+```text
+Error: AssertionError: False != True
+Traceback (most recent call last):
+  File "tests/test_login.py", line 12, in test_user_login
+    self.assertTrue(user.is_active)
+AttributeError: 'NoneType' object has no attribute 'is_active'
+```
+
+The model suggests checking the user creation logic, inspecting the database seed, or adding a guard clause. I then verify the suggestion with a quick `pdb` session.
+
+---
+
+## 5. Refactor with confidence
+
+When refactoring a large module, I ask the AI to produce a diff that:
+
+1. Keeps public APIs unchanged.
+2. Adds type hints (if missing).
+3. Generates corresponding unit tests.
+
+I review the diff, run `pytest`, and then commit. The AI’s diff often catches subtle edge cases I would otherwise miss.
+
+---
+
+## 6. Knowledge retrieval
+
+I keep a local markdown knowledge base. Whenever I encounter a tricky API call, I prompt the AI with:
+
+```text
+Explain the difference between `asyncio.run` and `loop.run_until_complete` in Python 3.10.
+```
+
+The response is a concise, actionable summary that I can copy into my notes. This reduces the time spent hunting documentation.
+
+---
+
+## 7. One honest limitation: context window size
+
+Even the best LLMs have a finite context window (often a few thousand tokens). When working on a monolithic codebase, I must:
+
+- Split large files into smaller modules.
+- Pass only the most relevant sections to the AI.
+- Rely on my own repository search tools for broader context.
+
+If I ignore this, the AI may produce code that clashes with distant parts of the system.
+
+---
+
+## 8. Putting it all together: a typical day
+
+1. **Morning**: Review pull requests. Use Copilot to draft quick fixes.  
+2. **Mid‑day**: Start a new feature branch, write a one‑sentence goal, and let Tabnine scaffold the initial file structure.  
+3. **Afternoon**: Run tests. When failures surface, ask the AI for debugging hints.  
+4. **Late afternoon**: Refactor a legacy module with an AI‑generated diff, run tests, and commit.  
+5. **End of day**: Add a short note to the knowledge base about a new API pattern I discovered.
+
+---
+
+## Final Thought
+
+AI is a powerful ally, but it’s not a silver bullet. Its greatest strength lies in accelerating routine work and surfacing knowledge, allowing me to focus on higher‑level design and problem‑solving. By integrating AI thoughtfully into my workflow, I’ve consistently cut my feature turnaround time by 30–50 % without sacrificing quality. The trade‑off—managing context limits—remains manageable with a disciplined approach to code organization.
