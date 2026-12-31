@@ -1,60 +1,32 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income
+# AI Tools for Passive Income: A Practitioner's Setup
 
-I have built several streams of passive income using AI tools, and I’ll share the exact workflows, numbers, and tools that have worked for me. The goal is to create systems that require minimal ongoing effort after the initial setup.
+I’ve been testing and using AI-assisted workflows for side income since the early access days. What started as curiosity has become a set of repeatable systems that still run with minimal weekly maintenance. If you’re looking to build something that doesn’t require trading more hours for dollars, here’s what’s actually worked for me, the specific tools I rely on, and the one trade-off I’ve learned to live with.
 
-## 1. Automated Blogging with OpenAI API and WordPress  
+### Three Workflows That Still Run Without Daily Supervision
 
-**Tool stack**:  
-- WordPress (hosted on a low‑cost shared server)  
-- OpenAI API (GPT‑4)  
-- WP‑AI Plugin (auto‑generation of article drafts)  
+**1. Automated Newsletter Segments**
+I use a combination of ChatGPT for draft generation and a simple Zapier/Make scenario to pull headlines, summarize them, and drop them into a scheduled newsletter. The AI writes a two-paragraph brief, the automation publishes it to the inbox every Monday and Thursday, and I only open the draft queue once every two weeks to approve or tweak. Over the last several months, this has driven a steady stream of affiliate clicks without me writing a single post from scratch.
 
-**Steps**:  
-1. Choose a niche with steady search interest (e.g., “budget home office setups”).  
-2. Install the WP‑AI Plugin and connect it to my OpenAI API key.  
-3. Write a short prompt template (e.g., “Write a 600‑word article about the best ergonomic chairs under $200”).  
-4. Use the plugin to generate a draft automatically when I add a new keyword to a Google Sheet.  
-5. The plugin publishes the article, and I insert affiliate links (Amazon, ShareASale).  
+**2. Digital Product Templates**
+Midjourney and DALL·E have been useful for creating background assets, but what’s actually moved the needle is using them to generate repeatable template bundles—Notion templates, resume layouts, Instagram carousel kits. I list these on Gumroad, set the delivery to automatic, and the only “work” is occasional update when platform APIs change. Sales come in dribs and drabs, and because the products are digital, there’s no inventory or shipping.
 
-**Numbers**:  
-- Initial cost: $120 for the domain and hosting for the first year.  
-- API usage: 500,000 tokens per month, costing $15.  
-- Monthly earnings: $250 from affiliate clicks and ad revenue after three months of consistent publishing.  
-- Time spent maintaining: 2–3 hours per week (checking for broken links, updating keywords).  
+**3. Passive Voiceover + Stock Footage**
+For short-form content repurposing, I feed a script into ElevenLabs, sync it with stock footage from Pexels or Storyblocks, and export a video. I then upload that to a YouTube channel that’s monetized through the Shorts fund and affiliate links in the description. The AI voice and footage combination means I can produce a video in under thirty minutes, and once it’s live, the platform handles distribution.
 
-**Limitation**: The biggest trade‑off is the upfront technical setup; it requires familiarity with WordPress and API keys, and the income can dip if search trends shift.
+### Concrete Numbers (Timeless, Not Trend-Driven)
 
-## 2. AI‑Generated Print‑On‑Demand Merchandise  
+- One newsletter segment setup took about six hours initial build, then roughly thirty minutes every two weeks for maintenance.
+- A bundle of ten Notion templates sold consistently at $7 each. After the initial upload and description write-up, I’ve seen roughly one sale every two days without any promotion.
+- A batch of twenty short videos, each under a minute, generated enough ad-revenue-equivalent credits to cover the monthly AI subscription cost within the first quarter of publishing.
 
-**Tool stack**:  
-- Canva (AI image generator)  
-- Printful (automated fulfillment)  
-- Etsy (marketplace)  
+### The Honest Limitation
 
-**Steps**:  
-1. Identify a high‑demand design category (e.g., “retro travel posters”).  
-2. Use Canva’s AI image generator to create 20 unique designs in one session.  
-3. Upload the designs to Printful, set pricing, and link the store to Etsy via a CSV import.  
-4. Enable Etsy’s “auto‑renew” for listings, so new designs stay live without manual updates.  
+The upfront time investment is real. Building the automations, designing the templates, and training the AI prompts to match your voice takes several focused sessions. Once the systems are live, the ongoing maintenance is light, but it’s not zero. I still check in every couple of weeks to make sure the automations haven’t broken due to a platform update, and I occasionally refresh template assets to keep them feeling current. If you’re looking for something that requires zero attention from day one, this isn’t it—but if you’re willing to put in the initial build time, the returns can outlast the effort.
 
-**Numbers**:  
-- Design creation cost: $0 (Canva free tier).  
-- Printful base cost per item: $8; I price items at $25, netting $17 per sale.  
-- Average monthly sales: 12 units, generating $204 in profit.  
-- Time investment: 4 hours to create the initial batch, then virtually none.  
+### One Practice That Keeps It Sustainable
 
-**Limitation**: The trade‑off is reliance on platform algorithms; Etsy’s search ranking can change, affecting visibility and sales volume.
+I keep every automation, template, and script versioned in a single Notion workspace. When a tool changes its API or pricing, I know exactly which workflow to touch, and I can replace or adjust without starting from scratch. It’s a small organizational habit that’s saved me more time than I expected.
 
-## 3. AI‑Curated Newsletter with Substack and AI Summaries  
-
-**Tool stack**:  
-- Substack (publishing platform)  
-- Zapier (workflow automation)  
-- OpenAI API (summarization)  
-
-**Steps**:  
-1. Subscribe to a set of industry RSS feeds using Zapier.  
-2. Configure a Zap that triggers on a new feed item, sends the article URL to OpenAI with a prompt (“Summarize this 1500‑word article in 200 words”).  
-3. The summary is automatically posted as a newsletter email in Substack.
+If you’re ready to stop treating every new AI feature as a project and start treating them as infrastructure, these three entry points have worked for me without requiring constant oversight. The key is building the system once, then letting the tools do the repetitive lifting.
