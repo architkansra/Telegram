@@ -1,36 +1,39 @@
 # AI agents tee design
 
-# AI Agents Tee Design
+# AI Agent T‑Shirt Design: A Practical Guide
 
-## Concept Development  
-I begin by defining the core visual of an AI agent. I favor a minimalist robot silhouette combined with flowing neural‑network lines that suggest connectivity. I gather reference images from open‑source vector libraries and sketch rough thumbnails on paper, then refine the composition in Procreate using a 2000 × 2000 px canvas. The goal is a balanced silhouette that remains recognizable at small sizes.
+I design AI‑generated tee graphics for an automated online‑earning system, and I follow a repeatable workflow that balances speed and quality.
 
-## Vector Creation  
-I import the refined sketch into Adobe Illustrator and set the artboard to 12 in × 12 in at 300 dpi, which matches the standard print resolution for DTG and screen‑printing processes. Using the Pen tool, I trace the robot outline and the network lines, converting each element to a separate layer. I apply the Shape Builder tool to merge overlapping paths, ensuring clean, editable vectors. The final illustration contains 5 distinct shapes, each assigned a spot color.
+## 1. Define the visual concept  
+I start with a short, concrete description of the motif. For example: “a stylized robot holding a coffee cup, flat‑design illustration, centered composition, no background.”
 
-## Color Palette  
-I select a limited palette of five Pantone colors to keep production costs low and maintain visual impact:  
-- Pantone 286 C (deep blue) for the robot body  
-- Pantone 354 C (emerald green) for accent lines  
-- Pantone 1655 C (vivid orange) for highlight nodes  
-- Pantone 485 C (royal purple) for background fill  
-- Pantone 7401 C (warm gray) for text  
+## 2. Write the prompt for the image generator  
+I craft a prompt that includes style, detail level, and technical constraints. A typical prompt looks like this:  
 
-I lock the color swatches in the Illustrator file to avoid accidental changes during export.
+```
+minimalist vector illustration of a robot sipping coffee, flat design, two‑tone color palette, high contrast, centered, no background, 3000×3000 pixels, 300 DPI
+```  
 
-## Typography  
-For the tagline, I choose Montserrat Bold, a sans‑serif font that reads well on fabric. I set the text height to 2 inches (approximately 72 pt) and align it centrally beneath the graphic. The kerning is tightened to 10 % to create a compact, modern look. I convert the text to outlines before exporting to preserve font fidelity on printers that may not have the Montserrat license.
+I add platform‑specific parameters when using Midjourney: `--ar 1:1 --v 5 --q 2`. When using Stable Diffusion, I set the sampler to Euler a, steps to 30, and CFG scale to 7.
 
-## Layout and Safe Zone  
-I keep a 0.5 in safe zone around the perimeter of the artboard. All critical elements — robot silhouette, network lines, and tagline — are positioned at least 0.5 in from the edge to prevent trimming errors. The overall composition fits within a 10 in × 10 in printable area, allowing a 1‑in margin for branding or size variations.
+## 3. Generate the image  
+I run the prompt in the chosen tool, review the four variations, and select the one that best matches the concept. The generator typically produces a 1024×1024 base, which I upscale to the target 3000×3000 size using the tool’s built‑in upscaler.
 
-## Export Settings  
-I export two files for different workflows:  
-- **Print‑ready PDF**: includes 0.125 in bleed on all sides, 300 dpi, CMYK color mode, and all layers flattened.  
-- **Mockup PNG**: 300 dpi, RGB, transparent background, sized at 4000 × 4000 px for high‑resolution digital presentations.
+## 4. Refine in Photoshop  
+I open the upscaled PNG in Photoshop. I perform the following edits:  
 
-## One Honest Limitation  
-Complex gradients and fine detail in the neural‑network lines can become muddy when printed on direct‑to‑garment (DTG) machines. To preserve clarity, I simplify the line work to solid strokes no thinner than 0.5 pt. This trade‑off reduces visual intricacy but ensures the design reproduces cleanly on most fabric printers.
+- Remove any stray pixels or artifacts with the eraser tool.  
+- Adjust contrast and brightness using Levels (input levels 0, 1.0, 255).  
+- Ensure the file has a transparent background (Layer → Delete → Transparent).  
 
-## Final Thoughts  
-The process yields a scalable, print‑ready tee design that balances artistic expression with production practicality. By sticking to a limited color count, precise vector paths, and a clear safe zone, the artwork remains versatile across different printing methods while retaining the futuristic vibe of AI agents.
+## 5. Resize to print specifications  
+The print‑on‑demand service requires a minimum of 300 DPI for a 12×12‑inch design. I confirm the dimensions are 3000×3000 pixels, which meets the 300 DPI requirement. I export the final file as PNG with the sRGB color profile.
+
+## 6. Upload and configure the product  
+I upload the PNG to the e‑commerce backend, select “t‑shirt” as the product type, and fill in the title and description using the same keyword focus as the visual. The system automatically generates the mockup using the transparent PNG.
+
+## 7. Monitor performance  
+I track conversion metrics (click‑through rate, sales) to see which designs resonate with the audience. The data guides future prompt tweaks.
+
+## Honest limitation / trade‑off  
+The main trade‑off is between generation speed and visual fidelity. Faster, lower‑quality outputs save time but often require more manual cleanup, reducing overall efficiency. I balance this by setting a modest CFG scale and using the upscaler only when the base image is already close to the desired look. This approach keeps the turnaround quick while maintaining a clean, print‑ready file.
