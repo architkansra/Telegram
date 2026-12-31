@@ -1,64 +1,42 @@
 # AI agents tee design
 
-# AI Agent T-Shirt Designs I Actually Reprint
+# AI Agents Tee Design
 
-I keep a folder of 47 AI-agent shirt concepts, and only 9 of them earned a second print run. The difference was rarely the joke. It was whether the design survived three tests: a 2-inch thumbnail, a wash cycle, and a buyer who does not write code.
+I begin by selecting a clear concept that reflects the core function of an AI agent—logic, connection, and purpose. My go‑to reference is a simple geometric composition: a central circle representing the AI core, surrounded by three interlocking shapes that suggest data flow and decision pathways.
 
-## What “AI agent” should mean on fabric
+**Canvas setup**  
+I work on a 1080 × 1080 px square canvas at 300 dpi in Adobe Photoshop. This resolution provides enough detail for crisp printing on a standard 12 × 12 in tee while keeping file sizes manageable for quick iteration.
 
-I design an agent as a character with a job, a tool, and a failure mode. A robot face alone reads like generic tech merch. A loop reads like a story.
+**Sketching phase**  
+Using the pencil tool set to a 5 px brush, I block out the basic shapes on a layer named “Sketch”. I keep the sketch loose, focusing on proportion rather than detail. Typical proportions I aim for are a 60 % diameter circle for the core and 40 % width for the surrounding shapes.
 
-My best-performing shirts show a simple cycle:
+**Vector refinement**  
+After the sketch, I import the raster file into Adobe Illustrator. I trace the outlines with the Pen tool, creating vector paths on a layer called “Vector”. Vector artwork ensures sharp edges at any print size and allows easy color swaps later.
 
-1. Observe
-2. Decide
-3. Act
-4. Check
+**Color palette**  
+I apply a limited palette that balances visual impact with brand consistency:  
+- Background: #1A1A1A (dark charcoal)  
+- Core circle: #00B4D8 (vivid cyan)  
+- Connecting shapes: #FF6F61 (coral) and #F5A623 (amber)  
 
-I draw that as a small arrow loop, a checklist, a magnifying glass, a wrench, or a tiny “retry” badge. The agent is implied by the behavior, not by a humanoid robot.
+These colors reproduce well on both light and dark fabric blends.
 
-## My five-step method
+**Detail addition**  
+On a new layer titled “Details”, I add subtle line work using a 2 px brush to suggest circuitry patterns inside the core circle. I keep these lines thin to avoid visual clutter when printed on textured fabric.
 
-### 1. Choose one behavior, not a brand
+**Export settings**  
+Finally, I export two files:  
+1. PNG (transparent background, 300 dpi) for direct upload to the POD platform.  
+2. SVG (vector) for scaling without loss, stored in a folder named “Export”.  
 
-I avoid logos, model names, and platform references. I choose one behavior: planning, routing, summarizing, debugging, monitoring, or escalating. One behavior keeps the artwork focused and keeps the design from aging around a specific product name.
+**Workflow steps summary**  
+1. Define concept and reference geometry.  
+2. Set up 1080 × 1080 px, 300 dpi canvas in Photoshop.  
+3. Sketch rough shapes on a “Sketch” layer.  
+4. Trace to vector paths in Illustrator on a “Vector” layer.  
+5. Apply a limited, brand‑aligned color palette.  
+6. Add fine detail on a “Details” layer.  
+7. Export PNG (transparent) and SVG for printing.
 
-I write the behavior on a sticky note before sketching. If I cannot describe it in four words, the concept is too crowded.
-
-### 2. Sketch three thumbnails at 2 x 3 inches
-
-I draw at the size a phone shopper will actually see. Three thumbnails force me to choose the clearest silhouette. If the concept needs explanation at that size, I cut details.
-
-My rule: one main icon, one supporting icon, and one short phrase. Anything more becomes noise.
-
-### 3. Limit the palette to four colors
-
-For dark shirts, I use off-white, charcoal, one accent, and one highlight. For light shirts, I use charcoal, warm gray, one accent, and one muted secondary color.
-
-I keep accent colors functional. Teal suggests monitoring. Amber suggests warning or retry. Deep blue suggests planning. I do not use more than one bright accent because it turns the shirt into a poster.
-
-### 4. Vectorize with real print constraints
-
-I build final art in Illustrator and keep stroke weights at 1 pt minimum at full size. Text stays above 14 pt equivalent, and I convert small labels to icons when possible. I export at 300 dpi for the print file and keep a separate low-resolution mockup for listing images.
-
-Before uploading, I print the design on plain paper at 100% scale and tape it to a shirt. That catches scale mistakes faster than any screen preview.
-
-### 5. Mock up on three fabric weights
-
-I test the same design on a lightweight tee, a midweight tee, and a heavyweight tee. Heavyweight fabric makes small details disappear; lightweight fabric can make thin ink areas look patchy. If the design only works on one weight, I either simplify it or reserve it for that weight.
-
-## Typography rules I do not break
-
-- Keep phrases to five words or fewer.
-- Avoid sarcasm that needs context.
-- Use sentence case for human warmth.
-- Use all caps only for labels like “RETRY,” “LOG,” or “ROUTE.”
-- Leave breathing room around the neck and sleeve.
-
-A shirt that needs a paragraph is a poster, not apparel.
-
-## The honest trade-off
-
-Highly specific agent jokes feel clever to insiders, but they shrink the audience. A shirt about “tool-calling loops” may delight builders and confuse everyone else. Broad agent imagery sells more units but can feel less original.
-
-I split my catalog 70/30: 70% readable, general agent behavior; 30% niche technical humor. The niche shirts cost me reach, but they create the strongest repeat buyers. That trade-off is the part I would not automate away.
+**Limitation / trade‑off**  
+The high‑resolution raster files (300 dpi) increase the overall file size, which can slow down upload times on slower internet connections and may require additional compression steps before reaching the POD service. Balancing image quality with file weight is an ongoing compromise in my process.
