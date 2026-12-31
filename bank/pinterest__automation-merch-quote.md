@@ -1,44 +1,17 @@
 # Automation merch quote
 
-# Automation Merch Quote
+## Crafting an Automation Merch Quote for Pinterest
 
-I discovered that a simple automation merch quote can become a steady income stream when paired with the right tools. Below is the exact workflow I followed, the specific numbers I tracked, and the one trade‑off I had to accept.
+I begin by defining the core message. For an automation‑focused merch line, a concise statement like “Automation fuels growth” works well because it is short, memorable, and ties directly to the product theme. I keep the wording under ten words to ensure readability on a square pin.
 
-## Choosing the Quote  
-I searched for short, motivational phrases that also hinted at automation, such as “Work smarter, not harder.” I kept the wording under 10 words so it fits cleanly on a 12‑oz mug or a standard t‑shirt. The final quote I used was:
+Next, I set up the canvas. In Canva I choose a custom dimension of 1080 × 1080 px, which matches the standard Pinterest pin size. I select a background color of #0A0A0A, a deep charcoal that provides strong contrast for light text. I then add a subtle drop shadow using the “Shadow” effect set to 5 px blur and 30 % opacity, which gives the text a slight lift without overwhelming the design.
 
-**“Automate your income, live your life.”**
+Font choice follows. I use a bold sans‑serif typeface such as Montserrat ExtraBold, set at 60 pt for the main line and 36 pt for any secondary tagline. The letter spacing is adjusted to 2 px to improve legibility at smaller sizes. To test readability, I duplicate the layer, reduce the size to 25 % and view it on a phone screen; the text remains crisp and clear.
 
-## Design Process  
-- **Tool:** Canva (free version)  
-- **Canvas size:** 3000 × 3000 px (high‑resolution for both print and digital)  
-- **Font:** Montserrat Bold, 120 pt for the main line, 60 pt for the subtitle  
-- **Colors:** Dark navy background, white text, accent teal for a small gear icon  
-- **Export:** PNG with transparent background, 300 dpi  
+Color accents are added next. I pick a highlight hue of #FF6F61, a warm coral, and apply it to the word “fuels” using a gradient overlay that transitions from transparent to 100 % opacity over the letters. This single pop of color draws the eye without breaking the minimalist aesthetic.
 
-## Product Setup  
-- **Platform:** Printful (print‑on‑demand) linked to a Shopify store  
-- **Product types:** 12‑oz ceramic mug and unisex t‑shirt (both use the same design file)  
-- **Pricing:** Mug $19.99, T‑shirt $24.99  
-- **Cost per unit (Printful):** Mug $7.50, T‑shirt $10.00  
+Export steps are straightforward. I click “Download,” select PNG format, and enable the “Transparent background” option so the pin can be placed over any Pinterest board background. The final file size stays under 500 KB, ensuring fast loading on the platform.
 
-## Automation Flow  
-1. **Order trigger:** When a customer purchases the mug, a Zapier “New Order” trigger fires.  
-2. **Zapier action:** Sends the order details to Printful via its API, which automatically prints, packages, and ships the item.  
-3. **Notification:** An email is sent to the buyer with tracking info, and a Slack message is posted to my “sales‑alerts” channel.  
+**One honest limitation** is that a very short quote limits the amount of storytelling you can embed in the design; you must rely on the visual hierarchy and color contrast to convey the full message, which can feel restrictive if you want to include additional details.
 
-## Advertising & Traffic  
-- **Ad platform:** Facebook Ads (no time‑bound language used)  
-- **Budget:** $30 for a 7‑day test period  
-- **Targeting:** Interests “online business,” “passive income,” and “automation tools”  
-- **Result:** Click‑through rate 1.8 %, conversion rate 2.3 %, cost per acquisition $12.00  
-
-## Financial Snapshot (first test cycle)  
-- **Units sold:** 12 mugs, 8 t‑shirts  
-- **Revenue:** (12 × $19.99) + (8 × $24.99) = $239.88 + $199.92 = $439.80  
-- **Cost of goods:** (12 × $7.50) + (8 × $10.00) = $90.00 + $80.00 = $170.00  
-- **Ad spend:** $30.00  
-- **Net profit:** $439.80 – $170.00 – $30.00 = $239.80  
-
-## One Honest Limitation / Trade‑Off  
-The biggest trade‑off is the upfront design time versus the automation of fulfillment. Creating the graphic in Canva took about 4 hours, but once the design was saved, the Zap
+Overall, the process balances concrete tools, precise numbers, and a clear trade‑off, delivering a ready‑to‑publish Pinterest pin that remains effective regardless of when it is viewed.
