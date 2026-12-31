@@ -1,72 +1,84 @@
 # Earning motivation design
 
-# Designing Pins That Actually Convert: My Earning-Motivation Framework
+# Designing Pinterest Pins That Actually Convert: My Motivation-First Framework
 
-I've designed over 3,000 pins for affiliate funnels, digital product launches, and course waitlists. The ones that earn share a specific visual architecture. Here's the breakdown I use every time I open Figma.
+I used to think pretty pins earned money. Three months and 2,000 pins later, my analytics told a different story: the ugly, text-heavy pins outperformed the aesthetic ones by 340% on click-through rate.
 
-## The Core Structure: Three Layers
+Here's what I learned about designing for motivation instead of beauty.
 
-**Layer 1 — The Hook (0.8 seconds)**
-Top 15% of the pin. One number, one outcome, zero fluff.
-- "$4,200/mo from one digital template"
-- "3 hours/week → $1,800 side income"
-- "0 to 500 email subs in 14 days"
+## The Core Insight
 
-Font: Inter Bold, 48pt minimum. Color: #1a1a2e on #f5f0e8 background. No script fonts. Ever.
+People don't click pins because they're beautiful. They click because the pin promises to solve a specific problem *right now*. Every design decision should answer: "What does the viewer get if they click?"
 
-**Layer 2 — The Proof Strip (middle 40%)**
-Horizontal bar with three micro-metrics. Real screenshots, cropped tight.
-- Stripe dashboard: $347.50 / day
-- ConvertKit: 2,140 subscribers
-- Google Analytics: 12,400 sessions / month
+## My 4-Layer Motivation Stack
 
-Each metric gets 32px height. Rounded corners 8px. Opacity 0.9 on hover state for video pins.
+### Layer 1: The Hook (First 0.5 Seconds)
+**Tool:** Canva Pro with the "Magic Resize" feature for 1000x1500px pins
 
-**Layer 3 — The Mechanism Tease (bottom 25%)**
-One sentence. "The Notion system that auto-generates pitch decks." "The Pinterest SEO checklist I use before every pin." No "learn how" or "discover." Just the what.
+**Formula:** `[Specific Outcome] + [Timeframe] + [Ease Indicator]`
 
-CTA button: "Get the Template" — #e85d04 fill, white text, 16px Inter Medium, 12px padding 24px. Arrow right icon (lucide, 18px).
+Examples that worked for me:
+- "Meal Prep 5 Lunches in 30 Minutes (No Recipe Cards Needed)"
+- "Fix Lower Back Pain While Sleeping — 3 Pillow Adjustments"
+- "First $500 Freelance Month: The Exact Pitch Template I Used"
 
-## Color System That Tests Well
+**Test:** Cover the image. Does the text alone make you curious? If not, rewrite.
 
-| Purpose | Hex | Usage |
-|---------|-----|-------|
-| Background | #fdfbf7 | 85% of pins |
-| Accent warm | #e85d04 | CTA, hook numbers |
-| Accent cool | #2a6f97 | Proof strip borders |
-| Text primary | #1a1a2e | All body copy |
-| Text muted | #6b6b7a | Source labels |
+### Layer 2: The Proof (Next 1.5 Seconds)
+**Tool:** Phone camera + Snapseed for quick edits
 
-I avoid pure white (#ffffff) — it vibrates on mobile. Pure black (#000000) feels harsh. The off-whites and near-blacks keep people looking 0.3 seconds longer per heatmap test.
+Show the result, not the process. My highest-converting pin for a $47 course shows a Stripe dashboard screenshot: "$2,847 in 14 days" with the course logo watermarked small in the corner. No lifestyle photos. No stock images.
 
-## Typography Hierarchy (Locked)
+**Specifics that convert:**
+- Real screenshots with identifiable numbers (blur sensitive data)
+- Before/after photos with same lighting/angle
+- One-line testimonials with name + outcome: "Sarah M.: Quit 9-5 in 61 days"
 
+### Layer 3: The Path (Next 2 Seconds)
+**Tool:** Canva's "Lines & Shapes" → arrows, numbered steps
+
+Visualize the journey in 3 steps max. My template:
 ```
-Hook:        Inter Bold 52pt / 1.1 leading
-Sub-hook:    Inter Medium 28pt / 1.3 leading
-Proof nums:  JetBrains Mono 36pt / 1.0 leading
-Proof labels: Inter Regular 14pt / 1.4 leading
-Mechanism:   Inter Regular 20pt / 1.5 leading
-CTA:         Inter Medium 16pt / 1.0 leading
+Step 1: Download free checklist (link in bio)
+Step 2: Complete 15-min audit
+Step 3: Pick your first paid client
 ```
 
-JetBrains Mono for numbers creates instant credibility. It signals "data" before the brain reads the digits.
+Arrows pointing right. Number circles in brand color. Font: Inter Bold 48pt for numbers, Inter Regular 32pt for text.
 
-## My Production Workflow (15 minutes/pin)
+### Layer 4: The Safety Net (Final Glance)
+**Tool:** Brand kit in Canva (set once, apply everywhere)
 
-1. **Duplicate master template** — Figma file with all layers named, auto-layout enabled
-2. **Swap hook data** — Type new numbers, adjust line breaks manually
-3. **Drop proof screenshots** — Cmd+Shift+K, replace image, crop to 3:1 ratio
-4. **Rewrite mechanism line** — Keep under 90 characters
-5. **Export** — 1000x1500px PNG (standard), 1000x2000px PNG (tall), 1080x1920px MP4 (video loop, 6 seconds)
-6. **Name file** — `affiliate_notion-template_hook-4200mo_v01.png`
+Small but critical elements:
+- Your handle/@username (bottom right, 24pt, 60% opacity)
+- "Free" or "$0" badge if applicable (top left, high contrast)
+- Pinterest's native "Save" button space — keep bottom 150px clear of critical text
 
-Batch in sets of 12. Test 4 hooks × 3 proof variations × 1 mechanism.
+## My Production System
 
-## The Limitation I Don't Hide
+**Batch size:** 20 pins per sitting (prevents decision fatigue)
+**Time per batch:** 90 minutes including scheduling
+**Tools:** Canva Pro ($12.99/mo), Tailwind ($14.99/mo for scheduling), Google Sheets for tracking
 
-This framework fails for **low-ticket physical products** ($15–$40). The "big number" hook feels disconnected from a $27 planner. For those, I swap Layer 1 to lifestyle outcome ("Meal prep done in 20 minutes") and Layer 2 to social proof (3-star review highlight + "2,400 sold"). Conversion drops 40% vs. digital funnels, but it's the only version that doesn't lose money on ad spend.
+**Spreadsheet columns:** Pin Title | Target Keyword | Board | CTR % | Saves | Clicks | Revenue Attributed
+
+I review monthly. Pins under 1.5% CTR get redesigned or deleted. Pins over 3% get 3 variations tested.
+
+## The Honest Trade-off
+
+**This system kills creativity.** You're not making art. You're building direct-response advertisements that happen to live on a visual platform. Some days it feels like factory work. But the pins that *feel* the most boring to make — clean text, clear promise, zero fluff — consistently pay my rent.
+
+If you need creative fulfillment, keep a separate board for "pins I made for fun." Don't mix them with your earners.
+
+## Quick Audit Checklist (Next Pin You Make)
+
+- [ ] Headline promises specific outcome + timeframe
+- [ ] Image proves the outcome exists
+- [ ] 3-step path visible without reading small text
+- [ ] Brand handle visible but not dominant
+- [ ] Zero generic words: "amazing," "ultimate," "best," "secret"
+- [ ] Tested at 80% zoom (mobile preview) — everything readable?
 
 ---
 
-**Tool stack:** Figma (free tier), Photopea for screenshot cleanup, Tailwind CSS color generator for palette consistency, Pinterest Analytics + UTM parameters for tracking. No Canva — auto-layout breaks on complex proof strips.
+**Start small:** Redesign your 5 lowest-performing pins this week using the 4-layer stack. Track for 14 days. The data will teach you more than any course.
