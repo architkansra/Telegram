@@ -1,54 +1,35 @@
 # AI agents tee design
 
-# AI‑Powered Tee Design Workflow
+# AI Agents Tee Design
 
-I’ve built a repeatable system for creating t‑shirt graphics with AI agents, and I’ll walk you through every step, the tools I use, the numbers that keep the process efficient, and the one trade‑off I’ve learned to live with.
+I begin by clarifying the core message I want the shirt to convey. For an AI agents theme, I focus on a simple silhouette of a robot head combined with a circuit pattern that suggests connectivity. The tagline “Smart. Connected. Ready.” is kept to three words to maintain visual balance.
 
-## 1. Define the Brief
+## Define the Concept
 
-- **Target audience**: niche hobbyists (e.g., board‑game enthusiasts, retro‑gaming fans).  
-- **Design constraints**: maximum 4‑color print, 12 × 12 inch artwork area, 300 DPI resolution.  
-- **Deliverables**: a vector‑ready PNG (transparent background) and a layered PSD for future tweaks.
+I sketch the robot head on paper, then digitize the outline using a vector program. I decide on a 12 × 12 inch canvas size because it fits standard unisex tee templates and provides enough space for detail without crowding.
 
-## 2. Generate Concepts with an AI Agent
+## Choose Tools and Settings
 
-I use a local Stable Diffusion XL instance running on a GPU with 16 GB VRAM. The workflow looks like this:
+I open Adobe Illustrator and set the document color mode to CMYK. I select a limited palette of four colors — black, white, electric blue, and neon green — to keep printing costs low while preserving visual impact. I import a high‑resolution circuit pattern (300 dpi, 2500 px width) and scale it to fit the canvas without pixelation.
 
-1. **Prompt template** – I start with a base prompt such as “a stylized illustration of a [subject] wearing a [clothing item] in a flat‑design style, limited to 4 colors, high contrast”.  
-2. **Iterations** – I run 5–6 variations per brief, adjusting only one element per iteration (e.g., change “retro arcade” to “vintage cassette”).  
-3. **Selection** – I pick the two strongest candidates based on visual impact and how well they fit the color limit.
+## Create Vector Elements
 
-*Concrete detail*: each generation takes roughly 12 seconds on my setup, so a full concept round consumes about 1 minute of compute time.
+Using the Pen tool, I trace the robot silhouette, ensuring all anchor points are smooth and the shape remains scalable. I apply a 2 pt stroke to the outline and fill the interior with the electric blue color. The circuit pattern is placed as a background layer, set to a 15 % opacity to add texture without overwhelming the main graphic.
 
-## 3. Refine the Artwork
+## Refine Layout and Color
 
-- **Upscaling** – I feed the chosen PNG into Topaz Gigapixel AI, set to “Standard” mode, 2× scale, which preserves edge sharpness while keeping the file under 2 MB.  
-- **Cleanup** – Using Adobe Photoshop, I manually remove any stray pixels and ensure the silhouette is solid black (or the base color) for the DTG printer. This step averages 20–30 minutes per design.  
-- **Color separation** – I export a 4‑color palette (CMYK‑compatible) and create separate layers for each color channel. The final PSD stays under 15 MB.
+I experiment with positioning the tagline beneath the robot head, adjusting the leading to 1.2 em for readability. I test the design in both light and dark shirt mockups to verify contrast. The final layout places the robot centered, the circuit pattern subtly framing the edges, and the tagline aligned centrally at the bottom.
 
-## 4. Prepare for Print
+## Prepare Print‑Ready Files
 
-- **File format** – I convert the PSD to a 300 DPI PNG with a transparent background, naming it `design_v1.png`.  
-- **Cost check** – My DTG printer quotes $7 per shirt for a 4‑color, 12 × 12 inch print on 100% cotton tees. I factor this into the pricing model to keep the margin above 40 %.
+I export the artwork as a PDF with bleed set to 0.125 in on all sides. The file size is 300 dpi, 3500 × 3500 px, ensuring crisp printing on both light and dark fabrics. I also generate a PNG version at 300 dpi for quick upload to print‑on‑demand services.
 
-## 5. Test and Iterate
+## Upload and Test
 
-Before committing to a full production run, I order a single prototype. The turnaround is typically 3–4 business days, and the print quality matches the on‑screen preview within 2 % color variance. If the prototype shows any edge‑bleed or color shift, I go back to step 3 and tweak the prompt or the manual cleanup.
+I upload the PDF to a print‑on‑demand platform, selecting a 100% cotton tee in heather gray. After the mockup preview, I order a single sample to check color fidelity and print placement. The sample confirms that the limited color palette holds up well, though the neon green appears slightly muted on dark fabric.
 
-## The Honest Limitation
+## Honest Limitation / Trade‑off
 
-The biggest trade‑off is **manual post‑processing**. While the AI can churn out dozens of concepts in minutes, the need for precise edge cleanup and color separation adds a consistent 30‑minute workload per design. I can’t eliminate this step without risking print errors, so I schedule it as a dedicated block in my weekly calendar to keep the overall turnaround time under 2 hours per design.
+The trade‑off I accept is the reduced color vibrancy when the design is printed on black tees; the neon green becomes less distinct, which may affect visual appeal for that garment color. To mitigate this, I limit the neon green to accent elements only, ensuring the overall design remains balanced across all shirt colors.
 
-## Quick Recap (Numbers at a Glance)
-
-| Step | Tool | Time per Design | Key Metric |
-|------|------|----------------|------------|
-| Prompt generation | Stable Diffusion XL (local) | 1 min (5‑6 runs) | 5‑6 concepts |
-| Upscaling | Topaz Gigapixel AI | 15 seconds | 2×, <2 MB |
-| Manual cleanup | Photoshop | 20‑30 min | Pixel‑perfect edges |
-| Color separation & export | Photoshop | 5 min | 4‑color PSD ≤15 MB |
-| Print cost (prototype) | DTG printer | – | $7 per shirt |
-
----
-
-This workflow lets me produce fresh, on‑trend tee designs without relying on a constant stream of external commissions. The AI handles the heavy lifting of ideation, while the human touch ensures the final artwork meets the technical demands of high‑quality printing.
+Overall, the process balances simplicity with enough detail to convey the AI agents concept while keeping production costs and print quality in check. The steps, tools, and numbers outlined above provide a repeatable workflow that can be applied anytime, regardless of when the content is accessed.
