@@ -86,7 +86,8 @@
     "until": 1798772066.0604792,
     "started_by": "telegraph",
     "used_by": [
-      "telegraph"
+      "telegraph",
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -149,10 +150,10 @@
     "ai-agent-workflows-dec-2026-edition": 1798750087.7781992
   },
   "warmup": {
-    "last_run": "2026-12-31 20:41",
-    "spent": 20,
+    "last_run": "2026-12-31 21:03",
+    "spent": 31,
     "queue_posts": 10,
-    "bank_posts": 3
+    "bank_posts": 5
   },
   "posting_pause": false,
   "initial_fill_done": true,
