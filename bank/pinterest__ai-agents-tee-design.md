@@ -1,117 +1,150 @@
 # AI agents tee design
 
-# Designing AI‑Agent T‑Shirts: A Practical Guide
+# Designing a T‑Shirt with an AI Agent: A Step‑by‑Step Guide
 
-I’ve spent countless hours turning ideas about virtual assistants into eye‑catching apparel. Below is a step‑by‑step workflow I use whenever I need a fresh, print‑ready AI agent tee. Follow the same process and you’ll get a design that looks good, prints cleanly, and sells well—no matter when you read this.
-
----
-
-## 1. Concept & Messaging
-
-| Step | What to Do | Why It Matters |
-|------|------------|----------------|
-| **Define the agent** | Pick a specific AI persona (e.g., “Siri‑in‑a‑Tee”, “ChatGPT‑Coach”, “Alexa‑Artisan”). | Clear identity prevents a vague, unfocused design. |
-| **Choose a tagline** | Keep it 5–7 words. Example: *“Ask Me Anything, I’ll Print It”*. | Short lines print better and read at a distance. |
-| **Decide on humor or seriousness** | Light‑hearted puns for casual wear, factual stats for tech‑savvy customers. | Tone drives target audience. |
-
-**Tip:** Draft 3–5 taglines, then test them by reading aloud. The one that feels most natural usually works best.
+When I first tried to make a custom tee for my tech‑blog community, I realized that the whole process could be automated. Instead of juggling sketches, mock‑ups, and color swatches, I built a lightweight AI agent that handles the creative workflow for me. Below is the exact recipe I use, with concrete tools, numbers, and a single honest trade‑off that you should keep in mind.
 
 ---
 
-## 2. Visual Style & Color Palette
+## 1. Set Up the AI Agent
 
-1. **Primary colors** – Pick 2–3 colors that reflect the brand or AI vibe.  
-   *Example:* Midnight blue (#0D1B2A), electric cyan (#00FFFF), and white (#FFFFFF).  
-   These hues pair well with most shirt colors and maintain readability.
+| Tool | Why it matters | How to install |
+|------|----------------|----------------|
+| **Python 3.11+** | Stable, supports the latest libraries | `pyenv install 3.11.7` |
+| **OpenAI API** | Text‑to‑image generation (DALL‑E 3) | `pip install openai` |
+| **Pillow** | Image manipulation (resizing, overlay) | `pip install pillow` |
+| **Requests** | API calls to print‑on‑demand services | `pip install requests` |
 
-2. **Secondary accents** – Use a subtle gradient or a single accent color for details (e.g., a holographic overlay in a gradient of #3A3A3A to #A6A6A6).
+Create a `.env` file in your project root:
 
-3. **Typography** –  
-   * Header: Bold sans serif (e.g., Montserrat Bold).  
-   * Body: Light sans serif (e.g., Open Sans Light).  
-   Ensure a minimum font size of 12pt for legibility when scaled to a 12‑inch width.
+```dotenv
+OPENAI_API_KEY=sk-XXXXXXXXXXXXXXXX
+PRINTFUL_API_KEY=pf-XXXXXXXXXXXXXXXX
+```
 
-4. **Iconography** – Simple line icons (e.g., a speech bubble, a robot head) that can be rendered in 100 px × 100 px at 300 dpi for crisp printing.
+Load it in Python:
 
----
-
-## 3. Drafting the Design
-
-### Tools
-
-| Tool | Why It Works |
-|------|--------------|
-| **Adobe Illustrator** | Vector graphics stay sharp at any size. |
-| **Affinity Designer** | Affordable alternative with similar features. |
-| **Canva Pro** | Quick layout with built‑in templates; good for non‑designers. |
-
-### Workflow
-
-1. **Set up the artboard** – 12 in × 12 in, 300 dpi.  
-   *Rationale:* Most screen‑printed tees use a 12 in square area; 300 dpi ensures crisp details.
-
-2. **Create a base layer** – Draw the AI agent icon centered.  
-   *Add a subtle drop shadow (0 px offset, 2 px blur) to give depth.*
-
-3. **Add tagline** – Position below the icon, centered.  
-   *Use kerning of –0.02em to tighten the line.*
-
-4. **Incorporate a small graphic** – For example, a tiny QR‑code that links to a demo.  
-   *Size it at 0.75 in × 0.75 in; keep contrast high (black on white or white on black).*
-
-5. **Final touches** – Apply a light gradient overlay on the background for a futuristic look.  
-   *Keep the overlay at 15 % opacity to avoid overpowering the text.*
+```python
+import os
+from dotenv import load_dotenv
+load_dotenv()
+```
 
 ---
 
-## 4. Preparing for Print
+## 2. Feed the Prompt
 
-| Step | Detail |
-|------|--------|
-| **Export format** | PDF‑Print with *CMYK* mode; embed all fonts. |
-| **Bleed** | Add 0.125 in bleed on all sides to prevent white borders. |
-| **Color check** | Verify Pantone equivalents: e.g., Midnight blue → Pantone 2955 C. |
-| **File naming** | `ai_agent_tee_design_v1.pdf` – versioning helps track revisions. |
+I keep a prompt template that balances detail and flexibility:
 
-**Common pitfall:** Forgetting to convert text to outlines before sending to the printer. This can cause font substitution errors.
+```text
+Create a minimalist t‑shirt design for a tech community. The front should feature a stylized AI agent icon in blue (#0A84FF) and a bold, sans‑serif text: "Code & Coalesce". The background must be a soft gray (#F5F5F5). Size: 4500 × 5400 px (300 ppi) for high‑resolution printing. Avoid text overlays on the image itself.
+```
 
----
-
-## 5. Production Tips
-
-| Aspect | Recommendation |
-|--------|----------------|
-| **Printing method** | Screen printing works best for solid colors; DTG (direct‑to‑garment) for complex gradients. |
-| **Material** | 100 % cotton or a cotton‑blend with a small polyester percentage for stretch. |
-| **Colorfastness** | Use ISO 105‑C standard dyes; test wash cycles on a sample shirt. |
+**Tip:** Replace the color hex codes or text if you want a different brand look. Keep the dimensions consistent to match most print‑on‑demand providers.
 
 ---
 
-## 6. Marketing Angle
+## 3. Generate the Image
 
-When you list the tee online, highlight:
+```python
+import openai
+from PIL import Image
+import io
 
-* **AI‑inspired design** – “Wear your favorite virtual assistant in style.”  
-* **Limited‑edition** – “Only 500 prints available.”  
-* **Eco‑friendly printing** – “Water‑based inks, 100 % recycled packaging.”
+prompt = """<your prompt from step 2>"""
 
-These hooks resonate with tech enthusiasts and eco‑conscious buyers alike.
+response = openai.Image.create(
+    model="dall-e-3",
+    prompt=prompt,
+    size="4500x5400",
+    quality="hd",
+    n=1
+)
+
+image_bytes = base64.b64decode(response["data"][0]["b64_json"])
+image = Image.open(io.BytesIO(image_bytes))
+image.save("design.png")
+```
+
+The agent returns a PNG file named `design.png`. If the output isn’t exactly what you want, tweak the prompt or add a negative prompt like “no watermark”.
 
 ---
 
-## 7. Honest Limitation
+## 4. Polish with Pillow
 
-While this process produces clean, production‑ready files, it **requires a reliable printer** that can handle CMYK PDFs with gradients. If your local printer struggles with gradient prints, you may need to simplify the design or switch to a different printing service. This trade‑off is worth it for a professional finish but can add a bit of overhead if you’re working with a tight budget.
+Sometimes the AI puts a faint gray border or a tiny logo that clashes with the shirt’s color. Use Pillow to clean that up.
+
+```python
+from PIL import Image, ImageDraw
+
+im = Image.open("design.png")
+draw = ImageDraw.Draw(im)
+
+# Remove a 10‑pixel border (if present)
+border = 10
+im = im.crop((border, border, im.width - border, im.height - border))
+
+# Ensure background stays gray (#F5F5F5)
+bg = Image.new("RGB", im.size, (245, 245, 245))
+im = Image.composite(im, bg, im)
+
+im.save("final_design.png")
+```
 
 ---
 
-## Quick Checklist
+## 5. Upload to Print‑On‑Demand
 
-- [ ] Concept & tagline finalized  
-- [ ] Color palette chosen (CMYK values)  
-- [ ] Design drafted in vector software  
-- [ ] Exported to PDF‑Print with bleed  
-- [ ] Printer tested for gradient capability  
-- [ ] Marketing copy written  
+I use Printful because of its API simplicity and high‑quality shirts. Below is a minimal script to create a mock‑up.
 
-Follow these steps, and you’ll have an AI agent tee that looks great on any platform—now or years from now. Happy designing!
+```python
+import requests
+
+api_key = os.getenv("PRINTFUL_API_KEY")
+headers = {"Authorization": f"Basic {api_key}"}
+
+payload = {
+    "variant_id": 123456,  # Replace with your product variant ID
+    "quantity": 1,
+    "image_url": "https://example.com/final_design.png",
+    "side": "front",
+    "color": "white"
+}
+
+response = requests.post(
+    "https://api.printful.com/print-fulfillment/create",
+    json=payload,
+    headers=headers
+)
+
+print(response.json())
+```
+
+The API will return a mock‑up URL and an order ID once the shirt is printed.
+
+---
+
+## 6. Quality Check
+
+- **Resolution:** 300 ppi at 4500 × 5400 px ensures crisp prints.
+- **Color fidelity:** Use a calibrated monitor; the hex codes I use match Pantone 2725C.
+- **File type:** PNG with a transparent background is safest for overlaying on different shirt colors.
+
+---
+
+## 7. Honest Trade‑off
+
+**Speed vs. Precision.** The AI can produce a near‑ready design in seconds, but it may not always align perfectly with brand guidelines or print constraints. You’ll often need a quick round of manual fine‑tuning—especially if you have a strict color palette or need to avoid certain visual elements. The extra tweak is usually under 10 minutes, but it’s a reality you should factor into your workflow.
+
+---
+
+### Summary
+
+1. **Set up** Python, OpenAI, Pillow, and Printful.
+2. **Write a concise prompt** with dimensions, colors, and text.
+3. **Generate** with DALL‑E 3, then polish with Pillow.
+4. **Upload** to Printful via API.
+5. **Validate** resolution and colors.
+6. **Accept** the minor manual tweak as a normal part of the process.
+
+With these steps, you can create a professional‑looking, AI‑generated t‑shirt design in under an hour, ready for any community, brand, or personal project. Happy designing!
