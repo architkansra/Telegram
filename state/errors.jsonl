@@ -1,9 +1,3 @@
-{"type": "error", "work": "social", "detail": "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-30T20:06:29Z"}
-{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:HTTP429;inkling-2-sma", "heal": "", "ts": "2026-12-30T20:06:54Z"}
-{"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-30T20:07:25Z"}
-{"type": "error", "work": "brain", "detail": "gonka: HTTP 403", "heal": "", "ts": "2026-12-30T20:13:31Z"}
-{"type": "error", "work": "brain", "detail": "dream: HTTP 404", "heal": "", "ts": "2026-12-30T20:13:31Z"}
-{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: 10 AI Predictions For 2027 - Forbes) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-30T20:37:56Z"}
 {"type": "error", "work": "brain", "detail": "kilo: HTTP 404", "heal": "", "ts": "2026-12-30T20:48:59Z"}
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: india vs south africa) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-30T20:50:41Z"}
 {"type": "error", "work": "brain", "detail": "kilo: HTTP 404", "heal": "", "ts": "2026-12-30T20:58:52Z"}
@@ -398,3 +392,9 @@
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Every new Democrat in the House has campaign money from peop) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-31T20:32:39Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: cavaliers vs clippers) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-31T20:44:08Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: AI agent workflows - Dec 2026 edition) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-31T20:48:07Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (fAnxa2ttwEk): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-31T21:03:54Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (074RTVRt5Zs): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-31T21:03:57Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (WgqT2-TEetY): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-31T21:04:00Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (Y6wBqSCPymA): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-31T21:04:05Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (rBwpI_DlZTw): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-31T21:04:06Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (WMk6MkC8GJU): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-31T21:04:06Z"}
