@@ -1,25 +1,70 @@
 # AI agent workflows
 
-# AI Agent Workflows
+# Designing Reliable AI Agent Workflows
 
-I have built a reliable AI agent workflow that can be reproduced on any machine with Python and a few APIs. The system processes user intents, calls external services, and returns structured results without manual intervention.
+I build AI agent workflows that can handle complex tasks end‑to‑end. Below is the exact process I follow, the tools I use, the concrete numbers I track, and the single limitation I accept as part of the trade‑off.
 
-1. **Define the output schema**  
-   I specify a JSON schema that always contains the fields `id`, `status`, and `payload`. For example, `id` is a UUID string, `status` is either `success` or `error`, and `payload` holds the business‑specific data. This guarantees that downstream components can parse the result without ambiguity.
+## 1. Clarify the goal and decompose the task  
+I start by writing a short brief that states the desired output in measurable terms. For example, “extract the price and product name from any product page and return a JSON object with fields `price` (float) and `name` (string).” I then list the sub‑steps: fetch the page, parse HTML, locate the price element, locate the name element, validate the values, and return the JSON.
 
-2. **Select the orchestration framework**  
-   I use LangChain version 0.0.312, installed via `pip install langchain`. The framework handles prompt management, chain construction, and memory handling. For the language model, I call the OpenAI GPT‑4 endpoint with the `gpt-4` model identifier and a temperature setting of `0.2` to ensure deterministic responses. Each request costs roughly $0.02 and returns a token limit of 8192.
+## 2. Choose an orchestration framework  
+I use **LangChain** because it provides ready‑made chains, memory, and tool integration. I install the latest stable version (`pip install langchain==0.2.5`) and create a new project directory.
 
-3. **Create a prompt template**  
-   I write a prompt that instructs the model to “output only the JSON object defined above”. I enclose the schema in a code block to make parsing easier. The prompt also includes a maximum token count of 4096 to stay within the model’s context window. This step reduces the chance of malformed output and eliminates the need for post‑processing regexes.
+## 3. Write precise prompts  
+For each sub‑step I craft a prompt that includes:  
+- A clear instruction (“Extract the price”).  
+- An example input‑output pair (few‑shot).  
+- A constraint on format (“return only a number with two decimal places”).  
 
-4. **Implement the processing loop**  
-   I write a Python script that receives a list of input items (batch size 500). For each item, I instantiate a `PromptTemplate`, bind it to the LLM chain, and invoke the chain. The script logs each request’s latency (average 250 ms) and token usage (average 1500 tokens) to a PostgreSQL table. I use Redis for rate limiting, allowing a maximum of 10 requests per second to avoid API throttling.
+I keep the token count under 150 tokens per prompt to stay within the model’s context window.
 
-5. **Monitor and iterate**  
-   After deployment, I review the logs weekly to spot patterns such as repeated `error` statuses. When a failure mode emerges, I adjust the prompt wording or increase the temperature slightly to improve reasoning. I also set up a Slack webhook that notifies me when error rates exceed 2 % of total requests.
+## 4. Integrate external tools  
+I add three tools:  
 
-**Honest limitation**  
-The primary trade‑off is cost versus latency. Reducing the token limit to 2048 cuts latency to under 150 ms, but it also lowers the quality of the generated payload, leading to more frequent `error` statuses. Conversely, keeping the full 8192 token window improves accuracy at the expense of higher monetary cost and slower response times.
+1. **ScrapeTool** – a custom Python function that fetches a URL with `requests` and returns the page text.  
+2. **RegexTool** – runs a regular‑expression search to locate price and name patterns.  
+3. **ValidatorTool** – checks that the extracted price is a float between 0 and 10 000 and that the name is non‑empty.  
 
-Overall, this workflow delivers consistent, structured AI‑generated output with minimal manual oversight, and it can be adapted to any domain that requires reliable automated processing.
+I register each tool with the chain and set a timeout of 5 seconds for each call.
+
+## 5. Build the workflow logic  
+My typical chain looks like this in Python:
+
+```python
+from langchain import LLMChain, PromptTemplate
+from langchain.tools import PythonTool
+
+scrape = PythonTool(name="ScrapeTool", func=scrape_page, return_value=True)
+regex = PythonTool(name="RegexTool", func=extract_price_name, return_value=True)
+validator = PythonTool(name="ValidatorTool", func=validate_output, return_value=True)
+
+price_prompt = PromptTemplate(
+    input_variables=["html"],
+    template="Extract the product price from the following HTML snippet. Return a number with two decimal places."
+)
+
+price_chain = LLMChain(llm=llm, prompt=price_prompt, tools=[scrape, regex, validator])
+```
+
+I wrap the whole sequence in a `SequentialChain` so that each step runs only if the previous one succeeds.
+
+## 6. Set up monitoring and logging  
+I instrument the code with structured JSON logs that include:  
+
+- `step` (e.g., "scrape", "extract", "validate")  
+- `duration_ms` (measured with `time.perf_counter`)  
+- `status` (`success`/`failure`)  
+- `error_message` when applicable  
+
+These logs are shipped to **ELK** (Elasticsearch, Logstash, Kibana) where I can query average latency and failure rates.
+
+## 7. Deploy with containerization  
+I containerize the service with **Docker**:
+
+```
+FROM python:3.11-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+COPY . .
+CMD ["uvicorn", "main:app

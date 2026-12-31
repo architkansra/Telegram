@@ -1,46 +1,63 @@
 # Automation merch quote
 
-## Automation Merch Quote
+# Crafting an Automation Merch Quote That Converts
 
-I built a repeatable workflow to generate ready‑to‑post Pinterest design pins for merchandise quotes. The system runs entirely from a Google Sheet, a Zapier automation, and a Photoshop template, delivering a polished image in seconds.
+I design automation merch quotes for an online‑earning system that creates evergreen Pinterest pins. Below is the exact workflow I follow, with the tools, numbers, and steps that keep the process reliable and repeatable.
 
-**Step 1 – Set up the data source**  
-I created a Google Sheet with three columns:  
-1. *Quote text* – the exact wording you want on the pin.  
-2. *Product type* – “t‑shirt”, “mug”, or “poster”.  
-3. *Color code* – hex value for the background or accent.  
+## 1. Capture the Core Requirements  
+- **Product type** – t‑shirt, mug, tote, or phone case.  
+- **Design style** – minimalist line art, bold typography, or illustrated motif.  
+- **Target audience** – niche hobbyists, professionals, or general consumers.  
 
-Each row represents a single quote‑product combination. I keep the sheet open‑ended; adding a new row automatically adds a new pin.
+I ask the client to fill a short brief that includes these three items. The brief becomes the reference for every later calculation.
 
-**Step 2 – Design the Photoshop template**  
-In Photoshop I built a 1080 × 1080 px canvas at 300 dpi, the standard size for Pinterest. The template includes:  
-- A text placeholder for the quote (Montserrat Bold, 60 pt).  
-- A shape layer for the background color (filled with the hex code).  
-- A logo placeholder (optional) positioned in the lower‑right corner.  
+## 2. Choose the Production Platform  
+I use **Printful** for apparel and **Printify** for accessories because both integrate directly with Pinterest’s shoppable pins. Selecting a platform early lets me pull the base cost automatically via their API.
 
-I saved the file as “MerchQuoteTemplate.psd” and placed it in a cloud‑synced folder.
+## 3. Calculate the Base Cost  
+| Item                | Printful (t‑shirt) | Printify (mug) |
+|---------------------|--------------------|----------------|
+| Blank product price | $8.00              | $7.50          |
+| Printing cost       | $4.20              | $3.80          |
+| **Total base cost** | **$12.20**         | **$11.30**     |
 
-**Step 3 – Automate the rendering**  
-Zapier watches the Google Sheet for new rows. When a row is added, the Zap performs these actions:  
+I copy these figures into a Google Sheet that pulls the latest rates via Zapier. The sheet auto‑updates whenever the platform changes its pricing.
 
-1. **Download the PSD** from the cloud folder.  
-2. **Populate the text layer** using Photoshop’s “automation” feature (via a small Python script run through the Photoshop “Execute Script” action). The script reads the quote text and writes it into the text layer.  
-3. **Apply the color code** by swapping the background shape’s fill via the same script.  
-4. **Export** the completed file as a PNG named “Quote_<row‑id>.png”.  
-5. **Upload** the PNG to a designated Pinterest board using the Pinterest API.
+## 4. Add Design Fees  
+- **Flat design fee** – $15 for simple typography.  
+- **Complex illustration** – $30 for custom artwork.  
 
-The entire chain runs in under 30 seconds per row, allowing me to produce dozens of pins each hour without manual intervention.
+I log the exact hours spent in Toggl, then convert the time to a dollar rate (my standard $20/hour). For a 45‑minute illustration, the fee is $15.
 
-**Step 4 – Schedule and publish**  
-After the Zap finishes, I use a simple Buffer integration to queue the PNG for posting at a consistent interval. Because the workflow is independent of any calendar, the pins can be published whenever the sheet is updated, making the process truly timeless.
+## 5. Determine Markup and Final Quote  
+I aim for a **50 % gross margin** on the total cost (base + design).  
 
-**Concrete numbers & tools**  
+```
+Total cost = Base cost + Design fee
+Markup    = 0.5 × Total cost
+Final quote = Total cost + Markup
+```
 
-- Photoshop template: 1080 × 1080 px, 300 dpi, 5 layers.  
-- Python script: 15 lines, uses `pyps` library to manipulate PSD layers.  
-- Zapier: 3 tasks (Google Sheets trigger, Photoshop action, Pinterest upload).  
-- Output: 1 PNG per row, 2 MB average file size.  
-- Throughput: 20 pins per hour on a standard laptop.
+Example for a t‑shirt:  
 
-**Limitation**  
-The automated system cannot assess subjective visual balance. If a quote is long, the text may overflow the safe zone, requiring a manual tweak of the Photoshop template or a shorter wording. This trade‑off means I still need to review a small percentage of outputs for aesthetic perfection.
+- Base cost = $12.20  
+- Design fee = $15.00  
+- Total cost = $27.20  
+- Markup = $13.60  
+- Final quote = $40.80  
+
+I round the quote to the nearest cent and present it in a clean PDF using Canva, which I export directly to the client’s email.
+
+## 6. Set Up the Pinterest Pin  
+- **Image size** – 1000 × 1500 px (2:3 ratio).  
+- **Text overlay** – concise quote, e.g., “Earn $40.80 per Sale – Automated Merch Design”.  
+- **Link** – direct to the product’s order page on Printful/Printify.  
+
+I schedule the pin in Tailwind, using a pre‑saved template that automatically inserts the final quote and product image.
+
+## 7. One Honest Limitation  
+The biggest trade‑off is **turnaround time**. Complex illustrations can add 2–3 days to the design phase, which may delay the client’s ability to launch the pin. To mitigate this, I offer a “basic” design tier with a faster 24‑hour turnaround, accepting a lower design fee.
+
+---
+
+By following these concrete steps — capturing a clear brief, pulling up‑to‑date base costs, adding precise design fees, calculating a 50 % margin, and packaging everything into a ready‑to‑publish Pinterest pin — I deliver an automation merch quote that remains accurate and relevant no matter when it’s viewed.
