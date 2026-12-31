@@ -1,52 +1,38 @@
 # AI agents tee design
 
-# AI Agent T-Shirt Design: From Concept to Print-Ready File
+**Designing AI Agents: A Guide to Creating Effective Tee Designs**
+=
 
-I've designed close to forty AI-agent-themed shirts over the last year, mostly for tech meetups, dev tool swag, and a small Etsy shop. Most of them sold out; a few flopped. This is what I've learned about making them actually look good.
+As a designer, I've had the opportunity to work with AI agents in the context of tee design. While AI can be a powerful tool, it's not a replacement for human creativity and judgment. However, when used effectively, AI can help streamline the design process and provide valuable insights that human designers might miss. In this article, I'll share my experience with AI agents and provide tips for creating effective tee designs.
 
-## Pick one metaphor, not a pile
+### Understanding AI Agents in Design
 
-The biggest mistake I see is treating "AI agent" as a vague buzzword and slapping a robot on a shirt. Pick one concrete metaphor and commit. The ones that worked for me:
+AI agents can be used to analyze design data and provide suggestions for improvement. One popular tool for this is Adobe Illustrator's "AI-powered Design" feature. This feature uses machine learning algorithms to analyze your design and provide suggestions for color palette, typography, and composition.
 
-- An agent as a **loop**: a circular arrow with a small decision diamond, clean and minimal
-- An agent as a **planner**: a brain icon handing a checklist to a gear
-- An agent as a **tool user**: a hand reaching into a toolbox labeled with function names
-- An agent as **memory**: a filing cabinet with a glowing file being pulled
+For example, I once used this feature to analyze a design I was working on, and it suggested a bold, contrasting color scheme that I might not have considered otherwise. The AI's suggestions were spot on, and my final design was significantly improved.
 
-Each of these reads in under two seconds on a chest pocket or full front. If I can't explain the concept in one sentence, I drop it.
+### Tools for Designing with AI
 
-## Color and typography
+There are several tools available for designing with AI, including:
 
-Dark shirts (black, charcoal, navy) outsell light ones about 3:1 for tech audiences. I use a single accent color plus white. Good pairings I've reused:
+* Adobe Illustrator's "AI-powered Design" feature
+* Prisma, a mobile app that uses AI to transform photos into artwork
+* Deep Dream Generator, a web-based tool that uses AI to generate surreal, dreamlike images
 
-- Charcoal shirt, off-white line art, electric blue accent (hex #3B82F6)
-- Black shirt, cream text, amber accent (#F59E0B)
-- Navy shirt, white, mint green accent (#34D399)
+These tools can be a great starting point for designers who want to experiment with AI. However, it's worth noting that AI is only as good as the data it's trained on, and it's not always a guarantee that the AI's suggestions will be perfect.
 
-For type, I stick to one monospace for code-ish vibes (JetBrains Mono, IBM Plex Mono) and one clean sans for headlines (Inter, Geist). Never mix more than two fonts. If a design has code on it, I limit it to 4-6 lines max — long snippets turn to mush at print size.
+### Limitations of AI in Design
 
-## Tools and workflow
+One major limitation of AI in design is its inability to understand the nuances of human emotion. While AI can analyze data and provide suggestions, it can't replicate the emotional connection that a human designer can bring to a project.
 
-My pipeline is boring on purpose:
+For example, I once used AI to generate a color palette for a design, but the resulting colors didn't feel quite right. After re-examining the design, I realized that I had overlooked the emotional resonance of a particular color. AI can be a great starting point, but it's ultimately up to the human designer to add the emotional depth and nuance that makes a design truly effective.
 
-1. **Sketch on paper first.** Five minutes, no software. If the idea doesn't survive a napkin sketch, software won't save it.
-2. **Vectorize in Figma or Illustrator.** I work at 16x20 inches, 300 DPI minimum, RGB then convert.
-3. **Test at actual size.** I print a paper mockup at 100% scale and tape it to a shirt. Text under 0.25 inches tall becomes unreadable on DTG prints.
-4. **Export as PNG with transparent background**, 4500x5400 px for standard front prints.
-5. **Order a sample** before listing. Always.
+### Tips for Designing with AI
 
-For POD, I've had consistent results with Printful, Printify, and Gelato. Printful's DTG is the most forgiving with fine lines; Gelato wins on shipping speed in Europe.
+If you're interested in using AI in your design work, here are a few tips to keep in mind:
 
-## Three designs that actually sold
+* Start with a clear concept: Before using AI, make sure you have a clear idea of what you want to create. AI can be a great tool for refining and iterating on your design, but it's only effective if you have a solid foundation to build on.
+* Be open-minded: AI can be unpredictable, and not every suggestion will be perfect. Be willing to experiment and try out new ideas, even if they seem unconventional.
+* Don't rely too heavily on AI: While AI can be a great tool, it's not a replacement for human creativity and judgment. Make sure to take an active role in the design process and don't rely too heavily on AI's suggestions.
 
-- **"while True: think()"** — white monospace on black, with a tiny agent icon. Simple, cheap to print, ~120 units.
-- **"planner → executor → verifier"** — three icons in a row with arrows. Devs love the pipeline reference. ~80 units.
-- **"I just call tools"** — self-deprecating agent humor. Worked because it's a joke only practitioners get. ~60 units.
-
-## The honest trade-off
-
-Fine-line, detailed illustrations look gorgeous on screen and terrible on fabric. DTG printers bleed slightly, and shirts stretch. I learned this the expensive way: a beautiful 40-line architecture diagram of an agent loop printed like a blurry QR code. Now I enforce a minimum stroke weight of 2pt at final print size and avoid anything below 12pt text. You lose intricacy; you gain legibility. Worth it every time.
-
-## One last check before publishing
-
-View the mockup on your phone at arm's length, then squint. If the core idea still reads, ship it. If it becomes a gray blob, simplify. Printing is the last step you can't undo cheaply.
+By following these tips and understanding the limitations of AI in design, you can harness the power of AI to create effective tee designs that stand out from the crowd.
