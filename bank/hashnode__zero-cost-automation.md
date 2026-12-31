@@ -1,59 +1,45 @@
 # Zero-cost automation
 
-# Building an Automated Data and Publishing Pipeline on a $0 Budget
+# Building Production-Grade Automation Pipelines for Exactly Zero Dollars
 
-When I started setting up background automations for online income streams, my biggest operational expense was the automation layer itself. Platforms like Zapier or Make look cheap on paper, but the moment you schedule multi-step tasks running every hour, you blow through free tiers in days. Paying $30 to $80 per month for basic webhooks and cron triggers before a project generates reliable revenue makes no financial sense.
+When I started building automated pipelines for background tasks, data aggregation, and monitoring, I made the common mistake of stitching together subscription SaaS platforms. Services like Zapier and Make are convenient, but the economics break down fast once your tasks cross a few thousand operations per month. Paying fifty dollars a month to move small JSON payloads between APIs makes little sense when the underlying cloud primitives are virtually free.
 
-I moved my entire automation architecture to a zero-cost stack using standard developer infrastructure. It runs scheduled data fetching, content transformation, state storage, and publishing without costing a single cent. 
+Over the past few years, I moved my entire personal automation stack to a zero-cost architecture. This setup handles scheduled scrapers, notification dispatchers, and state-driven reporting pipelines without generating a single invoice. 
 
-Here is the exact architecture, the tools I use, and how to build it.
-
----
-
-## The Zero-Cost Architecture
-
-The setup relies on four components, all operating within permanent free tiers:
-
-1. **Compute and Scheduler:** GitHub Actions (2,000 free minutes per month on private repositories, unlimited on public repositories).
-2. **Execution Script:** Python.
-3. **State Storage:** GitHub Repository flat files (JSON/SQLite) or Supabase's free PostgreSQL tier.
-4. **Monitoring and Alerts:** Telegram Bot API.
-
-For batch workflows—such as compiling market metrics, generating summaries, scraping structured feeds, or syndicating content—you do not need a constantly running server. You need an environment that wakes up, executes a script, commits state, notifies you, and terminates.
+Here is the exact infrastructure, tool choices, and code structure required to build an automation system that stays entirely within generous, permanent free tiers.
 
 ---
 
-## Step 1: Writing the Core Logic in Python
+## The Zero-Cost Stack Architecture
 
-Keep scripts decoupled from the environment. The script should read environment variables for credentials, fetch the required input data, process it, and output the result.
+A reliable automation pipeline requires three distinct components:
+1. **Compute / Execution Engine:** Runs your code on a schedule or via incoming webhooks.
+2. **State Management / Storage:** Persists data between execution runs.
+3. **Notification / Dispatch Interface:** Alerts you when something requires attention or delivers completed outputs.
 
-Here is a minimal pattern I use for fetching an RSS feed, parsing new items, and sending an alert via Telegram:
+Here is the tool selection that satisfies all three layers without credit-card commitments.
 
-```python
-import os
-import json
-import requests
-import xml.etree.ElementTree as ET
+| Layer | Tool | Free Tier Limit |
+|---|---|---|
+| Scheduled Compute | GitHub Actions | 2,000 minutes/month (private repos), unlimited (public) |
+| On-Demand Compute | Cloudflare Workers | 100,000 requests/day |
+| Persistence | Git Repository / Cloudflare D1 | 5 GB storage (D1) / Flat files in repo |
+| Dispatch / Alerting | Telegram Bot API / Discord Webhooks | Unlimited within standard rate limits |
 
-TELEGRAM_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
-TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
-STATE_FILE = "processed_ids.json"
+---
 
-def send_alert(message):
-    url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
-    payload = {"chat_id": TELEGRAM_CHAT_ID, "text": message, "parse_mode": "Markdown"}
-    requests.post(url, json=payload, timeout=10)
+## Layer 1: Scheduled Compute with GitHub Actions
 
-def load_state():
-    if os.path.exists(STATE_FILE):
-        with open(STATE_FILE, "r") as f:
-            return set(json.load(f))
-    return set()
+Most developers view GitHub Actions strictly as a CI/CD tool for running tests and building containers. In reality, it is a scheduled compute platform that provisions an isolated Ubuntu runner on demand.
 
-def save_state(processed_ids):
-    with open(STATE_FILE, "w") as f:
-        json.dump(list(processed_ids), f)
+For recurring batch jobs (e.g., scraping an endpoint, running an analysis script, pinging an API), you can configure a standard cron schedule.
 
-def run():
-    processed_ids = load_state()
-    feed_url = "https://example.com/feed
+Create a workflow file in your repository at `.github/workflows/worker.yml`:
+
+```yaml
+name: Automation Worker
+
+on:
+  schedule:
+    # Runs every 6 hours
+    - cron: '
