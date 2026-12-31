@@ -46,7 +46,7 @@
     "nostr": 1798693425.0132997,
     "pinterest": 1798695867.0571892,
     "medium": 1798695867.0571892,
-    "telegram_channel": 1798684595.9671772,
+    "telegram_channel": 1798703345.5056007,
     "affiliate_deals": 1798684595.9671772,
     "telegraph": 1798693425.0132997,
     "stars_paid_media": 1798693425.0132997,
@@ -125,8 +125,8 @@
     "how-ai-fake-news-can-shape-our-health-system-if-we-let-it-bu": 1798702216.4865954
   },
   "warmup": {
-    "last_run": "2026-12-31 07:48",
-    "spent": 18,
+    "last_run": "2026-12-31 07:06",
+    "spent": 22,
     "queue_posts": 10,
     "bank_posts": 3
   },
