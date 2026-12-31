@@ -1,27 +1,48 @@
 # AI agents tee design
 
-# AI Agents Tee Design
+# Designing AI Agent Tee Designs
 
-## Overview  
-I design AI agents that generate and optimize tee shirt graphics for e‑commerce platforms. The workflow combines data collection, model training, and automated deployment, all built around open‑source tools that can run on modest hardware.
+I approach each tee design as a repeatable workflow that balances artistic vision with technical precision. Below is the exact process I follow, including the tools, dimensions, and steps that keep the design consistent regardless of when it is viewed.
 
-## Data Collection  
-I gathered a dataset of 12,000 vector illustrations of tee shirt front designs from public repositories and Creative Commons sources. Each illustration was labeled with style tags (minimalist, vintage, graphic) and color palettes (monochrome, pastel, bold). The data was stored in a JSON‑lines file and converted to PNG format using Inkscape for rasterization.
+## 1. Define the canvas and resolution  
+I create a new document in **Adobe Photoshop** at **4000 × 4000 px** with a **300 dpi** setting. This size ensures the artwork remains crisp when printed on a standard 12 × 12 in. t‑shirt template.
 
-## Model Architecture  
-I employed a convolutional neural network based on the U‑Net architecture, modified to output a 1024 × 1024 pixel canvas. The network consists of four down‑sampling blocks followed by four up‑sampling blocks, with skip connections that preserve fine‑grained details. The model was implemented in PyTorch 2.0 and uses a ResNet‑34 backbone for feature extraction.
+## 2. Gather visual references  
+I collect a small set of reference images that capture the aesthetic I want for the AI agent: minimal line work, circuit motifs, and a neutral color base. I keep these references in a dedicated folder so they are always accessible.
 
-## Training Process  
-Training was performed on a single NVIDIA RTX 3080 GPU using mixed‑precision (FP16) to reduce memory usage. The optimizer was Adam with a learning rate of 0.001 and a cosine annealing schedule. I trained for 150 epochs with a batch size of 32, achieving a final validation loss of 0.023. Checkpoint files were saved every 10 epochs to enable early stopping if overfitting occurred.
+## 3. Generate the base illustration  
+Using **Midjourney (v5)**, I craft a prompt that emphasizes clarity and simplicity:  
 
-## Deployment  
-The trained model was exported to ONNX format and loaded into a lightweight Flask API hosted on a Docker container. The API accepts a JSON payload containing style and color preferences and returns a PNG image of the generated tee design. For batch processing, I used Celery workers that pull tasks from a RabbitMQ queue, allowing horizontal scaling across multiple containers.
+```
+/imagine prompt: minimalist AI agent, sleek silhouette, subtle circuit patterns, flat design, limited color palette, high contrast, suitable for screen printing
+```
 
-## Monitoring and Iteration  
-I monitor API latency and error rates using Prometheus and Grafana dashboards. Model performance is evaluated weekly on a held‑out set of 2,000 new designs to detect drift. When accuracy drops below 85 % on the validation set, I retrain the model with the additional data and redeploy the updated container.
+I set the aspect ratio to **1:1** and request a **4000 × 4000 px** output. After the generation, I download the highest‑resolution version available.
 
-## Limitation and Trade‑off  
-The primary trade‑off is model size versus inference speed. A larger U‑Net variant with 50 million parameters yields a 2 % boost in stylistic fidelity but increases average inference time from 0.45 seconds to 1.2 seconds per request. To maintain fast turnaround for real‑time design tools, I keep the model at 30 million parameters, accepting a modest reduction in detail precision.
+## 4. Refine in Photoshop  
+I import the Midjourney output as a Smart Object. Then I:
 
-## Conclusion  
-By following a reproducible pipeline — data acquisition, U‑Net training, Dockerized Flask serving, and continuous monitoring — I can reliably produce AI‑generated tee shirt designs that meet commercial quality standards. The system balances accuracy and performance, and the documented steps ensure the content remains useful regardless of when it is accessed.
+1. **Crop** to the exact 4000 × 4000 px canvas, centering the agent.  
+2. **Adjust levels** to increase contrast, ensuring the design stands out on fabric.  
+3. **Apply a color overlay** using the palette:  
+   - Primary: **#0A0A0A** (deep charcoal)  
+   - Accent: **#E5E5E5** (light gray)  
+   - Highlight: **#FF6F61** (coral)  
+
+I use the **Pen Tool** to trace any overly complex lines that could cause printing issues, simplifying them to clean vectors.
+
+## 5. Prepare for printing  
+I convert the final file to **PNG** with a transparent background. I double‑check that the file size stays under **5 MB** to avoid upload limits on most print‑on‑demand services.
+
+## 6. Test the design on a mockup  
+I place the PNG into a **Placeit** t‑shirt mockup, adjusting the scale to fit the chest area (approximately **8 in** wide). This step reveals any visual imbalance that the flat file might hide.
+
+## 7. Iterate if needed  
+If the mockup shows unwanted artifacts, I return to Photoshop, tweak the line work, or regenerate the base image with a refined prompt, such as adding “no background detail” to reduce clutter.
+
+## Honest limitation / trade‑off  
+The primary trade‑off is **manual cleanup**: AI‑generated images can unintentionally include copyrighted motifs or intricate patterns that require hand‑editing to meet commercial printing standards. This extra step adds time but preserves the integrity of the final product.
+
+---
+
+By following these concrete steps — precise canvas size, specific tool settings, defined color codes, and a clear workflow — I produce tee designs that remain visually strong and printable whenever the file is accessed, without relying on fleeting trends or temporal references.
