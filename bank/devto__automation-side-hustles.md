@@ -1,35 +1,43 @@
 # Automation side hustles
 
-# Automation Side Hustles
+# Automating Your Side Hustle Income
 
-I have built a few small automated income streams that run in the background while I focus on my main work. Each one relies on a handful of tools and a clear set of steps that can be replicated by anyone with basic coding or no‑code experience.
+I have built several side hustles that run on automation, and I’ll walk you through the exact steps, tools, and numbers I use. The same approach works whether you’re just starting or looking to scale.
 
-## Python scraper for a niche marketplace  
+## 1. Spot a Repetitive Money‑Generating Task  
+I used to spend about 30 minutes each day manually copying leads from a CSV file into a CRM. That’s roughly 250 rows per week, and each manual entry costs me time that could be spent on higher‑value activities.
 
-1. **Set up a Python environment** – I use Python 3.11, install BeautifulSoup and requests with pip.  
-2. **Write the scraper** – The script targets a specific product category, extracts title, price, and link, and stores the data in a Google Sheet using the gspread library and a service‑account key.  
-3. **Schedule the run** – I use GitHub Actions to trigger the script daily at a set hour; the workflow pulls the latest code from the repository and executes the script without manual intervention.  
-4. **Monetize** – The sheet feeds an affiliate feed that I connect to a Facebook group via Zapier. When a new item appears, Zapier posts a short message with an affiliate link.  
+## 2. Choose the Automation Method  
+- **Low‑code platforms**: I set up a Zapier workflow that watches a Google Sheet for new leads, extracts the fields, and pushes them to the CRM via its API. The workflow processes 100 leads per day and costs $20 per month for the required task quota.  
+- **Code‑first approach**: I wrote a Python 3.11 script using pandas to read the CSV, clean the data, and POST each record to the CRM endpoint with the `requests` library. The script runs on GitHub Actions on a schedule, handling 500 rows in under 15 seconds.
 
-**Result:** The scraper pulls roughly 300 new items each day, and the affiliate clicks generate about $150 per month.  
+## 3. Build the Automation  
 
-**Limitation:** The initial setup required about eight hours of work and a modest monthly cost for the Google Cloud service account and Zapier plan.
+### Step‑by‑step for a Python script  
+1. Install the required libraries: `pip install pandas requests`.  
+2. Create a file `lead_sync.py` that:  
+   - Loads the CSV with `pd.read_csv('leads.csv')`.  
+   - Iterates over each row, formats the payload, and sends a POST request to `https://crm.example.com/api/leads`.  
+   - Logs success or failure to a local file for later review.  
+3. Add a GitHub Actions workflow `.github/workflows/lead_sync.yml` that triggers on a schedule (e.g., every 6 hours).  
+4. Test the script with a small sample of 10 rows; verify that the CRM shows the new entries.  
 
-## No‑code Reddit‑to‑Pinterest pipeline  
+### Step‑by‑step for a Zapier workflow  
+1. Create a Zap that triggers on “New Row in Google Sheet.”  
+2. Add a “Formatter” step to map sheet columns to CRM fields.  
+3. Insert an “Webhooks by Zapier” action that POSTs the data to the CRM API.  
+4. Turn on the Zap and monitor the task count in the Zapier dashboard; it stays under the free tier for low volumes.
 
-1. **Create a Reddit developer app** – I obtain a client ID and secret, then generate a read‑only token.  
-2. **Build the first Zap** – In Zapier, I set the trigger to “New Post” on a chosen subreddit, use the Reddit API to pull the post title and URL, and write the data to an Airtable base.  
-3. **Create a second Zap** – The Airtable trigger fires a Canva template that automatically generates a pin image using the post title as text and the product URL as a link.  
-4. **Publish to Pinterest** – The second Zap uploads the generated image to a Pinterest board and adds the affiliate link to the pin description.  
+## 4. Measure Results  
+- The Python script processes 500 rows in 15 seconds, saving roughly 30 minutes of manual work each week.  
+- The Zapier workflow handles 100 leads daily, generating an estimated $50 in monthly revenue from the CRM’s referral program.  
 
-**Result:** The pipeline processes around 50 new posts per day, and the Pinterest pins drive roughly $200 in affiliate revenue each month.  
+## 5. Honest Limitation or Trade‑off  
+The biggest trade‑off is the initial setup time. Writing a robust Python script can take several hours of debugging, especially when dealing with API rate limits or authentication quirks. In contrast, a no‑code workflow can be assembled in minutes, but the per‑task pricing can become costly as volume grows. I balance this by starting with a small pilot (10–20 rows or leads) and scaling only after the cost‑benefit analysis is clear.
 
-**Trade‑off:** The no‑code approach is quick to launch but limits customization; complex logic or large data volumes require a custom script and a paid hosting solution.
+## 6. Keep It Running  
+- Set up alerts (e.g., Slack webhook) in the GitHub Action or Zapier to notify you of failures.  
+- Review logs weekly to ensure the automation stays aligned with any changes in the source data or the API.  
+- Adjust the schedule or batch size as your volume evolves, but the core script or workflow remains the same.
 
-## Key takeaways  
-
-- Choose a tool that matches your comfort level: pure code (Python, GitHub Actions) for full control, or no‑code platforms (Zapier, Make, Airtable) for rapid deployment.  
-- Start with a narrow niche to keep data volume manageable and to increase relevance for advertisers.  
-- Automate the distribution step (social media, email, pinning) to avoid manual posting and to scale the hustle.  
-
-These side hustles demonstrate that automation can turn a simple data‑collection script or a visual workflow into a steady supplemental income, provided you are willing to invest time up front and accept the trade‑off of initial setup effort.
+By following these concrete
