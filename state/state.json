@@ -66,7 +66,7 @@
   "last_commit": "0291feed743d1d33947dc49f4abba0013d90f928",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u0caa\u0cbe\u0c95\u0cbf\u0cb8\u0ccd\u0ca4\u0cbe\u0ca8 \u0c95\u0ccd\u0cb0\u0cbf\u0c95\u0cc6\u0c9f\u0ccd \u0ca4\u0c82\u0ca1",
+    "topic": "Semiconductor and AI Revolution - Press Information Bureau",
     "until": 0,
     "started_by": "devto",
     "used_by": [
@@ -114,7 +114,8 @@
     "changelog-bot-v1-0-0-is-here-opensource": 1798680158.4350445,
     "nist-cryptographic-algorithm-transitions": 1798680912.2786644,
     "a-rust-gpu-driver-against-nvidia-s-own-gemma-4-on-an-rtx-305": 1798681315.4950032,
-    "pip-gets-a-toolbelt-a-storybook-guide-to-ai-agent-tools-mcp-": 1798682700.517382
+    "pip-gets-a-toolbelt-a-storybook-guide-to-ai-agent-tools-mcp-": 1798682700.517382,
+    "semiconductor-and-ai-revolution-press-information-bureau": 1798685530.210045
   },
   "warmup": {
     "last_run": "2026-12-31 02:06",
