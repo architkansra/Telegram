@@ -1,34 +1,37 @@
 # Automation merch quote
 
-# The "Done-For-You" Quote Business: How I Built an Automated Merch System
+# Automating Merch Quotes Without Losing the Personal Touch
 
-I first encountered the idea of automated merchandise while scrolling through a design forum late one night. The concept was simple: create a system that could generate, list, and manage products without constant manual input. I had dabbled in print-on-demand before, but the idea of true automation—where the machine handles the repetitive grind while I focus on strategy—was irresistible.
+I run a small custom-merch shop, and for a long time quoting was the part of the job I dreaded most. A customer would DM asking for 36 screen-printed hoodies in two colors, and I'd spend twenty minutes cross-referencing blank costs, print locations, and shipping tiers before replying. Multiply that by fifteen inquiries a week and quoting alone ate half a day.
 
-## The Workflow I Built
+The fix wasn't a fancy app. It was a lightweight automation built from tools I already had.
 
-My setup rests on three core pillars: design generation, listing automation, and order fulfillment.
+## What I Actually Automated
 
-**Design Generation**
-I use a combination of vector graphic software and a script that pulls random motivational phrases from a curated database. The script formats the text into a few standard sizes—typically 11x17 inches for posters and smaller formats for apparel. I’ve found that sticking to a limited set of fonts and color palettes keeps the output cohesive, even when the phrases change. The script outputs SVG files, which I can then upload directly to my production platforms.
+I kept the quote *decision* human but automated everything around it: intake, pricing math, and delivery.
 
-**Listing Automation**
-Once the designs are ready, I use a scheduling tool that interfaces with my storefront APIs. I set up templates for titles, tags, and descriptions. The tool pulls the design file, applies my pre-written copy blocks, and pushes the product live. I can queue up a month’s worth of designs in a single afternoon. The system handles the SEO metadata, though I still review the tags occasionally to ensure they align with current search trends—though “current” is a relative term here; I aim for evergreen phrases that won’t feel dated in six months.
+- **Intake form**: A Tally form embedded in my bio link collects item type, quantity, colors, print method, and deadline. Required fields only—no open-ended "tell me about your project" boxes.
+- **Pricing sheet**: A Google Sheet with cost columns for blanks, decoration, and freight, plus a margin multiplier I can adjust per job (1.6x standard, 1.35x for nonprofits, 2.0x rush).
+- **Automation glue**: Zapier watches new form submissions, writes a row to the sheet, calculates a suggested quote, and drafts an email reply in Gmail with the numbers pre-filled.
+- **Delivery**: I review the draft, tweak if needed, and hit send. Total time per quote: under two minutes.
 
-**Fulfillment**
-The beauty of the print-on-demand model is that I never touch the inventory. When a customer orders a hoodie or a mug, the provider prints and ships it. My role is to monitor the dashboard for any fulfillment errors and to engage with customers if a question arises. It’s a hands-off approach, but it isn’t zero-maintenance.
+## The Numbers That Made It Worth It
 
-## The Honest Trade-Off
+Before automation: ~14 quotes/week, ~18 minutes each, ~4.2 hours weekly.
+After: same volume, ~2 minutes each, ~28 minutes weekly.
 
-There is a limitation I’ve learned to live with: the lack of true creative control in the moment of generation. Because the designs are algorithmic, I can’t spontaneously capitalize on a cultural moment or a sudden surge of interest in a specific style. The system is great for consistent output, but it can’t “feel” the zeitgeist. I’ve had to accept that some quarters will underperform simply because the algorithm didn’t guess right, and I’ve learned to buffer those dips with evergreen content that performs steadily over time.
+That's roughly 3.7 hours returned every week. Over a year that's close to 190 hours—almost five full work weeks—reinvested into design work and actual production.
 
-## Getting Started
+## Setup Steps (About 3 Hours One Time)
 
-If you’re looking to set something similar up, here’s the skeleton I’d recommend:
+1. Build the Tally form with dropdowns for item type, quantity bands (1–24, 25–74, 75–149, 150+), and print method. Quantity bands matter more than exact counts; they map to tiered pricing.
+2. Create the pricing sheet with one tab per decoration method (screen print, embroidery, DTF, sublimation). Each tab has columns: blank SKU, blank cost, setup fee, per-unit decoration, freight estimate, margin.
+3. Write the Zap: Tally submission → Google Sheets row → Formatter to calculate suggested total → Gmail draft. I use a template email that includes line-item breakdown, turnaround, and a "reply to confirm" call to action.
+4. Test with five fake submissions. I deliberately broke one quantity to confirm the error path routes to me instead of sending a bad draft.
+5. Add a Slack notification so I see submissions the moment they arrive—useful when a buyer needs a fast turnaround.
 
-1.  **Database:** Create a spreadsheet of 50 to 100 phrases. Keep them positive, short, and versatile.
-2.  **Template:** Design one master template in your graphic tool of choice. Leave placeholders for the text and maybe a small graphic element.
-3.  **Script:** Learn the basics of a scripting language (Python or even advanced Excel macros can work) to swap the text into the template automatically.
-4.  **Platform:** Choose a print-on-demand service that offers an API or easy upload process.
-5.  **Scheduler:** Set up a simple automation (Zapier or a custom cron job) to push the finished files to your store.
+## One Honest Trade-Off
 
-It takes a weekend to get the first cycle running, and then the maintenance is mostly checking analytics and refreshing the phrase list every few months. It won’t make you rich overnight, but it’s a reliable way to generate passive income streams that don’t require you to be glued to a computer screen every day.
+Automation made quoting faster but slightly less flexible. Edge cases—unusual placements, specialty blanks, mixed print methods—don't fit the sheet's columns cleanly, and the draft email can feel generic if I'm not careful. My rule: if the job doesn't match a standard tier in under thirty seconds of reading, I skip the draft and write the quote manually. The automation handles the eighty percent; the twenty percent still needs a human brain.
+
+If you try this, start with the form and the sheet only. Add the automation layer only after you've quoted manually from the spreadsheet for at least two weeks—you'll catch pricing errors before they reach customers.
