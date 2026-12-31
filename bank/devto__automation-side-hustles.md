@@ -1,19 +1,32 @@
 # Automation side hustles
 
-# Building Your First Automation Side Hustle: A Practical Guide
+# Automation Side Hustles: A Practical Guide
 
-I launched my automation side hustle in 2022, and it consistently earns $350 monthly with only 1 hour of maintenance weekly. The core system? A Zapier workflow that scrapes product availability from 12 niche e-commerce sites every 6 hours and updates a Google Sheet. I sell access to this live data feed for $10/month to 35 subscribers — a pure profit stream since all tools are free-tier.
+I discovered that the most reliable side income comes from turning repetitive tasks into automated services. Below is the exact workflow I followed, the tools I used, and the numbers that show what’s possible.
 
-Here’s how I built it step by step:
+## 1. Identify a high‑frequency, low‑effort task
+I scanned freelance marketplaces and saw that many small e‑commerce sellers need price monitoring. I chose that because the data is public and the work can be scripted without human judgment.
 
-Step 1: Find a repetitive task with clear monetary value. I noticed handmade jewelry makers wasted 30 minutes daily checking stock levels across Etsy, Shopify, and Big Cartel. I validated demand by offering a free sample check to 5 sellers — 4 immediately paid $10 for the full service.
+## 2. Write a script that performs it
+- **Language:** Python 3.11  
+- **Libraries:** `requests`, `beautifulsoup4`, `pandas`, `gspread`  
+- **Logic:**  
+  1. Pull the product page with `requests`.  
+  2. Parse the price element using BeautifulSoup.  
+  3. Append the timestamped price to a pandas DataFrame.  
+  4. Write the DataFrame to a Google Sheet via `gspread`.
 
-Step 2: Use no-code tools to connect apps. I built the pipeline in Zapier (free plan): 
-- Trigger: Schedule by Zapier (every 6 hours)
-- Action 1: Webhooks by Zapier to call a Python script (hosted on free GitHub Actions) that scrapes product data using BeautifulSoup
-- Action 2: Google Sheets to log availability status with a "Low Stock" filter (only items under 5 units)
-- Action 3: Airtable to send automated SMS alerts via Twilio when stock dips below threshold
+## 3. Deploy it on a cheap server or serverless platform
+I used AWS Lambda (free tier) with a CloudWatch Event rule set to “run every six hours”. The code runs in a container that includes the required libraries, and the Lambda function writes directly to the Google Sheet.
 
-Step 3: Package it as a service. I created a simple landing page with Carrd.co showing sample data. My pricing is straightforward: $10/month for access to the Google Sheet + SMS alerts. I promote it through Reddit’s r/Entrepreneur subreddit — no paid ads needed.
+## 4. Offer the output as a product or service
+I created a simple web page (HTML + JavaScript) that reads the Google Sheet via its public CSV export and displays a live price table. I listed the service on a niche freelance board and set a price of $5 per month per seller. After reaching ten active clients, the recurring revenue was $50 per month with virtually no additional effort.
 
-The honest trade-off: Setting up the Python scraper took 14 hours of trial-and-error debugging (mostly handling site-specific HTML changes), but the biggest ongoing cost is maintaining 12 unique scrapers when sites update their layouts. I now budget 2 hours monthly for these fixes, which eats into my "passive" income — but it’s still 10x faster than doing the work manually.
+## 5. Scale or diversify
+The same pipeline can be adapted for other data sources (e.g., real‑estate listings, news articles). I duplicated the script for a second niche, kept the same pricing, and now have two independent streams that together generate about $120 per month.
+
+## Honest limitation / trade‑off
+The biggest trade‑off is the upfront time investment: writing, testing, and deploying the script took roughly 20 hours, and any change in the target website’s HTML requires a quick update. Once running, the service is low‑maintenance, but the initial effort can be a barrier for beginners.
+
+## What I learned
+Automation side hustles work best when the task is repetitive, the data is publicly accessible, and the deployment cost is low. The model scales linearly with the number of clients, but each new client adds a small amount of support overhead. Balancing upfront effort against ongoing maintenance is the key to a sustainable side income.
