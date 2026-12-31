@@ -82,11 +82,11 @@
   "last_commit": "eb22e4aef460a8d35ba1ae26093e0759a2478696",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Online earning basics",
-    "until": 0,
-    "started_by": "telegraph",
+    "topic": "Agent pipelines",
+    "until": 1798777876.7930062,
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -151,10 +151,10 @@
     "online-earning-basics": 1798756110.2364826
   },
   "warmup": {
-    "last_run": "2026-12-31 22:10",
-    "spent": 18,
-    "queue_posts": 9,
-    "bank_posts": 1
+    "last_run": "2026-12-31 22:32",
+    "spent": 29,
+    "queue_posts": 10,
+    "bank_posts": 5
   },
   "posting_pause": false,
   "initial_fill_done": true,
