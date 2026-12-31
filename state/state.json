@@ -117,10 +117,10 @@
     "a-rust-gpu-driver-against-nvidia-s-own-gemma-4-on-an-rtx-305": 1798677435.6919677
   },
   "warmup": {
-    "last_run": "2026-12-31 00:02",
-    "spent": 21,
+    "last_run": "2026-12-31 00:43",
+    "spent": 30,
     "queue_posts": 8,
-    "bank_posts": 3
+    "bank_posts": 12
   },
   "posting_pause": false,
   "initial_fill_done": true,
