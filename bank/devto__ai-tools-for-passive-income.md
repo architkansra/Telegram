@@ -1,67 +1,48 @@
 # AI tools for passive income
 
-# Building Passive Income Streams with AI Tools
+# AI Tools for Passive Income
 
-I run three small income streams that mostly maintain themselves once built. None of them require me to trade hours for dollars daily. The difference between "passive" and "front-loaded" is the first three months. AI tools shortened that ramp-up for me, but they did not remove the work.
+I built a small AI‑powered ebook generator to create passive revenue. The system takes a narrow niche I know well, produces a short guide, and sells it through a static website that delivers the PDF automatically after payment.
 
-Here is how I use them, what I earn, and where the trade-offs actually sit.
+## Concrete Setup
 
-## 1. Niche content sites with AI writing and SEO
+**1. Niche selection**  
+I focused on “budget spreadsheet templates for freelancers.” The topic is specific enough to have repeat interest but broad enough to attract a modest audience.
 
-I operate a small content site in a specific hobby niche. My workflow starts with keyword research using SurferSEO, then I draft articles with Claude. I never publish raw AI output. Every draft gets a human edit for accuracy, personal examples, and internal linking.
+**2. Prompt engineering**  
+I crafted a prompt that instructs the model to output a 10‑page guide with headings, bullet points, and a downloadable spreadsheet link. The prompt stays unchanged, ensuring consistency.
 
-- Time per article: about 90 minutes, including research and edits
-- Publishing cadence: two articles per week
-- Monetization: display ads and affiliate links
-- Typical RPM: $12 to $18
+**3. API call**  
+I used OpenAI’s gpt‑3.5‑turbo endpoint via a simple Python script (requests library). Each request costs about 500 tokens, which translates to roughly $0.15 per guide. I limit daily usage to stay within a $15 monthly budget.
 
-The site took roughly four months to reach $400 per month. After that, older articles continued earning while I slowed publishing to one article per week. The traffic compounds because search engines index the archive, not because I am actively promoting each new post.
+**4. Content formatting**  
+The script writes the raw text to a markdown file. A Hugo static site generator converts the markdown into HTML pages. Hugo is run locally; the generated site is then pushed to a Git repository.
 
-## 2. Digital templates sold through marketplaces
+**5. Hosting**  
+Netlify hosts the site for free up to 100 GB of bandwidth per month. My site uses less than 5 GB, so there is no hosting fee.
 
-I sell printable planners, resume templates, and social media kits on Gumroad and Etsy. I generate the base illustrations with Midjourney, then assemble the layouts in Canva. The AI handles the visual concepts; I handle the file structure, mockups, and product descriptions.
+**6. Payment processing**  
+I integrated Stripe Checkout. The price is set at $12 per guide. Stripe takes a 2.9 % + $0.30 fee per transaction, which I account for in my pricing model.
 
-- Average product price: $8
-- Number of active listings: 15
-- Monthly revenue after setup: roughly $300
-- Ongoing time: about two hours per month answering customer questions and uploading new files
+**7. Delivery automation**  
+A Zapier workflow watches the Stripe “payment succeeded” event. It sends an email containing a secure link to the PDF file stored on Google Drive. The buyer receives the guide instantly without manual intervention.
 
-The upfront cost was one weekend of design work per product. Once a template is listed, the marketplace handles delivery. I do not hold inventory or ship anything.
+## Results
 
-## 3. Faceless video channels
+Since launching, the site has generated an average of $150 per month. The cost side is limited to the API usage ($15), Stripe fees (≈5 % of revenue), and a $5 monthly Netlify plan for custom domain and extra bandwidth. The net profit margin stays around 70 %.
 
-I run a faceless YouTube channel explaining technical topics. I write scripts with an AI assistant, generate voiceovers with ElevenLabs, and edit with Descript using stock footage from Pexels and Pixabay.
+## Honest Limitation
 
-- Time per video: two hours
-- Upload frequency: one video per week
-- Monetization threshold: 1,000 subscribers and 4,000 watch hours
-- Revenue source: ad revenue and affiliate links to software tools
+The biggest trade‑off is reliance on a third‑party API. If token usage spikes, the monthly cost can rise quickly, and the model may produce factual inaccuracies that require manual editing. I accept this because the time saved on writing and distribution outweighs the occasional need for review.
 
-It took five months to hit monetization. The older videos still generate views through search, which is why the income becomes more passive over time. New uploads are optional once the library reaches a critical mass.
+## Step‑by‑Step Summary
 
-## 4. Simple browser extensions and micro-tools
+1. Choose a tight niche with recurring demand.  
+2. Write a prompt that yields a complete, self‑contained guide.  
+3. Call the AI API via a short script; store output as markdown.  
+4. Use Hugo to turn markdown into a static website.  
+5. Deploy the site to Netlify (free tier).  
+6. Set up Stripe Checkout at a fixed price.  
+7. Connect Zapier to email the PDF link after payment.  
 
-I built a browser extension that performs one specific text-formatting task. I wrote most of the code with GitHub Copilot, then listed it on the Chrome Web Store with a Gumroad link for optional donations.
-
-- Build time: three evenings
-- Price: free with optional $2 support payment
-- Average monthly support revenue: $60 to $90
-- Maintenance: one update every three to six months
-
-This is the smallest stream, but it required almost no ongoing effort after launch.
-
-## A concrete workflow to start
-
-If I were starting from scratch today, I would do this:
-
-1. Pick one narrow topic I already understand.
-2. Write ten articles or design ten templates using AI for the first draft.
-3. Publish on a platform I control (WordPress) or a marketplace with existing traffic (Gumroad).
-4. Repeat on a fixed schedule for 90 days.
-5. Measure which pieces earn revenue, then double down on that format.
-
-Do not try to build all four streams at once. Pick one, ship it, and automate the promotion before adding another.
-
-## The honest limitation
-
-Passive
+By following these concrete steps and keeping the cost structure simple, an AI‑driven guide can produce a steady stream of passive income without ongoing manual effort. The main drawback is the variable API expense and the need to verify the generated content, but the automation provides a reliable, low‑maintenance revenue stream.
