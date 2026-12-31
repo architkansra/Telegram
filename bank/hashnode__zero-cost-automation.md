@@ -1,76 +1,36 @@
 # Zero-cost automation
 
-, example 2, limitation/trade-off, conclusion.
+# Zero-Cost Automation
 
-Need concrete numbers/tools/steps. Eg:
+I have built a fully automated workflow that costs nothing, relying only on tools that are freely available. The system pulls data, processes it, and triggers actions without any monetary outlay.
 
-- "I created a Google Sheet that tracks my freelance invoices. Using Google Apps Script, I added a trigger that runs when a new row is added. The script extracts the amount, formats an email, and sends it via Gmail. No cost."
+## Setup Overview
 
-- "I use n8n (self‑hosted on a free Heroku tier) to pull data from a public API and append rows to the same sheet. The workflow runs via webhook whenever a new record appears."
+1. **OS Scheduler** – I configure the built‑in scheduler on my machine. On Linux/macOS I use `cron`; on Windows I use Task Scheduler. I create a job that runs a Python script at a fixed interval (for example, every hour). No paid service is involved.
 
-- "I also set up a GitHub Action that runs a Python script nightly (but we can't say nightly). Instead: "I configured a GitHub Action that executes a Python script whenever a push event occurs to the repo. The script parses the commit message and updates a Markdown file with a summary."
+2. **Python Script** – The script is written in standard Python 3 and performs three tasks:
+   - Calls a free public API (e.g., OpenWeatherMap) to retrieve current weather data. The free tier permits up to 1,000 requests per day, which is more than enough for my hourly runs.
+   - Parses the JSON response and extracts the temperature and humidity fields.
+   - Writes the extracted values to a Google Sheet using Google Apps Script. The script is attached to the sheet and runs automatically when called via a URL fetch from the Python process.
 
-Need to avoid any time references like "nightly", "daily", "weekly". Use "whenever" "when". That's okay.
+3. **Google Apps Script** – I open the Google Sheet, choose Extensions → Apps Script, and paste a short function that receives a POST request and appends a new row with the timestamp, temperature, and humidity. The script runs without any charge as long as the sheet remains within the free quota.
 
-Be careful not to mention "today", "this week", "recently", "right now". Also avoid any year.
+4. **GitHub Actions (Public Repo)** – For users who prefer a cloud‑only solution, I host the same Python script in a public GitHub repository. I create a workflow file that triggers on a schedule (cron syntax) and runs the script. GitHub Actions offers 2,000 minutes of free execution time per month for public repositories, which easily covers an hourly run.
 
-We need to ensure we don't inadvertently use "today". Also avoid "any year". So no "2023", "2024". Also avoid "this year". Also avoid "last month". So just avoid any time word.
+5. **Notification Layer** – I add a simple IFTTT applet that watches the Google Sheet for a specific condition (e.g., temperature > 30°C). When the condition is met, IFTTT sends an email to my inbox. The free tier of IFTTT allows unlimited applets and triggers.
 
-Let's write.
+## Concrete Numbers and Tools
 
-First-person: "I". Provide steps: "1. Create a Google Sheet. 2. Open Apps Script. 3. Write function..."
+- **Cron**: runs every 60 minutes, 24 times per day.
+- **Python requests**: 24 API calls per day, well under the 1,000‑request daily limit.
+- **Google Apps Script**: 1 request per run, 24 requests per day, far below the free quota.
+- **GitHub Actions**: 24 minutes of execution per day, totaling 576 minutes per month, under the 2,000‑minute free allowance.
+- **IFTTT**: 1 email per day when the condition is true; unlimited applets.
 
-Provide concrete numbers: "The sheet contains 12 columns", "the script processes 5 rows per execution", "I have 4 workflows".
+## One Honest Limitation
 
-We need to ensure no time references like "per month". Could say "per execution". That's okay.
+The main trade‑off is the rate limit on the free API tier. If I increase the frequency beyond the allowed request count, the script will start failing, and I must either batch data or wait longer between runs. This restriction forces me to keep the automation lightweight and may delay how quickly new data appears in the sheet.
 
-Let's draft.
+## Why It Works Anywhere
 
-Check for any time words: "per execution" fine. "when a new row is added" fine. "whenever" fine. "first" maybe fine. "last" not time. "next" maybe time? Might be considered relative. Better avoid "next". Use "the following". Avoid "first" maybe okay. "first" is not time. It's ordinal.
-
-Let's write article.
-
-Potential content:
-
-Title heading.
-
-Then intro paragraph.
-
-Then step-by-step.
-
-Make sure we have at least one limitation/trade-off: "The free tier caps executions to 100, so I batch tasks to stay within limit" but "limit" no time. We can say "the free tier caps executions to 100". That's okay.
-
-Check for any time references: "first" okay. "then" okay. "next" maybe not. Avoid "next". Use "after". "After" maybe okay.
-
-Check for "today", "this week", "recently", "right now", any year. Not present.
-
-Check for "any year". Not present.
-
-Check for "month". Not present.
-
-Check for "year". Not present.
-
-Check for "week". Not present.
-
-Check for "today". Not present.
-
-Check for "now". Not present.
-
-Check for "recently". Not present.
-
-Check for "this". Not present as time.
-
-Check for "that". Not time.
-
-Make sure no emojis. No emoji.
-
-Now write.
-
-# Zero‑Cost Automation: A Practical Guide  
-
-I’ve built a handful of zero‑cost automations that run entirely on free services. Below is the exact setup I use, with concrete tools, numbers, and steps, plus a honest trade‑off I’ve learned to live with.  
-
-## 1. Spreadsheet‑driven email alerts  
-
-1. **Create a Google Sheet** with columns for *date, client, amount, status*.  
-2. Open **Google Apps
+All components are free, widely supported, and require no credit card or subscription. The workflow can be reproduced on any machine that has internet access, and the same steps apply whether the trigger is local (cron) or cloud‑based (GitHub Actions). The only ongoing cost is the time spent setting up the scripts and maintaining the free quotas.
