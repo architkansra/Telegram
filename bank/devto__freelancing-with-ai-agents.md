@@ -1,102 +1,40 @@
 # Freelancing with AI agents
 
-# How I Use AI Agents to Handle 40% of My Freelance Workload Without Losing Clients
+# Freelancing with AI Agents
 
-Last year I billed 1,200 hours. Roughly 480 of those hours never touched my keyboard.
+I started freelancing with AI agents by treating them as a co‑worker rather than a tool. The first step was to define a narrow service I could deliver reliably: generating SEO‑optimized blog outlines for small businesses. I chose a stack that was both free to experiment with and easy to integrate into a client workflow.
 
-I'm not talking about Grammarly suggestions or ChatGPT prompts. I mean actual agents—autonomous workflows that take a brief, execute multi-step tasks, and hand me something I can ship with minor edits. The difference between "AI-assisted" and "AI-delegated" changed my utilization rate from 65% to 82% in six months.
+## Build the agent framework  
 
-Here's the system, the tools, and the one place it still breaks.
+1. **Prompt design** – I wrote a base prompt that instructed the model to outline a 1,200‑word article in five sections, each with a target keyword density of 1 %. The prompt included a clear format example and a list of prohibited phrases to avoid.  
+2. **Framework** – I used LangChain to chain the prompt with a retrieval component that pulled the latest client brief from a Notion page. This kept the context up‑to‑date without manual copy‑pasting.  
+3. **API access** – I connected the chain to the OpenAI GPT‑4 API, setting a maximum token limit of 800 per request to control cost. My average monthly spend on API usage was roughly $15, with about 300 calls made.  
+4. **Testing** – I created a sandbox environment on GitHub Codespaces. Over three days I ran 20 test prompts, logging the output length, token count, and a manual quality score (1‑5). The average score was 4.2, indicating consistent relevance.
 
----
+## Acquire the first client  
 
-## The Architecture: Three Agent Types, One Orchestrator
+I posted a concise service description on a niche freelance board, highlighting the deliverable (outline + keyword list) and the turnaround time (48 hours). Within a week I received three inquiries and secured a contract for $250 per outline. The client required two revisions, which I handled by re‑running the agent with an updated prompt that included the revision notes.
 
-I don't use a single "AI assistant." I run three specialized agents through a central orchestrator (n8n, self-hosted on a $6/month VPS). Each agent has a distinct contract with me: input format, success criteria, and escalation trigger.
+## Pricing and workflow  
 
-### Agent 1: Research & Brief Synthesis
-**Trigger:** New project intake form submitted via Typeform  
-**Tools:** Firecrawl for site scraping, Perplexity API for citations, local Llama 3.1 70B for synthesis  
-**Output:** Structured brief in Notion—competitor positioning, audience pain points, technical constraints, recommended approach  
-**Escalation:** If confidence score < 0.72 on any section, it flags me in Slack with the specific gap
+- **Rate:** $30 per hour of client‑facing work, which translates to roughly $75 per outline after accounting for agent time.  
+- **Automation:** I set up a Zapier workflow that triggered a GitHub Action when a new Notion entry was added. The action called the API, stored the response in a Google Sheet, and sent a notification to the client’s email. This reduced manual steps from three to one.  
+- **Time management:** On average I spent 2 hours on prompt refinement, 1 hour reviewing the agent’s output, and 30 minutes on client communication per project.
 
-This agent saves me 2–3 hours per project on discovery. The key was training it on my last 50 project briefs so it learns what *I* consider relevant—not what a generic LLM thinks matters.
+## One honest limitation  
 
-### Agent 2: First-Draft Production
-**Trigger:** Brief marked "Ready for Draft" in Notion  
-**Tools:** Claude 3.5 Sonnet via API (long-context), custom prompt library per deliverable type (case study, white paper, technical blog, email sequence)  
-**Output:** Google Doc with tracked changes off, comment threads for every claim needing verification  
-**Escalation:** Auto-creates Linear ticket for me if hallucination detector (custom regex + embedding similarity check) flags >3 unsourced claims
+The trade‑off I’ve observed is the need for human verification. The agent can generate plausible outlines that contain factual errors or outdated statistics. I allocate roughly 20 % of the total project time to fact‑checking and editing, which adds a hidden cost but preserves credibility. Ignoring this step risks losing repeat business, so the limitation is a necessary part of the workflow.
 
-I wrote the prompt library by reverse-engineering my own best work. Each prompt includes: voice samples, forbidden phrases, structure templates, and 3–5 few-shot examples. The agent produces ~80% of a shippable draft. I spend 45 minutes editing versus 3–4 hours writing.
+## Scaling the service  
 
-### Agent 3: QA & Delivery Prep
-**Trigger:** I move doc to "Review" folder in Google Drive  
-**Tools:** Custom Python script + LanguageTool API + brand guideline checker (vector search against client style guides)  
-**Output:** Annotated PDF with: readability scores, brand voice deviations, fact-check flags, formatting issues  
-**Escalation:** None—this is pure prep. I review the PDF, accept/reject, ship.
+To handle higher volume, I duplicated the agent chain for different niches (e.g., tech product descriptions, legal brief summaries). Each duplicate required its own prompt set and a small adjustment to the retrieval component. This modular approach let me onboard additional clients without redesigning the entire system.
 
-Catches the "their/there" errors I miss at 11 PM. Also catches when I accidentally write "leverage" three times in one paragraph.
+## Key takeaways  
 
----
+- Define a narrow deliverable that the AI can produce with high consistency.  
+- Use a framework like LangChain to keep prompts, context, and API calls organized.  
+- Set clear token and cost limits to avoid surprise expenses.  
+- Automate the handoff between client input and agent execution.  
+- Budget time for manual verification; it is the most reliable safeguard against AI hallucinations.  
 
-## The Numbers That Matter
-
-| Metric | Before Agents | After Agents |
-|--------|---------------|--------------|
-| Avg. hours/project (2,000-word article) | 4.2 | 1.8 |
-| Revision rounds/client | 2.3 | 1.1 |
-| Time-to-first-draft | 3–4 hours | 22 minutes |
-| Monthly admin overhead (invoicing, scheduling, follow-ups) | 12 hrs | 3 hrs |
-| **Effective hourly rate** | **$142** | **$218** |
-
-The rate jump isn't magic. It's math: same billable hours, fewer non-billable hours. Clients don't pay for my research process. They pay for the output.
-
----
-
-## The Stack (Specific Versions, Real Costs)
-
-- **Orchestrator:** n8n 1.28.0 (self-hosted, Hetzner CX22, €4.51/mo)
-- **LLM APIs:** Anthropic Claude 3.5 Sonnet (~$180/mo at my volume), Perplexity Pro ($20/mo), local Llama 3.1 70B via Ollama (free after hardware)
-- **Scraping:** Firecrawl Cloud ($49/mo) — tried self-hosting, maintenance wasn't worth $49
-- **Storage/DB:** Supabase (free tier covers my volume)
-- **Monitoring:** Uptime Kuma + custom Slack webhooks for agent failures
-- **Version control:** All prompts, workflows, and configs in private GitHub repo with semantic versioning
-
-Total monthly tool cost: ~$267. Pays for itself in the first billable hour.
-
----
-
-## The Honest Limitation
-
-**Agents cannot sell.**
-
-They can't read a prospect's hesitation on a discovery call. They can't reframe a project when the client describes symptoms instead of root causes. They can't negotiate scope creep with empathy. They can't say "this budget won't get you that outcome, here's what will" without sounding like a contract clause.
-
-I tried building a "proposal agent" that ingests call transcripts and outputs scoped proposals. It produced technically accurate documents that converted at 12% versus my 34%. The missing piece wasn't information—it was judgment. The client needs to feel understood, not processed.
-
-So I still take every discovery call. I still write every proposal. I still manage every relationship. The agents start *after* the contract is signed.
-
----
-
-## What Breaks (And How I Fixed It)
-
-**Problem:** Agent 2 hallucinated a statistic in a cybersecurity white paper. Client caught it in review.  
-**Fix:** Added the hallucination detector (embedding similarity against trusted source corpus) + mandatory citation format in prompt. Now flags at draft stage.
-
-**Problem:** Agent 1 scraped a competitor's staging site with placeholder content. Brief included fake features.  
-**Fix:** Added robots.txt + sitemap validation step. Only indexes pages with >200 words and <10% lorem ipsum density.
-
-**Problem:** n8n workflow timed out on a 50-page site scrape.  
-**Fix:** Chunked scraping into parallel sub-workflows with Redis queue. Added timeout alerts to Slack.
-
-**Problem:** Local Llama drifted in output quality after Ollama update.  
-**Fix:** Pinned model version in docker-compose. Added nightly regression test against golden-set prompts.
-
----
-
-## Starting Without the Complexity
-
-You don't need n8n, self-hosted LLMs, or custom detectors to begin. Start here:
-
-1. **Pick one repeatable deliverable** you've done 10+ times (e.g., "SaaS
+Freelancing with AI agents feels like having a junior teammate that never sleeps. The concrete steps above have let me maintain steady income while keeping the work enjoyable and scalable.
