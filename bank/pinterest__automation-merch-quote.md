@@ -1,40 +1,31 @@
 # Automation merch quote
 
-# Automation Merch Quotes: A Practical Playbook for Designing Pins That Sell
+# How I Automate Quote Merch Designs for Pinterest
 
-I treat “automation merch quote” as two jobs at once: the words on the shirt and the machine around them that turns those words into Pinterest pins, product listings, and print-ready files. Done well, it is a repeatable design system. Done badly, it is a pile of interchangeable slogans that look cheap, miss the buyer, and invite trademark trouble. The difference is almost never a magic font. It is a tight niche, original wording, disciplined templates, and a review step before anything goes live.
+I run a print-on-demand shop that sells quote-based merchandise, and Pinterest is my primary traffic source. I used to design every pin by hand, resizing the same quote for a t-shirt, a mug, and a vertical pin one at a time. Now I run the whole process in batches so one quote becomes a product listing and a set of Pinterest assets without me opening a design file for every variation.
 
-This is the workflow I use when building quote-led merchandise for Pinterest traffic and print-on-demand fulfillment. It is built to scale, but it is not “set and forget.” The honest trade-off: automation can produce volume quickly, but volume without taste creates noise. You still need a human eye for rhythm, legibility, licensing, and whether the joke actually lands.
+Here is the exact workflow I use.
 
-## Start with a buyer, not a slogan
+## 1. Build the quote database
 
-Before I write a single line, I pick the person who will wear the quote. “Automation” is not a niche; it is a theme. The niche is the person: a DevOps engineer, a small-business owner drowning in admin, a data analyst, a warehouse supervisor, a QA tester, a product manager, a robotics student, a spreadsheet power user, or a remote team lead.
+I keep a Google Sheet with five columns: quote text, attribution, niche, product type, and target board. I aim for 50 to 100 quotes per batch. Each row represents one future product and one set of pins. I sort by niche so the design style matches the audience—minimalist quotes go on mugs, bold typography goes on posters, and short phrases go on t-shirts.
 
-A useful rule: if the quote could fit on a mug for “anyone who likes computers,” it is too broad. I want the buyer to see it and think, “That is literally my desk.” Strong automation merch quotes usually combine one identity signal with one pain point and one stance.
+## 2. Create one master template in Canva
 
-Examples of original, usable directions:
+I design a single Pinterest pin template at 1000 by 1500 pixels. I leave two dynamic text fields: one for the quote and one for the attribution. I set brand colors and two font pairings per niche so the output does not look identical across every product. I also create a matching merch mockup template at 4500 by 5400 pixels for Printful uploads.
 
-- “Automate the repeat. Keep the judgment.”
-- “Let the script do the boring part.”
-- “Manual once is learning. Manual twice is a warning.”
-- “If it breaks every Monday, it deserves a workflow.”
-- “Less copy-paste. More thinking.”
-- “Deploy the boring stuff first.”
-- “My second brain has better uptime.”
-- “Do not scale the chaos.”
-- “Fewer tabs. Better triggers.”
-- “The robot can fetch the data. I will keep the opinion.”
+## 3. Run Canva Bulk Create
 
-Notice none of these copy a famous line. That matters. Famous quotes can be copyrighted, trademarked, or simply overused to the point of invisibility. I either write original lines, use public-domain material after checking it, or license properly. For merch, “everyone quotes it” is not the same as “you can print it.”
+I connect the Google Sheet to Canva’s Bulk Create tool and map the quote column to the quote text field and the attribution column to the signature field. Canva generates 20 unique pin images per quote in one pass. For a batch of 50 quotes, that is 1,000 pin variations. I export them as PNG files into a folder named by niche.
 
-## Build a quote bank with constraints
+## 4. Turn quotes into merch listings
 
-A blank page is the enemy of automation. I keep a quote bank with columns: niche, pain point, promise, stance, tone, character count, and design difficulty. For apparel, I aim for 3 to 9 words when possible; 10 to 14 can work if the layout is strong. For stickers and mugs, shorter is better. For posters, a longer line can breathe.
+I take the best-performing layout from each batch and upload it to Printful as a custom design. I apply it to three core products: a unisex t-shirt, a ceramic mug, and a matte poster. I set retail prices manually—usually $24.99 for a t-shirt, $16.99 for a mug, and $18.99 for a poster. After production and shipping costs, I keep roughly $8 to $12 per unit before advertising.
 
-I generate variations using constraints instead of free-writing. For example:
+## 5. Push to the store and schedule pins
 
-- Replace the noun: workflow, script, bot, trigger, pipeline, dashboard, checklist, inbox, spreadsheet, deploy.
-- Replace the verb: automate, audit, shrink, tame, triage, ship, simplify, batch, route, flag.
-- Replace the attitude: deadpan, defiant, cozy, nerdy, managerial, minimalist.
+I sync Printful to Etsy, write a two-sentence description that includes the quote theme, and publish. Then I upload the Canva export folder to Pinterest in groups of 10 pins per board, spacing them across different days so the board does not look like a single dump. I write alt text for every pin using the quote and niche keywords.
 
-From “Automate the repeat. Keep the judgment.” I can branch into “Automate the repeat. Keep the taste.”, “Automate the repeat. Keep the spine.”, or “Automate
+## One honest limitation
+
+Automation sacrifices uniqueness for speed. If I run the same template across 100 quotes without adjusting font weight or color accents, the shop starts to look templated, and repeat customers notice. I spend about 15 minutes per batch manually tweaking the strongest designs so the bestsellers do not blend into the background.
