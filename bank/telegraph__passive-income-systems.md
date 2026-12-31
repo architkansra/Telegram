@@ -1,48 +1,79 @@
 # Passive income systems
 
-# How I Built Three Passive Income Streams That Run Without Me
+# The Passive Income Systems That Actually Paid My Rent (And the Ones That Didn't)
 
-I spent eighteen months building systems before I earned money while I was asleep. The first check was $27. It came from a PDF guide I wrote in a weekend and listed on Gumroad. I had priced it at $9, and someone bought it while I was cooking dinner. That moment changed how I think about work, but it did not change the fact that passive income requires active construction first.
+I spent three years building what gurus call "passive income streams." Most failed. Two paid my mortgage for eighteen months straight. Here's the breakdown of what worked, what didn't, and the numbers behind each.
 
-Here are the three systems I use, the tools I rely on, and the numbers behind them.
+## The Digital Product Ladder
 
-## 1. Digital Products on a Marketplace
+**First attempt: A $27 Notion template for freelance writers.** Built it in a weekend. Sold 400 copies in year one. Revenue: $10,800. Support tickets: 3-4 per week. Refund rate: 2%. 
 
-I sell two PDF guides and one spreadsheet template. The guides cost $12 each; the spreadsheet costs $18. I host them on Gumroad and drive traffic from a simple landing page and a few search-engine-optimized blog posts.
+**Second attempt: A $197 course on the same topic.** Same audience, deeper material. 87 students in year one. Revenue: $17,139. Support tickets: 12-15 per week. Refund rate: 8%. 
 
-Setup steps:
-- I wrote each guide in Google Docs, exported as PDF, and uploaded them to Gumroad.
-- I connected Gumroad to my bank account for direct deposits.
-- I built one landing page in Carrd and linked it from my email signature and social profiles.
+**Third attempt: A $497 cohort program with live calls.** 22 students. Revenue: $10,934. Support tickets: daily. Burnout: real.
 
-Numbers: In a typical month, I sell six units of the $12 guide, four units of the $18 spreadsheet, and two units of the second guide. That generates roughly $180 per month before Gumroad’s 10 percent fee and taxes. The maintenance is minimal: I answer occasional customer emails and update the PDFs once per year when my process changes.
+The pattern: higher price means exponentially more support. The $27 template ran itself after month three. The cohort program required 15 hours weekly. I killed the cohort. Kept the template. Updated it twice a year.
 
-## 2. Dividend Index Funds
+**Tools that mattered:** Gumroad for delivery (5% + $0.25), ConvertKit for email sequences ($29/month), Notion for the product itself (free).
 
-I automate investments into a broad-market index fund through Vanguard. I set up an automatic monthly transfer of $500 from my checking account to my brokerage account, and the fund reinvests dividends automatically.
+## The Affiliate Content Engine
 
-Setup steps:
-- I opened a brokerage account and linked my checking account.
-- I selected one total stock market index fund with an expense ratio under 0.05 percent.
-- I scheduled the recurring transfer for the first business day of each month.
+I built a niche site reviewing project management software for creative agencies. 47 articles. 18 months to first $100 month. Month 24: $2,300. Month 36: $4,100.
 
-Numbers: The fund yields approximately 1.5 to 2 percent annually in dividends. On a $60,000 balance, that produces roughly $900 to $1,200 per year, paid quarterly. I do not sell shares; I only collect the distributions. The trade-off is that the balance fluctuates with the market, and I cannot control the timing or amount of payouts.
+**The math:** 47 articles × 2,500 words average = 117,500 words. At my writing pace (800 words/hour), that's 147 hours of writing. Plus 40 hours keyword research, 30 hours site setup, 20 hours ongoing maintenance annually.
 
-## 3. Niche Content Site with Display Advertising
+**Revenue breakdown:** 60% from one tool's affiliate program (30% recurring commission), 25% from a second tool, 15% scattered across five others.
 
-I run a content site about a specific hobby. I publish informational articles, monetize with display ads through an ad network, and earn revenue when readers view or click ads.
+**The trap:** Google updates. March 2023 core update dropped traffic 40%. Revenue followed. Took six months to recover. During that dip, the site made $200/month. I had no control.
 
-Setup steps:
-- I installed WordPress on shared hosting.
-- I wrote 30 articles targeting long-tail search queries before applying to an ad network.
-- After acceptance, I placed three ad units per page: one above the fold, one mid-content, and one in the sidebar.
+**Tools that mattered:** Ahrefs ($99/month), WordPress + GeneratePress ($59/year), Thrive Architect ($99/year) for comparison tables.
 
-Numbers: The site earns roughly $12 per thousand pageviews. At 25,000 monthly pageviews, that is about $300 per month. I spend two hours per week updating old articles and answering comments. Traffic dips if I stop publishing for more than a month, so the income is not entirely hands-off.
+## The Print-on-Demand Experiment
+
+Uploaded 200 designs to Redbubble and TeePublic over six months. First sale: month three. Year one revenue: $340. Year two: $890. Year three: $1,200.
+
+**Time investment:** 40 hours design work, 10 hours keyword research, 5 hours upload/organization. Ongoing: near zero.
+
+**The limitation:** No customer data. No email list. No ability to cross-sell or upsell. Platform algorithm changes can halve income overnight. TeePublic's 2022 dashboard redesign cut my visibility 60% for three months.
+
+**Why I keep it:** $100/month for zero ongoing work. But it's pocket money, not a system.
+
+## The Rental Property That Wasn't Passive
+
+Bought a $185,000 duplex. 20% down. Mortgage + taxes + insurance: $1,180/month. Rent: $2,400/month (both units). "Cash flow" on paper: $1,220/month.
+
+**Real numbers year one:** Vacancy (one unit, six weeks): -$1,800. Water heater replacement: -$1,400. Roof repair: -$2,200. Property management (8%): -$1,152. Tax prep: -$400. Actual cash flow: -$4,732.
+
+Year two was better: +$3,100. Year three: +$5,800. But I spent 40 hours year one managing contractors, reviewing leases, arguing with the property manager.
+
+**The trade-off:** Real estate builds wealth through appreciation and loan paydown. But "passive" is a lie unless you pay 10-12% for management and accept lower returns. I sold it. Deployed the equity into index funds.
+
+## The System That Actually Runs Itself
+
+**Dividend portfolio.** $87,000 invested across 12 companies and 3 ETFs. Current yield: 3.4%. Annual income: $2,958. Growth: 8-10% annually including reinvestment.
+
+**Time spent:** 2 hours quarterly reviewing statements. 1 hour annually rebalancing. Zero support tickets. Zero algorithm risk. Zero platform dependency.
+
+**The catch:** Requires capital upfront. Took me seven years of saving 40% of income to build this position. No shortcut.
+
+## What I'd Build If Starting Today
+
+1. **One digital product** under $50 solving a specific problem I've personally solved. Build in public. Email list from day one. Target: $500/month within 12 months.
+
+2. **One affiliate site** in a boring B2B niche with high-ticket recurring commissions. 50 articles. Target: $1,000/month by month 24.
+
+3. **Index fund automatic investments** every paycheck. Target: $50,000 deployed within 3 years.
+
+4. **Zero rental properties, zero print-on-demand, zero high-ticket courses.**
 
 ## The Honest Limitation
 
-None of these streams is truly passive at the start. Each one required weeks or months of upfront labor before producing reliable income, and all three still need occasional maintenance. If you are looking for money that arrives with zero ongoing effort, this model will disappoint you. If you are willing to build something once and maintain it lightly, these systems can generate cash while you focus on other work.
+Every "passive" system requires either **capital** or **upfront labor**. Usually both. The internet sells the dream of "build once, sell forever." Reality: build once, maintain forever, pray platforms don't change rules.
 
-## What I Would Do Next
+The dividend portfolio is the only truly passive income I have. Everything else requires monitoring, updating, or defending. The template needs annual updates. The affiliate site needs fresh content. The rental property needed constant capital reserves.
 
-If I were starting over today, I would pick only one stream and master it before adding
+**My rule now:** If I can't walk away for 90 days and have it survive, it's not passive. It's a job I own.
+
+---
+
+*Want the spreadsheet tracking all four years of numbers? Email me. I'll send the raw file—formulas broken, notes messy, reality intact.*
