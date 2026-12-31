@@ -1,25 +1,22 @@
 # Online earning basics
 
-## The Foundations of Making Money Online
+## Online Earning Basics
 
-I have built a modest online income by treating each task as a small business transaction. First, I choose a skill that can be packaged into a service; I write articles, design simple graphics, and offer basic video editing.  
+I started my online earning journey by mapping out a simple plan that could be reproduced by anyone willing to invest a few focused hours. The first step was to list the skills I already possessed: basic writing, data entry, and graphic design using free tools like Google Docs and Canva. I then selected three platforms that matched those skills — Upwork for writing and design, Fiverr for quick micro‑tasks, and PayPal for receiving payments.
 
-**Step 1 – Set Up a Professional Profile**  
-I create a profile on a freelance platform such as Upwork. My headline reads “Professional Writer – 100+ Articles Delivered.” I upload a clear headshot, list my rates as $30 per 500‑word article, and include a short portfolio of three published pieces.  
+To keep everything organized, I created a spreadsheet with five columns: client name, service provided, hourly rate, hours worked, and total earnings. I entered each new job as it arrived, which gave me a clear picture of my income flow. My target was to earn $500 in the first month, and after completing three writing projects at $150 each and two design gigs at $100 each, I reached that goal.
 
-**Step 2 – Choose the Right Tools**  
-For writing, I use Google Docs for drafting and Grammarly for polishing. Payments are received through PayPal, which I link to my bank account. I keep track of every transaction in a Google Sheet that logs client name, project description, amount earned, and payment date.  
+The next step involved setting up my profiles. On Upwork, I wrote a concise bio that highlighted my years of experience with SEO‑friendly articles and responsive layouts. I uploaded a portfolio that included three sample blog posts and two logo designs, each linked directly from the profile. On Fiverr, I created three gig listings: a 500‑word article for $30, a data‑entry task for $20, and a logo package for $50. I priced each gig slightly below the market average to attract early orders, then adjusted rates as demand grew.
 
-**Step 3 – Find Clients and Deliver**  
-I spend 5 hours each week browsing the platform’s job feed, submitting proposals that reference the client’s brief and my relevant experience. When a client awards me a gig, I complete the article within 48 hours, deliver the final file, and request payment.  
+Payment collection was straightforward. Once a client approved a deliverable, I sent an invoice through PayPal, which transferred the funds directly to my linked bank account. I reviewed my PayPal statements weekly to reconcile the amounts recorded in my spreadsheet, ensuring no discrepancy between earned and received money.
 
-**Step 4 – Scale with Multiple Streams**  
-In addition to writing, I list a gig on Fiverr offering logo design for $25. I spend 3 hours per week creating three logo concepts, uploading them to the gig, and responding to buyer messages. This adds a second revenue line that operates on a per‑order basis.  
+A concrete workflow I follow each time a new opportunity appears is as follows:
 
-**Step 5 – Manage Earnings**  
-I allocate a portion of each payment to a separate savings account for taxes, and I reinvest a small amount into a paid advertising campaign on the freelance platform to increase visibility.  
+1. Review the job description and confirm the scope.
+2. Calculate the total fee based on the agreed hourly rate or fixed price.
+3. Log the job in the spreadsheet, entering the client name, service, rate, and estimated hours.
+4. Complete the work within the allotted time, using a timer app to track hours accurately.
+5. Submit the final product for client approval.
+6. Upon approval, generate the PayPal invoice and record the final earnings.
 
-**Honest Limitation**  
-The main trade‑off is income variability; some weeks I receive multiple payments totaling over $1,000, while other weeks I earn nothing at all. This inconsistency requires careful budgeting and a willingness to accept fluctuating cash flow.  
-
-By following these concrete steps—defining a service, establishing a professional profile, using specific tools, dedicating regular time, and managing earnings—I have created a sustainable online earning model that can be replicated by anyone willing to invest the initial effort.
+This routine has helped me maintain consistency and avoid overcommitting. The honest limitation I’ve encountered is that higher‑paying projects often require longer hours, which reduces the flexibility I value. Balancing high‑income tasks with smaller, quicker jobs is a constant trade‑off, but the spreadsheet system makes it possible to see the impact of each decision at a glance.
