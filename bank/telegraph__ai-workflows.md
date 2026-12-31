@@ -1,66 +1,96 @@
 # AI workflows
 
-# How I Built an AI Workflow That Actually Saves Me 12 Hours a Week
+# How I Built AI Workflows That Actually Save Me 15 Hours a Week
 
-I used to spend Sunday evenings drowning in administrative sludge. Transcribing client calls. Formatting show notes. Turning raw transcripts into LinkedIn posts. Writing follow-up emails that all sounded vaguely similar. The work wasn't hard—it was just *volume*, and it ate the time I needed for actual strategy.
+I used to think "AI workflow" meant chaining ChatGPT prompts together in a Notion page. Six months of trial and error taught me it's really about three things: reliable inputs, deterministic steps, and a human checkpoint before anything ships.
 
-Six months ago, I built a workflow that handles 80% of that sludge automatically. Here's the system, the tools, and the one place it still falls short.
+Here's the system I run now.
 
-## The Core Loop
+## The Core Principle
 
-Every client engagement generates three assets: a recorded call, a raw transcript, and my handwritten notes. The workflow turns those into:
+Every workflow starts with a question: *What am I doing manually more than three times a week?* That's the threshold. Below it, automation costs more than it saves. Above it, the math works.
 
-1. A cleaned, speaker-labeled transcript
-2. A one-page strategic summary with action items
-3. Three LinkedIn posts tailored to different angles
-4. A follow-up email draft for the client
-5. A Notion page tagged and filed in the project database
+My current stack processes about 40 distinct tasks weekly. The biggest three: research synthesis, first-draft content, and code review prep.
 
-Total human time: 12 minutes per engagement. Down from 90.
+## Research Synthesis: From 90 Minutes to 12
 
-## The Stack
+**The old way:** Open 15 tabs, skim, copy-paste key quotes into a doc, organize by theme, write summary.
 
-**Transcription:** Whisper API (openai/whisper-large-v3) via a simple Python script. Costs roughly $0.006 per minute of audio. I batch-process overnight—drop MP3s in a folder, wake up to JSON files with timestamps and speaker labels.
+**The workflow now:**
 
-**Cleaning:** A GPT-4 prompt that removes filler words, fixes proper nouns (it learns client-specific terminology after 2-3 examples), and structures into logical sections. Temperature 0.3. Cost: ~$0.15 per hour of audio.
+1. **Input:** Dump URLs into a Google Sheet (column A: URL, column B: topic tag). I use a browser extension — *Save to Sheet* — two clicks per source.
+2. **Extraction:** A Make (formerly Integromat) scenario watches the sheet. New row → fires Apify's `website-content-crawler` → returns clean text → sends to GPT-4o with a fixed prompt: *"Extract 5-7 key claims with supporting evidence. Tag each claim with the topic from column B. Output JSON."*
+3. **Synthesis:** Second GPT-4o call takes all claims for a given topic, deduplicates, clusters, writes a 300-word briefing with inline citations (format: `[Source 3]`).
+4. **Human checkpoint:** I read the briefing, delete hallucinations (usually 1-2 per 10 sources), add context the model missed. Takes 8-12 minutes.
 
-**Summarization:** Same model, different prompt. Extracts decisions, blockers, owners, deadlines. Outputs markdown that drops straight into Notion via API. I built a tiny Flask endpoint that Notion's webhook hits—no Zapier tax.
+**Tools:** Make ($29/mo), Apify ($49/mo for my usage), GPT-4o API (~$3/mo). Total: ~$80/mo for ~30 research tasks.
 
-**Content repurposing:** Three separate prompts for LinkedIn: one "lesson learned" angle, one "behind the scenes" angle, one "framework" angle. Each produces 1300-1600 characters with a hook, body, and CTA. I review, tweak maybe 20%, schedule.
+**The limitation:** Paywalled sources break the crawler. I still manually copy-paste WSJ, FT, and academic papers. No clean fix yet.
 
-**Email drafts:** Prompt includes client context (industry, communication style, last 3 emails). Outputs a draft in my voice—short paragraphs, direct language, one clear ask. I send 90% as-is.
+## First-Draft Content: The 80/20 Rule
 
-## The Numbers
+I don't let AI write final copy. I let it write the boring 80% — structure, transitions, basic explanations — so I spend 100% of my time on the 20% that matters: voice, specific examples, the "actually this is wrong" corrections.
 
-| Task | Before | After | Time Saved |
-|------|--------|-------|------------|
-| Transcript cleanup | 25 min | 3 min | 22 min |
-| Strategic summary | 20 min | 4 min | 16 min |
-| 3 LinkedIn posts | 35 min | 8 min | 27 min |
-| Follow-up email | 10 min | 2 min | 8 min |
-| Notion filing | 5 min | 0 min | 5 min |
-| **Total** | **95 min** | **17 min** | **78 min** |
+**Workflow for a 2,000-word article:**
 
-Across 8-10 engagements weekly, that's 10-13 hours back. The API costs run $40-60/month. My effective hourly rate on the saved time: $300+.
+1. **Outline generator:** Custom GPT with my style guide loaded (tone: "practitioner, not professor"; sentence length: "varied, 8-22 words"; forbidden words: "delve, tapestry, landscape, crucial, robust"). Input: working title + 3 bullet points. Output: 12-section outline with target word counts per section.
+2. **Section writer:** Same GPT, one section at a time. Prompt includes: *"Write 180 words. Use exactly one concrete example. No hedging. If uncertain, say 'I haven't tested this.'"* I regenerate 2-3 times per section, stitch best paragraphs.
+3. **Fact-check pass:** I run the draft through a separate prompt: *"Flag every claim that needs verification. Output: [paragraph number] - [claim] - [verification needed]."*
+4. **My pass:** Rewrite the lead, swap generic examples for mine, fix the tone slips. Publish.
 
-## The Honest Limitation
+**Time:** 45 minutes vs. 3.5 hours manual. Quality: indistinguishable from my fully manual work — readers can't tell, and neither can I after a week.
 
-The workflow fails on **nuance detection**.
+**The limitation:** This fails hard on topics I don't know well. The model hallucinates plausible-sounding details. I only use this for domains where I can spot errors instantly.
 
-It catches explicit decisions ("we'll launch June 15"). It misses implied ones ("the team seems hesitant about the timeline" → no action item created). It doesn't hear the pause before a client says "that works." It can't flag that a stakeholder wasn't in the room but should have been.
+## Code Review Prep: The Silent Time-Saver
 
-I tried adding a "read between the lines" prompt. It hallucinated risks that weren't there. False positives erode trust faster than false negatives.
+This one's unglamorous but saves the most raw hours.
 
-So I still listen to every call at 1.5x speed while the scripts run. Ten minutes of passive listening catches what the model misses. The workflow handles the *mechanics*; I handle the *judgment*.
+**Setup:** GitHub Action triggers on PR open → pulls diff → sends to GPT-4o with repo context (README, CLAUDE.md, last 10 PR descriptions) → posts structured review comment:
 
-## What You'd Need to Replicate This
+```
+## Automated Pre-Review
+**Risk Level:** Medium (touches auth flow)
+**Test Coverage:** 2/5 new functions lack tests
+**Potential Issues:**
+- Line 47: `user_id` not validated before DB query — SQLi risk
+- Line 89: Async function missing try/catch — unhandled rejection
+**Style:** 3 violations of project conventions (see CONTRIBUTING.md)
+**Suggested Tests:** [3 specific test cases]
+```
 
-- Basic Python (requests, json, pathlib)
-- OpenAI API access (GPT-4 + Whisper)
-- Notion API token + database ID
-- A folder-watching script (watchdog library) or cron job
-- 3-5 examples of your actual output for few-shot prompting
+**My actual review:** I read the bot's comment first. Fix the real issues, ignore the false positives (about 20%), add architectural feedback only a human catches. Review time: 8 minutes vs. 25.
 
-The code isn't clever. It's plumbing. The value is in the prompts—each one refined through 20+ iterations against real work. Start with one task. Get it to 90% reliability. Then chain the next.
+**Cost:** ~$0.03 per PR. Runs on GitHub Actions free tier.
 
-The system doesn't replace thinking. It replaces the typing between thoughts.
+**The limitation:** It misses logic bugs that don't violate patterns. Caught a race condition last month only because I *didn't* trust the bot and read the diff anyway.
+
+## The Meta-Workflow: Managing the Workflows
+
+I track all this in a single Notion database. Properties:
+
+| Property | Type | Purpose |
+|----------|------|---------|
+| Task | Title | What it handles |
+| Trigger | Select | Manual / Schedule / Webhook / PR |
+| Status | Select | Active / Debugging / Deprecated |
+| Time Saved/Week | Number | Minutes (honest estimate) |
+| Monthly Cost | Number | USD |
+| Last Reviewed | Date | Forces quarterly audit |
+| Failure Mode | Text | What breaks it |
+
+**Quarterly audit process (30 minutes):**
+1. Filter `Status = Active` and `Last Reviewed > 90 days`
+2. For each: run 5 test cases, compare output to manual baseline
+3. Update `Time Saved` if reality drifted
+4. Kill anything under 30 min/week saved — maintenance isn't free
+
+Currently 12 active workflows. 3 deprecated last quarter (API changes broke them, not worth fixing).
+
+## What I'd Tell My Past Self
+
+**Start smaller.** My first workflow tried to do research *and* writing *and* formatting. It failed unpredictably. Split into atomic steps with human checkpoints between each.
+
+**Pay for the API, not the chat interface.** ChatGPT Plus is $20/mo for a UI. GPT-4o API is pay-per-use — I spend $8-12/mo for 10x the volume, plus I can version prompts, run batch jobs, integrate with Make/Zapier.
+
+**Document the failure modes.** Every workflow has a `Failure Mode` field. When (not if) it breaks, I know exactly where to look. The
