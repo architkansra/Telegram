@@ -1,56 +1,68 @@
 # AI agent workflows
 
-# Architecting Deterministic AI Agent Workflows: From Prompt Chains to State Machines
+# Architecting Reliable AI Agent Workflows: Beyond Simple Prompt Chains
 
-The first time I deployed an autonomous agent loop to process unstructured vendor contracts, it burned through $140 in API credits in eighteen minutes. It got trapped in an infinite verification loop, hallucinating minor discrepancies between a line-item subtotal and tax calculation, and querying itself repeatedly to resolve a mathematical non-issue.
+The first time I deployed an autonomous agent to process support tickets and sync records across our internal tools, it burned through $120 in API credits in under twenty minutes. It caught itself in an infinite semantic loop: a tool call failed due to a missing parameter, the agent asked itself what went wrong, interpreted its own error log as a user query, and generated another malformed tool call.
 
-That failure made one reality very clear: open-ended autonomous agents are liabilities in production environments. If you want reliability, you do not let an agent decide its own stopping condition or cycle unbounded through arbitrary tools. You build a deterministic state machine where models handle narrow transformations and deterministic code handles routing, validation, and control flow.
+That failure taught me an essential rule: free-range, fully autonomous loops are a liability in production. Real-world utility comes from structured agentic workflows—systems where language models act as reasoning engines within strictly bounded, deterministic state machines.
 
-Here is the blueprint I use to design, build, and run resilient AI agent workflows that survive production edge cases.
-
----
-
-## The Core Problem: Compounding Failure Rates
-
-Single-prompt completions can achieve 90% to 95% task accuracy if carefully prompted. However, agentic workflows inherently chain multiple steps: retrieval, planning, execution, and validation.
-
-Basic probability dictates that if your workflow requires five sequential LLM decisions, and each decision has a 92% success rate, your end-to-end pipeline reliability drops significantly:
-
-$$0.92^5 \approx 0.659 \text{ (65.9% success rate)}$$
-
-A workflow that fails one out of three times is unusable for commercial software. To make these pipelines viable, you must minimize non-deterministic decision points and isolate the model's responsibility to data extraction and schema-constrained reasoning.
+Here is how I design, build, and debug production-grade agent workflows that actually finish their jobs without blowing up the API budget.
 
 ---
 
-## Architectural Pattern: The Orchestrator-Worker State Machine
+## The Core Patterns: Chains vs. Routers vs. State Loops
 
-Instead of a monolithic agent that reads a prompt and calls tools freely, structure your system into three distinct roles:
+Most multi-step LLM implementations fall into one of three architectural patterns. Choosing the wrong one is the most common reason projects fail.
 
 ```
-[User Input] 
-      │
-      ▼
-[1. Orchestrator / Planner] ──(Structured Plan)──► [State Store]
-                                                        │
-┌───────────────────────────────────────────────────────┘
-▼
-[2. Execution Workers] (Parallel Tool Calls / Code Sandbox)
-      │
-      ▼
-[3. Deterministic Evaluator] ──(Pass)──► [Final Output]
-      │
-   (Fail)
-      ▼
-[Back to Orchestrator (Max 2 Retries)]
+1. Chain:   [Input] -> [LLM Step 1] -> [LLM Step 2] -> [Output]
+
+2. Router:  [Input] -> [Router LLM] +-> [Path A: Code Exec]
+                                    +-> [Path B: DB Search]
+
+3. State:   [State Graph] <-> [LLM Worker] <-> [Tool Validator]
+                 |
+                 +-> (Evaluator Check: Pass / Fail) -> [Done]
 ```
 
-### 1. The Orchestrator (Planner)
-The orchestrator never touches external tools directly. Its sole job is to ingest the initial state, evaluate the user request, and emit a strictly typed plan. 
+### 1. Sequential Chaining
+The simplest architecture. The output of Prompt A becomes the input of Prompt B. 
+* **Best for:** Linear tasks like extracting unstructured text from a PDF, formatting it into JSON, and then translating that JSON.
+* **Failure mode:** Errors cascade silently. If Step 1 hallucinates an invoice number, Step 2 happily processes that hallucinated number.
 
-I enforce this with Pydantic schemas using constrained structured outputs.
+### 2. Routing
+A lightweight classification step directs the payload to a specialized worker or tool.
+* **Best for:** Triage systems where queries need completely different execution paths (e.g., billing queries vs. bug reports).
+* **Implementation tip:** Use small, fine-tuned models or strict schema validation for the router. The routing step should never generate natural language; it should output an enum.
+
+### 3. Evaluator-Optimizer (State Loops)
+One LLM call generates a solution or tool action, while a separate call (or a deterministic rule engine) validates the result against a set of constraints. If the check fails, feedback loops back to the generator.
+* **Best for:** Code generation, data extraction with schema validation, and multi-query research tasks.
+* **Safety guard:** Always hardcode a maximum iteration limit (typically 3 to 5 loops).
+
+---
+
+## Designing a Deterministic State Loop
+
+When building workflows that read and write data, I avoid letting the LLM dictate control flow through free-form prompting. Instead, I manage state explicitly using a finite state machine (FSM) implemented in Python, backed by a persistent store like PostgreSQL or Redis.
+
+Here is a simplified blueprint for an agent node that safely queries a database and validates the output using Pydantic:
 
 ```python
 from pydantic import BaseModel, Field
-from typing import List, Literal
+from typing import Optional, List, Dict, Any
 
-class SubTask(BaseModel):
+class SQLQueryTool(BaseModel):
+    query: str = Field(description="Executable read-only PostgreSQL query.")
+    reasoning: str = Field(description="Why this query answers the user request.")
+
+class AgentState(BaseModel):
+    user_prompt: str
+    current_step: str = "plan"
+    iteration_count: int = 0
+    max_iterations: int = 4
+    tool_history: List[Dict[str, Any]] = []
+    final_result: Optional[str] = None
+    error: Optional[str] = None
+
+def execute_agent
