@@ -1,43 +1,63 @@
 # Automation side hustles
 
-# Automating Your Side Hustle Income
+# Automating Your Side Hustle: A Practical Guide
 
-I have built several side hustles that run on automation, and I’ll walk you through the exact steps, tools, and numbers I use. The same approach works whether you’re just starting or looking to scale.
+I have turned repetitive chores into steady income by building automations for small businesses and solo creators. Below is the exact workflow I follow, the tools I use, the numbers that matter, and the single trade‑off I keep in mind.
 
-## 1. Spot a Repetitive Money‑Generating Task  
-I used to spend about 30 minutes each day manually copying leads from a CSV file into a CRM. That’s roughly 250 rows per week, and each manual entry costs me time that could be spent on higher‑value activities.
+## 1. Spot the Repetitive Task  
+I start by listing every manual process that takes more than 15 minutes a week. Typical examples are:
+- Adding new leads from a Typeform into a Google Sheet and sending a welcome email.  
+- Pulling daily sales data from Shopify, calculating margins, and posting a summary in a Slack channel.  
+- Scheduling social‑media posts from a Google Calendar entry.
 
-## 2. Choose the Automation Method  
-- **Low‑code platforms**: I set up a Zapier workflow that watches a Google Sheet for new leads, extracts the fields, and pushes them to the CRM via its API. The workflow processes 100 leads per day and costs $20 per month for the required task quota.  
-- **Code‑first approach**: I wrote a Python 3.11 script using pandas to read the CSV, clean the data, and POST each record to the CRM endpoint with the `requests` library. The script runs on GitHub Actions on a schedule, handling 500 rows in under 15 seconds.
+## 2. Map the Workflow  
+I draw a simple flowchart on paper or a whiteboard. Each step becomes a node:
+1. Trigger (e.g., new form submission).  
+2. Data transformation (e.g., format dates, calculate totals).  
+3. Action (e.g., send email, update spreadsheet, post to social media).
 
-## 3. Build the Automation  
+## 3. Choose the Right Tool  
+I match the complexity of the flow to a platform:
+- **Zapier** for quick, linear automations with <5 steps.  
+- **Make (formerly Integromat)** for multi‑branch scenarios needing visual decision nodes.  
+- **Python scripts** (using `pandas` and `requests`) when I need heavy data manipulation or custom API calls.  
+- **Google Apps Script** for tasks that live entirely inside Google Workspace.
 
-### Step‑by‑step for a Python script  
-1. Install the required libraries: `pip install pandas requests`.  
-2. Create a file `lead_sync.py` that:  
-   - Loads the CSV with `pd.read_csv('leads.csv')`.  
-   - Iterates over each row, formats the payload, and sends a POST request to `https://crm.example.com/api/leads`.  
-   - Logs success or failure to a local file for later review.  
-3. Add a GitHub Actions workflow `.github/workflows/lead_sync.yml` that triggers on a schedule (e.g., every 6 hours).  
-4. Test the script with a small sample of 10 rows; verify that the CRM shows the new entries.  
+For example, the lead‑capture flow runs on Make because it needs to:
+- Pull data from Typeform (REST API).  
+- Reformat the payload.  
+- Append rows to a Google Sheet (via Apps Script).  
+- Trigger a Gmail draft.
 
-### Step‑by‑step for a Zapier workflow  
-1. Create a Zap that triggers on “New Row in Google Sheet.”  
-2. Add a “Formatter” step to map sheet columns to CRM fields.  
-3. Insert an “Webhooks by Zapier” action that POSTs the data to the CRM API.  
-4. Turn on the Zap and monitor the task count in the Zapier dashboard; it stays under the free tier for low volumes.
+## 4. Build the Automation  
+I follow these concrete steps:
 
-## 4. Measure Results  
-- The Python script processes 500 rows in 15 seconds, saving roughly 30 minutes of manual work each week.  
-- The Zapier workflow handles 100 leads daily, generating an estimated $50 in monthly revenue from the CRM’s referral program.  
+| Step | Action | Tool | Time Spent |
+|------|--------|------|------------|
+| 1 | Create a new scenario in Make | Make | 10 min |
+| 2 | Add the Typeform trigger module | Make | 5 min |
+| 3 | Use a “Formatter” module to adjust date fields | Make | 5 min |
+| 4 | Add a “Google Sheets” module (custom script) | Apps Script | 15 min |
+| 5 | Insert a “Email” module to send the welcome message | Gmail | 5 min |
+| 6 | Turn on the scenario and run a test with a dummy entry | Make | 5 min |
 
-## 5. Honest Limitation or Trade‑off  
-The biggest trade‑off is the initial setup time. Writing a robust Python script can take several hours of debugging, especially when dealing with API rate limits or authentication quirks. In contrast, a no‑code workflow can be assembled in minutes, but the per‑task pricing can become costly as volume grows. I balance this by starting with a small pilot (10–20 rows or leads) and scaling only after the cost‑benefit analysis is clear.
+The total build time for a basic flow is under an hour. I charge clients a flat **$250 per month** for each automation, which translates to roughly **$3,000 per year** per client.
 
-## 6. Keep It Running  
-- Set up alerts (e.g., Slack webhook) in the GitHub Action or Zapier to notify you of failures.  
-- Review logs weekly to ensure the automation stays aligned with any changes in the source data or the API.  
-- Adjust the schedule or batch size as your volume evolves, but the core script or workflow remains the same.
+## 5. Test with a Pilot Client  
+I run the automation for a week using a low‑risk test account. I verify:
+- No duplicate entries in the sheet.  
+- Email deliverability (spam score < 2).  
+- Correct calculations in the summary report.
 
-By following these concrete
+If the pilot passes, I duplicate the scenario for the client’s live data and hand over a short “maintenance guide” that lists the modules to monitor.
+
+## 6. Scale and Automate Maintenance  
+To keep the side hustle low‑maintenance, I:
+- Set up a weekly “health check” scenario that logs any error messages to a dedicated Slack channel.  
+- Use version control (Git) for the Apps Script code, so I can roll back changes quickly.  
+- Schedule a monthly review with the client to discuss any new app updates that might affect the flow.
+
+## 7. The Trade‑Off  
+The biggest limitation I’ve encountered is **ongoing maintenance**. Every time a source application changes its API or UI (for example, Shopify updates its webhook payload), the automation can break. I must allocate **2–3 hours each month** to monitor error logs and adjust modules. This trade‑off means the income is reliable, but it requires a disciplined upkeep schedule.
+
+## 8. P
