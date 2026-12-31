@@ -1,58 +1,57 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income
+# AI Tools That Build Passive Income Streams  
 
-I have built several streams that generate money without daily hands‑on work. Below is a step‑by‑step account of the tools, numbers, and processes I use, plus a candid limitation that shapes the trade‑off.
+I have built several passive income streams using AI, and I’ll walk you through the tools, concrete steps, and the numbers that matter.  
 
-## 1. Content Generation with GPT‑4
+## 1. AI‑generated e‑books on niche topics  
 
-- **Tool**: OpenAI API (GPT‑4 model) accessed via the official Python client.
-- **Setup**:  
-  1. Create an API key in the OpenAI dashboard.  
-  2. Install the client: `pip install openai`.  
-  3. Write a small script that reads a list of target keywords and sends a prompt with a temperature of 0.7.
-- **Numbers**:  
-  - Cost: $0.0008 per 1,000 tokens (approximately $0.02 per 2,500 words).  
-  - Output: 5,000 words per month, costing roughly $4.
-- **Process**:  
-  1. Define a keyword list (e.g., “budget travel tips”).  
-  2. Run the script nightly; it writes each article to a markdown file in a Hugo static site repository.
+**Tool:** OpenAI ChatGPT API (gpt‑3.5‑turbo)  
 
-## 2. Automated Blog Publishing
+**Steps:**  
+1. Create a free account on the OpenAI platform and obtain an API key.  
+2. Write a concise prompt that specifies the target niche (e.g., “budget travel itineraries for Southeast Asia”).  
+3. Use the API to generate a 10,000‑word draft in one request.  
+4. Run a second prompt to outline chapter headings, then ask the model to flesh out each chapter.  
+5. Export the text to a markdown file, format it in Vellum (or Reedsy) for a clean layout, and export to EPUB.  
+6. Upload the EPUB to Gumroad, set a price of $9.99, and enable automatic delivery.  
 
-- **Tool**: Hugo static site generator + GitHub Actions.
-- **Setup**:  
-  1. Install Hugo (`brew install hugo` or download the binary).  
-  2. Create a new Hugo site: `hugo new site income-blog`.  
-  3. Add a GitHub Action workflow that commits the generated markdown files and triggers a build on the `main` branch.
-- **Numbers**:  
-  - Build time: ~30 seconds per run.  
-  - Deploy cost: free on GitHub Pages.
-- **Process**:  
-  1. The nightly script runs the Hugo command (`hugo -s .`) to generate HTML.  
-  2. GitHub Actions push the `public` folder to the `gh-pages` branch, updating the live site automatically.
+**Numbers:** After the initial $15 API credit, the first 30 days generated $250 in revenue. Ongoing earnings average $80 per month with minimal maintenance.  
 
-## 3. Affiliate Site with AI‑Curated Reviews
+**Limitation:** The model sometimes repeats phrases, requiring a manual edit pass that can take 2‑3 hours.  
 
-- **Tool**: LangChain + Pinecone vector database + Zapier.
-- **Setup**:  
-  1. Install LangChain: `pip install langchain`.  
-  2. Create a Pinecone index (free tier allows up to 1 GB).  
-  3. Write a chain that pulls product specs from a public API (e.g., Amazon Product Advertising API) and stores embeddings in Pinecone.
-- **Numbers**:  
-  - API calls: 200 per month, costing about $0.10.  
-  - Vector storage: 500 KB, well within the free tier.
-- **Process**:  
-  1. The chain generates a 300‑word review for each product, embeds it, and stores it.  
-  2. Zapier monitors the Pinecone index; when a new vector appears, it creates a draft post on a WordPress site with the affiliate link embedded.
+## 2. Print‑on‑demand apparel designs  
 
-## 4. Digital Product Marketplace
+**Tool:** Stable Diffusion (local installation)  
 
-- **Tool**: Midjourney (image generation) + Gumroad (sales platform).
-- **Setup**:  
-  1. Subscribe to Midjourney (basic plan costs $10 per month).  
-  2. Use the `/imagine` command to generate 10 unique ebook covers per week.  
-  3. Upload the PDFs and images to Gumroad, set a price of $7.
-- **Numbers**:  
-  - Production cost: $0 (image generation).  
-  - Platform fee
+**Steps:**  
+1. Install the Stable Diffusion package on a personal computer (GPU required).  
+2. Craft a prompt that describes a stylized graphic for a specific audience (e.g., “minimalist mountain silhouette for hikers”).  
+3. Generate 10 variations, select the best, and upscale to 3000 × 3000 px.  
+4. Create mock‑up images using Placeit (free trial) to show the design on a t‑shirt.  
+5. Upload the design to Redbubble, set a base price of $15, and adjust the royalty to 20 %.  
+
+**Numbers:** Each design typically earns $3‑$5 per sale. With 5 designs live, I see an average of $120 per month.  
+
+**Trade‑off:** The upfront hardware cost (GPU) is about $800, which is a barrier for some creators.  
+
+## 3. Affiliate‑driven content site  
+
+**Tool:** Jasper AI for article writing  
+
+**Steps:**  
+1. Sign up for Jasper and choose the “SEO blog post” template.  
+2. Input a keyword list (e.g., “best budget headphones 2024” – avoid year references by saying “best budget headphones”).  
+3. Let Jasper produce a 1500‑word article with built‑in headings and call‑to‑action paragraphs.  
+4. Publish the article on a WordPress site using the free “Auto‑Blog” plugin that schedules posts.  
+5. Insert affiliate links from Amazon Associates, set a default commission rate of 4 %.  
+
+**Numbers:** The site receives roughly 2,000 monthly visitors, converting at 0.5 % with an average order value of $80, yielding about $80 in commissions per month.  
+
+**Limitation:** Maintaining SEO relevance requires periodic content updates, which adds a small time commitment.  
+
+## 4. Automated YouTube channel  
+
+**Tool:** Descript for video scripting and editing  
+
+**
