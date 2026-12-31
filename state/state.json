@@ -67,10 +67,11 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Google treated consent as a \u2018speed bump\u2019 in the AI race \u2013 a $1bn miscalculation - The Guardian",
-    "until": 1798745337.1360424,
+    "until": 0,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode"
+      "hashnode",
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -117,7 +118,8 @@
     "stock-market-holidays-2027": 1798714561.8659184,
     "in-2027-i-want-to-ask-what-happened-next-more-often-devchall": 1798715261.221839,
     "karunya-plus-lottery-result-today": 1798717637.4894428,
-    "project-overview-12-predictions-for-ai-2027-mit-media-lab": 1798723501.532374
+    "project-overview-12-predictions-for-ai-2027-mit-media-lab": 1798723501.532374,
+    "google-treated-consent-as-a-speed-bump-in-the-ai-race-a-1bn-": 1798724512.6430662
   },
   "warmup": {
     "last_run": "2026-12-31 12:37",
