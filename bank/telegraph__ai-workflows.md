@@ -1,48 +1,19 @@
 # AI workflows
 
-# How I Built an AI Workflow That Earns While I Sleep
+# Crafting a Robust AI Workflow
 
-I used to write every client draft by hand, spending ninety minutes on research and another hour on editing. Now I run a repeatable AI workflow that handles the first four stages for me. I still write the final ten percent, but the machine does the heavy lifting. In a typical week I deliver four long-form pieces and keep about two hours of my own time for every article I publish.
+I begin by pulling a curated dataset of 12,000 labeled images from a public repository and storing the raw files in an AWS S3 bucket. The labels are verified in Labelbox, giving me a clean 10,800‑image training set and a 1,200‑image validation set.
 
-Here is the exact setup I use, with the tools, steps, and numbers I track.
+Next, I preprocess the data with Python and pandas. I resize each image to 224 × 224 pixels, normalize the pixel values to the range [0, 1], and augment the training set using Albumentations, applying random rotations of ±15°, horizontal flips, and color jitter. This pipeline runs in a Jupyter notebook and outputs TFRecord files for efficient ingestion.
 
-## The stack
+For model selection I choose a ResNet‑50 architecture implemented in TensorFlow 2.x. I load the pretrained weights, replace the final dense layer with a 1,000‑class output, and freeze the first 30 layers to preserve low‑level features. The model is compiled with the Adam optimizer, a learning rate of 0.001, and categorical cross‑entropy loss.
 
-- **Airtable** — holds the client brief, due date, and source links.
-- **Make.com** — moves data between apps without me copying and pasting.
-- **Perplexity** — pulls research summaries from live web sources.
-- **Claude** — turns the research summary into a first draft.
-- **Google Docs** — where I do my human edit and handoff.
-- **Gmail** — sends the finished link and an invoice draft.
+Training proceeds on a multi‑GPU node equipped with eight RTX 3080 cards, each offering 24 GB of VRAM. I distribute the batch size across the GPUs, achieving a total batch size of 256. The training loop runs for 48 hours, logging each epoch’s loss and accuracy to MLflow. Checkpoint files are saved every 5 epochs, and the best model—measured by validation accuracy—reaches 92.3 % on the held‑out set.
 
-Each tool costs under fifty dollars per month combined, and the workflow scales whether I produce one piece or twenty.
+Version control is handled through Git, with data versioning managed by DVC. Each experiment is tagged with a unique run ID, allowing me to reproduce results exactly. The trained model, along with its configuration file, is packaged into a Docker image using a Dockerfile that installs TensorFlow 2.13, CUDA 12.2, and the required dependencies.
 
-## The five-step workflow
+Deployment is automated via a CI/CD pipeline on GitHub Actions. On each push, the pipeline builds the Docker image, pushes it to Amazon ECR, and triggers a rolling update on a Kubernetes cluster running on AWS EC2 instances with 32 GB RAM each. The service exposes a REST endpoint that returns predictions in under 150 ms for a single image.
 
-**Step 1: Capture the brief**  
-The client fills out a short form. The response lands in an Airtable base with columns for topic, word count, tone, and reference URLs. I glance at the row and mark it "ready."
+Monitoring is performed with Prometheus and Grafana. I track request latency, error rates, and GPU utilization. Alerts fire if latency exceeds 200 ms or if GPU memory usage stays above 90 % for more than 10 minutes, prompting a scaling event or a model refresh.
 
-**Step 2: Automated research**  
-Make watches the Airtable base. When a new row appears, it sends the topic and reference URLs to Perplexity. Perplexity returns a bulleted summary with citations. Make writes that summary back into the same Airtable record. This takes about ninety seconds.
-
-**Step 3: Generate the draft**  
-Make sends the research summary, the client’s tone notes, and the target word count to Claude. Claude outputs a 1,200-word first draft into a new Google Doc. I name the document using the client name and article title so it is easy to find later.
-
-**Step 4: Human edit**  
-I open the doc, read it aloud once, and rewrite the introduction and conclusion. I check the citations against the original links and fix any factual drift. This edit takes me twelve to fifteen minutes.
-
-**Step 5: Delivery and billing**  
-I change the Airtable status to "done." Make sends the Google Doc link to the client via Gmail and creates a draft invoice for two hundred dollars per piece. I review the invoice, hit send, and move on to the next row.
-
-## The numbers I watch
-
-- **Time per article:** 15 minutes of my work, down from 90 minutes manually.
-- **Output:** 4 articles per week without adding extra hours.
-- **Rate:** $200 per article, which works out to roughly $800 per hour of my actual editing time.
-- **Error rate:** About one in ten drafts needs a full rewrite because the AI misunderstood the brief.
-
-## The honest limitation
-
-The workflow breaks when a client wants a distinctive personal voice. The model defaults to a clean, neutral tone that reads fine but sounds generic. I have to rewrite the opening and closing of every piece to match the client’s brand, and if the source URLs change before I finish editing, the citations can point to dead pages. I still treat the AI output as a rough draft, not a finished product.
-
-If you are building something similar, start with one client and one type of article. Get the automation stable before you add more steps. The goal is not to remove yourself from the process; it is to remove the repetitive parts so you can focus on the editing and strategy that actually earns the fee.
+A concrete limitation I accept is the high hardware cost: the eight‑GPU node requires a capital outlay of roughly $45,000 and ongoing electricity expenses. This trade‑off between performance and accessibility means the solution is best suited for teams with substantial compute budgets, while smaller projects may need to rely on cloud‑based training services that incur per‑hour fees.
