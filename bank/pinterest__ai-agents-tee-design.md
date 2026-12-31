@@ -1,43 +1,52 @@
 # AI agents tee design
 
-# AI Agents for T-Shirt Design: My Workflow and Honest Results
+# AI Agent T-Shirt Design: From Concept to Print-Ready File
 
-I've been designing tees for print-on-demand for a few years now, and the shift to AI agents changed how I handle the boring parts—mockup variations, colorway testing, and keyword research for listings. The actual art still needs a human eye, but agents handle the grind around it.
+I've designed close to forty AI-agent-themed shirts over the last year, mostly for tech meetups, dev tool swag, and a small Etsy shop. Most of them sold out; a few flopped. This is what I've learned about making them actually look good.
 
-## What I Mean by "AI Agents" Here
+## Pick one metaphor, not a pile
 
-Not a single image generator. An agent in my setup is a small chained workflow: one step generates a concept prompt, another generates the image, a third checks it against my brand rules (no text errors, no copyright-adjacent faces, readable at small size), and a fourth writes listing copy. Each step feeds the next. I run mine in a simple Python script with OpenAI's API for text and a local ComfyUI instance for images. Total cost per finished design averages around $0.40 in API calls, versus $15–$25 I used to pay a freelance designer for rough drafts.
+The biggest mistake I see is treating "AI agent" as a vague buzzword and slapping a robot on a shirt. Pick one concrete metaphor and commit. The ones that worked for me:
 
-## My Actual Workflow
+- An agent as a **loop**: a circular arrow with a small decision diamond, clean and minimal
+- An agent as a **planner**: a brain icon handing a checklist to a gear
+- An agent as a **tool user**: a hand reaching into a toolbox labeled with function names
+- An agent as **memory**: a filing cabinet with a glowing file being pulled
 
-1. **Brief input.** I type a one-line niche, e.g. "retro camping, pine trees, muted earth tones, 3-color print."
-2. **Prompt expansion.** The agent expands this into four detailed prompts with style tags, then a critique prompt checks for printability—bold shapes, limited colors, no fine gradients.
-3. **Image generation.** Four images at 2048×2048 PNG.
-4. **Auto-filter.** A vision step rejects anything with text artifacts or faces that could read as a real person. Usually one or two survive.
-5. **Mockup render.** Surviving designs get composited onto three tee colors (black, oatmeal, heather grey) at two angles.
-6. **Listing copy.** Final step writes title, tags, and description tuned to my shop's tone.
+Each of these reads in under two seconds on a chest pocket or full front. If I can't explain the concept in one sentence, I drop it.
 
-End to end: about 12 minutes per design set. Manual version took me roughly an hour.
+## Color and typography
 
-## What Actually Worked
+Dark shirts (black, charcoal, navy) outsell light ones about 3:1 for tech audiences. I use a single accent color plus white. Good pairings I've reused:
 
-The biggest win was colorway testing. I used to guess. Now I generate a design once and render it on eight garment colors in about 30 seconds. My best-selling mockup—oatmeal with a 3-color pine illustration—only existed because the agent rendered it; I'd never have tried that colorway on my own.
+- Charcoal shirt, off-white line art, electric blue accent (hex #3B82F6)
+- Black shirt, cream text, amber accent (#F59E0B)
+- Navy shirt, white, mint green accent (#34D399)
 
-The second win was consistency. My earlier designs had wildly different illustration styles because I was hiring different freelancers. The agent keeps a style anchor prompt I defined once, so my shop looks like one brand.
+For type, I stick to one monospace for code-ish vibes (JetBrains Mono, IBM Plex Mono) and one clean sans for headlines (Inter, Geist). Never mix more than two fonts. If a design has code on it, I limit it to 4-6 lines max — long snippets turn to mush at print size.
 
-## The Trade-Off I Won't Sugarcoat
+## Tools and workflow
 
-Agent-generated art still looks slightly "AI" to trained eyes—over-smooth gradients, perfect symmetry, that faintly plastic texture. My fix is a manual 10-minute pass in Photoshop: add grain, break symmetry slightly, push one color a bit off. Designs I skip this step on underperform in clicks. So the honest truth is the agent saves me time upstream but costs me a finishing tax downstream. If you hate manual touch-ups, this workflow will frustrate you.
+My pipeline is boring on purpose:
 
-## Tools I Actually Use
+1. **Sketch on paper first.** Five minutes, no software. If the idea doesn't survive a napkin sketch, software won't save it.
+2. **Vectorize in Figma or Illustrator.** I work at 16x20 inches, 300 DPI minimum, RGB then convert.
+3. **Test at actual size.** I print a paper mockup at 100% scale and tape it to a shirt. Text under 0.25 inches tall becomes unreadable on DTG prints.
+4. **Export as PNG with transparent background**, 4500x5400 px for standard front prints.
+5. **Order a sample** before listing. Always.
 
-- ComfyUI with a custom SDXL checkpoint trained on my own past designs (about 40 images, trained for 30 minutes on a 4090)
-- OpenAI API for prompt expansion and listing copy
-- A simple Pillow script for mockup compositing
-- My own brand-rules text file that the agent references on every run
+For POD, I've had consistent results with Printful, Printify, and Gelato. Printful's DTG is the most forgiving with fine lines; Gelato wins on shipping speed in Europe.
 
-## One Rule I'd Give Anyone Starting
+## Three designs that actually sold
 
-Write your brand rules as a plain text document before touching any tool. Font preferences, banned imagery, color palette, print constraints. The agent is only as consistent as the rules you hand it, and vague rules produce vague designs. Mine is about 600 words and lives in the same repo as the script.
+- **"while True: think()"** — white monospace on black, with a tiny agent icon. Simple, cheap to print, ~120 units.
+- **"planner → executor → verifier"** — three icons in a row with arrows. Devs love the pipeline reference. ~80 units.
+- **"I just call tools"** — self-deprecating agent humor. Worked because it's a joke only practitioners get. ~60 units.
 
-That's it. Not magic, not a replacement for taste—just a faster way to get from idea to sellable mockup.
+## The honest trade-off
+
+Fine-line, detailed illustrations look gorgeous on screen and terrible on fabric. DTG printers bleed slightly, and shirts stretch. I learned this the expensive way: a beautiful 40-line architecture diagram of an agent loop printed like a blurry QR code. Now I enforce a minimum stroke weight of 2pt at final print size and avoid anything below 12pt text. You lose intricacy; you gain legibility. Worth it every time.
+
+## One last check before publishing
+
+View the mockup on your phone at arm's length, then squint. If the core idea still reads, ship it. If it becomes a gray blob, simplify. Printing is the last step you can't undo cheaply.
