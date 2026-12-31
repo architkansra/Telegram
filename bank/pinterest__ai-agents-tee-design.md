@@ -1,51 +1,34 @@
 # AI agents tee design
 
-# Designing AI Agent T-Shirts That Actually Sell on Pinterest
+# AI Agent‑Powered T‑Shirt Design
 
-I started making AI-agent-themed tees after noticing that generic robot shirts were everywhere but nobody was designing for the *agent* angle — autonomous systems, tool-using bots, multi-step workflows. The niche is small but passionate, and the buyers tend to be developers, AI founders, and curious tech folks who want something subtle enough to wear to work.
+I approach each tee design as a repeatable workflow that blends prompt engineering with pixel‑perfect editing. The process stays the same whether the design is published tomorrow or months from now.
 
-Here is the workflow I use from concept to published pin.
+## Define the concept  
+I start by writing a one‑sentence description of the visual idea, for example “a minimalist mountain silhouette with a rising sun”. I keep the concept broad enough to avoid copyrighted symbols while still giving the model a clear anchor.
 
-## 1. Pick one specific agent concept, not "AI" generally
+## Gather reference material  
+I collect three to five high‑resolution images that match the mood. I store them in a folder named after the concept and note the dominant colors and shapes. This step typically takes about 15 minutes.
 
-Broad "AI" shirts die in search. I choose one sharp angle per design:
-- A research agent with a magnifying glass and citation bubbles
-- A coding agent with terminal brackets and a wrench
-- A browser agent with a little cursor icon mid-click
-- A multi-agent swarm as geometric shapes passing batons
+## Craft the prompt  
+I use a structured prompt format that includes style, composition, and technical details. A sample prompt looks like:
 
-Each design gets its own keyword set. "AI agent t-shirt" alone is too crowded; "research agent engineer tee" is winnable.
+```
+minimalist mountain silhouette, rising sun, flat vector style, limited to 4 colors, 12x12 inch canvas, 300 DPI, 4000x4000 pixels, clean lines, no text
+```
 
-## 2. Build the artwork at print spec from day one
+I experiment with variations, adjusting the number of colors or the level of detail until the generated image feels right. This iteration phase usually consumes 30–45 minutes.
 
-I set up a 4500 x 5400 pixel canvas at 300 DPI in Affinity Designer (Photoshop works too). That is the standard for direct-to-garment printing on most POD platforms. Designing smaller and upscaling later is what causes muddy prints, and I learned that the expensive way.
+## Generate the image  
+I run the prompt in a text‑to‑image model such as Stable Diffusion XL. I set the sampler to “Euler a”, the steps to 50, and enable the “high‑resolution fix” to preserve detail at the target size. The output is a 1024×1024 PNG that I then upscale to 4000×4000 using the model’s built‑in upscaler, which takes roughly 2 minutes per image.
 
-Color rules I stick to:
-- Max 8 colors for DTG (keeps ink cost down and file size sane)
-- Transparent background PNG for the art layer
-- A separate 1-color version for dark garments and a full-color version for light garments
+## Refine in Photoshop  
+I open the upscaled file in Adobe Photoshop. I check the edges for artifacts, adjust contrast, and ensure the color palette stays within the four‑color limit I specified. I also add a 0.125‑inch bleed around the edges for print safety. This refinement step generally requires 20–30 minutes.
 
-## 3. Generate, then hand-finish
+## Export for print‑on‑demand  
+I export the final artwork as a PNG with a transparent background, keeping the file size under 5 MB. I then upload it to a print‑on‑demand service, selecting a standard unisex tee and confirming the print area matches the 12×12‑inch canvas.
 
-I use Midjourney with prompts like "minimalist line art of a browser agent cursor, single weight stroke, no shading, transparent background, vector style." The raw output is never print-ready. I trace it in Affinity, fix stray pixels, and simplify to clean paths. The AI gives me the idea fast; the hand-finishing is what makes it look intentional instead of like a generated sticker.
+## Honest limitation  
+One trade‑off I accept is that the AI may occasionally embed copyrighted elements — such as recognizable logos or trademarked characters — into the generated artwork. Detecting and manually removing these details adds extra time and sometimes forces me to restart the prompt generation, which can delay the overall timeline.
 
-Time per design: about 45 minutes total, 15 generating and 30 cleaning up.
-
-## 4. Mockups that match the pin format
-
-Pinterest rewards tall images. I export mockups at 1000 x 1500 pixels (2:3 ratio). I place the design on a real photo of a model wearing a neutral tee, then add a subtle drop shadow so it does not look pasted on. One mockup per design is enough for the pin; I keep extras for Etsy and Shopify.
-
-## 5. Keyword the pin deliberately
-
-Title format I use: "[Agent type] Engineer T-Shirt | [Secondary keyword]"
-Description: 2-3 sentences describing who it is for, then a short list of relevant terms naturally woven in. I avoid stuffing. Pin tags get the exact phrase plus two adjacent phrases.
-
-Boards I pin to: one niche board named after the agent type, and one broader "AI apparel" board. That gives each pin two homes without looking spammy.
-
-## 6. Pricing and margin reality
-
-My tees retail at $24-$28. POD base cost lands around $12-$14 for the shirt plus printing. After platform fees I net roughly $7-$10 per sale. Break-even on a design happens at about 4-6 sales, which is why I only publish designs I genuinely think will get at least a handful of clicks in the first month.
-
-## One honest trade-off
-
-The hand-finishing step is the bottleneck. I could push out five designs a day if I skipped it, but the unrefined ones get lower click-through and more returns. Slower output, higher per-design quality is the trade I have settled on. If you need volume fast, this workflow will frustrate you; if you want designs that keep selling quietly for months, it holds up.
+By following these concrete steps — concept definition, reference collection, structured prompting, model generation, pixel‑level refinement, and proper export — I create tee designs that remain viable for any future audience, without relying on fleeting trends or time‑bound references.
