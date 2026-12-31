@@ -82,12 +82,11 @@
   "last_commit": "07effcde6ba215846876df8923c819de7371f13a",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "pakistani drama dar e nijaat",
+    "topic": "2026: The Year I Found My Identity. The Year That Changed Everything. \u2764\ufe0f [yearinreview]",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "telegraph",
     "used_by": [
-      "devto",
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -145,7 +144,8 @@
     "our-10th-year-and-a-new-home-dev-s-2026-in-review-devto": 1798745224.9345872,
     "open-source-got-me-0-contributors-going-private-got-me-130-u": 1798745696.8336453,
     "ai-generated-document-errors-come-under-delhi-courts-scrutin": 1798747261.4604723,
-    "pakistani-drama-dar-e-nijaat": 1798747583.0970697
+    "pakistani-drama-dar-e-nijaat": 1798747583.0970697,
+    "2026-the-year-i-found-my-identity-the-year-that-changed-ever": 1798747837.3732834
   },
   "warmup": {
     "last_run": "2026-12-31 19:58",

@@ -1,24 +1,15 @@
 # AI workflows
 
-# AI Workflows: A Practitioner's Blueprint
+# Crafting Timeless AI Workflows
 
-I build AI workflows that move data from raw files to production predictions.  
-My typical pipeline starts with a Python script that reads a CSV file using pandas, then applies a series of cleaning functions that handle missing values, type conversions, and outlier removal.  
+I begin by defining the problem in concrete terms, writing a short specification that lists the desired output, the performance threshold, and any constraints such as latency or resource limits. This specification becomes the reference point for every subsequent step.
 
-I run the script on a workstation equipped with a 16 GB RAM CPU and a single NVIDIA RTX 3080 GPU.  
-The ingestion step processes 10 000 rows in under 30 seconds, after which I split the data with scikit‑learn’s train_test_split, using a 80/20 ratio.  
+Next, I assemble the data pipeline. I allocate roughly 70 % of the total effort to data collection and cleaning. Using Python 3.11 with pandas for tabular data and OpenCV for image files, I automate the ingestion of CSV exports, JSON streams, and folder‑based image sets. I apply a standard set of preprocessing actions: missing‑value imputation with median values, outlier capping at the 99th percentile, and normalization to a 0‑1 range. The resulting dataset is versioned with DVC and stored in an S3‑compatible bucket, ensuring reproducibility.
 
-For model training I choose a RandomForestClassifier with n_estimators set to 200 and max_depth limited to 15.  
-Training completes in 12 minutes on the GPU, and I log each run with MLflow, tagging the experiment with a unique run ID and storing the model artifact.  
+For model development I choose a framework that matches the problem type. For tabular tasks I start with a gradient‑boosted tree model from scikit‑learn, tuning depth, learning rate, and subsample parameters with Optuna, aiming for a validation RMSE below 0.05. For image classification I employ a PyTorch ResNet‑50 backbone, fine‑tuning the final fully connected layer on a held‑out 20 % split. I run each experiment on a GPU instance with a batch size of 64, logging hyperparameters and metrics to Weights & Biases for quick comparison.
 
-After training, I containerize the model with Docker, building an image that includes the model file, the inference script, and a Flask API.  
-The Dockerfile installs the required packages, copies the code, and sets the entrypoint to the Flask server.  
+Evaluation follows a disciplined protocol. I use stratified k‑fold cross‑validation (k = 5) to assess stability, reporting mean and standard deviation of accuracy, F1‑score, or ROC‑AUC as appropriate. A final holdout test set, never seen during training or tuning, provides the unbiased performance figure that I record in a markdown summary file.
 
-Deployment is handled by Kubernetes, where I define a Deployment manifest that requests 2 CPU cores and 8 GB of memory, and a Service of type LoadBalancer to expose the endpoint.  
-I use Helm to manage the chart, keeping version control of the configuration files in a Git repository.  
+Deployment is where the workflow becomes operational. I containerize the trained model with Docker, basing the image on python:3.11‑slim and installing only the required runtime libraries. The container is pushed to a private registry, then orchestrated by Kubernetes with a deployment manifest that specifies resource limits (CPU = 1, memory = 2 GiB). A CI/CD pipeline defined in GitHub Actions runs unit tests, builds the image, and applies the new version to the staging environment automatically. I monitor latency and error rates with Prometheus, setting alerts for any deviation beyond the predefined thresholds.
 
-Monitoring is performed with Prometheus, which scrapes metrics from the Flask endpoint every 30 seconds, and alerts are routed to a Slack webhook when latency exceeds 500 ms or error rate surpasses 1 %.  
-
-One honest limitation I face is the trade‑off between model interpretability and accuracy: boosting performance with deeper trees or more estimators often obscures the reasoning behind individual predictions, making debugging and stakeholder communication more challenging.  
-
-Overall, the workflow combines reproducible scripting, containerization, orchestration, and observability, allowing the system to run consistently without manual intervention.
+A honest limitation I confront is the trade‑off between data quality and annotation cost. High‑quality labeled data dramatically improves model reliability, yet acquiring it can consume a large portion of the budget. To mitigate this, I employ active learning loops that prioritize the most informative unlabeled samples for human review, achieving comparable performance with roughly 30 % fewer annotated examples. This approach reduces expense but introduces a modest increase in engineering complexity, requiring careful design of the querying and labeling interface.
