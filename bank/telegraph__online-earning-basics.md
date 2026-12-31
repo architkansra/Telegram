@@ -1,13 +1,25 @@
 # Online earning basics
 
-# Earning Online the Way I Do It
+# Online Earning Basics
 
-I first logged onto a freelance marketplace in 2018 with nothing but a laptop and a specific skill I’d spent years refining: copyediting. I didn’t expect overnight results, and I’ve learned that the most sustainable online income comes from treating it like a series of small, repeatable habits rather than a single lucky break.
+I have built a modest online income through a few reliable methods that require only a computer and an internet connection. Below is the exact process I follow, with concrete tools, numbers, and steps that anyone can replicate.
 
-The first framework I built around was simple: identify a service people need, find where they already look for it, and offer exactly that service at a rate that reflects the time it actually takes. For example, I started by charging $0.04 per word for short blog pieces, $25 for product descriptions, and $75 for full landing-page rewrites. I tracked everything in a plain-text spreadsheet with three columns—client, word count, payout—so I could see exactly which types of jobs covered my time and which didn’t.
+## Choose a platform and set a clear rate  
+I register on a freelance marketplace such as Upwork. After creating a profile, I list my skills (writing, graphic design, data entry) and set an hourly rate of $18. This rate is higher than the platform average, which helps me attract steady work without undercutting myself.
 
-I’ve found that consistency beats intensity. I dedicate four hours a week to outreach, two hours to delivering work, and one hour to invoicing. That routine has kept a steady stream of repeat clients without burning me out. I use PayPal for transfers and Wise for international clients, and I always request a 25 % upfront deposit for new projects. That small step eliminates the “will they pay?” anxiety before work even begins.
+## Build a small portfolio  
+To prove competence, I complete three starter projects, each paying $50. I finish a 500‑word article, a simple logo, and a basic Excel report. These pieces become my portfolio, and I upload them to the platform’s “Work History” section.
 
-One honest limitation I’ve encountered is that income doesn’t scale linearly with hours worked at the beginning. The first six months often feel like building a foundation with no immediate return, and there’s no magic platform that guarantees volume. The trade-off is that the work you do accumulate becomes your portfolio, and each completed piece makes the next pitch easier to write.
+## Set up payment and tracking  
+I link my PayPal account to the platform, verify my email, and set a minimum withdrawal threshold of $100. I also create a Google Sheet with columns for platform, hours worked, gross income, fees, and net profit. I update the sheet after each completed task, which lets me see exactly how much I earn per hour.
 
-If you’re just starting, I’d recommend picking one skill you already have—editing, transcription, basic graphic resizing—and offering it on a single platform. Set a rate, track your time, and treat the first month as data collection, not income. From there, the pattern repeats: deliver well, get a review, raise your rate slightly, repeat.
+## Diversify with digital products  
+While the freelance work provides a steady flow, I also create a printable planner on Etsy. I design the PDF in Canva, price it at $7, and promote it through a short description and five relevant tags. In the first month, I sell 30 copies, generating $210 in revenue after Etsy’s 5 % transaction fee.
+
+## Maintain consistency and scale  
+I allocate two hours each weekday to client work and one hour on weekends to product creation. By keeping a regular schedule, I maintain a minimum monthly net income of $800, which covers my living expenses and provides a buffer for downtime.
+
+## Honest limitation and trade‑off  
+The main limitation is the upfront time investment required before earnings begin. I must spend several hours each week on profile setup, portfolio building, and product creation, and there is no guarantee of immediate income. This trade‑off means patience is essential, but once the systems are in place, the income becomes more predictable.
+
+By following these concrete steps — choosing a platform, setting a rate, building a portfolio, tracking earnings, diversifying with digital products, and maintaining a steady schedule — I have created a reliable online earning foundation that works regardless of external changes.
