@@ -1,65 +1,28 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+## Freelancing with AI Agents
 
-I run a solo freelance practice that leans heavily on AI agents to handle repetitive client work. Below is the workflow I follow, the tools I use, the numbers that keep the economics realistic, and the one trade‑off I accept.
+I started freelancing with AI agents after discovering the capabilities of large language models. My first project involved building an automated content pipeline for a small marketing agency, using the OpenAI API and LangChain to generate SEO‑optimized blog posts. The client paid $1,200 for a set of 10 articles, each delivered in a single API call.  
 
-## 1. Define the scope
+**Steps I follow to run an AI‑driven freelance practice**
 
-Before I fire up any code, I write a short brief for the client that lists:
-- The exact deliverable (e.g., a 1,200‑word blog post, a CSV extraction, a data‑cleaning script)
-- The expected output format
-- Any constraints on style or data sources
+1. **Define a narrow service** – I focus on “AI‑generated draft outlines for SaaS founders.” This specificity lets me price work in 5‑hour blocks and reduces the need for extensive client negotiations.  
+2. **Create a reusable prompt library** – I keep a Notion page with 30‑plus prompt templates, each annotated with expected token counts (e.g., 250 tokens for a 300‑word outline). This saves time and keeps costs predictable.  
+3. **Set up API access** – I use a personal OpenAI API key, store it in a GitHub secret, and call the model via a simple Python script that logs usage in a CSV file. My average cost per project is $15‑$25, based on 500‑token usage.  
+4. **Build a lightweight client portal** – A Carrd site with a contact form routes inquiries to a Google Sheet via Zapier. I respond within 24 hours, which keeps my average response time under 12 hours.  
+5. **Acquire clients** – I list my services on Upwork and respond to relevant proposals. In the past 12 months I have completed 28 projects, ranging from 3‑hour revisions to 10‑hour full‑draft deliveries. My hourly rate averages $80, translating to roughly $2,240 in monthly revenue.  
 
-This brief becomes the “prompt blueprint” that the agent will follow.
+**Tools I rely on**
 
-## 2. Choose the agent framework
+- OpenAI GPT‑4 API (paid per token)  
+- LangChain for chaining prompts and handling memory  
+- Pinecone for vector storage of client‑specific context  
+- Notion for prompt documentation  
+- Zapier for automated email follow‑ups  
+- Carrd for a one‑page portfolio site  
 
-I use **LangChain** in a Python environment because it lets me:
-- Chain together LLM calls, vector‑search lookups, and external APIs
-- Store intermediate results in a lightweight vector database (Pinecone)
+**Limitation and trade‑off**
 
-Alternative stacks I’ve tried include **AutoGPT** and **LlamaIndex**, but LangChain gives me the most deterministic control over each step.
+The biggest trade‑off is the balance between prompt precision and API cost. When I expand a prompt to capture more nuance, token usage rises, pushing the cost per project above $30 and squeezing my profit margin. Conversely, overly terse prompts reduce output quality, leading to more client revisions and additional unpaid time. I mitigate this by capping prompt length at 600 tokens and by charging a flat project fee that covers the anticipated token count, but this requires careful estimation and sometimes results in a modest loss on low‑complexity tasks.  
 
-## 3. Build the pipeline
-
-1. **Ingest source material** – If the client supplies PDFs or web pages, I load them into a **PyPDF2** + **BeautifulSoup** pipeline, then embed the text with **OpenAI’s embedding model** and store the vectors in Pinecone.
-2. **Create a prompt template** – I write a Jinja‑style template that inserts the client brief, the extracted context, and any required output instructions. Example snippet:
-   ```
-   {context}
-   Summarize the key points in exactly 150 words, using a professional tone.
-   ```
-3. **Chain the calls** – The agent first retrieves the most relevant vectors, then passes the combined context to the LLM (GPT‑4) via the OpenAI API. I set `max_tokens=500` to keep costs predictable.
-4. **Post‑process** – For tasks that require formatting (e.g., CSV), I add a lightweight Python script that cleans the LLM output before sending it back to the client.
-
-## 4. Test and iterate
-
-I run a sandbox test with a fixed set of inputs and compare the agent’s output against a manually crafted reference. I track:
-- **Latency**: average 3.2 seconds per request on my laptop
-- **Cost**: $0.02 per 1,000 tokens; a typical 500‑token job costs ≈ $0.01
-- **Quality score**: I rate relevance on a 1‑5 scale; I aim for ≥ 4.5
-
-If the score falls below 4, I adjust the prompt template or add a verification step.
-
-## 5. Deliver and invoice
-
-Once the client approves the draft, I package the files, send a zip via email, and issue an invoice. My standard rate is **$45 per hour**, and a typical 5‑hour project (including the AI‑assisted work) nets **$225**. After deducting the AI cost (≈ $0.01 per task, so a $225 job incurs less than $1 in AI expenses), the profit margin is essentially the full hourly rate.
-
-## 6. Honest limitation
-
-The biggest trade‑off I accept is **accuracy versus speed**. AI agents can generate plausible‑looking text that contains subtle factual errors or outdated citations. To maintain quality, I must review every output manually, which adds roughly 20 % of the total project time. In other words, the speed gain from the agent is real, but the safety net of human verification is essential and reduces the net time saved.
-
-## 7. Tools summary
-
-| Category | Tool | Why I chose it |
-|----------|------|----------------|
-| Orchestration | LangChain (Python) | Modular, easy to embed custom logic |
-| LLM | OpenAI GPT‑4 (API) | High‑quality text, predictable token pricing |
-| Vector store | Pinecone | Fast similarity search, pay‑as‑you‑go |
-| PDF/web extraction | PyPDF2 + BeautifulSoup | Reliable, open‑source |
-| Automation | GitHub Actions | CI checks for prompt consistency |
-| Billing | Stripe | Simple invoicing, supports hourly rates |
-
----
-
-Freelancing with AI agents isn’t a magic bullet, but when the workflow is built around clear prompts, reliable tooling, and a disciplined review step, it lets me take on more clients without sacrificing the personal touch that defines my practice. The trade‑
+Overall, freelancing with AI agents lets me deliver consistent, scalable work while keeping overhead low. The key to success is a clear service definition, a well‑curated prompt library, and disciplined cost monitoring.
