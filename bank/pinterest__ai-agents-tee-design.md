@@ -1,51 +1,19 @@
 # AI agents tee design
 
-# AI Agents Tee Design
+## AI Agents Tee Design
 
-## Overview  
-I design tee graphics using AI agents, blending prompt engineering with post‑processing. The result is a printable artwork that can be sold on merch platforms without a traditional illustrator.
+I start by narrowing the concept to a single visual hook that works at small sizes. For a coffee‑shop themed tee, I decide on a minimalist cup with steam, using only eight colors to keep printing costs low.
 
-## Concept Definition  
-I start by writing a concise concept brief that lists the theme, color palette, and target audience. For a “mountain sunrise” design I note:  
-- Theme: mountain landscape with sunrise gradient  
-- Palette: teal, amber, charcoal  
-- Audience: outdoor enthusiasts, ages 18‑35  
+First, I open Midjourney and feed a prompt that specifies the exact look I need:  
 
-I limit the brief to 3‑5 bullet points to keep the prompt focused.
+```
+/imagine prompt: minimalist coffee cup, line art, steam curls, flat design, 8 colors, transparent background, 1024x1024 --ar 1:1 --v 5 --q 2
+```  
 
-## Tool Selection  
-I use three tools in a fixed workflow:  
-1. **Midjourney** for initial concept generation – I run the model with a “--v 5” flag and a “--ar 1:1” aspect ratio.  
-2. **Stable Diffusion XL** on a local RTX 4090 GPU for fine‑tuning – I set the sampler to “Euler a”, steps to 50, and CFG scale to 7.  
-3. **Adobe Photoshop** for final cleanup – I employ the “Select and Mask” feature and the “Clone Stamp” tool.  
+The agent returns four variations. I select the one with the cleanest line weight and the most balanced steam shape, then click the “U2” upscale button to reach 2048×2048 pixels. The upscaled file is saved as a PNG with a transparent background.
 
-Each tool has a specific role; I never skip a step because the combination yields the highest fidelity.
+Next, I import the PNG into Adobe Photoshop. I set the canvas size to 300 dpi, which yields a 2.7 × 2.7 inch print area at full resolution. Using the “Select and Mask” tool, I refine the edges of the cup and steam to remove any aliasing. I then apply a “Color Balance” adjustment layer to shift the teal accent toward a more vibrant hue, staying within the eight‑color limit.
 
-## Prompt Engineering Steps  
-1. I draft a base prompt: “A stylized mountain silhouette at sunrise, teal and amber gradient, minimal line art, high contrast”.  
-2. I add modifiers for detail: “8k resolution, vector‑style outlines, no text”.  
-3. I generate three variations by changing the adjective order (“sunrise over mountain” vs “mountain at sunrise”).  
-4. I select the version with the cleanest silhouette and the most balanced color distribution.  
+After the visual tweaks, I export the final artwork as a PNG with a file size under 5 MB. The file is ready for upload to a print‑on‑demand service such as Printful. I run a quick test print on a sample shirt, checking that the colors stay true and the lines remain crisp at the actual garment size.
 
-The process typically takes about 30 minutes of prompt tweaking before the first image renders.
-
-## Generation Parameters  
-- Canvas size: 3000 × 3000 px (300 DPI for print)  
-- File format: PNG with transparent background  
-- Iterations: 5 minutes per run on the GPU, 2 runs per variation  
-
-I keep a log of the exact prompt strings and seed numbers; this ensures reproducibility if I need to revisit a design later.
-
-## Post‑Processing Workflow  
-1. I import the PNG into Photoshop and verify that the transparent background is intact.  
-2. I use “Select and Mask” to remove any residual background pixels, spending roughly 10 minutes per file.  
-3. I apply a “Curves” adjustment to boost contrast, then a “Color Balance” tweak to match the palette.  
-4. I export a 4000 × 4000 px version for high‑resolution printing and a 1080 × 1080 px version for social media.  
-
-The entire post‑processing stage averages 45 minutes per design.
-
-## File Preparation for Print  
-I convert the final PNG to a CMYK PDF using Photoshop’s “Export As” function, setting the bleed to 0.125 in. I embed the color profile “US Web Coated (SWOP) v2” to avoid color shifts. The PDF is uploaded to the print‑on‑demand service, where I select a 100% cotton tee with a 1‑inch printable area.
-
-## One Honest Limitation  
-The main trade‑off is the need for manual clean‑up. AI agents can generate stray pixels
+**Limitation** – The AI‑generated base image can feel generic; it lacks the distinctive flair of a hand‑drawn illustration, so I often need to spend extra time hand‑editing details in Illustrator to give the design a unique brand personality. This trade‑off between speed and originality is the most honest constraint I encounter in my workflow.
