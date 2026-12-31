@@ -1,37 +1,23 @@
 # Automation merch quote
 
-# Automating Merch Quotes Without Losing the Personal Touch
+# Automation Merch Quote
 
-I run a small custom-merch shop, and for a long time quoting was the part of the job I dreaded most. A customer would DM asking for 36 screen-printed hoodies in two colors, and I'd spend twenty minutes cross-referencing blank costs, print locations, and shipping tiers before replying. Multiply that by fifteen inquiries a week and quoting alone ate half a day.
+I start by selecting a concise statement that captures the essence of automation. A short phrase such as “Automation fuels growth” works well because it fits comfortably on a pin and translates easily to merch.
 
-The fix wasn't a fancy app. It was a lightweight automation built from tools I already had.
+**Canvas setup**  
+I create a 1080 × 1920 px canvas at 300 dpi in Canva. This dimension matches the standard Pinterest pin size and scales cleanly for print on mugs, t‑shirts, or stickers.
 
-## What I Actually Automated
+**Background**  
+I choose a solid, high‑contrast color—deep navy (#0A1F44)—to make the text pop. A subtle gradient overlay at 15 % opacity adds depth without distracting from the message.
 
-I kept the quote *decision* human but automated everything around it: intake, pricing math, and delivery.
+**Typography**  
+I pair two fonts: Montserrat ExtraBold (80 pt) for the main phrase and Playfair Display (30 pt) for a supporting tagline. Line spacing is set to 1.2 em, providing breathing room between lines.
 
-- **Intake form**: A Tally form embedded in my bio link collects item type, quantity, colors, print method, and deadline. Required fields only—no open-ended "tell me about your project" boxes.
-- **Pricing sheet**: A Google Sheet with cost columns for blanks, decoration, and freight, plus a margin multiplier I can adjust per job (1.6x standard, 1.35x for nonprofits, 2.0x rush).
-- **Automation glue**: Zapier watches new form submissions, writes a row to the sheet, calculates a suggested quote, and drafts an email reply in Gmail with the numbers pre-filled.
-- **Delivery**: I review the draft, tweak if needed, and hit send. Total time per quote: under two minutes.
+**Alignment**  
+The main phrase is centered both vertically and horizontally. The tagline sits 10 % below the baseline of the main text, establishing a clear visual hierarchy.
 
-## The Numbers That Made It Worth It
+**Export**  
+I download the final design as a PNG with a transparent background. This preserves crisp edges for digital sharing and for printing on physical products.
 
-Before automation: ~14 quotes/week, ~18 minutes each, ~4.2 hours weekly.
-After: same volume, ~2 minutes each, ~28 minutes weekly.
-
-That's roughly 3.7 hours returned every week. Over a year that's close to 190 hours—almost five full work weeks—reinvested into design work and actual production.
-
-## Setup Steps (About 3 Hours One Time)
-
-1. Build the Tally form with dropdowns for item type, quantity bands (1–24, 25–74, 75–149, 150+), and print method. Quantity bands matter more than exact counts; they map to tiered pricing.
-2. Create the pricing sheet with one tab per decoration method (screen print, embroidery, DTF, sublimation). Each tab has columns: blank SKU, blank cost, setup fee, per-unit decoration, freight estimate, margin.
-3. Write the Zap: Tally submission → Google Sheets row → Formatter to calculate suggested total → Gmail draft. I use a template email that includes line-item breakdown, turnaround, and a "reply to confirm" call to action.
-4. Test with five fake submissions. I deliberately broke one quantity to confirm the error path routes to me instead of sending a bad draft.
-5. Add a Slack notification so I see submissions the moment they arrive—useful when a buyer needs a fast turnaround.
-
-## One Honest Trade-Off
-
-Automation made quoting faster but slightly less flexible. Edge cases—unusual placements, specialty blanks, mixed print methods—don't fit the sheet's columns cleanly, and the draft email can feel generic if I'm not careful. My rule: if the job doesn't match a standard tier in under thirty seconds of reading, I skip the draft and write the quote manually. The automation handles the eighty percent; the twenty percent still needs a human brain.
-
-If you try this, start with the form and the sheet only. Add the automation layer only after you've quoted manually from the spreadsheet for at least two weeks—you'll catch pricing errors before they reach customers.
+**Limitation**  
+The high‑contrast palette limits color flexibility, which can make the design feel less vibrant on light‑colored merchandise, but it guarantees legibility across all product types.
