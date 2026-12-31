@@ -1,5 +1,3 @@
-{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: pakistani drama dar e nijaat) - post BLOCK", "ts": "2026-12-31T20:36:00Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: pakistani drama dar e nijaat", "ts": "2026-12-31T20:36:00Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): pakistani drama dar e nijaat", "ts": "2026-12-31T20:36:00Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-31T20:36:14Z"}
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-31T20:36:14Z"}
@@ -398,3 +396,5 @@
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI-powered micro-task arbitrage where users earn $", "ts": "2026-12-31T22:21:45Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-31T22:22:00Z"}
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation", "ts": "2026-12-31T22:22:00Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-31T22:22:23Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-31T22:22:23Z"}
