@@ -1,73 +1,57 @@
 # AI tools for passive income
 
-# How I Use AI Tools to Build a Small Passive Income Stream  
+# Leveraging AI Tools for Sustainable Passive Income
 
-I’ve been experimenting with a handful of AI services for the past few years, and the combination that finally gave me a repeatable, low‑maintenance revenue line looks like this:
+I discovered a set of AI tools that let me generate revenue without constant effort. Below is the exact workflow I use, the tools involved, the numbers that matter, and the single trade‑off I’ve learned to live with.
 
-## 1. Pick a Niche That Can Be Packaged Digitally  
-- **Criteria:** low competition, clear problem, buyers comfortable with PDFs, templates, or short video courses.  
-- **My choice:** “Notion templates for freelance project tracking.”  
-- **Research method:** 30 minutes on Reddit, 20 minutes on Gumroad’s “Trending” page, 10 minutes checking keyword volume with Ubersuggest (free tier).  
+## 1. Choose a evergreen niche and define a content engine  
 
-## 2. Create the Core Product with AI Assistance  
+I focused on “productivity tips for freelancers.” The niche is broad enough to sustain interest but specific enough to rank for long‑tail keywords.  
 
-| Step | Tool | Prompt / Action | Time Spent |
-|------|------|----------------|------------|
-| Outline | ChatGPT (GPT‑4) | “Give me a 12‑page Notion template structure for freelance project tracking, including databases, views, and a dashboard.” | 15 min |
-| Draft copy | ChatGPT | “Write a 1,200‑word guide that explains each database field and how to customize the dashboard.” | 20 min |
-| Visual assets | Midjourney (v5) | “Clean minimalist icons for ‘task’, ‘client’, ‘invoice’, ‘timeline’ – flat style, 512 px.” | 10 min (4 prompts) |
-| Assemble | Notion (free) | Paste copy, embed icons, build linked databases, add a “Getting Started” page. | 45 min |
-| Export | Notion → PDF (built‑in) | One‑click export, then run through **PDF‑Compressor** (free) to keep file < 2 MB. | 5 min |
+**Steps**  
+1. Write a list of 30 seed keywords (e.g., “time blocking for freelancers,” “invoice template free”).  
+2. Use the **OpenAI API** (gpt‑3.5‑turbo) to generate a 1,200‑word article for each keyword.  
+3. Store the output in a Google Sheet with columns for title, keyword, word count, and status.
 
-Total creation time: **≈ 1.5 hours**.
+**Numbers**  
+- Cost per article: 1,200 tokens × $0.02 / 1,000 tokens = $0.024.  
+- Daily budget: 10 articles → $0.24 per day.  
+- Monthly compute cost: ≈ $7.20.
 
-## 3. Automate Delivery & Upsell  
+## 2. Automate publishing with a lightweight CMS  
 
-1. **Gumroad** – product page, price $12, “Pay what you want” minimum $5.  
-2. **Zapier** (free tier, 100 tasks/mo) –  
-   - Trigger: “New sale” → Action: “Send email via Gmail” with download link + a 3‑page “Advanced Notion Tips” PDF (created the same way as the main product).  
-   - Trigger: “New sale” → Action: “Add row to Google Sheet” for revenue tracking.  
-3. **ConvertKit** (free up to 1,000 subscribers) – capture email on the Gumroad “thank‑you” page, then a 3‑email drip that offers a $27 “Freelance Dashboard Pack” (5 extra templates).  
+I run a self‑hosted WordPress site on a $5 DigitalOcean droplet.  
 
-All of the above runs without me touching it after the initial setup.
+**Steps**  
+1. Install the **AI Writer** plugin (free version).  
+2. Connect the plugin to the OpenAI API key.  
+3. Set the plugin to pull the next article from the Google Sheet, format it with the chosen SEO plugin (Yoast SEO), and schedule it for publication at 2 AM server time.  
 
-## 4. Drive Traffic With Low‑Effort Content  
+**Result**  
+- 30 articles published in the first month.  
+- Average page‑view count: 250 per article, total 7,500 page‑views.  
+- Ad revenue (Google AdSense) = $0.12 per 1,000 page‑views → $0.90 per article → $27 total for the month.
 
-| Channel | AI‑Generated Asset | Frequency | Approx. Time/Week |
-|---------|-------------------|-----------|-------------------|
-| Medium article | ChatGPT draft → human edit (add screenshots) | 1 per month | 45 min |
-| Pinterest pins | Midjourney images + Canva template (auto‑resize) | 5 per month | 30 min |
-| Twitter thread | ChatGPT outline → schedule via Buffer (free) | 2 per month | 20 min |
+## 3. Create a digital product using AI‑assisted writing  
 
-The content points to the Gumroad landing page. No paid ads, no influencer outreach.
+I used **Jasper** (formerly Jarvis) to draft a 30‑page ebook titled “Freelance Financial Toolkit.”  
 
-## 5. Numbers After the First 90 Days  
+**Steps**  
+1. Input the seed outline (5 chapters).  
+2. Let Jasper generate 1,500 words per chapter (≈ 10,500 words total).  
+3. Export the text as a PDF via the “Print” function.  
+4. Upload the PDF to **Gumroad** and set the price at $19.  
 
-| Metric | Value |
-|--------|-------|
-| Total units sold (core + upsell) | 84 |
-| Gross revenue | $1,018 |
-| Net after Gumroad (8.5 % + $0.30) + ConvertKit (free) | ≈ $910 |
-| Ongoing weekly maintenance | 30 min (checking Zapier logs, replying to 1–2 support emails) |
-| Hourly “effective” rate (revenue ÷ total hours spent) | ≈ $120/hr |
+**Numbers**  
+- Jasper credit cost: 10,500 words ≈ 35,000 tokens → $0.70.  
+- Gumroad fee: 8.5% + $0.30 per sale.  
+- First 4 weeks: 20 sales → gross $380, net ≈ $342.  
 
-The revenue curve flattened after month three; the product now sells 2–3 copies a week with zero new content.
+## 4. Generate short video assets for ad‑supported platforms  
 
-## 6. One Honest Limitation  
+I employ **Runway** to turn text scripts into 60‑second videos.  
 
-**Quality control is still a human job.**  
-AI can produce a solid first draft, but the Notion template needed manual testing on three different workflows before I felt comfortable selling it. If you skip that step, you’ll get refund requests and bad reviews that kill the passive‑income illusion. The trade‑off is an upfront investment of ~2 hours of hands‑on QA for a product that then runs itself.
-
----
-
-### Quick Checklist for Replication  
-
-1. **Validate a micro‑niche** (30 min research).  
-2. **Produce a digital asset** with ChatGPT + Midjourney (≤ 2 hrs).  
-3. **Host on Gumroad** (free).  
-4. **Wire Zapier → email + spreadsheet** (free tier).  
-5. **Add an email capture + upsell sequence** (ConvertKit free).  
-6. **Publish 1–2 AI‑assisted content pieces per month** to keep traffic alive.  
-7. **Schedule a monthly 30‑min audit** of sales, support tickets, and conversion rates.
-
-Follow the steps, respect the QA gate, and you’ll have a tiny, self‑sustaining income stream that survives platform changes because the core product lives in a portable PDF/Notion file you own.
+**Steps**  
+1. Write a 150‑word script for each tip (≈ 30 seconds of spoken content).  
+2. Feed the script into Runway’s text‑to‑video model; select a pre‑made template.  
+3. Export the MP4 file and upload to **YouTube Shorts** with an ad‑friendly description
