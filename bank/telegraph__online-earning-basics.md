@@ -1,23 +1,9 @@
 # Online earning basics
 
-# Online Earning Basics
+# How I Build a Steady Online Income: Simple Steps Anyone Can Follow
 
-I have explored several simple ways to generate income online, and I share the methods that have worked consistently for me.
+I use freelance platforms such as Upwork and Fiverr to offer services like copywriting, graphic design, and data entry. I create a clear profile that highlights my skills, past work samples, and client testimonials. I set my hourly rate at $20 for writing and $30 for design, then adjust based on market demand and my experience level.  
 
-## Choose a marketable skill  
-I teach basic video editing using free software like DaVinci Resolve. I charge $25 per hour and have completed over 120 sessions for small business owners. Selecting a skill that solves a clear problem makes it easier to attract paying clients.
+I spend around 8 hours each month on platform activities, including bidding on projects, delivering work, and communicating with clients. I track every transaction in a Google Sheets spreadsheet, noting the client name, project description, hours worked, rate charged, and payment method. When a payment is received, I confirm receipt in PayPal and archive the invoice for future reference.  
 
-## Set up a professional profile  
-I create a profile on Upwork, using a headline such as “Professional Video Editing for Small Businesses.” My profile lists my rates, includes sample clips, and verifies my identity with a government ID. A clear headline and verified status increase trust and click‑through rates.
-
-## Use specific tools for delivery and payment  
-I design thumbnails with Canva, schedule deliveries with Google Calendar, and receive payments through PayPal. These tools streamline the workflow and reduce the time spent on administrative tasks.
-
-## Track earnings with a simple spreadsheet  
-I keep a Google Sheets file that logs each job, the amount earned, platform fees, and net profit. By reviewing the sheet weekly, I see that after fees my net profit averages 70% of the gross amount. This transparency helps me adjust pricing and focus on higher‑margin work.
-
-## Market your services consistently  
-I spend 30 minutes each day responding to client messages, posting short tutorial videos on a free YouTube channel, and sharing portfolio updates on LinkedIn. Consistent outreach builds a pipeline that stabilizes income over time.
-
-## Honest limitation and trade‑off  
-A key limitation is that building a steady client pipeline requires consistent outreach; without it, income can be irregular. The trade‑off is that the time invested in marketing may reduce the hours available for billable work, so balancing promotion with service delivery is essential.
+The main limitation is that earnings scale directly with the hours I can devote, so it requires consistent effort and does not provide passive income.
