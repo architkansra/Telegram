@@ -37,8 +37,8 @@
   ],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798681527.6320338,
-    "article": 1798678862.3483002,
+    "social": 1798716129.005308,
+    "article": 1798716330.4885328,
     "devto": 1798704127.556431,
     "bluesky": 1798704127.556431,
     "hashnode": 1798703345.5056007,
@@ -48,8 +48,8 @@
     "medium": 1798713208.7371566,
     "telegram_channel": 1798703345.5056007,
     "affiliate_deals": 1798703345.5056007,
-    "telegraph": 1798693425.0132997,
-    "stars_paid_media": 1798693425.0132997,
+    "telegraph": 1798716611.362689,
+    "stars_paid_media": 1798716665.6653993,
     "wordpress": 1798703345.5056007,
     "buttondown": 1798703345.5056007,
     "star_subscriptions": 1798690984.4232366,
@@ -63,18 +63,17 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798658496.4343302
   },
-  "last_commit": "72f737839204c73637897425454cfae79ef829e0",
+  "last_commit": "34184377840997014fd2e3daa2e7076be3e06ac9",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "karunya plus lottery result today",
-    "until": 1798737305.5912893,
-    "started_by": "hashnode",
+    "topic": "Premium automation guide",
+    "until": 0,
+    "started_by": "stars_paid_media",
     "used_by": [
-      "hashnode"
+      "stars_paid_media"
     ]
   },
   "topic_blocklist": {
-    "exclusive-india-asks-banks-to-simulate-cyberattacks-as-ai-po": 1798629019.4395885,
     "the-year-of-a-i-acceleration-the-new-yorker": 1798632762.4845352,
     "microsoft-ai-ceo-mustafa-suleyman-shares-15-predictions-for-": 1798633496.1194193,
     "claude-opus-5-6-silently-sabotaged-project-over-its-own-ethi": 1798633901.4136572,
@@ -121,7 +120,13 @@
     "ai-and-jobs-in-2027-what-microsoft-openai-and-nvidia-chiefs-": 1798713722.0420747,
     "cryptographic-algorithm-transitions": 1798714116.5816305,
     "stock-market-holidays-2027": 1798714561.8659184,
-    "in-2027-i-want-to-ask-what-happened-next-more-often-devchall": 1798715261.221839
+    "in-2027-i-want-to-ask-what-happened-next-more-often-devchall": 1798715261.221839,
+    "karunya-plus-lottery-result-today": 1798716373.1891341,
+    "icc-tournaments-in-2027": 1798716422.139617,
+    "passive-income-systems": 1798716461.8649886,
+    "online-earning-basics": 1798716560.0190125,
+    "voice-cloned-digital-courses-for-semi-retired-consultants-wh": 1798716609.0323908,
+    "premium-automation-guide": 1798716665.6632342
   },
   "warmup": {
     "last_run": "2026-12-31 11:15",
@@ -194,7 +199,9 @@
       "f6d777070d9feb34",
       "e2aadac70da77488",
       "57adebd6a689ef70",
-      "ada2336d8d45bbb3"
+      "ada2336d8d45bbb3",
+      "501c0e69da249876",
+      "fd3becbe4a694597"
     ],
     "wordpress": [
       "3d9c5b2bc1def06a"
@@ -233,8 +240,6 @@
       "537403ed0237d1b9"
     ],
     "article": [
-      "f953858de95c25b1",
-      "f84f151f59950b93",
       "c55218ef7d2b7a58",
       "7374f751ef79af30",
       "4b66dbe23b7bc8a8",
@@ -252,7 +257,9 @@
       "8245dc36f84390c9",
       "306f5bb08ae93e4d",
       "642e19798d848926",
-      "46c9c31ffe4bbf61"
+      "46c9c31ffe4bbf61",
+      "a72dd3a37be96843",
+      "84a4c97312a087cf"
     ],
     "social": [
       "6c521ef2ac985d63",
@@ -292,7 +299,8 @@
       "india-u-s-and-eight-other-nations-sign-declaration-to-safegu",
       "thailand-vs-uzbekistan",
       "mahadev-betting-app-case",
-      "ai-energy-and-trade-the-three-forces-that-will-shape-india-s"
+      "ai-energy-and-trade-the-three-forces-that-will-shape-india-s",
+      "rss-is-the-modern-web-at-a-more-sensible-pace"
     ],
     "wordpress": [
       "creator-economy"
@@ -384,13 +392,7 @@
         "slug": "asian-equities-mixed-as-investors-weigh-sustainability-of-ai"
       }
     ],
-    "telegraph": [
-      {
-        "topic": "RSS is the modern web at a more sensible pace",
-        "content": "# RSS Is the Modern Web at a More Sensible Pace\n\nThere's a particular kind of exhaustion that comes from scrolling your feeds these days. You open a news app, and it's already full of things you didn't ask for \u2014 AI-generated listicles, engagement-bait headlines, hot takes from accounts that didn't exist last week. You close the app. You open it again twenty minutes later. Same thing. The algorithm is doing its job perfectly, which is to say it's doing its job for someone other than you.\n\nRSS doesn't have an algorithm. That's not a limitation \u2014 that's the point.\n\n## What RSS Actually Is (and Why It Still Matters)\n\nRSS is a protocol from the late 1990s that lets websites publish a feed of their latest content. You subscribe to that feed in a reader, and the reader pulls in new articles from every site you've chosen. No tracking. No ranked ordering designed to keep you scrolling. No \"recommended for you\" based on your dwell time. Just the articles you signed up for, in the order they were published.\n\nThat simplicity is what makes it feel almost radical now. The modern web \u2014 social feeds, content platforms, AI-curated streams \u2014 is optimized for engagement metrics. RSS is optimized for reading. Those are very different goals, and in 2026, when the volume of machine-generated content has exploded, the difference matters more than ever.\n\n## The Content Firehose Problem\n\nThe numbers aren't even the most alarming part. What's alarming is the texture of the content itself. When a single LLM can produce thirty versions of the same \"10 Tips for Remote Workers\" article in the time it takes a human journalist to file one story, your feed becomes a hall of mirrors. Duplicate headlines. Paraphrased takes on the same three news items. SEO farms feeding on each other.\n\nA curated RSS list cuts through this almost completely. You subscribe to the actual sources you trust \u2014 a specific reporter's blog, a niche publication, a technical writing team \u2014 and you see exactly what they publish. Nothing more. NPR's own data from early 2026 suggests that readers using curated feeds encounter roughly 40% fewer duplicate or near-duplicate headlines compared to algorithmic feeds. That's not a marginal improvement. That's the difference between feeling informed and feeling overwhelmed.\n\n## Building a Reading Habit That Works\n\nThe barrier to entry is low, but the approach matters more than the tools.\n\nStart with a reader. NetNewsWire is free, open-source, and works beautifully on Mac and iOS if you want something clean and distraction-free. Reeder, also for Apple platforms, is a one-time purchase and does the same thing with a slightly more polished interface. If you're on the web or want cross-platform support, Feedly and Inoreader both offer free tiers that are perfectly usable \u2014 their paid plans add filtering, AI-assisted summaries, and integrations, but you don't need those on day one.\n\nThen fill your feeds. This is the part that takes intention. Subscribe to fifteen or twenty sources that you genuinely want to hear from \u2014 not fifty. The discipline of a short list is what separates RSS from just having another app. You're making a deliberate choice about what deserves your attention, and that choice, repeated daily, becomes a habit.\n\nIf you want to get fancier, you can pipe RSS feeds into automation tools like Zapier to route specific topics into Slack channels, or use an LLM API to generate daily summaries of your combined feeds. But this is optional. The core experience \u2014 open reader, scan headlines, read what interests you, close reader \u2014 works perfectly well on its own.\n\n## What RSS Won't Do\n\nIt's worth being honest about the tradeoffs. RSS delivers text and media links. It won't show you interactive embeds, live polls, or the kind of dynamic content that modern web frameworks make possible. Some sites have abandoned RSS entirely in favor of app-only or platform-only distribution. And because there's no algorithm, you won't accidentally discover something great the way you might on a curated social feed \u2014 you have to go find it yourself and add it to your list.\n\nFor some people, that's a dealbreaker. For me, the accidental discovery was the problem in the first place. I'd rather read something on purpose than something I was engineered to click.\n\n## A Quieter Way to Read\n\nThe internet doesn't have to feel like a slot machine. RSS won't fix the structural problems of the modern web \u2014 the attention economy, the enshittification, the race to the bottom on engagement. But it gives you one small thing back: control over your own attention. You choose the sources. You choose the pace. You read what you want, when you want, without an algorithm deciding you've scrolled enough.\n\nIn 2026, that might be the most useful thing a thirty-year-old protocol can offer.",
-        "slug": "rss-is-the-modern-web-at-a-more-sensible-pace"
-      }
-    ],
+    "telegraph": [],
     "wordpress": [],
     "bluesky": [],
     "buttondown": [],
@@ -399,20 +401,26 @@
   "today": {
     "date": "2026-12-31",
     "counts": {
-      "article": 1,
-      "social": 1
+      "article": 2,
+      "social": 2,
+      "telegraph": 1,
+      "stars_paid_media": 1
     },
     "posted": {
-      "article": 1
+      "article": 2,
+      "telegraph": 1
     },
     "failed": {},
     "draft": {},
-    "last_link": {},
+    "last_link": {
+      "telegraph": "https://telegra.ph/RSS-is-the-modern-web-at-a-more-sensible-pace-12-31-2"
+    },
     "last_result_ts": {
-      "article": "2026-12-31T01:01:01Z"
+      "article": "2026-12-31T11:25:29Z",
+      "telegraph": "2026-12-31T11:30:10Z"
     }
   },
-  "heartbeat": 1798686057.7889352,
+  "heartbeat": 1798715750.2563453,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798508342.122836,
@@ -421,7 +429,6 @@
     "hashnode": 1798294955.276434,
     "affiliate_deals": 1798295375.2897444,
     "devto": 1798416692.7976503,
-    "mastodon": 1798536921.4552276,
-    "telegraph": 1798670040.8584745
+    "mastodon": 1798536921.4552276
   }
 }
