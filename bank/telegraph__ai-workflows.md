@@ -1,72 +1,54 @@
 # AI workflows
 
-# How I Built AI Workflows That Actually Save Me 15 Hours a Week
+# Building AI Workflows That Actually Ship
 
-I used to think AI workflows meant chaining ChatGPT prompts together in a Notion page. Six months of trial and error taught me the real work happens in the plumbing—API calls, structured outputs, error handling, and the unglamorous logic that connects one model's output to another's input.
+I spent six months stitching together language models, vector databases, and orchestration layers before I had a pipeline that didn't break every Tuesday. Here's what worked, what didn't, and the specific stack I'd rebuild today.
 
-Here's the system I run in production.
+## The Architecture That Held
 
-## The Core Stack
+**Ingestion layer**: Apache Airflow pulling from three sources — Confluence (internal docs), Notion (product specs), and a Postgres dump of customer tickets. Each source gets its own DAG with exponential backoff retry logic. The Confluence DAG runs every 4 hours; Notion and Postgres run nightly at 2 AM UTC.
 
-**Primary models:** GPT-4o for reasoning-heavy steps, Claude 3.5 Sonnet for long-context synthesis, GPT-4o-mini for classification and extraction tasks where latency matters.
+**Chunking strategy**: 512 tokens with 50-token overlap, using LangChain's `RecursiveCharacterTextSplitter` with custom separators for markdown headers, code blocks, and table boundaries. I tested 256, 512, 1024 — 512 gave the best retrieval precision@5 for our query log (0.73 vs 0.61 and 0.68 respectively).
 
-**Orchestration:** n8n self-hosted on a $6/month Hetzner VPS. I evaluated LangGraph, CrewAI, and plain Python scripts. n8n won because I can hand workflows to non-technical teammates without them touching code. The visual editor makes debugging visible—crucial when a workflow fails at step 4 of 7.
+**Embeddings**: `text-embedding-3-small` at 1536 dimensions. Cost: $0.02 per million tokens. We process ~40M tokens monthly across all sources. Switched from `text-embedding-ada-002` after A/B testing showed 4% better recall on technical queries.
 
-**Vector storage:** Qdrant on the same VPS. 2GB RAM handles my 50k document corpus with sub-200ms query latency.
+**Vector store**: Pinecone serverless, `us-east-1`, single index with namespaces per source. Metadata includes `source`, `last_updated`, `doc_type`, `team_owner`. Query latency p95: 180ms. We pay ~$180/month for 2.3M vectors.
 
-**Evaluation:** Custom Python scripts running nightly against a 200-case golden dataset. I track precision/recall per workflow, not aggregate accuracy.
+**Reranking**: Cohere Rerank v3.5 on top-20 candidates. Adds 320ms latency but lifts answer accuracy from 71% to 84% on our eval set (200 held-out questions). Worth it for user-facing chat; skipped for internal batch jobs.
 
-## Workflow 1: Inbound Lead Enrichment
+**Generation**: GPT-4o-mini with a 12-shot prompt template. Temperature 0.1, max_tokens 1024. System prompt enforces citation format: `[source: namespace/doc_id#chunk]`. We log every generation to ClickHouse for drift detection.
 
-**Trigger:** Webhook from Typeform when someone requests a demo.
+## The Orchestration Glue
 
-**Steps:**
-1. **Company lookup** — Clearbit API enriches domain → employee count, tech stack, funding. Cost: ~$0.10 per lookup.
-2. **Intent classification** — GPT-4o-mini reads the free-text "describe your challenge" field. Outputs structured JSON: `{primary_need: "cost_reduction", urgency: "high", budget_signal: "enterprise"}`. Prompt is 340 tokens, 94% accuracy on my test set.
-3. **Account scoring** — Weighted formula: `0.4 * intent_match + 0.3 * company_size_fit + 0.2 * tech_stack_overlap + 0.1 * engagement_history`. Outputs 1-100 score.
-4. **Routing** — Score ≥ 75 → Slack alert to AE with enriched context. Score 50-74 → nurture sequence in HubSpot. Score < 50 → logged, no action.
-5. **CRM sync** — Single HubSpot API call creates/updates contact, company, and deal in one transaction.
+A single FastAPI service (`/query`) handles the full chain:
+1. Rewrite user query with `gpt-4o-mini` (adds context from conversation history)
+2. Embed rewritten query
+3. Pinecone query per namespace, merge top-20
+4. Cohere rerank top-20 → top-5
+5. Build context window (max 8k tokens, truncate oldest chunks first)
+6. Generate with citations
+7. Return JSON: `{answer, citations, latency_ms, tokens_used}`
 
-**Latency:** 3.2 seconds end-to-end. **Cost:** ~$0.18 per lead. **Time saved:** ~25 minutes manual research per lead × 40 leads/week = 16.6 hours.
+Deployed on Fly.io, 3 replicas, autoscaling at 70% CPU. P99 latency: 2.1s. Cost: ~$45/month compute + $180 Pinecone + $80 OpenAI + $25 Cohere.
 
-**The catch:** Clearbit misses 18% of SMB domains. I fall back to a GPT-4o web search step for those, which adds 4 seconds and $0.03 but catches another 60% of the misses.
+## Evaluation That Catches Regressions
 
-## Workflow 2: Content Repurposing Pipeline
+Weekly automated eval runs 200 golden questions through the pipeline. Metrics tracked:
+- **Citation accuracy**: % of claims backed by retrieved chunks (target >90%)
+- **Hallucination rate**: LLM-judged on 50-sample (target <5%)
+- **Latency p95** (target <2.5s)
+- **Cost per query** (target <$0.03)
 
-**Trigger:** New article published in Ghost CMS (webhook).
+We use `promptfoo` for the harness, GitHub Actions on schedule. Failures block deployment. Last quarter we caught a regression where a Pinecone index rebuild dropped namespace metadata — citation accuracy fell to 67% before the gate caught it.
 
-**Steps:**
-1. **Full-text extraction** — Readability.js strips chrome, outputs clean markdown.
-2. **Section segmentation** — GPT-4o splits by semantic boundaries, not headers. Returns array of `{topic, content, word_count}`. This matters—LLMs choke on 8k-token blocks but handle 1.5k chunks cleanly.
-3. **Asset generation per section** (parallel):
-   - LinkedIn post: 1300 chars, hook → insight → CTA. Claude 3.5 Sonnet, 0.3 temperature.
-   - Twitter thread: 8-tweet structure, each ≤ 280 chars. GPT-4o-mini, 0.2 temperature.
-   - Newsletter blurb: 2-sentence teaser + link. GPT-4o-mini.
-   - SEO meta: title tag (60 chars), meta description (155 chars). GPT-4o-mini with strict character constraints in system prompt.
-4. **Human review gate** — All assets land in a Notion database with "Approved/Edit/Reject" select property. I review Monday mornings, ~15 minutes for 4-5 articles.
-5. **Publishing** — Approved items trigger Buffer API (LinkedIn/Twitter) and ConvertKit API (newsletter).
+## One Honest Trade-off
 
-**Cost per article:** $0.42. **Time saved:** 3 hours manual repurposing → 15 minutes review.
+**We accept stale data for speed.** The nightly Notion/Postgres sync means answers can reflect yesterday's product spec or last week's ticket status. For our use case (internal team assistant), that's fine. If you need real-time accuracy — say, for customer-facing pricing or inventory — this architecture won't work without CDC pipelines and streaming embeddings, which adds 3-4x complexity and cost.
 
-**Limitation:** The LinkedIn hook quality varies wildly. I've tried few-shot examples, chain-of-thought, and a separate "critic" pass. Best result: 72% of hooks pass my review unchanged. The rest need rewriting. I accept this because the alternative—writing from scratch—takes 45 minutes per post.
+## What I'd Change Next
 
-## Workflow 3: Support Ticket Triage
+1. **Hybrid search**: Add BM25 via Elasticsearch for exact-match queries (error codes, SKUs). Dense vectors miss those.
+2. **Query classification**: Route simple fact lookups to a smaller model (Haiku or 3.5-turbo) — saves ~60% on generation cost.
+3. **Feedback loop**: Capture thumbs-up/down per answer, fine-tune a LoRA adapter monthly. Current eval is static; production distribution drifts.
 
-**Trigger:** New Zendesk ticket via webhook.
-
-**Steps:**
-1. **PII redaction** — Local regex + spaCy NER strips emails, phones, API keys, credit cards before any LLM sees the ticket. Non-negotiable.
-2. **Category + priority** — GPT-4o-mini with 12-class taxonomy. Outputs `{category: "billing_refund", priority: "P2", confidence: 0.91}`. Confidence < 0.8 → routes to human triage queue.
-3. **Knowledge base lookup** — Hybrid search (BM25 + vector) against 1,200 help articles. Top 3 results passed to next step.
-4. **Draft response** — GPT-4o generates reply using retrieved articles as grounding. System prompt enforces: "Only use information from provided articles. If uncertain, say 'I'll check with the team' and escalate."
-5. **Agent assist** — Draft appears in Zendesk as internal note. Agent edits → sends. Full automation disabled after a hallucinated refund policy incident.
-
-**Metrics:** 67% of tickets get a usable draft. Agent handle time dropped from 14 min → 6 min. **Cost:** $0.08 per ticket.
-
-**Honest trade-off:** The PII redaction strips context sometimes. "My API key starting with sk_live_" becomes "My API key starting with [REDACTED]"—the model can't distinguish test vs production keys. I accept false negatives on redaction over false positives on data leakage.
-
-## Infrastructure Lessons
-
-**Idempotency keys on every external call.** HubSpot, Buffer, Zendesk—all support them. Without them, a webhook retry creates duplicate deals, duplicate posts, duplicate tickets. Learned this the hard way.
-
-**Structured output validation.** Every LLM step uses JSON Schema validation via Pydantic. If output fails schema, workflow retries once with "Your previous output failed validation: [error]. Fix and retry." Catches 90% of format drift.
+The stack isn't elegant. It's held together by retries, timeouts, and a lot of logging. But it answers 1,200 queries/day with 84% accuracy and costs less than one senior engineer. That's the bar.
