@@ -83,11 +83,12 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "timberwolves vs nuggets",
-    "until": 1798773999.628874,
+    "until": 0,
     "started_by": "hashnode",
     "used_by": [
       "hashnode",
-      "devto"
+      "devto",
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -147,7 +148,8 @@
     "cavaliers-vs-clippers": 1798749848.4167838,
     "ai-agent-workflows-dec-2026-edition": 1798750087.7781992,
     "passive-income-systems": 1798751941.6160579,
-    "river-1-base-2-66t-parameter-open-weight-model": 1798752986.2487626
+    "river-1-base-2-66t-parameter-open-weight-model": 1798752986.2487626,
+    "timberwolves-vs-nuggets": 1798753471.7050202
   },
   "warmup": {
     "last_run": "2026-12-31 21:27",
