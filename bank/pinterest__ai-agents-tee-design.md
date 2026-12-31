@@ -1,14 +1,13 @@
 # AI agents tee design
 
-## AI Agents Tee Design
+## AI Agent Tee Design
 
-I design AI agents tee designs for an automated online‑earning system. My workflow begins with a 2560 × 2560 pixel canvas set at 300 DPI, which matches the standard print size for most apparel suppliers. I choose Stable Diffusion XL as the base model because it balances detail and speed.
+I start by selecting a base canvas size that works across most print‑on‑demand services—12 × 14 inches at 300 dpi. In Procreate I set the DPI to 300 and the color profile to sRGB. I then create a quick mood board using Pinterest boards that I have saved for reference; I pull in three complementary colors and note their hex codes: #1A73E8, #FFB300, #34A853.
 
-First, I craft a concise prompt that stays under 20 words: “minimalist AI agent wearing a sleek circuit‑patterned shirt, flat design, vector style, muted teal and charcoal palette.” The prompt is fed into the model with a seed value of 12345 to ensure reproducibility. I run five inference steps with a CFG scale of 7, which gives enough guidance while keeping the generation fluid.
+Next, I sketch the core concept on a separate layer. I aim for a line weight of 2 pt for the main outlines and 0.5 pt for details. After the sketch, I vectorize the design in Adobe Illustrator using the Image Trace function, set the threshold to 128, and expand the result. I then clean up stray points, grouping elements into three layers: background, foreground, and text.
 
-Once the initial image appears, I upscale it using the built‑in upscaler to 5120 × 5120 pixels. This step preserves edge sharpness for screen‑printed fabrics. I then export the file as a lossless PNG, which retains the full color depth required for DTG (direct‑to‑garment) printing.
+For typography, I choose a bold sans‑serif font such as Montserrat ExtraBold. I set the text size to 48 pt, adjust the kerning to 10, and convert the text to outlines to avoid font licensing issues. I position the text at the top third of the canvas, leaving a 0.5‑inch margin.
 
-To finalize the design, I open the PNG in Adobe Illustrator. I trace the vector paths, adjust the line weight to 0.5 pt for optimal printability, and apply a spot‑color swatch that matches the client’s brand palette. The final file is saved as an AI document with layers intact, ready for the production team.
+When exporting, I save a PNG with a transparent background at 2 × the canvas size (24 × 28 inches) for high‑resolution printing, and a JPEG at 150 dpi for web previews. I also create a PDF with bleed marks (0.125 in) for the print shop.
 
-**Limitation and trade‑off**  
-The main trade‑off is that AI‑generated color palettes can drift from the exact brand hex codes I specify, requiring manual correction in Illustrator. While the AI speeds up concept creation, the extra step of color alignment adds time to the overall process.
+The main limitation I’ve encountered is that the vector‑to‑raster conversion can introduce slight pixelation at the edges if the original sketch isn’t clean, which sometimes forces me to redo parts of the artwork. This trade‑off between speed and precision means I spend extra time refining the line work before tracing.
