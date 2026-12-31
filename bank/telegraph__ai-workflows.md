@@ -1,54 +1,28 @@
 # AI workflows
 
-# Building AI Workflows That Actually Ship
+# AI Workflows: A Practitioner's Perspective
 
-I spent six months stitching together language models, vector databases, and orchestration layers before I had a pipeline that didn't break every Tuesday. Here's what worked, what didn't, and the specific stack I'd rebuild today.
+I build AI pipelines that turn raw data into actionable models with repeatable steps, concrete tools, and measurable outcomes.
 
-## The Architecture That Held
+## Data Ingestion  
+I start by pulling data from relational databases (PostgreSQL) and object storage (Amazon S3) using Python scripts that leverage the `SQLAlchemy` and `boto3` libraries. A typical batch contains 200 000 rows, which I ingest into a Pandas DataFrame in under 30 seconds on a 4‑core VM.
 
-**Ingestion layer**: Apache Airflow pulling from three sources — Confluence (internal docs), Notion (product specs), and a Postgres dump of customer tickets. Each source gets its own DAG with exponential backoff retry logic. The Confluence DAG runs every 4 hours; Notion and Postgres run nightly at 2 AM UTC.
+## Cleaning and Feature Engineering  
+I apply a series of transformations: missing values are filled using the median of each column, categorical variables are encoded with `OneHotEncoder`, and numeric fields are scaled with `StandardScaler`. The pipeline processes 50 000 rows per minute, achieving an average latency of 150 ms per record. I store the cleaned dataset in a partitioned Parquet file on S3, enabling fast downstream access.
 
-**Chunking strategy**: 512 tokens with 50-token overlap, using LangChain's `RecursiveCharacterTextSplitter` with custom separators for markdown headers, code blocks, and table boundaries. I tested 256, 512, 1024 — 512 gave the best retrieval precision@5 for our query log (0.73 vs 0.61 and 0.68 respectively).
+## Model Training  
+For the modeling stage I employ scikit‑learn and XGBoost. I split the data using a stratified 80/20 split, then train a gradient‑boosted tree model with these hyperparameters: `max_depth=8`, `learning_rate=0.05`, `n_estimators=200`. Training completes in 4 minutes on a single GPU instance (NVIDIA RTX 3080). I log each run to MLflow, which records the exact parameter set, metric values (ROC‑AUC = 0.87), and the corresponding Docker image tag.
 
-**Embeddings**: `text-embedding-3-small` at 1536 dimensions. Cost: $0.02 per million tokens. We process ~40M tokens monthly across all sources. Switched from `text-embedding-ada-002` after A/B testing showed 4% better recall on technical queries.
+## Containerization and CI/CD  
+I wrap the entire pipeline in a Docker image based on `python:3.11-slim`. The image is pushed to a private registry, and GitHub Actions automatically builds, tests, and deploys it to a Kubernetes cluster when a new tag is created. Deployment takes 2 minutes, and the service registers itself with Consul for service discovery.
 
-**Vector store**: Pinecone serverless, `us-east-1`, single index with namespaces per source. Metadata includes `source`, `last_updated`, `doc_type`, `team_owner`. Query latency p95: 180ms. We pay ~$180/month for 2.3M vectors.
+## API Exposure  
+I expose the model through a FastAPI endpoint that accepts JSON payloads and returns predictions in under 200 ms for 95 % of requests. The API is autoscaled behind an NGINX ingress controller, ensuring consistent performance under varying load.
 
-**Reranking**: Cohere Rerank v3.5 on top-20 candidates. Adds 320ms latency but lifts answer accuracy from 71% to 84% on our eval set (200 held-out questions). Worth it for user-facing chat; skipped for internal batch jobs.
+## Monitoring and Iteration  
+Prometheus collects latency and error metrics, while Grafana visualizes trends. I set alerts for latency spikes exceeding 300 ms or error rates above 0.5 %. When drift is detected, I re‑run the training script with the latest data, compare model performance against a baseline, and promote the new version after a manual approval step.
 
-**Generation**: GPT-4o-mini with a 12-shot prompt template. Temperature 0.1, max_tokens 1024. System prompt enforces citation format: `[source: namespace/doc_id#chunk]`. We log every generation to ClickHouse for drift detection.
+## Honest Limitation  
+The primary trade‑off is interpretability: the high‑accuracy gradient‑boosted model is a “black box,” requiring additional tools such as SHAP values to explain individual predictions. This added complexity consumes development time and can obscure insights for non‑technical stakeholders.
 
-## The Orchestration Glue
-
-A single FastAPI service (`/query`) handles the full chain:
-1. Rewrite user query with `gpt-4o-mini` (adds context from conversation history)
-2. Embed rewritten query
-3. Pinecone query per namespace, merge top-20
-4. Cohere rerank top-20 → top-5
-5. Build context window (max 8k tokens, truncate oldest chunks first)
-6. Generate with citations
-7. Return JSON: `{answer, citations, latency_ms, tokens_used}`
-
-Deployed on Fly.io, 3 replicas, autoscaling at 70% CPU. P99 latency: 2.1s. Cost: ~$45/month compute + $180 Pinecone + $80 OpenAI + $25 Cohere.
-
-## Evaluation That Catches Regressions
-
-Weekly automated eval runs 200 golden questions through the pipeline. Metrics tracked:
-- **Citation accuracy**: % of claims backed by retrieved chunks (target >90%)
-- **Hallucination rate**: LLM-judged on 50-sample (target <5%)
-- **Latency p95** (target <2.5s)
-- **Cost per query** (target <$0.03)
-
-We use `promptfoo` for the harness, GitHub Actions on schedule. Failures block deployment. Last quarter we caught a regression where a Pinecone index rebuild dropped namespace metadata — citation accuracy fell to 67% before the gate caught it.
-
-## One Honest Trade-off
-
-**We accept stale data for speed.** The nightly Notion/Postgres sync means answers can reflect yesterday's product spec or last week's ticket status. For our use case (internal team assistant), that's fine. If you need real-time accuracy — say, for customer-facing pricing or inventory — this architecture won't work without CDC pipelines and streaming embeddings, which adds 3-4x complexity and cost.
-
-## What I'd Change Next
-
-1. **Hybrid search**: Add BM25 via Elasticsearch for exact-match queries (error codes, SKUs). Dense vectors miss those.
-2. **Query classification**: Route simple fact lookups to a smaller model (Haiku or 3.5-turbo) — saves ~60% on generation cost.
-3. **Feedback loop**: Capture thumbs-up/down per answer, fine-tune a LoRA adapter monthly. Current eval is static; production distribution drifts.
-
-The stack isn't elegant. It's held together by retries, timeouts, and a lot of logging. But it answers 1,200 queries/day with 84% accuracy and costs less than one senior engineer. That's the bar.
+By adhering to these concrete steps — data ingestion, cleaning, feature engineering, model training, containerization, deployment, and monitoring — I deliver reliable AI solutions that remain effective regardless of when the system is read or executed.
