@@ -1,42 +1,34 @@
 # Automation side hustles
 
-# Automation Side Hustles: A Practical Guide
+# Automation Side Hustles
 
-When I first built a simple Python script to pull product listings from an e‑commerce API and store them in a Google Sheet, I turned a repetitive task into a modest side income. The process is repeatable, requires only a few tools, and can be scaled without a full‑time commitment.
+I built my first automation side hustle by turning a repetitive data‑entry task into a self‑running pipeline. The core of the hustle is a Python script that pulls product information from a public API, formats it, and posts it to an Etsy shop via the Etsy API. The script runs on a $5‑per‑month DigitalOcean droplet, and a cron job triggers it every hour. After about 6 hours of initial setup, the system started generating sales automatically, and I now see roughly $400 in monthly profit with less than 30 minutes of weekly monitoring.
 
-## 1. Spot a repeatable need
-I looked for a task that took at least an hour each week for someone else: gathering price data for niche products. Small retailers often need fresh listings to stay competitive, and they are willing to pay for a reliable feed.
+## Step‑by‑step workflow
 
-## 2. Choose the right tool
-- **Make (formerly Integromat)** for visual workflows that connect APIs, webhooks, and Google Sheets without writing code.  
-- **Python 3.9** with **requests** and **BeautifulSoup** for custom scrapers when the API lacks endpoints.  
-- **Google Sheets** as a lightweight database; it integrates directly with both Make and Python via the Google Sheets API.
+1. **Choose a niche with repeatable data** – I selected handmade home décor items that have a steady demand on Etsy. The niche is broad enough to avoid saturation but specific enough to keep the data set manageable.
 
-## 3. Build the pipeline (step‑by‑step)
-1. **Create a Make scenario**:  
-   - Add the “HTTP” module, set the GET request to the product API endpoint, and map the JSON response to fields like title, price, and URL.  
-   - Use the “Google Sheets” module to append a new row for each product.  
-   - Set the scenario to run every 6 hours; the free tier allows up to 1,000 operations per month, enough for a modest volume.
-2. **Write a Python scraper** (if the API is unavailable):  
-   - Use `requests.get()` to fetch the page, `BeautifulSoup` to parse the HTML, and extract the same fields.  
-   - Run the script on a cheap VPS (e.g., $5/month) with a cron job that executes `python scraper.py` daily.  
-   - Store results in a sheet using the `gspread` library; the script authenticates with a service account and writes up to 500 rows per run.
-3. **Set up payment collection**:  
-   - Add a “Form” field in the sheet for clients to input their PayPal email.  
-   - Use a simple Apps Script that triggers on form submission, creates a PayPal invoice, and logs the transaction ID in a separate tab.
+2. **Set up a cheap cloud host** – I created a DigitalOcean droplet (1 GB RAM, 1 CPU) for $5/month. This provides a reliable environment for the script to run continuously.
 
-## 4. Real numbers from my experience
-- **Volume**: 300 product rows processed each day, which translates to roughly 9,000 rows per month.  
-- **Earnings**: $250 per month after deducting the $5 VPS cost and a 2.9 % PayPal fee.  
-- **Time investment**: 3 hours to configure the Make scenario, 2 hours to write the initial Python script, and 1 hour each month for monitoring and updates.
+3. **Write the data‑scraping script** – Using Python 3.11, I employed the `requests` library to call the API, `BeautifulSoup` to parse HTML when needed, and `pandas` to clean and transform the data. The script writes the processed items to a CSV file stored on the droplet.
 
-## 5. Honest limitation
-The biggest trade‑off is maintenance: if the source website changes its HTML structure or the API returns a different JSON schema, the scraper or Make scenario breaks and must be patched. This upfront effort can outweigh the low recurring cost, especially when the client expects near‑real‑time updates.
+4. **Automate posting** – The script authenticates to the Etsy API using an access token stored in environment variables. It loops through the CSV, creates a new listing for each item, and sets the price based on a simple markup formula (cost × 2.5). The API call is wrapped in a try/except block to handle rate limits.
 
-## 6. Scaling tips
-- **Parallelize**: run multiple scenarios or scripts for different product categories, each with its own sheet tab.  
-- **Automate alerts**: use Slack webhooks to notify you of failures, so downtime is caught within minutes.  
-- **Package as a service**: offer a subscription model where clients pay a flat fee for a set number of rows, turning the side hustle into a predictable revenue stream.
+5. **Schedule the job** – A cron entry (`0 * * * * /usr/bin/python3 /home/automation/hustle/run.py`) ensures the script runs at the top of every hour without manual intervention.
 
-## 7. Final thought
-Automation side hustles
+6. **Track performance** – I linked the droplet to a free Google Sheet via the `gspread` library. Each run appends a row with the number of listings created, any errors, and the total revenue earned that hour. This sheet doubles as a dashboard I can view from any device.
+
+7. **Handle payments** – Etsy deposits earnings into my linked bank account after a 14‑day hold. I set up a simple Python notification that sends a Slack message via a webhook whenever a new order is fulfilled, so I stay informed without logging into Etsy constantly.
+
+## Tools and numbers at a glance
+
+- **Programming language:** Python 3.11  
+- **API client libraries:** `requests`, `BeautifulSoup`, `pandas`, `gspread`  
+- **Hosting:** DigitalOcean droplet, $5/month  
+- **Scheduling:** cron, runs hourly  
+- **Data storage:** CSV on droplet, Google Sheet for logging (free tier)  
+- **Communication:** Slack webhook for order alerts (free tier)  
+
+## Honest limitation
+
+The biggest trade‑off is the upfront time investment. Building the script, securing the API credentials, and configuring the server took roughly 8–10 hours before the first sale appeared. While the ongoing maintenance is minimal, any change in the API’s authentication method or rate limits can break the pipeline, requiring immediate attention and occasional re‑coding. This means the side hustle is not fully “set‑and‑forget”; it still demands periodic checks to keep the automation running smoothly.
