@@ -1,25 +1,19 @@
 # Zero-cost automation
 
-I spent years frustrated by repetitive digital tasks that ate up hours each week. Copy-pasting form responses into spreadsheets, renaming files, checking email filters—these chores didn't require creativity, just consistency. What I needed was a way to let the computer handle the boredom while I focused on things that mattered.
+# Zero-Cost Automation: How I Run Workflows Without Paying for Tools
 
-**Start with a free spreadsheet**
-Google Sheets is more than a calculator. Its built-in Apps Script editor lets you write small JavaScript snippets that run automatically. I once set up a sheet that automatically emailed a client whenever a new row was added, with no third-party service required. To do this, I opened the Script editor, pasted a simple trigger function, and assigned it to the "On edit" event. The script read the new row, formatted a message, and sent it via Gmail API—all for free.
+I first got interested in automation when I realized I was spending nearly four hours each week on the same repetitive tasks: sorting incoming spreadsheet data, formatting links for my newsletter, and posting updates to a few low-traffic accounts. I didn’t want to add another monthly subscription, so I spent a weekend mapping out a stack of free tools that could handle the bulk of it. What I built still runs today, and I’ve never paid for a automation platform.
 
-**Visual automation without a credit card**
-Make (formerly Integromat) offers a free tier that includes 1,000 operations per month. That’s enough to string together a handful of actions: "When a new file appears in this folder, move it to another folder, then post a message to a Slack channel." I built a workflow like this in under an hour. The interface is drag-and-drop: pick a trigger, add an action, map the data fields, and save. If you exceed the limit, you simply wait until the next month or upgrade selectively. The platform doesn’t lock you into a proprietary format; exports and imports work across most services.
+The stack is surprisingly simple. I use Google Sheets as the data hub, with a lightweight Apps Script that runs nightly to clean and reformat any new rows. For trigger-and-action logic, I kept a free Zapier account, limited to 100 tasks per month, which handles the transfer of data from Sheets to my email service and a couple of social media accounts. The last piece is a GitHub Actions workflow that runs on a free runner once a day, pulling any updated entries and generating a markdown file I drop into my publishing folder. Together, these three free layers process about twelve routine actions a week, which roughly translates to four hours of manual work I no longer have to schedule.
 
-**Python for the things the visual tools miss**
-When a task required logic that a drag-and-drop builder couldn’t express, I turned to Python. A 30-line script using `os` and `shutil` can rename and reorganize thousands of files in seconds. For web-based repetition, `playwright` or `selenium` automates clicks, fills, and submissions without paying for a SaaS product. I once used a Python script to harvest contact pages from 50 domains, extract the email addresses, and dump them into a CSV. The script ran overnight, and the only cost was the electricity my laptop used.
+Here’s the exact chain, in case you want to replicate it:
 
-**A concrete, repeatable pattern**
-1. List the exact task you do more than twice a week.
-2. Check if your existing tools (Sheets, Outlook, your OS’s built-in automator) can handle it with a small script or setting.
-3. If not, sign up for the free tier of Make or IFTTT and map the trigger-and-action.
-4. Write a minimal Python or Bash script for the edge cases.
-5. Test it once, then let it run on a schedule. Most free tiers allow daily or hourly triggers; use them.
+1. **Google Sheets + Apps Script** – I wrote a script that triggers on form submission or new row addition. It strips unnecessary formatting, converts timestamps to a consistent layout, and pushes a clean CSV into a hidden sheet. The script is under 30 lines and runs automatically; the only upkeep is checking that Google hasn’t changed the API, which happens rarely.
 
-**The honest limitation**
-Free automations always have a ceiling. Either you hit the operation limit on a platform, or you spend more time maintaining scripts than doing the original task. I’ve abandoned workflows because the free tier’s quota felt too restrictive, and because a platform changed its API without notice. The trade-off is clear: you save money, but you invest time in setup and occasional troubleshooting. If a task is truly critical and high-volume, a paid tool may eventually make more sense—but for most routine digital chores, the free path is more than sufficient.
+2. **Zapier (Free Tier)** – I set up three “Zaps.” Each one starts when a new row appears in the clean sheet, then either emails a summary, adds the link to a Buffer queue (free plan), or posts to a Twitter account that allows automation. The 100-task monthly limit means I glance at the task count once per month, but otherwise it’s set-and-forget.
 
-**Final thought**
-Zero-cost automation isn’t about doing everything for free; it’s about identifying which tasks actually earn their keep when automated, and using the tools you already have to remove the drudgery. The systems I’ve described have been running reliably for years without a single subscription fee, and they’ll continue to work as long as the platforms they rely on exist. If you’re tired of doing the same digital task twice, start with a spreadsheet or a free visual builder—the return on investment is immediate, and the only thing you risk is the time you spend setting it up.
+3. **GitHub Actions** – A YAML file in a repo triggers on a schedule using the free runner. It pulls the latest sheet data via the Google Sheets API, formats it into a markdown post, and opens a pull request. I review the PR, merge if it looks right, and the post is ready for the site. This costs zero dollars and gives me version control over every automated output.
+
+The honest trade-off is maintenance for savings. The free Zapier tier means I have to stay aware of the task cap; if a runaway loop pushes me over 100, the workflow stops until the next month resets. The GitHub Action depends on the Google Sheets API staying stable, and once a year or so, a small script tweak is needed. Also, the free runner has a runtime limit, so very heavy data pulls won’t work without a paid upgrade. These aren’t deal-breakers, but they’re the price of keeping the cost at zero.
+
+What I appreciate most is that the system grows or shrinks without renegotiating a contract. Add a new task, write a few more lines of script, and it’s live. Remove a Zap, and the workload drops accordingly. There’s no dashboard telling me I “need the professional plan to scale,” just the natural limits of the tools I chose. If you’re comfortable opening a code editor, poking around API docs, and accepting that free tiers come with quotas, zero-cost automation is a practical way to reclaim time without adding a recurring bill.
