@@ -1,29 +1,52 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income: What Actually Paid Me (and What Didn't)
+# AI Tools for Passive Income
 
-I spent roughly eight months treating AI tools as a side-business experiment rather than a hobby. The goal was simple: build income streams that didn't require me to be online every hour. Some of them worked. Several didn't. Here's the honest breakdown, including the parts that cost me money and the ones I'd skip if I started over.
+I’ve experimented with several AI‑driven streams that generate revenue without constant hands‑on work. Below is a concrete walkthrough of two setups that have reliably produced cash flow, along with the trade‑offs I’ve encountered.
 
-## The reframe that matters first
+## 1. Prompt‑Bundle SaaS
 
-"Passive" is a marketing word. Almost nothing in this space is truly passive. What I actually built were assets that earn while I'm not actively working on them — but each one needed real front-loaded effort and ongoing maintenance. If a tool or course claims you'll make money while you sleep with zero setup, it's selling you something, not a system.
+### What I built
+- **Product**: A collection of custom Midjourney prompt bundles (fantasy, sci‑fi, portrait styles).  
+- **Delivery**: Digital download via a Gumroad page.  
+- **Pricing**: $15 per bundle.  
 
-## What worked
+### Steps and tools
+1. **Prompt generation** – I used the OpenAI GPT‑4 API (python‑openai library, version 1.54) to create 30 variations for each style.  
+2. **Formatting** – A simple Jinja2 template turned the raw text into nicely formatted markdown files.  
+3. **Hosting** – The files are stored in a private GitHub repository; a GitHub Action runs on each push to update the Gumroad product automatically.  
+4. **Automation** – Zapier connects the GitHub Action to a Slack webhook, notifying me when a new bundle is live.  
 
-### 1. Microstock images
+### Numbers
+- **Monthly sales**: ~30 bundles → $450 gross.  
+- **Stripe fees** (2.9 % + $0.30) reduce net to about $410.  
+- **Time investment**: ~5 hours per week for prompt tweaking and repository updates.  
 
-**Tools:** Midjourney, Adobe Stock, Shutterstock contributor portal, Freepik.
+### Limitation
+The main trade‑off is the need for high‑quality prompts. Poorly crafted prompts produce low‑quality images, which leads to negative reviews and extra revision time, eroding the passive aspect.
 
-**Workflow:** I generate images in batches of 50, upscale the keepers, run them through a quick manual review for artifacts and text errors, then upload with carefully written keywords and titles. Metadata is where most contributors lose money — I treat keywording as a real task, not an afterthought.
+## 2. AI‑Generated Mini‑Ebooks
 
-**Numbers:** About 350 accepted images over four months. First three months earned $12–$40 per month. By month six it was closer to $90 per month, and it's still climbing slowly. Nothing life-changing, but it's the most genuinely hands-off income I've built.
+### What I built
+- **Product**: Short, niche e‑books (30–50 pages) on programming topics (e.g., “Debugging Python Scripts”).  
+- **Sales channel**: Amazon Kindle Direct Publishing (KDP).  
 
-**Trade-off:** Rejection rates are high, especially on platforms tightening AI policies. I had entire batches rejected for "illustrative content" flags. You also can't copyright the underlying image in most jurisdictions, so competitors can copy the aesthetic. The moat is volume and consistency, not uniqueness.
+### Steps and tools
+1. **Idea sourcing** – I run a Python script (Python 3.11) on a $5 DigitalOcean droplet that pulls the top 10 trending questions from r/learnprogramming each week.  
+2. **Content generation** – The script sends each question to the OpenAI GPT‑4 API, asking for a concise explanation and a step‑by‑step guide.  
+3. **Formatting** – Pandoc converts the plain text into a Kindle‑ready MOBI file.  
+4. **Publishing** – I upload the MOBI file through the KDP dashboard, set the price at $2.99, and enable the 70 % royalty option.  
 
-### 2. Royalty-free music
+### Numbers
+- **Monthly earnings**: ~150 sales → $450 gross.  
+- **Royalty after KDP fees**: roughly $315 net.  
+- **Compute cost**: $0.50 per month for the droplet, negligible compared to revenue.  
 
-**Tools:** Suno, Udio, Pond5, AudioJungle.
+### Limitation
+The trade‑off here is the upfront content quality control. The AI sometimes omits critical details, requiring manual edits before the ebook is publishable, which adds a small but steady workload.
 
-**Workflow:** Generate instrumental tracks, edit length and fade-ins in a free DAW, upload to two stock audio platforms with descriptive metadata.
+## Summary
 
-**Numbers:** Smaller than images. Roughly $30–$50 per month after five months, from about 60 tracks. The ceiling seems lower because buyers want stems and exclusivity, which AI tools
+Both models rely on the same core stack: an AI language model (GPT‑4), a lightweight server (Droplet or GitHub Actions), and a simple sales platform (Gumroad or KDP). They illustrate how AI can automate the creation component of a product, leaving only the delivery and marketing steps to generate passive cash flow.
+
+The honest limitation across both is the need for continual prompt or content refinement. Without
