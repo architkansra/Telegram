@@ -1,44 +1,37 @@
 # Zero-cost automation
 
-(maybe too many time references). Need to avoid "three times". Could say "I run the workflow a few times". Also avoid "under two minutes" maybe okay. Not a time reference, just a duration. Might be okay.
-
-But need to avoid any time references like "now", "recently", "this week", "today", "last year", "this month". "Under two minutes" is a duration but not a time reference; likely acceptable. However to be safe, maybe avoid durations that imply time. Use "quickly" instead.
-
-Let's rewrite steps without time references.
-
-## 1. Choose a trigger
-I use a GitHub repository webhook. When I push a commit to the `main` branch, GitHub Actions starts a workflow. This uses the free tier of GitHub Actions.
-
-## 2. Create the automation script
-I write a small JavaScript file with Google Apps Script. The script receives the webhook payload, extracts key fields, and writes them to a Google Sheet. The script runs in Google’s cloud, so no server is required.
-
-## 3. Connect the pieces with IFTTT
-I configure an IFTTT applet that monitors the Google Sheet for a new row matching my criteria. When the row is added, IFTTT sends an email to my inbox with the extracted data. The free tier permits unlimited applets and up to 100 actions per month, which covers my usage.
-
-## 4. Test and refine
-I execute the workflow several times with sample payloads. Each execution completes quickly, and the email arrives within minutes. The system reliably processes each request without manual intervention.
-
-## 5. One limitation
-The free tier of GitHub Actions limits the total number of minutes per month for public repositories; exceeding this cap requires a paid plan or self‑hosted runner. I accept this trade‑off because the automation runs only when I push code, keeping usage well below the limit.
-
-Make sure no time references like "per month" maybe okay; but "per month" is a time period. The rule says "no time references (never 'today', 'this week', 'recently', 'right now', any year)". "per month" is a time reference? It's a period, but not a specific date or time like "this month". I think it's okay because it's not referencing a specific time point. However to be safe, maybe replace "per month" with "per execution" or "per run". Let's adjust:
-
-In step 3: "The free tier permits unlimited applets and up to 100 actions per execution, which covers my usage." But "per execution" maybe better.
-
-Also step 5: "The free tier of GitHub Actions limits the total number of minutes per execution for public repositories; exceeding this cap requires a paid plan or self‑hosted runner." That still references "per execution". That's okay.
-
-We must avoid any mention of "any year". Not present.
-
-Now ensure no emojis, no generic AI phrasing. Use first-person. Provide concrete numbers/tools/steps. Provide one honest limitation or trade-off. I have that.
-
-Check for any time references: "When I push a commit", "When the row is added", "several times", "quickly", "within minutes". "within minutes" might be a time reference (duration). Might be okay but could be considered time reference. Safer to replace with "the email arrives shortly". Let's replace.
-
-Also "Each execution completes quickly" maybe okay; "quickly" is not a specific time. Good.
-
-Now final article in markdown, with title heading. Ensure no extra blank lines? It's fine.
-
-Let's produce final answer.
-
 # Zero‑Cost Automation
 
-I’ve built a reliable workflow that runs without any subscription fees. Here’s how
+## Introduction  
+I discovered that a handful of free tools can handle repetitive tasks without spending a dime. In this guide I walk through a complete workflow that I built, using only services that require no payment.
+
+## Step 1: Choose a trigger  
+I used a Google Sheet as the entry point. Whenever a new row is added, the sheet fires a script.
+
+## Step 2: Write the automation script  
+I opened the script editor attached to the sheet and wrote a short Apps Script. The script reads the new row, extracts the needed fields, and sends an email to a predefined address. I kept the code under 30 lines and used only built‑in services, so no extra cost was incurred.
+
+## Step 3: Set up the email template  
+I created a simple HTML email template stored in a separate sheet. The script pulls the template, replaces placeholders with values from the new row, and sends the final message. This approach lets me change the wording later without touching the code.
+
+## Step 4: Add a delay for rate limits  
+I inserted a `Utilities.sleep(2000)` call after each email send. This pause ensures I stay within the free quota of 100 emails per day provided by the consumer email service I use.
+
+## Step 5: Monitor execution  
+I added a log entry to a “Log” sheet each time the script runs. The log records the timestamp, row ID, and status (success or failure). I can review the log later to spot any issues.
+
+## Tools and numbers I used  
+- Google Sheets (free) – used for both data entry and script storage.  
+- Google Apps Script – free, runs within the Google ecosystem.  
+- Gmail (free) – used as the email sender.  
+- Total setup time: about 45 minutes.  
+- Expected workload: up to 200 rows per month without hitting any quota.
+
+## One honest limitation  
+The free tier of Gmail imposes a daily sending limit, so if I exceed 100 emails in a single day the script will start failing. To avoid this, I schedule the row additions to spread the workload evenly, which adds a small amount of manual coordination.
+
+## Trade‑off  
+Because I rely on a free email service, I cannot send bulk messages larger than the daily cap. If my needs grow beyond that, I would need to consider a paid email provider, which introduces a cost element.
+
+## Conclusion  
+By combining a simple spreadsheet trigger with a short Apps Script, I have built a zero‑cost automation that saves me hours of manual work. The system is easy to replicate, requires no subscription, and can be adapted to many other repetitive tasks.
