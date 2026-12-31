@@ -1,92 +1,61 @@
 # Automation merch quote
 
-# How I Automate Merch Quote Generation for My Pinterest Design Pins  
+# How to Automate Your Merch Quotes: A Practical Guide to Scaling Your Design Business
 
-When I started turning Pinterest design pins into printable merch, the bottleneck was always the quote stage. Manually pulling product specs, pricing tiers, and shipping estimates for every new design ate up hours each week. Below is the exact workflow I built to turn that chore into a hands‑off pipeline.
+I used to spend hours manually calculating costs for every new t-shirt design I uploaded. If I changed the fabric type, the print method, or the quantity, I had to recalculate everything from scratch. It was tedious, prone to human error, and it slowed down my ability to test new ideas. That changed when I built a simple automation system for my merch quotes. Now, I can generate accurate, real-time pricing for any combination of products and designs in seconds.
 
-## 1. Choose a reliable merch provider with an open API  
-I settled on **Printful** because its REST API covers product catalog, variant pricing, and real‑time shipping rates. The free tier lets me make 5,000 requests per month, which comfortably covers my current volume of ~200 quotes per week.
+Here is exactly how I set it up, the tools I use, and one trade-off you need to watch out for.
 
-## 2. Store design metadata in a lightweight database  
-I keep a **Google Sheet** (converted to a CSV for the script) with one row per pin:
+### The Core Problem with Manual Quotes
 
-| Pin ID | Design File URL | Product SKU | Target Country | Desired Margin % |
-|--------|----------------|------------|----------------|------------------|
-| 001    | https://…/pin001.png | 112233 | US | 30 |
-| 002    | https://…/pin002.png | 112233 | CA | 25 |
+When you sell merch—whether it’s t-shirts, hoodies, mugs, or posters—you are dealing with variables. The base cost of the blank item varies by supplier. The print cost varies by color count and print method (DTG, screen print, sublimation). Shipping costs vary by weight and destination. If you have 50 designs and 3 product types, that’s 150 potential combinations. Doing this manually is a recipe for burnout.
 
-The sheet lives in a shared Drive folder so the script can read it without manual downloads.
+### The Solution: API-Driven Automation
 
-## 3. Build the quote engine in Python (≈120 lines)  
+The key to automating merch quotes is connecting your design platform to a supplier’s API (Application Programming Interface). An API allows two software systems to talk to each other. In this case, it allows your store or design tool to send product details to your supplier’s system and receive a price back instantly.
 
-```python
-import requests, csv, os, time
+I use **Printful** and **Printify** as my primary suppliers because they offer robust APIs and integrate with most e-commerce platforms. Here is the step-by-step process I follow:
 
-API_KEY = os.getenv('PRINTFUL_KEY')
-BASE    = 'https://api.printful.com'
+#### Step 1: Choose Your Supplier and Get API Keys
+First, sign up for a supplier account. Both Printful and Printify provide developer documentation. You’ll need to generate an API key from your account settings. This key acts as your digital ID, allowing your automation script to access your product catalog and pricing data.
 
-def get_variant_price(sku, country):
-    url = f'{BASE}/products/{sku}'
-    headers = {'Authorization': f'Bearer {API_KEY}'}
-    resp = requests.get(url, headers=headers, timeout=10)
-    data = resp.json()['result']['sync_variants']
-    for v in data:
-        if v['country_code'] == country:
-            return v['price']
-    return None
+#### Step 2: Set Up a Middleware Tool
+You don’t need to be a coder to do this. I use **Zapier** or **Make (formerly Integromat)** as the middleware. These tools act as the bridge between your design platform (like Canva or Adobe Express) and your supplier.
 
-def calculate_quote(row):
-    base_price = get_variant_price(row['Product SKU'], row['Target Country'])
-    if not base_price:
-        return None
-    margin = float(row['Desired Margin %']) / 100
-    return round(base_price * (1 + margin), 2)
+1.  **Trigger:** When a new design is added to a specific folder in your cloud storage or when a new product is created in your store.
+2.  **Action:** Send the product details (size, color, design file URL) to the supplier’s API.
+3.  **Response:** The supplier returns the base cost and estimated shipping.
 
-def main():
-    with open('pins.csv', newline='', encoding='utf-8') as f:
-        reader = csv.DictReader(f)
-        for row in reader:
-            quote = calculate_quote(row)
-            if quote:
-                print(f"{row['Pin ID']}: ${quote}")
-            else:
-                print(f"{row['Pin ID']}: price not found")
-            time.sleep(0.2)   # stay well under rate limits
+#### Step 3: Calculate Your Profit Margin
+Once you have the base cost from the API, you need to add your markup. I use a simple formula:
 
-if __name__ == '__main__':
-    main()
-```
+`Selling Price = Base Cost + (Base Cost * Markup Percentage) + Shipping`
 
-* **Why Python?** It runs on any VM, has first‑class CSV support, and the `requests` library handles retries cleanly.  
-* **Rate‑limit safety:** The `time.sleep(0.2)` keeps me at ~5 requests/second, far below Printful’s 30 req/s ceiling.  
+I set my markup at 30% for standard items and 40% for premium items like hoodies. This ensures I cover platform fees (like Etsy or Shopify transaction fees) and still make a profit.
 
-## 4. Schedule the run with a cron job  
-On a $5/month DigitalOcean droplet I added:
+#### Step 4: Display the Quote to Your Customer
+The final step is to display this calculated price to your customer. If you’re using Shopify, you can use apps like **Bold Product Customizer** to integrate the API directly into your product page. For Etsy, you might use a tool like **Etsy API** to update your listings automatically when prices change.
 
-```
-0 * * * * /usr/bin/python3 /home/merch/quote_engine.py >> /home/merch/logs/quote_$(date +\%Y\%m\%d).log 2>&1
-```
+### A Concrete Example
 
-The job fires hourly, pulls the latest sheet, and writes a timestamped log. Because the sheet is the single source of truth, any new pin added by the design team is quoted automatically within the hour.
+Let’s say I want to sell a custom t-shirt.
+1.  **Base Cost:** The API returns $12.00 for a white XL t-shirt with DTG printing.
+2.  **Markup:** I apply a 30% markup. $12.00 * 0.30 = $3.60.
+3.  **Shipping:** The API estimates $4.50 for shipping.
+4.  **Final Price:** $12.00 + $3.60 + $4.50 = $20.10.
 
-## 5. Push quotes back to the team  
-The script appends a `Quote USD` column to the CSV and uploads the updated file back to Drive via the **Google Drive API** (service account, write‑only scope). Designers see the final price next to each pin without leaving their workflow.
+I round this to $20.99 for the final selling price. This process takes less than 5 seconds per product.
 
-## 6. Results I can measure  
+### One Honest Limitation: The "Hidden" Cost of Complexity
 
-| Metric | Before Automation | After Automation |
-|--------|-------------------|------------------|
-| Manual quote time per pin | 6 min | 0 min (script) |
-| Weekly quotes processed | 30 | 200+ |
-| Human error rate (wrong margin) | 12 % | <1 % |
-| Monthly API cost | $0 (free tier) | $0 (still free tier) |
+The trade-off with automation is that it requires initial setup and maintenance. If your supplier changes their API structure or if you switch suppliers, your automation might break. I’ve had to update my Zapier workflows twice in the last year because Printful changed their endpoint URLs. This means you need to be prepared to troubleshoot occasional errors. It’s not entirely "set it and forget it," but the time savings are worth it.
 
-The pipeline now handles the full quote lifecycle in under **2 seconds per pin**, freeing me to focus on design iteration and Pinterest SEO.
+### Tools I Recommend
 
-## 7. One honest trade‑off  
+*   **For API Integration:** Zapier or Make. These are user-friendly and have pre-built templates for Printful and Printify.
+*   **For Design Management:** Canva or Adobe Express. These tools allow you to easily upload and manage your design files.
+*   **For E-commerce:** Shopify or Etsy. Both platforms have robust APIs and integrate well with automation tools.
 
-The system assumes the **product SKU stays static**. If Printful retires a variant or changes its SKU, the script will return “price not found” and the row stays blank until I manually update the sheet. I mitigate this by running a quarterly audit (a simple diff of the SKU list against the live catalog), but it’s a maintenance step that can’t be fully eliminated without a more complex webhook‑driven sync.
+### Final Thoughts
 
----
-
-**Bottom line:** A modest Python script, a shared spreadsheet, and a scheduled cron job turn a repetitive quoting task into a reliable, scalable backend for any Pinterest‑driven merch operation. Adjust the margin column, swap the provider’s API endpoint, and the same skeleton works for Teespring, Printify, or any platform that exposes variant pricing.
+Automating your merch quotes doesn’t just save time; it reduces errors and allows you to scale your business. By using APIs and middleware tools, you can focus on creating great designs instead of crunching numbers. Start small with one product type, master the automation, and then expand to other products. The key is to keep it simple and consistent.
