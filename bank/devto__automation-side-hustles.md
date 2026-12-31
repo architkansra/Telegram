@@ -1,49 +1,43 @@
 # Automation side hustles
 
-# Building Automation Side Hustles: A Developer's Guide to Time-Smart Income
+# I Sell Small Automations to Local Businesses: My Side Hustle Setup
 
-A few years ago, I was juggling two full-time jobs mentally—my day job and the constant grind of finding ways to automate small tasks to save time. That's when it hit me: if I could build automation for myself, why not package those same solutions for others? My first project was automating social media posting for local businesses using Python scripts and the Facebook and Instagram APIs. I charged $300 for setup and $50 a month for maintenance. It took me two weeks to build, and I landed three clients in the first month.
+The first automation I sold cost me four hours to build and earned me $600. A local HVAC company was manually copying new service requests from a website contact form into a spreadsheet, then texting the on-call technician. I connected the form to their spreadsheet, added a Slack alert, and sent an auto-reply to the customer. That was the entire product.
 
-Here's what actually works for building automation side hustles that scale:
+I now run this as a side hustle alongside a full-time job. I build small integrations for businesses that already use software but have not connected it. The work is repetitive enough to systematize, specific enough that clients will pay, and small enough that I can finish most projects in a weekend.
 
-## Start With Pain Points You Understand
+## What I actually sell
 
-The key isn't finding obscure problems—it's leveraging problems you already solve. As a developer, you likely encounter repetitive tasks in your work. Maybe you're automating data entry from PDFs, scraping pricing information, or setting up email campaigns. These aren't just useful skills; they're marketable services.
+I do not sell custom software. I sell "glue" between tools a business already pays for. Common stacks I work with:
 
-My go-to approach: identify a task I perform weekly that takes more than 30 minutes, then ask myself how much someone would pay to eliminate that work. If the answer is $100 or more, I've found a viable product.
+- **Make.com** (formerly Integromat) as the workflow engine
+- **Airtable** or **Google Sheets** as the database
+- **Gmail** or **Outlook** for email triggers
+- **Twilio** for SMS notifications
+- **Typeform** or **Gravity Forms** for intake
+- Occasionally a **Python script** on a $5-per-month DigitalOcean droplet for scraping or file manipulation
 
-## Pick Tools That Don't Require Constant Maintenance
+A typical project looks like this: a landscaping company receives job inquiries through a website form. Right now, someone checks the inbox, copies the address into a spreadsheet, and texts the crew lead. I replace that manual chain with a Make scenario that watches the form, adds a row to Airtable, sends an SMS through Twilio, and emails the customer a confirmation. Total build time is usually eight to twelve hours.
 
-I learned this lesson the hard way. My first automation tool used a custom-built web scraper with Selenium. It worked great until the target website changed its structure, breaking everything. I ended up spending 10 hours a month just fixing broken code instead of earning money.
+## Pricing and numbers
 
-Now I stick to tools with stable APIs: Zapier, Make (formerly Integromat), Airtable, and Google Apps Script. These platforms handle the infrastructure for you. When you build a customer onboarding system, for example, you can use Airtable for the database, Zapier for workflow automation, and Google Forms for data collection. The total monthly cost is around $50, and it's reliable enough to sell to clients.
+I charge two ways:
 
-## Package Solutions, Don't Sell Scripts
+- **Build fee:** $500 to $1,200 depending on the number of steps and apps involved.
+- **Maintenance fee:** $100 to $200 per month to monitor the automation, fix broken connections, and make small changes.
 
-Early in my automation journey, clients would ask for the code after I delivered a project. "Can I have the script so I can run it myself?" they'd say. I was leaving money on the table by treating automation like a one-off service instead of a recurring revenue stream.
+With three active clients, I bring in roughly $450 to $600 in recurring monthly revenue plus occasional build fees. That is enough to cover my tool subscriptions and a few car payments, without touching my primary salary.
 
-Now I build SaaS-like offerings. Instead of selling a single script, I sell access to a hosted solution. For instance, rather than giving someone a Google Sheets script that imports product data, I create a web app they can log into, set up their credentials, and run on autopilot. I charge $29 per month for access, which means one client covers my hosting costs and still generates profit.
+I do not use Upwork or Fiverr. I find clients by searching for local businesses in specific niches—roofing, cleaning, property management—and checking whether they use a form tool and a spreadsheet. If they do, I send a short email pointing out the manual step I spotted on their website and offering a five-minute Loom video showing how it could run itself. That video usually does the selling.
 
-## Pricing Strategies That Actually Work
+## A typical build, step by step
 
-Here's what I've found most effective for pricing automation services:
+1. **Record the manual process.** I ask the client to show me exactly what they do when a new lead arrives. I write down every click, copy-paste, and message.
+2. **Map the tools.** I list every app in the chain and check if it has an API or a Make module. If an app does not integrate, I walk away or quote a custom script.
+3. **Build in a test environment.** I create a duplicate Airtable base and a separate Make scenario so I do not break live data.
+4. **Add error handling.** Every Make scenario gets a route for failures. If Twilio cannot send a text, the scenario logs the error to a Google Sheet and emails me instead of silently dying.
+5. **Hand over with documentation.** I record a five-minute screen walkthrough and write a one-page guide explaining who to contact if something stops working.
 
-**Setup Fee + Monthly Retainer**: Charge 2-3x the monthly fee upfront for implementation. A client paying $100/month should pay $200-300 to get started.
+## The honest limitation
 
-**Tiered Pricing**: Basic automation ($99/month), Pro ($199/month), Enterprise ($499/month). Each tier adds features like priority support, additional integrations, or custom reports.
-
-**Performance-Based Pricing**: Tie costs to results. If you're automating lead generation, charge based on qualified leads delivered rather than hours worked.
-
-## The One Limitation You Need to Be Honest About
-
-Automation work requires ongoing maintenance. Websites change, APIs get deprecated, and client needs evolve. I can't promise a "set it and forget it" solution because nothing in software lasts forever. This means you need to either build maintenance time into your pricing or transition to fully managed solutions where you handle updates as part of the service.
-
-My current approach is to quote projects with a 20% maintenance buffer—that's 20% of the monthly fee set aside for potential fixes and updates. If nothing breaks, that money rolls over. If something does break, I've planned for it.
-
-## Getting Started This Week
-
-Pick one repetitive task you do regularly. Document exactly how long it takes and what tools you use. Estimate how much someone would pay to eliminate that work. Then build a simple version using no-code tools or existing scripts. Reach out to five people who might need that solution—friends, former colleagues, or local business owners.
-
-Your first automation side hustle doesn't need to be perfect. It just needs to solve a real problem better than doing nothing at all. Most of my successful automation businesses started as rough MVPs that I refined based on actual customer feedback.
-
-The automation market rewards pragmatism over perfection. Build something useful, ship it quickly, and iterate based on what people actually pay for.
+This is not passive income. APIs change. A client will add a new required field to their contact form and forget to tell me. A spreadsheet column will get deleted, and the automation will throw an error at
