@@ -1,7 +1,3 @@
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4280 -> 4103 chars)", "ts": "2026-12-31T01:21:51Z"}
-{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: satish chandra sharma) - post BLOCK", "ts": "2026-12-31T01:21:51Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: satish chandra sharma", "ts": "2026-12-31T01:21:51Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): satish chandra sharma", "ts": "2026-12-31T01:21:51Z"}
 {"type": "campaign_start", "id": "wordpress", "work": "wordpress", "detail": "topic: changelog-bot v1.0.0 Is Here!! 🎉🤖 [opensource] - 6h window, sab content works isko use karenge", "ts": "2026-12-31T01:22:20Z"}
 {"type": "gate_reject", "id": "wordpress", "work": "wordpress", "detail": "final gate reject (topic: changelog-bot v1.0.0 Is Here!! 🎉🤖 [opensource]) - post BLOCK", "ts": "2026-12-31T01:22:38Z"}
 {"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: changelog-bot v1.0.0 Is Here!! 🎉🤖 [opensource]", "ts": "2026-12-31T01:22:38Z"}
@@ -398,3 +394,7 @@
 {"type": "offline_prewarm", "id": "ollama", "work": "ollama", "detail": "dolphin-mistral:7b cached — offline tank ready", "ts": "2026-12-31T05:28:06Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-31T05:28:14Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-31T05:28:14Z"}
+{"type": "offline_prewarm", "id": "ollama", "work": "ollama", "detail": "gemma3:4b cached — offline tank ready", "ts": "2026-12-31T05:28:22Z"}
+{"type": "offline_prewarm", "id": "llama_cpp", "work": "llama_cpp", "detail": "llama3.2-3b gguf cached", "ts": "2026-12-31T05:28:31Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-31T05:28:33Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-31T05:28:33Z"}
