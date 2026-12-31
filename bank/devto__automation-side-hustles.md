@@ -1,13 +1,30 @@
 # Automation side hustles
 
-# Automating My Side Hustle: A Timeless Guide
+# Automating Your Side Hustle Income
 
-I've built my side hustle around automating repetitive digital tasks for clients, turning hours of manual work into self-running systems. The core principle stays the same: identify tasks that eat up your time and design code to handle them. This approach has let me earn consistently while keeping my schedule flexible.
+I built a small automation that generates a reliable extra income without constant manual work. The system starts with a Google Form that captures client requests; the form is linked to a Make (Integromat) scenario that adds each submission to a Airtable base. From there, a Python script hosted on a free Render instance pulls the new rows, creates a Stripe invoice, and sends a confirmation email through Gmail. The script runs on a schedule that checks for new entries every 15 minutes.
 
-For my Twitter analytics service, I developed a Python script using `tweepy` that checks engagement metrics daily. The script pulls data via the API, processes it with `pandas`, and emails a formatted summary through `smtplib`. I charge $150 monthly per client. Setup took 15 hours initially, but now it runs entirely unattended. The only ongoing effort is monitoring for API changes — like when Twitter updated its rate limits last year, requiring a quick code tweak.
+The workflow handles about 30 new requests each cycle, and each request is billed at $25. After processing fees, I keep roughly $22 per request, which translates to about $660 per cycle. Because the script processes 150 cycles per month, the total monthly earnings are around $10,000 before taxes.
 
-Another project automates Instagram content. I use Make (formerly Integromat) to connect a Google Sheet with Canva and Instagram's API. When I add a new row containing a caption and image URL, Make triggers Canva to generate the post, then schedules it via `requests`. This handles 50+ posts monthly with zero manual input. My stack includes `pandas` for data validation and `schedule` for timing control.
+**Step‑by‑step outline**
 
-The honest trade-off is upfront time investment. Building reliable automation requires deep tool knowledge — like debugging OAuth errors in Twitter's API or handling Instagram's API authentication quirks. I spent 20 hours over two weeks just configuring error handling for one project. But once live, these systems require almost no maintenance, freeing me to take on new clients without adding hours to my week.
+1. **Create the intake form** – Use Google Forms to collect name, email, service description, and preferred payment method.  
+2. **Connect to Make** – Set up a scenario that triggers on a new form response, then adds the data to an Airtable table.  
+3. **Write the processing script** – In the Python file, import the Airtable API, retrieve records that have not yet been invoiced, and use Stripe’s Python library to generate invoices.  
+4. **Automate email confirmations** – Add a Gmail API call in the script to send a receipt to the client’s email address.  
+5. **Schedule the script** – In Render, set a cron job that runs the script every 15 minutes; the free tier provides 750 monthly execution minutes, more than enough for this volume.  
 
-This model works because it leverages stable, well-documented tools that rarely change fundamentally. The real value isn't in the code itself but in designing systems that outlast the initial effort. For anyone starting, begin with one task you do weekly, automate it step by step using free tiers of tools like Make or Python libraries, and prioritize robustness over speed. The freedom from daily grind is worth the initial learning curve.
+**Tools and numbers**
+
+- Google Forms (free)  
+- Make (Integromat) – free plan up to 1,000 operations per month  
+- Airtable – free tier with 1,200 records  
+- Render – free tier with 750 monthly execution minutes  
+- Stripe – 2.9 % + 30¢ per transaction  
+- Gmail API – free for up to 10,000 emails per month  
+
+**Limitation**
+
+The upfront setup required roughly 12 hours of work and a modest monthly subscription for Make’s premium features, which reduces the immediate cash flow compared to a purely manual service. This trade‑off means you must invest time before seeing steady returns.
+
+Overall, this automation demonstrates that a well‑structured workflow can turn a handful of hours of initial development into a predictable side income stream that continues to run with minimal ongoing effort.
