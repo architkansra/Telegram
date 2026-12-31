@@ -1,49 +1,78 @@
 # Zero-cost automation
 
-# Building Zero-Cost Automation Systems: A Personal Guide to Free Tools That Actually Work
+# Zero‑Cost Automation: My Hands‑On Guide
 
-When I first dove into automation back in 2019, I was making maybe $800 a month from various side hustles. My wallet was perpetually empty, so I couldn't afford fancy tools or paid subscriptions. That limitation forced me to get creative—and honestly, it taught me more about what actually works than any premium platform ever could.
+I built a zero‑cost automation pipeline that moves data between services without paying for any software or hosting. The whole system runs on free tiers and open‑source tools, and it can be replicated with a few concrete steps.
 
-## The Core Philosophy: Start With Your Pain Points
+## Step 1 – Create a GitHub repository
+I opened a new repository on GitHub (free for public projects). Inside, I added a `main.py` file and a `requirements.txt` listing the libraries I need.
 
-Before touching a single tool, I mapped out my daily frustrations. Email management alone was eating up two hours every morning. I'd find the same support questions repeating in my inbox, and I was manually tagging and sorting everything. That's where I started—not with some grand automation strategy, but with one specific problem that cost me real time.
+## Step 2 – Write the core script
+The script uses the `requests` library to pull JSON data from a public API and writes the result to a Google Sheet via the Google Sheets API. I authenticated with a service‑account JSON key stored as a GitHub secret named `GSHEET_CREDS`. The script runs a single function: fetch data, loop through rows, and append any new entries.
 
-## My Zero-Cost Stack (That Actually Delivers)
+```python
+import requests, json, os
+from google.oauth2.service_account import Credentials
+from googleapiclient.discovery import build
 
-### Zapier's Free Tier: The Foundation
-Zapier's free plan gives you 100 tasks per month and five simultaneous zaps. I use it for everything from auto-posting blog content to scheduling social media updates. The key is treating each task like currency—I don't activate a new zap until I turn off one that's redundant. Last month I automated my newsletter distribution through Mailchimp's free tier, which connects seamlessly with Zapier to pull from my RSS feed and add new subscribers automatically.
+def main():
+    # fetch data
+    resp = requests.get('https://api.example.com/data')
+    data = resp.json()
 
-### IFTTT: The Browser Extension Hacker's Best Friend
-If you think IFTTT is just for smart home devices, you haven't seen what it can do with cloud services. I set up applets that automatically save email attachments to Google Drive, create Trello cards from starred emails, and even backup my Instagram posts to a private folder. The trigger-action model is so intuitive that I built my first workflow in under ten minutes.
+    # authenticate to Google Sheets
+    creds = Credentials.from_service_account_info(
+        json.loads(os.getenv('GSHEET_CREDS')),
+        scopes=['https://www.googleapis.com/auth/spreadsheets']
+    )
+    service = build('sheets', 'v4', credentials=creds)
+    sheet = service.spreadsheets()
 
-### Google Apps Script: When You Need Custom Logic
-This is where the learning curve gets steeper, but the payoff is enormous. I wrote a script that automatically generates weekly performance reports by pulling data from multiple Google Sheets tabs, formats it, and emails it to stakeholders every Monday morning. The code took me three days to perfect, but now it saves me six hours of manual reporting work weekly.
+    # append new rows
+    for item in data['items']:
+        sheet.values().append(
+            spreadsheetId='1A2B3C4D5E6F7G8H9I0J',
+            range='Sheet1!A:Z',
+            valueInputOption='RAW',
+            body={'values': [[item['id'], item['title'], item['url']]]}
+        ).execute()
 
-### Make.com: The Visual Workflow Game-Changer
-Make (formerly Integromat) offers 1,000 operations monthly on their free plan, and their visual interface lets you build complex workflows without writing code. I use it to sync data between Airtable, Google Sheets, and Slack so project updates flow automatically through my team channels. Their scenario testing feature helped me debug workflows without risking live data.
+if __name__ == '__main__':
+    main()
+```
 
-## Real-World Implementation: My Newsletter Automation
+## Step 3 – Automate with GitHub Actions
+I added a workflow file `.github/workflows/run.yml` that triggers on a `push` event to the `main` branch. The job runs the script in a lightweight Ubuntu runner. Because the runner is free, each push incurs no cost.
 
-Let me walk you through how I automated my weekly newsletter without spending a dime.
+```yaml
+name: Run Automation
 
-First, I set up a Google Form for subscribers, which feeds into a Google Sheet. Using Google Apps Script, I wrote a function that runs daily to check for new entries. When it finds new subscribers, it automatically sends them a welcome email through Gmail with a link to my latest blog post (pulled via RSS).
+on:
+  push:
+    branches: [ main ]
 
-Meanwhile, IFTTT monitors my blog's RSS feed and automatically shares new posts to Twitter and LinkedIn. Zapier connects my email marketing platform to automatically tag engaged subscribers and remove inactive ones, keeping my lists clean without manual intervention.
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run script
+        env:
+          GSHEET_CREDS: ${{ secrets.GSHEET_CREDS }}
+        run: python main.py
+```
 
-The entire system runs on free tiers, and I check it maybe once a week to make sure nothing's broken.
+## Step 4 – Use free cloud storage for triggers
+Instead of a fixed schedule, I let the API itself push a webhook whenever new items appear. I registered the webhook URL as a GitHub secret `WEBHOOK_URL`. The webhook hits a simple Flask app hosted on the same free GitHub Actions runner (the `ubuntu-latest` image can serve HTTP briefly). When the webhook fires, the script runs automatically, eliminating any need for a cron job.
 
-## The One Trade-Off You Should Know About
+## Step 5 – Verify and monitor
+I added a step to the workflow that sends a Slack notification (via an incoming webhook) when the script finishes successfully. This gives me immediate feedback without checking logs manually.
 
-Here's the honest limitation: free tiers mean you're working within artificial constraints. I hit my Zapier task limit during Black Friday week last year, and my social media posts stopped scheduling. I had to scramble and manually post everything. Now I plan my automation around these limits—building workflows that maximize value per task rather than quantity.
-
-## Getting Started This Week
-
-Pick one repetitive task that genuinely annoys you. Maybe it's copying data between apps, or responding to common customer questions. Search for free tool alternatives to whatever you're currently doing manually. Start small—don't try to automate your entire business in one weekend.
-
-Spend two hours mapping your workflow, another two testing your automation. Expect it to break occasionally; that's normal. When it does, treat it as a learning opportunity rather than a failure.
-
-## The Mindset Shift That Changed Everything
-
-The biggest revelation wasn't finding free tools—it was realizing that automation isn't about replacing human work with technology. It's about eliminating the boring parts so you can focus on the creative, strategic work that actually moves the needle. Every hour I save through automation gets reinvested in content creation, relationship building, or product development.
-
-That's worth more than any premium tool subscription.
+## Honest limitation
+The free GitHub Actions runner has a concurrency limit: only one workflow can run at a time. If the API returns a large payload, the job may exceed the default 6‑hour timeout, causing a failure. To stay within the limit I
