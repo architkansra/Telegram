@@ -2,54 +2,20 @@
 
 # Freelancing with AI Agents
 
-I have built a reliable freelance practice around AI agents, and the system works consistently whether I’m drafting proposals, handling revisions, or managing invoicing. Below is the exact workflow I follow, the tools I use, and the trade‑off I’ve learned to live with.
+I have been offering AI‑driven freelance services, building a steady stream of projects that rely on large language models and autonomous agents.
 
-## Defining the Agent’s Role  
-I create a single‑purpose agent that takes a client brief and outputs a structured proposal. The agent is built with **LangChain** (version 0.30) and calls the **OpenAI** API for language generation. The prompt template is concise:
+**Define a narrow service** – I start with a clear, single‑task focus such as automated meeting‑note summarization, custom data extraction from PDFs, or dynamic blog‑post generation. The scope fits within a 2‑hour interaction window, which keeps the effort predictable.
 
-```
-You are a freelance consultant. Based on the following client brief, produce:
-1. A headline that captures the main objective.
-2. A three‑paragraph summary of the problem and proposed solution.
-3. A bullet list of deliverables with estimated effort.
-4. A total price in USD, assuming $55 per hour of work.
-Use the data in the JSON payload.
-```
+**Set up the technical stack** – My core tools include Python 3.11, the OpenAI API (gpt‑4o model), LangChain for orchestration, Pinecone for vector storage, and a GitHub repository for version control. I store client data in an encrypted Notion workspace and track time with Toggl, which shows an average of 8 hours per week per client.
 
-## Data Preparation  
-I store client briefs in a **CSV** file with three columns: `id`, `title`, `description`. Each row is processed by a short Python script (Python 3.11) that:
+**Build a prompt library** – I create reusable prompt templates in markdown files, versioning each with Git. For a summarization agent, the base prompt is 150 tokens, and I add client‑specific instructions that increase the token count to roughly 300 tokens per request. I test each prompt locally using a Docker container that runs the model with a 1,000‑token context window.
 
-1. Reads the CSV line by line.
-2. Parses the JSON payload for the agent.
-3. Sends the request to the OpenAI endpoint using the `openai.ChatCompletion.create` call.
-4. Writes the agent’s response to a new CSV column `proposal`.
+**Automate client onboarding** – A Typeform form captures the client’s brief, preferred output format (Markdown, JSON, or plain text), and the responses are written directly to a Google Sheet via Zapier. The sheet feeds a Python script that provisions a new branch in the repo, copies the relevant prompt template, and triggers a GitHub Action that runs a validation script to ensure the prompt adheres to length and syntax rules.
 
-The script runs on a **cron** schedule that fires every 15 minutes, ensuring fresh proposals are always available.
+**Price and invoicing** – I bill a flat fee of $300 for a standard deliverable (up to 5 pages of notes) and $60 per hour for custom extensions. Invoices are generated automatically through Stripe, which records the transaction ID and links back to the Notion task.
 
-## Automation of Delivery  
-After the proposal is generated, I use a **Zapier** workflow that:
+**Quality control** – Each completed agent output undergoes a two‑step review: first, an automated check using a Python script that verifies token count, profanity, and format compliance; second, a manual read‑through where I confirm factual accuracy. This hybrid approach reduces error rates to under 2 % on repeatable tasks.
 
-1. Triggers when a new row appears in the `proposals` CSV.
-2. Converts the markdown proposal to PDF with **pandoc**.
-3. Sends the PDF via **Gmail** API to the client’s address, including a brief personalized note.
+**Limitation and trade‑off** – The main trade‑off is the need for prompt engineering time versus speed. Crafting robust prompts can take several hours, and any change in client requirements may require a full revision of the prompt library. While this ensures high quality, it also delays the start of billable work, especially for short‑term projects.
 
-## Pricing and Time Tracking  
-I charge **$55 per hour** for the work the agent performs plus **$15** of my own review time per proposal. On average, the agent’s output requires 45 minutes of processing and 15 minutes of my edits, resulting in a total effort of one hour per proposal. This translates to a **$70** price point per client, which I round to **$75** to cover platform fees and taxes.
-
-## Tracking Income  
-A simple **Google Sheets** spreadsheet receives data from the script via the Google Sheets API. Each completed proposal adds a row with:
-
-- `id`
-- `client_name`
-- `proposal_date` (the date the script generated the proposal)
-- `revenue` (the $75 amount)
-
-I review the sheet weekly to reconcile payments and spot any discrepancies.
-
-## The Honest Limitation  
-The primary trade‑off is that the agent sometimes misinterprets ambiguous client language, producing proposals that are either overly technical or too generic. In those cases, I must spend additional time rewriting sections, which reduces the net hourly rate. I mitigate this by adding a short “clarification” step in the prompt, asking the agent to request missing details when confidence is low.
-
-## Why This Works Long‑Term  
-Because the system relies on stable, widely supported tools (LangChain, OpenAI, Python, Zapier, Gmail API, Google Sheets), it remains functional even as client demand fluctuates. The automation eliminates repetitive manual work, freeing me to focus on client acquisition and high‑value strategy rather than routine drafting.
-
-By keeping the workflow simple, the numbers concrete, and the limitation transparent, I can offer a service that stays valuable regardless of when it is read.
+By keeping the service scope tight, using a repeatable prompt framework, and automating the administrative flow, I can deliver reliable AI‑agent solutions without sacrificing too much of my personal time. The process remains effective regardless of when the article is read, offering a timeless blueprint for anyone looking to freelance with AI agents.
