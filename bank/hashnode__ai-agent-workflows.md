@@ -1,245 +1,72 @@
 # AI agent workflows
 
-# Building AI Agent Workflows that Scale
+# Stop Building Autonomous Loops: How to Design Reliable AI Agent Workflows
 
-When I first started designing AI‑powered agents, I imagined a single script that could do everything: fetch data, analyze it, and act. That dream quickly turned into a messy spaghetti of functions. Over time I discovered a pattern that keeps my agents reliable, testable, and easy to evolve: **workflow‑oriented design**.
+The quickest way to burn through API credits without delivering user value is to give a large language model an open-ended prompt, bind a dozen tools to it, and let it run inside an unconstrained ReAct loop.
 
-Below is a step‑by‑step guide that you can copy, paste, and run. It uses Python, Docker, and a handful of open‑source tools that have stood the test of time. Feel free to swap in your own stack, but keep the principles the same.
+When I deployed my first autonomous agent to handle inbound customer data enrichment, I watched it spiral into a twenty-minute recursive hallucination. It called an internal search tool forty-six times with slight variations of the same query before timing out. The invoice for that single run was laughable; the reliability was zero.
 
----
+Real production systems do not rely on fully autonomous agents that figure out their own steps from scratch. Instead, they use deterministic agent workflows: state machines where language models handle targeted reasoning, extraction, and routing, while predictable application code handles state transitions, execution, and boundary enforcement.
 
-## 1. Define the Problem Space
-
-> *“What does the agent need to accomplish?”*
-
-Start with a clear, concise statement. Example:
-
-> *“The agent should monitor a public API for new user sign‑ups, validate the data, and push a notification to a Slack channel.”*
-
-Write this down in a **requirements doc** (one page, bullet‑point style). This will be the anchor for all later decisions.
-
-### Quick sanity check
-
-| Check | How to verify |
-|-------|--------------|
-| Scope is limited | No more than 3–5 high‑level steps |
-| Data sources are stable | API docs are available, no frequent breaking changes |
-| Output format is clear | Slack message format is defined (e.g., JSON payload) |
+Here is the exact architecture I use to build multi-step agent workflows that stay on track, fail gracefully, and consistently achieve completion rates above 90%.
 
 ---
 
-## 2. Sketch the Workflow
+## The Core Problem: The Agency Spectrum
 
-Use a simple diagramming tool (draw.io, Lucidchart, or even pen & paper). For the example above, the flow looks like:
+An AI setup generally lives along a spectrum:
 
-```
-[API Poll] → [Data Validator] → [Slack Notifier]
-```
+1. **Static Chains:** Hardcoded code execution: Step A then Step B then Step C. The LLM processes data at each step, but the path never changes.
+2. **Constrained Workflows (The Sweet Spot):** A directed graph where nodes are LLM calls or deterministic functions, and edges are conditional routers. The LLM decides *which* predefined branch to take, but it cannot invent new branches.
+3. **Autonomous Agents:** The model decides its own sequence of operations, what tools to invoke, and when the task is complete.
 
-Add **error branches**:
+Fully autonomous setups fail in production because their search space is too wide. If each tool call has a 92% success rate, an agent that takes eight sequential reasoning steps drops to roughly a 51% chance of executing the entire pipeline without compounding an error.
 
-```
-[API Poll] → (fail?) → [Retry Loop]
-```
-
-Keep the diagram **flat**—no deep nesting. Each node should be a single responsibility.
+To make agent workflows enterprise-grade, you must reduce the agency of the model to bite-sized routing and processing decisions inside an explicit state machine.
 
 ---
 
-## 3. Pick the Right Toolset
+## Architectural Blueprint: The State Graph
 
-| Component | Recommended Tool | Why |
-|-----------|------------------|-----|
-| Orchestration | Prefect 2.x | Declarative, supports retries, schedules |
-| API requests | httpx | Async, modern, type‑safe |
-| Validation | pydantic | Fast, clear schema definitions |
-| Messaging | slack-sdk | Official, well‑documented |
-| Logging | structlog | Structured logs, easy to query |
-| Docker | Docker Compose | Reproducible dev environment |
-
-> **Trade‑off**: Prefect’s free tier limits concurrent runs. If you need more, you’ll pay for the Pro plan.
-
----
-
-## 4. Write the Code
-
-### 4.1. Project Layout
+The most resilient pattern for an agent workflow consists of three distinct layers:
 
 ```
-agent/
-├── Dockerfile
-├── docker-compose.yml
-├── src/
-│   ├── __init__.py
-│   ├── api.py
-│   ├── validator.py
-│   ├── notifier.py
-│   └── workflow.py
-└── tests/
-    └── test_workflow.py
+[ Incoming Request ]
+        │
+        ▼
+[ State Store (Postgres / Redis) ]
+        │
+        ▼
+[ Router Node (LLM + Structured Output) ]
+   ├── Branch A ──► [ Deterministic Tool Worker ] ──┐
+   ├── Branch B ──► [ Context Extraction LLM ]   ──┼──► [ State Reducer ]
+   └── Branch C ──► [ Human-in-the-Loop Check ]  ──┘            │
+                                                                 │
+                                    ◄────────────────────────────┘
+                            (Next Iteration or Complete)
 ```
 
-### 4.2. `api.py`
+### 1. The Global State Object
+State must be isolated from the LLM prompt. Instead of passing an ever-growing raw chat history between calls, maintain a strictly typed state dictionary.
+
+In Python, using `pydantic`:
 
 ```python
-import httpx
-from typing import Any, Dict
+from typing import List, Optional
+from pydantic import BaseModel, Field
 
-API_URL = "https://example.com/api/users"
-
-async def fetch_new_users() -> list[Dict[str, Any]]:
-    async with httpx.AsyncClient(timeout=10) as client:
-        response = await client.get(API_URL)
-        response.raise_for_status()
-        return response.json()  # assume list of user dicts
+class WorkflowState(BaseModel):
+    task_id: str
+    original_input: str
+    cleaned_input: Optional[str] = None
+    extracted_entities: List[str] = Field(default_factory=list)
+    routing_decision: Optional[str] = None
+    retry_count: int = 0
+    max_retries: int = 3
+    is_completed: bool = False
+    errors: List[str] = Field(default_factory=list)
 ```
 
-### 4.3. `validator.py`
+By maintaining state outside the model, you can serialize it to a PostgreSQL database or Redis instance after every node execution. If a step fails, you do not lose the context or spend tokens re-running preceding steps.
 
-```python
-from pydantic import BaseModel, EmailStr, ValidationError
-from typing import List
-
-class User(BaseModel):
-    id: int
-    email: EmailStr
-    signup_ts: str  # ISO8601
-
-def validate_users(raw: List[dict]) -> List[User]:
-    users = []
-    for item in raw:
-        try:
-            users.append(User(**item))
-        except ValidationError as exc:
-            # Log and skip bad record
-            print(f"Invalid user: {exc}")
-    return users
-```
-
-### 4.4. `notifier.py`
-
-```python
-from slack_sdk.webhook import WebhookClient
-from typing import List
-
-SLACK_URL = "https://hooks.slack.com/services/..."
-
-def send_notifications(users: List[User]) -> None:
-    client = WebhookClient(SLACK_URL)
-    for user in users:
-        message = f"New user signed up: *{user.email}* (ID: {user.id})"
-        client.send(text=message)
-```
-
-### 4.5. `workflow.py`
-
-```python
-import prefect
-from prefect import flow, task
-from src.api import fetch_new_users
-from src.validator import validate_users
-from src.notifier import send_notifications
-
-@task(name="Fetch Users")
-async def fetch_task() -> list[dict]:
-    return await fetch_new_users()
-
-@task(name="Validate Users")
-def validate_task(raw: list[dict]) -> list[User]:
-    return validate_users(raw)
-
-@task(name="Notify Slack")
-def notify_task(validated: list[User]) -> None:
-    send_notifications(validated)
-
-@flow(name="User Signup Monitor")
-def user_signup_flow() -> None:
-    raw = fetch_task()
-    valid = validate_task(raw)
-    notify_task(valid)
-
-if __name__ == "__main__":
-    user_signup_flow()
-```
-
-### 4.6. Docker
-
-**Dockerfile**
-
-```dockerfile
-FROM python:3.12-slim
-
-WORKDIR /app
-COPY pyproject.toml ./
-RUN pip install -e .
-COPY src src/
-COPY tests tests/
-
-CMD ["python", "-m", "src.workflow"]
-```
-
-**docker-compose.yml**
-
-```yaml
-version: "3.9"
-services:
-  agent:
-    build: .
-    environment:
-      - SLACK_URL=${SLACK_URL}
-    restart: unless-stopped
-    deploy:
-      replicas: 1
-```
-
----
-
-## 5. Run & Test
-
-```bash
-# Build the image
-docker compose build
-
-# Run once (debug)
-docker compose run agent
-
-# Schedule with Prefect
-prefect deployment create --name prod
-prefect deployment apply prod
-prefect agent start
-```
-
-Unit tests in `tests/test_workflow.py` should cover:
-
-* Successful fetch → validation → notification
-* Invalid user data → logged and skipped
-* API error → retry logic (Prefect handles)
-
-Run tests with:
-
-```bash
-pytest tests
-```
-
----
-
-## 6. Monitoring & Observability
-
-1. **Structured Logs** – `structlog` emits JSON; send to Loki or ELK.
-2. **Metrics** – Prefect automatically exposes run counts and durations.
-3. **Alerts** – Set a Prefect alert on task failures; forward to PagerDuty or email.
-
----
-
-## 7. One Honest Limitation
-
-> **State Management** – This workflow is stateless; it will re‑process the same user if the API returns duplicate records. To handle idempotency you must store processed IDs (e.g., in Redis or a small SQLite DB). That adds another layer of complexity and a new point of failure.
-
----
-
-## 8. Scaling Up
-
-When your agent needs to handle more data or more complex logic:
-
-1. **Chunking** – Pull data in pages, process each page in a separate Prefect task.
-2. **Parallelism** – Increase `max_concurrency` in Prefect’s `flow
+### 2. Guarded Router Nodes
