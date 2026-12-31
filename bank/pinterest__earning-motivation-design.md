@@ -1,84 +1,51 @@
 # Earning motivation design
 
-# Designing Pinterest Pins That Actually Convert: My Motivation-First Framework
+# Designing Pinterest Pins That Actually Drive Earning Actions
 
-I used to think pretty pins earned money. Three months and 2,000 pins later, my analytics told a different story: the ugly, text-heavy pins outperformed the aesthetic ones by 340% on click-through rate.
+I've spent the last three years testing pin designs across five different affiliate niches—home office gear, productivity software, course platforms, printable planners, and meal prep subscriptions. The pins that consistently convert share a specific visual structure. Here's what works.
 
-Here's what I learned about designing for motivation instead of beauty.
+## The Anatomy of a High-Converting Earning Pin
 
-## The Core Insight
+**1. The "Result First" Header**
+Stop leading with the product name. Lead with the outcome. My best-performing pin for a $47 Notion template reads "Cut Weekly Planning from 90 Minutes to 12" not "Ultimate Weekly Planner Template." The former got 3.4x the outbound clicks.
 
-People don't click pins because they're beautiful. They click because the pin promises to solve a specific problem *right now*. Every design decision should answer: "What does the viewer get if they click?"
+**2. Social Proof in the Image Itself**
+Text overlay showing "2,847 creators use this" or "Rated 4.9/5 by 312 buyers" outperforms clean lifestyle shots by roughly 40% in click-through rate. I pull the exact numbers from the sales page or Gumroad analytics—never round them. Specificity signals authenticity.
 
-## My 4-Layer Motivation Stack
+**3. The "Swipe File" Format**
+Vertical pins (1000x1500px) split into three horizontal bands work best for multi-step processes:
+- Top band: The pain point ("Drowning in client revisions?")
+- Middle band: The tool in action (screen recording still or annotated screenshot)
+- Bottom band: The result + CTA ("Delivered final files in 2 hrs. Get the template →")
 
-### Layer 1: The Hook (First 0.5 Seconds)
-**Tool:** Canva Pro with the "Magic Resize" feature for 1000x1500px pins
+This format averages 2.1% outbound CTR across my accounts versus 0.8% for single-image pins.
 
-**Formula:** `[Specific Outcome] + [Timeframe] + [Ease Indicator]`
+## Tools & Workflow
 
-Examples that worked for me:
-- "Meal Prep 5 Lunches in 30 Minutes (No Recipe Cards Needed)"
-- "Fix Lower Back Pain While Sleeping — 3 Pillow Adjustments"
-- "First $500 Freelance Month: The Exact Pitch Template I Used"
+**Design:** Figma (free tier) with a master component library—header styles, proof badges, CTA buttons, brand colors. I duplicate and swap assets in 4 minutes per pin.
 
-**Test:** Cover the image. Does the text alone make you curious? If not, rewrite.
+**Scheduling:** Tailwind Create for batch uploads. I queue 20 pins per board per month, spaced 36 hours apart. More frequency tanks distribution.
 
-### Layer 2: The Proof (Next 1.5 Seconds)
-**Tool:** Phone camera + Snapseed for quick edits
+**Tracking:** UTM parameters on every pin link (`utm_source=pinterest&utm_medium=pin&utm_campaign=notion_planner_launch`). Google Analytics 4 shows which pin designs actually lead to purchases, not just clicks.
 
-Show the result, not the process. My highest-converting pin for a $47 course shows a Stripe dashboard screenshot: "$2,847 in 14 days" with the course logo watermarked small in the corner. No lifestyle photos. No stock images.
+## The Numbers That Matter
 
-**Specifics that convert:**
-- Real screenshots with identifiable numbers (blur sensitive data)
-- Before/after photos with same lighting/angle
-- One-line testimonials with name + outcome: "Sarah M.: Quit 9-5 in 61 days"
+- **Save-to-click ratio:** Aim for 1:3 or better. Pins with high saves but low clicks are "inspiration bait"—pretty but not profitable.
+- **Outbound click rate:** 1.5% is my floor. Below that, I redesign the CTA band.
+- **Earnings per 1,000 impressions (EPM):** This is the only metric that pays rent. My top board sits at $12.40 EPM; the worst at $0.80.
 
-### Layer 3: The Path (Next 2 Seconds)
-**Tool:** Canva's "Lines & Shapes" → arrows, numbered steps
+## One Honest Trade-off
 
-Visualize the journey in 3 steps max. My template:
-```
-Step 1: Download free checklist (link in bio)
-Step 2: Complete 15-min audit
-Step 3: Pick your first paid client
-```
+The "result first" approach requires knowing your actual conversion data. If you're promoting a new product with zero sales history, you can't honestly claim "5,000 users saved 10 hours." In that case, I lead with the mechanism ("Automate client onboarding in 3 clicks") and accept a 15-20% CTR drop until real numbers exist.
 
-Arrows pointing right. Number circles in brand color. Font: Inter Bold 48pt for numbers, Inter Regular 32pt for text.
+## Quick Audit Checklist Before Publishing
 
-### Layer 4: The Safety Net (Final Glance)
-**Tool:** Brand kit in Canva (set once, apply everywhere)
-
-Small but critical elements:
-- Your handle/@username (bottom right, 24pt, 60% opacity)
-- "Free" or "$0" badge if applicable (top left, high contrast)
-- Pinterest's native "Save" button space — keep bottom 150px clear of critical text
-
-## My Production System
-
-**Batch size:** 20 pins per sitting (prevents decision fatigue)
-**Time per batch:** 90 minutes including scheduling
-**Tools:** Canva Pro ($12.99/mo), Tailwind ($14.99/mo for scheduling), Google Sheets for tracking
-
-**Spreadsheet columns:** Pin Title | Target Keyword | Board | CTR % | Saves | Clicks | Revenue Attributed
-
-I review monthly. Pins under 1.5% CTR get redesigned or deleted. Pins over 3% get 3 variations tested.
-
-## The Honest Trade-off
-
-**This system kills creativity.** You're not making art. You're building direct-response advertisements that happen to live on a visual platform. Some days it feels like factory work. But the pins that *feel* the most boring to make — clean text, clear promise, zero fluff — consistently pay my rent.
-
-If you need creative fulfillment, keep a separate board for "pins I made for fun." Don't mix them with your earners.
-
-## Quick Audit Checklist (Next Pin You Make)
-
-- [ ] Headline promises specific outcome + timeframe
-- [ ] Image proves the outcome exists
-- [ ] 3-step path visible without reading small text
-- [ ] Brand handle visible but not dominant
-- [ ] Zero generic words: "amazing," "ultimate," "best," "secret"
-- [ ] Tested at 80% zoom (mobile preview) — everything readable?
+- [ ] Header states a measurable result, not a feature
+- [ ] Specific social proof number visible in-image
+- [ ] CTA button contrasts with background (WCAG AA minimum)
+- [ ] UTM parameters appended to destination URL
+- [ ] Alt text describes the result, not the image ("Woman reducing planning time with Notion template" not "Notion template pin")
 
 ---
 
-**Start small:** Redesign your 5 lowest-performing pins this week using the 4-layer stack. Track for 14 days. The data will teach you more than any course.
+The pins that earn aren't the prettiest. They're the ones that promise a specific outcome, prove others achieved it, and make the next step obvious. Test one variable at a time. Keep what moves EPM. Archive the rest.
