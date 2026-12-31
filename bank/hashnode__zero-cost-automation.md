@@ -1,35 +1,59 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Running Workflows Without a Monthly Bill
+# Building an Automated Data and Publishing Pipeline on a $0 Budget
 
-I stopped paying for automation SaaS tools after my monthly bill crossed $40 for workflows that mostly sat idle. I rebuilt the same logic on free tiers and self-hosted tools running on hardware I already owned. The setup took a weekend, and the system has run without a subscription since.
+When I started setting up background automations for online income streams, my biggest operational expense was the automation layer itself. Platforms like Zapier or Make look cheap on paper, but the moment you schedule multi-step tasks running every hour, you blow through free tiers in days. Paying $30 to $80 per month for basic webhooks and cron triggers before a project generates reliable revenue makes no financial sense.
 
-## The zero-cost stack I actually use
+I moved my entire automation architecture to a zero-cost stack using standard developer infrastructure. It runs scheduled data fetching, content transformation, state storage, and publishing without costing a single cent. 
 
-I rely on four layers, none of which require a credit card:
+Here is the exact architecture, the tools I use, and how to build it.
 
-- **GitHub Actions** for scheduled code execution. I write a YAML file, push it to a repository, and the runner executes on a cron schedule using the free minutes included with a free account.
-- **n8n** self-hosted on an old laptop running Linux. It handles visual workflow logic, HTTP requests, and data transformation without sending my data to a third-party cloud.
-- **Make.com** free tier for lightweight app connections when I need a pre-built integration and do not want to write code. It caps operations per month, which is enough for low-volume personal workflows.
-- **Cron** on the same laptop for local tasks such as moving files, renaming downloads, and triggering local scripts at set intervals.
+---
 
-## A concrete example: automated link archiving
+## The Zero-Cost Architecture
 
-Here is one workflow I run end to end for $0:
+The setup relies on four components, all operating within permanent free tiers:
 
-1. I save a link to a private GitHub repository issue using a mobile share sheet.
-2. GitHub Actions triggers on the `issues` event.
-3. A Python script runs inside the action, fetches the URL, extracts the article title and main text, and appends the result to a Markdown file in the repo.
-4. A second action commits the updated file and pushes it back.
+1. **Compute and Scheduler:** GitHub Actions (2,000 free minutes per month on private repositories, unlimited on public repositories).
+2. **Execution Script:** Python.
+3. **State Storage:** GitHub Repository flat files (JSON/SQLite) or Supabase's free PostgreSQL tier.
+4. **Monitoring and Alerts:** Telegram Bot API.
 
-The entire chain costs nothing beyond the electricity already used by my computer and GitHub’s free build minutes. I check the archive file once a week and have never hit the free-tier limit because the volume is low—roughly ten to twenty links per week.
+For batch workflows—such as compiling market metrics, generating summaries, scraping structured feeds, or syndicating content—you do not need a constantly running server. You need an environment that wakes up, executes a script, commits state, notifies you, and terminates.
 
-## Honest limitation
+---
 
-The trade-off is maintenance. When an API changes, a free tier alters its limits, or my laptop goes offline, there is no support ticket to file. I fix it myself or the workflow stops. Zero-cost automation trades money for time and technical upkeep.
+## Step 1: Writing the Core Logic in Python
 
-## How to start without spending money
+Keep scripts decoupled from the environment. The script should read environment variables for credentials, fetch the required input data, process it, and output the result.
 
-Pick one repetitive task that takes under five minutes and happens on a schedule. Automate only that task using a single free tool. Once it runs reliably for a month, add a second workflow. Do not try to replace your entire digital life in one weekend; the free tiers have operation limits, and debugging multiple new systems at once is frustrating.
+Here is a minimal pattern I use for fetching an RSS feed, parsing new items, and sending an alert via Telegram:
 
-The goal is not to eliminate every paid tool. It is to stop paying for automation you barely use, and keep the rest running on infrastructure you control.
+```python
+import os
+import json
+import requests
+import xml.etree.ElementTree as ET
+
+TELEGRAM_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
+TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
+STATE_FILE = "processed_ids.json"
+
+def send_alert(message):
+    url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
+    payload = {"chat_id": TELEGRAM_CHAT_ID, "text": message, "parse_mode": "Markdown"}
+    requests.post(url, json=payload, timeout=10)
+
+def load_state():
+    if os.path.exists(STATE_FILE):
+        with open(STATE_FILE, "r") as f:
+            return set(json.load(f))
+    return set()
+
+def save_state(processed_ids):
+    with open(STATE_FILE, "w") as f:
+        json.dump(list(processed_ids), f)
+
+def run():
+    processed_ids = load_state()
+    feed_url = "https://example.com/feed
