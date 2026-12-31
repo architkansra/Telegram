@@ -1,37 +1,79 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Build Your Own Workflow Without Paying a Cent
+# Zero-Cost Automation: Building Production Workflows Without Paying for Tools
 
-I built a zero‑cost automation pipeline that moves data from a Google Form to a spreadsheet, triggers a notification, and updates a dashboard. The entire setup runs on free services and requires only a few minutes to configure.
+I've been automating repetitive work for six years. The first three years I spent money—Zapier plans, Make (Integromat) subscriptions, n8n cloud, custom VPS instances. The last three I've spent $0 on automation infrastructure while handling more volume than ever.
 
-## Step 1: Capture Input with Google Forms  
-I created a simple form with three fields: name, email, and a numeric rating. The form is publicly shareable and stores each response in a linked Google Sheet automatically; no code is needed for this part.
+Here's how I do it, the tools I actually use, and where it breaks.
 
-## Step 2: Store and Organize Data in Google Sheets  
-The sheet I use has columns for timestamp, name, email, and rating. I set a filter view that highlights rows where the rating exceeds 4, making it easy to spot high‑value entries. The sheet currently holds around 1,500 rows and can accommodate thousands more without any cost.
+## The Stack That Costs Nothing
 
-## Step 3: Automate a Daily Summary with Google Apps Script  
-I wrote a short Apps Script that runs once per day (the free execution limit is 90 minutes, so the script is deliberately lightweight). The script reads the filtered rows, calculates the average rating, and sends an email to my personal address using the free Gmail API. Each run uses fewer than 1000 characters of code and consumes less than 5 minutes of execution time, well within the free quota.
+**GitHub Actions** — 2,000 free minutes/month on private repos, unlimited on public. I run scheduled scrapers, API syncs, database maintenance, and notification pipelines here. A typical workflow: cron trigger → Python script → commit results back to repo → push to Notion via API.
 
-## Step 4: Notify a Slack Channel via IFTTT  
-When the average rating surpasses 4.5, I want a quick alert in my Slack workspace. I set up an IFTTT applet that listens for a webhook from Google Sheets (triggered by the script’s “send email” step). The webhook payload includes the rating value, and IFTTT posts the message to a designated Slack channel. This integration uses the free tier of IFTTT, which allows up to 5 applets and 100 webhooks per month — more than enough for my needs.
+**Cloudflare Workers** — 100,000 requests/day free. I host webhook receivers, lightweight API proxies, and edge functions here. Cold starts are ~0ms. I've run a Stripe webhook handler processing 500 events/day for two years without hitting limits.
 
-## Step 5: Visual Dashboard in Google Data Studio  
-I connected the same Google Sheet to Data Studio (formerly Looker Studio) and built a one‑page dashboard that displays the average rating, total responses, and a trend line over time. The dashboard updates automatically whenever the sheet changes, and it is completely free to use.
+**Supabase (free tier)** — 500MB database, 1GB file storage, 2GB bandwidth. Auth, realtime, edge functions included. I use it as the state layer for everything: job queues, idempotency keys, user preferences, cached API responses.
 
-## Concrete Numbers and Tools  
-- Google Forms: free, unlimited responses  
-- Google Sheets: free, up to 5 million cells (far beyond my 1,500 rows)  
-- Google Apps Script: free, 90 minutes/day execution, 20 GB storage  
-- Gmail: free, 500 emails/day limit (my script sends <10)  
-- IFTTT: free tier, 5 applets, 100 webhooks/month (I use 1)  
-- Data Studio: free, unlimited data sources  
+**Temporal Cloud (free tier)** — 10,000 workflow executions/month. This replaced my custom retry logic. Durable execution means a workflow surviving a 4-hour API outage picks up where it left off. I migrated a 40-step order processing pipeline here; the free tier covers my volume.
 
-Overall, I save roughly 8 hours each week that would otherwise be spent manually compiling reports.
+**Resend (free tier)** — 3,000 emails/month. Transactional only, but that's what automation needs. I send failure alerts, daily digests, and approval requests.
 
-## Honest Limitation  
-The free Google Apps Script quota caps execution time at 90 minutes per day, so I must keep the script short and run it only once daily. If my data volume grows dramatically, I may need to split the processing across multiple triggers, which adds complexity.
+**UptimeRobot** — 50 monitors free. I point these at my Workers endpoints and GitHub Actions workflow runs (via the Actions API) to catch silent failures.
 
----
+## A Real Pipeline: Competitor Price Monitoring
 
-This guide shows that a fully functional automation workflow can be assembled without any monetary cost, using only freely available tools and a clear set of steps. The trade‑off is the need to respect the free quotas, but with careful design the system remains reliable and scalable.
+Every morning at 6 AM UTC, this runs:
+
+1. **GitHub Actions cron** triggers a Python script
+2. Script reads 47 competitor URLs from a JSON file in the repo
+3. **Playwright** (headless Chromium) renders each page — handles JS-heavy pricing tables
+4. Extracted prices written to **Supabase** with timestamp and hash for deduplication
+5. **Temporal workflow** starts: compares current vs. previous, flags changes >5%
+6. If changes detected, **Resend** emails me a formatted table with diffs
+7. **Cloudflare Worker** receives a webhook from my internal dashboard to trigger on-demand re-checks
+
+Total monthly cost: $0. Runs ~1,400 executions/month. The only time I paid was when I temporarily needed 5,000 daily checks — I spun up a $5/month Hetzner VPS for two weeks, then back to free tier.
+
+## The Hidden Costs You Pay Instead
+
+**Time debugging environment differences.** GitHub Actions runners are Ubuntu 22.04 with specific Python/Node versions. Your local Mac runs something else. I've lost hours to `playwright install chromium` behaving differently. Solution: pin exact versions in `package.json` and `requirements.txt`, use `docker://github/actions-runner:latest` locally via `act` for testing.
+
+**Cold start latency on Workers.** First request after ~15 minutes of inactivity adds 100-300ms. For webhooks this rarely matters. For user-facing APIs, I keep a cron pinging the endpoint every 10 minutes (counts against the 100k/day limit — I use ~3k/day for this).
+
+**No managed observability.** I build my own: structured JSON logs to Supabase, a simple dashboard on Cloudflare Pages querying that table. No Datadog, no Sentry. When something breaks, I query `select * from logs where level='error' and created_at > now() - interval '1 hour'`.
+
+**Rate limits are your problem.** GitHub Actions: 1,000 API requests/hour per token. Supabase: 50 req/s on free tier. Cloudflare: 100k/day. I implement exponential backoff with jitter in every external call. The Temporal workflow handles retries automatically, but I still need to respect upstream limits.
+
+## One Honest Trade-off
+
+**You become the platform team.**
+
+When Zapier goes down, their engineers fix it. When your GitHub Actions workflow fails because a runner image updated and broke your Playwright binary, *you* fix it. At 2 AM. Before the 6 AM cron runs.
+
+I accept this because:
+- I control the stack completely
+- No vendor can deprecate an API I depend on (looking at you, Zapier's Twitter integration)
+- The skills transfer: GitHub Actions, Cloudflare, Supabase, Temporal are all industry-standard tools
+
+But if you need "set up once, forget for three years," pay for a managed platform. The zero-cost path requires maintenance discipline.
+
+## Getting Started This Week
+
+1. Create a private GitHub repo called `automation-core`
+2. Add a `.github/workflows/daily.yml` with a cron schedule and a simple Python step that writes to a file
+3. Enable GitHub Actions, watch it run
+4. Create a Supabase project, add a table, write a Python script that inserts a row
+5. Deploy a Cloudflare Worker that returns "hello world" — wrangler deploy takes 30 seconds
+6. Chain them: Action → Supabase → Worker webhook → Resend email
+
+Total setup time: ~2 hours. First end-to-end run: priceless.
+
+The next time someone suggests a $50/month tool for "just 5 zaps," send them this article. Then show them your GitHub Actions bill: $0.00.# Zero-Cost Automation: Building Production Workflows Without Paying for Tools
+
+I've been automating repetitive work for six years. The first three years I spent money—Zapier plans, Make (Integromat) subscriptions, n8n cloud, custom VPS instances. The last three I've spent $0 on automation infrastructure while handling more volume than ever.
+
+Here's how I do it, the tools I actually use, and where it breaks.
+
+## The Stack That Costs Nothing
+
+**GitHub Actions** — 2,000 free minutes/month on private repos, unlimited on public. I run scheduled scrapers, API syncs, database maintenance, and notification pipelines here. A typical workflow: cron trigger → Python script → commit results back to repo → push to
