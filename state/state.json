@@ -67,11 +67,12 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "RSS is the modern web at a more sensible pace",
-    "until": 1798707155.4971251,
+    "until": 0,
     "started_by": "hashnode",
     "used_by": [
       "hashnode",
-      "telegraph"
+      "telegraph",
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -116,7 +117,8 @@
     "nist-cryptographic-algorithm-transitions": 1798680912.2786644,
     "a-rust-gpu-driver-against-nvidia-s-own-gemma-4-on-an-rtx-305": 1798681315.4950032,
     "pip-gets-a-toolbelt-a-storybook-guide-to-ai-agent-tools-mcp-": 1798682700.517382,
-    "semiconductor-and-ai-revolution-press-information-bureau": 1798685530.210045
+    "semiconductor-and-ai-revolution-press-information-bureau": 1798685530.210045,
+    "rss-is-the-modern-web-at-a-more-sensible-pace": 1798687352.6477976
   },
   "warmup": {
     "last_run": "2026-12-31 03:00",
