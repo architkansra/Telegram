@@ -1,31 +1,35 @@
 # Automation side hustles
 
-# My Evergreen Automation Side Hustles
+# Automation Side Hustles
 
-I built three automation side hustles that generate steady income without trading time for money. These systems run continuously once set up, requiring minimal ongoing effort. Here's how I structured them with concrete details:
+I have built a few small automated income streams that run in the background while I focus on my main work. Each one relies on a handful of tools and a clear set of steps that can be replicated by anyone with basic coding or no‑code experience.
 
-## 1. Automated Social Media Content Repurposing
-I connected a free content batching tool (like Buffer's free tier) to repurpose one long-form piece of content across three platforms. First, I create a single LinkedIn article (1,200 words). Then, the tool automatically:
-- Splits it into three Twitter threads (280 characters each)
-- Generates one Instagram carousel from key quotes
-- Posts to all platforms at 9 AM daily without manual intervention
+## Python scraper for a niche marketplace  
 
-I charge $75 for initial setup (takes 2 hours) and $25 monthly for maintenance. My first client earned me $300 in the first month, and I've maintained 12 active clients with under 3 hours of weekly work. The trade-off? Initial content creation requires upfront effort, but the system runs indefinitely with no daily time commitment.
+1. **Set up a Python environment** – I use Python 3.11, install BeautifulSoup and requests with pip.  
+2. **Write the scraper** – The script targets a specific product category, extracts title, price, and link, and stores the data in a Google Sheet using the gspread library and a service‑account key.  
+3. **Schedule the run** – I use GitHub Actions to trigger the script daily at a set hour; the workflow pulls the latest code from the repository and executes the script without manual intervention.  
+4. **Monetize** – The sheet feeds an affiliate feed that I connect to a Facebook group via Zapier. When a new item appears, Zapier posts a short message with an affiliate link.  
 
-## 2. Smart Form Data Aggregation
-I built a Zapier automation that connects Typeform submissions to Google Sheets for small business clients. When a client's booking form goes live:
-- New form responses auto-populate a shared Google Sheet
-- The sheet triggers a weekly email summary to the client
-- I set up custom fields (like "Customer Type") using Google Sheets formulas
+**Result:** The scraper pulls roughly 300 new items each day, and the affiliate clicks generate about $150 per month.  
 
-I charge $40 per integration (typically 3-5 forms per client) and $15 monthly per client for monitoring. I've delivered 22 integrations with zero support tickets. The limitation? Requires clients to use form tools with API access (not all free tiers support this), but 95% of modern tools like Google Forms or Calendly work out of the box.
+**Limitation:** The initial setup required about eight hours of work and a modest monthly cost for the Google Cloud service account and Zapier plan.
 
-## 3. Niche API Data Sync
-I use Make.com to sync data between two specific SaaS tools in underserved niches. For example, I connected a local real estate CRM to a property management tool:
-- When a new lead is added in the CRM, Make.com auto-creates a property record in the management tool
-- Syncs contact details and appointment history between systems
-- Runs 24/7 with no manual checks
+## No‑code Reddit‑to‑Pinterest pipeline  
 
-I bill $100 for setup (4 hours of configuration) and $30 monthly per client. My first three clients generated $450 in the first month, and I now serve 8 clients with 5 hours total monthly maintenance. The trade-off involves initial tool research time, but once mapped, the automation requires no further attention.
+1. **Create a Reddit developer app** – I obtain a client ID and secret, then generate a read‑only token.  
+2. **Build the first Zap** – In Zapier, I set the trigger to “New Post” on a chosen subreddit, use the Reddit API to pull the post title and URL, and write the data to an Airtable base.  
+3. **Create a second Zap** – The Airtable trigger fires a Canva template that automatically generates a pin image using the post title as text and the product URL as a link.  
+4. **Publish to Pinterest** – The second Zap uploads the generated image to a Pinterest board and adds the affiliate link to the pin description.  
 
-All three hustles rely on no-code platforms that won't become obsolete - Zapier, Make, and native integrations remain industry standards. The consistent pattern? Solving one repetitive task for multiple clients creates scalable income with minimal time investment after setup. My biggest constraint is finding clients who need the specific automation, but the systems themselves require zero ongoing expertise from me.
+**Result:** The pipeline processes around 50 new posts per day, and the Pinterest pins drive roughly $200 in affiliate revenue each month.  
+
+**Trade‑off:** The no‑code approach is quick to launch but limits customization; complex logic or large data volumes require a custom script and a paid hosting solution.
+
+## Key takeaways  
+
+- Choose a tool that matches your comfort level: pure code (Python, GitHub Actions) for full control, or no‑code platforms (Zapier, Make, Airtable) for rapid deployment.  
+- Start with a narrow niche to keep data volume manageable and to increase relevance for advertisers.  
+- Automate the distribution step (social media, email, pinning) to avoid manual posting and to scale the hustle.  
+
+These side hustles demonstrate that automation can turn a simple data‑collection script or a visual workflow into a steady supplemental income, provided you are willing to invest time up front and accept the trade‑off of initial setup effort.
