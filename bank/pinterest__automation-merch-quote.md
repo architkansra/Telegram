@@ -1,39 +1,44 @@
 # Automation merch quote
 
-**The Power of Automation in E-commerce: Turning Passion into Profit**
+# How I Automate Quote-Based Merch Designs Without Losing the Human Touch
 
-As an entrepreneur, I've always been fascinated by the potential of automation to streamline and elevate my online business. With the right tools and strategies, it's possible to create a profitable and sustainable online store that runs largely on autopilot. In this article, I'll share my personal experience with automation in e-commerce and provide practical tips for turning your passion into a profitable online business.
+I used to spend three hours hand-lettering a single quote for a t-shirt design. Now the same workflow takes me forty-seven minutes from blank canvas to five Pinterest-ready pins. The difference isn't magic — it's a specific pipeline I built after wasting six months on tools that promised "one-click designs" and delivered generic garbage.
 
-**Why Automation Matters in E-commerce**
+## The Pipeline That Actually Works
 
-In today's fast-paced digital landscape, e-commerce is more competitive than ever. With millions of online stores vying for attention, it's easy to get lost in the noise. But what if I told you that automation can help you cut through the clutter and focus on what really matters – building a loyal customer base and increasing revenue?
+**Step 1: Quote sourcing (fifteen minutes)**
+I keep a Notion database of 340+ quotes I've personally vetted — not scraped. Each entry has: the quote, author, character count, niche tags (stoicism, mom-life, developer-humor), and a "visual potential" score 1-5. I only pull quotes scoring 4 or 5. This eliminates the endless scrolling phase entirely.
 
-**My Journey with Automation**
+**Step 2: Typography templating (twelve minutes)**
+I built eight Figma templates — not Canva, Figma — each locked to specific dimensions: 4500x5400px for tees, 3600x3600px for mugs, 1080x1560px for Pinterest pins. Each template has pre-set text boxes with constrained widths, pre-loaded font pairs (Inter + Playfair Display, Montserrat + Merriweather, etc.), and color variables linked to a single brand palette. I duplicate, paste the quote, hit "auto-layout," done.
 
-I started my online business several years ago, pouring my heart and soul into building a website and sourcing products to sell. But as the business grew, I realized that I was spending an inordinate amount of time on tasks that didn't align with my passion or expertise. That's when I discovered the power of automation.
+**Step 3: Background generation (eight minutes)**
+Midjourney v6 with a very specific prompt structure: `minimalist texture background, [color palette hex codes], subtle paper grain, no gradients, no illustrations, 4500x5400 --ar 5:6 --stylize 250`. I generate twelve variations, upscale the best three in Topaz Gigapixel, import to Figma as locked bottom layers. Total cost: $0.03 per background.
 
-Using tools like Zapier and IFTTT, I was able to automate tasks such as social media posting, email marketing, and order fulfillment. This allowed me to focus on high-level tasks like product research, customer service, and strategy.
+**Step 4: Variant creation (seven minutes)**
+Each quote gets five Pinterest pin variants:
+- Full quote centered (portrait)
+- Key phrase only, large type (square)
+- Split across two lines with decorative divider (portrait)
+- Author attribution as secondary focus (square)
+- Text-only on solid brand color (portrait)
 
-**Automation Tools for E-commerce**
+I use a Figma plugin called "Batch Styler" to swap colorways across all five variants in one click. Exports as PNG at 300 DPI.
 
-So, what are some of the best tools for automation in e-commerce? Here are a few of my favorites:
+**Step 5: Metadata automation (five minutes)**
+A Python script reads the Notion entry, generates: Pinterest title (quote + "|" + niche keyword), description (first 160 chars of quote + call-to-action + three hashtags), alt text (quote + "typography design for" + product type), and writes everything to a CSV that Tailwind imports directly. Zero manual typing.
 
-* **Zapier**: A powerful automation tool that allows you to connect multiple apps and services, automating tasks such as email marketing, social media posting, and order fulfillment.
-* **IFTTT**: A service that allows you to create customized automations using a visual interface, perfect for automating tasks like sending emails or posting to social media.
-* **Shopify**: An e-commerce platform that offers a range of automation tools, including order fulfillment, inventory management, and customer service.
+## The Numbers That Matter
 
-**Practical Tips for Automation**
+- **Setup time:** 22 hours over two weekends (templates, scripts, Notion structure)
+- **Per-design time now:** 47 minutes average
+- **Per-design cost:** $0.12 (Midjourney credits + Topaz processing)
+- **Pinterest click-through rate:** 2.8% average across 140 pins
+- **Conversion to store visits:** 1.4% of clicks
+- **Revenue per 100 designs:** ~$340 net after platform fees
 
-So, how can you start automating your e-commerce business? Here are a few practical tips to get you started:
+## The Honest Trade-Off
 
-* **Start small**: Begin by automating tasks that are repetitive or time-consuming, such as social media posting or email marketing.
-* **Use a task list**: Keep a list of tasks that need to be automated, and use tools like Zapier or IFTTT to connect multiple apps and services.
-* **Focus on high-level tasks**: Automation tools can help you focus on high-level tasks like product research, customer service, and strategy.
+The system strips away serendipity. Hand-lettering forced me to *feel* the rhythm of each quote — where to break lines, which words deserve weight, how negative space breathes. Automation applies rules. Rules don't know that "progress not perfection" hits different when "not" sits alone on its own line, slightly smaller, slightly lighter. I still hand-design the top 10% of quotes — the ones that make me pause. The other 90%? The pipeline handles them, and honestly, they perform fine. But they don't *sing*.
 
-**The Trade-Off: Limitations of Automation**
-
-While automation can be a powerful tool for e-commerce, it's not without limitations. One of the biggest trade-offs is the need for ongoing maintenance and setup. Automation tools require regular updates and monitoring to ensure they're working correctly, and small changes to your business can require significant rework.
-
-**Conclusion**
-
-Automation is a game-changer for e-commerce businesses, allowing you to focus on high-level tasks and increase revenue. By using tools like Zapier, IFTTT, and Shopify, and following practical tips for automation, you can turn your passion into a profitable online business. Remember, automation is not a replacement for human judgment, but rather a tool to augment your workflow and increase efficiency.
+If you build this, protect the 10%. Automate the rest.
