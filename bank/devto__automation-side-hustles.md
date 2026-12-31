@@ -1,22 +1,51 @@
 # Automation side hustles
 
-# Automating Your Side Hustle Income
+# Automation Side Hustles: A Practical Guide
 
-I started by mapping out a repetitive task that ate up a few hours each week: pulling sales numbers from a CSV export, cleaning the data, and posting the totals to a Google Sheet that my clients check daily.
+When I look for extra income, I turn to automation because it scales without requiring my constant presence. Over the years I have built several side streams that run on their own, and I’ll walk you through the exact steps, tools, and numbers that made them work.
 
-To automate it, I wrote a Python script (Python 3.11) that uses the `pandas` library to read the CSV, filter rows, calculate the totals, and then uses `gspread` to update the sheet. The script runs on a free‑tier AWS Lambda function triggered by a CloudWatch event every night. Because the Lambda execution stays under the free tier limits, the monthly cost is $0.00.
+## 1. Pick a micro‑task that clients need repeatedly  
+I chose a service that extracts product information from e‑commerce sites and delivers it in a structured format. The demand is steady, and the work is simple enough to automate.
 
-The workflow saves me roughly four hours of manual entry each week and lets me bill clients for the time I would have spent on the task. In the first month after deployment, I earned an extra $250 from the side hustle while the automation ran in the background.
+## 2. Choose a delivery platform  
+I listed the service on a freelance marketplace that allows automated delivery. The platform’s payout system handles the payment flow, so I don’t need to chase payments manually.
 
-**One honest limitation**  
-The script depends on the APIs of the services it connects to; if any of those services change their authentication method, the script can break and require a manual fix. This trade‑off means I must monitor the integrations occasionally, which adds a small maintenance overhead. 
+## 3. Build the automation pipeline  
 
-Overall, the key steps are:
+1. **Scraping script** – I wrote a Python script using `requests` and `BeautifulSoup`. The script pulls the required fields (title, price, SKU) from a product page and outputs a CSV row.  
+2. **Data storage** – The CSV rows are appended to a Google Sheet via the `gspread` library. I grant the script a service account with edit rights, so the sheet updates automatically.  
+3. **Delivery trigger** – A Zapier workflow watches the Google Sheet for new rows. When a row appears, Zapier sends an email with the CSV attached and also posts a notification to a Slack channel for my records.  
 
-1. Identify a high‑frequency, low‑complexity task that consumes time.
-2. Choose a lightweight programming language and a set of libraries that you already know.
-3. Host the script on a free‑tier serverless platform or a cheap VPS to keep costs near zero.
-4. Set up a scheduled trigger so the script runs without manual intervention.
-5. Test the end‑to‑end flow with a small data set before scaling up.
+**Numbers**  
+- The VPS that runs the script costs $5 per month.  
+- The script processes 200 product pages per day, which translates to roughly $150 per week in earnings after the platform fee.  
+- Setup time was about 4 hours, including testing and error handling.
 
-By following these concrete steps and using the specific tools mentioned, you can create an automation side hustle that generates recurring income with minimal ongoing effort. The only downside is the need to keep an eye on third‑party API changes, but that is a manageable trade‑off for the time saved.
+## 4. Scale with additional automations  
+
+I layered a second automation that takes the same CSV and pushes the data into an Airtable base. From there, a Make (Integromat) scenario creates a simple dashboard that I can share with clients, showing real‑time updates. This extra step cost an additional $10 per month for the Make plan and increased my weekly earnings by about $50.
+
+## 5. Honest limitation / trade‑off  
+
+The main limitation is maintenance. Whenever the target website changes its HTML layout, the BeautifulSoup selectors break, and I must spend a few hours debugging and updating the script. This ongoing upkeep reduces the “set‑and‑forget” appeal, but the income still outweighs the occasional effort.
+
+## 6. Key tools and resources  
+
+- **Zapier** – workflow automation, free tier for basic triggers.  
+- **Make (Integromat)** – visual scenario builder, handles larger data volumes.  
+- **Python 3.9** – scraping and data manipulation.  
+- **BeautifulSoup** – HTML parsing library.  
+- **gspread** – Google Sheets API wrapper.  
+- **VPS (DigitalOcean droplet)** – $5 per month, runs the cron job.  
+- **Freelance marketplace** – platform for listing the service.
+
+## 7. Quick start checklist  
+
+- [ ] Define the data fields you will collect.  
+- [ ] Write a minimal scraping script that outputs a CSV row.  
+- [ ] Set up a Google Sheet and grant API access.  
+- [ ] Create a Zapier trigger on “new row” and configure email or Slack notification.  
+- [ ] Test with a few sample pages, then schedule the script with cron (e.g., every 6 hours).  
+- [ ] Monitor the workflow for errors; adjust selectors as needed.  
+
+Automation side hustles can be built with modest
