@@ -1,41 +1,48 @@
 # Automation merch quote
 
-# How I Automate Merch Quote Pins for Pinterest Sales
+## Crafting the Perfect Automation Merch Quote
 
-I run a print-on-demand shop where quote-based designs drive most of my Pinterest traffic. Instead of designing every pin by hand, I built a repeatable system that turns a single quote into a pinned product listing without me touching each file individually.
+I design Pinterest pins for an automated online‑earning system, and the merch quote is the centerpiece that drives clicks and conversions. Below is the exact workflow I follow, with the tools, dimensions, and numbers that keep the process consistent.
 
-Here is the exact workflow I use.
+### 1. Define the Core Message  
+- Write the quote in a single sentence of 8‑12 words.  
+- Example: “Earn while you sleep with automated income streams.”  
+- Keep the wording tight; each extra word reduces readability on a mobile screen.
 
-## Step 1: Build a quote library
+### 2. Choose the Canvas  
+- Pinterest recommends a vertical pin size of **1000 × 1500 px**.  
+- I set up a new design in **Canva** (free version) using these exact dimensions.  
+- The file is saved as a **PNG** to preserve crisp edges.
 
-I keep a Google Sheet with 200 public-domain quotes sorted by niche—fitness, parenting, minimalism, and home office. I only use quotes I have verified as public domain or original copy I wrote myself. Each row has the quote text, author attribution if needed, and a niche tag. I add ten new quotes every month so the library never goes stale.
+### 3. Select Brand Colors  
+- Primary color: **#2C3E50** (deep navy) for background.  
+- Accent color: **#E74C3C** (vibrant red) for the quote text.  
+- I lock these hex codes in Canva’s “Brand Kit” so they stay consistent across all pins.
 
-## Step 2: Batch design in one template
+### 4. Pick Typography  
+- Font pair: **Montserrat Bold** for the quote, **Open Sans Regular** for any subtitle.  
+- Montserrat size: **48 pt** (adjustable to fit the canvas).  
+- Open Sans size: **24 pt** (used only for a brief call‑to‑action if needed).  
 
-I work in Canva using one master template sized at 1000 by 1500 pixels, which is Pinterest's standard 2:3 pin ratio. The template has a locked background layer, a font pair set to Montserrat for the quote and Lora for the author, and a placeholder for a small shop logo in the bottom corner.
+### 5. Layout the Elements  
+1. **Background** – Fill the canvas with the navy color.  
+2. **Quote Text** – Center‑align the Montserrat Bold text, using the red accent.  
+3. **Visual Anchor** – Add a subtle icon (e.g., a simple line‑graph) placed 10 % from the top edge, sized to 15 % of the canvas width.  
+4. **Spacing** – Maintain at least **30 px** margin on all sides to avoid cropping on mobile.
 
-To produce a batch, I duplicate the template twenty times, paste in twenty quotes from my sheet, and rotate through three background colors: cream, charcoal, and sage. I export all twenty as PNG files. The whole batch takes me about forty-five minutes.
+### 6. Export and Test  
+- Click “Download” → “PNG” → “Transparent background” unchecked.  
+- Upload the file to a test board and view it on a phone screen; confirm the text remains legible at 100 % zoom.  
+- If the text looks cramped, reduce the font size by 2 pt and re‑test.
 
-## Step 3: Create product mockups
+### 7. Publish  
+- Schedule the pin using Tailwind (or the native Pinterest scheduler).  
+- Add a short, keyword‑rich description: “Automation merch quote for passive income ideas.”  
+- No hashtags are required; the description itself supplies the discoverability signal.
 
-I take the twenty exported quote files and run them through Canva Smartmockups. I generate three mockups per design: a cream tee, a matte black mug, and a navy tote bag. That gives me sixty product images from one design session.
+### Honest Limitation  
+The biggest trade‑off is **readability versus detail**. When I try to cram more than 12 words into the quote, the text becomes unreadable on small screens, which lowers click‑through rates. I therefore sacrifice descriptive depth to keep the message concise and instantly digestible.
 
-## Step 4: Push to print-on-demand
+---
 
-I upload the mockups to Printify and connect it to my Shopify store. I set the retail price at twenty-four dollars for the tee and apply a thirty-five percent markup across the catalog. Once published, each product exists in my store with a live checkout link.
-
-## Step 5: Automate pin publishing
-
-I install the official Pinterest for Shopify app. Every new product I publish in Shopify automatically generates a corresponding pin on my Pinterest business account. The app pulls the product image, title, and link directly from the store listing.
-
-In addition to the automatic product pins, I schedule manual idea pins in Tailwind. I upload the same twenty quote images, set the destination URL to the matching product page, and schedule them at a rate of three pins per week, spaced three days apart. Tailwind queues them so I do not have to log in daily.
-
-## Step 6: Track and repeat
-
-I check Pinterest Analytics once every two weeks. I look at outbound clicks and saves per pin. When a quote niche gets a higher save rate—usually the minimalist home office designs—I add more quotes from that category to the next batch and retire the underperforming ones.
-
-## The honest limitation
-
-Automation removes the manual design work, but it does not remove the need for niche research. If I pick quotes that do not match what Pinterest users are searching for, the pins get impressions but almost no clicks. I spend roughly two hours each month just validating quote topics before I ever open Canva.
-
-If you want to start this system, begin with one niche, one template, and ten quotes. Do not try to automate twenty categories at once. Master the loop with a small batch first, then scale the spreadsheet.
+By following these exact steps — canvas size, color codes, font choices, and spacing rules — I produce a merch quote pin that performs reliably, whether it’s viewed today or months later. The process is repeatable, tool‑agnostic (any design app with custom dimensions works), and centers on a single, clear message that aligns with the automated earning theme.
