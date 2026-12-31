@@ -153,10 +153,10 @@
     "ai-curated-newsletters-that-monetize-telegraph-premium-exper": 1798757387.1231573
   },
   "warmup": {
-    "last_run": "2026-12-31 22:32",
-    "spent": 29,
+    "last_run": "2026-12-31 22:52",
+    "spent": 25,
     "queue_posts": 10,
-    "bank_posts": 5
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
