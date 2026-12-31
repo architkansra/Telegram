@@ -66,11 +66,11 @@
   "last_commit": "72f737839204c73637897425454cfae79ef829e0",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI and jobs in 2027: What Microsoft, OpenAI and Nvidia chiefs predict - Business Standard",
+    "topic": "Cryptographic Algorithm Transitions",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -118,7 +118,8 @@
     "how-ai-fake-news-can-shape-our-health-system-if-we-let-it-bu": 1798702216.4865954,
     "ai-in-2027-what-experts-and-investment-banks-predict-al-jaze": 1798711802.973664,
     "happy-new-year-2027-ai-images-ready-prompts-for-gemini-chatg": 1798712191.0819657,
-    "ai-and-jobs-in-2027-what-microsoft-openai-and-nvidia-chiefs-": 1798713722.0420747
+    "ai-and-jobs-in-2027-what-microsoft-openai-and-nvidia-chiefs-": 1798713722.0420747,
+    "cryptographic-algorithm-transitions": 1798714116.5816305
   },
   "warmup": {
     "last_run": "2026-12-31 10:17",
