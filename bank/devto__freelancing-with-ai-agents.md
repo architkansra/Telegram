@@ -1,50 +1,51 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# Freelancing With AI Agents: What Actually Works After 18 Months of Trials
 
-I have been offering AI‑driven services to small businesses for several years, and I can share the workflow that keeps the work flowing without relying on fleeting trends.
+I started folding AI agents into my freelance work in small, almost embarrassing ways: a script to summarize client briefs, a helper that drafted first-pass emails. Nothing grand. Eighteen months later, they are woven into roughly 60% of my billable hours, and my effective hourly rate has moved from about $55 to about $95 without raising my stated rate once. That is the honest arc: slow, uneven, occasionally humbling.
 
-## Defining the Service Niche  
-I start by picking a concrete problem that can be automated, such as “cleaning and normalizing CSV data for e‑commerce sellers.” This focus lets me charge a clear rate and avoid scope creep.
+This is what I have learned about selling freelance work when part of the labor is done by an agent.
 
-## Choosing an Agent Framework  
-I use **LangChain** for most projects because it provides modular chains, memory modules, and easy integration with the OpenAI GPT‑4 API. For larger enterprises I sometimes switch to **Semantic Kernel**, but the core steps stay the same.
+## What "agent" means in practice
 
-## Building a Sandbox Test Environment  
-1. Create a free‑tier OpenAI account and generate an API key.  
-2. Spin up a Docker container with LangChain and connect it to the API key.  
-3. Write a simple prompt that asks the model to read a CSV snippet and output a cleaned version.  
-4. Run 10 test cases and verify that the output meets the required format.  
+I am not talking about a single chat box. I mean a looped system that can plan, call tools, check its own output, and iterate. In my setup that is usually a coding agent with file access, a browser tool, and a terminal, wrapped in a thin orchestrating script. The difference from a chatbot is simple: a chatbot answers a question; an agent completes a task and hands me a finished artifact.
 
-This sandbox takes roughly 4 hours to set up and lets me validate the agent before pitching a client.
+That distinction matters for billing, because clients do not buy answers. They buy finished artifacts.
 
-## Creating a Reusable Prompt Library  
-I store prompts in a GitHub repository with a `prompts/` folder. Each prompt is a markdown file with placeholders for inputs such as `{{client_name}}` or `{{data_sample}}`. Version control lets me track changes and reuse prompts across projects. I have about 30 prompts covering data cleaning, report generation, and basic customer support.
+## Where agents earn money
 
-## Pricing and Time Tracking  
-I charge **$55 per hour** for the development and customization phase. A typical project (e.g., a data‑cleaning pipeline for a single CSV file) takes about **8 hours** from setup to delivery, resulting in a **$440** invoice. I track time with **Toggl**, which automatically logs sessions and exports CSV reports for my bookkeeping.
+Three categories carry most of the value.
 
-## Client Proposal Template  
-My proposal includes:
-- A one‑sentence problem statement.  
-- A list of deliverables (e.g., “cleaned CSV file, documentation, and a Jupyter notebook”).  
-- The hourly rate and estimated hours.  
-- Payment terms via **Stripe** (50 % upfront, 50 % on completion).  
+**1. Scoped research and synthesis.** A client asks, "What are the three best ways to migrate our reporting pipeline, and what breaks in each?" I used to spend 6 to 8 hours reading docs and writing a memo. An agent now does the first pass in about 45 minutes: gather sources, extract constraints, draft the comparison table. I spend 90 minutes verifying, adding judgment, and rewriting the recommendation. I bill 4 hours. Margin is the whole game here.
 
-The template is a Google Doc with placeholders, so I only need to replace a few fields for each new client.
+**2. Boilerplate and scaffolding.** New project, new repo, new CI config, new test harness. The agent writes the boring 70%. I write the 30% that encodes real decisions. A scaffolding task that used to take a day now takes roughly two hours, and the quality is more consistent than my tired-Friday output.
 
-## Delivery Workflow  
-1. Clone the client’s GitHub repo (or create a new one).  
-2. Add the agent code, prompt files, and a README that explains how to run the agent.  
-3. Use **GitHub Actions** to run a CI test that checks the output format.  
-4. Push the final commit and send the repository link to the client.  
+**3. Maintenance and triage.** Dependency bumps, log triage, "why did this job fail overnight" investigations. Agents are genuinely better than me at reading 2,000 lines of stack trace without getting bored. I review the diagnosis, apply the fix, and write the root-cause note. Clients love the turnaround; I love not doing it at midnight.
 
-This workflow typically takes 2 hours for a small project.
+What does *not* work: creative strategy, sensitive client communication, novel architecture, and anything where being wrong is expensive. I tried agent-drafted proposal emails early on. One went out with a confidently wrong scope assumption. I ate the rework. Lesson learned.
 
-## Honest Limitation / Trade‑off  
-The main trade‑off is the upfront investment in prompt engineering. Building a reliable prompt can require **10–15 hours** of trial and error before the agent consistently produces the desired output. During this period the billable hours are lower, which can affect early cash flow. Once the prompt is stable, the agent can handle repetitive tasks faster, allowing me to take on more clients per week.
+## Pricing: bill outcomes, not effort
 
-## Scaling the Business  
-With a stable agent, I can handle **3–4 projects per month** while still devoting **12 hours per week** to new client acquisition and prompt refinement. This balance lets me maintain a steady income without sacrificing quality.
+The trap is billing by the hour while using agents. Either you undercharge because the work is fast, or you feel dishonest charging for 8 hours of agent time. I moved to fixed-price deliverables wherever possible: "migration assessment memo, $600," "CI pipeline setup, $1,200." The client sees a price for a result. My internal cost is time plus agent credits, usually under $40 in API spend. Nobody asks how I produced it.
 
-By following these concrete steps — choosing
+When hourly billing is unavoidable, I bill actual human time spent reviewing and deciding, with a floor. I tell clients upfront: "I use automated tooling to accelerate research; my rate reflects judgment, not keystrokes." Two clients pushed back. Both stayed once I showed them the output quality. Transparency beats mystery here.
+
+## The workflow I actually use
+
+1. **Intake.** I paste the client brief into a structured template: goal, constraints, deliverable format, definition of done. Garbage in, garbage out is ten times worse with agents.
+2. **Plan, then execute.** I ask the agent for a plan first and approve or edit it. Skipping this step is how you get 40 files of confidently wrong code.
+3. **Tool-scoped runs.** The agent gets only the tools the task needs. No shell on a research task. No network on a code task unless required. This is where most people lose money to runaway loops.
+4. **Review pass.** I read every artifact. I check claims against sources. I run tests. The agent is a junior contributor with infinite energy and zero accountability; I am the accountable one.
+5. **Delivery and follow-up.** I ship with a short "how I verified this" note. Clients reuse me because they trust the verification, not the speed.
+
+## One honest limitation
+
+Agents hallucinate confidently, and the hallucinations are cheapest to catch early and expensive to catch late. My worst miss: an agent cited a library method that did not exist, I skimmed instead of testing, and the client's integration broke in staging. The fix cost me a weekend and a 20% discount. The fix to my process was a rule I still enforce: no external claim ships without a runnable check. That single rule has saved me more than every other optimization combined.
+
+There is also a softer cost. The work is less satisfying in places. I used to enjoy the deep-dive research. Now I enjoy verifying and deciding, which is a different muscle. If you love the craft of the work itself, agents will take some of that from you. That is a trade-off worth naming before you commit.
+
+## Getting started without burning a client
+
+Do not begin on a live project. Take one of your own past deliverables, reproduce it with an agent, and compare. Measure time, measure quality gaps, measure what you had to fix. Then run one low-stakes task for a tolerant client with full disclosure. Build the muscle before you sell the muscle.
+
+The freelancers who struggle with agents are the ones who hand over the keys and hope. The ones who thrive treat the agent as a very fast, very literal junior: give it context, give it boundaries, review everything, own the outcome. That is the whole job, and it is still a good one.
