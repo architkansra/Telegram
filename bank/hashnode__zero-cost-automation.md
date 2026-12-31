@@ -1,61 +1,108 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation
+# Zero‑Cost Automation: Build Powerful Workflows Without Spending a Dime  
 
-I have built a fully automated workflow without spending a single dollar. Below is the step‑by‑step setup that anyone can replicate, using only free tools.
+I spent countless evenings wrestling with repetitive chores—copy‑pasting data, sending the same reminder email, cleaning up stale files. The budget was tight, so I turned to the universe of free tools, APIs, and platform‑level “no‑cost” tiers. What follows is a practical, step‑by‑step guide that shows how you can replicate the same results without opening your wallet.
 
-## 1. Define the task
+---
 
-I needed to pull new leads from a public CSV file on a partner’s website, extract the email address, and add each record to a Google Sheet for later outreach.
+## 1. Pinpoint the Tasks Worth Automating  
 
-## 2. Create the data source
+Before you dive into any tool, list the actions that consume at least **15 minutes** of manual effort each week. Use a simple table to capture:
 
-- I used **wget** to download the CSV file directly from the URL.  
-- The command `wget -O leads.csv https://example.com/leads.csv` stores the file locally.
+| # | Task | Frequency | Pain Point |
+|---|------|-----------|------------|
+| 1 | Export sales data from a spreadsheet and email it | Daily | Manual copy‑paste |
+| 2 | Post a Slack reminder for stand‑up | Weekdays | Forgetting to send |
+| 3 | Delete Git branches older than 30 days | Weekly | Clutter in repo |
+| 4 | Sync new form submissions to a Notion database | Real‑time | Duplicate entry work |
+| 5 | Archive completed Trello cards to Google Drive | Daily | Scattered records |
 
-## 3. Parse and clean the data
+Pick one task to prototype; the same patterns will apply to the rest.
 
-- I wrote a short **Python 3** script (no external libraries) that reads the CSV, removes empty rows, and writes a clean version to `clean_leads.csv`.  
-- The script processes 500 rows in under 2 seconds on my laptop.
+---
 
-## 4. Automate the upload to Google Sheets
+## 2. Free Automation Platforms You Can Leverage  
 
-- I opened **Google Apps Script** (free with a Google account) and created a function `importLeads()`.  
-- The function uses `SpreadsheetApp.openById('SPREADSHEET_ID')` to open the target sheet, then reads `clean_leads.csv` from a public URL (hosted on GitHub) and appends each row with `sheet.appendRow([email, name, ...])`.  
-- I set a **time‑driven trigger** to run the script every hour. The trigger itself is free and runs without any additional cost.
+| Platform | Free Tier Highlights | Typical Use‑Case |
+|----------|----------------------|------------------|
+| **Google Apps Script** | Unlimited executions for personal Google accounts, runs as a simple web app or time‑triggered script | Manipulating Sheets, Docs, Gmail, Calendar |
+| **GitHub Actions** | 2 000 minutes of runner time per month, unlimited public workflows | Scheduled scripts, CI‑style automation |
+| **Zapier (Free)** | 5 single‑step Zaps, 100 tasks/mo | Quick integrations between popular SaaS |
+| **IFTTT (Free)** | Unlimited applets, limited to single triggers/actions | Simple “if this then that” automations |
+| **n8n (Self‑hosted)** | Open‑source, can run on free tier of Railway/Render (≈ 500 MB RAM) | Complex multi‑step workflows |
+| **Cloudflare Workers** | 100 000 requests/day, 30 ms CPU time per request | Edge‑level transformations, webhook handling |
+| **AWS Lambda (Free Tier)** | 1 000 000 requests/mo + 400 000 GB‑seconds compute | Serverless functions with API Gateway |
+| **Microsoft Power Automate (Free)** | 15‑flow limit, basic connectors | Office 365 ecosystem automations |
 
-## 5. Notification step
+All of these services are usable without a credit card, provided you stay within the listed limits.
 
-- Inside the same script, I added `MailApp.sendEmail('my@email.com', 'New leads imported', 'X rows added')` to get an email each time the job finishes.  
-- This gives me immediate feedback without needing to check the sheet manually.
+---
 
-## 6. Monitoring and error handling
+## 3. Hands‑On Example: Daily Google Sheet → Slack Summary  
 
-- I wrapped the main logic in a `try…catch` block. If the download fails, the script writes the error to a log file in Google Drive, so I can troubleshoot later.  
-- The log file is updated automatically, keeping a history of successes and failures.
+**Goal:** Every weekday at 09:00 AM, extract rows added in the last 24 hours from a Google Sheet and post a formatted message to a Slack channel.
 
-## 7. Tools and costs
+### 3.1 Prerequisites  
 
-| Tool | Free tier limits | My usage |
-|------|------------------|----------|
-| wget | Unlimited (local) | 1 download per hour |
-| Python 3 | Unlimited (local) | 500 rows per run |
-| Google Apps Script | 100 MB storage, 90 min execution per day | < 5 min per run |
-| GitHub (public repo) | Unlimited public storage | 1 MB CSV file |
-| Email (Gmail) | 500 k messages/month | < 10 messages per day |
+1. **Google Sheet** with column headers (`Timestamp`, `Name`, `Value`).  
+2. **Slack Incoming Webhook URL** (create a webhook in the channel’s “Integrations” settings).  
+3. A Google account with edit access to the sheet.
 
-All components are free, so the total monthly cost is **$0**.
+### 3.2 Create the Apps Script  
 
-## 8. One honest limitation
+1. Open the sheet → **Extensions → Apps Script**.  
+2. Replace the default code with the snippet below.
 
-The biggest trade‑off is the **hourly trigger cadence**. Because the free time‑driven trigger can only run once per hour, I miss any changes that occur more frequently. If I need sub‑hourly updates, I would have to resort to a paid service or a self‑hosted server, which introduces cost.
+```javascript
+// ==== CONFIGURATION ====
+const SHEET_ID = 'YOUR_SHEET_ID';               // copy from the URL
+const SLACK_WEBHOOK = 'https://hooks.slack.com/services/XXX/YYY/ZZZ';
+const TIMEZONE = 'America/New_York';            // adjust to your locale
+// =======================
 
-## 9. Summary of steps
+function postDailySummary() {
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  const sheet = ss.getSheetByName('Sheet1');   // adjust if needed
+  const now = new Date();
+  const yesterday = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+  
+  // Pull rows where Timestamp >= yesterday
+  const rows = sheet.getDataRange().getValues();
+  const header = rows.shift();                 // first row is header
+  const tsIdx = header.indexOf('Timestamp');
+  const nameIdx = header.indexOf('Name');
+  const valueIdx = header.indexOf('Value');
 
-1. Download the source CSV with `wget`.  
-2. Clean the data using a lightweight Python script.  
-3. Host the cleaned file on a public URL (GitHub).  
-4. Write a Google Apps Script that reads the file and appends rows to a Google Sheet.  
-5. Set a hourly trigger for the script.  
-6. Add an email notification for completion.  
-7. Log any errors to a Drive file for later review.
+  const filtered = rows.filter(r => {
+    const ts = new Date(r[tsIdx]);
+    return ts >= yesterday && ts <= now;
+  });
+
+  if (filtered.length === 0) {
+    Logger.log('No new rows today.');
+    return;
+  }
+
+  // Build Slack message
+  let text = '*Daily Summary*\n';
+  filtered.forEach(r => {
+    const time = Utilities.formatDate(new Date(r[tsIdx]), TIMEZONE, 'HH:mm');
+    text += `• ${time} – ${r[nameIdx]}: ${r[valueIdx]}\n`;
+  });
+
+  // Send to Slack
+  const payload = {
+    text: text,
+    mrkdwn: true
+  };
+  const options = {
+    method: 'post',
+    contentType: 'application/json',
+    payload: JSON.stringify(payload)
+  };
+  UrlFetchApp.fetch(SLACK_WEBHOOK, options);
+}
+```
+
+3. **Replace
