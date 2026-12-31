@@ -66,11 +66,11 @@
   "last_commit": "72f737839204c73637897425454cfae79ef829e0",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Cryptographic Algorithm Transitions",
+    "topic": "stock market holidays 2027",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -119,7 +119,8 @@
     "ai-in-2027-what-experts-and-investment-banks-predict-al-jaze": 1798711802.973664,
     "happy-new-year-2027-ai-images-ready-prompts-for-gemini-chatg": 1798712191.0819657,
     "ai-and-jobs-in-2027-what-microsoft-openai-and-nvidia-chiefs-": 1798713722.0420747,
-    "cryptographic-algorithm-transitions": 1798714116.5816305
+    "cryptographic-algorithm-transitions": 1798714116.5816305,
+    "stock-market-holidays-2027": 1798714561.8659184
   },
   "warmup": {
     "last_run": "2026-12-31 10:17",
