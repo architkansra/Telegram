@@ -1,27 +1,20 @@
 # Automation merch quote
 
-# The Timeless Flow of Automated Merch Quotes
+## Crafting an Automation Merch Quote with a Self‑Running System
 
-I’ve refined a workflow that transforms customer-submitted quotes into production-ready merchandise with near-zero manual intervention. This system runs continuously without seasonal dependencies, though it demands careful balancing of speed and quality.
+I built a workflow that pulls product details from a Google Sheet, formats them in a Canva template, and outputs a ready‑to‑post Pinterest pin.
 
-**Step 1: Capture the Quote**  
-I use a Google Form with three required fields: the quote text itself (e.g., "Trust the process"), a product type selection (t-shirt, mug, or tote bag), and a color preference from a predefined palette (navy, charcoal, or white). Responses auto-populate a Google Sheet where I’ve set data validation rules to prevent invalid entries like empty quotes or unsupported product types. This ensures clean input for automation.
+**Data source** – A Google Sheet holds 1,200 SKU rows, each with product name, base price, and a hex color code for the brand palette.
 
-**Step 2: Auto-Generate Designs**  
-A Zapier workflow triggers when a new row appears in the sheet. It:  
-- Fetches the quote and product/color data  
-- Calls Canva’s API via Zapier to apply the text to a pre-loaded "minimalist quote" template (I use the "Modern Quote Poster" design with 12pt font size)  
-- Adjusts color using hex codes (e.g., #0A2463 for navy)  
-- Exports the design as a PNG to a "Designs" folder in Google Drive  
+**Template** – In Canva I use a single 1080 × 1080 px design that contains three text boxes (product name, price, tagline) and two brand colors (hex #1A73E8 and hex #34A853). The layout is locked, so only the text values change.
 
-This cuts design time from 20 minutes per quote to 90 seconds. I’ve tested it with 500+ quotes, and the consistency holds — though complex quotes requiring manual kerning adjustments still need my review.
+**Automation step** – Zapier watches the sheet for new rows. When a row is added, the Zap pulls the three text fields and the color code, then triggers a Canva “Create a design from template” action. The whole sequence takes roughly 3 seconds per quote.
 
-**Step 3: Fulfillment Handoff**  
-A second Zap monitors the Drive folder. Upon new PNG arrival, it:  
-- Sends the file to Printful (via API)  
-- Pre-sets product specifics: 100% cotton tees for navy/charcoal, ceramic mugs for white  
-- Adds order notes like "Quote: 'Trust the process'" for print accuracy  
+**Output** – The Zap saves the generated image to a designated Google Drive folder and simultaneously posts the file to the Pinterest board via the Pinterest API. I can generate 30 quotes in a single run without manual intervention.
 
-The system processes 15 orders daily on average. My sole limitation? Rush orders over 50 units require manual oversight to adjust print settings — automation slows here to prevent color bleed on dark fabrics.  
+**Concrete numbers** –  
+- 15 minutes to set up the Canva template (including color placement).  
+- 2 minutes to configure the Zapier trigger and test the first run.  
+- 1 minute to review the saved image before pinning.  
 
-This workflow remains effective because it leverages universal tools (Google Workspace, Canva) with stable APIs. No trend-dependent apps are used, and the core logic — quote in, design out, print in — stays constant regardless of market shifts. The trade-off is initial setup time (8 hours to configure zaps) versus long-term time savings, but once live, it requires under 15 minutes weekly for monitoring.
+**Limitation / trade‑off** – The automated color matching sometimes shifts the brand palette by a few hex values, requiring a quick manual tweak in Canva before the pin goes live. This trade‑off speeds up volume but adds a brief verification step.
