@@ -1,45 +1,42 @@
 # AI agent workflows
 
-Let's produce final answer.
+# How I Structure AI Agent Workflows That Actually Ship
 
-# AI Agent Workflows  
+I spent my first three months building agents that demoed beautifully and failed in production. The turning point was treating an agent not as a chatbot with tools, but as a small state machine where every transition is explicit. Here's the structure I use now, with the trade-offs spelled out.
 
-## Overview  
-I design AI agents to automate repetitive tasks. The core of my workflow is a loop that pulls data, runs a model, makes decisions, and writes results back. The process stays the same whether the task is summarizing emails, extracting product specs, or generating weekly reports.  
+## The three layers I always separate
 
-## Step 1: Define the objective  
-I start by writing a single‑sentence goal, for example, “Summarize each incoming email into three bullet points.” A tight, concrete objective keeps the chain focused and makes testing straightforward.  
+**Layer 1: Perception.** The agent ingests input — a user message, a webhook payload, a file. I normalize everything into a typed `Context` object before any model call. This sounds boring, but it's where 80% of my debugging time disappeared. When I added a field for `source: "slack" | "email" | "api"` early on, I could filter behavior per channel without touching prompts.
 
-## Step 2: Choose the model and API  
-I use the OpenAI GPT‑4o API via the official python‑client. The endpoint costs $0.002 per 1,000 tokens, and I cap usage at 500 tokens per call to stay within budget.  
+**Layer 2: Planning.** One LLM call produces a plan, not actions. I ask for a JSON array of steps with `tool`, `args`, and `expected_output`. I validate it against a schema before execution. If validation fails, I retry once with the error message appended. Two retries means I stop and surface the plan to a human.
 
-## Step 3: Build the chain with LangChain  
-I create a simple chain in a single Python script (≈80 lines):  
+**Layer 3: Execution.** Each step runs through a tool dispatcher with a timeout of 15 seconds per tool and a global cap of 10 steps per run. Every tool returns a `Result<T, Error>` rather than throwing. Errors are appended to the plan as observations, and the planner gets one more shot.
 
-1. **Input parser** – splits the raw email text into manageable chunks.  
-2. **Prompt template** – specifies the three‑bullet format.  
-3. **LLM call** – sends the prompt to GPT‑4o.  
-4. **Output parser** – converts the model’s response into markdown bullet points.  
+## The ReAct loop I actually use
 
-The script runs on a modest EC2 t3.medium instance (2 vCPU, 4 GB RAM).  
+I tried pure ReAct (reason, then act, then observe, repeat) and it loops. My fix: separate planning from execution entirely. The planner commits to a sequence up front; execution only reports back. If a step fails, I don't re-plan immediately — I log the failure and continue where possible. Only after all steps do I run a "reconcile" call that compares intended vs. actual output and decides whether to retry the whole plan.
 
-## Step 4: Orchestrate with a scheduler  
-I schedule the script to run every 15 minutes using cron on a Linux server. The cron entry looks like:  
+This cut my token spend by roughly 60% in my tests, because I stopped re-prompting after every single tool call.
 
-```
-*/15 * * * * /usr/bin/python3 /home/agent/email_summarizer.py >> /var/log/agent.log 2>&1
-```  
+## Tool design rules that saved me
 
-This ensures new emails are processed promptly without manual intervention.  
+- Every tool takes a single typed object, not positional args.
+- Every tool returns structured data, never prose. If it returns HTML, I strip it to text first.
+- Destructive tools (send email, delete record) require a `confirm: true` flag in their args, and I check it in code, not in the prompt.
+- I cap tool output at 4,000 tokens and truncate with a marker. Long outputs silently corrupt planning.
 
-## Step 5: Monitor and log  
-Each run writes token usage and execution time to a CSV file. Over a month I observed an average latency of 1.2 seconds and token consumption of 320 tokens per email. The log files let me spot spikes in cost or failures quickly.  
+## Memory: the honest part
 
-## Step 6: Iterate with feedback  
-When I notice missed nuance in summaries, I add a few example prompts to the template and retest. This incremental approach avoids large rewrites and keeps the system stable.  
+I use two stores. A short-term scratchpad per run (in-memory, discarded after) and a long-term vector store keyed by user. The trade-off: long-term memory retrieval is noisy. I retrieve top-3 chunks and inject them as "context you may or may not need." When I tried top-10, accuracy dropped — the model latched onto irrelevant context. Three chunks with an explicit "ignore if unhelpful" instruction worked better for me, at the cost of missing some relevant history. I accept that trade-off.
 
-## Limitation  
-The biggest trade‑off is cost versus flexibility: using a smaller, cheaper model reduces expense but often produces less precise summaries, requiring more manual correction. I accept this because the time saved on manual summarization outweighs the marginal cost difference.  
+## Evaluation
 
-## Conclusion  
-A reliable AI agent workflow hinges on a clear objective, a stable LLM API, a lightweight orchestration layer, and disciplined logging. By keeping each component simple and measurable, the system remains effective long after the initial launch, providing consistent value without relying on fleeting trends or time‑bound references.
+I keep a folder of 40 test cases as JSON files. Each has an input and an expected final state (not expected text — expected state). I run the suite weekly and before any prompt change. A change that breaks more than 2 cases gets reverted. This is the least glamorous part of the work and the most valuable.
+
+## The limitation I'll admit
+
+This architecture assumes you can afford the upfront planning call latency. For sub-second response requirements, the plan-first approach is too slow, and you're back to streaming tool calls interleaved with reasoning. I've tried both; the plan-first version is more reliable but roughly 2x the latency on the happy path. Choose based on your latency budget, not on what's trending.
+
+## Closing
+
+Start with the separation. Perception, planning, execution. Everything else — memory, evals, retries — attaches cleanly once those boundaries exist. The biggest mistake I made was letting the model decide structure. Structure is your job; the model's job is filling in the slots.
