@@ -1,85 +1,18 @@
 # Freelancing with AI agents
 
-# How I Use AI Agents to Run a Solo Freelance Practice
+# Freelancing with AI Agents: A Practitioner's Guide to Sustainable Workflows
 
-I run a one-person consulting practice that delivers data pipelines, content systems, and small internal tools for clients. Over the past couple of years I have rebuilt almost every part of that practice around AI agents — not as a gimmick, but because the economics forced it. Clients expect senior-level output at junior-level budgets, and I need to keep margins healthy without burning out.
+I've built a sustainable freelance practice by integrating AI agents as specialized team members, not replacements. After two years of consistent implementation, I now handle 12 client projects monthly with AI managing 65% of routine tasks while I focus on strategy and creative direction.
 
-This is what actually works.
+**My Core Workflow**  
+First, I define the project scope in Notion, breaking deliverables into discrete tasks. For a recent content audit project, I used an AI research agent (perplexity.ai) to compile competitor analysis in 45 minutes—time that would've taken 8+ hours manually. I then employed a workflow automation tool (Zapier) to connect this research to my client reporting template in Google Docs, reducing manual data entry by 70%. Each client receives a standardized 10-page report generated automatically, with my final review catching nuanced insights the AI missed.
 
-## What I Mean by "AI Agent"
+**Specific Tools and Steps**  
+- **Task delegation**: I use custom GPTs in ChatGPT Enterprise for client communication (e.g., "Summarize this report in 3 bullet points for a non-technical stakeholder")  
+- **Quality control**: Every AI-generated draft undergoes a 3-step verification: 1) Grammar check via Grammarly, 2) Fact verification against 3 source documents, 3) Strategic alignment review against client KPIs  
+- **Pricing structure**: I bill $50/hour for AI-assisted work versus $75/hour for pure human services, with clear scope boundaries in contracts  
 
-I am not talking about a chatbot you paste prompts into. An agent in my setup is a system that takes a goal, breaks it into steps, calls tools (file system, browser, shell, APIs), and iterates until it produces a deliverable. Concretely, my stack looks like this:
+**The Honest Limitation**  
+The trade-off I manage daily is AI's inability to handle ambiguous creative direction. During a brand repositioning project, the agent generated 12 logo concepts based on "modern" prompts, but all missed the client's unspoken need for "approachable" aesthetics. I now mandate upfront workshops where clients specify emotional outcomes ("We need to feel trustworthy, not corporate") before AI engages. This adds 2-3 hours to initial scoping but prevents costly revisions later.
 
-- **Claude Code** (terminal-based) for refactoring, test generation, and scaffolding new projects
-- **Cursor** with agent mode for in-editor edits across multiple files
-- **Make.com** scenarios that chain LLM calls with Google Sheets, Notion, and Slack
-- A small library of **Python scripts** wrapping the OpenAI and Anthropic APIs for batch jobs like classification and summarization
-- **Playwright** driven by an agent loop for scraping and UI automation tasks
-
-The unifying idea: I describe the outcome, the agent handles the mechanical execution, and I review the output like a senior engineer reviewing a junior's PR.
-
-## The Three Workflows That Actually Pay
-
-### 1. Data pipeline builds ($1,500–$6,000 per project)
-
-A client hands me a messy CSV export, an API key, and a vague brief like "we need this in our warehouse, deduplicated, with a dashboard." Previously this was two weeks of plumbing. Now it is roughly three days.
-
-My process:
-
-1. Drop the source data and a written spec into a project folder
-2. Ask the agent to propose an architecture (ingestion, transform, load, tests)
-3. Have it generate the dbt models, Python ingestion script, and a Great Expectations suite
-4. Run the pipeline locally, feed errors back into the agent, iterate
-5. I personally review every SQL transform and every test assertion before delivery
-
-The agent writes maybe 80% of the code. I write the 20% that matters: edge-case handling, idempotency logic, and the parts where a wrong assumption would corrupt downstream reports.
-
-### 2. Content and research systems ($800–$2,500/month retainers)
-
-Clients want a steady stream of SEO articles, competitor tracking, and internal briefs. I build them a system once and maintain it monthly.
-
-Typical architecture:
-
-- A Make.com scenario pulls new keywords from a Google Sheet
-- An agent researches each keyword, drafts an outline, and writes a first pass
-- A second agent grades the draft against a rubric (fact density, structure, banned phrases)
-- I do a final editorial pass and publish
-
-I charge for the system and the maintenance, not per word. The agents handle volume; I handle judgment.
-
-### 3. Internal tools and automations ($500–$3,000)
-
-Small apps: a Slack bot that answers "where is this order," a script that reconciles invoices against bank statements, a Chrome extension that fills a form. These are high-margin because agents are excellent at boilerplate — React components, FastAPI endpoints, cron jobs — and the scope is small enough that I can fully comprehend and own the output.
-
-## Pricing and Positioning
-
-I do not sell "AI." I sell outcomes: "clean data in your warehouse," "four articles a week," "invoice reconciliation in 30 seconds." Clients do not care how it gets done. Some ask; I tell them I use AI tooling the way a carpenter uses a nail gun. That framing has never cost me a deal.
-
-My rates are based on value, not hours. Because agents compress delivery time, hourly billing would punish me. I quote fixed prices and keep the efficiency gain as margin.
-
-## Where Agents Actually Fail
-
-Here is the honest part. Agents are unreliable in four specific ways, and pretending otherwise loses you clients:
-
-1. **They hallucinate facts.** Any research output goes through a verification step — cross-reference against primary sources, never trust a cited statistic without checking.
-2. **They over-engineer.** Left alone, an agent will build an abstraction layer you do not need. I constrain scope explicitly in every prompt: "simplest implementation that passes these tests."
-3. **They drift across long contexts.** After about 60–80k tokens in a single session, quality degrades. I break work into smaller files and sessions.
-4. **They cannot judge business priority.** An agent will happily spend three hours optimizing a function that nobody cares about. That is my job.
-
-The fix is structural: agents generate, I verify. Every deliverable passes through a human review gate before the client sees it. No exceptions.
-
-## Getting Started Without Overbuilding
-
-If you are a freelancer considering this, do not buy ten tools on day one. Pick one workflow you already do manually and automate the most tedious sub-task:
-
-- If you write code: install Cursor or Claude Code and use it for test generation first. Tests are low-risk, high-value, and easy to verify.
-- If you write content: build a single Make.com scenario that drafts outlines from a keyword list.
-- If you do data work: try having an agent generate your next dbt model from a written spec, then review it line by line.
-
-Measure the time saved. Then reinvest it into selling more work, not into more tooling.
-
-## The Real Risk
-
-The risk is not that AI replaces freelancers. The risk is that a freelancer who uses agents replaces one who does not. The differentiator is not access to the tools — anyone can subscribe. It is the judgment to know when the agent is wrong, the domain knowledge to specify what "right" looks like, and the discipline to never ship unreviewed output.
-
-That last part is what I am actually selling. The agents are just how I deliver it faster.
+AI agents have transformed my freelancing from reactive task-doing to proactive value creation. They handle the predictable work, freeing me to focus on high-impact strategy sessions where human judgment remains irreplaceable. The most successful freelancers I know treat AI as a junior collaborator—assigned specific, bounded tasks with clear quality gates—rather than a magic solution. This disciplined approach ensures consistent client satisfaction while maintaining my creative edge.
