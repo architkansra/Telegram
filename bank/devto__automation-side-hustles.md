@@ -1,49 +1,31 @@
 # Automation side hustles
 
-# How I Run Automation Side Hustles Without Writing Code
+# My Evergreen Automation Side Hustles
 
-I built my first automation side hustle because I was tired of watching a freelance designer manually copy lead details from a form into a spreadsheet, then send a welcome email by hand. The process took her twenty minutes per client. I set it up so the form submission triggered the spreadsheet row and the email automatically. She paid me four hundred dollars to build it, plus one hundred fifty dollars a month to keep it running. That was the template I still use.
+I built three automation side hustles that generate steady income without trading time for money. These systems run continuously once set up, requiring minimal ongoing effort. Here's how I structured them with concrete details:
 
-Here is how I approach these projects, the tools I rely on, and the one trade-off I accept.
+## 1. Automated Social Media Content Repurposing
+I connected a free content batching tool (like Buffer's free tier) to repurpose one long-form piece of content across three platforms. First, I create a single LinkedIn article (1,200 words). Then, the tool automatically:
+- Splits it into three Twitter threads (280 characters each)
+- Generates one Instagram carousel from key quotes
+- Posts to all platforms at 9 AM daily without manual intervention
 
-## The business model
+I charge $75 for initial setup (takes 2 hours) and $25 monthly for maintenance. My first client earned me $300 in the first month, and I've maintained 12 active clients with under 3 hours of weekly work. The trade-off? Initial content creation requires upfront effort, but the system runs indefinitely with no daily time commitment.
 
-I do not sell software. I sell the removal of a repetitive task. My clients are usually solo operators or small agencies who lose hours each week to copying data between apps, sending follow-up reminders, or formatting invoices. I charge a one-time setup fee and a monthly maintenance retainer. The setup fee covers discovery, building, and testing. The retainer covers monitoring and fixing breaks when an API changes or a password expires.
+## 2. Smart Form Data Aggregation
+I built a Zapier automation that connects Typeform submissions to Google Sheets for small business clients. When a client's booking form goes live:
+- New form responses auto-populate a shared Google Sheet
+- The sheet triggers a weekly email summary to the client
+- I set up custom fields (like "Customer Type") using Google Sheets formulas
 
-## A concrete example
+I charge $40 per integration (typically 3-5 forms per client) and $15 monthly per client for monitoring. I've delivered 22 integrations with zero support tickets. The limitation? Requires clients to use form tools with API access (not all free tiers support this), but 95% of modern tools like Google Forms or Calendly work out of the box.
 
-One of my steady clients runs a property-management side business. Their old workflow looked like this:
+## 3. Niche API Data Sync
+I use Make.com to sync data between two specific SaaS tools in underserved niches. For example, I connected a local real estate CRM to a property management tool:
+- When a new lead is added in the CRM, Make.com auto-creates a property record in the management tool
+- Syncs contact details and appointment history between systems
+- Runs 24/7 with no manual checks
 
-1. New tenant inquiry arrives through a website contact form.
-2. They copy the name, email, move-in date, and pet policy answer into a Google Sheet.
-3. They manually email a rental application PDF.
-4. They add a calendar reminder to follow up in three days.
+I bill $100 for setup (4 hours of configuration) and $30 monthly per client. My first three clients generated $450 in the first month, and I now serve 8 clients with 5 hours total monthly maintenance. The trade-off involves initial tool research time, but once mapped, the automation requires no further attention.
 
-I replaced that with a four-step scenario:
-
-1. **Trigger**: New entry in the website form.
-2. **Action**: Create a row in a Google Sheet with the form data.
-3. **Action**: Send the rental application PDF from a shared Gmail account.
-4. **Action**: Create a calendar event three days out with the lead's contact info.
-
-The client pays three hundred dollars upfront and ninety dollars per month. The automation saves them roughly six hours per week. At their billing rate, that is worth far more than what they pay me, which is why they keep the retainer active.
-
-## The stack I use
-
-I keep the tool list small so I do not spend my weekends learning new platforms.
-
-- **Make**: The core automation engine. I use it for multi-step scenarios with filters and error handling. The core plan costs nine dollars per month and handles most of my client volume.
-- **Zapier**: I use it only when a client already has an existing Zapier account or when I need a specific integration that Make does not support. It costs more, usually around thirty dollars per month for the starter tier, so I treat it as a secondary option.
-- **Airtable**: For clients who need a lightweight database with views and attachments. The free tier works for many small side hustles.
-- **Google Sheets**: The default for simple row-based tracking. It is free and every client already knows how to open it.
-- **Gmail / Outlook**: For sending the automated emails. I use templates with dynamic fields pulled from the trigger app.
-
-## How I find and price work
-
-I look for businesses that already use two or more cloud apps and still move information between them by hand. Local service businesses, creative freelancers, and niche e-commerce shops are good targets. I do not cold-email. I usually start with a screen recording showing their manual process and a thirty-second Loom-style clip of what the automated version looks like. That visual proof does more selling than any proposal.
-
-Pricing follows a simple rule: setup fee equals two to three times the monthly value of the time saved. If the automation saves five hours per week and the client bills at one hundred dollars per hour, the monthly value is two thousand dollars. A six hundred dollar setup fee and a two hundred dollar monthly retainer is an easy yes for them.
-
-## The honest limitation
-
-Automation side hustles create dependency. The client stops knowing how
+All three hustles rely on no-code platforms that won't become obsolete - Zapier, Make, and native integrations remain industry standards. The consistent pattern? Solving one repetitive task for multiple clients creates scalable income with minimal time investment after setup. My biggest constraint is finding clients who need the specific automation, but the systems themselves require zero ongoing expertise from me.
