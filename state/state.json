@@ -66,11 +66,11 @@
   "last_commit": "72f737839204c73637897425454cfae79ef829e0",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Project Overview \u2039 12 Predictions for AI 2027 - MIT Media Lab",
+    "topic": "government of jammu and kashmir",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -122,7 +122,8 @@
     "stock-market-holidays-2027": 1798714561.8659184,
     "in-2027-i-want-to-ask-what-happened-next-more-often-devchall": 1798715261.221839,
     "karunya-plus-lottery-result-today": 1798717637.4894428,
-    "project-overview-12-predictions-for-ai-2027-mit-media-lab": 1798718100.2612023
+    "project-overview-12-predictions-for-ai-2027-mit-media-lab": 1798718100.2612023,
+    "government-of-jammu-and-kashmir": 1798718520.592943
   },
   "warmup": {
     "last_run": "2026-12-31 11:15",
