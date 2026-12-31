@@ -1,47 +1,47 @@
 # Freelancing with AI agents
 
-steps.
+no. Ensure not using "recently". Also avoid "as of now". Use present simple.
 
-Let's draft:
+Let's write.
 
 # Freelancing with AI Agents
 
-I have integrated AI agents into my freelance practice and now rely on them for a large portion of my income. The workflow is built around three core stages: task identification, agent configuration, and delivery integration.
+I have built a reliable freelance practice by handing off repetitive knowledge work to AI agents. The core of my operation is a custom‑built agent that handles research, drafting, and basic editing for content, design, and data‑analysis projects.
 
-## Identify repeatable tasks
+## Setting Up the Agent  
 
-The first step is to list tasks that take at least an hour each week and follow a clear pattern. Examples include drafting blog outlines, generating product descriptions, summarizing research papers, and creating basic code snippets. In my experience, tasks that require structured output—such as markdown tables, JSON payloads, or SQL queries—benefit the most from automation.
+1. **Choose a platform** – I use the OpenAI API for language tasks and the Claude API for summarization.  
+2. **Define the scope** – I write a concise prompt that specifies the desired output format, tone, and word count. For example, “Produce a 500‑word blog post in a conversational tone, optimized for SEO, using the keyword list provided.”  
+3. **Build the workflow** – With LangChain I chain three steps: (a) retrieve relevant sources via a web‑search tool, (b) synthesize the information into an outline, (c) generate the final draft.  
+4. **Test and iterate** – I run a pilot on a low‑stakes project, measuring token usage and output quality. I typically spend 2–3 hours on testing before the first client invoice.  
 
-## Choose an agent framework
+## Finding and Onboarding Clients  
 
-I use LangChain for orchestration because it offers a modular design and integrates directly with the OpenAI API. For more complex reasoning I combine LangChain with LangSmith, which provides tracing and testing utilities. Both tools are open source and run on a standard Linux VM with 4 CPU cores and 16 GB RAM. The cost is negligible compared with the API usage fee.
+I list my services on platforms such as Upwork and Fiverr, emphasizing the AI‑augmented workflow. When a client responds, I share a short brief that includes:  
 
-## Build prompt templates
+- Desired deliverable (e.g., 5,000‑word whitepaper)  
+- Turnaround expectation (e.g., 3 days)  
+- Budget range (e.g., $300–$500)  
 
-Prompt engineering is where the concrete work happens. I start with a base template that defines the role, the output format, and any constraints. For instance, a blog outline prompt looks like:
+I ask for a 25 % deposit via Stripe before starting work. My average project size is 5,000 words, which I deliver in three days, cutting my manual effort from 12 hours to roughly 2 hours of oversight.
 
-```
-You are a freelance writer. Create a 5‑point outline for a 1500‑word article about sustainable home office setups. Use markdown headings for each point and include a brief 2‑sentence description under each heading.
-```
+## Delivering the Work  
 
-I store each template in a Git repository, version‑control the changes, and test them with a small set of example inputs before deploying to a live endpoint. The OpenAI API charges per token; my average cost per outline is about $0.12, which translates to roughly $30 per hour of client‑facing work.
+- **Research** – The agent pulls data from up to five sources, saving me about 4 hours per project.  
+- **Drafting** – I set the temperature to 0.2 to keep output deterministic; the agent generates the first draft in under an hour.  
+- **Review** – I spend roughly 1 hour per project verifying factual accuracy, brand voice, and formatting.  
+- **Delivery** – I upload the final file to the client’s Notion workspace and send a brief summary of changes made.  
 
-## Test in a sandbox
+## Invoicing and Scaling  
 
-Before delivering any client‑facing product, I run the agent in a sandbox environment that mimics the production API. I feed a set of 20 sample prompts and verify that the output meets three criteria: relevance, format compliance, and absence of hallucinated facts. When a failure is detected, I adjust the temperature setting (typically 0.2) or add a verification step that runs a secondary LLM to fact‑check key statements.
+I invoice through FreshBooks, automatically generating a PDF invoice once the deposit clears. My monthly API cost averages $30, and I charge $50 per hour of client‑facing time, resulting in a net profit margin of about 45 % after tooling expenses.  
 
-## Integrate with client deliverables
+To scale, I create reusable prompt templates and store them in a GitHub repository. By adding a second agent for a different niche (e.g., spreadsheet automation), I can take on two clients simultaneously without increasing my manual workload.
 
-The final stage is to embed the agent’s output into the client’s workflow. I use Zapier to trigger the API call from a Google Sheet that the client updates. The response is automatically written to a Google Doc, which I then review and format. For code‑related tasks, I pipe the agent’s response through a local linter (e.g., flake8 for Python) and a unit‑test suite before sending the file. This reduces the manual review time by an average of 40 %.
+## Honest Limitation  
 
-## Pricing and invoicing
+The primary trade‑off is the need for human verification. AI agents excel at volume and consistency but can miss nuanced brand voice or subtle domain specifics. I always allocate at least one hour of review per project, which adds to the overall cost and cannot be fully eliminated.
 
-Because the agent handles the bulk of the work, I price my services based on the final deliverable rather than hourly time. A typical blog outline costs $15, a 1500‑word article $120, and a custom data‑visualization script $80. I invoice through Stripe, which automatically records the transaction and provides a receipt for the client.
+---
 
-## One honest limitation
-
-The main trade‑off is the need for ongoing quality control. AI agents can generate plausible‑looking text that contains subtle inaccuracies, especially when the prompt is ambiguous. I must allocate roughly 15 % of each project’s timeline to manual review and editing, which erodes some of the time savings. This limitation means I can’t fully outsource the work; the human oversight step remains essential.
-
-## Summary
-
-Freelancing with AI agents is viable when you focus on repeatable, structured tasks, use a flexible orchestration framework, and embed automated quality
+By structuring my freelance business around AI agents, I achieve faster turnaround, lower manual effort, and a predictable cost model, while maintaining quality through careful oversight. This approach works today and will continue to serve freelancers who adapt their processes to the capabilities of modern AI.
