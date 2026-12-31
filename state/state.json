@@ -83,14 +83,14 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "cavaliers vs clippers",
-    "until": 1798771300.9896202,
+    "until": 0,
     "started_by": "telegraph",
     "used_by": [
-      "telegraph"
+      "telegraph",
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "10-ai-predictions-for-2027-forbes": 1798663076.4774241,
     "india-vs-south-africa": 1798663841.1072009,
     "hacker-steals-google-s-powerful-ai-code-feds-search-for-atta": 1798664644.4515662,
     "ai-s-impact-on-jobs-is-becoming-clearer-wsj": 1798668715.8868625,
@@ -145,7 +145,8 @@
     "open-source-got-me-0-contributors-going-private-got-me-130-u": 1798745696.8336453,
     "ai-generated-document-errors-come-under-delhi-courts-scrutin": 1798747261.4604723,
     "every-new-democrat-in-the-house-has-campaign-money-from-peop": 1798749159.9823794,
-    "pakistani-drama-dar-e-nijaat": 1798749360.6120524
+    "pakistani-drama-dar-e-nijaat": 1798749360.6120524,
+    "cavaliers-vs-clippers": 1798749848.4167838
   },
   "warmup": {
     "last_run": "2026-12-31 20:41",
