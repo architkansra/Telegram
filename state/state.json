@@ -38,7 +38,7 @@
   "last_run": {
     "report": 1797733484.4035747,
     "social": 1798669320.827225,
-    "article": 1798658496.0798416,
+    "article": 1798678862.3483002,
     "devto": 1798673065.8113692,
     "bluesky": 1798673065.8113692,
     "hashnode": 1798666137.3620954,
@@ -63,7 +63,7 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798658496.4343302
   },
-  "last_commit": "f18fecd658eea69083f9d2f7490a283d43b24747",
+  "last_commit": "3343b278832c5b47d5e9e2fa33baab585f0b9781",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "RSS is the best social media network/platform/protocol, here's why",
@@ -223,8 +223,6 @@
       "537403ed0237d1b9"
     ],
     "article": [
-      "2c5f3eac063a7205",
-      "2a144690d96e4fa1",
       "f953858de95c25b1",
       "f84f151f59950b93",
       "c55218ef7d2b7a58",
@@ -242,7 +240,9 @@
       "a05e4de08ff73ca0",
       "f4678a01d66f440b",
       "8245dc36f84390c9",
-      "306f5bb08ae93e4d"
+      "306f5bb08ae93e4d",
+      "642e19798d848926",
+      "46c9c31ffe4bbf61"
     ],
     "social": [
       "6c521ef2ac985d63",
@@ -376,29 +376,21 @@
     "telegram_channel": []
   },
   "today": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "counts": {
-      "article": 4,
-      "social": 5,
-      "star_subscriptions": 1,
-      "teepublic": 1,
-      "stars_paid_media": 1,
-      "decepticon": 1
+      "article": 1
     },
     "posted": {
-      "article": 4
+      "article": 1
     },
     "failed": {},
-    "draft": {
-      "teepublic": 1
-    },
+    "draft": {},
     "last_link": {},
     "last_result_ts": {
-      "article": "2026-12-30T19:21:35Z",
-      "teepublic": "2026-12-30T04:03:45Z"
+      "article": "2026-12-31T01:01:01Z"
     }
   },
-  "heartbeat": 1798669259.3799906,
+  "heartbeat": 1798678746.6352425,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798508342.122836,

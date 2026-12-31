@@ -1,23 +1,3 @@
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-30T21:53:27Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T21:53:53Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-30T21:53:53Z"}
-{"type": "offline_brain_used", "id": "llama_cpp", "work": "llama_cpp", "detail": "saare online brains fail - agla offline layer ne bacha liya (zero quota)", "ts": "2026-12-30T21:55:32Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-30T21:55:32Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T21:57:00Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-30T21:57:00Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T21:58:03Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-30T21:58:03Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T21:59:26Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-30T21:59:26Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T21:59:44Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-30T21:59:44Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Think 2026 Was Chaotic for AI? Just Wait - Time Ma", "ts": "2026-12-30T21:59:48Z"}
-{"type": "offline_brain_used", "id": "llama_cpp", "work": "llama_cpp", "detail": "saare online brains fail - agla offline layer ne bacha liya (zero quota)", "ts": "2026-12-30T22:02:28Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T22:02:38Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-30T22:02:38Z"}
-{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: Think 2026 Was Chaotic for AI? Just Wait - Time Magazine) - post BLOCK", "ts": "2026-12-30T22:02:55Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Think 2026 Was Chaotic for AI? Just Wait - Time Ma", "ts": "2026-12-30T22:02:55Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Think 2026 Was Chaotic for AI? Just Wait - Time Ma", "ts": "2026-12-30T22:02:55Z"}
 {"type": "offline_brain_used", "id": "llama_cpp", "work": "llama_cpp", "detail": "saare online brains fail - agla offline layer ne bacha liya (zero quota)", "ts": "2026-12-30T22:05:33Z"}
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-30T22:05:33Z"}
 {"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T22:05:51Z"}
@@ -398,3 +378,23 @@
 {"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation merch quote", "ts": "2026-12-31T00:57:44Z"}
 {"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Earning motivation design", "ts": "2026-12-31T00:58:18Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 6/30, queue total 8, bank total 1", "ts": "2026-12-31T00:59:04Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 16 bade-budget", "ts": "2026-12-31T00:59:12Z"}
+{"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-31T00:59:17Z"}
+{"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-31T00:59:20Z"}
+{"type": "anything_api", "id": "instagram:getPosts", "work": "instagram:getPosts", "detail": "fail: HTTP 429", "ts": "2026-12-31T00:59:21Z"}
+{"type": "anything_api", "id": "instagram:getPosts", "work": "instagram:getPosts", "detail": "fail: not sent: instagram answered rate at 2026-12-31T00:59:21.831Z (HTTP 429), so nothing goes to it unti", "ts": "2026-12-31T00:59:25Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "28 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 0, 'manual': 18, 'twitch': 1, 'instagram': 2}, searches=1", "ts": "2026-12-31T00:59:30Z"}
+{"type": "ig_verify_ok", "id": "ig_poster", "work": "ig_poster", "detail": "@reelbazaar.clips verified", "ts": "2026-12-31T00:59:48Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-31T00:59:50Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-31T00:59:50Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-31T00:59:50Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-31T00:59:50Z"}
+{"type": "radar_source", "id": "news", "work": "news", "detail": "non-200 (503) - ye source is run me khali rahega", "ts": "2026-12-31T00:59:58Z"}
+{"type": "clip_team", "id": "council", "work": "council", "detail": "{'anyapi': '**Safe fallback plan (priority order)**  \\n\\n| # | Fallback tool | Why it’s safe / read‑only | What we’ll do with it |\\n|---|---------------|--------------------------|--------------------", "ts": "2026-12-31T01:00:23Z"}
+{"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; yt-dlp-troubleshooting https://skills.sh/franciscobm", "ts": "2026-12-31T01:00:23Z"}
+{"type": "clip_team", "id": "council", "work": "council", "detail": "{'anyapi': '**Safe fallback plan – priority order (no new skill installation, owner‑approval only when a skill must be used)**  \\n\\n| # | Fallback action | Why it is safe / read‑only | How to execute ", "ts": "2026-12-31T01:00:24Z"}
+{"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; yt-dlp-troubleshooting https://skills.sh/franciscobm", "ts": "2026-12-31T01:00:24Z"}
+{"type": "clip_team", "id": "council", "work": "council", "detail": "{'anyapi': '**Safe fallback plan (priority order)**  \\n\\n| # | Fallback skill / method | Why it’s safe (read‑only, no new install) | What we do with it |\\n|---|--------------------------|-------------", "ts": "2026-12-31T01:00:26Z"}
+{"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; yt-dlp-troubleshooting https://skills.sh/franciscobm", "ts": "2026-12-31T01:00:26Z"}
+{"type": "drafted", "id": "article", "work": "article", "detail": "Publish article: Shrooms.md – recreational drugs for your agent", "ts": "2026-12-31T01:01:00Z"}
+{"type": "message", "id": "261231-010101-96b3", "target": "6168543054", "title": "✅ Posted: Publish article: Shrooms.md – recreational drugs for your agent", "ok": true, "detail": "", "ts": "2026-12-31T01:01:02Z"}
