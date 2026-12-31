@@ -1,54 +1,84 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Building Powerful Systems Without Spending a Dime
+# Zero-Cost Automation: The Free Stack I Use to Eliminate Repetitive Work
 
-When I first stumbled across the concept of zero-cost automation, I thought it was just another marketing buzzword promising magic results. But after spending three months building automated workflows using nothing but free tools, I've realized it's genuinely one of the most powerful productivity hacks you can implement—no budget required.
+I used to pay for automation before I understood how much of it could be done with tools I already had open. The bill was not huge, but it was annoying: a monthly charge for moving data between apps that mostly involved copying rows, sending reminders, and filing attachments. I replaced the paid layer with a small stack of free tools, and the useful part is that I can still explain the whole system in one sitting.
 
-## What Zero-Cost Automation Actually Means
+This is not a claim that automation is free in every sense. It costs time, attention, and occasional debugging. The money cost can be zero if you stay inside free tiers and avoid paid add-ons.
 
-Zero-cost automation isn't about finding free versions of expensive software. It's about leveraging the free tiers, open-source tools, and built-in features that most people overlook. Think Zapier's limited free plan, GitHub Actions, Google Apps Script, or the automation capabilities baked into platforms you're already using.
+## The problem I was solving
 
-The key insight? Most major platforms offer some form of automation to keep you locked into their ecosystem. Email marketing tools, cloud storage services, even your phone's operating system—they all provide automation features to increase your dependency on their service.
+I run a small service business with a messy intake process. Leads arrive from a form, a contact email, and a couple of referral partners. Each one needs the same sequence:
 
-## My Core Toolkit
+1. Record the lead.
+2. Send a confirmation email.
+3. Create a task for follow-up.
+4. Move the lead into a simple pipeline.
+5. Send a reminder if no reply after a set number of days.
 
-I've settled on a specific combination of tools that covers 90% of automation needs:
+I was doing all five steps by hand. That is not difficult work, but it is interruptive work. It breaks focus, and it is easy to forget the reminder step when the day gets busy.
 
-**Zapier (Free Tier):** 100 tasks per month, 5 active Zaps. Perfect for simple trigger-action workflows.
-**GitHub Actions:** Unlimited workflows for public repositories, 2,000 minutes monthly for private repos.
-**Google Apps Script:** Tied to your Google account with generous quotas.
-**IFTTT:** 3 applets active at once, great for smart home and social media integrations.
-**Make (Free Tier):** 1,000 operations monthly, 100 MB data transfer.
+## My zero-cost stack
 
-## Real Workflows That Save Hours
+I use four pieces:
 
-Here's what I actually use daily:
+- **Google Forms** for intake
+- **Google Sheets** as the database
+- **Google Apps Script** for logic and email
+- **GitHub Actions** for scheduled checks that do not belong in a spreadsheet
 
-**Content Distribution Pipeline:** When I publish to Hashnode, Zapier automatically tweets the article, posts to LinkedIn, and adds metadata to my Notion content database. This single Zap replaces 20 minutes of manual posting.
+I also keep **Make** and **Zapier** in mind for cases where a native integration saves hours. Their free tiers are useful for experiments, but I do not build the core process on them because task limits and pricing changes can turn a free workflow into a paid one.
 
-**Email Management System:** Gmail filters sort incoming messages into categories, then Google Apps Script moves attachments to Google Drive folders and sends myself a weekly digest. I used to spend 2 hours weekly organizing emails—now it takes 5 minutes reviewing the digest.
+The rule I follow is simple: if the data already lives in Google Workspace, I automate it with Apps Script first. If the job needs a schedule, a webhook, or a longer-running process, I use GitHub Actions.
 
-**Data Collection Automation:** I created a simple web form that feeds into Google Sheets, which then triggers a Zapier workflow to categorize entries and send automated responses. This replaced a manual data entry process that ate up 3 hours weekly.
+## Example: automate lead follow-up
 
-**Social Media Queue:** Using Make, I connect my blog RSS feed to Buffer's API, automatically queuing new posts for optimal posting times across platforms.
+Here is the pattern I use for the lead sequence. It is boring, which is exactly why it works.
 
-## The One Limitation You Need to Know
+### 1. Capture the lead
 
-Here's the honest trade-off: free tiers have hard limits. Zapier's 100 tasks monthly means I have to be extremely selective about what I automate. Complex workflows often require paid plans, and some integrations simply aren't available without upgrading.
+The form writes directly to a sheet named `Leads`. The columns are:
 
-This forces discipline though—you can't automate everything, so you focus on high-impact, repetitive tasks that save the most time. It's actually made me more strategic about what I automate versus what I just accept doing manually.
+- `Timestamp`
+- `Name`
+- `Email`
+- `Service`
+- `Status`
+- `LastContacted`
+- `FollowUpDue`
 
-## Getting Started This Week
+I do not try to make this sheet pretty. It is a log. Pretty dashboards come later, and only if they earn their keep.
 
-Pick one repetitive task taking you 10+ minutes weekly. Check if your existing tools support it:
+### 2. Add the script
 
-1. Does your email provider have built-in automation?
-2. Can Google Sheets or Excel trigger actions?
-3. Does your content platform offer webhooks or RSS feeds?
-4. Are you already using Zapier, Make, or IFTTT?
+In the sheet, open **Extensions > Apps Script** and paste a function like this:
 
-Start with something simple—maybe auto-saving email attachments to cloud storage or automatically formatting blog post data. Once you see the time savings, you'll naturally want to expand.
+```javascript
+function sendInitialFollowUp() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Leads');
+  const rows = sheet.getDataRange().getValues();
+  const now = new Date();
 
-The most powerful automation systems I've built used less than $15 worth of free tool usage (that's what happens when you hit usage limits). The time saved? Easily 10+ hours weekly once everything was running smoothly.
+  for (let i = 1; i < rows.length; i++) {
+    const status = rows[i][4];
+    const email = rows[i][2];
+    const name = rows[i][1];
+    const lastContacted = rows[i][5];
 
-Zero-cost automation isn't sexy, but it's incredibly practical. It's about working smarter with what you already have access to, not spending more money on tools you might not need.
+    if (status === 'New' && !lastContacted) {
+      GmailApp.sendEmail(
+        email,
+        'Thanks for reaching out',
+        `Hi ${name},\n\nThanks for your message. I will review your request and reply within one business day.\n\nBest,\nYour Name`
+      );
+
+      sheet.getRange(i + 1, 6).setValue(now);
+      sheet.getRange(i + 1, 5).setValue('Contacted');
+    }
+  }
+}
+```
+
+This is not elegant. It loops through every row. For a few hundred leads, that is fine. For thousands, I would add a filter or process only rows changed since the last run.
+
+### 3
