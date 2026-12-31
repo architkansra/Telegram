@@ -1,19 +1,47 @@
 # AI workflows
 
-# Building a Reliable AI Workflow: A Practitioner's Guide
+# My AI Workflow for Reliable Content Generation
 
-I start by gathering data from public APIs and CSV exports, using **Scrapy** to pull roughly **50,000 records** in a single run. After the download, I load the files into a **pandas** DataFrame and keep only the rows where the target column is present, ending up with about **45,000 clean records**.
+In my practice I build an AI pipeline that turns raw ideas into polished articles without manual rewriting. The system runs on a workstation with an NVIDIA RTX 4090 GPU, 64 GB of RAM, and a 2 TB SSD. I store all components in a Git repository and containerize the environment with Docker to ensure reproducibility.
 
-Next, I clean the data: I drop rows with missing values, convert categorical columns to numeric codes with **category_encoders**, and scale continuous features using **StandardScaler**. This preprocessing step reduces the dataset size by roughly **10 %** while preserving most of the signal.
+**Step 1 – Data collection**  
+I run a Python script that pulls 500 KB of text per execution from a curated list of reference sites using the `requests` library. The script parses the HTML with `BeautifulSoup`, extracts the main article body, and saves the result as a JSON file. A typical run processes 200 files, yielding 100 MB of raw text.
 
-For feature engineering, I create interaction terms and lagged variables using **sklearn's ColumnTransformer**, resulting in a final feature set of **120 columns**. I then split the data with **StratifiedKFold**, keeping each fold balanced across classes.
+**Step 2 – Pre‑processing**  
+I load the JSON files into a pandas DataFrame and apply the following transformations:  
+- Remove HTML tags and boilerplate using a regex pattern.  
+- Tokenize sentences with the `nltk` Punkt tokenizer.  
+- Lemmatize words using `spaCy`’s English model.  
+The cleaned corpus contains roughly 95 % of the original word count and is saved as a single `cleaned_corpus.txt` file (≈85 MB).
 
-Model selection follows a quick benchmark: I train a **logistic regression** baseline (AUC = 0.81), a **random forest** (AUC = 0.84), and an **XGBoost** model (AUC = 0.87). The XGBoost model wins, so I lock it in for production.
+**Step 3 – Model selection and prompting**  
+I experiment with two models:  
+- OpenAI’s `gpt‑4o` accessed via the official API (cost ≈ $0.02 per 1 000 tokens).  
+- A locally hosted LLaMA 2 7B model run in a Docker container with a batch size of 8.  
 
-Training the XGBoost model on a single **NVIDIA RTX 3080** GPU takes about **30 minutes** for the full dataset. After training, I serialize the model with **joblib** and embed it in a **Docker** image that also contains the preprocessing pipeline.
+For each article I craft a prompt that includes:  
+1. A clear role description (“You are a professional journalist”).  
+2. Desired word count (target ≈ 800 words).  
+3. A list of key points to cover, derived from the cleaned corpus.  
 
-Deployment is straightforward: I push the Docker image to a private registry, then launch it on an **AWS EC2 t3.medium** instance. The service handles approximately **200 requests per second**, with an average prediction latency of **120 ms**.
+**Step 4 – Generation**  
+Using the OpenAI API, I send the prompt with a `max_tokens` limit of 3500, which yields an output of about 800 words in 1.2 seconds on average. The locally hosted model takes 4.5 seconds per article on the same hardware, but costs no API fees.
 
-Monitoring is built in with **Prometheus** for metrics and **Grafana** dashboards. I log prediction latency and error rates, and I run **Evidently AI** checks daily to detect data drift. If latency exceeds **200 ms** or drift is detected, an automated alert triggers a redeployment.
+**Step 5 – Post‑processing**  
+I run a script that:  
+- Checks readability with the `textstat` library; if the Flesch‑Kincaid grade exceeds 12, I adjust sentence length.  
+- Verifies citation placeholders are present; missing citations are auto‑filled from a reference database.  
+- Performs a final spell‑check using `language‑tool‑python`.  
 
-**Limitation and trade‑off:** The main trade‑off is reduced model interpretability; the XGBoost model delivers high accuracy but offers less transparent feature contributions, making it harder to explain predictions to non‑technical stakeholders.
+The final article is exported as a Markdown file and automatically pushed to a GitHub repository via a webhook, triggering a CI pipeline that validates formatting and publishes to the online platform.
+
+**Step 6 – Monitoring and iteration**  
+I monitor key metrics through a Grafana dashboard:  
+- Average generation time (target < 2 seconds).  
+- Cost per article (target < $0.05).  
+- Error rate after post‑processing (target < 1 %).  
+
+When a metric drifts, I adjust the prompt or switch between the API and the local model.
+
+**Limitation and trade‑off**  
+The main trade‑off is the balance between speed and cost: the API delivers the fastest results but adds per‑token expense, whereas the local model reduces cost but increases latency and requires more manual tuning of parameters. I mitigate this by
