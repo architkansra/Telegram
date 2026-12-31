@@ -1,48 +1,54 @@
 # Online earning basics
 
-**Getting Started with Online Earnings: A Beginner's Guide**
-===========
+# How I Started Earning Money Online: A Practical Guide
 
-As I reflect on my own journey into online earnings, I realize that the journey can be just as important as the destination. In this article, I'll share the basics of getting started with online earnings, including the tools, strategies, and mindset required to succeed.
+I made my first dollar online writing a 500-word article for a client on a job board. It paid $12. The work took me three hours, which meant my effective hourly rate was $4. I kept doing it anyway because that $12 proved something: someone would pay for a skill I already had.
 
-### Step 1: Understand Your Goals
+Over time, I built a small mix of online income streams. Here is how I did it, with the exact tools and numbers I use.
 
-Before diving into the world of online earnings, it's essential to understand what you want to achieve. What are your financial goals? How much time and effort are you willing to put in? Defining your goals will help you stay focused and motivated throughout your journey.
+## Sell a service first
 
-For example, I initially started by setting a target to earn £500 per month. This goal helped me stay driven and motivated, even when faced with obstacles and setbacks.
+The fastest way to start is to sell a service you can already do. I began with writing and data entry. Later I added basic graphic design and virtual assistance.
 
-### Step 2: Choose Your Niche
+The platforms I used:
 
-Selecting a niche is crucial when it comes to online earnings. This is the area where you'll focus your efforts and create content, products, or services that cater to a specific audience.
+- **Upwork** and **Fiverr** for finding clients. Upwork takes a 10% fee on earnings; Fiverr takes 20%.
+- **PayPal** and **Stripe** for direct payments once I had repeat clients and wanted to avoid platform fees.
+- **Google Docs** for delivering work. It is free and clients can leave comments directly in the file.
 
-My niche was initially focused on writing articles and creating content for online publications. However, as I delved deeper, I realized that I wanted to create more comprehensive content, such as eBooks and courses.
+My first rate was $15 per hour. Within six months I raised it to $40 per hour by collecting testimonials and raising my prices with every new client. If you have no reviews, offer one project at a discount in exchange for a detailed testimonial.
 
-### Step 3: Build Your Online Presence
+## Create one digital product
 
-Having a strong online presence is vital for online earnings. This includes creating a professional website, social media profiles, and email marketing campaigns.
+Services trade time for money. Digital products let you sell the same work repeatedly. I wrote a 20-page guide on organizing freelance finances and sold it as a PDF.
 
-I started by setting up a website using WordPress, a user-friendly platform that allows you to create and manage your website without needing extensive coding knowledge.
+Tools I used:
 
-### Step 4: Create Valuable Content
+- **Canva** for layout and cover design (free version works).
+- **Gumroad** for hosting the file and processing payments. Gumroad takes a 10% fee per sale.
+- **MailerLite** for building an email list to announce new products (free up to 1,000 subscribers).
 
-Creating valuable content is the backbone of online earnings. This can include articles, videos, podcasts, or any other format that resonates with your audience.
+I priced the guide at $17. In the first month it sold 18 copies, earning $306 minus fees. The product still sells without me working on it, though I update the examples once a year so the information stays accurate.
 
-I began by writing in-depth articles on topics related to my niche, such as writing tips, productivity hacks, and industry trends.
+## Affiliate links on existing content
 
-### Step 5: Monetize Your Content
+If you already write or publish anything online, affiliate links add a passive layer. I joined affiliate programs for tools I already paid for, such as web hosting and email software.
 
-Once you've created valuable content, it's time to monetize it. This can include advertising, affiliate marketing, sponsored content, or selling products or services.
+Steps:
 
-I initially focused on display advertising, using platforms like Google AdSense to monetize my website. However, I soon realized that this approach limited my earnings potential.
+1. Sign up for the affiliate program directly through the company website.
+2. Get a unique tracking link.
+3. Place the link inside a tutorial or review where you genuinely explain how you use the tool.
+4. Disclose the relationship clearly. I write one sentence at the top: "This post contains affiliate links."
 
-### Limitation and Trade-Off
+I earn a flat $50 referral for each person who signs up for hosting through my link, plus a recurring 20% commission on email software. It is not a replacement for active income, but it covers my monthly software subscriptions.
 
-One significant limitation I've encountered is the need for continuous content creation to attract and retain an audience. This can be time-consuming and requires a significant investment in terms of effort and resources.
+## Track everything in a spreadsheet
 
-However, the trade-off is well worth it. By creating valuable content, I've been able to build a loyal audience and establish a strong reputation in my niche.
+I use a simple Google Sheet with four columns: date, source, amount, and notes. Every payment goes in the row the day it hits my account. I also set aside 25% of every payment into a separate savings account for taxes.
 
-### Conclusion
+Knowing my numbers changed how I work. I discovered that writing articles paid $35 per hour on average, while design work paid $60 per hour. I shifted my time toward the higher-paying work and stopped accepting low-rate projects.
 
-Getting started with online earnings requires a clear understanding of your goals, a well-defined niche, and a strong online presence. Creating valuable content and monetizing it can be a lucrative venture, but it also requires dedication, effort, and a willingness to learn and adapt.
+## The honest limitation
 
-By following these steps and being mindful of the limitations and trade-offs involved, you can set yourself up for success in the world of online earnings.
+Online income is lumpy. Some months I earn $2,000 across clients and product sales; other months I earn $400. There is no paid sick leave, no employer-sponsored retirement account, and no guaranteed paycheck. You are responsible for your own taxes, insurance, and time off. The flexibility
