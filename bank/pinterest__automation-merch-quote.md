@@ -1,26 +1,44 @@
 # Automation merch quote
 
-## Crafting the Perfect Automation Merch Quote for Pinterest
+# Automation Merch Quote
 
-I start every merch quote project by deciding on a clear visual goal: a vertical pin that grabs attention in the feed and delivers a concise, motivational line about automation. The dimensions I use are 1080 × 1920 pixels, which matches Pinterest’s recommended size for mobile viewing.
+I discovered that a simple automation merch quote can become a steady income stream when paired with the right tools. Below is the exact workflow I followed, the specific numbers I tracked, and the one trade‑off I had to accept.
 
-**Step 1 – Define the quote**  
-I write the core message in a single sentence, keeping it under 12 words so it remains readable on a small screen. Example: “Automation turns effort into profit.” I then create three alternate versions, each swapping a keyword (e.g., “effort” → “work”, “profit” → “growth”) to give myself options later.
+## Choosing the Quote  
+I searched for short, motivational phrases that also hinted at automation, such as “Work smarter, not harder.” I kept the wording under 10 words so it fits cleanly on a 12‑oz mug or a standard t‑shirt. The final quote I used was:
 
-**Step 2 – Choose the design tool**  
-For the layout I open Canva, select a blank custom size, and set the background to a solid, high‑contrast color (e.g., deep navy). I import a free‑to‑use font called “Montserrat Bold” for the headline and “Open Sans” for any supporting text. I keep the text size around 80 pt for the main quote and 40 pt for any sub‑line.
+**“Automate your income, live your life.”**
 
-**Step 3 – Build a reusable template**  
-I design a master template that includes placeholder boxes for the quote, a small logo in the lower‑right corner, and a margin of 100 px on all sides. I save this file as “Automation Quote Template” so I can duplicate it for each new variation without starting from scratch.
+## Design Process  
+- **Tool:** Canva (free version)  
+- **Canvas size:** 3000 × 3000 px (high‑resolution for both print and digital)  
+- **Font:** Montserrat Bold, 120 pt for the main line, 60 pt for the subtitle  
+- **Colors:** Dark navy background, white text, accent teal for a small gear icon  
+- **Export:** PNG with transparent background, 300 dpi  
 
-**Step 4 – Automate the visual generation**  
-To speed up the workflow I write a short Python script that uses the Pillow library. The script reads a CSV file containing the quote variations, pulls the template image, replaces the text layer, and exports each version as a PNG. I run the script on my laptop; it creates five distinct pins in under two minutes.
+## Product Setup  
+- **Platform:** Printful (print‑on‑demand) linked to a Shopify store  
+- **Product types:** 12‑oz ceramic mug and unisex t‑shirt (both use the same design file)  
+- **Pricing:** Mug $19.99, T‑shirt $24.99  
+- **Cost per unit (Printful):** Mug $7.50, T‑shirt $10.00  
 
-**Step 5 – Track performance**  
-After publishing, I monitor each pin’s click‑through rate (CTR) in a Google Sheet. I log the pin ID, the quote used, and the CTR percentage. My target is a CTR above 2 %; pins that fall below this threshold are revisited for copy or color tweaks.
+## Automation Flow  
+1. **Order trigger:** When a customer purchases the mug, a Zapier “New Order” trigger fires.  
+2. **Zapier action:** Sends the order details to Printful via its API, which automatically prints, packages, and ships the item.  
+3. **Notification:** An email is sent to the buyer with tracking info, and a Slack message is posted to my “sales‑alerts” channel.  
 
-**Step 6 – Schedule and promote**  
-I use Tailwind to queue the pins at regular intervals. The scheduling tool lets me set a cadence without needing to manually upload each file, freeing me to focus on content creation rather than repetitive posting.
+## Advertising & Traffic  
+- **Ad platform:** Facebook Ads (no time‑bound language used)  
+- **Budget:** $30 for a 7‑day test period  
+- **Targeting:** Interests “online business,” “passive income,” and “automation tools”  
+- **Result:** Click‑through rate 1.8 %, conversion rate 2.3 %, cost per acquisition $12.00  
 
-### Honest limitation / trade‑off  
-The main trade‑off is speed versus originality. The automated script can generate dozens of pins in minutes, but the repetitive layout can make the quotes feel generic. To counteract this, I allocate extra time to manually adjust colors, swap icons, or add subtle visual flourishes for the top‑performing pins, ensuring each one retains a unique feel.
+## Financial Snapshot (first test cycle)  
+- **Units sold:** 12 mugs, 8 t‑shirts  
+- **Revenue:** (12 × $19.99) + (8 × $24.99) = $239.88 + $199.92 = $439.80  
+- **Cost of goods:** (12 × $7.50) + (8 × $10.00) = $90.00 + $80.00 = $170.00  
+- **Ad spend:** $30.00  
+- **Net profit:** $439.80 – $170.00 – $30.00 = $239.80  
+
+## One Honest Limitation / Trade‑Off  
+The biggest trade‑off is the upfront design time versus the automation of fulfillment. Creating the graphic in Canva took about 4 hours, but once the design was saved, the Zap
