@@ -1,17 +1,26 @@
 # Automation merch quote
 
-## Crafting an Automation Merch Quote for Pinterest
+# Crafting an Evergreen Automation Merch Quote Pin for Pinterest
 
-I begin by defining the core message. For an automation‑focused merch line, a concise statement like “Automation fuels growth” works well because it is short, memorable, and ties directly to the product theme. I keep the wording under ten words to ensure readability on a square pin.
+I start by opening a design tool and setting a vertical canvas sized at **1000 × 1500 px**, the ratio Pinterest favors for pins. This dimension ensures the image displays cleanly on both desktop and mobile feeds without cropping.
 
-Next, I set up the canvas. In Canva I choose a custom dimension of 1080 × 1080 px, which matches the standard Pinterest pin size. I select a background color of #0A0A0A, a deep charcoal that provides strong contrast for light text. I then add a subtle drop shadow using the “Shadow” effect set to 5 px blur and 30 % opacity, which gives the text a slight lift without overwhelming the design.
+**Step 1 – Background**  
+I choose a light neutral background (#F5F5F5) that provides contrast while keeping the focus on the text. A subtle linear gradient from top‑left to bottom‑right (opacity 10 %) adds depth without distracting from the message.
 
-Font choice follows. I use a bold sans‑serif typeface such as Montserrat ExtraBold, set at 60 pt for the main line and 36 pt for any secondary tagline. The letter spacing is adjusted to 2 px to improve legibility at smaller sizes. To test readability, I duplicate the layer, reduce the size to 25 % and view it on a phone screen; the text remains crisp and clear.
+**Step 2 – Typography**  
+For the quote I select **Montserrat Bold** at **48 pt**. The font size translates to roughly 64 px on a typical screen, guaranteeing readability on small mobile screens. I set the text color to a deep navy (#2C3E50) and apply a line‑height of **1.2** to give the words breathing room.
 
-Color accents are added next. I pick a highlight hue of #FF6F61, a warm coral, and apply it to the word “fuels” using a gradient overlay that transitions from transparent to 100 % opacity over the letters. This single pop of color draws the eye without breaking the minimalist aesthetic.
+**Step 3 – Layout**  
+I center the quote horizontally and place it about one‑third from the top of the canvas. To maintain visual balance, I add a thin horizontal rule (2 px, #DDDDDD) beneath the text, which separates the quote from any future call‑to‑action elements.
 
-Export steps are straightforward. I click “Download,” select PNG format, and enable the “Transparent background” option so the pin can be placed over any Pinterest board background. The final file size stays under 500 KB, ensuring fast loading on the platform.
+**Step 4 – Visual Accent**  
+A small icon of a gear (stroke width 1 px, color #2C3E50) is placed to the left of the quote, reinforcing the automation theme. I keep the icon size at **60 × 60 px** so it remains noticeable but does not dominate the composition.
 
-**One honest limitation** is that a very short quote limits the amount of storytelling you can embed in the design; you must rely on the visual hierarchy and color contrast to convey the full message, which can feel restrictive if you want to include additional details.
+**Step 5 – Export Settings**  
+After finalizing the layout, I export the file as a **PNG** with a **2×** scale (2000 × 3000 px) to preserve sharpness on high‑resolution displays. The resulting file size stays under **2 MB**, which meets Pinterest’s upload limits while retaining quality.
 
-Overall, the process balances concrete tools, precise numbers, and a clear trade‑off, delivering a ready‑to‑publish Pinterest pin that remains effective regardless of when it is viewed.
+**Step 6 – Upload & Tagging**  
+I upload the pin to Pinterest, attaching a description that includes the phrase “automation merch quote” and relevant keywords such as “online earnings,” “digital product,” and “passive income.” The pin is saved to a board dedicated to “Automation Income Strategies,” ensuring it appears in niche searches.
+
+**Limitation / Trade‑off**  
+The vertical 2:3 format limits the amount of text I can fit while preserving legibility; squeezing more copy onto the same canvas would require a smaller font size, which compromises readability on mobile devices. Balancing concise copy with visual impact is the key trade‑off in this workflow.
