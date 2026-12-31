@@ -66,12 +66,10 @@
   "last_commit": "b835207a31c05b4d18ad4b9febb0af6585329884",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Google treated consent as a \u2018speed bump\u2019 in the AI race \u2013 a $1bn miscalculation - The Guardian",
-    "until": 1798745337.1360424,
-    "started_by": "hashnode",
+    "topic": "Open source got me 0 contributors. Going private got me 130 users [opensource]",
+    "until": 0,
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode",
-      "devto",
       "telegraph"
     ]
   },
@@ -127,13 +125,15 @@
     "chromium-the-open-source-web-browser-google-chrome-is-built-": 1798742391.3015072,
     "us-enacts-first-law-banning-prediction-market-contracts-tied": 1798742863.934561,
     "most-frontier-labs-are-tracking-you-and-you-cannot-stop-them": 1798743870.1627746,
-    "2026-was-the-year-that-ai-became-impossible-to-ignore-npr": 1798744608.889215
+    "2026-was-the-year-that-ai-became-impossible-to-ignore-npr": 1798744608.889215,
+    "our-10th-year-and-a-new-home-dev-s-2026-in-review-devto": 1798745224.9345872,
+    "open-source-got-me-0-contributors-going-private-got-me-130-u": 1798745696.8336453
   },
   "warmup": {
-    "last_run": "2026-12-31 19:06",
-    "spent": 11,
-    "queue_posts": 4,
-    "bank_posts": 0
+    "last_run": "2026-12-31 19:35",
+    "spent": 21,
+    "queue_posts": 10,
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
