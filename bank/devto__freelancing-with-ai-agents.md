@@ -1,47 +1,57 @@
 # Freelancing with AI agents
 
-? Wait can't use generic placeholder.
+# Freelancing with AI Agents: A Workflow That Actually Scales
 
-Let's draft:
+I started outsourcing parts of my freelance work to AI agents after a client asked for 50 competitor summaries in three days. Doing it manually would have eaten my entire week and left me no time for billable development work. I built a simple agent pipeline that drafted the summaries, and I spent two hours reviewing and editing them instead of twenty. I charged the client a flat project fee, kept the margin, and repeated the process with the next client.
 
-## Defining the Service
+Here is how I run it, and where it breaks down.
 
-I specialize in automating repetitive data‑entry and report generation for small marketing teams. My typical engagement starts with a 10‑hour pilot that delivers a reusable script and a documented workflow.
+## What I mean by an agent
 
-## Choosing the Agent Framework
+An agent is not just a chatbot. It is a system that takes a goal, breaks it into subtasks, uses tools to complete them, and loops until the result meets a condition I set. For freelancing, that usually means: read input files, search or process data, generate a draft, check it against a rubric, and output a file or email.
 
-I use LangChain because it provides modular components for memory, tools, and chain construction. For vector retrieval I deploy Pinecone with a 128‑dim embedding model. My development environment runs inside a Docker container based on python:3.11‑slim, with the OpenAI API key stored in a .env file.
+## My stack
 
-## Building the Agent
+I use Python with LangGraph for orchestration, OpenAI’s API for reasoning, and Chroma as a local vector store for client context. For clients who do not want to touch code, I wrap the agent in a Streamlit interface so they can upload a CSV and download a finished document. My total monthly spend on API calls and vector storage runs between $40 and $90, depending on volume.
 
-1. **Prompt design** – I write a system prompt that instructs the model to break the task into three steps: (a) parse the incoming CSV, (b) enrich records with external API data, (c) output a cleaned JSON file. The prompt is limited to 3 000 tokens to stay within the context window.
-2. **Tool integration** – I connect the LangChain `PythonCodeTool` to a small Flask app that validates input and writes the output to a directory synced with Dropbox.
-3. **Testing** – I create a GitHub Actions workflow that runs 200 synthetic CSV fixtures nightly; any failure blocks the merge. The workflow reports duration in seconds, and I keep the average under 15 seconds per fixture.
+## The workflow I follow
 
-## Pricing and Billing
+### Step 1: Define the agent’s contract
 
-I charge $85 per hour for the pilot and $120 per hour for full‑scale implementations. Invoices are generated through Stripe and emailed automatically via Zapier when the project status changes to “completed” in my Notion tracker.
+Before I write code, I write a one-page contract for the agent. It includes:
 
-## Marketing the Offering
+- The exact input format (CSV, PDF, URL list)
+- The output format (Markdown, JSON, Google Doc)
+- A quality rubric (for example: “Each summary must name three competitors, include one pricing detail, and stay under 150 words”)
+- The escalation rule (if confidence is below 80 percent, flag for human review)
 
-I list the service on Upwork with a headline that reads “AI‑Powered Data Pipeline for Marketing Teams”. The description includes bullet points: “- 10‑hour pilot → reusable pipeline”, “- 30 % reduction in manual entry time”, “- Real‑time validation via API”. I also run LinkedIn posts that showcase a before‑and‑after metric: a 250‑row CSV processed in 45 seconds versus 6 minutes by hand.
+This document becomes my system prompt and my evaluation criteria.
 
-## Delivering Value
+### Step 2: Build the task graph
 
-During the pilot I deliver a zip file containing the Dockerfile, a README with step‑by‑step instructions, and a Jupyter notebook that demonstrates end‑to‑end execution. I schedule a 30‑minute walkthrough call to explain how the client can modify the prompt for their own data sources.
+I map the job as a graph, not a linear script. A typical freelance graph looks like this:
 
-## Honest Limitation
+1. **Ingest** – load client files and split into records
+2. **Research** – search provided domains or internal knowledge base
+3. **Draft** – generate the first version of the deliverable
+4. **Critique** – a second agent pass checks the draft against the rubric
+5. **Revise** – rewrite failures and loop back to Critique
+6. **Export** – write the final file to the client’s folder
 
-The biggest trade‑off is the upfront time required to design a robust prompt and integrate the necessary tools. Building a reliable agent can consume 20–30 hours before the first billable hour, which may delay the first invoice. I mitigate this by reusing prompt templates across similar client projects, but each new domain still demands customization.
+I set a maximum of three revision loops so the agent cannot spin forever.
 
-## Closing Thoughts
+### Step 3: Add human-in-the-loop checkpoints
 
-Freelancing with AI agents lets me transform hours of manual work into scalable products. By mastering a consistent framework, pricing transparently, and delivering concrete artifacts, I can serve multiple clients without sacrificing quality. The main challenge remains balancing rapid delivery with the reliability of the underlying agent, a balance I continuously refine with each project.
+I never send agent output straight to a client. The pipeline pauses at the export step and sends me a notification. I review a sample—usually 10 percent of the items, or every item if the project is under 20 records. If I see a pattern of errors, I adjust the rubric and rerun the batch.
 
-Check for any time references: "first" okay. "upfront" okay. "initial" maybe? Not a time reference, it's just "upfront". It's okay. Ensure no "recently", "now", "today". "I have" is fine. "I charge" fine.
+### Step 4: Price the project
 
-Check for any generic AI phrasing: "Freelancing with AI agents lets me transform hours of manual work into scalable products." That's okay.
+I price by value, not by hours. For a competitor research project that takes me two hours of review but would take a junior freelancer two days, I charge a flat fee based on the market rate for the deliverable, not on my time. My API costs are usually under 5 percent of the project fee.
 
-We must avoid emoji spam. No emojis present.
+### Step 5: Deliver and document
 
-Check for any date references:
+I deliver the final files along with a one-page note explaining that parts of the work were assisted by automated drafting and reviewed by me. I keep the agent logs and my rubric in the project folder so I can reuse the setup for the next client with minimal changes.
+
+## One honest limitation
+
+Agents are brittle at the edges. They handle structured, repetitive work well

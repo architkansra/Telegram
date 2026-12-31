@@ -67,14 +67,14 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "karunya plus lottery result today",
-    "until": 1798737305.5912893,
+    "until": 0,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode"
+      "hashnode",
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "exclusive-india-asks-banks-to-simulate-cyberattacks-as-ai-po": 1798629019.4395885,
     "the-year-of-a-i-acceleration-the-new-yorker": 1798632762.4845352,
     "microsoft-ai-ceo-mustafa-suleyman-shares-15-predictions-for-": 1798633496.1194193,
     "claude-opus-5-6-silently-sabotaged-project-over-its-own-ethi": 1798633901.4136572,
@@ -121,7 +121,8 @@
     "ai-and-jobs-in-2027-what-microsoft-openai-and-nvidia-chiefs-": 1798713722.0420747,
     "cryptographic-algorithm-transitions": 1798714116.5816305,
     "stock-market-holidays-2027": 1798714561.8659184,
-    "in-2027-i-want-to-ask-what-happened-next-more-often-devchall": 1798715261.221839
+    "in-2027-i-want-to-ask-what-happened-next-more-often-devchall": 1798715261.221839,
+    "karunya-plus-lottery-result-today": 1798717637.4894428
   },
   "warmup": {
     "last_run": "2026-12-31 11:15",
