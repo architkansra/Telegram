@@ -1491,3 +1491,5 @@
 {"video_id": "qATbf5-D8bU", "reason": "//github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "source": "youtube", "ts": "2026-12-31T19:59:10.783048+00:00"}
 {"video_id": "nYle4s5inNA", "reason": "//github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "source": "youtube", "ts": "2026-12-31T19:59:13.731609+00:00"}
 {"video_id": "Lh3TokLzzmw", "reason": "//github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "source": "youtube", "ts": "2026-12-31T19:59:15.130502+00:00"}
+{"video_id": "Ab_bbDEjlDc", "reason": "p/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U\n", "source": "youtube", "ts": "2026-12-31T20:21:48.306523+00:00"}
+{"video_id": "nYle4s5inNA", "reason": "p/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U\n", "source": "youtube", "ts": "2026-12-31T20:22:30.541586+00:00"}
