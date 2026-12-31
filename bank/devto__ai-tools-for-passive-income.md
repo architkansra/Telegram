@@ -1,40 +1,19 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income
+# AI Tools for Passive Income: A Practitioner’s Reality Check
 
-I have built a system that uses a handful of AI services to generate revenue without daily manual work. Below is the exact stack I use, the steps I followed, and the numbers that show how the passive stream works.
+I stopped looking at AI as a money printer and started treating it as a cheap junior operator: fast at drafts, layouts, research summaries, and repetitive production, but still dependent on my taste, niche judgment, and distribution. That shift matters, because almost every “AI passive income” pitch hides the same fact: creation got cheaper, but attention did not.
 
-## 1. Content generation with OpenAI GPT‑4
+This piece is about realistic asset income: digital products, content, templates, and small software-like offers that can keep selling after the build work is done. It is not financial advice, and no tool listed here guarantees revenue.
 
-- **Tool**: OpenAI API (gpt‑4o‑mini model)  
-- **Cost**: $0.002 per 1 000 tokens (≈ $0.02 per 10 000 tokens)  
-- **Workflow**: I feed a prompt template into a Python script that calls the API, receives a 500‑word article, and stores the result in a Google Sheet via the Sheets API.  
-- **Volume**: The script runs 10 times per day, producing roughly 5 000 words each cycle.  
-- **Revenue**: Each article is published on a niche blog that earns $0.05 per 1 000 page‑views through display ads. With an average of 2 000 page‑views per article, I make about $100 per day, which translates to roughly $3 000 per month after the API fee.
+## The uncomfortable truth first
 
-## 2. Image creation with Stable Diffusion
+AI can help you produce more. It cannot, by itself, make strangers trust you, find your offer, or decide it is worth paying for. The honest trade-off: the more automated the output, the easier it is to produce something generic; the more human and specific you make it, the more effort stays on your side.
 
-- **Tool**: Stable Diffusion API (via Replicate)  
-- **Cost**: $0.025 per 1 000 tokens (≈ $0.05 per image)  
-- **Workflow**: The same Python script calls the image endpoint after the text is generated, saving a 1024×1024 picture to an S3 bucket.  
-- **Volume**: One image per article, 10 images daily.  
-- **Revenue**: The pictures are used in blog posts and in a print‑on‑demand store (Redbubble). Average earnings per image are $0.30, adding $3 per day, or about $90 per month.
+My workable rule is simple: use AI for the 70% that is mechanical, then spend the saved effort on the 30% that creates value — positioning, examples, packaging, proof, and distribution.
 
-## 3. Affiliate linking with a lightweight CMS
+## A practical stack that actually works
 
-- **Tool**: WordPress.com (free tier) with the “Auto‑Posts” plugin.  
-- **Setup**: I connect the Google Sheet to the WordPress REST API; the plugin automatically creates a post, inserts the article, adds the generated image, and appends three affiliate links (Amazon, ShareASale, and a niche product network).  
-- **Affiliate rate**: Typical commissions range from 4 % to 8 % of sales. With an average order value of $50 and a conversion rate of 0.5 % per article, I earn roughly $1 per article, or $30 per day, which is $900 per month.
+For most solo builders, this stack covers the majority of useful AI-assisted products:
 
-## 4. Automated traffic generation with Zapier
-
-- **Tool**: Zapier (Free plan) connects the WordPress post to a Twitter bot and a Reddit cross‑post bot.  
-- **Workflow**: When a new post is published, Zapier triggers a tweet with a short teaser and a link, and a Reddit comment that points to the article.  
-- **Volume**: 5 tweets and 2 Reddit posts per article.  
-- **Traffic impact**: These automated posts drive an additional 500 page‑views per article, contributing $25 per day, or $750 per month.
-
-## 5. Monetization via display ads
-
-- **Tool**: Google AdSense (auto‑ads)  
-- **Placement**: The plugin inserts a 300×250 ad unit at the top of each article.  
-- **Earnings**: $0.10 per 1 00
+- **Drafting and structure:** ChatGPT or Claude for outlines, rewriting, idea expansion, FAQ
