@@ -1,38 +1,44 @@
 # Automation side hustles
 
-# Automating a Side Hustle: A Practical Guide
+# Automation Side Hustles: What Actually Works When You're Not a Full-Time Developer
 
-I started my automation side hustle after realizing that repetitive tasks were stealing hours from my day. By turning those tasks into self‑running workflows, I now earn a steady supplemental income without lifting a finger for the daily grind.
+The first automation I sold was a Python script that pulled new leads from a website contact form, added them to a Google Sheet, and posted a message to a Slack channel. I charged $150. It took me four hours to build and test. That single project taught me something I still use: most small business owners don't want to learn automation. They want the repetitive part of their job to disappear.
 
-## 1. Spot the Repetitive Task  
-The first step is to list every chore you do more than once a week. In my case, I manually copied new product listings from a supplier’s CSV file into a Google Sheet and then posted each item to a Facebook group. That manual loop took about an hour each day.
+Here is how I built a side hustle around that idea, the tools I use, and where it falls short.
 
-## 2. Choose the Right Tool  
-I evaluated three options before settling on **Zapier** because it required no code and integrated directly with the supplier’s API, Google Sheets, and Facebook. Alternatives such as **Make** (formerly Integromat) and a **Python script** using the `requests` library were viable, but Zapier’s visual editor let me see the entire flow at a glance.
+## The services I actually sell
 
-## 3. Build the Workflow  
-- **Trigger**: New CSV row added to a specific Google Sheet folder.  
-- **Action 1**: Zapier parses the row, extracts the product title, price, and image URL.  
-- **Action 2**: It creates a new post in a Facebook group using the group’s API token.  
-- **Action 3**: A Slack notification is sent to me confirming the post.
+I do not sell "automation" as a vague concept. I sell specific outcomes that save time. The three repeatable offers are:
 
-I used the built‑in “Formatter” step to clean up whitespace and the “Filter” step to ensure only listings with a price above $20 were posted. The entire sequence runs in under two minutes from the moment the CSV file lands in the folder.
+1. **Lead capture to CRM** — A website form submission gets validated, added to Airtable or Google Sheets, and triggers a welcome email plus a task in Trello or Asana. I charge a flat setup fee plus a small monthly maintenance fee.
+2. **Invoice and payment reminders** — When a payment is marked late in a spreadsheet, the system sends a polite email reminder and notifies the owner in Slack. This usually runs on Google Apps Script or Make.com.
+3. **Content distribution** — A new blog post or YouTube video gets formatted and posted to Twitter, LinkedIn, and a newsletter list with one click. I build this in Make.com or Zapier depending on how many steps are involved.
 
-## 4. Test and Refine  
-I ran the Zap for three days with a test CSV containing ten rows. The first run posted all ten items correctly, but the second run missed two because the supplier changed the column order. I added a “Formatter” step that maps column names dynamically, which eliminated the miss. After that, the automation has been 100 % reliable for the past several weeks.
+Most of my clients pay between $250 and $900 for setup, and $50 to $200 per month for monitoring and minor fixes. I keep my active client list under ten so the maintenance load stays manageable.
 
-## 5. Scale the Income  
-Each posted listing generates an average of three leads. With ten listings per day, I now see roughly 30 leads per week, which translates to about $500 in affiliate commissions. The workflow runs continuously, so the time investment is limited to occasional checks for API changes.
+## My standard tool stack
 
-## Honest Limitation  
-The main trade‑off is the initial setup time. Building the Zap took roughly eight hours of trial and error, and any change in the supplier’s API requires a quick re‑configuration. While the ongoing maintenance is minimal, the upfront effort can be a barrier for those looking for instant returns.
+I start with no-code tools whenever possible because they are faster to hand off and easier for clients to understand.
 
-## Tools and Resources I Used  
-- **Zapier** (free tier for up to 100 tasks per month)  
-- **Google Sheets** (as the data hub)  
-- **Facebook Graph API** (access token stored securely in Zapier)  
-- **Slack** (for status alerts)  
+- **Make.com** — My primary workflow builder. It handles multi-step logic better than Zapier for complex scenarios, and the pricing scales more predictably as task volume grows.
+- **Zapier** — I use this for simple two-step connections when a client already has it and does not want another account.
+- **Google Apps Script** — Free, serverless, and ideal for Google Workspace shops. I use it for spreadsheet-triggered emails and calendar automation.
+- **Python** — For anything that requires custom logic, API authentication, or processing files that no-code tools choke on. I run small scripts on a $5/month VPS or as serverless functions.
+- **Airtable** — Acts as a lightweight database for client dashboards. Non-technical clients can edit records without breaking the underlying automation.
 
-If you prefer code over visual editors, a simple Python script using `pandas` to read the CSV and `selenium` to automate the Facebook posting can achieve the same result. The key is to keep the logic modular so that swapping one component does not break the whole chain.
+## How I find and close work
 
-By automating this repetitive side task, I turned a daily chore into a passive revenue stream. The process is repeatable for any similar workflow — just identify the task, pick a connector, build the steps, test, and monitor. The only constant is the need to stay aware of changes in the external services you rely on.
+I do not bid on generic freelance marketplaces. The competition there drives rates down and attracts clients who want custom software for the price of a coffee.
+
+Instead, I look for businesses that already use a stack I know. A real estate agent using Google Forms and Gmail, or an e-commerce seller using Shopify and QuickBooks, is a better target than a company with no digital footprint.
+
+My outreach is short and specific:
+
+> I noticed your contact form submissions go to an inbox and get copied into a spreadsheet by hand. I built a system that does that automatically and texts you when a high-priority lead comes in. I can have it running in two days.
+
+If they reply, I record a five-minute Loom video showing their current manual process and what the automated version looks like. I do not send a fifteen-page proposal. I send a price, a timeline, and a list of what I need access to.
+
+## A typical project from start to finish
+
+1. **Discovery call** — I ask them to show me their most hated repetitive task. I screen-record the process while they narrate it.
+2. **Map the
