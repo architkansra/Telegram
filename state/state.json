@@ -82,11 +82,11 @@
   "last_commit": "eb22e4aef460a8d35ba1ae26093e0759a2478696",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "How Gemini's 2026 workplace agent pilot is reshaping microtask marketplaces for ",
+    "topic": "AI-powered micro-task arbitrage where users earn $0.02-$0.05 per verified data p",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -148,7 +148,8 @@
     "timberwolves-vs-nuggets": 1798753471.7050202,
     "content-automation": 1798754613.966328,
     "ai-powered-transcription-tools-for-podcasters-to-monetize-vo": 1798754823.4890041,
-    "how-gemini-s-2026-workplace-agent-pilot-is-reshaping-microta": 1798755250.7465968
+    "how-gemini-s-2026-workplace-agent-pilot-is-reshaping-microta": 1798755250.7465968,
+    "ai-powered-micro-task-arbitrage-where-users-earn-0-02-0-05-p": 1798755705.3361912
   },
   "warmup": {
     "last_run": "2026-12-31 22:10",
