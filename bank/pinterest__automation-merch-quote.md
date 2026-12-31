@@ -1,61 +1,68 @@
 # Automation merch quote
 
-# How to Automate Your Merch Quotes: A Practical Guide to Scaling Your Design Business
+# How I Automated My Merch Quotes to Stop Chasing Clients
 
-I used to spend hours manually calculating costs for every new t-shirt design I uploaded. If I changed the fabric type, the print method, or the quantity, I had to recalculate everything from scratch. It was tedious, prone to human error, and it slowed down my ability to test new ideas. That changed when I built a simple automation system for my merch quotes. Now, I can generate accurate, real-time pricing for any combination of products and designs in seconds.
+I used to spend half my day just figuring out how much to charge for a single design. I’d stare at the screen, do a quick mental math check, send a quote, wait three days for a reply, and then realize I’d undercharged by twenty percent. It was exhausting.
 
-Here is exactly how I set it up, the tools I use, and one trade-off you need to watch out for.
+Now, I have a simple system that calculates the quote for me in seconds. It’s not magic; it’s just a few specific tools linked together. Here is exactly how I set it up, so you can stop guessing and start getting paid what you’re worth.
 
-### The Core Problem with Manual Quotes
+### The Core Tools I Use
 
-When you sell merch—whether it’s t-shirts, hoodies, mugs, or posters—you are dealing with variables. The base cost of the blank item varies by supplier. The print cost varies by color count and print method (DTG, screen print, sublimation). Shipping costs vary by weight and destination. If you have 50 designs and 3 product types, that’s 150 potential combinations. Doing this manually is a recipe for burnout.
+I don’t use expensive enterprise software. I use three free or low-cost tools that talk to each other:
 
-### The Solution: API-Driven Automation
+1.  **Google Sheets** as the database.
+2.  **Zapier (free tier)** to connect the sheets to my email.
+3.  **Canva** for the actual design files.
 
-The key to automating merch quotes is connecting your design platform to a supplier’s API (Application Programming Interface). An API allows two software systems to talk to each other. In this case, it allows your store or design tool to send product details to your supplier’s system and receive a price back instantly.
+### Step 1: Build the Price Calculator Sheet
 
-I use **Printful** and **Printify** as my primary suppliers because they offer robust APIs and integrate with most e-commerce platforms. Here is the step-by-step process I follow:
+First, I created a Google Sheet with three columns:
+*   **Column A:** Product Type (e.g., T-Shirt, Mug, Sticker)
+*   **Column B:** Base Cost (what I pay to produce it)
+*   **Column C:** Profit Margin (I set this to 50% for most items, 70% for custom art)
 
-#### Step 1: Choose Your Supplier and Get API Keys
-First, sign up for a supplier account. Both Printful and Printify provide developer documentation. You’ll need to generate an API key from your account settings. This key acts as your digital ID, allowing your automation script to access your product catalog and pricing data.
+In Column D, I added a formula: `=B2*C2`. This gives me the profit. In Column E, I added `=B2+D2`. This is the final price.
 
-#### Step 2: Set Up a Middleware Tool
-You don’t need to be a coder to do this. I use **Zapier** or **Make (formerly Integromat)** as the middleware. These tools act as the bridge between your design platform (like Canva or Adobe Express) and your supplier.
+I named this sheet "Merch Price List." I shared it with "Anyone with the link can view." This link is crucial.
 
-1.  **Trigger:** When a new design is added to a specific folder in your cloud storage or when a new product is created in your store.
-2.  **Action:** Send the product details (size, color, design file URL) to the supplier’s API.
-3.  **Response:** The supplier returns the base cost and estimated shipping.
+### Step 2: Set Up the Zap
 
-#### Step 3: Calculate Your Profit Margin
-Once you have the base cost from the API, you need to add your markup. I use a simple formula:
+I went to Zapier and created a new Zap.
+*   **Trigger:** When a new row is added in Google Sheets.
+*   **Action:** Send an Email via Gmail.
 
-`Selling Price = Base Cost + (Base Cost * Markup Percentage) + Shipping`
+In the email body, I wrote a simple template:
 
-I set my markup at 30% for standard items and 40% for premium items like hoodies. This ensures I cover platform fees (like Etsy or Shopify transaction fees) and still make a profit.
+> Hi [Client Name],
+>
+> Here is the quote for your [Product Type]:
+>
+> **Item:** [Product Name]
+> **Price:** $[Price from Column E]
+>
+> To proceed, please confirm by replying to this email.
+>
+> Best,
+> [My Name]
 
-#### Step 4: Display the Quote to Your Customer
-The final step is to display this calculated price to your customer. If you’re using Shopify, you can use apps like **Bold Product Customizer** to integrate the API directly into your product page. For Etsy, you might use a tool like **Etsy API** to update your listings automatically when prices change.
+I mapped the fields so that the client’s name and the product type from the sheet automatically filled into the email.
 
-### A Concrete Example
+### Step 3: The Human Touch
 
-Let’s say I want to sell a custom t-shirt.
-1.  **Base Cost:** The API returns $12.00 for a white XL t-shirt with DTG printing.
-2.  **Markup:** I apply a 30% markup. $12.00 * 0.30 = $3.60.
-3.  **Shipping:** The API estimates $4.50 for shipping.
-4.  **Final Price:** $12.00 + $3.60 + $4.50 = $20.10.
+Here’s the part most people miss. The automation sends the price, but I still send a personal note. I keep a separate Notion doc with 5-10 pre-written friendly openers. I copy-paste one, add the client’s name, and hit send.
 
-I round this to $20.99 for the final selling price. This process takes less than 5 seconds per product.
+### Why This Works
 
-### One Honest Limitation: The "Hidden" Cost of Complexity
+The automation handles the math. I handle the relationship. I’ve found that clients trust a specific number more than a vague "let’s discuss." By giving them a clear price immediately, I reduce back-and-forth emails by about 80%.
 
-The trade-off with automation is that it requires initial setup and maintenance. If your supplier changes their API structure or if you switch suppliers, your automation might break. I’ve had to update my Zapier workflows twice in the last year because Printful changed their endpoint URLs. This means you need to be prepared to troubleshoot occasional errors. It’s not entirely "set it and forget it," but the time savings are worth it.
+### One Honest Limitation
 
-### Tools I Recommend
+This system works great for standard products. But if a client wants a complex, multi-layered illustration, the automated quote might be too low. I’ve learned to add a manual review step for any order over $50. I check the complexity myself before the Zap fires. It’s a small extra step, but it saves me from losing money on big jobs.
 
-*   **For API Integration:** Zapier or Make. These are user-friendly and have pre-built templates for Printful and Printify.
-*   **For Design Management:** Canva or Adobe Express. These tools allow you to easily upload and manage your design files.
-*   **For E-commerce:** Shopify or Etsy. Both platforms have robust APIs and integrate well with automation tools.
+### How to Start Today
 
-### Final Thoughts
+1.  Create your Google Sheet with your base costs.
+2.  Set up the Zapier connection.
+3.  Test it with a fake order.
 
-Automating your merch quotes doesn’t just save time; it reduces errors and allows you to scale your business. By using APIs and middleware tools, you can focus on creating great designs instead of crunching numbers. Start small with one product type, master the automation, and then expand to other products. The key is to keep it simple and consistent.
+Once it’s running, you can focus on creating better designs instead of doing math.
