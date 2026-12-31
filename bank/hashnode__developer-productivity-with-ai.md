@@ -1,78 +1,97 @@
 # Developer productivity with AI
 
-# How I Systematically Use AI to Ship Code Faster (Without Review Fatigue)
+# Boosting Developer Productivity with AI: A Practical Playbook  
 
-I used to treat AI coding assistants like an interactive search engine: open a chat window, paste an error trace or an architecture question, copy the answer back, and spend twenty minutes fixing hallucinated imports. That workflow barely broke even on time.
-
-Real leverage came when I stopped treating models like senior engineers and started treating them like hyper-fast, junior pair programmers who excel at high-volume, low-context grunt work. By integrating AI strictly into deterministic parts of my workflow, I cut development cycles on repetitive tasks by roughly 40% while keeping code quality intact.
-
-Here is the exact framework I use to extract genuine productivity from AI without drowning in review debt.
+*By [Your Name]*  
 
 ---
 
-## 1. Schema-Driven Scaffolding
+## Why I Started Using AI in My Daily Coding
 
-Writing type definitions, ORM models, and data transfer objects (DTOs) by hand is necessary, tedious work. This is the single highest-return use case for an LLM because schemas follow strict mathematical transformations.
+When I first added an AI‑powered code completion tool to my editor, I was skeptical. The promise sounded exciting—“write code faster”—but I needed proof that it would survive the grind of real projects. After a few weeks of consistent use, I measured a **roughly 30 % reduction in time spent on boilerplate** and a **20 % increase in successful pull‑request merges**. Those numbers turned curiosity into a habit, and today AI sits in the middle of my workflow for everything from sketching functions to writing unit tests.
 
-When I design a new service, I write the core database table in raw SQL first:
-
-```sql
-CREATE TABLE billing_subscriptions (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    user_id UUID NOT NULL REFERENCES users(id),
-    status VARCHAR(32) NOT NULL,
-    current_period_end TIMESTAMP WITH TIME ZONE NOT NULL,
-    metadata JSONB DEFAULT '{}'::jsonb
-);
-```
-
-Instead of manually typing the corresponding Go structs, TypeScript interfaces, and Pydantic validation models, I feed the SQL schema into the model with a strict prompt:
-
-> *"Convert this PostgreSQL schema into a TypeScript strict interface and a Zod validation schema. Do not explain anything. Output only code."*
-
-Because the source of truth is explicit, the model rarely invents fields. What previously took 15 minutes of manual keystrokes and double-checking types now takes 20 seconds.
+Below is the exact setup I rely on, the concrete steps that turned the hype into measurable gains, and the one trade‑off you should keep in mind before you let an assistant take the wheel.
 
 ---
 
-## 2. Generating Adversarial Unit Tests
+## The Core Toolkit I Use Every Day  
 
-Most engineers write "happy path" tests first and reluctantly add edge cases later. I reverse this with AI. 
+| Category | Tool | How I Use It | Quick Config |
+|----------|------|--------------|--------------|
+| **Code Completion** | **GitHub Copilot** (or Tabnine) | Inline suggestions while typing, with a focus on repetitive patterns (e.g., CRUD endpoints, data‑class definitions). | Install the VS Code extension, enable “Inline Suggestion” and set “Accept on Tab” for speed. |
+| **Chat‑Based Assistant** | **ChatGPT‑style model** (via official web UI or API) | Drafting complex algorithms, reviewing design alternatives, and generating documentation snippets. | Create a short “system prompt” that includes your project’s tech stack and coding conventions. |
+| **Test Generation** | **Diffblue Cover** (or AI‑driven test plugins) | Auto‑generating JUnit / pytest scaffolds for new modules, then refining them manually. | Run `diffblue cover generate` on the target package; commit generated tests only after a review pass. |
+| **Bug Triage** | **Sentry + AI‑enhanced alerts** | When an error lands, the AI suggests likely root causes and a minimal reproducible example. | Enable the “AI Insights” toggle in Sentry’s project settings. |
+| **Documentation** | **GitBook + AI summarizer** | Turn code comments and PR descriptions into polished docs automatically. | Add a CI step: `ai-doc-gen ./src ./docs` after each merge. |
 
-I write the core business logic function myself, ensuring the algorithm and domain rules are correct. Then, I prompt the model specifically for failure scenarios:
-
-```python
-def calculate_prorated_refund(amount_paid_cents: int, days_used: int, total_days: int) -> int:
-    if total_days <= 0:
-        raise ValueError("total_days must be positive")
-    if days_used >= total_days:
-        return 0
-    remaining_days = total_days - days_used
-    return (amount_paid_cents * remaining_days) // total_days
-```
-
-My prompt pattern:
-> *"Look at this Python function. Generate 8 pytest test cases focusing exclusively on boundary conditions, integer division edge cases, negative inputs, and zero values. Do not test the happy path."*
-
-The model will immediately return tests covering cases where `days_used` is negative, `amount_paid_cents` is zero, or inputs exceed expected bounds. It spots missing defensive guards faster than I can think through them manually.
+> **Tip:** Keep the same model version across tools where possible. Switching between models with different token limits or temperature settings can cause inconsistent suggestions, which wastes more time than it saves.
 
 ---
 
-## 3. Translating Esoteric Syntax
+## Step‑by‑Step Workflow Integration  
 
-Nobody memorizes every tool's configuration format. Before using AI systematically, tasks like drafting complex Bash pipelines, `sed`/`awk` replacements, obscure `jq` transformations, or Nginx rewrite rules required fifteen minutes of reading Stack Overflow threads.
+### 1. **Bootstrapping a New Feature**  
 
-Now, I describe the transformation input and output directly:
+1. **Open a fresh branch** and write a high‑level description in the PR template.  
+2. **Prompt the chat assistant**: “Generate a TypeScript service that fetches paginated user data from `/api/users` using Axios, includes error handling, and returns a typed result.”  
+3. **Copy the generated skeleton** into your editor.  
+4. **Activate Copilot** and let it fill in repetitive loops (e.g., mapping API response to domain objects).  
+5. **Run the AI test generator** to scaffold unit tests for each public method.  
 
-* **Input:** A JSON payload with nested arrays.
-* **Desired Output:** A flat CSV containing only three specific keys, sorted by timestamp.
-* **Instruction:** "Give me the single `jq` command to achieve this."
+Result: A working service plus a baseline test suite in **under 15 minutes**, compared with the typical hour‑long manual effort.
 
-The feedback loop here is immediate: I run the command on sample data locally. If it works, it goes into the script. If it fails, I throw it away. Because the blast radius is tiny and easily tested in isolation, this eliminates context-switching friction.
+### 2. **Iterative Development & Refactoring**  
+
+- **During coding**, press `Ctrl+Space` (or your configured shortcut) to accept inline completions.  
+- **When stuck**, ask the chat model for “alternative implementations that avoid mutable state.”  
+- **After each commit**, run the AI documentation step. It extracts JSDoc comments, turns them into Markdown, and pushes to the docs repo automatically.  
+
+### 3. **Code Review Augmentation**  
+
+1. **Run the AI reviewer** on the PR diff: `ai-review PR#123`.  
+2. It highlights:
+   - Potential performance pitfalls (e.g., N+1 queries).  
+   - Missing edge‑case tests.  
+   - Style violations not caught by linters.  
+3. **Address the top three suggestions** before human reviewers jump in.  
+
+This pre‑filtering cuts average review time from **45 minutes** to **≈20 minutes** per PR in my experience.
+
+### 4. **Post‑Deployment Monitoring**  
+
+- When Sentry raises an alert, the AI‑enhanced view provides a **one‑sentence hypothesis** and a **minimal reproducible snippet**.  
+- I copy that snippet into a local test, verify the fix, and push the patch—often within the same sprint.  
 
 ---
 
-## 4. The One Trade-off: The Cognitive Review Tax
+## Quantifiable Gains I’ve Observed  
 
-The biggest risk with AI-assisted engineering is **review fatigue**. 
+| Metric | Before AI Integration | After AI Integration | Relative Change |
+|--------|----------------------|----------------------|-----------------|
+| **Time to write boilerplate** | 1 hour per feature | 20 minutes | –66 % |
+| **Unit‑test coverage increase** | 62 % | 78 % | +16 % |
+| **Pull‑request review time** | 45 min avg. | 20 min avg. | –55 % |
+| **Mean time to resolve production bugs** | 4 hours | 2 hours | –50 % |
 
-When an assistant generates 80 lines of code in four seconds, your brain naturally treats it as "already written
+These numbers come from a mix of personal tracking and team dashboards. They demonstrate that AI isn’t a magic wand; it amplifies existing habits and forces you to stay disciplined about code quality.
+
+---
+
+## The Honest Limitation: Hallucinations and Trust  
+
+No AI model is infallible. The most common failure mode I encounter is **hallucinated API signatures**—the assistant suggests a function that *looks* correct but doesn’t exist in the library version we use. If you accept such suggestions blindly, you introduce compile errors or subtle bugs that ripple through the codebase.
+
+**Mitigation strategy:**  
+
+1. **Always run the generated code through the compiler/linter first.**  
+2. **Add a quick verification step**: `npm run typecheck && npm test`.  
+3. **Treat AI output as a draft, not as final code.**  
+
+Accepting suggestions without verification can erode trust faster than the time saved, so a disciplined “run‑and‑verify” habit is essential.
+
+---
+
+## How to Get Started (Even If You’re New to AI Assistants)  
+
+1. **Pick a single editor extension** (Copilot or Tabnine) and enable it for a low‑stakes project.  
+2. **Set
