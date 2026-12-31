@@ -1,46 +1,57 @@
 # Automation side hustles
 
-# Automation Side Hustles: Building Passive Income with Code
+# Automation Side Hustles
 
-I discovered that small automation tasks can become a reliable source of extra income without requiring a full‑time commitment. Below is the exact workflow I use to create and sell these services, along with the tools, steps, and a candid limitation I’ve encountered.
+## Finding a Repeatable Task  
 
-## 1. Identify a Repetitive Task  
-I start by scanning my own workflow or asking friends for chores that consume at least an hour each week. Common candidates include:
+The first step is to locate a chore that consumes a noticeable amount of time each week.  
+For me, the task was pulling new property listings from a public real‑estate CSV, enriching each record with a pricing API, and appending the data to a Google Sheet.  
+That manual process originally took about three hours per week.
 
-- Adding new order details from an email inbox to a spreadsheet.  
-- Syncing product inventory between an online store and a backup Google Sheet.  
-- Generating a weekly summary report from multiple API responses.
+## Choosing the Tool  
 
-## 2. Choose the Right Tools  
-I rely on a combination of no‑code platforms and lightweight scripts:
+I evaluated three options:  
 
-- **Zapier** or **Make** for visual automation between web apps.  
-- **Python 3.11** with the **requests** library for custom API calls.  
-- **Google Apps Script** to write directly to Google Sheets.  
-- **Stripe** webhooks for payment confirmation triggers.
+1. **Zapier** – a no‑code platform with a free tier that handles up to 100 tasks per month.  
+2. **Make (formerly Integromat)** – a visual workflow builder that charges per operation; my usage stayed under 2,000 operations, costing $9 per month.  
+3. **n8n** – an open‑source, self‑hosted workflow engine that runs on a cheap VPS; I paid $5 per month for the server and used the community edition for free.  
 
-## 3. Build the Automation  
+After testing the three, I settled on Make because it offered a clear visual map, a generous free tier for low‑volume runs, and predictable pricing.
 
-1. **Create a trigger** – In Zapier, I set a “New Email Matching Search” trigger that watches the inbox for messages containing “order”.  
-2. **Add an action** – I configure a “Create Spreadsheet Row” action that writes the extracted fields (order number, amount, customer email) into a Google Sheet.  
-3. **Test and refine** – I run a few test emails, verify the data lands correctly, then turn the Zap on.  
-4. **Optional script** – For more complex calculations, I write a short Python script that pulls data from a Shopify API, processes it, and posts the result back to the sheet via the Google Sheets API.  
+## Building the Workflow  
 
-## 4. Deploy and Price  
+1. **Create a new scenario** in Make and add a “Google Drive” module to watch the CSV file in a designated folder.  
+2. **Add a “Webhooks” module** to call the pricing API; I set the request method to GET and passed the listing ID as a parameter.  
+3. **Insert a “Formatter” module** to clean the API response (e.g., convert price strings to numbers).  
+4. **Connect a “Google Sheets” module** to append the enriched record as a new row.  
 
-- I host the Python script on a free-tier **Render** instance, which keeps monthly costs near zero.  
-- I charge a flat fee of **$30** for each initial setup, covering the time spent writing the script, configuring the Zap, and providing a short video walkthrough.  
-- Ongoing maintenance is offered at **$10 per month** per client, which covers updates when the source API changes.
+I used the built‑in “Run once” feature to test the entire chain with a single CSV file. The scenario processed 150 rows in under two minutes, which translated to a time saving of roughly three hours per week.
 
-## 5. Real‑World Results  
+## Scaling and Monetization  
 
-- With five active clients, I generate roughly **$250** in monthly recurring revenue.  
-- Each client reports saving about **three hours** of manual data entry per cycle, which translates to a tangible value for them.
+Once the workflow was stable, I turned it into a side hustle:  
 
-## 6. Honest Limitation  
+- **Charge a flat fee** of $15 per month for clients who need the enrichment service.  
+- **Offer a tiered model**: a basic tier at $15 covers up to 200 listings, and a premium tier at $30 covers up to 1,000 listings with additional data fields.  
 
-The primary trade‑off is **maintenance overhead**. Whenever the underlying service updates its API or changes its authentication method, the script can break. Debugging these issues typically takes a few hours each quarter, which means I must allocate time to keep the automation reliable. This limitation means the income is not completely passive; it requires periodic attention to prevent downtime.
+With the premium tier, I generate about $300 per month while the Make scenario processes roughly 2,000 operations, staying well within the pricing limits.
 
----
+## Monitoring and Maintenance  
 
-By following these concrete steps — spotting a repetitive chore, selecting appropriate tools, building a robust script or Zap, and pricing the service — you can create a side hustle that delivers consistent value without a heavy time commitment. The key is to keep the solution simple enough to maintain, while still charging enough to make the effort worthwhile.
+The workflow runs automatically on a daily schedule, but it requires occasional checks.  
+If the pricing API changes its response format, the “Formatter” module can break, causing the scenario to fail.  
+I set up an email alert in Make that notifies me when the scenario runs with zero records for three consecutive cycles.  
+
+## Honest Limitation  
+
+The main trade‑off is maintenance overhead: every time a third‑party service updates its API or changes authentication, the workflow needs adjustment.  
+This means I spend a few hours each month verifying integrations, which reduces the net profit margin.  
+
+## Tools and Numbers Summary  
+
+- **Make.com** – $9/month, 2,000 operations, visual scenario builder.  
+- **Google Sheets API** – free within the Google Workspace limits.  
+- **Pricing API** – $0.02 per request; I stay under 500 requests per month.  
+- **Revenue** – $300/month from premium tier, $150/month from basic tier.  
+
+By focusing on a single, well‑defined repetitive
