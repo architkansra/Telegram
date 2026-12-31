@@ -1,31 +1,36 @@
 # AI agents tee design
 
-# AI Agent‑Designed Tee: A Practical Workflow  
+# AI Agents Tee Design
 
-I begin every tee design by writing a concise concept brief that specifies the target audience, the core message, and the visual style I want to achieve. For a Pinterest‑focused pin, I keep the brief under 150 words and include exact dimensions: 1080 × 1080 px at 72 PPI for the web version and 300 DPI for a potential print‑on‑demand file.  
+## Concept Development  
+I begin by defining the core visual of an AI agent. I favor a minimalist robot silhouette combined with flowing neural‑network lines that suggest connectivity. I gather reference images from open‑source vector libraries and sketch rough thumbnails on paper, then refine the composition in Procreate using a 2000 × 2000 px canvas. The goal is a balanced silhouette that remains recognizable at small sizes.
 
-**Step 1 – Prompt engineering**  
-I use a text‑to‑image model such as Stable Diffusion XL. My prompt follows a strict format:  
+## Vector Creation  
+I import the refined sketch into Adobe Illustrator and set the artboard to 12 in × 12 in at 300 dpi, which matches the standard print resolution for DTG and screen‑printing processes. Using the Pen tool, I trace the robot outline and the network lines, converting each element to a separate layer. I apply the Shape Builder tool to merge overlapping paths, ensuring clean, editable vectors. The final illustration contains 5 distinct shapes, each assigned a spot color.
 
-```
-/imagine prompt: a minimalist line‑art illustration of a rising sun over a mountain ridge, flat colors, limited palette #1A1A1A, #FF6F61, #F5F5F5, high contrast, clean edges, vector‑ready, 4k resolution
-```  
+## Color Palette  
+I select a limited palette of five Pantone colors to keep production costs low and maintain visual impact:  
+- Pantone 286 C (deep blue) for the robot body  
+- Pantone 354 C (emerald green) for accent lines  
+- Pantone 1655 C (vivid orange) for highlight nodes  
+- Pantone 485 C (royal purple) for background fill  
+- Pantone 7401 C (warm gray) for text  
 
-I embed the desired color hex codes and the “vector‑ready” keyword to encourage crisp line work. I run the generation three times, selecting the output that best matches the brief.  
+I lock the color swatches in the Illustrator file to avoid accidental changes during export.
 
-**Step 2 – Upscaling and refinement**  
-The raw 1024 × 1024 output is upscaled with Topaz Gigapixel AI to 2048 × 2048 px, preserving sharp edges. I then open the file in Adobe Photoshop and apply a subtle “High Pass” filter at a radius of 1.5 px to enhance line definition without introducing noise.  
+## Typography  
+For the tagline, I choose Montserrat Bold, a sans‑serif font that reads well on fabric. I set the text height to 2 inches (approximately 72 pt) and align it centrally beneath the graphic. The kerning is tightened to 10 % to create a compact, modern look. I convert the text to outlines before exporting to preserve font fidelity on printers that may not have the Montserrat license.
 
-**Step 3 – Color correction**  
-I adjust the hue/saturation curve so that the primary color #FF6F61 stays within a 5 % tolerance across devices. I also add a 20 % transparent margin around the artwork to avoid clipping when the design is placed on a tee mock‑up template.  
+## Layout and Safe Zone  
+I keep a 0.5 in safe zone around the perimeter of the artboard. All critical elements — robot silhouette, network lines, and tagline — are positioned at least 0.5 in from the edge to prevent trimming errors. The overall composition fits within a 10 in × 10 in printable area, allowing a 1‑in margin for branding or size variations.
 
-**Step 4 – Vector conversion**  
-Using Adobe Illustrator’s “Image Trace” feature, I convert the raster image to vectors with the “High Fidelity Photo” preset, then manually clean up any stray points. I set the artboard to 10 × 10 inches at 300 DPI, ensuring the final file meets print‑on‑demand specifications.  
+## Export Settings  
+I export two files for different workflows:  
+- **Print‑ready PDF**: includes 0.125 in bleed on all sides, 300 dpi, CMYK color mode, and all layers flattened.  
+- **Mockup PNG**: 300 dpi, RGB, transparent background, sized at 4000 × 4000 px for high‑resolution digital presentations.
 
-**Step 5 – Export for Pinterest**  
-I export a PNG with a transparent background at 1080 × 1080 px, 72 PPI, and a file size under 2 MB to meet Pinterest’s upload limits. I also create a JPG version at 80 % quality for faster loading on the platform.  
+## One Honest Limitation  
+Complex gradients and fine detail in the neural‑network lines can become muddy when printed on direct‑to‑garment (DTG) machines. To preserve clarity, I simplify the line work to solid strokes no thinner than 0.5 pt. This trade‑off reduces visual intricacy but ensures the design reproduces cleanly on most fabric printers.
 
-**One honest limitation**  
-The AI often introduces subtle color shifts in the gradient areas, requiring manual tweaking in Photoshop. This extra step adds roughly 15 minutes per design, trading off pure automation speed for final visual accuracy.  
-
-Overall, this workflow delivers a repeatable, concrete process that balances AI generation with human fine‑tuning, producing tee designs that are ready for both digital pins and printed apparel.
+## Final Thoughts  
+The process yields a scalable, print‑ready tee design that balances artistic expression with production practicality. By sticking to a limited color count, precise vector paths, and a clear safe zone, the artwork remains versatile across different printing methods while retaining the futuristic vibe of AI agents.
