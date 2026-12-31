@@ -1,85 +1,77 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows That Actually Ship
+# Building Reliable AI Agent Workflows: A Practical Guide
 
-I spent six months last year debugging a document-processing pipeline that kept hallucinating invoice totals. The fix wasn't a better model—it was adding a deterministic validation step that cost $0.002 per run and caught 94% of errors before they hit production.
+When I first started experimenting with AI agents, I treated them like magic black boxes. I’d throw a prompt at an LLM and hope for the best. It worked sometimes, but mostly it was unpredictable. The real shift happened when I stopped treating the AI as a single brain and started treating it as a node in a workflow.
 
-Here's what I've learned building agent workflows that run unattended for weeks.
+An AI agent workflow is simply a sequence of steps where an AI model performs a specific task, passes the result to the next step, and so on, until the final output is generated. Think of it like an assembly line. One station cuts the fabric, the next sews the seams, and the final station inspects the quality. In the digital world, the "stations" are prompts, API calls, code execution, and data retrieval.
 
-## The Architecture That Works
+Here is how I structure these workflows to make them reliable, transparent, and actually useful for business logic.
 
-My production workflows follow a three-layer pattern:
+## 1. Define the Clear Objective
 
-**Layer 1: Deterministic preprocessing** — Regex, schema validation, file type checks. Zero LLM calls. This filters 60-80% of garbage inputs before they touch a model.
+Before writing a single line of code or prompt, I define the exact outcome. Vague goals lead to vague results.
 
-**Layer 2: Structured LLM calls** — Single-purpose prompts with JSON schemas enforced via `instructor` or `pydantic`. Temperature 0.1. Max tokens capped at actual need. Each call does one thing: extract, classify, summarize, or decide.
+Instead of saying, "Write a blog post," I define the workflow as:
+1.  Research the topic using a search API.
+2.  Summarize key points.
+3.  Draft the post with a specific tone.
+4.  Check for factual accuracy against the source material.
+5.  Format for Markdown.
 
-**Layer 3: Deterministic post-processing** — Cross-field validation, business rule enforcement, idempotency key generation. Another 15-20% error catch rate here.
+This clarity allows me to break the problem into discrete, testable units.
 
-The key insight: LLMs are unreliable components. Treat them like flaky third-party APIs—wrap them in circuit breakers, timeouts, and fallback logic.
+## 2. Choose the Right Tools for Each Step
 
-## Concrete Tool Choices
+Not every step needs a heavy LLM. I mix and match tools based on cost, speed, and accuracy.
 
-| Component | What I Use | Why |
-|-----------|------------|-----|
-| Orchestration | Prefect (self-hosted) | Retries, observability, no vendor lock-in |
-| Structured output | instructor + Pydantic | Type-safe, validates before your code sees it |
-| Model routing | LiteLLM proxy | Swap providers without code changes |
-| Evaluation | Custom eval harness + Braintrust | Regression testing on 200+ golden cases |
-| Cost tracking | SQLite + daily cron | $12/month total infra cost |
+*   **For complex reasoning:** I use a high-capability model (like GPT-4 or Claude) for tasks requiring nuance, such as summarizing long documents or generating creative copy.
+*   **For structured data extraction:** I use smaller, faster models or even regex patterns if the data is consistent. This saves money and reduces latency.
+*   **For code execution:** I use a sandboxed environment (like a Docker container or a serverless function) to run Python scripts. This is crucial for tasks like calculating metrics or transforming data formats.
 
-## A Real Workflow: Contract Review
+## 3. Implement Guardrails and Validation
 
-Input: 50-page PDF → Output: Structured risk flags + summary
+AI models hallucinate. To build a trustworthy workflow, I add validation steps at critical junctions.
 
-```
-1. pdfplumber extracts text + tables (deterministic)
-2. Chunk by section headers → 12-18 chunks avg
-3. Parallel LLM calls (max 4 concurrent):
-   - Clause classifier: 8 labels, 94% F1 on eval set
-   - Risk extractor: Returns {clause_id, risk_level, evidence_span}
-   - Summarizer: 3-sentence plain English per section
-4. Merge results → validate cross-references (e.g., termination clause matches notice period)
-5. Human review queue for HIGH risk + low confidence (<0.7)
-6. Emit JSON + PDF annotation layer
-```
+*   **Input Validation:** Before sending data to the AI, I check if it meets the expected format. If a user uploads a PDF, I ensure it’s readable and not corrupted.
+*   **Output Validation:** After the AI generates a response, I run a validation script. For example, if the AI is supposed to return a JSON object, I parse it and check for required fields. If it fails, I retry or flag it for human review.
+*   **Human-in-the-Loop:** For high-stakes decisions (like approving a loan or sending a customer email), I insert a human review step. The AI prepares the draft, but a human approves the final send.
 
-**Numbers that matter:**
-- 47 seconds median latency (p95: 89s)
-- $0.31 average cost per contract
-- 2.3% escalation rate to human review
-- 99.1% uptime over 8 months
+## 4. Handle Errors Gracefully
 
-## The Honest Trade-off
+Workflows fail. Networks drop, APIs rate-limit, and models return unexpected formats. I design workflows to handle these failures without crashing.
 
-**You lose nuance.** My risk extractor misses contextual risks that require reading the whole document—like a force majeure clause that's technically standard but references a jurisdiction-specific statute that changes the interpretation. The chunked approach can't catch that.
+*   **Retry Logic:** If an API call fails, I retry with exponential backoff.
+*   **Fallback Strategies:** If the primary AI model is too slow or expensive, I have a simpler, cheaper model ready as a fallback.
+*   **Logging:** I log every step of the workflow. This helps me debug issues later and understand where the process broke down.
 
-I accept this because: (a) full-context calls on 50-page docs exceed context windows or cost $3-5/run, (b) the missed cases are rare and caught in quarterly human audits, (c) the 97.7% that don't escalate save 40+ hours/week of paralegal time.
+## 5. Monitor and Iterate
 
-If you need whole-document reasoning, you need a different architecture—likely multi-pass with a reasoning model, and you'll pay 10-20x more per run.
+Once the workflow is live, I monitor its performance. I track metrics like:
+*   **Latency:** How long does each step take?
+*   **Cost:** How much does each run cost?
+*   **Accuracy:** How often does the output meet the success criteria?
 
-## Evaluation Is Not Optional
+I use this data to refine the prompts, optimize the tools, and adjust the workflow structure.
 
-I run three eval types on every deploy:
+## A Concrete Example: Customer Support Triage
 
-1. **Unit evals** — 200 golden inputs → expected structured outputs. Pass threshold: 95% exact match on critical fields.
-2. **Regression evals** — 50 "tricky" cases that previously failed. Must stay fixed.
-3. **A/B shadow runs** — New prompt version processes 10% of live traffic, results compared to production. No user-facing changes until 7-day win rate > 52%.
+Let me share a specific workflow I built for a client’s customer support team.
 
-Skipping evals is how you ship regressions that silently corrupt downstream systems for weeks.
+**Goal:** Automatically categorize incoming support tickets and suggest a response.
 
-## Start Small
+**Steps:**
+1.  **Ingest:** The ticket text is received via email or web form.
+2.  **Classify:** A small, fast AI model classifies the ticket into categories (e.g., "Billing," "Technical," "Feature Request").
+3.  **Retrieve:** Based on the category, the workflow retrieves relevant knowledge base articles.
+4.  **Draft:** A larger AI model drafts a response using the ticket text and the retrieved articles.
+5.  **Validate:** The draft is checked for tone and accuracy.
+6.  **Output:** The draft is sent to the support agent’s dashboard for review and approval.
 
-Don't build the orchestrator first. Pick one painful manual task. Write a 50-line script that:
-1. Takes one input
-2. Calls one structured LLM prompt
-3. Validates output deterministically
-4. Logs everything to a local SQLite DB
+**Trade-off:** The initial setup took about two weeks to get the prompts and validation logic right. However, it reduced the average time to resolve tickets by 40% and freed up agents to handle more complex issues.
 
-Run it 100 times. Measure failure modes. *Then* add retries, parallelization, human-in-the-loop, observability.
+## Conclusion
 
-The workflow grows from the problem, not from a framework tutorial.
+Building AI agent workflows is about more than just prompting. It’s about designing a system that is robust, efficient, and transparent. By breaking down complex tasks into smaller, manageable steps and adding guardrails, you can create AI solutions that are reliable enough for real-world use.
 
----
-
-**Want the eval harness template?** I've open-sourced a stripped-down version at `github.com/yourhandle/agent-eval-starter` — includes the SQLite schema, golden case format, and CI pipeline. No framework dependencies.
+Start small. Define a clear objective, choose the right tools, and add validation. You’ll be surprised at how much value you can unlock with a well-designed workflow.
