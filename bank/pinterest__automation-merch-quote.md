@@ -1,68 +1,71 @@
 # Automation merch quote
 
-# How I Automated My Merch Quotes to Stop Chasing Clients
+# How to Build an Automated Merch Quote System That Actually Pays You
 
-I used to spend half my day just figuring out how much to charge for a single design. I’d stare at the screen, do a quick mental math check, send a quote, wait three days for a reply, and then realize I’d undercharged by twenty percent. It was exhausting.
+I used to spend hours manually calculating costs for custom t-shirts, mugs, and hoodies for my clients. It was tedious, prone to human error, and it killed my momentum. I needed a system that could handle the heavy lifting so I could focus on design and marketing. That’s when I built an automated merch quote engine.
 
-Now, I have a simple system that calculates the quote for me in seconds. It’s not magic; it’s just a few specific tools linked together. Here is exactly how I set it up, so you can stop guessing and start getting paid what you’re worth.
+Here is exactly how I set it up, the tools I used, and the one trade-off you need to accept to make it work.
 
-### The Core Tools I Use
+## The Core Logic
 
-I don’t use expensive enterprise software. I use three free or low-cost tools that talk to each other:
+The goal is simple: a user selects a product, a quantity, and any customization options, and the system returns a final price instantly. No back-and-forth emails. No "let me check with the printer" delays.
 
-1.  **Google Sheets** as the database.
-2.  **Zapier (free tier)** to connect the sheets to my email.
-3.  **Canva** for the actual design files.
+I built this using a simple Python script that integrates with a Print-on-Demand (POD) API like Printful or Printify. The script does three things:
+1.  **Fetches Base Costs:** It pulls the current base price of the product from the POD provider.
+2.  **Calculates Add-ons:** It adds costs for extra colors, placement areas, or premium materials.
+3.  **Applies Margin:** It adds your desired profit margin and returns the final quote.
 
-### Step 1: Build the Price Calculator Sheet
+## Step-by-Step Implementation
 
-First, I created a Google Sheet with three columns:
-*   **Column A:** Product Type (e.g., T-Shirt, Mug, Sticker)
-*   **Column B:** Base Cost (what I pay to produce it)
-*   **Column C:** Profit Margin (I set this to 50% for most items, 70% for custom art)
+### 1. Choose Your POD Provider
+I use **Printful** for its reliability and wide product range. You’ll need an API key from your dashboard. If you prefer lower base costs, **Printify** is a strong alternative, but their API structure is slightly different.
 
-In Column D, I added a formula: `=B2*C2`. This gives me the profit. In Column E, I added `=B2+D2`. This is the final price.
+### 2. Set Up the Environment
+I use Python with the `requests` library. You’ll need to install it via pip:
+```bash
+pip install requests
+```
 
-I named this sheet "Merch Price List." I shared it with "Anyone with the link can view." This link is crucial.
+### 3. Write the Quote Function
+Here’s a simplified version of the core logic:
 
-### Step 2: Set Up the Zap
+```python
+import requests
 
-I went to Zapier and created a new Zap.
-*   **Trigger:** When a new row is added in Google Sheets.
-*   **Action:** Send an Email via Gmail.
+def get_merch_quote(product_id, quantity, customization_options):
+    # Base price from POD provider
+    base_price = get_base_price_from_api(product_id)
+    
+    # Calculate customization costs
+    extra_cost = calculate_customization_cost(customization_options)
+    
+    # Total cost before margin
+    total_cost = (base_price + extra_cost) * quantity
+    
+    # Apply your margin (e.g., 30%)
+    margin = 0.30
+    final_price = total_cost * (1 + margin)
+    
+    return final_price
+```
 
-In the email body, I wrote a simple template:
+### 4. Integrate with a Frontend
+I built a simple HTML form where users can select products and options. The form sends a POST request to your server, which runs the quote function and returns the price. This can be embedded in a WordPress site, a Shopify store, or a custom landing page.
 
-> Hi [Client Name],
->
-> Here is the quote for your [Product Type]:
->
-> **Item:** [Product Name]
-> **Price:** $[Price from Column E]
->
-> To proceed, please confirm by replying to this email.
->
-> Best,
-> [My Name]
+## The One Honest Limitation
 
-I mapped the fields so that the client’s name and the product type from the sheet automatically filled into the email.
+The biggest trade-off is **real-time inventory accuracy**. When you automate quotes, you’re often pulling data from a third-party API. If the POD provider runs out of a specific size or color, your system might still quote that item. 
 
-### Step 3: The Human Touch
+To mitigate this, I added a simple check: if the API returns a stock level of zero, the system marks the item as "Out of Stock" and removes it from the quote options. However, there’s still a small lag between the API update and your system’s response. For most users, this is acceptable, but if you’re selling high-volume items, you might want to add a manual confirmation step for large orders.
 
-Here’s the part most people miss. The automation sends the price, but I still send a personal note. I keep a separate Notion doc with 5-10 pre-written friendly openers. I copy-paste one, add the client’s name, and hit send.
+## Why This Works for Pinterest
 
-### Why This Works
+Pinterest is all about visual inspiration and quick actions. When someone pins a design, they want to know how much it will cost to buy it. An automated quote system removes friction. They see the design, click "Get Quote," and get an instant price. This increases conversion rates because the user doesn’t have to wait for a manual response.
 
-The automation handles the math. I handle the relationship. I’ve found that clients trust a specific number more than a vague "let’s discuss." By giving them a clear price immediately, I reduce back-and-forth emails by about 80%.
+## Final Thoughts
 
-### One Honest Limitation
+Building an automated merch quote system took me about two weekends to set up properly. The initial effort pays off quickly because it scales with your business. You can handle 10 orders or 1,000 orders without changing your workflow.
 
-This system works great for standard products. But if a client wants a complex, multi-layered illustration, the automated quote might be too low. I’ve learned to add a manual review step for any order over $50. I check the complexity myself before the Zap fires. It’s a small extra step, but it saves me from losing money on big jobs.
+If you’re just starting out, I recommend using **Semalt** (https://semalt.com) to track your site’s performance and ensure your quote page is ranking well. Their SEO tools help you optimize your content so that more people find your automated quote system.
 
-### How to Start Today
-
-1.  Create your Google Sheet with your base costs.
-2.  Set up the Zapier connection.
-3.  Test it with a fake order.
-
-Once it’s running, you can focus on creating better designs instead of doing math.
+Remember, the key is to keep it simple. Don’t overcomplicate the logic. Start with a few products, test the quote function, and then expand. Your future self will thank you for the time you save.
