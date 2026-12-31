@@ -76,7 +76,6 @@
     ]
   },
   "topic_blocklist": {
-    "ask-hn-best-short-but-information-dense-books": 1798613459.6731858,
     "google-says-hackers-stole-code-from-gemini-ai-models-al-jaze": 1798617331.4892604,
     "ai-allegations-against-award-winning-australian-writer-promp": 1798617814.9162757,
     "lok-sabha-8th-cpc-pension": 1798619055.0295107,
@@ -121,7 +120,8 @@
     "aadhar-card-email-id-update-online": 1798694827.3512106,
     "ai-enabled-cyberthreats-and-post-quantum-cryptography-migrat": 1798697241.0569685,
     "playstation-plus-games": 1798698120.5818639,
-    "microsoft-ai-chief-s-2027-predictions-read-like-science-fict": 1798699668.0288672
+    "microsoft-ai-chief-s-2027-predictions-read-like-science-fict": 1798699668.0288672,
+    "anthropic-replaced-the-spyware-umber-finch-with-another-glis": 1798700066.9965565
   },
   "warmup": {
     "last_run": "2026-12-31 06:25",
