@@ -66,11 +66,11 @@
   "last_commit": "72f737839204c73637897425454cfae79ef829e0",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "stock market holidays 2027",
-    "until": 0,
-    "started_by": "telegraph",
+    "topic": "In 2027, I Want to Ask \u201cWhat Happened Next?\u201d More Often [devchallenge]",
+    "until": 1798736300.5431535,
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -123,10 +123,10 @@
     "stock-market-holidays-2027": 1798714561.8659184
   },
   "warmup": {
-    "last_run": "2026-12-31 10:17",
-    "spent": 19,
+    "last_run": "2026-12-31 10:58",
+    "spent": 22,
     "queue_posts": 10,
-    "bank_posts": 3
+    "bank_posts": 4
   },
   "posting_pause": false,
   "initial_fill_done": true,
