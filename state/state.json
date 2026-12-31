@@ -45,7 +45,7 @@
     "mastodon": 1798727041.183521,
     "nostr": 1798727041.183521,
     "pinterest": 1798731582.3325222,
-    "medium": 1798713208.7371566,
+    "medium": 1798731582.3325222,
     "telegram_channel": 1798722274.80698,
     "affiliate_deals": 1798722274.80698,
     "telegraph": 1798716721.1059573,
@@ -121,14 +121,13 @@
     "google-treated-consent-as-a-speed-bump-in-the-ai-race-a-1bn-": 1798724512.6430662,
     "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1798727897.7449536,
     "altman-says-ai-models-now-smarter-than-people-in-important-w": 1798728924.396434,
-    "claude-sift-beacon-evidence": 1798730430.8876934,
-    "whatsapp-s-metadata-collection-undermines-end-to-end-encrypt": 1798731110.5988245
+    "claude-sift-beacon-evidence": 1798730430.8876934
   },
   "warmup": {
-    "last_run": "2026-12-31 15:38",
-    "spent": 16,
-    "queue_posts": 4,
-    "bank_posts": 0
+    "last_run": "2026-12-31 14:56",
+    "spent": 25,
+    "queue_posts": 10,
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
