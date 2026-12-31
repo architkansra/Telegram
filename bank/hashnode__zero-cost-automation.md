@@ -1,84 +1,81 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: The Free Stack I Use to Eliminate Repetitive Work
+# Zero-Cost Automation: Running Scheduled Workflows Without a Budget
 
-I used to pay for automation before I understood how much of it could be done with tools I already had open. The bill was not huge, but it was annoying: a monthly charge for moving data between apps that mostly involved copying rows, sending reminders, and filing attachments. I replaced the paid layer with a small stack of free tools, and the useful part is that I can still explain the whole system in one sitting.
+I automate repetitive tasks using only tools that cost nothing. I have a script that checks a product page every six hours and sends me an email when the price drops below $45. It runs on a retired laptop I already owned. There are no SaaS subscriptions, no cloud credits, and no credit card required.
 
-This is not a claim that automation is free in every sense. It costs time, attention, and occasional debugging. The money cost can be zero if you stay inside free tiers and avoid paid add-ons.
+## The stack I use
 
-## The problem I was solving
+My zero-cost stack is boring on purpose. Boring tools do not disappear overnight, and they do not require a credit card to sign up.
 
-I run a small service business with a messy intake process. Leads arrive from a form, a contact email, and a couple of referral partners. Each one needs the same sequence:
+- **Hardware**: an old laptop running Linux. It sits on a shelf and draws about 15 watts.
+- **Language**: Python 3, which comes preinstalled on most Linux distributions.
+- **Scheduling**: `cron`, the built-in job scheduler on Linux and macOS.
+- **HTTP requests**: the `requests` library, installed with `pip`.
+- **Parsing**: `BeautifulSoup` from `bs4`, also installed with `pip`.
+- **Email**: `smtplib` from Python's standard library, sending through a free SMTP relay with an app-specific password.
+- **Version control**: Git and a private GitHub repository, so I can track changes to my scripts and redeploy them if the laptop dies.
 
-1. Record the lead.
-2. Send a confirmation email.
-3. Create a task for follow-up.
-4. Move the lead into a simple pipeline.
-5. Send a reminder if no reply after a set number of days.
+Everything listed here is either open source or has a permanent free tier that does not expire after a trial period.
 
-I was doing all five steps by hand. That is not difficult work, but it is interruptive work. It breaks focus, and it is easy to forget the reminder step when the day gets busy.
+## A concrete example: price monitoring
 
-## My zero-cost stack
+Here is the exact workflow I run. The script fetches a product page, looks for a specific HTML element containing the price, converts that text to a number, and sends an email if the number is below my threshold.
 
-I use four pieces:
+```python
+import smtplib
+import requests
+from bs4 import BeautifulSoup
+from email.message import EmailMessage
 
-- **Google Forms** for intake
-- **Google Sheets** as the database
-- **Google Apps Script** for logic and email
-- **GitHub Actions** for scheduled checks that do not belong in a spreadsheet
+URL = "https://example-store.com/product/12345"
+TARGET_PRICE = 45.00
+HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64)"}
 
-I also keep **Make** and **Zapier** in mind for cases where a native integration saves hours. Their free tiers are useful for experiments, but I do not build the core process on them because task limits and pricing changes can turn a free workflow into a paid one.
+def check_price():
+    response = requests.get(URL, headers=HEADERS, timeout=15)
+    response.raise_for_status()
 
-The rule I follow is simple: if the data already lives in Google Workspace, I automate it with Apps Script first. If the job needs a schedule, a webhook, or a longer-running process, I use GitHub Actions.
+    soup = BeautifulSoup(response.text, "html.parser")
+    price_element = soup.select_one(".product-price")
 
-## Example: automate lead follow-up
+    if price_element is None:
+        print("Could not find price element. Site structure may have changed.")
+        return
 
-Here is the pattern I use for the lead sequence. It is boring, which is exactly why it works.
+    price_text = price_element.get_text(strip=True).replace("$", "").replace(",", "")
+    current_price = float(price_text)
 
-### 1. Capture the lead
+    print(f"Current price: ${current_price:.2f}")
 
-The form writes directly to a sheet named `Leads`. The columns are:
+    if current_price <= TARGET_PRICE:
+        send_alert(current_price)
 
-- `Timestamp`
-- `Name`
-- `Email`
-- `Service`
-- `Status`
-- `LastContacted`
-- `FollowUpDue`
+def send_alert(price):
+    msg = EmailMessage()
+    msg["From"] = "your-email@gmail.com"
+    msg["To"] = "your-email@gmail.com"
+    msg["Subject"] = f"Price dropped to ${price:.2f}"
+    msg.set_content(f"The item is now ${price:.2f}, which is at or below your target of ${TARGET_PRICE:.2f}.\n\n{URL}")
 
-I do not try to make this sheet pretty. It is a log. Pretty dashboards come later, and only if they earn their keep.
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465) as smtp:
+        smtp.login("your-email@gmail.com", "YOUR_APP_PASSWORD")
+        smtp.send_message(msg)
 
-### 2. Add the script
-
-In the sheet, open **Extensions > Apps Script** and paste a function like this:
-
-```javascript
-function sendInitialFollowUp() {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Leads');
-  const rows = sheet.getDataRange().getValues();
-  const now = new Date();
-
-  for (let i = 1; i < rows.length; i++) {
-    const status = rows[i][4];
-    const email = rows[i][2];
-    const name = rows[i][1];
-    const lastContacted = rows[i][5];
-
-    if (status === 'New' && !lastContacted) {
-      GmailApp.sendEmail(
-        email,
-        'Thanks for reaching out',
-        `Hi ${name},\n\nThanks for your message. I will review your request and reply within one business day.\n\nBest,\nYour Name`
-      );
-
-      sheet.getRange(i + 1, 6).setValue(now);
-      sheet.getRange(i + 1, 5).setValue('Contacted');
-    }
-  }
-}
+if __name__ == "__main__":
+    check_price()
 ```
 
-This is not elegant. It loops through every row. For a few hundred leads, that is fine. For thousands, I would add a filter or process only rows changed since the last run.
+I install the dependencies once:
 
-### 3
+```bash
+pip install requests beautifulsoup4
+```
+
+Then I schedule it with `cron` by running `crontab -e` and adding this line:
+
+```
+0 */6 * * * /usr/bin/python3 /home/user/automation/price_check.py >> /home/user/automation/cron.log 2>&1
+```
+
+This runs
