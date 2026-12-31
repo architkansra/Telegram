@@ -1,50 +1,73 @@
 # Automation side hustles
 
-# Automating a Side Hustle: A Hands‑On Guide
+# Automating Your Side Hustle Income
 
-I started a side hustle that runs mostly on automation, using a mix of low‑code platforms and simple scripts. Below is the exact workflow I built, the tools I chose, and the numbers that show what it delivers.
+I have turned a handful of repetitive tasks into a reliable side income by building simple automations for small businesses. Below is the exact workflow I follow, the tools I use, the numbers I track, and the single trade‑off I accept.
 
-## The Core Idea
-I wanted a system that pulls product data from an e‑commerce site, updates a pricing spreadsheet, and posts a daily summary to a messaging channel. The goal is to free up a few minutes each day for higher‑value tasks.
+## 1. Spot the Pain
 
-## Step‑by‑Step Build
+I look for any manual process that consumes at least five hours each week for a client. Common examples are:
 
-1. **Data Extraction**  
-   - I wrote a short Python script (30 lines) using `requests` and `BeautifulSoup`.  
-   - The script runs on a cheap virtual machine (a $5/month plan) and extracts the product title, price, and stock status.  
+- Exporting leads from a form to a spreadsheet and then emailing them.
+- Posting daily updates to multiple social platforms.
+- Pulling data from a partner API and inserting it into a CRM.
 
-2. **Data Storage**  
-   - The script pushes the parsed data to a Google Sheet via the Google Sheets API.  
-   - I set the sheet to refresh automatically every 12 hours using a simple cron‑like schedule on the VM.  
+When I find a task that a client says “takes forever,” I note the exact steps and the time spent.
 
-3. **Pricing Logic**  
-   - In the same sheet, a set of conditional formulas compares the current price with a target margin.  
-   - When a product falls below the threshold, the sheet flags it for a price adjustment.  
+## 2. Choose the Right Tool
 
-4. **Automation Bridge**  
-   - I connected the Google Sheet to Zapier (free tier).  
-   - The Zap triggers when a new row is added or a flag appears, then sends a formatted message to a Slack channel.  
+I start with a no‑code platform that offers a free tier:
 
-5. **Monitoring**  
-   - I added a health‑check script that pings the VM every 6 hours; if the ping fails, I receive an email alert.  
+- **Make.com** – visual flow builder, free up to 1,000 operations per month.
+- **Zapier** – pre‑built triggers for many SaaS apps, free tier limited to 100 tasks.
+- **n8n** – self‑hosted, open source, runs on a cheap DigitalOcean droplet ($5/month).
 
-## Numbers That Matter
-- **Initial setup time:** about 10 hours total.  
-- **Monthly cost:** $5 for the VM + $0 for Zapier (free tier) + $0 for Google Sheets.  
-- **Ongoing effort:** roughly 15 minutes per week for checks and minor tweaks.  
-- **Revenue impact:** the automated pricing adjustments have increased monthly profit by approximately 12 % on the product line I manage.  
+I compare the number of required steps, the availability of built‑in connectors, and the cost after the free tier. For a client that needs three integrations, Make.com usually fits the free tier, so I begin there.
 
-## Tools Summary
-- Python 3.9, `requests`, `BeautifulSoup`  
-- Google Cloud SDK for Sheets API  
-- Zapier (free tier)  
-- Slack (free tier)  
-- Virtual machine from a low‑cost provider  
+## 3. Build the Prototype
 
-## Honest Limitation
-The biggest trade‑off is maintenance: if the source website changes its HTML structure, the Python scraper breaks and requires a quick fix. This means I need to allocate a small portion of my weekly time to monitor the script and update the selectors as needed.  
+I follow these concrete steps:
 
-## Why It Works
-Because the system is built on modular components, each piece can be swapped or upgraded without rewriting the whole workflow. The combination of a lightweight script, a spreadsheet for logic, and a no‑code automation platform gives me flexibility while keeping costs low.
+1. **Create a new scenario** in Make.com and add the trigger module (e.g., “New Form Submission” from Google Forms).
+2. **Add a filter** to only pass data that meets the client’s criteria.
+3. **Insert a “Create Spreadsheet Row”** action to log the lead.
+4. **Add an “Send Email”** module that uses Gmail with a templated message.
+5. **Turn on the scenario** and run a test with a dummy entry.
 
-If you have a repetitive task that eats up a few minutes each day, consider replicating this structure: identify the data source, choose a simple script or connector, store results in a spreadsheet, and let an automation platform handle the delivery. The result is a side hustle that runs itself, with only minimal oversight required.
+The entire prototype takes about four hours from start to finish. I document each module name and the exact settings I use, so the client can see the logic.
+
+## 4. Test with Real Data
+
+I ask a trusted friend to submit a test form. I verify that:
+
+- The row appears in the correct spreadsheet.
+- The email arrives in the inbox within two minutes.
+- No error messages appear in the Make.com history.
+
+If any step fails, I adjust the mapping or add a “Delay” module to respect rate limits.
+
+## 5. Market the Service
+
+I reach out to three local businesses that have expressed frustration with the identified task. My pitch includes:
+
+- A brief description of the manual process and the time it costs.
+- A screenshot of the prototype flow.
+- A price of $150 for building the automation and $50 for a one‑month maintenance retainer.
+
+I schedule a 30‑minute call, walk them through the demo, and negotiate the scope. Most clients accept the $150 fee because the expected time savings translate to a clear ROI.
+
+## 6. Deliver and Iterate
+
+Once the client signs off, I:
+
+- Export the scenario as a JSON file for backup.
+- Provide a short guide (PDF) that explains how to trigger the flow manually if needed.
+- Set up a monitoring webhook that emails me when the scenario runs, so I can spot failures early.
+
+After delivery, I track the client’s feedback. If they request additional steps, I add them and bill the extra $50 per new module.
+
+## 7. Numbers I Track
+
+- **Initial investment:** $0 (free tier) + $5 for the droplet.
+- **Average earnings per client:** $150 for the build + $50 maintenance.
+- **Time per client:** 4
