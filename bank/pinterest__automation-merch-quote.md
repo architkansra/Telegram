@@ -1,46 +1,44 @@
 # Automation merch quote
 
-## Automation Merch Quote
+# Automated Merch Quote Pins for Pinterest
 
-I built a repeatable workflow to generate ready‑to‑post Pinterest design pins for merchandise quotes. The system runs entirely from a Google Sheet, a Zapier automation, and a Photoshop template, delivering a polished image in seconds.
+I run a hands-off merch workflow that turns text quotes into Pinterest design pins linked to print-on-demand products. The system builds the visuals, queues the pins, and routes sales to a fulfillment partner without me opening a design file every morning.
 
-**Step 1 – Set up the data source**  
-I created a Google Sheet with three columns:  
-1. *Quote text* – the exact wording you want on the pin.  
-2. *Product type* – “t‑shirt”, “mug”, or “poster”.  
-3. *Color code* – hex value for the background or accent.  
+## The setup
 
-Each row represents a single quote‑product combination. I keep the sheet open‑ended; adding a new row automatically adds a new pin.
+I use four tools in a fixed stack:
 
-**Step 2 – Design the Photoshop template**  
-In Photoshop I built a 1080 × 1080 px canvas at 300 dpi, the standard size for Pinterest. The template includes:  
-- A text placeholder for the quote (Montserrat Bold, 60 pt).  
-- A shape layer for the background color (filled with the hex code).  
-- A logo placeholder (optional) positioned in the lower‑right corner.  
+- **Google Sheets** holds the quote library. Columns are quote text, attribution, niche tag, and destination product URL.
+- **Canva Pro** runs Bulk Create to merge the sheet with a single pin template.
+- **Printful** (or Printify) handles printing and shipping for t-shirts, mugs, and tote bags.
+- **Tailwind** schedules pins to boards at set intervals.
 
-I saved the file as “MerchQuoteTemplate.psd” and placed it in a cloud‑synced folder.
+My pin canvas is always 1000 by 1500 pixels, the 2:3 ratio Pinterest favors for standard pins. I export at 300 DPI so the text stays crisp on mobile screens.
 
-**Step 3 – Automate the rendering**  
-Zapier watches the Google Sheet for new rows. When a row is added, the Zap performs these actions:  
+## The process
 
-1. **Download the PSD** from the cloud folder.  
-2. **Populate the text layer** using Photoshop’s “automation” feature (via a small Python script run through the Photoshop “Execute Script” action). The script reads the quote text and writes it into the text layer.  
-3. **Apply the color code** by swapping the background shape’s fill via the same script.  
-4. **Export** the completed file as a PNG named “Quote_<row‑id>.png”.  
-5. **Upload** the PNG to a designated Pinterest board using the Pinterest API.
+**Step 1: Build the quote sheet**  
+I collect 50 to 100 quotes in one spreadsheet. Each row gets a niche label such as fitness, finance, or pet ownership. I attach the matching product page URL from my POD store in the last column.
 
-The entire chain runs in under 30 seconds per row, allowing me to produce dozens of pins each hour without manual intervention.
+**Step 2: Design one master template**  
+In Canva, I create one 1000x1500 pin layout with a bold headline font for the quote and a smaller sub-font for attribution. I leave a clean bottom third for a product mockup image. I set the quote and author fields as Bulk Create data sources.
 
-**Step 4 – Schedule and publish**  
-After the Zap finishes, I use a simple Buffer integration to queue the PNG for posting at a consistent interval. Because the workflow is independent of any calendar, the pins can be published whenever the sheet is updated, making the process truly timeless.
+**Step 3: Generate the batch**  
+I connect the Google Sheet to the template and run Bulk Create. Canva outputs 50 finished pins in a few minutes. I review them for awkward line breaks, then download the set as PNGs.
 
-**Concrete numbers & tools**  
+**Step 4: Add product context**  
+For half the batch, I layer a Printful mockup image over the bottom third so the pin shows an actual t-shirt or mug carrying the quote. The other half stay typography-only to test which style gets more saves.
 
-- Photoshop template: 1080 × 1080 px, 300 dpi, 5 layers.  
-- Python script: 15 lines, uses `pyps` library to manipulate PSD layers.  
-- Zapier: 3 tasks (Google Sheets trigger, Photoshop action, Pinterest upload).  
-- Output: 1 PNG per row, 2 MB average file size.  
-- Throughput: 20 pins per hour on a standard laptop.
+**Step 5: Schedule and distribute**  
+I upload the pins to Tailwind and distribute them across five to ten boards that match the niche tags. I set intervals of two to three pins per day per board so the account does not look like it is dumping content. Each pin links directly to the product page where the quote is printed.
 
-**Limitation**  
-The automated system cannot assess subjective visual balance. If a quote is long, the text may overflow the safe zone, requiring a manual tweak of the Photoshop template or a shorter wording. This trade‑off means I still need to review a small percentage of outputs for aesthetic perfection.
+**Step 6: Let fulfillment run**  
+When someone clicks and buys, Printful receives the order, prints the item, and ships it. I collect the margin between the retail price and the base cost.
+
+## Numbers I track
+
+I aim for a base cost of $12 to $18 per item and set retail prices between $24 and $32. That leaves roughly $6 to $14 per sale before ad costs. On Pinterest, I measure saves, outbound clicks, and completed checkouts. A batch of 50 pins usually produces measurable traffic within the first two weeks of steady scheduling.
+
+## The honest limitation
+
+Automation removes daily design work, but it compresses margins. Print-on-demand base costs are high, so I need high volume to make meaningful profit. I also cannot rely on one board or one niche; if Pinterest flags a link as overly promotional, that board can lose distribution, so I keep the board list diverse and the descriptions useful rather than sales-heavy.
