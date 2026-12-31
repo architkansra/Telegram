@@ -1,4 +1,3 @@
-{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: What happened to AI that made it so good at math t - 6h window, sab content works isko use karenge", "ts": "2026-12-30T22:39:26Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T22:40:13Z"}
 {"type": "offline_brain_used", "id": "extractive_brain", "work": "extractive_brain", "detail": "neural offline layers fail - extractive (TF-IDF) brain ne bacha liya", "ts": "2026-12-30T22:41:35Z"}
 {"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-30T22:41:35Z"}
@@ -398,3 +397,4 @@
 {"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Pip Gets a Toolbelt: A Storybook Guide to AI Agent - 6h window, sab content works isko use karenge", "ts": "2026-12-31T01:46:18Z"}
 {"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3189 -> 3068 chars)", "ts": "2026-12-31T01:46:41Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-31T01:50:07Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-31T01:50:13Z"}
