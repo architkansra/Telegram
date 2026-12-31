@@ -1,70 +1,85 @@
 # AI agent workflows
 
-# Building AI Agent Workflows: A Practitioner's Guide
+# Building Reliable AI Agent Workflows
 
-Last month I spent four weeks debugging a customer service agent that kept escalating tickets it should have handled. The fix wasn't more training data or better prompts—it was reorganizing the workflow structure itself. Here's what I learned about building reliable AI agent workflows that actually work in production.
+I started experimenting with multi‑agent systems when a single‑prompt approach could no longer handle the branching logic of a research‑assistant project. After dozens of iterations I settled on a repeatable pattern that works whether the agents run locally in Docker or on a managed Kubernetes cluster.
 
-## The Core Problem Most Teams Miss
+## 1. Define a clear contract for each agent  
 
-Teams typically approach AI agents like traditional software: they design a single decision tree and hope it covers every scenario. This breaks down immediately when agents encounter edge cases. My customer service agent failed because it tried to handle billing, technical support, and account management in one monolithic flow.
+* **Input schema** – JSON Schema (draft‑07) that lists required fields, types, and enum values.  
+* **Output schema** – Same format, plus a `status` field (`success`, `retry`, `fail`).  
+* **Side‑effects** – Document any external calls (API, DB, file system) so the orchestrator can roll back.
 
-The solution is workflow decomposition—breaking complex tasks into discrete, composable steps.
+I keep the contracts in a `contracts/` folder and version them with Git. When an agent’s contract changes, the CI pipeline runs a compatibility check against the previous version.
 
-## The Three-Layer Architecture
+## 2. Decompose the high‑level goal into atomic tasks  
 
-Every robust AI agent workflow should have three distinct layers:
+For a “market‑trend summarizer” the decomposition looks like:
 
-**Layer 1: Intent Routing**
-This is your traffic cop. When a user submits a query, the agent first classifies the intent using simple rules or a lightweight classifier. I use a combination of keyword matching and a small transformer model fine-tuned on intent labels. The key is speed here—this layer should execute in under 200ms.
+| Step | Agent | Primary tool | Expected latency |
+|------|-------|--------------|------------------|
+| 1 | `fetcher` | `requests` + `feedparser` | 1.2 s |
+| 2 | `cleaner` | `langchain.text_splitter.RecursiveCharacterTextSplitter` (chunk = 500, overlap = 50) | 0.4 s |
+| 3 | `embedder` | `sentence‑transformers/all‑mpnet‑base‑v2` (batch = 32) | 2.1 s |
+| 4 | `retriever` | Pinecone index (top‑k = 5) | 0.6 s |
+| 5 | `summarizer` | OpenAI `gpt‑4o` (max_tokens = 300) | 3.8 s |
 
-**Layer 2: Specialized Sub-Agents**
-Once routed, the query passes to a dedicated agent for that domain. I maintain separate agents for billing (handles 80% of account questions), technical support (manages product issues), and account management (processes upgrades/downgrades). Each sub-agent has its own knowledge base, tone guidelines, and escalation thresholds.
+Each row becomes a separate Docker image; the orchestrator only needs the image name and the contract.
 
-**Layer 3: Orchestration and Handoff**
-When a sub-agent can't resolve something, it triggers a handoff protocol. This isn't just passing the conversation along—it includes context preservation, user notification, and fallback mechanism activation. I store conversation history in a vector database so human agents can pick up seamlessly.
+## 3. Orchestrate with a lightweight state machine  
 
-## Implementation Example: Customer Service Stack
+I use **Temporal** (open‑source) because it gives durable execution, automatic retries, and visibility into each step’s history. The workflow definition is ~120 lines of Python:
 
-Here's the actual stack I deployed:
-
+```python
+@workflow.defn
+class TrendSummarizer:
+    @workflow.run
+    async def run(self, topic: str) -> str:
+        raw = await workflow.execute_activity(
+            fetcher.fetch, topic, start_to_close_timeout=timedelta(seconds=10)
+        )
+        chunks = await workflow.execute_activity(
+            cleaner.split, raw, start_to_close_timeout=timedelta(seconds=5)
+        )
+        vectors = await workflow.execute_activity(
+            embedder.embed, chunks, start_to_close_timeout=timedelta(seconds=15)
+        )
+        hits = await workflow.execute_activity(
+            retriever.query, vectors, start_to_close_timeout=timedelta(seconds=5)
+        )
+        summary = await workflow.execute_activity(
+            summarizer.generate, hits, start_to_close_timeout=timedelta(seconds=20)
+        )
+        return summary
 ```
-User Query → Intent Classifier (scikit-learn SVM) → 
-  Billing Agent (GPT-4 + custom knowledge base) →
-    if confidence < 0.7 → Handoff Protocol →
-      Human Agent Dashboard (Retool frontend)
-```
 
-The knowledge bases are stored as vector embeddings in Pinecone. Each agent queries this store for relevant documents before generating responses. This reduced hallucination by roughly 40% compared to prompt-only approaches.
+The state machine guarantees that a failure in `embedder` triggers a retry (up to 3 attempts) without re‑running `fetcher`.
 
-## Critical Design Patterns
+## 4. Observe and iterate  
 
-**State Machines Over Free Form**
-I model each sub-agent as a finite state machine with 5-7 states maximum. For billing: `greeting → inquiry_type → information_gathering → resolution → follow_up`. This prevents agent drift and makes debugging straightforward.
+* **Metrics** – Prometheus scrapes `/metrics` from each container; I track `agent_latency_seconds`, `agent_error_total`, and `workflow_duration_seconds`.  
+* **Logging** – Structured JSON logs (level, agent, trace_id, payload_size) go to Loki; a Grafana dashboard shows the 95th‑percentile latency per agent.  
+* **A/B testing** – Swap the `summarizer` image between `gpt‑4o` and a fine‑tuned `llama‑3‑8b` by changing the image tag in the workflow registration. No code change required.
 
-**Explicit Failure Modes**
-Every workflow includes three failure states: `uncertain_understanding`, `knowledge_gap`, and `policy_violation`. Agents are trained to recognize these and trigger appropriate escalations rather than guessing.
+## 5. Deploy with confidence  
 
-**Feedback Loops**
-I built a simple feedback collection system using Typeform webhooks. After each resolved ticket, users rate the interaction 1-5. Low scores automatically flag conversations for human review and workflow adjustment.
+* **CI** – GitHub Actions builds each image, runs unit tests, and pushes to GHCR.  
+* **CD** – Argo CD watches the `manifests/` directory; a new tag triggers a rolling update with `maxSurge=1`, `maxUnavailable=0`.  
+* **Canary** – 10 % of traffic routed to the new version for 30 minutes; automatic rollback if `workflow_error_rate` > 2 %.
 
-## Tools That Actually Work
+## Honest limitation  
 
-After testing dozens of options, here's my current toolkit:
+The biggest trade‑off is **cost vs. latency**. Adding parallel agents (e.g., running three `embedder` replicas) cuts the embedding wall‑clock time from ~2 s to ~0.7 s, but each replica incurs an extra GPU‑hour charge and multiplies the number of OpenAI API calls for the summarizer. In practice I keep the pool at two replicas and accept the 2‑second embedding latency; the budget stays predictable while the end‑to‑end workflow stays under 12 seconds.
 
-- **LLM Provider**: Anthropic Claude 3 Opus for complex reasoning, GPT-4o for speed-critical tasks
-- **Vector Store**: Pinecone for production, Chroma for local development
-- **Workflow Engine**: Temporal.io for orchestration (handles retries, timeouts, state persistence)
-- **Monitoring**: LangSmith for tracing, custom dashboards built with Grafana
-- **Deployment**: Docker containers orchestrated with Kubernetes
+---
 
-## One Limitation You Should Know
+### Quick checklist for a new workflow  
 
-The biggest trade-off I've encountered is between automation depth and maintenance overhead. More sophisticated workflows—with multiple tool calls, external API integrations, and complex business logic—require significantly more engineering time to maintain. My billing agent took two weeks to build and still needs weekly adjustments as policies change. That's the cost of reliability in production systems.
+1. Write JSON contracts for every agent.  
+2. Split the problem into ≤ 7 atomic steps (more steps → harder debugging).  
+3. Containerize each step; expose a single HTTP `/run` endpoint that validates input/output against the contract.  
+4. Model the sequence in Temporal (or your preferred durable executor).  
+5. Instrument latency, error rates, and token usage from day 1.  
+6. Deploy via GitOps; run a 10 % canary before full rollout.  
 
-## Getting Started This Week
-
-Pick one customer-facing process in your organization—ideally one with high volume and clear success metrics. Map it as a state machine with 3-5 states maximum. Build a simple classifier to route queries, then create a single specialized agent for that process. Resist the urge to add fancy features initially; focus on consistent execution.
-
-Measure success through resolution rate and customer satisfaction scores. Once you have that working reliably, you'll have a pattern you can replicate across other workflows.
-
-The key insight from my experience: workflow design matters more than model choice. I've seen mediocre models with excellent workflows outperform state-of-the-art models with poor ones. Start with clean process design, then optimize the components.
+Following this pattern has let me ship production‑grade agent pipelines that survive schema changes, model upgrades, and traffic spikes without a full rewrite.
