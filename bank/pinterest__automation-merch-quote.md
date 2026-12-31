@@ -1,20 +1,29 @@
 # Automation merch quote
 
-## Crafting an Automation Merch Quote with a Self‑Running System
+# Crafting an Effective Automation Merch Quote
 
-I built a workflow that pulls product details from a Google Sheet, formats them in a Canva template, and outputs a ready‑to‑post Pinterest pin.
+I start by defining the core message I want the quote to convey. For automation-themed merchandise, I usually aim for a concise statement that highlights efficiency and smart work, keeping it under 150 characters so it fits comfortably on a sticker, t‑shirt, or tote bag.
 
-**Data source** – A Google Sheet holds 1,200 SKU rows, each with product name, base price, and a hex color code for the brand palette.
+**Step 1 – Limit the character count**  
+I keep the quote to roughly 25 words (about 150 characters). This length ensures readability on small items and prevents the text from looking cramped when printed.
 
-**Template** – In Canva I use a single 1080 × 1080 px design that contains three text boxes (product name, price, tagline) and two brand colors (hex #1A73E8 and hex #34A853). The layout is locked, so only the text values change.
+**Step 2 – Choose a font pair**  
+I pair a bold, modern sans‑serif for the headline (e.g., Montserrat Bold) with a clean regular sans‑serif for any supporting text (e.g., Open Sans Regular). This combination balances visual impact with legibility.
 
-**Automation step** – Zapier watches the sheet for new rows. When a row is added, the Zap pulls the three text fields and the color code, then triggers a Canva “Create a design from template” action. The whole sequence takes roughly 3 seconds per quote.
+**Step 3 – Define a limited color palette**  
+I select two colors maximum: a deep navy (#0A1F44) for the background and a bright teal (#00C5CD) for the text. Limiting colors keeps printing costs low (about $0.15 per unit) and maintains a strong visual hierarchy.
 
-**Output** – The Zap saves the generated image to a designated Google Drive folder and simultaneously posts the file to the Pinterest board via the Pinterest API. I can generate 30 quotes in a single run without manual intervention.
+**Step 4 – Set canvas dimensions**  
+I create the design at 1080 × 1080 px for social‑media ready files and at 3000 × 3000 px for high‑resolution print. Exporting at 300 DPI guarantees crisp detail on both digital displays and physical products.
 
-**Concrete numbers** –  
-- 15 minutes to set up the Canva template (including color placement).  
-- 2 minutes to configure the Zapier trigger and test the first run.  
-- 1 minute to review the saved image before pinning.  
+**Step 5 – Use a design tool**  
+I work in Canva’s free version because it lets me lock the canvas size, apply exact color codes, and export PNG files with the required DPI. For more control, I also use Adobe Illustrator, where I can fine‑tune vector paths and export SVGs for scaling without loss.
 
-**Limitation / trade‑off** – The automated color matching sometimes shifts the brand palette by a few hex values, requiring a quick manual tweak in Canva before the pin goes live. This trade‑off speeds up volume but adds a brief verification step.
+**Step 6 – Add a subtle automation icon**  
+I include a small gear or circuit line element, keeping it to about 10 % of the canvas width. This visual cue reinforces the theme without overwhelming the text.
+
+**Step 7 – Test readability**  
+I print a 2 × 2 inch sample on regular paper and view it on a phone screen. If the text looks sharp at that size, it will scale well to stickers, shirts, or mugs.
+
+**Honest limitation**  
+The main trade‑off is between visual complexity and readability. Adding extra decorative elements or more than two colors can clutter the design, making the quote harder to read on smaller merchandise. I accept this compromise by keeping embellishments minimal and the color count low.
