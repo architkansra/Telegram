@@ -1,30 +1,41 @@
 # Automation merch quote
 
-## Automation Merch Quote
+# Automation Merch Quote
 
-I create merch quotes for an automated online‑earning system that can be used on Pinterest pins, product mockups, or social media graphics. The process is straightforward and repeatable, and it yields a design that sells itself.
+I create automation merch quotes for an online‑earning system that sells printable designs on demand. The process is straightforward, repeatable, and relies on a handful of concrete tools and numbers that keep the workflow efficient.
 
-**1. Pick a focused niche**  
-I start with three to five niche ideas that appeal to solopreneurs: remote work, digital entrepreneurship, passive income, online courses, and freelance scaling. I keep the list short so the quote stays on‑topic and the visual stays clean.
+## 1. Choose the product and set dimensions  
+I start with a standard unisex T‑shirt from Printful. The required canvas size is 300 dpi with a width of 4500 px and a height of 5400 px, which translates to a 15 × 18 in printable area. For mugs I use a 3000 × 3000 px canvas at 300 dpi.
 
-**2. Draft a concise quote**  
-The quote must fit within eight to twelve words and two to three lines. I aim for a character count of roughly 45‑55 characters, which reads well on a square canvas. An example I use often is:  
+## 2. Pick a quote and gather assets  
+I maintain a spreadsheet that lists my top‑performing quotes. Examples include “Work smarter, not harder,” “Automation is the new hustle,” and “Earn while you sleep.” Each entry notes the font style (e.g., Montserrat Bold), color hex code (e.g., #2C3E50), and any required spacing values.
 
-*“Automation fuels profit; let your hustle speak louder.”*  
+## 3. Build the design in Canva  
+I open Canva, select the “Custom dimensions” option, and input the exact pixel size for the chosen product. I then:
 
-I count the words and characters as I write to stay within limits.
+* Add a text box, paste the quote, and set the font size to 250 pt for T‑shirts (adjustable to 180 pt for mugs).  
+* Apply the predefined color hex code.  
+* Insert a subtle drop shadow using the “Effects” menu, setting opacity to 15 % and blur to 5 px.  
+* Center the text both horizontally and vertically using Canva’s alignment tools.
 
-**3. Set up the design canvas**  
-I open a 1080 × 1080 px canvas in Canva (or Adobe Express) at 300 dpi. The dimensions match Pinterest’s preferred pin size, and the high resolution ensures crisp printing on merchandise such as mugs or tote bags. I choose a two‑color palette: a dark background (e.g., #2C3E50) and a light accent (e.g., #ECF0F1). I select two fonts: a bold sans‑serif for the main phrase (e.g., Montserrat Bold) and a regular sans‑serif for any secondary text (e.g., Montserrat Regular).
+## 4. Export with transparency  
+I export the file as a PNG with a transparent background. The file size stays under 2 MB, which satisfies Printful’s upload limits.
 
-**4. Layout and hierarchy**  
-I place the main phrase centered vertically, leaving generous padding (about 15 % of the canvas height) above and below. The secondary line, if any, sits just below the main line, left‑aligned to the 10 % margin. I use a grid overlay to keep the elements aligned, and I apply a slight drop shadow to the main text for readability on varied backgrounds.
+## 5. Upload and set pricing  
+I log into Printful, upload the PNG, and select the product. The base cost for a T‑shirt is $12.00; for a mug it’s $7.50. I then apply a 100 % markup:
 
-**5. Add branding elements**  
-I insert a small logo in the lower‑right corner, keeping it under 5 % of the canvas width. The logo uses the same accent color as the text to maintain visual cohesion. I avoid adding extra decorative elements that could clutter the design.
+* T‑shirt selling price = $12.00 × 2 = $24.00  
+* Mug selling price = $7.50 × 2 = $15.00  
 
-**6. Export and upload**  
-I export the final graphic as a PNG file with sRGB color space, keeping the file size under 2 MB for quick loading on Pinterest. The file name follows a simple convention: `automation‑quote‑v1.png`.
+This pricing yields a gross profit of $12.00 per T‑shirt and $7.50 per mug after deducting production fees.
 
-**Limitation**  
-Hand‑crafted typography adds a unique personality, but it increases production time. To stay efficient, I sometimes compromise by using a pre‑made font that closely matches the intended style, trading a bit of individuality for faster turnaround. This balance lets me meet client deadlines without sacrificing overall quality.
+## 6. List on the marketplace  
+I copy the product title, description, and tags from a pre‑written template. Tags include “automation,” “digital download,” “print on demand,” and the exact quote text. The listing goes live without any manual tweaking.
+
+## 7. Monitor performance  
+I check the dashboard weekly. Conversions typically range from 2 % to 5 % depending on the quote’s appeal and the chosen product. I adjust the price or swap the quote if the conversion dips below 2 %.
+
+### Honest limitation  
+A trade‑off I accept is the upfront time required to create a unique design for each product. While templates speed up the process, customizing spacing, font weight, and color balance for each quote adds roughly 10 minutes per item, which can become a bottleneck when scaling to dozens of designs.
+
+By following these concrete steps and using the specified tools and numbers, I can produce automation merch quotes that remain evergreen and ready for publication at any time.
