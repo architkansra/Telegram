@@ -1,29 +1,43 @@
 # Automation merch quote
 
-# Crafting an Effective Automation Merch Quote
+# Automating Quote Merch for Pinterest
 
-I start by defining the core message I want the quote to convey. For automation-themed merchandise, I usually aim for a concise statement that highlights efficiency and smart work, keeping it under 150 characters so it fits comfortably on a sticker, t‑shirt, or tote bag.
+I run a print-on-demand shop that sells quote-based apparel and accessories, and Pinterest is the top traffic source. The only way I could keep up was to stop designing one pin at a time. I built a repeatable pipeline that takes a list of quotes, turns them into merch mockups, and schedules them as Pinterest pins without manually opening a design file for every product.
 
-**Step 1 – Limit the character count**  
-I keep the quote to roughly 25 words (about 150 characters). This length ensures readability on small items and prevents the text from looking cramped when printed.
+## The quote batch
 
-**Step 2 – Choose a font pair**  
-I pair a bold, modern sans‑serif for the headline (e.g., Montserrat Bold) with a clean regular sans‑serif for any supporting text (e.g., Open Sans Regular). This combination balances visual impact with legibility.
+I start with a spreadsheet of 50 to 100 quotes. I keep them short—ten to twelve words maximum—because long text breaks on mobile Pinterest feeds. Half are public-domain lines I verify before use, and half are original phrases I write myself. I avoid anything tied to a specific event, holiday, or date so the designs stay relevant indefinitely.
 
-**Step 3 – Define a limited color palette**  
-I select two colors maximum: a deep navy (#0A1F44) for the background and a bright teal (#00C5CD) for the text. Limiting colors keeps printing costs low (about $0.15 per unit) and maintains a strong visual hierarchy.
+Each quote gets three attributes in the sheet: the text, the attribution (if any), and a category tag such as "work," "fitness," or "minimalist." That tag later determines which Pinterest board the pin goes to.
 
-**Step 4 – Set canvas dimensions**  
-I create the design at 1080 × 1080 px for social‑media ready files and at 3000 × 3000 px for high‑resolution print. Exporting at 300 DPI guarantees crisp detail on both digital displays and physical products.
+## Bulk design setup
 
-**Step 5 – Use a design tool**  
-I work in Canva’s free version because it lets me lock the canvas size, apply exact color codes, and export PNG files with the required DPI. For more control, I also use Adobe Illustrator, where I can fine‑tune vector paths and export SVGs for scaling without loss.
+I use Canva’s Bulk Create feature. I set up one pin template at 1000 by 1500 pixels, which is the 2:3 vertical ratio Pinterest prefers. The template has a background layer, a centered text box for the quote, and a smaller text box for attribution. I lock the layout so only the text changes during the bulk import.
 
-**Step 6 – Add a subtle automation icon**  
-I include a small gear or circuit line element, keeping it to about 10 % of the canvas width. This visual cue reinforces the theme without overwhelming the text.
+I upload the CSV, connect the columns to the text boxes, and generate 100 designs in one pass. I use two font pairings—Montserrat for the quote and Lora for attribution—and three colorways: black text on cream, white text on navy, and dark green on white. That gives me 300 pin files from a single upload without manually duplicating anything.
 
-**Step 7 – Test readability**  
-I print a 2 × 2 inch sample on regular paper and view it on a phone screen. If the text looks sharp at that size, it will scale well to stickers, shirts, or mugs.
+## Connecting to merch
 
-**Honest limitation**  
-The main trade‑off is between visual complexity and readability. Adding extra decorative elements or more than two colors can clutter the design, making the quote harder to read on smaller merchandise. I accept this compromise by keeping embellishments minimal and the color count low.
+I push the finished designs to Printify, which syncs with my shop. I put each quote on three products: a unisex tee, a tote bag, and a ceramic mug. I set the markup at 40 percent above base cost, which usually lands the tee around $26 to $28 depending on the supplier.
+
+Before publishing, I order one sample of each product type to check print placement. Quote text needs to be legible on fabric and curved mug surfaces, and the sample step catches designs where the font is too small or the contrast fails on certain garment colors.
+
+## Pinterest pin creation
+
+I create pins in Tailwind, though Pinterest’s native scheduler works the same way. Each product gets three to five pins:
+
+- One product mockup pin with the quote visible on the item
+- One lifestyle pin showing the item in a flat lay
+- One quote-only pin with the text large on a solid background
+- One close-up detail pin
+- One comparison pin showing two color options
+
+I link every pin directly to the product page, not the homepage. Board names match the category tags from my spreadsheet. I write pin titles using the quote itself or a clear phrase like “Minimalist Work Quote T-Shirt,” and I add two to three descriptive sentences in the pin description without stuffing keywords.
+
+I schedule pins at a rate of ten to fifteen per day across all boards. A batch of 50 quotes typically produces about 600 pins that roll out over several months.
+
+## Honest limitation
+
+The trade-off is visual sameness. Because the system reuses one template and swaps text, the pins can start to look identical to a regular viewer. Automation wins on volume, but it loses on uniqueness. If every shop in the niche runs the same bulk-create workflow, the feed fills with near-duplicate designs, and click-through rates drop. I counter this by refreshing the template layout every few batches and retiring quotes that stop earning saves.
+
+##
