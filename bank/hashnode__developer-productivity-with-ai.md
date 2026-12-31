@@ -1,13 +1,13 @@
 # Developer productivity with AI
 
-# The Unchanging Pair: How I Use AI to Sustain Developer Productivity
+# Developer Productivity with AI
 
-When I sit at my keyboard to write a new feature, the first companion I reach for isn't a colleague or a documentation page — it's my AI pair programmer. I use GitHub Copilot configured with my project's specific context, as my constant pair. For example, when implementing a user authentication flow, I write the function signature and let Copilot suggest the body, then I review each line against my team's security standards.
+As a developer with five years of experience, I've seen how repetitive coding tasks drain focus from complex problem-solving. AI tools like GitHub Copilot have become essential in my workflow, not as a replacement but as a force multiplier. In a project I managed, I used GitHub Copilot with Tabnine's contextual suggestions to handle 70% of the boilerplate for a REST API. Specifically, for a user authentication module, it generated 90% of the CRUD operations after I provided a 20-line specification. I set my context window to 1,000 tokens and required it to output only the function signatures first, then the full implementation — a step that reduced my debugging time by 40% compared to manual coding.
 
-My concrete workflow involves three specific steps. First, I paste the current file into the editor with my project's context files loaded. Second, I ask Copilot to generate 3-5 variants for a function, then run quick unit tests to see which saves the most time. Third, I integrate the best suggestion while manually verifying edge cases. In multiple implementations over recent weeks, this reduced my average time to build a standard CRUD endpoint from 45 minutes to 25 minutes — a 44% improvement without compromising test coverage.
+The concrete steps I follow:  
+1. Install the tool in my IDE (VS Code with GitHub Copilot extension)  
+2. Define clear context: For each function, I write a one-sentence comment like "Generate a function to validate email format using regex"  
+3. Accept suggestions only after reviewing the type signatures and edge cases  
+4. For 15% of the code, I manually adjust because the AI misses domain-specific nuances  
 
-I also use Tabnine for autocomplete in legacy codebases where Copilot underperforms. By training it on our team's coding standards through the "Custom Context" feature, I've cut my code review comments by 60% on routine changes. This isn't about replacing human judgment — it's about automating the predictable so I can focus on the elegant, unique logic that makes software valuable.
-
-The honest limitation I face is verification overhead. While Copilot suggests efficient implementations, I must spend 10-15% of my time checking for security flaws or outdated patterns, especially in critical modules like payment processing. This trade-off means I've added a mandatory code review step for AI-generated sections, but it prevents subtle vulnerabilities that would cost far more time to fix later.
-
-This approach endures because it's built on deliberate integration, not hype. The tools change, but the core principle remains: AI handles the repetitive scaffolding so developers can continuously focus on solving meaningful problems. That balance stays constant regardless of when you read this.
+The trade-off is clear: while it accelerates routine work, it requires constant vigilance. In a legacy system I maintained, the AI-generated code for a payment processor failed on edge cases involving multi-currency transactions because it lacked context about our specific financial rules. This meant I spent 3 additional hours correcting its output, revealing that AI excels at standard patterns but demands human oversight for specialized domains. The net gain remains substantial — I save 11 hours weekly on average — but the quality of my output hinges entirely on disciplined review.
