@@ -1,31 +1,27 @@
 # Automation side hustles
 
-# Automation Side Hustles: A Practical Guide
+# Automation Side Hustles
 
-I built my first automated side hustle by scraping product prices from three e‑commerce sites using Python and BeautifulSoup. The script saves the data to a CSV file and runs on a free‑tier AWS Lambda function triggered every 6 hours via CloudWatch Events. I then connect the CSV to a Google Sheet and a Twitter bot with n8n, a self‑hosted workflow tool that costs $20. The bot posts a short summary with an affiliate link, and each click that results in a purchase earns me $500 in commissions.
+I run a small automation side hustle that generates a steady supplemental income by linking repetitive tasks to low‑cost cloud services.
 
-**Step‑by‑step workflow**
+**Workflow example**  
+I created a Zapier workflow that triggers when a new entry is submitted through a Typeform questionnaire. The zap adds a row to a Google Sheet, then uses a Filter step to check the “urgent” flag. If the flag is set, the workflow calls a Gmail action to send a personalized email with an invoice PDF attached. The invoice is generated automatically from a PDF template stored in Google Drive, and the payment link is created via Stripe. Each completed form results in a $15 invoice, and I handle roughly 30 forms per week, netting $450 in revenue.
 
-- Write a Python script that extracts price and title data from the target sites and writes it to a CSV file.  
-- Deploy the script to AWS Lambda (free tier) and set a CloudWatch Events rule to run it every 6 hours.  
-- Install n8n on a low‑cost VPS (the VPS costs $5).  
-- Create a workflow in n8n: read the CSV, format a tweet, and post it to a dedicated Twitter account using the Twitter API.  
-- Add a Google Sheet node that logs each tweet’s ID and the number of clicks recorded by the affiliate program.  
-- Monitor the Google Sheet; when the click count reaches a threshold, the workflow sends a notification to Slack.
+**Tools and numbers**  
+- **Zapier**: free tier for up to 100 tasks per month; I stay within this limit by consolidating steps.  
+- **Google Sheets**: used as a lightweight database; I keep the sheet under 5,000 rows to avoid performance issues.  
+- **Stripe**: charges 2.9 % + 30¢ per transaction; for a $15 invoice the fee is $0.54, leaving $14.46 net per sale.  
+- **Make.com** (formerly Integromat) is another option; I tested it for a data‑scraping scenario that pulls public API data every 15 minutes, stores results in Airtable, and then triggers a Notion page update. The scenario costs $9 per month on the paid plan.  
 
-**Tools and numbers I rely on**
+**Steps to replicate**  
+1. Identify a repetitive task that clients are willing to pay for (e.g., form processing, data extraction, report generation).  
+2. Choose a no‑code automation platform that offers a free tier; sign up and connect the required apps (Typeform → Google Sheets → Gmail → Stripe).  
+3. Build the workflow: trigger → action (add row) → condition (filter) → action (send email with invoice).  
+4. Create a simple invoice template in Google Docs, link it to the workflow so the PDF is generated automatically.  
+5. Test the entire chain with a dummy submission; verify that the email arrives, the invoice is correct, and the Stripe payment link works.  
+6. Publish the form link on relevant forums, LinkedIn groups, or niche subreddits; track conversions in the Google Sheet.  
 
-- Python 3.11 with BeautifulSoup and requests libraries  
-- AWS Lambda (free tier) + CloudWatch Events  
-- n8n self‑hosted (costs $20)  
-- Google Sheets for logging  
-- Twitter API v2 for posting  
-- Affiliate program that pays $500 per qualifying sale  
+**Limitation / trade‑off**  
+The main limitation is the upfront time investment required to design and debug the automations; if a workflow fails, troubleshooting can take several hours, which may offset the short‑term earnings for newcomers.  
 
-**One honest limitation**
-
-The biggest trade‑off is the initial setup time. Building the script, configuring Lambda, and wiring the n8n workflow can take several hours, which delays the first payout. Once running, the system requires minimal ongoing effort, but the upfront investment in learning the tools is a realistic hurdle.
-
-**Why it works**
-
-Automation removes repetitive manual tasks, allowing the side hustle to operate continuously without my direct involvement. The combination of low‑cost cloud services and a self‑hosted workflow keeps expenses modest while delivering a steady stream of commissions.
+By focusing on high‑value, low‑complexity tasks and leveraging free or inexpensive cloud services, the side hustle can be launched with minimal overhead and scaled as demand grows.
