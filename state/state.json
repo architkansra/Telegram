@@ -82,11 +82,11 @@
   "last_commit": "07effcde6ba215846876df8923c819de7371f13a",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Content automation",
+    "topic": "AI agents",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "bluesky",
     "used_by": [
-      "wordpress"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -146,7 +146,8 @@
     "ai-generated-document-errors-come-under-delhi-courts-scrutin": 1798747261.4604723,
     "pakistani-drama-dar-e-nijaat": 1798747583.0970697,
     "2026-the-year-i-found-my-identity-the-year-that-changed-ever": 1798747837.3732834,
-    "content-automation": 1798748066.35603
+    "content-automation": 1798748066.35603,
+    "ai-agents": 1798748367.877327
   },
   "warmup": {
     "last_run": "2026-12-31 19:58",
