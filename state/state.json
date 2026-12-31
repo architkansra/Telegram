@@ -82,13 +82,11 @@
   "last_commit": "866e27c0ab43e51878a2555754e0b3d120f99e75",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "timberwolves vs nuggets",
-    "until": 0,
-    "started_by": "hashnode",
+    "topic": "Content automation",
+    "until": 1798775270.9001482,
+    "started_by": "wordpress",
     "used_by": [
-      "hashnode",
-      "devto",
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -152,10 +150,10 @@
     "timberwolves-vs-nuggets": 1798753471.7050202
   },
   "warmup": {
-    "last_run": "2026-12-31 21:27",
-    "spent": 8,
-    "queue_posts": 4,
-    "bank_posts": 0
+    "last_run": "2026-12-31 21:49",
+    "spent": 32,
+    "queue_posts": 10,
+    "bank_posts": 5
   },
   "posting_pause": false,
   "initial_fill_done": true,
