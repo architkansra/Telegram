@@ -67,10 +67,11 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "In 2027, I Want to Ask \u201cWhat Happened Next?\u201d More Often [devchallenge]",
-    "until": 1798736300.5431535,
+    "until": 0,
     "started_by": "wordpress",
     "used_by": [
-      "wordpress"
+      "wordpress",
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -120,7 +121,8 @@
     "happy-new-year-2027-ai-images-ready-prompts-for-gemini-chatg": 1798712191.0819657,
     "ai-and-jobs-in-2027-what-microsoft-openai-and-nvidia-chiefs-": 1798713722.0420747,
     "cryptographic-algorithm-transitions": 1798714116.5816305,
-    "stock-market-holidays-2027": 1798714561.8659184
+    "stock-market-holidays-2027": 1798714561.8659184,
+    "in-2027-i-want-to-ask-what-happened-next-more-often-devchall": 1798715261.221839
   },
   "warmup": {
     "last_run": "2026-12-31 10:58",

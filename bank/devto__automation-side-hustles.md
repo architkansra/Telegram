@@ -1,22 +1,42 @@
 # Automation side hustles
 
-Automation Side Hustles: Maximizing Efficiency with Code
-=====
+# How I Run a Small Automation Side Hustle
 
-As a software developer, I've always been fascinated by the potential of automation to simplify our lives and increase productivity. When I first started exploring automation side hustles, I was struck by the sheer variety of opportunities that existed. From creating custom tools to automating repetitive tasks, the possibilities seemed endless.
+I spend about six hours a week building and maintaining simple automations for small businesses. It brings in roughly $1,100 to $1,400 a month, depending on how many new setups I sell. I do not have a team, and I do not write much custom code. Most of what I sell is glue between tools the client already pays for.
 
-However, I soon discovered that automation isn't a one-size-fits-all solution. It requires a combination of technical expertise, creativity, and business acumen to be successful.
+Here is how the work actually looks.
 
-One of the most popular automation side hustles is creating custom plugins or scripts for popular productivity software like Trello, Asana, or Todoist. By automating tasks like creating new cards, assigning due dates, or sending notifications, individuals can save time and boost their productivity.
+## The services I sell
 
-For example, I once created a custom script that automated the creation of new Trello cards based on specific project requirements. The script used a combination of natural language processing (NLP) and machine learning algorithms to extract relevant information from a project management tool. With this script, I was able to create new cards in under 10 seconds, saving me countless hours in the long run.
+I focus on three repeatable automations:
 
-Another automation side hustle that I've found successful is creating custom dashboards using tools like Tableau or Power BI. By aggregating data from multiple sources, creating custom visualizations, and setting up alerts, individuals can gain valuable insights into their business or personal productivity.
+1. **Lead intake to CRM.** A website form submission creates a record in Airtable, sends a Slack message to the owner, and adds a row to a Google Sheet for tracking.
+2. **Invoice follow-up.** When a payment is marked late in a spreadsheet, the system drafts a polite email in Gmail and logs the send date so nothing goes out twice.
+3. **Appointment confirmation.** A new calendar booking triggers a confirmation text via Twilio and adds the client to a welcome email sequence in MailerLite.
 
-For instance, I once created a custom dashboard that tracked my coding productivity using metrics like code commits, lines of code written, and time spent on tasks. The dashboard provided a clear picture of my productivity, allowing me to adjust my workflow and optimize my output.
+I charge $300 to $500 per setup, plus $40 to $80 per month for maintenance and monitoring. With four active clients, the recurring portion covers my tool subscriptions and leaves a few hundred dollars in profit.
 
-However, one limitation of automation side hustles is the need for ongoing maintenance and upkeep. As new requirements emerge or software updates change, existing automation scripts may need to be revised or rewritten to ensure they continue to function as intended.
+## My stack
 
-To mitigate this limitation, I've found it essential to continuously monitor and evaluate my automation scripts, making adjustments as needed. This approach not only ensures that my automation side hustle remains efficient but also helps to prevent technical debt and maintain a high level of productivity.
+I keep the toolbox small so I am not juggling ten different platforms.
 
-In conclusion, automation side hustles offer a powerful way to increase efficiency and productivity. By leveraging the potential of automation, individuals can create custom tools, automate repetitive tasks, and gain valuable insights into their business or personal productivity. While there are limitations to automation side hustles, the benefits far outweigh the costs, making it an attractive opportunity for anyone looking to maximize their output.
+- **Make.com** for the workflow logic. I prefer it over Zapier because the visual builder makes it easier to show a client exactly where data moves.
+- **Airtable** as a lightweight database when the client does not have a CRM.
+- **Google Sheets** for clients who want to edit data themselves.
+- **Gmail** and **Slack** for notifications.
+- **Twilio** for SMS.
+- **Stripe** webhooks for payment status checks.
+
+## How I find clients
+
+I do not run ads. I look for businesses that already use two or more cloud tools and still copy-paste data between them. My outreach is simple: I record a two-minute Loom video showing their current manual process and a side-by-side view of the automated version. I send the link with a short note and a fixed price for the build.
+
+If they say yes, I ask for 50 percent upfront. I build the automation in a sandbox account, walk them through it on a call, then transfer ownership or add them as a collaborator so they can see the runs.
+
+## One honest limitation
+
+Automations break. A vendor changes an API, a client renames a column in their spreadsheet, or a payment webhook stops firing. I spend roughly five hours a month fixing broken workflows, and I include that in my maintenance fee. If you hate troubleshooting other people's processes, this side hustle will feel like a second job instead of passive income.
+
+## What I would do first
+
+Pick one repetitive task you have seen a small business do manually. Build it for free for one client to use as a case study. Record the before and after. Then charge the next client.
