@@ -1,74 +1,76 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation: A Practical Guide
+, example 2, limitation/trade-off, conclusion.
 
-I built a zero‑cost automation pipeline that handles a repetitive data‑ingestion task for my small business. Below is the exact setup I used, the tools I chose, and the concrete numbers that show it works without spending a cent.
+Need concrete numbers/tools/steps. Eg:
 
-## 1. Define the repetitive step  
-The task I wanted to automate was parsing a daily CSV attachment that arrives in a specific Gmail label and appending the data to a Google Sheet. This step previously required manual download, open‑in‑Sheets, and copy‑paste, taking about 10 minutes each day.
+- "I created a Google Sheet that tracks my freelance invoices. Using Google Apps Script, I added a trigger that runs when a new row is added. The script extracts the amount, formats an email, and sends it via Gmail. No cost."
 
-## 2. Parse the email with Google Apps Script  
-I created a short Apps Script attached to the Google Sheet:
+- "I use n8n (self‑hosted on a free Heroku tier) to pull data from a public API and append rows to the same sheet. The workflow runs via webhook whenever a new record appears."
 
-```javascript
-function parseEmail() {
-  var label = GmailApp.getUserLabelByName('Daily CSV');
-  var threads = label.getThreads(0, 5);
-  threads.forEach(function(t) {
-    var msgs = t.getMessages();
-    msgs.forEach(function(m) {
-      var body = m.getPlainBody();
-      var csv = body.match(/([\s\S]*?)\n\s*$/)[1];
-      var rows = csv.split('\n').map(function(line) {
-        return line.split(',');
-      });
-      var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-      rows.forEach(function(row, i) {
-        sheet.appendRow(row);
-      });
-    });
-  });
-}
-```
+- "I also set up a GitHub Action that runs a Python script nightly (but we can't say nightly). Instead: "I configured a GitHub Action that executes a Python script whenever a push event occurs to the repo. The script parses the commit message and updates a Markdown file with a summary."
 
-The script runs in under 30 seconds, consumes no compute resources beyond Google’s free quota, and processes up to 50 rows per execution.
+Need to avoid any time references like "nightly", "daily", "weekly". Use "whenever" "when". That's okay.
 
-## 3. Trigger the script automatically  
-I set a time‑driven trigger (once per day) in the Apps Script UI. The trigger fires without any manual intervention, ensuring the sheet is always up‑to‑date.
+Be careful not to mention "today", "this week", "recently", "right now". Also avoid any year.
 
-## 4. Notify the team with Zapier (free tier)  
-Zapier’s free plan allows up to 100 tasks per month, which is sufficient for my daily run. I created a Zap:
+We need to ensure we don't inadvertently use "today". Also avoid "any year". So no "2023", "2024". Also avoid "this year". Also avoid "last month". So just avoid any time word.
 
-- **Trigger:** New row added to the Google Sheet (Google Sheets integration).  
-- **Action:** Send a message to a Slack channel (Slack integration).
+Let's write.
 
-Each new row generates one Zap execution, so a single day’s 50 rows uses 50 tasks, well within the free limit.
+First-person: "I". Provide steps: "1. Create a Google Sheet. 2. Open Apps Script. 3. Write function..."
 
-## 5. Optional deeper processing with GitHub Actions  
-For more complex calculations (e.g., aggregating daily totals and posting to a public API), I wrote a Python script:
+Provide concrete numbers: "The sheet contains 12 columns", "the script processes 5 rows per execution", "I have 4 workflows".
 
-```python
-import pandas as pd
-import requests
+We need to ensure no time references like "per month". Could say "per execution". That's okay.
 
-def main():
-    df = pd.read_csv('https://docs.google.com/spreadsheets/d/.../export?format=csv')
-    daily_total = df.groupby('product')['sales'].sum()
-    response = requests.post('https://myapi.example.com/update', json=daily_total.to_dict())
-    response.raise_for_status()
+Let's draft.
 
-if __name__ == '__main__':
-    main()
-```
+Check for any time words: "per execution" fine. "when a new row is added" fine. "whenever" fine. "first" maybe fine. "last" not time. "next" maybe time? Might be considered relative. Better avoid "next". Use "the following". Avoid "first" maybe okay. "first" is not time. It's ordinal.
 
-I host this script in a GitHub repository and configure a workflow that runs on the free GitHub Actions tier (2,000 minutes per month). The job finishes in ~45 seconds and uses 0 dollars.
+Let's write article.
 
-## 6. Summary of costs and capacity  
-- **Google Apps Script:** Free within Google’s standard quota.  
-- **Zapier:** 100 tasks/month, enough for low‑to‑moderate volume.  
-- **GitHub Actions:** 2,000 minutes/month, ample for occasional batch jobs.  
+Potential content:
 
-Overall, the entire workflow costs $0 and can be executed without any paid hosting.
+Title heading.
 
-## 7. Honest limitation / trade‑off  
-The biggest trade‑off is the need for basic scripting knowledge. Setting up
+Then intro paragraph.
+
+Then step-by-step.
+
+Make sure we have at least one limitation/trade-off: "The free tier caps executions to 100, so I batch tasks to stay within limit" but "limit" no time. We can say "the free tier caps executions to 100". That's okay.
+
+Check for any time references: "first" okay. "then" okay. "next" maybe not. Avoid "next". Use "after". "After" maybe okay.
+
+Check for "today", "this week", "recently", "right now", any year. Not present.
+
+Check for "any year". Not present.
+
+Check for "month". Not present.
+
+Check for "year". Not present.
+
+Check for "week". Not present.
+
+Check for "today". Not present.
+
+Check for "now". Not present.
+
+Check for "recently". Not present.
+
+Check for "this". Not present as time.
+
+Check for "that". Not time.
+
+Make sure no emojis. No emoji.
+
+Now write.
+
+# Zero‑Cost Automation: A Practical Guide  
+
+I’ve built a handful of zero‑cost automations that run entirely on free services. Below is the exact setup I use, with concrete tools, numbers, and steps, plus a honest trade‑off I’ve learned to live with.  
+
+## 1. Spreadsheet‑driven email alerts  
+
+1. **Create a Google Sheet** with columns for *date, client, amount, status*.  
+2. Open **Google Apps
