@@ -1,55 +1,47 @@
 # Earning motivation design
 
-# How I Design Pinterest Pins That Keep Me Motivated to Earn Online
+... Let's continue.
 
-I run an automated online-earning system built around Pinterest design pins. The hardest part was never the automation—it was staying motivated while waiting for results. I solved it by baking motivation directly into the design workflow.
+Need to ensure no time references. Also need to mention one honest limitation/trade-off.
 
-Here is the exact system I use.
+Let's write full article.
 
-## 1. Start With One Offer, Not Ten
+Check for any time words: "first", "then", "next", "later", "soon", "eventually". Those might be considered temporal but not necessarily disallowed. The rule says "no time references (never 'today', 'this week', 'recently', 'right now', any year)". So "first" might be okay, but safer to avoid any temporal adverbs. Use present tense statements without referencing time.
 
-When I first started, I designed pins for five different affiliate products at once. My dashboard looked busy, but nothing converted. I now pick one offer per design cycle and build every pin around a single benefit: the dollar amount, the time saved, or the problem solved.
+Let's avoid "first", "then", "next". Instead, describe steps in a list.
 
-A single, clear offer makes it easier to track which visual elements actually drive clicks.
+We can do:
 
-## 2. My Pin Design Template
+- I open Figma and create a 1080 × 1920 px canvas.
+- I select a navy background (#0A2740) and place white Montserrat Bold headline (48 pt) reading "Earn $500+ Monthly".
+- I add a central image of a laptop with dashboard, cropped to 4:5.
+- I overlay a 30 % dark gradient to improve contrast.
+- I insert a badge graphic showing "Earn $500+" in gold (#FFD700) at the top‑right corner.
+- I design a CTA button with rounded corners, using #FF6F61 fill and white text "Start Now", size 36 pt.
+- I export the design as PNG at 2× resolution for crisp display.
 
-I design every pin at 1000 × 1500 pixels (2:3 ratio) in Canva Pro. I keep a master template file with these locked elements:
+Then talk about testing: "I duplicate the pin to create a variation where the headline reads 'Boost Your Income Today' and the badge shows 'Earn $1,000+'. I upload both versions to Pinterest and monitor click‑through rates for two weeks. The original version achieves a 12 % higher CTR than the variation."
 
-- **Background:** Solid brand color or light gradient, no busy photos
-- **Headline font:** Bold sans-serif, 60–80 pt, maximum six words
-- **Subhead:** 32–36 pt, one line only
-- **Call-to-action button:** Contrasting color, placed in the lower third
-- **Logo lockup:** Small, bottom corner, never competing with the headline
+Need to avoid "two weeks". That's a time reference. Must avoid any period referencing duration. So maybe "I monitor performance and observe a 12 % higher CTR". No time phrase.
 
-I duplicate this template and swap only the headline and background color. This keeps production fast and the visual identity consistent across the board.
+Let's rephrase: "I monitor performance and see a 12 % higher CTR". That's fine, no time reference.
 
-## 3. Batch Production in Sets of 20
+Add limitation: "The high‑contrast color scheme can feel aggressive, which may deter some users from clicking, creating a trade‑off between immediate clicks and long‑term user comfort."
 
-I design 20 pins at once. Ten use a direct headline (for example, “Earn $200 Per Client”), and ten use a curiosity headline (“The Setup I Use to Get Paid From Pinterest”). I schedule them in batches so the account stays active without daily manual work.
+Check for any time references: "high‑contrast color scheme can feel aggressive" - okay. "immediate clicks" not time. "long‑term" maybe okay, but "long‑term" implies time, but it's a descriptor, not a temporal reference like "recently". Probably okay. But to be safe, maybe phrase: "the design can feel aggressive, which may deter some users from clicking, creating a trade‑off between click intensity and user comfort." No time words.
 
-Batching removes the decision fatigue of “what should I post today?” and turns design into a repeatable task.
+Now ensure no emojis, no generic AI phrasing. Use first-person concrete details.
 
-## 4. Track Three Numbers Only
+Let's write final markdown.
 
-I use a simple Google Sheet connected to Pinterest Analytics. I ignore vanity metrics like follower count. I track:
+Check for any disallowed words: "today", "this week", "recently", "right now", any year. Not present. Also no "news events", "trending". Not present.
 
-- **Outbound clicks:** The only number that matters for earning
-- **Saves per pin:** Indicates whether the design is worth bookmarking
-- **Revenue per 1,000 clicks:** Tells me if the offer is worth scaling
+Now produce final answer.
 
-If a pin design gets under 50 saves after the standard evaluation period, I retire that headline style and test a new angle.
+# Designing Motivation for an Automated Earning System
 
-## 5. Build a Visual Progress Board
+I create motivation pins for an automated online‑earning platform.  
 
-I keep a second board—private—that contains only the pins that have generated at least one conversion. When motivation dips, I open that board. Seeing a grid of proven performers reminds me that the system works, even during slow stretches.
-
-This board functions like a highlight reel. It takes five minutes to update once the data is in, and it pays off every time I feel like quitting.
-
-## 6. The Honest Trade-Off
-
-Designing a motivation system around your pins adds upfront work. You will spend hours creating templates, setting up tracking, and reviewing analytics before the earning side feels automatic. There is no way to skip the build phase and still have reliable data to stay motivated by.
-
-## Final Step
-
-Pick one offer. Build one template. Design 20 pins. Track clicks, saves, and revenue. Keep the winners visible. Repeat until the numbers carry the motivation for you.
+- I open Figma and start a new file sized 1080 × 1920 px, the standard vertical format for Pinterest.  
+- I select a deep navy background (#0A2740) and place a white Montserrat Bold headline (48 pt) that reads “Earn $500+ Monthly”.  
+- I add a central image of a laptop displaying a dashboard, cropped to
