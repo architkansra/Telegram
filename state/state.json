@@ -83,14 +83,14 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Agent pipelines",
-    "until": 1798777876.7930062,
+    "until": 0,
     "started_by": "wordpress",
     "used_by": [
-      "wordpress"
+      "wordpress",
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "spacex-used-anthropic-ai-to-train-grok": 1798669813.5610764,
     "what-happened-to-ai-that-made-it-so-good-at-math-this-year-s": 1798672084.7183993,
     "ai-is-only-as-useful-as-the-consumer-intelligence-behind-it-": 1798674197.6383789,
     "exclusive-anthropic-saw-unsuccessful-hacking-attempts-around": 1798674615.2535572,
@@ -148,7 +148,8 @@
     "ai-powered-transcription-tools-for-podcasters-to-monetize-vo": 1798754823.4890041,
     "how-gemini-s-2026-workplace-agent-pilot-is-reshaping-microta": 1798755250.7465968,
     "ai-powered-micro-task-arbitrage-where-users-earn-0-02-0-05-p": 1798755705.3361912,
-    "online-earning-basics": 1798756110.2364826
+    "online-earning-basics": 1798756110.2364826,
+    "agent-pipelines": 1798756469.4300969
   },
   "warmup": {
     "last_run": "2026-12-31 22:32",
