@@ -1,8 +1,3 @@
-{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: At Private Retreat, Meta A.I. Chief Called Humans ‘Retards’ ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-29T23:57:49Z"}
-{"type": "error", "work": "brain", "detail": "pollinations: HTTP 413", "heal": "", "ts": "2026-12-30T00:00:03Z"}
-{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-30T00:00:12Z"}
-{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: How AI Is Changing KPMG’s Auditing Process - WSJ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-30T00:00:12Z"}
-{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-30T00:00:33Z"}
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-30T00:01:10Z"}
 {"type": "error", "work": "brain", "detail": "github_models: JSONDecodeError", "heal": "", "ts": "2026-12-30T00:01:10Z"}
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: premier league standings) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-30T00:01:10Z"}
@@ -398,3 +393,8 @@
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: RSS is the best social media network/platform/protocol, here) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-31T01:12:27Z"}
 {"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-31T01:14:08Z"}
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: satish chandra sharma) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-31T01:21:51Z"}
+{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-31T01:33:51Z"}
+{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-31T01:33:51Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-31T01:34:53Z"}
+{"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-31T01:34:55Z"}
+{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: NIST – Cryptographic Algorithm Transitions) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-31T01:35:12Z"}

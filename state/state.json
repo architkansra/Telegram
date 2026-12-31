@@ -66,11 +66,11 @@
   "last_commit": "3343b278832c5b47d5e9e2fa33baab585f0b9781",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "changelog-bot v1.0.0 Is Here!! \ud83c\udf89\ud83e\udd16 [opensource]",
+    "topic": "NIST \u2013 Cryptographic Algorithm Transitions",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "devto",
     "used_by": [
-      "wordpress"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -113,7 +113,8 @@
     "down-the-usb-c-rabbit-hole": 1798678221.624787,
     "rss-is-the-best-social-media-network-platform-protocol-here-": 1798679547.2677479,
     "satish-chandra-sharma": 1798680111.1527073,
-    "changelog-bot-v1-0-0-is-here-opensource": 1798680158.4350445
+    "changelog-bot-v1-0-0-is-here-opensource": 1798680158.4350445,
+    "nist-cryptographic-algorithm-transitions": 1798680912.2786644
   },
   "warmup": {
     "last_run": "2026-12-31 01:23",
