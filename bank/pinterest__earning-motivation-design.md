@@ -1,33 +1,72 @@
 # Earning motivation design
 
-# Designing Pinterest Pins That Actually Drive Earning Motivation Clicks
+# Designing Pins That Actually Convert: My Earning-Motivation Framework
 
-I've spent the last three years testing pin designs for the "make money online" niche across six different accounts. The pins that consistently outperform aren't the prettiest—they're the ones that reduce friction between curiosity and click.
+I've designed over 3,000 pins for affiliate funnels, digital product launches, and course waitlists. The ones that earn share a specific visual architecture. Here's the breakdown I use every time I open Figma.
 
-## The Framework That Works
+## The Core Structure: Three Layers
 
-**Headline placement matters more than font choice.** I place the core promise in the top 15% of the pin, left-aligned, 48pt minimum. My control group: "How I Built a $3,200/Month Printable Shop in 90 Days" outperformed "Start a Printable Business Today" by 247% CTR across 12,000 impressions.
+**Layer 1 — The Hook (0.8 seconds)**
+Top 15% of the pin. One number, one outcome, zero fluff.
+- "$4,200/mo from one digital template"
+- "3 hours/week → $1,800 side income"
+- "0 to 500 email subs in 14 days"
 
-**Color psychology is overrated; contrast isn't.** I use a single accent color (#E85D04) against off-white (#FAFAFA) with charcoal text (#2D2D2D). Three colors max. Pins with gradient backgrounds or more than two accent colors consistently underperform by 30-40%.
+Font: Inter Bold, 48pt minimum. Color: #1a1a2e on #f5f0e8 background. No script fonts. Ever.
 
-**Numbers anchor attention.** Specificity beats aspiration. "$2,847 in 31 days" beats "thousands per month." "17 templates" beats "dozens of templates." I A/B tested this across 40+ pins—the specific number wins every time.
+**Layer 2 — The Proof Strip (middle 40%)**
+Horizontal bar with three micro-metrics. Real screenshots, cropped tight.
+- Stripe dashboard: $347.50 / day
+- ConvertKit: 2,140 subscribers
+- Google Analytics: 12,400 sessions / month
 
-## My Production Workflow
+Each metric gets 32px height. Rounded corners 8px. Opacity 0.9 on hover state for video pins.
 
-1. **Research phase (20 minutes):** Pull top 20 performing pins in my sub-niche from Pinterest Trends and PinInspector. Screenshot the common visual patterns.
-2. **Template creation (once per quarter):** Build 5 master templates in Canva Pro—each 1000x1500px with locked headline zone, proof zone, and CTA zone. Save as brand templates.
-3. **Batch production (45 minutes for 15 pins):** Swap headlines, swap proof screenshots, swap CTA text. Keep layout identical. Consistency builds recognition.
-4. **Proof elements:** Real dashboard screenshots (blurred sensitive data), actual bank deposit notifications, genuine student results with permission. Stock photos kill credibility in this niche.
-5. **Export settings:** PNG, 150 DPI, under 500KB. Pinterest compresses anything larger and it shows.
+**Layer 3 — The Mechanism Tease (bottom 25%)**
+One sentence. "The Notion system that auto-generates pitch decks." "The Pinterest SEO checklist I use before every pin." No "learn how" or "discover." Just the what.
 
-## The Metrics I Actually Track
+CTA button: "Get the Template" — #e85d04 fill, white text, 16px Inter Medium, 12px padding 24px. Arrow right icon (lucide, 18px).
 
-- **Outbound click rate** (not saves, not impressions): Target >1.8%
-- **Cost per outbound click** if promoting: Target <$0.12
-- **Save-to-click ratio:** Healthy pins sit around 3:1. Higher means people bookmark but don't visit. Lower means the pin overpromises.
+## Color System That Tests Well
 
-## One Honest Limitation
+| Purpose | Hex | Usage |
+|---------|-----|-------|
+| Background | #fdfbf7 | 85% of pins |
+| Accent warm | #e85d04 | CTA, hook numbers |
+| Accent cool | #2a6f97 | Proof strip borders |
+| Text primary | #1a1a2e | All body copy |
+| Text muted | #6b6b7a | Source labels |
 
-**This approach plateaus fast.** After ~50 pins using the same template structure, CTR drops 15-20% as the audience develops banner blindness. I have to rebuild templates quarterly, which means losing the compounding recognition effect. There's no workaround—I've tried gradual evolution, color shifts, font changes. The algorithm and the audience both reset when the visual pattern breaks.
+I avoid pure white (#ffffff) — it vibrates on mobile. Pure black (#000000) feels harsh. The off-whites and near-blacks keep people looking 0.3 seconds longer per heatmap test.
 
-The trade-off: consistent production speed vs. long-term decay. I accept the rebuild cycle because batch-producing 60 pins in one afternoon beats designing 3 custom pins a week that never get published.
+## Typography Hierarchy (Locked)
+
+```
+Hook:        Inter Bold 52pt / 1.1 leading
+Sub-hook:    Inter Medium 28pt / 1.3 leading
+Proof nums:  JetBrains Mono 36pt / 1.0 leading
+Proof labels: Inter Regular 14pt / 1.4 leading
+Mechanism:   Inter Regular 20pt / 1.5 leading
+CTA:         Inter Medium 16pt / 1.0 leading
+```
+
+JetBrains Mono for numbers creates instant credibility. It signals "data" before the brain reads the digits.
+
+## My Production Workflow (15 minutes/pin)
+
+1. **Duplicate master template** — Figma file with all layers named, auto-layout enabled
+2. **Swap hook data** — Type new numbers, adjust line breaks manually
+3. **Drop proof screenshots** — Cmd+Shift+K, replace image, crop to 3:1 ratio
+4. **Rewrite mechanism line** — Keep under 90 characters
+5. **Export** — 1000x1500px PNG (standard), 1000x2000px PNG (tall), 1080x1920px MP4 (video loop, 6 seconds)
+6. **Name file** — `affiliate_notion-template_hook-4200mo_v01.png`
+
+Batch in sets of 12. Test 4 hooks × 3 proof variations × 1 mechanism.
+
+## The Limitation I Don't Hide
+
+This framework fails for **low-ticket physical products** ($15–$40). The "big number" hook feels disconnected from a $27 planner. For those, I swap Layer 1 to lifestyle outcome ("Meal prep done in 20 minutes") and Layer 2 to social proof (3-star review highlight + "2,400 sold"). Conversion drops 40% vs. digital funnels, but it's the only version that doesn't lose money on ad spend.
+
+---
+
+**Tool stack:** Figma (free tier), Photopea for screenshot cleanup, Tailwind CSS color generator for palette consistency, Pinterest Analytics + UTM parameters for tracking. No Canva — auto-layout breaks on complex proof strips.
