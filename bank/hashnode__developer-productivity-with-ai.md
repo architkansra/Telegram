@@ -1,56 +1,51 @@
 # Developer productivity with AI
 
-# How I Use AI to Ship Code Faster Without Losing Control
+# AI Is My Pair Programmer, Not My Replacement
 
-The last time I had to refactor a 2,000-line payment processing module, I spent two days reading code before writing a single line. Now I start by asking the model to map the data flow between functions, then I verify the map against the actual source. That shift alone turned a two-day excavation into a four-hour task.
+I stopped fighting autocomplete and started treating AI like a junior developer who reads fast but needs constant supervision. It writes code faster than I can type, but I still review every line before it touches production.
 
-Here is the system I use, the tools in my stack, and where I draw the line.
+Here is the workflow I use, the tools I keep open, and the one trade-off I accept.
 
-## My daily workflow
+## The tools I actually use
 
-I treat AI as a pair programmer who types fast but needs constant supervision. I never paste an entire codebase into a chat window. Instead, I feed it targeted context and review every suggestion before it reaches my editor.
+I keep three tools in my daily rotation:
 
-### Step 1: Generate boilerplate, not architecture
+- **GitHub Copilot** for inline suggestions inside my IDE.
+- **Cursor** for multi-file refactoring and architecture questions.
+- **Obsidian** for saving reusable prompt templates so I do not rewrite them from scratch.
 
-When I start a new feature, I write the interface first—function signatures, input types, and expected outputs. Then I ask the model to fill in the implementation.
+I do not switch between ten different AI products. I picked two that integrate with my editor and one place to store prompts, then I stopped looking.
 
-Example prompt structure:
+## My concrete workflow
 
-> Implement a TypeScript function that validates a CSV upload. Input is a File object. Return a promise resolving to { valid: boolean; errors: string[] }. Reject files larger than 10 MB. Reject rows missing required columns: id, email, amount. Use only the standard library.
+When I start a feature, I follow the same sequence every time:
 
-This saves me roughly 60 to 90 minutes of typing per feature. I still write the type definitions myself because that is where my domain knowledge lives.
+1. **Write the contract first.** I define the function signatures, input types, and expected outputs before I ask AI for anything. If I cannot describe the interface in plain English, the AI will not produce something I can trust.
+2. **Prompt with constraints.** I tell it the language, framework version range, forbidden dependencies, and performance requirements. Example: "Write a Go handler that parses JSON, validates the email field with a regex, and returns a 400 status on invalid input. Do not use external validation libraries. Return the error message as JSON."
+3. **Generate in small chunks.** I ask for one function or one test file at a time. Large blocks of AI-generated code are harder to verify and easier to skim over.
+4. **Run the tests immediately.** I paste the generated code, run my test suite, and fix compilation errors before I move on. If it does not compile in under two minutes, I rewrite it manually.
+5. **Refactor and delete.** I remove unused imports, rename variables to match my codebase conventions, and inline anything that looks generic. I never ship AI-generated variable names like `result1` or `dataArray`.
 
-### Step 2: Write tests before the code
+## Specific numbers from my work
 
-I ask the model to generate failing unit tests based on my interface, then I implement until they pass. In a recent session, I generated 40 test cases for a date-range parser. 34 passed on the first run. The six that failed revealed edge cases I had not considered, such as leap years and time-zone offsets.
+- Writing boilerplate for a new API route used to take me about 25 minutes. With AI generating the route, controller stub, and basic validation, I get to a compile-able skeleton in roughly 3 minutes.
+- I usually ask for 5 to 8 unit tests per function. Typically 3 compile without changes, 2 need small fixes, and 1 is wrong enough that I discard it and write it myself.
+- I spend roughly 20 percent of my coding time reviewing AI output instead of writing from scratch. That time is not wasted; it is the cost of keeping the code maintainable.
 
-I use pytest for Python projects and Jest for TypeScript. The model knows the syntax for both, but I always run the test suite locally before committing.
+## The review layer I do not skip
 
-### Step 3: Explain legacy code
+AI writes plausible-looking code. It also writes code that imports deprecated functions, catches errors too broadly, or assumes a database column exists that does not. Before I commit anything AI-assisted, I ask:
 
-When I inherit code with no documentation, I copy a single function into the chat and ask:
+- Can I explain this logic to a teammate in a code review?
+- Does this handle the empty input, the null pointer, and the timeout?
+- Did it introduce a dependency I did not approve?
 
-> Explain this function line by line. Identify side effects, global state mutations, and error handling gaps.
+If the answer to any of those is no, I rewrite the block manually.
 
-This is faster than asking a teammate to walk me through it, and it creates a written record I can paste into the project wiki. I treat the explanation as a hypothesis, not truth. I verify by running the function with sample inputs.
+## The honest limitation
 
-### Step 4: Debugging with stack traces
+The biggest trade-off is skill atrophy. If I let AI write the logic and never read the result, I become a debugger instead of a developer. When a generated regex backtracks on a long string or a Promise chain swallows an error at 2 a.m., I am the one who has to understand why. AI speeds up delivery, but it does not remove the need to know what the code is doing.
 
-When I hit a production error, I paste the stack trace and the relevant function into the chat. I ask for three likely causes and a fix for each. I do not copy-paste the fix directly. I use it as a starting point, then trace the logic myself to make sure the root cause is actually addressed.
+## Bottom line
 
-This cut my debugging time on a race condition from about six hours to roughly 90 minutes. The model pointed me to a shared mutable object I had overlooked.
-
-## Tools I actually use
-
-- **GitHub Copilot** for inline autocomplete inside VS Code. It handles repetitive patterns well, such as mapping API responses to domain models.
-- **Cursor** for refactoring across multiple files. Its ability to read the project structure helps when I need to rename a concept everywhere it appears.
-- **ChatGPT** and **Claude** for architecture discussions and test generation. I switch between them depending on which model handles the specific language better.
-- **Obsidian** to store prompts that work well. I keep a library of reusable prompt templates so I do not rewrite them from scratch.
-
-I do not use browser extensions that inject AI into every text field. I find the context switching breaks my focus more than it helps.
-
-## Numbers I track
-
-I keep a simple log of tasks where AI was involved:
-
-- Boilerplate setup: down from
+I use AI to handle the repetitive parts—boilerplate, test scaffolding, and routine refactoring—so I can spend more time on the parts that actually require judgment:
