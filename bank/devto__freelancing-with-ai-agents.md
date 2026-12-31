@@ -1,23 +1,56 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# How I Freelance with AI Agents
 
-I have built a freelance practice centered on AI agents, and I consistently land projects by offering a clear, repeatable workflow. My rate is $55 per hour, and most projects require 8–10 hours of active work, which translates to a typical invoice of $440–$550. I use Python 3.11, the OpenAI API, and LangChain to construct the agent logic, and I store client data in a Google Sheet that is linked to Stripe for automated invoicing.
+I billed $4,200 for a project that took eleven hours. The client paid because I did not sell them a chatbot. I sold them a worker that logs in, scrapes competitor pricing, summarizes changes, and drops a brief into their Slack channel every morning. That is the difference between freelancing with AI assistants and freelancing with AI agents: assistants wait for prompts. Agents execute loops.
 
-**Step 1 – Define the task**  
-I start by writing a concise prompt that outlines the client’s goal, the required output format, and any constraints. For example, a prompt for a market‑research brief might read: “Summarize the latest trends in renewable energy technology in a bullet list of no more than five items, using only publicly available data.” I keep the prompt under 150 words to stay within token limits.
+Here is how I structure the work, what I charge, and where it breaks.
 
-**Step 2 – Prototype with a sandbox**  
-I spin up a temporary environment using a Docker container that includes the necessary libraries (requests, pandas, openai). I run 10 sample queries, record the success rate, and note any hallucinations. In my tests, the agent correctly answered 9 of 10 queries, with two instances of outdated figures that I flagged for manual correction.
+## What I mean by an agent
 
-**Step 3 – Integrate the API**  
-I embed the OpenAI call inside a LangChain chain, set the temperature to 0.2 for consistency, and wrap the chain in a FastAPI endpoint. The endpoint returns JSON that my front‑end application consumes. This setup adds roughly 30 minutes of development time per new client.
+To me, an agent is a script with three parts:
 
-**Step 4 – Automate the hand‑off**  
-When the agent finishes, I trigger a webhook that creates a draft invoice in Stripe, attaches the summary PDF, and emails the client a secure link. The whole process runs in under a minute, freeing me to focus on higher‑value activities.
+1. **Trigger**: A schedule, a webhook, or a new row in a database.
+2. **Reasoning layer**: An LLM that decides what to do next based on tool outputs.
+3. **Action layer**: Code that clicks, reads, writes, or sends data to an API.
 
-**Pricing and delivery**  
-I bill in half‑day increments, so a 4‑hour project is billed as two units. I disclose the expected turnaround time in the proposal, which is typically 48 hours from request to delivery. Clients appreciate the transparency, and my repeat‑business rate sits at 65 %.
+A chatbot answers questions. An agent updates a CRM, files an invoice, or monitors a vendor portal and flags anomalies.
 
-**Limitation**  
-The main trade‑off is the upfront investment required to fine‑tune the agent for a specific domain; this can delay the first client delivery by several days, eating into billable hours. I mitigate this by reusing prompt templates and maintaining a library of domain‑specific modules that I adapt rather than build from scratch.
+## My stack
+
+I keep the stack boring so clients can hand it off.
+
+- **Language**: Python
+- **Agent framework**: CrewAI or LangChain, depending on whether the workflow is sequential or needs more autonomy
+- **LLM provider**: OpenAI API or Anthropic API, chosen by task cost and context length
+- **Browser automation**: Browserbase or Playwright for sites without public APIs
+- **Search**: Serper.dev
+- **Notifications**: Slack webhooks or email via SendGrid
+- **Scheduling and glue**: n8n or cron jobs on a small VPS
+- **Invoicing**: Stripe, with a 50% deposit upfront
+
+## A real project example
+
+A client ran a resale business and spent roughly ten hours a week checking five competitor websites for price changes on their top 200 SKUs. They copied prices into a Google Sheet, highlighted deltas, and messaged their pricing manager.
+
+I built an agent that:
+
+1. Runs every morning at 6:00 via a cron job.
+2. Uses Playwright to log into each competitor portal (handling cookie banners and two-factor authentication where possible).
+3. Extracts current prices and stock status for the 200 SKUs.
+4. Sends the raw data to an LLM that compares it against the previous snapshot and flags anything moved more than 5 percent.
+5. Posts a formatted summary to a private Slack channel.
+6. Logs the full history to a PostgreSQL database.
+
+Build time: two weeks, mostly spent fighting anti-bot measures and fixing broken selectors.
+
+Pricing: $3,500 build fee plus $400 per month for monitoring, error handling, and minor selector updates. My effective rate on the build was roughly $175 per hour. The client’s labor cost dropped from ten hours weekly to about thirty minutes of review.
+
+## My client onboarding process
+
+1. **Task audit**: I ask the client to record a Loom video of the manual task. I watch for copy-paste steps, login screens, and decision points.
+2. **Feasibility check**: I rule out tasks that require human judgment on subjective quality, tasks behind aggressive CAPTCHA walls, or tasks that violate terms of service.
+3. **Scope lock**: We agree on trigger frequency, data sources, output destination, and what constitutes a failure requiring my intervention.
+4. **Sandbox build**: I build the agent against dummy data or a staging environment first.
+5. **Human-in-the-loop gate**: For any action that writes data (creating invoices, sending emails, updating records), I add an approval step so the agent drafts but does not execute without a human click.
+6. **Deploy and document**: I write a one-page run
