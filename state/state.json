@@ -127,10 +127,10 @@
     "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1798718747.547429
   },
   "warmup": {
-    "last_run": "2026-12-31 11:15",
-    "spent": 6,
-    "queue_posts": 4,
-    "bank_posts": 0
+    "last_run": "2026-12-31 12:06",
+    "spent": 23,
+    "queue_posts": 10,
+    "bank_posts": 5
   },
   "posting_pause": false,
   "initial_fill_done": true,
