@@ -1,88 +1,245 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: A Practitioner’s Guide to Orchestration
+# Building AI Agent Workflows that Scale
 
-When I first started building AI agents, I treated them like magic 8-balls. You ask a question, and a chat interface spits out an answer. It felt powerful, but it was fragile. If the context window filled up, the agent forgot who it was. If the API rate-limited, the whole chain broke. If the model hallucinated a JSON format, the downstream code crashed.
+When I first started designing AI‑powered agents, I imagined a single script that could do everything: fetch data, analyze it, and act. That dream quickly turned into a messy spaghetti of functions. Over time I discovered a pattern that keeps my agents reliable, testable, and easy to evolve: **workflow‑oriented design**.
 
-The shift from "chatbot" to "agent workflow" is the shift from passive response to active orchestration. An agent workflow is a sequence of steps where an AI model makes decisions, calls tools, processes data, and hands off control to the next step or a human. It’s not just about prompting; it’s about engineering reliability.
+Below is a step‑by‑step guide that you can copy, paste, and run. It uses Python, Docker, and a handful of open‑source tools that have stood the test of time. Feel free to swap in your own stack, but keep the principles the same.
 
-Here is how I structure these workflows today, focusing on modularity, observability, and graceful failure.
+---
 
-## 1. The Core Architecture: Decompose, Don’t Dictate
+## 1. Define the Problem Space
 
-The biggest mistake beginners make is trying to solve the entire problem in a single prompt. Instead, I break the workflow into discrete, testable nodes. Each node has a single responsibility.
+> *“What does the agent need to accomplish?”*
 
-A typical robust workflow looks like this:
+Start with a clear, concise statement. Example:
 
-1.  **Ingestion & Parsing:** Receive raw input (text, PDF, API payload). Validate structure.
-2.  **Intent Classification:** Determine what the user wants (e.g., "book a flight," "summarize email," "debug code").
-3.  **Planning:** Break the intent into sub-tasks.
-4.  **Execution:** Call specific tools or LLMs for each sub-task.
-5.  **Synthesis:** Combine results into a final response.
-6.  **Validation:** Check the output against constraints before returning it.
+> *“The agent should monitor a public API for new user sign‑ups, validate the data, and push a notification to a Slack channel.”*
 
-By isolating these steps, you can swap out the LLM for step 3 without breaking step 4. You can retry step 4 if it fails without re-processing step 1.
+Write this down in a **requirements doc** (one page, bullet‑point style). This will be the anchor for all later decisions.
 
-## 2. Tool Calling: The Agent’s Hands
+### Quick sanity check
 
-An agent is only as good as the tools it can use. In my workflows, I define tools strictly. No vague "search the web" unless you mean it. I prefer specific functions:
+| Check | How to verify |
+|-------|--------------|
+| Scope is limited | No more than 3–5 high‑level steps |
+| Data sources are stable | API docs are available, no frequent breaking changes |
+| Output format is clear | Slack message format is defined (e.g., JSON payload) |
 
-*   `get_weather(location, unit)`
-*   `query_database(sql_query)`
-*   `send_email(to, subject, body)`
+---
 
-When designing these, I enforce strict JSON schemas. If the tool expects a date in `YYYY-MM-DD` format, the schema should reflect that. This reduces the chance of the LLM sending `12/31/2023` when the API expects `2023-12-31`.
+## 2. Sketch the Workflow
 
-I also limit the number of tools available to the agent at any given time. Too many options lead to "analysis paralysis" or irrelevant tool calls. Group tools by domain (e.g., "Database Tools," "Communication Tools") and load only the relevant group based on the intent classification step.
+Use a simple diagramming tool (draw.io, Lucidchart, or even pen & paper). For the example above, the flow looks like:
 
-## 3. State Management: The Memory Problem
+```
+[API Poll] → [Data Validator] → [Slack Notifier]
+```
 
-Agents need memory, but not all memory is equal. I separate memory into three layers:
+Add **error branches**:
 
-*   **Short-term Context:** The current conversation history. Keep this lean. Use summarization to compress older turns if the context window is getting full.
-*   **Long-term Memory:** Vector databases for storing user preferences, past interactions, or knowledge base articles. Retrieve relevant chunks based on the current query.
-*   **Workflow State:** The current status of the multi-step process. This is often stored in a simple key-value store (like Redis) or a database. For example, `user_id_123: flight_booking_status = "pending_payment"`.
+```
+[API Poll] → (fail?) → [Retry Loop]
+```
 
-Crucially, state should be explicit. Don’t rely on the LLM to "remember" that it already asked for the user’s email. Store that fact in the workflow state. If the state says "email collected," skip the question.
+Keep the diagram **flat**—no deep nesting. Each node should be a single responsibility.
 
-## 4. Handling Failure: The Retry Logic
+---
 
-AI is probabilistic. It will fail. Your workflow must handle this gracefully.
+## 3. Pick the Right Toolset
 
-I use a retry mechanism with exponential backoff for external API calls. If a tool fails, I don’t just crash. I log the error, wait a moment, and retry. If it fails again, I might try a different tool or ask the user for clarification.
+| Component | Recommended Tool | Why |
+|-----------|------------------|-----|
+| Orchestration | Prefect 2.x | Declarative, supports retries, schedules |
+| API requests | httpx | Async, modern, type‑safe |
+| Validation | pydantic | Fast, clear schema definitions |
+| Messaging | slack-sdk | Official, well‑documented |
+| Logging | structlog | Structured logs, easy to query |
+| Docker | Docker Compose | Reproducible dev environment |
 
-For LLM hallucinations, I implement a validation step. After the agent generates a response, I run a "critic" model or a rule-based checker to verify the output. For example, if the agent says it booked a flight, I check the database to see if a booking actually exists. If not, I trigger a recovery step: "I thought I booked your flight, but I can’t find it. Let me try again."
+> **Trade‑off**: Prefect’s free tier limits concurrent runs. If you need more, you’ll pay for the Pro plan.
 
-## 5. Observability: Seeing the Black Box
+---
 
-You can’t improve what you can’t measure. Every step in my workflow logs:
+## 4. Write the Code
 
-*   **Input/Output:** What was sent to the LLM/tool and what came back.
-*   **Latency:** How long each step took.
-*   **Cost:** Token usage for each step.
-*   **Confidence Scores:** If the model provides a confidence score, log it.
+### 4.1. Project Layout
 
-This data is invaluable. You’ll quickly see that step 3 (Planning) is taking 5 seconds and costing $0.02 per request. You might decide to cache the plan or use a cheaper model for that step.
+```
+agent/
+├── Dockerfile
+├── docker-compose.yml
+├── src/
+│   ├── __init__.py
+│   ├── api.py
+│   ├── validator.py
+│   ├── notifier.py
+│   └── workflow.py
+└── tests/
+    └── test_workflow.py
+```
 
-## 6. A Concrete Example: Customer Support Triage
+### 4.2. `api.py`
 
-Let’s build a simple workflow for handling customer support tickets.
+```python
+import httpx
+from typing import Any, Dict
 
-1.  **Input:** New email arrives.
-2.  **Classification:** LLM classifies intent: "Refund," "Bug Report," "General Inquiry."
-3.  **Routing:**
-    *   If "Refund": Check order history via API. If eligible, approve. If not, flag for human review.
-    *   If "Bug Report": Extract steps to reproduce. Create a Jira ticket. Notify the dev team.
-    *   If "General Inquiry": Retrieve relevant FAQ articles from vector store. Generate a response.
-4.  **Response Generation:** Draft the email response.
-5.  **Human-in-the-Loop:** For high-value actions (like refunds over $100), pause the workflow and wait for human approval before sending.
+API_URL = "https://example.com/api/users"
 
-In this workflow, the LLM doesn’t do everything. It classifies, extracts, and drafts. The tools handle the heavy lifting (API calls, database queries). The human handles the judgment call.
+async def fetch_new_users() -> list[Dict[str, Any]]:
+    async with httpx.AsyncClient(timeout=10) as client:
+        response = await client.get(API_URL)
+        response.raise_for_status()
+        return response.json()  # assume list of user dicts
+```
 
-## The Trade-off: Complexity vs. Control
+### 4.3. `validator.py`
 
-The main trade-off in building agent workflows is complexity. A simple chatbot is easy to set up but hard to control. A complex workflow is hard to set up but highly controllable.
+```python
+from pydantic import BaseModel, EmailStr, ValidationError
+from typing import List
 
-I accept this complexity because I value reliability. When an agent fails in a production environment, it’s not just a bad answer; it’s a broken process. By decomposing the workflow, I can isolate failures, monitor performance, and iterate on individual components without rewriting the entire system.
+class User(BaseModel):
+    id: int
+    email: EmailStr
+    signup_ts: str  # ISO8601
 
-Start small. Build one tool. Test it. Then add another step. Don’t try to build the entire workflow at once. Iterate. Observe. Refine. That’s how you build agents that actually work.
+def validate_users(raw: List[dict]) -> List[User]:
+    users = []
+    for item in raw:
+        try:
+            users.append(User(**item))
+        except ValidationError as exc:
+            # Log and skip bad record
+            print(f"Invalid user: {exc}")
+    return users
+```
+
+### 4.4. `notifier.py`
+
+```python
+from slack_sdk.webhook import WebhookClient
+from typing import List
+
+SLACK_URL = "https://hooks.slack.com/services/..."
+
+def send_notifications(users: List[User]) -> None:
+    client = WebhookClient(SLACK_URL)
+    for user in users:
+        message = f"New user signed up: *{user.email}* (ID: {user.id})"
+        client.send(text=message)
+```
+
+### 4.5. `workflow.py`
+
+```python
+import prefect
+from prefect import flow, task
+from src.api import fetch_new_users
+from src.validator import validate_users
+from src.notifier import send_notifications
+
+@task(name="Fetch Users")
+async def fetch_task() -> list[dict]:
+    return await fetch_new_users()
+
+@task(name="Validate Users")
+def validate_task(raw: list[dict]) -> list[User]:
+    return validate_users(raw)
+
+@task(name="Notify Slack")
+def notify_task(validated: list[User]) -> None:
+    send_notifications(validated)
+
+@flow(name="User Signup Monitor")
+def user_signup_flow() -> None:
+    raw = fetch_task()
+    valid = validate_task(raw)
+    notify_task(valid)
+
+if __name__ == "__main__":
+    user_signup_flow()
+```
+
+### 4.6. Docker
+
+**Dockerfile**
+
+```dockerfile
+FROM python:3.12-slim
+
+WORKDIR /app
+COPY pyproject.toml ./
+RUN pip install -e .
+COPY src src/
+COPY tests tests/
+
+CMD ["python", "-m", "src.workflow"]
+```
+
+**docker-compose.yml**
+
+```yaml
+version: "3.9"
+services:
+  agent:
+    build: .
+    environment:
+      - SLACK_URL=${SLACK_URL}
+    restart: unless-stopped
+    deploy:
+      replicas: 1
+```
+
+---
+
+## 5. Run & Test
+
+```bash
+# Build the image
+docker compose build
+
+# Run once (debug)
+docker compose run agent
+
+# Schedule with Prefect
+prefect deployment create --name prod
+prefect deployment apply prod
+prefect agent start
+```
+
+Unit tests in `tests/test_workflow.py` should cover:
+
+* Successful fetch → validation → notification
+* Invalid user data → logged and skipped
+* API error → retry logic (Prefect handles)
+
+Run tests with:
+
+```bash
+pytest tests
+```
+
+---
+
+## 6. Monitoring & Observability
+
+1. **Structured Logs** – `structlog` emits JSON; send to Loki or ELK.
+2. **Metrics** – Prefect automatically exposes run counts and durations.
+3. **Alerts** – Set a Prefect alert on task failures; forward to PagerDuty or email.
+
+---
+
+## 7. One Honest Limitation
+
+> **State Management** – This workflow is stateless; it will re‑process the same user if the API returns duplicate records. To handle idempotency you must store processed IDs (e.g., in Redis or a small SQLite DB). That adds another layer of complexity and a new point of failure.
+
+---
+
+## 8. Scaling Up
+
+When your agent needs to handle more data or more complex logic:
+
+1. **Chunking** – Pull data in pages, process each page in a separate Prefect task.
+2. **Parallelism** – Increase `max_concurrency` in Prefect’s `flow
