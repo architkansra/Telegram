@@ -1,33 +1,25 @@
 # Automation merch quote
 
-# Automation Merch Quote: Turning Simple Scripts into Scalable Income
+## Crafting the Perfect Automation Merch Quote
 
-I’ve built a modest passive income stream by pairing a short, witty quote with a clean, printable design and selling it through a print‑on‑demand (POD) service. Below is the exact workflow I follow, the tools I use, and the numbers that keep the system running.
+I start every automation merch quote by stripping the idea down to its core message. The goal is a single line that tells a viewer, in a flash, how automation can simplify earning online. I usually aim for **6‑8 words** and keep the character count under **30** so the text stays crisp on a Pinterest pin.
 
-## The Quote and Design Process
+**Step 1 – Define the Core Message**  
+I write a list of key benefits: “save time,” “earn passively,” “work from anywhere.” From that list I pick the two most compelling words and combine them with a verb. For example, “Automate Your Income” or “Passive Profit, Zero Hassle.” I test each pairing by speaking it aloud; the rhythm should feel natural and punchy.
 
-1. **Choose a niche phrase** – I focus on short, motivational lines that resonate with remote workers, such as “Work Less, Earn More.”  
-2. **Write the copy in a plain text file** – I keep the wording under 15 characters to ensure readability at small sizes.  
-3. **Create the graphic** – Using **Canva Pro** (the $12.99/month plan), I set a canvas size of 3000 × 3000 px, choose a bold sans‑serif font, and add a subtle drop shadow. The file is exported as a high‑resolution PNG.  
-4. **Optimize for POD** – I upload the PNG to **Printful** (free integration) and select a white unisex tee, a black mug, and a canvas print. Printful automatically generates the required bleed and color profiles.
+**Step 2 – Choose the Right Font**  
+I use **Montserrat Bold** for its clean, modern look, and **Open Sans Semi‑Bold** for a softer feel. I keep the font size between **48‑60 pt** for a 1000 × 1000 px canvas, which ensures readability on both desktop and mobile Pinterest feeds. I also set the line height to **1.2** to avoid crowding.
 
-## Automating the Listing and Promotion
+**Step 3 – Test Color Contrast**  
+I create three versions: dark text on a light background, light text on a dark background, and a high‑contrast split‑tone. Using the **WebAIM Contrast Checker**, I verify that the ratio meets **4.5:1** for normal text. The version with the highest contrast usually wins because it stays legible when the pin is resized.
 
-1. **Bulk upload to Etsy** – I use **Etsy’s CSV upload tool** to list 20 variations (different product types) in a single batch. The CSV includes title, description, price, and SKU.  
-2. **Scheduled social posts** – With **Buffer**, I set a recurring posting schedule: one pin per product type every 48 hours. Each pin links directly to the Etsy listing and uses the same 1080 × 1080 px image created in Canva.  
-3. **Automated email capture** – I connect Etsy to **Mailchimp** via Zapier. When a purchase is made, Zapier triggers a “Thank you” email that includes a 10 % off coupon for the buyer’s next order.  
+**Step 4 – Layout and Spacing**  
+I place the quote centered, leaving a margin of **80 px** on all sides. I add a subtle drop shadow (2 px blur, 20 % opacity) to lift the text off busy backgrounds. I keep the kerning tight (negative value of **‑2**) to give the line a compact feel without sacrificing clarity.
 
-## Financial Snapshot
+**Step 5 – Export for Pinterest**  
+After finalizing the design in **Canva**, I export a **PNG** at **2×** the required size (2000 × 2000 px) to preserve sharpness. I name the file with the core phrase, e.g., “automate-income-quote.png,” so it’s easy to locate later.
 
-- **Cost per design** – Canva Pro $12.99 + Printful base product cost $7.50 = $20.49.  
-- **Selling price** – I price the tee at $30, the mug at $18, and the canvas at $25.  
-- **Net profit per sale** – After Printful’s fee and Etsy transaction costs, the profit ranges from $8 to $12 per item.  
-- **Monthly earnings** – Consistently generating 30‑40 sales across the three product types yields $300‑$500 in net profit.
+**One Honest Limitation**  
+The biggest trade‑off I face is **readability versus aesthetic flair**. A decorative script font can make the quote feel premium, but it often reduces legibility on small screens, causing the pin to lose impact. I mitigate this by using the decorative font only for a short word (like “Automation”) and pairing it with a simple sans‑serif for the rest of the line.
 
-## One Honest Limitation
-
-The biggest trade‑off is the initial time investment to set up the automation pipeline. Building the CSV, configuring Zapier, and testing the Buffer schedule took roughly **5 hours** of focused work. Once live, the system runs with minimal daily effort, but the upfront labor is a necessary commitment.
-
----
-
-By following these concrete steps—crafting a short quote, designing with Canva, bulk‑uploading via Etsy CSV, and automating promotion with Buffer and Zapier—I maintain a self‑sustaining merch business that continues to earn long after the initial setup. The process is repeatable, the numbers are transparent, and the only real constraint is the time needed to launch the automation.
+By following these concrete steps—defining a tight core message, selecting a readable font, confirming contrast, balancing spacing, and exporting at the right resolution—I create an automation merch quote that works every time it appears on Pinterest, no matter when or how it’s viewed.
