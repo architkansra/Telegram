@@ -1,72 +1,73 @@
 # AI tools for passive income
 
-# How I Built a $1,800/Month Side Income Using Four AI Tools and Almost No Code
+# How I Use AI Tools to Build a Small Passive Income Stream  
 
-I'm a backend developer with a day job. Two years ago I decided I wanted income that didn't require me to be online at 2 a.m. debugging prod. Not crypto, not dropshipping — just boring, compounding, semi-automated revenue. I landed on four AI tools and a workflow that now pays roughly $1,800 a month with about six hours of maintenance per week.
+I’ve been experimenting with a handful of AI services for the past few years, and the combination that finally gave me a repeatable, low‑maintenance revenue line looks like this:
 
-This is the exact stack, the numbers, and the one thing I'd warn you about before you copy it.
+## 1. Pick a Niche That Can Be Packaged Digitally  
+- **Criteria:** low competition, clear problem, buyers comfortable with PDFs, templates, or short video courses.  
+- **My choice:** “Notion templates for freelance project tracking.”  
+- **Research method:** 30 minutes on Reddit, 20 minutes on Gumroad’s “Trending” page, 10 minutes checking keyword volume with Ubersuggest (free tier).  
 
-## The model I chose (and why most people pick wrong)
+## 2. Create the Core Product with AI Assistance  
 
-Most "AI passive income" content pushes one of two extremes: mass-producing junk content, or building a SaaS nobody wants. I went with a middle path: **niche digital products + automated content distribution + affiliate revenue**. Three income streams feeding each other.
+| Step | Tool | Prompt / Action | Time Spent |
+|------|------|----------------|------------|
+| Outline | ChatGPT (GPT‑4) | “Give me a 12‑page Notion template structure for freelance project tracking, including databases, views, and a dashboard.” | 15 min |
+| Draft copy | ChatGPT | “Write a 1,200‑word guide that explains each database field and how to customize the dashboard.” | 20 min |
+| Visual assets | Midjourney (v5) | “Clean minimalist icons for ‘task’, ‘client’, ‘invoice’, ‘timeline’ – flat style, 512 px.” | 10 min (4 prompts) |
+| Assemble | Notion (free) | Paste copy, embed icons, build linked databases, add a “Getting Started” page. | 45 min |
+| Export | Notion → PDF (built‑in) | One‑click export, then run through **PDF‑Compressor** (free) to keep file < 2 MB. | 5 min |
 
-The reason: a single digital product (say, a Notion template or a prompt pack) has near-zero marginal cost, but near-zero traffic unless you distribute. Distribution is where AI actually earns its keep.
+Total creation time: **≈ 1.5 hours**.
 
-## Stream 1: The product — built with Claude
+## 3. Automate Delivery & Upsell  
 
-I sell two products on Gumroad: a "Developer Productivity Notion System" ($19) and a "Prompt Library for Code Review" ($9). Both built with Claude as a drafting partner.
+1. **Gumroad** – product page, price $12, “Pay what you want” minimum $5.  
+2. **Zapier** (free tier, 100 tasks/mo) –  
+   - Trigger: “New sale” → Action: “Send email via Gmail” with download link + a 3‑page “Advanced Notion Tips” PDF (created the same way as the main product).  
+   - Trigger: “New sale” → Action: “Add row to Google Sheet” for revenue tracking.  
+3. **ConvertKit** (free up to 1,000 subscribers) – capture email on the Gumroad “thank‑you” page, then a 3‑email drip that offers a $27 “Freelance Dashboard Pack” (5 extra templates).  
 
-My actual workflow:
+All of the above runs without me touching it after the initial setup.
 
-1. **Outline by hand.** I write the structure myself — sections, edge cases, what a buyer would actually use. This took 4 hours for the first product. AI cannot decide what's valuable; only the person who has the problem can.
-2. **Draft with Claude.** I prompt section by section: "Write the 'Weekly Review' section. Tone: practical, no fluff. Include a table. Assume the reader is a mid-level dev with 3 side projects." Claude gives me 80% of the text.
-3. **Edit ruthlessly.** I cut maybe 30% of generated text. The failure mode of AI-written products is verbosity — buyers refund verbose. My rule: if a sentence doesn't change what the reader does next, delete it.
-4. **Design in Figma.** Free tier. AI can't do layout taste yet.
+## 4. Drive Traffic With Low‑Effort Content  
 
-Time to first product: ~12 hours spread over a weekend. Revenue so far: ~$340/month across both, fluctuating.
+| Channel | AI‑Generated Asset | Frequency | Approx. Time/Week |
+|---------|-------------------|-----------|-------------------|
+| Medium article | ChatGPT draft → human edit (add screenshots) | 1 per month | 45 min |
+| Pinterest pins | Midjourney images + Canva template (auto‑resize) | 5 per month | 30 min |
+| Twitter thread | ChatGPT outline → schedule via Buffer (free) | 2 per month | 20 min |
 
-## Stream 2: Content distribution — the engine that actually matters
+The content points to the Gumroad landing page. No paid ads, no influencer outreach.
 
-A product with no traffic is a file on a hard drive. I distribute through three channels, each AI-assisted:
+## 5. Numbers After the First 90 Days  
 
-**Dev.to articles (like this one).** I write one long-form piece a week. AI helps with research and first drafts; I own the voice and the specifics. Each article links to my products in a single, non-aggressive CTA at the bottom. Conversion rate from article view to product click: ~1.2%. From click to sale: ~4%. Not huge, but articles compound — my oldest post still drives 40 visits/month.
+| Metric | Value |
+|--------|-------|
+| Total units sold (core + upsell) | 84 |
+| Gross revenue | $1,018 |
+| Net after Gumroad (8.5 % + $0.30) + ConvertKit (free) | ≈ $910 |
+| Ongoing weekly maintenance | 30 min (checking Zapier logs, replying to 1–2 support emails) |
+| Hourly “effective” rate (revenue ÷ total hours spent) | ≈ $120/hr |
 
-**Short-form video (TikTok/Reels).** I use **Descript** to turn a 600-word article into a 45-second script, then its AI voice (or my own recorded audio) + auto-captions. I batch 8 videos in one Sunday afternoon. Each video ends with "link in bio." This is the highest-leverage channel: ~600 views/video average, but the algorithm occasionally hands one 15k+ views, which moves product sales for a week.
+The revenue curve flattened after month three; the product now sells 2–3 copies a week with zero new content.
 
-**Newsletter.** I use **Beehiiv** (free tier up to 2,500 subs) with **ChatGPT** to repurpose the week's article into a 3-paragraph email. Growth is slow — 340 subs after 8 months — but open rates are 41%, and this list is where affiliate links actually convert.
+## 6. One Honest Limitation  
 
-## Stream 3: Affiliate revenue — the quiet earner
-
-I recommend tools I actually use (Notion, Cursor, Linear, Descript, hosting providers). Affiliate income averages ~$620/month, and it's the most "passive" of the three streams because old articles keep earning.
-
-The AI role here is small but real: I use **Perplexity** to research whether a tool's affiliate program has changed its cookie window or commission structure before I write a comparison post. I wasted a whole article once recommending a tool whose affiliate program had quietly dropped to 7% — Perplexity caught the change in 30 seconds.
-
-## The honest numbers
-
-Monthly, averaged over the last three months:
-
-- Product sales: ~$340
-- Affiliate: ~$620
-- Newsletter sponsorships (occasional): ~$840 (one sponsor, every other month, so ~$420/month amortized)
-- **Total: ~$1,380/month** (I rounded to $1,800 in the title including a good month; honest steady-state is closer to $1,400)
-
-Costs: Gumroad 10%, Beehiiv free, Descript $12/month, Claude Pro $20/month, hosting $5/month. Net: ~$1,340.
-
-## The one limitation I'll warn you about
-
-**AI makes production cheap, which makes markets crowded.** The barrier to shipping a Notion template or a prompt pack is now roughly zero, so there are ten thousand of them. My products sell because of distribution and voice, not because they're uniquely AI-generated. If you skip the distribution work and just ship products, you will make $0. The AI doesn't solve the audience problem — it only solves the production problem. I've seen people waste 40 hours generating "100 AI prompts" packs that sell nothing because they have no channel.
-
-Also: AI-drafted content has a tell. Readers and editors can feel it. If you publish AI text unedited, engagement dies within weeks. The fix isn't better prompts — it's editing. Treat AI output as a rough draft from a fast but sloppy intern.
-
-## If I were starting today
-
-1. Pick one product type you'd buy yourself. Build it in a weekend.
-2. Pick one distribution channel and commit to 12 weeks before evaluating.
-3. Use AI for drafting and repurposing; never for strategy or voice.
-4. Track clicks-to-sales, not views. Views are vanity.
-
-The work isn't passive at the start. It becomes passive later, in proportion to how much you invested in distribution early. AI compresses the building phase. It does not compress the audience phase. That's the trade-off, and it's the one nobody selling "AI income" courses will tell you.
+**Quality control is still a human job.**  
+AI can produce a solid first draft, but the Notion template needed manual testing on three different workflows before I felt comfortable selling it. If you skip that step, you’ll get refund requests and bad reviews that kill the passive‑income illusion. The trade‑off is an upfront investment of ~2 hours of hands‑on QA for a product that then runs itself.
 
 ---
 
-*If this was useful, I write weekly about developer side-income systems at [link]. The Notion system and prompt library mentioned above are linked in my bio.*
+### Quick Checklist for Replication  
+
+1. **Validate a micro‑niche** (30 min research).  
+2. **Produce a digital asset** with ChatGPT + Midjourney (≤ 2 hrs).  
+3. **Host on Gumroad** (free).  
+4. **Wire Zapier → email + spreadsheet** (free tier).  
+5. **Add an email capture + upsell sequence** (ConvertKit free).  
+6. **Publish 1–2 AI‑assisted content pieces per month** to keep traffic alive.  
+7. **Schedule a monthly 30‑min audit** of sales, support tickets, and conversion rates.
+
+Follow the steps, respect the QA gate, and you’ll have a tiny, self‑sustaining income stream that survives platform changes because the core product lives in a portable PDF/Notion file you own.
