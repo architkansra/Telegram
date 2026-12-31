@@ -1,48 +1,31 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design T-Shirts That Sell on Pinterest
+# AI Agent‑Designed Tee: A Practical Workflow  
 
-I run a small print-on-demand shop where every tee starts as an AI-generated concept. My workflow uses three linked agents: one writes image prompts, one critiques them for print-readiness, and one formats the final assets for Pinterest and product listings. I do not rely on a single magic prompt. I use a system.
+I begin every tee design by writing a concise concept brief that specifies the target audience, the core message, and the visual style I want to achieve. For a Pinterest‑focused pin, I keep the brief under 150 words and include exact dimensions: 1080 × 1080 px at 72 PPI for the web version and 300 DPI for a potential print‑on‑demand file.  
 
-Here is how I build it, step by step.
+**Step 1 – Prompt engineering**  
+I use a text‑to‑image model such as Stable Diffusion XL. My prompt follows a strict format:  
 
-## Step 1: Generate the base art with image AI
+```
+/imagine prompt: a minimalist line‑art illustration of a rising sun over a mountain ridge, flat colors, limited palette #1A1A1A, #FF6F61, #F5F5F5, high contrast, clean edges, vector‑ready, 4k resolution
+```  
 
-I start in Midjourney with aspect ratio `--ar 4:5` and stylize `--s 250` for clean vector-style illustrations. I keep the subject centered and leave at least 20 percent empty space around the edges so the design does not get crushed by seams or hems.
+I embed the desired color hex codes and the “vector‑ready” keyword to encourage crisp line work. I run the generation three times, selecting the output that best matches the brief.  
 
-When a design needs legible text—like a short phrase or a date—I switch to Ideogram because it handles typography better than most image models. I generate the text layer separately, then composite it in Photoshop.
+**Step 2 – Upscaling and refinement**  
+The raw 1024 × 1024 output is upscaled with Topaz Gigapixel AI to 2048 × 2048 px, preserving sharp edges. I then open the file in Adobe Photoshop and apply a subtle “High Pass” filter at a radius of 1.5 px to enhance line definition without introducing noise.  
 
-Typical specs I export:
-*   4500 x 5400 pixels
-*   300 DPI
-*   PNG with transparent background
-*   sRGB color profile
+**Step 3 – Color correction**  
+I adjust the hue/saturation curve so that the primary color #FF6F61 stays within a 5 % tolerance across devices. I also add a 20 % transparent margin around the artwork to avoid clipping when the design is placed on a tee mock‑up template.  
 
-## Step 2: Clean up with a second agent and manual fixes
+**Step 4 – Vector conversion**  
+Using Adobe Illustrator’s “Image Trace” feature, I convert the raster image to vectors with the “High Fidelity Photo” preset, then manually clean up any stray points. I set the artboard to 10 × 10 inches at 300 DPI, ensuring the final file meets print‑on‑demand specifications.  
 
-Before anything goes to print, I run the image through an upscaler (I use Topaz Gigapixel at 2x) and then a background remover. I inspect the output at 100 percent zoom. AI often adds stray pixels, weird halos, or soft edges that look fine on screen but look cheap on fabric.
+**Step 5 – Export for Pinterest**  
+I export a PNG with a transparent background at 1080 × 1080 px, 72 PPI, and a file size under 2 MB to meet Pinterest’s upload limits. I also create a JPG version at 80 % quality for faster loading on the platform.  
 
-I spend about ten minutes per design in Photoshop fixing:
-*   Jagged edges around text
-*   Muddy color transitions
-*   Elements that bleed too close to the canvas border
+**One honest limitation**  
+The AI often introduces subtle color shifts in the gradient areas, requiring manual tweaking in Photoshop. This extra step adds roughly 15 minutes per design, trading off pure automation speed for final visual accuracy.  
 
-## Step 3: Build Pinterest pins from the tee art
-
-Pinterest rewards vertical imagery, so I do not pin a flat product photo. I build a 1000 x 1500 px pin in Canva. The layout is:
-
-*   Top 40 percent: lifestyle mockup of the tee on a model
-*   Middle 40 percent: the isolated design on a solid background
-*   Bottom 20 percent: short title and my shop name
-
-I create three color variations of every design (cream, black, and navy usually) and make one pin per variation. That gives me multiple pins from a single concept without generating new art.
-
-## Step 4: Publish and sync
-
-I upload the final PNG to Printful, set it on a unisex cotton tee, and push it to my Shopify store. I copy the product URL into the Pinterest pin description, add three to five keyword phrases (for example, "minimalist line art tee," "graphic t shirt gift," "black cotton tee"), and schedule the pin.
-
-I batch this work. One morning of prompt generation yields five to seven finished designs, which become fifteen to twenty pins over the following weeks.
-
-## The honest limitation
-
-AI agents excel at producing variety, but they are terrible at consistency. If I run the same prompt twice, I get two different art styles. That means my shop can end up looking like a gallery instead of a brand. I have to manually curate and often redraw elements by hand to keep a cohesive visual identity across my tee collection. The agents do the volume; I do the editing.
+Overall, this workflow delivers a repeatable, concrete process that balances AI generation with human fine‑tuning, producing tee designs that are ready for both digital pins and printed apparel.
