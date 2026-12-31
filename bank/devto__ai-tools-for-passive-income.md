@@ -1,47 +1,62 @@
 # AI tools for passive income
 
-# Leveraging AI for Sustainable Passive Income
+# How I Use AI to Run a Passive Content Network
 
-I’ve built a modest passive income stream by combining a handful of AI tools with a repeatable workflow. Below is the exact process I follow, the numbers that matter, and the single trade‑off I’ve learned to live with.
+I run three niche affiliate sites that earn through display ads and referral commissions. I don’t have writers, editors, or a virtual assistant. The system runs on AI drafts plus a strict editing checklist, and it produces roughly $600 to $1,400 per month depending on the season.
 
-## Choosing the Right Tools  
+Here is the exact workflow I use, the tools I rely on, and the one trade-off that keeps me from scaling faster.
 
-| Goal | AI Tool | Why It Fits | Cost (as of my setup) |
-|------|----------|-------------|-----------------------|
-| Long‑form blog posts | OpenAI GPT‑4 API | Produces coherent, SEO‑friendly text at scale | $0.03 per 1,000 tokens (≈ $15 for a 500‑word article) |
-| Niche product reviews | Jasper (formerly Jarvis) | Generates product‑specific copy with minimal editing | $29/month for the Boss plan |
-| Automated image creation | Stability AI (Stable Diffusion) | Generates royalty‑free visuals on demand | $0.02 per 1,000 tokens (≈ $5 for a set of 10 images) |
-| Audio narration for videos | ElevenLabs | Natural‑sounding voiceovers without a studio | $15/month for 30,000 characters |
-| Content scheduling | WordPress + WP Crontrol plugin | Automates publishing at set intervals | Free (hosting costs apply) |
+## 1. Target evergreen topics with commercial intent
 
-I keep the toolset small enough to manage, but each one solves a distinct bottleneck: text generation, visual assets, audio, and scheduling.
+I avoid news, trends, and anything with a shelf life. My keyword criteria are:
 
-## The Step‑by‑Step Workflow  
+*   Search volume above 800 monthly searches
+*   Keyword difficulty under 25
+*   Clear buyer intent (best X for Y, X vs Y, how to fix X)
 
-1. **Keyword research** – I use Ahrefs (or its free alternative) to pull 10–15 low‑competition keywords per month. No dates are needed; the process is the same each cycle.  
-2. **Prompt creation** – For each keyword I craft a concise prompt that includes the target word count (e.g., “Write a 500‑word article about *keyword* using H2 subheadings and a conclusion”) and the desired tone (conversational, authoritative). I store these prompts in a Google Sheet.  
-3. **API call** – I script a Python function that sends the prompt to the GPT‑4 API, receives the response, and writes the article to a Markdown file. The script runs on a cheap VPS (DigitalOcean droplet, $5/month) and takes about 30 seconds per article.  
-4. **SEO polish** – I run the markdown through a lightweight SEO plugin (Yoast) that checks keyword density, meta description length, and readability. I manually adjust any outliers, which takes roughly 5 minutes per piece.  
-5. **Image generation** – I feed the same keyword into Stable Diffusion via a web UI, request 10 variations, and select the best. Each image set costs under $5.  
-6. **Audio narration (optional)** – If the article will be turned into a video, I paste the text into ElevenLabs, choose a voice, and download the MP3. This step adds about 2 minutes of work per article.  
-7. **Publishing** – Using WP Crontrol, I schedule the post to go live at a specific time each week (e.g., every Monday at 09:00). The plugin handles the rest, so the article appears automatically on my WordPress site.  
-8. **Monetization** – I embed affiliate links (Amazon, ShareASale) and AdSense units within the article. The placement is static; I do not need to revisit the content after publishing.  
+I keep a running spreadsheet of 60 to 80 keyword candidates. When I need a new article, I pull the highest-scoring unused keyword and build around it.
 
-### Numbers That Matter  
+## 2. Generate the outline with AI
 
-- **Output rate:** 4 articles per week → ~200 articles per year.  
-- **Revenue per article:** Average $2.50 from affiliate clicks and $0.30 from AdSense → $2.80 per post.  
-- **Annual passive earnings:** ≈ $560 after the first three months, then stabilizes around $400–$600 per year as the content library grows.  
-- **Initial investment:** $100 for the VPS, $30 for Jasper, $15 for ElevenLabs, $10 for domain/hosting → $155 total.  
+I paste the target keyword into an AI writing tool and ask for a detailed H2/H3 outline. I specify the audience (e.g., "someone researching their first espresso machine under $300") and required sections: introduction, buying criteria, top picks, comparison table, and verdict.
 
-## The Honest Limitation  
+The AI usually gives me 70 percent of the structure. I delete sections that don’t apply to my niche and add anything it missed, such as warranty details or local availability.
 
-The biggest trade‑off is the **need for occasional human editing**. AI‑generated text is often grammatically correct but can sound generic or miss niche terminology. I spend roughly 5–10 minutes per article fine‑tuning phrasing, adding personal anecdotes, or correcting factual errors. If I skip this step, the content’s quality drops, which in turn reduces click‑through rates and affiliate conversions. The time spent editing is the only recurring effort; everything else runs automatically.
+## 3. Draft the article section by section
 
-## Why This Model Works Long‑Term  
+I do not ask the AI to write the full article in one prompt. Long single prompts produce repetitive, generic text. Instead, I feed it one section at a time:
 
-- **Scalability:** Adding a new keyword only requires a new prompt; the pipeline stays identical.  
-- **Low ongoing cost:** After the initial setup, the main expense is the API usage, which scales linearly with the number of articles.  
-- **Passive nature:** Once scheduled, the posts require no further attention, allowing the income to continue while I focus on other projects.  
+*   Prompt: "Write a 200-word introduction for an article about [keyword]. Tone: helpful expert, not salesy. Include a short story about a common mistake buyers make."
+*   Prompt: "Write the 'What to Look For' section. Cover [specific criteria]. Use short paragraphs and bullet points."
 
-If you’re willing to invest a few minutes each week in polishing AI output, this workflow can generate a reliable side income
+Each section takes two to three prompt revisions. A 1,500-word article usually requires eight to twelve prompts total.
+
+## 4. Human edit and fact-check
+
+This is where the passive part ends and the maintenance begins. AI frequently hallucinates specifications, prices, and compatibility details. I read every draft and:
+
+*   Verify every product claim against the manufacturer’s site
+*   Replace vague adjectives ("powerful," "amazing") with concrete specs
+*   Insert my own affiliate links and comparison table
+*   Add at least one original screenshot or photo I took myself
+
+Editing takes 45 to 60 minutes per article. Without this step, conversion rates drop and readers bounce.
+
+## 5. Publish and schedule refreshes
+
+I publish the article and set a calendar reminder to revisit it in six months. Affiliate programs change commission rates, products get discontinued, and Google rewrites search snippets. I update the prices, swap dead links, and refresh the introduction if search intent has shifted.
+
+I publish three articles per week across the three sites. That is about 12 articles per month, or 144 per year.
+
+## 6. The numbers
+
+Across 47 live articles, the network earns roughly:
+
+*   Display ads: $200 to $400 per month
+*   Affiliate commissions: $400 to $1,000 per month
+
+Individual articles earn between $8 and $45 per month after they pass the 90-day indexing period. The top-performing article has earned over $300 in a single month, but most generate modest, steady returns.
+
+## Tools I use
+
+*   AI writing assistant: for outlines and section drafts
