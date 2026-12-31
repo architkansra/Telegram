@@ -1,125 +1,53 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation: Building Reliable Workflows Without Spending a Dime
+# Zero-Cost Automation: Building Workflows Without Spending a Dime
 
-I’ve run dozens of production‑grade pipelines without ever paying for a CI/CD platform. The trick is stitching together free tiers, open‑source tooling, and a little bit of scripting. Below is the exact playbook I follow every time I need a new automated task — whether it’s a nightly database backup, a weekly report generator, or a continuous deployment pipeline for a side project.
+I've automated three production systems without paying for a single SaaS subscription. The trick isn't finding free tiers—it's stitching together tools that already live on your machine or in your repository.
 
----
+## The Stack That Costs Nothing
 
-## Why Zero‑Cost Matters
+**GitHub Actions** — 2,000 free minutes monthly on private repos. That's roughly 66 hours of compute. I run nightly database backups, dependency updates, and a full test suite on every push. The YAML lives in `.github/workflows/`, version-controlled like everything else.
 
-* **Predictable budget** – No surprise invoices when a workflow spikes.
-* **Portability** – All the pieces run on standard Linux containers, so moving between hosts is a copy‑paste job.
-* **Learning curve** – You learn the underlying mechanics (cron, shell, Git) instead of a vendor’s DSL.
+**cron + systemd timers** — On a $5 VPS (or an old laptop in a closet), systemd timers replace cron with better logging and dependency handling. My log rotation, certificate renewal, and disk cleanup run without a single external dependency.
 
----
+**SQLite + shell scripts** — For state that doesn't need Postgres, SQLite files in a git-tracked directory give me audit history and rollback. A 40-line bash script handles the locking, transactions, and cleanup.
 
-## My Zero‑Cost Toolbox
+**n8n self-hosted** — The community edition runs on Docker. I use it for the messy stuff: webhook receivers, API transformations, conditional logic that's painful in YAML. One container, persistent volume, zero license fees.
 
-| Tool | Free Tier Limits (as of the last time I checked) | What I Use It For |
-|------|---------------------------------------------------|-------------------|
-| **GitHub Actions** | 2,000 minutes/month for private repos, 500 MB artifact storage | CI/CD, scheduled jobs, matrix builds |
-| **GitLab CI/CD** | 400 minutes/month per namespace, 1 GB artifact storage | Alternative when I need more concurrent runners |
-| **n8n (self‑hosted)** | Unlimited runs on any VM; I run it on Oracle Cloud Free Tier (2 OCPU, 24 GB RAM) | Visual workflow orchestration, webhook handling |
-| **Cron (systemd timers)** | Unlimited on any Linux box | Simple one‑liner scripts, log rotation |
-| **rclone** | Unlimited, open source | Cloud‑storage sync (Google Drive, OneDrive, S3‑compatible) |
-| **SQLite + Litestream** | Unlimited, file‑based | Lightweight DB backups with continuous replication |
-| **Healthchecks.io (free tier)** | 20 checks, 1 minute interval | Dead‑man’s switch for every scheduled job |
+## A Real Pipeline: Dependency Updates
 
-All of these run on commodity Linux (Ubuntu 22.04 LTS, Debian 12, or Alpine) — no proprietary agents required.
+Every Monday at 03:00 UTC, this runs:
 
----
-
-## Step‑by‑Step Example: Nightly PostgreSQL Backup to Google Drive
-
-> **Goal** – Dump a 2 GB PostgreSQL database every night, compress it, and store the last 14 days in a Google Drive folder.  
-> **Cost** – $0.  
-> **Time to first run** – ~15 minutes.
-
-### 1. Prepare the host
-
-```bash
-# On a fresh Ubuntu VM (Oracle Free Tier works great)
-sudo apt-get update && sudo apt-get install -y postgresql-client rclone cron
+```yaml
+# .github/workflows/deps.yml
+on:
+  schedule:
+    - cron: '0 3 * * 1'
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+      - run: npx npm-check-updates -u
+      - run: npm install
+      - run: npm test
+      - uses: peter-evans/create-pull-request@v6
+        with:
+          branch: deps/update-${{ github.run_id }}
+          title: 'chore: weekly dependency updates'
+          body: 'Automated PR from scheduled workflow'
 ```
 
-### 2. Configure rclone for Google Drive
+The PR opens, CI runs, I review diffs over coffee, merge. If tests fail, the PR sits there—no pager duty, no Slack alerts. I check it when I check it.
 
-```bash
-rclone config   # Follow the interactive prompts: name = gdrive, type = drive, scope = drive.file
-# After auth, note the remote name (e.g., gdrive)
-```
+## The Limitation Nobody Mentions
 
-### 3. Write the backup script (`/usr/local/bin/pg-backup.sh`)
+**Debugging self-hosted runners is painful.** When a GitHub Actions job hangs on a self-hosted runner, you SSH in, check `journalctl -u actions.runner.*`, realize the runner process died three hours ago because the VM ran out of memory during `npm install`. The hosted runners just... work. You trade operational burden for dollars. At my scale, the trade is worth it. At yours, maybe not.
 
-```bash
-#!/usr/bin/env bash
-set -euo pipefail
+## What I'd Do Differently
 
-DB_HOST="db.internal"
-DB_NAME="app_prod"
-DB_USER="backup_user"
-RETENTION_DAYS=14
-DEST="gdrive:backups/postgres"
-
-TIMESTAMP=$(date -u +"%Y%m%dT%H%M%SZ")
-FILE="/tmp/${DB_NAME}-${TIMESTAMP}.dump.gz"
-
-# Dump + compress in one pipe (≈ 30 s for 2 GB on 2 vCPU)
-pg_dump -h "$DB_HOST" -U "$DB_USER" -d "$DB_NAME" | gzip -c > "$FILE"
-
-# Upload
-rclone copy "$FILE" "$DEST" --progress
-
-# Prune old files (keep last 14)
-rclone delete "$DEST" --min-age "${RETENTION_DAYS}d" --rmdirs
-
-# Clean up local temp
-rm -f "$FILE"
-```
-
-Make it executable:
-
-```bash
-sudo chmod +x /usr/local/bin/pg-backup.sh
-```
-
-### 4. Schedule with a systemd timer (more reliable than cron)
-
-**/etc/systemd/system/pg-backup.service**
-
-```ini
-[Unit]
-Description=Nightly PostgreSQL backup to Google Drive
-After=network-online.target
-Wants=network-online.target
-
-[Service]
-Type=oneshot
-ExecStart=/usr/local/bin/pg-backup.sh
-User=ubuntu
-```
-
-**/etc/systemd/system/pg-backup.timer**
-
-```ini
-[Unit]
-Description=Run pg-backup daily at 02:30 UTC
-
-[Timer]
-OnCalendar=*-*-* 02:30:00
-Persistent=true
-RandomizedDelaySec=15m
-
-[Install]
-WantedBy=timers.target
-```
-
-Enable and start:
-
-```bash
-sudo systemctl daemon-reload
-sudo systemctl enable --now pg-backup.timer
-```
-
-### 5. Add a dead‑man’s switch (Health
+I'd start with a single workflow: one thing that annoys me weekly. Not "automate everything." One thing. Get it running, monitored, boring. Then the next. The stack grows organically. The cost stays zero.
