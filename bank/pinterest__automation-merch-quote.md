@@ -1,51 +1,41 @@
 # Automation merch quote
 
-# Automation Merch Quote Blueprint  
+# How I Automate Merch Quote Pins for Pinterest Sales
 
-I build a repeatable system for creating and selling automated merchandise quotes that generate passive income. Below is the exact workflow I follow, the tools I use, and the numbers that keep the process efficient.  
+I run a print-on-demand shop where quote-based designs drive most of my Pinterest traffic. Instead of designing every pin by hand, I built a repeatable system that turns a single quote into a pinned product listing without me touching each file individually.
 
-## 1. Niche Research (15 minutes)  
-- I open **AnswerThePublic** and type a core keyword (e.g., “motivation”).  
-- I note the top 5 question phrases that appear, such as “how to stay focused” or “daily inspiration”.  
-- I record the search volume numbers in a simple spreadsheet; I prioritize phrases with at least 1 k monthly searches.  
+Here is the exact workflow I use.
 
-## 2. Quote Generation (5 minutes)  
-- I paste the chosen phrase into **Copy.ai** (or any AI copy tool).  
-- I select the “short quote” template and ask for three variations.  
-- I keep the version with the highest word‑count‑to‑character ratio, typically around 12–18 words.  
+## Step 1: Build a quote library
 
-## 3. Visual Design (20 minutes)  
-- I open **Canva Pro** and choose a “T‑shirt” template.  
-- I set the canvas size to **300 DPI** and dimensions of **4500 × 5400 px** (standard for print‑on‑demand).  
-- I import the quote as a text box, use **Montserrat Bold** for the main line and **Lora Regular** for a subtitle.  
-- I apply a **2‑color palette** (e.g., navy and gold) to keep printing costs low.  
-- I export the final design as a **PNG with transparent background**.  
+I keep a Google Sheet with 200 public-domain quotes sorted by niche—fitness, parenting, minimalism, and home office. I only use quotes I have verified as public domain or original copy I wrote myself. Each row has the quote text, author attribution if needed, and a niche tag. I add ten new quotes every month so the library never goes stale.
 
-## 4. Product Setup (10 minutes)  
-- I log into **Printful** and click “Create new product”.  
-- I select “Unisex T‑shirt” and upload the PNG.  
-- I set the **base price** to $12.00 and apply a **40 % profit margin**, which yields a $4.80 net per sale.  
-- I enable the **API integration** with **Zapier** to automatically push new orders to **Shopify**.  
+## Step 2: Batch design in one template
 
-## 5. Automation Flow (Zapier)  
-- **Trigger**: New order in Printful.  
-- **Action 1**: Create a draft order in Shopify with the same SKU.  
-- **Action 2**: Send a confirmation email via **Gmail** using a templated message.  
-- **Action 3**: Log the sale in a Google Sheet for bookkeeping.  
+I work in Canva using one master template sized at 1000 by 1500 pixels, which is Pinterest's standard 2:3 pin ratio. The template has a locked background layer, a font pair set to Montserrat for the quote and Lora for the author, and a placeholder for a small shop logo in the bottom corner.
 
-## 6. Marketing Loop (5 minutes per pin)  
-- I open **Pinterest** and create a pin using the same design file.  
-- I write a concise description that includes the core keyword and a call‑to‑action (“Tap to shop the quote”).  
-- I schedule the pin with **Tailwind** to post at a consistent interval (e.g., every 24 hours).  
+To produce a batch, I duplicate the template twenty times, paste in twenty quotes from my sheet, and rotate through three background colors: cream, charcoal, and sage. I export all twenty as PNG files. The whole batch takes me about forty-five minutes.
 
-## 7. Scaling Metrics  
-- I aim for **5 new designs per week**.  
-- Each design typically yields **3–4 sales per month** after the initial launch.  
-- With a $4.80 profit per sale, the weekly net income ranges from $72 to $96, which compounds as the catalog grows.  
+## Step 3: Create product mockups
 
-## 8. Honest Limitation  
-- The trade‑off is **quality control**: automated order handling reduces manual oversight, so any printing defect (e.g., color shift) can reach the customer without my immediate review. I mitigate this by ordering a **sample shirt** for each new design before enabling the product live.  
+I take the twenty exported quote files and run them through Canva Smartmockups. I generate three mockups per design: a cream tee, a matte black mug, and a navy tote bag. That gives me sixty product images from one design session.
 
----  
+## Step 4: Push to print-on-demand
 
-This blueprint delivers a timeless, repeatable process for anyone looking to automate merchandise quotes without relying on fleeting trends or time‑bound tactics. The concrete numbers, specific tools, and clear steps ensure the system remains effective months or years after it is first published.
+I upload the mockups to Printify and connect it to my Shopify store. I set the retail price at twenty-four dollars for the tee and apply a thirty-five percent markup across the catalog. Once published, each product exists in my store with a live checkout link.
+
+## Step 5: Automate pin publishing
+
+I install the official Pinterest for Shopify app. Every new product I publish in Shopify automatically generates a corresponding pin on my Pinterest business account. The app pulls the product image, title, and link directly from the store listing.
+
+In addition to the automatic product pins, I schedule manual idea pins in Tailwind. I upload the same twenty quote images, set the destination URL to the matching product page, and schedule them at a rate of three pins per week, spaced three days apart. Tailwind queues them so I do not have to log in daily.
+
+## Step 6: Track and repeat
+
+I check Pinterest Analytics once every two weeks. I look at outbound clicks and saves per pin. When a quote niche gets a higher save rate—usually the minimalist home office designs—I add more quotes from that category to the next batch and retire the underperforming ones.
+
+## The honest limitation
+
+Automation removes the manual design work, but it does not remove the need for niche research. If I pick quotes that do not match what Pinterest users are searching for, the pins get impressions but almost no clicks. I spend roughly two hours each month just validating quote topics before I ever open Canva.
+
+If you want to start this system, begin with one niche, one template, and ten quotes. Do not try to automate twenty categories at once. Master the loop with a small batch first, then scale the spreadsheet.

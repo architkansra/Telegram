@@ -1,47 +1,53 @@
 # AI agent workflows
 
-**Designing Efficient AI Agent Workflows**
-=====
+# How I Build AI Agent Workflows That Actually Run
 
-As I've delved deeper into the world of artificial intelligence, I've come to realize the significance of designing efficient workflows for AI agents. A well-crafted workflow can significantly enhance an AI agent's performance, reliability, and scalability. In this article, I'll share my experiences and insights on creating effective AI agent workflows, highlighting best practices, tools, and trade-offs.
+I stopped treating LLMs as chatbots and started treating them as workers with a checklist. The shift happened when I stopped asking one model to write an answer and started wiring together a loop: read input, decide which tool to call, run the tool, read the result, decide again. That loop is what I call an AI agent workflow.
 
-**Understanding AI Agent Workflows**
------------------------------------
+Here is how I structure them, what I use, and where they break down.
 
-An AI agent workflow consists of a series of tasks, processes, and decision-making mechanisms. The workflow determines how an AI agent interacts with its environment, processes inputs, and generates outputs. A typical AI agent workflow involves the following stages:
+## The Anatomy I Repeat Every Time
 
-1. **Input Processing**: The AI agent receives input data from its environment, which can come in various formats, such as text, images, or audio.
-2. **Knowledge Representation**: The input data is processed and represented using a suitable knowledge representation framework, such as a graph database or a knowledge graph.
-3. **Decision-Making**: The AI agent applies decision-making algorithms, such as reinforcement learning or rule-based systems, to determine the best course of action.
-4. **Action Execution**: The AI agent executes the chosen action, which can involve manipulating the environment, sending messages, or making requests.
-5. **Feedback Loop**: The AI agent receives feedback from the environment, which is used to refine its decision-making and improve its performance.
+Every agent workflow I deploy has four parts:
 
-**Tools for Designing Efficient AI Agent Workflows**
----
+1. **Trigger.** A webhook, a scheduled cron, or a new row in a database.
+2. **Planner.** An LLM that reads the input and picks the next action from a fixed list.
+3. **Tools.** Deterministic functions: search a database, send an email, scrape a page, calculate a total.
+4. **Memory.** A key-value store that remembers what happened in the previous step so the agent does not ask for the same information twice.
 
-Several tools and frameworks can aid in designing efficient AI agent workflows:
+Without memory, the agent forgets. Without a fixed tool list, it hallucinates actions. Without a trigger, it never starts.
 
-1. **Apache Airflow**: A workflow management platform that enables the creation of complex, scalable workflows. Airflow provides a visual interface for designing workflows and supports a wide range of AI algorithms.
-2. **OpenCV**: A computer vision library that provides a robust set of tools for image processing, feature detection, and object recognition.
-3. **TensorFlow**: A popular open-source machine learning framework that supports a wide range of AI algorithms, including neural networks and reinforcement learning.
+## A Concrete Example: Lead Intake
 
-**Best Practices for Designing Efficient AI Agent Workflows**
----------
+I built one workflow to handle inbound lead emails. It runs like this:
 
-While no single formula can guarantee success, the following best practices can significantly enhance an AI agent workflow:
+**Step 1 — Capture.** A new email hits a shared inbox. n8n catches the webhook and passes the subject, sender, and body to the agent.
 
-1. **Modularity**: Design the workflow as a collection of modular components, each responsible for a specific task or process.
-2. **Scalability**: Ensure that the workflow is designed to scale horizontally, allowing it to handle increasing loads and complex inputs.
-3. **Flexibility**: Implement a flexible workflow that can adapt to changing environments, inputs, or decision-making algorithms.
-4. **Monitoring and Feedback**: Implement monitoring and feedback mechanisms to refine the workflow and improve its performance.
+**Step 2 — Classify.** The planner reads the email and outputs one of three labels: `sales`, `support`, or `spam`. It uses a small, cheap model for this classification. If the confidence score is below 0.8, it routes to a human queue instead of guessing.
 
-**Trade-Offs in AI Agent Workflow Design**
-------------------------------------------
+**Step 3 — Enrich.** For `sales` leads, the agent calls a CRM lookup tool with the sender's email domain. It pulls company size and industry if they exist in the database.
 
-While designing efficient AI agent workflows is crucial, there are trade-offs to consider:
+**Step 4 — Respond.** A second LLM drafts a reply using the enrichment data. The draft is saved as a draft email, not sent automatically. A human reviews and hits send.
 
-1. **Complexity**: Increasing the complexity of the workflow can improve performance but also introduces the risk of errors, bugs, or system crashes.
-2. **Resource Intensity**: Complex workflows can require significant computational resources, leading to increased costs, energy consumption, or latency.
-3. **Maintenance and Updates**: Complex workflows can be challenging to maintain and update, requiring significant expertise and resources.
+**Step 5 — Log.** The outcome is written to a Postgres table with a timestamp, the label chosen, and whether a human edited the draft.
 
-In conclusion, designing efficient AI agent workflows requires careful consideration of the workflow's structure, tools, and trade-offs. By applying the best practices outlined above, you can create a robust, scalable, and reliable AI agent workflow that delivers high
+End-to-end, the agent handles the first four steps in about 20 seconds. The human review adds roughly two minutes. Before this workflow, the same intake took a person fifteen minutes of copy-pasting between Gmail, LinkedIn, and the CRM.
+
+## Tools in My Stack
+
+I keep the stack boring so the workflow is easy to debug six months from now.
+
+- **Orchestration:** n8n. It handles the webhook, the branching logic, and the retries when a tool times out.
+- **LLM access:** OpenAI API and Anthropic API. I use the cheaper model for classification and the more capable model for drafting.
+- **Memory and state:** Supabase. I store conversation state in a JSONB column so the agent can resume if the connection drops.
+- **Vector search:** pgvector inside Supabase. I use it when the agent needs to find past tickets that resemble the current one.
+- **Notifications:** Slack webhook. The agent posts a message when it escalates to a human.
+
+I avoid chaining more than five tools in a single run. Longer chains increase the chance that one bad API response breaks the whole sequence.
+
+## Numbers I Track
+
+For every workflow I maintain, I watch three metrics:
+
+- **Automation rate:** The percentage of runs that finish without human intervention. My lead intake workflow sits at roughly 70 percent. The other 30 percent need a human to edit the draft or fix a CRM mismatch.
+- **Cost per run:** I calculate token usage plus API call
