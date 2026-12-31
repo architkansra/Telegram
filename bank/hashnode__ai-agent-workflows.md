@@ -1,134 +1,70 @@
 # AI agent workflows
 
-# Building Timeless AI Agent Workflows  
+# Designing Reliable AI Agent Workflows
 
-I design AI agent workflows that can be launched, revised, or archived at any moment without losing relevance. Below is the exact process I follow, the tools I use, and a concrete limitation I accept as part of the trade‑off.
+I build AI agent workflows that can handle complex tasks end‑to‑end. Below is the exact process I follow, the tools I use, the concrete numbers I track, and the single limitation I accept as part of the trade‑off.
 
----
+## 1. Clarify the goal and decompose the task  
+I start by writing a short brief that states the desired output in measurable terms. For example, “extract the price and product name from any product page and return a JSON object with fields `price` (float) and `name` (string).” I then list the sub‑steps: fetch the page, parse HTML, locate the price element, locate the name element, validate the values, and return the JSON.
 
-## 1. Define the Core Objective in One Sentence  
+## 2. Choose an orchestration framework  
+I use **LangChain** because it provides ready‑made chains, memory, and tool integration. I install the latest stable version (`pip install langchain==0.2.5`) and create a new project directory.
 
-I write a single, crystal‑clear statement of what the workflow must achieve.  
-Example: “Summarize a customer support ticket and propose a resolution within 30 seconds.”  
+## 3. Write precise prompts  
+For each sub‑step I craft a prompt that includes:  
+- A clear instruction (“Extract the price”).  
+- An example input‑output pair (few‑shot).  
+- A constraint on format (“return only a number with two decimal places”).  
 
-The sentence stays unchanged throughout the project, serving as a north‑star for every subsequent decision.
+I keep the token count under 150 tokens per prompt to stay within the model’s context window.
 
----
+## 4. Integrate external tools  
+I add three tools:  
 
-## 2. Break the Objective into Discrete Tasks  
+1. **ScrapeTool** – a custom Python function that fetches a URL with `requests` and returns the page text.  
+2. **RegexTool** – runs a regular‑expression search to locate price and name patterns.  
+3. **ValidatorTool** – checks that the extracted price is a float between 0 and 10 000 and that the name is non‑empty.  
 
-I list every sub‑task the agent must perform, numbering them for reference.  
-Typical breakdown for the example above:  
+I register each tool with the chain and set a timeout of 5 seconds for each call.
 
-1. **Extract** the ticket text from the incoming webhook payload.  
-2. **Parse** the text to identify intent, entities, and sentiment.  
-3. **Generate** a concise summary (max 150 tokens).  
-4. **Suggest** a resolution using a predefined set of templates.  
-5. **Return** the final response to the webhook caller.  
-
-Each task gets a dedicated prompt template and a small wrapper function.
-
----
-
-## 3. Choose a Framework and Set Up the Agent Chain  
-
-I use **LangChain** for orchestration because it handles prompt chaining, memory, and tool integration out of the box.  
+## 5. Build the workflow logic  
+My typical chain looks like this in Python:
 
 ```python
-from langchain.chains import SequentialChain
-from langchain.prompts import PromptTemplate
-from langchain.llms import OpenAI
+from langchain import LLMChain, PromptTemplate
+from langchain.tools import PythonTool
 
-# 1. Extract
-extract_prompt = PromptTemplate(
-    input_variables=["payload"],
-    template="Extract the raw ticket text from: {payload}"
+scrape = PythonTool(name="ScrapeTool", func=scrape_page, return_value=True)
+regex = PythonTool(name="RegexTool", func=extract_price_name, return_value=True)
+validator = PythonTool(name="ValidatorTool", func=validate_output, return_value=True)
+
+price_prompt = PromptTemplate(
+    input_variables=["html"],
+    template="Extract the product price from the following HTML snippet. Return a number with two decimal places."
 )
 
-# 2. Parse
-parse_prompt = PromptTemplate(
-    input_variables=["text"],
-    template="Identify intent, entities, and sentiment from: {text}"
-)
-
-# 3. Summarize
-summarize_prompt = PromptTemplate(
-    input_variables=["text"],
-    template="Summarize the following text in ≤150 tokens: {text}"
-)
-
-# 4. Suggest
-suggest_prompt = PromptTemplate(
-    input_variables=["summary"],
-    template="Propose a resolution based on: {summary}"
-)
-
-llm = OpenAI(temperature=0.2, model="gpt-3.5-turbo")
-
-extract_chain = extract_prompt | llm
-parse_chain   = parse_prompt   | llm
-summarize_chain = summarize_prompt | llm
-suggest_chain   = suggest_prompt   | llm
-
-workflow = SequentialChain(
-    chains=[extract_chain, parse_chain, summarize_chain, suggest_chain],
-    input_variables=["payload"],
-    output_variables=["resolution"]
-)
+price_chain = LLMChain(llm=llm, prompt=price_prompt, tools=[scrape, regex, validator])
 ```
 
-The chain runs in the order defined; each step consumes the output of the previous one. I keep the token budget at 1 500 tokens total, which comfortably fits the workflow while staying within cost limits (≈ $0.02 per 1 000 tokens).
+I wrap the whole sequence in a `SequentialChain` so that each step runs only if the previous one succeeds.
 
----
+## 6. Set up monitoring and logging  
+I instrument the code with structured JSON logs that include:  
 
-## 4. Wire the Workflow to an Automation Trigger  
+- `step` (e.g., "scrape", "extract", "validate")  
+- `duration_ms` (measured with `time.perf_counter`)  
+- `status` (`success`/`failure`)  
+- `error_message` when applicable  
 
-I expose the workflow as a lightweight HTTP endpoint using **FastAPI**.  
+These logs are shipped to **ELK** (Elasticsearch, Logstash, Kibana) where I can query average latency and failure rates.
 
-```python
-from fastapi import FastAPI, Request
-import uvicorn
+## 7. Deploy with containerization  
+I containerize the service with **Docker**:
 
-app = FastAPI()
-
-@app.post("/summarize_ticket")
-async def handle_ticket(request: Request):
-    payload = await request.json()
-    result = workflow.run(payload)
-    return {"resolution": result["resolution"]}
-
-if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=8000)
 ```
-
-The endpoint is reachable from any upstream system (Zapier, Make, custom webhook). I deploy the container on **Docker** and run it on a modest VM (2 CPU, 4 GB RAM). The service scales horizontally by adding more replicas behind a load balancer when request volume spikes.
-
----
-
-## 5. Add Observability and Simple Error Handling  
-
-I instrument the container with **Prometheus** metrics (request count, latency, error rate).  
-
-```python
-import time
-from prometheus_client import Counter, Histogram
-
-REQUEST_COUNT = Counter("ai_agent_requests_total", "Total requests")
-REQUEST_LATENCY = Histogram("ai_agent_latency_seconds", "Latency per request")
-
-@app.post("/summarize_ticket")
-async def handle_ticket(request: Request):
-    REQUEST_COUNT.inc()
-    start = time.time()
-    try:
-        payload = await request.json()
-        result = workflow.run(payload)
-        latency = time.time() - start
-        REQUEST_LATENCY.observe(latency)
-        return {"resolution": result["resolution"]}
-    except Exception as e:
-        # Log the exception and return a generic error
-        return {"error": "internal processing failure"}
-```
-
-A basic health
+FROM python:3.11-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+COPY . .
+CMD ["uvicorn", "main:app
