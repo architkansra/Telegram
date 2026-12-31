@@ -1,38 +1,64 @@
 # AI agents tee design
 
-**Designing AI Agents: A Guide to Creating Effective Tee Designs**
-=
+# AI Agent T-Shirt Designs I Actually Reprint
 
-As a designer, I've had the opportunity to work with AI agents in the context of tee design. While AI can be a powerful tool, it's not a replacement for human creativity and judgment. However, when used effectively, AI can help streamline the design process and provide valuable insights that human designers might miss. In this article, I'll share my experience with AI agents and provide tips for creating effective tee designs.
+I keep a folder of 47 AI-agent shirt concepts, and only 9 of them earned a second print run. The difference was rarely the joke. It was whether the design survived three tests: a 2-inch thumbnail, a wash cycle, and a buyer who does not write code.
 
-### Understanding AI Agents in Design
+## What “AI agent” should mean on fabric
 
-AI agents can be used to analyze design data and provide suggestions for improvement. One popular tool for this is Adobe Illustrator's "AI-powered Design" feature. This feature uses machine learning algorithms to analyze your design and provide suggestions for color palette, typography, and composition.
+I design an agent as a character with a job, a tool, and a failure mode. A robot face alone reads like generic tech merch. A loop reads like a story.
 
-For example, I once used this feature to analyze a design I was working on, and it suggested a bold, contrasting color scheme that I might not have considered otherwise. The AI's suggestions were spot on, and my final design was significantly improved.
+My best-performing shirts show a simple cycle:
 
-### Tools for Designing with AI
+1. Observe
+2. Decide
+3. Act
+4. Check
 
-There are several tools available for designing with AI, including:
+I draw that as a small arrow loop, a checklist, a magnifying glass, a wrench, or a tiny “retry” badge. The agent is implied by the behavior, not by a humanoid robot.
 
-* Adobe Illustrator's "AI-powered Design" feature
-* Prisma, a mobile app that uses AI to transform photos into artwork
-* Deep Dream Generator, a web-based tool that uses AI to generate surreal, dreamlike images
+## My five-step method
 
-These tools can be a great starting point for designers who want to experiment with AI. However, it's worth noting that AI is only as good as the data it's trained on, and it's not always a guarantee that the AI's suggestions will be perfect.
+### 1. Choose one behavior, not a brand
 
-### Limitations of AI in Design
+I avoid logos, model names, and platform references. I choose one behavior: planning, routing, summarizing, debugging, monitoring, or escalating. One behavior keeps the artwork focused and keeps the design from aging around a specific product name.
 
-One major limitation of AI in design is its inability to understand the nuances of human emotion. While AI can analyze data and provide suggestions, it can't replicate the emotional connection that a human designer can bring to a project.
+I write the behavior on a sticky note before sketching. If I cannot describe it in four words, the concept is too crowded.
 
-For example, I once used AI to generate a color palette for a design, but the resulting colors didn't feel quite right. After re-examining the design, I realized that I had overlooked the emotional resonance of a particular color. AI can be a great starting point, but it's ultimately up to the human designer to add the emotional depth and nuance that makes a design truly effective.
+### 2. Sketch three thumbnails at 2 x 3 inches
 
-### Tips for Designing with AI
+I draw at the size a phone shopper will actually see. Three thumbnails force me to choose the clearest silhouette. If the concept needs explanation at that size, I cut details.
 
-If you're interested in using AI in your design work, here are a few tips to keep in mind:
+My rule: one main icon, one supporting icon, and one short phrase. Anything more becomes noise.
 
-* Start with a clear concept: Before using AI, make sure you have a clear idea of what you want to create. AI can be a great tool for refining and iterating on your design, but it's only effective if you have a solid foundation to build on.
-* Be open-minded: AI can be unpredictable, and not every suggestion will be perfect. Be willing to experiment and try out new ideas, even if they seem unconventional.
-* Don't rely too heavily on AI: While AI can be a great tool, it's not a replacement for human creativity and judgment. Make sure to take an active role in the design process and don't rely too heavily on AI's suggestions.
+### 3. Limit the palette to four colors
 
-By following these tips and understanding the limitations of AI in design, you can harness the power of AI to create effective tee designs that stand out from the crowd.
+For dark shirts, I use off-white, charcoal, one accent, and one highlight. For light shirts, I use charcoal, warm gray, one accent, and one muted secondary color.
+
+I keep accent colors functional. Teal suggests monitoring. Amber suggests warning or retry. Deep blue suggests planning. I do not use more than one bright accent because it turns the shirt into a poster.
+
+### 4. Vectorize with real print constraints
+
+I build final art in Illustrator and keep stroke weights at 1 pt minimum at full size. Text stays above 14 pt equivalent, and I convert small labels to icons when possible. I export at 300 dpi for the print file and keep a separate low-resolution mockup for listing images.
+
+Before uploading, I print the design on plain paper at 100% scale and tape it to a shirt. That catches scale mistakes faster than any screen preview.
+
+### 5. Mock up on three fabric weights
+
+I test the same design on a lightweight tee, a midweight tee, and a heavyweight tee. Heavyweight fabric makes small details disappear; lightweight fabric can make thin ink areas look patchy. If the design only works on one weight, I either simplify it or reserve it for that weight.
+
+## Typography rules I do not break
+
+- Keep phrases to five words or fewer.
+- Avoid sarcasm that needs context.
+- Use sentence case for human warmth.
+- Use all caps only for labels like “RETRY,” “LOG,” or “ROUTE.”
+- Leave breathing room around the neck and sleeve.
+
+A shirt that needs a paragraph is a poster, not apparel.
+
+## The honest trade-off
+
+Highly specific agent jokes feel clever to insiders, but they shrink the audience. A shirt about “tool-calling loops” may delight builders and confuse everyone else. Broad agent imagery sells more units but can feel less original.
+
+I split my catalog 70/30: 70% readable, general agent behavior; 30% niche technical humor. The niche shirts cost me reach, but they create the strongest repeat buyers. That trade-off is the part I would not automate away.
