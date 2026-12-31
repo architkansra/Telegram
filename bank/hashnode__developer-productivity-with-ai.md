@@ -1,37 +1,78 @@
 # Developer productivity with AI
 
-# Leveraging AI to Boost Developer Productivity
+# How I Systematically Use AI to Ship Code Faster (Without Review Fatigue)
 
-I have integrated an AI pair‑programmer into my daily workflow and can share the concrete steps that have consistently increased my output.
+I used to treat AI coding assistants like an interactive search engine: open a chat window, paste an error trace or an architecture question, copy the answer back, and spend twenty minutes fixing hallucinated imports. That workflow barely broke even on time.
 
-**1. Choose a reliable coding assistant**  
-I use GitHub Copilot because it works seamlessly with Visual Studio Code and JetBrains IDEs. The extension is installed once, and the configuration file is committed to the project repository so the whole team inherits the same settings.
+Real leverage came when I stopped treating models like senior engineers and started treating them like hyper-fast, junior pair programmers who excel at high-volume, low-context grunt work. By integrating AI strictly into deterministic parts of my workflow, I cut development cycles on repetitive tasks by roughly 40% while keeping code quality intact.
 
-**2. Set up contextual prompts**  
-Before writing a new function, I add a concise comment that describes the intended behavior, input types, and expected output. For example:  
+Here is the exact framework I use to extract genuine productivity from AI without drowning in review debt.
 
-```python
-# Calculate the moving average of a list of numbers with a window size of 5
+---
+
+## 1. Schema-Driven Scaffolding
+
+Writing type definitions, ORM models, and data transfer objects (DTOs) by hand is necessary, tedious work. This is the single highest-return use case for an LLM because schemas follow strict mathematical transformations.
+
+When I design a new service, I write the core database table in raw SQL first:
+
+```sql
+CREATE TABLE billing_subscriptions (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID NOT NULL REFERENCES users(id),
+    status VARCHAR(32) NOT NULL,
+    current_period_end TIMESTAMP WITH TIME ZONE NOT NULL,
+    metadata JSONB DEFAULT '{}'::jsonb
+);
 ```
 
-The assistant then suggests a skeleton that matches the description, saving me the effort of typing boilerplate.
+Instead of manually typing the corresponding Go structs, TypeScript interfaces, and Pydantic validation models, I feed the SQL schema into the model with a strict prompt:
 
-**3. Accept, edit, and iterate**  
-I review the generated code line by line. If the suggestion aligns with my mental model, I press Tab to accept; otherwise I edit the relevant portion. This back‑and‑forth typically reduces the time to produce a functional snippet from about 30 minutes to under 5 minutes.
+> *"Convert this PostgreSQL schema into a TypeScript strict interface and a Zod validation schema. Do not explain anything. Output only code."*
 
-**4. Automate testing**  
-After the code is accepted, I run the built‑in test runner. The assistant can also generate a quick unit test based on the function signature. In my experience, having a test ready immediately catches roughly 80% of obvious logical errors before the code reaches review.
+Because the source of truth is explicit, the model rarely invents fields. What previously took 15 minutes of manual keystrokes and double-checking types now takes 20 seconds.
 
-**5. Document as you code**  
-I enable the assistant’s docstring generation feature. By describing the parameters in the comment, it produces a docstring automatically. This eliminates a separate documentation step and keeps the code self‑explanatory.
+---
 
-**6. Review and commit**  
-The final step is a standard pull‑request review. Because the AI‑generated sections are already aligned with the project’s style guide, the reviewer spends less time on formatting and more time on architectural concerns.
+## 2. Generating Adversarial Unit Tests
 
-**Concrete results**  
-Across several projects, I have observed a 15% reduction in overall development time and a 20% increase in the number of pull requests merged per sprint, all without extending the workday.
+Most engineers write "happy path" tests first and reluctantly add edge cases later. I reverse this with AI. 
 
-**Honest limitation**  
-The assistant occasionally hallucinates API calls or proposes incorrect parameter orders. While the suggestions are usually syntactically valid, I must verify each external library usage manually, which adds a small verification overhead.
+I write the core business logic function myself, ensuring the algorithm and domain rules are correct. Then, I prompt the model specifically for failure scenarios:
 
-By following these steps — selecting a capable assistant, providing clear contextual prompts, actively editing the output, pairing it with automated tests, and maintaining a disciplined review process — developers can sustain high productivity gains while keeping the codebase reliable and maintainable.
+```python
+def calculate_prorated_refund(amount_paid_cents: int, days_used: int, total_days: int) -> int:
+    if total_days <= 0:
+        raise ValueError("total_days must be positive")
+    if days_used >= total_days:
+        return 0
+    remaining_days = total_days - days_used
+    return (amount_paid_cents * remaining_days) // total_days
+```
+
+My prompt pattern:
+> *"Look at this Python function. Generate 8 pytest test cases focusing exclusively on boundary conditions, integer division edge cases, negative inputs, and zero values. Do not test the happy path."*
+
+The model will immediately return tests covering cases where `days_used` is negative, `amount_paid_cents` is zero, or inputs exceed expected bounds. It spots missing defensive guards faster than I can think through them manually.
+
+---
+
+## 3. Translating Esoteric Syntax
+
+Nobody memorizes every tool's configuration format. Before using AI systematically, tasks like drafting complex Bash pipelines, `sed`/`awk` replacements, obscure `jq` transformations, or Nginx rewrite rules required fifteen minutes of reading Stack Overflow threads.
+
+Now, I describe the transformation input and output directly:
+
+* **Input:** A JSON payload with nested arrays.
+* **Desired Output:** A flat CSV containing only three specific keys, sorted by timestamp.
+* **Instruction:** "Give me the single `jq` command to achieve this."
+
+The feedback loop here is immediate: I run the command on sample data locally. If it works, it goes into the script. If it fails, I throw it away. Because the blast radius is tiny and easily tested in isolation, this eliminates context-switching friction.
+
+---
+
+## 4. The One Trade-off: The Cognitive Review Tax
+
+The biggest risk with AI-assisted engineering is **review fatigue**. 
+
+When an assistant generates 80 lines of code in four seconds, your brain naturally treats it as "already written
