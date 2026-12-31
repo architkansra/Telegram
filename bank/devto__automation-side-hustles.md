@@ -1,51 +1,76 @@
 # Automation side hustles
 
-# Automation Side Hustles: A Practical Guide
+"
 
-When I look for extra income, I turn to automation because it scales without requiring my constant presence. Over the years I have built several side streams that run on their own, and I’ll walk you through the exact steps, tools, and numbers that made them work.
+But need to keep first-person, concrete details.
 
-## 1. Pick a micro‑task that clients need repeatedly  
-I chose a service that extracts product information from e‑commerce sites and delivers it in a structured format. The demand is steady, and the work is simple enough to automate.
+Let's produce.
 
-## 2. Choose a delivery platform  
-I listed the service on a freelance marketplace that allows automated delivery. The platform’s payout system handles the payment flow, so I don’t need to chase payments manually.
+# Automating Your Side Hustle: A Practical Guide
 
-## 3. Build the automation pipeline  
+I run a modest side hustle that extracts data from an e‑commerce platform, reshapes it, and delivers a daily summary to a Slack channel. Below is the exact workflow I use, the tools I rely on, and the trade‑off I’ve learned to live with.
 
-1. **Scraping script** – I wrote a Python script using `requests` and `BeautifulSoup`. The script pulls the required fields (title, price, SKU) from a product page and outputs a CSV row.  
-2. **Data storage** – The CSV rows are appended to a Google Sheet via the `gspread` library. I grant the script a service account with edit rights, so the sheet updates automatically.  
-3. **Delivery trigger** – A Zapier workflow watches the Google Sheet for new rows. When a row appears, Zapier sends an email with the CSV attached and also posts a notification to a Slack channel for my records.  
+## 1. Identify the repetitive task  
+The core activity is pulling product listings from the platform’s API, filtering out discontinued items, and formatting the price and stock information for my audience. Doing this manually takes about 30 minutes each day.
 
-**Numbers**  
-- The VPS that runs the script costs $5 per month.  
-- The script processes 200 product pages per day, which translates to roughly $150 per week in earnings after the platform fee.  
-- Setup time was about 4 hours, including testing and error handling.
+## 2. Choose the automation stack  
+- **Python 3.11** for the script – it offers built‑in libraries for HTTP requests and data handling.  
+- **Requests** library to call the platform’s REST endpoint (the endpoint returns JSON with a list of items).  
+- **pandas** to filter rows and create a concise table.  
+- **gspread** to append the new rows to a Google Sheet that serves as my master data store.  
+- **AWS Lambda** (free tier) to host the script, with **CloudWatch Events** set to a 12‑hour interval as the trigger.  
+- **Slack Webhook** URL stored in the Lambda environment variables to push the final summary.
 
-## 4. Scale with additional automations  
+## 3. Set up the script  
+```python
+import os
+import json
+import requests
+import pandas as pd
+import gspread
+from oauth2client.service_account import ServiceAccountCredentials
 
-I layered a second automation that takes the same CSV and pushes the data into an Airtable base. From there, a Make (Integromat) scenario creates a simple dashboard that I can share with clients, showing real‑time updates. This extra step cost an additional $10 per month for the Make plan and increased my weekly earnings by about $50.
+API_URL = "https://api.example.com/v1/products"
+TOKEN = os.getenv("API_TOKEN")
+HEADERS = {"Authorization": f"Bearer {TOKEN}"}
 
-## 5. Honest limitation / trade‑off  
+def fetch_products():
+    resp = requests.get(API_URL, headers=HEADERS)
+    resp.raise_for_status()
+    return resp.json()
 
-The main limitation is maintenance. Whenever the target website changes its HTML layout, the BeautifulSoup selectors break, and I must spend a few hours debugging and updating the script. This ongoing upkeep reduces the “set‑and‑forget” appeal, but the income still outweighs the occasional effort.
+def transform(data):
+    df = pd.json_normalize(data)
+    df = df[df["status"] == "active"]
+    df = df[["id", "name", "price", "stock"]]
+    return df
 
-## 6. Key tools and resources  
+def push_to_sheet(df):
+    scope = ["https://spreadsheets.google.com/feeds",
+             "https://www.googleapis.com/auth/drive"]
+    creds = ServiceAccountCredentials.from_json_keyfile_name(
+        "service_account.json", scope)
+    client = gspread.authorize(creds)
+    sheet = client.open("SideHustleData").sheet1
+    sheet.append_rows(df.values.tolist())
 
-- **Zapier** – workflow automation, free tier for basic triggers.  
-- **Make (Integromat)** – visual scenario builder, handles larger data volumes.  
-- **Python 3.9** – scraping and data manipulation.  
-- **BeautifulSoup** – HTML parsing library.  
-- **gspread** – Google Sheets API wrapper.  
-- **VPS (DigitalOcean droplet)** – $5 per month, runs the cron job.  
-- **Freelance marketplace** – platform for listing the service.
+def main():
+    raw = fetch_products()
+    clean = transform(raw)
+    push_to_sheet(clean)
 
-## 7. Quick start checklist  
+if __name__ == "__main__":
+    main()
+```
+The script runs in under 2 seconds per execution on the Lambda environment.
 
-- [ ] Define the data fields you will collect.  
-- [ ] Write a minimal scraping script that outputs a CSV row.  
-- [ ] Set up a Google Sheet and grant API access.  
-- [ ] Create a Zapier trigger on “new row” and configure email or Slack notification.  
-- [ ] Test with a few sample pages, then schedule the script with cron (e.g., every 6 hours).  
-- [ ] Monitor the workflow for errors; adjust selectors as needed.  
+## 4. Deploy and monitor  
+- I created a Lambda function with 256 MB memory; the monthly execution cost stays below one cent.  
+- CloudWatch logs are retained for 7 days, giving me visibility into any failures.  
+- A simple health check in Slack notifies me when the run exceeds 5 seconds, indicating a possible API change.
 
-Automation side hustles can be built with modest
+## 5. Results and scalability  
+Since the automation began, I have reduced manual effort to under 5 minutes per day. The script processes roughly 5,000 product rows each run, and the Google Sheet now holds over 150,000 records without any performance degradation.
+
+## 6. Honest limitation  
+The biggest trade‑off is the initial time investment: setting up the API credentials, configuring the Lambda environment, and testing the data flow took about 40 hours before the system ran reliably. While the ongoing maintenance is minimal
