@@ -82,11 +82,11 @@
   "last_commit": "321dc49c2712262551af32d6c436a6c490084e4d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI agent workflows - Dec 2026 edition",
-    "until": 0,
-    "started_by": "hashnode",
+    "topic": "Passive income systems",
+    "until": 1798772066.0604792,
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
