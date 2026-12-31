@@ -1,5 +1,3 @@
-{"type": "campaign_start", "id": "wordpress", "work": "wordpress", "detail": "topic: changelog-bot v1.0.0 Is Here!! 🎉🤖 [opensource] - 6h window, sab content works isko use karenge", "ts": "2026-12-31T01:22:20Z"}
-{"type": "gate_reject", "id": "wordpress", "work": "wordpress", "detail": "final gate reject (topic: changelog-bot v1.0.0 Is Here!! 🎉🤖 [opensource]) - post BLOCK", "ts": "2026-12-31T01:22:38Z"}
 {"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: changelog-bot v1.0.0 Is Here!! 🎉🤖 [opensource]", "ts": "2026-12-31T01:22:38Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): changelog-bot v1.0.0 Is Here!! 🎉🤖 [opensource]", "ts": "2026-12-31T01:22:38Z"}
 {"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Agent pipelines", "ts": "2026-12-31T01:23:09Z"}
@@ -398,3 +396,5 @@
 {"type": "offline_prewarm", "id": "llama_cpp", "work": "llama_cpp", "detail": "llama3.2-3b gguf cached", "ts": "2026-12-31T05:28:31Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-31T05:28:33Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-31T05:28:33Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-31T05:28:57Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-31T05:28:57Z"}
