@@ -1,40 +1,63 @@
 # Automation merch quote
 
-# Automated Merch Quote for Pinterest Design Pins
+# Crafting an Automation Merch Quote That Converts
 
-I’ve built a repeatable workflow to turn a simple quote into a high‑converting Pinterest pin that also fuels merch sales. Here’s how I do it, step by step, with the exact tools and numbers I use.
+I design automation merch quotes for an online‑earning system that creates evergreen Pinterest pins. Below is the exact workflow I follow, with the tools, numbers, and steps that keep the process reliable and repeatable.
 
-**Step 1 – Pick a quote**  
-Choose a short, punchy line that works on a mug, t‑shirt, or tote. I favor statements under ten words, such as “Work smarter, not harder.” The brevity keeps the text legible at small sizes.
+## 1. Capture the Core Requirements  
+- **Product type** – t‑shirt, mug, tote, or phone case.  
+- **Design style** – minimalist line art, bold typography, or illustrated motif.  
+- **Target audience** – niche hobbyists, professionals, or general consumers.  
 
-**Step 2 – Select a visual style**  
-I start in Canva Pro and open the “Minimalist Quote” template. The canvas is set to 1080 × 1080 px, the optimal size for Pinterest and for printing on merch platforms like Printful.
+I ask the client to fill a short brief that includes these three items. The brief becomes the reference for every later calculation.
 
-**Step 3 – Set typography**  
-I use the “Montserrat Bold” font for the main line, sized at 80 pt, and “Montserrat Regular” for any subtitle, sized at 40 pt. This contrast draws the eye without overcrowding the design.
+## 2. Choose the Production Platform  
+I use **Printful** for apparel and **Printify** for accessories because both integrate directly with Pinterest’s shoppable pins. Selecting a platform early lets me pull the base cost automatically via their API.
 
-**Step 4 – Choose a color palette**  
-My go‑to palette is a deep navy background (#1A2B4C) with a gold accent (#D4AF37) for the quote text. I save this palette in Canva’s “Brand Kit” so it’s reusable across all pins.
+## 3. Calculate the Base Cost  
+| Item                | Printful (t‑shirt) | Printify (mug) |
+|---------------------|--------------------|----------------|
+| Blank product price | $8.00              | $7.50          |
+| Printing cost       | $4.20              | $3.80          |
+| **Total base cost** | **$12.20**         | **$11.30**     |
 
-**Step 5 – Insert the quote**  
-I copy the chosen line into the text box, align it centrally, and add a subtle drop shadow (5 px, 30 % opacity) to improve readability on mobile screens.
+I copy these figures into a Google Sheet that pulls the latest rates via Zapier. The sheet auto‑updates whenever the platform changes its pricing.
 
-**Step 6 – Add branding**  
-A small logo sits in the lower‑right corner, 80 × 80 px, with 10 % opacity. I use a transparent PNG from my brand assets, ensuring the pin feels cohesive without dominating the visual.
+## 4. Add Design Fees  
+- **Flat design fee** – $15 for simple typography.  
+- **Complex illustration** – $30 for custom artwork.  
 
-**Step 7 – Export**  
-After a quick spell‑check, I export the design as a PNG (300 dpi) named “quote‑work‑smarter.png”. The file size stays under 500 KB, which speeds up upload and keeps the image crisp on all devices.
+I log the exact hours spent in Toggl, then convert the time to a dollar rate (my standard $20/hour). For a 45‑minute illustration, the fee is $15.
 
-**Step 8 – Publish on Pinterest**  
-I upload the PNG directly to Pinterest, adding a concise description that repeats the quote and includes two relevant hashtags. I schedule the pin using Tailwind, setting a recurring interval of three days to maintain steady visibility.
+## 5. Determine Markup and Final Quote  
+I aim for a **50 % gross margin** on the total cost (base + design).  
 
-**Step 9 – Link to merch**  
-In the pin’s destination URL I point to an Etsy listing for a mug that features the same quote. The link is shortened with Bitly to keep the URL tidy and track clicks.
+```
+Total cost = Base cost + Design fee
+Markup    = 0.5 × Total cost
+Final quote = Total cost + Markup
+```
 
-**Metrics I track**  
-- Pins created per month: about 300  
-- Average monthly clicks from pins: roughly 6 000  
-- Conversion rate to merch sales: around 2 %  
+Example for a t‑shirt:  
 
-**One honest limitation**  
-The trade‑off is the manual review required for brand consistency; I spend about 15 minutes per pin checking alignment, color balance, and logo placement. This extra step ensures quality but slows the overall output speed.
+- Base cost = $12.20  
+- Design fee = $15.00  
+- Total cost = $27.20  
+- Markup = $13.60  
+- Final quote = $40.80  
+
+I round the quote to the nearest cent and present it in a clean PDF using Canva, which I export directly to the client’s email.
+
+## 6. Set Up the Pinterest Pin  
+- **Image size** – 1000 × 1500 px (2:3 ratio).  
+- **Text overlay** – concise quote, e.g., “Earn $40.80 per Sale – Automated Merch Design”.  
+- **Link** – direct to the product’s order page on Printful/Printify.  
+
+I schedule the pin in Tailwind, using a pre‑saved template that automatically inserts the final quote and product image.
+
+## 7. One Honest Limitation  
+The biggest trade‑off is **turnaround time**. Complex illustrations can add 2–3 days to the design phase, which may delay the client’s ability to launch the pin. To mitigate this, I offer a “basic” design tier with a faster 24‑hour turnaround, accepting a lower design fee.
+
+---
+
+By following these concrete steps — capturing a clear brief, pulling up‑to‑date base costs, adding precise design fees, calculating a 50 % margin, and packaging everything into a ready‑to‑publish Pinterest pin — I deliver an automation merch quote that remains accurate and relevant no matter when it’s viewed.
