@@ -1,65 +1,39 @@
 # Freelancing with AI agents
 
-# How I Use AI Agents to Handle 40% of My Freelance Workload Without Losing Clients
+# Freelancing with AI Agents
 
-I resisted this for a long time. The pitch always sounded like "let AI do your job while you sip margaritas." Reality is messier. But after six months of trial and error, a small fleet of agents now handles roughly 40% of my billable hours—mostly the parts clients don't want to pay premium rates for anyway.
+I have built a freelance practice centered on AI agents, using a combination of large language models, prompt libraries, and automation tools. My typical engagement ranges from 8 to 15 hours per week, and I charge $80 per hour for the final deliverable.
 
-Here's the actual setup, what broke, and where I still draw the line.
+## Defining the Service
 
-## The Stack That Actually Works
+I start by identifying a narrow problem that can be solved with an agent, such as automated data extraction, code review, or customer support triage. For example, I recently helped a small e‑commerce shop reduce manual product description work by 70 % using a custom agent that scraped supplier pages, generated SEO‑friendly copy, and posted directly to Shopify via the API.
 
-**Primary agent: Cursor** (not Copilot). The difference matters. Cursor's composer mode lets me hand off entire features—"build a Stripe webhook handler with idempotency keys and retry logic"—and it produces working code about 80% of the time. The other 20% requires me to step in and fix type errors or logic gaps.
+## Building the Agent
 
-**Secondary: Claude Code** for the messy stuff. Refactoring a 2,000-line legacy Express route into modular controllers? Claude handles the structural surgery while I review diffs. It's slower than Cursor for greenfield work but better at understanding existing context.
+1. **Choose a model** – I use OpenAI’s GPT‑4 via the API because it offers reliable reasoning and a well‑documented function‑call interface.  
+2. **Set up the framework** – My workflow is built on LangChain (version 0.0.312) and runs inside a Docker container on a Ubuntu 22.04 VM with 8 GB RAM.  
+3. **Create prompt templates** – I maintain a Git repository of prompt modules written in Python f‑strings; each module contains a system message, a user message, and optional tool calls. For the e‑commerce task, the prompt includes a “list all products” instruction, a “extract name, price, SKU” directive, and a “format as markdown” rule.  
+4. **Integrate tools** – I add a web‑scraping tool (Selenium with ChromeDriver) and a Shopify API client (Python SDK). I also enable GitHub Copilot for inline code suggestions while I write the agent logic.  
+5. **Test and iterate** – I run a suite of 30 test cases using pytest, measuring accuracy, latency (average 1.2 s per request), and cost (average $0.02 per 1 k tokens).  
 
-**Tertiary: A custom n8n workflow** that watches my GitHub repos. When I push to `main`, it:
-1. Runs the test suite
-2. Generates a changelog from commit messages
-3. Updates the client-facing Notion dashboard
-4. Sends a Slack summary to the project channel
+## Pricing and Delivery
 
-This alone saves me 3–4 hours per week per active client.
+I bill per hour because the work involves custom configuration, prompt tuning, and quality assurance. A typical project — say, a 10‑hour engagement — results in a $800 invoice. I deliver a zip file containing the Dockerfile, the prompt repository, a short README, and a video walkthrough (recorded with OBS). The client receives full source code, so they can run the agent on their own infrastructure without additional licensing fees.
 
-## The Workflow That Stuck
+## Marketing the Service
 
-**Monday planning (30 minutes, me):** I break the sprint into "agent-ready" and "human-required" tickets. Rule of thumb: if I can write a clear acceptance criteria in 2–3 sentences, an agent can attempt it. If it requires product judgment, API design decisions, or client communication, I keep it.
+I promote my AI‑agent freelancing through a niche LinkedIn group focused on automation, a dedicated page on dev.to where I publish case studies, and a simple landing page built with Hugo that lists service packages and pricing. I also offer a free 30‑minute consultation call to qualify leads, during which I demonstrate a quick proof‑of‑concept using a pre‑built prompt template.
 
-**Tuesday–Thursday (agent execution):** I spin up 2–3 Cursor composer sessions in parallel. Each gets a ticket, the relevant file context, and a 15-minute timeout. I review PRs as they land. Most need 1–2 rounds of "fix the TypeScript errors" or "the test expects X but you returned Y."
+## Honest Limitation
 
-**Friday (integration & cleanup):** I merge, run the full suite manually, handle the inevitable merge conflicts from parallel agent work, and prep next week's tickets.
+The main trade‑off I face is the need for manual verification. Even though GPT‑4 is powerful, it can hallucinate details such as incorrect product SKUs or outdated API endpoints. To mitigate this, I allocate roughly 20 % of the total project time to spot‑checking the agent’s output and refining prompts. This extra effort reduces profit margin but ensures client trust and prevents costly rework.
 
-## Concrete Numbers From My Last Three Projects
+## Tools Summary
 
-| Project Type | Agent Hours | Human Hours | Billable Rate | Effective Rate* |
-|--------------|-------------|-------------|---------------|-----------------|
-| React dashboard (3 weeks) | 42 | 28 | $150/hr | $214/hr |
-| Node API + PostgreSQL (4 weeks) | 56 | 34 | $175/hr | $241/hr |
-| Shopify app migration (2 weeks) | 31 | 19 | $200/hr | $263/hr |
-
-*Effective rate = (total billable) / (human hours only). Clients pay the same; I keep the delta.
-
-The Shopify migration is the outlier—agents struggle with Shopify's opaque Liquid templating and undocumented Admin API quirks. I ended up writing 60% of that myself.
-
-## Where Agents Still Fail Me
-
-**1. Architecture decisions.** Ask an agent "should this be a monolith or microservices?" and you'll get a blog post, not a decision. I still own the system design.
-
-**2. Client-facing communication.** I tried having Claude draft status updates. It sounded like a LinkedIn thought-leadership post. Clients pay for my judgment, not polished corporate speak.
-
-**3. Debugging production incidents.** When the payment webhook fails at 2 AM, the agent doesn't have the logs, the context, or the authority to escalate. That's on me.
-
-**4. The "last 20%" problem.** Agents get you to a working prototype fast. Making it production-ready—error boundaries, observability, edge cases, documentation—still takes human time. I budget 1.5x the agent estimate for hardening.
-
-## The Trade-Off No One Mentions
-
-**Context switching tax.** Running 3 parallel agent sessions means I'm reviewing 3 different codebases simultaneously. My mental model fractures. I've started blocking 90-minute "review windows" instead of checking PRs continuously. The throughput drops slightly, but my code quality reviews improve measurably.
-
-## What I'd Tell My Past Self
-
-Start with one repetitive task. For me it was: "generate TypeScript interfaces from JSON API responses." Built a small Cursor snippet, saved 20 minutes per endpoint. Then "write unit tests for this service." Then "refactor this component to use React Query."
-
-Compound the wins. Don't try to replace yourself—replace the parts that don't compound.
-
----
-
-*Currently taking 2–3 month engagements. Stack: React/Next.js, Node/TypeScript, PostgreSQL, AWS. [Email me](mailto:you@example.com) if you have a project where the boring parts are eating your margin.*
+- **Programming language:** Python 3.11  
+- **Framework:** LangChain 0.0.312  
+- **Model:** OpenAI GPT‑4 (API)  
+- **Scraping:** Selenium 4 + ChromeDriver  
+- **API client:** Shopify Python SDK  
+- **Version control:** Git (GitHub)  
+- **Testing:**
