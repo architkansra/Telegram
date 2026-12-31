@@ -1,73 +1,21 @@
 # Automation side hustles
 
-# Automating Your Side Hustle Income
+# Automation Side Hustles
 
-I have turned a handful of repetitive tasks into a reliable side income by building simple automations for small businesses. Below is the exact workflow I follow, the tools I use, the numbers I track, and the single trade‑off I accept.
+I discovered automation side hustles when I needed extra income while keeping my full‑time job. The idea is to turn repetitive digital tasks into a revenue stream that runs on its own.
 
-## 1. Spot the Pain
+One of my first projects was a price‑monitoring scraper. I wrote a Python script that uses Selenium to open a browser, navigates to a product listing page, and extracts the current price with BeautifulSoup. The script runs on a $5 VPS and is scheduled with cron to execute every 12 hours. It pulls data from 500 product URLs, stores the results in a CSV file, and emails the file to a small e‑commerce consultancy. I priced the dataset at $300 and received payment through PayPal within three days.
 
-I look for any manual process that consumes at least five hours each week for a client. Common examples are:
+The workflow is straightforward. First, I set up the VPS, installed Python 3.11, and created a virtual environment. Then I added the required libraries: selenium, beautifulsoup4, pandas, and requests. Next, I wrote the Selenium code to locate the price element by its CSS selector, extracted the text, and appended it to a DataFrame. After the script finishes, pandas writes the DataFrame to a CSV file, which I upload to a private Google Drive folder. Finally, I embed a Carrd page that explains the service, includes a screenshot of the sample file, and displays a PayPal button for instant checkout.
 
-- Exporting leads from a form to a spreadsheet and then emailing them.
-- Posting daily updates to multiple social platforms.
-- Pulling data from a partner API and inserting it into a CRM.
+A concrete step list that I follow for any automation side hustle:
 
-When I find a task that a client says “takes forever,” I note the exact steps and the time spent.
+1. Identify a repetitive digital task that someone is willing to pay for, such as data extraction, social‑media posting, or report generation.
+2. Choose a language or platform you already know; I stick with Python because of its rich ecosystem.
+3. Set up a low‑cost server (e.g., $5 VPS) and install the necessary runtime and libraries.
+4. Write the automation script, test it manually, then add a scheduler (cron, GitHub Actions, or a cloud function) to run it on a regular basis.
+5. Package the output in a deliverable format (CSV, PDF, or API endpoint) and create a simple landing page using Carrd or a one‑page website.
+6. Promote the service in niche communities (Discord, Reddit, niche forums) and provide a clear value proposition.
+7. Collect payment via PayPal, Stripe, or a similar processor, and deliver the result promptly.
 
-## 2. Choose the Right Tool
-
-I start with a no‑code platform that offers a free tier:
-
-- **Make.com** – visual flow builder, free up to 1,000 operations per month.
-- **Zapier** – pre‑built triggers for many SaaS apps, free tier limited to 100 tasks.
-- **n8n** – self‑hosted, open source, runs on a cheap DigitalOcean droplet ($5/month).
-
-I compare the number of required steps, the availability of built‑in connectors, and the cost after the free tier. For a client that needs three integrations, Make.com usually fits the free tier, so I begin there.
-
-## 3. Build the Prototype
-
-I follow these concrete steps:
-
-1. **Create a new scenario** in Make.com and add the trigger module (e.g., “New Form Submission” from Google Forms).
-2. **Add a filter** to only pass data that meets the client’s criteria.
-3. **Insert a “Create Spreadsheet Row”** action to log the lead.
-4. **Add an “Send Email”** module that uses Gmail with a templated message.
-5. **Turn on the scenario** and run a test with a dummy entry.
-
-The entire prototype takes about four hours from start to finish. I document each module name and the exact settings I use, so the client can see the logic.
-
-## 4. Test with Real Data
-
-I ask a trusted friend to submit a test form. I verify that:
-
-- The row appears in the correct spreadsheet.
-- The email arrives in the inbox within two minutes.
-- No error messages appear in the Make.com history.
-
-If any step fails, I adjust the mapping or add a “Delay” module to respect rate limits.
-
-## 5. Market the Service
-
-I reach out to three local businesses that have expressed frustration with the identified task. My pitch includes:
-
-- A brief description of the manual process and the time it costs.
-- A screenshot of the prototype flow.
-- A price of $150 for building the automation and $50 for a one‑month maintenance retainer.
-
-I schedule a 30‑minute call, walk them through the demo, and negotiate the scope. Most clients accept the $150 fee because the expected time savings translate to a clear ROI.
-
-## 6. Deliver and Iterate
-
-Once the client signs off, I:
-
-- Export the scenario as a JSON file for backup.
-- Provide a short guide (PDF) that explains how to trigger the flow manually if needed.
-- Set up a monitoring webhook that emails me when the scenario runs, so I can spot failures early.
-
-After delivery, I track the client’s feedback. If they request additional steps, I add them and bill the extra $50 per new module.
-
-## 7. Numbers I Track
-
-- **Initial investment:** $0 (free tier) + $5 for the droplet.
-- **Average earnings per client:** $150 for the build + $50 maintenance.
-- **Time per client:** 4
+The main limitation I’ve encountered is that the initial development phase can take dozens of hours, especially when dealing with sites that use anti‑scraping measures. Overcoming CAPTCHAs or login walls often requires additional tools like Playwright or proxy services, which increase cost. This upfront investment is a trade‑off: the hustle can become profitable, but the break‑even point may be higher than for a purely content‑based side gig.
