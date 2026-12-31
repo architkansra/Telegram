@@ -1,39 +1,38 @@
 # AI agents tee design
 
-# AI Agent T‑Shirt Design: A Practical Guide
+## AI Agent‑Generated Tee Design: A Practical Guide
 
-I design AI‑generated tee graphics for an automated online‑earning system, and I follow a repeatable workflow that balances speed and quality.
+I create tee designs by directing AI agents to generate vector‑ready concepts that I refine for print.
 
-## 1. Define the visual concept  
-I start with a short, concrete description of the motif. For example: “a stylized robot holding a coffee cup, flat‑design illustration, centered composition, no background.”
+**Step 1 – Choose a generative model**  
+I use Stable Diffusion XL through the Automatic1111 web UI because it runs locally and lets me control every parameter. Midjourney V5 and DALL·E 3 are viable alternatives, but I stay with SDXL for full ownership of the output files.
 
-## 2. Write the prompt for the image generator  
-I craft a prompt that includes style, detail level, and technical constraints. A typical prompt looks like this:  
+**Step 2 – Define canvas specifications**  
+I set the generation size to 1024 × 1024 pixels at 300 dpi, which matches the typical print resolution for a standard adult tee. The file is saved as a PNG with an alpha channel so the design can be placed on any shirt color.
 
-```
-minimalist vector illustration of a robot sipping coffee, flat design, two‑tone color palette, high contrast, centered, no background, 3000×3000 pixels, 300 DPI
-```  
+**Step 3 – Craft a precise prompt**  
+My prompt reads:  
+`minimalist mountain silhouette, bold lines, flat colors, vector style, high contrast, no gradients, suitable for screen printing on a white cotton tee`  
 
-I add platform‑specific parameters when using Midjourney: `--ar 1:1 --v 5 --q 2`. When using Stable Diffusion, I set the sampler to Euler a, steps to 30, and CFG scale to 7.
+I keep the wording short and avoid vague adjectives; the AI responds better to concrete visual cues.
 
-## 3. Generate the image  
-I run the prompt in the chosen tool, review the four variations, and select the one that best matches the concept. The generator typically produces a 1024×1024 base, which I upscale to the target 3000×3000 size using the tool’s built‑in upscaler.
+**Step 4 – Set generation parameters**  
+- CFG scale: 7  
+- Inference steps: 30  
+- Sampler: Euler a  
 
-## 4. Refine in Photoshop  
-I open the upscaled PNG in Photoshop. I perform the following edits:  
+These settings balance fidelity to the prompt with enough creativity to produce a unique shape.
 
-- Remove any stray pixels or artifacts with the eraser tool.  
-- Adjust contrast and brightness using Levels (input levels 0, 1.0, 255).  
-- Ensure the file has a transparent background (Layer → Delete → Transparent).  
+**Step 5 – Run the generation**  
+I click “Generate” and wait for the output. The resulting PNG is immediately downloadable and can be opened in Illustrator for further vector conversion.
 
-## 5. Resize to print specifications  
-The print‑on‑demand service requires a minimum of 300 DPI for a 12×12‑inch design. I confirm the dimensions are 3000×3000 pixels, which meets the 300 DPI requirement. I export the final file as PNG with the sRGB color profile.
+**Step 6 – Convert to vector**  
+I import the PNG into Adobe Illustrator and use the “Image Trace” function with the “High Fidelity Photo” preset. I adjust the threshold until the silhouette snaps cleanly to vector paths, then simplify the paths to reduce point count while preserving the shape.
 
-## 6. Upload and configure the product  
-I upload the PNG to the e‑commerce backend, select “t‑shirt” as the product type, and fill in the title and description using the same keyword focus as the visual. The system automatically generates the mockup using the transparent PNG.
+**Step 7 – Prepare for print**  
+I export the final artwork as an EPS file, set the color mode to CMYK, and add a 0.125 in bleed around the edges. The file is then sent to the screen‑printing vendor.
 
-## 7. Monitor performance  
-I track conversion metrics (click‑through rate, sales) to see which designs resonate with the audience. The data guides future prompt tweaks.
+**One honest limitation**  
+The trade‑off is that AI‑generated artwork may inadvertently incorporate copyrighted motifs or trademarked elements. Even with a well‑crafted prompt, the model can blend existing styles, so I always run a manual review and, when needed, redraw or modify parts of the design to ensure originality and legal safety.
 
-## Honest limitation / trade‑off  
-The main trade‑off is between generation speed and visual fidelity. Faster, lower‑quality outputs save time but often require more manual cleanup, reducing overall efficiency. I balance this by setting a modest CFG scale and using the upscaler only when the base image is already close to the desired look. This approach keeps the turnaround quick while maintaining a clean, print‑ready file.
+By following these concrete steps, I consistently produce tee designs that are ready for production without relying on manual sketching from scratch. The process is repeatable, scalable, and adapts to any thematic concept you wish to explore.
