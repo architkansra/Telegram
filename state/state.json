@@ -46,7 +46,7 @@
     "nostr": 1798677818.2614887,
     "pinterest": 1798677818.2614887,
     "medium": 1798677818.2614887,
-    "telegram_channel": 1798666137.3620954,
+    "telegram_channel": 1798684595.9671772,
     "affiliate_deals": 1798666137.3620954,
     "telegraph": 1798671012.1643238,
     "stars_paid_media": 1798671012.1643238,
@@ -117,10 +117,10 @@
     "pip-gets-a-toolbelt-a-storybook-guide-to-ai-agent-tools-mcp-": 1798682700.517382
   },
   "warmup": {
-    "last_run": "2026-12-31 02:35",
-    "spent": 19,
+    "last_run": "2026-12-31 02:06",
+    "spent": 26,
     "queue_posts": 8,
-    "bank_posts": 1
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
