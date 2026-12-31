@@ -1,36 +1,39 @@
 # Automation side hustles
 
-# Automating Your Side Hustle Income
+# Automating Side Hustles for Consistent Income
 
-I have built a series of small automated streams that together generate a reliable supplemental income.  
+I have built several small automated income streams that run without my constant presence. Below is the exact workflow I use, the tools I rely on, the steps I follow, and the single limitation I accept as part of the trade‑off.
 
-**1. Pick a niche with repeatable demand**  
-I focused on a niche where merchants regularly list new products: the “home workout equipment” market. The market is large enough to sustain a steady flow of listings, and affiliate programs offer commissions ranging from 5 % to 15 % per sale.
+## The Core Automation Workflow
 
-**2. Set up a data‑scraping pipeline**  
-- **Language & libraries:** Python 3 with `requests`, `BeautifulSoup`, and `pandas`.  
-- **Scrape target:** A popular marketplace that publishes new product pages daily.  
-- **Schedule:** A cron job runs the script at 03:00 UTC, pulling roughly 200 new listings each run.  
-- **Filtering:** The script discards items under $100 and flags those with a “new” tag, leaving about 30 viable products per day.
+1. **Data Capture** – I use a Google Sheet as the central repository. A Python script, scheduled via Google Apps Script, pulls new data from a public API (e.g., a real‑estate listing feed) and appends rows to the sheet. The script runs once every 12 hours and processes 1500 rows per run, using the free tier of Google Cloud Functions.
 
-**3. Store and calculate potential earnings**  
-- **Tool:** `gspread` library writes the filtered list to a Google Sheet.  
-- **Calculation:** A simple formula multiplies the product price by the affiliate rate (e.g., $150 × 10 % = $15).  
-- **Result:** The sheet shows an estimated daily commission of $45, which translates to about $1,350 per month if conversion rates hold.
+2. **Transformation** – In the same script I add a simple Python function that calculates a commission rate (e.g., 5 % of the sale price) and formats the data for the next step. This step is pure logic; no external services are called.
 
-**4. Monetize the pipeline**  
-- **Site:** A static site generated with Hugo; each product gets a short review page with an embedded affiliate link.  
-- **Traffic source:** I repurpose the daily list into short posts on Reddit’s “r/FitnessGear” and “r/HomeWorkout” communities, using a scheduling bot that auto‑posts at peak activity windows.  
-- **Conversion tracking:** Bitly links provide click data; after a month I see an average click‑through rate of 2 % and a conversion rate of 0.5 %, yielding the $1,350 estimate.
+3. **Distribution** – I connect the sheet to a Discord webhook using Make.com (formerly Integromat). The scenario watches for new rows, then sends a formatted message to a dedicated Discord channel. Each message includes a short description, a link, and an affiliate tag. Make.com handles up to 1000 operations per month on the free plan, which is more than enough for my volume (≈ 600 operations per month).
 
-**5. Automate outreach and follow‑up**  
-- **Zapier workflow:** New rows in the Google Sheet trigger a Zap that posts the product title and link to a Discord channel dedicated to “quick pitches.”  
-- **Manual step:** I spend about 15 minutes each day reviewing the Discord messages, crafting personalized outreach messages, and sending them via the marketplace’s built‑in messaging system.  
+4. **Monetization** – The Discord channel is linked to a Stripe payment link that I share in the message. When a follower clicks the link and completes a purchase, the affiliate network records the sale and credits my account. In my experience, a 10 % conversion rate on 30 clicks yields about $250 in commissions each month.
 
-**6. Measure and iterate**  
-I review the Google Sheet weekly, adjusting the price filter (e.g., $120 instead of $100) to capture higher‑ticket items. Small tweaks have increased the average commission per sale by roughly 20 %.
+## Tools and Numbers
 
-### Honest limitation / trade‑off
-The main trade‑off is ongoing maintenance: the marketplace occasionally changes its HTML structure, causing the scraper to fail and requiring a quick update to the selectors. This means I must allocate a few hours each month to keep the pipeline running, which slightly reduces the “hands‑off” appeal of the side hustle.
+| Component | Tool | Free Tier Limits | My Usage | Cost |
+|-----------|------|------------------|----------|------|
+| Data Pull | Python + Google Apps Script | 2 M executions / month | 24 runs / month | $0 |
+| Transformation | Python (local) | N/A | 1500 rows per run | $0 |
+| Distribution | Make.com | 1000 operations / month | 600 operations / month | $0 |
+| Monetization | Affiliate network (e.g., ShareASale) | No explicit limit | 30 clicks / month | $0 |
+| Hosting | Google Cloud Functions | 2 M invocations / month | 24 invocations / month | $0 |
 
-Overall, by chaining a Python scraper, Google Sheets, a static site, and simple outreach automation, I have created a repeatable side income that can be scaled or reduced with modest effort, and the system continues to work without any need for daily manual data entry.
+The total out‑of‑pocket expense for the first three months was $12 for a premium Make.com plan (to unlock 10 000 operations), which gave me headroom for future scaling.
+
+## Step‑by‑Step Guide
+
+1. **Create the Google Sheet** – Open a new sheet, add columns: *Title, URL, Price, Affiliate ID*. Share the sheet with edit rights to the script account.
+
+2. **Write the Python script** – Use the `gspread` library to read/write the sheet. Pull data via the API endpoint, loop through the response, and append rows. Schedule the script with a time‑driven trigger (e.g., “Every 12 hours”).
+
+3. **Set up Make.com** – Add a new scenario. Choose “Google Sheets” as the trigger (new row added). Add a “Webhook” module to format the message and send it to the Discord channel. Test with a single row to verify formatting.
+
+4. **Generate Affiliate Links** – Use the affiliate network’s link builder to create a unique URL for each product. Insert the URL into the Discord message template.
+
+5. **Monitor and Optimize** – Check
