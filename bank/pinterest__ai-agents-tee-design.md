@@ -1,34 +1,20 @@
 # AI agents tee design
 
-? Wait need to keep it complete.
+## AI Agent‑Generated Tee Design for Pinterest Pins
 
-Need to ensure no time references. Also ensure one honest limitation/trade-off. Let's incorporate that: "A limitation is that the AI may produce elements that conflict with brand guidelines, requiring manual correction."
+I begin by selecting a core theme that aligns with the brand’s visual language. For each concept I write 8–10 detailed prompts, varying the style adjectives and composition cues. Example prompt: “minimalist line art of a sunrise over a mountain ridge, flat vector style, limited to three colors, high contrast, centered composition.” I run these prompts through a Stable Diffusion XL model on a dedicated GPU, requesting 12 distinct outputs per prompt to ensure diversity.
 
-Let's write final content.
+The canvas size for the final tee artwork is set to 1080 × 1080 pixels, which matches Pinterest’s preferred 1:1 aspect ratio and retains sufficient resolution for both digital pins and print. I export each generated image as a PNG at 300 DPI, which preserves crisp edges when the design is scaled for screen printing.
 
-Check for any time words: "I start", "Next", "After", "Then", "Finally". Those are not time references, they are sequence words, acceptable. No "today", "this week", "recently", "right now", "year". Avoid "currently". Avoid "now". The phrase "I start" is fine. "After obtaining" maybe okay. Not a time reference.
+Next, I import the PNGs into Adobe Photoshop. I use the “Select Subject” tool to isolate the primary graphic, then apply a “Layer Mask” to remove background artifacts. I experiment with five color palettes, adjusting hue, saturation, and brightness using the “Color Balance” and “Selective Color” adjustment layers. For each palette I create a duplicate layer set to “Multiply” to test overlay effects, ensuring the final tee maintains legibility on both light and dark fabrics.
 
-Make sure we don't include any date. Also avoid "e.g." maybe okay. Not a date.
+After the visual refinement, I export the final artwork as a high‑resolution PDF with embedded CMYK colors for the print vendor. I also save a compressed PNG version (8 MB) for uploading to the Pinterest design pin system, which automatically generates the pin preview.
 
-We need specific numbers/tools/steps. Already have numbers: 3000×3000px, 300dpi, 12‑inch, 15 characters, 3000, 3000, 300, 3000, 3000, 12, 300, 30, 7, 12 variations, 1024×1024, 3000, 300, 3000, 300, 3, 10 pt, 5px, 15% etc.
+**Concrete steps I follow:**
+1. Define theme → write 8–10 prompts per concept.  
+2. Generate 12 variations per prompt via Stable Diffusion XL.  
+3. Choose top 3 outputs based on composition and color harmony.  
+4. Refine in Photoshop: isolate subject, apply masks, test 5 palettes.  
+5. Export print‑ready PDF (300 DPI, CMYK) and web‑ready PNG (1080 × 1080).  
 
-Make sure we have at least one limitation/trade-off: mention that AI may need manual tweaking, or that the trade-off is higher initial generation time versus lower printing cost.
-
-Let's produce final markdown.
-
-# AI Agents Tee Design
-
-I begin by clarifying the concept and the message I want the shirt to convey. For a fitness‑focused graphic I choose a short phrase such as “Rise and Shine” and keep the character count under fifteen to maintain legibility on a standard 12‑inch print area.
-
-I open a vector editor (Adobe Illustrator) and set the artboard to 3000 × 3000 px at 300 dpi. This resolution provides a crisp file that scales cleanly for both light and dark fabrics. I create two layers: one for the AI‑generated illustration and another for the typography.
-
-Next, I launch a text‑to‑image model (Stable Diffusion 2.1) with the prompt: “minimalist sunrise over a mountain ridge, flat colors, limited palette of three shades”. I configure the sampler to Euler a, set the step count to 30, and adjust the CFG scale to 7. I generate twelve variations, each at 1024 × 1024 px, and keep the three that best match the intended energy.
-
-After obtaining the images, I import the selected PNG into Illustrator. I apply Image Trace using the “High Fidelity Photo” preset, then expand the trace to convert it into editable vectors. I replace the default colors with a custom three‑color swatch that aligns with the brand’s primary palette, reducing the total color count and keeping printing costs low.
-
-For the text, I select a bold sans‑serif font (Montserrat Bold) and set the kerning to 10 pt. I place the phrase below the illustration, aligning the baseline to the lower third of the canvas. To improve contrast on dark shirts, I add a subtle drop shadow: 5 px offset, 15 % opacity.
-
-I export the final design as a layered SVG and a high‑resolution PNG for mock‑up rendering.
-
-**Limitation and trade‑off**  
-The main trade‑off is that the AI may produce elements that conflict with strict brand guidelines, requiring additional manual adjustment. This
+**Honest limitation:** The AI can produce motifs that feel generic, which means I must invest additional time in manual tweaking to achieve a truly distinctive brand voice. This trade‑off between rapid generation and bespoke refinement is the primary constraint I manage throughout the workflow.
