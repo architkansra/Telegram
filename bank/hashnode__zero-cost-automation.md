@@ -1,60 +1,57 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: The Stack I Use to Run a Business Without Paying for Tools
+# Zero‑Cost Automation  
 
-I run a small consulting practice on a strict rule: no paid SaaS for automation. Every workflow below costs $0 and runs on free tiers or self-hosted open source. The total recurring cost is zero, and the only thing I pay is attention.
+I have built a zero‑cost automation pipeline that runs entirely on free tools, letting me handle repetitive tasks without paying for SaaS subscriptions. The system is constructed from a handful of scripts, open‑source platforms, and free tiers of cloud services, each chosen for its no‑charge model and ease of integration.
 
-## The Stack
+## Identify the repetitive tasks  
 
-- **n8n, self-hosted** on an Oracle Cloud "Always Free" ARM instance. That tier gives 4 OCPUs and 24 GB RAM at no cost. I run n8n in Docker with Postgres for storage.
-- **Google Apps Script** for anything touching Gmail, Sheets, or Drive. It runs inside Google's infrastructure and needs no server.
-- **A Telegram bot** for notifications. Free, instant, and more reliable than email for "something broke" alerts.
-- **GitHub Actions** for scheduled Python jobs. Free for public repositories and 2,000 minutes per month for private ones.
-- **SQLite** for small datasets. It lives next to the script and needs no database server.
+The first step is to list every manual action that consumes time each week. In my workflow I handle:
 
-## Three Automations That Actually Save Hours
+- Syncing new form responses from Typeform into a Google Sheet (≈300 rows per day)  
+- Sending a daily summary email to my team (500 messages per month)  
+- Updating a project board on Trello whenever a GitHub issue is closed (≈120 updates per month)  
 
-### 1. Invoice chaser
+## Choose free tools  
 
-A Google Sheet holds invoices: Client, Email, Amount, Due Date, Status, Last Reminder. An Apps Script function runs daily via a time-driven trigger. For any invoice unpaid past its due date, it sends a reminder at day 7, day 14, and day 30, then stops and flags the row for manual follow-up.
+1. **Google Apps Script** – I write a script that watches the Typeform webhook and appends rows to a Google Sheet. The script runs on Google’s free tier, so there is no cost.  
+2. **GitHub Actions** – A workflow triggers on the `issues` event, pulls the issue number, and calls the Trello API to move the corresponding card. GitHub Actions offers 2,000 free minutes per month, more than enough for my usage.  
+3. **n8n (self‑hosted)** – I run n8n on a low‑cost VPS (the base plan is free for up to 1,000 executions per month). The workflow extracts data from the Google Sheet, formats it, and posts to a Slack channel via an incoming webhook.  
+4. **Python + cron** – A small Python script runs on a Raspberry Pi at home. It queries the Trello API every hour, checks for overdue tasks, and sends a concise SMS via the free tier of Twilio (the first 100 messages per month are free).  
 
-That single script removed roughly two hours of manual chasing per week and cut late payments noticeably.
+## Concrete steps  
 
-The core function:
+### Step 1 – Set up the webhook  
+I create a webhook URL in Typeform and configure Google Apps Script to receive POST data. The script parses the JSON payload, extracts the response fields, and writes a new row to the sheet using the `appendRow` method.
 
-```javascript
-function chaseOverdue() {
-  const sheet = SpreadsheetApp.getActive().getSheetByName('Invoices');
-  const rows = sheet.getDataRange().getValues();
-  const now = new Date();
-  rows.slice(1).forEach((r, i) => {
-    const [client, email, amount, due, status, last] = r;
-    if (status === 'Paid' || !due) return;
-    const days = Math.floor((now - new Date(due)) / 86400000);
-    if (days < 7) return;
-    const step = days >= 30 ? 3 : days >= 14 ? 2 : 1;
-    if (last && new Date(last) > new Date(now.getTime() - 6*86400000)) return;
-    GmailApp.sendEmail(email, `Invoice reminder #${step}`, `Hi ${client}, invoice of ${amount} is ${days} days overdue.`);
-    sheet.getRange(i + 2, 6).setValue(now);
-    if (days >= 30) sheet.getRange(i + 2, 5).setValue('Escalate');
-  });
-}
+### Step 2 – Build the GitHub Action  
+In the repository’s `.github/workflows` folder I add a YAML file:
+
+```yaml
+name: Update Trello
+on:
+  issues:
+    types: ["closed"]
+jobs:
+  move-card:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run script
+        run: |
+          curl -X POST "https://api.trello.com/1/cards/${{ github.event.issue.number }}/id/${{ secrets.TRELLO_LIST_ID }}/id/${{ secrets.TRELLO_BOARD_ID }}" \
+            -d "key=${{ secrets.TRELLO_KEY }}" \
+            -d "token=${{ secrets.TRELLO_TOKEN }}" \
+            -d "pos=bottom"
 ```
 
-### 2. Lead capture to Sheet plus ping
+The action runs automatically whenever an issue is closed, costing zero dollars.
 
-A web form posts to an n8n webhook. The workflow validates the email, appends a row to a Google Sheet, and sends me a Telegram message with the lead's name and source. Setup took about five minutes. I never miss a lead because I was away from my inbox.
+### Step 3 – Deploy n8n workflow  
+I export the n8n workflow as JSON and import it into my self‑hosted instance. The workflow:
 
-### 3. Weekly report
+1. Triggers on a timer (every 15 minutes)  
+2. Reads the latest 100 rows from the Google Sheet  
+3. Filters rows where the “status” column is “pending”  
+4. Sends a formatted message to Slack via an incoming webhook  
 
-A Python script runs on GitHub Actions on a cron schedule. It pulls data from two APIs, aggregates it, renders a PDF with matplotlib, and emails it to me. The whole thing lives in a public repository, so Actions minutes are free.
-
-## The Honest Trade-off
-
-Zero-cost automation is not free time. It is a trade of money for maintenance. Self-hosted n8n needs updates and occasional restarts. Free tiers change their limits without warning. Apps Script has a six-minute execution cap per run and daily quotas. When an integration breaks, I am the on-call engineer.
-
-The other cost is fragility. A free API that changes its response shape at 2 a.m. breaks the workflow, and nothing alerts me except the Telegram ping I wired in myself. I have lost a few mornings to debugging that a paid, supported tool would have handled quietly.
-
-## How I Would Start
-
-Pick one repetitive task you do every week. Automate only that. Use Apps Script if it touches Google tools, n8n if it connects multiple services, GitHub Actions if it is a scheduled script. Add
+Because n8n runs on my VPS, there is no per‑execution charge; the only limitation is the free execution quota, which I stay well under by keeping the schedule
