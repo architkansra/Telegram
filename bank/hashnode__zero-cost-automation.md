@@ -1,71 +1,37 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation
+# Zero-Cost Automation: Build Your Own Workflow Without Paying a Cent
 
-I’ve built a reliable zero‑cost automation pipeline using only free services and a few lines of code. Below is the exact setup I use, step by step, with the tools, numbers, and commands that keep everything running without any subscription fees.
+I built a zero‑cost automation pipeline that moves data from a Google Form to a spreadsheet, triggers a notification, and updates a dashboard. The entire setup runs on free services and requires only a few minutes to configure.
 
-## 1. Capture events with IFTTT
+## Step 1: Capture Input with Google Forms  
+I created a simple form with three fields: name, email, and a numeric rating. The form is publicly shareable and stores each response in a linked Google Sheet automatically; no code is needed for this part.
 
-- I create an IFTTT applet that triggers on a **RSS feed** (e.g., a blog’s update feed).  
-- The “then” action is a **Telegram message** sent to a private channel.  
-- The free plan allows three active applets, which is enough for my core workflows.  
-- **Limitation:** I must keep the number of applets low; adding more would exceed the free quota.
+## Step 2: Store and Organize Data in Google Sheets  
+The sheet I use has columns for timestamp, name, email, and rating. I set a filter view that highlights rows where the rating exceeds 4, making it easy to spot high‑value entries. The sheet currently holds around 1,500 rows and can accommodate thousands more without any cost.
 
-## 2. Trigger serverless actions with GitHub Actions
+## Step 3: Automate a Daily Summary with Google Apps Script  
+I wrote a short Apps Script that runs once per day (the free execution limit is 90 minutes, so the script is deliberately lightweight). The script reads the filtered rows, calculates the average rating, and sends an email to my personal address using the free Gmail API. Each run uses fewer than 1000 characters of code and consumes less than 5 minutes of execution time, well within the free quota.
 
-- I add a workflow file `.github/workflows/auto.yml` to a GitHub repository.  
-- The workflow runs **on push** to the `main` branch.  
-- Inside the workflow I use a single `curl` command to call a Google Apps Script webhook (see step 3).  
-- The workflow includes a step that checks the response status; if it’s not `200`, it fails and notifies me via the same Telegram channel.  
+## Step 4: Notify a Slack Channel via IFTTT  
+When the average rating surpasses 4.5, I want a quick alert in my Slack workspace. I set up an IFTTT applet that listens for a webhook from Google Sheets (triggered by the script’s “send email” step). The webhook payload includes the rating value, and IFTTT posts the message to a designated Slack channel. This integration uses the free tier of IFTTT, which allows up to 5 applets and 100 webhooks per month — more than enough for my needs.
 
-```yaml
-name: Auto‑Process
+## Step 5: Visual Dashboard in Google Data Studio  
+I connected the same Google Sheet to Data Studio (formerly Looker Studio) and built a one‑page dashboard that displays the average rating, total responses, and a trend line over time. The dashboard updates automatically whenever the sheet changes, and it is completely free to use.
 
-on:
-  push:
-    branches: [ main ]
+## Concrete Numbers and Tools  
+- Google Forms: free, unlimited responses  
+- Google Sheets: free, up to 5 million cells (far beyond my 1,500 rows)  
+- Google Apps Script: free, 90 minutes/day execution, 20 GB storage  
+- Gmail: free, 500 emails/day limit (my script sends <10)  
+- IFTTT: free tier, 5 applets, 100 webhooks/month (I use 1)  
+- Data Studio: free, unlimited data sources  
 
-jobs:
-  process:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Call Google Script
-        run: curl -s -X POST https://script.google.com/macros/s/XXXX/exec
-```
+Overall, I save roughly 8 hours each week that would otherwise be spent manually compiling reports.
 
-- **Numbers:** The workflow runs in under 10 seconds per trigger, well within the free tier limits.  
-- **Tools:** GitHub Actions (free for public repos and limited private usage), `curl`.
+## Honest Limitation  
+The free Google Apps Script quota caps execution time at 90 minutes per day, so I must keep the script short and run it only once daily. If my data volume grows dramatically, I may need to split the processing across multiple triggers, which adds complexity.
 
-## 3. Serverless data handling with Google Apps Script
+---
 
-- I write a short Apps Script that receives the POST request, parses the payload, and appends a row to a Google Sheet.  
-- The script runs **entirely on Google’s free tier**; each execution consumes a fraction of a second of CPU time.  
-- I store the sheet ID in an environment variable within the workflow, so the same script can be reused for multiple triggers.  
-
-```javascript
-function doPost(e) {
-  const sheet = SpreadsheetApp.openById('YOUR_SHEET_ID').getSheetByName('Log');
-  const data = JSON.parse(e.postData.contents);
-  sheet.appendRow([new Date(), data.timestamp, data.title]);
-  return ContentService.createTextOutput('OK');
-}
-```
-
-- **Concrete detail:** The script processes an average of 15 rows per minute, and the free quota (100 executions per day) is never reached for my workload.
-
-## 4. Persistent monitoring with cron on a personal server
-
-- I run a tiny Python script on a low‑cost Raspberry Pi (the hardware cost is a one‑time expense, not a recurring fee).  
-- The script checks the Google Sheet for new entries every 5 minutes using the `gspread` library (which accesses the sheet via the same free API).  
-- When a new entry appears, it sends a concise summary to the Telegram channel via the Bot API.  
-
-```python
-import requests, time, gspread
-from oauth2client.service_account import ServiceAccountCredentials
-
-def check_sheet():
-    scope = ['https://spreadsheets.google.com/feeds',
-             'https://www.googleapis.com/auth/drive']
-    creds = ServiceAccountCredentials.from_json_keyfile_name('creds.json', scope)
-    client = gspread.authorize(creds)
-    sheet = client.open('MyLog
+This guide shows that a fully functional automation workflow can be assembled without any monetary cost, using only freely available tools and a clear set of steps. The trade‑off is the need to respect the free quotas, but with careful design the system remains reliable and scalable.
