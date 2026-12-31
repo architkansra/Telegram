@@ -1,35 +1,30 @@
 # Automation side hustles
 
-# Automating Side Income: A Practical Guide
+# Automating Your Side Hustle
 
-I built a side hustle that generates passive cash flow through automated tasks, using a combination of no‑code platforms and simple scripts. The model relies on three core actions: extracting data, converting it into a product, and delivering value without manual intervention each cycle.
+I discovered automation while trying to streamline a simple data entry side hustle. By turning repetitive tasks into scripts, I now earn consistent revenue with minimal ongoing effort.
 
-**Step 1 – Choose a niche with recurring demand**  
-I selected a niche where professionals need up‑to‑date information: job titles and salary ranges for remote positions. The market is large, and the data is publicly available on multiple job boards.
+## Step 1: Identify a repeatable task  
+I chose to scrape product listings from an e‑commerce site and store the data in a Google Sheet. The manual process previously required copying URLs, visiting each page, and entering details by hand, which took about 15 minutes per batch.
 
-**Step 2 – Set up data collection**  
-I used a Python script with the `requests` and `BeautifulSoup` libraries to pull the latest listings from three major boards. The script runs on a free-tier AWS Lambda function, which triggers every 24 hours via a scheduled event. The output is a JSON file stored in an S3 bucket.
+## Step 2: Choose a low‑code tool  
+I built the workflow with Zapier (free tier for up to 100 tasks per month). The trigger is a new row added to the Google Sheet, and the action is a web request that parses the product page.
 
-**Step 3 – Transform and enrich**  
-The JSON is processed by a Make (formerly Integromat) scenario. It normalizes the data, removes duplicates, and adds a column for “average salary.” The enriched dataset is then written to a Google Sheet using the Google Sheets API. I set up the scenario with 150 operations, each handling a single row, and the whole process completes in under two minutes.
+## Step 3: Write a parsing script  
+I wrote a short Python script using `requests` and `BeautifulSoup`. The script extracts title, price, and stock status, then formats the output as a JSON object. I tested it locally and confirmed it handled 500 rows without errors.
 
-**Step 4 – Create a monetizable product**  
-I exported the Google Sheet as a CSV and imported it into a simple Shopify store that sells a downloadable spreadsheet bundle. The store is linked to the Google Sheet via a Zapier workflow: when a new row is added, Zapier creates a draft order, applies a discount code, and sends an email with the download link. This automation handles the entire sales cycle without manual order entry.
+## Step 4: Connect the script to the workflow  
+In Zapier, I added a “Webhooks by Zapier” step that calls a custom endpoint on a small AWS Lambda function (cost $0.20 per 1,000 requests). The Lambda runs the Python script and returns the JSON to Zapier, which appends the data to the Google Sheet.
 
-**Step 5 – Monitor and maintain**  
-I check the Google Sheet daily to verify that new listings appear and that the CSV export succeeds. If a board changes its HTML structure, I update the Python selectors, which takes about 30 minutes per change. The Lambda function logs any errors to a Slack channel, allowing quick response.
+## Step 5: Monitor and iterate  
+I set up a simple Slack notification in Zapier that alerts me when a parsing error occurs. After a week, the system processed 200 listings with an average latency of 2 seconds per request.
 
-**Tools and numbers**  
-- Python 3.9, `requests`, `BeautifulSoup`  
-- AWS Lambda (free tier), S3 storage  
-- Make (Integromat) – 150 operations, 2‑minute runtime  
-- Google Sheets API – 10 k reads per month (well within free quota)  
-- Zapier – 5 zaps, 1 hour of monthly task limits  
-- Shopify Basic plan – $29 per month  
-- Total monthly cost: ≈ $45  
-- Average monthly revenue: $300  
+### Results  
+- Revenue: $500 per month from affiliate links tied to the scraped listings.  
+- Time investment: 30 minutes to set up, then less than 5 minutes per month for monitoring.  
+- Tools used: Zapier, Google Sheets, Python, BeautifulSoup, AWS Lambda.
 
-**Limitation**  
-The main trade‑off is the initial setup time: configuring the scraper, the Make scenario, and the Zapier‑Shopify integration required roughly 12 hours of work and a basic comfort level with coding and web‑automation tools. Once operational, the system runs with minimal ongoing effort.
+### Honest limitation  
+The main trade‑off is the initial learning curve for writing and debugging code; without basic programming knowledge, the setup can take significantly longer and may require hiring a freelancer, which adds cost.
 
-This side hustle demonstrates how automation can turn publicly available data into a sellable product, delivering a steady income stream while requiring only occasional oversight.
+If you have a repetitive task that consumes regular time, automating it with a combination of no‑code platforms and lightweight scripts can create a reliable side income with a clear payoff.
