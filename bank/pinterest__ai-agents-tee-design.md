@@ -1,51 +1,55 @@
 # AI agents tee design
 
-# AI Agent T-Shirt Designs That Actually Sell: My Field-Tested Workflow
+# AI Agent T-Shirt Design: A Clean, Geek-Cool Concept That Sells
 
-I design print-on-demand tees for a small Etsy shop that clears about 40 units a month on agent-themed apparel. After two years of testing, here's the exact process I use to go from concept to published pin without burning through my limited mockup budget.
+I design tech-themed tees for a print-on-demand shop, and the "AI agent" angle has quietly become my best-performing niche. Not the loud "I SURVIVED CHATGPT" novelty stuff — that burns out fast. The ones that keep selling are subtle, almost insider: a small agent icon, a short monologue line, lots of negative space. Here's the exact concept I keep coming back to.
 
-## The Core Concept Formula
+## The Concept
 
-The designs that convert share one trait: they treat the AI agent as a character, not a logo. A flat "AI AGENT" text block in Impact font gets scrolled past. A robot barista with a name tag reading "AGENT 7 — BREW PROTOCOL" gets saved to boards.
+A single autonomous agent represented as a tiny humanoid silhouette made of nodes and edges — like a neural graph that decided to stand up. It's mid-stride, one arm slightly raised, walking across the chest from left to right. Above it, in a quiet monospace font:
 
-My working formula: **character + role + tiny detail**. The tiny detail is what triggers comments ("the coffee cup has a neural network pattern" — that kind of thing).
+`agent.run()`
 
-## My Design Stack
+Below it, smaller:
 
-- **Midjourney v6** for character generation, using `--stylize 250` and `--ar 1:1` for the base illustration
-- **Photoshop** for cleanup, transparent backgrounds, and adding text
-- **Placeit** for mockups — I pay $7.95/month and it's worth every cent because the lifestyle photos outperform flat mockups by roughly 3x in my click-through data
-- **Canva Pro** for the Pinterest pin graphics themselves, 1000x1500px
+`// no human needed`
 
-## Step-by-Step Workflow
+That's the whole design. No robot faces, no glowing brains, no "powered by AI" badges. The humor is in the understatement. Buyers who get it, get it; everyone else just sees a clean minimalist graphic.
 
-**Step 1 — Character prompt template.** I use a consistent prompt structure:
+## Color and Placement
 
-> "cute robot character wearing [profession] outfit, holding [tool], 3D render style, soft lighting, white background, clean lines, t-shirt design, centered composition"
+- **Shirt color:** Heather grey or off-white. Darker shirts kill the node detail.
+- **Ink:** Single color. Charcoal on light shirts, or a soft teal (#3A7CA5) if you want a hint of "digital." Avoid pure black — too harsh, reads as generic.
+- **Print size:** 11 inches wide, centered, with the top of the graphic roughly 3 inches below the collar. Anything larger starts looking like a band tee.
+- **Back:** Blank. A back print competes with the punchline and adds cost per unit.
 
-Swapping [profession] and [tool] generates a whole product line. My best performers: nurse + stethoscope, chef + whisk, coder + keyboard.
+## Typography Rules I Follow
 
-**Step 2 — Generate 16 variants.** Always 16. Fewer and I miss good options; more and decision fatigue kills my momentum. I select the top 4.
+- Agent name/label in JetBrains Mono or a free equivalent like Fira Code. Monospace is non-negotiable here — it signals "code" instantly.
+- Line weight on the silhouette: 1.5pt. Thinner disappears in print; thicker looks cartoonish.
+- Kerning on `agent.run()` loosened by about 40 tracking units so it breathes on fabric.
+- The comment line `// no human needed` goes 0.75x the size of the main line and italicized.
 
-**Step 3 — Clean up in Photoshop.** Remove background with Select Subject, then manually fix the edges with the eraser at 40% opacity. This takes about 8 minutes per design. I also desaturate slightly and bump contrast — Midjourney output tends to be too punchy for apparel printing.
+## Building It Step by Step
 
-**Step 4 — Text overlay.** I use a single font: *Montserrat Black* for the character name and *Montserrat Regular* for the subtitle. Example: "AGENT 7" / "BREW PROTOCOL". Keep it under 12 words total.
+1. **Sketch the silhouette in vector.** I use Affinity Designer, but Inkscape works free. Start with a stick figure, then replace joints with small circles (nodes) and limbs with thin lines (edges). Keep the node count around 12 — more and it turns to noise at print size.
+2. **Add one accent node.** A single filled circle at the "head" in your accent color. Just one. This becomes the focal point.
+3. **Set the type.** Lay out `agent.run()` first, center it above the figure, then place the comment beneath at roughly 60% width of the main text.
+4. **Test at actual size.** Export to PNG at 300 DPI and drop it onto a shirt mockup at true scale. Zoom out until the shirt is thumbnail-sized. If the figure reads as a person and the text is legible, you're done. If not, simplify.
+5. **Mockup honestly.** Use a real flat-lay photo of a grey tee, not a glossy 3D render. Buyers distrust renders.
 
-**Step 5 — Mockup and pin.** I create 3 mockups per design: one on a real person (Placeit lifestyle), one flat lay on fabric, one close-up of the print. Then I build the Pinterest pin in Canva with the lifestyle mockup as the hero image.
+## File Prep for POD
 
-## Pinterest Pin Structure
+- Export final art as a transparent PNG, 4500px on the longest side.
+- Keep the design within a 14x16 inch printable area with 0.5 inch margin.
+- Run a quick levels check: no antialiasing artifacts around the thin lines, or they'll print muddy. I zoom to 400% and eyeball every edge.
 
-- **Title:** "AI Agent [Profession] T-Shirt Design" — under 40 characters
-- **Description:** 2-3 sentences mentioning the profession, gift occasion, and print quality. I include "soft cotton blend" and "unisex fit" — these two phrases lifted my save rate noticeably.
-- **Board:** Niche-specific board (e.g., "Robot & AI Apparel") rather than a generic "Cool Shirts" board
-- **Link:** Direct to my Etsy listing with UTM tracking
+## The Honest Trade-Off
 
-## Honest Limitation
+The minimalist approach means a lower "wow" factor on a scroll. Your thumbnail has to do real work — the shirt often looks plain in a grid. I compensate with a tight, well-lit flat-lay and a product title that carries the joke ("AI Agent Tee — For When You're The Human In The Loop"). The trade-off I accept: fewer impulse clicks, but buyers who do click tend to leave better reviews and reorder. Loud novelty tees get the clicks and the returns.
 
-This workflow fails for text-heavy designs. Anything requiring more than 15 words of readable text on the shirt prints poorly at standard 24x32 inch DTG resolution, and my return rate on those SKUs hit 12% versus 2% for character-led designs. I now cap text at 12 words and redirect wordy concepts to a separate digital-download product line instead.
+## One Variation Worth Trying
 
-## Results
+Swap the comment line for something role-specific: `// debugging life` for dev audiences, `// shipping on autopilot` for founders. Same graphic, different caption, different micro-niche. I run three captions across the same base art and let the data pick the winner over a quarter.
 
-Across 80 published designs using this exact process: average 2.7% click-through to Etsy, 1.4% conversion to sale, and roughly $11.40 profit per unit after platform fees and printing costs. The top performer — a robot nurse with "AGENT 7 — CODE BLUE PROTOCOL" — has sold 214 units over 14 months.
-
-The single biggest lever is the mockup quality. When I switched from flat mockups to lifestyle photos, conversion jumped without any change to the underlying design. If your budget allows only one upgrade, make it that one.
+That's it. Keep it quiet, keep the monospace, keep the node count low. The niche rewards restraint.
