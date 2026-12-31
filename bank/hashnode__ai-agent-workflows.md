@@ -1,115 +1,80 @@
 # AI agent workflows
 
-# I Stopped Chaining Prompts and Started Building AI Agents: Here's the Workflow That Stuck
+# How I Structure AI Agent Workflows for Production
 
-For a long time I treated LLMs like fancy autocomplete. I'd paste a task, get text back, paste the next task, get text back. It worked, but it was exhausting, and it fell apart the moment a task had more than two steps.
+The first agent I put on a schedule spent $84 in API calls during one unattended run because it kept retrying the same failed step. I had given it too much freedom, too little memory, and no hard stop. Since then, I have rebuilt my agent workflows around a repeatable pattern that keeps cost, latency, and failure modes predictable.
 
-About a year ago I started building actual agent workflows — systems where the model plans, calls tools, observes results, and loops until the job is done. The difference in output quality was enormous, but so was the difference in ways things can go wrong. This is the workflow I've settled on after burning through a lot of tokens and a lot of patience.
+Here is the pattern I use, with the specific tools and numbers I rely on.
 
-## What an "Agent Workflow" Actually Means to Me
+## The anatomy I use
 
-I want to be precise here, because the word "agent" gets slapped onto everything now.
+Every agent workflow I build follows five layers: trigger, planner, executor, memory, and guardrails. Skipping any one of them usually leads to silent failures or runaway token usage.
 
-An agent workflow, in my definition, has four properties:
+### 1. Trigger and input schema
 
-1. **A goal stated in natural language**, not a fixed script.
-2. **A set of tools** the model can call (search, file read, code execution, API calls).
-3. **A loop** — plan, act, observe, replan — that runs until a stopping condition is met.
-4. **State** that persists across steps, usually a conversation history plus a scratchpad.
+I never let an agent start with a free-form prompt. The trigger emits a structured payload, and I validate it before the agent touches an LLM.
 
-If you don't have the loop and the tools, you have a prompt chain. Prompt chains are fine and often more reliable. But they're not agents.
-
-## The Architecture I Use
-
-I stopped building agents as one giant prompt. Instead I use a planner-executor-verifier split. Three distinct roles, each with its own system prompt and constraints.
-
-### 1. Planner
-
-The planner only decides what to do next. It never executes anything. Its output is structured JSON describing the next action: which tool, what arguments, and why.
+For example, if the workflow is "research a topic and draft a summary," the input schema looks like this:
 
 ```json
 {
-  "thought": "I need to check the current inventory before deciding reorder quantity.",
-  "action": "get_inventory",
-  "arguments": { "sku": "A1042" }
+  "topic": "string",
+  "max_sources": 5,
+  "output_format": "markdown",
+  "deadline_seconds": 120,
+  "budget_usd": 0.50
 }
 ```
 
-Key constraints I give the planner:
-- It must not hallucinate tool outputs.
-- It must state a thought before every action.
-- It must choose "finish" when the goal is met, and include a final answer.
+I use n8n for the trigger layer because it handles webhooks, cron schedules, and retry logic without custom infrastructure. If the input fails validation, the workflow stops immediately. No agent time is wasted.
 
-### 2. Executor
+### 2. Planner vs executor
 
-The executor takes the planner's JSON, runs the tool, and returns the raw result. That's it. No reasoning, no summarization. I keep the executor as dumb as possible because smart executors drift.
+I split thinking from doing. The planner agent receives the input and returns a ordered list of steps. The executor agent performs one step at a time and reports back.
 
-### 3. Verifier
+In code, that separation looks like this:
 
-After the planner says "finish," a separate model call checks the final answer against the original goal and the tool results. This is where I catch the most errors. The verifier asks three questions:
+```python
+class Planner:
+    def plan(self, input: dict) -> list[dict]:
+        # Returns: [{"step": 1, "tool": "web_search", "args": {...}}, ...]
+        pass
 
-- Does the answer actually address the goal?
-- Are all claims traceable to tool outputs?
-- Is anything missing that the goal implied?
+class Executor:
+    def run(self, step: dict) -> dict:
+        # Calls the tool, returns result or error
+        pass
+```
 
-If the verifier fails, control goes back to the planner with the failure reason appended to state.
+I cap the planner at eight steps. Beyond that, the workflow becomes hard to debug and expensive to run. If a task needs more than eight steps, I break it into two workflows instead of one monolithic agent.
 
-## State Management: The Part Nobody Talks About
+### 3. Memory and state
 
-The hardest part of agent workflows isn't the prompting. It's state. Here's what I keep in state, in this order:
+Agents forget unless you give them a place to write things down. I use Supabase for long-term state and Redis for short-term scratchpad memory within a single run.
 
-1. **Original goal** — never modified.
-2. **Tool definitions** — static, but versioned.
-3. **Action history** — list of (thought, action, arguments, result) tuples.
-4. **Scratchpad** — freeform notes the planner writes to itself.
-5. **Constraints** — token budget, max steps, allowed tools.
+Short-term memory stores:
+- The current step index
+- Results from previous steps
+- Tool errors and retry counts
 
-I cap the action history at 20 entries and summarize older ones into a rolling summary. Without this, long runs blow past context limits and start forgetting early decisions.
+Long-term memory stores:
+- Completed workflow outputs
+- User feedback on those outputs
+- Embeddings of past research for reuse
 
-## Tool Design Rules I Follow
+Before each step, the executor loads the relevant context from Redis. After the workflow finishes, I write the final result and a summary to Supabase. This means if the same topic comes up again, the planner can reference prior work instead of starting from zero.
 
-Bad tools ruin good agents. These are the rules I've learned the hard way:
+### 4. Guardrails and retries
 
-- **One tool, one job.** A `search_and_summarize` tool is worse than `search` followed by `summarize`. Let the planner compose.
-- **Typed arguments with validation.** If a tool needs a date, accept ISO strings and reject everything else. The model will pass garbage; your tool must reject it.
-- **Idempotent where possible.** If the planner retries an action, it shouldn't create duplicate records.
-- **Short, structured returns.** Raw HTML or giant JSON blobs waste tokens and confuse the model. Return what matters.
-- **Clear error messages.** "Error: 404" tells the model nothing. "No inventory record found for SKU A1042" lets it replan intelligently.
+This is where I lost money on that first run. Now every workflow has hard limits:
 
-## Stopping Conditions
+- **LLM timeout:** 30 seconds per call
+- **Max retries per step:** 3, with exponential backoff
+- **Max total cost per run:** $0.50 (configurable per workflow)
+- **Max total runtime:** 120 seconds
 
-Agents that don't stop are expensive and dangerous. I use four stop signals, checked after every step:
+If a step fails three times, the executor marks it as failed and moves to a fallback step or ends the workflow. It does not retry forever. I also enforce a "human review" gate before any action that writes to a production system, such as publishing an article or sending an email.
 
-1. Planner emits "finish."
-2. Step count exceeds a hard cap (I usually set 15).
-3. Token budget exceeded.
-4. Same action repeated 3 times with identical arguments — a loop detector.
+### 5. Observability
 
-The loop detector alone has saved me from more runaway costs than anything else.
-
-## Cost Reality
-
-Let me be honest about numbers. A typical task that takes a human 10 minutes — say, researching a vendor and drafting a comparison — costs me roughly $0.08 to $0.25 in API calls depending on model choice and how many retries the verifier triggers. That sounds cheap, but multiply by 1000 runs and it's $80 to $250. I budget per-workflow, not per-task, and I set hard caps.
-
-The verifier step adds about 20-30% to cost but catches roughly half of the errors I'd otherwise ship. Worth it every time.
-
-## Where This Breaks Down
-
-Here's my honest limitation: agents are bad at tasks where the right answer depends on taste or judgment that isn't expressible as a verifiable condition. "Write a compelling product description" is a prompt-chain job. "Check whether this product description matches our brand guidelines and flag violations" is an agent job. I tried making agents do the first one for months. They produced fluent, confident, subtly wrong copy. The verifier couldn't catch it because there was no objective standard to verify against.
-
-Now I route creative and judgment-heavy tasks to single-shot prompts with human review, and reserve agents for tasks with checkable outcomes: data retrieval, classification, comparison, validation, file transformation.
-
-## A Minimal Starting Point
-
-If you've never built one, don't start with the three-role architecture. Start here:
-
-1. Pick one task with a clear success condition.
-2. Give the model one tool — usually a search or a file read.
-3. Write a system prompt that says: think step by step, call the tool when needed, and when done say "FINAL ANSWER:" followed by the answer.
-4. Parse the output in code: if it contains a tool call, execute and feed back; if it contains "FINAL ANSWER:", stop.
-
-That's a working agent in about 50 lines of Python. Run it on 20 test cases before you add a second tool. You'll learn more from those 20 runs than from any architecture diagram.
-
-## Final Thought
-
-The biggest shift for me wasn't technical. It was accepting that the model is a collaborator that needs structure, not an oracle that needs better prompts. Once I stopped expecting it to be right the first time and started building systems that check and retry, the reliability went from
+I log every agent decision, tool call, token count, and error to a central table
