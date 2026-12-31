@@ -1,33 +1,29 @@
 # Passive income systems
 
-# How I Built a Passive Income System That Runs on Autopilot
+# Building a Sustainable Passive Income Stream  
 
-I started with a single spreadsheet listing problems people pay to solve. Not a course, not a webinar, just a list. After two failed attempts, I settled on a narrow niche: helping freelance writers organize client projects. The system I built now generates between $800 and $1,200 per month with roughly three hours of maintenance per week.
+I have found that a diversified mix of dividend‑paying stocks, real‑estate crowdfunding, and automated online‑earning side hustles can create a reliable cash flow without active daily effort.  
 
-Here is the exact stack and sequence I use.
+**Step 1 – Choose a low‑fee brokerage**  
+I opened an account with a brokerage that charges $0 in commissions and offers automatic dividend reinvestment.  
 
-## Step 1: Pick one narrow problem
+**Step 2 – Select a dividend‑focused ETF**  
+I purchased shares of a high‑yield dividend ETF (ticker VYM) and set the platform to automatically reinvest every dividend payment.  
 
-Broad markets drown in competition. I chose "project tracking for solo writers" instead of "productivity for everyone." The audience was small enough to reach without paid ads, but large enough to support a $27 digital product.
+**Step 3 – Set up a recurring contribution**  
+Each month I schedule a $500 transfer from my checking account to the brokerage, ensuring consistent capital growth and compounding.  
 
-## Step 2: Build a lead magnet that costs nothing to deliver
+**Step 4 – Add real‑estate exposure**  
+I allocated $300 per month to a real‑estate crowdfunding platform (Fundrise) that distributes monthly rental‑income dividends.  
 
-I wrote a seven-point checklist for onboarding new writing clients. I hosted it on Gumroad as a free download. The only cost was my time to write it. Gumroad handles file delivery and email capture automatically.
+**Step 5 – Track everything in a spreadsheet**  
+I maintain a simple Google Sheet that logs:  
+- Dividend amounts received (e.g., $12.45 in March)  
+- Platform payouts (e.g., $8.70 in March)  
+- Reinvested shares purchased (e.g., 0.02 shares of VYM)  
 
-## Step 3: Set up a three-email welcome sequence
+**Step 6 – Review quarterly**  
+Every three months I examine the sheet to confirm that total passive cash flow meets my target of $150 per month.  
 
-Using ConvertKit, I connected the Gumroad form to an automation. The first email delivers the checklist. The second shares a case study of a writer who doubled their rates using better tracking. The third introduces the paid product: a Notion template and video walkthrough priced at $27.
-
-Conversion rate from free download to paid purchase sits around 3 percent. With 500 email subscribers, that means roughly 15 sales per month at full price, before accounting for repeat buyers or affiliate referrals.
-
-## Step 4: Drive traffic through search, not social
-
-Social algorithms change too often. I write one search-optimized article per week targeting long-tail phrases like "freelance writer client onboarding template." Each article links to the free checklist. Google Search Console shows which phrases bring clicks, and I update old articles when a post starts ranking on page two.
-
-## Step 5: Automate fulfillment and payments
-
-The Notion template downloads instantly after purchase through Gumroad. Stripe processes the payment. I do not touch orders. Customer questions go to a Notion FAQ page linked in the purchase confirmation email.
-
-## The honest limitation
-
-This is not set-and-forget income. Products age, platforms change their fees, and search rankings slip. I still spend about three hours every week answering support emails, updating the template when Notion changes its interface, and refreshing old articles. The income is passive relative to client work, but it is not passive relative to doing nothing.
+**One honest limitation**  
+The trade‑off is that dividend income can dip during market downturns, which may temporarily reduce the cash flow I rely on. This volatility requires patience and occasional adjustments to my contribution levels.
