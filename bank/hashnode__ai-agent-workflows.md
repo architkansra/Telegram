@@ -1,34 +1,56 @@
 # AI agent workflows
 
-# AI Agent Workflows  
+# Architecting Deterministic AI Agent Workflows: From Prompt Chains to State Machines
 
-I design AI agent workflows that automate repetitive tasks across multiple services. The core of my system consists of four concrete layers: trigger, planner, executor, and monitor.  
+The first time I deployed an autonomous agent loop to process unstructured vendor contracts, it burned through $140 in API credits in eighteen minutes. It got trapped in an infinite verification loop, hallucinating minor discrepancies between a line-item subtotal and tax calculation, and querying itself repeatedly to resolve a mathematical non-issue.
 
-**Trigger** – I start with a webhook endpoint hosted on a lightweight Docker container. When a user submits a form on my site, the webhook fires in under 150 ms and pushes the payload to a message queue (RabbitMQ).  
+That failure made one reality very clear: open-ended autonomous agents are liabilities in production environments. If you want reliability, you do not let an agent decide its own stopping condition or cycle unbounded through arbitrary tools. You build a deterministic state machine where models handle narrow transformations and deterministic code handles routing, validation, and control flow.
 
-**Planner** – The payload is handed to a Python script that uses LangChain to break the request into a sequence of actions. I define each step with a clear output schema, which keeps the plan deterministic. Typical plans contain 3‑5 steps and require about 10 minutes to configure for a new use case.  
+Here is the blueprint I use to design, build, and run resilient AI agent workflows that survive production edge cases.
 
-**Executor** – Each step runs in an isolated Docker container. I use requests for HTTP calls, SQLite for local state, and a small Llama‑2 model hosted on a GPU instance for classification tasks. A single execution cycle, from trigger to final result, averages 200 ms for simple lookups and 1.2 s for data‑intensive transformations.  
+---
 
-**Monitor** – After execution, a Prometheus exporter records success rates, latency, and error counts. I set alerts for failure rates above 2 % or latency exceeding 2 seconds. The dashboard updates in real time, and I can drill down to the exact container log with a single click.  
+## The Core Problem: Compounding Failure Rates
 
-### Concrete Example  
+Single-prompt completions can achieve 90% to 95% task accuracy if carefully prompted. However, agentic workflows inherently chain multiple steps: retrieval, planning, execution, and validation.
 
-A client wants to collect product prices from three e‑commerce sites. My workflow:  
+Basic probability dictates that if your workflow requires five sequential LLM decisions, and each decision has a 92% success rate, your end-to-end pipeline reliability drops significantly:
 
-1. **Trigger** – User clicks “Start scrape” on a dashboard; the click creates a JSON payload with the product URLs.  
-2. **Planner** – LangChain generates a plan: (a) fetch page HTML, (b) parse price with a CSS selector, (c) store result in SQLite, (d) send summary email via SendGrid.  
-3. **Executor** – Four Docker containers run the steps sequentially. Each fetch takes ~300 ms, parsing ~50 ms, storage ~20 ms, email ~150 ms. Total runtime ~1.2 s.  
-4. **Monitor** – Prometheus shows 99.5 % success, 0.8 % timeout rate, and average latency 1.1 s.  
+$$0.92^5 \approx 0.659 \text{ (65.9% success rate)}$$
 
-### Tools & Numbers  
+A workflow that fails one out of three times is unusable for commercial software. To make these pipelines viable, you must minimize non-deterministic decision points and isolate the model's responsibility to data extraction and schema-constrained reasoning.
 
-- **Message queue:** RabbitMQ (throughput 10 k msgs/min)  
-- **Orchestration:** Docker Compose (3 services)  
-- **Language:** Python 3.11, 200 lines of code for the planner  
-- **Storage:** SQLite (max 5 GB)  
-- **Compute:** 2 vCPU, 8 GB RAM GPU instance (cost ≈ $0.45 per hour)  
+---
 
-### Honest Limitation  
+## Architectural Pattern: The Orchestrator-Worker State Machine
 
-The biggest trade‑off is cost versus flexibility. Running multiple external API calls in each executor step can quickly increase the monthly bill, especially when the price‑scraping job scales to 10 000 requests. To keep expenses low, I sometimes batch calls or cache results, but this reduces the real‑time freshness of the data. Balancing low latency with predictable cost is the primary constraint I manage daily.
+Instead of a monolithic agent that reads a prompt and calls tools freely, structure your system into three distinct roles:
+
+```
+[User Input] 
+      │
+      ▼
+[1. Orchestrator / Planner] ──(Structured Plan)──► [State Store]
+                                                        │
+┌───────────────────────────────────────────────────────┘
+▼
+[2. Execution Workers] (Parallel Tool Calls / Code Sandbox)
+      │
+      ▼
+[3. Deterministic Evaluator] ──(Pass)──► [Final Output]
+      │
+   (Fail)
+      ▼
+[Back to Orchestrator (Max 2 Retries)]
+```
+
+### 1. The Orchestrator (Planner)
+The orchestrator never touches external tools directly. Its sole job is to ingest the initial state, evaluate the user request, and emit a strictly typed plan. 
+
+I enforce this with Pydantic schemas using constrained structured outputs.
+
+```python
+from pydantic import BaseModel, Field
+from typing import List, Literal
+
+class SubTask(BaseModel):

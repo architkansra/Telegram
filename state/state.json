@@ -67,17 +67,14 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "AI in 2027: What experts and investment banks predict - Al Jazeera",
-    "until": 1798732694.6462362,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
-      "devto"
+      "devto",
+      "hashnode"
     ]
   },
   "topic_blocklist": {
-    "google-says-hackers-stole-code-from-gemini-ai-models-al-jaze": 1798617331.4892604,
-    "ai-allegations-against-award-winning-australian-writer-promp": 1798617814.9162757,
-    "lok-sabha-8th-cpc-pension": 1798619055.0295107,
-    "shah-rukh-khan-king-box-office": 1798619779.654149,
     "global-ai-impact-commons-stories-crane-ai-labs-orfonline-org": 1798626891.5387774,
     "exclusive-india-asks-banks-to-simulate-cyberattacks-as-ai-po": 1798629019.4395885,
     "the-year-of-a-i-acceleration-the-new-yorker": 1798632762.4845352,
@@ -120,7 +117,8 @@
     "playstation-plus-games": 1798698120.5818639,
     "microsoft-ai-chief-s-2027-predictions-read-like-science-fict": 1798699668.0288672,
     "anthropic-replaced-the-spyware-umber-finch-with-another-glis": 1798700066.9965565,
-    "how-ai-fake-news-can-shape-our-health-system-if-we-let-it-bu": 1798702216.4865954
+    "how-ai-fake-news-can-shape-our-health-system-if-we-let-it-bu": 1798702216.4865954,
+    "ai-in-2027-what-experts-and-investment-banks-predict-al-jaze": 1798711802.973664
   },
   "warmup": {
     "last_run": "2026-12-31 09:20",
