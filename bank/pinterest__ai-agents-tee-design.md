@@ -1,20 +1,14 @@
 # AI agents tee design
 
-## AI Agent‑Generated Tee Design for Pinterest Pins
+## AI Agents Tee Design
 
-I begin by selecting a core theme that aligns with the brand’s visual language. For each concept I write 8–10 detailed prompts, varying the style adjectives and composition cues. Example prompt: “minimalist line art of a sunrise over a mountain ridge, flat vector style, limited to three colors, high contrast, centered composition.” I run these prompts through a Stable Diffusion XL model on a dedicated GPU, requesting 12 distinct outputs per prompt to ensure diversity.
+I design AI agents tee designs for an automated online‑earning system. My workflow begins with a 2560 × 2560 pixel canvas set at 300 DPI, which matches the standard print size for most apparel suppliers. I choose Stable Diffusion XL as the base model because it balances detail and speed.
 
-The canvas size for the final tee artwork is set to 1080 × 1080 pixels, which matches Pinterest’s preferred 1:1 aspect ratio and retains sufficient resolution for both digital pins and print. I export each generated image as a PNG at 300 DPI, which preserves crisp edges when the design is scaled for screen printing.
+First, I craft a concise prompt that stays under 20 words: “minimalist AI agent wearing a sleek circuit‑patterned shirt, flat design, vector style, muted teal and charcoal palette.” The prompt is fed into the model with a seed value of 12345 to ensure reproducibility. I run five inference steps with a CFG scale of 7, which gives enough guidance while keeping the generation fluid.
 
-Next, I import the PNGs into Adobe Photoshop. I use the “Select Subject” tool to isolate the primary graphic, then apply a “Layer Mask” to remove background artifacts. I experiment with five color palettes, adjusting hue, saturation, and brightness using the “Color Balance” and “Selective Color” adjustment layers. For each palette I create a duplicate layer set to “Multiply” to test overlay effects, ensuring the final tee maintains legibility on both light and dark fabrics.
+Once the initial image appears, I upscale it using the built‑in upscaler to 5120 × 5120 pixels. This step preserves edge sharpness for screen‑printed fabrics. I then export the file as a lossless PNG, which retains the full color depth required for DTG (direct‑to‑garment) printing.
 
-After the visual refinement, I export the final artwork as a high‑resolution PDF with embedded CMYK colors for the print vendor. I also save a compressed PNG version (8 MB) for uploading to the Pinterest design pin system, which automatically generates the pin preview.
+To finalize the design, I open the PNG in Adobe Illustrator. I trace the vector paths, adjust the line weight to 0.5 pt for optimal printability, and apply a spot‑color swatch that matches the client’s brand palette. The final file is saved as an AI document with layers intact, ready for the production team.
 
-**Concrete steps I follow:**
-1. Define theme → write 8–10 prompts per concept.  
-2. Generate 12 variations per prompt via Stable Diffusion XL.  
-3. Choose top 3 outputs based on composition and color harmony.  
-4. Refine in Photoshop: isolate subject, apply masks, test 5 palettes.  
-5. Export print‑ready PDF (300 DPI, CMYK) and web‑ready PNG (1080 × 1080).  
-
-**Honest limitation:** The AI can produce motifs that feel generic, which means I must invest additional time in manual tweaking to achieve a truly distinctive brand voice. This trade‑off between rapid generation and bespoke refinement is the primary constraint I manage throughout the workflow.
+**Limitation and trade‑off**  
+The main trade‑off is that AI‑generated color palettes can drift from the exact brand hex codes I specify, requiring manual correction in Illustrator. While the AI speeds up concept creation, the extra step of color alignment adds time to the overall process.
