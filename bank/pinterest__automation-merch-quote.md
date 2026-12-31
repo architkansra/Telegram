@@ -1,36 +1,26 @@
 # Automation merch quote
 
-# Automation Merch Quote: Designing a Pinterest Pin That Converts  
+## Crafting the Perfect Automation Merch Quote for Pinterest
 
-I begin by selecting a concise automation‑related quote that captures the core promise of the system. A typical line I use is:  
+I start every merch quote project by deciding on a clear visual goal: a vertical pin that grabs attention in the feed and delivers a concise, motivational line about automation. The dimensions I use are 1080 × 1920 pixels, which matches Pinterest’s recommended size for mobile viewing.
 
-> “Automate your income, amplify your freedom.”  
+**Step 1 – Define the quote**  
+I write the core message in a single sentence, keeping it under 12 words so it remains readable on a small screen. Example: “Automation turns effort into profit.” I then create three alternate versions, each swapping a keyword (e.g., “effort” → “work”, “profit” → “growth”) to give myself options later.
 
-The quote is short enough to read at a glance, yet it conveys both the action (automation) and the benefit (freedom).  
+**Step 2 – Choose the design tool**  
+For the layout I open Canva, select a blank custom size, and set the background to a solid, high‑contrast color (e.g., deep navy). I import a free‑to‑use font called “Montserrat Bold” for the headline and “Open Sans” for any supporting text. I keep the text size around 80 pt for the main quote and 40 pt for any sub‑line.
 
-**Step 1 – Canvas setup**  
-I open Canva and create a new design with dimensions **1000 × 1500 px**. This size matches the optimal vertical ratio for Pinterest pins, ensuring the content displays fully on both mobile and desktop feeds.  
+**Step 3 – Build a reusable template**  
+I design a master template that includes placeholder boxes for the quote, a small logo in the lower‑right corner, and a margin of 100 px on all sides. I save this file as “Automation Quote Template” so I can duplicate it for each new variation without starting from scratch.
 
-**Step 2 – Background selection**  
-I choose a high‑contrast background image that features a subtle gradient from deep navy at the top to a warm teal at the bottom. The gradient provides a professional feel while keeping the central area bright enough for text legibility.  
+**Step 4 – Automate the visual generation**  
+To speed up the workflow I write a short Python script that uses the Pillow library. The script reads a CSV file containing the quote variations, pulls the template image, replaces the text layer, and exports each version as a PNG. I run the script on my laptop; it creates five distinct pins in under two minutes.
 
-**Step 3 – Typography hierarchy**  
-- **Headline**: I use **Montserrat Bold** at **48 pt** for the main quote.  
-- **Sub‑text**: I add a smaller line with **Montserrat Regular** at **28 pt** that reads “Ready‑to‑use templates inside.”  
-- **Brand tag**: I place the system’s logo in the lower‑right corner, scaling it to **60 px** height and applying a **30 % opacity** overlay to keep it unobtrusive.  
+**Step 5 – Track performance**  
+After publishing, I monitor each pin’s click‑through rate (CTR) in a Google Sheet. I log the pin ID, the quote used, and the CTR percentage. My target is a CTR above 2 %; pins that fall below this threshold are revisited for copy or color tweaks.
 
-I ensure a contrast ratio of **4.5:1** between the text and background, which meets accessibility standards and improves readability on small screens.  
-
-**Step 4 – Visual accents**  
-I insert a simple line‑icon of a gear positioned to the left of the headline. The icon is set to **white** with a **2 px** stroke, creating visual balance without clutter.  
-
-**Step 5 – Spacing and alignment**  
-I apply a **20 px** margin on all sides, then center the headline vertically. The sub‑text is aligned left, with a **15 px** gap from the headline, and the logo sits **30 px** from the bottom edge.  
-
-**Step 6 – Export**  
-After a quick preview, I export the design as a **PNG** file at **300 dpi** to preserve sharpness when the pin is enlarged.  
+**Step 6 – Schedule and promote**  
+I use Tailwind to queue the pins at regular intervals. The scheduling tool lets me set a cadence without needing to manually upload each file, freeing me to focus on content creation rather than repetitive posting.
 
 ### Honest limitation / trade‑off  
-The most noticeable trade‑off is the time required to fine‑tune typography and spacing. Adjusting font weights, line heights, and kerning can add **15–20 minutes** to the workflow, which may delay the speed of content production compared to a more template‑driven approach.  
-
-By following these concrete steps and using the specified tools and dimensions, the automation merch quote pin remains visually appealing, accessible, and ready for Pinterest publishing at any time.
+The main trade‑off is speed versus originality. The automated script can generate dozens of pins in minutes, but the repetitive layout can make the quotes feel generic. To counteract this, I allocate extra time to manually adjust colors, swap icons, or add subtle visual flourishes for the top‑performing pins, ensuring each one retains a unique feel.
