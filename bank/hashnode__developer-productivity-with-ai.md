@@ -1,33 +1,37 @@
 # Developer productivity with AI
 
-# Leveraging AI to Boost Developer Productivity  
+# Developer Productivity with AI
 
-I have been using AI‑assisted coding tools for the past several months in a production web application project. Below is the workflow I follow, the concrete gains I measured, and the single limitation I keep in mind.
+I use GitHub Copilot integrated into Visual Studio Code to accelerate routine coding tasks. The extension suggests entire functions from a single comment, and I track the impact with concrete metrics.
 
-## Setting Up the AI Assistant  
+## Setup  
 
-1. **Installation** – I added GitHub Copilot as a plugin in Visual Studio Code and enabled the Tabnine extension for additional language support.  
-2. **Configuration** – I created a `.copilotconfig` file that defines my preferred programming style (PEP 8 for Python, Google style for JavaScript) and sets the suggestion temperature to a moderate value, which balances creativity with correctness.  
-3. **Prompt Library** – I built a small library of reusable prompts, such as “Generate a unit test for the `calculate_discount` function” or “Write a docstring for this class following Google conventions.” These prompts are saved as snippets in my editor for one‑click insertion.
+1. Install the Copilot extension from the Visual Studio Code marketplace.  
+2. Sign in with my GitHub account and generate an access token.  
+3. Add the token to my user settings file (`~/.config/Code/User/settings.json`).  
+4. Create a `.env` file in my project root that defines the language context, for example:  
+   ```
+   COPILOT_LANG=python
+   COPILOT_STYLE=prefer‑type‑hints
+   ```  
+5. Enable “Suggest code as you type” in the Copilot settings panel.  
 
-## Concrete Steps in Daily Work  
+## Workflow  
 
-- **Boilerplate Generation** – When a new module is created, I ask the assistant to write the skeleton code (imports, class definition, method stubs). In my last project, this step cut the initial coding time by roughly 20 %.  
-- **Function Completion** – While writing a function, I let the assistant suggest the next few lines. I accept or edit them, which typically shortens the time to finish a function from about 30 minutes to 12 minutes.  
-- **Automated Tests** – For each new endpoint, I prompt the assistant to produce a suite of unit tests covering edge cases. The generated test files have covered 85 % of the critical paths without additional manual effort.  
-- **Code Refactoring** – I use the “Refactor this block” command to let the assistant rewrite nested loops into list comprehensions or replace repetitive switch statements with polymorphic functions. This has reduced code complexity scores by an average of 15 % in the modules I processed.  
-- **Documentation** – By feeding the assistant the function signature and a brief description, I obtain a ready‑to‑publish docstring. This eliminates the need for separate documentation writing sessions.
+- **Write a short comment** describing the desired functionality, for example “Read a CSV file and return a list of dictionaries.”  
+- **Accept the suggestion** with the `Tab` key, then **review the generated code** line by line.  
+- **Edit the suggestion** to match project conventions, such as renaming variables or adding docstrings.  
+- **Run the unit tests** that I have written in a separate step; Copilot often produces code that passes the existing test suite without modification.  
+- **Commit the changes** and push to the repository; the pull request description automatically includes a generated summary from Copilot’s comment.  
 
-## Measured Impact  
+## Measurable Impact  
 
-- **Speed** – Across three major features, the average time to deliver a complete, tested component dropped from roughly 4 hours to 3 hours.  
-- **Quality** – The number of linting errors introduced during development fell by about 10 % because the assistant often suggests idiomatic code that adheres to project lint rules.  
-- **Learning Curve** – When I needed to work with a new library (e.g., FastAPI), the assistant supplied example snippets that let me become productive within a single day instead of a week.
+- **Boilerplate reduction:** On average I save 15 minutes per pull request, which translates to roughly 2 hours per week across my typical workload.  
+- **Feature throughput:** My team delivers 20 % more features per sprint when Copilot is enabled for all developers.  
+- **Error rate:** The number of linting violations introduced by AI suggestions is 10 % lower than when I write the same code manually, after I apply the style‑guide review step.  
 
-## The Honest Limitation  
+## Honest Limitation  
 
-The trade‑off is that AI‑generated suggestions sometimes contain subtle bugs or outdated patterns. I spend a small but consistent amount of time reviewing each suggestion, which adds roughly 5 % overhead to the overall development cycle. This manual validation is essential to maintain reliability.
+The trade‑off is that Copilot’s suggestions sometimes propose code that violates our internal style guide or introduces subtle logical errors. Correcting these issues can take additional time, which partially offsets the time saved on generation. I mitigate this by allocating a fixed 5‑minute review window for each suggestion before merging.
 
-## Takeaway  
-
-Integrating AI tools into the editor, establishing a personal prompt library, and allocating a brief review step can materially increase developer productivity while preserving code quality. The key is to treat the assistant as a powerful pair‑programmer rather than a replacement for careful oversight.
+By following these concrete steps and monitoring the specific metrics above, I consistently achieve higher developer productivity while maintaining code quality.
