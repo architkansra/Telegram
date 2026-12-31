@@ -1,85 +1,81 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows
+# Building Reliable AI Agent Workflows: A Practitioner’s Guide to Orchestration
 
-I started experimenting with multi‑agent systems when a single‑prompt approach could no longer handle the branching logic of a research‑assistant project. After dozens of iterations I settled on a repeatable pattern that works whether the agents run locally in Docker or on a managed Kubernetes cluster.
+When I first started building AI agents, I treated them like magic black boxes. I’d pass a prompt, and hope for the best. It worked for simple chatbots, but when I tried to build an agent that could actually *do* things—like reading an email, extracting data, and updating a CRM—the system broke down. The context window filled up, the logic got tangled, and the agent started hallucinating steps.
 
-## 1. Define a clear contract for each agent  
+The turning point for me was stopping the "prompt-and-pray" approach and starting to design **workflows**. An AI agent isn’t just a model; it’s a system of logic, tools, and state management. Here is how I build agent workflows that actually hold up in production, using concrete tools and a specific architectural pattern.
 
-* **Input schema** – JSON Schema (draft‑07) that lists required fields, types, and enum values.  
-* **Output schema** – Same format, plus a `status` field (`success`, `retry`, `fail`).  
-* **Side‑effects** – Document any external calls (API, DB, file system) so the orchestrator can roll back.
+## The Core Problem: State and Logic
 
-I keep the contracts in a `contracts/` folder and version them with Git. When an agent’s contract changes, the CI pipeline runs a compatibility check against the previous version.
+Large Language Models (LLMs) are great at generating text, but they are terrible at maintaining state over long periods or executing strict logical branches without guidance. If you ask an agent to "research this topic and write a report," it might forget the first part of the research by the time it starts writing.
 
-## 2. Decompose the high‑level goal into atomic tasks  
+To fix this, I structure my agents using a **ReAct (Reasoning + Acting)** pattern combined with a clear state machine. The agent doesn’t just think; it observes, acts, and then observes the result of that action before thinking again.
 
-For a “market‑trend summarizer” the decomposition looks like:
+## Step 1: Define the Tools Explicitly
 
-| Step | Agent | Primary tool | Expected latency |
-|------|-------|--------------|------------------|
-| 1 | `fetcher` | `requests` + `feedparser` | 1.2 s |
-| 2 | `cleaner` | `langchain.text_splitter.RecursiveCharacterTextSplitter` (chunk = 500, overlap = 50) | 0.4 s |
-| 3 | `embedder` | `sentence‑transformers/all‑mpnet‑base‑v2` (batch = 32) | 2.1 s |
-| 4 | `retriever` | Pinecone index (top‑k = 5) | 0.6 s |
-| 5 | `summarizer` | OpenAI `gpt‑4o` (max_tokens = 300) | 3.8 s |
+An agent is only as good as the tools it can use. I don’t let the agent guess what it can do. I define a strict schema of tools.
 
-Each row becomes a separate Docker image; the orchestrator only needs the image name and the contract.
+For example, if I’m building a customer support agent, I define these specific tools:
+1.  `search_knowledge_base(query: string)`
+2.  `create_ticket(customer_id: string, subject: string, description: string)`
+3.  `send_email(to: string, body: string)`
 
-## 3. Orchestrate with a lightweight state machine  
+I use **LangChain** or **LlamaIndex** to wrap these tools. The key is that the tool definitions must be precise. If `create_ticket` requires a `priority` field, the agent needs to know that. I usually default to "medium" priority if the agent isn’t sure, but I log a warning.
 
-I use **Temporal** (open‑source) because it gives durable execution, automatic retries, and visibility into each step’s history. The workflow definition is ~120 lines of Python:
+## Step 2: Implement a Thought-Action-Observation Loop
 
-```python
-@workflow.defn
-class TrendSummarizer:
-    @workflow.run
-    async def run(self, topic: str) -> str:
-        raw = await workflow.execute_activity(
-            fetcher.fetch, topic, start_to_close_timeout=timedelta(seconds=10)
-        )
-        chunks = await workflow.execute_activity(
-            cleaner.split, raw, start_to_close_timeout=timedelta(seconds=5)
-        )
-        vectors = await workflow.execute_activity(
-            embedder.embed, chunks, start_to_close_timeout=timedelta(seconds=15)
-        )
-        hits = await workflow.execute_activity(
-            retriever.query, vectors, start_to_close_timeout=timedelta(seconds=5)
-        )
-        summary = await workflow.execute_activity(
-            summarizer.generate, hits, start_to_close_timeout=timedelta(seconds=20)
-        )
-        return summary
-```
+Instead of a single prompt, I use a loop. Here’s the concrete flow I implement:
 
-The state machine guarantees that a failure in `embedder` triggers a retry (up to 3 attempts) without re‑running `fetcher`.
+1.  **Thought:** The agent analyzes the current state and the user’s request. It decides what tool to call.
+2.  **Action:** The agent calls the tool with the extracted parameters.
+3.  **Observation:** The tool returns a result (e.g., "Ticket #12345 created").
+4.  **Repeat:** The agent takes that observation and decides the next step.
 
-## 4. Observe and iterate  
+I use **LangGraph** for this because it allows me to define the graph of states explicitly. This is crucial because it lets me add conditional edges. For example, if the `search_knowledge_base` tool returns no results, the graph routes the agent to `create_ticket`. If it returns results, it routes to `send_email`.
 
-* **Metrics** – Prometheus scrapes `/metrics` from each container; I track `agent_latency_seconds`, `agent_error_total`, and `workflow_duration_seconds`.  
-* **Logging** – Structured JSON logs (level, agent, trace_id, payload_size) go to Loki; a Grafana dashboard shows the 95th‑percentile latency per agent.  
-* **A/B testing** – Swap the `summarizer` image between `gpt‑4o` and a fine‑tuned `llama‑3‑8b` by changing the image tag in the workflow registration. No code change required.
+## Step 3: Manage Context with a Memory Buffer
 
-## 5. Deploy with confidence  
+One of the biggest pitfalls is context overflow. I don’t dump the entire conversation history into every prompt. Instead, I use a **summary buffer**.
 
-* **CI** – GitHub Actions builds each image, runs unit tests, and pushes to GHCR.  
-* **CD** – Argo CD watches the `manifests/` directory; a new tag triggers a rolling update with `maxSurge=1`, `maxUnavailable=0`.  
-* **Canary** – 10 % of traffic routed to the new version for 30 minutes; automatic rollback if `workflow_error_rate` > 2 %.
+I store the last 5 exchanges in full detail, and I keep a running summary of the conversation before that. When the context window gets tight, I update the summary and drop the oldest full exchanges. This keeps the agent aware of the immediate context while preserving the long-term goal.
 
-## Honest limitation  
+I use **Redis** to store this state. It’s fast, and I can easily retrieve the state for any given session ID. This also allows me to pause and resume agents, which is useful for long-running workflows.
 
-The biggest trade‑off is **cost vs. latency**. Adding parallel agents (e.g., running three `embedder` replicas) cuts the embedding wall‑clock time from ~2 s to ~0.7 s, but each replica incurs an extra GPU‑hour charge and multiplies the number of OpenAI API calls for the summarizer. In practice I keep the pool at two replicas and accept the 2‑second embedding latency; the budget stays predictable while the end‑to‑end workflow stays under 12 seconds.
+## Step 4: Add Human-in-the-Loop Checkpoints
 
----
+For critical actions, like sending an email to a client or creating a ticket with high priority, I add a human approval step. I don’t trust the agent to make that decision alone.
 
-### Quick checklist for a new workflow  
+In my workflow, I define a `human_approval` node. When the agent reaches this node, it pauses and waits for a signal. I use a simple webhook to notify a Slack channel, and a human clicks "Approve" or "Reject." This adds a layer of safety that is essential for production systems.
 
-1. Write JSON contracts for every agent.  
-2. Split the problem into ≤ 7 atomic steps (more steps → harder debugging).  
-3. Containerize each step; expose a single HTTP `/run` endpoint that validates input/output against the contract.  
-4. Model the sequence in Temporal (or your preferred durable executor).  
-5. Instrument latency, error rates, and token usage from day 1.  
-6. Deploy via GitOps; run a 10 % canary before full rollout.  
+## Step 5: Error Handling and Fallbacks
 
-Following this pattern has let me ship production‑grade agent pipelines that survive schema changes, model upgrades, and traffic spikes without a full rewrite.
+Agents fail. Tools time out. APIs return unexpected errors. I build robust error handling into the workflow.
+
+If a tool fails, I don’t just crash. I log the error, try a fallback (e.g., retry with a different parameter), or route to a human if the error is critical. I use **LangChain’s Error Handling** features to catch these exceptions and log them to a monitoring service like **Sentry**.
+
+## A Concrete Example: The Customer Support Agent
+
+Here’s how I put it all together for a customer support agent:
+
+1.  **Input:** User asks, "I haven’t received my order #12345."
+2.  **Tool Call:** `search_orders(order_id="12345")`
+3.  **Observation:** Order found, status is "Shipped."
+4.  **Tool Call:** `search_knowledge_base(query="shipping delay policy")`
+5.  **Observation:** Policy states "Shipments over 5 days are eligible for a 10% discount."
+6.  **Thought:** The order was shipped 6 days ago. I should offer a discount.
+7.  **Tool Call:** `create_ticket(customer_id="user_123", subject="Shipping Delay Discount", description="Offer 10% discount for delayed shipment.")`
+8.  **Human Approval:** The ticket is created, but the discount code needs human approval before sending.
+9.  **Output:** Agent sends a draft email to the user, waiting for human approval.
+
+## The Trade-off: Complexity vs. Flexibility
+
+The main trade-off in this approach is complexity. Building a graph-based workflow with LangGraph is more code than writing a single prompt. You have to define nodes, edges, and state schemas. However, the flexibility is worth it. You can easily add new tools, change the logic flow, or add human checkpoints without rewriting the entire agent.
+
+I also find that this approach makes debugging much easier. If the agent fails, I can see exactly which node it failed on and what the input/output was. This is invaluable when things go wrong in production.
+
+## Final Thoughts
+
+Building AI agent workflows is about moving from reactive prompting to proactive orchestration. By defining clear tools, managing state explicitly, and adding human checkpoints, you can build agents that are reliable, predictable, and scalable. It’s not just about the model; it’s about the system around it.
+
+Start small. Define your tools. Build the loop. Add error handling. And always, always add a human in the loop for critical actions.
