@@ -1,26 +1,27 @@
 # Automation merch quote
 
-# Automation Merch Quotes That Sell Themselves on Pinterest
+## Crafting an Automation Merch Quote for Pinterest Design Pins
 
-I first noticed the pattern while browsing Pinterest for design inspiration: pins featuring sharp, concise statements about productivity, AI, and "work smarter" consistently outperformed generic artwork. The combination of automation themes with merch-ready typography became a reliable route for steady traffic, and over time I’ve refined a process that works without relying on trends or seasonal hooks.
+I start every pin by opening Canva and selecting the “Quote” template. I set the canvas size to **1080 × 1920 px**, which matches the standard vertical format that performs best on Pinterest. The first step is to gather the product details: the name of the merch item, its key benefit, and the price range I want to highlight. I keep a spreadsheet with these fields so I can copy‑paste the exact wording without missing a character.
 
-**How I research evergreen quotes**
-I start with a simple question: what phrase do people repeatedly seek when they’re feeling stuck or motivated? Rather than guessing, I use a combination of search autocomplete on Pinterest and Amazon’s bestseller lists for quote journals. The goal is to find statements that feel timely but aren’t tied to a specific event, year, or meme format. Examples that have held up include “Automate your workflow, not your creativity” or “Systems free your time for the work only you can do.” These avoid hard years, specific names, or pop-culture references that date quickly.
+**Step 1 – Choose a visual style**  
+I select a clean background that complements the brand palette. For a tech‑focused automation tool I use a dark navy (#0A2740) with a subtle gradient, while a lifestyle product often benefits from a soft pastel (#F5F0E1). I apply the background as a full‑bleed layer, then add a semi‑transparent overlay (opacity ≈ 30 %) to ensure text contrast.
 
-**Design steps that stay useful months later**
-1. **Pick a core phrase** – I choose 3–5 candidates and test them in black-and-white typography first. If the message reads clearly at a small size, it’s likely to work on a mug, tote, or printable poster.
-2. **Build the layout in a vector tool** – I set up the text at 300 DPI, keep margins generous (at least 0.25 inches), and export both PNG and SVG versions. This makes the asset usable across platforms without reformatting.
-3. **Add a subtle visual element** – A thin line, a small icon, or a gradient background that doesn’t compete with the text. I keep it to one accent color so the design remains readable in dark mode or print preview.
-4. **Create three size variants** – A square pin for Pinterest (1000×1500 px), a horizontal version for group boards, and a vertical version for profile covers. All three use the same core text layer, so updating a typo or swapping a font takes minutes.
+**Step 2 – Pick fonts and sizes**  
+For the headline I use **Montserrat Bold** at **48 pt**. For the supporting line I switch to **Open Sans Regular** at **28 pt**. I limit the quote to **two lines** and keep the total character count under **30 characters** per line; this prevents the text from wrapping awkwardly on mobile screens.
 
-**Tools I return to**
-- A font library with commercial licenses (I’ve settled on a few sans-serifs and one serif for contrast)
-- A vector editor for clean scaling
-- A basic image compressor to keep file sizes low for Pinterest’s upload limits
-- A spreadsheet to track which phrases get the most saves without needing to reference current “viral” metrics
+**Step 3 – Write the quote**  
+I draft the copy in a plain text editor first, then import it into Canva. A typical quote I use is:  
 
-**One honest limitation**
-The biggest trade-off I’ve encountered is between niche specificity and search volume. A phrase like “Let the automation do the boring stuff” hits a broad audience, but gets lost among thousands of similar pins. A more focused statement, such as “Automate your invoicing, keep your creative mornings free,” appeals to a smaller group but converts at a higher rate because it speaks directly to a pain point. I balance this by maintaining a mix: roughly 60% broad appeal, 40% niche-targeted, and rotate which listings get promoted based on save velocity rather than forcing a single angle.
+*“Automate 10× faster, no code required.”*  
 
-**Why this works as evergreen content**
-None of the steps rely on a platform’s algorithm update, a trending topic, or a calendar date. The research method focuses on enduring user behaviors, the design principles prioritize readability at any size, and the limitation is framed as a structural choice rather than a fleeting problem. I can revisit this process six months from now and the steps will read exactly the same—because they’re built on fundamentals, not timing.
+I count the characters to verify the limit and adjust wording until the message feels punchy yet clear.
+
+**Step 4 – Align and space**  
+I center the headline vertically, leaving a margin of **80 px** from the top edge. The supporting line sits **40 px** below the headline, with line‑height set to **1.2** to maintain readability. I use the “Position” tool to lock the text boxes, ensuring they stay centered even if I later add a logo.
+
+**Step 5 – Export**  
+After a quick preview on a phone mockup, I export the design as a **PNG with transparent background**. The file size stays under **500 KB**, which loads quickly on Pinterest’s feed.
+
+### Honest limitation / trade‑off
+The biggest trade‑off is **text legibility on small screens**. If the quote exceeds the two‑line limit, the lower line often gets cut off on mobile devices, reducing impact. To mitigate this, I keep the wording tight and prioritize the core benefit, accepting that a shorter message sacrifices some descriptive detail.
