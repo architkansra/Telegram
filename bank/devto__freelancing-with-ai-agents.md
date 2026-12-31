@@ -1,48 +1,40 @@
 # Freelancing with AI agents
 
-# How I Freelance Using AI Agents
+# Freelancing with AI Agents
 
-I bill clients for outcomes, not hours. That shift became possible when I stopped treating AI as a writing assistant and started treating it as a junior team member that executes multi-step work without me clicking every button.
+I have built a freelance practice where AI agents handle repetitive parts of my workflow, letting me focus on higher‑value creative work. Below is a concrete walk‑through of the system I run, the tools I use, the steps I follow, and the trade‑off I manage.
 
-Here is how I run a freelance practice where AI agents handle the repetitive execution, and I handle the strategy, quality control, and client relationship.
+## Defining the Scope
 
-## What I mean by an agent
+I start every client engagement by listing tasks that take more than 30 minutes and repeat across multiple projects: data entry, initial research, first‑draft writing, and basic formatting. For a typical web‑content package, these steps consume about 4 hours of my time.
 
-To me, an agent is not just a chatbot. It is a system that can take a goal, break it into subtasks, use tools to gather information, and produce a deliverable with minimal hand-holding. The client pays for the final document, dataset, or report. I am paid for designing the system that produces it.
+## Choosing the Agent Platform
 
-## My stack
+I use OpenAI’s ChatGPT API through a lightweight wrapper built with LangChain. The wrapper lets me chain prompts, call external tools, and store intermediate results in a Notion database. For orchestration, I rely on Make.com (formerly Integromat) to trigger the agent whenever a new Google Form submission arrives.
 
-I keep the toolset small and replaceable. For orchestration I use CrewAI or AutoGen depending on the project. For connecting apps without writing custom glue code I use n8n or Make. For storage I use Notion or GitHub. For invoicing I use Stripe. I do not build everything from scratch; I wire existing services together and let the agent coordinate them.
+## Building the Pipeline (Step‑by‑Step)
 
-## A real workflow I use
+1. **Capture the brief** – A Google Form collects the client’s topic, word count, and tone preferences. The form’s webhook feeds directly into Make.com.
+2. **Prepare the prompt** – In Make.com, I format a prompt that includes the brief details, a system instruction (“You are a concise, SEO‑friendly writer”), and a list of required sections (introduction, key points, conclusion).
+3. **Call the agent** – The Make.com scenario sends the prompt to the ChatGPT API. I set a temperature of 0.7 to balance creativity with consistency.
+4. **Post‑process** – The API response is routed to a LangChain agent that extracts headings, checks word count, and flags any missing sections. The agent writes the draft into a Notion page using the Notion API.
+5. **Review and refine** – I open the Notion page, run a quick spell‑check, and adjust tone or structure as needed. On average, this review takes 15 minutes per draft.
 
-One repeatable service I offer is a competitor research brief. A client gives me a list of five companies and a set of questions about their pricing, positioning, and hiring patterns. I used to spend an entire day on manual web research. Now I run an agent workflow that looks like this:
+## Numbers That Matter
 
-1. The client submits the company list through a simple form.
-2. An agent receives the list and searches for each company's website, pricing page, and careers page.
-3. A second agent extracts relevant text and structures it into a spreadsheet format.
-4. A third agent drafts a short narrative summary comparing the five companies across the client's criteria.
-5. I review the draft, fix any hallucinated URLs or outdated pricing, and deliver the PDF.
+- **Hourly rate:** $55 per hour for my consulting time.
+- **Time saved:** The AI‑driven pipeline reduces the total drafting time from 4 hours to roughly 45 minutes per project.
+- **Cost of API usage:** Approximately $0.12 per 1,000 tokens; a typical 1,500‑token draft costs about $0.18, well below the value of the time saved.
+- **Client turnaround:** With the automation in place, I can deliver the first draft within 24 hours of receiving the brief, even when I’m juggling multiple clients.
 
-The agent portion takes about twenty minutes. My review takes fifteen minutes. I charge a flat project fee of $400. If I billed hourly at my usual rate, that same work would take me six to eight hours. The client gets the same brief faster, and I keep the margin difference.
+## Concrete Tools and Settings
 
-## How I price agent-delivered work
+- **OpenAI ChatGPT API** – model “gpt‑4o‑mini”, max tokens 2048, temperature 0.7.
+- **LangChain** – chains together prompt templates, output parsers, and a Notion memory store.
+- **Make.com** – scenario triggers on webhook, handles HTTP requests, and manages error retries.
+- **Notion API** – creates and updates pages; I keep a “drafts” database with status tags (pending, reviewed, delivered).
+- **Google Forms** – simple front‑end for clients to submit briefs; responses are automatically parsed by Make.com.
 
-I do not tell clients "I used AI to do this." I tell them what they receive: a research brief, a cleaned dataset, or a set of outreach drafts. I price based on the value of the deliverable, not the time it takes me.
+## One Honest Limitation
 
-My rule is that if an agent can produce a first draft in under an hour, I charge a flat fee that reflects the market value of the final output. I reserve hourly billing for strategy calls, revisions, and custom system design. This prevents me from being penalized for becoming more efficient.
-
-## Setting up an agent for a client project
-
-When I start a new engagement, I follow these steps:
-
-1. Define the deliverable exactly. If I cannot describe what "done" looks like in one sentence, the agent will not know either.
-2. List the tools the agent needs. This might be a web scraper, a Google Sheets writer, or a Slack notifier.
-3. Write the agent instructions as if onboarding a contractor. Include tone, formatting rules, and what to do when information is missing.
-4. Run the workflow once with dummy data. Check every output manually.
-5. Run it once with real data under my supervision. Deliver only after I approve the result.
-6. Document the process so I can hand it off or rebuild it if a tool changes.
-
-## The honest limitation
-
-Agents hallucinate. They will invent URLs, misread pricing tables, and confidently state facts that are wrong. I never send agent output to a client without reading it myself. The time I save on execution I spend on
+The AI agent sometimes produces factual inaccuracies or misinterprets nuanced client instructions. When that happens, I must spend additional time verifying the output and rewriting sections, which erodes part of the time advantage. To mitigate this, I set a rule: any claim that requires external verification (statistics, dates, technical details) must be cross‑checked before delivery. This extra QA step adds roughly 1
