@@ -1,43 +1,33 @@
 # Passive income systems
 
-# Building Passive Income Streams That Stand the Test of Time  
+# How I Built a Passive Income System That Runs on Autopilot
 
-I have built a portfolio of passive income streams that require minimal ongoing effort and generate steady cash flow. Below is a snapshot of the three systems I run, the concrete steps I followed, and the numbers that show how they work.
+I started with a single spreadsheet listing problems people pay to solve. Not a course, not a webinar, just a list. After two failed attempts, I settled on a narrow niche: helping freelance writers organize client projects. The system I built now generates between $800 and $1,200 per month with roughly three hours of maintenance per week.
 
-## Dividend ETF Portfolio  
-- **Step 1:** Open a brokerage account with a low‑fee provider (e.g., Vanguard, Fidelity).  
-- **Step 2:** Allocate 30 % of my investment capital to a diversified dividend‑focused ETF (ticker: VYM).  
-- **Step 3:** Set the account to automatically reinvest dividends.  
+Here is the exact stack and sequence I use.
 
-**Result:** The ETF yields roughly 4 % annually. With a $150,000 position, that translates to about $6,000 in dividend income each year, paid out monthly.  
+## Step 1: Pick one narrow problem
 
-## Rental Property  
-- **Step 1:** Identify a single‑family home in a midsize city with a strong rental demand.  
-- **Step 2:** Purchase the property with a 20 % down payment and a 30‑year fixed mortgage at 4.5 % interest.  
-- **Step 3:** Hire a property manager (cost ≈ 8 % of gross rent) to handle tenant screening, rent collection, and maintenance.  
+Broad markets drown in competition. I chose "project tracking for solo writers" instead of "productivity for everyone." The audience was small enough to reach without paid ads, but large enough to support a $27 digital product.
 
-**Result:** After mortgage, taxes, insurance, and management fees, the property produces a net cash flow of $1,200 per month.  
+## Step 2: Build a lead magnet that costs nothing to deliver
 
-## Print‑on‑Demand Shop  
-- **Step 1:** Register on a print‑on‑demand platform (e.g., Printful) and connect it to a simple Shopify store.  
-- **Step 2:** Create a niche design (e.g., a humorous illustration for pet owners).  
-- **Step 3:** Upload the design, set the retail price, and enable automatic order fulfillment.  
+I wrote a seven-point checklist for onboarding new writing clients. I hosted it on Gumroad as a free download. The only cost was my time to write it. Gumroad handles file delivery and email capture automatically.
 
-**Result:** The shop averages $300 in net profit each month after platform fees and advertising costs.  
+## Step 3: Set up a three-email welcome sequence
 
-## Affiliate Blog  
-- **Step 1:** Set up a WordPress blog on a low‑cost hosting plan.  
-- **Step 2:** Write evergreen articles that solve specific problems (e.g., “How to choose a home office chair”).  
-- **Step 3:** Insert affiliate links (Amazon, niche merchants) and use a plugin that auto‑generates link placeholders.  
+Using ConvertKit, I connected the Gumroad form to an automation. The first email delivers the checklist. The second shares a case study of a writer who doubled their rates using better tracking. The third introduces the paid product: a Notion template and video walkthrough priced at $27.
 
-**Result:** The blog earns about $200 per month in commissions, with no additional workload after the initial content is published.  
+Conversion rate from free download to paid purchase sits around 3 percent. With 500 email subscribers, that means roughly 15 sales per month at full price, before accounting for repeat buyers or affiliate referrals.
 
-## Consolidated Cash Flow  
-Adding the four streams together, I receive roughly $2,300 in net passive cash each month. This amount covers my living expenses and allows me to reinvest in new opportunities.
+## Step 4: Drive traffic through search, not social
 
-### One Honest Limitation  
-The primary trade‑off is the volatility of dividend yields. When the market dips, the ETF’s payout can drop, reducing the monthly cash flow. To mitigate this, I keep a cash reserve equal to three months of expenses, which I can draw from during low‑yield periods without touching the principal.
+Social algorithms change too often. I write one search-optimized article per week targeting long-tail phrases like "freelance writer client onboarding template." Each article links to the free checklist. Google Search Console shows which phrases bring clicks, and I update old articles when a post starts ranking on page two.
 
----
+## Step 5: Automate fulfillment and payments
 
-These systems demonstrate that a mix of financial assets, real estate, and digital products can create reliable passive income. By following the concrete steps above and maintaining a modest cash buffer, anyone can build a sustainable stream that continues to work long after the initial setup.
+The Notion template downloads instantly after purchase through Gumroad. Stripe processes the payment. I do not touch orders. Customer questions go to a Notion FAQ page linked in the purchase confirmation email.
+
+## The honest limitation
+
+This is not set-and-forget income. Products age, platforms change their fees, and search rankings slip. I still spend about three hours every week answering support emails, updating the template when Notion changes its interface, and refreshing old articles. The income is passive relative to client work, but it is not passive relative to doing nothing.
