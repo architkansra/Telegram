@@ -1,66 +1,65 @@
 # AI workflows
 
-# AI Workflows: Building Efficient Systems for Automated Tasks
+# How I Built an AI Workflow That Actually Saves Me 12 Hours a Week
 
-The first time I ran a complete AI workflow end-to-end, I spent six hours cleaning data instead of the two hours I'd planned. That mistake taught me that efficiency in AI workflows comes not from speed alone, but from deliberate design at every stage.
+I spent six months trying to make AI useful for my actual work. Not the "write me a poem" stuff. The repetitive, decision-heavy tasks that eat Tuesday mornings: research synthesis, first-draft content, data cleanup, client reporting.
 
-My current approach follows a five-step process that I've refined across dozens of projects. Here's how I structure reliable AI workflows:
+Most people prompt once, get mediocre output, and quit. The breakthrough isn't better prompts—it's chaining them.
 
-## Step 1: Data Pipeline Setup
+## The Architecture That Worked
 
-I always start with data preparation because garbage in produces garbage out. I use Python scripts with pandas and requests libraries to pull data from APIs or scrape websites. For example, when processing customer feedback, I write a 50-line script that handles authentication, pagination, and basic deduplication before anything hits the model.
+I run three distinct layers, each with a specific model and purpose:
 
-Key tools in my pipeline:
-- `pandas` for data manipulation
-- `requests` for API calls
-- `sqlite3` for local storage during development
-- Custom validation functions to catch anomalies early
+**Layer 1: Ingestion (GPT-4o / Claude 3.5 Sonnet)**
+Raw input lands here—PDFs, transcripts, messy spreadsheets, email threads. One prompt template: "Extract every specific claim, number, name, and decision from this source. Output as structured JSON with source references." Cost: ~$0.03 per 10-page document.
 
-## Step 2: Model Selection and Integration
+**Layer 2: Synthesis (Claude 3.5 Sonnet)**
+Takes the JSON from Layer 1 plus my project context (a 2,000-word brief I maintain per client). Prompt: "Using only the extracted facts and the context brief, produce a structured analysis matching this outline: [outline template]. Flag any contradictions or gaps." This is where hallucinations die—nothing enters that wasn't in Layer 1 output.
 
-Rather than jumping to the most complex model, I match the task to appropriate tools. For text classification, I often use Hugging Face's transformers library with a pre-trained model like `distilbert-base-uncased`. This gives me 85% of the performance of larger models with a fraction of the compute cost.
+**Layer 3: Formatting (GPT-4o-mini)**
+Takes the synthesis and applies the client's voice guide, template, and style rules. Output goes straight to Notion via API. Cost: ~$0.002 per report.
 
-Here's a simplified example of how I structure model calls:
+Total pipeline cost per client deliverable: $0.18–$0.45. Time: 4 minutes of my oversight versus 3–4 hours manual.
 
-```python
-from transformers import pipeline
+## The Concrete Stack
 
-classifier = pipeline("text-classification", 
-                     model="distilbert-base-uncased-finetuned-sst-2-english")
+- **Orchestration**: n8n (self-hosted on a $6/month VPS). I tried Zapier and Make—n8n handles conditional branching and error retries without fighting me.
+- **Context storage**: Notion databases with a fixed schema. Every client gets a "Context Brief" page I update monthly. The workflow pulls this via API each run.
+- **Human checkpoints**: Two. After Layer 1 (spot-check 3 extractions), after Layer 2 (verify the synthesis matches the outline). I skip Layer 3 review entirely—it's deterministic.
+- **Error handling**: Each layer writes raw input/output to a Postgres log. When something breaks, I replay from the failed layer with one click.
 
-def classify_feedback(text):
-    result = classifier(text[:512])  # Truncate to model limit
-    return result[0]['label'], result[0]['score']
-```
+## One Workflow: Weekly Client Reporting
 
-## Step 3: Validation and Quality Control
+**Input**: 4–7 source documents (analytics exports, CRM dumps, meeting transcripts)
+**Output**: 2-page executive summary + appendix
 
-I never trust automated outputs without verification. My workflows include three layers of validation:
+**Steps**:
+1. Drop files in Google Drive folder → triggers n8n webhook
+2. Layer 1 processes each file in parallel (4 workers, ~90 seconds total)
+3. Layer 2 synthesizes across all sources using the client's Context Brief
+4. Layer 3 formats to the client's Notion template
+5. Slack notification with link + any flags from Layer 2
 
-1. **Automated checks**: Confidence thresholds, format validation, and consistency tests
-2. **Random sampling**: Manual review of 5-10% of outputs
-3. **Business logic verification**: Domain-specific rules that catch nonsensical results
+**My actual involvement**: 3 minutes reviewing flags. The rest runs while I'm on a call.
 
-For a recent content moderation project, I built a validation function that flags any output containing keywords like "urgent" or "immediately" for additional review, since these often indicate model hallucination.
+## The Honest Trade-off
 
-## Step 4: Output Processing and Storage
+This breaks when the task requires *judgment* not in the Context Brief. Example: a client's strategy pivot that contradicts last month's brief but hasn't been documented yet. The workflow faithfully applies the old brief. I've learned to treat the Context Brief as a living contract—if it's not updated, the output is wrong. No model fixes stale context.
 
-Raw model outputs rarely match production requirements exactly. I spend significant time here formatting responses, handling edge cases, and ensuring compatibility with downstream systems.
+I also hit a ceiling at ~15 concurrent workflows on the $6 VPS. Beyond that, queue times spike. Vertical scaling (bigger VPS) works; horizontal (more workers) needs Redis queue setup I haven't bothered with yet.
 
-My standard approach includes:
-- JSON schema validation
-- Database insertion with error handling
-- Logging for audit trails
-- Error queue for manual intervention
+## What Didn't Work
 
-## Step 5: Monitoring and Iteration
+- **Single monster prompts**: Tried stuffing everything into one 4,000-token prompt. Debugging was nightmare. Layer separation lets me swap models per task.
+- **LangChain / LlamaIndex**: Added abstraction layers I didn't need. n8n's HTTP nodes + raw API calls are simpler and observable.
+- **Local models (Llama 3.1 70B)**: Tried on a 48GB Mac Studio. Inference at 8 tokens/second made the pipeline 10x slower. Not worth the privacy gain for my use case.
 
-I instrument every workflow with logging and metrics collection. Using tools like Weights & Biases or custom dashboards, I track accuracy drift, processing time, and error rates. This lets me catch issues before they compound.
+## The Metric That Matters
 
-## The Trade-off: Automation vs. Control
+Not tokens per dollar. Not latency. **Intervention rate**—how often I must step in to fix something before delivery.
 
-Here's the honest limitation I've learned to live with: highly automated workflows are brittle, while manually controlled ones don't scale. My current sweet spot involves automating the majority of processing while maintaining human checkpoints at critical decision points.
+My target: under 5%. Currently at 3.2% across 140 runs last month. Most interventions are Context Brief gaps, not model errors.
 
-For instance, I let AI handle initial categorization and data extraction, but route uncertain cases to human review. This gives me 90% automation coverage with 99% accuracy—a compromise that actually works in production.
+---
 
-The most valuable skill I've developed isn't mastering any single tool, but building workflows that balance speed, reliability, and maintainability. Every project teaches me something new about where to draw these lines.
+*If you build this, start with one workflow, one client, and a Context Brief you're willing to maintain weekly. The orchestration tool doesn't matter nearly as much as the discipline to keep context current.*

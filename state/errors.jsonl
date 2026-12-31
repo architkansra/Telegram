@@ -1,7 +1,3 @@
-{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Why Anthropic is a bad company) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-29T21:32:56Z"}
-{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-29T21:35:41Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (waaT5BRkrts): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-29T21:42:20Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (nbQ4ORyv6UY): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-29T21:42:36Z"}
 {"type": "error", "work": "yt_poster", "detail": "verify fail: YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN missing ya invalid", "heal": "refresh token/client creds re-check — agli run me dobara", "ts": "2026-12-29T21:42:44Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Times the US military tried to shoot down the planet Venus) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-29T21:44:33Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: southampton vs west ham) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-29T21:50:14Z"}
@@ -398,3 +394,7 @@
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: AI is Only as Useful as the Consumer Intelligence Behind It​) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-30T23:43:17Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:ReadTimeout;step-5-preview:ReadTimeout;inkli", "heal": "", "ts": "2026-12-30T23:46:07Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: EXCLUSIVE: Anthropic saw unsuccessful hacking attempts aroun) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-30T23:50:15Z"}
+{"type": "error", "work": "brain", "detail": "github_models: JSONDecodeError", "heal": "", "ts": "2026-12-31T00:00:16Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-31T00:00:28Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-31T00:00:58Z"}
+{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: At Private Retreat, Meta A.I. Chief Called Humans ‘Retards’ ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-31T00:01:00Z"}
