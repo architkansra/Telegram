@@ -1,8 +1,3 @@
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T23:20:30Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1688 -> 1438 chars)", "ts": "2026-12-30T23:20:30Z"}
-{"type": "gate_reject", "id": "bluesky", "work": "bluesky", "detail": "final gate reject (topic: aston villa vs liverpool f.c. standings) - post BLOCK", "ts": "2026-12-30T23:20:30Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: aston villa vs liverpool f.c. standings", "ts": "2026-12-30T23:20:30Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): aston villa vs liverpool f.c. standings", "ts": "2026-12-30T23:20:30Z"}
 {"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-30T23:20:30Z"}
 {"type": "campaign_start", "id": "bluesky", "work": "bluesky", "detail": "topic: crystal palace f.c. vs afc bournemouth standings - 6h window, sab content works isko use karenge", "ts": "2026-12-30T23:20:30Z"}
 {"type": "offline_brain_used", "id": "llama_cpp", "work": "llama_cpp", "detail": "saare online brains fail - agla offline layer ne bacha liya (zero quota)", "ts": "2026-12-30T23:23:34Z"}
@@ -398,3 +393,8 @@
 {"type": "post_gate_pass", "id": "telegraph_article", "work": "telegraph_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-31T03:00:42Z"}
 {"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): RSS is the modern web at a more sensible pace", "ts": "2026-12-31T03:00:42Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 18/30, queue total 9, bank total 3", "ts": "2026-12-31T03:00:55Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 16 bade-budget", "ts": "2026-12-31T03:01:03Z"}
+{"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-31T03:01:08Z"}
+{"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-31T03:01:10Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "28 sources, 1 naye videos ready, kind={'youtube': 2, 'kick': 0, 'manual': 18, 'twitch': 1}, searches=1", "ts": "2026-12-31T03:01:19Z"}
+{"type": "ig_verify_ok", "id": "ig_poster", "work": "ig_poster", "detail": "@reelbazaar.clips verified", "ts": "2026-12-31T03:01:37Z"}
