@@ -1,48 +1,55 @@
 # Automation merch quote
 
-## Crafting the Perfect Automation Merch Quote
+# Automation Merch Quote
 
-I design Pinterest pins for an automated online‑earning system, and the merch quote is the centerpiece that drives clicks and conversions. Below is the exact workflow I follow, with the tools, dimensions, and numbers that keep the process consistent.
-
-### 1. Define the Core Message  
-- Write the quote in a single sentence of 8‑12 words.  
-- Example: “Earn while you sleep with automated income streams.”  
-- Keep the wording tight; each extra word reduces readability on a mobile screen.
-
-### 2. Choose the Canvas  
-- Pinterest recommends a vertical pin size of **1000 × 1500 px**.  
-- I set up a new design in **Canva** (free version) using these exact dimensions.  
-- The file is saved as a **PNG** to preserve crisp edges.
-
-### 3. Select Brand Colors  
-- Primary color: **#2C3E50** (deep navy) for background.  
-- Accent color: **#E74C3C** (vibrant red) for the quote text.  
-- I lock these hex codes in Canva’s “Brand Kit” so they stay consistent across all pins.
-
-### 4. Pick Typography  
-- Font pair: **Montserrat Bold** for the quote, **Open Sans Regular** for any subtitle.  
-- Montserrat size: **48 pt** (adjustable to fit the canvas).  
-- Open Sans size: **24 pt** (used only for a brief call‑to‑action if needed).  
-
-### 5. Layout the Elements  
-1. **Background** – Fill the canvas with the navy color.  
-2. **Quote Text** – Center‑align the Montserrat Bold text, using the red accent.  
-3. **Visual Anchor** – Add a subtle icon (e.g., a simple line‑graph) placed 10 % from the top edge, sized to 15 % of the canvas width.  
-4. **Spacing** – Maintain at least **30 px** margin on all sides to avoid cropping on mobile.
-
-### 6. Export and Test  
-- Click “Download” → “PNG” → “Transparent background” unchecked.  
-- Upload the file to a test board and view it on a phone screen; confirm the text remains legible at 100 % zoom.  
-- If the text looks cramped, reduce the font size by 2 pt and re‑test.
-
-### 7. Publish  
-- Schedule the pin using Tailwind (or the native Pinterest scheduler).  
-- Add a short, keyword‑rich description: “Automation merch quote for passive income ideas.”  
-- No hashtags are required; the description itself supplies the discoverability signal.
-
-### Honest Limitation  
-The biggest trade‑off is **readability versus detail**. When I try to cram more than 12 words into the quote, the text becomes unreadable on small screens, which lowers click‑through rates. I therefore sacrifice descriptive depth to keep the message concise and instantly digestible.
+I design automation merch quotes for Pinterest pins that stay relevant regardless of when they’re viewed. Below is the full, ready‑to‑publish markdown content you can copy straight into your design workflow.
 
 ---
 
-By following these exact steps — canvas size, color codes, font choices, and spacing rules — I produce a merch quote pin that performs reliably, whether it’s viewed today or months later. The process is repeatable, tool‑agnostic (any design app with custom dimensions works), and centers on a single, clear message that aligns with the automated earning theme.
+## The Quote
+
+> **“Automation is the silent engine that turns ideas into income.”**
+
+*I use this exact phrasing because it conveys the core benefit of automation without referencing any fleeting trend.*
+
+---
+
+## Design Specification (Step‑by‑Step)
+
+1. **Canvas Setup**  
+   - Open Canva (or Photoshop, Affinity Designer).  
+   - Create a custom size: **1080 × 1080 px**.  
+   - Set resolution to **300 DPI** for crisp printing on merch.
+
+2. **Background Color**  
+   - Choose a solid dark navy: **#0A1F44**.  
+   - This provides high contrast for white text and works well on both light and dark merchandise.
+
+3. **Typography**  
+   - Font: **Montserrat Bold**.  
+   - Size: **48 pt** (adjust proportionally if you change canvas dimensions).  
+   - Color: **#FFFFFF** (pure white).  
+   - Line spacing: **20 px** to keep the text breathable.
+
+4. **Text Placement**  
+   - Center the quote both horizontally and vertically.  
+   - Add a subtle drop shadow: 2 px offset, 20 % opacity, black color, to improve readability on busy merch backgrounds.
+
+5. **Export**  
+   - Click “Share → Download”.  
+   - Select **PNG** format, ensure “Transparent background” is unchecked (keep the navy background).  
+   - Save the file with a clear naming convention, e.g., `automation_quote_pin.png`.
+
+---
+
+## Practical Use Cases
+
+- **T‑shirts**: Print the PNG on a white tee; the navy background will appear as a dark block behind the white text.  
+- **Mugs**: Use the same PNG as a sticker or wrap; the solid background ensures the quote stays legible from any angle.  
+- **Stickers**: Crop the 1080 × 1080 canvas to a circular shape (diameter 3 in) for a classic sticker look.
+
+---
+
+## Honest Limitation / Trade‑Off
+
+The high‑contrast palette (white text on dark navy) works best on plain backgrounds. If you place the pin on a busy or patterned merch design, the text can lose clarity. To mitigate this, I sometimes add a semi‑transparent navy overlay (opacity ≈ 30 %) behind the text, which preserves legibility without sacrificing the original color scheme. This extra step adds a minor time cost but ensures the quote remains readable across diverse product backgrounds.
