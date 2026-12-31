@@ -1,56 +1,41 @@
 # Developer productivity with AI
 
-# Stop Typing, Start Architecting: How I Reclaimed 15 Hours a Week with AI
+# How I Actually Use AI to Code Faster (Without Losing My Mind)
 
-I used to spend my mornings in a state of low-grade panic, staring at a blank `main.py` file while my brain tried to remember the exact syntax for a database migration or the specific library needed to parse JSON from a third-party API. I was a developer, but I felt more like a typist with a degree in computer science.
+I used to think AI coding assistants were just fancy autocomplete. Then I started using them as a pair programmer, and my workflow changed completely. Here is how I integrate AI into my daily development routine to boost productivity, along with the one catch you need to watch out for.
 
-The shift didn’t happen overnight. It happened when I stopped treating AI as a magic wand and started treating it as a junior pair programmer who never sleeps, never complains, and knows the entire documentation of every library ever written.
+### 1. I Use It for Boilerplate, Not Brainwork
 
-Here is exactly how I integrated AI into my workflow to boost productivity, the specific tools I use, and the one trade-off I had to accept to make it work.
+The biggest time-saver for me is offloading the tedious, repetitive code. Instead of typing out the same CRUD operations, API endpoints, or CSS grids every time, I let AI generate the skeleton.
 
-### The Myth of "Just Ask"
+For example, when building a new React component, I don’t write the structure from scratch. I prompt the AI with: *"Create a functional React component for a user profile card with avatar, name, and email fields, using Tailwind CSS for styling."*
 
-The biggest mistake developers make is thinking AI productivity is about asking better questions. It’s not. It’s about reducing the friction between *idea* and *implementation*.
+It spits out the code in seconds. I then review it, adjust the props, and connect it to my data. This cuts the initial setup time by about 70%. I’m not paying for the thinking; I’m paying for the typing.
 
-Before AI, if I needed to write a unit test for a complex function, I’d spend 20 minutes reading the documentation, setting up the mock objects, and writing the boilerplate. Now, I spend 2 minutes describing the edge cases.
+### 2. Debugging with Context, Not Just Error Messages
 
-**My workflow looks like this:**
+When an error pops up, I don’t just stare at the stack trace. I copy the error message and the relevant function into the AI chat. I ask: *"Here is the error. Here is the function. What is the most likely cause, and how do I fix it?"*
 
-1.  **Context Injection:** I don’t just paste code. I paste the function signature, the docstring, and the three most relevant imports. I tell the AI: "Act as a senior Python developer. Write a pytest suite for this function, covering null inputs, empty lists, and invalid types."
-2.  **Iterative Refinement:** The first output is rarely perfect. I treat it as a draft. I say, "Add a test case for when the input is a string instead of a list," and it generates the code instantly.
-3.  **Review, Don’t Trust:** I never copy-paste blindly. I read the generated code. If it looks logical, I run it. If it fails, I paste the error back into the chat. This "error loop" is where the real speed comes from.
+The AI often spots a missing import, a type mismatch, or an asynchronous issue I missed. It’s like having a senior developer looking over my shoulder. The key is to give it context. If I just paste the error, it might guess wrong. If I paste the code *and* the error, it’s usually right.
 
-### The Tools I Use Daily
+### 3. Writing Tests That Actually Make Sense
 
-I don’t use a silver bullet. I use a stack.
+I used to dread writing unit tests. Now, I write the main function first, then ask the AI to generate test cases. I prompt: *"Write Jest tests for this function, covering edge cases like null input, empty arrays, and invalid types."*
 
-*   **Cursor (or VS Code with Copilot):** I use Cursor for its deep context awareness. It reads my entire project folder, not just the open file. When I ask it to "refactor this module to use dependency injection," it understands the relationships between files. *Note: It costs money, but the time saved pays for it in a week.*
-*   **GitHub Copilot Chat:** For quick, inline suggestions. When I’m typing a regex or a SQL query, Copilot suggests the next line. I accept 80% of them. That 20% rejection rate is the cost of speed.
-*   **Perplexity AI:** For research. When I need to know if a library is still maintained, I don’t Google it. I ask Perplexity. It gives me sources. I verify the sources. This cuts research time from 30 minutes to 3 minutes.
+It generates the test suite, which I then run. If it fails, I tweak the code or the test. This ensures my code is robust without me having to manually think of every possible failure mode.
 
-### The Concrete Result: 15 Hours a Week
+### The One Trade-Off: You Still Need to Read the Code
 
-I tracked my time for three months. Here’s what changed:
+The biggest risk with AI coding is "code blindness." Because the AI generates code so fast, I sometimes accept it without fully understanding it. This leads to bugs later that are hard to trace because I don’t know how the AI structured the logic.
 
-*   **Boilerplate Code:** Reduced by 90%. I no longer write CRUD endpoints from scratch. I describe the model, and the AI generates the CRUD operations. I then tweak them.
-*   **Debugging Time:** Reduced by 50%. Instead of staring at a stack trace for 20 minutes, I paste it into the AI. It often identifies the off-by-one error or the null pointer before I even finish reading the message.
-*   **Learning New Frameworks:** Reduced by 70%. If I need to use a new library, I ask the AI to generate a "Hello World" example. I then modify it. This is faster than reading the entire documentation.
+My rule: **I never paste AI-generated code into production without reading it line by line.** I treat it like a junior developer’s pull request. I review it, check for efficiency, and ensure it fits my project’s style. If I don’t understand it, I ask the AI to explain it in plain English.
 
-### The One Honest Limitation: The "Hallucination" Tax
+### Tools I Use
 
-AI is not a replacement for judgment. It is a replacement for memory and typing.
+*   **GitHub Copilot:** For inline suggestions in VS Code.
+*   **ChatGPT-4:** For deeper architectural questions and complex logic.
+*   **Cursor:** An AI-first code editor that lets me edit code across multiple files using natural language.
 
-The trade-off is **verification overhead**. Because AI can generate code that *looks* correct but has subtle logical errors, I have to read every line I accept. If I’m writing simple code, I skim. If I’m writing critical payment logic, I read every character.
+### Final Thought
 
-This means AI doesn’t make you lazy; it makes you a reviewer. You are no longer the writer; you are the editor. This is a harder skill to learn. You have to understand the code well enough to spot when the AI is lying.
-
-### How to Start Today
-
-1.  **Pick one repetitive task.** Is it writing unit tests? Is it writing SQL queries? Is it converting CSS to Tailwind?
-2.  **Create a prompt template.** Save a prompt that works for that task. For example: "Write a [task] for [context]. Use [language]. Handle [edge cases]."
-3.  **Use it for one hour.** Don’t try to automate your whole life. Just use it for one hour a day.
-4.  **Measure the time saved.** If you saved 10 minutes, that’s 50 hours a year. Do it again.
-
-AI won’t write your business logic for you. It won’t understand your company’s unique domain model. But it will handle the grunt work, the syntax, and the boilerplate. That leaves you to do what developers do best: solve problems.
-
-I stopped trying to be the best typist in the room. I started being the best architect. The code is better, and I’m home by 6 PM.
+AI doesn’t replace developers; it replaces developers who don’t use AI. By focusing on high-level design and letting AI handle the grunt work, I ship features faster and with fewer bugs. The trick is to stay in the loop, not hand over the wheel.
