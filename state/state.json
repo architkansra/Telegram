@@ -83,10 +83,11 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "pakistani drama dar e nijaat",
-    "until": 1798768110.0551648,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
-      "devto"
+      "devto",
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -143,7 +144,8 @@
     "2026-was-the-year-that-ai-became-impossible-to-ignore-npr": 1798744608.889215,
     "our-10th-year-and-a-new-home-dev-s-2026-in-review-devto": 1798745224.9345872,
     "open-source-got-me-0-contributors-going-private-got-me-130-u": 1798745696.8336453,
-    "ai-generated-document-errors-come-under-delhi-courts-scrutin": 1798747261.4604723
+    "ai-generated-document-errors-come-under-delhi-courts-scrutin": 1798747261.4604723,
+    "pakistani-drama-dar-e-nijaat": 1798747583.0970697
   },
   "warmup": {
     "last_run": "2026-12-31 19:58",
