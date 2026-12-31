@@ -1,4 +1,3 @@
-{"type": "drafted", "id": "hashnode", "work": "hashnode", "detail": "Hashnode article: Microsoft AI chief's 2027 predictions read like science fiction - Mashable", "ts": "2026-12-31T13:04:34Z"}
 {"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 1/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-31-130435-mic", "ts": "2026-12-31T13:04:36Z"}
 {"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-31-130441-mic", "ts": "2026-12-31T13:04:42Z"}
 {"type": "approval_needed", "id": "hashnode", "work": "hashnode", "detail": "poster: ⚠️ Post FAIL (agle run me retry): Hashnode article: Microsoft AI chief's 2027 pr", "ts": "2026-12-31T13:04:54Z"}
@@ -398,3 +397,4 @@
 {"type": "drafted", "id": "telegraph", "work": "telegraph", "detail": "Telegraph article: RSS is the modern web at a more sensible pace", "ts": "2026-12-31T17:33:02Z"}
 {"type": "approval_needed", "id": "telegraph", "work": "telegraph", "detail": "poster: ✅ Posted: Telegraph article: RSS is the modern web at a more sensible pace", "ts": "2026-12-31T17:33:04Z"}
 {"type": "poster_tick", "id": "telegraph", "work": "telegraph", "detail": "poster tick 1/6", "ts": "2026-12-31T17:33:04Z"}
+{"type": "poster_tick", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "poster tick 2/6", "ts": "2026-12-31T17:33:14Z"}
