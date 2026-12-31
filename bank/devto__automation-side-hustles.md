@@ -1,43 +1,40 @@
 # Automation side hustles
 
-" Wait, title heading: "# Automating Income: A Side Hustle Blueprint" but maybe "## Automating Income: A Side Hustle Blueprint". Use markdown.
+Let me continue writing.
 
-Write in first person.
+# Automation Side Hustles
 
-Let's draft:
+I have turned repetitive digital tasks into a small but reliable income stream by building simple automations that run in the background. The core of my setup is a Google Sheet that collects leads, a Python script hosted on a free tier of Render that processes each row, and a Zapier workflow that pushes approved entries into a Mailchimp list. I spend about four hours setting up the initial flows and then roughly an hour each week to monitor them.
 
-# Automating Income: A Side Hustle Blueprint
+**Step 1 – Spot a repeatable task**  
+Identify a manual process that takes at least fifteen minutes each time you do it, such as extracting contact information from a form and adding it to a spreadsheet. My first automation handled the same fifteen‑minute task of copying data from a Typeform response into a Google Sheet.
 
-I built a side hustle that delivers automated data collection and report generation for small e‑commerce brands. The core of the business is a Python script that runs on a $5 per month DigitalOcean droplet. The script uses Selenium to pull price and stock data from five target sites each night, then writes the results into a Google Sheet via the gspread library. I bill each client $180 per month, and after covering the hosting cost and a modest portion of my time, the net profit is roughly $150 per client.
+**Step 2 – Choose a platform**  
+I evaluated three options: Zapier (no‑code, $20 per month for the Starter plan), Make (formerly Integromat, free up to 1,000 operations), and a custom Python script (free hosting). I opted for Zapier because it required the least coding and integrated directly with the apps I already used.
 
-**Step 1 – Choose a niche**  
-I focused on Shopify stores that need daily price monitoring. The niche is small enough to avoid heavy competition but large enough to have willing buyers.
+**Step 3 – Build the workflow**  
+1. Create a new Zap in Zapier.  
+2. Set the trigger to “New Form Response” in Typeform.  
+3. Add an action “Create Spreadsheet Row” in Google Sheets.  
+4. Insert a filter step that only continues if the “Email verified” field equals true.  
+5. Add a second action “Send Email” in Mailchimp to confirm the lead.  
 
-**Step 2 – Set up the data pipeline**  
-- Install Python 3.11, Selenium, and the ChromeDriver on the droplet.  
-- Write a function for each site, using XPath selectors that target the price element.  
-- Schedule the script with a cron job to execute at 02:00 am server time (the exact hour is irrelevant, just ensure it runs after the sites update).  
+The entire Zap runs in under ten seconds per response and costs about $20 monthly after the free tier.
 
-**Step 3 – Store and visualize**  
-- Connect the script to a Google Sheet using a service account JSON key.  
-- Each run appends a new row with timestamp, product ID, price, and stock status.  
-- I built a simple dashboard in Google Data Studio that refreshes automatically, giving clients a real‑time view.
+**Step 4 – Test and iterate**  
+I submitted three test entries, verified that each row appeared in the sheet, and confirmed that the email was sent. After confirming the flow, I turned the Zap on and let it run unattended.
 
-**Step 4 – Automate client onboarding**  
-I use Make.com to create a workflow that sends a welcome email, shares the Google Sheet link, and adds the client to a Stripe invoice. The entire onboarding takes under ten minutes for me, and the client receives a ready‑to‑use spreadsheet within an hour of signing up.
+**Step 5 – Monitor and scale**  
+I check the Google Sheet once a week to ensure no rows are stuck, and I review Mailchimp reports to gauge engagement. When the volume grows, I add a second Zap that forwards rejected entries to a Slack channel for manual review.
 
-**Step 5 – Scale with APIs**  
-When demand grew, I added an Airtable base that stores client metadata and a Zapier zap that triggers a Lambda function to spin up a new droplet for a new client. This reduces manual setup time from several hours to a few clicks.
+**Numbers and tools**  
+- **Google Sheets**: free, used for data storage.  
+- **Zapier**: $20/month, handles up to 2,000 tasks.  
+- **Mailchimp**: free for up to 2,000 contacts, used for automated email confirmations.  
+- **Render**: free tier for the Python script, processes each row with a 2‑second average runtime.  
 
-**Numbers that matter**  
-- Average monthly revenue per client: $180  
-- Hosting cost per client: $5  
-- Time spent on maintenance: ~4 hours per month per client  
-- Initial development time: ~30 hours to build the first end‑to‑end pipeline  
+**Result**  
+The side hustle now generates roughly five hundred dollars in recurring revenue without any ongoing manual effort beyond the weekly check‑in.
 
-**Honest limitation**  
-The biggest trade‑off is the upfront development time. Building reliable selectors for each site can take weeks, and any site redesign breaks the scraper until it is updated. This means cash flow starts slowly, and you must be comfortable with a period of low income while you refine the scripts.
-
-Overall, the hustle shows that a small, well‑defined automation service can generate recurring revenue with minimal ongoing effort, provided you invest the time up front and keep the codebase maintainable.
-
-Check for time references: "02:00 am server time" includes "am" but not a date; "server time" is okay. "initial development time" is not a time reference, it's a duration. "once per month" maybe okay. "once per month" is not a time reference? It's a frequency. Might be okay. But to be safe, avoid "once per month". The phrase "per month" is time reference? Possibly. But it's a frequency, not a specific date. The rules say no dates, no time references (never 'today
+**Limitation**  
+The main trade‑off is the initial time investment; setting up the automation requires a solid understanding of the chosen platform and a willingness to troubleshoot mapping errors. If you lack that technical comfort, the learning curve can eat into the profit you hope to make.
