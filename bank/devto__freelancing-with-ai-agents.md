@@ -1,105 +1,56 @@
 # Freelancing with AI agents
 
-# How I Use AI Agents to Handle 40% of My Freelance Workload Without Losing Clients
+# Freelancing with AI Agents: My Workflow and the Trade-offs
 
-Last year I billed 1,840 hours. Roughly 730 of those hours never touched my keyboard.
+The first time I let an AI agent handle a client’s lead enrichment, it scraped 412 LinkedIn profiles before I caught it ignoring robots.txt. I killed the run, rebuilt the loop with a delay and a user-agent rotator, and delivered the list two days later. The client paid $1,800. My active time on the project was under five hours.
 
-I'm not talking about Grammarly suggestions or ChatGPT prompts. I mean actual agents—autonomous loops that plan, execute, and iterate on deliverables while I sleep, eat, or work on the high-leverage stuff clients actually pay premium rates for.
+That is what freelancing with AI agents looks like for me. Not a hands-off money machine, but a force multiplier that shrinks delivery time and changes how I price.
 
-Here's the system, the tools, and the one thing that still forces me to stay involved.
+## What I mean by “agent”
 
----
+I do not mean a chatbot that answers questions. I mean a large language model wrapped in a loop with tool access: it can read a file, call an API, write code, browse a page, judge the result, and decide what to do next without me clicking “continue” at every step.
 
-## The Architecture: Three Agent Types, One Orchestrator
+My stack is deliberately boring so I can debug it at 2 a.m. if a client is waiting:
 
-I run three specialized agents through a single orchestrator (LangGraph, self-hosted on a $40/month Hetzner VPS). Each agent has a distinct contract with me:
+- **Orchestration:** n8n for workflow logic, self-hosted on a small VPS.
+- **LLM:** Anthropic Claude via API for reasoning, GPT-4 for quick classification tasks.
+- **Browser automation:** Playwright with stealth plugins, run through Browserbase when I need remote execution.
+- **Code editor:** Cursor, with the agent mode enabled for scaffolding and refactoring.
+- **Storage:** PostgreSQL for structured outputs, Supabase for the client-facing dashboard when I build one.
 
-**Research Agent** — Takes a client brief, crawls 50–200 sources (competitor sites, Reddit threads, API docs, PDF whitepapers), extracts structured insights, and outputs a ranked briefing document with citations. Average runtime: 12 minutes. Cost: ~$0.80 in API calls (GPT-4o-mini for extraction, Claude 3.5 Sonnet for synthesis).
+## My project workflow
 
-**Drafting Agent** — Receives the briefing doc + my style guide (a 2,000-token markdown file with voice rules, formatting preferences, banned phrases) and produces a complete first draft. For a 2,500-word technical article: 4 minutes, $1.20. For a 50-page API specification: 18 minutes, $3.40.
+### 1. Discovery and brief generation
 
-**QA Agent** — Runs the draft through a checklist: factual claims verified against sources, tone compliance, formatting consistency, broken link detection, SEO keyword coverage. Flags issues with line numbers. Runtime: 2 minutes, $0.30.
+When a client fills out my intake form, an n8n workflow triggers. It feeds their answers and any attached documents into Claude with a prompt that extracts:
 
-The orchestrator handles retries, human-in-the-loop gates, and version control. I review the QA report, make surgical edits (usually 15–30 minutes), and ship.
+- The core deliverable
+- Ambiguities I need to clarify
+- A suggested tech stack
+- A rough hour estimate
 
----
+I review the output, edit the ambiguities, and send a refined brief back to the client. This cuts my discovery calls from two or three down to one.
 
-## The Numbers That Matter
+### 2. Scoping and pricing
 
-| Metric | Before Agents | After Agents |
-|--------|---------------|--------------|
-| Avg. article turnaround | 6.2 hours | 1.8 hours |
-| Research time per project | 3–4 hours | 12 minutes |
-| Revision rounds per client | 2.3 | 0.7 |
-| Monthly API spend | $0 | $180–$220 |
-| Effective hourly rate | $145 | $380 |
+I used to price by the hour. Now I price by outcome because agents compress execution time. If a project would have taken me 40 hours manually and now takes 12 hours with agent oversight, charging 40 hours at my old rate leaves money on the table and punishes me for getting faster.
 
-The rate jump isn't magic. It's math: I shifted 70% of my time from *production* to *direction*. Clients pay for judgment, not keystrokes.
+I calculate a project fee based on value to the client, then internally budget my agent-assisted hours. If the agent does 70 percent of the drafting and I do 30 percent of the review and integration, I still charge for the full project value, not just my active minutes.
 
----
+### 3. Execution
 
-## The Style Guide Is the Real Product
+This is where the agent does the heavy lifting. A concrete example: a client needed 800 e-commerce product descriptions rewritten for SEO, with consistent formatting and keyword placement.
 
-The agents are commodities. My style guide is the moat.
+I wrote a Python script in Cursor that:
+1. Pulls raw product data from the client’s CSV export.
+2. Sends each row to Claude with style rules and forbidden phrases.
+3. Validates the output against a regex checklist (word count, keyword presence, no hallucinated specs).
+4. Logs failures to a separate sheet for manual review.
 
-It's a living document with sections like:
+The script ran overnight. In the morning, 742 descriptions passed validation. I spent two hours fixing the remaining 58 by hand and one hour formatting the final delivery.
 
-```markdown
-## Voice Rules
-- Never use "delve," "tapestry," "landscape," "unlock," "leverage" as a verb
-- Prefer "use" over "utilize," "start" over "initiate"
-- One metaphor per 1,500 words maximum
-- Contractions required. No "it is" where "it's" fits.
+### 4. Quality assurance
 
-## Structure Rules
-- Lead with the concrete outcome, not the process
-- Every H2 must answer a specific reader question
-- Code blocks: language tag required, max 50 lines
-- Tables over bullet lists for comparisons
+I never send raw agent output to a client. Every deliverable passes through a human review step. For code, that means I read the diff and run the test suite. For content, I read a random sample and spot-check facts against the source. For data, I run row-count and null-value checks.
 
-## Client-Specific Overrides
-- Client A: British spelling, no Oxford comma
-- Client B: First-person plural ("we"), C-suite audience
-- Client C: Tutorial format, every step reproducible
-```
-
-I update this weekly based on editor feedback. The QA agent enforces it automatically. When a new client onboards, I spend 90 minutes converting their brand guide into this format. That investment pays off on project two.
-
----
-
-## Where the System Breaks (The Honest Trade-off)
-
-**Agents cannot interview stakeholders.**
-
-I learned this the hard way on a $12K engagement for a Series B fintech. The brief said "document our new partner API." The research agent crawled their public docs, GitHub repos, and changelogs. The drafting agent produced 40 pages of technically accurate, beautifully formatted specification.
-
-The client's CTO rejected it in a 14-minute call: "This describes what the API *does*. I needed you to discover what partners *actually need*—which endpoints they'll never use, which auth flows confuse them, what the support team wishes existed."
-
-Three days of human interviews would have caught that. The agents had zero access to tribal knowledge, Slack history, or the "why" behind decisions.
-
-**Now I build a mandatory discovery phase into every contract: 2–3 hours of recorded stakeholder calls before any agent runs.** The transcripts feed the research agent as primary sources. Cost: 3 hours of my time. Value: prevents the "technically perfect, strategically useless" delivery that kills referrals.
-
----
-
-## Tools I Actually Use (Not Just Mention)
-
-**Orchestration:** LangGraph (self-hosted). Tried LangChain's hosted offering—latency spikes killed the async feel. Self-hosted gives me deterministic 200ms router hops.
-
-**Models:** GPT-4o-mini for high-volume extraction (cheap, fast, 128k context). Claude 3.5 Sonnet for synthesis and drafting (better reasoning, fewer hallucinations on technical specs). Local Llama 3.1 70B via Ollama for the QA agent's rule-checking—zero API cost, runs in 400ms on my VPS.
-
-**Source Access:** Firecrawl for web crawling (handles JS-rendered sites, $0.002/page). Jina AI Reader for PDF/arXiv extraction. GitHub API + custom GraphQL for repo analysis.
-
-**Version Control:** Every agent output commits to a private Git repo with signed commits. I review diffs, not raw files. Clients get a clean Google Doc export via Pandoc.
-
-**Monitoring:** LangSmith traces for debugging. Custom Grafana dashboard tracking: cost per deliverable, token efficiency, retry rates, human edit distance (Levenshtein between agent draft and final).
-
----
-
-## The Onboarding Checklist for New Freelancers
-
-If you're starting from zero, don't build the orchestrator first. Do this:
-
-1. **Write your style guide** — 50 rules minimum. Test it by having Claude rewrite your last three pieces. Measure edit distance.
-2. **Pick one repeatable deliverable** — Blog posts? API docs? Case studies? Narrow scope.
-3. **Build a single linear chain** — Research → Draft → QA. No branching, no loops. Use a simple Python script, not a framework.
-4.
+If the error rate is above 5
