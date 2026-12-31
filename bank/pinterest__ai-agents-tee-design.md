@@ -1,48 +1,13 @@
 # AI agents tee design
 
-# Designing AI Agent Tee Designs
+## AI Agents for T-Shirt Design
 
-I approach each tee design as a repeatable workflow that balances artistic vision with technical precision. Below is the exact process I follow, including the tools, dimensions, and steps that keep the design consistent regardless of when it is viewed.
+I start by selecting an AI image generator that supports vector output, such as Midjourney or Stable Diffusion with a vectorizer plugin. I set the canvas size to 3000 × 3000 px at 300 dpi, which gives a crisp 10 × 10 inch print at 300 dpi. I write a prompt that specifies the theme, color palette, and style; for example: "minimalist mountain silhouette, teal and charcoal, flat vector style, clean lines". I run the generator three times, each with a different seed, to get a variety of options.
 
-## 1. Define the canvas and resolution  
-I create a new document in **Adobe Photoshop** at **4000 × 4000 px** with a **300 dpi** setting. This size ensures the artwork remains crisp when printed on a standard 12 × 12 in. t‑shirt template.
+Next, I import the best raster result into Adobe Illustrator. I use the Image Trace feature, set the threshold to 0.45, and choose the "High Fidelity Photo" preset. This converts the raster image into editable vectors. I then simplify the paths, reducing node count by about 30 % while preserving the silhouette shape. The final vector file is saved as an SVG.
 
-## 2. Gather visual references  
-I collect a small set of reference images that capture the aesthetic I want for the AI agent: minimal line work, circuit motifs, and a neutral color base. I keep these references in a dedicated folder so they are always accessible.
+For the layout, I open a blank 12 × 12 inch artboard in Canva. I place the vector in the center, add a bold sans‑serif headline above it, and choose a two‑color palette that matches the vector. I export the design as a PNG with a transparent background at 300 dpi, ready for print‑on‑demand services.
 
-## 3. Generate the base illustration  
-Using **Midjourney (v5)**, I craft a prompt that emphasizes clarity and simplicity:  
+I usually spend about two hours on a single design, from prompt to export. The workflow is repeatable, and I can produce a new design every day without redesigning from scratch.
 
-```
-/imagine prompt: minimalist AI agent, sleek silhouette, subtle circuit patterns, flat design, limited color palette, high contrast, suitable for screen printing
-```
-
-I set the aspect ratio to **1:1** and request a **4000 × 4000 px** output. After the generation, I download the highest‑resolution version available.
-
-## 4. Refine in Photoshop  
-I import the Midjourney output as a Smart Object. Then I:
-
-1. **Crop** to the exact 4000 × 4000 px canvas, centering the agent.  
-2. **Adjust levels** to increase contrast, ensuring the design stands out on fabric.  
-3. **Apply a color overlay** using the palette:  
-   - Primary: **#0A0A0A** (deep charcoal)  
-   - Accent: **#E5E5E5** (light gray)  
-   - Highlight: **#FF6F61** (coral)  
-
-I use the **Pen Tool** to trace any overly complex lines that could cause printing issues, simplifying them to clean vectors.
-
-## 5. Prepare for printing  
-I convert the final file to **PNG** with a transparent background. I double‑check that the file size stays under **5 MB** to avoid upload limits on most print‑on‑demand services.
-
-## 6. Test the design on a mockup  
-I place the PNG into a **Placeit** t‑shirt mockup, adjusting the scale to fit the chest area (approximately **8 in** wide). This step reveals any visual imbalance that the flat file might hide.
-
-## 7. Iterate if needed  
-If the mockup shows unwanted artifacts, I return to Photoshop, tweak the line work, or regenerate the base image with a refined prompt, such as adding “no background detail” to reduce clutter.
-
-## Honest limitation / trade‑off  
-The primary trade‑off is **manual cleanup**: AI‑generated images can unintentionally include copyrighted motifs or intricate patterns that require hand‑editing to meet commercial printing standards. This extra step adds time but preserves the integrity of the final product.
-
----
-
-By following these concrete steps — precise canvas size, specific tool settings, defined color codes, and a clear workflow — I produce tee designs that remain visually strong and printable whenever the file is accessed, without relying on fleeting trends or temporal references.
+**Limitation** – The biggest trade‑off is the need for precise prompt wording; a vague prompt can produce a design that requires extensive manual cleanup, which adds time and may affect the final quality.
