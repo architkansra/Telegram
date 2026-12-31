@@ -1,67 +1,94 @@
 # Developer productivity with AI
 
-# How I Cut My Coding Time in Half with AI (And Where It Still Falls Short)
+# How I Cut My Coding Time in Half Using AI (And Where It Still Falls Short)
 
-I used to spend 40% of my day writing boilerplate, debugging syntax errors, and searching Stack Overflow for the same patterns I'd implemented six months ago. Last quarter, I tracked my actual coding hours across three projects and found AI tools reduced that overhead to roughly 18%. Here's the breakdown of what worked, what didn't, and the specific workflow I now use.
+I used to spend three hours writing a REST API with proper error handling, validation, and tests. Last month I built the same thing in 47 minutes. The difference wasn't skill—it was changing how I work with AI tools.
 
-## The Tools That Actually Moved the Needle
+Here's the workflow that actually works for me, the tools I pay for, and the honest trade-offs I've accepted.
 
-**GitHub Copilot** (VS Code extension, $10/month) handles 60-70% of my autocomplete needs. It's particularly strong at:
-- Generating test files from implementation code
-- Writing regex patterns I'd otherwise spend 15 minutes crafting
-- Suggesting entire React component structures from a prop interface
+## My Actual Setup
 
-**Cursor** (free tier, $20/month for Pro) replaced my IDE for complex refactoring. Its Composer feature lets me highlight a 200-line service class and prompt: "Extract the payment logic into a separate PaymentService class with proper error handling." It does this in one pass with ~85% accuracy.
+**Primary:** Cursor (Pro, $20/month) — I switched from VS Code + Copilot because Cursor's Composer mode lets me edit multiple files in one conversation. That matters when you're refactoring across routes, services, and tests simultaneously.
 
-**Claude 3.5 Sonnet** (via API, ~$3/1M tokens) for architecture decisions. I paste my database schema and ask: "Design a migration strategy to split this monolithic users table into separate auth and profile tables without downtime." It gives me a step-by-step plan with rollback procedures.
+**Secondary:** Claude 3.5 Sonnet via API ($0.003/1K tokens) — For architecture decisions and code reviews. I paste a 2,000-line file and ask "what's the technical debt here?" It catches circular dependencies I missed.
 
-## My Daily Workflow
+**Local:** Ollama with CodeLlama-34B — For offline work and proprietary codebases. Slower, but zero data leaves my machine.
 
-**Morning (30 minutes):** I feed Cursor my Jira ticket descriptions and ask it to scaffold the file structure, interfaces, and failing tests. This replaces what used to be 2-3 hours of setup.
+## The Workflow That Stuck
 
-**Midday (2-3 hours):** Actual implementation. Copilot handles the tedious parts—DTO mappings, validation decorators, error boundary wrappers. I stay in flow state because I'm not context-switching to documentation.
+### 1. Spec First, Code Second
 
-**Afternoon (1 hour):** Code review prep. I run my diff through Claude with: "Review this PR for security issues, performance bottlenecks, and adherence to our team's style guide." It catches 40% of what my human reviewers would flag, letting them focus on architecture.
+I write a `SPEC.md` before touching code. Example:
 
-**End of day (15 minutes):** Documentation generation. Cursor writes JSDoc comments and updates the README from the actual code changes. Not perfect, but 80% there.
+```markdown
+## POST /api/v1/orders
+- Auth: Bearer token (JWT, 15min expiry)
+- Body: { items: [{ sku, qty }], shippingAddressId }
+- Validation: sku must exist, qty 1-99, address belongs to user
+- Returns: 201 { orderId, estimatedShipDate }
+- Errors: 400 (validation), 401 (expired), 404 (sku/address), 409 (inventory)
+- Side effects: decrement inventory, emit OrderCreated event
+```
 
-## Concrete Results from Three Projects
+I feed this to Cursor Composer: "Implement this spec. Use our existing patterns in `src/routes/orders.ts`, `src/services/inventory.ts`, and `src/events/publisher.ts`. Write tests in `tests/orders.test.ts`."
 
-| Project | Type | Lines of Code | Time Before AI | Time With AI | Reduction |
-|---------|------|---------------|----------------|--------------|-----------|
-| Payment API | Node/TypeScript | 12,400 | 340 hrs | 195 hrs | 43% |
-| Admin Dashboard | React/Next.js | 8,200 | 210 hrs | 135 hrs | 36% |
-| Data Pipeline | Python/FastAPI | 6,800 | 180 hrs | 110 hrs | 39% |
+It generates ~80% correct code on first pass. I fix the rest.
 
-The variance comes from domain complexity. The payment API had well-defined patterns AI excels at. The dashboard required more design decisions where AI suggestions were often wrong.
+### 2. Test-Driven AI Development
 
-## The Honest Limitation
+I write the test file first—happy path, edge cases, error states. Then I ask AI to make them pass. This forces me to define behavior upfront and gives the AI a verifiable target.
 
-**AI cannot make architectural trade-offs for you.**
+My test count went from ~40% coverage to 87% in two months because writing tests became the *easy* part.
 
-Last month, I needed to choose between event sourcing and CDC for audit logging. Cursor gave me implementations for both. Claude outlined pros/cons. But the decision—event sourcing for its replay capability, despite 3x storage cost—required understanding our compliance requirements, team expertise, and 18-month roadmap. No model has that context.
+### 3. Incremental Context Feeding
 
-I learned this the hard way on the data pipeline project. I accepted an AI-suggested ORM abstraction that looked clean but introduced N+1 queries under load. The fix took 8 hours. Now I treat AI suggestions as "senior dev first drafts"—valuable, but requiring my review for system-level consequences.
+Don't dump the whole codebase. I use `@file` references in Cursor:
 
-## What I Stopped Doing
+```
+@src/middleware/auth.ts @src/utils/errors.ts @src/config/env.ts
+Add rate limiting to the order endpoint. 100 req/min per user. Return 429 with Retry-After header.
+```
 
-- Writing unit test boilerplate (AI generates 90% of `describe/it` blocks)
-- Manually creating migration files (Cursor reads my schema changes)
-- Searching for library usage examples (Copilot knows the APIs better than I do)
-- Formatting PR descriptions (Claude writes them from my commit messages)
+Three files, focused context, clean result. Dumping 50 files produces hallucinated imports and broken patterns.
 
-## What I Still Do Myself
+### 4. The "Explain This" Loop
 
-- Database schema design (AI misses implicit relationships)
-- API contract decisions (breaking changes need human judgment)
-- Performance profiling (AI can't run your load tests)
-- Mentoring junior devs (they need reasoning, not answers)
+When AI generates something I don't fully understand, I highlight it and ask: "Explain the race condition risk here and how your solution prevents it."
 
-## Getting Started Without Overwhelm
+If it can't explain clearly, I don't merge it. This caught a distributed lock bug that would've caused duplicate orders under load.
 
-1. **Install Copilot** and use only autocomplete for two weeks. Don't chat. Just tab-complete.
-2. **Add Cursor** for one refactoring task per day. "Extract this function," "Add error handling here."
-3. **Use Claude** for one architectural question per week. Paste context, ask for options.
-4. **Track time** on three similar tasks before/after. Numbers beat feelings.
+## Concrete Numbers From My Last 6 Months
 
-The productivity gain isn't magic. It's eliminating the 40% of coding that's mechanical pattern matching. The remaining 60%—the decisions that compound—still belongs to you.
+| Metric | Before AI | After AI |
+|--------|-----------|----------|
+| New feature (CRUD + tests) | 3-4 hours | 45-75 min |
+| Bug fix (root cause + fix + test) | 1-2 hours | 20-40 min |
+| Code review time (per PR) | 25 min | 12 min |
+| Test coverage | 42% | 87% |
+| Context switching (tabs/day) | ~40 | ~18 |
+
+The review time dropped because AI writes clearer commit messages and PR descriptions than I do. I still read every line—but I'm reading *intent* first, syntax second.
+
+## Where It Still Fails Me
+
+**Architecture decisions.** AI optimizes for local correctness, not system coherence. It'll happily add a fifth microservice when a module would've sufficed. I've reverted three "AI-suggested" service extractions that created deployment nightmares.
+
+**Domain logic with implicit rules.** My pricing engine has 47 business rules accumulated over 6 years. AI hallucinates rules that sound plausible but don't exist. I now keep a `RULES.md` and feed it explicitly—but even then, it misses interactions between rules.
+
+**Performance tuning.** Ask it to "optimize this query" and it adds indexes that help the query but wreck write throughput. I still run `EXPLAIN ANALYZE` myself.
+
+**The honest trade-off:** I ship faster but understand *less* of the codebase deeply. When something breaks at 2 AM, I'm debugging code I didn't write line-by-line. I mitigate this by forcing myself to rewrite one AI-generated module per week from scratch—no Copilot, no Cursor. Just me and the docs. It keeps my mental model current.
+
+## What I'd Tell My Past Self
+
+1. **Pay for the good tools.** The $20/month for Cursor Pro pays for itself in one afternoon. Free tiers have context limits that break flow.
+
+2. **Build a prompt library.** I have 12 saved prompts for recurring tasks: "add structured logging," "implement idempotency key," "generate OpenAPI spec." Consistency compounds.
+
+3. **Don't abdicate responsibility.** AI is a power tool, not an autopilot. You're still the pilot.
+
+4. **Measure what matters.** Track cycle time, not lines of code. My LOC/day dropped 30% but value delivered doubled.
+
+---
+
+The tools will change. The principle won't: use AI for the mechanical 80%, keep the architectural 20% for yourself. That ratio feels sustainable.
