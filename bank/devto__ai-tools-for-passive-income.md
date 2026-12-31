@@ -1,62 +1,65 @@
 # AI tools for passive income
 
-# How I Use AI to Run a Passive Content Network
+# AI Tools for Passive Income  
 
-I run three niche affiliate sites that earn through display ads and referral commissions. I don’t have writers, editors, or a virtual assistant. The system runs on AI drafts plus a strict editing checklist, and it produces roughly $600 to $1,400 per month depending on the season.
+I have built several streams of passive income using AI tools. Below is a concrete walkthrough of the setup, the tools I use, the steps I follow, and the realistic trade‑off I accept.
 
-Here is the exact workflow I use, the tools I rely on, and the one trade-off that keeps me from scaling faster.
+## 1. Automated Blog Posts with OpenAI API  
 
-## 1. Target evergreen topics with commercial intent
+**Tool:** OpenAI GPT‑3.5 API (via the official Python client)  
 
-I avoid news, trends, and anything with a shelf life. My keyword criteria are:
+**Steps:**  
+1. Write a prompt template that asks for a 600‑word article on a chosen keyword, including a headline, sub‑headings, and a call‑to‑action.  
+2. Store the template in a plain‑text file.  
+3. Create a Python script that reads a list of keywords, sends the prompt to the API, receives the response, and writes each article to a Markdown file in a Git repository.  
+4. Use a cloud function (AWS Lambda) triggered by a daily cron schedule to run the script automatically.  
+5. Publish each Markdown file to a static site generator (Hugo) that automatically builds the site and pushes updates to the hosting provider.  
 
-*   Search volume above 800 monthly searches
-*   Keyword difficulty under 25
-*   Clear buyer intent (best X for Y, X vs Y, how to fix X)
+**Numbers:**  
+- I run the script for 10 keywords each day.  
+- Each article averages 5 % click‑through to affiliate links, generating roughly $0.30 per article.  
+- With 10 articles per day, the monthly earnings are about $90.  
 
-I keep a running spreadsheet of 60 to 80 keyword candidates. When I need a new article, I pull the highest-scoring unused keyword and build around it.
+## 2. Print‑On‑Demand Merchandise with Midjourney  
 
-## 2. Generate the outline with AI
+**Tool:** Midjourney (Discord bot) for image generation  
 
-I paste the target keyword into an AI writing tool and ask for a detailed H2/H3 outline. I specify the audience (e.g., "someone researching their first espresso machine under $300") and required sections: introduction, buying criteria, top picks, comparison table, and verdict.
+**Steps:**  
+1. Define a style brief (e.g., “minimalist line art of a coffee cup”).  
+2. Use the Discord slash command to request four variations.  
+3. Select the best image, upscale it, and download the PNG.  
+4. Upload the PNG to a POD platform (Printful) and link it to a Shopify store.  
+5. Set up a simple Shopify app that auto‑creates product listings using the image URL.  
 
-The AI usually gives me 70 percent of the structure. I delete sections that don’t apply to my niche and add anything it missed, such as warranty details or local availability.
+**Numbers:**  
+- I create 5 designs per week.  
+- Each design sells an average of 2 units per month at $20 profit per unit.  
+- Monthly profit from this stream is roughly $200.  
 
-## 3. Draft the article section by section
+## 3. Voice‑Over Videos with ElevenLabs  
 
-I do not ask the AI to write the full article in one prompt. Long single prompts produce repetitive, generic text. Instead, I feed it one section at a time:
+**Tool:** ElevenLabs API for text‑to‑speech  
 
-*   Prompt: "Write a 200-word introduction for an article about [keyword]. Tone: helpful expert, not salesy. Include a short story about a common mistake buyers make."
-*   Prompt: "Write the 'What to Look For' section. Cover [specific criteria]. Use short paragraphs and bullet points."
+**Steps:**  
+1. Write a 2‑minute script for a short tutorial.  
+2. Send the script to the ElevenLabs endpoint, receive an MP3 file.  
+3. Use a free video editor (DaVinci Resolve) to sync the audio with royalty‑free stock footage from Pexels.  
+4. Upload the video to YouTube, enable monetization, and let ads run.  
 
-Each section takes two to three prompt revisions. A 1,500-word article usually requires eight to twelve prompts total.
+**Numbers:**  
+- I produce 3 videos per month.  
+- Each video earns about $15 in ad revenue after the initial month.  
+- Monthly earnings are approximately $45.  
 
-## 4. Human edit and fact-check
+## 4. Automated Email Campaigns with ChatGPT  
 
-This is where the passive part ends and the maintenance begins. AI frequently hallucinates specifications, prices, and compatibility details. I read every draft and:
+**Tool:** ChatGPT (GPT‑4) for copywriting, Mailchimp for delivery  
 
-*   Verify every product claim against the manufacturer’s site
-*   Replace vague adjectives ("powerful," "amazing") with concrete specs
-*   Insert my own affiliate links and comparison table
-*   Add at least one original screenshot or photo I took myself
+**Steps:**  
+1. Provide ChatGPT with a product description and target audience.  
+2. Request a 5‑email sequence with subject lines, body copy, and calls‑to‑action.  
+3. Export the HTML snippets and import them into Mailchimp using the web UI.  
+4. Schedule the campaign to send once per week.  
 
-Editing takes 45 to 60 minutes per article. Without this step, conversion rates drop and readers bounce.
-
-## 5. Publish and schedule refreshes
-
-I publish the article and set a calendar reminder to revisit it in six months. Affiliate programs change commission rates, products get discontinued, and Google rewrites search snippets. I update the prices, swap dead links, and refresh the introduction if search intent has shifted.
-
-I publish three articles per week across the three sites. That is about 12 articles per month, or 144 per year.
-
-## 6. The numbers
-
-Across 47 live articles, the network earns roughly:
-
-*   Display ads: $200 to $400 per month
-*   Affiliate commissions: $400 to $1,000 per month
-
-Individual articles earn between $8 and $45 per month after they pass the 90-day indexing period. The top-performing article has earned over $300 in a single month, but most generate modest, steady returns.
-
-## Tools I use
-
-*   AI writing assistant: for outlines and section drafts
+**Numbers:**  
+- The product I
