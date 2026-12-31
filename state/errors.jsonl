@@ -1,17 +1,3 @@
-{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: Claude Opus 5.6 silently sabotaged project over its own ethi) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-30T12:31:41Z"}
-{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-30T12:34:12Z"}
-{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: microsoft voluntary buyout exit packages) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-30T12:39:31Z"}
-{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: పాకిస్తాన్ జాతీయ క్రికెట్ జట్టు) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-30T12:43:05Z"}
-{"type": "error", "work": "brain", "detail": "pollinations: HTTP 503", "heal": "", "ts": "2026-12-30T13:08:28Z"}
-{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Who’s at Your Table? Come Sit for a While at The Third Cup [) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-30T13:10:08Z"}
-{"type": "error", "work": "brain", "detail": "pollinations: HTTP 413", "heal": "", "ts": "2026-12-30T13:26:19Z"}
-{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-30T13:26:20Z"}
-{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-30T13:29:41Z"}
-{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-30T13:29:41Z"}
-{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:ReadTimeout;minimax-m3.1-flash:ReadTimeout;step-5-preview:HTTP429;inkli", "heal": "", "ts": "2026-12-30T13:30:43Z"}
-{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-30T13:40:52Z"}
-{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-30T13:40:52Z"}
-{"type": "error", "work": "brain", "detail": "sarvam: HTTP 402", "heal": "", "ts": "2026-12-30T13:40:53Z"}
 {"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-30T13:40:54Z"}
 {"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-30T13:40:55Z"}
 {"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-30T13:40:55Z"}
@@ -398,3 +384,17 @@
 {"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-31T13:49:25Z"}
 {"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-31T13:49:27Z"}
 {"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-31T13:49:28Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (_tzY-dWuRy4): n (caused by <HTTPError 403: Forbidden>)\nERROR: [youtube] _tzY-dWuRy4: Video unavailable. This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-31T13:57:51Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (g05eeSgOcek): n (caused by <HTTPError 403: Forbidden>)\nERROR: [youtube] g05eeSgOcek: Video unavailable. This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-31T13:58:04Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (22WlHgcWnYM): n (caused by <HTTPError 403: Forbidden>)\nERROR: [youtube] 22WlHgcWnYM: Video unavailable. This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-31T13:58:20Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (5n0yPZ_vU68): n (caused by <HTTPError 403: Forbidden>)\nERROR: [youtube] 5n0yPZ_vU68: Video unavailable. This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-31T13:58:36Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (ZyDL0OBed9I): n (caused by <HTTPError 403: Forbidden>)\nERROR: [youtube] ZyDL0OBed9I: Video unavailable. This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-31T13:58:42Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (lKPDAnnKmXE): n (caused by <HTTPError 403: Forbidden>)\nERROR: [youtube] lKPDAnnKmXE: Video unavailable. This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-31T13:58:42Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (NW_Z8KqrY8s): n (caused by <HTTPError 403: Forbidden>)\nERROR: [youtube] NW_Z8KqrY8s: Video unavailable. This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-31T13:58:56Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (W7CzrJrJxtw): n (caused by <HTTPError 403: Forbidden>)\nERROR: [youtube] W7CzrJrJxtw: Video unavailable. This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-31T13:59:00Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (XlQI78muAbY): n (caused by <HTTPError 403: Forbidden>)\nERROR: [youtube] XlQI78muAbY: Video unavailable. This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-31T13:59:00Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (dOQS2q_ONG0): n (caused by <HTTPError 403: Forbidden>)\nERROR: [youtube] dOQS2q_ONG0: Video unavailable. This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-31T13:59:20Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-31T14:03:48Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-31T14:04:10Z"}
+{"type": "error", "work": "social", "detail": "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-31T14:04:10Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-31T14:04:44Z"}
