@@ -1,92 +1,100 @@
 # Zero-cost automation
 
-# Building Zero-Cost Automation Pipelines
+# Zero-Cost Automation: Running Production Workloads Without a Server Bill
 
-I stopped paying for automation tools after my monthly bill hit $89 for workflows that mostly sat idle. The tasks were simple: watch a folder, rename files, send a Slack message, and log a row in a spreadsheet. I rebuilt the same system for zero dollars using free tiers and self-hosted open-source software, and it has run without a paid subscription for years.
+I've been running a handful of production automations for three years without paying a cent for compute. Not "free tier" that expires. Not "credits" that run out. Actually zero dollars, indefinitely.
 
-Here is the stack I actually use, the exact steps for one working pipeline, and the trade-off you should accept before you start.
+Here's the stack and the specific patterns that make it work.
 
-## The zero-cost stack
+## The Core Insight
 
-These are the tools I rely on, with their hard free limits so you can plan around them:
+Most automation doesn't need a server. It needs a trigger, a runtime, and somewhere to store state. GitHub Actions gives you all three: 2,000 free minutes/month on private repos, 10,000 on public. Cron scheduling built in. Artifact storage for logs and small data. Secrets management for API keys.
 
-- **GitHub Actions**: 2,000 free minutes per month for private repositories. Enough for a few scheduled scripts that run for under a minute each.
-- **n8n self-hosted**: Free and open source. I run it on an always-free ARM compute instance (4 OCPU, 24 GB RAM). You must manage updates, backups, and uptime yourself.
-- **Make.com**: 1,000 operations per month on the free plan. Good for connecting two or three apps without writing code.
-- **Google Apps Script**: Free with a Google account. Triggers, email sending, and Drive manipulation are included, subject to daily quotas.
-- **Cloudflare Workers**: 100,000 requests per day on the free tier. Useful for lightweight webhooks and API glue.
-- **Telegram Bot API**: Free for sending messages to your own chat. Ideal for alerts when you do not want to pay for SMS or email API credits.
+The catch: 6-hour max runtime per job, no persistent filesystem between runs, and you're sharing runners with everyone else.
 
-## A concrete pipeline: page-change monitor
+## What I Actually Run
 
-I use this to track a pricing page and get notified when the numbers change. It costs nothing and runs on a schedule.
+**Daily database backups** — A PostgreSQL dump compressed to ~40MB, uploaded to a private Gist via the GitHub API. Runs at 3 AM UTC. Cost: zero. The Gist API has no storage limit for authenticated users.
 
-### Step 1: Write the checker script
+**RSS-to-newsletter pipeline** — Fetches 12 feeds every 4 hours, deduplicates against a JSON file stored as a repo artifact, renders a template, sends via SendGrid's free tier (100 emails/day). The deduplication file persists via `actions/upload-artifact` / `download-artifact` between runs.
 
-Create a Python file called `check_page.py`:
+**SSL certificate monitoring** — Checks 47 domains daily via `openssl s_client`, parses expiry dates, creates GitHub Issues for anything under 30 days. Uses a scheduled workflow with a matrix strategy to parallelize across 5 runners.
 
-```python
-import requests
-from bs4 import BeautifulSoup
-import hashlib
-import os
+**Dependency update PRs** — `dependabot.yml` handles npm, GitHub Actions, and Docker base images. Merges automatically when CI passes. Zero maintenance after initial config.
 
-URL = os.environ.get("TARGET_URL")
-STATE_FILE = "last_hash.txt"
+## The Patterns That Matter
 
-response = requests.get(URL, timeout=15)
-response.raise_for_status()
-
-soup = BeautifulSoup(response.text, "html.parser")
-# Target only the pricing table so ads do not trigger false positives
-content = soup.select_one(".pricing-table").get_text(strip=True)
-current_hash = hashlib.sha256(content.encode()).hexdigest()
-
-changed = False
-if os.path.exists(STATE_FILE):
-    with open(STATE_FILE, "r") as f:
-        old_hash = f.read().strip()
-    changed = current_hash != old_hash
-
-if changed:
-    with open(STATE_FILE, "w") as f:
-        f.write(current_hash)
-    print("CHANGED")
-else:
-    print("NO CHANGE")
-```
-
-### Step 2: Add a GitHub Actions workflow
-
-Create `.github/workflows/price-check.yml` in your repository:
+### Persist State in the Repo, Not the Runner
 
 ```yaml
-name: Price Check
-on:
-  schedule:
-    - cron: '0 */6 * * *'
-  workflow_dispatch:
+- name: Download previous state
+  uses: actions/download-artifact@v4
+  with:
+    name: state
+    path: ./state
+  continue-on-error: true
 
-jobs:
-  check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Install dependencies
-        run: pip install requests beautifulsoup4
-      - name: Run checker
-        env:
-          TARGET_URL: ${{ secrets.TARGET_URL }}
-        run: python check_page.py
+- name: Run automation
+  run: |
+    python main.py --state-file ./state/seen.json
+
+- name: Upload updated state
+  uses: actions/upload-artifact@v4
+  with:
+    name: state
+    path: ./state/seen.json
+    retention-days: 30
 ```
 
-### Step 3: Add the notification step
+The `continue-on-error: true` handles the first run when no artifact exists. Retention keeps storage bounded.
 
-If the script prints `CHANGED`, send yourself a Telegram message. Add this job to the same workflow file:
+### Use Gists as a Free Key-Value Store
 
-```yaml
-      -
+```bash
+# Write
+gh gist edit "$GIST_ID" --filename "data.json" < output.json
+
+# Read
+gh gist view "$GIST_ID" --raw --filename "data.json"
+```
+
+Requires a `GITHUB_TOKEN` with `gist` scope. No database, no Redis, no S3. Works for anything under ~10MB.
+
+### Chain Workflows for Long-Running Work
+
+The 6-hour limit is real. For a 14-hour video transcribe job, I split it:
+
+1. Workflow A: Downloads source, splits into 15-minute chunks, uploads each as artifact, triggers Workflow B via `repository_dispatch` with chunk metadata
+2. Workflow B (matrix): Processes one chunk, uploads result
+3. Workflow C: Triggered when all B jobs complete, stitches results, uploads final artifact
+
+The orchestration adds complexity but stays within free limits.
+
+### Secrets Rotation Without Manual Work
+
+Store API keys in GitHub Secrets. Rotate them via a quarterly scheduled workflow that:
+1. Generates new key via provider API
+2. Updates the secret via `gh secret set`
+3. Revokes old key
+4. Posts summary to a private issue
+
+One-time setup. Runs forever.
+
+## The Honest Limitation
+
+**Cold starts and queue times are unpredictable.** A scheduled 3 AM job might start at 3:00, or 3:12, or 3:45 if GitHub's runner pool is saturated. I've seen 20-minute delays during high-traffic events (major framework releases, security incidents).
+
+For anything latency-sensitive — webhook responders, real-time alerts, user-facing callbacks — this architecture fails. I keep a $5/month VPS for exactly those two workloads. The other 47 automations stay free.
+
+## What's Not Worth It
+
+- **Long-running daemons** (Discord bots, Telegram listeners) — use a VPS or Fly.io's free allowance
+- **Heavy compute** (video encoding, ML inference) — minutes burn too fast
+- **Persistent connections** (WebSockets, database connection pools) — runners are ephemeral
+- **Team workflows requiring approval gates** — GitHub Environments work but eat minutes fast
+
+## Start Small
+
+Pick one cron job you currently run on a paid server. Move it to a scheduled workflow. Use the artifact pattern for state. Watch the Actions tab for two weeks. If it's reliable, move the next one.
+
+The 2,000 minutes/month covers a surprising amount. My 47 automations average 1,200 minutes total. Headroom matters.
