@@ -2,44 +2,71 @@
 
 # Freelancing with AI Agents
 
-I freelance with AI agents, delivering results for clients across industries. My work centers on automating repetitive tasks such as report generation, content drafting, and data entry.
+I have built a sustainable freelance practice around AI agents, turning raw language models into reliable tools that clients can depend on. Below is the workflow I follow, the tools I use, the rates I charge, and the single limitation that shapes every project.
 
-## Identify the repetitive tasks  
-I start by mapping out the client’s workflow. For a marketing agency, I automated weekly performance summaries, cutting manual spreadsheet work by 40%. For a SaaS startup, I built a chatbot that drafts customer support replies, saving roughly 15 hours per week.
+## 1. Define a focused niche  
 
-## Choose the right model and platform  
-I use the OpenAI GPT‑4 API for high‑quality text generation. For workflow orchestration, I rely on LangChain to chain prompts and external services. Zapier connects the AI output to Google Sheets and Notion, while Python scripts handle file conversion and API calls.
+I specialize in **automated content generation** for SaaS blogs and **data extraction** for market research reports. By narrowing the scope, I can create a reusable prompt library that saves time on each new engagement.
 
-## Design prompt templates  
-I create structured prompts that include context, instructions, and output format. For a quarterly report, the template looks like:
+## 2. Build a prompt library  
+
+I store every prompt in a private Git repository. Each file contains:
+
+- A clear role description (e.g., “You are a concise technical writer”).  
+- Input placeholders marked with `{{variable}}`.  
+- Output constraints (word count, tone, formatting).  
+
+For example, a blog‑intro prompt might look like:
 
 ```
-You are a data analyst.
-Summarize the following metrics in a concise paragraph:
-- Revenue: $120,000
-- User growth: 8%
-- churn rate: 2%
-Use bullet points for each metric.
+You are a SaaS content specialist. Write a 150‑word introductory paragraph for a blog post about {{topic}}. Use a friendly tone, include one statistic, and end with a call‑to‑action.
 ```
 
-I test each template with sample data before deployment.
+I version these prompts with Git tags, which lets me track changes and reuse them across clients without reinventing the wheel.
 
-## Integrate and test  
-I build a prototype that pulls raw data from the client’s database, runs the prompt through the API, and writes the result to a Google Sheet. I run 20 test cycles, adjusting temperature and max tokens to balance creativity and consistency. The final system produces a polished summary with a 95% accuracy rate as measured by client sign‑off.
+## 3. Set up the agent pipeline  
 
-## Price and deliverables  
-I charge $80 per hour for the setup phase and $120 per hour for ongoing maintenance. A typical project consists of a 5‑hour initial build and 2‑hour weekly tweaks, resulting in a total fee of about $860 per month per client.
+My standard pipeline uses **LangChain** to orchestrate the workflow:
 
-## One honest limitation  
-The main trade‑off is that AI agents can misinterpret ambiguous briefs, leading to content that needs manual correction. To mitigate this, I include a review step that adds roughly 10% to the project timeline, but it ensures client satisfaction.
+1. **LLM call** – I query the OpenAI API (`gpt‑4o`) with the selected prompt.  
+2. **Tool integration** – For data extraction, I attach a **Selenium** scraper that pulls tables from a target webpage.  
+3. **Post‑processing** – A small Python script validates the output against the constraints (e.g., word count) and flags any hallucinations.  
 
-## Tools I rely on  
-- OpenAI GPT‑4 API  
-- LangChain  
-- Zapier  
-- Google Sheets  
-- Notion  
-- Python 3.11  
-- GitHub for version control  
+A typical task takes **2–4 hours** from start to finish, including the verification step.
 
-By following these concrete steps, I deliver reliable AI‑driven services that save clients time and increase my billable hours without sacrificing quality.
+## 4. Price and packaging  
+
+I bill **$45 per hour** and offer two packages:
+
+- **Standard** – Up to 3 hours of work, delivered in a single ZIP file containing the final text or CSV.  
+- **Premium** – Up to 6 hours, with a detailed quality‑review report and a 30‑day revision window.  
+
+Clients appreciate the transparency; the hourly rate lets them see exactly how their budget maps to deliverables.
+
+## 5. Acquire and retain clients  
+
+I promote my services on **LinkedIn** and **Upwork**, emphasizing two concrete benefits:
+
+- **Speed** – An article that would normally take a writer 6 hours can be produced in under 4 hours with my agent.  
+- **Cost efficiency** – The hourly rate is lower than hiring a human specialist for the same turnaround.
+
+I also offer a **free 30‑minute consultation** where I walk potential clients through a sample prompt and a quick demo of the agent in action. This hands‑on approach builds trust without relying on vague promises.
+
+## 6. Honest limitation – the need for human oversight  
+
+The most significant trade‑off is that **AI agents can hallucinate**. Even with careful prompt design, the LLM may insert incorrect statistics or fabricate data. To maintain quality, I allocate roughly **20 % of each project’s time** to manual review and editing. This extra effort adds to the overall cost but is essential for client satisfaction.
+
+## 7. Tools and resources I rely on  
+
+- **LangChain** – orchestrates prompts, LLM calls, and tool usage.  
+- **OpenAI API (gpt‑4o)** – provides the reasoning engine.  
+- **Selenium** – handles web‑scraping tasks.  
+- **Git** – version‑controls my prompt library.  
+- **Zapier** – automates notification workflows when a task completes.  
+
+## 8. The workflow in practice  
+
+1. **Kick‑off call** – Clarify scope, deliverables, and any specific data sources.  
+2. **Prompt selection** – Choose the closest matching prompt from my library or create a new one.  
+3. **Run the agent** – Execute the LangChain script; the LLM generates the draft.  
+4. **Verification** –
