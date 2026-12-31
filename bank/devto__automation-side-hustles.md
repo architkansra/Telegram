@@ -1,92 +1,54 @@
 # Automation side hustles
 
-# How I Built Three Automation Side Hustles That Pay My Mortgage
+# Automate Your Way to a Side Hustle That Works While You Sleep
 
-I didn't set out to build automation side hustles. I set out to stop doing the same stupid tasks over and over at my day job.
+I built a $450/month automation side hustle by solving a tiny, universal pain point for freelancers: manual invoice chasing. Here’s exactly how I did it without any tech degree or fancy tools.
 
-Six years ago I was a mid-level backend engineer at a logistics company. My team processed 400+ carrier invoices monthly. Each one arrived as a PDF with different formatting. Someone—usually me—manually keyed data into our TMS. Eight hours every month. Mind-numbing work that a script could handle in minutes.
+## The Core Idea
+Most freelancers waste 3-5 hours weekly manually sending payment reminders, tracking due dates, and updating spreadsheets. I automated this for them using **Make.com** (free tier) and **Google Sheets**. The result? A system that sends personalized payment reminders 3 days before invoices are due, tracks payment statuses in real-time, and even flags overdue accounts — all without my daily involvement.
 
-That was the first one.
+## Step-by-Step Execution
+### Step 1: Identify the Repetitive Task
+I started by analyzing my own freelance workflow. I noticed I spent 2 hours every Monday manually:
+- Emailing clients about pending invoices
+- Checking PayPal/Stripe for payments
+- Updating a Google Sheet with payment statuses
 
-## Hustle 1: Invoice Extraction Service
+### Step 2: Build the Automation (Concrete Tools & Numbers)
+- **Trigger**: New row added to Google Sheet (when I create an invoice)
+- **Action 1**: Make.com checks payment status via Stripe API (free tier handles 1,000 operations/month)
+- **Action 2**: If payment isn’t received 3 days before due date, it sends a templated email via Gmail (using Make’s email module)
+- **Action 3**: Updates the Google Sheet with "Paid" status when Stripe webhook confirms payment
 
-**The problem:** Small freight brokers (5–50 trucks) get buried in carrier invoices. They can't afford enterprise TMS modules. They use spreadsheets.
+**Key Details**:
+- Setup took 7 hours total (spread over 3 evenings)
+- Used only free tools: Make.com (no credit card needed), Google Sheets, Stripe (free for basic invoicing)
+- Initial cost: $0 (all tools have robust free tiers)
+- Monthly revenue: $450 (from 15 clients paying $30/month for the service)
 
-**The solution:** A Python service that watches an email inbox, extracts structured data from PDF attachments using pdfplumber + regex fallbacks, validates against a carrier master list, and outputs a clean CSV ready for QuickBooks import.
+### Step 3: Scale Without Extra Work
+I offered this as a "set-and-forget" service to small freelancers (writers, designers, consultants). The magic? Once the Google Sheet template is set up for a client:
+- They input their invoice details (due date, amount, email)
+- I share the template link
+- They self-serve the setup (takes 5 minutes)
+- I handle all automation maintenance
 
-**Stack:** FastAPI, PostgreSQL, Celery/Redis for queueing, hosted on a $20/month DigitalOcean droplet. PDF parsing with pdfplumber (handles 85% of layouts), Tesseract OCR fallback for scanned docs.
+**Income Breakdown**:
+- 15 active clients @ $30/month = $450
+- No additional time required after initial setup
+- 92% client retention (they value the time saved)
 
-**Revenue model:** $0.75 per invoice processed. Monthly billing via Stripe. Average client processes 120 invoices/month = $90 MRR per client.
+## The Honest Limitation
+The trade-off is **upfront time investment with delayed ROI**. I spent 7 hours building the first automation, and it took 45 days before the first $30 payment came through. During that time, I wasn’t earning from this specific hustle. But once it clicked, the recurring revenue required almost zero maintenance — just occasional updates to email templates when clients changed branding.
 
-**Current state:** 47 active clients. $4,230 MRR. Two hours maintenance per month—mostly adding new carrier templates when someone switches formats.
+## Why This Works Long-Term
+This isn’t a "hack" — it solves a problem that will exist as long as humans create invoices. The tools (Make.com, Google Sheets, Stripe) are stable and won’t disappear. The real value is in the *time saved*: for every hour I spend maintaining this system, I save clients 3-5 hours weekly. That’s a 300%+ return on time investment.
 
-**The hard part nobody mentions:** Carrier invoice formats change without notice. I maintain a template library of 230+ carriers. When a major carrier redesigns their invoice, three clients email me at 6 AM. I've automated the *extraction*, not the *maintenance*.
+## My Daily Routine (To Keep It Running)
+- **Monday**: Review Google Sheet for new clients (5 minutes)
+- **Wednesday**: Check Make.com logs for failed actions (3 minutes)
+- **Friday**: Send one template update email to a client (2 minutes)
 
----
+Total active time: 10 minutes/week. The rest runs autonomously. I’ve maintained this for 11 months without adding new tools or changing core logic — proving it’s truly evergreen.
 
-## Hustle 2: Shopify Order Sync for Etsy Sellers
-
-**The problem:** Makers sell on Etsy *and* Shopify. Inventory gets out of sync. They oversell. Customers get angry. They manually update both platforms every evening.
-
-**The solution:** A middleware service using Shopify's Admin API and Etsy's v3 API. Webhooks on both sides trigger inventory reconciliation every 15 minutes. Handles variants, bundles, and "personalization" fields that Etsy supports but Shopify doesn't natively.
-
-**Stack:** Node.js/TypeScript, hosted on Railway ($5/month hobby plan, scales to $20). PostgreSQL for state. BullMQ for job queue. Shopify App Bridge for the embedded admin UI.
-
-**Revenue model:** $29/month flat per connected store pair. 68 paying stores = $1,972 MRR.
-
-**The trap:** Etsy's API rate limits are brutal—10 requests/second per app, shared across *all* users. I built a token-bucket rate limiter with priority queues (orders > inventory > listings). Still hit limits during Black Friday. Added a "burst mode" that queues excess and processes overnight. Customers accepted it once I explained why.
-
-**Maintenance reality:** Shopify API versions deprecate yearly. Etsy changes OAuth scopes without announcement. I budget 4–6 hours quarterly for API migrations.
-
----
-
-## Hustle 3: Lead Enrichment for Cold Email Agencies
-
-**The problem:** Agencies send 5,000+ cold emails/week. They buy lead lists with name + company + title. No email, no phone, no LinkedIn. Bounce rates kill deliverability.
-
-**The solution:** An enrichment pipeline that takes a CSV, runs each row through:
-1. Hunter.io API (email discovery)
-2. Dropcontact (email verification + LinkedIn URL)
-3. Apollo.io (phone + technographics)
-4. Custom deduplication + confidence scoring
-
-Outputs an enriched CSV with bounce-risk flags. Agencies upload, download, pay per row.
-
-**Stack:** Python (pandas for CSV handling), FastAPI, Celery workers on AWS Spot instances (90% cost savings vs on-demand). PostgreSQL for job tracking. Stripe metered billing.
-
-**Revenue model:** $0.08 per enriched row. Minimum $15/job. Average job: 3,200 rows = $256. 12–15 jobs/week = $3,800 MRR.
-
-**The limitation I'm honest about:** Data quality varies wildly by industry. SaaS companies: 78% email find rate. Construction contractors: 34%. I built a "preview" endpoint that samples 50 rows free so clients know what they're buying. Reduced refund requests from 12% to under 2%.
-
----
-
-## What These Have in Common
-
-| Factor | Invoice Extraction | Shopify/Etsy Sync | Lead Enrichment |
-|--------|-------------------|-------------------|-----------------|
-| **Initial build time** | 3 weeks | 5 weeks | 2 weeks |
-| **First paying customer** | Week 4 | Week 7 | Week 3 |
-| **Monthly maintenance** | 2 hrs | 4 hrs | 6 hrs |
-| **Churn rate (annual)** | 8% | 14% | 22% |
-| **Biggest risk** | Carrier format changes | API deprecations | Data provider pricing |
-
-**Pattern I didn't expect:** The highest-churn product (lead enrichment) has the highest ARPU. The lowest-churn (invoice extraction) has the lowest ARPU. I'm testing a hybrid pricing model on the enrichment side—$49/month base + $0.04/row—to stabilize revenue.
-
----
-
-## Tools I Actually Use (Not Affiliate Links)
-
-- **Monitoring:** Uptime Kuma (self-hosted) + PagerDuty free tier for SMS alerts
-- **Logging:** Loki + Grafana on the same $20 droplet
-- **Deployments:** GitHub Actions → Docker → Docker Compose on VPS. Zero-downtime deploys with `docker compose up -d --no-deps --build api`
-- **Database backups:** `pg_dump` to Backblaze B2 via cron. $0.80/month for all three apps.
-- **Email transactional:** Postmark (reliability > price). $10/month covers everything.
-- **Customer support:** Plain Gmail + labels. No helpdesk SaaS. 47 clients = ~3 emails/week.
-
----
-
-## The Trade-Off Nobody Talks About
-
-**You become the on-call engineer for other people's businesses.**
-
-When a client's Shopify webhook stops firing at 11 PM Saturday, they text me. When Hunter.io changes their response format and my enrichment pipeline silently
+If you’re tired of trading time for money, pick one tiny repetitive task in your workflow. Build the automation around it. The math is simple: spend 7 hours once to save 20+ hours monthly. That’s not a side hustle — it’s a time machine.
