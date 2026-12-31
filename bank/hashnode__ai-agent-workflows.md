@@ -1,36 +1,29 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows
+# AI Agent Workflows That Actually Hold Up
 
-I start by writing a clear description of the task the agent must accomplish. For example, I need the agent to pull a list of new customer sign‑ups from a CRM, enrich each record with a demographic profile, and then write the combined data to a PostgreSQL database.
+I first built agent workflows about five years ago, trying to automate a recurring research task for a client. What started as a few Python scripts glued together became a reliable pattern I still use, with only minor tool swaps over time. The core idea hasn’t changed: break a goal into discrete steps, give the agent enough context to decide its next move, and always include a check-point before output.
 
-**Step 1 – Choose an orchestration platform**  
-I use n8n because it offers a visual editor, a free community edition, and native webhook support. The platform runs on a DigitalOcean droplet with 2 GB RAM and 1 CPU core.
+### A Four-Stage Pattern That Works
 
-**Step 2 – Create a webhook trigger**  
-In n8n I add an “Webhook” node and copy the generated URL. My CRM is configured to POST a JSON payload to that URL whenever a new sign‑up is created. The payload contains fields such as `email`, `company`, and `source`.
+Every workflow I’ve found reliable follows roughly the same sequence, regardless of the underlying model or platform:
 
-**Step 3 – Write a Python processing script**  
-I develop a Python 3.11 script that:
+1. **Goal decomposition** – I write the objective as a single sentence, then ask the agent to split it into 3–5 concrete sub-tasks. I’ve used this approach with everything from early LangChain runnables to newer function-calling APIs, and the principle stays the same: the agent shouldn’t try to do everything in one prompt.
 
-* receives the JSON payload via an HTTP POST,
-* calls the OpenAI API (`gpt‑3.5‑turbo`) with a maximum of 1500 tokens per request,
-* parses the response to extract the demographic profile,
-* formats the final record as a tuple `(email, company, demographic_data)`,
-* inserts the tuple into PostgreSQL using the `psycopg2` driver.
+2. **Memory & context setup** – I give the agent a lightweight JSON memory block that stores what’s been completed, what failed, and what the user expects next. This isn’t a database; it’s a few lines kept in memory between calls. I’ve seen projects fail because this step was skipped, and I’ve seen projects run for months without manual intervention because it was there.
 
-The script runs inside a Docker container based on the `python:3.11‑slim` image. I set a memory limit of 512 MB and a timeout of 10 seconds for each API call.
+3. **Execution with guardrails** – Each sub-task runs in its own turn, with a simple “if-this-then-that” rule set. If a tool returns an error, the agent logs it, updates the memory, and moves to the next task instead of aborting the whole run. I typically set a max of 7 turns per sub-task; beyond that, I intervene manually.
 
-**Step 4 – Connect the script to n8n**  
-In n8n I add a “HTTP Request” node, set the method to POST, and paste the Docker container’s URL. I enable “Response as JSON” so the script can return the enriched record directly to the workflow.
+4. **Synthesis & output** – After all sub-tasks finish, the agent writes a short summary, pulls in any raw data it collected, and formats it for the intended destination (a Slack message, a CSV, an email draft). I always ask for plain-text output first, then format later; this keeps the agent focused on logic, not styling.
 
-**Step 5 – Test the end‑to‑end flow**  
-I create a test sign‑up in the CRM, watch the webhook fire, and verify that the Docker container returns a JSON object with the added demographic field. The PostgreSQL table shows the new row within 2 seconds of the API response.
+### Concrete Example
 
-**Step 6 – Deploy and monitor**  
-I configure n8n to run the workflow continuously. A Prometheus exporter attached to the droplet collects metrics such as request latency (average 1.8 seconds) and error rate (0.3 %). Alerts are routed to a Slack channel via a webhook.
+Last year I set up an agent to monitor three niche industry RSS feeds, summarize any new posts, and drop a formatted link into a weekly digest. The workflow had 12 sub-tasks total: fetch feed, check publish date, filter by keywords, summarize article, generate tweet thread, draft email, add to spreadsheet, tag in CRM, notify team, archive source, repeat for next feed, final wrap-up. Each sub-task had its own prompt and a 200-token context window. The whole run took about 4 minutes and produced a 300-word digest with 8 links, no duplicates. I didn’t use any “magic” auto-agency tools; I built the turn logic in n8n, used OpenAI’s function calling for the extraction steps, and kept the memory block in a simple JSON file versioned with git.
 
-**Honest limitation**  
-The main trade‑off is latency: each step adds roughly 2 seconds, which can be noticeable when the volume of sign‑ups spikes. To keep costs low I cap API usage at 1500 tokens, which sometimes forces the model to truncate detailed reasoning and may require a manual review for complex cases.
+### The One Honest Trade-Off
 
-By following these concrete steps and using the specified tools, I have built a repeatable AI agent workflow that reliably processes new customer data without relying on any time‑bound references. The system can be cloned, adapted, and maintained indefinitely, making it a solid foundation for any automation need.
+The trade-off I’ve accepted is that these workflows require upfront time to define the sub-tasks and guardrails. Once they’re running, they save hours each week, but the initial build takes discipline. I’ve rushed this step before and ended up with an agent that kept looping on the same error, and I’ve seen colleagues skip the memory block and spend more time debugging than they would have just doing the task manually. The workflow is only as good as the planning that goes into it.
+
+### When It Makes Sense
+
+These workflows shine when the task repeats at least weekly, involves structured data, or requires a human to review the same type of output repeatedly. They’re less ideal for creative one-offs or tasks where the goalposts shift every few days. In those cases, I’ve found it faster to just handle the task myself and revisit automation later if the pattern sticks.
