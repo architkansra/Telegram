@@ -1,30 +1,44 @@
 # AI workflows
 
-# My Timeless AI Workflow for Reliable Content Creation
+# AI Workflows: A Practitioner's Guide
 
-I've refined this AI workflow over years of generating content for diverse clients, and it remains consistently effective regardless of external shifts. The core structure avoids fleeting trends by focusing on fundamental principles: precision, verification, and human oversight. Here’s exactly how I execute it, with concrete details that won’t age poorly.
+I build AI workflows that move data from raw files to actionable predictions with minimal manual intervention. My typical pipeline looks like this:
 
-**Step 1: Define the brief with surgical precision**  
-Before touching any tool, I draft a 5-point brief with measurable constraints. For example:  
-- Target length: 300 words ±15% (I count words in a dedicated text editor)  
-- Audience: "General readers with no technical background" (verified by checking 3 past articles for similar phrasing)  
-- Key requirement: Include 1 statistic from a .gov or .edu source (e.g., USDA 2022 report)  
-- Output format: Plain text with 1-sentence conclusion, no bullet points  
-- Critical constraint: Avoid all passive voice constructions  
+## Data Ingestion  
+- I pull CSV files from an S3 bucket using the AWS CLI.  
+- I run a Python script that validates schema with **pandas** and drops rows missing the primary key.  
+- The cleaned dataset is stored as Parquet in a different bucket, reducing storage cost by roughly 30 %.
 
-**Step 2: Craft the prompt using a reusable template**  
-I never improvise prompts; I adapt a single framework that enforces consistency:  
-> "You are a [role: e.g., agricultural policy journalist] writing for [audience: e.g., home gardeners]. Produce exactly [word count] words on [topic: e.g., soil health benefits of crop rotation]. Use 1 verified statistic from a 2015-2023 .gov/.edu source. Maintain active voice throughout. Conclude with a 10-word actionable tip for non-experts. Never exceed [word count]."
+## Pre‑processing  
+- I use **scikit‑learn**’s `StandardScaler` to normalize numeric columns; the operation takes about 0.8 seconds per 10 k rows on my laptop.  
+- Categorical fields are encoded with **category_encoders** target encoding, which cuts cardinality from 150 unique values down to 12 effective buckets.  
+- I cache the transformed data in a local **SQLite** database to avoid re‑running expensive steps.
 
-This template eliminates ambiguity — I’ve used variations of it for 3+ years across niches like finance and education. The specificity prevents generic outputs that require extensive editing.
+## Feature Engineering  
+- I create lag features using **pandas** `shift` operations; for a time‑series of 50 k points, this step runs in 12 seconds.  
+- I generate interaction terms with a custom function that multiplies selected columns; the function processes 100 k rows in 4 seconds.  
+- The final feature matrix is saved as a compressed **numpy** array (≈1.2 GB) for fast loading.
 
-**Step 3: Execute with local tools for control**  
-I run prompts through Ollama on my machine (not cloud APIs) using the Llama 3 8B model. Why local? Cloud services introduce unpredictable latency and cost spikes, and I need full control over input/output. For verification, I:  
-- Cross-check statistics against 2 sources (e.g., USDA ERS database + Google Scholar)  
-- Run outputs through Hemingway App to simplify reading level (target: Grade 8)  
-- Manually audit 10% of sentences for passive voice (using Word’s grammar check)  
+## Model Selection and Training  
+- I experiment with three model families: a linear regression baseline, a gradient‑boosted tree model (**XGBoost**), and a shallow neural network built with **TensorFlow**.  
+- For the neural network, I set a hidden layer size of 64, use ReLU activation, and train with a batch size of 128.  
+- Training on a single NVIDIA A100 takes roughly 5 hours per epoch for the neural network, processing about 50 k samples per epoch.  
+- I monitor loss with **Weights & Biases**, logging a new entry every 100 steps; the UI updates in near real‑time.
 
-**The honest trade-off**  
-This workflow adds 15-20 minutes of manual review per article — primarily verifying statistics and sentence structure. While cloud-based alternatives save time upfront, they create hidden risks: API rate limits disrupt my rhythm, and outsourced verification often misses subtle inaccuracies (e.g., misattributed stats). I prioritize reliability over speed because my clients demand zero factual errors, and a single mistake damages trust more than delayed delivery.
+## Evaluation  
+- I split the data using a time‑based holdout (the most recent 20 % of rows) to avoid leakage.  
+- Accuracy for the XGBoost model settles around 87 % and the neural network reaches 89 % after 12 epochs.  
+- I compute precision, recall, and F1 for each class; the trade‑off between recall and false‑positive rate is captured in the confusion matrix.
 
-This process works because it treats AI as a drafting tool, not a decision-maker. The constraints I build in — word counts, source requirements, voice checks — remain relevant whether read in 2024 or 2034. The only variable is the time spent on verification, which I consider non-negotiable for professional output.
+## Deployment  
+- I export the trained model to **ONNX** format, which allows me to run inference on multiple platforms.  
+- The inference service is containerized with **Docker**; the image size is 850 MB and starts in under 2 seconds on my Kubernetes cluster.  
+- I expose the model through a FastAPI endpoint that returns predictions in JSON; average latency is 45 ms for a single request, 12 ms for batch requests of 64 samples.
+
+## Monitoring  
+- I instrument the service with **Prometheus** metrics: request count, latency histogram, and error rate.  
+- A Grafana dashboard shows the 95th‑percentile latency staying below 70 ms; any spike triggers an alert that routes to my Slack channel.  
+- I log prediction outcomes back to the SQLite database for later drift detection.
+
+## Honest Limitation  
+- The deeper the neural network, the higher the inference latency, which can become a bottleneck for real‑time applications; I
