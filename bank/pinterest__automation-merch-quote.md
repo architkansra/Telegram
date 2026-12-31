@@ -1,48 +1,45 @@
 # Automation merch quote
 
-# Automation Merch Quote
+## Crafting a Timeless Automation Merch Quote
 
-I design print‑on‑demand merch quotes that can be built entirely with automated tools while still feeling handcrafted. Below is the exact workflow I follow, with the numbers and tools that keep the process repeatable.
+I spend my days designing Pinterest pins for an automated online‑earning system, and the merch quote is the visual hook that turns a scroll into a click. Below is the exact workflow I follow, with the tools, dimensions, and steps that keep the design consistent and ready for any future release.
 
-## 1. Pick the product and canvas size  
-I start with a standard unisex T‑shirt. The printable area is 12 × 16 inches. I set the canvas to 3000 × 4000 px at 300 dpi, which gives a high‑resolution file that scales without pixelation.
+### 1. Pick a Quote that Resonates  
+Choose a short, punchy line that speaks to the audience’s desire for efficiency.  
+- Example: *“Automation is the silent partner that scales your effort.”*  
+- Keep the text under 12 words so it fits cleanly on a square canvas.
 
-## 2. Define the quote length  
-I keep the text under 25 characters to ensure readability on small items. For example: “Automate Your Income”. Counting spaces, this phrase is 21 characters, well within the limit.
+### 2. Set Up the Canvas  
+- **Tool:** Canva (free version) or Adobe Photoshop.  
+- **Size:** 1080 × 1080 px (standard Pinterest pin).  
+- **Resolution:** 300 dpi for crisp printing if the pin is later used on merch.  
+- **Background:** Solid #2C3E50 (deep slate blue) or a subtle gradient from #2C3E50 to #34495E.
 
-## 3. Choose typography  
-I use **Montserrat Bold** for impact. The font size is 180 pt for the T‑shirt canvas, which translates to roughly 1.5 inches high on the final print. I set line height to 1.2 × font size to give the text breathing room.
+### 3. Choose Fonts and Colors  
+- **Main Quote Font:** Montserrat Bold, 60 pt, color #ECF0F1 (off‑white).  
+- **Tagline Font:** Montserrat Regular, 30 pt, color #BDC3C7 (light gray).  
+- **Alignment:** Center both horizontally and vertically.
 
-## 4. Set color palette  
-The design uses three colors:  
-- Text: #FFFFFF (pure white)  
-- Background shape: #0A0A0A (deep charcoal)  
-- Accent underline: #FF6F61 (coral)  
+### 4. Add Visual Elements  
+- **Logo Placement:** Insert a 150 × 150 px transparent PNG logo at the bottom right corner.  
+- **Icon Accent (optional):** A small line‑icon of a gear or robot (10 px stroke) placed left of the quote, colored #ECF0F1 to match the text.
 
-I lock these hex codes in the design file to avoid variation.
+### 5. Build the Layout – Step‑by‑Step  
+1. Open a new 1080 × 1080 px design in Canva.  
+2. Apply the background color (#2C3E50).  
+3. Add a text box, type the quote, set font to Montserrat Bold, size 60 pt, color #ECF0F1, line spacing 1.2, and center it.  
+4. Add a second text box for the tagline, set font to Montserrat Regular, size 30 pt, color #BDC3C7, and center it below the quote.  
+5. Upload the logo PNG, resize to 150 × 150 px, and position it at the bottom right with a 20 px margin.  
+6. If using an icon, upload a vector, set its stroke to 10 px, color #ECF0F1, and align it left of the quote.  
+7. Review the contrast: the off‑white text should stand out clearly against the slate background.
 
-## 5. Layout with guides  
-I add four margin guides: 0.5 inches on all sides. The text is centered both horizontally and vertically using the canvas guides. I also place a 0.25‑inch safety zone inside the margin to keep critical elements from being trimmed.
+### 6. Export for Use  
+- **File Type:** PNG with transparent background (if the logo is separate) or a flattened PNG for direct upload.  
+- **Settings:** Export at 2x scale (2160 × 2160 px) to ensure high‑resolution display on merch prints.  
 
-## 6. Export settings  
-I export the final artwork as a PNG with a transparent background. The file size stays under 4 MB (typically 2.8 MB) while preserving 300 dpi quality. This ensures fast upload to POD platforms without sacrificing print fidelity.
-
-## 7. Upload and automate pricing  
-Using the POD platform’s API, I script a POST request that includes:  
-- Image URL (the PNG I just uploaded)  
-- Base cost: $12.00 per shirt  
-- Desired profit margin: 40 %  
-
-The calculation is:  
-`price = base_cost / (1 - margin)` → `price = 12 / 0.6 = $20.00`.  
-I round to the nearest dollar, resulting in a $21 listing price.
-
-## 8. Test the final product  
-I place a sample order, wait for delivery, and inspect the print. The white text pops against the charcoal background, and the coral underline remains crisp. The only shortcoming I notice is that the automated template lacks the slight texture of hand‑drawn lettering, so I sometimes add a subtle grain overlay in Photoshop to mimic that feel.
-
-## 9. One honest limitation  
-The main trade‑off is speed versus uniqueness. Automated templates let me produce dozens of designs in minutes, but they can feel generic. To counteract this, I allocate 10‑15 minutes per design to tweak kerning or add a hand‑styled flourish, which restores a personal touch without breaking the automation workflow.
+### 7. One Honest Limitation  
+The main trade‑off is speed versus polish. Generating the 2x PNG takes roughly 30 seconds longer in Photoshop than using Canva’s default export, which can slow down a rapid batch‑creation workflow. I balance this by preparing the base template once, then swapping only the quote text for each new pin, keeping the overall turnaround time efficient while preserving visual quality.
 
 ---
 
-By following these concrete steps — exact canvas dimensions, character limits, font specifications, color codes, margin guides, export parameters, API pricing logic, and a quick quality check — I create a reusable “Automation Merch Quote” that works whether it’s viewed today or months from now.
+By following these concrete steps—choosing a concise quote, setting a 1080 × 1080 px canvas, using Montserrat fonts with specific colors, and exporting a 2
