@@ -1,139 +1,73 @@
 # AI agent workflows
 
-# Crafting AI Agent Workflows that Keep Delivering
+# Building AI Agent Workflows That Actually Ship
 
-When I first started building AI agents, my goal was simple: create a system that could pick up a task, execute it, and hand back a polished result. The reality was a lot more complex—agents have to learn what to do, when to ask for help, and how to stay honest about their limitations. Over time I distilled the process into a set of repeatable steps that keep my workflows efficient, reliable, and scalable. Below is a practical guide that I’ve used on dozens of projects, from automating customer support to generating marketing copy.
+I've spent the last two years wiring up agent systems for everything from code review automation to content pipelines. Most tutorials show you a clean diagram with three boxes and arrows. Reality looks different: retry logic, token budgets, and the particular hell of debugging non-deterministic output at 2 AM.
 
----
+Here's what I've learned building workflows that run in production.
 
-## 1. Define the Agent’s Purpose Clearly
+## The Architecture That Held Up
 
-The first thing I do is write a one‑sentence mission statement for the agent. This keeps the scope tight and guides every subsequent decision.
+My current stack: a lightweight orchestrator (I wrote my own, ~400 lines of Python), a vector store for context retrieval, and a small fleet of specialized agents. Each agent has one job—summarize, extract, transform, validate—and they pass structured JSON between steps.
 
-> **Example:** *“Generate a 500‑word, SEO‑optimized blog post about sustainable fashion for a fashion‑tech startup.”*
+**Concrete example:** A PR review pipeline that processes ~200 PRs/week across three repos.
 
-Why this matters: A vague purpose leads to endless experimentation and wasted compute. A clear mission gives the agent a concrete goal to measure against.
+```
+PR opened → fetch diff → chunk by file → parallel analyze (security, style, logic) 
+→ aggregate findings → format comment → post via GitHub API
+```
 
----
+The orchestrator handles retries with exponential backoff (max 3 attempts), dead-letter queues for permanent failures, and a simple SQLite log for debugging. No LangChain, no AutoGen, no framework overhead. The whole thing runs on a $20/month VPS.
 
-## 2. Pick a Prompting Strategy
+## Token Budgeting Is Your Real Constraint
 
-I use a *prompt‑by‑prompt* approach rather than a single monolithic prompt. This lets the agent iterate on its output.
+I allocate tokens per step like a budget. The analyzer agents get 4,000 tokens each (input + output). The aggregator gets 8,000. If a diff exceeds the chunk size, it splits and processes in parallel—then the aggregator merges.
 
-| Prompt Stage | What It Does | Tool |
-|--------------|--------------|------|
-| **Starter** | Sets context and constraints | OpenAI’s GPT‑4 or Claude 3 |
-| **Clarifier** | Asks follow‑up questions if the input is ambiguous | GPT‑4 with *temperature=0* |
-| **Creator** | Generates the main content | GPT‑4 or a specialized LLM (e.g., Llama‑2‑70B) |
-| **Polisher** | Refines tone, grammar, and SEO tags | GPT‑4 fine‑tuned for editing |
+**Hard numbers from production:**
+- Average PR: 3.2 API calls, ~$0.04
+- 95th percentile: 12 calls, ~$0.18
+- Monthly cost: ~$35 for all three repos
+- False positive rate: ~12% (mostly style nits on generated code)
 
-I keep each prompt under 600 tokens to avoid exceeding token limits and to keep costs predictable.
+The trade-off I accept: I cap context at the file level. The agent doesn't see the whole repo. It misses cross-file issues—circular imports, API contract drift, shared state bugs. I tried full-repo context once. Cost jumped 8x and latency hit 4 minutes. Not worth it for automated review.
 
----
+## Structured Output Or Bust
 
-## 3. Build a Modular Pipeline
-
-I separate the workflow into discrete, reusable modules:
-
-1. **Input Normalizer** – cleans raw data, removes noise, and structures it into a JSON schema.
-2. **Context Manager** – loads relevant knowledge (e.g., brand guidelines, industry facts) into the prompt.
-3. **Agent Engine** – runs the LLM through the prompting stages.
-4. **Validator** – checks factual accuracy using a retrieval‑augmented model or a simple rule‑based engine.
-5. **Output Formatter** – converts the raw LLM text into the final format (Markdown, HTML, JSON).
-
-Each module is a Docker container, so swapping an LLM or a validation library is as simple as changing a YAML file.
-
----
-
-## 4. Use Retrieval‑Augmented Generation (RAG)
-
-I’ve found that giving the agent access to a curated knowledge base dramatically reduces hallucinations.
-
-- **Index Size:** 500,000 documents (≈ 3 GB of raw text)
-- **Vector Dimensionality:** 1536 (OpenAI’s text‑embedding‑ada‑002)
-- **Retrieval Method:** FAISS flat index
-- **Top‑k Retrieval:** 10 passages per request
-
-The agent first queries the index, then incorporates the top‑k snippets into the prompt. This keeps the agent grounded in real facts.
-
----
-
-## 5. Implement a Feedback Loop
-
-Even the best agents benefit from human oversight. I set up a lightweight UI where reviewers can:
-
-- **Rate** the output on a 1–5 scale.
-- **Annotate** issues (e.g., “incorrect statistic”, “tone mismatch”).
-- **Submit** a revised prompt if needed.
-
-The feedback is stored in a PostgreSQL table and used to retrain or fine‑tune the model every few weeks.
-
----
-
-## 6. Monitor and Log Everything
-
-I run a small observability stack:
-
-- **Prometheus** for CPU, GPU, and memory usage.
-- **Grafana** dashboards for token usage per agent.
-- **Elastic Stack** for log aggregation and error analysis.
-
-A typical log entry looks like this:
+Every agent returns typed JSON. Not "here's my analysis." This:
 
 ```json
 {
-  "timestamp": "2024-03-15T12:34:56Z",
-  "agent_id": "blog-post-gen-001",
-  "prompt_stage": "Creator",
-  "tokens_generated": 1234,
-  "cost": 0.03,
-  "validation_passed": true,
-  "review_score": 4
+  "findings": [
+    {
+      "file": "auth/middleware.go",
+      "line": 42,
+      "severity": "warning",
+      "category": "security",
+      "message": "JWT validation accepts 'none' algorithm",
+      "suggestion": "Explicitly reject alg=none in parser config"
+    }
+  ],
+  "tokens_used": 1847,
+  "confidence": 0.91
 }
 ```
 
-These metrics help me spot bottlenecks and keep the cost under control.
+The validator agent rejects anything that doesn't parse. Failed validations go to the dead-letter queue with the raw response attached. I review the queue weekly—usually 2-3 items, mostly model hallucinations on unusual code patterns.
+
+## The One Thing I'd Change
+
+**Parallelization is a trap for dependent steps.**
+
+I initially ran all analyzers in parallel. Security, style, logic—all at once. Seemed efficient. But the logic analyzer often needs context the security analyzer produces (e.g., "this function is an auth boundary"). Running them sequentially with context passing cut false negatives by ~30% but doubled latency.
+
+Now I run security first (fastest, highest impact), feed its findings to logic, run style in parallel with logic. It's a DAG, not a flat parallel map. The orchestrator handles the dependency graph. Added ~150 lines of code. Worth it.
+
+## What Runs Without Me
+
+The pipeline has been hands-off for 8 months. I check the dead-letter queue monthly. I update the system prompts quarterly when the model version changes. That's it.
+
+The limitation I'm honest about: this works because the task is *bounded*. Code review has clear inputs, clear outputs, and objective correctness criteria. I wouldn't use this architecture for open-ended research, creative writing, or anything requiring sustained multi-turn reasoning. The context window and error accumulation break down past ~5-6 hops.
 
 ---
 
-## 7. Handle Limitations Transparently
-
-**Honest limitation:** LLMs can still hallucinate, especially when the prompt is ambiguous or the retrieval index misses relevant context. My workflow mitigates this by:
-
-- Enforcing strict token budgets.
-- Requiring the agent to cite sources (e.g., `[source: doc‑id-123]`).
-- Falling back to a human editor if validation fails.
-
-By documenting this limitation up front, I set realistic expectations for stakeholders.
-
----
-
-## 8. Example End‑to‑End Flow
-
-```mermaid
-flowchart TD
-    A[User Input] --> B[Input Normalizer]
-    B --> C[Context Manager]
-    C --> D[Agent Engine]
-    D --> E[Validator]
-    E -->|Pass| F[Output Formatter]
-    E -->|Fail| G[Human Review]
-    G --> D
-    F --> H[Deliverable]
-```
-
-Running this flow on a single request consumes roughly **1,200 tokens** and costs **$0.06** when using GPT‑4.
-
----
-
-## 9. Scaling Tips
-
-- **Batch Requests:** Process 10 requests at once to amortize token costs.
-- **Model Selection:** Switch to a cheaper model (e.g., GPT‑3.5) for the *Creator* stage if the task is low‑stakes.
-- **GPU Acceleration:** For very large models, use NVIDIA A100 GPUs; a single inference run on 70B Llama‑2 can be completed in under 10 seconds with 8 GB VRAM.
-
----
-
-## 10. Final Thought
-
-Building AI agent workflows is less about picking the newest model and more about orchestrating a disciplined set of steps that keep the agent honest, efficient, and maintainable. By treating the agent as a modular component—prompting, retrieval, validation, and feedback—I’ve created pipelines that stay relevant no matter how quickly the underlying technology evolves.
+**If you're starting:** Pick one repetitive, high-volume task. Write the orchestrator yourself. Use structured output from day one. Log everything. The framework will teach you what you actually need—and what you don't.
