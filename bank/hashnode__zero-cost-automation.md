@@ -1,100 +1,95 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Running Production Workloads Without a Server Bill
+# Building Automation That Costs Nothing But Time
 
-I've been running a handful of production automations for three years without paying a cent for compute. Not "free tier" that expires. Not "credits" that run out. Actually zero dollars, indefinitely.
+I've spent the last three years replacing manual work with scripts, workflows, and scheduled jobs. The surprising part: almost all of it runs on free tiers. Here's what actually works, what breaks, and the real trade-offs nobody mentions in the "automate everything" posts.
 
-Here's the stack and the specific patterns that make it work.
+## The Stack That Costs $0
 
-## The Core Insight
+**Compute:** GitHub Actions (2,000 minutes/month free on private repos), GitLab CI (400 minutes/month), or a always-free Oracle Cloud ARM instance (4 Ampere cores, 24 GB RAM). I run my heavier workloads on the Oracle box—PostgreSQL, Redis, a few Go services—and the light stuff on GitHub Actions.
 
-Most automation doesn't need a server. It needs a trigger, a runtime, and somewhere to store state. GitHub Actions gives you all three: 2,000 free minutes/month on private repos, 10,000 on public. Cron scheduling built in. Artifact storage for logs and small data. Secrets management for API keys.
+**Storage:** Cloudflare R2 (10 GB free, no egress fees), Supabase (500 MB Postgres + 1 GB file storage), or SQLite on that Oracle instance. R2 + Workers handles my static asset pipeline: images get uploaded, transformed via Workers, served from the edge.
 
-The catch: 6-hour max runtime per job, no persistent filesystem between runs, and you're sharing runners with everyone else.
+**Scheduling:** GitHub Actions `on: schedule` (cron syntax), or `systemd` timers on the VPS. The Actions approach means zero infrastructure to maintain, but you're limited to the runner environment. The VPS approach gives you full control but you own the uptime.
 
-## What I Actually Run
+**Monitoring:** Uptime Kuma (self-hosted on the VPS) for HTTP checks, plus a simple `curl | grep` pattern in Actions that posts to a Discord webhook on failure. No PagerDuty, no Datadog bills.
 
-**Daily database backups** — A PostgreSQL dump compressed to ~40MB, uploaded to a private Gist via the GitHub API. Runs at 3 AM UTC. Cost: zero. The Gist API has no storage limit for authenticated users.
+**Secrets:** GitHub Encrypted Secrets (org or repo level), or `sops` + `age` encryption committed to the repo. I use `sops` for the VPS—decrypt at deploy time, nothing plaintext in git.
 
-**RSS-to-newsletter pipeline** — Fetches 12 feeds every 4 hours, deduplicates against a JSON file stored as a repo artifact, renders a template, sends via SendGrid's free tier (100 emails/day). The deduplication file persists via `actions/upload-artifact` / `download-artifact` between runs.
+## A Real Pipeline: Newsletter → Notion → Static Site
 
-**SSL certificate monitoring** — Checks 47 domains daily via `openssl s_client`, parses expiry dates, creates GitHub Issues for anything under 30 days. Uses a scheduled workflow with a matrix strategy to parallelize across 5 runners.
+Every Monday I pull the latest issue from my newsletter provider's API, transform the HTML to Markdown, push to Notion for editing, then publish to a Cloudflare Pages site. Zero monthly cost.
 
-**Dependency update PRs** — `dependabot.yml` handles npm, GitHub Actions, and Docker base images. Merges automatically when CI passes. Zero maintenance after initial config.
-
-## The Patterns That Matter
-
-### Persist State in the Repo, Not the Runner
-
+**Step 1: Fetch** (GitHub Action, runs 06:00 UTC Monday)
 ```yaml
-- name: Download previous state
-  uses: actions/download-artifact@v4
-  with:
-    name: state
-    path: ./state
-  continue-on-error: true
-
-- name: Run automation
+- name: Fetch latest issue
   run: |
-    python main.py --state-file ./state/seen.json
-
-- name: Upload updated state
-  uses: actions/upload-artifact@v4
-  with:
-    name: state
-    path: ./state/seen.json
-    retention-days: 30
+    curl -s -H "Authorization: Bearer ${{ secrets.NEWSLETTER_API_KEY }}" \
+      "https://api.provider.com/v1/issues?status=published&limit=1" \
+      | jq -r '.data[0] | {id, title, html_body, published_at}' \
+      > issue.json
 ```
 
-The `continue-on-error: true` handles the first run when no artifact exists. Retention keeps storage bounded.
+**Step 2: Transform** (Node script, 47 lines)
+- Strips tracking pixels, rewrites relative image URLs to absolute
+- Converts HTML → Markdown with `turndown` + custom rules for code blocks
+- Extracts the hero image, downloads to R2 via `wrangler put`
+- Outputs front-matter + body to `content/posts/{slug}.md`
 
-### Use Gists as a Free Key-Value Store
-
-```bash
-# Write
-gh gist edit "$GIST_ID" --filename "data.json" < output.json
-
-# Read
-gh gist view "$GIST_ID" --raw --filename "data.json"
+**Step 3: Push to Notion** (same Action)
+```javascript
+const notion = new Client({ auth: process.env.NOTION_TOKEN })
+await notion.pages.create({
+  parent: { database_id: process.env.NOTION_DB_ID },
+  properties: { Title: { title: [{ text: { content: title } }] } },
+  children: markdownToBlocks(body)  // custom mapper
+})
 ```
 
-Requires a `GITHUB_TOKEN` with `gist` scope. No database, no Redis, no S3. Works for anything under ~10MB.
+**Step 4: Publish** (separate Action, triggered by Notion webhook via Cloudflare Worker)
+- Pulls page content from Notion
+- Commits to `main` → Cloudflare Pages builds and deploys
 
-### Chain Workflows for Long-Running Work
+Total runtime: ~3 minutes. GitHub Actions cost: ~0.5 minutes per run. Monthly: ~2 minutes. Free tier: 2,000 minutes. I'll never hit the limit.
 
-The 6-hour limit is real. For a 14-hour video transcribe job, I split it:
+## The Pattern I Reuse: "Pull → Transform → Push"
 
-1. Workflow A: Downloads source, splits into 15-minute chunks, uploads each as artifact, triggers Workflow B via `repository_dispatch` with chunk metadata
-2. Workflow B (matrix): Processes one chunk, uploads result
-3. Workflow C: Triggered when all B jobs complete, stitches results, uploads final artifact
+Every automation I build follows this shape. The transform step is where the complexity lives—everything else is plumbing.
 
-The orchestration adds complexity but stays within free limits.
+| Stage | Tools | Failure Mode |
+|-------|-------|--------------|
+| Pull | `curl`, `gh api`, provider SDKs | Rate limits, schema changes |
+| Transform | Node/Go/Python, `jq`, `pandoc`, `turndown` | Silent data corruption |
+| Push | Git, REST APIs, `rclone`, `wrangler` | Auth expiry, quota exhaustion |
 
-### Secrets Rotation Without Manual Work
+I wrap each stage in a retry-with-backoff (3 attempts, exponential, max 30s). The transform stage gets a JSON Schema validation step—if the output doesn't match, the run fails loud.
 
-Store API keys in GitHub Secrets. Rotate them via a quarterly scheduled workflow that:
-1. Generates new key via provider API
-2. Updates the secret via `gh secret set`
-3. Revokes old key
-4. Posts summary to a private issue
+## What Breaks (And How I Fixed It)
 
-One-time setup. Runs forever.
+**1. GitHub Actions runner changes.** A Node version upgrade broke `turndown`'s handling of nested lists. Fix: pin Node version in the workflow (`actions/setup-node@v4` with `node-version: '20'`), add a regression test that runs on every PR.
+
+**2. Notion API rate limits.** 3 requests/second isn't much when you're pushing 50 blocks. Fix: batch blocks into `append` calls of 100, add `await sleep(350)` between batches. The whole push now takes 12 seconds instead of failing.
+
+**3. R2 eventual consistency.** `wrangler put` returns success but the object isn't immediately readable via public URL. Fix: poll `HEAD` on the public URL with 500ms intervals, max 10 seconds, before proceeding.
+
+**4. Secrets rotation.** Provider API keys expire annually. Fix: a quarterly scheduled Action that validates each secret against its provider's "whoami" endpoint, posts to Discord if any fail. Caught two expirations before they caused outages.
 
 ## The Honest Limitation
 
-**Cold starts and queue times are unpredictable.** A scheduled 3 AM job might start at 3:00, or 3:12, or 3:45 if GitHub's runner pool is saturated. I've seen 20-minute delays during high-traffic events (major framework releases, security incidents).
+**You become the on-call engineer.** When the Oracle instance kernel panics (happened twice in 18 months), or Cloudflare Workers hits a 50ms CPU limit on image transform, or GitHub Actions has a platform incident—you're debugging it. No support ticket, no SLA. The "free" tier means you own the reliability.
 
-For anything latency-sensitive — webhook responders, real-time alerts, user-facing callbacks — this architecture fails. I keep a $5/month VPS for exactly those two workloads. The other 47 automations stay free.
+I mitigate this by:
+- Keeping every pipeline idempotent and re-runnable
+- Storing raw API responses (dated folders in R2) so I can reprocess
+- Documenting the "run manually" steps in each repo's `RUNBOOK.md`
+- Accepting that some things will be down for hours occasionally
 
-## What's Not Worth It
+If your automation failing for 4 hours costs you money or reputation, pay for managed infrastructure. The free tier is for side projects, learning, and internal tools where downtime is annoying but not expensive.
 
-- **Long-running daemons** (Discord bots, Telegram listeners) — use a VPS or Fly.io's free allowance
-- **Heavy compute** (video encoding, ML inference) — minutes burn too fast
-- **Persistent connections** (WebSockets, database connection pools) — runners are ephemeral
-- **Team workflows requiring approval gates** — GitHub Environments work but eat minutes fast
+## What I'd Build Next
 
-## Start Small
+A self-hosted n8n instance on that Oracle ARM box. It would replace the custom GitHub Actions workflows with a visual editor, webhook endpoints, and built-in retry logic. The trade-off: I'd own the updates, backups, and scaling. For now, the Actions + scripts approach keeps the cognitive load low—I can read the entire system in 15 minutes.
 
-Pick one cron job you currently run on a paid server. Move it to a scheduled workflow. Use the artifact pattern for state. Watch the Actions tab for two weeks. If it's reliable, move the next one.
+---
 
-The 2,000 minutes/month covers a surprising amount. My 47 automations average 1,200 minutes total. Headroom matters.
+**Start small.** Pick one repetitive task. Write a script that runs
