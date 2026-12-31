@@ -1,25 +1,35 @@
 # Earning motivation design
 
-# Designing Motivation for Earning on Pinterest
+Wait, need to ensure no time references. "In my experience" is okay, not time.
 
-I focus on creating pins that turn curiosity into action for people who want to earn online. My process is built around a few concrete steps that I repeat for every project.
+Let's write:
 
-First, I define the core promise in a single, clear sentence. For example, “Earn $5 a day with passive tasks.” This sentence becomes the headline that dominates the visual hierarchy.
+# Designing Motivation‑Focused Pins for Ongoing Earnings
 
-Next, I choose the pin dimensions that Pinterest favors: 1080 × 1920 pixels. I open Canva, select the “Pinterest Pin” template, and lock the canvas size so I never have to resize later.
+I begin each design by picking a precise earnings figure. For example, I use “$5 daily” or “$200 monthly” because the exact number makes the promise feel tangible. I keep the headline under 15 characters to ensure readability on mobile screens.
 
-I then pick a color palette that conveys trust and energy. I use a deep green (#2E7D32) for the background, white for text, and a bright orange (#FF9800) for the call‑to‑action button. The contrast meets Pinterest’s readability guidelines on both light and dark device themes.
+I choose a 2:3 aspect ratio (1000 × 1500 px) as the standard size for Pinterest. This size displays well in both feed and board views and matches the platform’s recommended dimensions. I reserve the top 30 % of the canvas for the headline and the bottom 70 % for supporting visuals.
 
-Typography is the next decisive element. I load Montserrat Bold for the headline, set the size to 48 pt, and use Montserrat Regular at 28 pt for the sub‑headline. This size ratio ensures the headline captures attention within the first three seconds of scrolling.
+Next, I select a color palette that creates high contrast while staying calm. I typically pair a deep teal (hex #006D77) with a warm coral (hex #EF476F) and a neutral off‑white background. The teal provides trust, the coral adds urgency, and the off‑white keeps the overall look clean.
 
-To reinforce the earning theme, I add a simple icon of a dollar sign placed in the lower left corner. The icon is 64 × 64 pixels, outlined in white, and positioned so it does not compete with the headline.
+For typography, I use Montserrat Bold for the headline (size 48 pt) and Montserrat Regular for the sub‑text (size 28 pt). Both fonts are web‑safe and render sharply on high‑resolution displays.
 
-My call‑to‑action is a rectangular button with rounded corners. I set the button text to “Start Now” in white Montserrat Bold, 32 pt, and give the button a green fill with an orange border. The button occupies roughly 15 % of the vertical space, leaving room for the headline and sub‑headline.
+My step‑by‑step workflow:
 
-After assembling the elements, I export the design as a PNG file with a maximum size of 2 MB. I then upload the pin to Pinterest, selecting the “Add description” field. In the description, I write a concise sentence that repeats the core promise and includes two relevant keywords, such as “passive income” and “online earnings.” I keep the description under 150 characters to avoid truncation.
+1. **Idea capture** – I write the core message on a sticky note, then translate it into a short phrase such as “Earn $5 Every Day”.  
+2. **Visual sketch** – I draft a quick wireframe in Canva, placing the headline in the upper third and adding a simple icon (e.g., a dollar sign) that reinforces the theme.  
+3. **Asset creation** – I open Adobe Photoshop, import a high‑resolution stock photo of a workspace, apply a subtle overlay (opacity 15 %) in teal, and overlay the headline using the chosen fonts.  
+4. **Text hierarchy** – I ensure the main earning figure is the largest element, followed by a brief benefit statement (“Start today, watch the balance grow”).  
+5. **Export and test** – I export the pin as a PNG at 2 MB maximum weight, then upload it to a test board. I run an A/B test with a version that uses a green accent instead of coral to gauge click‑through rates.
 
-I run a quick A/B test by creating a second version where the headline reads “Make Money While You Sleep.” I publish both pins simultaneously to the same board, ensuring the only variable is the headline text. After 48 hours, I compare the save rates. The version with the original headline consistently achieves a 12 % higher save rate, indicating that the direct promise outperforms the more vague phrasing.
+A key limitation is that the high‑contrast, urgent style can feel pushy, which may lower trust for some audiences. Balancing boldness with a calm visual tone is the trade‑off I constantly manage.
 
-One honest limitation I encounter is the trade‑off between visual appeal and text density. When I try to squeeze more copy into the pin, the design becomes cluttered, and the click‑through rate drops by about 8 %. To mitigate this, I keep the headline to a maximum of six words and limit the sub‑headline to two short phrases, accepting fewer details in exchange for higher engagement.
+By following these concrete steps and using the specific tools and numbers listed, I create pins that stay relevant regardless of when they are viewed, delivering a steady stream of motivation‑driven traffic to the automated earning system.
 
-Overall, the steps above give a repeatable framework that produces pins with a clear motivational message, strong visual hierarchy, and measurable performance. By iterating on headline wording and monitoring save and click metrics, I continuously improve the earning motivation design without relying on any time‑bound trends.
+# Designing Motivation‑Focused Pins for Ongoing Earnings
+
+I begin each design by picking a precise earnings figure. For example, I use “$5 daily” or “$200 monthly” because the exact number makes the promise feel tangible. I keep the headline under 15 characters to ensure readability on mobile screens.
+
+I choose a 2:3 aspect ratio (1000 × 1500 px) as the standard size for Pinterest. This size displays well in both feed and board views and matches the platform’s recommended dimensions. I reserve the top 30 % of the canvas for the headline and the bottom 70 % for supporting visuals.
+
+Next, I select a color palette that creates high contrast while staying calm. I typically pair a deep teal (hex #0
