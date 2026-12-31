@@ -1,63 +1,51 @@
 # Developer productivity with AI
 
-# Stop Chasing Hype: How I Actually Use AI to Code Faster (Without Losing My Mind)
+# How I Actually Use AI to Code Faster (Without Losing My Mind)
 
-I used to think AI coding assistants were magic wands. I’d paste a prompt, hit enter, and expect a production-ready microservice to materialize. It didn’t work. Not because the AI was bad, but because I was using it wrong. I was treating it like a junior developer who needed hand-holding, rather than a senior engineer who just needed clear context.
+I used to think AI coding assistants were just fancy autocomplete. I was wrong. They are now full-fledged pair programmers that can handle the boring parts of development while I focus on architecture and logic. But if you just let them write everything, you end up with code you don’t understand. Here is exactly how I integrate AI into my workflow to boost productivity, along with the one trap I fell into early on.
 
-Here is the exact workflow I use to double my coding speed, the specific tools I rely on, and the one major trade-off I had to accept to make it work.
+### 1. The "Boilerplate Batcher" Strategy
 
-## The Core Philosophy: Context is King
+The biggest time-sink in any project is setting up the foundation. Whether it’s a new React component, a FastAPI endpoint, or a Docker configuration, the syntax is always the same.
 
-The biggest mistake developers make is asking AI to "write a function." That’s too vague. AI needs constraints. It needs to know the library, the expected input/output types, and the edge cases.
+**My Workflow:**
+1.  I describe the goal in plain English to the AI.
+2.  I ask it to generate the skeleton code with placeholder logic.
+3.  I review the structure, not just the syntax.
+4.  I fill in the business logic.
 
-My process starts with **context setting**. Before I ask for code, I paste the relevant interface definitions, type signatures, or even a snippet of the existing codebase into the chat. I don’t dump the whole repository; I dump the *relevant* parts. This reduces hallucinations and ensures the generated code fits into my existing architecture.
+**Concrete Example:**
+Instead of typing out a `try-catch` block for every database call, I prompt: *"Create a Python function that fetches user data by ID, handles a 404 error, and logs the exception using the standard `logging` module."*
 
-## The Toolkit: What I Actually Use
+The AI gives me the structure. I just need to ensure the database connection logic matches my specific ORM (I use SQLAlchemy). This saves me about 15–20 minutes per function. Over a week, that’s hours.
 
-I don’t use every AI tool out there. I stick to a small, integrated stack that minimizes friction.
+### 2. Debugging with Context, Not Just Error Messages
 
-1.  **Cursor (or VS Code with GitHub Copilot):** I use Cursor as my primary editor because it allows me to reference my entire codebase with the `@codebase` command. This is a game-changer. Instead of manually copying files, I can ask, "Where is the authentication logic defined?" and it pulls the exact file.
-2.  **Postman for API Testing:** When AI generates an API endpoint, I immediately test it in Postman. I don’t trust the code until I see the response.
-3.  **Jira or Linear for Task Tracking:** AI doesn’t know my business logic. I use AI to generate the *code*, but I use Jira to track the *requirements*. I paste the Jira ticket description into the AI prompt to ensure alignment.
+Before AI, debugging meant reading stack traces line by line. Now, I paste the error message *and* the relevant code snippet into the AI.
 
-## A Concrete Example: Building a REST Endpoint
+**The Trick:**
+Don’t just ask "What’s wrong?" Ask: *"Explain this error in the context of this specific function. What are the three most likely causes?"*
 
-Let’s say I need to build a simple user registration endpoint. Here’s how I do it, step-by-step:
+This forces the AI to think critically rather than just suggesting a generic fix. I then test the top two suggestions. If they fail, I move to the third. This iterative process is much faster than guessing.
 
-1.  **Define the Interface:** I create a TypeScript interface for the user object.
-    ```typescript
-    interface User {
-      id: string;
-      email: string;
-      password: string;
-      createdAt: Date;
-    }
-    ```
-2.  **Prompt the AI:** I don’t just say "create a registration endpoint." I say:
-    > "Create a POST endpoint `/api/register` using Express.js. It should accept a JSON body with `email` and `password`. Hash the password using `bcrypt` with 10 rounds. Save the user to a MongoDB collection named `users`. Return a 201 status with the user object (excluding the password) on success. Handle duplicate email errors."
-3.  **Review and Refine:** The AI generates the code. I review it. I notice it doesn’t handle validation for email format. I ask: "Add Zod validation for the email field."
-4.  **Test:** I run the endpoint in Postman. It works.
+### 3. Writing Tests That Actually Matter
 
-## The Trade-Off: You Must Read the Code
+I used to hate writing unit tests. They felt like busywork. AI changed that.
 
-The biggest limitation of AI-assisted coding is **complacency**. When you rely on AI to write code, you stop reading it. You assume it’s correct because it looks professional.
+**My Process:**
+1.  I write the main function.
+2.  I ask the AI to generate unit tests for edge cases I might have missed (e.g., empty inputs, null values, extreme numbers).
+3.  I run the tests. If they fail, I fix the code. If they pass, I feel confident.
 
-I’ve had bugs slip into production because I didn’t read the AI-generated code carefully. The AI might use a deprecated library method or introduce a subtle security flaw.
+**Tool I Use:** `pytest` with `AI-generated test cases`.
 
-**My solution:** I treat AI-generated code as a *draft*, not a final product. I read every line. I ask myself, "Would I have written this?" If the answer is no, I investigate why. This forces me to stay engaged with the codebase and ensures I understand what the AI is doing.
+### The One Honest Limitation: The "Hallucination" Trap
 
-## Why This Works for Evergreen Content
+AI doesn’t know your codebase. It doesn’t know your specific database schema or your company’s internal libraries. It guesses.
 
-This approach isn’t tied to a specific AI model or version. Whether you’re using GPT-4, Claude, or an open-source model, the principles remain the same:
+**The Trade-off:**
+You must read every line of AI-generated code. If you don’t, you’ll introduce subtle bugs that are hard to trace. I treat AI output as a *draft*, not a final product. I always run linters (like `flake8` or `eslint`) and type checkers (like `mypy`) on the generated code before committing.
 
-*   **Context matters:** Provide clear, specific instructions.
-*   **Iterate:** Don’t expect perfection in one shot. Refine the prompt.
-*   **Verify:** Always test the output.
+### Final Thought
 
-AI won’t replace developers, but developers who use AI effectively will replace those who don’t. The key is to use AI as a force multiplier, not a crutch.
-
-## Final Thoughts
-
-Developer productivity with AI isn’t about writing less code; it’s about writing *better* code faster. It’s about reducing the cognitive load of remembering every library method and focusing on the architecture and logic.
-
-Start small. Pick one task, use AI to help you, and review the output carefully. Over time, you’ll develop a rhythm that works for you. And remember: the AI is only as good as the context you provide. Be specific, be clear, and always verify.
+AI isn’t replacing developers; it’s replacing *slow* developers. The ones who use it to automate the mundane, review the output critically, and focus on high-level design are the ones who ship faster. Start small: use it for one boilerplate task this week. See how much time you save.
