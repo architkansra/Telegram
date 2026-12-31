@@ -66,12 +66,11 @@
   "last_commit": "72f737839204c73637897425454cfae79ef829e0",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "In 2027, I Want to Ask \u201cWhat Happened Next?\u201d More Often [devchallenge]",
-    "until": 0,
-    "started_by": "wordpress",
+    "topic": "karunya plus lottery result today",
+    "until": 1798737305.5912893,
+    "started_by": "hashnode",
     "used_by": [
-      "wordpress",
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -125,10 +124,10 @@
     "in-2027-i-want-to-ask-what-happened-next-more-often-devchall": 1798715261.221839
   },
   "warmup": {
-    "last_run": "2026-12-31 10:58",
-    "spent": 22,
-    "queue_posts": 10,
-    "bank_posts": 4
+    "last_run": "2026-12-31 11:15",
+    "spent": 6,
+    "queue_posts": 4,
+    "bank_posts": 0
   },
   "posting_pause": false,
   "initial_fill_done": true,
