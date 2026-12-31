@@ -1,22 +1,25 @@
 # Zero-cost automation
 
-# The Power of Zero-Cost Automation
-=====
+# Zero-Cost Automation: My Hands-On Guide
 
-As I reflect on the journey of automating my online presence, I've come to realize that one of the most significant breakthroughs was adopting zero-cost automation. At first, it may seem counterintuitive to achieve automation without investing any money, but bear with me as I share my experience and the benefits that come with it.
+I have built a zero‑cost automation system that runs my daily tasks without paying for any SaaS subscription. The entire workflow lives on free tiers of public services and a handful of open‑source tools, and it can be reproduced with only a few minutes of setup.
 
-Zero-cost automation is not about cutting corners or sacrificing quality; it's about leveraging existing resources and finding creative ways to optimize my workflow. For instance, I began by utilizing open-source tools and libraries that are freely available for anyone to use. Some of my favorite tools include:
+**Step 1 – Create a trigger source**  
+I use a Google Sheet as a lightweight database. The sheet contains three columns: `ID`, `Task`, and `Status`. Whenever I need a new job to run, I add a row with a unique ID and set `Status` to “pending”. The sheet’s URL is the only piece of information the automation needs to watch.
 
-* **Trello**: A project management tool that's easy to use and offers a free version with robust features.
-* **Google Drive**: A cloud storage platform that provides ample storage and collaboration tools without any cost.
-* **Automator**: A macOS tool that allows me to automate repetitive tasks with ease.
+**Step 2 – Deploy the workflow engine**  
+I run n8n on a free Render.com instance. The free tier grants 1,000 execution minutes per month and unlimited nodes, which is sufficient for my light usage. After creating a free Render account, I connect the GitHub repository that holds my n8n workflow definition, enable the service, and obtain the public URL for the workflow.
 
-By leveraging these tools, I've been able to automate a significant portion of my workflow, freeing up time for more strategic and creative activities. However, I must admit that there's a trade-off – I have to spend time learning how to use these tools effectively. While it may take some effort upfront, the benefits far outweigh the costs.
+**Step 3 – Connect the trigger**  
+Inside n8n, I add a “Google Sheets” node set to “Watch Spreadsheet”. I specify the sheet ID and the worksheet name. The node polls the sheet every five minutes (the shortest interval allowed by the free plan) and emits an item for each new row where `Status` equals “pending”.
 
-One of the most significant advantages of zero-cost automation is that it allows me to test and refine my workflows without breaking the bank. I can experiment with different approaches, gather feedback, and iterate on my processes without worrying about the financial implications.
+**Step 4 – Define the processing logic**  
+From the “Watch Spreadsheet” node, I chain a “Function” node that parses the `Task` field. The function builds a JSON payload and passes it to an “HTTP Request” node. The request targets a webhook URL provided by a free ngrok tunnel that forwards to a local Python script running on my laptop. The script reads the payload, performs the required work (for example, sending an email via a free SMTP service), and writes a confirmation back to the sheet by updating the `Status` column to “completed”.
 
-Another benefit of zero-cost automation is that it reduces my reliance on external services and tools. By automating tasks and workflows, I'm able to process data and information more efficiently, reducing the need for external services and minimizing my dependence on third-party providers.
+**Step 5 – Automate the cycle**  
+To ensure the workflow runs even when no new rows appear, I add a “Cron” node set to “every hour”. The cron node simply triggers the same “Watch Spreadsheet” node, forcing n8n to evaluate pending items on a regular schedule. This eliminates the need for manual clicks while staying within the free execution budget.
 
-While zero-cost automation is not for everyone, it's certainly worth exploring for those who are willing to put in the effort. With the right tools and mindset, it's possible to achieve significant productivity gains without sacrificing quality or breaking the bank.
+**One honest limitation**  
+The free tier of n8n caps the total number of execution minutes per month. Heavy workloads that require many API calls or long-running processes can quickly exhaust this limit, forcing me to either throttle the workflow or accept occasional missed runs. This trade‑off means I must monitor the usage dashboard and occasionally pause non‑essential tasks.
 
-In conclusion, zero-cost automation is a powerful approach that can help you streamline your workflow, reduce costs, and increase your productivity. While it may require some upfront effort, the benefits are well worth the investment.
+By chaining a free Google Sheet, a self‑hosted n8n instance, a ngrok tunnel, and a tiny local script, I have a fully functional zero‑cost automation pipeline that can be replicated by anyone willing to invest a few minutes of initial configuration. The system scales with the limits of the free services, and the only ongoing cost is the time spent maintaining the simple spreadsheet and checking the execution minutes dashboard.
