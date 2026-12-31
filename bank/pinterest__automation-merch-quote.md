@@ -1,64 +1,79 @@
 # Automation merch quote
 
-# Building an Automated Merch Quote System That Actually Works
+# How I Turn Automation Quotes Into Merch That Actually Sells on Pinterest
 
-I spent three months manually quoting merch orders for a print-on-demand client before I snapped and built something that does it in seconds. Here's the system.
+I've been running a print-on-demand side hustle since 2019. The automation quote niche—think "Automate the boring stuff" or "Your time is worth more than $15/hour"—consistently outperforms my design-heavy collections. Here's the exact workflow that nets me $300-500/month on 40 active designs.
 
-## The Problem I Was Solving
+## The Quote Formula That Converts
 
-Every inquiry came through email or DM: "What's 50 shirts, front print only, navy, sizes S-2XL?" Then I'd open three supplier tabs, calculate base costs, add markup, factor in shipping tiers, format a PDF, send it, wait for revisions, repeat. Twenty minutes per quote. Most never converted.
+I don't guess. I pull from three sources:
 
-## The Stack That Works
+1. **Reddit's r/automation top posts** — filter by "past year," grab comments with 50+ upvotes
+2. **Twitter/X advanced search** — `("automate" OR "automation") min_faves:100 lang:en`
+3. **My own Notion database** — 200+ quotes tagged by audience (devs, solopreneurs, marketers, agencies)
 
-**Airtable** as the database — one table for products (base costs per supplier, size upcharges, print location multipliers), one for quotes (client info, line items, calculated totals), one for suppliers (shipping matrices, production times, quality notes).
+The winners share a pattern: **specific pain + specific outcome + under 12 words.**
 
-**Make (formerly Integromat)** for the logic layer. Webhook receives the inquiry form → looks up product costs → applies client-specific markup rules → calculates shipping by zip code → generates a branded PDF via PDFMonkey → emails it → logs everything back to Airtable.
+> "Stop copy-pasting CSV files. Build the script once." — 2,400 saves on Pinterest
+> 
+> "Your $50/hour work shouldn't include formatting spreadsheets." — 1,800 saves
 
-**Typeform** on the front end. Conditional logic shows only relevant options: pick "hoodie" and the embroidery field appears; pick "tee" and it hides. No "N/A" fields cluttering the quote.
+Vague inspiration quotes ("Automation sets you free") get saves but zero click-throughs.
 
-## The Pricing Logic That Matters
+## Design Pipeline: 15 Minutes Per Pin
 
-```
-Base cost (supplier) × markup tier + size upcharges + print location fees + shipping = subtotal
-Subtotal × (1 + platform fee buffer) = client price
-```
+**Tools:** Canva Pro ($120/yr), Placeit for mockups ($15/mo), Tailwind for scheduling ($15/mo)
 
-Markup tiers live in Airtable: 2.2× for new clients, 1.9× for repeat, 1.6× for volume (100+ units). The platform fee buffer (8%) covers Stripe, marketplace fees, chargeback risk — learned that the hard way after three disputed orders ate a month's margin.
+**Template setup (one-time, 2 hours):**
+- 1000×1500px Pinterest pin template with safe zones
+- 3 font pairings pre-loaded: Inter + Playfair Display, Space Grotesk + DM Sans, JetBrains Mono + Outfit
+- Color palette locked: #0A0F1A (dark), #00D4AA (accent), #FFFFFF, #F5F5F5
+- Logo watermark bottom-right, 8% opacity
 
-Shipping uses Shippo's API for real-time rates. Domestic flat-rate above $150 order value; international calculated per zone. Production time pulls from supplier table: 3-5 days for Printful, 5-7 for Printify Premium, 7-10 for local screen printer.
+**Per-design workflow:**
+1. Paste quote into text box — auto-fits via Canva's "resize text to fit" 
+2. Swap background: 50% solid dark, 30% subtle grid pattern, 20% code snippet screenshot (blurred, 15% opacity)
+3. Generate 3 mockups on Placeit: black tee, white mug, matte poster
+4. Export pin (PNG, 1500px), mockups (JPG, 2000px)
+5. Upload to Tailwind with 5 board targets, 3 pin descriptions pre-written
 
-## The Form That Feeds It
+**Total active time:** 12-18 minutes. I batch 10 at a time on Sunday evenings.
 
-Nine fields. That's it.
+## The Pinterest SEO That Drives Traffic
 
-1. Product type (dropdown, drives conditional fields)
-2. Quantity (number, validates against MOQ)
-3. Sizes (multi-select with quantity per size)
-4. Print locations (checkboxes: front, back, sleeve, tag)
-5. Colors (max 3, each adds setup fee)
-6. File upload (Google Drive folder, auto-renames with quote ID)
-7. Ship-to zip (for rate calculation)
-8. Client tier (hidden, pre-filled from CRM tag)
-9. Notes (text, optional)
+I treat each pin like a mini landing page.
 
-Submission triggers the webhook. Quote ID format: `Q-{YYYYMMDD}-{4digit}`. Client gets PDF in under 90 seconds.
+**Pin title format:** `[Quote] | Automation Merch for [Audience]`
+> "Stop copy-pasting CSV files | Automation Merch for Data Analysts"
 
-## Where It Breaks
+**Description template (450 chars max):**
+> Tired of manual data cleanup? This design speaks to every analyst who's written the same Python script twice. Available on tee, mug, poster — link in bio. #automation #dataanalysis #python #workflowoptimization #printsondemand
 
-**Color matching.** The system quotes standard CMYK. If a client needs Pantone matching or neon inks, the base cost jumps 40-60% and production time doubles. I added a "specialty ink" checkbox that flags the quote for manual review — but clients still miss it. About 12% of quotes need manual correction after the fact.
+**Board strategy:** 
+- 1 main board: "Automation Merch & Quotes" (12K followers)
+- 4 niche boards: "Dev Automation Gear," "No-Code Tools Swag," "Agency Life Merch," "Solopreneur Essentials"
+- 2 group boards (accepted via Tailwind Communities): "Tech Minimalism," "Developer Lifestyle"
 
-**Fix I'm testing:** a pre-quote questionnaire that asks "Do you need exact color matching?" before they reach the form. Adds friction but saves rework.
+I pin each design to main + 1 niche + 1 group board. Space 7 days apart via Tailwind's interval scheduler.
 
-## The Numbers
+## The Numbers That Matter
 
-- **Setup time:** ~40 hours over two weekends
-- **Monthly cost:** Airtable Pro ($24) + Make Core ($29) + PDFMonkey ($15) + Shippo ($0-10) = ~$78
-- **Time per quote:** 90 seconds automated vs 20 minutes manual
-- **Conversion rate:** 34% (was 28% — speed matters)
-- **Error rate:** 3% (was 15% — mostly size/color mismatches)
+| Metric | 30-Day Avg | Notes |
+|--------|------------|-------|
+| Impressions | 45,000 | Spikes when group board repins |
+| Outbound clicks | 1,200 | 2.7% CTR — double my design-only pins |
+| Saves | 800 | Long tail: pins from 2021 still get weekly saves |
+| Conversion rate | 3.2% | Click-to-purchase on Printful |
+| Revenue/design | $8-42/mo | Pareto: top 8 designs = 65% of revenue |
 
-## One Thing I'd Do Differently
+**Honest limitation:** The niche saturates fast. A quote that crushes in January gets 40% fewer clicks by June as competitors copy it. I retire designs at 90 days unless they're top-10 performers. Refreshing the quote database monthly is non-negotiable — I spend 2 hours/month mining fresh sources.
 
-Start with the supplier database, not the form. I built the front end first, then realized Printful's API doesn't expose size upcharges cleanly — had to scrape their CSV exports monthly. Screen printer pricing lives in a shared Google Sheet they update quarterly. Normalizing three different data structures into one Airtable base took longer than the automation itself.
+## One Automation That Saved Me 6 Hours/Week
 
-If you're building this: map every supplier's pricing schema before you write a single scenario. The automation is easy. The data hygiene is the work.
+**Zapier flow:** New Pinstant (Tailwind webhook) → Google Sheets log → Notion database entry → Slack DM to me with pin link + stats at 7 days.
+
+Columns logged: Pin ID, Quote, Board, Impressions Day 7, Clicks Day 7, Saves Day 7, Revenue Day 30. I review the sheet quarterly to kill losers and double down on patterns.
+
+---
+
+**Start small:** Pick 5 quotes this week. Design in Canva's free tier. Pin manually to 3 boards. Track for 14 days. If you hit 1% CTR, invest in the paid stack. The quote research is the moat — everything else is executable.
