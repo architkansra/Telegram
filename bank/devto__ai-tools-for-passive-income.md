@@ -1,35 +1,67 @@
 # AI tools for passive income
 
-# AI Tools That Generate Passive Income
+# Building Passive Income Streams with AI Tools
 
-I have built a small portfolio of AI‑driven systems that produce recurring revenue without daily hands‑on work. Below is a step‑by‑step outline of the tools I use, the concrete numbers I see, and the trade‑off I accept.
+I run three small income streams that mostly maintain themselves once built. None of them require me to trade hours for dollars daily. The difference between "passive" and "front-loaded" is the first three months. AI tools shortened that ramp-up for me, but they did not remove the work.
 
-## 1. Content Generation with OpenAI ChatGPT API  
-- **Tool:** OpenAI ChatGPT API (gpt‑3.5‑turbo)  
-- **Setup:** I create a simple Python script that sends a prompt template to the API, receives the response, and writes the text to a markdown file.  
-- **Volume:** The script runs automatically, producing 100 short articles each cycle.  
-- **Revenue:** Each article includes three affiliate links that average $3 in commissions, giving $300 per cycle.
+Here is how I use them, what I earn, and where the trade-offs actually sit.
 
-## 2. Image Creation with Stable Diffusion  
-- **Tool:** Stable Diffusion run on a $15/month GPU instance (e.g., a low‑tier cloud VM).  
-- **Process:** I feed the same article title into a prompt, generate a featured image, and embed it in the markdown file.  
-- **Cost:** The GPU cost is offset by the $300 earnings, leaving a net profit of roughly $285 per cycle.
+## 1. Niche content sites with AI writing and SEO
 
-## 3. Automation with Zapier  
-- **Tool:** Zapier free tier (limited to 100 tasks per month).  
-- **Workflow:** When a new markdown file appears in my Dropbox folder, Zapier triggers a WordPress API call that publishes the post, adds the featured image, and schedules social‑share posts on Twitter and LinkedIn.  
-- **Effort:** After the initial Zap creation, no manual steps are required.
+I operate a small content site in a specific hobby niche. My workflow starts with keyword research using SurferSEO, then I draft articles with Claude. I never publish raw AI output. Every draft gets a human edit for accuracy, personal examples, and internal linking.
 
-## 4. Affiliate Integration  
-- **Program:** Amazon Associates and a niche SaaS partner program.  
-- **Implementation:** Each article contains three product links; the click‑through rate averages 2 % and the conversion rate 5 %, yielding the $3 per article figure mentioned above.
+- Time per article: about 90 minutes, including research and edits
+- Publishing cadence: two articles per week
+- Monetization: display ads and affiliate links
+- Typical RPM: $12 to $18
 
-## 5. Monitoring and Optimization  
-- **Dashboard:** I use a simple Google Sheet that logs the number of articles published, total clicks, and total earnings.  
-- **Adjustment:** If an article’s click‑through rate drops below 1 %, I rewrite the call‑to‑action in the next cycle.
+The site took roughly four months to reach $400 per month. After that, older articles continued earning while I slowed publishing to one article per week. The traffic compounds because search engines index the archive, not because I am actively promoting each new post.
 
-## Honest Limitation  
-The biggest trade‑off is the initial prompt‑engineering effort. Crafting effective prompts for both text and images takes several hours before the system runs smoothly. While the ongoing workload is minimal, the upfront time investment is non‑trivial and must be budgeted.
+## 2. Digital templates sold through marketplaces
 
-## Summary  
-By chaining the OpenAI API, Stable Diffusion, Zapier, and affiliate links, I generate a steady stream of passive income with a clear numeric return. The system requires a one‑time setup and occasional prompt refinement, but once operational, it runs without daily attention. This approach demonstrates that AI tools can create reliable side revenue when paired with concrete processes and realistic expectations.
+I sell printable planners, resume templates, and social media kits on Gumroad and Etsy. I generate the base illustrations with Midjourney, then assemble the layouts in Canva. The AI handles the visual concepts; I handle the file structure, mockups, and product descriptions.
+
+- Average product price: $8
+- Number of active listings: 15
+- Monthly revenue after setup: roughly $300
+- Ongoing time: about two hours per month answering customer questions and uploading new files
+
+The upfront cost was one weekend of design work per product. Once a template is listed, the marketplace handles delivery. I do not hold inventory or ship anything.
+
+## 3. Faceless video channels
+
+I run a faceless YouTube channel explaining technical topics. I write scripts with an AI assistant, generate voiceovers with ElevenLabs, and edit with Descript using stock footage from Pexels and Pixabay.
+
+- Time per video: two hours
+- Upload frequency: one video per week
+- Monetization threshold: 1,000 subscribers and 4,000 watch hours
+- Revenue source: ad revenue and affiliate links to software tools
+
+It took five months to hit monetization. The older videos still generate views through search, which is why the income becomes more passive over time. New uploads are optional once the library reaches a critical mass.
+
+## 4. Simple browser extensions and micro-tools
+
+I built a browser extension that performs one specific text-formatting task. I wrote most of the code with GitHub Copilot, then listed it on the Chrome Web Store with a Gumroad link for optional donations.
+
+- Build time: three evenings
+- Price: free with optional $2 support payment
+- Average monthly support revenue: $60 to $90
+- Maintenance: one update every three to six months
+
+This is the smallest stream, but it required almost no ongoing effort after launch.
+
+## A concrete workflow to start
+
+If I were starting from scratch today, I would do this:
+
+1. Pick one narrow topic I already understand.
+2. Write ten articles or design ten templates using AI for the first draft.
+3. Publish on a platform I control (WordPress) or a marketplace with existing traffic (Gumroad).
+4. Repeat on a fixed schedule for 90 days.
+5. Measure which pieces earn revenue, then double down on that format.
+
+Do not try to build all four streams at once. Pick one, ship it, and automate the promotion before adding another.
+
+## The honest limitation
+
+Passive
