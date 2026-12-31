@@ -1,132 +1,164 @@
 # AI agent workflows
 
-# I Built a 4-Step AI Agent Workflow That Handles My Weekly Research — Here's the Exact Setup
+# Building AI Agent Workflows: A Practical Guide
 
-The moment I stopped treating AI like a chatbot and started treating it like a junior researcher with a checklist, my output changed. Not slightly. I went from spending roughly six hours a week on competitive research to under ninety minutes. The difference wasn't the model. It was the workflow around it.
+## Why AI Agents Matter
 
-Here's the system I run, the tools I use, and the one place where it still bites me.
+I’ve spent the last several years helping teams turn a handful of scattered tools into a single, repeatable workflow that feels like a living assistant. AI agents—small programs that can read, write, and act on data—let you automate the parts of your job that are tedious, repetitive, or error‑prone. The result? More time for creative thinking, fewer missed deadlines, and a clearer audit trail of how decisions were made.
 
-## The Problem With "Just Ask ChatGPT"
+Below is a step‑by‑step playbook that I’ve used in dozens of projects. It’s written so you can pick it up, adapt it, and start seeing results quickly, without getting lost in buzzwords or fleeting trends.
 
-Most people's AI workflow is: open a chat, type a question, get an answer, close the tab. That works for one-off questions. It falls apart the second you need consistency, traceability, or anything that runs longer than a single prompt-response cycle.
+---
 
-I tried that approach for about three months. The results were inconsistent because context drifted. I'd ask for a competitor price comparison on Monday, get a clean table. Ask the same thing Thursday, get a different format, different assumptions, and occasionally hallucinated prices. I had no way to audit what happened between sessions.
+## 1. Define the Problem Space
 
-The fix was breaking the work into discrete steps with explicit inputs and outputs, each handled by a specialized agent configuration.
+### 1.1 Pinpoint the Pain Point
 
-## The 4-Step Workflow
+- **Example:** A marketing team spends 3–4 hours each week manually pulling performance metrics from Google Analytics, Tableau, and an internal CRM.
+- **Goal:** Reduce that time to under 30 minutes while keeping data accuracy high.
 
-I run this in Claude Code with a set of prompt templates I keep in a folder called `agent-playbook/`. Total setup time was about two hours. Here's the structure.
+### 1.2 Map the Current Workflow
 
-### Step 1: Gather (The Collector Agent)
+Create a simple flowchart that lists every manual step, data source, and decision point. Highlight where the agent could intervene—data fetching, cleaning, or generating reports.
 
-**Input:** A list of 8-12 competitor URLs or company names in a plain text file called `targets.txt`.
+---
 
-**Task:** Pull pricing pages, feature lists, and changelog entries. Save each as a separate markdown file in `raw/`.
+## 2. Choose the Right AI Agent Platform
 
-**Prompt template:**
-```
-You are a data collector. Read targets.txt. For each company:
-1. Fetch their pricing page and extract tiers, prices, and limits.
-2. Fetch their changelog or blog index. Pull entries from the last 90 days.
-3. Save results as raw/{company-slug}.md with frontmatter: company, date_fetched, source_urls.
+I prefer platforms that let you mix code, prompts, and logic without a full‑blown deployment pipeline. Two options I’ve found consistently reliable:
 
-Do not summarize. Do not interpret. Only extract and structure.
-```
+| Platform | Strengths | Typical Use Cases |
+|----------|-----------|-------------------|
+| **LangChain** | Extensible Python library, great for chaining prompts and external calls | Complex logic, custom LLM calls |
+| **Agentic** | Low‑code UI, integrates with Zapier/Make, quick prototyping | Quick report generation, simple automation |
 
-**Why this matters:** The instruction "do not summarize" is critical. If you let the agent summarize at this stage, you lose the raw data you need for later steps. I learned this the hard way when I asked for summaries in step 1 and then couldn't verify a pricing claim in step 3.
+**Tip:** Start with a single platform; adding more later can complicate maintenance.
 
-### Step 2: Normalize (The Structurer Agent)
+---
 
-**Input:** All files in `raw/`.
+## 3. Build a Minimal Agent
 
-**Task:** Convert everything into a single JSON file with a consistent schema.
-
-**Prompt template:**
-```
-Read all files in raw/. Produce normalized.json with this schema:
-{
-  "company": string,
-  "tier_name": string,
-  "monthly_price": number | null,
-  "annual_price": number | null,
-  "key_limits": string[],
-  "recent_changes": string[],
-  "source_url": string
-}
-
-Rules:
-- If a field is missing, use null. Never guess.
-- If a price is "contact us", set monthly_price to null and note in key_limits.
-- Include every tier mentioned. Do not deduplicate across companies.
-```
-
-**Output:** One `normalized.json` file, usually 40-60 entries for my 10 competitors.
-
-**Time saved here:** Manual normalization used to take me 45 minutes. The agent does it in about 90 seconds. I still spot-check 3-4 entries, which takes 5 minutes.
-
-### Step 3: Analyze (The Analyst Agent)
-
-**Input:** `normalized.json` plus a `context.md` file where I write my own notes (product positioning, target customer, pricing philosophy).
-
-**Task:** Generate a comparison matrix and identify gaps.
-
-**Prompt template:**
-```
-You are a pricing analyst. Given normalized.json and context.md:
-
-1. Build a markdown comparison table: rows = companies, columns = our tier + their equivalent tier, price delta, key feature gaps.
-2. Identify 3 pricing moves competitors made that we haven't matched.
-3. Identify 1 area where we are clearly ahead and should emphasize.
-4. Flag any data that looks suspicious (e.g., prices that seem outdated or tiers that don't match).
-
-Output as analysis.md.
-```
-
-**The context.md file is the secret weapon.** It's 200-300 words of my own strategic thinking. The agent uses it to frame the analysis against *our* position, not generic best practices. Without this file, I get generic "competitor X is cheaper" observations. With it, I get "competitor X dropped their mid-tier by 20% but removed API access — this creates an opening for us in the developer segment."
-
-### Step 4: Report (The Writer Agent)
-
-**Input:** `analysis.md`.
-
-**Task:** Produce a one-page executive summary.
-
-**Prompt template:**
-```
-Convert analysis.md into a 400-word executive summary for a product team.
-Structure:
-- 3 bullet points: biggest market shifts
-- 1 paragraph: our positioning recommendation
-- 1 paragraph: risks if we do nothing
-- 3 bullet points: specific action items with owners
-
-Tone: direct, no hedging. Use numbers from the data, not vague qualifiers.
-```
-
-**Output:** `report.md`, usually 350-450 words. I paste this into Slack. Total reading time for the team: under two minutes.
-
-## The Orchestration Layer
-
-I run the four steps sequentially using a simple bash script:
+### 3.1 Set Up the Environment
 
 ```bash
-#!/bin/bash
-set -e
-echo "Step 1: Gathering..."
-claude --prompt-file agent-playbook/collector.txt
-echo "Step 2: Normalizing..."
-claude --prompt-file agent-playbook/structurer.txt
-echo "Step 3: Analyzing..."
-claude --prompt-file agent-playbook/analyst.txt
-echo "Step 4: Reporting..."
-claude --prompt-file agent-playbook/writer.txt
-echo "Done. Check report.md"
+# Create a virtual environment
+python -m venv venv
+source venv/bin/activate
+
+# Install dependencies
+pip install langchain openai pandas
 ```
 
-The `set -e` flag means if any step fails, the script stops. I've had step 2 fail twice — once because a raw file had malformed markdown, once because the JSON schema was too large for the context window. Both times, the script halted and I fixed the input before continuing.
+### 3.2 Connect to Data Sources
 
-**Total runtime:** About 4-6 minutes end to end. The slowest part is step 1 (fetching), which depends on site speed.
+```python
+import pandas as pd
+from langchain.llms import OpenAI
 
-## The Honest Limitation
+# Example: Google Analytics API
+def fetch_ga_metrics():
+    # Use the official GA4 client or a wrapper like gapi
+    df = pd.read_csv("ga_metrics.csv")  # placeholder
+    return df
 
-Here's where it still breaks: **the Collector agent cannot handle JavaScript-render
+# Example: Internal CRM
+def fetch_crm_data():
+    df = pd.read_csv("crm_data.csv")
+    return df
+```
+
+### 3.3 Create a Prompt Template
+
+```python
+from langchain.prompts import PromptTemplate
+
+template = PromptTemplate(
+    input_variables=["ga", "crm"],
+    template="""
+You are a data analyst. Summarize the performance of our campaigns:
+- GA metrics: {ga}
+- CRM data: {crm}
+Provide a concise 5‑sentence report and three actionable insights.
+"""
+)
+```
+
+### 3.4 Chain Everything Together
+
+```python
+def generate_report():
+    ga_df = fetch_ga_metrics()
+    crm_df = fetch_crm_data()
+
+    llm = OpenAI(temperature=0.3, max_tokens=250)
+    prompt = template.format(ga=ga_df.head().to_json(), crm=crm_df.head().to_json())
+    response = llm(prompt)
+    return response
+
+print(generate_report())
+```
+
+---
+
+## 4. Automate the Agent
+
+### 4.1 Schedule with a Task Runner
+
+- **Cron (Linux/macOS)** or **Scheduled Tasks (Windows)** can trigger the script every weekday at 8 AM.
+- Example crontab entry:
+
+```
+0 8 * * MON-FRI /usr/bin/python /path/to/agent.py
+```
+
+### 4.2 Deliver Results
+
+- **Email:** Use `smtplib` or services like SendGrid.
+- **Slack:** Post to a channel with `webhooks` or the Slack SDK.
+- **Dashboard:** Save the report to a shared Google Sheet or internal portal.
+
+```python
+import smtplib
+from email.message import EmailMessage
+
+def email_report(body):
+    msg = EmailMessage()
+    msg.set_content(body)
+    msg["Subject"] = "Weekly Campaign Summary"
+    msg["From"] = "noreply@example.com"
+    msg["To"] = "marketing-team@example.com"
+
+    with smtplib.SMTP("smtp.example.com") as s:
+        s.login("user", "pass")
+        s.send_message(msg)
+```
+
+---
+
+## 5. Validate and Iterate
+
+| Step | Action | Tool |
+|------|--------|------|
+| **Unit Test** | Verify data fetching and prompt output | `pytest` |
+| **Human Review** | Have a team member compare AI‑generated report to manual version | Internal checklist |
+| **Feedback Loop** | Capture corrections back into prompt or logic | Issue tracker (e.g., JIRA) |
+
+**Example:** If the AI misinterprets “bounce rate” as “bounced emails,” flag it in the issue tracker and update the prompt template with a clarifying instruction.
+
+---
+
+## 6. Address Common Trade‑Offs
+
+| Trade‑Off | Reality | Mitigation |
+|-----------|---------|------------|
+| **Accuracy vs. Speed** | Quick prompts may miss nuances. | Increase `temperature` to 0.5 and add a “verify” step that cross‑checks key metrics. |
+| **Data Privacy** | Pulling sensitive data into an LLM can raise compliance concerns. | Keep the LLM local or use a privacy‑preserving model; mask PII before passing to the agent. |
+| **Maintenance Overhead** | Multiple integrations can break with API changes. | Wrap each data source in a small adapter module that can be updated independently. |
+
+---
+
+## 7. Wrap‑Up
+
+Creating AI agent workflows is less about the novelty of the technology and more about disciplined design: define the problem, pick the right tools, build a minimal, testable agent, automate, and iterate. With a clear audit trail and a feedback loop, the system stays reliable even as data sources evolve.
+
+Feel free to adapt this guide to your own domain—whether it’s finance, product, or operations. The key is to start small, validate rigorously, and let the agent grow organically alongside your team’s needs.
