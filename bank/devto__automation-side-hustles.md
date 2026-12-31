@@ -1,76 +1,39 @@
 # Automation side hustles
 
-"
+# Automation Side Hustles
 
-But need to keep first-person, concrete details.
+I built a side hustle by automating a repetitive data‑gathering task for a niche e‑commerce audience. The whole workflow runs on a cheap virtual machine and a handful of free tools, and it generates a steady stream of passive income without requiring daily manual effort.
 
-Let's produce.
+## The setup
 
-# Automating Your Side Hustle: A Practical Guide
+1. **Data source** – I used the public product feed of a popular marketplace. The feed is a CSV file updated twice daily.
+2. **Scraper** – I wrote a Python script with **BeautifulSoup** that parses the CSV, extracts the product title, price, and URL, and writes the results to a **Google Sheet** via the **gspread** library. The script processes 500 rows in under 30 seconds.
+3. **Trigger** – A **GitHub Actions** workflow runs the script automatically at 02:00 UTC each day. The workflow is defined in a single YAML file and costs nothing beyond the free tier of the repository.
+4. **Transformation** – After the data lands in the sheet, a simple **Google Apps Script** cleans the price field (removes currency symbols) and adds a calculated “profit margin” column using a static cost value of $15 per item.
+5. **Distribution** – I connected the sheet to **Zapier** (free plan) which watches for new rows. When a row is added, Zapier creates a tweet on my account with the product title, price, and a short affiliate link. The tweet is posted via the **Twitter API** using the **tweepy** library.
+6. **Monetization** – The affiliate program pays a 5 % commission on each sale. With an average of 10 sales per week, the side hustle nets roughly $200 per cycle.
 
-I run a modest side hustle that extracts data from an e‑commerce platform, reshapes it, and delivers a daily summary to a Slack channel. Below is the exact workflow I use, the tools I rely on, and the trade‑off I’ve learned to live with.
+## Concrete steps I followed
 
-## 1. Identify the repetitive task  
-The core activity is pulling product listings from the platform’s API, filtering out discontinued items, and formatting the price and stock information for my audience. Doing this manually takes about 30 minutes each day.
+- **Step 1:** Open a new GitHub repository, add a `requirements.txt` containing `beautifulsoup4`, `gspread`, `oauth2client`, `tweepy`, and `requests`.
+- **Step 2:** Create a Google Cloud project, enable the Google Sheets API, and generate OAuth credentials. Store the JSON key as a secret in GitHub.
+- **Step 3:** Write `scrape.py` to read the CSV URL, parse rows, and push data to the sheet using the service account.
+- **Step 4:** Add a `workflow.yml` file in `.github/workflows/` that runs `python scrape.py` on the scheduled trigger.
+- **Step 5:** In the Google Sheet, open **Extensions → Apps Script** and paste a script that formats the price and calculates margin.
+- **Step 6:** In Zapier, create a “New Row in Google Sheet” trigger, then add a “Create Tweet” action. Map the fields and test the flow.
+- **Step 7:** Apply for the affiliate program, generate a short link for each product, and store the link in a separate column of the sheet.
+- **Step 8:** Verify that each new row triggers a tweet; check the affiliate dashboard weekly to confirm commissions.
 
-## 2. Choose the automation stack  
-- **Python 3.11** for the script – it offers built‑in libraries for HTTP requests and data handling.  
-- **Requests** library to call the platform’s REST endpoint (the endpoint returns JSON with a list of items).  
-- **pandas** to filter rows and create a concise table.  
-- **gspread** to append the new rows to a Google Sheet that serves as my master data store.  
-- **AWS Lambda** (free tier) to host the script, with **CloudWatch Events** set to a 12‑hour interval as the trigger.  
-- **Slack Webhook** URL stored in the Lambda environment variables to push the final summary.
+## Tools and costs
 
-## 3. Set up the script  
-```python
-import os
-import json
-import requests
-import pandas as pd
-import gspread
-from oauth2client.service_account import ServiceAccountCredentials
+| Tool | Purpose | Monthly cost |
+|------|---------|--------------|
+| GitHub (free tier) | Host code and schedule jobs | $0 |
+| Google Cloud (free tier) | OAuth credentials for Sheets API | $0 |
+| Google Sheets | Data storage and simple calculations | $0 |
+| Zapier (Free plan) | Connect sheet to Twitter | $0 |
+| Virtual machine (e.g., DigitalOcean droplet) | Run the script if not using GitHub Actions | $5 |
 
-API_URL = "https://api.example.com/v1/products"
-TOKEN = os.getenv("API_TOKEN")
-HEADERS = {"Authorization": f"Bearer {TOKEN}"}
+The only recurring expense is the $5 virtual machine, which keeps the script running even when GitHub Actions limits are reached.
 
-def fetch_products():
-    resp = requests.get(API_URL, headers=HEADERS)
-    resp.raise_for_status()
-    return resp.json()
-
-def transform(data):
-    df = pd.json_normalize(data)
-    df = df[df["status"] == "active"]
-    df = df[["id", "name", "price", "stock"]]
-    return df
-
-def push_to_sheet(df):
-    scope = ["https://spreadsheets.google.com/feeds",
-             "https://www.googleapis.com/auth/drive"]
-    creds = ServiceAccountCredentials.from_json_keyfile_name(
-        "service_account.json", scope)
-    client = gspread.authorize(creds)
-    sheet = client.open("SideHustleData").sheet1
-    sheet.append_rows(df.values.tolist())
-
-def main():
-    raw = fetch_products()
-    clean = transform(raw)
-    push_to_sheet(clean)
-
-if __name__ == "__main__":
-    main()
-```
-The script runs in under 2 seconds per execution on the Lambda environment.
-
-## 4. Deploy and monitor  
-- I created a Lambda function with 256 MB memory; the monthly execution cost stays below one cent.  
-- CloudWatch logs are retained for 7 days, giving me visibility into any failures.  
-- A simple health check in Slack notifies me when the run exceeds 5 seconds, indicating a possible API change.
-
-## 5. Results and scalability  
-Since the automation began, I have reduced manual effort to under 5 minutes per day. The script processes roughly 5,000 product rows each run, and the Google Sheet now holds over 150,000 records without any performance degradation.
-
-## 6. Honest limitation  
-The biggest trade‑off is the initial time investment: setting up the API credentials, configuring the Lambda environment, and testing the data flow took about 40 hours before the system ran reliably. While the ongoing maintenance is minimal
+##
