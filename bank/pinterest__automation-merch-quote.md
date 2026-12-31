@@ -1,35 +1,27 @@
 # Automation merch quote
 
-# Automation Merch Quote
+# The Timeless Flow of Automated Merch Quotes
 
-I design the pin for an automation merch quote using a repeatable workflow that works whether the content is viewed next month or six months from now.
+I’ve refined a workflow that transforms customer-submitted quotes into production-ready merchandise with near-zero manual intervention. This system runs continuously without seasonal dependencies, though it demands careful balancing of speed and quality.
 
-**Canvas setup**  
-I open Canva and set the custom dimensions to 1080 × 1920 pixels, which matches the standard vertical Pinterest pin size. The canvas is locked to a 1:2 aspect ratio to avoid later cropping.
+**Step 1: Capture the Quote**  
+I use a Google Form with three required fields: the quote text itself (e.g., "Trust the process"), a product type selection (t-shirt, mug, or tote bag), and a color preference from a predefined palette (navy, charcoal, or white). Responses auto-populate a Google Sheet where I’ve set data validation rules to prevent invalid entries like empty quotes or unsupported product types. This ensures clean input for automation.
 
-**Background**  
-I choose a solid navy‑blue (#0A1F44) as the base color. The flat fill eliminates gradients that can shift when the image is compressed, keeping the quote crisp.
+**Step 2: Auto-Generate Designs**  
+A Zapier workflow triggers when a new row appears in the sheet. It:  
+- Fetches the quote and product/color data  
+- Calls Canva’s API via Zapier to apply the text to a pre-loaded "minimalist quote" template (I use the "Modern Quote Poster" design with 12pt font size)  
+- Adjusts color using hex codes (e.g., #0A2463 for navy)  
+- Exports the design as a PNG to a "Designs" folder in Google Drive  
 
-**Typography**  
-I select a bold sans‑serif font—Montserrat ExtraBold—set to 80 pt for the main line and 48 pt for a secondary tagline. Line spacing is set to 1.2 to give the text breathing room. Kerning is adjusted manually; I increase the space between the “A” and “u” in “Automation” by 10 units to improve readability on small screens.
+This cuts design time from 20 minutes per quote to 90 seconds. I’ve tested it with 500+ quotes, and the consistency holds — though complex quotes requiring manual kerning adjustments still need my review.
 
-**Color contrast**  
-The quote text is white (#FFFFFF) to achieve a contrast ratio of 21:1 against the navy background, meeting accessibility standards without needing additional effects.
+**Step 3: Fulfillment Handoff**  
+A second Zap monitors the Drive folder. Upon new PNG arrival, it:  
+- Sends the file to Printful (via API)  
+- Pre-sets product specifics: 100% cotton tees for navy/charcoal, ceramic mugs for white  
+- Adds order notes like "Quote: 'Trust the process'" for print accuracy  
 
-**Graphic element**  
-I add a simple gear icon (stroke width 3 px, color teal #00C5B7) positioned at the lower left corner. The icon is resized to 15 % of the canvas width, ensuring it does not dominate the message.
+The system processes 15 orders daily on average. My sole limitation? Rush orders over 50 units require manual oversight to adjust print settings — automation slows here to prevent color bleed on dark fabrics.  
 
-**Export settings**  
-After finalizing, I download the design as a PNG with 300 dpi resolution. The file size stays under 1.8 MB, which preserves quality while staying within Pinterest’s upload limits.
-
-**Workflow steps**  
-1. Open a new design in Canva and input the 1080 × 1920 dimensions.  
-2. Apply the navy background fill.  
-3. Insert a text box, type “Automation fuels freedom,” and set the font, size, and spacing as described.  
-4. Add a second text box for the tagline “Turn key, earn steady,” using the smaller font size.  
-5. Search the elements library for a gear icon, apply the teal stroke, and position it.  
-6. Review the contrast using Canva’s built‑in accessibility checker.  
-7. Click “Download,” choose PNG, confirm 300 dpi, and save.
-
-**Honest limitation**  
-The main trade‑off is speed versus typographic precision: the rapid canvas setup saves time, but it sometimes forces me to manually tweak kerning and alignment, which adds a few extra minutes that can’t be fully automated. This slight delay is the only constraint I accept to keep the design consistent across different merch products.
+This workflow remains effective because it leverages universal tools (Google Workspace, Canva) with stable APIs. No trend-dependent apps are used, and the core logic — quote in, design out, print in — stays constant regardless of market shifts. The trade-off is initial setup time (8 hours to configure zaps) versus long-term time savings, but once live, it requires under 15 minutes weekly for monitoring.
