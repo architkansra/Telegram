@@ -1,45 +1,64 @@
 # Developer productivity with AI
 
-# How I Use AI to Cut My Coding Time in Half
+# How I Use AI to Ship Code Faster Without Losing Context
 
-I’ve been writing production code for more than a decade, and the single biggest shift in my daily rhythm came when I started treating an AI assistant as a pair‑programmer rather than a novelty. Below is the exact setup, the concrete steps I follow, and the numbers I’ve measured over dozens of projects.
+The first time I let an AI write a production function, it invented a database table that did not exist. The code compiled, the tests passed locally, and the deployment failed ten minutes later with a migration error. I learned that AI is a force multiplier for typing speed, not a substitute for understanding the system.
 
-## My toolchain
+Here is the workflow I use, the tools in my stack, and the one trade-off I accept every day.
 
-| Tool | Why it stays in the loop |
-|------|--------------------------|
-| **GitHub Copilot (VS Code extension)** | Inline completions for boilerplate, test scaffolding, and API client code. |
-| **Cursor (AI‑first editor)** | Whole‑file refactors, “explain this block” prompts, and a built‑in chat that remembers the repo context. |
-| **Sourcegraph Cody** | Cross‑repository search when I need a pattern from a different service. |
-| **Custom prompt library (Markdown files in `~/prompts`)** | Re‑usable snippets for common tasks: “generate a Postgres migration”, “write a Jest test for a Redux thunk”, etc. |
+## My setup
 
-All of these run locally or on a private VPN; no code leaves my machine unless I explicitly push a snippet to a shared gist.
+I write most of my code in VS Code with two AI sources running side by side:
 
-## The daily workflow
+- **GitHub Copilot Chat** for inline suggestions and explanations inside the editor.
+- **Ollama** running a local code model for snippets I do not want sent to a cloud API, especially when I am working with proprietary authentication logic or internal API schemas.
 
-1. **Open the repo in Cursor** – the AI index builds a semantic map in ~30 seconds for a 12 k‑line codebase.  
-2. **Describe the next ticket in a single sentence** (e.g., “Add pagination to the `/api/v1/users` endpoint”).  
-3. **Ask Cursor to “sketch the implementation”** – it returns a file‑level diff with three to five new functions, a migration stub, and a test outline.  
-4. **Run the diff through `git apply --check`** – if it passes, I commit the skeleton with a message like `feat: scaffold pagination`.  
-5. **Switch to VS Code** and let Copilot fill in the bodies of the new functions while I type the business logic.  
-6. **Run the test suite** – the generated tests usually cover 80 % of the new paths; I add the remaining edge cases manually.  
-7. **Push and open a PR** – the CI pipeline runs static analysis, and the AI‑generated code passes the same lint rules as hand‑written code.
+I do not let either tool write directly to a file without a human in the loop. The AI proposes; I review, test, and commit.
 
-## Measured impact
+## The workflow I follow
 
-| Metric | Before AI | After AI (average over 20 tickets) |
-|--------|-----------|------------------------------------|
-| Time from ticket start to first passing test | 3.2 h | 1.4 h |
-| Lines of boilerplate written per ticket | ~250 | ~45 |
-| Context‑switches (editor ↔ browser ↔ terminal) | 12 | 4 |
-| Bug‑regression rate in the first month | 3 % | 2.8 % (statistically indistinguishable) |
+### Step 1: Define the contract before asking for code
 
-The biggest win is the reduction of *decision fatigue*: I no longer stare at a blank file wondering where to start. The AI gives me a concrete scaffold, and I spend my mental budget on domain logic.
+Before I open the chat panel, I write the interface, type signature, or database schema by hand. If I am adding a new endpoint, I write the route path, the request shape, and the expected response first. This gives the AI a target to aim at instead of letting it guess the domain model.
 
-## One honest limitation
+Example: I recently needed a function that normalizes incoming webhook payloads from three different payment providers. I wrote the TypeScript interface first:
 
-The assistant still **hallucinates imports** when the project uses a non‑standard monorepo layout. In a recent service that lives under `packages/api/src`, Copilot suggested `import { User } from '@/models/User'` even though the path alias is `@api/models`. I caught it at compile time, but it added a 5‑minute debug cycle. The trade‑off is clear: the speed gain outweighs the occasional wrong import, yet I keep a mental rule — *always verify any import that crosses package boundaries*.
+```typescript
+interface NormalizedPayment {
+  provider: 'stripe' | 'paypal' | 'square';
+  amountCents: number;
+  currency: string;
+  status: 'pending' | 'completed' | 'failed';
+  externalId: string;
+}
+```
 
-## Closing thought
+Only then did I ask the AI to implement the mapper.
 
-Treating AI as a deterministic, reviewable step in my pipeline — rather than a magic black box — lets me keep ownership of the code while reclaiming hours each week. The workflow above is reproducible, tool‑agnostic, and works the same whether the codebase is a 5 k‑line side project or a 200 k‑line micro‑service fleet. If you’ve been hesitant to let an assistant write code for you, start with a single, low‑risk ticket and measure the difference yourself.
+### Step 2: Ask for implementation against the contract
+
+I paste the interface into the chat and ask for a function that transforms raw provider JSON into `NormalizedPayment`. I specify error handling up front: unknown providers should throw, missing required fields should throw, and numeric strings should be coerced safely.
+
+The AI returned about 45 lines of TypeScript. I kept 32. The rest assumed fields existed that the real payloads sometimes omit, so I added guard clauses and re-ran the type checker.
+
+### Step 3: Write tests first, then verify
+
+I write three test cases before I accept the code:
+
+1. Happy path for each provider.
+2. Missing required field throws a validation error.
+3. Unknown provider throws an unsupported provider error.
+
+If the AI-generated code passes all three, I move it into the feature branch. If not, I paste the failing test output back into the chat and ask for a fix. Usually one or two iterations are enough.
+
+### Step 4: Refactor manually
+
+AI output tends to be verbose. It likes nested conditionals and redundant null checks. After the tests pass, I rewrite the block in my own style, usually cutting the line count by 20 to 30 percent. The AI got me to a working draft; I make it maintainable.
+
+## Concrete numbers from my work
+
+- Writing a standard CRUD endpoint with validation, service layer, and repository used to take me about 45 minutes. With AI drafting the boilerplate and me writing the tests, it takes roughly 12 minutes.
+- A complex regular expression for slug validation that had me stuck for 20 minutes was solved in under two minutes after I pasted the failing test case into the chat.
+- Explaining an unfamiliar legacy codebase to myself: I highlight a 60-line function, ask the AI to summarize its side effects, and read the summary in about 30 seconds instead of tracing the logic manually for ten minutes.
+
+These are averages across
