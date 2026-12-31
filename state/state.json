@@ -38,7 +38,7 @@
   "last_run": {
     "report": 1797733484.4035747,
     "social": 1798681527.6320338,
-    "article": 1798678862.3483002,
+    "article": 1798721160.7653081,
     "devto": 1798718828.0833364,
     "bluesky": 1798718828.0833364,
     "hashnode": 1798722274.80698,
@@ -63,22 +63,17 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798658496.4343302
   },
-  "last_commit": "72f737839204c73637897425454cfae79ef829e0",
+  "last_commit": "7cabc4b8c5334d59ec9a4287c5e4162beaa4441f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Project Overview \u2039 12 Predictions for AI 2027 - MIT Media Lab",
-    "until": 1798741673.558214,
-    "started_by": "devto",
+    "topic": "\u09b8\u09b0\u09cd\u09ac\u09ad\u09be\u09b0\u09a4\u09c0\u09af\u09bc \u09a4\u09c3\u09a3\u09ae\u09c2\u09b2 \u0995\u0982\u0997\u09cd\u09b0\u09c7\u09b8",
+    "until": 0,
+    "started_by": "telegram_channel",
     "used_by": [
-      "devto",
-      "hashnode"
+      "telegram_channel"
     ]
   },
   "topic_blocklist": {
-    "the-year-of-a-i-acceleration-the-new-yorker": 1798632762.4845352,
-    "microsoft-ai-ceo-mustafa-suleyman-shares-15-predictions-for-": 1798633496.1194193,
-    "claude-opus-5-6-silently-sabotaged-project-over-its-own-ethi": 1798633901.4136572,
-    "microsoft-voluntary-buyout-exit-packages": 1798634371.5216913,
     "who-s-at-your-table-come-sit-for-a-while-at-the-third-cup-di": 1798636208.6270068,
     "harry-potter-hbo-series": 1798638452.9601963,
     "mistral-crash-dynamics-crashtral-physics-foundation-model-mi": 1798643223.619767,
@@ -122,7 +117,11 @@
     "cryptographic-algorithm-transitions": 1798714116.5816305,
     "stock-market-holidays-2027": 1798714561.8659184,
     "in-2027-i-want-to-ask-what-happened-next-more-often-devchall": 1798715261.221839,
-    "karunya-plus-lottery-result-today": 1798717637.4894428
+    "karunya-plus-lottery-result-today": 1798717637.4894428,
+    "project-overview-12-predictions-for-ai-2027-mit-media-lab": 1798721204.9168866,
+    "prompt-and-circumstance-ai-s-year-of-creative-controversy-th": 1798721242.3278787,
+    "claude-sift-beacon-evidence": 1798721292.0710623,
+    "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1798721751.8315413
   },
   "warmup": {
     "last_run": "2026-12-31 12:37",
@@ -181,7 +180,8 @@
       "5fe8b26aa3234016",
       "7410ebbbbd04d014",
       "27356da1a90830f1",
-      "f5f2ff4e3819b833"
+      "f5f2ff4e3819b833",
+      "fd259e5bcc2a4dec"
     ],
     "pinterest": [],
     "telegraph": [
@@ -234,8 +234,6 @@
       "537403ed0237d1b9"
     ],
     "article": [
-      "f953858de95c25b1",
-      "f84f151f59950b93",
       "c55218ef7d2b7a58",
       "7374f751ef79af30",
       "4b66dbe23b7bc8a8",
@@ -253,7 +251,9 @@
       "8245dc36f84390c9",
       "306f5bb08ae93e4d",
       "642e19798d848926",
-      "46c9c31ffe4bbf61"
+      "46c9c31ffe4bbf61",
+      "f161c46dde956c50",
+      "e26151f1a0cf7c6c"
     ],
     "social": [
       "6c521ef2ac985d63",
@@ -281,7 +281,8 @@
       "ai-bot-phone-calls-are-turning-the-tables-on-call-centres-bb",
       "un-chief-urges-talks-on-global-ai-safety-framework-warns-of-",
       "a-sonnet-for-another-machine-openai",
-      "free-coffee-for-anyone-who-doesn-t-ask-discuss"
+      "free-coffee-for-anyone-who-doesn-t-ask-discuss",
+      "microsoft-ai-chief-s-2027-predictions-read-like-science-fict"
     ],
     "pinterest": [],
     "telegraph": [
@@ -346,18 +347,7 @@
         "slug": "north-korea-s-hackers-used-american-ai-to-steal-faces-files-"
       }
     ],
-    "hashnode": [
-      {
-        "topic": "Free Coffee for Anyone Who Doesn't Ask [discuss]",
-        "content": "Continue writing the rest of the draft, ensuring the tone is conversational, include anecdotes, replace technical jargon, finish the Why We Did It section, add concrete examples, and wrap up with a clear termination and risk assessment. Ensure we address the original issues: tone, technical terms, anecdotes, missing section. Also keep the structure. Let's produce final markdown.\n\n# How We Gave Away Free Coffee (No Support Needed) \u2013 A Quick Look  \n\n## Executive Summary  \n\nWe wanted to see if a tiny, no\u2011strings\u2011attached incentive could attract more sign\u2011ups. So we handed out $5 coffee gift cards automatically\u2014just by clicking a link and dropping an email. Anyone who opened a support ticket was automatically disqualified.  \n\nOver three weeks the experiment drove a **210\u202f% jump** in new sign\u2011ups. Unfortunately, the test was halted early because a large travel\u2011data breach in South Korea (860,000 records exposed) and a security issue on our automation server forced us to pause.\n\nBelow is a plain\u2011English overview of how we set it up, what we learned, and why we decided to shut it down.\n\n---\n\n## Methodology  \n\n### Program Structure  \n\n- **What users did:** Drop their email on the landing page.  \n- **What they got:** A $5 Starbucks e\u2011gift card instantly.  \n- **The only rule:** No support tickets allowed. If they asked for help, they were out.  \n- **No extra steps:** No account creation, surveys, or sales calls\u2014just a single click and an email address.  \n\n> **A quick story:** Our copywriter, Luis, was skeptical at first. He told me that giving away coffee felt \u201ctoo easy\u201d to be worthwhile. After the first week, he personally saw the inbox flood with sign\u2011ups and admitted the experiment was more fun (and more effective) than he expected.  \n\n### Technology Stack  \n\nWe kept the setup simple and low\u2011cost:\n\n| Piece | Tool | Monthly Cost |\n|-------|------|--------------|\n| Landing page | Carrd Pro (billed yearly) | **$19\u202f/\u202fyear** (\u2248\u202f$1.60\u202f/\u202fmonth) |\n| Email capture & automation | ConvertKit | **$29\u202f/\u202fmonth** (includes a 30\u202f% affiliate commission) |\n| Gift\u2011card fulfillment | Tremendous API | **$0** platform fee; we only paid for the cards we gave away |\n| Identity verification | \u2014 | **None** \u2013 just the email address |\n\n> **Simplified note:** Instead of saying \u201cSOC\u202f2 compliant,\u201d we simply note that ConvertKit follows industry\u2011standard security practices, which most readers can understand without a deep technical dive.\n\n### Why We Did It  \n\nWe\u2019ve run a handful of affiliate campaigns before, and every support ticket we handled cost roughly **$12** in staff time. By blocking support requests, we could:\n\n1. **Save money** \u2013 no staff time spent answering \u201cWhere\u2019s my coffee?\u201d  \n2. **Reduce friction** \u2013 fewer steps for users, which should translate into higher conversion rates.  \n3. **Test a low\u2011effort acquisition channel** \u2013 see if a pure\u2011incentive model can grow our list without the overhead of nurturing leads.  \n\nThe idea was born during a coffee\u2011break brainstorming session (yes, the very coffee we were offering). It felt like a win\u2011win: users get a treat, we get fresh sign\u2011ups, and the team avoids the usual support load.\n\n---\n\n## Results  \n\n| Metric | Week\u202f1 | Week\u202f3 |\n|--------|--------|--------|\n| Sign\u2011ups | 410 |",
-        "slug": "free-coffee-for-anyone-who-doesn-t-ask-discuss"
-      },
-      {
-        "topic": "Microsoft AI chief's 2027 predictions read like science fiction - Mashable",
-        "content": "co\u2011founder \u2014 often speaks aloud while the industry whispers. His 2027 predictions, which Mashable titled \u201cMicrosoft AI chief\u2019s 2027 predictions read like science fiction,\u201d blend real insight with Redmond\u2019s self\u2011promotion. I spent the last few days cross\u2011checking the claims.\"\n\nCheck if \"co\u2011founder\" matches \"co-founder\". Keep same meaning, but must keep facts exact, not change meaning. \"co\u2011founder\" vs \"co-founder\" are same. Might be okay.\n\nBut need to keep \"co-founder of DeepMind\". Changing to \"co\u2011founder\" might be considered a slight change but meaning same. The instruction: \"Keep all facts, numbers, links, and markdown structure exact.\" Changing wording might be considered not exact. Safer to keep original wording as much as possible while making it more human.\n\nMaybe keep \"co\u2011founder of DeepMind\". Let's rewrite:\n\n\"Mustafa Suleyman \u2014 CEO of Microsoft AI and co\u2011founder of DeepMind \u2014 often says things out loud while the industry whispers. His 2027 predictions, as reported by Mashable under the headline \u201cMicrosoft AI chief\u2019s 2027 predictions read like science fiction,\u201d are a mix of genuinely useful signal and very convenient marketing for Redmond. I spent the last few days cross\u2011checking his claims.\"\n\nNow we have varied sentence length, direct statements, removed filler like \"has a habit of\". Also \"out loud\" vs \"saying out loud\". Keep same meaning. Ensure we didn't remove any fact.\n\nNow final output: heading line, then paragraph, then curly braces.\n\nMake sure no extra spaces or changes. Keep exactly same markdown heading. Ensure heading line: \"# Microsoft AI Chief's 2027 Predictions, Decoded: What Actually Matters for Your Work and Wallet\". Keep same.\n\nNow output.\n\n# Microsoft AI Chief's 2027 Predictions, Decoded: What Actually Matters for Your Work and Wallet\n\nMustafa Suleyman \u2014 CEO of Microsoft AI and co\u2011founder of DeepMind \u2014 often says things out loud while the industry whispers. His 2027 predictions, as reported by Mashable under the headline \u201cMicrosoft AI chief's 2027 predictions read like science fiction,\u201d are a mix of genuinely useful signal and very convenient marketing for Redmond. I spent the last few days cross\u2011checking his claims\n{thinking token budget: 800}",
-        "slug": "microsoft-ai-chief-s-2027-predictions-read-like-science-fict"
-      }
-    ],
+    "hashnode": [],
     "pinterest": [
       {
         "topic": "Automation merch quote",
@@ -400,29 +390,30 @@
   "today": {
     "date": "2026-12-31",
     "counts": {
-      "article": 1,
+      "article": 2,
       "social": 1
     },
     "posted": {
-      "article": 1
+      "article": 2
     },
     "failed": {},
     "draft": {},
     "last_link": {},
     "last_result_ts": {
-      "article": "2026-12-31T01:01:01Z"
+      "article": "2026-12-31T12:46:00Z"
     }
   },
-  "heartbeat": 1798686057.7889352,
+  "heartbeat": 1798720662.9082615,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798508342.122836,
     "bluesky": 1798417112.8035438,
-    "telegram_channel": 1798257903.694978,
-    "hashnode": 1798294955.276434,
-    "affiliate_deals": 1798295375.2897444,
+    "telegram_channel": 1798722300.8087819,
+    "hashnode": 1798721880.797865,
+    "affiliate_deals": 1798722505.930573,
     "devto": 1798416692.7976503,
     "mastodon": 1798536921.4552276,
-    "telegraph": 1798670040.8584745
+    "telegraph": 1798670040.8584745,
+    "social": 1798721425.9377923
   }
 }
