@@ -121,10 +121,10 @@
     "happy-new-year-2027-ai-images-ready-prompts-for-gemini-chatg": 1798712191.0819657
   },
   "warmup": {
-    "last_run": "2026-12-31 09:20",
-    "spent": 2,
-    "queue_posts": 4,
-    "bank_posts": 0
+    "last_run": "2026-12-31 10:17",
+    "spent": 19,
+    "queue_posts": 10,
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
