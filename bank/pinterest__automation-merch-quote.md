@@ -2,32 +2,32 @@
 
 ## Automation Merch Quote
 
-I design automation merch quotes for Pinterest pins to drive traffic to my online‑earning system. The workflow is repeatable, uses concrete tools and numbers, and includes one honest limitation.
+I design pins for my automated online-earning system’s merch quotes. The process is straightforward and relies on specific tools and measurable steps.
 
-### Tools & Settings  
+**Step 1 – Choose the quote**  
+Pick a concise, high‑impact line such as “Automation turns ideas into income.” Keep it under 12 words to ensure readability on mobile screens.
 
-- **Canva Pro** (or the free Canva version) – I create a custom design with dimensions **1080 × 1080 px**, 300 dpi.  
-- **Font**: Montserrat Bold, **48 pt**, color **#2C3E50** (dark navy).  
-- **Background**: solid **#F5F7FA** (light gray) or a subtle gradient from **#E0E5EC** to **#FFFFFF**.  
-- **Export**: PNG for crisp edges, suitable for Pinterest’s image requirements.
+**Step 2 – Set up the canvas**  
+Open Canva Pro (or Adobe Express) and create a custom design with dimensions **1080 × 1920 px**, 72 DPI. This 2:3 ratio matches Pinterest’s preferred pin size.
 
-### Step‑by‑Step Process  
+**Step 3 – Select typography**  
+Use a bold sans‑serif font like **Montserrat ExtraBold**. Set the text size to **80 pt** and line height to **1.2**. Align the text centrally, leaving a margin of 150 px on all sides.
 
-1. **Open Canva** and click “Create a design” → “Custom size”. Enter **1080 × 1080 px** and confirm.  
-2. **Set background** – choose a solid color or upload a minimal texture; I prefer **#F5F7FA** for readability.  
-3. **Add the quote** – click “Text” → “Add a heading”. Type: “Automation is the silent partner that multiplies your time”. Set font to Montserrat Bold, size **48 pt**, color **#2C3E50**, and center‑align.  
-4. **Fine‑tune spacing** – use the spacing tool to give the text **20 px** top and bottom margin; this keeps the pin balanced and prevents crowding.  
-5. **Optional accent** – add a small gear icon (size **30 px**, color **#E74C3C**) in the lower right corner for visual interest without overwhelming the message.  
-6. **Review** – zoom to 100 % to verify that the text remains sharp and the colors are consistent.  
-7. **Export** – click “Share” → “Download”, select **PNG**, and save the file to your designated folder.
+**Step 4 – Define the color palette**  
+- Background: solid **#0A0A0A** (deep charcoal)  
+- Text: **#FFD700** (gold) for high contrast and visual appeal  
 
-### Concrete Numbers & Tools  
+**Step 5 – Add visual accents**  
+Insert a thin horizontal line (2 px) in **#FFFFFF** 300 px below the text to break up the space. Optionally, place a small icon of a gear in the lower‑right corner, sized at 60 px, using the same gold color.
 
-- Canvas size: **1080 × 1080 px** (standard Pinterest pin).  
-- Font size: **48 pt** (ensures legibility on mobile).  
-- Color hex codes: **#2C3E50** (text), **#F5F7FA** (background), **#E74C3C** (accent).  
-- File format: **PNG** (lossless, suitable for social platforms).  
+**Step 6 – Export**  
+Download the design as a **PNG** file. Verify the file size stays under **2 MB** to ensure quick loading on the platform.
 
-### Honest Limitation  
+**Step 7 – Upload and tag**  
+Upload the PNG to Pinterest. Add the following tags in the description: “automation,” “passive income,” “digital products,” “quote graphic.” Use the same quote text as the pin’s title for SEO consistency.
 
-The trade‑off is that the high‑resolution PNG uses more storage space, which can slow down my local workflow when managing dozens of pins. To mitigate this, I compress the files with TinyPNG before uploading, accepting a minor reduction in sharpness for the sake of faster handling.
+**Step 8 – Publish**  
+Publish the pin without scheduling a specific time; let Pinterest’s algorithm determine the optimal exposure window. The pin will circulate as long as engagement metrics remain strong.
+
+### Honest limitation / trade‑off
+The main trade‑off is **algorithmic bias**: if the design leans heavily on decorative elements or unconventional fonts, the pin may receive lower impressions because the platform favors clean, high‑contrast graphics. Balancing visual appeal with algorithmic preferences requires occasional adjustments to the layout or color scheme.
