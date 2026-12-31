@@ -1,60 +1,66 @@
 # Automation side hustles
 
-# I Automate Repetitive Tasks for Small Businesses: My Side Hustle Setup
+# Selling Small Automations as a Side Hustle
 
-The first automation I sold was a workflow that captured new leads from a Typeform, added them to an Airtable base, and posted a message to a Slack channel. I charged $300 for the build and $50 monthly for upkeep. That single client paid for my Make.com subscription for the year, and it showed me that small businesses will pay to remove manual work they hate doing.
+I first sold an automation for $300. It took me four hours to build. The client needed new website inquiries moved from a contact form into a spreadsheet, then a follow-up email sent if no one replied within two days. I used Make, Google Sheets, and Gmail. That was the moment I realized people will pay to remove manual work they hate doing.
 
-I run this side hustle on nights and weekends. Here is how I structure it, what I charge, and where it breaks down.
+## The Offer That Actually Sells
 
-## Find the Right Task to Automate
+Small business owners do not want "digital transformation." They want a specific annoying task to stop happening manually.
 
-I look for tasks that meet three criteria: they happen at least weekly, they move data between two apps, and they follow a fixed set of rules. Good examples include:
+The easiest services to sell are:
 
-- Copying invoice details from emails into a spreadsheet
-- Moving new website form submissions into a CRM
-- Posting the same content across three social platforms
-- Matching purchase orders to shipping notifications
+- New form submission to Google Sheet, then Slack notification to the team
+- New email attachment saved to Google Drive, then logged in Airtable
+- New row in a spreadsheet triggering a personalized email via Gmail
+- New Calendly booking creating a Notion page and sending a welcome sequence
 
-If a human is doing copy-paste work for more than five hours a month, it is usually worth automating.
+I charge a flat setup fee plus a small monthly maintenance retainer. A typical project runs $250 to $600 upfront, with $40 to $80 per month for monitoring and fixes. That pricing is low enough to be an easy yes, but high enough that one client covers my tool subscriptions for the month.
 
 ## My Stack
 
-I keep the toolset small so I do not spend more time managing software than building solutions.
+I keep the toolbox small. Learning five platforms deeply beats knowing twenty superficially.
 
-- **Make.com** for visual workflows and multi-step logic
-- **Zapier** for simple two-app connections when speed matters more than cost
-- **Airtable** as a lightweight database when the client does not have one
-- **Python** with `pandas` and `openpyxl` for anything that requires data cleaning or Excel manipulation
-- **Gmail API** and **Google Sheets API** for custom scripts when no pre-built integration exists
+- **Make** (formerly Integromat): the workflow builder. I prefer it over Zapier for complex logic because the visual scenario editor makes branching easy to explain to clients.
+- **Google Sheets**: the lightweight database. Most clients already have it and know how to open it.
+- **Gmail**: for outbound triggers and replies.
+- **Airtable**: when a client needs something more structured than a spreadsheet but does not want a full CRM.
+- **Slack**: for internal notifications.
 
-I rarely start with code. I build the first version in Make or Zapier so the client can see the logic without me writing a single line of Python. If the workflow needs custom calculations or file parsing, I rewrite it in Python and host it on a $5-per-month virtual private server.
+Total monthly cost for my own account sits around $30. Everything else is billed to the client or built inside their existing workspace.
 
-## A Concrete Example
+## A Real Walkthrough
 
-One client ran a property management business. Every Monday, their assistant downloaded a CSV of maintenance requests from one portal, reformatted it in Excel, and uploaded it to their accounting software. It took about four hours each week.
+Here is one automation I have sold three times with minor variations.
 
-I built a Make scenario that:
+**Trigger:** New response in Typeform  
+**Action 1:** Add row to Google Sheet (timestamp, name, email, service requested)  
+**Action 2:** Send email to client with lead details  
+**Action 3:** If the lead selected "urgent," send a Slack message to the client's #sales channel  
+**Action 4:** Wait two days. If no reply logged in the sheet, send a follow-up email from the client's Gmail alias
 
-1. Watched a specific folder in Dropbox for new CSVs
-2. Parsed each row and validated required fields
-3. Sent valid rows to the accounting software via API
-4. Logged errors to a Google Sheet so the assistant could fix bad data manually
+The entire scenario fits on one screen. I record a five-minute Loom video showing how to edit the sheet or pause the workflow, then send it over with the handoff. Clients pay for the setup, but they also pay for not having to figure out the logic themselves.
 
-Setup took me about 12 hours across two weekends. I charged $1,800 for the build and $200 monthly for monitoring and fixes. The client saves roughly 16 hours of labor per month, and I net about $150 after server costs.
+## Finding Clients Without a Platform
 
-## Pricing Model
+I do not rely on freelance marketplaces. Competition there drives rates down and platforms take a cut.
 
-I use a two-part pricing structure for every project:
+Instead, I search for businesses that already use the tools I work with. A local landscaping company using Typeform and Google Sheets is a better target than a random startup. I send a short email pointing out one specific manual task I noticed on their website or in their public process, then offer a five-minute screen share showing how it could run automatically.
 
-- **Build fee:** A flat rate based on estimated hours, usually between $500 and $3,000 depending on complexity
-- **Maintenance fee:** A monthly retainer, typically 10 to 15 percent of the build fee, covering API errors, app updates, and minor changes
+The email template looks like this:
 
-This separates the upfront work from the ongoing responsibility. Without the retainer, I would be doing free support every time a vendor changes its API response format.
+Subject: your contact form
 
-## How I Get Clients
+Hi [Name],
 
-I do not run ads. I find work through three channels:
+I filled out the contact form on your site and noticed new submissions go to an inbox. I build small workflows that move those submissions into a spreadsheet and alert your team on Slack instantly, so nothing sits overnight.
 
-1. **Local business groups:** I attend one meetup per month and ask people what task they do every week that feels like a waste of time.
-2. **Referrals:** After finishing a project, I ask the client for one introduction to another business owner in their industry.
-3. **LinkedIn posts:** I write short breakdowns of specific problems I solved, such as
+I did a quick version for a similar business last month. They now process leads in half the time.
+
+Open to a 10-minute call?
+
+[My name]
+
+That plain-text approach gets replies because it is specific and low-pressure.
+
+## The Honest Lim
