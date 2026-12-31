@@ -1,29 +1,40 @@
 # Automation merch quote
 
-# Automation Merch Quote: How I Stopped Manually Chasing Prices
+# Automation Merch Quotes: A Practical Playbook for Designing Pins That Sell
 
-I run a small merch side operation, and for two years I quoted every order by hand. Customer sends specs, I email three suppliers, wait, compare, reply. That loop ate about six hours a week and killed deals that needed fast answers. Switching to an automated quote flow changed the math, but not in the way I expected.
+I treat “automation merch quote” as two jobs at once: the words on the shirt and the machine around them that turns those words into Pinterest pins, product listings, and print-ready files. Done well, it is a repeatable design system. Done badly, it is a pile of interchangeable slogans that look cheap, miss the buyer, and invite trademark trouble. The difference is almost never a magic font. It is a tight niche, original wording, disciplined templates, and a review step before anything goes live.
 
-## What "automated merch quote" actually means
+This is the workflow I use when building quote-led merchandise for Pinterest traffic and print-on-demand fulfillment. It is built to scale, but it is not “set and forget.” The honest trade-off: automation can produce volume quickly, but volume without taste creates noise. You still need a human eye for rhythm, legibility, licensing, and whether the joke actually lands.
 
-It is not one tool. It is a chain: intake form captures specs, a spreadsheet or quoting tool applies your margin rules, and the result lands in the customer's inbox without you typing. My stack is a form (Typeform), a Google Sheet with margin formulas, and an email template fired by Zapier. Total cost runs about $40 a month.
+## Start with a buyer, not a slogan
 
-## The numbers that made it worth it
+Before I write a single line, I pick the person who will wear the quote. “Automation” is not a niche; it is a theme. The niche is the person: a DevOps engineer, a small-business owner drowning in admin, a data analyst, a warehouse supervisor, a QA tester, a product manager, a robotics student, a spreadsheet power user, or a remote team lead.
 
-Before automation, my average quote turnaround was roughly 36 hours. After, about 4 minutes. Conversion on quoted orders went from 22% to 31%. I attribute most of that to speed, not price. Buyers comparison-shop, and the first clean quote often wins.
+A useful rule: if the quote could fit on a mug for “anyone who likes computers,” it is too broad. I want the buyer to see it and think, “That is literally my desk.” Strong automation merch quotes usually combine one identity signal with one pain point and one stance.
 
-## The part nobody tells you
+Examples of original, usable directions:
 
-Automation handles the standard stuff. A customer asking for "200 hoodies, black, back print, size run" gets a perfect instant quote. The moment someone asks "can you do glow-in-the-dark thread on a 5-panel cap with a custom patch," the flow breaks and a human has to step in. I learned to route edge cases to a manual review queue instead of pretending the bot could handle them.
+- “Automate the repeat. Keep the judgment.”
+- “Let the script do the boring part.”
+- “Manual once is learning. Manual twice is a warning.”
+- “If it breaks every Monday, it deserves a workflow.”
+- “Less copy-paste. More thinking.”
+- “Deploy the boring stuff first.”
+- “My second brain has better uptime.”
+- “Do not scale the chaos.”
+- “Fewer tabs. Better triggers.”
+- “The robot can fetch the data. I will keep the opinion.”
 
-## My margin formula, for reference
+Notice none of these copy a famous line. That matters. Famous quotes can be copyrighted, trademarked, or simply overused to the point of invisibility. I either write original lines, use public-domain material after checking it, or license properly. For merch, “everyone quotes it” is not the same as “you can print it.”
 
-Base cost from supplier plus 18% for overhead, plus 35% margin, minus a tier discount at 100 units (5%) and 500 units (9%). Shipping is always quoted separately because freight rates fluctuate and I refuse to eat surprise freight. That single decision saved me from underpricing bulk orders.
+## Build a quote bank with constraints
 
-## Honest limitation
+A blank page is the enemy of automation. I keep a quote bank with columns: niche, pain point, promise, stance, tone, character count, and design difficulty. For apparel, I aim for 3 to 9 words when possible; 10 to 14 can work if the layout is strong. For stickers and mugs, shorter is better. For posters, a longer line can breathe.
 
-The automation is only as good as your cost data. If a supplier raises blank-shirt prices and you do not update the sheet, you will quote at a loss. I review supplier pricing on the first of every month and set a calendar reminder. Miss that, and the system becomes a liability.
+I generate variations using constraints instead of free-writing. For example:
 
-## If you are starting out
+- Replace the noun: workflow, script, bot, trigger, pipeline, dashboard, checklist, inbox, spreadsheet, deploy.
+- Replace the verb: automate, audit, shrink, tame, triage, ship, simplify, batch, route, flag.
+- Replace the attitude: deadpan, defiant, cozy, nerdy, managerial, minimalist.
 
-Do not build the full chain on day one. Start with a quoting template in a spreadsheet and a canned email response. Time how long a quote takes. Only automate once you have quoted at least 30 orders by hand, so you know which questions customers actually ask and which specs matter. Automating the wrong flow just makes bad quotes faster.
+From “Automate the repeat. Keep the judgment.” I can branch into “Automate the repeat. Keep the taste.”, “Automate the repeat. Keep the spine.”, or “Automate
