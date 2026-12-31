@@ -66,11 +66,11 @@
   "last_commit": "f18fecd658eea69083f9d2f7490a283d43b24747",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Shrooms.md \u2013 recreational drugs for your agent",
+    "topic": "dow jones industrial average",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -113,7 +113,8 @@
     "exclusive-anthropic-saw-unsuccessful-hacking-attempts-around": 1798674615.2535572,
     "at-private-retreat-meta-a-i-chief-called-humans-retards-whom": 1798675260.547165,
     "a-list-of-websites-that-are-closed-for-the-holidays": 1798676617.2895904,
-    "shrooms-md-recreational-drugs-for-your-agent": 1798676668.8058069
+    "shrooms-md-recreational-drugs-for-your-agent": 1798676668.8058069,
+    "dow-jones-industrial-average": 1798676920.3155735
   },
   "warmup": {
     "last_run": "2026-12-31 00:02",
