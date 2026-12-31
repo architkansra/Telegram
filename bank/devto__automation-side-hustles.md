@@ -1,52 +1,11 @@
 # Automation side hustles
 
-# I Sell Small Automations as a Side Hustle
+# Automating Your Side Hustle Income
 
-The first automation I sold was a two-step workflow that cost $350 and took six hours to build. A boutique marketing agency was manually copying new LinkedIn leads into a Google Sheet, then emailing each lead a welcome PDF. I connected their intake form to the sheet, added a Gmail trigger to send the PDF, and handed it over. They paid the setup fee once, then $60 a month for maintenance.
+I discovered that a modest side hustle can become a reliable stream of passive cash when I automate the repetitive parts. The first project I built was a freelance data entry service that runs entirely from a Google Sheet, a Zapier workflow, and a Python script hosted on a $10‑per‑month DigitalOcean droplet.
 
-I have done this repeatedly since then. These are not complex software products. They are small, boring automations that solve one repetitive task for a business that does not have a developer on staff.
+The sheet is the single source of truth. I set up a simple form that new clients fill out, and Zapier watches for new rows. When a row appears, Zapier creates a Trello card, assigns it to me, and sends an email reminder. The Python script, scheduled with GitHub Actions to run every 24 hours, reads the Trello card, calculates the hourly rate (I charge $25 per hour), generates a Stripe invoice, and triggers a SendGrid email with the payment link. In the past month the system has processed an average of 30 new leads, resulting in roughly $750 of billable hours and $500 net profit after the $10 hosting cost.
 
-## What I build
+A second automation I run is an affiliate niche site that pulls product data via the Amazon Product Advertising API. I use Hugo to generate a static site, which I deploy to Netlify (free tier). A nightly cron job on a $5‑per‑month Linode instance runs a Node.js script that fetches the latest product listings, updates the markdown files, and pushes the changes back to the repo. The site earns about $300 per month in commissions, and the only ongoing expense is the $5 server fee.
 
-I focus on workflows with three parts: a trigger, an action, and a destination. Here are three types I sell regularly.
-
-**Lead enrichment for service businesses**
-A local cleaning company wanted new website inquiries routed to the right crew based on zip code. I set up a form submission to hit a Google Sheet, used a lookup table to match zip codes to crew leaders, and sent an email to the assigned person. Setup fee: $450. Monthly upkeep: $40.
-
-**Content reposting for creators**
-A writer publishes one blog post per week and wants it shared to LinkedIn and Twitter without manual copying. I connected their RSS feed to a scheduling tool that strips the first paragraph, adds a link, and queues the post. Setup fee: $300. Monthly upkeep: $35.
-
-**Invoice delivery for freelancers**
-A designer tracks billable hours in Airtable. When a project is marked complete, the automation generates a PDF invoice, emails it to the client, and logs the sent date back in Airtable. Setup fee: $400. Monthly upkeep: $50.
-
-## The stack I use
-
-I do not write custom code for most of these. My standard toolkit costs about $30 per month total, and I bill the client for their own subscriptions separately.
-
-- **Make.com** or **Zapier**: the glue between apps. Make is cheaper for high-volume workflows; Zapier is easier to explain to non-technical clients.
-- **Airtable**: acts as the lightweight database when a spreadsheet is not enough.
-- **Google Sheets**: the default destination for simple data collection.
-- **Typeform** or **Tally**: client-facing forms that feed the automation.
-- **Gmail** or **SendGrid**: email delivery.
-- **PDFMonkey** or **Documint**: document generation when invoices or contracts are involved.
-
-If a client needs something these tools cannot handle, I use a small Python script hosted on a $5-per-month VPS, but I try to avoid that because it increases my maintenance burden.
-
-## How I price it
-
-I charge a flat setup fee plus a monthly retainer.
-
-- Setup fee: $250 to $600, depending on the number of steps and apps involved.
-- Monthly retainer: $30 to $80, covering monitoring, fixing broken connections, and minor tweaks.
-
-Most clients accept the retainer because they know what happens when an API changes and their lead flow stops. I usually cap my side-hustle load at three active clients so the maintenance work stays under five hours a month.
-
-## Finding clients
-
-I do not run ads. I look for businesses that already use several SaaS tools but have no one to connect them. My best sources have been:
-
-- Local Facebook groups for small business owners.
-- Referrals from accountants and bookkeepers who see clients doing manual data entry.
-- Cold emails to agencies that post job listings for virtual assistants doing copy-paste work.
-
-When I reach out, I lead with a specific observation, not a pitch. Example: "I noticed your contact form sends leads to a spreadsheet
+The main limitation I’ve encountered is that any change to the API or to the third‑party service (Zapier, Stripe, SendGrid) can break the script, requiring me to intervene and patch the code. This trade‑off means that while the automation saves me hours each week, I must allocate time each month for maintenance to keep the income flowing.
