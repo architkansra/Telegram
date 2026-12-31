@@ -66,11 +66,11 @@
   "last_commit": "72f737839204c73637897425454cfae79ef829e0",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "government of jammu and kashmir",
+    "topic": "India, U.S. and eight other nations sign declaration to safeguard AI supply chains - News On AIR",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -123,7 +123,8 @@
     "in-2027-i-want-to-ask-what-happened-next-more-often-devchall": 1798715261.221839,
     "karunya-plus-lottery-result-today": 1798717637.4894428,
     "project-overview-12-predictions-for-ai-2027-mit-media-lab": 1798718100.2612023,
-    "government-of-jammu-and-kashmir": 1798718520.592943
+    "government-of-jammu-and-kashmir": 1798718520.592943,
+    "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1798718747.547429
   },
   "warmup": {
     "last_run": "2026-12-31 11:15",
