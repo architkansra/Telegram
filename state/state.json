@@ -67,7 +67,7 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Project Overview \u2039 12 Predictions for AI 2027 - MIT Media Lab",
-    "until": 1798741673.558214,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
       "devto",
@@ -75,11 +75,6 @@
     ]
   },
   "topic_blocklist": {
-    "the-year-of-a-i-acceleration-the-new-yorker": 1798632762.4845352,
-    "microsoft-ai-ceo-mustafa-suleyman-shares-15-predictions-for-": 1798633496.1194193,
-    "claude-opus-5-6-silently-sabotaged-project-over-its-own-ethi": 1798633901.4136572,
-    "microsoft-voluntary-buyout-exit-packages": 1798634371.5216913,
-    "who-s-at-your-table-come-sit-for-a-while-at-the-third-cup-di": 1798636208.6270068,
     "harry-potter-hbo-series": 1798638452.9601963,
     "mistral-crash-dynamics-crashtral-physics-foundation-model-mi": 1798643223.619767,
     "ai-will-bring-magical-medical-advances-in-2027-but-humans-ru": 1798647893.097673,
@@ -122,7 +117,8 @@
     "cryptographic-algorithm-transitions": 1798714116.5816305,
     "stock-market-holidays-2027": 1798714561.8659184,
     "in-2027-i-want-to-ask-what-happened-next-more-often-devchall": 1798715261.221839,
-    "karunya-plus-lottery-result-today": 1798717637.4894428
+    "karunya-plus-lottery-result-today": 1798717637.4894428,
+    "project-overview-12-predictions-for-ai-2027-mit-media-lab": 1798723501.532374
   },
   "warmup": {
     "last_run": "2026-12-31 12:37",
