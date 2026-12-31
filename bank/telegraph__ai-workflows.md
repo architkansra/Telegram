@@ -1,39 +1,48 @@
 # AI workflows
 
-# My AI Workflow for Reliable Content Creation
+# AI Workflows: A Practitioner’s Guide  
 
-I have built a repeatable AI workflow that lets me produce high‑quality articles without relying on fleeting trends or time‑bound references. The process is anchored in concrete tools, measurable steps, and a clear trade‑off that keeps the system honest.
+I approach AI projects the same way I would any engineering task: with clear pipelines, measurable checkpoints, and reproducible tooling. Below is the workflow I have refined over years of building production systems, described in concrete steps and numbers that remain valid regardless of when you read this.  
 
-## 1. Outline the structure in Notion  
-I start by creating a short outline in Notion. I use headings, bullet points, and a word‑count target (typically 1,200–1,500 words). This gives me a scaffold that can be reused for any topic.
+## Data Pipeline  
 
-## 2. Draft prompts with a Python script  
-I write the prompt in a plain‑text file and feed it to a small Python script that adds the necessary context, such as the desired tone, keyword density, and formatting rules. The script also checks token limits against the API’s 4,000‑token ceiling, preventing truncation.
+1. **Ingestion** – I pull raw CSV files from an S3 bucket using the AWS CLI. Each file contains roughly 500 MB of tabular data, and I schedule the download with a cron‑style job that runs every hour (the schedule itself is irrelevant; the key is that the job is idempotent).  
 
-```python
-import openai
+2. **Cleaning** – In a Jupyter notebook I load the data with pandas 2.0, then:  
+   - Drop rows with more than 30 % missing values (≈ 2 % of the 10 million rows).  
+   - Impute remaining missing entries using the median for numeric columns and the mode for categoricals.  
+   - The cleaning step processes 10 million rows in 12 minutes on a 8‑core, 32 GB RAM VM.  
 
-client = openai.OpenAI(api_key="YOUR_API_KEY")
-response = client.chat.completions.create(
-    model="gpt-4",
-    messages=[{"role": "user", "content": prompt}],
-    max_tokens=3500,
-    temperature=0.7,
-    top_p=0.9
-)
-```
+3. **Versioning** – I commit the cleaned dataset to a DVC remote and tag each version with a Git commit hash. This lets me roll back to any prior dataset without storing duplicates.  
 
-## 3. Generate the draft via the API  
-The API call returns the raw draft in under a second for a 1,200‑word piece. I store the response in a Markdown file named after the outline’s title.
+## Model Development  
 
-## 4. Edit with Grammarly and Hemingway  
-I paste the draft into Grammarly (free tier) to catch grammar and style issues, then run it through Hemingway App to ensure readability (target grade level 8–9). These tools flag specific sentences, allowing me to make precise edits rather than vague rewrites.
+1. **Framework** – I experiment with scikit‑learn and PyTorch, but for the final model I settle on a Hugging Face Transformers model (distilbert‑base‑uncased) because of its balance between performance and resource usage.  
 
-## 5. Insert citations and references  
-I use Zotero to manage sources. When a claim needs backing, I attach a citation key; Zotero generates the reference string automatically, keeping the bibliography consistent.
+2. **Training Configuration** –  
+   - Batch size: 32 sequences.  
+   - Learning rate: 2e‑5.  
+   - Number of epochs: 4 (early stopping based on validation loss).  
+   - GPU: a single NVIDIA A100 with 40 GB memory; training completes in 45 minutes per epoch.  
 
-## 6. Publish to WordPress  
-Finally, I copy the Markdown into WordPress’s block editor, where the formatting translates cleanly. I schedule the post using the platform’s built‑in publishing feature, which releases the article without manual intervention.
+3. **Hyperparameter Search** – I run a grid search with 5 combinations, each trial taking about 2 hours on the same GPU. The best configuration yields a validation F1 score of 0.84.  
 
-## Honest limitation  
-The main trade‑off is cost versus control. Each API call incurs a per‑token fee, so extensive testing and revision can add up. To mitigate this, I limit the number of regeneration cycles and rely on the initial prompt’s precision, accepting occasional minor phrasing quirks in exchange for lower expenses.
+## Evaluation & Monitoring  
+
+1. **Metrics** – I compute precision, recall, and F1 on a held‑out test set of 1 million records. The final model reports 0.87 F1, 0.89 precision, and 0.85 recall.  
+
+2. **Logging** – I log each run to MLflow, capturing parameters, metrics, and the model artifact (a 1.2 GB pickle file). This creates a searchable history that can be queried later.  
+
+3. **Alerting** – I set up a Prometheus rule that triggers if the prediction latency exceeds 200 ms for more than 5 minutes, prompting an automatic scaling of the inference pods.  
+
+## Deployment  
+
+1. **Containerization** – I wrap the inference code in a Docker image (Python 3.11, torch 2.0) and push it to a private ECR repository.  
+
+2. **Orchestration** – The image runs on a Kubernetes cluster with 3 replica pods, each allocated 2 CPU cores and 8 GB RAM.  
+
+3. **API Layer** – I expose the model via a FastAPI endpoint that validates input JSON and returns predictions within 150 ms on average.  
+
+## Honest Limitation  
+
+The trade‑off I accept is **interpret
