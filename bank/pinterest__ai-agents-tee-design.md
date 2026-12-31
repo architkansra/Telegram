@@ -1,42 +1,42 @@
 # AI agents tee design
 
-# AI Agents Tee Design
+# AI Agents for T-Shirt Design: My Print-on-Demand Workflow
 
-I begin by selecting a clear concept that reflects the core function of an AI agent—logic, connection, and purpose. My go‑to reference is a simple geometric composition: a central circle representing the AI core, surrounded by three interlocking shapes that suggest data flow and decision pathways.
+I used to sketch tee concepts in a notebook and hope one would catch. Now I run a small print-on-demand shop where most of my catalog moves through an AI agent pipeline before it ever hits a mockup. Here is how the system works, what it costs, and where it still needs me.
 
-**Canvas setup**  
-I work on a 1080 × 1080 px square canvas at 300 dpi in Adobe Photoshop. This resolution provides enough detail for crisp printing on a standard 12 × 12 in tee while keeping file sizes manageable for quick iteration.
+## The agent chain I use
 
-**Sketching phase**  
-Using the pencil tool set to a 5 px brush, I block out the basic shapes on a layer named “Sketch”. I keep the sketch loose, focusing on proportion rather than detail. Typical proportions I aim for are a 60 % diameter circle for the core and 40 % width for the surrounding shapes.
+I split the design process into five distinct agent roles. Each one handles a specific job, and I review the output before anything goes live.
 
-**Vector refinement**  
-After the sketch, I import the raster file into Adobe Illustrator. I trace the outlines with the Pen tool, creating vector paths on a layer called “Vector”. Vector artwork ensures sharp edges at any print size and allows easy color swaps later.
+**1. Research agent**  
+I feed it seed keywords—things like "vintage camping," "accountant humor," or "black cat owner"—and it returns 20 to 30 micro-niches with phrase suggestions. It looks for wordplay, specific job titles, and hobby subcultures that have room for new designs.
 
-**Color palette**  
-I apply a limited palette that balances visual impact with brand consistency:  
-- Background: #1A1A1A (dark charcoal)  
-- Core circle: #00B4D8 (vivid cyan)  
-- Connecting shapes: #FF6F61 (coral) and #F5A623 (amber)  
+**2. Concept agent**  
+This agent takes a niche phrase and writes a design brief: layout style (centered chest, pocket print, all-over), color palette (max three ink colors for screen printing), typography direction, and a one-sentence visual description. A typical brief might read: "Distressed serif text arched over a minimalist tent icon, navy and cream only, no gradients."
 
-These colors reproduce well on both light and dark fabric blends.
+**3. Image agent**  
+I run the brief through an image generator. For text-heavy shirts I use Ideogram because it renders lettering more reliably. For icons and illustrations I use Midjourney. I generate four to six variations per brief and keep the ones with clean edges and transparent-friendly backgrounds.
 
-**Detail addition**  
-On a new layer titled “Details”, I add subtle line work using a 2 px brush to suggest circuitry patterns inside the core circle. I keep these lines thin to avoid visual clutter when printed on textured fabric.
+**4. Layout agent**  
+I drop the chosen graphic into Canva Pro and place it on a mockup template. I use a set of saved brand templates so the shirt color, fold shadows, and placement stay consistent across listings. Remove.bg handles background cleanup when I need a transparent PNG for the print provider.
 
-**Export settings**  
-Finally, I export two files:  
-1. PNG (transparent background, 300 dpi) for direct upload to the POD platform.  
-2. SVG (vector) for scaling without loss, stored in a folder named “Export”.  
+**5. Listing agent**  
+The final agent drafts the product title, tags, and description based on the original niche phrase. I paste the draft into the marketplace listing and adjust the tags to match the platform’s character limits.
 
-**Workflow steps summary**  
-1. Define concept and reference geometry.  
-2. Set up 1080 × 1080 px, 300 dpi canvas in Photoshop.  
-3. Sketch rough shapes on a “Sketch” layer.  
-4. Trace to vector paths in Illustrator on a “Vector” layer.  
-5. Apply a limited, brand‑aligned color palette.  
-6. Add fine detail on a “Details” layer.  
-7. Export PNG (transparent) and SVG for printing.
+## Concrete numbers from my shop
 
-**Limitation / trade‑off**  
-The high‑resolution raster files (300 dpi) increase the overall file size, which can slow down upload times on slower internet connections and may require additional compression steps before reaching the POD service. Balancing image quality with file weight is an ongoing compromise in my process.
+- I can produce 40 to 60 design variations in a single afternoon once the research agent has a niche list.
+- I upload 8 to 12 new listings per week across my store.
+- Image generation costs roughly $0.12 to $0.30 per finished design in API or subscription fees.
+- My royalty per shirt lands between $4 and $7, depending on the base price and marketplace.
+- My best-performing single design has sold over 300 units since it was listed.
+
+## The honest limitation
+
+The agents are excellent at volume and variation, but they are weak at brand consistency. Colors shift between generators, and text kerning often needs manual correction. I spend about 20 percent of my time hand-fixing layouts and checking color separation so the print does not look muddy on dark fabric. If you skip that review step, you will get refund requests and poor reviews.
+
+## How I use it for Pinterest pins
+
+I take the final mockup images, add a short text overlay in Canva pointing to the shirt niche, and schedule them as design pins. The pins link to the product listing, and because the mockup already shows the shirt on a model, the click-through rate stays higher than with flat graphics alone.
+
+If you are building a print-on-demand catalog, treat AI agents as a production line, not a replacement for taste. The agents generate the options; you still choose which ones are worth printing.
