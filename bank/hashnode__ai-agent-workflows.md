@@ -1,44 +1,53 @@
 # AI agent workflows
 
-# AI Agent Workflows: A Practitioner's Blueprint
+# How I Build AI Agent Workflows That Actually Run
 
-# AI Agent Workflows: A Practitioner's Blueprint
+I stopped treating LLMs as chatbots and started treating them as workers with a checklist. The shift happened when I stopped asking one model to write an answer and started wiring together a loop: read input, decide which tool to call, run the tool, read the result, decide again. That loop is what I call an AI agent workflow.
 
-I design AI agent workflows that move data, make decisions, and trigger actions without manual steps. My typical stack includes:
+Here is how I structure them, what I use, and where they break down.
 
-- A trigger module (e.g., a webhook listener in n8n) that receives a JSON payload.  
-- An orchestration layer (e.g., Make.com) that chains modules: parse, enrich, call external APIs.  
-- A compute environment (e.g., a Docker container on a 2‑CPU‑core VPS) that runs the core logic in Python 3.11 with pandas and requests libraries.  
-- A persistence layer (PostgreSQL) that stores intermediate results and state.  
-- A monitoring dashboard (Grafana) that visualizes success rates and latency.
+## The Anatomy I Repeat Every Time
 
-I set up each step with concrete numbers:
+Every agent workflow I deploy has four parts:
 
-- The webhook listener handles an average of 500 requests per day.  
-- Each Make.com scenario processes 3 modules and runs in under 2 seconds per execution.  
-- The Docker container is allocated 2 GB RAM and 2 vCPU, which yields a consistent processing time of 1.2 seconds for a 10 KB payload.  
-- PostgreSQL is configured with a connection pool of 10, allowing concurrent handling of 100 active agents.
+1. **Trigger.** A webhook, a scheduled cron, or a new row in a database.
+2. **Planner.** An LLM that reads the input and picks the next action from a fixed list.
+3. **Tools.** Deterministic functions: search a database, send an email, scrape a page, calculate a total.
+4. **Memory.** A key-value store that remembers what happened in the previous step so the agent does not ask for the same information twice.
 
-## Workflow Steps in Detail
+Without memory, the agent forgets. Without a fixed tool list, it hallucinates actions. Without a trigger, it never starts.
 
-1. **Ingest** – I configure n8n to listen on a public URL. When a new request arrives, I store the raw JSON in a temporary table.  
-2. **Transform** – In Make.com, I parse the payload, add a unique identifier, and call a weather API (OpenWeatherMap) to enrich the data.  
-3. **Compute** – The Python script inside the Docker container reads the enriched JSON, runs a pandas calculation, and writes the result to PostgreSQL.  
-4. **Act** – A separate Make.com scenario triggers a Slack webhook when the result meets a threshold, sending a formatted message.  
-5. **Persist** – All intermediate states are saved in PostgreSQL, enabling rollback if an error occurs.  
-6. **Monitor** – Grafana panels show request count, average latency, and error rate, updated every minute.
+## A Concrete Example: Lead Intake
 
-## Tools and Settings I Rely On
+I built one workflow to handle inbound lead emails. It runs like this:
 
-- **n8n**: open‑source workflow engine, configured with 500 daily webhook calls.  
-- **Make.com**: visual automation platform, using 3 modules per scenario, each executing in <2 seconds.  
-- **Docker**: container runtime, base image `python:3.11-slim`, 2 CPU, 2 GB RAM.  
-- **PostgreSQL**: version 13, `max_connections` set to 100, `shared_buffers` at 256 MB.  
-- **Grafana**: dashboards built on Prometheus metrics, refreshed every 60 seconds.  
-- **GitHub Actions**: CI pipeline that rebuilds the Docker image on each push, ensuring consistency.
+**Step 1 — Capture.** A new email hits a shared inbox. n8n catches the webhook and passes the subject, sender, and body to the agent.
 
-## Concrete Steps I Follow
+**Step 2 — Classify.** The planner reads the email and outputs one of three labels: `sales`, `support`, or `spam`. It uses a small, cheap model for this classification. If the confidence score is below 0.8, it routes to a human queue instead of guessing.
 
-1. Create a new n8n workflow titled “AI Agent Ingest”. Add a HTTP Request node, set method to POST, and enable “Wait for request”.  
-2. In Make.com, start a new scenario named “Enrich and Compute”. Add a “Webhook” module, map the incoming JSON, then add a “Google Sheets” module for lookup data.  
-3. Write a Python file `process.py` that imports `pandas as pd`, reads the JSON from stdin, performs a group‑by aggregation, and writes the result to a PostgreSQL table using `sqlalchemy`.
+**Step 3 — Enrich.** For `sales` leads, the agent calls a CRM lookup tool with the sender's email domain. It pulls company size and industry if they exist in the database.
+
+**Step 4 — Respond.** A second LLM drafts a reply using the enrichment data. The draft is saved as a draft email, not sent automatically. A human reviews and hits send.
+
+**Step 5 — Log.** The outcome is written to a Postgres table with a timestamp, the label chosen, and whether a human edited the draft.
+
+End-to-end, the agent handles the first four steps in about 20 seconds. The human review adds roughly two minutes. Before this workflow, the same intake took a person fifteen minutes of copy-pasting between Gmail, LinkedIn, and the CRM.
+
+## Tools in My Stack
+
+I keep the stack boring so the workflow is easy to debug six months from now.
+
+- **Orchestration:** n8n. It handles the webhook, the branching logic, and the retries when a tool times out.
+- **LLM access:** OpenAI API and Anthropic API. I use the cheaper model for classification and the more capable model for drafting.
+- **Memory and state:** Supabase. I store conversation state in a JSONB column so the agent can resume if the connection drops.
+- **Vector search:** pgvector inside Supabase. I use it when the agent needs to find past tickets that resemble the current one.
+- **Notifications:** Slack webhook. The agent posts a message when it escalates to a human.
+
+I avoid chaining more than five tools in a single run. Longer chains increase the chance that one bad API response breaks the whole sequence.
+
+## Numbers I Track
+
+For every workflow I maintain, I watch three metrics:
+
+- **Automation rate:** The percentage of runs that finish without human intervention. My lead intake workflow sits at roughly 70 percent. The other 30 percent need a human to edit the draft or fix a CRM mismatch.
+- **Cost per run:** I calculate token usage plus API call
