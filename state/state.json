@@ -116,10 +116,10 @@
     "changelog-bot-v1-0-0-is-here-opensource": 1798680158.4350445
   },
   "warmup": {
-    "last_run": "2026-12-31 00:59",
-    "spent": 6,
+    "last_run": "2026-12-31 01:23",
+    "spent": 17,
     "queue_posts": 8,
-    "bank_posts": 1
+    "bank_posts": 5
   },
   "posting_pause": false,
   "initial_fill_done": true,
