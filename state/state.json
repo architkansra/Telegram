@@ -37,7 +37,7 @@
   ],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798669320.827225,
+    "social": 1798681527.6320338,
     "article": 1798678862.3483002,
     "devto": 1798673065.8113692,
     "bluesky": 1798673065.8113692,
@@ -63,7 +63,7 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798658496.4343302
   },
-  "last_commit": "3343b278832c5b47d5e9e2fa33baab585f0b9781",
+  "last_commit": "0291feed743d1d33947dc49f4abba0013d90f928",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "A Rust GPU Driver Against NVIDIA's Own: Gemma 4 on an RTX 3050, Side by Side [gemma]",
@@ -382,7 +382,8 @@
   "today": {
     "date": "2026-12-31",
     "counts": {
-      "article": 1
+      "article": 1,
+      "social": 1
     },
     "posted": {
       "article": 1
@@ -394,7 +395,7 @@
       "article": "2026-12-31T01:01:01Z"
     }
   },
-  "heartbeat": 1798678746.6352425,
+  "heartbeat": 1798681423.061838,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798508342.122836,
