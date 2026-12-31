@@ -1,47 +1,43 @@
 # AI agents tee design
 
-# Designing AI Agent T-Shirts That Actually Sell
+# AI Agents for T-Shirt Design: My Workflow and Honest Results
 
-I've sold roughly 400 AI-agent themed shirts over eighteen months across three print-on-demand storefronts, and the difference between a design that moves and one that sits in inventory comes down to three things: concept clarity, typography weight, and how you handle the "agent" metaphor without going full robot-cliché.
+I've been designing tees for print-on-demand for a few years now, and the shift to AI agents changed how I handle the boring parts—mockup variations, colorway testing, and keyword research for listings. The actual art still needs a human eye, but agents handle the grind around it.
 
-Here's the workflow I use from sketch to upload.
+## What I Mean by "AI Agents" Here
 
-## Start With the Agent Persona, Not the Graphic
+Not a single image generator. An agent in my setup is a small chained workflow: one step generates a concept prompt, another generates the image, a third checks it against my brand rules (no text errors, no copyright-adjacent faces, readable at small size), and a fourth writes listing copy. Each step feeds the next. I run mine in a simple Python script with OpenAI's API for text and a local ComfyUI instance for images. Total cost per finished design averages around $0.40 in API calls, versus $15–$25 I used to pay a freelance designer for rough drafts.
 
-The biggest mistake I made early on was designing the robot first. Sleek chrome skull, glowing eyes, matrix rain in the background. It looked impressive on screen and sold almost nothing. People don't buy "AI" as an abstract idea. They buy a specific character or role they identify with.
+## My Actual Workflow
 
-So now I define the persona before opening any design tool. Is this a coding agent that never sleeps? A research agent drowning in tabs? A scheduling agent that runs your entire week? Each one gets a one-sentence identity, like "the agent that reads your 47 open tabs so you don't have to." That sentence becomes the headline text on the shirt.
+1. **Brief input.** I type a one-line niche, e.g. "retro camping, pine trees, muted earth tones, 3-color print."
+2. **Prompt expansion.** The agent expands this into four detailed prompts with style tags, then a critique prompt checks for printability—bold shapes, limited colors, no fine gradients.
+3. **Image generation.** Four images at 2048×2048 PNG.
+4. **Auto-filter.** A vision step rejects anything with text artifacts or faces that could read as a real person. Usually one or two survive.
+5. **Mockup render.** Surviving designs get composited onto three tee colors (black, oatmeal, heather grey) at two angles.
+6. **Listing copy.** Final step writes title, tags, and description tuned to my shop's tone.
 
-I keep a running list in a plain text file. When I have twenty persona ideas, I pick the five that feel most emotionally specific and shelve the rest.
+End to end: about 12 minutes per design set. Manual version took me roughly an hour.
 
-## Typography Does the Heavy Lifting
+## What Actually Worked
 
-My best-selling shirts are 80% text. I use a bold sans-serif at 24-36pt for the headline, stacked in two or three lines, with a small monospace subtext underneath that reads like a terminal command. Something like:
+The biggest win was colorway testing. I used to guess. Now I generate a design once and render it on eight garment colors in about 30 seconds. My best-selling mockup—oatmeal with a 3-color pine illustration—only existed because the agent rendered it; I'd never have tried that colorway on my own.
 
-```
-$ read 47 tabs
-$ summarize findings
-$ close browser
-```
+The second win was consistency. My earlier designs had wildly different illustration styles because I was hiring different freelancers. The agent keeps a style anchor prompt I defined once, so my shop looks like one brand.
 
-The monospace font is JetBrains Mono at 10pt. It signals "developer" without requiring a picture of a robot.
+## The Trade-Off I Won't Sugarcoat
 
-For the display font, I've cycled through Inter, Space Grotesk, and Söhne. Space Grotesk currently converts best for me, probably because the slightly geometric feel reads as technical without being sterile.
+Agent-generated art still looks slightly "AI" to trained eyes—over-smooth gradients, perfect symmetry, that faintly plastic texture. My fix is a manual 10-minute pass in Photoshop: add grain, break symmetry slightly, push one color a bit off. Designs I skip this step on underperform in clicks. So the honest truth is the agent saves me time upstream but costs me a finishing tax downstream. If you hate manual touch-ups, this workflow will frustrate you.
 
-Color: white text on a dark heather or charcoal shirt. Light shirts with dark text move maybe half as fast. I tested this with identical designs on both colors across a 90-day window.
+## Tools I Actually Use
 
-## The Illustration, If Any
+- ComfyUI with a custom SDXL checkpoint trained on my own past designs (about 40 images, trained for 30 minutes on a 4090)
+- OpenAI API for prompt expansion and listing copy
+- A simple Pillow script for mockup compositing
+- My own brand-rules text file that the agent references on every run
 
-When I do include a graphic, it's small and offset. A tiny agent icon in the corner, maybe 2 inches wide, not a full-front center graphic. I draw these in Figma using simple shapes — circles, rectangles, no gradients. Flat design exports cleaner to print files and holds up on DTG printers better than anything with drop shadows or intricate shading.
+## One Rule I'd Give Anyone Starting
 
-One thing I learned the hard way: avoid red and orange in agent illustrations. They photograph poorly on heather gray shirts and look muddy after washing. Stick to white, teal, or a single accent color against the shirt base.
+Write your brand rules as a plain text document before touching any tool. Font preferences, banned imagery, color palette, print constraints. The agent is only as consistent as the rules you hand it, and vague rules produce vague designs. Mine is about 600 words and lives in the same repo as the script.
 
-## File Prep and Upload
-
-I export at 4500x5400px, 300 DPI, transparent PNG. Every storefront has slightly different margin rules, but that resolution covers all three I sell through. I name files with the persona and color code: `tab-reader-dark-heather.png`. Searching through 200 unnamed files taught me that lesson.
-
-Tags matter more than most designers think. I use 10-12 tags per listing, mixing specific ("AI agent shirt") with audience-specific ("developer humor tee", "programmer gift"). I don't stuff tags with irrelevant terms — it hurts ranking more than helps.
-
-## The Honest Trade-off
-
-Here's the limitation: hyper-specific designs sell faster but have a shorter lifespan. My "reads your Slack messages" shirt moved 60 units in six weeks, then flatlined. Broader agent concepts take longer to gain traction but sell steadily for months. I now aim for a 60/40 split — sixty percent specific persona shirts, forty percent evergreen "I am the agent" style designs. It's not a perfect formula, and seasonal spikes still catch me off guard, but it keeps revenue from collapsing when a niche joke fades.
+That's it. Not magic, not a replacement for taste—just a faster way to get from idea to sellable mockup.
