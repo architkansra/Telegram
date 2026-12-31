@@ -60,8 +60,8 @@
     "hashnode": 1798740830.870596,
     "mastodon": 1798741503.3869677,
     "nostr": 1798741503.3869677,
-    "pinterest": 1798731582.3325222,
-    "medium": 1798731582.3325222,
+    "pinterest": 1798749766.6386452,
+    "medium": 1798749766.6409836,
     "telegram_channel": 1798740830.870596,
     "affiliate_deals": 1798740830.870596,
     "telegraph": 1798738355.775881,
@@ -79,7 +79,7 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798747152.2735252
   },
-  "last_commit": "07effcde6ba215846876df8923c819de7371f13a",
+  "last_commit": "321dc49c2712262551af32d6c436a6c490084e4d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "cavaliers vs clippers",
@@ -425,7 +425,9 @@
     "counts": {
       "article": 2,
       "social": 2,
-      "decepticon": 1
+      "decepticon": 1,
+      "pinterest": 1,
+      "medium": 1
     },
     "posted": {
       "article": 2
@@ -437,7 +439,7 @@
       "article": "2026-12-31T19:15:00Z"
     }
   },
-  "heartbeat": 1798747105.0116305,
+  "heartbeat": 1798749719.2811444,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798508342.122836,
