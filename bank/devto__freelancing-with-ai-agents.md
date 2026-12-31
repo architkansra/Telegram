@@ -1,28 +1,61 @@
 # Freelancing with AI agents
 
-## Freelancing with AI Agents
+# Freelancing with AI Agents: A Practical Setup
 
-I started freelancing with AI agents after discovering the capabilities of large language models. My first project involved building an automated content pipeline for a small marketing agency, using the OpenAI API and LangChain to generate SEO‑optimized blog posts. The client paid $1,200 for a set of 10 articles, each delivered in a single API call.  
+I use AI agents to handle the repetitive parts of my freelance work. Not to replace me, but to handle the parts that used to eat my evenings.
 
-**Steps I follow to run an AI‑driven freelance practice**
+Here is how I have it set up, what I charge, and where the system breaks down.
 
-1. **Define a narrow service** – I focus on “AI‑generated draft outlines for SaaS founders.” This specificity lets me price work in 5‑hour blocks and reduces the need for extensive client negotiations.  
-2. **Create a reusable prompt library** – I keep a Notion page with 30‑plus prompt templates, each annotated with expected token counts (e.g., 250 tokens for a 300‑word outline). This saves time and keeps costs predictable.  
-3. **Set up API access** – I use a personal OpenAI API key, store it in a GitHub secret, and call the model via a simple Python script that logs usage in a CSV file. My average cost per project is $15‑$25, based on 500‑token usage.  
-4. **Build a lightweight client portal** – A Carrd site with a contact form routes inquiries to a Google Sheet via Zapier. I respond within 24 hours, which keeps my average response time under 12 hours.  
-5. **Acquire clients** – I list my services on Upwork and respond to relevant proposals. In the past 12 months I have completed 28 projects, ranging from 3‑hour revisions to 10‑hour full‑draft deliveries. My hourly rate averages $80, translating to roughly $2,240 in monthly revenue.  
+## The stack I actually run
 
-**Tools I rely on**
+I work as a freelance developer and technical writer. My agent setup is built around three layers:
 
-- OpenAI GPT‑4 API (paid per token)  
-- LangChain for chaining prompts and handling memory  
-- Pinecone for vector storage of client‑specific context  
-- Notion for prompt documentation  
-- Zapier for automated email follow‑ups  
-- Carrd for a one‑page portfolio site  
+- **Orchestration:** Python with LangChain for chaining prompts and managing tool use.
+- **Memory:** A vector database so the agent remembers client preferences and past project specs across conversations.
+- **Execution:** An LLM accessed via API for reasoning, plus Make.com for moving data between my inbox, calendar, and invoicing software.
 
-**Limitation and trade‑off**
+I do not use a single "autopilot" button. Instead, I run small, single-purpose agents for specific tasks.
 
-The biggest trade‑off is the balance between prompt precision and API cost. When I expand a prompt to capture more nuance, token usage rises, pushing the cost per project above $30 and squeezing my profit margin. Conversely, overly terse prompts reduce output quality, leading to more client revisions and additional unpaid time. I mitigate this by capping prompt length at 600 tokens and by charging a flat project fee that covers the anticipated token count, but this requires careful estimation and sometimes results in a modest loss on low‑complexity tasks.  
+## How a client project flows through the agents
 
-Overall, freelancing with AI agents lets me deliver consistent, scalable work while keeping overhead low. The key to success is a clear service definition, a well‑curated prompt library, and disciplined cost monitoring.
+### 1. Intake and qualification
+
+When a new inquiry hits my contact form, an agent reads the message, extracts the budget, timeline, and technical requirements, and scores the lead from 1 to 10. If the score is above 7, it drafts a reply asking three clarifying questions. If it is below 4, it sends a polite decline.
+
+I used to spend about 45 minutes on every inquiry. Now I spend about five minutes reviewing the agent’s draft and hitting send.
+
+### 2. Scoping and proposals
+
+Once a client is interested, I paste their brief into a scoping agent. It reads the requirements and outputs:
+
+- A list of deliverables
+- An estimated hour range
+- A line-item price
+- Risks it spots in the brief
+
+I review that output, adjust the numbers, and turn it into a proposal. A proposal that used to take me two hours now takes me twenty minutes.
+
+### 3. Execution
+
+For development work, I use a coding agent to generate boilerplate and write unit tests. For writing work, I use a research agent to pull source material and structure a first draft.
+
+On a typical $1,000 project, the agent produces roughly 60 percent of the first draft. I spend the rest of the project editing, refactoring, and integrating.
+
+### 4. Delivery
+
+Before anything reaches a client, I run it through a final QA agent that checks for broken links, placeholder text, and inconsistent terminology. Then I do a manual pass myself.
+
+## The numbers
+
+- I usually juggle three to four active clients at a time.
+- My projects typically bill between $800 and $1,500.
+- Without agents, I could comfortably handle two clients. With them, I handle four without working weekends.
+- My administrative time per project dropped from about six hours to roughly ninety minutes.
+
+## The honest limitation
+
+The biggest trade-off is trust. I cannot send agent output straight to a client. Agents confidently invent facts, misread requirements, and write code that runs on my machine but fails in the client’s environment. Every deliverable needs a full human review before it leaves my inbox. The agents save me time on drafting, but they do not save me from accountability.
+
+## What I would tell someone starting
+
+Pick one repetitive task in your freelance workflow—proposal writing, lead qualification, or first-draft generation—and build an agent for that one thing. Do not try to automate your entire business at once. Start small, keep a human in the loop, and treat the agent as a junior subcontractor who works fast but needs constant supervision.
