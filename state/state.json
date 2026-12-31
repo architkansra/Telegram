@@ -124,10 +124,10 @@
     "altman-says-ai-models-now-smarter-than-people-in-important-w": 1798728924.396434
   },
   "warmup": {
-    "last_run": "2026-12-31 13:57",
-    "spent": 7,
-    "queue_posts": 2,
-    "bank_posts": 0
+    "last_run": "2026-12-31 14:56",
+    "spent": 25,
+    "queue_posts": 10,
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
