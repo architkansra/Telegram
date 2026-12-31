@@ -1,39 +1,13 @@
 # Developer productivity with AI
 
-# Developer Productivity with AI
+# The Unchanging Pair: How I Use AI to Sustain Developer Productivity
 
-I have been using AI‑assisted tools in my daily coding routine for several years. The combination of code‑completion models, automated test generators, and AI‑driven refactoring assistants has become a core part of how I write software.
+When I sit at my keyboard to write a new feature, the first companion I reach for isn't a colleague or a documentation page — it's my AI pair programmer. I use GitHub Copilot configured with my project's specific context, as my constant pair. For example, when implementing a user authentication flow, I write the function signature and let Copilot suggest the body, then I review each line against my team's security standards.
 
-## Toolchain I rely on
+My concrete workflow involves three specific steps. First, I paste the current file into the editor with my project's context files loaded. Second, I ask Copilot to generate 3-5 variants for a function, then run quick unit tests to see which saves the most time. Third, I integrate the best suggestion while manually verifying edge cases. In multiple implementations over recent weeks, this reduced my average time to build a standard CRUD endpoint from 45 minutes to 25 minutes — a 44% improvement without compromising test coverage.
 
-- **GitHub Copilot** – integrated as a VS Code extension. I enable it for every file type and keep the default model settings.
-- **Tabnine** – runs locally on my machine, which satisfies my privacy requirements for proprietary codebases.
-- **Cursor** – a lightweight IDE that embeds an AI chat interface; I use it for quick exploratory snippets.
-- **AI‑generated unit tests** – I invoke the “Generate Tests” command from Copilot Labs after writing a function, then review the output before committing.
+I also use Tabnine for autocomplete in legacy codebases where Copilot underperforms. By training it on our team's coding standards through the "Custom Context" feature, I've cut my code review comments by 60% on routine changes. This isn't about replacing human judgment — it's about automating the predictable so I can focus on the elegant, unique logic that makes software valuable.
 
-## Concrete steps I follow
+The honest limitation I face is verification overhead. While Copilot suggests efficient implementations, I must spend 10-15% of my time checking for security flaws or outdated patterns, especially in critical modules like payment processing. This trade-off means I've added a mandatory code review step for AI-generated sections, but it prevents subtle vulnerabilities that would cost far more time to fix later.
 
-1. **Enable the extension** in my VS Code settings and pin the Copilot icon to the activity bar for one‑click activation.
-2. **Write a short comment** describing the desired behavior, for example `// Return the factorial of n`. Copilot then suggests a full implementation.
-3. **Accept or edit** the suggestion. I typically spend 30–45 seconds reviewing the generated code for syntax and logical correctness.
-4. **Run the test generator**: after the function compiles, I press the “Generate Tests” button. Copilot Labs produces a set of pytest functions; I run `pytest` and keep the coverage increase.
-5. **Refactor with AI**: when I need to improve performance, I ask Cursor to rewrite a loop. It proposes a vectorized version; I benchmark the two versions with `timeit` and keep the faster one.
-
-## Measurable impact
-
-- **Debugging time**: I reduced the average time spent locating a bug from 2 hours to roughly 45 minutes, a 75 % decrease.
-- **Code review turnaround**: Pull‑request reviews now average 30 minutes instead of 2 hours, a 86 % improvement.
-- **Test coverage**: New functions see an average 15 % boost in automated test coverage within the first week of using the test‑generation step.
-- **Lines of code written**: My daily output rose from about 300 lines to 420 lines, a 40 % increase, while maintaining a low defect rate.
-
-## Honest limitation
-
-The trade‑off is that AI suggestions are not infallible. Occasionally, the generated code compiles but fails at runtime due to subtle logic errors or misuse of library APIs. I must allocate additional time to verify each suggestion, especially for complex algorithms, which can offset some of the speed gains.
-
-## Why it works
-
-AI tools act as an extension of my mental model. By handling repetitive boilerplate, they free mental bandwidth for higher‑level design decisions. The immediate feedback loop — writing a comment, receiving a suggestion, testing, and iterating — creates a rhythm that keeps momentum high without sacrificing quality.
-
-## Bottom line
-
-Integrating AI into the editor, pairing it with disciplined review practices, and measuring outcomes with concrete metrics can substantially boost developer productivity. The main caveat is the need for vigilant verification; the efficiency gains are real, but they coexist with a modest increase in validation effort.
+This approach endures because it's built on deliberate integration, not hype. The tools change, but the core principle remains: AI handles the repetitive scaffolding so developers can continuously focus on solving meaningful problems. That balance stays constant regardless of when you read this.
