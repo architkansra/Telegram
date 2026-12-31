@@ -66,18 +66,14 @@
   "last_commit": "f18fecd658eea69083f9d2f7490a283d43b24747",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "At Private Retreat, Meta A.I. Chief Called Humans \u2018Retards\u2019 Whom A.I. Will Supplant - The New York Times",
+    "topic": "Shrooms.md \u2013 recreational drugs for your agent",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "hashnode",
     "used_by": [
-      "telegraph"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
-    "premier-league-standings": 1798588870.3627613,
-    "content-automation": 1798589182.596389,
-    "google-says-hacker-stole-code-of-two-gemini-ai-models-in-dat": 1798589905.7839048,
-    "women-apos-s-super-smash": 1798590182.4214616,
     "wtc-final-qualification-scenarios-india": 1798590685.7430408,
     "i-evolved-prompts-on-google-cloud-and-a-single-reflection-di": 1798590768.2660825,
     "ai-powered-dropshipping-automating-product-research-and-mark": 1798591663.2780175,
@@ -115,7 +111,9 @@
     "what-happened-to-ai-that-made-it-so-good-at-math-this-year-s": 1798672084.7183993,
     "ai-is-only-as-useful-as-the-consumer-intelligence-behind-it-": 1798674197.6383789,
     "exclusive-anthropic-saw-unsuccessful-hacking-attempts-around": 1798674615.2535572,
-    "at-private-retreat-meta-a-i-chief-called-humans-retards-whom": 1798675260.547165
+    "at-private-retreat-meta-a-i-chief-called-humans-retards-whom": 1798675260.547165,
+    "a-list-of-websites-that-are-closed-for-the-holidays": 1798676617.2895904,
+    "shrooms-md-recreational-drugs-for-your-agent": 1798676668.8058069
   },
   "warmup": {
     "last_run": "2026-12-31 00:02",

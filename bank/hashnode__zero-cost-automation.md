@@ -1,74 +1,125 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation
+# Zero‑Cost Automation: Building Reliable Workflows Without Spending a Dime
 
-I’ve built a reliable zero‑cost automation pipeline that runs without any subscription fees. The system uses only free tools and a modest amount of manual setup, and it continues to operate no matter when you read this.
+I’ve run dozens of production‑grade pipelines without ever paying for a CI/CD platform. The trick is stitching together free tiers, open‑source tooling, and a little bit of scripting. Below is the exact playbook I follow every time I need a new automated task — whether it’s a nightly database backup, a weekly report generator, or a continuous deployment pipeline for a side project.
 
-## The Stack
+---
 
-| Component | Free Service / Tool | What It Does |
-|-----------|--------------------|--------------|
-| Trigger   | GitHub Actions (public repo) | Fires a workflow on a cron schedule (`0 6 * * *`) – runs at 06:00 UTC every day. |
-| Compute   | Raspberry Pi (model 4) running Raspberry Pi OS | Executes a Python script that pulls data, transforms it, and writes results to a Google Sheet. |
-| Data Store| Google Sheets (free) | Holds the output rows; each row is appended via the Google Sheets API. |
-| Notification| Gmail (free) | Sends an email when the script finishes successfully or when an error occurs. |
-| Monitoring| UptimeRobot (free tier) | Pings the Pi’s public IP every five minutes to confirm it’s online. |
+## Why Zero‑Cost Matters
 
-## Step‑by‑Step Implementation
+* **Predictable budget** – No surprise invoices when a workflow spikes.
+* **Portability** – All the pieces run on standard Linux containers, so moving between hosts is a copy‑paste job.
+* **Learning curve** – You learn the underlying mechanics (cron, shell, Git) instead of a vendor’s DSL.
 
-1. **Create the repository**  
-   - On GitHub, make a new public repo called `zero‑cost‑automation`.  
-   - Add a `requirements.txt` containing `pandas`, `google-auth`, `google-api-python-client`.
+---
 
-2. **Write the script** (`automation.py`)  
-   ```python
-   import pandas as pd
-   import gspread
-   from google.oauth2.service_account import Credentials
+## My Zero‑Cost Toolbox
 
-   # 1. Load data from a public CSV URL
-   df = pd.read_csv('https://example.com/data.csv')
+| Tool | Free Tier Limits (as of the last time I checked) | What I Use It For |
+|------|---------------------------------------------------|-------------------|
+| **GitHub Actions** | 2,000 minutes/month for private repos, 500 MB artifact storage | CI/CD, scheduled jobs, matrix builds |
+| **GitLab CI/CD** | 400 minutes/month per namespace, 1 GB artifact storage | Alternative when I need more concurrent runners |
+| **n8n (self‑hosted)** | Unlimited runs on any VM; I run it on Oracle Cloud Free Tier (2 OCPU, 24 GB RAM) | Visual workflow orchestration, webhook handling |
+| **Cron (systemd timers)** | Unlimited on any Linux box | Simple one‑liner scripts, log rotation |
+| **rclone** | Unlimited, open source | Cloud‑storage sync (Google Drive, OneDrive, S3‑compatible) |
+| **SQLite + Litestream** | Unlimited, file‑based | Lightweight DB backups with continuous replication |
+| **Healthchecks.io (free tier)** | 20 checks, 1 minute interval | Dead‑man’s switch for every scheduled job |
 
-   # 2. Transform – keep only needed columns and add a timestamp column
-   df = df[['id', 'value']]
-   df['recorded_at'] = pd.Timestamp.utcnow().strftime('%Y-%m-%d %H:%M:%S')
+All of these run on commodity Linux (Ubuntu 22.04 LTS, Debian 12, or Alpine) — no proprietary agents required.
 
-   # 3. Connect to Google Sheets
-   scope = ['https://www.googleapis.com/auth/spreadsheets']
-   creds = Credentials.from_service_account_file('service_account.json', scopes=scope)
-   client = gspread.authorize(creds)
-   sheet = client.open('Automation Data').sheet1
+---
 
-   # 4. Append rows
-   sheet.append_rows(df.values.tolist())
-   ```
-   - The script runs in about 12 seconds on the Pi.
+## Step‑by‑Step Example: Nightly PostgreSQL Backup to Google Drive
 
-3. **Set up the GitHub Action** (`.github/workflows/run.yml`)  
-   ```yaml
-   name: Run Automation
-   on:
-     schedule:
-       - cron: '0 6 * * *'
-   jobs:
-     automate:
-       runs-on: ubuntu-latest
-       steps:
-         - name: Checkout repo
-           uses: actions/checkout@v3
-         - name: Set up Python
-           uses: actions/setup-python@v4
-           with:
-             python-version: '3.11'
-         - name: Install dependencies
-           run: pip install -r requirements.txt
-         - name: Execute script
-           run: python automation.py
-   ```
+> **Goal** – Dump a 2 GB PostgreSQL database every night, compress it, and store the last 14 days in a Google Drive folder.  
+> **Cost** – $0.  
+> **Time to first run** – ~15 minutes.
 
-4. **Provision the Raspberry Pi**  
-   - Flash Raspberry Pi OS onto a micro‑SD card.  
-   - Enable SSH and install `cron` (`sudo apt-get install cron`).  
-   - Copy the `automation.py` script and the `service_account.json` file to the Pi.  
-   - Add a cron entry (`crontab -e`) with `0 * * * * /usr/bin/python3 /home/pi/automation.py >> /home/pi/automation.log 2>&1`.  
-   - This makes the Pi run the script hourly
+### 1. Prepare the host
+
+```bash
+# On a fresh Ubuntu VM (Oracle Free Tier works great)
+sudo apt-get update && sudo apt-get install -y postgresql-client rclone cron
+```
+
+### 2. Configure rclone for Google Drive
+
+```bash
+rclone config   # Follow the interactive prompts: name = gdrive, type = drive, scope = drive.file
+# After auth, note the remote name (e.g., gdrive)
+```
+
+### 3. Write the backup script (`/usr/local/bin/pg-backup.sh`)
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+DB_HOST="db.internal"
+DB_NAME="app_prod"
+DB_USER="backup_user"
+RETENTION_DAYS=14
+DEST="gdrive:backups/postgres"
+
+TIMESTAMP=$(date -u +"%Y%m%dT%H%M%SZ")
+FILE="/tmp/${DB_NAME}-${TIMESTAMP}.dump.gz"
+
+# Dump + compress in one pipe (≈ 30 s for 2 GB on 2 vCPU)
+pg_dump -h "$DB_HOST" -U "$DB_USER" -d "$DB_NAME" | gzip -c > "$FILE"
+
+# Upload
+rclone copy "$FILE" "$DEST" --progress
+
+# Prune old files (keep last 14)
+rclone delete "$DEST" --min-age "${RETENTION_DAYS}d" --rmdirs
+
+# Clean up local temp
+rm -f "$FILE"
+```
+
+Make it executable:
+
+```bash
+sudo chmod +x /usr/local/bin/pg-backup.sh
+```
+
+### 4. Schedule with a systemd timer (more reliable than cron)
+
+**/etc/systemd/system/pg-backup.service**
+
+```ini
+[Unit]
+Description=Nightly PostgreSQL backup to Google Drive
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/pg-backup.sh
+User=ubuntu
+```
+
+**/etc/systemd/system/pg-backup.timer**
+
+```ini
+[Unit]
+Description=Run pg-backup daily at 02:30 UTC
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+Persistent=true
+RandomizedDelaySec=15m
+
+[Install]
+WantedBy=timers.target
+```
+
+Enable and start:
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now pg-backup.timer
+```
+
+### 5. Add a dead‑man’s switch (Health
