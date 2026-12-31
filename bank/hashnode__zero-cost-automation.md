@@ -1,77 +1,54 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation: A Practical Guide
+# Zero-Cost Automation: How I Run a Small Business on Free Tools
 
-I have built a reliable zero‑cost automation pipeline that runs in the background for my small business tasks. Below is the exact setup I use, with concrete tools, numbers, and steps that anyone can replicate without spending a dime.
+I run a one-person consulting operation. For the first two years, I paid roughly $200 a month across Zapier, Calendly, and a handful of SaaS tools that I never used past their basic features. Then I spent a weekend rebuilding everything on free tiers. That was the best weekend I've had in years.
 
-## 1. Define the repetitive task  
-The first step is to pinpoint a manual process that consumes time but follows a predictable pattern. In my case, I needed to pull daily sales numbers from a CSV export, calculate totals, and push the results into a Google Sheet for reporting.
+Here's what I actually use, what I've given up, and the honest limitation that still bites me.
 
-## 2. Choose free tools  
-- **Google Sheets**: Free cloud spreadsheet that can store data and receive updates via API.  
-- **GitHub Actions**: Free continuous‑integration service that can run a script on a schedule.  
-- **Python 3**: Open‑source language with built‑in CSV and Google Sheets libraries.  
+## The Stack
 
-All three services are free to use up to generous limits that comfortably cover small‑scale operations.
+Four tools carry almost all of my automation load.
 
-## 3. Set up the data source  
-I place the daily CSV file in a public folder on Google Drive. The file name follows a simple pattern (`sales_YYYYMMDD.csv`) so the script can locate the newest file automatically.
+**n8n (self-hosted, free).** I run it on a $5/month VPS, which technically violates "zero-cost" until you realize that same VPS also hosts my website. n8n is the backbone. It replaced Zapier entirely. The free tier of n8n cloud exists, but self-hosting gives unlimited executions, which matters once you're running more than 20 workflows.
 
-## 4. Write the automation script  
-```python
-import csv
-import requests
-from googleapiclient.discovery import build
+**Google Apps Script.** Still free, still underused. I use it for anything that touches Google Sheets, Gmail, or Calendar. It's slower than n8n for complex logic, but for "when a form is submitted, append a row and send an email," it's ten lines of code and zero cost.
 
-# 1. Download the latest CSV from Google Drive (requires a shared link)
-url = "https://drive.google.com/uc?export=download&id=FILE_ID"
-response = requests.get(url)
-rows = list(csv.reader(response.text.splitlines()))
+**Make (formerly Integromat) free tier.** 1,000 operations per month. I use it for one specific workflow: watching a shared Dropbox folder and moving new files into a Google Drive structure. I kept this on Make because the visual router is genuinely faster to build for file operations, and 1,000 ops covers it.
 
-# 2. Compute totals (example: sum of column 3)
-total = sum(float(row[2]) for row in rows[1:])  # skip header
+**IFTTT free tier.** Two applets. One posts new blog entries to a Slack channel. One logs Stripe charges to a spreadsheet. That's it. IFTTT's free tier now limits applets, so I don't build anything critical on it.
 
-# 3. Append the result to a Google Sheet
-sheets_service = build('sheets', 'v4', credentials=creds)
-sheets_service.spreadsheets().values().append(
-    spreadsheetId='SHEET_ID',
-    range='Data!A1',
-    valueInputOption='RAW',
-    body={'values': [[total]]}
-).execute()
-```
-The script runs in under **2 minutes** and processes **200 rows** per execution.
+## The Workflow That Actually Saves Time
 
-## 5. Schedule the script with GitHub Actions  
-Create a file `.github/workflows/auto.yml` with the following content:
+My favorite automation is client onboarding. It runs end to end without me touching anything.
 
-```yaml
-name: Daily Automation
-on:
-  schedule:
-    - cron: '0 * * * *'   # runs at minute 0 of every hour
-jobs:
-  run:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repo
-        uses: actions/checkout@v3
-      - name: Set up Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: '3.11'
-      - name: Install dependencies
-        run: pip install requests google-api-python-client
-      - name: Run script
-        env:
-          GOOGLE_APPLICATION_CREDENTIALS: ${{ secrets.GCP_CREDS }}
-        run: python automate.py
-```
+1. Client pays an invoice through Stripe.
+2. A webhook fires into n8n.
+3. n8n creates a folder in Google Drive from a template.
+4. n8n adds a row to my master client spreadsheet with name, email, project type, and start date.
+5. n8n sends a welcome email from my Gmail with a Calendly link and a questionnaire.
+6. n8n creates a task in Notion with a due date seven days out.
 
-The workflow triggers **once per hour**, staying well within the free tier quota (2,000 executions per month).
+Before this, onboarding took me about 40 minutes per client. Now it takes zero. The only part I still do manually is the actual kickoff call.
 
-## 6. Monitor and maintain  
-I set up a simple Slack webhook that posts a message whenever the job succeeds or fails. The free tier of Slack allows unlimited incoming webhooks, so I receive real‑time alerts without cost.
+The build took me about six hours the first time. I've rebuilt it twice since, and each version takes about 90 minutes because I keep a template workflow saved.
 
-## Honest limitation / trade‑off  
-The only trade‑off is reliance on internet connectivity and the free tier limits. If my connection drops or the GitHub Actions quota is exhausted, the automation pauses until the issue is resolved, requiring a manual rerun. This is a modest price for keeping the entire system zero‑cost.
+## The Honest Limitation
+
+Free tiers break in predictable ways, and this is the trade-off I live with.
+
+n8n self-hosted is free, but it's mine to maintain. When it goes down at 2 a.m. because a node version changed or a webhook URL rotated, I'm the one debugging it at 2 a.m. That has happened three times in two years. Each fix took under an hour, but it's real downtime, and it happened during a period when I had active client work.
+
+The second limitation is scale. Free tiers have operation limits that bite suddenly. Make's 1,000 ops per month sounds generous until a single misconfigured loop burns through 800 in an afternoon. I now have alerts set at 50% and 80% of monthly quota, and I check them every Monday.
+
+The third is support. When something breaks on a paid tool, you open a ticket. When something breaks on a free tool, you search GitHub issues and hope someone else had the same problem. For n8n, the community is excellent. For IFTTT, support is effectively nonexistent.
+
+## What I'd Tell Someone Starting Today
+
+Pick one tool and learn it deeply. Don't spread yourself across five platforms because they're all free. n8n if you're technical. Zapier's free tier if you're not. Build your first automation around something you do at least five times a week, not something that happens once a month. The time savings only compound when the trigger fires often.
+
+Also: write down what each automation does. I have a single Google Doc that lists every workflow, its trigger, its actions, and what to check when it breaks. It took me an hour to write. It has saved me at least ten hours of confused debugging.
+
+Zero-cost automation is real, but it's not free. You pay in maintenance time instead of money. For me, that trade is worth it. It might not be for you, especially if your time is billed at a high rate or if your business can't tolerate the occasional 2 a.m. outage.
+
+That's the honest answer.
