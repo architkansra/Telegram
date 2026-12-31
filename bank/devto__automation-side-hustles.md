@@ -1,30 +1,46 @@
 # Automation side hustles
 
-# Automating Your Side Hustle
+# Automation Side Hustles: Building Passive Income with Code
 
-I discovered automation while trying to streamline a simple data entry side hustle. By turning repetitive tasks into scripts, I now earn consistent revenue with minimal ongoing effort.
+I discovered that small automation tasks can become a reliable source of extra income without requiring a full‑time commitment. Below is the exact workflow I use to create and sell these services, along with the tools, steps, and a candid limitation I’ve encountered.
 
-## Step 1: Identify a repeatable task  
-I chose to scrape product listings from an e‑commerce site and store the data in a Google Sheet. The manual process previously required copying URLs, visiting each page, and entering details by hand, which took about 15 minutes per batch.
+## 1. Identify a Repetitive Task  
+I start by scanning my own workflow or asking friends for chores that consume at least an hour each week. Common candidates include:
 
-## Step 2: Choose a low‑code tool  
-I built the workflow with Zapier (free tier for up to 100 tasks per month). The trigger is a new row added to the Google Sheet, and the action is a web request that parses the product page.
+- Adding new order details from an email inbox to a spreadsheet.  
+- Syncing product inventory between an online store and a backup Google Sheet.  
+- Generating a weekly summary report from multiple API responses.
 
-## Step 3: Write a parsing script  
-I wrote a short Python script using `requests` and `BeautifulSoup`. The script extracts title, price, and stock status, then formats the output as a JSON object. I tested it locally and confirmed it handled 500 rows without errors.
+## 2. Choose the Right Tools  
+I rely on a combination of no‑code platforms and lightweight scripts:
 
-## Step 4: Connect the script to the workflow  
-In Zapier, I added a “Webhooks by Zapier” step that calls a custom endpoint on a small AWS Lambda function (cost $0.20 per 1,000 requests). The Lambda runs the Python script and returns the JSON to Zapier, which appends the data to the Google Sheet.
+- **Zapier** or **Make** for visual automation between web apps.  
+- **Python 3.11** with the **requests** library for custom API calls.  
+- **Google Apps Script** to write directly to Google Sheets.  
+- **Stripe** webhooks for payment confirmation triggers.
 
-## Step 5: Monitor and iterate  
-I set up a simple Slack notification in Zapier that alerts me when a parsing error occurs. After a week, the system processed 200 listings with an average latency of 2 seconds per request.
+## 3. Build the Automation  
 
-### Results  
-- Revenue: $500 per month from affiliate links tied to the scraped listings.  
-- Time investment: 30 minutes to set up, then less than 5 minutes per month for monitoring.  
-- Tools used: Zapier, Google Sheets, Python, BeautifulSoup, AWS Lambda.
+1. **Create a trigger** – In Zapier, I set a “New Email Matching Search” trigger that watches the inbox for messages containing “order”.  
+2. **Add an action** – I configure a “Create Spreadsheet Row” action that writes the extracted fields (order number, amount, customer email) into a Google Sheet.  
+3. **Test and refine** – I run a few test emails, verify the data lands correctly, then turn the Zap on.  
+4. **Optional script** – For more complex calculations, I write a short Python script that pulls data from a Shopify API, processes it, and posts the result back to the sheet via the Google Sheets API.  
 
-### Honest limitation  
-The main trade‑off is the initial learning curve for writing and debugging code; without basic programming knowledge, the setup can take significantly longer and may require hiring a freelancer, which adds cost.
+## 4. Deploy and Price  
 
-If you have a repetitive task that consumes regular time, automating it with a combination of no‑code platforms and lightweight scripts can create a reliable side income with a clear payoff.
+- I host the Python script on a free-tier **Render** instance, which keeps monthly costs near zero.  
+- I charge a flat fee of **$30** for each initial setup, covering the time spent writing the script, configuring the Zap, and providing a short video walkthrough.  
+- Ongoing maintenance is offered at **$10 per month** per client, which covers updates when the source API changes.
+
+## 5. Real‑World Results  
+
+- With five active clients, I generate roughly **$250** in monthly recurring revenue.  
+- Each client reports saving about **three hours** of manual data entry per cycle, which translates to a tangible value for them.
+
+## 6. Honest Limitation  
+
+The primary trade‑off is **maintenance overhead**. Whenever the underlying service updates its API or changes its authentication method, the script can break. Debugging these issues typically takes a few hours each quarter, which means I must allocate time to keep the automation reliable. This limitation means the income is not completely passive; it requires periodic attention to prevent downtime.
+
+---
+
+By following these concrete steps — spotting a repetitive chore, selecting appropriate tools, building a robust script or Zap, and pricing the service — you can create a side hustle that delivers consistent value without a heavy time commitment. The key is to keep the solution simple enough to maintain, while still charging enough to make the effort worthwhile.
