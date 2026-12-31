@@ -66,12 +66,10 @@
   "last_commit": "72f737839204c73637897425454cfae79ef829e0",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u0ba8\u0bbf\u0baf\u0bc2\u0b9a\u0bbf\u0bb2\u0bbe\u0ba8\u0bcd\u0ba4\u0bc1 \u0ba4\u0bc7\u0b9a\u0bbf\u0baf \u0b95\u0bbf\u0bb0\u0bbf\u0b95\u0bcd\u0b95\u0bc6\u0b9f\u0bcd \u0b85\u0ba3\u0bbf",
-    "until": 1798709031.401229,
-    "started_by": "hashnode",
+    "topic": "AI in 2027: What experts and investment banks predict - Al Jazeera",
+    "until": 1798732694.6462362,
+    "started_by": "devto",
     "used_by": [
-      "hashnode",
-      "telegraph",
       "devto"
     ]
   },
