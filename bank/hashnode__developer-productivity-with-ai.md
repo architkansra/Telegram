@@ -1,79 +1,53 @@
 # Developer productivity with AI
 
-# How I Use AI to Ship More Code Without Losing My Mind
+# How I Use AI to Ship Code Faster Without Losing Control
 
-I have been writing software professionally for about nine years, and for the last couple of years AI has been part of my daily workflow. It did not make me ten times faster overnight. What it did was remove friction from the boring parts so I could spend more energy on architecture, debugging, and reviews. This is the exact setup and routine I use, with the parts that failed included so you do not have to repeat them.
+I once spent an afternoon debugging a regex that an AI wrote for me. It matched everything except the one pattern I actually needed. That taught me the rule I still follow: AI writes the draft, I own the production code.
 
-## My default stack
+Here is how I use AI tools in my daily development work, the numbers I track, and the one trade-off I cannot ignore.
 
-I keep the tooling boring and consistent so I am not context-switching between novel interfaces:
+## My actual stack
 
-- **Editor:** VS Code with GitHub Copilot enabled for inline completions
-- **Chat:** One browser tab with Claude for longer reasoning, one with ChatGPT for quick code snippets
-- **Terminal:** A small shell script that pipes git diffs into a local LLM prompt template for commit message drafts
-- **Review:** A checklist in my repo (`.github/PULL_REQUEST_TEMPLATE.md`) that AI fills out but I still read
+I keep three tools in rotation. GitHub Copilot runs inline inside my IDE for small completions. Cursor handles multi-file refactors and searching across a codebase. I use Claude through its web interface for architecture decisions and for explaining legacy code I did not write. I do not switch between them randomly; each tool has a specific job so I do not waste context switching.
 
-I do not use AI inside my production deploy pipeline. It suggests; I decide.
+## A concrete workflow example
 
-## The routine that actually works
+Last month I inherited a payment calculator with no tests and three nested conditionals. My old approach would have been to read it, rewrite it by hand, and hope I did not break an edge case. This time I did it differently:
 
-### 1. Write the contract first
+1. I wrote three failing unit tests based on the existing behavior I could observe in the logs.
+2. I pasted the function and the tests into Cursor and asked it to refactor the conditionals into a strategy pattern while keeping the public API identical.
+3. I ran the test suite. Two tests passed. One failed because the AI dropped a tax rounding rule for one specific country.
+4. I fixed that case manually, ran the suite again, and committed only after I could explain every line in the diff.
 
-Before touching AI, I write a short spec in a markdown file: inputs, outputs, edge cases, and what "done" means. Usually 8 to 12 lines. If I skip this, AI gives me plausible code that solves the wrong problem, and I waste an hour untangling it.
+The manual rewrite would have taken me about two hours. The AI-assisted version took fifty minutes, but twenty of those minutes were spent reviewing and correcting the AI's output. The net time saved was real, but smaller than the raw generation speed suggests.
 
-### 2. Generate the boring scaffolding
+## Prompt patterns that actually work
 
-I paste the spec into the chat and ask for the scaffolding only: function signatures, types, and a first test. I explicitly say "do not implement the bodies yet." This keeps the output small enough to review line by line.
+Vague prompts get vague code. I use the same three templates repeatedly:
 
-### 3. Fill bodies with inline completions
+- "Write unit tests for this function before you change anything. Include edge cases for null, empty, and extreme values."
+- "Refactor this code to use async/await. Keep the existing error handling and do not introduce new dependencies."
+- "Explain the security implications of this diff as if I am reviewing a pull request from a junior developer."
 
-With Copilot, I type the function name and the first line of logic, then accept suggestions with Tab only when they match my mental model. My acceptance rate is roughly 40 percent. The other 60 percent I reject and type manually. That ratio is the single most important number I track, because it tells me whether I am thinking or just approving.
+When I ask for code, I always include the constraint "do not use libraries that are not already in this file." Without that, AI tools frequently invent helper functions or import packages that do not exist in my project.
 
-### 4. Force a review pass
+## The numbers I track
 
-After the code works locally, I open a fresh chat and paste the diff with this prompt: "List three ways this could break in production, including concurrency and null cases." I have caught real bugs this way: a missing transaction boundary, an off-by-one in pagination, and a swallowed exception in a retry loop.
+I do not measure lines of code. I measure two things:
 
-### 5. Write the commit message myself
+- **Time from failing test to green suite.** With AI assistance, I usually cut this by 30 to 40 percent for routine refactoring.
+- **Review time per AI-generated block.** I budget one minute of careful reading for every ten lines of suggested code. If I cannot explain what a block does, I delete it and write it myself.
 
-AI draft commit messages are grammatically perfect and semantically vague. I write my own in the format `type(scope): what and why`, under 72 characters, and I include the issue number. This costs two minutes and saves reviewers ten.
+## The honest limitation
 
-## Numbers from my last project
+AI writes plausible code faster than I can verify it. The trade-off is that I spend more time reading and less time typing, which sounds like a win until I realize I am reviewing code I did not fully think through. There are days when I finish a feature and cannot explain a corner case because the AI wrote it and I trusted it too quickly. I treat every AI suggestion as a pull request from an overconfident intern: useful, but never merged without my name on it.
 
-I tracked a four-week feature build (a billing integration with three external APIs) with and without AI:
+## A checklist I use before committing
 
-| Metric | Without AI (estimate) | With AI routine |
-|---|---|---|
-| Lines of production code | ~1,400 | ~1,550 |
-| Time to first working demo | 9 days | 4 days |
-| Bugs found in review | 6 | 2 |
-| Bugs found in production | 1 | 0 |
-| Hours spent on boilerplate | ~18 | ~6 |
+- [ ] Every AI-generated block has at least one failing test that now passes.
+- [ ] I can explain the purpose of each line in plain English.
+- [ ] No invented imports or helper functions appear in the diff.
+- [ ] The test suite runs green locally and in CI.
+- [ ] I have run the linter and fixed any new warnings.
 
-The honest reading: AI cut my boilerplate time by about two-thirds and my demo time roughly in half. It did not reduce total bugs to zero, and it slightly increased code volume because generated code tends to be more verbose than hand-written code.
-
-## Where AI genuinely helps me
-
-- **Translation between formats:** JSON to TypeScript types, SQL to ORM models, Protobuf to structs. I check every field, but the mechanical mapping is done in seconds.
-- **Refactoring renames across files:** I describe the rename and the affected modules, then apply the diff manually so I can see each hunk.
-- **Explaining unfamiliar code:** When I inherit a module, I paste it with "explain the invariants and the failure modes" and get a useful orientation in minutes instead of hours.
-- **Test scaffolding:** Given a function signature, AI produces decent table-driven tests. I still add the edge cases it misses, but the skeleton saves time.
-
-## Where it still wastes my time
-
-- **Anything with a specific version of a library:** AI confidently invents flags and methods that do not exist in that version. I now always paste the relevant docs or the `--version` output alongside the question.
-- **Performance-sensitive code:** Suggestions look clean but hide allocations, N+1 queries, or blocking calls. I profile everything hot.
-- **Security boundaries:** Auth checks, input validation, and secret handling get hand-written and reviewed twice. AI treats these as ordinary code.
-- **Large refactors across more than five files:** The suggestions drift and contradict each other. I break these into smaller, sequential prompts instead.
-
-## The one limitation I keep coming back to
-
-AI is excellent at producing code that compiles and terrible at knowing whether that code is correct for my system. The trade-off I have accepted: I gain speed on implementation and spend part of that gain on stricter review. If I am tired or rushing, the review step is the first thing I skip, and that is exactly when AI introduces subtle bugs. So my rule is simple: no AI-assisted code merges on days when I have not slept well or when I am context-switching between too many projects. The tool amplifies my judgment; it does not replace it.
-
-## A minimal starting point
-
-If you want to try this without reorganizing your life, do just two things this week:
-
-1. Write a 10-line spec before asking AI for any code.
-2. Add one review prompt to your workflow: "List three ways this breaks in production."
-
-Everything else you can layer on later. The goal is not to use AI for everything. The goal is to spend your attention where it actually matters.
+AI changes the speed of writing
