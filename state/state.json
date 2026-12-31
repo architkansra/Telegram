@@ -66,12 +66,11 @@
   "last_commit": "3343b278832c5b47d5e9e2fa33baab585f0b9781",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "RSS is the best social media network/platform/protocol, here's why",
+    "topic": "changelog-bot v1.0.0 Is Here!! \ud83c\udf89\ud83e\udd16 [opensource]",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "wordpress",
     "used_by": [
-      "hashnode",
-      "devto"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -112,7 +111,9 @@
     "a-list-of-websites-that-are-closed-for-the-holidays": 1798676617.2895904,
     "shrooms-md-recreational-drugs-for-your-agent": 1798676668.8058069,
     "down-the-usb-c-rabbit-hole": 1798678221.624787,
-    "rss-is-the-best-social-media-network-platform-protocol-here-": 1798679547.2677479
+    "rss-is-the-best-social-media-network-platform-protocol-here-": 1798679547.2677479,
+    "satish-chandra-sharma": 1798680111.1527073,
+    "changelog-bot-v1-0-0-is-here-opensource": 1798680158.4350445
   },
   "warmup": {
     "last_run": "2026-12-31 00:59",
