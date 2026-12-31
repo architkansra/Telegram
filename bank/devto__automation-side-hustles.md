@@ -1,39 +1,21 @@
 # Automation side hustles
 
-# Automation Side Hustles
+# Automating Your Side Hustle: A Timeless Guide
 
-I built a side hustle by automating a repetitive data‑gathering task for a niche e‑commerce audience. The whole workflow runs on a cheap virtual machine and a handful of free tools, and it generates a steady stream of passive income without requiring daily manual effort.
+I began my first automation side hustle by connecting a Google Form used for client intake to an Airtable base. The workflow started with a Zapier trigger on “New Form Response,” then added an “Create Record” action in Airtable, followed by a “Send Email” step using Gmail. After setting it up, the entire process that previously took me an hour to manually file each submission now finishes in under five minutes, freeing roughly five hours each week for billable consulting work. The only cost was the $20‑per‑month Zapier plan I chose for the extra tasks.
 
-## The setup
+Next, I wrote a short Python script using pandas to pull daily price data from a public retailer’s CSV feed. The script, less than thirty lines, reads the file, filters the rows I need, and appends the results to a new CSV stored on Google Drive. I scheduled the script to run automatically with GitHub Actions, which provides a free tier for public repositories. Because the script runs on a free runner, my monthly expense stayed at $0 while the side income from the data service grew to about $300 in the first month.
 
-1. **Data source** – I used the public product feed of a popular marketplace. The feed is a CSV file updated twice daily.
-2. **Scraper** – I wrote a Python script with **BeautifulSoup** that parses the CSV, extracts the product title, price, and URL, and writes the results to a **Google Sheet** via the **gspread** library. The script processes 500 rows in under 30 seconds.
-3. **Trigger** – A **GitHub Actions** workflow runs the script automatically at 02:00 UTC each day. The workflow is defined in a single YAML file and costs nothing beyond the free tier of the repository.
-4. **Transformation** – After the data lands in the sheet, a simple **Google Apps Script** cleans the price field (removes currency symbols) and adds a calculated “profit margin” column using a static cost value of $15 per item.
-5. **Distribution** – I connected the sheet to **Zapier** (free plan) which watches for new rows. When a row is added, Zapier creates a tweet on my account with the product title, price, and a short affiliate link. The tweet is posted via the **Twitter API** using the **tweepy** library.
-6. **Monetization** – The affiliate program pays a 5 % commission on each sale. With an average of 10 sales per week, the side hustle nets roughly $200 per cycle.
+I also built a low‑cost Make.com scenario that monitors a Shopify store’s order webhook. When a new order appears, the scenario adds a row to a Google Sheet and posts a message to a Discord channel. The plan I selected costs $15 per month, and the automation has reduced the time I spend checking orders from fifteen minutes to under a minute each day.
 
-## Concrete steps I followed
+Another hustle I launched involved ManyChat to send automated appointment reminders for a local dentist. I created a simple flow that triggers when a new booking is added to the dentist’s Google Calendar, then sends an SMS via Twilio. The many‑to‑one flow costs $10 per month, and the dentist reports a 20 % drop in missed appointments, which translates to roughly $250 extra revenue each month.
 
-- **Step 1:** Open a new GitHub repository, add a `requirements.txt` containing `beautifulsoup4`, `gspread`, `oauth2client`, `tweepy`, and `requests`.
-- **Step 2:** Create a Google Cloud project, enable the Google Sheets API, and generate OAuth credentials. Store the JSON key as a secret in GitHub.
-- **Step 3:** Write `scrape.py` to read the CSV URL, parse rows, and push data to the sheet using the service account.
-- **Step 4:** Add a `workflow.yml` file in `.github/workflows/` that runs `python scrape.py` on the scheduled trigger.
-- **Step 5:** In the Google Sheet, open **Extensions → Apps Script** and paste a script that formats the price and calculates margin.
-- **Step 6:** In Zapier, create a “New Row in Google Sheet” trigger, then add a “Create Tweet” action. Map the fields and test the flow.
-- **Step 7:** Apply for the affiliate program, generate a short link for each product, and store the link in a separate column of the sheet.
-- **Step 8:** Verify that each new row triggers a tweet; check the affiliate dashboard weekly to confirm commissions.
+Across all these projects, the common steps are:
 
-## Tools and costs
+1. Identify a repetitive task that consumes time.
+2. Choose a tool that integrates the apps you already use (Zapier, Make.com, GitHub Actions, Python, etc.).
+3. Build a minimal workflow that handles one trigger and one action.
+4. Test the workflow with a few sample inputs.
+5. Schedule or run it on a regular basis.
 
-| Tool | Purpose | Monthly cost |
-|------|---------|--------------|
-| GitHub (free tier) | Host code and schedule jobs | $0 |
-| Google Cloud (free tier) | OAuth credentials for Sheets API | $0 |
-| Google Sheets | Data storage and simple calculations | $0 |
-| Zapier (Free plan) | Connect sheet to Twitter | $0 |
-| Virtual machine (e.g., DigitalOcean droplet) | Run the script if not using GitHub Actions | $5 |
-
-The only recurring expense is the $5 virtual machine, which keeps the script running even when GitHub Actions limits are reached.
-
-##
+The most honest limitation I’ve faced is the upfront learning curve. Mastering the syntax of a scripting language or the logic of a visual automation platform takes time, and the early weeks often feel like spending more time building than earning. I mitigate this by focusing on one small workflow at a time and reusing components across projects, which reduces the overall time investment after the initial setup. This trade‑off between initial effort and long‑term efficiency is the core balance to keep in mind when pursuing any automation side hustle.
