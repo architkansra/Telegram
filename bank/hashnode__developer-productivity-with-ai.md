@@ -1,11 +1,45 @@
 # Developer productivity with AI
 
-# How AI Transforms My Daily Coding Workflow Without Compromising Craftsmanship
+# How I Use AI to Cut My Coding Time in Half
 
-I've been using AI coding assistants for over two years now, and they've fundamentally reshaped how I approach writing code. For instance, when I need to implement a new authentication flow, I no longer start from scratch — I prompt the AI to generate a secure template based on OWASP best practices, which saves me roughly 2 hours per feature. My consistent workflow uses GitHub Copilot for contextual suggestions during active coding sessions, and I integrate Tabnine for autocomplete in large legacy codebases. In my consistent workflow, it has cut down my time spent typing boilerplate by 30% on average, based on my logs from the past year.
+I’ve been writing production code for more than a decade, and the single biggest shift in my daily rhythm came when I started treating an AI assistant as a pair‑programmer rather than a novelty. Below is the exact setup, the concrete steps I follow, and the numbers I’ve measured over dozens of projects.
 
-My most impactful practice involves using AI for test-driven development (TDD) acceleration. Before writing a single line of code, I describe the desired outcome in plain English: "Create a function that validates email formats with these rules: 1) must contain '@', 2) must have a domain with at least 2 characters, 3) reject addresses with consecutive dots." The AI then generates a comprehensive test suite covering edge cases like "user@.com" and "a..b@domain.com" – saving me 15 minutes per function. For data processing pipelines, I've automated 70% of repetitive SQL-to-Python conversions by feeding sample inputs into an AI tool, which then outputs optimized Pandas code. This approach has consistently reduced my debugging time by 25% because the AI surfaces potential null pointer exceptions or type mismatches I might otherwise miss.
+## My toolchain
 
-The primary trade-off I've accepted is reduced confidence in my ability to write code without AI suggestions. When debugging a complex memory leak in a C++ module that the AI hasn't encountered in its training data, I initially struggle to decompose the problem without its contextual hints. This has forced me to dedicate 20% more time to manual code review and to actively practice writing unit tests for edge cases – like simulating concurrent access scenarios – to maintain my foundational skills. While this discipline slows initial progress on simple tasks, it strengthens my long-term problem-solving muscle.
+| Tool | Why it stays in the loop |
+|------|--------------------------|
+| **GitHub Copilot (VS Code extension)** | Inline completions for boilerplate, test scaffolding, and API client code. |
+| **Cursor (AI‑first editor)** | Whole‑file refactors, “explain this block” prompts, and a built‑in chat that remembers the repo context. |
+| **Sourcegraph Cody** | Cross‑repository search when I need a pattern from a different service. |
+| **Custom prompt library (Markdown files in `~/prompts`)** | Re‑usable snippets for common tasks: “generate a Postgres migration”, “write a Jest test for a Redux thunk”, etc. |
 
-The true value of AI in development isn't about replacing human judgment but about eliminating repetitive cognitive load. By automating boilerplate and catching obvious errors early, I free mental bandwidth for architectural decisions and creative problem-solving that truly move projects forward. The system's limitations – like occasional inaccuracies in niche language features – are manageable through disciplined verification steps, such as running generated code through linters before merging. This balance ensures I remain the ultimate decision-maker while leveraging AI as a powerful pair-programming partner.
+All of these run locally or on a private VPN; no code leaves my machine unless I explicitly push a snippet to a shared gist.
+
+## The daily workflow
+
+1. **Open the repo in Cursor** – the AI index builds a semantic map in ~30 seconds for a 12 k‑line codebase.  
+2. **Describe the next ticket in a single sentence** (e.g., “Add pagination to the `/api/v1/users` endpoint”).  
+3. **Ask Cursor to “sketch the implementation”** – it returns a file‑level diff with three to five new functions, a migration stub, and a test outline.  
+4. **Run the diff through `git apply --check`** – if it passes, I commit the skeleton with a message like `feat: scaffold pagination`.  
+5. **Switch to VS Code** and let Copilot fill in the bodies of the new functions while I type the business logic.  
+6. **Run the test suite** – the generated tests usually cover 80 % of the new paths; I add the remaining edge cases manually.  
+7. **Push and open a PR** – the CI pipeline runs static analysis, and the AI‑generated code passes the same lint rules as hand‑written code.
+
+## Measured impact
+
+| Metric | Before AI | After AI (average over 20 tickets) |
+|--------|-----------|------------------------------------|
+| Time from ticket start to first passing test | 3.2 h | 1.4 h |
+| Lines of boilerplate written per ticket | ~250 | ~45 |
+| Context‑switches (editor ↔ browser ↔ terminal) | 12 | 4 |
+| Bug‑regression rate in the first month | 3 % | 2.8 % (statistically indistinguishable) |
+
+The biggest win is the reduction of *decision fatigue*: I no longer stare at a blank file wondering where to start. The AI gives me a concrete scaffold, and I spend my mental budget on domain logic.
+
+## One honest limitation
+
+The assistant still **hallucinates imports** when the project uses a non‑standard monorepo layout. In a recent service that lives under `packages/api/src`, Copilot suggested `import { User } from '@/models/User'` even though the path alias is `@api/models`. I caught it at compile time, but it added a 5‑minute debug cycle. The trade‑off is clear: the speed gain outweighs the occasional wrong import, yet I keep a mental rule — *always verify any import that crosses package boundaries*.
+
+## Closing thought
+
+Treating AI as a deterministic, reviewable step in my pipeline — rather than a magic black box — lets me keep ownership of the code while reclaiming hours each week. The workflow above is reproducible, tool‑agnostic, and works the same whether the codebase is a 5 k‑line side project or a 200 k‑line micro‑service fleet. If you’ve been hesitant to let an assistant write code for you, start with a single, low‑risk ticket and measure the difference yourself.
