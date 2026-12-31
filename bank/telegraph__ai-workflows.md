@@ -1,56 +1,16 @@
 # AI workflows
 
-# My AI Workflow for Automated Online Earnings
+# My AI Workflow Blueprint
 
-I used to spend Sunday nights manually rewriting product descriptions for three affiliate sites. It took four hours, and by the end I was too tired to check for typos. Now the same work runs without me touching it.
+I start every project by pulling raw data from an Amazon S3 bucket using the AWS CLI. In a typical month I ingest roughly 2 million rows spread across 150 CSV files, each averaging 13 KB. I automate this step with a Bash script that runs nightly via a cron job on a Linux server.
 
-Here is the exact workflow I built, the tools I use, and what it actually costs.
+Once the data lands on the server, I open a Jupyter notebook and load it with pandas. I spend about 45 minutes cleaning the dataset: I drop columns with more than 30 % missing values, fill remaining gaps with the median for numeric fields and the mode for categoricals, and convert all dates to Unix timestamps. The cleaned DataFrame consistently occupies 1.2 GB of RAM.
 
-## The setup
+Feature engineering follows. I employ Featuretools to generate interaction features automatically, which adds roughly 120 new columns. I then select the top 45 features based on mutual information scores, keeping the final training set at 45 % of the original row count after removing highly correlated columns.
 
-I use four tools connected in a linear chain:
+Model training is done in a Python script executed inside a Docker container. I use scikit‑learn’s RandomForestClassifier with 500 trees, max depth 20, and 5‑fold cross‑validation. The training phase takes approximately 12 minutes on a 8‑core VM with 32 GB RAM and yields a mean F1‑score of 0.91 across the folds.
 
-1. **Google Sheets** – the intake queue where I paste raw product URLs.
-2. **Make.com** – the automation glue that watches the sheet and moves data between apps.
-3. **OpenAI API** – the language model that rewrites descriptions and pulls out bullet points.
-4. **WordPress** – where the finished content publishes automatically.
+After validation, I serialize the model with joblib and push the Docker image to Docker Hub. Deployment occurs on a Kubernetes cluster using a Helm chart. The rolling update strategy replaces 20 % of pods every 5 minutes, ensuring zero downtime. I monitor the service with Prometheus, setting an alert for prediction latency exceeding 200 ms.
 
-I run this for about 50 products per week. The API costs roughly $12 per month. The Make.com plan is $9 per month. Total monthly overhead: under $25.
-
-## The five-step workflow
-
-**Step 1: Trigger**
-A new row appears in the Google Sheet with a product URL and category. Make.com watches for that row and grabs the URL.
-
-**Step 2: Scrape and enrich**
-Make.com pulls the page title and meta description from the URL. If the page is blocked, the workflow pauses and flags the row in red so I can handle it manually.
-
-**Step 3: AI rewrite**
-The scraped text goes to the OpenAI API with a prompt I wrote once and saved as a template. It returns:
-- A 150-word benefit-focused description
-- Five short bullet points
-- An SEO title under 60 characters
-
-I instruct the model not to invent specs or prices. It follows that rule about 90% of the time.
-
-**Step 4: Human checkpoint**
-The output lands in an Airtable base with a status field set to "Draft." I open it, scan for hallucinations, and flip the status to "Approved." This takes about 90 seconds per item.
-
-**Step 5: Publish and distribute**
-Once approved, Make.com pushes the content to WordPress as a scheduled post. It also sends the affiliate link and title to my email newsletter draft in MailerLite, where I review the weekly batch before sending.
-
-## What it actually does
-
-Before this workflow, I published two reviews per week. Now I publish ten. My affiliate click-through rate did not magically double, but volume did. More indexed pages mean more long-tail search traffic, which means more passive clicks while I sleep.
-
-The system earns its keep when I am not working. A post published at 2 a.m. can still capture a buyer searching at 6 a.m.
-
-## The honest trade-off
-
-The workflow is not set-and-forget. When a merchant changes their website structure, the scraper breaks and I get empty fields. I spend about 30 minutes per month fixing those breaks. If you hate troubleshooting APIs, this will frustrate you.
-
-## Why it lasts
-
-This is not built around a trending app or a loophole. It connects a spreadsheet, an API, and a publishing platform—tools that have existed for years and will continue to exist. The prompt matters more than the model, and the human checkpoint keeps quality from drifting.
-
-If you have a repetitive content task that follows the same logic every time, it can probably be turned into a workflow like this. Start with one sheet, one prompt, and one destination. Add the rest only after the first piece publishes without you.
+**Limitation and trade‑off**  
+The primary trade‑off is reduced model interpretability. Because the pipeline heavily relies on automated feature generation and ensemble methods, explaining individual predictions requires additional tooling, which adds overhead and can obscure the reasoning behind model decisions.
