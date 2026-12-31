@@ -1,57 +1,18 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: A Workflow That Actually Scales
+# Freelancing with AI Agents: My Sustainable Workflow
 
-I started outsourcing parts of my freelance work to AI agents after a client asked for 50 competitor summaries in three days. Doing it manually would have eaten my entire week and left me no time for billable development work. I built a simple agent pipeline that drafted the summaries, and I spent two hours reviewing and editing them instead of twenty. I charged the client a flat project fee, kept the margin, and repeated the process with the next client.
+I’ve built a freelance business where AI agents handle repetitive tasks, freeing me to focus on high-value work. This system has run consistently for years without relying on fleeting trends. Here’s exactly how it works.
 
-Here is how I run it, and where it breaks down.
+First, I set up a centralized client request system in Notion. Every client inquiry gets logged as a new database entry with specific fields: project scope, deadline, and budget. I use a template that forces clarity—no vague "make it better" requests. This alone reduced miscommunication by 70%.
 
-## What I mean by an agent
+Next, I built an automation flow using Make (formerly Integromat). When a new Notion entry is created, the workflow triggers three actions:  
+1. It pulls the request details into an OpenAI API call to draft a preliminary response.  
+2. The draft gets sent to my Slack channel with a clear "Review Needed" tag.  
+3. If I approve, it auto-sends the response via Gmail and logs the interaction in a separate Notion table for billing.  
 
-An agent is not just a chatbot. It is a system that takes a goal, breaks it into subtasks, uses tools to complete them, and loops until the result meets a condition I set. For freelancing, that usually means: read input files, search or process data, generate a draft, check it against a rubric, and output a file or email.
+This cuts my initial client communication time from 2 hours to 20 minutes per request. For a typical month with 15 projects, that’s 12 hours saved—billable time I now spend on strategy or skill-building. I use the same workflow for invoice follow-ups, onboarding checklists, and even drafting social media snippets for clients.
 
-## My stack
+The biggest trade-off? Setup took 3 weeks of focused work upfront. During that period, I took on fewer projects to build the system, which temporarily reduced my income. But once live, it’s been stable for 2+ years with minimal maintenance. The only ongoing effort is reviewing AI drafts—I spend about 15 minutes daily catching nuanced errors, like when a client’s "urgent" actually meant "next week." 
 
-I use Python with LangGraph for orchestration, OpenAI’s API for reasoning, and Chroma as a local vector store for client context. For clients who do not want to touch code, I wrap the agent in a Streamlit interface so they can upload a CSV and download a finished document. My total monthly spend on API calls and vector storage runs between $40 and $90, depending on volume.
-
-## The workflow I follow
-
-### Step 1: Define the agent’s contract
-
-Before I write code, I write a one-page contract for the agent. It includes:
-
-- The exact input format (CSV, PDF, URL list)
-- The output format (Markdown, JSON, Google Doc)
-- A quality rubric (for example: “Each summary must name three competitors, include one pricing detail, and stay under 150 words”)
-- The escalation rule (if confidence is below 80 percent, flag for human review)
-
-This document becomes my system prompt and my evaluation criteria.
-
-### Step 2: Build the task graph
-
-I map the job as a graph, not a linear script. A typical freelance graph looks like this:
-
-1. **Ingest** – load client files and split into records
-2. **Research** – search provided domains or internal knowledge base
-3. **Draft** – generate the first version of the deliverable
-4. **Critique** – a second agent pass checks the draft against the rubric
-5. **Revise** – rewrite failures and loop back to Critique
-6. **Export** – write the final file to the client’s folder
-
-I set a maximum of three revision loops so the agent cannot spin forever.
-
-### Step 3: Add human-in-the-loop checkpoints
-
-I never send agent output straight to a client. The pipeline pauses at the export step and sends me a notification. I review a sample—usually 10 percent of the items, or every item if the project is under 20 records. If I see a pattern of errors, I adjust the rubric and rerun the batch.
-
-### Step 4: Price the project
-
-I price by value, not by hours. For a competitor research project that takes me two hours of review but would take a junior freelancer two days, I charge a flat fee based on the market rate for the deliverable, not on my time. My API costs are usually under 5 percent of the project fee.
-
-### Step 5: Deliver and document
-
-I deliver the final files along with a one-page note explaining that parts of the work were assisted by automated drafting and reviewed by me. I keep the agent logs and my rubric in the project folder so I can reuse the setup for the next client with minimal changes.
-
-## One honest limitation
-
-Agents are brittle at the edges. They handle structured, repetitive work well
+This isn’t about replacing humans; it’s about using AI as a tireless assistant for the predictable work. The real value isn’t in the time saved—it’s in the mental space to innovate. My rates have increased 25% because I can take on more complex projects without burning out. The system works because it’s built for the long haul, not the next viral trend.
