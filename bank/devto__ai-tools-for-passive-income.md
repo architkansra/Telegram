@@ -1,64 +1,43 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income
+# How I Use AI Tools to Build Small Passive Income Streams
 
-I have built several streams that generate money while I sleep, and the common thread is using AI tools to automate the heavy lifting. Below is the exact workflow I follow, with the tools, steps, and numbers that keep the cash flowing.
+I don't have a large audience, a course launch team, or a viral social account. What I do have is a repeatable way to turn narrow problems into small digital products using AI tools. The income is modest: one product might make $12 in a quiet stretch, another might make $35 after I mention it in a community. That is the honest scale. I treat these as small cash-flow experiments, not a salary replacement.
 
-## 1. Automated Blog Content
+The useful part of AI is not that it writes a whole business for me. It compresses the boring middle: outlining, first drafts, formatting, cover images, and cleanup. I still do the judgment work.
 
-**Tool:** OpenAI GPT‑4 API (via the “gpt‑4‑turbo” endpoint)  
-**Steps:**  
-1. Create a list of 30 evergreen topics in my niche (e.g., “how to organize a home office”).  
-2. Write a short prompt template that includes the target keyword, desired word count (1500), and a brief outline.  
-3. Use a Python script (requests library) to send the prompt and receive the article in one API call.  
-4. Run the output through a plagiarism checker (Copyscape) and a readability tool (Hemingway).  
-5. Publish the article on a WordPress site using the “Auto‑Post” plugin, which schedules the post and automatically adds SEO meta data.
+## Pick a narrow problem before touching any tool
 
-**Numbers:**  
-- 30 prompts per month → ~45 000 words of content.  
-- Cost: $0.02 per 1 000 tokens → about $30/month for the API.  
-- Revenue: The site earns $250–$350 monthly from display ads and affiliate links.
+The biggest mistake I made early was asking AI to "make a passive income product." That produced generic junk. Now I start with a buyer and a specific annoying task.
 
-## 2. Digital Product Creation
+Good examples:
 
-**Tool:** Jasper AI (Boss Mode) for copywriting, Canva Pro for design, Gumroad for sales.  
-**Steps:**  
-1. Choose a high‑demand micro‑topic (e.g., “budget template for freelancers”).  
-2. Use Jasper to generate a 10‑page PDF outline, then expand each section with the AI.  
-3. Design the cover and interior pages in Canva (templates save design time).  
-4. Export as PDF and upload to Gumroad, setting a price of $19.  
-5. Enable Gumroad’s “pay‑what‑you‑want” option for occasional upsells.
+- Customer support reply templates for SaaS founders
+- A Notion client onboarding workspace for freelance designers
+- A prompt pack for recruiters writing job descriptions
+- A printable weekly planner for parents managing medical appointments
 
-**Numbers:**  
-- Initial creation time: 4 hours (mostly prompting).  
-- Ongoing effort: 1 hour per month to answer buyer questions.  
-- Earnings: $300–$600 per month after the product reaches a steady sales velocity.
+I validate the idea by searching marketplaces and communities. If I find similar products with reviews, comments, or repeated requests, that is enough evidence. If nobody is asking for it, I skip it, even if AI can generate it quickly.
 
-## 3. Affiliate Site Optimization
+## My minimal tool stack
 
-**Tool:** Surfer SEO (content editor) + Ahrefs (keyword research).  
-**Steps:**  
-1. Identify a low‑competition keyword with a CPC of $0.70 or higher.  
-2. Feed the keyword into Surfer to generate a content brief (word count, headings, LSI terms).  
-3. Generate the article with GPT‑4 using the brief as the prompt.  
-4. Optimize the post with Surfer’s real‑time score, then publish.  
-5. Insert affiliate links (Amazon, ShareASale) and monitor performance in Ahrefs.
+I keep the stack boring:
 
-**Numbers:**  
-- 5 articles per month, each targeting a different keyword.  
-- Average monthly earnings per article: $80–$120.  
-- Total affiliate income: $400–$600 per month.
+- **ChatGPT or Claude** for outlines, drafts, and rewriting rough notes
+- **Midjourney or Canva's AI features** for cover images and simple mockups
+- **ElevenLabs** only if I am making an audio version of a written guide
+- **Gumroad** for checkout, file delivery, and basic analytics
+- **Notion or Google Docs** for the source files
+- **Canva** for final PDFs and template polish
 
-## 4. SaaS / Code Automation
+I do not automate fulfillment with Zapier or Make until a product proves it deserves the extra complexity. Gumroad handles the basic delivery fine.
 
-**Tool:** GitHub Copilot, Vercel for deployment, Stripe for payments.  
-**Steps:**  
-1. Sketch a simple micro‑SaaS idea (e.g., “CSV to JSON converter”).  
-2. Use Copilot to write the core function in Node.js.  
-3. Deploy the app on Vercel (free tier) and set up a Stripe subscription plan ($9/month).  
-4. Create a landing page with Carrd, embed the AI‑generated copy, and link to the demo.
+## The workflow I repeat
 
-**Numbers:**  
-- Development time: 12 hours (mostly prompting).  
-- Monthly revenue: 15 subscribers → $135.  
-- After 3 months, churn drops and revenue stabilizes at $200/m
+1. **Define the buyer in one sentence.**  
+   Example: "Freelance designers who hate writing onboarding emails from scratch."
+
+2. **List 20 concrete assets.**  
+   Not "a guide about onboarding." Specific things: email templates, checklist, FAQ, intake questions, timeline, boundary scripts.
+
+3. **Generate
