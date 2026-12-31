@@ -66,11 +66,11 @@
   "last_commit": "f18fecd658eea69083f9d2f7490a283d43b24747",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Down the USB-C rabbit hole",
-    "until": 0,
-    "started_by": "devto",
+    "topic": "RSS is the best social media network/platform/protocol, here's why",
+    "until": 1798699939.485337,
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
