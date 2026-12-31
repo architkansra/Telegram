@@ -37,13 +37,13 @@
   ],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798725850.055488,
+    "social": 1798681527.6320338,
     "article": 1798678862.3483002,
     "devto": 1798718828.0833364,
     "bluesky": 1798718828.0833364,
     "hashnode": 1798722274.80698,
     "mastodon": 1798727041.183521,
-    "nostr": 1798710395.717239,
+    "nostr": 1798727041.183521,
     "pinterest": 1798713208.7371566,
     "medium": 1798713208.7371566,
     "telegram_channel": 1798722274.80698,
@@ -63,7 +63,7 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798658496.4343302
   },
-  "last_commit": "4e9c7a9edcf89859e06ace7a85779ae7d756e57e",
+  "last_commit": "72f737839204c73637897425454cfae79ef829e0",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Google treated consent as a \u2018speed bump\u2019 in the AI race \u2013 a $1bn miscalculation - The Guardian",
@@ -399,7 +399,7 @@
     "date": "2026-12-31",
     "counts": {
       "article": 1,
-      "social": 2
+      "social": 1
     },
     "posted": {
       "article": 1
@@ -411,7 +411,7 @@
       "article": "2026-12-31T01:01:01Z"
     }
   },
-  "heartbeat": 1798725432.5674734,
+  "heartbeat": 1798686057.7889352,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798508342.122836,
@@ -420,8 +420,7 @@
     "hashnode": 1798294955.276434,
     "affiliate_deals": 1798295375.2897444,
     "devto": 1798416692.7976503,
-    "mastodon": 1798727306.824682,
-    "telegraph": 1798670040.8584745,
-    "article": 1798727295.9455423
+    "mastodon": 1798536921.4552276,
+    "telegraph": 1798670040.8584745
   }
 }
