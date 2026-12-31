@@ -1,29 +1,46 @@
 # Automation merch quote
 
-# Automation Merch Quote
+# Crafting an Automation Merch Quote for Pinterest and Beyond
 
-I design a simple yet eye‑catching quote for merch using a repeatable workflow that fits any automated online‑earning system.
+I start by selecting a concise statement that captures the essence of automation. A favorite I use is **“Automation is the silent engine of progress.”** The quote is short enough to fit cleanly on a pin and strong enough to resonate with entrepreneurs and creators.
 
-**Step 1 – Pick a concise quote**  
-I limit the text to eight words or fewer so it stays legible on small products. A favorite line I use is “Automation multiplies effort, not time.” The brevity keeps the design clean and the message clear.
+## Step‑by‑step workflow
 
-**Step 2 – Set up the canvas**  
-I open Canva and choose “Custom dimensions.” I enter 1200 × 1800 px, which matches the optimal size for Pinterest pins and scales well for print‑on‑demand products. The background color is a deep navy (#0a0f2c) that makes white text pop.
+1. **Choose a design tool**  
+   I open Canva and create a custom dimensions project set to **1000 × 1500 px**, the standard size for a Pinterest pin. This resolution keeps the file sharp on both desktop and mobile feeds.
 
-**Step 3 – Add the text**  
-I select the “Montserrat Bold” font, set the size to 80 pt, and apply a white (#ffffff) color. The text is centered both horizontally and vertically. I add a subtle drop shadow (10 px offset, 5 px blur, 30 % opacity) to improve readability on darker backgrounds.
+2. **Select a font and color palette**  
+   I pick a modern sans‑serif font such as *Montserrat Bold* for the main text and a lighter weight for any supporting line. The color scheme follows a high‑contrast palette: dark navy text on a soft teal background, which stands out in the Pinterest grid.
 
-**Step 4 – Refine the layout**  
-I insert a thin horizontal line (2 px, #ffffff) beneath the quote to give visual weight. The line spans 80 % of the canvas width, leaving generous margins on each side.
+3. **Add visual hierarchy**  
+   I place the quote centrally, allocate 70 % of the vertical space to the main line, and reserve the remaining 30 % for a brief sub‑caption like “Boost your workflow.” This ratio balances readability with visual appeal.
 
-**Step 5 – Export**  
-I click “Download,” choose PNG, and enable the “Transparent background” option. The file size stays under 2 MB, which is ideal for quick uploads to merch platforms.
+4. **Create a mockup for merch**  
+   Using Placeit, I upload the PNG export from Canva and generate a t‑shirt mockup. I set the canvas size to **4500 × 6500 px**, which Printful uses for apparel previews. The mockup shows the quote positioned on the chest area, confirming that the text remains legible at real‑world scale.
 
-**Step 6 – Upload and price**  
-I upload the PNG to Redbubble, select a unisex t‑shirt, and set the base cost at $2 per item. To hit a $5 profit per sale, I price the shirt at $7. This 250 % markup covers platform fees and leaves room for advertising spend.
+5. **Export assets**  
+   I export two files:  
+   - **PNG (transparent background)** for the pin itself, 1000 × 1500 px, under 500 KB to ensure fast loading.  
+   - **JPG (high‑quality)** for the merch mockup, 4500 × 6500 px, under 2 MB for easy upload to Printful.
 
-**Step 7 – Promote**  
-I pin the design to a dedicated “Automation Income” board, using keywords like “automation quote,” “passive income,” and “digital product.” The pin’s description includes the same quote and a short call‑to‑action, driving traffic to the product page.
+6. **Upload to Printful**  
+   In Printful, I create a new product — a unisex tee. I set the base cost at $12.00 and apply a 50 % markup, pricing the final product at $18.00. The same process works for mugs, tote bags, and phone cases; I duplicate the design file and adjust the placement accordingly.
 
-**Limitation and trade‑off**  
-The main trade‑off is that a highly detailed illustration can raise production costs, which squeezes profit margins. I balance this by keeping the design minimal — bold typography with a single accent element — so the item stays affordable while still looking professional.
+7. **Write the pin description**  
+   I craft a description that includes the quote, a short benefit statement, and three targeted keywords: “automation tools,” “digital workflow,” and “passive income.” This structure improves discoverability without relying on dated hashtags.
+
+8. **Schedule the pin**  
+   I use Tailwind to queue the pin for consistent weekly posting. By maintaining a steady cadence, the pin accumulates impressions over time, creating a long‑term traffic source.
+
+## Concrete numbers and tools
+
+- **Canvas size for pin:** 1000 × 1500 px  
+- **Canvas size for merch mockup:** 4500 × 6500 px  
+- **File size limit for pin:** < 500 KB  
+- **Markup on Printful tee:** 50 % (cost $12 → retail $18)  
+- **Keywords used:** automation tools, digital workflow, passive income  
+- **Design software:** Canva, Placeit, Printful, Tailwind  
+
+## Honest limitation
+
+The main trade‑off is that automated design tools can’t replicate the subtle texture of hand‑drawn
