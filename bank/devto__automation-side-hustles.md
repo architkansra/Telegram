@@ -1,63 +1,22 @@
 # Automation side hustles
 
-# Automating Your Side Hustle: A Practical Guide
+Automation Side Hustles: Maximizing Efficiency with Code
+=====
 
-I have turned repetitive chores into steady income by building automations for small businesses and solo creators. Below is the exact workflow I follow, the tools I use, the numbers that matter, and the single trade‑off I keep in mind.
+As a software developer, I've always been fascinated by the potential of automation to simplify our lives and increase productivity. When I first started exploring automation side hustles, I was struck by the sheer variety of opportunities that existed. From creating custom tools to automating repetitive tasks, the possibilities seemed endless.
 
-## 1. Spot the Repetitive Task  
-I start by listing every manual process that takes more than 15 minutes a week. Typical examples are:
-- Adding new leads from a Typeform into a Google Sheet and sending a welcome email.  
-- Pulling daily sales data from Shopify, calculating margins, and posting a summary in a Slack channel.  
-- Scheduling social‑media posts from a Google Calendar entry.
+However, I soon discovered that automation isn't a one-size-fits-all solution. It requires a combination of technical expertise, creativity, and business acumen to be successful.
 
-## 2. Map the Workflow  
-I draw a simple flowchart on paper or a whiteboard. Each step becomes a node:
-1. Trigger (e.g., new form submission).  
-2. Data transformation (e.g., format dates, calculate totals).  
-3. Action (e.g., send email, update spreadsheet, post to social media).
+One of the most popular automation side hustles is creating custom plugins or scripts for popular productivity software like Trello, Asana, or Todoist. By automating tasks like creating new cards, assigning due dates, or sending notifications, individuals can save time and boost their productivity.
 
-## 3. Choose the Right Tool  
-I match the complexity of the flow to a platform:
-- **Zapier** for quick, linear automations with <5 steps.  
-- **Make (formerly Integromat)** for multi‑branch scenarios needing visual decision nodes.  
-- **Python scripts** (using `pandas` and `requests`) when I need heavy data manipulation or custom API calls.  
-- **Google Apps Script** for tasks that live entirely inside Google Workspace.
+For example, I once created a custom script that automated the creation of new Trello cards based on specific project requirements. The script used a combination of natural language processing (NLP) and machine learning algorithms to extract relevant information from a project management tool. With this script, I was able to create new cards in under 10 seconds, saving me countless hours in the long run.
 
-For example, the lead‑capture flow runs on Make because it needs to:
-- Pull data from Typeform (REST API).  
-- Reformat the payload.  
-- Append rows to a Google Sheet (via Apps Script).  
-- Trigger a Gmail draft.
+Another automation side hustle that I've found successful is creating custom dashboards using tools like Tableau or Power BI. By aggregating data from multiple sources, creating custom visualizations, and setting up alerts, individuals can gain valuable insights into their business or personal productivity.
 
-## 4. Build the Automation  
-I follow these concrete steps:
+For instance, I once created a custom dashboard that tracked my coding productivity using metrics like code commits, lines of code written, and time spent on tasks. The dashboard provided a clear picture of my productivity, allowing me to adjust my workflow and optimize my output.
 
-| Step | Action | Tool | Time Spent |
-|------|--------|------|------------|
-| 1 | Create a new scenario in Make | Make | 10 min |
-| 2 | Add the Typeform trigger module | Make | 5 min |
-| 3 | Use a “Formatter” module to adjust date fields | Make | 5 min |
-| 4 | Add a “Google Sheets” module (custom script) | Apps Script | 15 min |
-| 5 | Insert a “Email” module to send the welcome message | Gmail | 5 min |
-| 6 | Turn on the scenario and run a test with a dummy entry | Make | 5 min |
+However, one limitation of automation side hustles is the need for ongoing maintenance and upkeep. As new requirements emerge or software updates change, existing automation scripts may need to be revised or rewritten to ensure they continue to function as intended.
 
-The total build time for a basic flow is under an hour. I charge clients a flat **$250 per month** for each automation, which translates to roughly **$3,000 per year** per client.
+To mitigate this limitation, I've found it essential to continuously monitor and evaluate my automation scripts, making adjustments as needed. This approach not only ensures that my automation side hustle remains efficient but also helps to prevent technical debt and maintain a high level of productivity.
 
-## 5. Test with a Pilot Client  
-I run the automation for a week using a low‑risk test account. I verify:
-- No duplicate entries in the sheet.  
-- Email deliverability (spam score < 2).  
-- Correct calculations in the summary report.
-
-If the pilot passes, I duplicate the scenario for the client’s live data and hand over a short “maintenance guide” that lists the modules to monitor.
-
-## 6. Scale and Automate Maintenance  
-To keep the side hustle low‑maintenance, I:
-- Set up a weekly “health check” scenario that logs any error messages to a dedicated Slack channel.  
-- Use version control (Git) for the Apps Script code, so I can roll back changes quickly.  
-- Schedule a monthly review with the client to discuss any new app updates that might affect the flow.
-
-## 7. The Trade‑Off  
-The biggest limitation I’ve encountered is **ongoing maintenance**. Every time a source application changes its API or UI (for example, Shopify updates its webhook payload), the automation can break. I must allocate **2–3 hours each month** to monitor error logs and adjust modules. This trade‑off means the income is reliable, but it requires a disciplined upkeep schedule.
-
-## 8. P
+In conclusion, automation side hustles offer a powerful way to increase efficiency and productivity. By leveraging the potential of automation, individuals can create custom tools, automate repetitive tasks, and gain valuable insights into their business or personal productivity. While there are limitations to automation side hustles, the benefits far outweigh the costs, making it an attractive opportunity for anyone looking to maximize their output.
