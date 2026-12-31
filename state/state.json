@@ -40,7 +40,7 @@
     "social": 1798681527.6320338,
     "article": 1798678862.3483002,
     "devto": 1798688432.740187,
-    "bluesky": 1798673065.8113692,
+    "bluesky": 1798688432.740187,
     "hashnode": 1798684595.9671772,
     "mastodon": 1798677818.2614887,
     "nostr": 1798677818.2614887,
@@ -71,8 +71,7 @@
     "started_by": "hashnode",
     "used_by": [
       "hashnode",
-      "telegraph",
-      "wordpress"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -121,10 +120,10 @@
     "rss-is-the-modern-web-at-a-more-sensible-pace": 1798687352.6477976
   },
   "warmup": {
-    "last_run": "2026-12-31 03:40",
-    "spent": 23,
+    "last_run": "2026-12-31 03:00",
+    "spent": 18,
     "queue_posts": 9,
-    "bank_posts": 5
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
