@@ -1,15 +1,48 @@
 # AI workflows
 
-# Crafting Timeless AI Workflows
+# How I Built an AI Workflow That Earns While I Sleep
 
-I begin by defining the problem in concrete terms, writing a short specification that lists the desired output, the performance threshold, and any constraints such as latency or resource limits. This specification becomes the reference point for every subsequent step.
+I used to write every client draft by hand, spending ninety minutes on research and another hour on editing. Now I run a repeatable AI workflow that handles the first four stages for me. I still write the final ten percent, but the machine does the heavy lifting. In a typical week I deliver four long-form pieces and keep about two hours of my own time for every article I publish.
 
-Next, I assemble the data pipeline. I allocate roughly 70 % of the total effort to data collection and cleaning. Using Python 3.11 with pandas for tabular data and OpenCV for image files, I automate the ingestion of CSV exports, JSON streams, and folder‑based image sets. I apply a standard set of preprocessing actions: missing‑value imputation with median values, outlier capping at the 99th percentile, and normalization to a 0‑1 range. The resulting dataset is versioned with DVC and stored in an S3‑compatible bucket, ensuring reproducibility.
+Here is the exact setup I use, with the tools, steps, and numbers I track.
 
-For model development I choose a framework that matches the problem type. For tabular tasks I start with a gradient‑boosted tree model from scikit‑learn, tuning depth, learning rate, and subsample parameters with Optuna, aiming for a validation RMSE below 0.05. For image classification I employ a PyTorch ResNet‑50 backbone, fine‑tuning the final fully connected layer on a held‑out 20 % split. I run each experiment on a GPU instance with a batch size of 64, logging hyperparameters and metrics to Weights & Biases for quick comparison.
+## The stack
 
-Evaluation follows a disciplined protocol. I use stratified k‑fold cross‑validation (k = 5) to assess stability, reporting mean and standard deviation of accuracy, F1‑score, or ROC‑AUC as appropriate. A final holdout test set, never seen during training or tuning, provides the unbiased performance figure that I record in a markdown summary file.
+- **Airtable** — holds the client brief, due date, and source links.
+- **Make.com** — moves data between apps without me copying and pasting.
+- **Perplexity** — pulls research summaries from live web sources.
+- **Claude** — turns the research summary into a first draft.
+- **Google Docs** — where I do my human edit and handoff.
+- **Gmail** — sends the finished link and an invoice draft.
 
-Deployment is where the workflow becomes operational. I containerize the trained model with Docker, basing the image on python:3.11‑slim and installing only the required runtime libraries. The container is pushed to a private registry, then orchestrated by Kubernetes with a deployment manifest that specifies resource limits (CPU = 1, memory = 2 GiB). A CI/CD pipeline defined in GitHub Actions runs unit tests, builds the image, and applies the new version to the staging environment automatically. I monitor latency and error rates with Prometheus, setting alerts for any deviation beyond the predefined thresholds.
+Each tool costs under fifty dollars per month combined, and the workflow scales whether I produce one piece or twenty.
 
-A honest limitation I confront is the trade‑off between data quality and annotation cost. High‑quality labeled data dramatically improves model reliability, yet acquiring it can consume a large portion of the budget. To mitigate this, I employ active learning loops that prioritize the most informative unlabeled samples for human review, achieving comparable performance with roughly 30 % fewer annotated examples. This approach reduces expense but introduces a modest increase in engineering complexity, requiring careful design of the querying and labeling interface.
+## The five-step workflow
+
+**Step 1: Capture the brief**  
+The client fills out a short form. The response lands in an Airtable base with columns for topic, word count, tone, and reference URLs. I glance at the row and mark it "ready."
+
+**Step 2: Automated research**  
+Make watches the Airtable base. When a new row appears, it sends the topic and reference URLs to Perplexity. Perplexity returns a bulleted summary with citations. Make writes that summary back into the same Airtable record. This takes about ninety seconds.
+
+**Step 3: Generate the draft**  
+Make sends the research summary, the client’s tone notes, and the target word count to Claude. Claude outputs a 1,200-word first draft into a new Google Doc. I name the document using the client name and article title so it is easy to find later.
+
+**Step 4: Human edit**  
+I open the doc, read it aloud once, and rewrite the introduction and conclusion. I check the citations against the original links and fix any factual drift. This edit takes me twelve to fifteen minutes.
+
+**Step 5: Delivery and billing**  
+I change the Airtable status to "done." Make sends the Google Doc link to the client via Gmail and creates a draft invoice for two hundred dollars per piece. I review the invoice, hit send, and move on to the next row.
+
+## The numbers I watch
+
+- **Time per article:** 15 minutes of my work, down from 90 minutes manually.
+- **Output:** 4 articles per week without adding extra hours.
+- **Rate:** $200 per article, which works out to roughly $800 per hour of my actual editing time.
+- **Error rate:** About one in ten drafts needs a full rewrite because the AI misunderstood the brief.
+
+## The honest limitation
+
+The workflow breaks when a client wants a distinctive personal voice. The model defaults to a clean, neutral tone that reads fine but sounds generic. I have to rewrite the opening and closing of every piece to match the client’s brand, and if the source URLs change before I finish editing, the citations can point to dead pages. I still treat the AI output as a rough draft, not a finished product.
+
+If you are building something similar, start with one client and one type of article. Get the automation stable before you add more steps. The goal is not to remove yourself from the process; it is to remove the repetitive parts so you can focus on the editing and strategy that actually earns the fee.
