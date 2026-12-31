@@ -1,7 +1,3 @@
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: dow jones industrial average", "ts": "2026-12-30T23:19:33Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): dow jones industrial average", "ts": "2026-12-30T23:19:33Z"}
-{"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-30T23:19:33Z"}
-{"type": "campaign_start", "id": "bluesky", "work": "bluesky", "detail": "topic: aston villa vs liverpool f.c. standings - 6h window, sab content works isko use karenge", "ts": "2026-12-30T23:19:33Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T23:19:55Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-30T23:20:30Z"}
 {"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1688 -> 1438 chars)", "ts": "2026-12-30T23:20:30Z"}
@@ -398,3 +394,7 @@
 {"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agents tee design", "ts": "2026-12-31T02:58:26Z"}
 {"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agents tee design", "ts": "2026-12-31T02:58:37Z"}
 {"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Earning motivation design", "ts": "2026-12-31T02:58:50Z"}
+{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: RSS is the modern web at a more sensible pace", "ts": "2026-12-31T02:58:54Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2980 -> 2808 chars)", "ts": "2026-12-31T02:59:11Z"}
+{"type": "post_gate_pass", "id": "telegraph_article", "work": "telegraph_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-31T03:00:42Z"}
+{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): RSS is the modern web at a more sensible pace", "ts": "2026-12-31T03:00:42Z"}
