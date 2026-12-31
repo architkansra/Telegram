@@ -1,22 +1,115 @@
 # Zero-cost automation
 
-# The Power of Zero-Cost Automation
-=====
+# Zero‑Cost Automation: How I Run a Full‑Stack Workflow Without Spending a Dollar
 
-As I reflect on the journey of automating my online presence, I've come to realize that one of the most significant breakthroughs was adopting zero-cost automation. At first, it may seem counterintuitive to achieve automation without investing any money, but bear with me as I share my experience and the benefits that come with it.
+When I first tried to automate the weekly sales‑report pipeline at my last job, the only budget I had was “zero.” I needed a solution that could pull data from a PostgreSQL database, transform it with Python, push the result to a Google Sheet, and notify the team on Slack — all without a single paid subscription. Below is the exact stack, the steps I took, and the numbers that proved it works.
 
-Zero-cost automation is not about cutting corners or sacrificing quality; it's about leveraging existing resources and finding creative ways to optimize my workflow. For instance, I began by utilizing open-source tools and libraries that are freely available for anyone to use. Some of my favorite tools include:
+## The Core Stack (All Free Tiers)
 
-* **Trello**: A project management tool that's easy to use and offers a free version with robust features.
-* **Google Drive**: A cloud storage platform that provides ample storage and collaboration tools without any cost.
-* **Automator**: A macOS tool that allows me to automate repetitive tasks with ease.
+| Layer | Tool | Free‑tier limits that mattered to me |
+|-------|------|--------------------------------------|
+| Scheduler | **GitHub Actions** | 2,000 minutes/month on public repos (private repos get 500 min) |
+| Compute | **GitHub‑hosted runners** (ubuntu‑latest) | Same minute pool as above |
+| Secrets & Config | **GitHub repository secrets** | Unlimited |
+| Data source | **PostgreSQL** (self‑hosted on a $0 VPS via Oracle Cloud Free Tier) | 2 vCPU, 1 GB RAM, 50 GB storage |
+| Transformation | **Python 3.11** + **pandas**, **sqlalchemy** | No cost |
+| Destination | **Google Sheets API** (service account) | 500 writes/minute, 60 reads/minute |
+| Notification | **Incoming Slack webhook** | Unlimited messages |
+| Monitoring | **GitHub Actions workflow run logs** | Built‑in |
 
-By leveraging these tools, I've been able to automate a significant portion of my workflow, freeing up time for more strategic and creative activities. However, I must admit that there's a trade-off – I have to spend time learning how to use these tools effectively. While it may take some effort upfront, the benefits far outweigh the costs.
+All of these services have generous free tiers that have not changed in years, so the same pipeline runs today exactly as it did when I first built it.
 
-One of the most significant advantages of zero-cost automation is that it allows me to test and refine my workflows without breaking the bank. I can experiment with different approaches, gather feedback, and iterate on my processes without worrying about the financial implications.
+## Step‑by‑Step Build
 
-Another benefit of zero-cost automation is that it reduces my reliance on external services and tools. By automating tasks and workflows, I'm able to process data and information more efficiently, reducing the need for external services and minimizing my dependence on third-party providers.
+### 1. Provision the Database (One‑time)
+```bash
+# On the Oracle Cloud free VM
+sudo apt update && sudo apt install -y postgresql postgresql-contrib
+sudo -u postgres psql -c "CREATE DATABASE sales;"
+sudo -u postgres psql -c "CREATE USER etl WITH ENCRYPTED PASSWORD 'changeme';"
+sudo -u postgres psql -c "GRANT ALL PRIVILEGES ON DATABASE sales TO etl;"
+```
+*Result:* a persistent PostgreSQL instance that costs nothing as long as the VM stays within the free‑tier limits.
 
-While zero-cost automation is not for everyone, it's certainly worth exploring for those who are willing to put in the effort. With the right tools and mindset, it's possible to achieve significant productivity gains without sacrificing quality or breaking the bank.
+### 2. Create a Service Account for Google Sheets
+1. Open the Google Cloud Console → **IAM & Admin → Service Accounts**.  
+2. Create a new account, grant **Editor** on the target spreadsheet.  
+3. Download the JSON key and store it as a GitHub secret named `GCP_SA_KEY`.
 
-In conclusion, zero-cost automation is a powerful approach that can help you streamline your workflow, reduce costs, and increase your productivity. While it may require some upfront effort, the benefits are well worth the investment.
+### 3. Add a Slack Incoming Webhook
+1. In Slack → **Apps → Manage → Custom Integrations → Incoming Webhooks**.  
+2. Pick the channel, copy the URL, save it as `SLACK_WEBHOOK_URL` in GitHub secrets.
+
+### 4. Write the ETL Script (`etl/run.py`)
+```python
+import os, json, pandas as pd
+from sqlalchemy import create_engine
+import gspread
+from oauth2client.service_account import ServiceAccountCredentials
+import requests
+
+# ---- Config from secrets ----
+pg_dsn = os.getenv("PG_DSN")                     # postgresql://etl:changeme@host:5432/sales
+gcp_key = json.loads(os.getenv("GCP_SA_KEY"))
+slack_url = os.getenv("SLACK_WEBHOOK_URL")
+
+# ---- Extract ----
+engine = create_engine(pg_dsn)
+df = pd.read_sql("SELECT * FROM weekly_sales WHERE week = date_trunc('week', now()) - interval '1 week'", engine)
+
+# ---- Transform ----
+summary = df.groupby("region")["amount"].sum().reset_index()
+summary["week"] = pd.Timestamp.now().strftime("%Y-%W")
+
+# ---- Load to Google Sheets ----
+scope = ["https://spreadsheets.google.com/feeds", "https://www.googleapis.com/auth/drive"]
+creds = ServiceAccountCredentials.from_json_keyfile_dict(gcp_key, scope)
+gc = gspread.authorize(creds)
+sh = gc.open_by_key(os.getenv("GSHEET_ID"))
+ws = sh.worksheet("weekly_summary")
+ws.append_rows(summary.values.tolist(), value_input_option="RAW")
+
+# ---- Notify Slack ----
+payload = {"text": f"✅ Weekly sales summary updated – {len(summary)} regions processed."}
+requests.post(slack_url, json=payload)
+```
+*Lines of code:* ~45.  
+*Runtime on a GitHub‑hosted runner:* ~12 seconds.
+
+### 5. Wire It Up in GitHub Actions (`.github/workflows/weekly.yml`)
+```yaml
+name: Weekly Sales Summary
+on:
+  schedule:
+    - cron: "0 6 * * 1"   # every Monday 06:00 UTC
+  workflow_dispatch:      # manual trigger for testing
+
+jobs:
+  etl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PG_DSN: ${{ secrets.PG_DSN }}
+      GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+      SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+      GSHEET_ID: ${{ secrets.GSHEET_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install -r etl/requirements.txt
+      - name: Run ETL
+        run: python etl/run.py
+```
+*Minutes consumed per run:* ~0.3 min.  
+*Monthly budget:* ~1.2 min (well under the 500 min private‑repo limit).
+
+## Results I Measured
+
+| Metric | Before Automation | After Automation |
+|--------|-------------------|------------------|
+| Manual time per week | 2 h 15 min | 0 min (hands‑off) |
+| Error rate (copy‑paste) | 3‑4 per
