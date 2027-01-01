@@ -1,57 +1,46 @@
 # AI agent workflows
 
-# Building AI Agent Workflows That Run Without Babysitting
+# Building Reliable AI Agent Workflows: A Pattern That Actually Scales
 
-I stopped treating large language models as chatbots and started treating them as workers on an assembly line. The difference is that a chatbot waits for input, while an agent workflow takes a trigger, makes decisions, calls tools, and ships output without me hovering over every step.
-
-Here is how I build them, what stack I use, and where they still break down.
+I started automating repetitive research tasks by chaining prompts together. Quickly I realized that a single prompt was not enough. I needed a system that could plan, act, check its own work, and remember context across steps. That is where agent workflows come in.
 
 ## What I mean by an agent workflow
 
-An AI agent workflow is a directed graph. It is not a single prompt. It is a sequence of steps where each step can read the output of the previous one, decide whether to continue, call an external tool, or hand off to another agent.
+An agent workflow is not just a chatbot with a fancy interface. It is a directed graph of LLM calls connected by tools, state, and decision logic. Each node has a specific job, and the output of one node becomes the input of the next.
 
-I typically design workflows with four repeating blocks:
+I think of it as five layers:
 
-1. **Trigger** — a webhook, a cron job, or a new row in a database.
-2. **Planner** — an LLM that decides which tool to call next.
-3. **Executor** — code that runs the tool and returns structured data.
-4. **Router** — logic that sends the result to the next agent or ends the run.
+1. **Intake** — receives the trigger and normalizes input into a fixed schema.
+2. **Planner** — decides which tools to call and in what order.
+3. **Executor** — runs tools (search, database queries, API calls) and returns raw results.
+4. **Reviewer** — checks output against constraints and requests a retry if something is missing.
+5. **Memory** — stores summaries and state so the next run can pick up context.
 
-If the graph has cycles, I add a hard step limit. Without one, an agent can loop forever while burning tokens.
+The state between nodes is strict. I pass a JSON object with required fields, not free-form text. This prevents the chain from breaking when one node changes its formatting.
 
-## My current stack
+## The stack I use
 
-I keep the stack boring so I can debug it at midnight.
+For orchestration, I use LangGraph when I need fine-grained control over loops and conditional edges, and CrewAI when I want role-based agents with minimal glue code. For triggering, I route webhooks through n8n so the workflow can start from an email, a form submission, or a database event without me writing custom web servers.
 
-- **Orchestration:** LangGraph or CrewAI, depending on whether I need fine-grained state machines or role-based agent teams.
-- **LLM provider:** OpenAI API with GPT-4o for reasoning and GPT-4o-mini for classification steps.
-- **Memory:** Supabase Postgres with pgvector for storing conversation history and extracted entities.
-- **Tool execution:** Python functions wrapped as tools, plus n8n for HTTP calls to external APIs.
-- **Notifications:** Slack webhooks and Resend for email.
+For models, I route by task. Complex reasoning and planning go to a larger model with temperature set to 0.2. Classification, extraction, and simple formatting go to a smaller, cheaper model with temperature 0. I keep a hard limit of 1,000 output tokens on any single node to stop runaway generations from inflating cost.
 
-## A concrete workflow: inbound lead qualification
+For memory, I use pgvector when the data is already in Postgres, and Weaviate when I need hybrid search across documents and metadata. I store only summaries and entity references, never full chat transcripts, to keep retrieval fast and context windows clean.
 
-I run a workflow that qualifies new website form submissions. Here is the exact sequence:
+## A workflow I run in production
 
-1. A form submission hits an n8n webhook.
-2. Agent 1 receives the lead's email and company domain. It uses a search tool to pull the company's about page and recent press mentions.
-3. Agent 2 scores the lead from 1 to 100 against my ideal customer profile. The criteria are company size, industry, and whether the tech stack matches my integration list.
-4. If the score is 70 or above, Agent 3 drafts a personalized outreach email using the research from Agent 1.
-5. The draft is written to a Supabase table and flagged for review. I get a Slack notification.
-6. If I approve it within four hours, Resend sends the email. If not, the lead goes into a nurture sequence.
+The most common workflow I build is inbound lead research. Here is the exact sequence:
 
-Specific numbers from this setup:
+1. **Webhook intake** — A new lead enters the CRM. The payload includes name, company, and website.
+2. **Intent classification** — An LLM categorizes the lead as inbound, outbound, or spam. If spam, the workflow stops.
+3. **Research agent** — A search tool queries the company website and LinkedIn. It saves the top three pages to the vector store.
+4. **Summarizer** — Reads the saved pages and produces a 150-word brief focused on pain points and tech stack.
+5. **Scorer** — Rates lead fit from 1 to 100 based on company size, industry, and whether the brief mentions a problem my service solves.
+6. **Draft writer** — Writes a cold outreach email under 100 words, referencing one specific detail from the brief.
+7. **Human review gate** — Pushes the draft and score to a Slack channel for approval.
+8. **Sender** — If approved within 24 hours, sends the email via API and logs the result back to the CRM.
 
-- **Timeout per agent step:** 30 seconds.
-- **Maximum retries per tool call:** 3.
-- **Hard step limit per run:** 12 steps.
-- **Average cost per lead:** roughly $0.10 to $0.18 in API tokens.
-- **End-to-end latency:** usually 45 to 90 seconds.
+Each step has a retry policy. If a tool call fails, the executor retries up to three times with exponential backoff before handing off to a fallback node that logs the error and alerts me.
 
-I do not let agents send email directly. The human approval step is non-negotiable for outbound communication.
+## One honest limitation
 
-## The honest limitation
-
-Agent workflows are not deterministic. The same input can produce a different tool call or a different summary on two separate runs. I once watched a research agent call the same API five times in a row because it misread its own output and thought the data was missing. That single run cost me about $8 in tokens before the step limit killed it.
-
-The trade-off is autonomy versus predictability. If you need every run to produce byte-for-byte identical output, an agent workflow is the wrong tool. Use a deterministic script instead.
+Agents are non-deterministic. Give the same input twice and you may get two different outputs, especially when tools are involved. That makes
