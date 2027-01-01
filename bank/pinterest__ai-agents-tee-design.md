@@ -1,53 +1,45 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design and Sell T-Shirts on Pinterest
+# How I Build an AI Agent Tee Design Pipeline for Pinterest Sales
 
-I started using AI agents to design t-shirts after I spent three weekends hand-drawing concepts that sold zero copies. Now I run a repeatable system where software handles the image generation, background removal, and mockup placement while I focus on niche selection and Pinterest distribution.
+I run a print-on-demand t-shirt business where most of my traffic comes from Pinterest. For a long time, I designed every shirt by hand, took my own product photos, and built pins one at a time. It was too slow. I switched to an AI agent pipeline that generates design concepts, turns them into Pinterest-ready pins, and feeds them into my store. Here is the exact system I use, with the tools and numbers I track.
 
-Here is the exact workflow I use, with the tools and numbers I track.
+## The Workflow
 
-## 1. Pick a micro-niche before opening any design tool
+I run this cycle once per week. It produces about twenty new tee designs and forty Pinterest pins.
 
-I do not design for broad categories like "funny shirts" or "dog lovers." I design for sub-niches with searchable intent on Pinterest, such as "minimalist hiking trail maps" or "vintage bookstore cat illustrations."
+### Step 1: Pick a Niche with Search Volume
 
-My process:
-- Open Pinterest and type a broad keyword into the search bar.
-- Note the suggested search terms that appear below the bar.
-- Save 30 to 50 pins in a secret board to study color palettes, composition, and text placement.
-- Look for pins with high repin counts but low competition in the product grid beneath them.
+I do not guess what will sell. I search Pinterest using the search bar and look at the suggested tags that drop down. I also check the "Related searches" section under popular pins. I write down three niches per week. Recent examples from my own notebook: vintage camping, minimalist line art for nurses, and sarcastic bookstore slogans.
 
-If I cannot find at least 20 existing pins in a sub-niche, I skip it. That number tells me there is enough demand to validate interest without a flooded market.
+I only enter a niche if I can find at least five pins with more than a thousand saves each. That tells me people are actively saving that style to boards.
 
-## 2. Generate designs with AI agents
+### Step 2: Generate the Tee Design with AI
 
-I use an automation agent—typically a workflow builder like n8n or Make—to chain together image generation and post-processing. The agent receives a prompt I write, sends it to an image model, and routes the result through an upscaler and background remover.
+I use two image tools together because each has a weakness.
 
-My standard prompt structure for t-shirt graphics:
+- **Midjourney** for illustration-style graphics. I run prompts in Discord with the `--ar 4:5` parameter so the image fits a vertical pin layout without heavy cropping. Example prompt: `minimalist line art of a coffee cup and open book, white background, vector style, no shading --ar 4:5 --v 6`
+- **Ideogram** for any design that includes text. Midjourney still misspells words on shirts, so I use Ideogram for slogans like "Not All Who Wander Are Lost" or "Est. 1994 Dad." I set the aspect ratio to 1:1 for the shirt graphic itself.
 
-```
-[Subject], flat vector illustration, isolated on white background, minimal detail, [color palette], no shading, t-shirt design, white space for negative area
-```
+I generate twenty variations per niche, then pick the four strongest concepts. I look for clean lines, high contrast, and plenty of empty space around the edges so the design prints clearly on different shirt colors.
 
-Example: "Coffee cup with steam forming a book spine, flat vector illustration, isolated on white background, minimal detail, navy and cream, no shading, t-shirt design, white space for negative area."
+### Step 3: Clean and Mock Up the Design
 
-I run batches of 12 to 20 prompt variations per agent session. From those, I usually keep 3 to 5 designs that have clean lines and clear negative space around the edges.
+I download the winning image and run it through a background remover to get a transparent PNG. Then I open Canva and use their Smart Mockups feature to place the design on a blank tee. I choose three shirt colors per design—usually black, white, and one color that matches the niche, like forest green for camping.
 
-## 3. Clean up and build mockups
+I export each mockup as a 1000 x 1500 pixel PNG. That is the standard vertical Pinterest pin size, and it also works as a product image on my store.
 
-AI output is rarely print-ready straight from the generator. I take the selected images into Canva or Photoshop to:
-- Remove any remaining background artifacts.
-- Check that text, if any, is spelled correctly. AI agents still misspell words frequently, so I avoid typography-heavy designs or fix letters manually.
-- Export a transparent PNG at 4500 x 5400 pixels for print fulfillment.
+### Step 4: Build the Pinterest Pin
 
-For Pinterest pins, I use a 2:3 vertical aspect ratio (1000 x 1500 pixels). I place the cleaned design on a flat-lay mockup using Canva Smartmockups or Placeit, add a simple text overlay with the design name, and save the pin image as a JPG at 72 dpi.
+In Canva, I create a pin template I reuse every week. It has:
+- The tee mockup taking up the top 70 percent of the image.
+- A short text overlay at the bottom in a bold, readable font. I never put more than six words on a pin. Example: "Camping Tee Shirt."
+- My shop logo in the bottom corner.
 
-## 4. Publish and connect to fulfillment
+I save the template as a brand kit so I can swap images and text in under five minutes per pin.
 
-I upload the design to a print-on-demand provider such as Printful or Printify, set the product to a unisex cotton tee, and publish it to my storefront. When an order comes in, the provider handles printing and shipping automatically.
+### Step 5: Publish to the Store and Pinterest
 
-I price shirts so the base cost plus shipping leaves me roughly $8 to $12 profit per unit after platform fees. I track this in a spreadsheet by design ID so I can kill underperforming graphics after 30 days without sales.
+I upload the mockups to Printify, connect it to my Etsy shop, and set the retail price. I price most tees at $24.99. After Printify’s base cost and shipping, I keep roughly $8 to $10 per sale, depending on the shirt style.
 
-## 5. Create the Pinterest pin
-
-The pin itself is a product image, not a lifestyle photo. I upload the 1000 x 1500 mockup JPG to Pinterest with:
-- A title that matches the niche keyword (for example,
+Then I create the Pinterest pin. I link it directly to the product page on Etsy. I write a title with the niche keyword first
