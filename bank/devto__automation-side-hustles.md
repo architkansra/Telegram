@@ -1,160 +1,46 @@
 # Automation side hustles
 
-# Automation Side Hustles: Turning Repetitive Tasks into Extra Income
+# I Run a $1,200-Month Automation Side Hustle With Three Clients
 
-I started experimenting with automation a few years ago when I realized that most of my time was spent on the same set of repetitive chores—data entry, social‑media scheduling, email filtering, and the like. Instead of fighting the clock, I decided to build small bots that could do the grunt work for me. The result? A handful of side‑hustle streams that run largely on autopilot, letting me focus on higher‑value activities while still pulling in a decent side income.
+The first automation I sold took four hours to build and earned me $400. A local marketing agency needed a way to move new contact form submissions from Typeform into their CRM, notify the sales team in Slack, and log everything in a spreadsheet for weekly reporting. They were doing it manually every morning. I connected Typeform to Airtable via Make.com, added an email verification step, routed a Slack alert to their sales channel, and appended a row to Google Sheets. They paid half upfront and half on delivery.
 
-Below is a practical guide to creating your own automation side hustles. I’ll walk through the tools, the specific workflows, the numbers you can expect, and one honest trade‑off that every automated side‑hustler should know.
+I now maintain three similar workflows and bring in about $1,200 per month for roughly five hours of weekly work. Here is how I structured it, what tools I use, and where it falls short.
 
----
+## The repeatable offer
 
-## 1. Automate Social‑Media Content Delivery
+I do not sell "automation consulting." I sell one specific outcome: move data from Point A to Point B without human copy-pasting. My standard package is:
 
-### Why it pays
+- **Setup fee:** $300 to $500 per workflow
+- **Maintenance:** $50 per month per workflow
+- **Scope:** One trigger, up to four actions, one error-handling path
 
-Clients (or even your own brand) often need regular posts, but creating and scheduling them can take hours. By automating the process, you can handle several clients simultaneously without additional effort.
+This keeps sales conversations short. Clients either have the problem or they do not. If they need custom API work or multi-branch logic, I quote it separately.
 
-### Tools & Setup
+## Tools I actually use
 
-| Tool | Purpose | Key Features |
-|------|---------|--------------|
-| **Zapier** | Connects apps without code | Trigger‑action logic, multi‑step zaps |
-| **Buffer** | Social‑media scheduling | Queue, analytics, cross‑platform posting |
-| **Canva** | Design templates | Drag‑and‑drop, brand kit, bulk export |
-| **Google Sheets** | Data source | Central repo for post ideas, captions |
+- **Make.com** (formerly Integromat): The core builder. I use the free tier for testing and the Core plan at $9 per month for active client scenarios.
+- **Airtable:** Acts as the lightweight database and CRM for most clients.
+- **Google Sheets:** Used when clients want a simple export they can open in Excel.
+- **Slack:** For real-time notifications to teams.
+- **Gmail / Outlook:** For sending automated status emails.
+- **Hunter.io:** For email verification when lead enrichment is part of the flow.
 
-### Step‑by‑Step Workflow
+My monthly tool cost stays under $30 across all three clients.
 
-1. **Create a Master Sheet**  
-   *Columns*: Date, Platform, Caption, Image URL, Hashtag Bundle.  
-   Populate 30‑day calendar in advance.
+## How I build a workflow in five steps
 
-2. **Design a Canva Template**  
-   Lock dimensions for each platform (e.g., 1080x1080 for Instagram, 1200x628 for Facebook).  
-   Save as a “Brand Kit” for quick reuse.
+**Step 1: Record the manual process.** I ask the client to show me exactly what they do when the event happens. I write down every click, every field they copy, and every person they notify. If they cannot describe it in under ten minutes, the process is too messy to automate yet.
 
-3. **Set Up a Zap**  
-   *Trigger*: New row in Google Sheets (e.g., “New row added”).  
-   *Actions*:
-   - **Action 1**: Generate image in Canva using the template and caption.  
-   - **Action 2**: Post to Buffer with the generated image and caption.  
-   - **Action 3**: Send a confirmation email to the client.
+**Step 2: Map it in Make.com.** I create a scenario with one trigger module—for example, "Watch Records" in Airtable or "Watch Responses" in Typeform. Then I add action modules in sequence: validate, transform, create, notify.
 
-4. **Launch and Iterate**  
-   Run the Zap for the next 30 days. Check Buffer analytics weekly and tweak captions or hashtags for better engagement.
+**Step 3: Add one safety net.** I always include a router that sends failed operations to a dedicated Airtable table called "Errors." If an email is malformed or an API key expires, the scenario does not die silently. It logs the error and I get an email.
 
-### Numbers You Can Expect
+**Step 4: Run it live with the client watching.** I share my screen and trigger the automation with real data while they observe. This catches edge cases I missed, like blank fields or duplicate records.
 
-- **Time saved**: ~2–3 hours per client per week.  
-- **Revenue**: Charge $150–$250 per client per month for the full package (content calendar, design, scheduling).  
-- **Scalability**: One Zap can manage up to 20 clients; you’re only limited by the time to create the initial templates.
+**Step 5: Hand over documentation.** I record a five-minute Loom video showing how to turn the scenario on and off, where to find error logs, and who to contact if something breaks. I do not give clients editor access to my Make.com account. They get read-only visibility or a screenshot of the setup.
 
-### Honest Trade‑off
+## How I find clients
 
-The main limitation is the learning curve for design tools like Canva. If you’re not comfortable with visual creation, you’ll need to outsource that part, which adds cost and reduces your profit margin.
+I look for businesses that already use two or three cloud tools but have no one connecting them. Real estate agents, recruiting firms, and e-commerce sellers fit well. I reach out with a specific observation, not a pitch.
 
----
-
-## 2. Build a Data‑Scraping Service for Real‑Estate Leads
-
-### Why it pays
-
-Real‑estate agents crave fresh lead data—property listings, price histories, and neighborhood stats. Manual data gathering is tedious; a scraper does it in seconds.
-
-### Tools & Setup
-
-| Tool | Purpose | Key Features |
-|------|---------|--------------|
-| **Python + BeautifulSoup** | Scraping logic | HTML parsing, regex |
-| **Pandas** | Data manipulation | CSV export, cleaning |
-| **AWS Lambda** | Serverless execution | No server maintenance |
-| **S3** | Storage | Durable, cost‑effective |
-| **Zapier** | Triggering email reports | Email integration |
-
-### Step‑by‑Step Workflow
-
-1. **Write a Scraper**  
-   Target a popular real‑estate site (e.g., Zillow, Realtor.com).  
-   Extract: address, price, beds, baths, square footage, listing date.
-
-2. **Clean and Export**  
-   Use Pandas to remove duplicates, fill missing values, and output a CSV.
-
-3. **Deploy to Lambda**  
-   Package the script with dependencies. Set a trigger to run weekly.
-
-4. **Store in S3**  
-   Save the CSV with a timestamp. Use S3’s lifecycle policy to delete old files automatically.
-
-5. **Email to Client**  
-   Zapier watches the S3 bucket for new files and sends an email with the CSV attached.
-
-### Numbers You Can Expect
-
-- **Time saved**: ~4–5 hours per week per agent.  
-- **Revenue**: Charge $200–$350 per agent per month for the lead feed.  
-- **Scalability**: A single Lambda function can serve dozens of agents; you only scale storage and data transfer costs.
-
-### Honest Trade‑off
-
-Websites frequently change their structure. A scraper can break overnight, requiring maintenance. You’ll need to budget time for debugging and updates, which can eat into your margins.
-
----
-
-## 3. Create an Automated E‑Commerce Inventory Checker
-
-### Why it pays
-
-E‑commerce sellers on marketplaces (Amazon, eBay, Shopify) need to monitor stock levels across multiple suppliers. A bot that alerts you when inventory dips saves you from missed sales.
-
-### Tools & Setup
-
-| Tool | Purpose | Key Features |
-|------|---------|--------------|
-| **Node.js + Puppeteer** | Browser automation | Headless Chrome, screenshot |
-| **MongoDB Atlas** | Database | Real‑time updates, cloud‑based |
-| **Twilio** | SMS/WhatsApp alerts | Programmable messaging |
-| **Cron** | Scheduling | Run script every X minutes |
-
-### Step‑by‑Step Workflow
-
-1. **Scrape Supplier Sites**  
-   Puppeteer navigates to each supplier page, grabs the “in stock” quantity.
-
-2. **Store in MongoDB**  
-   Each record: `productId`, `supplierId`, `stock`, `lastChecked`.
-
-3. **Set Alert Threshold**  
-   If `stock` < `desiredThreshold`, trigger a Twilio message.
-
-4. **Schedule**  
-   Use a cron job (e.g., every 15 minutes) to run the scraper.
-
-5. **Dashboard (Optional)**  
-   Build a simple Express app to visualize stock levels in real time.
-
-### Numbers You Can Expect
-
-- **Time saved**: ~1 hour per week per seller.  
-- **Revenue**: Charge $100–$180 per seller per month.  
-- **Scalability**: One bot can monitor up to 50 suppliers; you only pay for MongoDB and Twilio usage.
-
-### Honest Trade‑off
-
-The initial setup requires a moderate amount of coding. If you’re not a developer, you’ll need to hire someone for the first run, which increases upfront costs.
-
----
-
-## 4. Offer Automated Invoice‑Processing for Freelancers
-
-### Why it pays
-
-Freelancers often spend hours reconciling invoices, tracking payments, and generating receipts. An automation that pulls invoices from email, extracts data, and posts to accounting software can be a game changer.
-
-### Tools & Setup
-
-| Tool | Purpose | Key Features |
-|------|---------|--------------|
-| **Google Workspace** | Email & Sheets | Gmail filters, Sheets formulas |
-| **Docparser** | PDF parsing | OCR, custom extraction |
-| **QuickBooks
+Example message: "I noticed you use Typeform for intake and Airtable for tracking. Are you copying submissions by hand, or do you have
