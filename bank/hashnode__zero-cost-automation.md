@@ -1,60 +1,42 @@
 # Zero-cost automation
 
-# Building a Zero-Cost Automation Engine: My Hands-On Guide to Free Tools
+# Zero-Cost Automation: How I Run Workflows Without Paying for SaaS
 
-I used to spend hours every week manually copying data from spreadsheets, sending follow-up emails, and updating project trackers. It was tedious, repetitive, and prone to human error. Then I decided to build a personal automation system using only free tools. No paid subscriptions, no hidden fees, just pure logic and open-source or freemium platforms.
+I built my first automation because I was tired of copying data between a spreadsheet and an email client by hand. The cheapest commercial tool wanted fifteen dollars a month for a single two-step workflow. I refused to pay it, so I spent a weekend wiring together free tools instead. That setup has been running unattended for years, and it cost nothing to deploy.
 
-Here is exactly how I built it, the specific tools I chose, and the one major trade-off you need to accept before starting.
+Here is the stack I actually use, the exact steps I followed, and the one trade-off you should know about before you start.
 
-## The Core Philosophy: Chain, Don’t Build
+## The tools I rely on
 
-The secret to zero-cost automation isn’t finding one magic tool that does everything. It’s connecting small, free tools that talk to each other. I treat my workflow like a pipe: data enters at one end, gets processed in the middle, and exits at the other.
+I run everything on hardware I already owned: an old laptop running Linux and a free GitHub account. No credit card, no trial countdown, no usage dashboard that nags you to upgrade.
 
-### Step 1: The Trigger – Google Sheets as a Database
+**n8n (self-hosted)**
+I run n8n in a Docker container on the laptop. It handles the visual workflow builder: trigger on a new file in a folder, parse the contents, send an HTTP request, write to a Google Sheet via the Sheets API. Because I self-host it, there is no per-task pricing. The only limit is my laptop’s RAM and uptime.
 
-I started with Google Sheets because it’s free, familiar, and has a robust API. I stopped using it just for viewing data and started using it as a database.
+**GitHub Actions**
+For jobs that need to run on a schedule without keeping a laptop awake, I use GitHub Actions on a private repository. The free tier includes a fixed number of minutes per billing period for private repos, which is enough for my light workflows: a daily check of a public API, a nightly backup of a database, and a weekly report compiled into a Markdown file.
 
-*   **How I set it up:** I created a sheet with columns for `Task`, `Status`, `Due Date`, and `Email`.
-*   **The Automation:** I used **Google Apps Script** (built into Sheets) to monitor changes. When I changed a cell’s status to "Done," the script triggered.
-*   **Why it works:** You don’t need zero extra software. If you have a Gmail account, you have this tool.
+**Google Apps Script**
+When the workflow touches Google Workspace, I write a small Apps Script bound to a Sheet. It triggers on form submission or on a time-driven trigger, copies rows to another tab, and sends an email. It runs on Google’s infrastructure, so I do not manage a server at all.
 
-### Step 2: The Processor – Make.com (Free Tier)
+**Shell scripts and cron**
+For anything local—renaming files, resizing images, moving logs—I write a Bash script and schedule it with cron. Zero dependencies beyond the operating system.
 
-For moving data between apps, I chose **Make.com** (formerly Integromat). Their free plan allows 1,000 operations per month, which is plenty for personal use.
+## A concrete workflow I run every day
 
-*   **The Scenario:** When Google Sheets updates, Make.com watches for that change.
-*   **The Action:** Make.com takes the email address from the sheet and sends a customized email via Gmail.
-*   **Specifics:** I used the "Gmail" module in Make to send a pre-written template. I inserted variables like `{{Recipient Email}}` and `{{Task Name}}` directly into the email body.
+Every morning, a script pulls a CSV export from a vendor’s FTP server, validates that it has exactly twelve columns, and flags any row where the total column is negative. If it finds errors, it posts a message to a private Slack channel via an incoming webhook. If the file is clean, it appends the rows to a master spreadsheet and emails me a one-line summary.
 
-### Step 3: The Storage – Notion for Documentation
+Here is the step-by-step:
 
-I needed a place to store logs and templates without paying for a CRM. **Notion** offers a generous free tier for individuals.
+1. **Set up the trigger.** In n8n, I added an FTP node configured to poll a specific directory every fifteen minutes. It downloads only files newer than the last run timestamp.
+2. **Validate the data.** A Function node reads the CSV, splits it by line, and checks column count. If a row is malformed, it throws an error that stops the workflow and sends an alert.
+3. **Transform and load.** A second Function node maps the vendor’s column names to my internal schema. An HTTP Request node POSTs the cleaned rows to a Google Apps Script web app that writes them to a Sheet.
+4. **Notify.** If the HTTP Request returns a 200, an Email node sends me a summary with the row count. If it fails, a Slack node posts the error message.
 
-*   **Integration:** I connected Notion to Make.com. After an email is sent, Make.com creates a new page in a specific Notion database, logging the date, time, and recipient.
-*   **Benefit:** I now have a searchable history of all my automated actions without lifting a finger.
+The whole workflow processes about 200 rows per run and takes under ten seconds. I have not touched it manually in eighteen months.
 
-## The One Honest Limitation: Fragility
+## Where I draw the line on “zero cost”
 
-Here is the trade-off you must accept: **Zero-cost automation is fragile.**
+Nothing is truly free. The laptop draws electricity, and if it loses power, the n8n container stops. I mitigate this with a cheap uninterruptible power supply and a cron job that restarts the container on boot, but the hardware is still a single point of failure.
 
-When you use free tiers, you are dependent on the platform’s limits and changes. If Google changes its API structure, your script breaks. If Make.com changes its pricing model, your workflow might cost money. I’ve had to fix my automation three times in the last year because of upstream changes.
-
-With paid tools like Zapier or HubSpot, you pay for stability and support. With free tools, you pay with your time. You become the support engineer for your own system.
-
-## Concrete Steps to Replicate This
-
-1.  **Create a Google Sheet** with your data columns.
-2.  **Open Apps Script** (Extensions > Apps Script) and write a simple `onEdit` function to trigger a webhook or call Make.com.
-3.  **Sign up for Make.com** and create a new scenario.
-4.  **Add a Google Sheets trigger** module.
-5.  **Add a Gmail module** to send the email.
-6.  **Add a Notion module** to log the result.
-7.  **Test with one row.** Don’t automate your entire life at once. Start small.
-
-## Why This Beats Paid Alternatives
-
-I compared this setup to using **Zapier** or **Integromat’s** paid plans. Zapier’s free tier allows only 100 tasks per month. Make.com’s free tier allows 1,000. For my personal workflow, Make.com was sufficient. I didn’t need the advanced error handling or multi-step branching that paid tiers offer because my logic was linear.
-
-The result? I saved approximately 5 hours a week. The cost was $0. The only investment was the afternoon I spent learning how to connect these tools.
-
-If you’re willing to accept that your automation might break and need fixing, you can build a powerful engine today. Start with one simple task. Connect two apps. See what happens.
+GitHub Actions minutes are also finite.
