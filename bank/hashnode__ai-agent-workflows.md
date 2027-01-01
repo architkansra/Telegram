@@ -1,46 +1,43 @@
 # AI agent workflows
 
-# AI Agent Workflows: A Practical Build Pattern
+# Running AI Agent Workflows Without Babysitting Them
 
-I spent three months debugging a single agent loop before I realized the problem wasn’t the model—it was the workflow. The agent could reason well enough, but it had no clear boundary between thinking and acting. It would call a search tool, ignore the result, call the same search tool again, and run up a token bill before I caught it. Once I replaced the free-form loop with a fixed workflow structure, the same model started producing reliable results at a fraction of the cost.
+I stopped treating AI agents like chatbots and started treating them like background jobs. That shift changed everything.
 
-Here is the pattern I use, the tools I wire together, and the one trade-off I accept every time.
+A chatbot waits for a user to type, replies, and forgets. An agent workflow takes an event, decides what to do, calls tools, checks the results, and repeats until a condition is met. I run mine unattended, usually triggered by a file upload, a webhook, or a cron schedule.
 
-## What an agent workflow means to me
+Here is the pattern I use, the tools I have wired together, and the one trade-off I accept every time.
 
-I do not think of an agent as a chatbot with extra steps. I think of it as a state machine that owns a goal, has access to tools, and transitions between nodes based on outcomes. A basic workflow I trust always contains these five nodes:
+## The skeleton I build around
 
-1. **Trigger** – an event starts the run (a form submission, an email, a scheduled check).
-2. **Plan** – the model decides which tools to call and in what order.
-3. **Act** – the system executes one tool call and captures the raw output.
-4. **Observe** – a separate check validates whether the output is complete, accurate, or needs a retry.
-5. **Respond** – the system delivers a final answer, a draft, or an escalation to a human.
+Every agent workflow I deploy follows the same five parts:
 
-If a node is missing, the agent tends to loop or hallucinate. If all five exist, the run has a natural exit condition.
+1. **Trigger** – An S3 object created, a webhook payload, or a scheduled job.
+2. **State store** – A Postgres row with `workflow_id`, `status`, `attempt_count`, `last_error`, and `context_jsonb`. Statuses are `queued`, `running`, `waiting_human`, `completed`, `failed`.
+3. **Planner** – An LLM call that reads the current state and emits the next tool call or a final answer. I set temperature to `0.1` and cap output tokens at `512`.
+4. **Executor** – A sandboxed function that runs the tool (API call, database query, shell command) and writes the result back to the state store.
+5. **Guardrails** – A hard timeout of `300` seconds per agent turn, a maximum of `3` retries with exponential backoff (`2s`, `4s`, `8s`), and a circuit breaker that pauses the workflow after `5` consecutive failures.
 
-## A concrete example: inbound lead research
+I orchestrate this with Python and LangGraph, but the same logic works in CrewAI, AutoGen, or a plain state machine if you prefer fewer dependencies.
 
-I run this workflow whenever a new lead submits a contact form. The goal is to decide within ninety seconds whether the lead is worth a sales outreach, and if so, draft the first message.
+## A workflow I actually run: invoice intake
 
-- **Trigger**: Webhook from the form provider.
-- **Plan**: The model queries three sources in parallel—company website, LinkedIn company page, and a business database.
-- **Act**: A scraping tool pulls text from the website; a search API returns LinkedIn snippets; the database API returns firmographics.
-- **Observe**: A validation step checks for a company domain, employee count range, and a decision-maker name. If any field is missing, the workflow retries once with a different search query.
-- **Respond**: If all fields pass, the model drafts a personalized email and saves it to a draft folder. If not, it sends a Slack message to the sales team with the partial data.
+One of my first production agent workflows processes vendor invoices. Here is the step-by-step:
 
-The full run costs about $0.12 in API calls and completes in under two minutes. Before I added the Observe node, roughly one in four leads had a hallucinated job title in the outreach draft. After adding it, that dropped to nearly zero.
+**Step 1: Ingest.** A PDF lands in an S3 bucket. A Lambda function writes a row to Postgres and enqueues the workflow.
 
-## The stack I actually use
+**Step 2: Extract.** The agent calls an OCR service (I have used Tesseract locally and Azure Form Recognizer in the cloud). It dumps raw text into the `context_jsonb` column.
 
-I keep the stack small so I can debug it at 2 a.m. without guessing which abstraction layer broke.
+**Step 3: Parse.** The planner LLM receives the raw text and a JSON schema for invoice fields (`vendor_name`, `invoice_number`, `amount`, `due_date`, `line_items`). It returns a structured JSON object. I validate the JSON against the schema before proceeding.
 
-- **Orchestration**: LangGraph or CrewAI, depending on whether I need fine-grained control over state transitions or a faster role-based setup.
-- **Model**: GPT-4o-mini for planning and observation; GPT-4o only for the final response draft when tone matters.
-- **Search and retrieval**: Tavily or Serper for web search; Pinecone or pgvector if I need to search internal documents.
-- **Actions**: Playwright for browser-based scraping, Stripe API for billing checks, Slack webhook for alerts, and Gmail API for draft creation.
-- **State**: PostgreSQL with a JSONB column to store the run history, tool inputs, and tool outputs for every execution.
+**Step 4: Cross-check.** The executor queries our accounting API for the `vendor_name`. If the vendor does not exist, the agent flags `needs_review` and posts a message to a Slack channel with a link to the review UI.
 
-## Steps to build your first workflow
+**Step 5: Confidence gate.** If the LLM extraction confidence is below `0.9`—which I estimate from token logprobs or a secondary validation prompt—the workflow pauses for human approval. Above `0.9`, it posts the invoice to the accounting system via API.
 
-**Step 1: Define the state schema.**  
-Decide what information persists between nodes. For my lead workflow, the state includes `lead
+**Step 6: Close.** The executor marks the row `completed` and archives the PDF. If any step throws an unhandled exception, the retry logic fires. After `3` failed attempts, the row goes to `failed` and an alert goes to PagerDuty.
+
+I track two numbers closely: the auto-approval rate and the cost per invoice. My auto-approval rate sits around `78%`. The rest go to a human queue. Token cost averages `0.04` to `0.09` per invoice depending on document length.
+
+## Guardrails I never skip
+
+-
