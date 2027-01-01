@@ -1,55 +1,45 @@
 # AI tools for passive income
 
-# How I Use AI Tools to Build Small Passive Income Streams
+# Building a Passive Income System With AI Tools
 
-I spent three weekends building a printable budget tracker. It took me about four hours to write the copy, design the layout, and set up the checkout page. Most of that work was handled by AI tools I already paid for. The tracker has sold every month since I listed it, and I have not touched the product page in over a year.
+I use AI tools to ship small digital products without hiring contractors. My stack handles drafting, design, delivery, and basic support. The revenue is modest but recurring, and the maintenance takes a few hours a month.
 
-That is the model I use. I do not build software. I do not run ads. I create small digital products, use AI to speed up production, and list them on marketplaces that handle delivery automatically. Here is how the system works, what I use, and where it falls short.
+## The tools I actually use
 
-## The tools in my stack
+- **Writing and structuring:** Claude via API and GPT-4. I draft product outlines, long-form content, and email sequences in Markdown.
+- **Visuals:** Midjourney for cover images and simple illustrations. I keep a consistent style by saving prompt templates in a Notion database.
+- **Automation:** Make.com connects Gumroad to my email list and Notion. When a purchase happens, Make triggers a welcome email and adds the customer to a tracking sheet.
+- **Payments and delivery:** Gumroad hosts the files and handles checkout. I upload PDFs, Notion templates, or lightweight Python scripts directly.
+- **Voice:** ElevenLabs for short audio versions of written guides. I generate MP3s once and attach them as bonuses.
 
-I keep the stack small. Adding more tools means more subscriptions to track, which eats into the margins of a small passive product.
+## My repeatable workflow
 
-- **Writing:** A large language model for drafting product descriptions, email sequences, and help documentation. I use it to turn rough notes into polished sales copy in minutes instead of hours.
-- **Design:** Canva for layout and Midjourney for cover images and decorative elements. I keep a brand folder with my colors and fonts so every product looks like it came from the same place.
-- **Sales and delivery:** Gumroad. It hosts the file, processes payment, and sends the download link automatically. I have also used Lemon Squeezy for products that need VAT handling, but Gumroad is my default for simple digital downloads.
-- **Automation:** Zapier to move data between Gumroad and my email list. When someone buys, they get added to a sequence that asks for a review and suggests related products.
+**Step 1: Pick a narrow problem.**  
+I choose one specific task developers repeat often—automating a CSV cleanup, setting up a GitHub Actions workflow, or documenting an API. Narrow topics sell better than broad courses.
 
-## What I actually sell
+**Step 2: Draft the product with AI.**  
+I prompt the model to create an outline first, then expand each section. I write the code examples myself and paste them into the draft. AI writes the explanatory text; I verify every code block by running it.
 
-I only sell products that solve one narrow problem. Broad ebooks do not convert well for me. Specific templates do.
+**Step 3: Design and package.**  
+I generate a cover image, export the Markdown to PDF, and bundle everything into a ZIP file. Total production time is usually 10 to 15 hours per product.
 
-The products that have worked best:
+**Step 4: Set up the sales page.**  
+I write the copy using AI for the first draft, then rewrite it to sound like me. I list the price at $19 or $29 and publish on Gumroad.
 
-- Notion templates for freelance project tracking
-- Printable meal planners and grocery lists
-- Short PDF guides on very specific software tasks
-- Prompt libraries for writers and designers
+**Step 5: Automate delivery.**  
+In Make.com, I map the Gumroad webhook to: send a delivery email, log the sale in Airtable, and tag the buyer in my newsletter tool. After the first sale, the system runs without me.
 
-Each product takes between six and fifteen hours to build from idea to listing. After that, maintenance is occasional customer support and checking that download links still work.
-
-## My step-by-step workflow
-
-**Step 1: Pick a problem people search for**
-
-I look at autocomplete suggestions on marketplaces and question sites. If people are typing "freelance invoice tracker Notion" or "weekly meal planner printable," that is a signal there is existing demand. I do not try to invent a new category.
-
-**Step 2: Draft everything with AI**
-
-I give the language model a detailed outline and ask it to write sections one at a time. For a budget tracker, that means writing the setup instructions, the category descriptions, and the sales page copy. I rewrite everything in my own voice so it does not sound generic, but the model handles the first draft and the structure.
-
-**Step 3: Design the product**
-
-I build the actual file in Canva or Notion, depending on the format. For printables, I use US Letter dimensions and export as PDF. For Notion templates, I build the page, duplicate it as a template, and copy the public link.
-
-**Step 4: List it and connect automation**
-
-I upload the file to Gumroad, write the product description using the AI draft I edited, set a price, and connect Zapier to add buyers to my email list. Gumroad handles the file delivery, so I do not email anything manually.
-
-**Step 5: Drive slow, steady traffic**
-
-I do not run paid ads. I write one search-optimized article or pin related to the product and let it accumulate traffic over months. A single Pinterest pin or blog post can bring in sales long after I forget I published it.
+**Step 6: Maintain with AI-assisted support.**  
+When customers email questions, I draft replies with AI and edit them before sending. Common questions get saved as canned responses.
 
 ## What the numbers look like
 
-Across four products, I typically earn
+I have four products live. Each one earns between $200 and $400 per month, depending on how much organic search traffic the landing page captures. My highest earner brings in roughly $450 monthly with almost no upkeep. Combined, this covers my server bills and a few software subscriptions.
+
+I spend about five hours a month on maintenance: updating a dependency version in a code sample, refreshing a cover image, or answering support emails.
+
+## The honest limitation
+
+AI can draft the product, but it cannot build an audience for you. You still need a place where people discover your landing page—whether that is a blog, a GitHub repository with good README SEO, or a newsletter. Without existing traffic, even a well-made product will sit at zero sales. The trade-off is front-loaded work: nothing is passive until the first few sales prove the demand.
+
+If you are already writing technical content, adding AI to your production pipeline is the lowest-risk way to turn those articles into sellable assets. Start with one product, automate the delivery, and let the system run while you build the next one.

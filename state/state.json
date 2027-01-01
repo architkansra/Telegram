@@ -82,15 +82,14 @@
   "last_commit": "16c9e2853ba6221a979bf95c865d9f5bbca5fb91",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "6 New Year's Resolutions for a Developer Who Can't Slow Down [devchallenge]",
+    "topic": "Opinion | AI vs. \u2018Science\u2019 - WSJ",
     "until": 0,
-    "started_by": "bluesky",
+    "started_by": "devto",
     "used_by": [
-      "bluesky"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "ai-generated-document-errors-come-under-delhi-courts-scrutin": 1798747261.4604723,
     "every-new-democrat-in-the-house-has-campaign-money-from-peop": 1798749159.9823794,
     "pakistani-drama-dar-e-nijaat": 1798749360.6120524,
     "cavaliers-vs-clippers": 1798749848.4167838,
@@ -201,7 +200,8 @@
     "trump-hesitates-to-sign-ai-chip-export-bill-we-ll-see-mashab": 1798832366.581828,
     "new-ott-releases-movies": 1798832594.3318608,
     "i-turned-102-dev-posts-into-an-interactive-chinese-handscrol": 1798832835.0438902,
-    "6-new-year-s-resolutions-for-a-developer-who-can-t-slow-down": 1798833023.4506922
+    "6-new-year-s-resolutions-for-a-developer-who-can-t-slow-down": 1798833023.4506922,
+    "opinion-ai-vs-science-wsj": 1798834444.7928727
   },
   "warmup": {
     "last_run": "2027-01-01 19:51",
