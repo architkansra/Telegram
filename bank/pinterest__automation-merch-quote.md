@@ -1,48 +1,33 @@
 # Automation merch quote
 
-# Automated Quote Merch: My Pinterest Design Pin Workflow
+# How I Automate Quote Merch Sales With Pinterest Design Pins
 
-I sell quote-based merchandise through print-on-demand and drive traffic with Pinterest design pins. The system runs on repetition: design once, list once, schedule pins, and let the product pages handle fulfillment while Pinterest funnels buyers to the shop.
+I run a print-on-demand shop that sells quote-based merchandise, and most of my traffic comes from Pinterest design pins. I do not design every pin by hand anymore. I built a repeatable system that turns a single quote into a product listing and a set of Pinterest assets without me touching each one individually.
 
-Here is how I build and maintain it.
+Here is the exact workflow I use, the tools I rely on, and where the system breaks down.
 
-## 1. Choose a narrow quote category
+## Step 1: Select quotes that convert
 
-I do not design "inspirational quotes" for everyone. I pick one audience and one tone. Examples that have worked for me: stoic reminders for software developers, dry humor for night-shift nurses, short gym motivation for home workouts. A narrow category makes the pins easier to batch and the merchandise easier to search for on Pinterest.
+I keep a spreadsheet of short, high-emotion quotes—usually under 12 words, niche-specific (fitness, nursing, book lovers, dog owners). I avoid famous quotes that carry trademark risk. I either write original phrases or pull from public-domain sources. Each entry gets a category tag and a target product: tote bag, mug, or t-shirt.
 
-I keep a running list of 30 to 50 quote lines in a spreadsheet. Each line gets checked against trademark databases before I design anything, because a cease-and-desist letter kills an automated shop faster than slow sales.
+## Step 2: Batch-design in Canva
 
-## 2. Design pins at Pinterest dimensions
+I use Canva Pro with my Brand Kit loaded. My Pinterest pin template is 1000 x 1500 pixels, the standard 2:3 vertical ratio. I duplicate the template, swap in the quote text, adjust the font pairing—one bold sans-serif for the main line, one script for the attribution—and export as PNG. I also create a product mockup at 2000 x 2000 pixels for the marketplace listing.
 
-I design every pin in Canva at 1000 by 1500 pixels. That is the 2:3 ratio Pinterest favors for standard pins. I use one consistent font family across a product line so the pins look like they belong to the same brand, even when the quote changes.
+## Step 3: Push to print-on-demand
 
-For each product, I make at least three pin variations:
-- One photo mockup of the physical product (mug, tote, or poster).
-- One text-focused pin with the quote large and centered.
-- One lifestyle mockup showing the product in a room or on a desk.
+I upload the finished designs to Printify and sync them to my Etsy shop. I price each item at roughly 2.5 to 3 times the base production cost. Example: a canvas tote costs $8.40 to produce; I list it for $24.00. After marketplace fees and production costs, I keep about $7.50 to $9.00 per unit.
 
-I export them as PNGs at 72 DPI. File sizes stay under 10 MB so they upload quickly to Pinterest.
+## Step 4: Publish Pinterest design pins
 
-## 3. Connect the product to an automated fulfillment partner
+I upload the pin images to Pinterest and link each one directly to the corresponding product listing. I write the description using search terms a buyer would type—“gift for new nurses,” “funny coffee mug quote,” “book lover tote bag.” I schedule pins in batches so new designs go out consistently without daily manual uploads.
 
-I use Printify, but Printful works the same way. I connect it to an Etsy shop or Shopify store. When a customer buys, the order prints and ships automatically. I do not hold inventory.
+## Step 5: Fulfillment happens automatically
 
-Pricing rule I follow: I set the retail price at least 2.5 times the base cost plus shipping. On a $12 base mug, I list it for $32 to $35. After transaction fees and shipping, I keep roughly $6 to $9 per sale. That margin covers ad spend if I ever promote a pin, and it absorbs returns.
+When a customer buys, Printify handles production and shipping. I never touch inventory or pack orders. My only ongoing tasks are checking design quality, answering occasional customer messages, and refreshing underperforming pins with new imagery.
 
-## 4. Schedule pins in batches
+## The honest trade-off
 
-I upload 10 to 15 new pins per product over two weeks. I do not post them all on the same day. I spread them across different boards and different times.
+The margins are thin. Because I do not hold inventory and outsource fulfillment, I give up a large chunk of each sale to the print provider and marketplace. I make money on volume, not on high per-item profit, which means I need a steady flow of Pinterest traffic to keep the system worthwhile.
 
-I use Tailwind for scheduling, though Pinterest’s native scheduler works too. I create boards named after the quote category, not generic names like "My Products." Example board names: "Night Shift Nurse Humor" or "Stoic Desk Decor."
-
-Each pin description includes the quote, the product type, and two or three search phrases a buyer might use. I write descriptions in full sentences, not keyword stuffing.
-
-## 5. Track what sells and double down
-
-I check Pinterest Analytics and Etsy Stats once a week. I look for outbound clicks and saves, not just impressions. A pin with 200 impressions and 12 outbound clicks is more valuable than a pin with 5,000 impressions and zero clicks.
-
-When a quote design starts selling, I create five more products using that same quote on different items—tote bags, phone cases, posters—and build a new pin batch around them.
-
-## The honest limitation
-
-Pinterest is slow. A pin often takes 30 to 60 days to gain traction, and some quote designs never sell despite strong pin metrics. You do the design work upfront with no guarantee of return, and because fulfillment is automated
+If you want to replicate this, start with one niche, ten quotes, and five pin designs. Test which phrases get saves and clicks, then double down on what works before expanding to new products.
