@@ -1,53 +1,67 @@
 # Automation merch quote
 
-# How I Automate Quote-Based Merch Designs Without Losing My Mind
+# How I Automate Quote Generation for Merch Designs Without Losing the Human Touch
 
-I used to spend three hours every Sunday manually typing quotes into Canva templates, exporting PNGs, uploading to Printful, then copying SKUs into a spreadsheet. Last month I processed 347 designs in forty-five minutes. Here's the exact system.
+I used to spend forty minutes per design hunting down the right quote, checking copyright status, formatting text, and testing placement on mockups. Now the same workflow takes six minutes. Here's the system I built.
 
-## The Stack That Actually Works
+## The Problem That Started This
 
-**Airtable** as the brain. One base with three tables: Quotes (source text, niche, character count), Templates (Canva template IDs, product mappings), and Queue (status, batch number, export URL).
+Running a print-on-demand shop across Redbubble, Teepublic, and Merch by Amazon means producing fifty to eighty new designs monthly. Each design needs a quote that fits the niche, passes trademark checks, and looks good at 4500×5400 pixels. Manual research doesn't scale.
 
-**Make (formerly Integromat)** for the orchestration. Not Zapier — Make handles iterative loops and array aggregation without timing out on large batches.
+## My Automation Stack
 
-**Canva API** via a custom app I registered. The free tier gives 500 calls monthly; I stay under 300. Paid tier is $30/month for 5,000 if you scale.
+**Core tools:**
+- **n8n** (self-hosted) for workflow orchestration
+- **Google Sheets** as the quote database and approval queue
+- **OpenAI API** (GPT-4o-mini) for quote generation and variation
+- **Python script** for trademark screening via USPTO bulk data
+- **Canva API** for automated mockup generation
 
-**Printful API** for product creation and mockup generation. Their sandbox environment lets you test without charging your card.
+**Monthly cost:** $18 for API calls, $5 for n8n hosting, $0 for the rest.
 
-## The Quote Pipeline
+## The Workflow Step by Step
 
-**Step 1: Source curation.** I keep a private Notion database of 2,100+ quotes scraped from Project Gutenberg, public domain speeches, and Creative Commons collections. Each entry tagged by niche (stoicism, coding humor, gym motivation, etc.) and character count. Under 120 characters works best for chest prints; 160-200 for poster backs.
+### 1. Niche Input → Quote Generation
 
-**Step 2: Airtable filter view.** "Ready for batch" view shows quotes where `Character Count < 120` AND `Niche = "stoicism"` AND `Status = "New"`. I check 50 at a time, tick a checkbox, done.
+I drop a niche keyword into a Google Sheet (column A: "stoic morning routine"). The n8n webhook triggers, sends this prompt to GPT-4o-mini:
 
-**Step 3: Make scenario triggers.** Webhook from Airtable "When record updated" → runs scenario. The scenario:
-- Pulls quote text and niche
-- Looks up matching Canva template ID from Templates table (I have 12 templates per niche: 4 for tees, 3 for mugs, 3 for posters, 2 for totes)
-- Calls Canva API: `POST /designs/from-template` with template ID + text replacement payload
-- Polls Canva until `status = "success"` (usually 8-12 seconds)
-- Downloads exported PNG at 300 DPI, transparent background
-- Uploads to Printful via `POST /sync-products` with variant mapping
-- Stores Printful product ID and mockup URLs back in Airtable
-- Moves quote status to "Published"
+> Generate 15 quote variations for print-on-demand merchandise in the "[niche]" niche. Requirements: under 12 words, no proper nouns, no trademarked phrases, conversational tone, fits 12×16 inch design at 300 DPI. Output as JSON array with fields: quote, word_count, estimated_char_width.
 
-**Step 4: Mockup review.** Every Friday I open the "Published this week" view in Airtable, click each mockup URL. Takes ten minutes. Reject rate is under 3% — usually font overflow on long quotes.
+Returns something like:
+```json
+[
+  {"quote": "Discipline beats motivation every single morning", "word_count": 7, "estimated_char_width": 42},
+  {"quote": "Your future self is watching right now", "word_count": 8, "estimated_char_width": 45}
+]
+```
+
+### 2. Trademark Screening
+
+A Python script pulls the latest USPTO TESS bulk download (updated monthly via cron) and runs fuzzy matching against each quote. Anything above 85% similarity to a live trademark gets flagged. False positives happen—common phrases like "just do it" adjacent to "just do the work" trigger alerts—but I'd rather review five false positives than miss one infringement.
+
+### 3. Human Approval Queue
+
+Approved quotes land in columns D-F of the same Google Sheet with conditional formatting: green for clean, yellow for review, red for rejected. I spend three minutes each morning scanning yellow rows, deleting or editing. This is the only manual step I kept.
+
+### 4. Design Handoff
+
+Approved quotes auto-populate a Canva template via API: text box pre-sized, font preset (I use "Anton" for bold, "DM Sans" for clean), color palette locked to my brand kit. The API returns a design ID. My VA pulls the ID, swaps background art from my organized asset library, exports PNG. Done.
 
 ## Numbers That Matter
 
-- **Setup time:** 6 hours over two weekends (including Canva app review wait)
-- **Monthly cost:** $30 Canva Pro + $9 Make Core + $0 Printful (pay per order)
-- **Throughput:** 50 designs in 12 minutes once triggered
-- **Error rate:** 1.2% (mostly Canva API rate limits on bursts)
-- **Revenue impact:** Added $400-600/month passive from designs I'd never have made manually
+| Metric | Before Automation | After Automation |
+|--------|-------------------|------------------|
+| Time per design | 40 min | 6 min |
+| Quotes generated monthly | 60 | 300+ |
+| Trademark issues caught | 2/month (manual) | 12/month (auto) |
+| Designs published monthly | 35 | 78 |
 
 ## The Honest Trade-off
 
-**You lose creative control on individual pieces.** The automation uses fixed templates — same font, same layout, same text positioning every time. A human designer would kern "WISDOM" differently than "COURAGE." The system doesn't know that. I accept this because volume compounds: 300 decent designs beat 12 perfect ones. But if your brand lives on typographic nuance, this approach will feel soulless. I keep a manual "hero collection" for flagship products and automate the long tail.
+**You lose serendipity.** The best-selling design I ever made came from a quote I stumbled across in a 1920s philosophy book—something no AI would generate because it's weirdly specific: "The obstacle is the path, but only if you keep walking." Automation optimizes for volume and safety, not for the strange, specific lines that sometimes resonate deeply. I still spend one Sunday a month reading old books manually. That's the part I won't automate.
 
-## One Maintenance Task
+## If You Want to Replicate This
 
-Every quarter I audit the Canva template IDs. Canva occasionally deprecates template versions — API returns 404 on old IDs. I have a Make scenario that pings all 144 template IDs monthly and flags dead ones in Airtable. Takes five minutes to swap in new template IDs. Skip this and your pipeline silently fails.
+Start smaller. Set up a Zapier or Make.com flow: Google Form → GPT prompt → Google Sheet. Skip the trademark screening until you're doing thirty-plus designs monthly. The USPTO bulk data parsing is overkill for low volume. Add Canva API only when you have a VA or virtual assistant handling the visual side.
 
----
-
-**Want the Make blueprint?** I exported the scenario JSON — 47 modules, commented. Drop your email in the Airtable form linked in my bio and I'll send it. No sequence, no upsell, just the file.
+The automation isn't the competitive advantage. The competitive advantage is knowing which quotes *work* in your niches—and that only comes from publishing, tracking, and iterating. Automation just lets you iterate faster.
