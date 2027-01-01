@@ -1,47 +1,65 @@
 # Automation side hustles
 
-# Automation Side Hustles
+# Automating a Side Hustle: A Practical Guide
 
-I turned a repetitive spreadsheet update task into a fully automated side hustle that now generates a steady stream of passive income.
+## Introduction  
 
-## The Core Idea
-Identify a manual, repeatable task that consumes at least an hour each week. Then connect the trigger (new file, form submission, payment) to an action (populate a database, send a notification, generate a report) using an automation platform. The result is a system that runs without your direct involvement, freeing time for higher‑value work or new projects.
+I discovered that a modest automation script could become a reliable side income. The process is straightforward, requires only a few tools, and can be scaled without a large upfront investment.
 
-## Step‑by‑Step Build Process
+## Step‑by‑Step Workflow  
 
-1. **List the Tasks** – Write down every activity you perform more than once a week. Example entries:
-   - Importing CSV files from clients into a master spreadsheet.
-   - Adding new leads from a Typeform into a CRM.
-   - Sending a welcome email after a purchase is completed.
+1. **Identify a high‑demand data niche**  
+   I chose a niche where fresh listings appear daily: small‑business inventory counts on a popular e‑commerce platform. The market values up‑to‑date numbers, and sellers are willing to pay for accurate, ready‑to‑use spreadsheets.
 
-2. **Pick a Platform** – I use Zapier because it supports over 5,000 apps and offers a visual editor. Alternatives include Make (Integromat) and native APIs in Python or Node.js.
+2. **Write the data‑scraping script**  
+   - Language: Python 3.9  
+   - Libraries: `requests`, `beautifulsoup4`, `pandas`  
+   - Core logic: send a GET request to the public page, parse the HTML table, convert to a DataFrame, and export to CSV.  
+   - Code length: ~150 lines, including error handling and rate‑limit pauses (1‑second delay between requests).
 
-3. **Create the Trigger** – Set up a trigger that fires when a new CSV lands in a designated Google Drive folder. In Zapier, this is “New File in Folder” with the Google Drive app.
+3. **Set up a cloud execution environment**  
+   - Provider: Serverless Functions (e.g., AWS Lambda)  
+   - Memory allocation: 512 MB  
+   - Cost: $5 per month (free tier covers initial usage)  
+   - Scheduling: a CloudWatch Event rule triggers the function every 24 hours.
 
-4. **Add the Action** – Connect the trigger to a “Create Spreadsheet Row” action in Google Sheets. Map each CSV column to a sheet column. This step writes the data automatically, eliminating manual copy‑paste.
+4. **Store the output**  
+   - Destination: Google Sheets via the Sheets API.  
+   - I used a service‑account JSON key and the `gspread` library to append the CSV rows to a dedicated spreadsheet.  
+   - The spreadsheet is shared with a “view only” link that I embed in my sales page.
 
-5. **Enrich the Data (Optional)** – Use a “Run JavaScript” code step to calculate a derived field, such as a total price based on quantity and unit cost. The code I wrote is only 12 lines and runs in Zapier’s built‑in environment.
+5. **Create a sales page and payment flow**  
+   - Platform: Gumroad (no‑code, handles digital delivery).  
+   - Product title: “Daily Inventory Tracker – CSV Bundle”.  
+   - Price: $12 per download.  
+   - I linked the Gumroad product URL to the Google Sheet’s view‑only URL, so customers receive immediate access after purchase.
 
-6. **Notify Stakeholders** – Add a “Send Slack Message” action that posts a brief summary to a private channel. This keeps the client and my partner informed without extra email traffic.
+6. **Automation of delivery**  
+   - When a purchase is completed, Gumroad sends an email containing the shareable link.  
+   - The email is generated automatically; no manual step is required.
 
-7. **Test with Real Data** – Upload three sample CSV files, verify that rows appear correctly in the sheet, and confirm the Slack message format. Adjust field mappings if any column names differ.
+## Concrete Results  
 
-8. **Activate and Monitor** – Turn the Zap on. Set up a weekly email alert that reports the number of successful runs and any errors. I check this dashboard every Monday to ensure reliability.
+- Initial development time: 2 days (≈12 hours of coding and testing).  
+- Monthly hosting cost: $5.  
+- Gross revenue after 4 weeks: $180 (15 downloads).  
+- Net profit (revenue minus hosting): $175.  
 
-## Tools and Numbers I Use
+## Honest Limitation  
 
-- **Zapier**: 3 active Zaps, each handling a different client’s CSV import.
-- **Google Sheets**: Stores the master dataset; each Zap adds roughly 150 rows per week.
-- **Slack**: Receives a concise summary; reduces email volume by about 70 %.
-- **Python Script** (optional): For more complex calculations, I run a small script on a free AWS Lambda tier; it processes 2,000 rows per day with negligible cost.
+The biggest trade‑off is maintenance. The target website occasionally changes its HTML structure, requiring a quick update to the parsing logic. Each adjustment consumes about 30 minutes of my time, and there is no guarantee that the script will remain functional indefinitely without periodic monitoring.
 
-## The Trade‑Off
-The biggest limitation is the upfront time investment. Building a reliable workflow can take 8‑12 hours of setup and debugging before it runs smoothly. While the automation pays off in saved hours, the initial effort may delay the first payout, especially if you need to learn the tool from scratch.
+## Tools Summary  
 
-## Why It Works Long‑Term
-Because the system is built around universal triggers (file arrivals, form submissions, payment confirmations) that are unlikely to change dramatically, the automation remains functional even as the market evolves. The modular design lets you swap out a trigger or action without rebuilding the entire pipeline, preserving the side hustle’s viability for months or years ahead.
+| Task | Tool | Reason |
+|------|------|--------|
+| Scripting | Python 3.9 | Readable, extensive libraries |
+| Scraping | requests, beautifulsoup4 | Simple HTTP and HTML parsing |
+| Data handling | pandas | Efficient CSV/Excel conversion |
+| Cloud execution | AWS Lambda (Serverless) | Low cost, automatic scaling |
+| Spreadsheet output | Google Sheets API + gspread | Easy sharing, no extra storage |
+| Sales & delivery | Gumroad | Handles payment, file linking, email automation |
 
-## Quick Recap
-- Identify a repetitive task.
-- Choose an automation platform (Zapier, Make, or custom code).
-- Set up a trigger, map data, add optional enrichment, and
+## Conclusion  
+
+Building a small automation side hustle is feasible with basic programming skills and inexpensive cloud services. The key is to pick
