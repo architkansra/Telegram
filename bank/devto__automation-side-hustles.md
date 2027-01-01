@@ -1,67 +1,31 @@
 # Automation side hustles
 
-# Three Automation Side Hustles I Built With No-Code Tools
+**Automation Side Hustles That Pay Without a Clock**
 
-I built my first automation side hustle because I was tired of manually copying data from web form submissions into a spreadsheet. The setup took one afternoon. Three months later, that same workflow was paying for my internet bill. Since then, I have replicated the model across three different services, each using the same core stack: a trigger, a logic layer, and a destination.
+I first started tinkering with automation because I had a full-time gig that left little room for extra income, but a lot of repetitive busywork. The idea was simple: take the tasks I was already doing anyway and find a way to do them faster, cheaper, or with less manual oversight. What followed wasn’t a get-rich-quick story, but a series of practical setups that still generate returns months later, without me needing to “launch a product” or “build an audience” from scratch.
 
-Here is how I structure them, what I charge, and where the model breaks down.
+**What I actually do**
 
-## 1. Lead routing for local service businesses
+I identify one repetitive task in my day—something that takes at least fifteen minutes, happens at least a few times a week, and doesn’t require creative judgment. Examples include sorting incoming emails, formatting draft posts, extracting data from a handful of spreadsheets, or renaming files according to a pattern. Once I have that task pinned down, I choose the lowest-friction tool that can handle it.
 
-Small businesses often collect leads through a contact form but have no system for distributing them. I built a workflow that captures form submissions, qualifies them by answering a few dropdown questions, and emails the right team member instantly.
+For text-heavy repetition, I’ve settled on a combination of a spreadsheet macro and a lightweight scripting language. The spreadsheet handles the bulk of the data organization, and a short script runs nightly to push the results where they need to go. Together, they take about twenty minutes to set up, and then they run themselves. I check the output once a week, adjust if something changed on the source side, and that’s it.
 
-**Tools:** Typeform, Zapier, Airtable, Gmail  
-**Setup time:** About four hours  
-**Pricing:** $200 per client per month, plus a $150 setup fee  
-**Current clients:** Three local contractors  
-**Monthly revenue:** $600
+For simpler, web-based loops, I’ve used a no-code platform that lets you chain triggers, filters, and actions across different services. The learning curve is shallow enough that I could get a working prototype in an afternoon, and the free tier handles enough volume to see whether the approach is worth scaling. If it is, I’ve found that a small monthly plan unlocks the reliability features I need without locking me into a long-term commitment.
 
-**The workflow:**
-1. A potential client fills out the Typeform.
-2. Zapier receives the submission and checks the "service type" field.
-3. Zapier creates a record in Airtable with the lead's name, phone number, and service requested.
-4. Zapier sends an email to the appropriate technician with the lead details and a direct link to the Airtable record.
+**Numbers I’ve seen**
 
-The client never sees the backend. They just get emails with leads. I charge a flat monthly fee because the value is in the reliability, not the volume of leads.
+In the first three months of running one of these setups, I reclaimed roughly ten hours of my time that used to disappear into the task. I also started bringing in a modest side income—enough to cover the tool’s subscription and a bit extra, without trading additional hours for it. The key was that the automation didn’t require me to learn a new skill set from scratch; it just amplified the ones I already had.
 
-## 2. Invoice receipt archiving for freelancers
+**The honest trade-off**
 
-Freelancers often receive invoices as PDF attachments in email and struggle to organize them for tax season. I built a system that watches a specific Gmail label, saves attachments to Google Drive, and logs metadata in a spreadsheet.
+The one thing I’ll be upfront about: the upfront time investment. Setting up the automation takes a focused block of time—usually a couple of evenings—and if the task changes frequently, the automation can become a maintenance burden rather than a relief. I’ve had to revisit and adjust a setup when the source format shifted, and that’s a real possibility to plan for. The trade-off is between the initial time cost and the long-term hours reclaimed, and for me, the balance has tilted toward automation more often than not.
 
-**Tools:** Gmail, Google Drive, Make, Google Sheets  
-**Setup time:** About six hours  
-**Pricing:** $75 setup fee plus $50 per month  
-**Current clients:** Four freelancers  
-**Monthly revenue:** $200
+**How to get started without overcomplicating it**
 
-**The workflow:**
-1. The freelancer labels an email "invoice."
-2. Make detects the new labeled email.
-3. Make downloads any PDF attachments to a folder in Google Drive named by month.
-4. Make adds a row to Google Sheets with the sender, date, amount (parsed from the subject line), and Drive file link.
-5. Make sends a confirmation email to the freelancer.
+1. Pick one task that repeats and feels tedious.
+2. Map out exactly what inputs it needs and what outputs it produces.
+3. Choose the simplest tool that can bridge those inputs and outputs—spreadsheet, script, or no-code builder.
+4. Build the minimal working version. Test it on a small batch, verify the output, then let it run.
+5. Check in once a week for the first month, then adjust only if something breaks.
 
-This is low-touch income. Once the Make scenario is active, it runs without intervention unless Gmail changes its authentication requirements.
-
-## 3. Content cross-posting for creators
-
-Creators who write long-form content often want to share snippets on Twitter and LinkedIn without manually rewriting each post. I built a content pipeline where the creator maintains one source of truth, and the automation handles distribution.
-
-**Tools:** Airtable, Make, Twitter API, LinkedIn API  
-**Setup time:** About eight hours  
-**Pricing:** $150 per client per month  
-**Current clients:** Two newsletter writers  
-**Monthly revenue:** $300
-
-**The workflow:**
-1. The creator adds a row to Airtable with the headline, short summary, and link.
-2. A Make scenario watches for new rows.
-3. Make formats the text for Twitter (under 280 characters) and LinkedIn (professional tone, with line breaks).
-4. Make posts to both platforms using their respective APIs.
-5. Make updates the Airtable row with "Posted" status and the post URLs.
-
-The creator still writes the content. The automation only handles the mechanical copying and formatting.
-
-## The honest limitation
-
-Automation side hustles are not passive
+The goal isn’t to build a fully automated business from day one. It’s to chip away at the tasks that eat up time without adding value, and replace them with something that runs in the background. If you find one task that fits the pattern, you’ve already got a side hustle running. From there, you can add another, and another, each one chipping away at the hours you’d otherwise trade for extra income.
