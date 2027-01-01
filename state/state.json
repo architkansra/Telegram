@@ -98,11 +98,11 @@
   "last_commit": "d50c219cc0598532441209409e9a3d4d37ecc439",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Passive income systems",
+    "topic": "Japan\u2019s AI-education reforms risk leaving current university students behind - East Asia Forum",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -225,7 +225,8 @@
     "newer-claude-seems-more-willing-to-implement-user-tracking": 1798846046.3925033,
     "scout-op-kashvi-breakup": 1798846621.7576385,
     "women-apos-s-super-smash": 1798846707.494525,
-    "passive-income-systems": 1798846925.8720095
+    "passive-income-systems": 1798846925.8720095,
+    "japan-s-ai-education-reforms-risk-leaving-current-university": 1798847089.387442
   },
   "warmup": {
     "last_run": "2027-01-01 23:33",
