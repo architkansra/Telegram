@@ -82,11 +82,11 @@
   "last_commit": "16c9e2853ba6221a979bf95c865d9f5bbca5fb91",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "I sold 87 AI-generated Notion templates in 14 days using only Reddit and Gumroad",
+    "topic": "Designing a Bluesky bot that auto-generates revenue\u2011ready meme captions using re",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "bluesky",
     "used_by": [
-      "wordpress"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -204,7 +204,8 @@
     "robinio-vaz-hull-city": 1798836644.6878824,
     "selling-idle-gpu-time-from-home-servers-to-small-llm-inferen": 1798836697.4811578,
     "dare-nijaat-drama-episode-43": 1798836908.654797,
-    "i-sold-87-ai-generated-notion-templates-in-14-days-using-onl": 1798837083.9431741
+    "i-sold-87-ai-generated-notion-templates-in-14-days-using-onl": 1798837083.9431741,
+    "designing-a-bluesky-bot-that-auto-generates-revenue-ready-me": 1798837298.574032
   },
   "warmup": {
     "last_run": "2027-01-01 19:51",
