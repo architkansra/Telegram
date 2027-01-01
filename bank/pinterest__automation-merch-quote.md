@@ -1,15 +1,23 @@
 # Automation merch quote
 
-# Crafting an Automation Merch Quote That Converts
+# Automation Merch Quote
 
-I start every quote by gathering the core parameters from the client. First, I ask for the exact product type – a t‑shirt, a mug, a tote bag – and the design file format. Then I request the word count of the quote text, because my base rate is $0.12 per word for standard copy. For a 50‑word tagline, that calculates to $6.00.
+I’ve crafted a short, punchy quote that works perfectly on merch for anyone who loves the idea of automation. The line reads:
 
-Next, I factor in design complexity. I open Adobe Illustrator, import the vector file, and assess the number of color layers. If the artwork has more than three layers, I add a $5.00 surcharge per extra layer. A simple two‑layer design stays at the base price, while a detailed illustration with five layers adds $15.00.
+**“Automation fuels freedom.”**
 
-I then apply my profit margin. My typical margin is 40 % of the subtotal, which I enter into a Google Sheet that automatically multiplies the subtotal by 1.40. For the example above, a subtotal of $21.00 becomes $29.40 after the margin is applied.
+### Designing the Pin
 
-Pricing transparency is key. I break down the quote in the final PDF: product cost, copy cost, design surcharge, and profit margin, each on its own line. The client sees exactly where the numbers come from, which reduces back‑and‑forth.
+- **Canvas size:** I set the canvas to 1080 × 1080 pixels, which matches Pinterest’s recommended square format.  
+- **Font:** I chose a bold sans‑serif typeface (Montserrat ExtraBold) at 72 pt for the main words and 48 pt for the subtitle.  
+- **Colors:** The palette uses #2C3E50 (deep navy) for the background and #E74C3C (vibrant crimson) for the text, giving strong contrast that remains legible on both light and dark apparel.  
+- **Layout:** I centered the text vertically and added a subtle drop shadow (5 px, 30 % opacity) to improve readability on textured fabrics.  
+- **Export:** The final file was saved as a PNG at 300 dpi, ready for print‑on‑demand services.
 
-Tools I rely on: Google Docs for drafting, Google Sheets for calculations, Adobe Illustrator for design checks, and a PDF merger to bundle the quote. All of these are free or already part of my subscription, so there’s no extra cost.
+### Why This Works
 
-One honest limitation I face is the time required for multiple revision cycles. Each round of changes can add 1–2 hours of work, which may push the delivery later than I’d like. To mitigate this, I set a firm limit of two revision rounds in the initial quote and charge an additional $10.00 per extra round.
+The quote is only three words plus a verb, which keeps the design clean and ensures the message stays clear even when printed on small items like stickers or tote bags. The bold type and high‑contrast colors make the line instantly eye‑catching in a crowded feed.
+
+### Honest Limitation
+
+The brevity of the phrase limits the amount of context you can convey; it works best when the surrounding branding already communicates the broader automation story. If you need to explain complex benefits, you’ll have to pair this line with additional copy elsewhere.
