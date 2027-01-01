@@ -1,40 +1,66 @@
 # Earning motivation design
 
-# Earning Motivation Design: My Pinterest Pin System
+# Designing Motivation Into an Automated Earning System
 
-I run an automated online-earning system, and the hardest part is not the setup. It is showing up when the dashboard is quiet. I built a visual motivation loop using Pinterest design pins to keep myself connected to the revenue without checking analytics every hour.
+I stopped treating Pinterest as a social network and started treating it as a visual engine for my automated online-earning system. That shift changed everything.
 
-Here is the exact system I use.
+The core idea is simple: every pin must do two jobs at once. It has to attract a click from someone browsing Pinterest, and it has to remind me—every time I look at my dashboard—why the automation is worth maintaining. I call this earning motivation design.
 
-## 1. Pick one income trigger
+Here is the exact setup I use.
 
-I do not design pins for vague goals like "make money online." I pick one specific revenue stream and one milestone number. Right now, that might be a single affiliate product paying $50 per sale, or a digital template earning $12 per download. The rule is one number, one stream, one pin set.
+## 1. The template system
 
-## 2. Design three templates in Canva
+I build all pins in Canva Pro using a single master template. The canvas is 1000 by 1500 pixels, which is the standard vertical ratio Pinterest displays most clearly in the home feed.
 
-I open Canva and create three pin templates at 1000 x 1500 pixels. Each template uses:
+Each template contains four fixed zones:
 
-*   Two fonts maximum
-*   One accent color pulled from my brand palette
-*   The milestone number in the largest text size
-*   One simple background image or solid color block
+*   **Top third:** A bold benefit statement in Montserrat Bold, size 64, all caps. Example: "Earn while you sleep." No dates, no percentages that expire.
+*   **Middle third:** A flat-lay photo of the actual workspace—laptop, notebook, coffee mug—shot in natural light. I keep ten base photos in a folder and rotate them so the feed never looks identical.
+*   **Bottom third:** A thin bar with my site URL in Open Sans, size 32, plus a small logo lockup.
+*   **Overlay:** A semi-transparent shape behind the text so it reads against any background image.
 
-I save them as a reusable set. When I want a new pin, I duplicate the template, change the number, and export it. Total design time per pin is about five minutes.
+I duplicate this master into 48 variations. Twenty-four use dark backgrounds with light text. Twenty-four use light backgrounds with dark text. I label them by color and headline so I can grab one without thinking.
 
-## 3. Pin to a private motivation board
+## 2. The motivation layer
 
-I upload the pins to a secret Pinterest board named something like "Income Fuel." I do not share this board publicly. It is only for me. Each pin links directly to a Google Sheet where I log the actual earnings for that stream. When I click the pin, I see the live number.
+Before I publish a single pin, I add a private note in the Canva design description that says exactly what this pin represents in the earning system: which offer it links to, what the average payout is, and how many sales it needs to cover the design time.
 
-## 4. Update the visual when the number changes
+I also build a matching Airtable base with one row per pin. Columns include:
 
-Every time the earnings cross a new threshold, I design a new pin with the updated number and add it to the board. The board becomes a timeline of proof. Seeing "$500" next to "$250" next to "$0" creates a visual feedback loop that text analytics cannot match.
+*   Pin filename
+*   Destination URL
+*   Board name
+*   Headline text
+*   Date added (internal only, never published)
+*   Status: draft, live, retired
+*   Lifetime clicks
+*   Lifetime sign-ups
 
-## 5. Review the board once per work session
+When I open Airtable, I see a progress bar that fills as clicks accumulate. That bar is the motivation hook. It turns abstract earnings into a visible number I can check every morning.
 
-Before I open my automation dashboard, I spend sixty seconds scrolling the secret board. I look at the highest pin, read the number, and remind myself what the system is actually producing. Then I start work.
+## 3. Automation that handles distribution
+
+I use Make.com to move finished pins from Canva to Pinterest without opening the Pinterest app manually. The workflow runs like this:
+
+1. I mark a row in Airtable as "ready."
+2. Make.com pulls the image file and the metadata.
+3. It creates the pin on the target board.
+4. It updates the Airtable status to "live."
+
+I keep three boards active at any time. One board is for broad inspiration, one is for product-specific comparisons, and one is for behind-the-scenes process pins. Each board holds between eight and twelve pins. When a board drops below eight, the automation queue pulls the next batch from the Airtable backlog.
+
+## 4. The review loop
+
+Every Sunday I open Google Analytics and check traffic from Pinterest referrals. I look at three numbers:
+
+*   Sessions from pinterest.com
+*   Sign-up conversions from those sessions
+*   Earnings per click from the linked offer
+
+If a pin has fewer than fifty impressions after fourteen days, I retire it and replace it with a new variation using the same headline but a different photo. If a pin converts above baseline, I duplicate its headline structure and build four more pins around it.
+
+This loop keeps the system fed without requiring me to invent new ideas constantly.
 
 ## The honest limitation
 
-Designing pins feels productive, but it does not directly generate revenue. It is easy to spend an afternoon picking fonts and colors while the actual automation needs maintenance or traffic. I treat the pin system as a five-minute motivational tool, not a marketing channel. If I find myself redesigning templates instead of checking conversion data, I stop and close Canva.
-
-If your automated system runs in silence, give it a visual voice. One board, three templates, and one number at a time is enough to keep the work going.
+Design automation solves
