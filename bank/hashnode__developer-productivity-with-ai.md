@@ -1,64 +1,56 @@
 # Developer productivity with AI
 
-# Stop Coding, Start Solving: How I Reclaimed 15 Hours a Week with AI
+# AI in My Editor: A Developer's Productivity Playbook
 
-I used to spend my mornings wrestling with boilerplate. You know the type: setting up the same authentication middleware, writing the same CRUD endpoints for the tenth time, or debugging a CSS grid that refuses to center. I was a developer, but I felt more like a typist.
+The first time I asked an AI to write a full database migration, it invented a column type that doesn't exist in PostgreSQL. I caught it during review, but the mistake cost me fifteen minutes of debugging. That experience taught me the rule I still follow: AI writes drafts; I write production code.
 
-That changed when I stopped treating AI as a code generator and started treating it as a pair programmer who never sleeps.
+Here is how I use AI in my daily workflow, with the specific tools, steps, and numbers that actually show up in my work.
 
-Here is exactly how I integrated AI into my workflow to boost productivity, the specific tools I use, and the one trade-off I had to accept to make it work.
+## 1. Scaffolding New Features
 
-## The Shift: From "Write Code" to "Review Code"
+When I start a new API endpoint, I don't stare at a blank file anymore. I open my editor's AI autocomplete and give it a focused prompt:
 
-The biggest mistake developers make is asking AI to write the entire function from scratch. It often produces code that works but isn’t optimized for your specific architecture.
+> Generate an Express route handler for POST /orders. Use Joi for request validation, Prisma for the database write, and return a standardized JSON error response with status code 400 on validation failure.
 
-My new workflow is simple:
-1. **I write the skeleton.** I define the function signature, the inputs, and the expected outputs.
-2. **I ask AI to fill the body.** I give it context about the existing codebase.
-3. **I review and refine.** I treat the AI output as a draft, not a final product.
+The AI returns roughly twenty lines of boilerplate: imports, schema definition, route handler, try/catch block, and response formatting. I keep about 80 percent of it. I always rewrite the business logic inside the handler because the AI doesn't know my domain rules.
 
-### Tool 1: GitHub Copilot for Contextual Autocomplete
+This cuts the scaffolding time for a standard endpoint from roughly 40 minutes down to about 10 minutes. Across five endpoints in a sprint, that's two and a half hours reclaimed.
 
-I use GitHub Copilot not just for snippets, but for context-aware suggestions. It reads my open files and understands the project structure.
+## 2. Writing Tests
 
-*   **Specific Use Case:** When I’m writing a new API endpoint, Copilot suggests the exact error handling patterns I’ve used in previous endpoints in the same project.
-*   **Concrete Detail:** Instead of typing `if (error) { throw new Error(...) }`, Copilot suggests the specific error class I defined in `src/utils/errors.ts`. This reduces cognitive load and ensures consistency.
+I treat test generation as a separate pass. After I finish a function, I paste it into a chat window and ask:
 
-### Tool 2: Chat-based AI (like ChatGPT or Claude) for Complex Logic
+> Write Jest unit tests for this function. Include happy path, null input, empty array, and a case where the external API throws an error.
 
-For complex algorithms or refactoring large blocks of code, I switch to a chat-based AI. I paste the relevant code and ask specific questions.
+I usually get back eight to twelve test cases. Two or three are wrong or test behavior I didn't intend. The rest are usable after I adjust the mock data. I never copy-paste test suites without running them, but having a first draft means I spend ten minutes reviewing instead of forty minutes writing from scratch.
 
-*   **Specific Use Case:** I recently had a complex regex for validating email addresses that was unreadable. I pasted it into the chat and asked, "Explain this regex line by line and suggest a more readable alternative."
-*   **Concrete Detail:** The AI broke down the regex into plain English, explained each group, and provided a cleaner, more maintainable version. This took me 2 minutes of reading instead of 20 minutes of debugging.
+## 3. Explaining Legacy Code
 
-### Tool 3: AI for Test Generation
+When I inherit a module with no documentation, I feed a 100-line function to the AI and ask:
 
-Writing unit tests is often the most tedious part of development. I use AI to generate test cases based on my function signatures.
+> What does this function do? List side effects and potential failure points.
 
-*   **Specific Use Case:** I define a function like `calculateDiscount(price, coupon)`. I ask the AI to generate unit tests for edge cases: null prices, invalid coupons, maximum discount limits.
-*   **Concrete Detail:** The AI generated 15 test cases, including 3 I hadn’t considered (e.g., negative prices, expired coupons). I only had to tweak the assertions to match my testing framework (Jest).
+The AI often spots a silent failure or a deprecated library call I missed. I verify its explanation against the actual code and the git history before I make changes. This step doesn't replace reading the code, but it narrows the search area from an entire file to three specific lines.
 
-## The One Honest Limitation: The "Hallucination" Tax
+## 4. Commit Messages and Documentation
 
-AI is not perfect. It hallucinates. It invents methods that don’t exist. It suggests libraries that are outdated.
+For the final cleanup, I use AI to draft commit messages and README sections. I paste the diff summary and ask for a conventional commit message. I edit the output to match my team's style. This saves about five minutes per pull request, which adds up over a week.
 
-**The Trade-off:** You must spend more time reviewing code than you used to.
+## My Tool Stack
 
-In the past, I spent 100% of my time writing code. Now, I spend 40% writing and 60% reviewing. This feels like a step back, but it’s not. The code I review is higher quality because the AI has already handled the boilerplate and edge cases. I’m not checking for syntax errors; I’m checking for logic errors and architectural fit.
+I use three setups depending on the task:
 
-**My Rule:** Never copy-paste AI code into production without reading it line by line. Treat it as a suggestion, not a command.
+- **Editor autocomplete** for line-by-line code generation while I type.
+- **A chat interface** for multi-file refactors and test generation.
+- **A terminal command** that sends a file to an AI model and returns a suggested diff, which I review before applying.
 
-## How to Start Today
+I don't pay for every tool. I stick to one editor integration and one chat account, which keeps the cost under twenty dollars per month.
 
-1. **Install Copilot** in your IDE (VS Code, JetBrains, etc.).
-2. **Start small.** Ask AI to explain a confusing piece of code you’re working on.
-3. **Use it for tests.** Generate unit tests for your next function.
-4. **Review everything.** Don’t trust the AI. Verify its output.
+## The Honest Limitation
 
-## Conclusion
+AI writes code that looks correct but behaves subtly wrong. I have merged AI-generated functions that passed type checks but returned null in production because the AI assumed a field always existed. Because of this, I spend more time reading and reviewing AI output than I used to spend writing code from scratch. The net speed gain is real, but it comes with a higher review tax. If you skip the review, you will ship bugs faster.
 
-AI didn’t replace me as a developer. It made me a better one. By offloading the tedious parts of coding to AI, I freed up my mental energy for the creative and complex parts of software engineering.
+## The Workflow I Follow
 
-The key is not to let AI write your code for you, but to let it handle the grunt work so you can focus on the solution.
-
-Try it for one week. You’ll be surprised how much time you save.
+1. Prompt the AI for scaffolding with specific stack and constraints.
+2.
