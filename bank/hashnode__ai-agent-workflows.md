@@ -1,63 +1,45 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: A Practitioner's Guide
+# How I Build AI Agent Workflows That Run Unattended
 
-When I first started deploying AI agents in production environments, I treated them like simple automation scripts. That approach failed spectacularly when my customer service bot started hallucinating return policies during peak traffic hours. The problem wasn't the model—it was the workflow design.
+I stopped building chatbots and started building agents when I realized a conversation is not a workflow. A workflow has inputs, defined steps, decision points, and outputs. An agent simply decides which step comes next. That distinction changed how I automate repetitive work.
 
-## Core Workflow Architecture
+Here is the system I use, the specific tools I rely on, and the one trade-off I accept every time.
 
-My current production setup relies on a three-tier decision framework:
+## The core loop
 
-**Tier 1: Input Validation Layer**
-```
-if confidence_score < 0.75:
-    route_to_human_agent()
-elif intent_confidence < 0.85:
-    request_clarification()
-else:
-    proceed_to_execution()
-```
+Every agent workflow I build follows the same six-step skeleton:
 
-This validation layer catches 92% of potential failures before they reach users. I use confidence thresholds calculated from historical accuracy data, not arbitrary numbers.
+1. **Trigger** – A webhook, cron job, or new row in a database starts the run.
+2. **Parse** – An LLM extracts structured data from unstructured input using JSON mode. I set temperature to 0.2 here so the output is predictable.
+3. **Retrieve** – The system queries a vector database for relevant context. I use pgvector when the data already lives in Postgres, and Pinecone when I need a standalone index.
+4. **Decide** – A router agent reads the parsed input and retrieved context, then picks one of three paths: resolve automatically, draft for review, or escalate to a human.
+5. **Act** – The chosen path executes. This might mean sending an email, updating a CRM record, or posting to Slack.
+6. **Log** – Every input, decision, and output writes to a database table so I can audit failures later.
 
-**Tier 2: Execution Engine**
-The real power comes from chaining specialized agents rather than one monolithic agent. I deploy:
+## A concrete example
 
-- **Classifier Agent** (4-bit quantized model): Routes 100ms average
-- **Action Agent** (7B parameter model): Executes primary tasks  
-- **Verification Agent** (LLM-based): Double-checks outputs against constraints
+I run a workflow that processes inbound support tickets. It handles about 400 tickets per week without human intervention.
 
-Each agent runs in isolated containers with 2GB RAM minimum. This prevents cascading failures when one component degrades.
+- **Step 1:** A new ticket hits the helpdesk API.
+- **Step 2:** The parser extracts the customer name, product tier, and issue category. It returns JSON like `{"tier": "enterprise", "category": "billing", "urgency": "high"}`.
+- **Step 3:** It searches the knowledge base for past billing resolutions and pulls the top three matches.
+- **Step 4:** The router checks urgency. If the tier is enterprise and urgency is high, it escalates immediately. Otherwise, it attempts a draft.
+- **Step 5:** If drafting, it writes a reply using temperature 0.7 and saves it as a draft in the helpdesk, not a sent message.
+- **Step 6:** A human reviews drafts during business hours. Anything untouched for four hours gets sent automatically.
 
-**Tier 3: Feedback Loop**
-Every interaction feeds into a reinforcement learning buffer. I batch-process this data nightly to update prompt templates and adjust confidence thresholds.
+## Tools I actually use
 
-## Tool Integration Patterns
+For orchestration, I write the control flow in Python with LangGraph. It gives me explicit nodes and edges, which makes debugging easier than a black-box agent framework. When I need to hand a workflow to someone who does not code, I prototype the same logic in n8n and export the webhook URLs.
 
-API integrations require careful orchestration. My payment processing workflow follows this sequence:
+For models, I use the Anthropic API for reasoning steps and OpenAI’s API for structured extraction. I do not tie myself to one provider because rate limits and outages happen, and switching the model endpoint is a one-line change when the prompts are stable.
 
-1. Validate input parameters against schema
-2. Execute read-only verification queries (3 timeout retries)
-3. Acquire distributed lock via Redis
-4. Execute transaction with 15-second deadline
-5. Release lock and log result
+For state and memory, I keep short-term context in Redis with a 24-hour TTL. Long-term knowledge goes into the vector database. I do not let the agent maintain a running conversation history across unrelated tickets; each run starts clean unless a ticket ID links it to a previous case.
 
-The lock mechanism prevents race conditions during concurrent operations. I learned this the hard way after double-charging customers due to simultaneous webhook triggers.
+## Error handling and guardrails
 
-## Monitoring and Error Handling
+Agents fail in ways that scripts do not. A script crashes; an agent hallucinates a tool call or enters a loop. I use three guardrails:
 
-I instrument every workflow with three key metrics:
-
-- **Confidence Distribution**: Track how often decisions fall below threshold
-- **Execution Latency**: Measure end-to-end processing time  
-- **Human Escalation Rate**: Monitor fallback frequency
-
-When escalation rates exceed 8% over 24 hours, I trigger automatic A/B testing of alternative prompts.
-
-Error handling follows the "graceful degradation" principle. If my primary summarization model fails, I fall back to keyword extraction rather than showing users an error page. This maintains utility while alerting my team to infrastructure issues.
-
-## One Hard Truth
-
-Despite sophisticated workflows, AI agents still struggle with context drift in long conversations. My support bot performs excellently on single-query tasks but degrades significantly after 8+ exchanges. I compensate by implementing conversation summarization every 3 messages, but this adds 200ms latency. There's no perfect solution—only trade-offs between accuracy, speed, and complexity.
-
-The most reliable workflows I've built accept this limitation upfront and design human handoff mechanisms that feel natural rather than jarring. Users rarely notice the transition because it happens before frustration peaks.
+- **Max retries:** Three attempts per tool call, then fail closed.
+- **Confidence threshold:** If the router’s confidence score is below 0.85, the ticket goes to a human queue instead of executing automatically.
+- **Timeout:** Each agent step has a 30-second hard stop. If the model does
