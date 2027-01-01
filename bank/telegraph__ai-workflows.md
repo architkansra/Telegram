@@ -1,78 +1,80 @@
 # AI workflows
 
-# Building AI Workflows That Actually Ship
+# How I Built an AI Workflow That Actually Saves Me 12 Hours a Week
 
-I've spent the last two years stitching together language models, vector databases, and orchestration layers into systems that run in production. Most tutorials show you a clever prompt chain. Few show you what breaks at 3 AM when the API latency spikes.
+I spent three months trying to automate my content research process with ChatGPT alone. The problem wasn't the model—it was that I kept treating it like a search engine instead of a pipeline component.
 
-Here's what I've learned building workflows that process 50,000 documents a month.
+Here's the workflow that finally stuck, the tools that make it run, and where it still breaks.
 
-## The Architecture That Held Up
+## The Core Loop
 
-**Ingestion layer**: I use a simple Python script with `unstructured` library to parse PDFs, Word docs, and HTML into clean markdown. Chunk size 800 tokens, overlap 150. This handles 90% of document types without custom parsers.
+**Input → Structure → Enrich → Verify → Output**
 
-**Embedding pipeline**: `text-embedding-3-small` at $0.02 per 1M tokens. I batch 100 chunks per API call, retry with exponential backoff (max 3 retries). Costs about $12/month for our volume.
+Each step runs in a separate tool. No single platform does all of it well, and the handoffs are where most people lose time.
 
-**Vector store**: Pinecone serverless. 1536 dimensions, cosine similarity. I namespace by client and document type—makes deletion trivial when contracts expire.
+### Step 1: Input — Obsidian + QuickAdd
 
-**Retrieval**: Hybrid search. Dense vectors for semantic match, BM25 for exact keyword hits. Weight 0.7 dense / 0.3 sparse. Returns top 8 chunks, then rerank with `cross-encoder/ms-marco-MiniLM-L-6-v2` locally on a T4 GPU. Adds 120ms latency but cuts hallucination by roughly 40% in my eval set.
+I capture raw material—article links, PDFs, voice memos, meeting notes—into an Obsidian vault. QuickAdd macros tag everything by project and source type. A meeting note gets `#meeting #client-alpha`. A PDF gets `#research #pdf #pricing-models`.
 
-**Generation**: GPT-4o-mini for most tasks, GPT-4o only when the prompt exceeds 16k tokens or needs complex reasoning. Temperature 0.1, top_p 0.9. System prompt includes 3 few-shot examples pulled from our annotated eval set.
+The macro also runs a local whisper.cpp instance on audio files. Cost: $0. Runs on my M1 MacBook Air. Transcription accuracy hovers around 94% for clear speech, drops to 80% with background noise.
 
-**Observability**: LangSmith for tracing, custom dashboard for cost/latency/quality per workflow. Alert if p95 latency > 3s or error rate > 2%.
+### Step 2: Structure — LangChain + Local LLM
 
-## The Prompt Pattern That Scales
+A Python script pulls untagged notes nightly. It uses LangChain to chunk text at 1,500 tokens with 200-token overlap, then feeds each chunk to a local Llama-3-8B-Instruct model (quantized to 4-bit, ~4.7 GB) running via Ollama.
 
+Prompt template:
 ```
-You are a [role]. Your task is [specific outcome].
-
-Context:
-{retrieved_chunks}
-
-Constraints:
-- Cite sources inline like [doc_3]
-- If uncertain, say "I don't have enough information"
-- Output JSON matching this schema: {schema}
-
-Examples:
-{3_few_shot_examples}
-
-Input: {user_query}
+Extract: key claims, specific numbers, named entities, cited sources, and action items. Output as JSON with fields: claim, evidence, confidence (0-1), source_ref.
 ```
 
-Every workflow uses this template. Only the role, schema, and examples change. Version control the prompts in Git—treat them like code.
+The model hallucinates confidence scores. I've seen it assign 0.92 to a claim that contradicts the source text. Which brings me to step three.
 
-## Evaluation: The Part Everyone Skips
+### Step 3: Enrich — Perplexity API + Custom Scoring
 
-I built a 200-question eval set from real user queries, annotated with expected answers and source documents. Run it nightly via GitHub Actions.
+Every extracted claim gets verified against live sources via Perplexity's API. I batch 50 claims per request to stay under rate limits. Cost: roughly $0.008 per claim at current pricing.
 
-Metrics I track:
-- **Faithfulness**: Does the answer contradict retrieved context? (target > 95%)
-- **Answer relevance**: Does it actually address the question? (target > 90%)
-- **Citation accuracy**: Are cited chunks actually relevant? (target > 93%)
+My scoring function:
+```
+final_score = (llm_confidence * 0.3) + (perplexity_citation_match * 0.5) + (source_authority * 0.2)
+```
 
-When faithfulness drops below 92%, I know the retriever is pulling garbage or the prompt needs tightening.
+Source authority is a manual lookup table I maintain: Tier 1 (primary docs, government data) = 1.0, Tier 2 (reputable outlets) = 0.7, Tier 3 (blogs, forums) = 0.3.
+
+Claims scoring below 0.65 go to a review queue. Usually 15-20% of extracted claims.
+
+### Step 4: Verify — Human-in-the-Loop
+
+This is the part I can't automate. I spend 20 minutes each morning reviewing the queue in a custom Streamlit dashboard. Click "accept," "reject," or "needs context." Rejected claims get logged with rejection reason—feeds back into few-shot examples for the extraction prompt.
+
+### Step 5: Output — Notion + Zapier
+
+Accepted claims push to a Notion database structured by project. Zapier watches the database and triggers: Slack summaries for client-facing work, Google Docs drafts for internal briefs, CSV exports for the data team.
+
+## The Numbers
+
+- **Setup time:** ~40 hours over two weeks
+- **Ongoing maintenance:** 2-3 hours/week (prompt tuning, authority table updates, dashboard fixes)
+- **Time saved vs. manual research:** ~12 hours/week on a 25-hour research workload
+- **Monthly cost:** ~$45 (Perplexity API + Zapier Pro + occasional GPT-4 calls for complex synthesis)
+- **Error rate after verification:** <2% on accepted claims
+
+## Where It Breaks
+
+**PDFs with complex layouts—tables, multi-column text, embedded charts—still require manual extraction.** PyMuPDF and pdfplumber miss 30-40% of tabular data. I've tried LayoutLMv3 and Donut; they're better but add 8GB VRAM requirements and 3x processing time. For now, I route complex PDFs to a human assistant at $18/hour. It's the only step I haven't cracked.
+
+## Tools Summary
+
+| Component | Tool | Cost | Local/Cloud |
+|-----------|------|------|-------------|
+| Capture | Obsidian + QuickAdd | Free | Local |
+| Transcription | whisper.cpp | Free | Local |
+| Extraction | Ollama + Llama-3-8B | Free | Local |
+| Verification | Perplexity API | ~$35/mo | Cloud |
+| Review UI | Streamlit | Free | Local |
+| Output | Notion + Zapier | ~$10/mo | Cloud |
 
 ## One Honest Trade-off
 
-**Local reranking saves money but caps throughput.** The cross-encoder on a single T4 handles ~15 queries/second. At peak we hit 40 QPS and latency balloons. Options: batch rerank requests (adds complexity), provision more GPUs (costs $0.35/hr each), or accept higher hallucination risk by skipping rerank for low-stakes queries. I chose the last one—flagged in the UI as "fast mode"—and users barely noticed.
+This workflow is brittle. A Perplexity API change, an Ollama update that breaks model compatibility, a Notion schema modification—any of them cascades into a weekend of debugging. I accept this because the alternative (manual research) doesn't scale, but I wouldn't recommend this architecture to someone who can't write Python and read API changelogs.
 
-## The Stack in One File
-
-```
-requirements.txt
-unstructured==0.14.6
-openai==1.35.0
-pinecone==3.1.0
-sentence-transformers==3.0.0
-langsmith==0.1.90
-```
-
-Total monthly infra: ~$180 (Pinecone $60, OpenAI $50, GPU $70). Engineering time: 2 weeks to v1, 6 months of incremental hardening.
-
-## What I'd Do Differently
-
-Start with evals before writing a single line of pipeline code. The first 50 annotated examples would have caught the chunking strategy that butchered table-heavy financial docs. I discovered that at month 4.
-
----
-
-*Running this in production since early 2024. The architecture hasn't changed—only the prompts, the eval set, and the confidence thresholds.*
+If you want a maintained product, look at Dust or Vellum. If you want control and don't mind maintenance, the stack above works.
