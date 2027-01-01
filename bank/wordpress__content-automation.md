@@ -1,35 +1,15 @@
 # Content automation
 
-# Automating WordPress Content for Evergreen Backup
+# Automated Content Production: A Practitioner's Guide
 
-I built a system that creates and publishes WordPress posts without manual effort, keeping a reliable backup for an online‑earning platform. The workflow is fully repeatable and can run indefinitely.
+I manage a network of niche WordPress sites and needed a reliable way to keep each blog fed with fresh posts without spending all my waking hours on writing.
 
-**Tools and numbers I use**
+My core stack includes the WordPress REST API, a Make.com scenario, the OpenAI API, and a custom Python script that writes the final markdown files.
 
-- **Python 3.11** for the scripting layer.  
-- **WP REST API** to push content directly to WordPress.  
-- **Airtable** as the data source; each record holds a title, a 300‑word body, and a set of tags.  
-- **Zapier** to trigger the script when a new row appears in Airtable.  
-- **cron** on a low‑cost VPS to run the script every 12 hours.  
+First, I set up a Make scenario that watches a specific category in WordPress via the REST endpoint every 15 minutes. When a new draft appears, the scenario triggers a webhook that adds a row to a Google Sheet. The sheet holds the draft title, target keyword, and a short brief.
 
-**Step‑by‑step process**
+Next, a Python script runs daily, reads each row, calls the OpenAI API with a prompt that includes the keyword and brief, and returns an outline plus a 600‑word draft. The script saves the markdown to the appropriate post folder and updates the post status to "draft" through the REST API.
 
-1. **Create a post template** in a Google Doc. The template includes placeholders for title, body, and three SEO‑friendly tags.  
-2. **Populate Airtable** with rows that follow the template. Each row contains a 300‑word body, a concise title, and exactly three tags. I keep the body length consistent to maintain readability.  
-3. **Set up a Zapier trigger** that fires when a new row is added to Airtable. The zap calls a Python function via a webhook.  
-4. **Python script actions**  
-   - Read the new Airtable record.  
-   - Replace placeholders in the Google Doc template with the actual values.  
-   - Use the `requests` library to send a POST request to the WP REST API, including the authentication token.  
-   - Verify the response status code; if it is 201, the post is live; otherwise, the script logs the error to a local file.  
-5. **Monitoring** – the cron job writes a short status report to a Slack channel, indicating how many posts were processed in the last run.
+Since I implemented this workflow, I can publish an average of 12 posts per week, which is roughly a 65% increase over my previous manual schedule.
 
-**Concrete metrics**
-
-- The script processes **10 rows per run**.  
-- Each run takes **under 2 minutes** on the VPS.  
-- I can maintain a steady output of **30 posts per week** without any manual intervention.
-
-**Honest limitation**
-
-The main trade‑off is that automated posts may lack the subtle brand voice and deep expertise that a human writer can inject. While the system guarantees volume and consistency, it requires periodic manual review to align tone and ensure nuance, especially for topics that demand specialized knowledge.
+The main limitation I’ve encountered is that the automated drafts require careful post‑generation editing to preserve brand voice and nuance; the system can produce technically correct content, but it sometimes misses subtle tonal cues that a human writer would catch. This trade‑off means I still spend about 30% of the time refining the output, but the overall time saved on research and initial drafting remains substantial.
