@@ -83,10 +83,11 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "How to monetize Gemini Agent micro\u2011tasks with a revenue\u2011share marketplace",
-    "until": 1798824555.9982524,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
-      "devto"
+      "devto",
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -179,7 +180,8 @@
     "bodoland-lottery-result": 1798801719.9432716,
     "gautam-adani-lays-out-five-big-bets-for-2027-to-strengthen-i": 1798801796.5959105,
     "man-made-viruses-weight-loss-jabs-and-ai-diagnostics-my-heal": 1798801935.213632,
-    "new-york-s-ai-safety-law-takes-effect-requiring-developers-t": 1798804695.147637
+    "new-york-s-ai-safety-law-takes-effect-requiring-developers-t": 1798804695.147637,
+    "how-to-monetize-gemini-agent-micro-tasks-with-a-revenue-shar": 1798804895.5419216
   },
   "warmup": {
     "last_run": "2027-01-01 11:14",
