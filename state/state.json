@@ -99,10 +99,11 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "scout op kashvi breakup",
-    "until": 1798867984.549502,
+    "until": 0,
     "started_by": "telegraph",
     "used_by": [
-      "telegraph"
+      "telegraph",
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -222,7 +223,8 @@
     "ask-hn-what-career-will-you-switch-to-when-ai-replaces-devel": 1798844970.1817026,
     "tell-hn-travis-ci-shutting-down-by-july-2027": 1798845182.6080923,
     "the-frustrations-of-show-hn-in-the-ai-age": 1798845851.4493132,
-    "newer-claude-seems-more-willing-to-implement-user-tracking": 1798846046.3925033
+    "newer-claude-seems-more-willing-to-implement-user-tracking": 1798846046.3925033,
+    "scout-op-kashvi-breakup": 1798846621.7576385
   },
   "warmup": {
     "last_run": "2027-01-01 23:33",

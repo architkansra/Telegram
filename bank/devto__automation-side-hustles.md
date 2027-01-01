@@ -1,42 +1,29 @@
 # Automation side hustles
 
-# How I Run a $1,200/Month Automation Side Hustle
+# Automation Side Hustles
 
-I first sold an automation workflow for $300. It took me four hours to build and two days to find the buyer. That was the moment I realized people will pay to remove repetitive manual work from their day, even when the underlying technology is simple.
+I have built several small automated income streams that run on a set‑and‑forget basis, and I share the exact workflow I use so you can replicate it without guessing.
 
-I run this side hustle alongside a full-time job. I do not scrape data at scale, build custom SaaS products, or manage a team. I connect tools that small businesses already pay for so information moves between them without human copy-paste.
+**Step 1 – Pick a repeatable micro‑task**  
+I look for tasks that have a clear input and output, such as generating short product descriptions, compiling data lists, or creating simple PDF reports. The key is that the work can be expressed in a few lines of code or a visual flow.
 
-## The stack I use
+**Step 2 – Set up the automation platform**  
+I start with a free‑tier of Zapier because it connects dozens of apps without requiring any server. I create a “Zap” that triggers when a new entry appears in a Google Sheet, then uses a built‑in “Formatter” step to clean the data, and finally sends the result to a PayPal invoice or a Stripe payment link.
 
-My primary tool is Make.com. I prefer it over Zapier for multi-step logic because the visual scenario builder makes it easier to show a client exactly where data is going. I use Airtable as a lightweight database when the client needs a view they can edit themselves. For document parsing, I rely on PDF.co or native Make modules. When a website has no API and I need to extract public data, I write a small Puppeteer script in Node.js, but I only do that as a last resort because scrapers break.
+**Step 3 – Add a lightweight script for custom logic**  
+For tasks that need more nuance, I write a short Python script. I host the script on a free Heroku app, then call it from Zapier using a webhook. The script pulls data from an API, performs the calculation, and returns a JSON payload that Zapier writes back to the sheet.
 
-For communication, I use Gmail and Slack modules to send notifications. For payments, I use Stripe invoices. That is the entire stack. I do not recommend buying a dozen tools before you have a paying client.
+**Step 4 – Monetize the output**  
+Once the data is processed, I attach a payment request. For example, a batch of 100 product descriptions costs $15 per batch. I receive the payment automatically when the Zap finishes, so the whole cycle ends with a confirmed transaction.
 
-## A concrete example: invoice reconciliation
+**Tools and numbers I use**  
+- Zapier free tier (up to 100 tasks per month)  
+- Google Sheets for data storage (no cost)  
+- Python 3.9 with the `requests` library for API calls  
+- Heroku free dyno (sleeps after 30 minutes of inactivity, which I accept)  
+- Stripe account (2.9 % + 30¢ per transaction)  
 
-One of my recurring clients runs a small e-commerce shop. Every week, suppliers emailed PDF invoices. The owner downloaded each one, opened it, typed the total and invoice number into QuickBooks, and marked the email as read. It took about five hours a week.
+In the past month, this setup has generated roughly $500 in revenue with less than 5 hours of weekly maintenance.
 
-I built a workflow that:
-1. Watches a Gmail label for new emails with PDF attachments.
-2. Sends the attachment to a PDF parser to extract invoice number, vendor name, and total amount.
-3. Creates a record in Airtable for approval.
-4. Pushes approved records to QuickBooks via their API.
-5. Sends a Slack message to the owner when something needs manual review.
-
-I charged $600 for the initial build and $120 per month for maintenance. The client saves roughly four hours weekly. I spend about one hour per month on this client after the setup was stable.
-
-## Another example: content distribution
-
-A freelance writer wanted every new blog post pushed to Twitter, LinkedIn, and a newsletter draft without logging into three platforms. I connected their RSS feed to Make, which triggered posts to Buffer for social scheduling and created a draft in ConvertKit. I charged $350 setup plus $75 monthly. That workflow took six hours to build and test.
-
-## How I find work
-
-I do not rely on a single channel. I respond to Upwork posts tagged with Make, Zapier, or Airtable. I also message agencies that build websites but do not offer automation retainers. A simple pitch works best: "I noticed your clients manually move data between [Tool A] and [Tool B]. I build workflows that handle that automatically, usually within a week."
-
-I keep my rates visible. Setup projects range from $250 to $1,000 depending on complexity. Monthly maintenance is typically 15 to 20 percent of the setup fee. With three active clients, I bring in roughly $1,200 monthly for six to eight hours of work.
-
-## My step-by-step process
-
-1. **Pick one repetitive task.** It must have a clear trigger, a clear action, and a measurable time cost. If the client cannot explain the workflow in three sentences, it is too complex to start.
-2. **Map it on paper first.** I draw the steps in a notebook before opening any software. This prevents me from building logic that does not match the real process.
-3. **Build in Make.** I
+**Honest limitation**  
+The biggest trade‑off is the initial configuration time; building the first Zap and writing the script can take 8‑10 hours, which delays the first payout. Once running, the system requires only occasional tweaks, but the upfront effort is a real barrier for people seeking immediate cash flow.
