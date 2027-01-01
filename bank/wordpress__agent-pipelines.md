@@ -1,52 +1,71 @@
 # Agent pipelines
 
-# Building Agent Pipelines That Run Without Supervision
+# Agent Pipelines: From Conception to Production
 
-I started building agent pipelines after a manual data entry task ate six hours of my week. I needed a system that could take raw input, pass it through specialized agents, and spit out a finished result without me checking every step. What follows is the exact architecture I use, the tools I rely on, and the one trade-off I still live with.
+I first encountered agent pipelines while building a research assistant that needed to scrape data, summarize findings, and format results into a report. The vision was simple: a system that could take a query, break it into steps, execute them, and return a final answer. What I didn’t anticipate was how quickly the complexity would balloon. Every added capability—a web search, a code interpreter, a database query—introduced new failure modes, state management challenges, and coordination overhead.
 
-## What an agent pipeline actually is
+The turning point came when I stopped trying to hard-code every interaction and started thinking in terms of pipelines: discrete stages connected by well-defined handoffs. This structure didn’t just make the system more robust; it made it debuggable.
 
-An agent pipeline is a sequence of LLM-powered agents where the output of one agent becomes the input of the next, with state carried between steps. Unlike a single chatbot that tries to answer everything, each agent in the pipeline has one narrow job: validate, research, score, draft, or route. I treat them like stations on an assembly line.
+## The Core Architecture
 
-## My stack
+At its heart, an agent pipeline is a sequence of stages where the output of one stage becomes the input for the next. I’ve seen this implemented in various forms, from simple function-call chains to sophisticated LangGraph networks. The key insight is that each stage should be relatively independent, focusing on a specific transformation or decision.
 
-I run these pipelines on a stack I have used for over a year:
+A typical pipeline might look like this:
 
-- **Orchestration:** LangChain and CrewAI for agent definition
-- **State and caching:** Redis
-- **API layer:** FastAPI
-- **Scheduling and triggers:** n8n
-- **LLM providers:** OpenAI and Anthropic, switched per agent based on cost and speed
+1. **Query Understanding**: Parse the user’s intent, extract entities, determine if the request is feasible.
+2. **Tool Selection**: Based on the parsed intent, choose which tools or APIs to invoke.
+3. **Execution**: Run the selected tools, handling inputs and outputs.
+4. **Result Processing**: Clean, filter, or synthesize the returned data.
+5. **Final Answer Generation**: Format the results into a user-friendly response.
 
-A full pipeline run costs me between $0.03 and $0.08 in API tokens, depending on how much research each agent performs.
+What makes this pattern powerful is the ability to insert, remove, or reorder stages without rewriting the entire system. Need to add a validation step? Insert it between stages 3 and 4. Want to try a different tool? Swap stage 2’s selection logic.
 
-## The pipeline I run weekly
+## Building Blocks I’ve Used
 
-Here is the concrete flow I use for processing inbound leads. It has five stages.
+Over the years, I’ve settled on a few reliable patterns for implementing these pipelines:
 
-**Stage 1: Intake agent**  
-Receives a JSON webhook payload. Validates that name, email, and company are present. Rejects about 12 percent of submissions immediately for missing fields. Returns a normalized object or an error code.
+**Modular Function Calls**
+The simplest approach is a series of functions where each one returns a structured object passed to the next. I’ve used this for small-scale projects where the pipeline depth is under five stages. The main advantage is transparency—you can trace the data flow by reading the code.
 
-**Stage 2: Research agent**  
-Queries three public data sources using the company domain. Caches results in Redis so repeated lookups for the same domain do not cost extra tokens. Outputs a structured summary with industry, size, and tech stack signals.
+**State Machines**
+For more complex workflows, I’ve implemented pipelines as state machines. Each stage transitions to the next based on conditions. This is particularly useful when you need loops (e.g., “try, evaluate, refine, try again”) or conditional branching (e.g., “if the search returned results, summarize; if not, search with different keywords”).
 
-**Stage 3: Scoring agent**  
-Assigns a score from 0 to 100 based on five hardcoded rules. Leads below 70 are archived. Leads above 70 move forward. I tuned these weights manually over two months of trial and error.
+**LangChain/LangGraph Integration**
+When I needed more sophisticated orchestration, I turned to LangGraph. It provides a graph-based approach where nodes are pipeline stages and edges define the flow. The framework handles the plumbing—managing state, routing, and retries—so I can focus on the business logic of each stage.
 
-**Stage 4: Draft agent**  
-Writes three email variants using a 400-word prompt template that includes the research summary and score. Each variant targets a different pain point. Output is plain text, not HTML.
+## A Concrete Example: Research Assistant Pipeline
 
-**Stage 5: Router**  
-Sends high-scoring leads to a Slack channel and medium-scoring leads to an email queue. Low-scoring leads go to a spreadsheet for later review.
+Let me walk through a pipeline I built for a research assistant. The goal was to take a topic, gather information, and produce a structured summary.
 
-## Error handling and retries
+**Stage 1: Intent Extraction**
+The first stage analyzed the user’s query to extract the core topic and any constraints. For example, “Summarize the impact of AI on healthcare in 2020” would yield: topic=“AI healthcare”, timeframe=“2020”, output_format=“summary”.
 
-Every agent wraps its call in a retry block. If an LLM call times out or returns malformed JSON, the system retries twice with exponential backoff. After three failures, the item drops into a dead-letter queue that I review once a week. Without this, one bad API response would stall the entire pipeline.
+**Stage 2: Tool Selection**
+Based on the extracted intent, this stage decided which tools to use. For a research task, it might select: web search for general information, academic database query for peer-reviewed papers, and possibly a calculator for any statistical data.
 
-## The honest limitation
+**Stage 3: Execution**
+Each tool was invoked in sequence. The web search returned snippets and URLs; the database query returned abstracts and DOIs. I wrapped each invocation in error handling—if the web search timed out, the pipeline would flag it and move to the database query, potentially with modified search terms.
 
-The biggest trade-off is observability. When a chain of four agents produces a weird output, tracing exactly which agent introduced the error takes time. I once spent an afternoon debugging a scoring agent that was penalizing valid leads because a research agent returned empty JSON, and the pipeline treated null as zero instead of halting. Debugging distributed agent logic is harder than debugging a single script.
+**Stage 4: Deduplication and Synthesis**
+This stage took all the returned results, removed duplicates (same article found via different searches), and categorized them by relevance. It also extracted key findings into a structured format.
 
-## How to start
+**Stage 5: Report Generation**
+Finally, the pipeline generated a report using a language model, grounded in the synthesized findings. The prompt included instructions to cite sources and stay within the 2020 timeframe.
 
-Pick one repetitive task with clear inputs and outputs. Build a pipeline with two agents first: one to validate the input, and one to transform it. Add a third agent only after the first two run cleanly for a week. Give each agent a strict schema for what it accepts and what it returns. Do not try to make one agent do everything. That is how pipelines
+The result was a system that could handle a wide variety of research queries without needing to be reprogrammed for each one. If a user asked about “2023” instead of “2020”, only the timeframe extraction and filtering logic needed adjustment.
+
+## Honest Limitations
+
+No pipeline is without trade-offs. The main limitation I’ve encountered is latency. Each added stage introduces additional processing time, and network calls to tools compound this. A five-stage pipeline might take several seconds to return an answer, whereas a monolithic approach might feel faster (initially).
+
+Another trade-off is the increased complexity of debugging. When a pipeline fails, the error might originate three stages back, but the user sees the failure at the end. I’ve found that adding tracing and logging at each stage is essential, but it does add overhead.
+
+Additionally, pipelines can become rigid if not designed with flexibility in mind. I’ve seen projects where the pipeline was so strictly defined that it couldn’t handle edge cases, leading to a poor user experience. The key is to design stages that are robust enough to handle unexpected inputs, or to include a “fallback” stage that gracefully degrades functionality.
+
+## Getting Started
+
+If you’re looking to implement an agent pipeline, I’d recommend starting small. Identify a single use case—perhaps a simple data retrieval and formatting task—and build a three-stage pipeline: fetch, process, output. Use simple functions or a lightweight framework to connect the stages.
+
+As you gain confidence, experiment with adding stages for validation, error handling, or conditional logic. Pay attention to the state passed between stages; keeping it minimal and well-structured will save headaches down the line.
+
+Remember, the goal of a pipeline isn’t just to chain tasks together—it’s to create a system that’s maintainable, debuggable, and adaptable. With careful design, an agent pipeline can transform a fragile, hard-coded assistant into a robust tool that handles a wide range of queries with minimal intervention.
