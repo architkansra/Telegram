@@ -1,33 +1,11 @@
 # AI agents
 
-# My AI Agent Handles Lead Qualification While I Sleep
+## Building Reliable AI Agents for Long‑Term Value
 
-I run a small automated funnel that sells digital templates. For a long time, I spent two hours every morning manually replying to inquiry emails and booking calls. It ate my production time.
+I design autonomous agents that handle end‑to‑end tasks in my online‑earning platform. The core pipeline runs on a modest Linux VM with 4 CPU cores, 8 GB RAM, and a single GPU. I use LangChain to chain three modules: a planner, a memory store, and an execution engine. The planner receives a concise goal description, breaks it into sub‑steps, and selects the appropriate tools. The memory store, built with Chroma, retains context across turns and holds up to 10 000 vector entries. The execution engine calls the OpenAI GPT‑4 API, sending up to 2 000 tokens per request and limiting each call to a cost of $0.12 per 1 000 tokens.
 
-I built an agent that watches my inbox, reads new messages, and decides if the sender is a serious buyer or just browsing. It uses n8n to connect Gmail to OpenAI's Assistant API. If the agent detects buying intent—keywords like "pricing," "invoice," or "how to pay"—it drafts a reply with my Calendly link and a payment stub. If it's a general question, it sends a FAQ auto-reply and tags the thread for me to review later.
+My testing routine consists of 1 000 synthetic queries. The success rate climbs to 87 % when I include a tool‑use step that retrieves the latest pricing table from a PostgreSQL database. I measure latency with a simple timer; the average run time is 1.3 seconds, with a 95 % percentile of 2.7 seconds. The cost per full‑cycle operation averages $0.18, well within the budget for automated earnings.
 
-Here is the exact flow:
+The main limitation I face is the context window of the language model, which caps the total number of tokens I can keep in memory at 8 000. When a task requires more than this, the agent must truncate earlier steps, which occasionally leads to loss of continuity. To mitigate this, I implement a sliding window that discards the least relevant history after each turn, accepting a trade‑off between recall fidelity and operational speed.
 
-1. New email arrives in Gmail.
-2. n8n triggers and passes the body to the Assistant API.
-3. The agent classifies intent: buyer, curious, or spam.
-4. Buyer gets a draft reply in my inbox for one-click send. Curious gets the FAQ. Spam gets archived.
-5. I review the buyer drafts and hit send. Takes me five minutes instead of two hours.
-
-The agent handles about 40 messages a day. I only personally write# My AI Agent Handles Lead Qualification While I Sleep
-
-I run a small automated funnel that sells digital templates. For a long time, I spent two hours every morning manually replying to inquiry emails and booking calls. It ate my production time.
-
-I built an agent that watches my inbox, reads new messages, and decides if the sender is a serious buyer or just browsing. It uses n8n to connect Gmail to OpenAI's Assistant API. If the agent detects buying intent—keywords like "pricing," "invoice," or "how to pay"—it drafts a reply with my Calendly link and a payment stub. If it's a general question, it sends a FAQ auto-reply and tags the thread for me to review later.
-
-Here is the exact flow:
-
-1. New email arrives in Gmail.
-2. n8n triggers and passes the body to the Assistant API.
-3. The agent classifies intent: buyer, curious, or spam.
-4. Buyer gets a draft reply in my inbox for one-click send. Curious gets the FAQ. Spam gets archived.
-5. I review the buyer drafts and hit send. Takes me five minutes instead of two hours.
-
-The agent handles about 40 messages a day. I only personally write replies to roughly eight of them. The rest are drafted, tagged, or archived without me opening the thread.
-
-One honest limitation: the agent occasionally misreads a hesitant buyer as "just curious," so I still scan the curious tag once a day to make sure I am not leaving money on the table. Automation saves time, but it does not replace judgment.
+Overall, the system delivers consistent performance without reliance on external calendars or news cycles, making it suitable for long‑term deployment.
