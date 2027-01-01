@@ -1,15 +1,18 @@
 # Earning online
 
-# The Automated System I Use to Earn Online
+# How I Run a Small Automated Online Earning System
 
-I run a small automated system that sells a $47 digital template without me touching the checkout page. Here is the exact setup.
+I started with a $19/year landing page, a free email account, and one digital product priced at $27. My system does three things: captures email addresses, sends a five-email welcome sequence, and pitches the product. I drive traffic with one long-form article per week posted to three platforms. That is it.
 
-Step 1: I created one digital product—a Notion dashboard for freelancers—and listed it on Gumroad for $47. Gumroad handles file delivery and tax collection automatically.
+Here is the exact setup:
 
-Step 2: I connected Gumroad to ConvertKit using Zapier. When someone buys, they enter a seven-email sequence that teaches them how to use the template and suggests two related products priced at $29 each.
+1. **Landing page:** Carrd or ConvertKit landing pages. One headline, one bullet list of what the product solves, one button.
+2. **Email automation:** ConvertKit free tier up to 1,000 subscribers, then $25/month. Five emails spaced two days apart. The last email contains the sales link.
+3. **Product:** A PDF guide I wrote in one weekend, delivered via Gumroad (10% transaction fee).
+4. **Traffic:** One article per week, reposted to three sites with the same link in the bio.
 
-Step 3: I publish one long-form article per week on my own website. Every article links to the product page. I do not run paid ads.
+Numbers from my last full month: 412 visitors, 38 email sign-ups (9.2% conversion), 4 sales at $27 each. That is $108 revenue. After tool costs ($25 email plus $3 hosting), I kept $80.
 
-On average, this system converts about 2 percent of article visitors into buyers, moving between 8 and 14 units monthly. The math is simple: traffic flows to the article, the article links to Gumroad, and the email sequence handles follow-up sales.
+It is not passive income. It is maintenance income. I spend about four hours a week writing and checking links.
 
-The honest trade-off is that nothing here is truly passive. I still write the weekly article, and if I stop publishing, traffic and sales flatten within weeks. Automation handles delivery and follow-up, but it does not replace the need for consistent content.
+The honest trade-off: automation means I am not talking to customers. If someone has a question about the product, they get an FAQ link, not me. I lose some trust and a few sales because of that.
