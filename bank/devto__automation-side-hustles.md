@@ -1,45 +1,56 @@
 # Automation side hustles
 
-# Automating Your Side Hustle Income
+# Automating Your Side Income: Practical Side Hustles for Developers
 
-I have built several automation side hustles that generate steady extra cash without daily hands‑on work. The common thread is identifying a repetitive, low‑value task, wiring it to a simple script, and letting the system run on a schedule. Below is the exact workflow I followed, the tools I used, the numbers I tracked, and the one trade‑off I had to accept.
+I have explored several automation side hustles that can generate steady supplemental revenue without requiring a full‑time commitment. Each idea is built around a concrete workflow, specific tools, and measurable numbers that you can replicate.
 
-## Choose a concrete, repeatable task  
+## 1. Niche API Service
 
-The first step was to find a process that occurs regularly and consumes time. In my case, I noticed that a small e‑commerce store sent me daily order confirmations via email. Manually copying the order number, product SKU, and quantity into a tracking spreadsheet took about 15 minutes each day. That added up to roughly 1.5 hours per week, a perfect candidate for automation.
+**Problem** – Small teams often need a simple API to connect two services (e.g., converting CSV files to JSON).  
+**My approach** – I built a lightweight FastAPI endpoint that accepts a file upload and returns the transformed data.  
 
-## Set up the data pipeline  
+**Steps**  
+1. Scaffold the API with `fastapi` and `uvicorn`.  
+2. Containerize the app with Docker.  
+3. Deploy to a managed platform such as Render or Railway (free tier is sufficient for low traffic).  
+4. Set a price of $5 per 1,000 requests.  
+5. Promote the service in relevant subreddits and on Twitter using a short demo video.
 
-1. **Email parsing** – I used Python’s `email` library to fetch new messages from a dedicated Gmail label.  
-2. **Data extraction** – A short script with `re` (regular expressions) pulled the order number, SKU, and quantity from the email body.  
-3. **Sheet update** – The `gspread` library opened the Google Sheet via a service‑account token, and `append_row` added a new line for each order.
+**Numbers** – With an average of 200 requests per day, monthly revenue reaches roughly $30. Scaling to 2,000 requests per day yields $300 per month.
 
-The script ran in about 5 seconds per batch of emails, so the time saved per week was close to 1 hour.
+**Limitation** – The free tier of the hosting platform caps monthly request limits; exceeding the cap forces an upgrade, which reduces profit margin.
 
-## Schedule and run the automation  
+## 2. Price‑Monitoring Scraper
 
-I deployed the script on a low‑cost DigitalOcean droplet (1 vCPU, 1 GB RAM) and set up a `cron` job to execute it every 10 minutes. The droplet cost $5 per month, which was well within the profit margin.
+**Problem** – E‑commerce sellers need real‑time price data to adjust their listings.  
+**My approach** – I created a Python scraper using Scrapy that pulls competitor prices from a list of product pages and stores them in a PostgreSQL database.
 
-## Collect payment and track earnings  
+**Steps**  
+1. Write the spider with Scrapy, targeting a specific e‑commerce site’s product URLs.  
+2. Schedule the spider to run every 6 hours via a GitHub Actions workflow that triggers a remote server.  
+3. Expose a simple JSON endpoint with Flask for easy consumption.  
+4. Offer a subscription at $15 per month per user.  
 
-Each order triggered an automatic invoice via Stripe. I configured the script to include a payment link in the confirmation email, and Stripe’s webhook updated a separate “Revenue” sheet when a payment succeeded. Over a 4‑week period, the side hustle generated $210 in net profit after deducting the $5 droplet fee and a $10 Stripe processing fee.
+**Numbers** – Securing 50 paying users results in $750 monthly revenue. The cost of the remote server (a $5‑per‑month VPS) leaves a net profit of about $745.
 
-## One honest limitation  
+**Limitation** – Some sites block automated access, requiring rotating proxies or user‑agent changes, which adds complexity and may increase operating costs.
 
-The biggest trade‑off is maintenance. The Gmail API and the Stripe webhook change occasionally, and when they do the parsing logic breaks. I spend about 2–3 hours each month testing the script and updating selectors. While the automation is largely hands‑free, you must allocate time for periodic fixes, otherwise the hustle can stop producing income.
+## 3. No‑Code Automation Templates
 
-## Scale or diversify  
+**Problem** – Small businesses lack the technical skill to set up automated workflows between SaaS tools.  
+**My approach** – I design reusable “zaps” in Make (formerly Integromat) that connect Google Sheets, Mailchimp, and Slack.
 
-Once the first pipeline was stable, I duplicated the approach for other data sources:  
+**Steps**  
+1. Master the visual builder in Make; create three template zaps (e.g., new lead → add to Sheet → send welcome email).  
+2. Package each template as a shareable link.  
+3. List the templates on a public marketplace (e.g., Gumroad) with a price of $200 per custom setup.  
+4. Deliver the configuration via a short video walkthrough.
 
-- **Social media leads** – a Make (formerly Integromat) scenario that scrapes new Facebook leads, stores them in Airtable, and sends a welcome email via Mailgun.  
-- **Subscription renewals** – a Google Apps Script that checks a Stripe subscription status daily and updates a CRM record.
+**Numbers** – Completing two custom setups per month yields $400. Since the creation time is roughly 5 hours per set, the effective hourly rate is about $80.
 
-Each new automation required an initial investment of roughly 4–6 hours of development time, but the ongoing cost remained low (mostly the $5 droplet fee). After three months, the combined monthly profit across all side hustles reached $620, with less than 5 hours of weekly maintenance.
+**Limitation** – The market for no‑code templates is niche; extensive marketing is required to reach a steady flow of clients, and the income can be irregular.
 
-## Key takeaways  
+## 4. Automated Content Generation for Blogs
 
-- Identify a task that takes at least 30 minutes per week; the time saved must outweigh the setup effort.  
-- Use lightweight, free tools (Python, Google Sheets API, Gmail label) for the core logic, and host on a modest VPS to keep costs down.  
-- Automate payment collection via Stripe or PayPal to turn each completed task into revenue automatically.  
-- Expect periodic maintenance
+**Problem** – Blog owners need regular posts but lack time to write them.  
+**My approach** – I built a Python script that uses the OpenAI API to generate
