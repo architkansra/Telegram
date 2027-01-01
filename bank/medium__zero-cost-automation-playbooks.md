@@ -1,54 +1,47 @@
 # Zero-cost automation playbooks
 
-# The Zero-Dollar Automation Stack I Use to Run a One-Person Online Business
+# Three Zero-Cost Automation Playbooks I Built and Still Use
 
-I started my first automated income stream with a $0 budget and a laptop that overheated if I opened more than three browser tabs. I had no ad spend, no developer, and no existing audience. What I had was time and a willingness to connect free tools with duct tape and logic.
+The first automation I built moved form submissions into a spreadsheet and sent me a text message. It cost nothing, took about twenty minutes to set up, and still runs without me touching it. Since then, I have added two more playbooks to the same stack. Together they handle lead capture, content distribution, and invoice follow-up across my side projects. None of them require a paid subscription.
 
-That constraint became the playbook. If you cannot pay for software, you pay with precision. Here is the exact system I built and still use, broken into three repeatable playbooks.
+Here are the exact playbooks, the tools I use, and the numbers behind them.
 
-## Playbook 1: The Free Lead Capture and Nurture Loop
+## Playbook 1: Form Submission to Spreadsheet and Instant Alert
 
-**Goal:** Collect email addresses and send a welcome sequence without paying for a landing page builder or email marketing platform.
+This is the foundation. When someone fills out a contact form on one of my sites, their details land in a Google Sheet and I get an immediate alert on my phone. No manual copying, no checking the inbox to see if a lead came in.
 
-**Tools:** Carrd (free tier), Google Sheets, MailerLite (free tier up to 1,000 subscribers), Make.com (free tier)
+**Tools:** Google Forms, Google Sheets, Google Apps Script
 
-**The flow:**
-1. Build a single-page site on Carrd with one email input field and a button.
-2. Connect the form to a Google Sheet using Make.com. Every submission creates a new row with a timestamp and email address.
-3. Use Make to watch that sheet. When a new row appears, add the email to a MailerLite audience and trigger a five-email welcome sequence spaced two days apart.
-4. The final email in the sequence links to a low-cost digital offer or a Calendly booking link.
+**Steps:**
+1. Create a Google Form with the fields you need (name, email, message, etc.).
+2. Click the Responses tab and link the form to a new Google Sheet.
+3. In the sheet, open Extensions > Apps Script.
+4. Paste a simple trigger script that fires `onFormSubmit`. The script grabs the form values, appends them to the sheet (they usually appear automatically, but the script lets you format or clean the data), and uses `MailApp.sendEmail` or `SmsApp` to push a notification to your email or SMS gateway.
+5. Save the project, authorize it, and set the trigger to run on form submit.
 
-**Concrete numbers:** I run this on roughly 100 new subscribers per month. The entire stack costs $0 until I cross the free-tier limits. Setup took one afternoon. Maintenance is under ten minutes per week.
+**Numbers from my setup:** I process roughly 150 to 200 submissions per month across two forms. Setup time was under thirty minutes. Monthly cost: zero. Time saved: about five hours a month that I used to spend copying data and checking for new leads.
 
-## Playbook 2: The Content Queue That Posts Itself
+## Playbook 2: RSS Feed to Social Queue
 
-**Goal:** Publish content across social platforms daily without logging in every morning.
+I run a small blog and a newsletter. Instead of manually copying new posts to social accounts, I built a pipeline that watches an RSS feed and queues the updates for distribution.
 
-**Tools:** Google Sheets, Make.com, Gumroad (for the offer link), Twitter and LinkedIn free APIs
+**Tools:** n8n (self-hosted on a Raspberry Pi or an old laptop), RSS node, HTTP Request node, free social webhooks or email digest
 
-**The flow:**
-1. Create a Google Sheet with columns: Date, Platform, Status, Copy, Link.
-2. Write ten posts in one sitting. Set Status to "Draft."
-3. Build a Make scenario that runs once per day. It looks for rows where Status is "Ready" and the date matches today.
-4. When it finds a match, it posts the copy and link to the selected platform and updates the Status to "Posted."
-5. If the post fails, Make sends me a Telegram message so I can fix it manually.
+**Steps:**
+1. Install n8n using Docker on hardware you already own. If the machine is already running for other purposes, the marginal cost is effectively zero.
+2. Add an RSS Read node and point it at your blog’s feed URL.
+3. Set the poll interval—mine checks once every six hours.
+4. Connect an HTTP Request node that posts the title, excerpt, and link to a webhook. I use a free webhook URL from a messaging platform or send the payload to an email address that feeds into a social scheduler’s free inbox channel.
+5. Add an IF node so the workflow only fires on new items, using a static n8n workflow variable to store the last processed item link.
 
-**Concrete numbers:** I queue ten posts on Monday. The automation handles distribution for the next ten days. I spend fifteen minutes reviewing the Telegram alerts, and the rest of the week runs without me touching the apps.
+**Numbers from my setup:** The pipeline monitors three feeds. It has pushed roughly 120 pieces of content over the last year without a single manual repost. Monthly cost: zero (beyond electricity I was already paying for). Time saved: roughly twenty minutes per post, which adds up to about forty hours a year.
 
-## Playbook 3: Digital Product Delivery Without a Storefront
+## Playbook 3: Unpaid Invoice Follow-Up Sequence
 
-**Goal:** Sell a PDF, template, or guide and deliver it automatically without building a checkout page.
+When a client hasn’t paid by the due date, I used to send reminder emails by hand. Now a spreadsheet triggers a gentle sequence automatically.
 
-**Tools:** Gumroad (free to start, percentage taken only on sales), Make.com, Gmail
+**Tools:** Google Sheets, Google Apps Script, Gmail
 
-**The flow:**
-1. Upload the digital file to Gumroad as a product. Set the price to whatever you want, including $0 if you are using it as a lead magnet.
-2. Connect Gumroad to Make using the webhook trigger. When a purchase completes, Make receives the buyer’s email and product ID.
-3. Make sends the file from Google Drive or Gumroad’s delivery link via Gmail.
-4. Make also adds the buyer to a separate MailerLite list labeled "Customers" so they do not receive the general welcome sequence.
-
-**Concrete numbers:** I have delivered over 200 digital units through this flow. The only cost is Gumroad’s transaction fee when money actually changes hands. If no one buys, the system costs nothing.
-
-## The Honest Limitation
-
-Free tiers have ceilings. Make.com limits operations per month. MailerLite caps subscribers. Gumroad takes a cut of every sale.
+**Steps:**
+1. Create a sheet with columns: Client Name, Invoice Number, Amount Due, Due Date, Status, Reminder Count, Last Contacted.
+2. Write an Apps Script function that reads the sheet, compares today’s date against the Due Date column, and flags anything overdue
