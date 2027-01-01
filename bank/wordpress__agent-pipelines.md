@@ -1,77 +1,69 @@
 # Agent pipelines
 
-# Building Agent Pipelines That Actually Work in Production
+# Agent Pipelines: My Setup for Automated Online Earnings
 
-I've spent the last two years wiring up agent pipelines for everything from customer support triage to code review automation. Most tutorials show you a clean diagram with three boxes and arrows. Reality looks more like a plate of spaghetti where the sauce is error handling.
+I stopped manually chasing leads and built an agent pipeline instead. It is a chain of autonomous agents where the output of one becomes the input of the next, handling a repeatable business process without me touching it after the initial setup.
 
-Here's what I've learned the hard way.
+Here is exactly how I built mine, what it earns, and where it breaks.
 
-## The Architecture That Survives Contact With Reality
+## What an Agent Pipeline Is
 
-My production pipeline runs on three distinct layers, each with its own failure domain:
+An agent pipeline is not a single chatbot. It is a sequence. Each agent has one job, one prompt, and one output format. Agent A qualifies a lead. Agent B researches that lead. Agent C writes the outreach. Agent D sends it. Agent E follows up if there is no reply.
 
-**Layer 1: Ingestion & Normalization**
-Every incoming request hits a FastAPI endpoint that validates against a Pydantic schema, assigns a correlation ID, and writes to a Redis stream. I use `redis-py` with connection pooling (max 20 connections) and a 5-second timeout. The schema enforces: `request_id`, `payload`, `priority` (1-5), `source_system`, and `callback_url`. Anything that fails validation gets logged to a dead-letter table in Postgres with the raw payload for manual replay.
+Because each agent is narrow, I can swap one out without rebuilding the whole system. Because they are chained, a web form submission on my site can turn into a paid client while I am asleep.
 
-**Layer 2: Agent Orchestration**
-This is where the actual work happens. I run a pool of 8 worker processes using `multiprocessing` (not threading—GIL kills CPU-bound agent work). Each worker pulls from the Redis stream with `XREADGROUP` using a consumer group named after the pipeline version. This gives me exactly-once processing semantics without Kafka's operational overhead.
+## My Stack
 
-Each agent is a class with a single `execute(context: AgentContext) -> AgentResult` method. The context carries the normalized payload, the correlation ID, and a `shared_state` dict that persists across agents in the same pipeline run. I serialize shared_state as JSON in Redis with a TTL of 4 hours—long enough for human-in-the-loop steps, short enough to not leak memory.
+I run this on a combination of no-code orchestration and lightweight scripting:
 
-**Layer 3: Output & Callback**
-Results get written to a results table (Postgres, partitioned by date) and a callback fires to the `callback_url` with a signed JWT containing the result payload. The signature uses RS256 with a rotating key pair stored in AWS Secrets Manager. Retry logic: exponential backoff starting at 2 seconds, max 5 attempts, then alert via PagerDuty.
+- **Trigger:** Typeform or WPForms submission captured by Make.com
+- **Agent logic:** Python scripts calling an LLM API (structured JSON output)
+- **Research:** Serper.dev or similar search API for company and contact data
+- **CRM/airtable:** Airtable base with stages: New, Qualified, Contacted, Replied, Closed
+- **Email:** SendGrid API via Make.com
+- **Payments:** Stripe payment links generated automatically when a deal reaches the Closed stage
 
-## Concrete Tool Choices & Why
+Total monthly tool cost runs roughly $90 to $140 depending on API usage volume.
 
-| Component | Tool | Why Not The Alternative |
-|-----------|------|------------------------|
-| Stream | Redis Streams | Kafka: operational burden. RabbitMQ: no consumer groups with exactly-once. |
-| Workers | Python multiprocessing | Celery: adds broker dependency, harder to debug. Ray: overkill for <50 concurrent pipelines. |
-| State | Redis + Postgres | Pure Redis: no durability for audit. Pure Postgres: too slow for high-throughput intermediate state. |
-| Observability | OpenTelemetry + Jaeger | Datadog: cost at scale. Custom logging: invisible during incidents. |
+## The Pipeline Steps
 
-## A Pipeline That Failed (And How I Fixed It)
+### Step 1: Intake and Qualification
+A visitor fills out a form on my site describing their project, budget, and timeline. That data hits Make.com, which sends it to Agent 1.
 
-Last quarter I built a pipeline for automated PR reviews. Three agents: `static_analysis`, `security_scan`, `style_check`. Each called an external API (SonarQube, Semgrep, custom linter).
+Agent 1 is a simple LLM prompt:
+- Input: form fields
+- Task: score the lead from 1 to 10 on fit, estimate project value, and flag missing info
+- Output: JSON with `score`, `estimated_value`, `missing_fields`, `reason`
 
-The problem: `security_scan` took 45-120 seconds. The other two took 3-8 seconds. My worker pool sat blocked on the slow agent, throughput collapsed to 2 PRs/minute.
+If score is below 6, the lead gets an automated polite decline. If 6 or above, it moves to Agent 2.
 
-**Fix:** I split the pipeline into two stages. Stage 1 runs `static_analysis` and `style_check` in parallel (they're fast and independent). Stage 2 runs `security_scan` as a separate pipeline triggered by a Redis key expiration event—when stage 1 completes, it writes a key `security_scan:{pr_id}` with TTL 30 seconds. A dedicated consumer group picks these up. Throughput jumped to 18 PRs/minute.
+### Step 2: Research
+Agent 2 takes the lead’s company name and website. It queries a search API, scrapes the homepage and About page, and pulls:
+- Industry
+- Approximate company size
+- Recent blog post or product launch
+- Best contact email pattern
 
-The trade-off: added complexity. Now I have two pipelines to monitor, two sets of dead-letter queues, and a race condition where stage 1 might complete but the TTL key expires before the stage 2 consumer picks it up. I mitigate this with a reconciliation cron that runs every 5 minutes and re-queues orphaned PRs. It's ugly but it works.
+It writes a one-paragraph brief and saves it to the Airtable record.
 
-## The One Limitation I Haven't Solved
+### Step 3: Outreach Drafting
+Agent 3 receives the qualified lead plus the research brief. It drafts a short, plain-text email:
+- Subject line under 50 characters
+- One sentence referencing the research
+- One sentence about what I do
+- One low-friction call to action (a Calendly link or a reply request)
 
-**Shared state across pipeline restarts is brittle.**
+It saves the draft to Airtable but does not send it yet.
 
-If a worker dies mid-pipeline (OOM, segfault, host maintenance), the correlation ID and shared_state sit in Redis. On restart, a new worker picks up the stream message but the `shared_state` might be stale—another worker could have partially processed the same request before the first one died. I use optimistic locking with a `version` field in shared_state, but it only catches conflicts at write time. True distributed transactions would require a saga pattern with compensating actions, and that's a whole other layer of complexity I haven't justified yet.
+### Step 4: Human Gate and Send
+I review the draft once a day. This takes about ten minutes. If it looks right, I flip a checkbox in Airtable. Make.com sees the checkbox, triggers Agent 4, and the email sends via SendGrid.
 
-For now: I accept occasional duplicate work (idempotent agents help) and manual cleanup of the reconciliation queue. It happens maybe twice a month.
+I keep the human gate because I have had agents hallucinate details or sound too aggressive. The gate costs me ten minutes daily but prevents reputation damage.
 
-## Starter Template
+### Step 5: Follow-Up
+Agent 5 checks Airtable every morning for records in the Contacted stage with no reply after four days. It sends a one-line follow-up referencing the original email. After two follow-ups with no response, the lead moves to a nurture list.
 
-If you're building your first pipeline, copy this structure:
+## Numbers I Actually See
 
-```
-pipeline/
-├── __init__.py
-├── config.py          # Pydantic Settings, all env-driven
-├── models.py          # Request, AgentContext, AgentResult, SharedState
-├── stream.py          # Redis stream client, consumer group helpers
-├── agents/
-│   ├── __init__.py
-│   ├── base.py        # Abstract Agent class with execute()
-│   ├── static_analysis.py
-│   └── ...
-├── orchestrator.py    # Worker loop, error handling, metrics
-├── callbacks.py       # JWT signing, retry logic, dead-letter
-└── reconciliation.py  # Cron job for orphaned work
-```
-
-Run workers with: `python -m pipeline.orchestrator --concurrency 8 --pipeline-version v3`
-
-Monitor: `redis-cli XINFO GROUPS pipeline:v3` shows lag per consumer. Alert if lag > 100 for 5 minutes.
-
----
-
-This isn't the cleanest architecture. It's the one that pages me at 2 AM the least.
+- **Agents in chain:** 5
+- **Leads processed
