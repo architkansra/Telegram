@@ -1,31 +1,43 @@
 # Passive income systems
 
-# How I Built Three Passive Income Systems That Run Without Me
+# How I Run Three Passive Income Systems Without a Full-Time Job
 
-I spent eighteen months building automated income streams before the first one covered my monthly rent. The systems I use now are not complicated, but they required specific setup work upfront. Here is how I structured them, what tools I use, and what the numbers actually look like.
+I remember the first time I woke up to money I had not actively earned that day. It was a $12 deposit from a spreadsheet template I had listed on a marketplace. I had built the template in a single afternoon, written a 300-word description, and set up automatic delivery. The deposit arrived while I was asleep. That moment changed how I view work.
 
-## System 1: Digital Templates Sold Through an Automated Storefront
+Since then, I have built three systems that generate income with minimal weekly oversight. None of them require a large audience, venture capital, or technical expertise beyond basic computer literacy.
 
-I sell spreadsheet templates and checklist packs for freelancers. Each product costs $27. I host them on Gumroad and deliver them automatically after purchase. I drive traffic with a simple landing page and a lead magnet—a free budgeting template—that captures email addresses into ConvertKit.
+## System 1: Digital Templates on Marketplaces
 
-The math works like this: for every 1,000 visitors to the landing page, about 60 people join the email list (a 6% opt-in rate). Of those subscribers, roughly 2% buy a template within the first 30 days. That means 1,000 visitors generate about $324 in revenue. I do not touch the delivery process. Gumroad handles payment, file delivery, and tax collection.
+I create Notion templates, Excel budgeting sheets, and Canva social media kits. I list them on Gumroad and Etsy. Each product takes between four and eight hours to build. I price most items between $12 and $28. Once a product is live, the marketplace handles payment processing and file delivery.
 
-## System 2: A Niche Content Site With Ads and Affiliate Links
+My workflow for a new template:
 
-I run a content site about home coffee equipment. I publish informational articles and product comparisons, then monetize with display ads and affiliate links to retailers. I write the articles once, optimize them for search, and let them earn over time.
+1. Pick one specific problem, such as freelance expense tracking or content calendar planning.
+2. Build the tool in Notion or Excel using only native features.
+3. Record a two-minute Loom video showing exactly how to use it.
+4. Write a description that leads with the outcome, not the features.
+5. Upload the file and set up an automated email sequence for new buyers.
 
-For this site, I use WordPress for publishing, Ahrefs for keyword research, and an ad network that pays based on impressions. My average revenue per thousand visitors sits between $15 and $25. When an article ranks on the first page for a term like "best pour-over kettle," it can bring in a few hundred visitors per month with no additional work from me. Affiliate commissions add another 3% to 7% on qualifying sales.
+The strongest performers bring in $200 to $600 per month with almost no maintenance. The weakest ones earn nothing for months. I treat each listing as a small experiment and delete anything that has not sold in 90 days.
 
-## System 3: An Evergreen Email Funnel for a Third-Party Course
+## System 2: Affiliate Links in Evergreen Guides
 
-I promote a $97 online course about freelance writing through a five-email automated sequence. When someone joins my list through a free writing checklist, they receive one email per day for five days. The sequence explains the problem, shares a case study, handles common objections, and makes a direct offer. I built this sequence in ConvertKit, and it runs automatically.
+I write detailed how-to guides on topics I already use, such as project management software and email marketing platforms. I publish them on a simple WordPress site and include affiliate links to the tools I recommend.
 
-My conversion rate on this funnel is about 4%. For every 100 new subscribers, four people buy the course, generating $388. I earn a 30% affiliate commission, so those 100 subscribers are worth roughly $116 to me before I send a single broadcast email.
+The key is writing for search intent that does not expire. A guide titled "How to Set Up a Client Onboarding Workflow" remains useful regardless of the month or year. I update screenshots once a year if the interface changes, but the core steps stay the same.
+
+A single guide that ranks for a specific long-tail phrase can generate $50 to $300 per month in affiliate commissions. I do not write product reviews; I write tutorials where the tool is a necessary step in the process.
+
+## System 3: Licensed Photography on Stock Sites
+
+I upload photos to Adobe Stock and Shutterstock. I shoot with a used mirrorless camera and a 50mm lens. My best-selling images are plain: home office setups, hands typing on laptops, and anonymous city street scenes with copy space for text overlays.
+
+I edit in Lightroom, export at the required resolution, and add 10 to 15 keywords per image. I do not chase trends. I upload batches of 20 to 30 images every few months.
+
+Individual photo sales range from $0.25 to $10, with extended licenses occasionally reaching $50. The portfolio now produces $150 to $400 per month. The income is entirely dependent on the platforms' search algorithms, which I cannot control.
 
 ## The Honest Limitation
 
-None of these systems are truly passive at the start. Building the templates, writing the articles, and setting up the email sequences took hundreds of hours before I saw meaningful income. They also require maintenance: links break, ad networks change their requirements, and digital products need occasional updates. If you stop maintaining them, revenue declines. The automation removes daily labor, but it does not remove ownership responsibility.
+These systems are not truly passive at the start. The first 100 hours of setup typically produce less than $50 in total revenue. I treat the early phase as unpaid product development. There is also no guaranteed floor; a platform can change its commission structure or search ranking at any time, and a product that sold well last year can stop selling without warning.
 
-## How to Start Without Overcomplicating It
-
-Pick one system. Build a single digital product or write five search-optimized articles. Connect it to an email list so you own the audience. Measure the conversion rate, then reinvest the first earnings into traffic or better tools. Add a second system only after the first one runs without your daily attention.
+If you want to begin, pick one system and build a single product this weekend. Do not launch a store, design a logo, or incorporate a business. List one template, write
