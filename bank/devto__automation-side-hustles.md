@@ -1,48 +1,52 @@
 # Automation side hustles
 
-# I Sell Boring Automations as a Side Hustle
+# How I Run Automation Side Hustles Without Quitting My Day Job
 
-The first automation I sold was a bridge between Typeform and Google Sheets that routed new inquiry submissions to a Slack channel and tagged them by priority. The client paid $450 for the setup and $120 per month for maintenance. It took me about eight hours to build and test. I have repeated that pattern with three other clients since then, and the work has become my primary side income.
+I charge between $150 and $400 per automation build. Most take under ten hours. My first client paid me $200 to copy Google Form responses into a spreadsheet and send a confirmation email. I built it with Google Apps Script in an afternoon. Three years later I still have two clients on monthly maintenance plans, and I do this work entirely on weekends and evenings.
 
-I do not build flashy bots or promise passive income while I sleep. I sell boring, repetitive process fixes. A law firm needed intake forms to populate a case-management spreadsheet. A boutique agency wanted invoice data pulled from emailed PDFs and logged in Airtable. A consultant asked for a weekly report that merged Stripe revenue with Google Ads spend. The tasks are unglamorous, which means there is less competition and clients understand the value immediately.
+Here is how the side hustle actually works, what I charge, and where it breaks down.
 
-## The tools I actually use
+## What I build
 
-I keep the stack small so I do not spend my free time learning new platforms.
+I do not build AI agents or complex machine learning pipelines. I build boring, repeatable movers of data. The jobs that pay are usually one of these:
 
-- **Make.com** for visual workflow automation. It handles multi-step logic better than Zapier for complex scenarios, and the operations pricing scales predictably.
-- **Zapier** for simple one-to-one connections when a client already has it and does not want to learn a new tool.
-- **Airtable** as a lightweight database when the client needs a usable interface, not just a spreadsheet.
-- **Google Sheets** for clients who want to see and edit raw data themselves.
-- **Python with BeautifulSoup and Selenium** for scraping public directories or pulling data from sites without APIs. I only use this when no prebuilt connector exists.
-- **Gmail and Slack** for notifications and triggers.
+- New website form submissions added to a CRM and Slack channel
+- Shopify orders synced to Airtable with a shipping label generated
+- Invoices created from a spreadsheet and emailed as PDFs
+- Leads scraped from a directory and cleaned into a Google Sheet
+- Calendar bookings added to a project board with a welcome sequence
 
-Monthly tool costs stay under $60 across all client accounts because most run on free or starter tiers until volume justifies an upgrade.
+The common thread is that a human is currently copying and pasting between two tools, and they are tired of it.
 
-## A real workflow example
+## My stack
 
-Here is a client onboarding automation I built for a design studio:
+I keep the toolbox small so I do not spend weekends learning new software.
 
-1. A potential client fills out a Typeform.
-2. Make watches for new submissions.
-3. If the budget field is above $5,000, the lead is added to an Airtable base labeled "High Priority" and a message posts to the owner's Slack.
-4. If the budget is below $5,000, the lead goes to a "Nurture" view and receives an automated email with a pricing guide.
-5. Once a week, Make pulls all new leads into a Google Sheet the studio uses for pipeline review.
+- **Make** (formerly Integromat) for visual workflows. It handles triggers, filters, and error routes better than Zapier for multi-step logic.
+- **Airtable** as a lightweight database when the client does not have one.
+- **Google Apps Script** for anything inside Google Workspace. It is free and runs on Google's servers.
+- **Python with Playwright** for sites that have no API and require clicking through pages.
+- **Stripe** for collecting build fees and maintenance payments.
+- **Loom** for recording walkthroughs so clients can see how the automation works without a live call.
 
-The studio owner told me this saved them about five hours per week of manual copying and follow-up. I charged $600 for the build and $100 per month to monitor the workflow and fix breaks.
+I avoid custom servers unless the client specifically asks for them. Serverless functions cost money to monitor, and I do not want to wake up to a crashed Node.js process at 11 p.m.
 
-## Pricing and quoting
+## Finding work
 
-I quote in two parts: a build fee and a monthly retainer.
+My first three clients came from Upwork. After that, referrals did the heavy lifting. I also post in niche business forums where owners complain about manual data entry. A landscaping company found me because I answered a thread about automatically turning Typeform entries into job sheets. I charged $350 for that build and $75 per month to keep it running.
 
-Build fees range from $300 to $1,200 depending on the number of apps, steps, and whether I need custom code. Retainers range from $75 to $200 per month. The retainer covers monitoring, minor edits, and fixing broken connections when an API changes.
+Direct outreach works best when I show a Loom video of a similar automation I already built. I do not cold email with a generic pitch. I say, "I noticed you manually enter event registrations into your mailing list. I built a version of that for a client last month. Here is a two-minute video of it running."
 
-I do not charge by the hour for the build because clients fixate on the clock. I price by the outcome: "This will save you six hours per week" is easier to sell than "This will take me ten hours."
+## Pricing and numbers
 
-## The honest trade-off
+I price by the project, not by the hour, because clients hate watching the clock while I debug an API connection.
 
-You become the on-call support. When a client changes a field name in their CRM or an API updates its authentication, the automation breaks and the client expects a fix quickly. A side hustle that is supposed to run in the evenings can turn into urgent Slack messages at 9 p.m. I mitigate this by setting clear support windows in the contract, but the responsibility never fully disappears.
+- **Simple build:** $250 to $500. One app to one app, under five steps.
+- **Medium build:** $600 to $1,200. Multiple conditions, error handling, or a spreadsheet/database in the middle.
+- **Maintenance:** $50 to $150 per month per client. Covers API changes, broken connections, and minor tweaks.
 
-## How to start
+My effective hourly rate lands around $60 to $100 once I include client communication and revisions. I require 50 percent upfront for builds over $300. The rest is due before I hand over access or documentation.
 
-Pick one manual task you or someone you know does weekly. Map every step
+## A typical project walkthrough
+
+A client sells digital templates through Shopify. They want every new order added to Airtable, tagged by product type, and notified in a Slack channel. They also want a PDF receipt emailed
