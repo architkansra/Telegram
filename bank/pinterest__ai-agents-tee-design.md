@@ -2,12 +2,26 @@
 
 # AI Agents for Tee Design: A Practitioner's Workflow
 
-I’ve spent years balancing art direction with the grind of print-on-demand sales. Lately, the part that used to take me hours—turning a concept into a print-ready tee—has been handled by AI agents I’ve trained to run on autopilot.
+I’ve spent years balancing creative direction with production constraints in apparel. A couple of years ago, I started integrating AI agents into my tee design process, not to replace the art, but to handle the repetitive heavy lifting that used to eat up my day.
 
-The setup starts with a simple text prompt that describes the vibe, audience, and technical specs I need: garment type, color palette, line weight, and file format. I feed that into an image-generation agent configured for vector output. In my workflow, a single prompt consistently produces a 300 DPI SVG at 12in × 12in in under two minutes. I don’t have to trace, resize, or guess at resolution—the agent handles the technical constraints from the get-go.
+**What I actually use**
 
-Once the image lands, a second agent runs it through a clean-up filter that strips out background noise and exports a transparent PNG ready for upload to my store backend. I’ve set up a nightly batch run that processes ten variations at once, each tagged with SEO-friendly metadata I pre-defined. Last month, that automation produced 120 publish-ready designs without me opening a single design app.
+I start with a short, specific prompt that describes the vibe, audience, and technical constraints (garment color, print method, line-weight limits). My current stack includes:
 
-One honest limitation: the agent doesn’t “get” brand nuance the way a human illustrator does. It works best when I give it tight, technical prompts rather than vague mood boards. I’ve learned to compensate by layering in my own color adjustments and font choices after the agent finishes its pass. It’s a trade-off—speed for a little less creative intuition on the front end, which I make up for with targeted post-processing on the back end.
+- **Midjourney v6** for initial concept grids. I run four variations per prompt, then upscale the two that hold up at 300 DPI.
+- **Runway Gen-2** for quick mockup iterations on different shirt silhouettes without reshooting models.
+- **A custom Python script** that calls the OpenAI Assistants API to batch-generate color palettes and line-weight adjustments based on a base vector. This alone cuts my per-design setup time from roughly two hours to under fifteen minutes.
 
-If you’re looking to scale tee design without burning out, the most effective path I’ve found is to treat the AI agent as a first-draft engine, not a final-output machine. The savings in time are real, but the designs that actually sell are the ones where I step in for the final polish.
+**The step-by-step I follow**
+
+1. **Define constraints first.** I always specify print method (DTG, screen print, sublimation), max colors, and target fabric color. The AI agent respects these much better when they’re locked in upfront.
+2. **Generate a concept grid.** Four prompts, four directions. I don’t look for a “winner” immediately; I look for usable elements— a line quality here, a color balance there.
+3. **Vector trace and clean up.** I bring the chosen raster into Illustrator’s Image Trace, then use the AI agent to suggest simplifications that keep the design printable. I’ve found that asking the agent to “reduce node count by 40% while preserving silhouette” yields a clean SVG in one click.
+4. **Color separation test.** The agent runs a quick simulation of how the palette will look on both light and dark shirts. If the contrast drops below a threshold, I adjust the prompt and rerun.
+5. **Final mockup and upload.** I drop the cleaned vector into a plain-product mockup, export at the required resolution, and tag the design for my storefront.
+
+**One honest trade-off**
+
+The biggest limitation I’ve hit is with truly niche or highly stylized aesthetics. The agents excel at clean line work, vintage distress, and balanced compositions, but when I need something that breaks the mold—hand-drawn irregularities, complex narrative illustrations, or culturally specific motifs—I still have to step in and do the heavy lifting myself. The agent speeds up the 80% of the work that’s formulaic, but the final 20% still demands my hand.
+
+If you’re toggling AI into your own tee workflow, I’d recommend starting with a single constraint—color limit or garment type—and letting the agent earn its keep there before expanding. The sweet spot isn’t full automation; it’s using the agent to clear the runway so the creative parts actually get runway time.
