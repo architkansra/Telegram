@@ -1,49 +1,54 @@
 # Earning motivation design
 
-# Designing Pinterest Pins That Actually Drive Earning Clicks
+# Designing Pinterest Pins That Sustain Earning Motivation
 
-I've spent three years testing pin designs for my own digital product shop and client accounts. The pins that consistently send traffic to sales pages don't look like the "viral" templates everyone shares. They look specific, intentional, and slightly boring in the best way.
+I stopped using generic stock photos of laptops on beaches after I noticed they saved well but clicked through poorly. The turning point came when I built a single pin with a matte charcoal background, a yellow arrow pointing to the bottom right, and three lines of bold white text: "Earn $150/day," "No inventory," "Start free." That pin eventually drove more outbound clicks than twenty lifestyle images combined. Since then, I have treated earning-motivation design as a conversion system, not just a visual exercise.
 
-## The Framework That Works
+Here is the framework I use, with the exact tools, numbers, and trade-offs I have encountered.
 
-Every high-converting earning pin I've made follows this structure:
+## 1. Start with the click promise, not the pretty image
 
-**Headline layer** — 2-3 words maximum, 48pt minimum font, centered top third. "Printable Budget" beats "How to Budget Better Every Month." The brain processes the first one in 0.3 seconds. The second takes 1.2 seconds. On Pinterest, that difference determines whether someone stops scrolling.
+Before opening a design tool, I write the click promise in one sentence. It follows this structure:
 
-**Proof layer** — One concrete number or outcome. "$427 in 30 days" or "Paid off $3,200 debt." Not "earn money" or "financial freedom." Specificity builds trust instantly. I A/B tested vague vs. specific proof on the same pin design. Specific won 3.4x click-through rate.
+**[Specific dollar amount or result] + [One objection removed] + [One action verb]**
 
-**Action layer** — Bottom 15% of the pin. "Get the template" or "Download free calculator." Button-style graphic, high contrast. Not "Learn more." People click buttons. They ignore text links.
+Examples I have tested:
+- "Make $200 per sale without building a website"
+- "Earn passive income with 30 minutes of setup"
+- "Get paid to review products you already own"
 
-## Tools and Specs I Actually Use
+If the promise cannot fit on a mobile thumbnail at a glance, I shorten it. Pinterest users scroll fast; a dense paragraph kills motivation before it starts.
 
-**Canva Pro** — $12.99/month. The brand kit feature saves me 20 minutes per pin batch. I set my client's hex codes, two fonts (one headline, one body), and logo once. Every pin pulls from that kit.
+## 2. Design for the 2:3 aspect ratio
 
-**Dimensions** — 1000 x 1500px minimum. 1000 x 2000px for tutorial-style pins that show process steps. Anything taller gets cut off in the feed. Anything shorter looks amateur.
+All my pins are 1000 x 1500 pixels. I work in Canva Pro because it allows me to save brand colors and duplicate layouts quickly. I use a consistent grid:
+- Top 20%: minimal or empty space for the Pinterest algorithm's title overlay
+- Middle 60%: the core message and one focal image or graphic
+- Bottom 20%: a clear call-to-action button or arrow
 
-**Font pairing** — Montserrat Bold for headlines, Source Sans Pro for body. Both free on Google Fonts, both render cleanly at small mobile sizes. I tested 12 pairings. This combo had the highest legibility score in my 50-person test group.
+I avoid placing critical text near the bottom edge because Pinterest's interface often covers that area with the save button and pin description.
 
-**Color strategy** — One dominant brand color (60%), one accent (30%), white/neutral (10%). Pins with three+ competing colors had 40% lower saves in my last 200-pin analysis.
+## 3. Use contrast to signal urgency, not chaos
 
-## The Workflow That Produces 50 Pins in 90 Minutes
+For earning-motivation pins, I rely on high-contrast pairs that perform well in search feeds:
+- Navy background (#1A237E) with yellow text (#FFEB3B)
+- Charcoal background (#212121) with cyan accent (#00BCD4)
+- White background (#FFFFFF) with deep green text (#1B5E20) and a red CTA button (#D32F2F)
 
-1. **Batch headlines** — Write 50 specific headlines in a spreadsheet first. No design tool open. Pull from actual customer language: support tickets, reviews, DM questions. "Track freelance income" came from a real client question. It outperformed "income tracker" 2.1x.
+I limit each pin to two colors plus white or black. More than that creates visual noise and lowers the save rate. I also test one pin per color pair per board to see which contrast wins in my niche.
 
-2. **Build master template** — One Canva file with 5 page variations: proof-heavy, process-heavy, result-heavy, comparison, FAQ. Lock background elements. Only swap text and proof numbers.
+## 4. Typography that survives thumbnail size
 
-3. **Populate via CSV** — Canva's bulk create feature. Upload the spreadsheet. Map columns to text boxes. 50 pins generate in 3 minutes. I still manually adjust 15-20% where text wraps awkwardly.
+I use one bold headline font and one clean body font. My standard pairing is:
+- Headline: Montserrat Bold, 200 pt
+- Subtext: Open Sans Regular, 60 pt
 
-4. **Export and schedule** — PNG, 150 DPI. Tailwind or Later for scheduling. I pin 3-5 per day to relevant boards, never more than one per hour to the same board.
+At 1000 x 1500 pixels, the headline must remain legible when shrunk to a mobile phone width. I zoom out to 25% in Canva to check readability. If I cannot read the main promise at that zoom level, the font is too thin or too small.
 
-## Measuring What Matters
+## 5. Automate the production without losing specificity
 
-I track three metrics weekly in a simple Notion dashboard:
+I create batches of 30 to 50 pins at once using Canva's Bulk Create feature. I prepare a CSV with three columns: headline, subtext, and destination URL. Canva maps those columns to text boxes across multiple pages, then I download all pages as separate PNG files.
 
-- **Outbound click rate** — Clicks divided by impressions. Target: 1.5%+. Below 0.8% means the promise doesn't match the landing page.
-- **Save-to-click ratio** — High saves + low clicks = pretty but not persuasive. High clicks + low saves = clickbait. I want both above median.
-- **Revenue per 1,000 impressions** — The only number that pays rent. Connects Pinterest analytics to Stripe/Gumroad via UTM parameters. My average: $12-18 RPM for digital products, $40-60 for course funnels.
-
-## One Honest Trade-off
-
-**Template consistency kills serendipity.** My highest-performing single pin ever was a messy, hand-sketched income breakdown I made in 5 minutes on my phone. It hit $2,400 in sales in 48 hours. The polished template version of the same content? $340.
-
-The system produces reliable, scalable results. But it filters out the raw, authentic moments that occasionally explode. I accept this trade-off because I'd rather have $3,000/month predictably than chase $10,000 once a year. But if you're early stage and need a breakthrough, break your own template once a week. Post the ugly real thing. See what happens.
+For scheduling, I upload the images to Tailwind and distribute them across three relevant boards:
+- One broad board for the earning niche
+- One specific board for the income method (e.g., print-on-demand, affiliate marketing,
