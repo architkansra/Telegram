@@ -1,50 +1,29 @@
 # Automation merch quote
 
-# How I Automated Quote Merch Designs and Cut Production Time by 80%
+# Automation Merch Quote
 
-I used to spend three hours per quote design. Now it takes twelve minutes.
+I design automation merch quotes for an online‑earning platform that uses Pinterest pins to drive traffic. My workflow is built around three tools: Canva Pro for graphics, Zapier for automation, and a Google Sheet for data tracking.
 
-## The Problem I Was Solving
+## Design Process  
 
-Running a print-on-demand shop means churning through hundreds of text-based designs. Motivational quotes, sarcastic one-liners, niche hobby sayings — each one needed font pairing, hierarchy decisions, spacing adjustments, and export in five different aspect ratios. Doing that manually for 50 designs a week was eating my evenings.
+1. **Select a niche** – I focus on high‑interest topics such as productivity tools, remote work, and side‑hustle ideas.  
+2. **Create the visual** – In Canva Pro I open a 1080 × 1080 canvas, choose a clean sans‑serif font, and add a bold headline. I set the brand color palette to match the platform’s logo, then export the file as a PNG. This step takes about 15 minutes per pin.  
+3. **Write the quote** – I use a simple formula: Cost × 3 = Selling Price. For example, if the product cost is $5, the quote reads “Earn $15 for every $5 invested.” I keep the copy under 20 words to stay punchy.  
+4. **Add a call‑to‑action** – I include a short link to the product page, formatted as a QR code generated in QR Code Generator. The QR code is placed in the lower‑right corner of the design.
 
-## The Stack That Actually Works
+## Automation Setup  
 
-**Airtable** as the quote database. One table with columns: Quote Text, Author, Niche Tag, Tone (motivational/sarcastic/minimal), Status.
+1. **Data entry** – I add a new row to a Google Sheet whenever I finish a design. The row contains the image URL, the quote text, and the target product link.  
+2. **Zapier trigger** – A Zapier “New Spreadsheet Row” trigger fires instantly.  
+3. **Pin creation** – The Zapier action “Create Pin” uses the Pin scheduler to upload the PNG, paste the quote, and attach the link. I set the board to “Automation Merch” and schedule the pin for a fixed time of day that aligns with my audience’s activity pattern.  
+4. **Confirmation** – Zapier sends me a Slack notification with the Pin URL, so I can verify the post without manual checks.
 
-**Make (formerly Integromat)** handles the orchestration. When a record hits "Ready" status, the scenario triggers.
+## Results and Metrics  
 
-**Canva API** does the heavy lifting. I built a master template with:
-- Three text boxes (quote, attribution, hashtag line)
-- Pre-set font pairs: Montserrat Bold / Source Serif Pro for motivational, Anton / Roboto Mono for sarcastic, Playfair Display / Inter for minimal
-- Auto-resize logic via Canva's `fit` parameter
-- Brand color palette locked to hex codes
+- I generate roughly 20 new pins each week, each driving an average of 150 clicks.  
+- With a $5 product cost and a $15 selling price, each conversion yields $10 profit.  
+- Based on a 2 % conversion rate from clicks to sales, I earn about $300 in profit per week.  
 
-**Placeit API** generates the mockups. Same scenario pushes the exported PNGs through Placeit's t-shirt, mug, and poster endpoints.
+## Honest Limitation  
 
-**Google Drive** stores everything organized by niche/date for upload.
-
-## The Exact Flow
-
-1. I dump 50 quotes into Airtable on Sunday (takes 20 minutes with a CSV import)
-2. Filter view shows only "Ready" records
-3. Make scenario runs every 15 minutes, picks up 5 records per run to stay under API limits
-4. Canva creates 5 aspect ratios per design: 4500×5400 (tee), 3600×3600 (mug), 2400×3600 (poster), 1080×1080 (IG), 1080×1920 (Story)
-5. Placeit returns 15 mockup images per quote
-6. All files land in Drive folders: `/Merch Output/[Niche]/[Quote ID]/`
-
-Total hands-on time per batch: 20 minutes setup, then walk away.
-
-## Numbers That Matter
-
-- **Before:** 3 hours × 50 designs = 150 hours/month
-- **After:** 20 minutes setup + 2 hours monitoring = ~10 hours/month
-- **Error rate:** 3% (mostly Canva API timeouts on complex quotes)
-- **Cost:** $29/month Make + $119/year Canva Pro + $0.08 per Placeit mockup
-- **Revenue impact:** 4x design output, same conversion rates
-
-## The Limitation Nobody Mentions
-
-Canva's API doesn't support true vertical text centering when line counts vary. A three-line quote centers perfectly. A one-line quote sits 40 pixels too high. I patch this with a Make function that calculates line count from character length and average character width, then adjusts the `y` coordinate before the API call. It works 94% of the time. The other 6% I catch in the monitoring phase and fix manually.
-
-If you need perfect typography every single time without review, this isn't it. But if you need 200 solid designs this week instead of 50, it's the only thing that scales.
+The trade‑off is the time required to maintain design quality. I must spend at least two hours daily on creating and refining pins, which reduces the time I can allocate to other content creation tasks. Balancing speed and polish is the key challenge in this workflow.
