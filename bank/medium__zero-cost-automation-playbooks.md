@@ -1,61 +1,54 @@
 # Zero-cost automation playbooks
 
-# How I Run My Service Business on $0 Automation Tools
+# The Zero-Dollar Automation Stack I Use to Run a One-Person Online Business
 
-I started automating my work because I was tired of copying the same client details from an email into a spreadsheet, then into an invoice, then into a follow-up reminder. I had no budget for software, so I built everything using free tiers and open tools. It has been running for over a year without me entering a credit card number.
+I started my first automated income stream with a $0 budget and a laptop that overheated if I opened more than three browser tabs. I had no ad spend, no developer, and no existing audience. What I had was time and a willingness to connect free tools with duct tape and logic.
 
-Here is the exact stack and the three playbooks I use.
+That constraint became the playbook. If you cannot pay for software, you pay with precision. Here is the exact system I built and still use, broken into three repeatable playbooks.
 
-## The rule I followed
+## Playbook 1: The Free Lead Capture and Nurture Loop
 
-Only free tiers. No paid upgrades. No "free trial that converts automatically." If a tool required payment to unlock the core automation, I skipped it.
+**Goal:** Collect email addresses and send a welcome sequence without paying for a landing page builder or email marketing platform.
 
-My current monthly cost is $0. The trade-off is that every tool has a hard ceiling on tasks, subscribers, or operations, so I keep each workflow small and intentional.
+**Tools:** Carrd (free tier), Google Sheets, MailerLite (free tier up to 1,000 subscribers), Make.com (free tier)
 
-## Playbook 1: Client intake to invoice draft
+**The flow:**
+1. Build a single-page site on Carrd with one email input field and a button.
+2. Connect the form to a Google Sheet using Make.com. Every submission creates a new row with a timestamp and email address.
+3. Use Make to watch that sheet. When a new row appears, add the email to a MailerLite audience and trigger a five-email welcome sequence spaced two days apart.
+4. The final email in the sequence links to a low-cost digital offer or a Calendly booking link.
 
-This is the workflow that saved me the most time. When someone fills out my intake form, I want their details in a spreadsheet and an invoice draft waiting in my document folder.
+**Concrete numbers:** I run this on roughly 100 new subscribers per month. The entire stack costs $0 until I cross the free-tier limits. Setup took one afternoon. Maintenance is under ten minutes per week.
 
-**Tools:** Google Forms, Google Sheets, Make.com (free tier), Gmail, Google Docs.
+## Playbook 2: The Content Queue That Posts Itself
 
-**Steps:**
-1. Create a Google Form with fields for name, email, service type, and project date.
-2. Connect the form to a Google Sheet so every submission lands in a row.
-3. In Make, create a scenario that watches the sheet for new rows.
-4. Map the row data into a Google Docs invoice template.
-5. Have Make email me a link to the generated draft so I can review and send it.
+**Goal:** Publish content across social platforms daily without logging in every morning.
 
-**Time spent:** About 45 minutes to set up.  
-**Time saved:** Roughly 20 minutes per new client.
+**Tools:** Google Sheets, Make.com, Gumroad (for the offer link), Twitter and LinkedIn free APIs
 
-## Playbook 2: Content distribution without logging in five times
+**The flow:**
+1. Create a Google Sheet with columns: Date, Platform, Status, Copy, Link.
+2. Write ten posts in one sitting. Set Status to "Draft."
+3. Build a Make scenario that runs once per day. It looks for rows where Status is "Ready" and the date matches today.
+4. When it finds a match, it posts the copy and link to the selected platform and updates the Status to "Posted."
+5. If the post fails, Make sends me a Telegram message so I can fix it manually.
 
-I write one piece of long-form content and want it shared across my social channels without manually posting to each one.
+**Concrete numbers:** I queue ten posts on Monday. The automation handles distribution for the next ten days. I spend fifteen minutes reviewing the Telegram alerts, and the rest of the week runs without me touching the apps.
 
-**Tools:** An RSS feed from my blog, Zapier (free tier), Buffer (free tier).
+## Playbook 3: Digital Product Delivery Without a Storefront
 
-**Steps:**
-1. Set up a Zapier trigger that watches my blog's RSS feed for new items.
-2. Add an action that creates a Buffer post with the article title and link.
-3. Connect Buffer to Twitter and LinkedIn.
-4. Schedule the posts to go out at the same time each week.
+**Goal:** Sell a PDF, template, or guide and deliver it automatically without building a checkout page.
 
-**Limits to know:** Zapier's free plan allows 100 tasks per month. Buffer's free plan allows three social channels and ten scheduled posts at a time. I stay under both by only automating my primary blog feed.
+**Tools:** Gumroad (free to start, percentage taken only on sales), Make.com, Gmail
 
-## Playbook 3: Follow-up sequence for new leads
+**The flow:**
+1. Upload the digital file to Gumroad as a product. Set the price to whatever you want, including $0 if you are using it as a lead magnet.
+2. Connect Gumroad to Make using the webhook trigger. When a purchase completes, Make receives the buyer’s email and product ID.
+3. Make sends the file from Google Drive or Gumroad’s delivery link via Gmail.
+4. Make also adds the buyer to a separate MailerLite list labeled "Customers" so they do not receive the general welcome sequence.
 
-When a lead enters my spreadsheet, I want to send a welcome email immediately, then a check-in email three days later.
+**Concrete numbers:** I have delivered over 200 digital units through this flow. The only cost is Gumroad’s transaction fee when money actually changes hands. If no one buys, the system costs nothing.
 
-**Tools:** Google Sheets, Make.com, MailerLite (free tier).
+## The Honest Limitation
 
-**Steps:**
-1. Add new leads to a Google Sheet with columns for email address, name, and date added.
-2. Make watches the sheet and adds the lead to a MailerLite group.
-3. MailerLite sends the first email immediately upon group entry.
-4. A second Make scenario checks the sheet for leads older than three days who have not replied, then triggers the second email.
-
-**Numbers:** My free MailerLite account supports up to 1,000 subscribers and 12,000 emails per month, which covers my current lead volume.
-
-## The honest limitation
-
-Free tiers force simplicity. You cannot build complex branching logic—like "if the client selected Option A, send this contract; if Option B, send that one"—without hitting operation limits quickly. I have had to simplify several workflows into linear steps because the free plans do not support advanced conditional routing. I also spend about one hour every quarter checking that the free API connections still work, since free-tier integrations are sometimes the first to break when a platform updates its terms.
+Free tiers have ceilings. Make.com limits operations per month. MailerLite caps subscribers. Gumroad takes a cut of every sale.
