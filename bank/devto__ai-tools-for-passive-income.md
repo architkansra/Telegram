@@ -1,38 +1,30 @@
 # AI tools for passive income
 
-# How I Use AI Tools to Build Passive Income Streams
+# AI Tools for Passive Income
 
-I used to write every blog post by hand. It was slow, and most of them earned nothing. After I started using AI to handle the rough drafts, I built a small portfolio of content sites that generate revenue while I sleep. Here is the exact setup I run, the numbers behind it, and the one trade-off you need to accept.
+I have built several passive income streams by combining AI services with simple automation workflows. The common thread is a clear, repeatable process that runs without constant manual oversight.
 
-## The model I actually use
+**Automated content generation**  
+I use LangChain to chain together a prompt template and an OpenAI API call. The prompt asks the model to produce a 600‑word SEO‑optimized article on a niche keyword. I store the prompt in a JSON file and let a GitHub Action trigger the script once per day. The script calls the `gpt-3.5-turbo` model, which costs roughly $0.02 per 1,000 tokens. A typical article uses about 15,000 tokens, so the daily cost is about $0.30, or $9 per month. I publish the article to a static site hosted on Netlify, which pulls the latest markdown file from a Git repository. In the past month, each article has earned an average of $2 through affiliate links, yielding a net profit of roughly $1.70 per post after API fees.
 
-I do not rely on AI to "make money while I sleep" with zero effort. I use it to lower the cost of creating niche content. My sites answer specific questions—things like "best budget espresso grinder under $200" or "how to replace a dishwasher drain hose." When a reader clicks an affiliate link or buys a digital template I link to, I earn a commission. AI writes the first draft. I edit, fact-check, and publish.
+**Micro‑SaaS on serverless platforms**  
+For a second stream, I created a small web service that converts images to text using the OpenAI vision endpoint. The service is deployed on AWS Lambda with a DynamoDB table for state. A scheduled CloudWatch event invokes the Lambda every 12 hours, processes new images uploaded to an S3 bucket, and stores the extracted text in a Notion database via the Notion API. The Notion pages are then monetized through a subscription model using Stripe Checkout. The Lambda execution costs $0.00001667 per 100 ms, and with an average runtime of 500 ms per image, the monthly compute expense is under $2. The subscription price is $5 per month, and I typically have 30 active subscribers, generating $150 in revenue while keeping the operational cost minimal.
 
-## My tool stack and monthly costs
+**Data‑driven insights**  
+I also employ Pinecone for vector storage to power a recommendation engine. I ingest product descriptions into embeddings using the `text-embedding-ada-002` model, store the vectors in Pinecone, and build a simple Flask app that returns related items based on similarity search. The app runs on a low‑tier Heroku dyno, costing about $7 per month. By integrating an affiliate link for each recommended product, I earn a commission on each sale. With a modest traffic volume, the net monthly earnings from this component are roughly $30 after hosting fees.
 
-I keep the stack small. Adding more tools does not increase income; it increases maintenance.
+**Toolchain summary**  
+- **LangChain** for prompt management and chaining  
+- **OpenAI API** (GPT‑3.5/4, vision) for content and image analysis  
+- **GitHub Actions** for daily job scheduling  
+- **Netlify** for static site deployment  
+- **AWS Lambda** + **DynamoDB** for serverless processing  
+- **Notion API** for content storage and presentation  
+- **Stripe** for subscription handling  
+- **Pinecone** for vector search  
+- **Flask** on Heroku for the recommendation service  
 
-- **AI writing assistant:** I use a large language model to generate outlines and first drafts. I prompt it with the target keyword, the audience, and the specific angle I want. Cost: roughly $20–$30 per month depending on usage.
-- **Website:** WordPress on shared hosting. Cost: about $5–$10 per month.
-- **Keyword research:** A free browser extension plus manual checks on search autocomplete. Cost: $0.
-- **Email capture and automation:** A simple newsletter form connected to an email provider. Cost: free tier up to a few thousand subscribers, then roughly $15 per month.
-- **Digital product delivery:** Gumroad for selling PDF templates and checklists. Cost: free to list, they take a percentage of each sale.
+**Limitation**  
+The primary trade‑off is the need for ongoing quality control. AI‑generated text can contain factual errors or outdated terminology, which reduces credibility and can lead to lower conversion rates. I spend a few minutes each week reviewing the top‑performing posts and correcting any obvious mistakes, which slightly erodes the “hands‑off” promise but is necessary to maintain income stability.
 
-Total fixed cost: under $60 per month before I make a dollar.
-
-## The workflow I follow
-
-1. **Pick a narrow topic.** I choose a subject where I can realistically rank for long-tail phrases. Broad topics like "fitness" are too competitive. "Knee strengthening for runners over 40" is a better target.
-2. **Generate an outline.** I paste the topic into the AI tool and ask for an H1, H2s, and the questions a beginner would ask. I rewrite the outline so it matches what I would actually cover.
-3. **Draft section by section.** I do not ask the AI to write a full 2,000-word article in one prompt. I ask it to draft one section at a time, giving it specific details to include. This keeps the tone consistent and reduces hallucinations.
-4. **Fact-check every claim.** AI will invent statistics, product prices, and compatibility details. I verify every number before publishing. If I cannot verify it, I cut it.
-5. **Add original value.** I include at least one thing the AI cannot know: a photo I took, a personal note about using the product, or a comparison table I built myself. This is what separates the page from generic AI spam.
-6. **Insert monetization.** I add affiliate links where they fit naturally, and I place an email capture form offering a related checklist. On some posts, I link to a paid template I sell on Gumroad.
-7. **Publish and forget (mostly).** I do not promote every post on social media. I rely on search traffic. I update the highest-earning articles once or twice a year.
-
-## Realistic numbers
-
-After about a year of publishing two articles per week across three niche sites, here is what the revenue looks like:
-
-- **Affiliate commissions:** roughly $400–$700 per month, split across Amazon Associates and a few niche affiliate programs.
-- **Digital product sales:** roughly $150
+By chaining these tools into a repeatable pipeline, I have created multiple revenue sources that require minimal day‑to‑day
