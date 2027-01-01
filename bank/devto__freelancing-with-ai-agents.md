@@ -1,62 +1,48 @@
 # Freelancing with AI agents
 
-# How I Freelance Using AI Agents
+# How I Freelance by Building AI Agent Workflows
 
-I run a freelance business where AI agents handle the repetitive parts of client work while I focus on strategy and final delivery. An agent, in my setup, is an LLM connected to tools and given permission to act across multiple steps without me clicking through every prompt.
+The first client I billed for an AI agent was an e-commerce shop that needed someone to read incoming order emails, check inventory, and draft shipping replies. I did not sell them "AI." I sold them a workflow that handled roughly 80 percent of those messages without a human touching the inbox. They paid a flat build fee plus a monthly retainer, and I have repeated that model with several clients since.
 
-Here is the exact system I use.
+Here is how I structure the work, what I charge, and where the system breaks down.
 
-## The Stack
+## What I actually sell
 
-I use three core tools:
+Small businesses do not want to manage prompts or monitor token usage. They want a task removed from their plate. I position myself as someone who builds and maintains autonomous agents that connect to the tools they already use.
 
-- **n8n** for workflow orchestration
-- **Anthropic Claude** for reasoning and writing
-- **Supabase** for storing client context and project memory
+Common scopes I have delivered:
 
-I connect these to email, Slack, and my CMS through webhooks. The total monthly cost for this stack runs under $100, not including my LLM API usage.
+* Lead qualification: an agent reads web-form submissions, enriches them with public data, scores them, and posts qualified leads to a CRM.
+* Invoice processing: an agent watches a shared inbox, extracts line items from PDFs, matches them to purchase orders, and flags exceptions for review.
+* Content distribution: an agent takes an approved blog post, rewrites it for three social platforms, schedules the posts, and logs engagement.
 
-## Step 1: Client Intake Agent
+I do not promise full autonomy. I promise a defined outcome with human checkpoints.
 
-When a potential client fills out my website form, an agent triggers immediately. It reads the submission, compares it against my services list and pricing sheet, and decides one of three things:
+## My stack
 
-1. Send a booking link for a discovery call
-2. Send an automated disqualification note if the budget or scope is outside my range
-3. Flag the lead for my manual review if it is ambiguous
+I keep the stack boring and replaceable. If a client wants to hire someone else six months from now, they should be able to.
 
-This agent handles about 70 percent of incoming inquiries. Before I built it, I spent roughly 45 minutes per lead reading forms and typing responses. Now I spend five minutes reviewing the agent’s draft and hitting send.
+* **Orchestration:** LangGraph or CrewAI, depending on whether the workflow is deterministic or needs more open-ended reasoning.
+* **Memory/state:** Supabase or Airtable for storing conversation history, job status, and client-specific rules.
+* **Connectors:** Gmail API, Slack API, and webhooks through n8n or Make for gluing legacy apps together.
+* **LLM provider:** I route different tasks to different models. Complex reasoning goes to a larger model; simple extraction goes to a smaller, cheaper one.
+* **Deployment:** A small VPS running Docker, or a serverless function if the client prefers managed infrastructure.
 
-## Step 2: Project Scoping Agent
+I write the core logic in Python. I avoid no-code-only builders because clients eventually ask for edge cases that visual editors cannot handle.
 
-Once a client signs, I paste their brief into a second agent. It reads the project goals, target audience, and deliverables, then produces:
+## Pricing
 
-- A draft statement of work
-- A list of missing requirements I need to ask about
-- A proposed timeline with milestones
+I use two numbers: a project build fee and a monthly maintenance retainer.
 
-I review the output, edit where necessary, and send it to the client. Writing a scope document used to take me two hours. With the agent, I finish the review in eight minutes. I have used this process for projects billed between $800 and $2,500.
+* Build fee: typically between $2,500 and $6,000, depending on the number of integrations and the complexity of the decision logic.
+* Monthly retainer: usually $400 to $900. This covers monitoring, prompt tuning, API fixes, and retraining when the client’s process changes.
 
-## Step 3: Delivery Agent
+If a client wants a one-time build with no retainer, I decline or charge significantly more upfront. Agents break when upstream APIs change, and I am not willing to debug someone else’s production workflow for free.
 
-For content and copywriting clients, I use a third agent during production. My workflow looks like this:
+## My delivery process
 
-1. I record a ten-minute voice memo with my raw notes and interview highlights.
-2. The agent transcribes the memo, searches for supporting context using a web search tool, and drafts the first version of the piece.
-3. It checks the draft against a brand voice document I uploaded to Supabase.
-4. It flags any claims that need citations and suggests headlines.
-
-I then rewrite or approve sections, add my own examples, and publish. The agent does not write the final piece unsupervised, but it cuts my drafting time by roughly half.
-
-## Numbers
-
-I typically manage 12 to 18 active clients per month. Before agents, administrative and drafting work consumed about 20 hours of my week. After implementing this system, that dropped to six hours. My effective hourly rate increased because I bill for project value, not for hours spent copying data between email and a spreadsheet.
-
-## The Honest Limitation
-
-Agents miss nuance. An agent once drafted a client email that sounded professional but misunderstood a technical constraint, which created confusion during the revision round. Because of that, I never let an agent send client-facing messages without my review. The trade-off is clear: I gain speed, but I give up full autopilot. Every output that reaches a client still requires my eyes.
-
-## What I Would Do Next
-
-If I were starting this today, I would build the intake agent first. It has the clearest return on investment because it touches every new client. I would scope the agent narrowly—one task, one tool, one decision—and only connect additional tools after the first workflow runs without errors for a month.
-
-AI agents will not replace freelance judgment, but they can handle the logistics
+1. **Discovery call.** I map the current manual process step by step. I ask who handles exceptions and what “done” looks like. If the client cannot describe the workflow without AI, I do not take the project.
+2. **Paper prototype.** I draw the agent loop on paper: trigger, reasoning step, tool call, human checkpoint, output. I show the client where a human must approve before anything is sent.
+3. **Sandbox build.** I build the agent against dummy data. I run it 50 times and record the failure rate. If it fails more than 10 percent of the time, I narrow the scope or add more validation steps.
+4. **Pilot with human-in-the-loop.** For the first two weeks, every agent output goes to a human for approval before it reaches a customer or a database. This builds trust and surfaces edge cases.
+5. **Handoff and documentation
