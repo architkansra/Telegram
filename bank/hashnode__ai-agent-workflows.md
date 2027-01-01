@@ -1,56 +1,41 @@
 # AI agent workflows
 
-# How I Structure AI Agent Workflows
+# How I Build AI Agent Workflows That Run Unattended
 
-The first agent I built looped forever. It had a web search tool, a scratchpad, and a stop condition I thought was airtight. It wasn't. After the third redundant search, I realized that giving a model tools is not the same as giving it a process. What fixed it was not a smarter model, but a stricter workflow.
+I run agent workflows as unattended background jobs. The first one I deployed cost me $140 in API fees because I forgot to cap recursion depth. Since then, I treat every agent as a state machine with hard limits, not a chatbot with a long prompt.
 
-I now treat an AI agent as a state machine with four mandatory blocks: plan, act, observe, and remember. The model does not roam freely. It moves between these blocks under hard constraints I define in code.
+Here is the structure I use, the tools I rely on, and the trade-off I accept.
 
-## My stack
+## The core loop I follow
 
-I use LangGraph for orchestration, Pinecone for long-term memory, and Postgres for short-term state. The inference endpoint is an OpenAI-compatible API, but the logic does not depend on any single provider. I run three distinct calls per turn:
+I break every workflow into five discrete stages. Each stage is its own function with a strict input and output contract.
 
-- Planner: temperature 0.1, max tokens 500
-- Executor: temperature 0.3, max tokens 1,500
-- Verifier: temperature 0.0, max tokens 300
+1. **Intent parser.** Receives the raw trigger (an email, a webhook payload, or a CSV row) and classifies it into one of four categories: research, extraction, synthesis, or action. If confidence is below 0.85, it routes to a human queue instead of continuing.
 
-I cap tool retries at three and set a hard timeout of sixty seconds per agent step. If a workflow hits either limit, it halts and returns the last valid state to a human queue.
+2. **Planner.** Takes the classified intent and emits a JSON list of atomic steps. Example: `["fetch_customer_record", "compare_against_policy", "draft_response", "send_email"]`. I store this plan in a database table before execution so I can resume from a specific step if something fails.
 
-## The workflow pattern
+3. **Executor.** Runs each atomic step in order. Each step calls a tool through a strict schema. I limit the executor to five tool-calling turns per step. If it needs a sixth turn, it halts and logs an exception.
 
-Every agent I deploy follows the same sequence.
+4. **Critic.** Reviews the executor's output against a rubric. For a draft email, the rubric checks for hallucinated customer names, missing unsubscribe links, and tone. If the critic rejects the output, the workflow loops back to the executor with the critique attached. Maximum two loops per step.
 
-**1. Plan.** The planner receives the user goal and the current state. It outputs a single next action in JSON: the tool to call, the arguments, and the expected success criteria. It is forbidden to chain more than one tool call per turn.
+5. **Memory writer.** Writes the final result, token usage, and latency to a Postgres table keyed by a run ID. This becomes the context for future runs involving the same customer or project.
 
-**2. Act.** The executor runs the tool. I wrap every tool in a try/except block. A failure returns an error object to the observer, not a crash to the user.
+## Tools and numbers I actually use
 
-**3. Observe.** The verifier reads the tool output and compares it against the success criteria from the plan. It returns one of three signals: `continue`, `retry`, or `complete`. A retry increments a counter; after three failures, the workflow escalates.
+- **Language:** Python. I keep the agent logic in plain functions and only import orchestration libraries for state management.
+- **Orchestration:** LangGraph for the control flow graph, because it lets me define conditional edges (if critic rejects, go back to executor) without writing spaghetti if/else blocks.
+- **LLM providers:** Anthropic for extraction and criticism (I use temperature 0.2), OpenAI for drafting and synthesis (temperature 0.7). I never mix providers inside a single step.
+- **State store:** Postgres with JSONB columns for run state and Redis for short-lived locks that prevent duplicate runs of the same trigger.
+- **Timeouts:** 30 seconds per LLM call, 3 retry attempts with exponential backoff, and a hard ceiling of 120 seconds for the entire workflow. Anything longer gets killed and queued for manual review.
+- **Observability:** I log every tool call, every LLM response, and every state transition to a structured log. I review a sample of traces weekly to find where the critic is too strict or too lenient.
 
-**4. Remember.** Before the next turn, I write the result and the verifier's signal to Postgres. I also embed the summary into Pinecone with a namespace tied to the user session. Future turns retrieve the top five most relevant memories by cosine similarity.
+## A concrete example: customer refund requests
 
-## Example: research-to-draft pipeline
+A refund request arrives through a webhook.
 
-Here is a concrete workflow I use to turn a source URL into a publication draft.
-
-**Step 1 — Extract.** The planner selects a reader tool. The executor pulls the HTML and strips navigation, ads, and boilerplate. Output: clean text, roughly 3,000 to 8,000 tokens depending on the page.
-
-**Step 2 — Outline.** The planner reads the clean text and generates a six-point outline. The verifier checks that each point maps to a section in the source text. If a point is hallucinated, it triggers a retry with a stricter prompt.
-
-**Step 3 — Draft sections.** The executor writes each section separately, retrieving relevant chunks from Pinecone for context. I process sections in batches of two to stay within rate limits.
-
-**Step 4 — Assemble.** A final verifier checks word count, tone consistency, and citation presence. If the draft is under 800 words or missing source links, it loops back to the draft step.
-
-**Step 5 — Save.** The completed draft writes to Postgres with a status of `pending_review`. No agent publishes directly.
-
-## Pseudocode for the loop
-
-```python
-state = initial_state(goal=user_goal)
-max_turns = 10
-
-for turn in range(max_turns):
-    plan = planner.invoke(state)
-    if plan.action == "FINISH":
-        break
-
-    result = execute_tool(
+- The intent parser classifies it as "action" with 0.92 confidence.
+- The planner emits three steps: verify purchase, check refund window, generate response.
+- The executor fetches the order from the internal API, compares the purchase date against today's date minus 30 days, and drafts an email.
+- The critic flags that the draft references a "manager approval" step that does not exist in the policy document.
+- The executor rewrites the email without the false claim.
+- The memory writer saves the final email, the order ID, and the total token count (about 1,400 tokens across all calls).
