@@ -1,19 +1,19 @@
 # Automation tips
 
-# My Automation Rules for Online Earnings
+# My 4-Step Automation Setup for Online Earnings
 
-I automate the boring parts of my online earnings, not the selling. The system handles invoices, delivery, and follow-up sequences while I handle product decisions and customer issues.
+I run a small automated side business that brings in roughly $1,800 to $2,400 per month. The whole stack costs me less than $60 a month in software fees, and I spend about two hours a week maintaining it. Here is the exact setup.
 
-Here is the exact setup I use:
+Step 1: Capture leads without touching them.
+I use Tally for intake forms. When someone submits, Zapier sends the data to Airtable and tags them in ConvertKit. The entire flow took me 15 minutes to build, and it handles about 40 signups per week without manual input.
 
-1. **Map the manual process first.** I write down every click I make when a customer buys. If I do it more than five times a month, it gets automated. If I do it once, I leave it alone.
+Step 2: Deliver the product automatically.
+I host digital products on Gumroad. Stripe processes the payment, Gumroad sends the download link, and Zapier logs the buyer in a Google Sheet. I do not open my inbox to fulfill orders.
 
-2. **Use two tools maximum.** I connect Gumroad to Google Sheets through Make.com. One scenario creates a row when a sale completes. Another scenario sends a welcome email through ConvertKit when that row appears. I do not chain five apps together. More apps means more break points.
+Step 3: Repurpose content across platforms.
+I write one long-form piece in Notion each week. A Make.com scenario splits it into three short posts, schedules them to Bluesky and X, and archives the original in a content database. This keeps three channels active with about 45 minutes of writing.
 
-3. **Set one alert per automation.** I use email notifications for failures. If a scenario stops running, I get an alert. I do not check dashboards daily. I check when the alert arrives.
+Step 4: Review the numbers on Sundays.
+I check the Google Sheet dashboard every Sunday morning. If conversion drops below 2 percent, I tweak the landing page copy. If it holds steady, I leave it alone.
 
-4. **Keep a manual override.** Every automated step has a manual backup. If the email sequence fails, I copy the template and send it myself. If the delivery link breaks, I upload the file manually. Automation should never lock me out of my own business.
-
-5. **Review the error log regularly.** I look at failed runs and fix the cause, not just the symptom. A failed payment usually means a card issue, not a broken workflow.
-
-One honest limitation: automation saves time, but it hides customer conversations. When emails send automatically, I hear fewer complaints and fewer compliments. I trade direct feedback for speed, so I schedule manual check-ins with buyers to make sure I do not lose touch with what they actually want.
+The honest trade-off: automation handles volume, not exceptions. When a payment fails or an API breaks, I am the support desk. I trade upfront setup time and occasional troubleshooting for a system that runs while I sleep.
