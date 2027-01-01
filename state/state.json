@@ -82,11 +82,11 @@
   "last_commit": "92d9449b220a56736f1f1543637ba90b8b90320b",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "I automated client onboarding for six freelance designers using Zapier and GPT-4",
+    "topic": "novak djokovic six kings slam",
     "until": 0,
-    "started_by": "buttondown",
+    "started_by": "devto",
     "used_by": [
-      "buttondown"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -174,7 +174,8 @@
     "creator-tools-update": 1798792102.7229848,
     "selling-48-hour-ai-audit-reports-to-dry-cleaners-and-laundro": 1798792138.598624,
     "i-automated-client-onboarding-for-six-freelance-designers-us": 1798792176.834399,
-    "notion-style-templates": 1798792386.1010306
+    "notion-style-templates": 1798792386.1010306,
+    "novak-djokovic-six-kings-slam": 1798795380.1636105
   },
   "warmup": {
     "last_run": "2027-01-01 08:07",
