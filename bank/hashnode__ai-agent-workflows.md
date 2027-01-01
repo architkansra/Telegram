@@ -1,58 +1,43 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: A Practical Framework
+# Building Deterministic AI Agent Workflows That Actually Run Unattended
 
-I spent three months debugging an agent that kept rewriting its own instructions mid-task. It would start by researching a topic, then decide halfway through that it needed to change the research question, discard its progress, and start over. The fix wasn't a smarter model. It was a stricter workflow.
+I spent three hours watching an agent loop itself into a fourteen-dollar API bill because it could not decide which tool to call next. It kept searching the same database, rewriting the same summary, and asking me to clarify a question it had already answered. That was the moment I stopped treating AI agents like smarter chatbots and started building them like scheduled jobs with hard guardrails.
 
-An AI agent workflow is not a chatbot. It is a loop where a language model selects a tool, executes it, observes the result, and decides whether to act again or stop. Without boundaries, that loop becomes expensive, unpredictable, and impossible to audit.
+An AI agent workflow is a loop where a large language model decides which tool to use, executes that tool, reads the result, and decides what to do next—repeating until a condition is met. Without strict boundaries, that loop becomes expensive and unpredictable. The workflows I run in production treat the model as a controller, not an autonomous employee.
 
-Here is how I structure agent workflows so they run the same way every time, regardless of who reads this or when they deploy it.
+## The stack I use
 
-## The four components I always include
+I orchestrate everything through n8n, with LangChain handling the agent logic and Pinecone storing vectorized context. The model is accessed via API with a hard monthly budget alert. For state between steps, I write to SQLite so a workflow can pause, wait for a human, and resume without losing its place.
 
-Every agent workflow I build runs on four layers. If one is missing, the system drifts.
+Key settings I never leave to default:
 
-**1. Goal decomposition**
-The agent receives a high-level objective and breaks it into ordered subtasks. I do not let the model improvise the order. I define a fixed sequence or a small set of allowed transitions. For example, a research agent must search before it summarizes, and it must summarize before it saves.
+- **Temperature:** 0.1 for classification and extraction steps, 0.6 for drafting or summarization
+- **Max tool calls per run:** 5
+- **Timeout per tool step:** 30 seconds
+- **Retry policy:** 3 attempts with exponential backoff, then fail to a human queue
+- **Daily cost cap per workflow:** $2.00
 
-**2. Tool registry**
-I explicitly list every tool the agent may call. Each tool has a strict input schema and a single responsibility. Examples:
-- Web search (returns five URLs and snippets)
-- Page scraper (returns cleaned text, max 4,000 characters)
-- Calculator (accepts one expression, returns one number)
-- Database reader (read-only SQL, parameterized only)
-- Email sender (requires recipient, subject, body, and a confirmation flag)
+## A concrete workflow: support ticket triage
 
-The model cannot invent new tools. It can only choose from this registry.
+Here is the exact sequence I use for incoming support tickets:
 
-**3. Memory**
-Short-term memory holds the current conversation and tool outputs. Long-term memory stores facts the agent needs across runs. I use a vector database for long-term recall, but I only allow the agent to write to it after a human review step. Unrestricted write access to memory is how agents start hallucinating context from old runs.
+1. **Ingest.** A ticket arrives via webhook. The workflow extracts the subject, body, and customer tier.
+2. **Classify.** The model reads the ticket and assigns one of five categories: billing, technical, feature request, spam, or other. If confidence is below 0.85, it flags for manual review.
+3. **Retrieve context.** The agent queries Pinecone for the three most relevant help-center articles based on the ticket text.
+4. **Draft response.** Using the retrieved articles and the customer’s tier, the model drafts a reply. It must cite at least one article by ID.
+5. **Validate.** A deterministic script checks that the draft contains no refund promises, no PII, and no external links outside the knowledge base.
+6. **Approve.** The draft lands in a Slack channel. A human clicks approve or reject. The workflow pauses here.
+7. **Send.** On approval, the response is sent through the help-desk API and the ticket is marked resolved.
 
-**4. Execution controller**
-This is the most important layer. It enforces:
-- Maximum iterations (I set this to 5 or 10, never unlimited)
-- Timeout per tool call (30 seconds)
-- Budget cap (maximum token spend per run)
-- Human approval gate for any action that sends data outside the system
+If any step fails validation or the human does not respond within four hours, the ticket escalates to a human agent queue and the AI workflow stops.
 
-## A concrete workflow: competitive price monitoring
+## State and memory
 
-This is a workflow I have run in production. The goal: collect competitor pricing for a product category and flag changes greater than 10 percent.
+I do not rely on the model’s context window to remember what happened two steps ago. After each tool call, I write the result to a SQLite row keyed by the workflow execution ID. Before the next step, I load only the fields the model needs. This keeps prompts short, reduces token cost, and makes it possible to replay a failed run from any step.
 
-**Step 1: Parse input**
-The agent receives a list of URLs and a target CSS selector for price elements. It validates that each URL is on an allowed domain list.
+## The honest limitation
 
-**Step 2: Scrape**
-For each URL, it calls the scraper tool. If a page requires JavaScript, it routes to a headless browser tool instead. It records HTML status codes and skips any page that returns 403 or 500.
+Non-determinism is the trade-off I accept. Given the same ticket, the model might choose a different retrieval query or draft a slightly different tone on another run. That flexibility is why I use agents instead of rigid scripts, but it means I cannot fully automate audit trails or guarantee identical output for identical input. I mitigate this with the validation script and human approval gate, but I never let an agent send unreviewed messages to paying customers.
 
-**Step 3: Extract**
-An extraction prompt runs on the scraped text with temperature set to 0.2. It looks for currency, numeric value, and date. If extraction fails twice, the agent marks that URL as "manual review" and moves on.
-
-**Step 4: Compare**
-The agent loads the previous price from a database table. It calculates the percentage difference. If the difference exceeds 10 percent, it drafts a Slack message.
-
-**Step 5: Approve and send**
-The agent does not send the message itself. It writes the draft to a review queue. A human clicks approve, and only then does the email or Slack tool fire.
-
-**Step 6: Log**
-The agent writes the result—URL, old price, new price, timestamp
+If you are building your first workflow, start with one tool and one approval gate. Add autonomy only after the deterministic parts are boringly reliable.
