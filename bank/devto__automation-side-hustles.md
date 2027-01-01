@@ -1,48 +1,52 @@
 # Automation side hustles
 
-# How I Run Automation Side Hustles Without Hiring Developers
+# How I Run a Solo Automation Side Hustle
 
-I charge $500 to set up a system that takes form submissions from a website, enriches them with public company data, and delivers them into a Slack channel where a sales team can act on them. The client pays me once to build it, then pays a smaller recurring amount to keep it running. I do not employ developers. I use no-code platforms, a little Python, and a strict rule about which workflows are worth automating.
+I sell small automations to small businesses. Not AI agents or complex enterprise workflows—just the boring stuff that eats up someone’s Tuesday morning: copying leads from a form into a spreadsheet, moving orders from a store to an accounting tool, posting the same blog link across three social accounts.
 
-Here is how I structure the work, the tools I use, and where it falls short.
+I started after I got tired of manual data entry at my day job. I built one automation for my own team, showed it to a friend who runs a landscaping business, and charged him $350 to replicate it. That was my first client. I now have a steady side income from automations that run while I sleep.
+
+Here is how I do it.
 
 ## The stack I actually use
 
-I keep my toolbox small so I can support what I build.
+I keep my toolbox small. Learning a new platform for every client is a quick way to burn evenings.
 
-- **Make.com** for visual workflows. It connects apps without writing glue code, and I can hand the scenario to a client if they want to tweak it later.
-- **Airtable** as a lightweight database. Clients can edit records in a spreadsheet-like interface without breaking the automation.
-- **Google Sheets** for client-facing dashboards. It is familiar, free, and easy to share.
-- **Python with Playwright** for scraping websites that do not offer an API. I run these scripts on a cheap virtual private server.
-- **Gmail API** and **SendGrid** for sending automated emails that do not land in spam folders.
-- **OpenAI API** for summarizing long-form content before reposting it.
+- **Make.com** for the core logic. It handles multi-step workflows better than Zapier for my use cases, and the free tier is enough to build and test most prototypes.
+- **Airtable** as a lightweight database when a client needs something more structured than Google Sheets.
+- **Google Sheets** for simple lists, lead tracking, and client dashboards.
+- **Python with BeautifulSoup** for scraping public directories when no API exists.
+- **Puppeteer** for sites that block basic scrapers or require JavaScript rendering.
 
-## A repeatable offer: lead delivery
+I do not build custom software. I connect existing tools.
 
-This is my most common side hustle. A business wants leads from a specific directory, marketplace, or competitor listing, but they do not want to copy-paste them by hand.
+## A typical project, step by step
 
-**Step 1:** I ask the client for the source URL and the fields they need—usually name, email, company, and location.
-
-**Step 2:** I check if the site has a public API. If it does, I pull data directly. If not, I write a Playwright script that navigates the site, extracts the fields, and saves them to a JSON file.
-
-**Step 3:** I send the data to Airtable through Make.com. The automation deduplicates records by email address so the client does not get the same lead twice.
-
-**Step 4:** I add a final step that emails the client a CSV every time ten new leads are collected, or posts a summary to their Slack workspace.
-
-I charge $300 to build the workflow and $150 per billing cycle for maintenance. Most clients stay for six to twelve months because manually collecting leads is slower than paying me.
-
-## A second offer: content reposting
-
-Some clients publish blog posts or newsletters and want them reposted to LinkedIn and Twitter with a short summary.
-
-I build a Make.com scenario that watches an RSS feed. When a new item appears, the scenario sends the text to an LLM API for a 100-word summary, then posts the summary and link to the client's social accounts. I charge $400 to set this up. The client pays for their own API credits and social tool subscriptions.
+1. **Find the pain point.** I ask prospective clients to show me the task they hate most. If it happens more than once a week and involves moving data between two apps, it is a candidate.
+2. **Record the process.** I have them record a five-minute Loom video doing the task manually. I watch it at 1.5x speed and write down every click, copy-paste, and decision point.
+3. **Map the workflow in Make.** I build the scenario with dummy data first. A typical flow looks like: new Typeform submission → add row to Airtable → send Slack notification → create Google Calendar event.
+4. **Test with real data.** I run it five times with actual customer data before showing it to the client. If an API returns an error, I fix it now, not during the demo.
+5. **Hand over with a walkthrough.** I record a 15-minute Loom explaining how to turn it on, where to find logs, and who to email if something breaks. I charge extra for ongoing maintenance.
 
 ## Pricing and numbers
 
-I price by the project, not by the hour. A simple two-app automation takes me four to six hours and sells for $250 to $400. A multi-step system with scraping, enrichment, and delivery takes fifteen to twenty hours and sells for $800 to $1,200. Recurring maintenance is usually 20 to 30 percent of the build price.
+I price by the project, not by the hour. Hourly rates punish you for getting faster.
 
-I keep my overhead under $50 per month across server costs, Make.com operations, and API usage. Everything beyond that is profit.
+- Simple two-app sync: $300–$500
+- Multi-step workflow with conditions and error handling: $600–$1,200
+- Web scraping plus delivery to a database: $800–$1,500
+- Monthly maintenance retainer: $100–$250 per automation, depending on complexity
 
-## Getting the first client
+My average build takes six to ten hours spread across a week. I cap active builds at three clients because debugging eats evenings, and I do not want this side hustle to feel like a second full-time job.
 
-I look for businesses doing manual copy-paste work. A real estate agent entering leads from Zillow into a spreadsheet. A recruiter copying job postings into an Airtable
+## How I find work
+
+Most of my clients come from three places:
+
+- Referrals from previous clients. One happy landscaping company led to two property management firms.
+- Local Facebook groups for small business owners. I search for phrases like “copy paste” and “manual entry” and offer a free 15-minute audit.
+- A simple one-page site that lists the specific automations I build, not a generic “digital transformation” pitch.
+
+I do not cold email. I do not run ads. I wait for people who are already frustrated enough to search for help.
+
+## The honest limitation
