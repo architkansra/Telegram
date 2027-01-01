@@ -82,15 +82,14 @@
   "last_commit": "eb22e4aef460a8d35ba1ae26093e0759a2478696",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\"Good Enough\" Local Inference on Mac",
+    "topic": "quadrantids meteor shower peak",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "devto",
     "used_by": [
-      "wordpress"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "down-the-usb-c-rabbit-hole": 1798678221.624787,
     "rss-is-the-best-social-media-network-platform-protocol-here-": 1798679547.2677479,
     "satish-chandra-sharma": 1798680111.1527073,
     "changelog-bot-v1-0-0-is-here-opensource": 1798680158.4350445,
@@ -150,7 +149,8 @@
     "opus-5-6-refuses-to-engage-in-jokes-about-anthropic-or-dario": 1798761427.786725,
     "new-year-apos-s-day-traditions": 1798763733.8426156,
     "selling-ai-generated-motto-and-tagline-packs-for-small-brand": 1798764070.8346097,
-    "good-enough-local-inference-on-mac": 1798764427.7378244
+    "good-enough-local-inference-on-mac": 1798764427.7378244,
+    "quadrantids-meteor-shower-peak": 1798764875.699406
   },
   "warmup": {
     "last_run": "2027-01-01 00:06",

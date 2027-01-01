@@ -1,66 +1,61 @@
 # Automation side hustles
 
-# Selling Small Automations as a Side Hustle
+# How I Built a $3k/Month Side Hustle Automating Boring Workflows
 
-I first sold an automation for $300. It took me four hours to build. The client needed new website inquiries moved from a contact form into a spreadsheet, then a follow-up email sent if no one replied within two days. I used Make, Google Sheets, and Gmail. That was the moment I realized people will pay to remove manual work they hate doing.
+I didn't invent a product. I just watched people do the same copy-paste work every day and offered to make it stop.
 
-## The Offer That Actually Sells
+My first paying client was a real-estate broker who manually copied new leads from a Facebook ad form into a Google Sheet, then emailed them a welcome template. It took her about forty minutes a day. I built a two-step automation with Make (formerly Integromat) that did it in under a second. She paid me $400 for the setup and $40 a month to keep it running. That single conversation turned into a side business that now covers my rent.
 
-Small business owners do not want "digital transformation." They want a specific annoying task to stop happening manually.
+Here's the exact playbook, including the part that almost killed it.
 
-The easiest services to sell are:
+## Pick a Workflow Someone Already Hates
 
-- New form submission to Google Sheet, then Slack notification to the team
-- New email attachment saved to Google Drive, then logged in Airtable
-- New row in a spreadsheet triggering a personalized email via Gmail
-- New Calendly booking creating a Notion page and sending a welcome sequence
+Don't start with "automation ideas." Start with complaints. I asked five local business owners one question: "What's the last boring task you did that you wish a computer would do?" Every answer was a workflow that already existed in their head but not in their software.
 
-I charge a flat setup fee plus a small monthly maintenance retainer. A typical project runs $250 to $600 upfront, with $40 to $80 per month for monitoring and fixes. That pricing is low enough to be an easy yes, but high enough that one client covers my tool subscriptions for the month.
+The best candidates share three traits:
 
-## My Stack
+- They involve two or more apps that don't talk to each other.
+- They're repetitive and high-frequency (daily or more).
+- A mistake is annoying but not catastrophic.
 
-I keep the toolbox small. Learning five platforms deeply beats knowing twenty superficially.
+Examples that have paid me: lead capture to CRM sync, invoice follow-up emails, appointment reminders from a booking tool to Slack, and daily sales reports emailed to a founder. None of these are clever. That's the point. Clever automations break; boring ones sell.
 
-- **Make** (formerly Integromat): the workflow builder. I prefer it over Zapier for complex logic because the visual scenario editor makes branching easy to explain to clients.
-- **Google Sheets**: the lightweight database. Most clients already have it and know how to open it.
-- **Gmail**: for outbound triggers and replies.
-- **Airtable**: when a client needs something more structured than a spreadsheet but does not want a full CRM.
-- **Slack**: for internal notifications.
+## The Stack I Actually Use
 
-Total monthly cost for my own account sits around $30. Everything else is billed to the client or built inside their existing workspace.
+I keep it deliberately boring so I can maintain everything alone.
 
-## A Real Walkthrough
+- **Make** for multi-step workflows with branching logic. Visual editor, good error handling, runs are cheap.
+- **Zapier** when a client already has a Zapier account and wants something simple. I bill the same and let them own the Zap.
+- **n8n** self-hosted on a $5 VPS when a client has sensitive data or volume high enough that per-task pricing hurts.
+- **Loom** for the handoff video. Non-negotiable.
+- **Notion** as a simple client wiki: what each automation does, which accounts it touches, and how to turn it off.
 
-Here is one automation I have sold three times with minor variations.
+I avoid custom code unless a client specifically needs it. Code you wrote at 2 a.m. is code you debug at 2 a.m.
 
-**Trigger:** New response in Typeform  
-**Action 1:** Add row to Google Sheet (timestamp, name, email, service requested)  
-**Action 2:** Send email to client with lead details  
-**Action 3:** If the lead selected "urgent," send a Slack message to the client's #sales channel  
-**Action 4:** Wait two days. If no reply logged in the sheet, send a follow-up email from the client's Gmail alias
+## Pricing That Doesn't Eat You Alive
 
-The entire scenario fits on one screen. I record a five-minute Loom video showing how to edit the sheet or pause the workflow, then send it over with the handoff. Clients pay for the setup, but they also pay for not having to figure out the logic themselves.
+I charge a setup fee plus a monthly maintenance retainer. Setup is $300–$800 depending on steps and apps. Retainer is $40–$120 per month per automation. The retainer is the product; the setup is the acquisition cost.
 
-## Finding Clients Without a Platform
+The rule I broke twice and regretted: never quote a flat "I'll automate your business" price. Scope explodes. Always price per workflow, with a written list of triggers, actions, and error behavior. If a client asks for "one more small thing" after delivery, that's a new workflow with a new quote.
 
-I do not rely on freelance marketplaces. Competition there drives rates down and platforms take a cut.
+## The Delivery Process
 
-Instead, I search for businesses that already use the tools I work with. A local landscaping company using Typeform and Google Sheets is a better target than a random startup. I send a short email pointing out one specific manual task I noticed on their website or in their public process, then offer a five-minute screen share showing how it could run automatically.
+1. **Audit call (15 min).** I screen-share and watch them do the task once. I record it. This surfaces edge cases they forgot to mention.
+2. **Build in a test environment.** I use sandbox accounts or duplicate sheets. Never build against live data on day one.
+3. **Run 20–50 test executions.** I feed it real-ish inputs including a deliberately broken one (empty field, weird character, duplicate row) to see how it fails.
+4. **Handoff Loom (5–8 min).** Show the trigger, the result, and exactly how to disable it. Clients who can turn it off sleep better, and they call me less.
+5. **30-day warranty.** If it breaks because of something I built, I fix it free. If it breaks because they changed a password or deleted a column, that's a paid fix at an hourly rate.
 
-The email template looks like this:
+## The Honest Limitation
 
-Subject: your contact form
+The fragility is real. Automations don't fail gracefully when a third-party API changes a field name or a client renames a spreadsheet tab. I've had a perfectly good workflow die at 6 a.m. because an upstream tool shipped an update overnight. That's why the retainer exists and why I check error logs every morning with coffee. If you want passive income, this isn't it. It's recurring revenue attached to recurring maintenance.
 
-Hi [Name],
+The second hard truth: you're on call in spirit even with a retainer. A broken lead-capture flow costs a client money by the hour. I mitigate this with monitoring (Make's error scenarios plus a simple Slack alert) and by only taking clients whose downtime tolerance is measured in hours, not minutes. I don't automate dispatch systems for emergency services, and I don't want to.
 
-I filled out the contact form on your site and noticed new submissions go to an inbox. I build small workflows that move those submissions into a spreadsheet and alert your team on Slack instantly, so nothing sits overnight.
+## Getting the First Three Clients
 
-I did a quick version for a similar business last month. They now process leads in half the time.
+Cold outreach worked worst for me. What worked:
 
-Open to a 10-minute call?
-
-[My name]
-
-That plain-text approach gets replies because it is specific and low-pressure.
-
-## The Honest Lim
+- I automated one thing for one business owner I already knew, for free, in exchange for a testimonial and permission to describe the workflow.
+- I posted that case study in a local business Facebook group and a niche Slack community. Not "hire me" posts — "here's how I removed 40 minutes of daily manual work, here's the tool stack." Two clients came from that.
+- Referrals did the rest. Automation has a visible before-and-after, so
