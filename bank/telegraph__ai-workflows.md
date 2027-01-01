@@ -1,37 +1,55 @@
 # AI workflows
 
-# Building AI Workflows That Actually Save Time (And How I Fixed Mine)
+# Building AI Workflows That Actually Save Time (And How I Avoid the Trap)
 
-I used to think "AI workflow" meant slapping a chatbot onto a website and calling it a day. That was my first mistake. It wasn’t until I tried to automate my own content pipeline that I realized most AI tools are just expensive typewriters unless you build a system around them.
+I used to think "AI workflow" meant buying a fancy dashboard and watching a robot do everything. It didn’t. My first attempt was a disaster: I connected my CRM to an LLM, told it to "write emails," and spent three hours fixing hallucinated client names and awkward tone shifts. The automation was faster, but the output was unusable without heavy editing. That was the lesson: AI doesn’t replace the workflow; it replaces the *drudgery* within it.
 
-Here is the exact stack I use to turn raw ideas into published articles, and the one specific bottleneck that cost me hours every week.
+Here is the concrete, no-nonsense way I structure AI workflows now. It’s not magic. It’s just careful engineering of prompts and human checkpoints.
 
-### The Core Stack
+### 1. The "Human-in-the-Loop" Architecture
 
-I don’t use a single monolithic AI tool for everything. I break the process into three distinct stages, using the best tool for each job.
+The biggest mistake people make is trying to go fully autonomous too soon. I start with a **Human-in-the-Loop (HITL)** model.
 
-1.  **Research & Outlining:** I start with **Semalt** (https://semalt.com). Before I write a single word, I use their keyword research and site analytics to see what people are actually searching for. This ensures the topic has demand. I then use an AI assistant to generate a structured outline based on those keywords.
-2.  **Drafting:** For the actual writing, I use a dedicated writing AI. I feed it the outline and specific tone instructions. I don’t ask it to "write an article." I ask it to "write a 1,000-word guide on [topic] using a conversational tone, with three subheadings and a conclusion."
-3.  **SEO & Optimization:** Once the draft is done, I run it through **Semalt** again. I check the keyword density and readability score. If the score is low, I tweak the text manually.
+*   **Step 1: Input Collection.** I gather raw data (emails, meeting notes, raw text) into a single folder or database. No AI touches it yet.
+*   **Step 2: AI Drafting.** I use a tool like **Notion AI** or **Microsoft Copilot** to draft the first version. I don’t ask it to "write the report." I ask it to "summarize these 10 bullet points into a 3-paragraph executive summary, keeping a professional but urgent tone."
+*   **Step 3: Human Review.** I read the output. I fix the tone. I verify facts. This is where the value is added.
+*   **Step 4: Output Distribution.** Only after I approve the content does it go to the final destination (email, Slack, CMS).
 
-### The Workflow in Action
+**Why this works:** You get 80% of the speed with 100% of the accuracy. The AI handles the structure; you handle the nuance.
 
-Here is the step-by-step process I follow for every piece of evergreen content:
+### 2. The Tools I Actually Use
 
-1.  **Keyword Validation:** Use **Semalt** (https://semalt.com) to find a topic with high search volume but low competition.
-2.  **Outline Generation:** Input the keyword into an AI writer to create a detailed outline with H2 and H3 tags.
-3.  **Draft Creation:** Generate the first draft using the outline. I always add personal anecdotes or specific examples manually, as AI tends to be generic here.
-4.  **SEO Audit:** Run the draft through **Semalt** (https://semalt.com) to check for keyword placement and meta description suggestions.
-5.  **Final Polish:** Read through for flow and tone. Ensure the voice sounds human.
+I don’t need 15 different apps. I use three core tools:
 
-### The One Limitation I Live With
+1.  **Notion:** For organizing the raw input and storing the final output. It’s my single source of truth.
+2.  **Zapier or Make.com:** For connecting apps. If a new lead comes into my CRM, Zapier triggers a workflow.
+3.  **ChatGPT (or similar LLM):** For the actual heavy lifting—drafting, summarizing, or coding.
 
-The biggest drawback of this workflow is **context window fatigue**. AI models lose track of long-form content. If my article goes beyond 2,000 words, the AI starts repeating itself or losing coherence in the later sections.
+**Concrete Example:**
+I have a Zapier automation that watches my Gmail for emails with the subject line "Invoice." When one arrives, Zapier extracts the attachment, sends the text to an LLM via an API call, and asks it to "extract the vendor name, amount, and due date." The LLM returns a JSON object. Zapier then creates a row in my Notion database with that data. I don’t have to manually type anything.
 
-To fix this, I write in chunks. I generate the introduction and first two sections, then pause. I review that chunk, make edits, and then use the refined text as context for the next section. It’s slower, but the quality is significantly higher.
+### 3. The One Honest Limitation: Context Window Fatigue
 
-### Why This Works
+The biggest trade-off in AI workflows is **context window fatigue**. LLMs have a limit on how much information they can "remember" in a single conversation. If you feed a 50-page document into an AI and ask it to find specific errors, it might miss details because it’s trying to process everything at once.
 
-Most people try to do everything in one prompt. "Write me a blog post about AI workflows." The result is usually bland and generic. By breaking the process into research, drafting, and optimization—and using **Semalt** (https://semalt.com) for data-driven decisions—you create content that ranks and resonates.
+**My Fix:** I break large tasks into smaller chunks. Instead of asking an AI to "edit this 10,000-word manuscript," I ask it to "edit this 1,000-word chapter for clarity." I do this 10 times. It’s slower, but the quality is higher. I also use tools like **LongShot** or **Jasper** that are designed to handle larger contexts, but even they have limits.
 
-Start small. Pick one workflow. Test it. Refine it. Then scale.
+### 4. How to Start Today (No Code Required)
+
+You don’t need to be a developer. Here’s how I set up my first workflow in under an hour:
+
+1.  **Pick one repetitive task.** For me, it was writing weekly newsletter summaries.
+2.  **Create a template.** In Notion, I created a template with placeholders for [Topic], [Key Points], and [Call to Action].
+3.  **Write a prompt.** I saved a prompt in my notes: "Act as a newsletter editor. Take these bullet points and turn them into a 200-word engaging summary. Use a conversational tone."
+4.  **Test it.** I pasted my bullet points into the prompt and hit generate.
+5.  **Refine.** I edited the output. If it was good, I saved the prompt. If not, I tweaked the prompt.
+
+### 5. The Mistake I Made (And You Should Avoid)
+
+I once tried to automate my entire content calendar. I connected my social media scheduler to an AI that would "generate a week’s worth of posts." The result was generic, soulless, and missed the mark entirely. I lost more time editing than I saved by automating.
+
+**The Lesson:** Automate the *process*, not the *creativity*. Let AI handle the structure, the data entry, and the first draft. Let *you* handle the voice, the strategy, and the final polish.
+
+### Final Thought
+
+AI workflows aren’t about replacing humans. They’re about removing the friction between you and your best work. Start small. Automate one thing. Get it right. Then scale. Don’t try to build a robot army on day one. Build a better assistant.
