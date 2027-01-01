@@ -1,98 +1,60 @@
 # Zero-cost automation
 
-# Zero-Cost Automation for Online Earnings
+# Zero-Cost Automation: The Stack I Run Without a Monthly Bill
 
-I run a small affiliate monitoring system that checks partner pages for new promo codes and posts them to a Telegram channel. The whole stack costs exactly zero dollars per month. I built it using free-tier services and open-source tools, and it has been running without a credit card on file.
+I stopped paying for automation software after my monthly bill passed $40. My first automation was a 12-line Python script that moved email attachments from my inbox to a local folder. It ran on a laptop I already owned. Since then, I have replaced every paid automation service in my workflow with a combination of open-source tools, free-tier SaaS plans, and utilities already installed on my operating system. Zero dollars per month does not mean zero effort, but it does mean the only recurring cost is electricity and my own time.
 
-Here is the exact setup I use.
+## The ground rules
 
-## The stack
+I treat “zero cost” as zero recurring cash outflow. If I already own the hardware, using it does not add a line item to my budget. I avoid tools that require a credit card to start, even if they offer a trial. My stack must work on Linux, macOS, or Windows without me buying a dedicated server.
 
-- **GitHub Actions**: runs the automation on a schedule.
-- **Python**: handles the HTTP requests and page parsing.
-- **Telegram Bot API**: delivers the alerts.
-- **GitHub Secrets**: stores API tokens securely.
+The tools I actually use:
 
-I chose these because none of them require a paid plan for this volume of work, and none of them are likely to disappear overnight.
+- **n8n** – self-hosted via Docker. Visual workflow builder with hundreds of nodes. No per-task fee when you run it yourself.
+- **GitHub Actions** – 2,000 free minutes per month for private repositories. Good for scheduled checks, deployments, and lightweight data jobs.
+- **Make** – free tier allows 1,000 operations per month. I use it only for simple glue between two web apps where I do not want to manage a server.
+- **cron** – built into Linux and macOS. Task Scheduler on Windows. These run shell scripts on a schedule with no external service involved.
+- **Python** and **Bash** – pre-installed on most Unix-like systems. I write small scripts for file manipulation, log parsing, and API calls.
+- **SQLite** – a single file database. No server to install or pay for.
 
-## The workflow
+## A concrete workflow: website uptime and alerting
 
-My automation checks a specific deals page once every six hours. If it finds a promo code that has not been posted before, it sends a message to a private Telegram channel where subscribers can use it.
+Here is one automation I run that costs nothing and has operated for months without intervention.
 
-Here are the steps I followed.
+I monitor three personal websites. If any returns a status code other than 200, I want a message in a private Discord channel. I built this with a Bash script, cron, and a Discord webhook.
 
-### Step 1: Create the Telegram bot
+The script lives at `/home/user/scripts/uptime.sh`:
 
-I opened a chat with BotFather in Telegram and created a new bot. BotFather gave me an API token. I also created a private channel, added the bot as an administrator, and noted the channel ID. You need both the token and the channel ID to send messages programmatically.
+```bash
+#!/bin/bash
 
-### Step 2: Set up the GitHub repository
+URLS=("https://example.com" "https://example.org" "https://example.net")
+WEBHOOK="https://discord.com/api/webhooks/.../..."
 
-I created a private repository on GitHub. In the repository settings, under Secrets and variables, I added two repository secrets:
-
-- `BOT_TOKEN`: the Telegram bot token.
-- `CHAT_ID`: the destination channel ID.
-
-Storing them as secrets keeps them out of the source code.
-
-### Step 3: Write the Python script
-
-I added a file called `check_deals.py` to the repository. The script does three things:
-
-1. Sends an HTTP GET request to the partner deals page with a standard browser user-agent header.
-2. Parses the HTML for a specific pattern that indicates a new promo code.
-3. Compares the found code against a small local state file to avoid duplicate posts. If the code is new, it calls the Telegram `sendMessage` endpoint and updates the state file.
-
-A simplified version of the request logic looks like this:
-
-```python
-import requests
-
-url = "https://partner-example.com/deals"
-headers = {"User-Agent": "Mozilla/5.0"}
-response = requests.get(url, headers=headers, timeout=15)
-response.raise_for_status()
+for URL in "${URLS[@]}"; do
+  CODE=$(curl -o /dev/null -s -w "%{http_code}" --max-time 10 "$URL")
+  if [ "$CODE" != "200" ]; then
+    MESSAGE="⚠️ $URL returned $CODE"
+    curl -X POST -H "Content-Type: application/json" \
+      -d "{\"content\": \"$MESSAGE\"}" "$WEBHOOK"
+  fi
+done
 ```
 
-The Telegram message is sent with a POST request to:
+I made it executable:
 
-```
-https://api.telegram.org/bot{BOT_TOKEN}/sendMessage
-```
-
-with a JSON body containing `chat_id` and `text`.
-
-### Step 4: Schedule it with GitHub Actions
-
-I added a workflow file at `.github/workflows/deals.yml`:
-
-```yaml
-name: Check Deals
-
-on:
-  schedule:
-    - cron: '0 */6 * * *'
-  workflow_dispatch:
-
-jobs:
-  check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Install dependencies
-        run: pip install requests
-      - name: Run check
-        env:
-          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
-          CHAT_ID: ${{ secrets.CHAT_ID }}
-        run: python check_deals.py
+```bash
+chmod +x /home/user/scripts/uptime.sh
 ```
 
-The cron expression `0 */6 * * *` means the action runs at the start of every sixth hour. I can also trigger it manually with the `workflow_dispatch` event if I want to force a check outside the schedule.
+Then I added a cron entry to run every five minutes:
 
-### Step 5: Commit and enable Actions
+```bash
+*/5 * * * * /home/user/scripts/uptime.sh >> /home/user/logs/uptime.log 2>&1
+```
 
-After pushing the code, I went to the Actions tab in GitHub and enabled
+Total monthly cost: $0. Total operations: 864 checks per month across three sites. The only thing I consume is a few minutes of CPU time and a small log file.
+
+## How I decide what to automate
+
+I do not automate everything. My rule is: if I do a task more than twice a week and it takes more than five minutes, it is a candidate. If it involves moving data between two services I already use, I check whether Make’s free tier can handle
