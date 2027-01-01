@@ -1,47 +1,44 @@
 # Agent pipelines
 
-# Building Agent Pipelines for Automated Online Earnings
+# Agent Pipelines: My Automated Online Earning Setup
 
-I used to spend my mornings copying data between spreadsheets, drafting the same emails, and checking affiliate dashboards by hand. The work was repetitive, but the decisions required context—who bought what, which offer converted, where the traffic came from. That context is exactly what made it hard to delegate to a simple script.
+I stopped refreshing my earnings dashboard every hour after I wired up my first agent pipeline. An agent pipeline is a chain of specialized AI agents that hand work off to each other without me touching it. Each agent does one job—research, writing, formatting, publishing—and passes the result to the next one. I use this system to run parts of my online earning operation on autopilot.
 
-I eventually stopped writing one-off automations and started building agent pipelines. Instead of a single bot doing one task, I chain several agents together so the output of one becomes the input of the next. Each agent has a narrow job, a defined output format, and a fallback when it gets stuck.
+## How my pipeline is built
 
-Here is how I structure mine, and what I learned running them for online income projects.
+My setup runs on a visual workflow builder (n8n), an LLM API for the reasoning layer, a vector database for memory, and Stripe for payments. I keep a Google Sheet as the logbook so I can see what each agent produced and where a handoff failed.
 
-## What an agent pipeline actually is
+The pipeline has six stages:
 
-An agent pipeline is a sequence of autonomous steps where each step can reason, use tools, and pass structured data downstream. It is not a linear Zapier flow. A regular automation moves data from A to B. An agent pipeline decides *what* data to move, reformats it, and sometimes refuses to move it if the quality is wrong.
+**Stage 1: Trigger**
+A webhook fires when someone submits a lead form on my site. The payload includes their email, website URL, and budget range.
 
-My current stack runs on n8n for orchestration, OpenRouter for model access, Pinecone for long-term memory, Google Sheets as the working database, and Stripe for payouts. I write the agent logic in Python where I need custom scraping, and I keep the orchestration visual so I can debug a broken node without rewriting everything.
+**Stage 2: Research agent**
+The first agent takes the website URL, pulls the homepage text, and summarizes the business model in three sentences. It saves that summary to short-term memory so later agents don’t have to re-scrape.
 
-## A pipeline I run for outreach and monetization
+**Stage 3: Offer agent**
+Using the research summary and the lead’s budget, a second agent drafts a service offer. I gave it a strict template: problem statement, proposed fix, timeline, and price. It outputs plain text, not HTML.
 
-The pipeline I use most often turns raw web data into paid placements. It has six stages:
+**Stage 4: Review agent**
+A third agent checks the draft against my brand rules. If the price is below my floor rate or the tone is too aggressive, it flags the draft for manual review. Otherwise, it passes it forward.
 
-**1. Scout agent**  
-Watches keyword feeds and publication sites for new articles in my niche. It extracts the URL, the author name, and the publication date, then writes a one-sentence summary of the article’s angle. Output goes to a Google Sheet row marked “pending.”
+**Stage 5: Publisher agent**
+The approved offer gets formatted into an email and sent through my transactional email provider. The same agent logs the contact and offer amount to my Google Sheet.
 
-**2. Research agent**  
-Opens the flagged URL, scrapes the visible text, and looks for three things: the site’s advertising or guest post guidelines, the editor’s contact page, and any competing products mentioned. It saves the findings as structured JSON attached to that row.
-
-**3. Draft agent**  
-Writes a short, specific outreach email. It references the article by title, points to a gap in the coverage, and proposes my product or service as a complement. It does not sound like a template because it pulls real details from the research agent’s JSON.
-
-**4. Approval gate**  
-This is the only human step. I review the draft, change one sentence if needed, and click “approve” or “reject.” Nothing goes out without this step.
-
-**5. Sender agent**  
-Sends the approved email through an SMTP relay, logs the send time, and sets a reminder for follow-up.
-
-**6. Follow-up agent**  
-Checks for replies after five days. If there is no response, it writes a one-line follow-up and queues it for my approval gate.
+**Stage 6: Payment agent**
+If the lead replies with a keyword like “yes” or “let’s go,” a separate workflow generates a Stripe payment link and sends it automatically.
 
 ## Numbers I track
 
-I run roughly 40 to 60 outreach pieces per month through this pipeline. The API token cost stays between $12 and $18 per month because the prompts are short and the models are small. My reply rate sits around 8 to 12 percent, which is higher than when I sent cold emails manually, because the research agent forces personalization.
-
-The maintenance time is about 20 minutes per week. Most of that is clearing the approval queue and fixing one broken scraper when a site changes its layout.
+- Three agents handle the core loop.
+- End-to-end execution takes under 90 seconds from form submission to email delivery.
+- I review about one in ten drafts manually because the review agent flags them.
+- My cost per pipeline run is roughly two to four cents in API fees, depending on text length.
 
 ## The honest limitation
 
-I cannot fully remove the approval gate. Agents hallucinate contact names, misread paywalls, and occasionally propose my offer to a site that explicitly says “no solicitation.” I trade volume for accuracy. If I removed the human step, I
+Pipelines break when the external inputs change. If a lead’s website updates its structure and the research agent can’t find the business description, the whole chain stalls. I spend about two hours a month fixing selectors and updating prompts. Automation reduces daily work, but it does not eliminate maintenance.
+
+## What I’d tell someone starting out
+
+Build one linear pipeline before you try to add branching logic. Get a single lead from form to email without touching it. Add the second agent only after the first handoff is stable. Agent pipelines earn money while you sleep, but only after you’ve spent the waking hours debugging the handshake between agents.
