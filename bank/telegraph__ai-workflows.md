@@ -1,44 +1,33 @@
 # AI workflows
 
-# The AI Workflow I Use to Automate Online Earnings
+# My AI Workflow for Client Project Briefs
 
-I used to copy-paste between five browser tabs every morning before I made my first dollar. Now a single automation handles intake, drafting, and delivery while I do something else. I built it with off-the-shelf tools, and it has run for months without me touching it.
+I used to spend two hours writing project briefs after every sales call. I would open a blank document, paste notes from the conversation, and try to turn a rambling discussion into a structured scope of work. It was slow, and I often missed a detail until the client pointed it out days later.
 
-## The stack
+Now I run the same process through an automated workflow, and I spend about fifteen minutes reviewing what the system builds instead of writing it from scratch.
 
-I use four main pieces:
+Here is the exact setup I use.
 
-- **n8n** for workflow orchestration (self-hosted on a $10 VPS)
-- **OpenAI API** for text generation and classification
-- **Google Sheets** as the lightweight database
-- **Gmail** for outbound messages
+**Step 1: Capture the intake**
 
-Total monthly cost is roughly $40 including server fees and API usage. I process about 40 inbound inquiries per week through this system.
+Clients fill out a Tally form after we agree to work together. The form asks for project goals, target audience, deliverables, deadline, budget range, and examples of work they like. Each submission creates a new record in Airtable with columns for every form field.
 
-## The workflow, step by step
+**Step 2: Route the data**
 
-**Step 1: Capture.** A visitor fills out a Typeform on my site. The submission triggers an n8n webhook. I capture name, email, budget range, and project type.
+I use Make.com to watch for new Airtable records. When a record appears, Make sends the client’s answers to OpenAI’s API with a prompt I wrote once and saved as a template. The prompt instructs the model to produce a one-page project brief with four sections: objectives, deliverables, timeline, and assumptions. It also flags anything missing, such as a deadline or budget figure.
 
-**Step 2: Classify.** n8n sends the project type and budget to the OpenAI API with a strict system prompt: classify the lead as high, medium, or low priority, and suggest a service tier. The model returns JSON. I parse it with an n8n code node.
+**Step 3: Generate the draft**
 
-**Step 3: Draft.** If the lead is high or medium priority, n8n calls the OpenAI API again to draft a personalized email. I feed it the lead’s details and a pricing table stored in Google Sheets. The output is a 120-word email with a Calendly link and a payment option.
+OpenAI returns the brief text, and Make pushes it into a Google Doc titled with the client’s name and project type. The document lives in a folder I check every morning. I also send a Slack message to myself with a link to the new doc so nothing sits unnoticed.
 
-**Step 4: Log and send.** n8n writes the lead and the AI draft to a Google Sheet row. It waits for my manual approval flag in the sheet. When I mark the row "approved," n8n sends the email through Gmail and moves the row to a "sent" tab.
+**Step 4: Review and send**
 
-**Step 5: Follow-up.** Seven days after the first email, n8n checks if the lead replied. If not, it sends a one-line follow-up automatically.
+I open the Google Doc, read the AI draft, and edit where the client’s answers were vague. Usually that means tightening the scope or adding a revision limit. Once it looks right, I download it as a PDF and email it to the client for sign-off.
 
-## Numbers that matter
+**The numbers**
 
-- Time spent on intake per week: dropped from 6 hours to 20 minutes.
-- Cost per lead processed: roughly $0.15 in API and server costs.
-- Response time to new inquiries: under 90 seconds during business hours, instant overnight.
+For one client, the manual process took roughly 120 minutes. The automated version takes about 15 minutes of my time, mostly in the review step. I pay approximately $19 per month for Make and $20 per month for OpenAI API usage, which covers five to eight clients per week. At my hourly rate, the workflow pays for itself after the first project of the month.
 
-## The honest trade-off
+**The limitation**
 
-The system is brittle. If OpenAI changes its model behavior or my prompt drifts, the emails start sounding generic or the classification breaks. I spend one morning every few weeks auditing logs and rewriting prompts rather than earning. Automation saves time, but it trades that time for maintenance work.
-
-## How I keep it running
-
-I review the Google Sheet once a day to approve drafts. I never let the AI send without my sign-off because a pricing error costs more than the time I save. I also keep a manual Typeform-to-email fallback in case n8n goes down.
-
-If you want to replicate this, start with one trigger and one AI action. Do not try to automate the entire business on day one. Build the piece that costs you the most repetitive hours, prove it works for thirty days, then add the next step.
+The AI sometimes misinterprets vague answers. If a client writes “something modern” or “quick turnaround,” the model guesses what those mean, and I have to catch those guesses before the brief goes out. The system saves time on drafting, but it does not remove the need for human judgment.
