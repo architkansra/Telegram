@@ -1,54 +1,62 @@
 # Automation side hustles
 
-# I Sell Small-Business Automation Workflows as a Side Hustle
+# Automation Side Hustles: The Stack I Use and the Numbers Behind It
 
-I started selling automation setups to local service businesses after I built one for my own invoicing problem. The first client paid me $400 to connect their website intake form to their calendar and email system. I have since repeated that pattern with about a dozen clients, and the work runs on evenings and weekends.
+I built my first automation side hustle because I was tired of copying data between a Google Sheet and a CRM by hand. The first client paid me $300 to set it up, and I spent about four hours on the work. That ratio stuck with me, so I turned it into a repeatable service.
 
-## What I actually sell
+Here is how I run it, what I charge, and where it falls short.
 
-Most small businesses do not need a custom software project. They need one repetitive task removed from their day. I sell fixed-scope workflows that move data between tools they already use. Common examples:
+## The services I actually sell
 
-- New website form submission creates a Google Sheet row, adds the lead to a CRM, and sends a confirmation email.
-- Completed Stripe payment triggers an invoice PDF and a thank-you message.
-- Calendar booking creates a client folder in Google Drive and notifies the team in Slack.
+I do not sell "automation" as a vague concept. I sell specific outcomes:
 
-I charge a one-time setup fee between $250 and $600 depending on complexity, plus a $40 to $80 monthly maintenance fee if they want me to monitor the workflow and fix breaks.
+- Lead intake: website form submissions routed into a spreadsheet, enriched with public data, and logged in a CRM.
+- Invoice reminders: overdue Stripe customers get a polite email sequence, then a Slack alert to me if they do not respond within three days.
+- Content reposting: a new blog post or video triggers a draft in Buffer and a notification in a team channel.
 
-## The stack I use
+Each of these solves one boring task that a business owner was doing manually every week.
 
-I keep the toolbox small so I do not spend my side-hustle time learning new platforms.
+## My tool stack
 
-- **Make** (formerly Integromat) for the workflow logic. It handles multi-step scenarios better than simpler tools, and the free tier is enough to build and test.
-- **Google Sheets** as a lightweight database for client records.
-- **Gmail** and **Microsoft Outlook** for email triggers and sends.
-- **Airtable** when a client needs a visible pipeline instead of a spreadsheet.
-- **Twilio** for SMS appointment reminders.
-- **Hunter.io** or **Apollo.io** for email enrichment when I sell lead-generation automations.
+I keep the stack small so I do not spend my billable hours learning new software.
 
-I do not write custom code unless a client has an API that no no-code tool supports. That has happened twice in two years.
+- **Make.com** for multi-step workflows (scenarios). Cost: about $9 per month for the plan I use.
+- **Zapier** for simple one-to-one connections when a client already has it. Cost: about $29 per month for the starter plan.
+- **Airtable** as the database layer for client records. Free tier works for most small setups.
+- **Google Sheets** when the client wants something they can edit themselves.
+- **Gmail** and **Slack** for notifications.
+- **Stripe** for invoicing clients and receiving payments.
 
-## A real workflow example
+My total software overhead runs roughly $38 to $40 per month before I add any client-specific tools.
 
-One client runs a residential cleaning business. Their old process was: customer submits a form, owner manually checks email, copies details into a spreadsheet, then texts the cleaner. I replaced it with this Make scenario:
+## A concrete example: client onboarding
 
-1. Watch a Google Form for new responses.
-2. Parse the address and service type.
-3. Create a row in a Google Sheet named "Jobs."
-4. Send a templated Gmail to the customer with a booking link.
-5. Send an SMS to the assigned cleaner via Twilio with the job address and time.
+One of my standard setups works like this:
 
-Build time: about four hours. Setup fee: $350. Monthly maintenance: $50. The owner said it saved them roughly six hours per week.
+1. A new row is added to an Airtable base when a client signs a contract.
+2. Make.com watches that base. When a new row appears, it creates a folder in Google Drive named after the client.
+3. It sends a welcome email through Gmail using a template with the client’s name and onboarding link.
+4. It adds the client to a Stripe customer list so recurring billing can start.
+5. It posts a message to a Slack channel: "New client onboarded: [Name]."
 
-## How I get clients
+I built this in about three hours. I charge $450 for the setup and $75 per month for maintenance and monitoring.
 
-I do not run ads. I reach out to businesses that already use digital tools but clearly do manual data entry. My first message references a specific inefficiency I spotted on their website or in a review, then offers a 15-minute audit.
+## How I price the work
 
-I keep the audit short. I show them one broken manual step, draw the automation on a whiteboard or shared screen, and quote a fixed price. If they say no, I ask if I can send a one-page summary anyway. About one in four summaries turns into a paid project within a month.
+Setup fees range from $250 to $700 depending on how many apps are involved and whether I need to write custom JavaScript in Make.com. Maintenance is usually $50 to $150 per month. I price maintenance as a retainer because automations break when an app changes its API or when a client adds a new field to a form.
 
-## The honest limitation
+If I do three setups and two retainers in a month, that looks like:
 
-Automation side hustles are not passive income. APIs change, authentication tokens expire, and clients edit their spreadsheets in ways that break triggers. I spend roughly two hours per month fixing broken workflows across my client base. If you hate troubleshooting at 10 p.m. because a client’s Zap stopped running, this is not the right side hustle.
+- Setups: 3 × $450 = $1,350
+- Retainers: 2 × $100 = $200
+- Software costs: $40
+- Net before tax: about $1,510
 
-## How to start
+That is active income, not passive income. I still have to talk to clients, test scenarios, and fix broken connections.
 
-Pick one repetitive task you or someone you know does manually. Build the automation for free using Make and Google Sheets. Record a five-minute video showing it working. Send that video to three business owners who do that same task. Charge a setup fee only
+## Finding clients
+
+I do not run ads. I get work through three channels:
+
+1. Referrals from previous clients who tell other business owners about the time I saved them.
+2. Cold emails to agencies that do design or copywriting but do not offer technical setup. I attach a two-minute Loom video showing a manual task they probably do and how I
