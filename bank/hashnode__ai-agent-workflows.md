@@ -1,56 +1,202 @@
 # AI agent workflows
 
-# How I Build AI Agent Workflows That Run Without Babysitting
+# Building AI Agent Workflows That Actually Ship
 
-The first agent workflow I deployed cost me $87 in a single night because a research loop never hit its stop condition. It kept spawning sub-queries, each one pulling more pages, and none of the steps had a hard ceiling. I woke up to a dashboard full of completed tasks and an API bill that made me rethink everything.
+I spent six months building agent systems that failed in production before I understood the pattern. The tutorials make it look simple: chain some LLM calls, add a few tools, watch it reason. Reality hits different.
 
-Since then, I have built and maintained several agent workflows that run unattended. Here is the practical structure I use, the tools I rely on, and the one trade-off I accept every time.
+Here's what works, what doesn't, and the specific architecture I use now.
 
-## What I mean by an agent workflow
+## The Core Insight
 
-To me, an agent workflow is not a single prompt with a long instruction block. It is a directed graph where language models call tools, inspect the results, and decide what happens next. A chain is linear: input goes in, output comes out. An agent branches. It can loop back, skip steps, or halt based on what it observes.
+Agents aren't chatbots with tools. They're **state machines with memory**.
 
-I separate orchestration from execution. The orchestrator manages state, retries, and timeouts. The agents do the actual reasoning and tool use.
+Every production agent I've seen fail did so because it treated reasoning as a single linear pass. Real workflows need: explicit state, checkpointing, and the ability to roll back when a tool call hallucinates a file path or an API returns a 500.
 
-## My stack
+## Architecture That Survives Contact
 
-I work primarily in Python. My current stack looks like this:
+### 1. Define States Explicitly
 
-- **LangGraph** for orchestration and state management
-- **OpenAI GPT-4o** and **Anthropic Claude 3 Sonnet** as the reasoning models
-- **Redis** for checkpoints so a workflow can resume after an interruption
-- **PostgreSQL** for logging every tool call, token count, and decision
-- **Pydantic** for strict input and output schemas between agents
+```python
+# states.py
+from enum import Enum
 
-I avoid giving agents open-ended tool access. Every tool is wrapped with a schema that defines exactly what arguments it accepts and what it returns. If an agent tries to pass a malformed argument, the orchestrator catches it before the tool executes.
+class AgentState(Enum):
+    PLANNING = "planning"
+    EXECUTING = "executing"
+    VALIDATING = "validating"
+    ROLLING_BACK = "rolling_back"
+    COMPLETE = "complete"
+    FAILED = "failed"
+```
 
-## A concrete workflow example
+Don't use strings. Don't infer state from context. The state machine is your debugging lifeline.
 
-One workflow I run regularly handles research and drafting for technical articles. It has five nodes:
+### 2. Checkpoint Every Transition
 
-1. **Planner** – receives a topic and outputs five sub-queries as a JSON list.
-2. **Searcher** – runs a web search tool for each sub-query, capped at three results per query.
-3. **Verifier** – reads the search results and assigns a confidence score from 0.0 to 1.0 for each factual claim.
-4. **Writer** – drafts the article only if every claim scores above 0.8.
-5. **Publisher** – pushes the final draft to a CMS through an API.
+```python
+# checkpoint.py
+import json
+import sqlite3
+from dataclasses import dataclass, asdict
+from datetime import datetime
+from typing import Any
 
-Hard limits I enforce:
+@dataclass
+class Checkpoint:
+    workflow_id: str
+    step: int
+    state: str
+    context: dict
+    timestamp: str
 
-- Maximum 10 tool calls per full run
-- 300-second timeout per agent step
-- Maximum 2 retries per failed step
-- Cost target under $0.50 per complete run
+class CheckpointStore:
+    def __init__(self, db_path: str = "checkpoints.db"):
+        self.conn = sqlite3.connect(db_path)
+        self._init_schema()
+    
+    def _init_schema(self):
+        self.conn.execute("""
+            CREATE TABLE IF NOT EXISTS checkpoints (
+                workflow_id TEXT,
+                step INTEGER,
+                state TEXT,
+                context TEXT,
+                timestamp TEXT,
+                PRIMARY KEY (workflow_id, step)
+            )
+        """)
+    
+    def save(self, cp: Checkpoint):
+        self.conn.execute(
+            "INSERT OR REPLACE INTO checkpoints VALUES (?, ?, ?, ?, ?)",
+            (cp.workflow_id, cp.step, cp.state, 
+             json.dumps(cp.context), cp.timestamp)
+        )
+        self.conn.commit()
+    
+    def load_latest(self, workflow_id: str) -> Checkpoint | None:
+        row = self.conn.execute(
+            "SELECT * FROM checkpoints WHERE workflow_id = ? ORDER BY step DESC LIMIT 1",
+            (workflow_id,)
+        ).fetchone()
+        if row:
+            return Checkpoint(
+                workflow_id=row[0], step=row[1], state=row[2],
+                context=json.loads(row[3]), timestamp=row[4]
+            )
+        return None
+```
 
-If the verifier flags a claim below 0.8 confidence, the workflow routes back to the searcher with a refined query. If it fails twice, the workflow pauses and sends me a Slack message instead of publishing incorrect information.
+This saved me three times last quarter when a downstream API changed its response format. Rolled back to the last valid checkpoint, patched the parser, resumed.
 
-## Step-by-step implementation
+### 3. Tools Return Structured Results, Not Strings
 
-Here is how I put one of these together from scratch.
+```python
+# tools.py
+from dataclasses import dataclass
+from typing import Generic, TypeVar
 
-**Step 1: Define the state schema.**  
-I create a TypedDict or Pydantic model that travels between nodes. For the research workflow, the state includes `topic`, `sub_queries`, `search_results`, `claims`, `confidence_scores`, `draft`, and `errors`. Every agent reads from and writes to this shared object.
+T = TypeVar('T')
 
-**Step 2: Build the tools first.**  
-Before I write any agent logic, I build and test the tools in isolation. My search tool, for example, accepts a query string and returns a list of dictionaries with `title`, `url`, and `snippet`. I test it with ten different queries to make sure it never returns raw HTML or breaks on special characters.
+@dataclass
+class ToolResult(Generic[T]):
+    success: bool
+    data: T | None
+    error: str | None
+    metadata: dict
 
-**
+def read_file(path: str) -> ToolResult[str]:
+    try:
+        with open(path, 'r') as f:
+            content = f.read()
+        return ToolResult(True, content, None, {"size": len(content)})
+    except FileNotFoundError:
+        return ToolResult(False, None, f"File not found: {path}", {})
+    except PermissionError:
+        return ToolResult(False, None, f"Permission denied: {path}", {})
+    except Exception as e:
+        return ToolResult(False, None, str(e), {})
+```
+
+The agent's reasoning loop checks `result.success` before proceeding. No more parsing "Error: ..." from a string blob.
+
+### 4. The Reasoning Loop
+
+```python
+# agent.py
+from typing import Callable
+from states import AgentState
+from checkpoint import CheckpointStore, Checkpoint
+from tools import ToolResult
+
+class Agent:
+    def __init__(
+        self,
+        llm_client,
+        tools: dict[str, Callable],
+        checkpoint_store: CheckpointStore,
+        max_steps: int = 20
+    ):
+        self.llm = llm_client
+        self.tools = tools
+        self.checkpoints = checkpoint_store
+        self.max_steps = max_steps
+    
+    def run(self, workflow_id: str, goal: str, initial_context: dict = None):
+        context = initial_context or {}
+        context["goal"] = goal
+        
+        # Resume from checkpoint if exists
+        cp = self.checkpoints.load_latest(workflow_id)
+        if cp:
+            context = cp.context
+            step = cp.step + 1
+            state = AgentState(cp.state)
+        else:
+            step = 0
+            state = AgentState.PLANNING
+        
+        while step < self.max_steps and state not in (AgentState.COMPLETE, AgentState.FAILED):
+            # Save checkpoint BEFORE each step
+            self.checkpoints.save(Checkpoint(
+                workflow_id=workflow_id,
+                step=step,
+                state=state.value,
+                context=context,
+                timestamp=datetime.utcnow().isoformat()
+            ))
+            
+            if state == AgentState.PLANNING:
+                state, context = self._plan(workflow_id, context)
+            elif state == AgentState.EXECUTING:
+                state, context = self._execute(workflow_id, context)
+            elif state == AgentState.VALIDATING:
+                state, context = self._validate(workflow_id, context)
+            elif state == AgentState.ROLLING_BACK:
+                state, context = self._rollback(workflow_id, context)
+            
+            step += 1
+        
+        return context
+    
+    def _plan(self, workflow_id: str, context: dict) -> tuple[AgentState, dict]:
+        prompt = f"""Goal: {context['goal']}
+Available tools: {list(self.tools.keys())}
+Previous steps: {context.get('history', [])}
+
+Return JSON: {{"plan": ["step1", "step2", ...], "reasoning": "..."}}"""
+        
+        response = self.llm.complete(prompt, response_format="json")
+        plan = response["plan"]
+        context["plan"] = plan
+        context["current_step_index"] = 0
+        context.setdefault("history", []).append({"phase": "planning", "plan": plan})
+        
+        return AgentState.EXECUTING, context
+    
+    def _execute(self, workflow_id: str, context: dict) -> tuple[AgentState, dict]:
+        plan = context["plan"]
+        idx = context["current_step_index"]
+        
+        if idx >= len(plan):
+            return AgentState.VALIDATING,
