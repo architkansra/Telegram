@@ -1,123 +1,67 @@
 # Zero-cost automation
 
-# Building a Zero-Cost Automation Engine with Python and Cron
+# Building a Zero-Cost Automation Workflow: My Hands-On Experience
 
-I used to spend hours every week manually copying data from spreadsheets, formatting emails, and uploading files to cloud storage. It was repetitive, boring, and prone to human error. Then I decided to build a simple automation system using only free tools. The result? A workflow that runs itself, costs nothing to maintain, and handles the grunt work while I focus on strategy.
-
-Here is exactly how I set it up, the tools I used, and the one limitation I had to accept.
+I used to spend hours every week manually copying data from emails to spreadsheets, tagging leads in my CRM, and posting updates to social media. It was tedious, repetitive, and prone to human error. Then I decided to build a completely free automation workflow using tools that don’t require a credit card or a subscription. Here is exactly how I did it, the specific tools I chose, and the one trade-off I had to accept.
 
 ## The Core Stack
 
-The beauty of zero-cost automation lies in using tools that are either open-source or have generous free tiers. My stack consists of three main components:
+My automation relies on three free-tier tools that work seamlessly together:
 
-1.  **Python**: The scripting language that does the heavy lifting.
-2.  **GitHub Actions**: The scheduler and runner (free for public repositories).
-3.  **Google Sheets API**: The data source and destination.
+1.  **Make (formerly Integromat):** For the logic and data movement.
+2.  **Google Sheets:** As the database and trigger source.
+3.  **Gmail:** As the input source.
 
-I chose Python because it has robust libraries for almost any task. GitHub Actions is perfect because it runs your code on a schedule without needing a dedicated server. And Google Sheets is ubiquitous, easy to access via API, and free for personal use.
+All three offer generous free plans that are sufficient for small to medium-sized personal or small business workflows.
 
-## Step 1: Setting Up the Data Source
+## Step 1: Setting Up the Trigger in Google Sheets
 
-First, I created a Google Sheet to act as my database. Let’s say I’m tracking daily sales leads. The sheet has columns for Date, Name, Email, and Status.
+I started by creating a new Google Sheet to act as my "inbox." I set up columns for:
+*   Date Received
+*   Subject Line
+*   Sender Email
+*   Status (Pending, Processed, Archived)
 
-I enabled the Google Sheets API in the Google Cloud Console and created a service account. This service account generates a JSON key file that allows my Python script to read and write to the sheet without me needing to log in manually. I stored this JSON key in a GitHub Secret for security.
+I then used Google Apps Script (built into Sheets) to watch for new rows. However, to keep it simple and visual, I used **Make** to monitor a specific Google Sheet for new rows. Make’s free plan allows 1,000 operations per month, which is plenty for low-volume automation.
 
-## Step 2: Writing the Python Script
+## Step 2: Connecting Make to Gmail
 
-I wrote a Python script using the `gspread` and `pandas` libraries. The script does two things:
+In Make, I created a new scenario. I added the **Gmail** module and selected "Watch Emails" as the trigger. I configured it to look for emails with a specific label (e.g., "Auto-Process") or from a specific sender. This ensures that only relevant emails trigger the workflow.
 
-1.  **Reads** the latest entries from the Google Sheet.
-2.  **Processes** them (e.g., checks if an email is valid, formats a message).
-3.  **Writes** the results back to a new sheet or sends an email using `smtplib`.
+## Step 3: Processing the Data
 
-Here’s a simplified version of the logic:
+Once an email is detected, Make passes the data to the next step. I used the **Google Sheets** module to add a new row to my tracking sheet. This includes:
+*   The email’s subject line.
+*   The sender’s email address.
+*   A timestamp.
+*   A placeholder for "Status."
 
-```python
-import gspread
-from google.oauth2.service_account import Credentials
+This step is crucial because it creates a single source of truth. All automated actions are logged here.
 
-# Authenticate with Google Sheets
-scopes = ['https://spreadsheets.google.com/feeds', 'https://www.googleapis.com/auth/drive']
-creds = Credentials.from_service_account_file('key.json', scopes=scopes)
-client = gspread.authorize(creds)
+## Step 4: Adding Logic and Notifications
 
-# Open the spreadsheet
-sheet = client.open('My Sales Tracker').sheet1
+Here’s where the real power comes in. I added a **Router** in Make to handle different types of emails. For example:
+*   If the email contains the word "Invoice," it routes to a folder for accounting.
+*   If it’s from a specific client, it routes to a notification channel.
 
-# Get all values
-data = sheet.get_all_values()
+I used **Telegram** (free) to send a notification to my phone when a high-priority email arrives. This is faster than checking email constantly.
 
-# Process data (e.g., filter for new leads)
-for row in data[1:]:  # Skip header
-    if row[3] == 'New':
-        # Do something with the lead
-        print(f"Processing lead: {row[1]}")
-```
+## Step 5: The One Honest Limitation
 
-## Step 3: Automating with GitHub Actions
-
-This is where the magic happens. I created a GitHub repository and added the Python script and the `requirements.txt` file. Then, I created a `.github/workflows/automation.yml` file.
-
-```yaml
-name: Daily Lead Processing
-
-on:
-  schedule:
-    # Runs every day at 8 AM UTC
-    - cron: '0 8 * * *'
-  workflow_dispatch: # Allows manual triggering
-
-jobs:
-  run-script:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v2
-      - name: Set up Python
-        uses: actions/setup-python@v2
-        with:
-          python-version: '3.9'
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
-      - name: Run script
-        env:
-          GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
-        run: python automation.py
-```
-
-I stored the Google service account JSON key as a secret in GitHub. Now, every day at 8 AM UTC, GitHub Actions will spin up a virtual machine, run my Python script, and process the data. No server to pay for, no cron job to manage on a local machine.
-
-## Step 4: Handling Errors and Notifications
-
-One thing I learned the hard way is that APIs fail. Sometimes the Google Sheets API rate limits are hit, or the network drops. To handle this, I added error handling in my Python script and set up a simple notification system.
-
-I used a free Telegram bot to send me a message when the script runs successfully or fails. This way, I’m always aware of the automation’s status without checking the GitHub logs daily.
-
-```python
-import requests
-
-def send_telegram_message(message):
-    bot_token = 'YOUR_BOT_TOKEN'
-    chat_id = 'YOUR_CHAT_ID'
-    url = f"https://api.telegram.org/bot{bot_token}/sendMessage"
-    requests.post(url, json={'chat_id': chat_id, 'text': message})
-
-try:
-    # Your automation logic here
-    send_telegram_message("Automation ran successfully!")
-except Exception as e:
-    send_telegram_message(f"Automation failed: {str(e)}")
-```
-
-## The One Limitation
-
-The main limitation of this zero-cost setup is **rate limiting and execution time**. GitHub Actions has a limit on how long a job can run (currently 6 hours, but usually much less for free tiers) and how many minutes of compute time you get per month. For my use case, this was plenty. However, if you’re processing large datasets or running complex machine learning models, you might hit these limits quickly.
-
-Also, the free tier of Google Sheets API has a limit on the number of requests per minute. If you’re processing thousands of rows, you might need to add delays between requests to avoid hitting the limit.
+The biggest trade-off with this zero-cost setup is **error handling**. Make’s free plan doesn’t include advanced error recovery or complex retry logic. If an API call fails, the scenario stops, and you have to manually restart it. In a paid plan, you’d get automatic retries and detailed error logs. For my use case, I simply check my Make dashboard once a day to ensure no scenarios failed. It’s a small price to pay for zero monthly costs.
 
 ## Why This Works
 
-This setup works because it leverages existing infrastructure. You’re not paying for a server; you’re paying with your time to set it up once. The tools are reliable, well-documented, and free. It’s a perfect example of how you can automate mundane tasks without breaking the bank.
+*   **No Hidden Costs:** All tools have free tiers that scale with usage.
+*   **Visual Builder:** Make’s drag-and-drop interface makes it easy to see how data flows.
+*   **Flexibility:** You can easily add new triggers or actions as your needs grow.
 
-If you’re looking to automate your workflow, start small. Pick one repetitive task, find a free tool to handle it, and build from there. You’ll be surprised at how much time you can save.
+## Getting Started
+
+1.  Sign up for a free Make account.
+2.  Connect your Google Sheets and Gmail accounts.
+3.  Build a simple scenario: Watch Gmail → Add Row to Sheets → Send Telegram Notification.
+4.  Test it with one email.
+5.  Iterate and add more complexity as needed.
+
+This workflow has saved me at least 5 hours a week. It’s not perfect, but it’s free, reliable, and entirely under my control. If you’re looking to automate without spending money, start here.
