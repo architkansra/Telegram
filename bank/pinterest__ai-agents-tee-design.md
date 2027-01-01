@@ -1,94 +1,115 @@
 # AI agents tee design
 
-# Designing a Tee with an AI Agent: A Step‑by‑Step Guide
+# Designing T‑Shirt Graphics with AI Agents: A Practical Workflow
 
-When I first tried to create a custom T‑shirt that showcases a quirky AI agent, I thought the process would be straightforward. Instead, it turned out to be a blend of creativity, technical know‑how, and a bit of patience. Below is a practical playbook that anyone can follow to bring their AI‑themed tee to life.
-
----
-
-## 1. Define the Concept
-
-1. **Choose a character** – Do you want a friendly chatbot, a robot, or a stylized neural network?  
-2. **Decide the message** – “Ask me anything” or “Powered by Machine Learning”?  
-3. **Sketch a rough layout** – Even a hand‑drawn thumbnail helps to keep the design focused.
-
-> **Tip**: Keep the core idea simple. A single, bold visual element paired with a clean typeface often works best on fabric.
+I’ve been running a small print‑on‑demand shop for a few years, and the biggest time sink used to be the artwork. When AI image generators became reliable enough for commercial use, I built a repeatable pipeline that lets me go from idea to a ready‑to‑list tee in under an hour. Below is the exact process I follow, the tools I rely on, and the one trade‑off I still wrestle with.
 
 ---
 
-## 2. Gather Visual Assets
+## 1. Define the niche and the brief
 
-| Asset | Where to Get It | Why It Matters |
-|-------|-----------------|----------------|
-| **Iconography** | Freepik, Flaticon, or your own illustration | Icons are vector‑based, so they scale without losing quality. |
-| **Fonts** | Google Fonts, Adobe Fonts | A sans‑serif like Montserrat or a tech‑style font like Exo 2 gives a modern feel. |
-| **Color palette** | Adobe Color, Coolors | Stick to 2–3 colors; contrast is key on apparel. |
+| Step | What I do | Why it matters |
+|------|-----------|----------------|
+| **Niche research** | Pull the top 20 best‑selling designs on Redbubble for a target keyword (e.g., “retro camping”). | Guarantees the concept has proven demand. |
+| **Brief sheet** | Write a one‑page brief: theme, color palette (hex codes), style keywords (vector, flat, distressed), and any required text. | Keeps the prompt focused and reduces wasted generations. |
 
-> **Concrete Example**: I used a 24‑point Montserrat Bold for the slogan and a 12‑point Exo 2 for secondary text, both in a teal (#0A9396) and charcoal (#264653).
-
----
-
-## 3. Build the Design in Vector Software
-
-1. **Set up the artboard** – 12 × 12 inches (300 ppi).  
-2. **Place the AI agent illustration** – Center it or position it in a “rule‑of‑thirds” grid.  
-3. **Add text** – Keep line spacing tight; 0.8 × text size works well.  
-4. **Apply color** – Use the palette you chose; test how colors look on a mock T‑shirt template.
-
-> **Step‑by‑Step**  
-> a. Import your icon (SVG).  
-> b. Duplicate and apply a subtle drop shadow (0 px 0 px 3 px rgba(0,0,0,0.15)).  
-> c. Group all elements and lock the background layer.
+*Typical brief size:* 150‑200 words, 5‑7 style keywords, 3‑4 hex colors.
 
 ---
 
-## 4. Optimize for Printing
+## 2. Prompt engineering for the base artwork
 
-| Check | Action |
-|-------|--------|
-| **Color mode** | Convert to CMYK; avoid Pantone if using standard ink. |
-| **Resolution** | Ensure all raster elements are at least 300 dpi. |
-| **Bleed** | Add a 0.125 in bleed margin around the artboard. |
-| **File format** | Save as a high‑resolution PDF or EPS; many print shops prefer these. |
+I use **Midjourney v6** (or **Stable Diffusion XL** when I need full control) because the default aspect ratio matches a standard tee print area (4500 × 5400 px at 300 dpi).
 
----
+**Prompt template**
 
-## 5. Choose a Printing Method
+```
+/imagine prompt: [theme] illustration, [style keywords], color palette #HEX1 #HEX2 #HEX3, vector clean lines, no text, --ar 5:6 --v 6 --q 2 --stylize 750
+```
 
-| Method | Pros | Cons |
-|--------|------|------|
-| **Screen printing** | Durable, vibrant colors, cost‑effective for bulk orders. | Higher setup cost for small runs. |
-| **DTG (Direct‑to‑Garment)** | Great for detailed designs, no setup cost. | Less durable, colors can fade faster. |
-| **Heat‑transfer** | Quick turnaround, good for small batches. | May crack after many washes. |
+- `--ar 5:6` gives the 4500 × 5400 canvas.
+- `--q 2` raises quality.
+- `--stylize 750` pushes artistic flair without losing readability.
 
-> **My Experience**: For a 100‑piece batch, I opted for screen printing. The upfront screen prep cost was $120, but the per‑shirt cost dropped to $5.50, which was cheaper than DTG.
+**Iteration loop**
 
----
+1. Generate **4** variations.
+2. Pick the two strongest.
+3. Run **“vary (region)”** on each to tweak problematic areas (e.g., overly detailed background).
+4. Upscale the final pick with **“upscale (2x)”** → 9000 × 10800 px.
+5. Down‑sample to 4500 × 5400 px in Photoshop (bicubic sharper) for the final print file.
 
-## 6. Order a Proof
-
-1. Request a single proof to verify colors, placement, and fabric feel.  
-2. Test on a variety of shirt colors (white, black, navy) to see how the design holds up.  
-3. Make any necessary adjustments—often a slight shift in the logo or a tweak to the color saturation.
+*Result:* 2‑3 polished PNGs per design, each under 25 MB.
 
 ---
 
-## 7. Finalize & Distribute
+## 3. Add typography and layout (if needed)
 
-1. Once the proof is approved, lock the final file.  
-2. Use a reputable print‑on‑demand service (Printful, Teespring, or a local shop).  
-3. Upload the design, choose shirt style (crew, V‑neck, long sleeve), and set your price.  
+AI generators still struggle with clean, editable text. I handle type in **Affinity Designer**:
 
-> **Pricing Tip**: Factor in base cost, shipping, and your margin. A typical margin for a custom tee is 40–60 %.
-
----
-
-## Honest Limitation
-
-The biggest trade‑off in this process is the balance between **detail** and **printability**. Highly detailed AI illustrations (many tiny lines or gradients) can lose clarity when printed on a T‑shirt, especially with DTG. I found that simplifying the design to bold shapes and a limited color palette yields the cleanest, most vibrant result across all printing methods.
+1. Import the upscaled PNG.
+2. Create a text layer with the exact copy from the brief.
+3. Use a **single‑weight sans‑serif** (e.g., **Inter Bold**, 120 pt) for readability at 12‑inch width.
+4. Apply a subtle **distress mask** (10 % opacity) to match the illustration style.
+5. Export a **print‑ready PDF** (CMYK, 300 dpi, 0.125 in bleed).
 
 ---
 
-## Final Thoughts
+## 4. Mock‑up generation for Pinterest pins
 
-Creating an AI‑agent tee is a fun way to blend tech culture with fashion. By following these steps—conceptualizing, sourcing assets, designing in vector, optimizing for print, and choosing the right method—you’ll end up with a shirt that not only looks great but also stands up to repeated washes. Happy designing!
+Pinterest traffic converts best with lifestyle mock‑ups. I use **Placeit** (API) to batch‑produce 3‑4 angles:
+
+| Mock‑up | Settings |
+|--------|----------|
+| Front flat lay | 1200 × 1500 px, white background |
+| Model wearing tee (side) | 1200 × 1500 px, neutral studio lighting |
+| Close‑up texture | 1200 × 1500 px, 2× zoom on graphic |
+| Flat‑lay with accessories | 1200 × 1500 px, complementary props (e.g., coffee mug) |
+
+All mock‑ups are saved as **JPEG 85 %** for fast pin loading.
+
+---
+
+## 5. Listing on the print‑on‑demand platform
+
+I push the PDF to **Printful** via their API (batch of 10 designs per call). The product template:
+
+- **Product:** Unisex Staple T‑Shirt (Bella+Canvas 3001)
+- **Colors:** 5 core colors (Black, Navy, Heather Grey, White, Olive)
+- **Sizes:** XS‑3XL
+- **Pricing:** Base $13.50 → retail $24.99 (≈85 % margin)
+
+Metadata fields filled automatically from the brief:
+
+- **Title:** “Retro Camping Van Illustration – Vintage Outdoor Tee”
+- **Tags:** 12‑15 long‑tail keywords (e.g., “vintage camping shirt”, “retro van graphic tee”)
+- **Description:** 150‑word copy written once and templated.
+
+---
+
+## 6. Pin creation and scheduling
+
+Using **Tailwind** (or the native Pinterest scheduler), I create a pin per mock‑up:
+
+- **Pin title:** Same as product title.
+- **Pin description:** First 2 sentences of product description + 3‑4 hashtags.
+- **Link:** Direct product URL.
+- **Board:** Niche‑specific board (e.g., “Vintage Outdoor Apparel”).
+
+I schedule **4 pins per design** over a 2‑week window, then recycle the best‑performing pin into a “Best Sellers” board.
+
+---
+
+## 7. Performance tracking (evergreen)
+
+A simple Google Sheet logs:
+
+| Design | Impressions | Clicks | CTR | Orders | Revenue |
+|--------|-------------|--------|-----|--------|---------|
+| Retro Camping Van | 12 400 | 312 | 2.5 % | 18 | $449.82 |
+
+I review the sheet monthly; designs under 1 % CTR get a new mock‑up or a price test.
+
+---
+
+## The
