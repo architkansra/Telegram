@@ -1,58 +1,56 @@
 # AI agents tee design
 
-# Building AI Agents That Actually Tee Off: A Designer's Reality Check
+# How I Use AI Agents to Design T-Shirts for Print-on-Demand
 
-I've spent months wrestling with AI agents to handle my tee design workflow, and here's what actually works versus what looks good in theory.
+I run a small print-on-demand shop that sells graphic tees. For a long time, the bottleneck wasn’t coming up with ideas—it was producing enough design variations to test what actually sells. I built an AI agent workflow to handle the repetitive production steps so I can focus on picking niches and polishing final files.
 
-## The Core Problem: Context Collapse
+Here is the exact process I use, including the tools, file specs, and numbers I track.
 
-Most AI agents fail at tee design because they treat every request like a blank slate. They don't remember that your gaming audience prefers bold typography, or that your beachwear line needs sans-serif fonts with plenty of negative space. You end up with designs that look competent but feel generic—like every other gaming tee on the market.
+## Step 1: Validate a micro-niche before generating anything
 
-## My Working Setup (That Actually Stays Consistent)
+I start with a narrow niche instead of a broad one. “Funny cat tee” is too saturated. “Funny cat tee for people who work from home” is a testable segment.
 
-I settled on a three-agent pipeline:
+I use a simple agent prompt to generate 20 niche angles based on a seed interest. For each angle, I check:
+- Are there at least 15 existing listings on the marketplace I’m targeting?
+- Do the top 3 listings have more than 50 reviews combined?
+- Is the average price between $22 and $28?
 
-**Agent 1: Style Memory Keeper**
-- Stores your core brand DNA in vector embeddings
-- Uses ChromaDB to maintain 50+ past designs with metadata tags
-- Cost: $15/month for hosted vector database
-- Limitation: Can't interpret visual concepts without explicit examples
+If the numbers don’t line up, I discard the angle and move on. This keeps me from wasting design time on dead markets.
 
-**Agent 2: Concept Generator**
-- Runs on GPT-4 with custom prompt templates
-- Generates 12 variations per prompt, ranked by style similarity score
-- Average output time: 47 seconds per batch
-- Uses temperature=0.7 for creative variance without chaos
+## Step 2: Generate design concepts with AI agents
 
-**Agent 3: Quality Filter**
-- Custom-built using sentence-transformers
-- Checks for trademark conflicts against a database of 2.3M registered designs
-- Flags color combinations that don't print well on fabric
-- False positive rate: 12% (better to over-filter than risk legal issues)
+I use a two-agent setup. The first agent writes image prompts based on the validated niche. The second agent reviews the prompt list and flags anything that violates POD content policies (trademarked phrases, copyrighted characters, low-resolution friendly compositions).
 
-## The Workflow That Survives Real Orders
+For a recent “minimalist mountain” tee line, my prompt agent produced variations like:
 
-1. **Prompt Template**: "Create a {audience} tee for {occasion} featuring {theme} in {color_palette}. Reference style tags: {style_memory_tags}"
+- “Vector illustration of a single pine peak, flat design, white background, limited color palette of navy and cream, t-shirt graphic centered, no text”
+- “Geometric mountain range, line art, white background, suitable for DTG printing, 4:5 aspect ratio”
 
-2. **Generation Loop**: Run 3 batches of 12, yielding 36 options
+I run these through Midjourney with the parameters `--ar 4:5 --stylize 250 --v 6`. For designs that need readable text, I switch to Ideogram because it handles typography more reliably than Midjourney.
 
-3. **Smart Filtering**: Quality agent removes 30% automatically, human reviews remaining 25
+I typically generate 40 to 60 images per niche and shortlist 6 to 8.
 
-4. **Final Selection**: Pick 3 top designs, generate print-ready files
+## Step 3: Prep files for print production
 
-This process produces 8-12 viable designs per day with roughly 2 hours of hands-on time. Before this system, I was burning out at 3-4 designs daily while juggling client revisions.
+Print-on-demand vendors require specific file specs. I standardize on:
 
-## The Trade-Off Nobody Mentions
+- **Dimensions:** 4500 x 5400 pixels
+- **Resolution:** 300 DPI
+- **Color mode:** RGB (most POD providers convert automatically, but I start in RGB)
+- **File format:** PNG with transparent background
+- **Max file size:** Under 25 MB to avoid upload errors
 
-Speed versus soul. My agent system cranks out consistent, competent designs, but I've noticed my best-sellers still come from those weird 2 AM sketches I do when I'm not being efficient. The AI agents excel at executing your style, but they can't create style from scratch. They're master apprentices, not natural-born artists.
+I upscale selected generations using Topaz Gigapixel or the built-in upscaler in my image editor, then remove the background in Photoshop or Remove.bg. If the design has fine lines, I check it at 100% zoom to make sure nothing disappears when printed on heathered fabric.
 
-## Tools That Actually Integrate
+## Step 4: Create mockups and list the product
 
-- **Midjourney v6** for initial concept art (Discord API integration)
-- **Canva Pro** for final mockups (their API allows batch template application)
-- **Printful** webhook system for order-triggered design fulfillment
-- **Notion** database tracking which AI-generated concepts convert to sales
+I don’t photograph physical shirts. I use mockup templates from Placeit or Canva. I place the PNG on a unisex heather charcoal tee, front chest placement, and export three images:
+1. Front-only mockup
+2. Flat lay with the tee folded
+3. Lifestyle shot with the tee worn
 
-The key insight? Don't try to build one perfect agent. Build three imperfect ones that communicate through shared data. My first version had one monolithic agent that tried to do everything and failed spectacularly when order volume doubled during holiday season.
+I upload to Printful, connect it to my Shopify store, and set the retail price at $26.99. The base cost for that tee and print is usually around $15.50, leaving roughly $11.50 gross before transaction fees and ads.
 
-The system I run now isn't sexy, but it scales. And in tee design, consistency beats brilliance every time.
+## Step 5: Design the Pinterest pin
+
+Since this content supports Pinterest traffic, I build the pin specifically
