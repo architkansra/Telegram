@@ -1,66 +1,123 @@
 # Developer productivity with AI
 
-# How I Cut My Coding Time in Half Using AI (And Where It Still Falls Short)
+# How I Cut My Coding Time in Half with AI (And Where It Still Falls Short)
 
-I've been writing production code for twelve years. Six months ago, I started treating AI as a pair programmer instead of a search engine. My throughput on routine tasks dropped from hours to minutes. But the gains aren't uniform, and pretending they are will burn you.
+I used to spend three hours writing a GraphQL resolver with proper error handling, pagination, and tests. Last month I did it in forty-five minutes. The difference wasn't skill—it was knowing exactly what to delegate and what to keep.
 
-Here's what actually changed in my workflow, with numbers.
+Here's my actual workflow, the tools I pay for, and the one place AI still burns me.
 
-## The Setup That Worked
+## My Daily Stack
 
-I use **Cursor** as my daily driver. It's VS Code forked with the model baked in. I pay $20/month for the Pro tier. I also keep **Claude 3.5 Sonnet** open in a browser tab for architecture discussions—the context window handles entire codebases better than the IDE integration does right now.
+**Cursor** ($20/month) — My primary editor. The inline edit (Cmd+K) and chat (Cmd+L) stay open side-by-side. I use Claude 3.5 Sonnet for architecture questions, GPT-4o for quick refactors.
 
-My `.cursorrules` file is 180 lines. It encodes my team's conventions: TypeScript strict mode, no `any`, React Query for server state, Zod for validation, specific error-handling patterns. The model stops hallucinating our internal APIs once it has that context.
+**GitHub Copilot** ($10/month) — Still the best autocomplete for boilerplate. I keep it enabled but treat suggestions as drafts.
 
-## Where the Time Goes
+**Raycast AI** (free tier) — Quick lookups without leaving the keyboard. "What's the TypeScript utility type for making all properties optional?" Done in two seconds.
 
-**Before AI:** A typical CRUD feature—endpoint, validation, database migration, React form, error states, tests—took me 3-4 hours.
+Total: $30/month. Pays for itself if it saves me one hour.
 
-**Now:** 45-75 minutes.
+## The 80/20 Tasks I Delegate
 
-The breakdown:
-- **Scaffolding** (15 min → 2 min): I type `// POST /api/projects with Zod schema, Prisma model, React Query hook` and get 80% of the boilerplate.
-- **Business logic** (90 min → 40 min): I write the hard parts. AI handles the plumbing—mapping DTOs, wiring React Query invalidation, typing the Prisma include.
-- **Tests** (60 min → 15 min): I describe the happy path and two edge cases. It generates Vitest + Testing Library code that passes on first run about 70% of the time.
-- **Review** (30 min → 15 min): I still read every line. The bugs are subtler now—wrong invalidation keys, missing null checks on optional relations.
+### 1. Scaffolding New Features
 
-## The Prompt Pattern That Sticks
-
-I stopped asking "write me a function." I started writing **specs as comments**:
-
-```typescript
-// Feature: Project member invitation
-// - POST /api/projects/:id/invite
-// - Body: { email: string, role: 'viewer' | 'editor' | 'admin' }
-// - Validation: email format, role enum, prevent self-invite
-// - Auth: require project owner or admin
-// - Side effect: send invitation email via Resend
-// - Return: { invitationId, expiresAt }
-// - Tests: happy path, invalid email, unauthorized, duplicate invite
+```
+Prompt: "Create a NestJS module for user notifications with:
+- PostgreSQL entity (id, userId, type, payload, readAt, createdAt)
+- Service with create, markRead, getUnreadCount methods
+- Controller with GET /notifications?unreadOnly=true&page=1&limit=20
+- Swagger decorators
+- Unit tests for service using Jest"
 ```
 
-Then I hit Tab. The model fills in the route handler, the service layer, the email template, the test file. I fix the 2-3 things it gets wrong—usually the Prisma `where` clause on the duplicate check and the React Query cache key format.
+Cursor generates ~200 lines across four files. I spend ten minutes fixing imports, adjusting the pagination default from 20 to 50, adding an index on `userId, readAt`. The alternative: forty minutes of typing.
 
-## The Hard Limit: Context Rot
+### 2. Transforming Data Shapes
 
-Here's the trade-off nobody talks about: **AI makes you faster at writing code you don't understand.**
+Backend returns snake_case. Frontend needs camelCase. Old me wrote mappers by hand. Now:
 
-Last month I let it generate a WebSocket connection manager with exponential backoff, heartbeat, and automatic reconnection. It worked. Two weeks later, a race condition caused duplicate messages under load. I spent six hours debugging because I hadn't written the reconnection logic—I'd only verified it "looked right."
+```
+Prompt: "Write a TypeScript function that recursively converts all object keys from snake_case to camelCase. Handle arrays, nested objects, null/undefined. No lodash."
+```
 
-Now I enforce a rule: **if I can't explain the algorithm to a junior dev, I don't commit it.** I make the AI rewrite the tricky parts with comments explaining *why*, not just *what*. It adds 10 minutes per complex file. It saves hours later.
+Returns a fifteen-line utility I've reused across three projects. Added one edge case: it was converting `user_id` to `userId` but also `API_KEY` to `aPIKey`. Fixed with a regex exception for consecutive uppercase.
 
-## What I Don't Use It For
+### 3. Writing Tests I'd Otherwise Skip
 
-- **Architecture decisions**: Choosing between event sourcing and CRUD, designing the database schema, picking the caching strategy. I use Claude for *discussion*, not decisions.
-- **Performance-critical paths**: The hot loop in our PDF generator, the WebSocket message parser. AI writes O(n²) algorithms that pass tests and fail in production.
-- **Security-sensitive code**: Auth token handling, encryption, rate limiting. I write these myself and use AI only for the test cases.
+I hate writing tests for happy-path CRUD. AI doesn't.
 
-## The Metric That Matters
+```
+Prompt: "Generate Jest tests for this service method. Cover: success case, not found, validation error, database timeout. Use the existing test utilities in __mocks__/prisma.ts"
+```
 
-I track **time-to-first-review**—from opening a ticket to opening a PR. My six-month average dropped from 4.2 hours to 1.8 hours. But **defect rate in review** stayed flat at ~3 comments per PR.
+Output needs cleanup—usually mocks are too loose—but it catches the error branches I'd forget. Coverage on my notification module went from 12% to 87% in one afternoon.
 
-The speedup is real. The quality didn't improve. That's the honest picture.
+### 4. Explaining Legacy Code
 
----
+Inherited a 2,000-line webpack config with custom plugins. Instead of reading line-by-line:
 
-*If you try this: start with a `.cursorrules` file. Spend an hour documenting your stack's conventions. The first week will feel slower. Week two pays it back.*
+```
+Prompt: "Explain what this webpack config does. Focus on: entry points, code splitting strategy, the custom plugin at line 340, and why there are two separate outputs."
+```
+
+Got a structured breakdown in thirty seconds. Verified the plugin actually does what the comment claims (it didn't—dead code from a migration two years ago).
+
+## The Workflow That Actually Works
+
+**Step 1: Write the spec first.** One paragraph describing inputs, outputs, edge cases, performance constraints. Paste it into the chat. This prevents the "vibe coding" trap where AI solves the wrong problem elegantly.
+
+**Step 2: Generate in small chunks.** One file per prompt. If the response exceeds 150 lines, I've asked for too much. Break it down.
+
+**Step 3: Review diffs, don't read generated code.** Cursor shows a diff view. I scan for: wrong imports, missing null checks, hardcoded values that should be config, SQL injection vectors. Accept or revert per hunk.
+
+**Step 4: Run the test suite immediately.** `npm test` before I touch anything. If tests pass, I move on. If they fail, I paste the error back to AI with "fix this."
+
+**Step 5: One manual integration test.** Hit the actual endpoint with Postman or curl. AI hallucinates response shapes sometimes.
+
+## Concrete Numbers From My Last Project
+
+| Task | Before AI | After AI | Time Saved |
+|------|-----------|----------|------------|
+| REST CRUD endpoint (with validation, tests, docs) | 90 min | 25 min | 65 min |
+| Database migration + seed script | 45 min | 12 min | 33 min |
+| React form with Zod validation + error handling | 60 min | 18 min | 42 min |
+| Dockerfile + docker-compose for local dev | 30 min | 8 min | 22 min |
+| **Total for typical feature** | **~3.5 hrs** | **~1.2 hrs** | **~65%** |
+
+These are real timestamps from my Toggl logs. Your mileage varies by codebase familiarity and complexity.
+
+## Where AI Still Fails Me (The Honest Trade-off)
+
+**Architectural decisions with long-term consequences.**
+
+I asked Cursor to "design a caching layer for our product catalog." It gave me a clean Redis wrapper with TTL, cache-aside pattern, and cache invalidation on write. Looked great.
+
+Three months later: cache stampede on Black Friday. The invalidation strategy didn't account for concurrent writes to the same product. We needed a distributed lock or write-through with eventual consistency. AI gave me the textbook answer, not the production answer.
+
+Now I treat AI as a *drafter* for architecture. I'll prompt: "List five caching strategies for a read-heavy product catalog with 10k SKUs, including trade-offs for each." I get a comparison table. I pick. I implement the critical path myself.
+
+**The rule:** AI proposes. I dispose. Any code that touches money, user data, or system stability gets my eyes on every line.
+
+## One Prompt Template I Use Daily
+
+Save this. Use it constantly.
+
+```
+Context: [One sentence: what service, what language, key constraints]
+Task: [Specific, bounded outcome]
+Constraints:
+- Use existing patterns from [file/path]
+- No external dependencies beyond [approved list]
+- Must handle [specific edge case]
+- Follow our error handling convention: [link or description]
+Output: [Single file / diff / test file only]
+```
+
+Example:
+```
+Context: NestJS order service, TypeScript, PostgreSQL via Prisma
+Task: Add idempotency key support to POST /orders
+Constraints:
+- Use existing patterns from src/common/guards/idempotency.guard.ts
+- No external dependencies beyond prisma, @nestjs/common
+- Must handle duplicate key within 24hr window returning original response
+- Follow our error handling convention: throw
