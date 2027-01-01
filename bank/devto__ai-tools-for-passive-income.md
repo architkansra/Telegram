@@ -1,54 +1,48 @@
 # AI tools for passive income
 
-# Building an AI-Powered Content Pipeline for Passive Income
+# Building Passive Income with AI Tools: My Setup and the Numbers
 
-I run a small technical content site that earns passive income through affiliate links and paid subscriptions. The site publishes short programming tutorials and tool comparisons. I do not write every article by hand. Instead, I built a pipeline that uses AI to draft the content, automation to publish it, and payment processing to collect revenue. The system took me about 40 hours to assemble. It now earns roughly $800 to $1,200 per month with about two hours of weekly maintenance.
+I manage three niche content sites and two digital product shops. My goal was not to replace active work entirely, but to build assets that earn while I sleep. Here is the stack I use, the steps I follow, and what actually returns money.
 
-Here is the stack I use and the exact steps I followed.
+## 1. Niche Content Sites with AI Writing
 
-## The tools
+I publish informational articles in low-competition niches. I use an AI writing assistant to draft outlines and first drafts, then I edit every piece before publishing.
 
-- **OpenAI API**: generates article drafts, headlines, and meta descriptions from structured prompts.
-- **Make.com**: connects Airtable, the AI API, and my publishing platform without custom backend code.
-- **Airtable**: stores the content calendar, approved topics, draft status, and published URLs.
-- **Ghost**: self-publishing platform with built-in membership and subscription features.
-- **Stripe**: processes paid subscriptions through Ghost’s native integration.
-- **Amazon Associates**: affiliate program for books, courses, and developer tools mentioned in articles.
+My workflow:
+- Keyword research with Ahrefs or Ubersuggest. I target keywords with under 200 monthly searches and low domain-authority competition.
+- I feed the keyword into the AI tool with a prompt that asks for a 1,200-word article structure, including H2 headings and FAQ schema.
+- I write the introduction and conclusion myself, then expand the AI outline with personal examples and checked facts.
+- I publish one article per week per site.
 
-I chose these tools because they expose APIs or native integrations, which means I can move data between them without writing a custom application from scratch.
+After six months, one site reached approximately 15,000 monthly page views and earns between $300 and $600 per month from display ads and affiliate links. The AI cuts drafting time from four hours to about forty-five minutes per article.
 
-## The workflow
+## 2. Digital Product Templates
 
-### Step 1: Maintain an evergreen topic list
+I sell Notion templates and spreadsheet bundles on Gumroad. I use AI to generate the starter content inside the templates—habit-tracker logic, budget categories, and project-board structures—then I design the layout myself.
 
-In Airtable, I keep a table with four columns: topic, status, target keyword, and published URL. I only add topics that do not depend on a specific software version or news cycle. Examples include "how to use SQL window functions," "debugging Python exceptions," and "comparing static site generators for personal blogs." I avoid anything tied to a specific release date or framework version because those articles decay quickly.
+Process:
+- I identify a recurring problem in a community I already participate in.
+- I ask the AI to generate the text content, formulas, and database properties for a template that solves that problem.
+- I build the template in Notion or Google Sheets, record a two-minute walkthrough video with Loom, and list it for $12 to $28.
 
-### Step 2: Generate drafts with AI
+One budgeting template earns roughly $200 to $350 per month with almost no maintenance after the initial build. The AI handles the copy and formula scaffolding; I handle the design and customer support.
 
-When a topic moves to "ready to write," Make.com triggers an OpenAI API call. My prompt looks like this:
+## 3. Faceless Video Content
 
-```
-Write an 800-word technical tutorial about {{topic}}.
-Target audience: beginner to intermediate developers.
-Include: a short introduction, three code examples, a common pitfalls section, and a conclusion.
-Tone: practical and direct. Avoid hype.
-Keyword to include naturally: {{target keyword}}
-```
+I run a faceless channel that explains software tutorials. I write the script, generate the voiceover with ElevenLabs, create visuals with Midjourney, and assemble everything in CapCut.
 
-The API returns a draft in Markdown. I paste it into a Google Doc for a quick human pass. I check that code examples run, links are accurate, and the tone matches my site. This edit usually takes 15 to 20 minutes per article.
+Steps:
+- Script: I write the script in a Google Doc, keeping it under 600 words for a six-minute video.
+- Voiceover: I paste the script into ElevenLabs and select a neutral narration voice. I generate the audio in one pass and do light noise reduction in Audacity.
+- Visuals: I generate five to eight Midjourney images per video and animate them with simple pans and zooms.
+- Publish: I upload to YouTube and enable monetization once I hit the threshold.
 
-### Step 3: Publish automatically
+This channel currently earns between $100 and $250 per month from ad revenue and affiliate links. The bulk of the work is front-loaded; a video that takes six hours to produce can earn for years.
 
-Once the draft is marked "approved" in Airtable, Make.com sends the Markdown to Ghost via its API. Ghost creates the post, sets the publication date, and applies the correct tags. The automation also generates a meta description using a second AI prompt so each page has search-friendly metadata without manual input.
+## 4. Automation Glue
 
-### Step 4: Insert monetization
+I connect these pieces with Make.com and Zapier. When someone buys a template, an automation sends the download link, adds the customer to a MailerLite sequence, and logs the sale in a Google Sheet. I use AI to write the email sequence—three onboarding emails over seven days—then I personalize the subject lines.
 
-Every published article includes two affiliate links placed contextually—one for a relevant developer book or course, and one for a hosting or IDE product I actually use. I also run a paid newsletter tier through Ghost. Free readers get one article per week; paid subscribers receive a deeper dive and downloadable code samples. Stripe handles the recurring billing automatically.
+## The Limitation
 
-### Step 5: Measure and prune
-
-I review analytics once a month. Articles that earn less than $5 in affiliate revenue over 90 days and receive under 100 page views get rewritten or removed. This keeps the site focused on content that actually generates passive income rather than content that only looks busy.
-
-## Honest limitation
-
-The biggest trade-off is upfront maintenance. The automation breaks when an API changes, when Ghost updates its webhook format, or when an affiliate program alters its commission structure. I spend roughly two hours per month fixing broken connections and updating prompts
+The honest trade-off is maintenance. AI speeds up creation, but it does not remove the need for quality control. If I publish unedited AI articles or upload unchecked templates, refunds and negative reviews appear quickly. Passive income from AI tools is passive only after the initial build and ongoing upkeep; it is not a set-and-forget system.
