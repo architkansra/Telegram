@@ -1,15 +1,15 @@
 # Earning online
 
-# How I Run a Small Automated Online Earning System
+# The Automated System I Use to Earn Online
 
-I started with a $19 monthly newsletter tool and a $12 domain. The system is simple: one free lead magnet, one email sequence, and one $47 digital product. I write the sequence once. It sends automatically when someone joins. I averaged 8 sales per month at $47, which is $376 gross before tool costs and transaction fees. The setup took two weekends.
+I run a small automated system that sells a $47 digital template without me touching the checkout page. Here is the exact setup.
 
-Here is the exact setup:
+Step 1: I created one digital product—a Notion dashboard for freelancers—and listed it on Gumroad for $47. Gumroad handles file delivery and tax collection automatically.
 
-1. Pick one problem you can solve in under 10 minutes. Write a short PDF or record a 5-minute video.
-2. Set up a landing page with Carrd or ConvertKit’s free tier.
-3. Connect a payment link from Gumroad or Lemon Squeezy.
-4. Write a 5-email welcome sequence. Email 1 delivers the freebie. Emails 2 through 4 share one useful tip each. Email 5 offers the paid product.
-5. Drive traffic with one channel only—either long-form Pinterest pins or Reddit comments in specific subreddits. Do not add more channels until the first one makes $100.
+Step 2: I connected Gumroad to ConvertKit using Zapier. When someone buys, they enter a seven-email sequence that teaches them how to use the template and suggests two related products priced at $29 each.
 
-The honest limitation: automation still requires maintenance. If I stop checking the inbox for two weeks, refunds pile up and broken links go unfixed. The income is only passive until something breaks.
+Step 3: I publish one long-form article per week on my own website. Every article links to the product page. I do not run paid ads.
+
+On average, this system converts about 2 percent of article visitors into buyers, moving between 8 and 14 units monthly. The math is simple: traffic flows to the article, the article links to Gumroad, and the email sequence handles follow-up sales.
+
+The honest trade-off is that nothing here is truly passive. I still write the weekly article, and if I stop publishing, traffic and sales flatten within weeks. Automation handles delivery and follow-up, but it does not replace the need for consistent content.
