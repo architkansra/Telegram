@@ -1,17 +1,11 @@
 # Earning online
 
-# I Sell a $14 Notion Tracker for Freelancers
+## How I Build a Sustainable Online Income
 
-I built a simple Notion dashboard that tracks invoices, client follow-ups, and tax set-asides for freelance writers. I list it on Gumroad for $14. I drive traffic with three Pinterest pins per week that link to a short landing page. I capture emails with ConvertKit’s free plan and send one update every two weeks.
+I start by selecting platforms that match my skill set. I created a profile on Upwork, where I listed my expertise in copywriting and data entry. I set my hourly rate at $22, based on market research for freelance writers with experience. I also signed up for Amazon Mechanical Turk, where I accept micro‑tasks that pay between $0.05 and $2 per task, and I aim to complete at least fifteen tasks each day. In addition, I use UserTesting to evaluate website usability, earning $10 per test that takes about fifteen minutes.
 
-Here is the exact setup:
+To maximize earnings, I follow a consistent workflow. First, I verify my email and tax information on each platform, a step that typically takes one hour. Next, I browse available jobs or tasks, filtering by payout rate and estimated time. I then accept a task, set a realistic deadline, and begin work. While I work, I keep a spreadsheet that logs the platform, task description, time spent, and earnings; the sheet includes columns for gross pay, platform fees, and net profit. After completing a task, I submit it for review, and once approved, the payment is transferred to my bank account or PayPal, usually within a few days. I review my spreadsheet weekly to identify which platforms deliver the highest net rate per hour.
 
-1. I spent one weekend building the tracker in Notion. It has three linked databases: projects, payments, and a tax calculator.
-2. I exported it as a template link and listed it on Gumroad. Gumroad takes 10% plus processing.
-3. I made ten Pinterest pins using Canva. Each pin shows a screenshot of the dashboard and links to my Gumroad page.
-4. I added a ConvertKit landing page offering a free invoice checklist in exchange for an email address.
-5. I email the list once every two weeks with one writing tip and a link to the tracker.
+The tools I rely on include a reliable internet connection, a desktop computer with a webcam for UserTesting, and accounting software such as QuickBooks to track income and expenses. I also use a password manager to keep my login credentials secure across multiple sites, and I set up two‑factor authentication to protect my accounts.
 
-The numbers: about 1,200 email subscribers, roughly a 2% conversion rate from Gumroad visitors, and around $300 to $500 per month depending on Pinterest traffic. Some months are slower.
-
-The honest trade-off: it took about two months before I made my first sale, and I still spend roughly four hours a week making pins and answering support questions. It is not passive income from day one.
+One honest limitation I have encountered is the trade‑off between earning potential and consistency. High‑paying projects often require a significant upfront investment of time and may involve competitive bidding, which can lead to irregular income. At the same time, low‑pay micro‑tasks provide steady volume but contribute modest earnings per hour. Balancing these options means I must allocate my time carefully, accepting that no single method guarantees a stable paycheck. This reality forces me to diversify my sources and continuously refine my approach.
