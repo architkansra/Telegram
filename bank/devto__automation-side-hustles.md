@@ -1,31 +1,49 @@
 # Automation side hustles
 
-**Automation Side Hustles That Pay Without a Clock**
+# How I Run a One-Person Automation Side Hustle
 
-I first started tinkering with automation because I had a full-time gig that left little room for extra income, but a lot of repetitive busywork. The idea was simple: take the tasks I was already doing anyway and find a way to do them faster, cheaper, or with less manual oversight. What followed wasn’t a get-rich-quick story, but a series of practical setups that still generate returns months later, without me needing to “launch a product” or “build an audience” from scratch.
+My first paying automation client was a residential cleaning service. They were copying customer inquiries from a Typeform into a Google Sheet, then manually emailing welcome packets. I connected the form to Airtable, triggered a templated email through Gmail, and posted a Slack notification to their team channel. They paid me $450 for the build and $60 a month to keep it running. That single job paid for my entire software stack for the year.
 
-**What I actually do**
+I now run this side hustle on weekends and evenings while keeping a full-time job. Here is how it actually works.
 
-I identify one repetitive task in my day—something that takes at least fifteen minutes, happens at least a few times a week, and doesn’t require creative judgment. Examples include sorting incoming emails, formatting draft posts, extracting data from a handful of spreadsheets, or renaming files according to a pattern. Once I have that task pinned down, I choose the lowest-friction tool that can handle it.
+## What I sell
 
-For text-heavy repetition, I’ve settled on a combination of a spreadsheet macro and a lightweight scripting language. The spreadsheet handles the bulk of the data organization, and a short script runs nightly to push the results where they need to go. Together, they take about twenty minutes to set up, and then they run themselves. I check the output once a week, adjust if something changed on the source side, and that’s it.
+I do not sell "digital transformation." I sell small, specific automations that remove one repetitive task from a small business owner's week. The builds that actually sell are:
 
-For simpler, web-based loops, I’ve used a no-code platform that lets you chain triggers, filters, and actions across different services. The learning curve is shallow enough that I could get a working prototype in an afternoon, and the free tier handles enough volume to see whether the approach is worth scaling. If it is, I’ve found that a small monthly plan unlocks the reliability features I need without locking me into a long-term commitment.
+- New website form submissions added to a CRM and routed to the right salesperson
+- Invoice reminders that trigger three days before a due date and again on the due date
+- Social media cross-posting from one source to three destinations with platform-specific formatting
+- Lead enrichment that pulls company details from a domain and appends them to a spreadsheet
+- Appointment confirmations that read a calendar, check a client database, and send a customized text message
 
-**Numbers I’ve seen**
+Most of my builds take between two and six hours. I price them as flat projects, not hourly work, because clients pay for the outcome, not my typing speed.
 
-In the first three months of running one of these setups, I reclaimed roughly ten hours of my time that used to disappear into the task. I also started bringing in a modest side income—enough to cover the tool’s subscription and a bit extra, without trading additional hours for it. The key was that the automation didn’t require me to learn a new skill set from scratch; it just amplified the ones I already had.
+## The stack I actually use
 
-**The honest trade-off**
+I keep my toolbox small. Switching tools costs more time than it saves.
 
-The one thing I’ll be upfront about: the upfront time investment. Setting up the automation takes a focused block of time—usually a couple of evenings—and if the task changes frequently, the automation can become a maintenance burden rather than a relief. I’ve had to revisit and adjust a setup when the source format shifted, and that’s a real possibility to plan for. The trade-off is between the initial time cost and the long-term hours reclaimed, and for me, the balance has tilted toward automation more often than not.
+**Make.com** is my main automation engine. I prefer it over Zapier for multi-step workflows because the visual scenario builder makes it easier to show a client exactly how data moves. I use Zapier only when a client already pays for it and refuses to switch.
 
-**How to get started without overcomplicating it**
+**Airtable** acts as the lightweight database for almost everything. It handles client records, inventory, job tracking, and content calendars without requiring me to spin up PostgreSQL.
 
-1. Pick one task that repeats and feels tedious.
-2. Map out exactly what inputs it needs and what outputs it produces.
-3. Choose the simplest tool that can bridge those inputs and outputs—spreadsheet, script, or no-code builder.
-4. Build the minimal working version. Test it on a small batch, verify the output, then let it run.
-5. Check in once a week for the first month, then adjust only if something breaks.
+**Google Apps Script** fills the gaps where Make or Zapier do not have a native integration. I have written scripts that read Gmail attachments, parse them, and write rows to Google Sheets.
 
-The goal isn’t to build a fully automated business from day one. It’s to chip away at the tasks that eat up time without adding value, and replace them with something that runs in the background. If you find one task that fits the pattern, you’ve already got a side hustle running. From there, you can add another, and another, each one chipping away at the hours you’d otherwise trade for extra income.
+**Slack and Gmail** are the notification layer. Most clients want alerts where they already work, not a new dashboard they have to check.
+
+## How I find clients
+
+I do not run ads. I do not post on TikTok. I use three timeless channels:
+
+1. **Local cold email.** I find businesses with visible manual processes—outdated contact forms, no online booking, spreadsheets taped to office walls—and send a short email pointing out one specific friction point. I include a Loom video showing a 30-second fix. One in ten emails gets a reply.
+2. **Niche referrals.** After the cleaning service, I picked up two more cleaning companies through word of mouth. Specializing in one industry means I can reuse 80 percent of the same automation logic.
+3. **Freelance marketplaces.** Upwork and Fiverr bring in one-off builds, but I use them only to fill gaps between retainer clients. The platform fees eat too much margin for long-term work.
+
+## A real example: invoice reminder flow
+
+This is a build I have repeated for three different service businesses.
+
+1. Client adds a new invoice to Airtable with fields for client email, amount, due date, and status.
+2. Make watches the Airtable base for new records.
+3. At creation, Make schedules two delayed actions: one three days before the due date, one on the due date.
+4. On each trigger, Make pulls the invoice details and sends a Gmail from the client's address using a template.
+5. If the status field changes to "Paid," Make cancels any pending reminders and logs the payment in a separate table
