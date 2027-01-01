@@ -82,14 +82,11 @@
   "last_commit": "58da639138485ae37f677a520cb61acd7765e843",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "What Do People Do All Day?",
-    "until": 0,
-    "started_by": "hashnode",
+    "topic": "Monthly Dev Report: GRAND FINALE [discuss]",
+    "until": 1798796887.6269054,
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode",
-      "devto",
-      "telegraph",
-      "wordpress"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -157,10 +154,10 @@
     "what-do-people-do-all-day": 1798774903.5244095
   },
   "warmup": {
-    "last_run": "2027-01-01 03:19",
-    "spent": 31,
-    "queue_posts": 17,
-    "bank_posts": 5
+    "last_run": "2027-01-01 03:51",
+    "spent": 24,
+    "queue_posts": 15,
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
