@@ -1,33 +1,39 @@
 # Automation merch quote
 
-# Automating Quote Merch Sales with Pinterest Design Pins
+# How I Automate Quote Merch Designs for Pinterest Pins
 
-I run a print-on-demand shop that sells quote-based merchandise—T-shirts, mugs, and tote bags—and Pinterest design pins drive most of my organic traffic. I do not create pins by hand every morning. I build them in batches, connect them to automated fulfillment, and let the system run.
+I started by selecting twenty quotes that fit a single niche—minimalist home office decor—and turned them into print-on-demand products without redesigning each image from scratch. The goal was to build a repeatable system where a quote becomes a Pinterest pin, which links to a product page, which earns a commission when someone buys.
 
 Here is the exact workflow I use.
 
-## 1. Pick an evergreen quote niche
+## 1. Build a quote batch in a spreadsheet
 
-I avoid news-based or pop-culture quotes because they date quickly. My best performers use stoic reminders, short fitness phrases, and parenting one-liners. I keep a running list of 30 to 50 quote variations per niche so I never start from a blank page.
+I keep a simple spreadsheet with three columns: quote, author, and niche tag. I work in batches of twenty to fifty quotes at a time. Staying inside one niche—such as “quiet mornings” or “studio apartment life”—keeps the Pinterest boards cohesive and makes the pins easier for the algorithm to categorize.
 
-## 2. Design the pin in Canva
+## 2. Create one master template in Canva
 
-I use Canva at a 1000 by 1500 pixel canvas, which matches Pinterest’s preferred 2:3 vertical ratio. My layout is always the same: the product mockup occupies the right third, and the quote sits on the left in a bold, sans-serif font with high contrast against the background. I export each design as a PNG at 300 DPI.
+I design a single Pinterest-sized template at 1000 by 1500 pixels, which is the 2:3 vertical ratio that performs best in the feed. I lock the background, the placeholder image frame, and the brand colors, then leave one text box open for the quote and a smaller one for the attribution. I use no more than two fonts per template so the designs look intentional rather than templated.
 
-I create five to ten pin variations per product. One might use a pastel background, another a dark wood texture, and another a plain white studio shot. This gives Pinterest multiple angles to test without me designing new artwork every day.
+## 3. Bulk-generate the design variations
 
-## 3. Connect the product to automated fulfillment
+Using Canva’s bulk create feature, I upload the spreadsheet and map the quote column to the text box. The tool spits out twenty finished designs in minutes. I export them as PNG files at 72 dpi, RGB color mode, which keeps file sizes light for Pinterest while remaining sharp on mobile screens.
 
-I use Printful connected to an Etsy shop. When a customer buys a shirt through a Pinterest link, Printful receives the order automatically, prints it, ships it, and sends the tracking number. I never touch inventory or packaging. My profit per shirt is usually between $6 and $9, depending on the base cost and the price I set.
+## 4. Pair each design with a mockup
 
-## 4. Publish to Pinterest with searchable metadata
+I place the exported quote image onto a product mockup—usually a matte poster, a canvas print, or a journal cover—using a mockup generator or a layered PSD file. I save each mockup with a descriptive filename like “minimalist-quote-poster-01.jpg” so I can match it to the correct product listing later.
 
-I switch to a Pinterest Business account so I can claim my website and access analytics. Each pin gets a title that includes the quote topic and product type—for example, “Stoic Quote T-Shirt for Daily Motivation.” The description repeats the core keywords naturally and includes a link directly to the product page. I do not use hashtags in the pin description; I rely on the title and the destination page for search matching.
+## 5. Push the designs to print-on-demand
 
-## 5. Batch and schedule
+I connect my store to a print-on-demand provider such as Printful or Printify. For every design, I create a product listing with a retail price between $14 and $22. After the base cost and shipping, my profit per sale usually lands between $4 and $7. I write product titles that mirror the quote’s search intent, such as “minimalist office quote wall art” rather than a generic “inspirational poster.”
 
-I upload pins in batches of twenty. I space them out over several weeks using Pinterest’s native scheduler, posting one to three pins per day per design. This keeps a steady flow of fresh content hitting the home feed without requiring daily manual work.
+## 6. Build the Pinterest pin
 
-## Honest limitation
+I take the mockup image and add a short text overlay directly on the pin—usually just the quote in large type, no author, so it is readable in the feed. I set the destination link to the specific product page, not the store homepage. I save the pin to a topic-specific board and add three to five keyword-rich hashtags in the description.
 
-Pinterest traffic is unpredictable. A pin can earn steady clicks for six months, then stop overnight with no clear reason. I treat it as one traffic source among several, not a guaranteed income stream, because algorithm shifts can cut visibility without warning.
+## 7. Publish in batches
+
+I upload ten to fifteen pins at once and space them out over the following days using Pinterest’s native scheduler or a third-party tool. I avoid pinning the same image to multiple boards in the same hour; instead, I rotate designs across related boards so the account does not look like it is spamming.
+
+## The honest limitation
+
+The trade-off is volume versus distinctiveness. Because the system can produce fifty quote designs in an afternoon, it is tempting to flood Pinterest with similar-looking pins. When too many sellers use the same fonts, colors, and public-domain quotes, the pins blend together and click-through rates drop. I limit each batch to one niche and rewrite the quote wording when necessary so the designs do not look like duplicates of every other shop in the category.
