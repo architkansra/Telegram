@@ -1,20 +1,47 @@
 # Passive income systems
 
-# Passive Income Systems: A Timeless Blueprint
+# How I Run Three Automated Income Streams Without a Full-Time Job
 
-I have built a diversified set of streams that generate cash without daily involvement. Each stream is anchored by concrete numbers, specific tools, and repeatable steps, and I accept one clear trade‑off in exchange for stability.
+I built my first automated income stream with a £12 domain name, a free WordPress theme, and a spreadsheet of affiliate links. It made £47 in its first month. Today I run three separate systems that deposit money into my account while I sleep, though none of them started that way.
 
-**Dividend investing**  
-I allocate $10,000 to a brokerage that offers fractional shares, such as Fidelity. I select a mix of large‑cap dividend stocks and a REIT that together yield an average of 5 % annually. The platform automatically reinvests each quarterly payout, compounding the balance. By monitoring the dividend yield and payout ratio in a simple Google Sheet, I keep the portfolio balanced without constant trading.
+Here is how each one works, what I pay to run them, and where they still require my attention.
 
-**Digital product creation**  
-I invest $2,000 upfront to write, record, and publish an ebook on a niche topic using Amazon KDP. I price the ebook at $4.99, which requires roughly 500 sales to cover the initial cost and begin generating profit. The workflow is: outline the content, record a 30‑minute audio summary, format the manuscript with Vellum, upload the files, and enable the pre‑order feature. Once live, the platform handles delivery and royalty payments.
+## System 1: Content sites with affiliate commissions
 
-**Real‑estate exposure via REITs**  
-I commit $8,000 to a crowdfunded REIT through Fundrise. The REIT targets a 6 % annual distribution, paid monthly. I set up an automatic monthly transfer from my checking account, so the investment grows without active management. The platform provides a dashboard that tracks cash flow and the current share price, allowing me to see the health of the investment at a glance.
+I run two niche content sites. One covers budget espresso equipment; the other compares accounting software for freelancers. Both follow the same structure.
 
-**High‑yield savings automation**  
-I place $3,000 in a high‑yield savings account that offers a 4 % APY. I configure an automatic weekly transfer of $150 from my primary account. The interest compounds daily, and the account’s mobile app sends a notification each time the balance reaches a new milestone, keeping the process visible but hands‑off.
+I write long-form guides—usually 2,000 to 3,000 words—targeting specific purchase-intent keywords. Each guide contains affiliate links to retailers. When a reader clicks and buys within the cookie window, I earn a percentage.
 
-**Trade‑off**  
-The primary limitation I accept is price volatility: dividend stocks and REIT shares can fall in value, meaning the capital base may shrink even while cash flow remains steady. I mitigate this by diversifying across sectors and by keeping a cash reserve that can cover short‑term shortfalls without needing to sell assets at an inopportune time.
+My stack:
+- Hosting: Cloudways, roughly £24 per month for both sites
+- Domain names: £10–£15 per year each
+- Keyword research: Ahrefs, £99 per month
+- Affiliate networks: Amazon Associates, ShareASale, and Impact
+
+The process is repeatable. I find a product category with steady search volume, check that affiliate programs exist, write the guide, publish, and then leave it alone. One espresso review I wrote two years ago still generates between £80 and £120 per month with zero maintenance.
+
+## System 2: Digital templates sold on a marketplace
+
+I sell spreadsheet templates for freelancers through Gumroad. Each template costs £19. I created the first one in a weekend using Google Sheets, recorded a five-minute Loom video showing how to use it, and listed it with a PDF instruction file.
+
+Gumroad handles delivery, VAT, and payment processing. They take 10% of each sale. I drive traffic to the listing from the accounting software site mentioned above, plus a few pinned posts on social platforms.
+
+Numbers from the last twelve months:
+- Templates sold: 340
+- Gross revenue: £6,460
+- Platform fees: £646
+- Net: £5,814
+
+Once the template is built, the only recurring task is answering occasional customer emails, usually one or two per week.
+
+## System 3: Display advertising on a content site
+
+The espresso site runs display ads through Ezoic. I placed their ad placeholder code in my WordPress theme, and their system fills the slots automatically.
+
+Rates vary by niche and geography, but my average RPM (revenue per thousand page views) sits between £14 and £18. The site receives roughly 45,000 page views per month, which produces roughly £630 to £810 monthly.
+
+The trade-off is user experience. Ads slow the page and clutter the layout. I accept that because the income is genuinely passive once the traffic exists, but I cap the number of ad positions so the site remains readable.
+
+## The honest limitation
+
+None of these systems are passive from day one. The espresso site took eight months before it earned more than £50 in a month. The template required a month of email outreach before sales became regular. Automated income is better described as "upfront work followed by maintenance" than "money for nothing." If you are not willing to spend evenings writing, building, or fixing broken links for six months with little return, this model will not work for you.
