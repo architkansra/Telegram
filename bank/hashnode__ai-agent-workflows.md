@@ -1,159 +1,56 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows Without Turning Everything Into an Agent
+# How I Build AI Agent Workflows That Run Without Babysitting
 
-An AI agent is useful when a task requires a model to choose what to do next, use tools, and adjust based on the results. It is not automatically better than a script or a single model call.
+The first agent workflow I deployed cost me $87 in a single night because a research loop never hit its stop condition. It kept spawning sub-queries, each one pulling more pages, and none of the steps had a hard ceiling. I woke up to a dashboard full of completed tasks and an API bill that made me rethink everything.
 
-I use agents for bounded workflows where the input can vary but the outcome is clear: triaging a support request, gathering information from approved sources, or preparing a draft for human review. For predictable tasks, I prefer ordinary code. A rule-based script is easier to test, cheaper to run, and less likely to improvise.
+Since then, I have built and maintained several agent workflows that run unattended. Here is the practical structure I use, the tools I rely on, and the one trade-off I accept every time.
 
-Here is the workflow structure I reach for when an agent is justified.
+## What I mean by an agent workflow
 
-## 1. Define the job and its stopping point
+To me, an agent workflow is not a single prompt with a long instruction block. It is a directed graph where language models call tools, inspect the results, and decide what happens next. A chain is linear: input goes in, output comes out. An agent branches. It can loop back, skip steps, or halt based on what it observes.
 
-Start with a narrow job description. “Handle customer support” is too broad. “Classify a support message, retrieve the matching help article, and draft a response without sending it” is testable.
+I separate orchestration from execution. The orchestrator manages state, retries, and timeouts. The agents do the actual reasoning and tool use.
 
-I write down four things before choosing a model:
+## My stack
 
-- **Input:** What does the agent receive?
-- **Allowed actions:** Which tools may it call?
-- **Output:** What must it return?
-- **Stop condition:** When is the task complete, or when must it ask for help?
+I work primarily in Python. My current stack looks like this:
 
-For example, a ticket-triage agent might receive a message and a customer ID. It can search a read-only knowledge base and label the ticket. It returns a category, a short rationale, and either a draft reply or an escalation reason. It cannot change billing details or send a message.
+- **LangGraph** for orchestration and state management
+- **OpenAI GPT-4o** and **Anthropic Claude 3 Sonnet** as the reasoning models
+- **Redis** for checkpoints so a workflow can resume after an interruption
+- **PostgreSQL** for logging every tool call, token count, and decision
+- **Pydantic** for strict input and output schemas between agents
 
-The stop condition matters. Without one, an agent may keep searching, repeat tool calls, or produce an answer even when it lacks enough information.
+I avoid giving agents open-ended tool access. Every tool is wrapped with a schema that defines exactly what arguments it accepts and what it returns. If an agent tries to pass a malformed argument, the orchestrator catches it before the tool executes.
 
-## 2. Keep the workflow small
+## A concrete workflow example
 
-A useful starting workflow has three parts:
+One workflow I run regularly handles research and drafting for technical articles. It has five nodes:
 
-1. A model interprets the input and proposes an action.
-2. Application code validates and runs the action.
-3. A model or deterministic formatter turns the result into the required output.
+1. **Planner** – receives a topic and outputs five sub-queries as a JSON list.
+2. **Searcher** – runs a web search tool for each sub-query, capped at three results per query.
+3. **Verifier** – reads the search results and assigns a confidence score from 0.0 to 1.0 for each factual claim.
+4. **Writer** – drafts the article only if every claim scores above 0.8.
+5. **Publisher** – pushes the final draft to a CMS through an API.
 
-The model should not directly control the whole application. I keep permissions, retries, logging, and business rules in code, where they can be inspected and tested.
+Hard limits I enforce:
 
-A simple tool loop looks like this:
+- Maximum 10 tool calls per full run
+- 300-second timeout per agent step
+- Maximum 2 retries per failed step
+- Cost target under $0.50 per complete run
 
-```python
-MAX_STEPS = 5
+If the verifier flags a claim below 0.8 confidence, the workflow routes back to the searcher with a refined query. If it fails twice, the workflow pauses and sends me a Slack message instead of publishing incorrect information.
 
-for step in range(MAX_STEPS):
-    response = model.respond(
-        messages=messages,
-        tools=available_tools,
-    )
+## Step-by-step implementation
 
-    if response.tool_call is None:
-        return validate_final_answer(response.text)
+Here is how I put one of these together from scratch.
 
-    tool_call = validate_tool_call(response.tool_call)
-    result = run_allowed_tool(tool_call)
+**Step 1: Define the state schema.**  
+I create a TypedDict or Pydantic model that travels between nodes. For the research workflow, the state includes `topic`, `sub_queries`, `search_results`, `claims`, `confidence_scores`, `draft`, and `errors`. Every agent reads from and writes to this shared object.
 
-    messages.append(response.as_message())
-    messages.append(tool_result_message(tool_call.id, result))
+**Step 2: Build the tools first.**  
+Before I write any agent logic, I build and test the tools in isolation. My search tool, for example, accepts a query string and returns a list of dictionaries with `title`, `url`, and `snippet`. I test it with ten different queries to make sure it never returns raw HTML or breaks on special characters.
 
-raise WorkflowLimitExceeded("Agent did not finish within five steps")
-```
-
-The important details are not the loop itself. They are the boundaries around it:
-
-- `validate_tool_call` checks the tool name and arguments.
-- `run_allowed_tool` enforces permissions and applies timeouts.
-- `validate_final_answer` checks that the result matches the expected schema.
-- The step limit prevents an unbounded loop.
-
-I also set limits on input size, output size, and tool execution time. A workflow that cannot finish within its budget should fail clearly rather than consume resources indefinitely.
-
-## 3. Give tools narrow, explicit interfaces
-
-Tool design has a large effect on agent reliability. A tool called `do_anything` gives the model too much room to act. A tool called `search_help_articles(query, limit)` is easier to reason about.
-
-I prefer tools that:
-
-- Have one purpose.
-- Accept typed, validated arguments.
-- Return structured results.
-- Expose only the permissions needed for the task.
-- Fail with clear errors the workflow can handle.
-
-For example, a search tool could return:
-
-```json
-{
-  "results": [
-    {
-      "article_id": "refund-policy",
-      "title": "Refund eligibility",
-      "excerpt": "Refunds are available for qualifying purchases..."
-    }
-  ]
-}
-```
-
-It should not return an unfiltered dump of the entire database. Smaller, relevant results reduce noise and make the agent’s next decision easier to inspect.
-
-For any action that changes external state—sending a message, issuing a refund, deleting a record—I add a separate approval step. In many workflows, the best agent is one that prepares an action for a person rather than carrying it out.
-
-## 4. Treat model output as untrusted input
-
-A model can return malformed JSON, invent a tool name, omit a required field, or provide arguments that do not match the task. I validate every response before using it.
-
-For a structured response, define a schema such as:
-
-```json
-{
-  "category": "billing",
-  "confidence": 0.82,
-  "evidence": ["Customer asks about a duplicate charge"],
-  "next_action": "draft_reply"
-}
-```
-
-Then check that:
-
-- `category` belongs to an allowed set.
-- `confidence` is a number in the range from 0 to 1.
-- `evidence` contains text from the input or retrieved material.
-- `next_action` is permitted for this workflow.
-
-A schema check does not prove that an answer is correct. It catches structural problems and blocks some unsafe actions. I still need content-level checks, such as verifying that cited article IDs came from the search tool.
-
-## 5. Separate retrieval from reasoning
-
-When an agent needs internal information, I retrieve relevant material through an explicit search tool rather than asking the model to rely on memory. The search results become part of the workflow state and can be logged or inspected.
-
-For a small knowledge base, a basic sequence is:
-
-1. Normalize the user’s query.
-2. Search for a limited number of relevant records.
-3. Pass the records, with their IDs, to the model.
-4. Ask the model to answer only from those records.
-5. Check that any references in the response match retrieved IDs.
-
-This does not eliminate errors. The search can miss a useful document, and the model can misread a result. It does make the information path clearer: I can inspect what the agent actually saw.
-
-## 6. Add retries only for recoverable failures
-
-Retries are useful when a tool fails temporarily. They are not a general cure for a bad workflow.
-
-I distinguish between:
-
-- **Transient errors:** network timeouts or temporary service failures. A limited retry may help.
-- **Invalid requests:** malformed arguments or unsupported actions. Retrying the same request usually will not help.
-- **Insufficient information:** the agent should ask a question or escalate.
-- **Model uncertainty:** the workflow may request human review instead of producing a confident-sounding guess.
-
-For a network call, I might allow two retries with exponential backoff and a total timeout. For an invalid tool call, I return a clear error to the agent once and then stop if it repeats the mistake.
-
-I also make state-changing tools idempotent where possible. If a retry occurs after a timeout, an idempotency key can help prevent duplicate actions.
-
-## 7. Log enough to diagnose failures
-
-A useful trace records the workflow’s inputs and decisions without collecting more personal data than necessary. For each run, I want to know:
-
-- Which workflow version ran.
-- Which model and settings were used.
-- Which tools were called and with what validated arguments.
-- How long each step took.
-- Whether the run completed, failed, or
+**
