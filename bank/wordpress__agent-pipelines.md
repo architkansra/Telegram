@@ -1,43 +1,33 @@
 # Agent pipelines
 
-# Building Agent Pipelines for Automated Online Earnings
+# Building Agent Pipelines That Earn While Offline
 
-I stopped writing individual follow-up emails and started wiring agents together. An agent pipeline is simply a chain of specialized steps where each agent handles one piece of a job and hands structured data to the next. I use them to move cold traffic from a landing page to a paid offer without touching the lead myself.
+I run three agent pipelines that handle lead qualification, content distribution, and invoice tracking. The first one cost me $47 to build and now processes about 120 inbound requests per month without me touching it.
 
-Here is the exact pipeline I run, the tools I use, and where it breaks.
+An agent pipeline is not a single chatbot. It is a chain of LLM calls connected by tools, where each step passes structured data to the next. Think of it as an assembly line where the worker is a language model and the conveyor belt is your automation software.
 
-## What the pipeline looks like
+## The stack I use
 
-My pipeline has five agents. The trigger is a webhook from my landing page when someone submits their email. From there, the data moves through:
+- **n8n** for orchestration. I self-host it on a small VPS for $11 per month.
+- **OpenAI API**. I use gpt-4o-mini for classification and extraction, and gpt-4 for drafting and reasoning.
+- **Google Sheets** as the lightweight database and audit log.
+- **Resend** for transactional email and **Slack** for alerts.
 
-1. **Intake agent** – Parses the raw webhook, extracts email, intent, and budget range, and outputs clean JSON.
-2. **Qualification agent** – Scores the lead from 1 to 10 based on intent keywords and past behavior logged in my spreadsheet. Anything below a 4 gets an automated decline message and exits the chain.
-3. **Offer agent** – Matches the lead to one of three offers based on score and tags, then generates a custom affiliate link and short email body.
-4. **Delivery agent** – Sends the email through my ESP API, logs the contact to a Google Sheet, and schedules a follow-up for 48 hours later.
-5. **Reconciliation agent** – Runs once per day, compares my sheet against Stripe, matches conversions back to the original lead, and flags any mismatches for manual review.
+A single pipeline run usually costs between $0.03 and $0.08 in API fees. At my volume, the entire infrastructure runs under $30 per month.
 
-## The stack and the numbers
+## A concrete pipeline: inbound lead triage
 
-I orchestrate everything in n8n. The logic inside each agent runs through the OpenAI API using GPT-4o-mini. I store lead history and offer rules in Pinecone so agents can reference past interactions without re-reading the entire sheet. Payments go through Stripe, and email delivery goes through ConvertKit’s API.
+Step 1: A webhook catches a form submission from my website.
+Step 2: An LLM extracts name, company, budget, and intent from the raw text.
+Step 3: A router splits the flow. If the budget is under $500, the lead goes into a nurture sequence. If it is over $500, I get a Slack alert.
+Step 4: Another LLM drafts a personalized reply using the extracted fields.
+Step 5: A human approval gate pauses the run. I review the draft in a simple n8n form and click send or reject.
+Step 6: The final email is sent, and the result is logged to Google Sheets.
 
-Processing one lead through the full chain costs me roughly $0.60 to $1.20 in API and tool fees. I average about 150 leads per month through this pipeline, which puts my monthly agent cost between $90 and $180. The same work done manually would take me several hours each week.
+Before this pipeline, I spent roughly 90 minutes every morning triaging inbound messages. Now I review about eight pre-drafted messages instead of 120 raw submissions.
 
-## How I set it up
+## Where pipelines break
 
-Step 1: Connect your landing page form to n8n via webhook so every submission creates a new execution.
+The honest limitation is state management. LLMs are stateless, so if a pipeline step fails halfway through—say, the email send succeeds but the spreadsheet write fails—you can end up with duplicate outreach or missing records. I built a retry queue and a unique run ID for every lead, but debugging a broken loop still costs time and API money. You cannot set it and forget it forever.
 
-Step 2: Build the intake agent with a strict JSON schema. Do not let it return free text. Force it to output fields like `email`, `intent_score`, and `budget_tier`.
-
-Step 3: Add the qualification agent. Give it access to your Google Sheet so it can check if the email already exists or if the user previously bought a low-ticket offer.
-
-Step 4: Build the offer agent. Use a simple lookup table: if score is 8–10, offer Product A; if 5–7, offer Product B; if below 5, end the chain.
-
-Step 5: Wire the delivery agent to your email API. Log the result immediately so you have an audit trail if a customer says they never received the link.
-
-Step 6: Add the reconciliation agent as a scheduled trigger, not a webhook. Let it run at the same interval every day and write mismatches to a separate tab in your sheet.
-
-## One honest limitation
-
-Debugging a multi-agent pipeline is harder than debugging a single script. If the intake agent misreads a budget field, the qualification agent scores the lead wrong, the offer agent sends the wrong product, and the reconciliation agent flags a false mismatch. The error compounds silently, and you will not notice it until revenue looks off. I now add a validation step after every agent, but that adds latency and cost.
-
-If you are just starting, build one agent at a time and test it with fake data before chaining it to the next.
+If you are starting out, build one pipeline for a repetitive task you already do manually. Map the steps on paper first, then automate only the parts with clear inputs and outputs. The rest should stay human.

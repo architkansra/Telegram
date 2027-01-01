@@ -1,37 +1,37 @@
 # AI agents tee design
 
-# My Process for AI Agent T-Shirt Designs on Pinterest
+# How I Use AI Agents to Design T-Shirts for Pinterest-Driven Print-on-Demand
 
-I design t-shirt graphics using AI image agents and format them as Pinterest pins to drive traffic to a print-on-demand shop. This is the exact workflow I follow, including the tools, file specifications, and numbers I track.
+I run a small print-on-demand tee shop where most of my traffic comes from Pinterest. Instead of drawing every design myself, I use AI agents to generate the artwork, then schedule pins that link to product pages. Here is the exact workflow I follow.
 
-## 1. Generate the base graphic with an AI agent
+## 1. Pick a narrow niche
 
-I start in Midjourney or DALL-E with a prompt built around a single visual concept, not a broad theme. Example structure: "[subject], [style], flat vector, white background, minimal detail, bold outlines --ar 4:5 --v 6".
+I do not design “funny shirts” or generic graphic tees. Pinterest users search for specific aesthetics and save them to boards, so I target narrow niches like “vintage trail maps for hikers,” “minimalist botanical line art,” or “retro typography for coffee drinkers.” A narrow niche makes keyword research easier and helps pins show up in the right feeds.
 
-I generate 20 to 30 variations per design batch. From those, I select 3 to 5 that have clean separation between the subject and background. I upscale the chosen image to at least 4000 pixels on the longest side before moving to production.
+## 2. Generate the artwork with AI agents
 
-## 2. Prepare the print file
+I use Midjourney for illustration-style graphics and Ideogram when a design needs clean, readable text. My typical prompt structure is:
 
-I remove the background using remove.bg, then bring the transparent PNG into Canva or Adobe Illustrator.
+> [subject], [style], white background, no shading, t-shirt design, vector flat, --no photorealistic, text, watermark
 
-For a standard unisex tee, I set the artboard to 12 by 16 inches at 300 DPI. I place the AI graphic in the center, leave at least 1.5 inches of empty space around the edges, and export a PNG with transparency. This file goes directly to the print provider.
+Example: “fern leaf with geometric mountain background, white background, no shading, t-shirt design, vector flat, --no photorealistic text watermark”
 
-## 3. Build the Pinterest pin
+I generate 20 variations, upscale the best three, and remove the background in Canva or remove.bg. I export the final file at 4500 x 5400 pixels, 300 DPI, PNG with a transparent background. That resolution works across most print-on-demand providers without blurring on large sizes.
 
-Pinterest favors vertical images, so I create a 1000 by 1500 pixel pin in Canva. I use the same AI-generated graphic but add a text overlay with a short phrase in a bold, readable font. I keep the text under four words so it remains legible on mobile screens.
+## 3. Build the product listing
 
-I use one consistent brand color for the text and a contrasting color for the background shape behind it. I save the pin as a PNG at 2x export quality.
+I upload the design to Printful or Printify and pair it with a blank cotton tee. I set the retail price at least 2.5 times the base cost plus shipping to leave room for Pinterest ad spend if I choose to promote a pin later. I write the product title using the exact phrase a Pinterest user might search, such as “minimalist fern mountain t-shirt” rather than something clever but unsearchable.
 
-## 4. List the product and connect the pin
+## 4. Create the Pinterest pin
 
-I upload the print file to Printful or Printify, choose a tee color that matches the pin background, and set a retail price. I typically aim for a $4 to $6 profit per shirt after production and shipping costs.
+I design the pin in Canva at 1000 x 1500 pixels. The image shows the tee on a simple mockup with plenty of empty space around it so the design is easy to read on mobile. I add a short text overlay—no more than four words—and save the pin to a themed board that matches the niche. The destination link goes directly to the product page, not to a blog post or homepage.
 
-I connect the store to Etsy or Shopify, then create a Pinterest board dedicated to that design category. I upload the pin, write a description using specific search terms people type into Pinterest (for example, "minimalist robot tee" or "AI agent graphic shirt"), and link the pin directly to the product page.
+I schedule pins using Tailwind or Pin Generator so new designs go out consistently without me logging in daily. I usually schedule 5 to 10 pins per new design across different boards and group boards.
 
-## 5. Repeat in batches
+## 5. Track what repeats
 
-I run this cycle once per week. Each batch produces five new tee designs and five corresponding pins. Over three months, that gives me 60 product listings and 60 pins distributed across themed boards. I track which pins get saves and clicks, then double down on the visual styles that perform.
+I check my Pinterest analytics and print-on-demand dashboard once a week. I look for pins with high outbound click rates and designs that actually sell. When a design sells twice, I create three more variations in the same style and repeat the process.
 
-## One honest limitation
+## The honest limitation
 
-AI-generated designs tend to look similar across sellers because everyone trains on the same visual data. If I do not edit the output heavily—changing colors, simplifying shapes, or adding custom lettering—the tees blend into the marketplace and conversion rates stay low. The trade-off is speed versus originality: I can produce a full catalog quickly, but I must spend extra time customizing each graphic to avoid looking generic.
+AI agents are fast at generating images, but they are bad at spelling and trademark safety. I have lost designs to misspelled words and to phrases that turned out to be someone else’s registered brand. I now manually proofread every text element and run a quick trademark search before I upload anything to my store.

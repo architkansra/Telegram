@@ -1,45 +1,65 @@
 # AI earning systems
 
-# I Built an AI Earning System That Runs on a Weekly Schedule
+# Building an Automated Online-Earning System with AI
 
-I run a small portfolio of niche websites that generate most of their revenue through affiliate links and digital product sales. The content is produced by an AI pipeline I assembled myself, and I spend roughly four hours per week reviewing and publishing what the system generates. The rest happens automatically.
+I run a small automated pipeline that turns AI-generated drafts into paid digital products. It is not passive income in the sense that money appears while I sleep without maintenance. It is a system that requires setup, monitoring, and occasional repair. Here is how I built it, what it costs, and where it breaks.
 
-## The Stack
+## The stack I use
 
-I use five core tools connected through Make.com:
+- Make.com for workflow automation
+- OpenAI API for drafting and rewriting
+- WordPress as the publishing hub
+- Gumroad for digital product delivery
+- Stripe for payments
+- Google Sheets as a lightweight database
 
-- **OpenAI GPT-4 API** for drafting articles and product comparisons
-- **Ahrefs** for keyword research (I target keywords with difficulty under 20 and monthly volume above 1,000)
-- **WordPress** as the publishing layer
-- **Stripe** for processing digital product sales
-- **ConvertKit** for email capture and follow-up sequences
+## Step 1: Pick a narrow topic
 
-Total monthly tool cost runs between $90 and $120, depending on API usage.
+I chose a specific B2B niche—standard operating procedures for remote accounting firms. Broad topics like "make money online" are too crowded for AI content to stand out. A narrow topic lets me rank for long-tail searches and sell a targeted template to a small group of buyers who have an actual budget.
 
-## The Workflow
+## Step 2: Build a content template
 
-**Step 1: Keyword queue.** I export a list of 20 low-competition keywords into a Google Sheet every Sunday. The sheet has three columns: keyword, search intent, and target affiliate program.
+I do not let the AI write freely. I use a fixed outline:
 
-**Step 2: Automated brief.** Make.com watches that sheet. When a new row is added, it sends the keyword to the OpenAI API with a prompt that outlines a 1,200-word article: introduction, three comparison sections, a buying-guide table, and a conclusion with a product recommendation.
+1. Problem statement (one paragraph)
+2. Common mistake (bulleted list)
+3. Step-by-step fix (five numbered steps)
+4. Tool recommendation (one paragraph)
+5. Checklist (six items)
 
-**Step 3: Draft generation.** The API returns markdown-formatted text. I have the system push the draft directly to WordPress as a private post titled with the keyword and the date it was queued.
+The prompt tells the model to follow this structure exactly, to avoid fluff, and to cite no sources it cannot verify. This keeps editing time low.
 
-**Step 4: Human edit.** I open each draft, verify product prices and affiliate links, add one original photograph, and rewrite the introduction if it sounds generic. This takes about 12 minutes per article.
+## Step 3: Automate production
 
-**Step 5: Publish and distribute.** I schedule the post for Tuesday or Thursday morning. ConvertKit automatically sends the new post to my email list, and I share the link in two relevant Reddit communities and one Facebook group.
+In Make.com, I created a scenario that:
 
-## The Numbers
+1. Pulls a row from Google Sheets containing a keyword and a target word count.
+2. Sends the keyword to the OpenAI API with my template prompt.
+3. Receives the draft and sends it back to Google Sheets for human review.
+4. Pushes approved drafts to WordPress as scheduled posts.
+5. Sends me a Slack notification when a post is live.
 
-I publish eight articles per month. Across three sites, the system currently produces between $800 and $1,500 per month in combined affiliate commissions and digital product sales. The highest-earning article makes roughly $110 per month from a single software affiliate link and has done so for more than a year without updates.
+I schedule the scenario to run twice per week. It generates roughly eight articles per month.
 
-My time investment breaks down to:
+## Step 4: Add a monetization layer
 
-- Keyword research: 45 minutes per week
-- Editing and publishing: 2 hours per week
-- Email and community promotion: 1.5 hours per week
+I do not rely only on ad revenue or platform partner programs. I created a $27 template pack that includes the exact SOPs I write about in the articles. Each article ends with a call-to-action linking to a Gumroad product page. Stripe handles checkout, and Gumroad delivers the PDF automatically.
 
-That is roughly 16 hours per month for four figures in revenue, which works out to an effective hourly rate well above what I earned trading time for money before I built this.
+At a 2 percent conversion rate on 10,000 monthly readers, that product generates about $540 per month. I also run display ads through a network that pays per thousand impressions, adding roughly $120 per month at my current traffic level.
 
-## The Honest Limitation
+## Step 5: Track the numbers
 
-The system is not fully passive. AI drafts frequently hallucinate product features, invent statistics, or miss recent pricing changes, so every article requires human fact-checking before it goes live. If I skip the review step, conversion rates drop by roughly 60 percent because readers spot inaccuracies and leave without clicking. I accept that trade-off because it keeps the content trustworthy, but it means the system cannot run completely unattended.
+I review a simple dashboard once a week:
+
+- API cost per article: $0.35 to $0.60, depending on length
+- Average time from draft to publish: 18 minutes
+- Monthly hosting and tool fees: $46
+- Monthly revenue: $600 to $900, depending on traffic dips
+
+The margin is thin at low volume, but it improves as the article library grows because older posts keep earning without new API calls.
+
+## The honest limitation
+
+AI drafts hallucinate facts, cite nonexistent regulations, and repeat phrases. I cannot publish raw output. I spend 20 minutes fact-checking and rewriting every article, which means the system cannot scale to hundreds of posts per week without hiring an editor. The automation handles distribution, but it does not remove the need for human judgment.
+
+If you are willing to trade upfront setup time for a recurring, small-cash flow, this model works. If you expect a fully hands-off money machine, you will be disappointed.

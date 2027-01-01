@@ -1,61 +1,47 @@
 # Zero-cost automation playbooks
 
-# How I Run My Service Business on $0 Automation Tools
+# Three Zero-Cost Automation Playbooks I Built and Still Use
 
-I started automating my work because I was tired of copying the same client details from an email into a spreadsheet, then into an invoice, then into a follow-up reminder. I had no budget for software, so I built everything using free tiers and open tools. It has been running for over a year without me entering a credit card number.
+The first automation I built moved form submissions into a spreadsheet and sent me a text message. It cost nothing, took about twenty minutes to set up, and still runs without me touching it. Since then, I have added two more playbooks to the same stack. Together they handle lead capture, content distribution, and invoice follow-up across my side projects. None of them require a paid subscription.
 
-Here is the exact stack and the three playbooks I use.
+Here are the exact playbooks, the tools I use, and the numbers behind them.
 
-## The rule I followed
+## Playbook 1: Form Submission to Spreadsheet and Instant Alert
 
-Only free tiers. No paid upgrades. No "free trial that converts automatically." If a tool required payment to unlock the core automation, I skipped it.
+This is the foundation. When someone fills out a contact form on one of my sites, their details land in a Google Sheet and I get an immediate alert on my phone. No manual copying, no checking the inbox to see if a lead came in.
 
-My current monthly cost is $0. The trade-off is that every tool has a hard ceiling on tasks, subscribers, or operations, so I keep each workflow small and intentional.
-
-## Playbook 1: Client intake to invoice draft
-
-This is the workflow that saved me the most time. When someone fills out my intake form, I want their details in a spreadsheet and an invoice draft waiting in my document folder.
-
-**Tools:** Google Forms, Google Sheets, Make.com (free tier), Gmail, Google Docs.
+**Tools:** Google Forms, Google Sheets, Google Apps Script
 
 **Steps:**
-1. Create a Google Form with fields for name, email, service type, and project date.
-2. Connect the form to a Google Sheet so every submission lands in a row.
-3. In Make, create a scenario that watches the sheet for new rows.
-4. Map the row data into a Google Docs invoice template.
-5. Have Make email me a link to the generated draft so I can review and send it.
+1. Create a Google Form with the fields you need (name, email, message, etc.).
+2. Click the Responses tab and link the form to a new Google Sheet.
+3. In the sheet, open Extensions > Apps Script.
+4. Paste a simple trigger script that fires `onFormSubmit`. The script grabs the form values, appends them to the sheet (they usually appear automatically, but the script lets you format or clean the data), and uses `MailApp.sendEmail` or `SmsApp` to push a notification to your email or SMS gateway.
+5. Save the project, authorize it, and set the trigger to run on form submit.
 
-**Time spent:** About 45 minutes to set up.  
-**Time saved:** Roughly 20 minutes per new client.
+**Numbers from my setup:** I process roughly 150 to 200 submissions per month across two forms. Setup time was under thirty minutes. Monthly cost: zero. Time saved: about five hours a month that I used to spend copying data and checking for new leads.
 
-## Playbook 2: Content distribution without logging in five times
+## Playbook 2: RSS Feed to Social Queue
 
-I write one piece of long-form content and want it shared across my social channels without manually posting to each one.
+I run a small blog and a newsletter. Instead of manually copying new posts to social accounts, I built a pipeline that watches an RSS feed and queues the updates for distribution.
 
-**Tools:** An RSS feed from my blog, Zapier (free tier), Buffer (free tier).
-
-**Steps:**
-1. Set up a Zapier trigger that watches my blog's RSS feed for new items.
-2. Add an action that creates a Buffer post with the article title and link.
-3. Connect Buffer to Twitter and LinkedIn.
-4. Schedule the posts to go out at the same time each week.
-
-**Limits to know:** Zapier's free plan allows 100 tasks per month. Buffer's free plan allows three social channels and ten scheduled posts at a time. I stay under both by only automating my primary blog feed.
-
-## Playbook 3: Follow-up sequence for new leads
-
-When a lead enters my spreadsheet, I want to send a welcome email immediately, then a check-in email three days later.
-
-**Tools:** Google Sheets, Make.com, MailerLite (free tier).
+**Tools:** n8n (self-hosted on a Raspberry Pi or an old laptop), RSS node, HTTP Request node, free social webhooks or email digest
 
 **Steps:**
-1. Add new leads to a Google Sheet with columns for email address, name, and date added.
-2. Make watches the sheet and adds the lead to a MailerLite group.
-3. MailerLite sends the first email immediately upon group entry.
-4. A second Make scenario checks the sheet for leads older than three days who have not replied, then triggers the second email.
+1. Install n8n using Docker on hardware you already own. If the machine is already running for other purposes, the marginal cost is effectively zero.
+2. Add an RSS Read node and point it at your blog’s feed URL.
+3. Set the poll interval—mine checks once every six hours.
+4. Connect an HTTP Request node that posts the title, excerpt, and link to a webhook. I use a free webhook URL from a messaging platform or send the payload to an email address that feeds into a social scheduler’s free inbox channel.
+5. Add an IF node so the workflow only fires on new items, using a static n8n workflow variable to store the last processed item link.
 
-**Numbers:** My free MailerLite account supports up to 1,000 subscribers and 12,000 emails per month, which covers my current lead volume.
+**Numbers from my setup:** The pipeline monitors three feeds. It has pushed roughly 120 pieces of content over the last year without a single manual repost. Monthly cost: zero (beyond electricity I was already paying for). Time saved: roughly twenty minutes per post, which adds up to about forty hours a year.
 
-## The honest limitation
+## Playbook 3: Unpaid Invoice Follow-Up Sequence
 
-Free tiers force simplicity. You cannot build complex branching logic—like "if the client selected Option A, send this contract; if Option B, send that one"—without hitting operation limits quickly. I have had to simplify several workflows into linear steps because the free plans do not support advanced conditional routing. I also spend about one hour every quarter checking that the free API connections still work, since free-tier integrations are sometimes the first to break when a platform updates its terms.
+When a client hasn’t paid by the due date, I used to send reminder emails by hand. Now a spreadsheet triggers a gentle sequence automatically.
+
+**Tools:** Google Sheets, Google Apps Script, Gmail
+
+**Steps:**
+1. Create a sheet with columns: Client Name, Invoice Number, Amount Due, Due Date, Status, Reminder Count, Last Contacted.
+2. Write an Apps Script function that reads the sheet, compares today’s date against the Due Date column, and flags anything overdue

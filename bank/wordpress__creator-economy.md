@@ -1,46 +1,46 @@
 # Creator economy
 
-# The Creator Economy Machine I Built on WordPress
+# The Creator Economy, Practically: How I Turn Content Into Recurring Revenue
 
-I stopped trading hours for dollars when I realized my WordPress site could sell while I slept. Not passive income—there is no such thing—but automated income. I built a system where a stranger finds an article, joins a list, buys a digital product, and receives it without me touching a single keyboard. Here is exactly how it works, what I use, and what it actually costs.
+I make most of my online income from digital products sold to people who read my writing. I do not depend on a social media algorithm to find them.
 
-## The Offer
+The creator economy is simply the infrastructure that lets individuals monetize knowledge, skills, or entertainment directly, without a publisher, label, or gatekeeper. In practice, that means building an audience you can reach on your own terms, then offering them something specific enough to pay for.
 
-I sell one digital product: a downloadable spreadsheet plus four short videos that teach freelance service providers how to track client payments and chase overdue invoices. It costs $39. I created it once, hosted it on Gumroad, and linked it from my WordPress site.
+Here is the system I run, the tools I use, and the numbers behind it.
 
-Why that product? Because I used the same spreadsheet for my own client work for two years before packaging it. I already knew the problem was real, and I already had the proof. If you are building your own system, start with something you have already used yourself. Do not invent a problem. Document a solution you already rely on.
+## The Hub Is a WordPress Site
 
-## The Traffic Engine
+I host everything on self-hosted WordPress. It is the only platform where I fully own the files, the domain, and the customer list. I publish one long-form article per week that answers a narrow problem in my niche—for example, how to set up a specific automation, or how to price a freelance service. Each article targets a search query someone might type into Google months from now.
 
-I publish evergreen articles on WordPress that answer specific questions people type into search engines. Examples: how to set payment terms, what to include in a freelance invoice, when to send a late payment reminder. Each post targets one long-tail phrase. None of them reference current events, platform updates, or seasonal trends.
+The site runs on a lightweight theme, WP Rocket for caching, and Cloudflare for DNS. Total monthly hosting cost is under $15.
 
-Right now, those posts bring roughly 300 to 400 visitors to the site each month. That number is stable because the topics do not expire. A person searching for invoice templates will search for them next year and the year after.
+## Capturing Traffic With a Lead Magnet
 
-At the end of each article, I link to a landing page where visitors can download a free one-page invoice checklist in exchange for their email address. The opt-in box converts at about 8 percent. The landing page itself converts visitors to buyers at roughly 3 percent.
+Every article ends with the same offer: a free checklist or template related to the topic. To download it, the visitor enters their email address.
 
-## The Automation Stack
+I use ConvertKit for this. Each article has its own landing page and its own email sequence. When someone opts in, they receive five automated emails over ten days. The first three deliver value. The fourth introduces a paid product. The fifth is a deadline-based discount.
 
-Here is the exact setup:
+My current opt-in rate across all landing pages is roughly 4.2 percent. That means for every 1,000 article visitors, about 42 join the list.
 
-*   **WordPress** – hosts the blog posts and the landing page. Hosting runs about $12 per month.
-*   **ConvertKit** – captures emails and delivers the free checklist. Free tier supports up to 10,000 subscribers.
-*   **Gumroad** – processes the $39 payment and delivers the digital files automatically. They keep 10 percent of each sale.
-*   **Make** – watches for new Gumroad sales and adds the buyer to a ConvertKit sequence so they get onboarding emails without me sending them manually.
-*   **Google Sheets** – I keep a simple log of sales, refunds, and email reply questions. It takes ten minutes a week to review.
+## The Paid Product
 
-When someone buys, Gumroad sends the download link instantly. Make adds them to my email list. ConvertKit sends a welcome sequence over five days. I do not type anything. The only manual work is answering the occasional customer email and updating the spreadsheet if a tool changes its interface.
+I sell a single digital product priced at $49. It is a downloadable bundle of Notion templates, checklists, and short video walkthroughs. I built it once in Notion, exported it as a PDF and duplicate links, and deliver it through Gumroad. Gumroad handles checkout, tax, and file delivery. I also connect Stripe directly for some custom invoices.
 
-## The Numbers
+Conversion rate from email subscriber to paying customer is about 1.8 percent. With 2,000 subscribers on the list, that product generates approximately $1,764 per launch cycle without me writing new sales copy each time.
 
-I do not make guarantees, but I can share what my dashboard shows across a typical quarter:
+## The Workflow, Step by Step
 
-*   Average monthly revenue from this product: between $2,400 and $3,100
-*   Time spent maintaining the system: about four hours per week
-*   Cost of tools: roughly $150 per year
-*   Email list size: approximately 4,300 subscribers
-
-The math works because the traffic is evergreen. I wrote the articles once. They keep working while I do other things.
+1. **Research** – Search for a question people ask in forums or comments. Validate that it has steady search volume using free tools like Google Keyword Planner or Ubersuggest.
+2. **Write** – Publish a 1,200- to 1,800-word WordPress post that answers the question completely. Include screenshots and exact steps.
+3. **Offer** – Create a one-page PDF checklist in Canva. Embed a ConvertKit inline form beneath the article and inside the post.
+4. **Automate** – Set up a five-email sequence in ConvertKit. Link to the paid product in emails four and five.
+5. **Distribute** – Share the article once on relevant platforms, then leave it. Rely on search traffic and email, not daily posting.
+6. **Repeat** – Publish the next article targeting a different question in the same niche.
 
 ## One Honest Limitation
 
-The honest trade-off is that automation removes your time but not your responsibility. When a payment fails, a download link breaks, or a subscriber asks for a refund, you are the only person who can fix it. It usually happens when you are trying to take a day off. You cannot fully walk
+This system trades speed for control. It takes longer to reach $1,000 per month through search and email than it does to chase a viral video or trend. You will not wake up to 10,000 new followers overnight. The trade-off is that when a social platform changes its algorithm, your revenue does not disappear because you own the email list and the website.
+
+## What I Would Do If Starting Over
+
+I

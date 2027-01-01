@@ -82,11 +82,11 @@
   "last_commit": "4a2dc4b45179c0ad8ad599e77498677d62c70238",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Happy New Year 2027 \u2615 A Thank You, a Story and a Request to The Startup Cafe [discuss]",
+    "topic": "trending tool: bloodshot \u2014 A code-first film studio written in Blood",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "medium",
     "used_by": [
-      "hashnode"
+      "medium"
     ]
   },
   "topic_blocklist": {
@@ -184,13 +184,15 @@
     "the-new-economics-of-outsourcing-how-ai-is-changing-exl-s-bu": 1798805187.0378456,
     "dow-dumped-record-amount-of-likely-cancer-causing-toxin-into": 1798805372.6328769,
     "apos": 1798805559.2662933,
-    "happy-new-year-2027-a-thank-you-a-story-and-a-request-to-the": 1798807389.1196907
+    "happy-new-year-2027-a-thank-you-a-story-and-a-request-to-the": 1798807389.1196907,
+    "i-turned-102-dev-posts-into-an-interactive-chinese-handscrol": 1798807723.572576,
+    "trending-tool-bloodshot-a-code-first-film-studio-written-in-": 1798808056.8759744
   },
   "warmup": {
-    "last_run": "2027-01-01 12:14",
+    "last_run": "2027-01-01 12:55",
     "spent": 40,
     "queue_posts": 13,
-    "bank_posts": 8
+    "bank_posts": 11
   },
   "posting_pause": false,
   "initial_fill_done": true,

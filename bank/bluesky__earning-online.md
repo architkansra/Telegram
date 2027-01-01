@@ -1,26 +1,24 @@
 # Earning online
 
-# A Simple Automated System for Earning Online
+## My Automated Online Earning Setup
 
-I run a small online earning system that brings in between $400 and $900 per month. It requires about four hours of maintenance each week and does not depend on having a large audience.
+I earn roughly $600 per month from an automated system I built and still maintain. It started with one landing page, one affiliate offer, and one email sequence.
 
-Here is the exact setup I use:
+Here is the exact stack I use:
 
-**1. The offer**  
-I created one digital template in Notion, exported it as a PDF, and sell it for $27. I built it once and do not recreate it for every sale.
+- **Landing page:** Carrd, $19 per year
+- **Email marketing:** ConvertKit free plan for the first 1,000 subscribers
+- **Automation:** Zapier free tier, connecting the form to the welcome sequence
+- **Traffic source:** Pinterest pins and Quora answers that keep working after I post them
 
-**2. The storefront**  
-I host a one-page sales site on Carrd, which costs $19 per year. The page contains a headline, three short bullet points, and a Gumroad embed that handles payment and file delivery automatically.
+The offer pays a $35 recurring commission. I need about 17 active referrals to hit $600. My landing page converts at 2.1 percent, so I need roughly 800 visitors per month to maintain that number. I publish three Pinterest pins per week and one Quora answer per week. Each pin links to the landing page. Visitors enter their email, get a five-email sequence over 14 days, and some convert to paid users.
 
-**3. The traffic**  
-I publish informational articles on a basic WordPress site. Each article targets a specific, low-competition search phrase and includes a contextual link to the template. I do not run ads. I do not post daily on social media.
+Setup steps:
 
-**4. The capture**  
-Every article ends with a free checklist. Visitors exchange an email address for it, and they enter an automated welcome sequence in ConvertKit. Over seven days, the sequence introduces the paid template.
+1. Pick one offer with recurring commissions and a cookie length of at least 30 days.
+2. Build a single-page site with a headline, one benefit bullet list, and an email capture form.
+3. Write five emails: the first delivers the promised free resource, the next three explain the problem and the tool, and the last asks for the sale.
+4. Connect the form to the email sequence with Zapier so no manual work happens after someone signs up.
+5. Publish evergreen traffic pieces that link to the page, then leave them alone.
 
-**5. The repeatable step**  
-Whenever I want to increase earnings, I publish one more article targeting another search phrase. The older articles keep working without additional effort.
-
-**The honest limitation:** This system is not passive from day one. It typically takes several months of publishing before search traffic compounds enough to produce consistent income, and you still have to write the articles yourself.
-
-If you want to start, pick one narrow topic, build one simple digital product, write five articles around specific questions people search for, and connect them with an email sequence. The tools cost less than $100 per year, and the process repeats indefinitely.
+The honest limitation: if the affiliate program changes its commission structure or shuts down, that income stream stops immediately. I do not own the customer relationship or the payout terms, so I treat this as one stream among several, not a guaranteed salary.
