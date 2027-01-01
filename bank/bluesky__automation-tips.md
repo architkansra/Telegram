@@ -1,35 +1,52 @@
 # Automation tips
 
-# Automation Tips for Sustainable Online Earnings
+# Automation Tips That Actually Work
 
-I have built a system that runs automatically to generate online income, and I share the specific steps that keep it reliable.
+Here's what I've learned setting up automation across multiple projects over the past few years.
 
-**1. Centralize data with Google Sheets**  
-I keep all lead information, payment status, and content ideas in a single Google Sheet. The sheet contains three tabs: Leads, Payments, and Content Ideas. I use the `=UNIQUE()` function to remove duplicate entries and the `=FILTER()` function to pull only active leads into a separate view.
+## Start With Repetitive Tasks
 
-**2. Connect to email autoresponders via Zapier**  
-I created three Zapier Zaps:  
-- **Zap A**: When a new row appears in the Leads tab, Zapier adds the contact to ConvertKit.  
-- **Zap B**: When a payment row is marked “Completed,” Zapier updates the subscriber’s tag to “Paid.”  
-- **Zap C**: When a content idea row receives a “Published” flag, Zapier posts the title to a scheduled Notion page.  
+The best automation candidates are tasks you perform at least monthly. For me, that meant organizing client files, generating progress reports, and processing expense receipts. Look for patterns in your workflow—if you're doing the same thing with similar inputs more than four times, automation is worth your time.
 
-Each Zap uses the built‑in “New Spreadsheet Row” trigger and the “Create Contact” action. I set the filter step to only fire when the “Status” column equals “Active” for Zap A, and “Completed” for Zap B.
+## Choose the Right Tool
 
-**3. Automate content publishing with Make (Integromat)**  
-I built a Make scenario that pulls unpublished ideas from the Content Ideas tab, formats them into a Markdown file, and pushes the file to a GitHub repository. The scenario runs every 15 minutes, checks for new rows, and creates a pull request. A GitHub Action then builds the static site and deploys it to Netlify.
+I use **Make** (formerly Integromat) for complex workflows involving multiple apps, and **Zapier** for simpler one-off automations. **Apple Shortcuts** handles mobile tasks like saving web articles to note-taking apps. For developers or technical users, **GitHub Actions** automates testing and deployment processes.
 
-**4. Track earnings with a simple Python script**  
-I run a daily cron job that reads the Payments tab via the Google Sheets API, sums the “Amount” column, and writes the total to a local CSV file. The script also appends a line to a Google Sheet called “Earnings Log” for historical reference.
+Cost matters. Make starts at $9/month for 1,000 operations. Zapier's free tier covers 100 tasks monthly. Pick based on your volume needs.
 
-**5. Schedule posts with Buffer**  
-I connect Buffer to the Netlify site’s RSS feed. Whenever a new article is published, Buffer automatically queues it for posting on Twitter, LinkedIn, and Facebook at predetermined times. The queue updates in real time, so I never need to log in manually.
+## Build Simple, Then Expand
 
-**Concrete numbers and tools**  
-- Google Sheets: 1,200 rows, 3 tabs  
-- Zapier: 3 Zaps, 1,500 actions per month  
-- Make: 1 scenario, 300 executions per month  
-- Python script: processes 1,200 payment rows daily  
-- Buffer: 3 social accounts, 2 posts per day  
+Start with one trigger and one action. For example: when a new email arrives with "invoice" in the subject, save the attachment to a specific folder. Once that runs smoothly, add a second action like sending yourself a notification.
 
-**One honest limitation**  
-The main trade‑off is the upfront configuration time; setting up the three Zaps, the Make scenario, and the Python script required roughly 8–10 hours of focused work. After that, the system runs without manual intervention, but any change to the spreadsheet layout can break a Zap, requiring a quick review and adjustment. This initial investment is the only downside I have encountered.
+Don't try to automate everything at once. I learned this the hard way when a complex automation broke client onboarding for three days.
+
+## Document Your Setup
+
+Write down exactly what each automation does and how. Include:
+- Trigger conditions
+- Actions performed
+- Apps involved
+- Error handling steps
+
+When something breaks—and it will—you'll thank yourself for the documentation.
+
+## Set Up Monitoring
+
+Automated systems fail silently. I check my automations by:
+- Setting up email notifications for errors
+- Creating a weekly review of failed tasks
+- Testing critical automations monthly
+
+## One Limitation: Maintenance Required
+
+Automations need regular attention. Links break, app updates change APIs, and services shut down. Budget one hour monthly per complex automation to review and fix issues. The time savings compound, but only if you maintain the systems.
+
+## Quick Wins to Try
+
+1. Automatic file organization (name, date, type-based sorting)
+2. Social media scheduling
+3. Email filtering and categorization
+4. Data backup between services
+5. Invoice creation from templates
+
+Start with one. Test it thoroughly. Then add more as confidence builds.
