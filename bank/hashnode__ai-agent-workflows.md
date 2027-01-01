@@ -1,58 +1,56 @@
 # AI agent workflows
 
-# Building Stable AI Agent Workflows: A Step-by-Step Framework
+# How I Structure AI Agent Workflows
 
-I once built an agent that burned through $47 in API fees before I realized it was stuck in a loop. It kept calling the same search tool, rewriting the same paragraph, and ignoring every stop condition I had written. The fix was not a smarter model. It was a stricter workflow.
+The first agent I built looped forever. It had a web search tool, a scratchpad, and a stop condition I thought was airtight. It wasn't. After the third redundant search, I realized that giving a model tools is not the same as giving it a process. What fixed it was not a smarter model, but a stricter workflow.
 
-AI agents are powerful because they can reason, act, and correct themselves. But without guardrails, they become expensive black boxes. Over the last few projects, I have settled on a repeatable pattern for building agent workflows that stay predictable, observable, and cheap enough to run in production.
+I now treat an AI agent as a state machine with four mandatory blocks: plan, act, observe, and remember. The model does not roam freely. It moves between these blocks under hard constraints I define in code.
 
-Here is the framework I use.
+## My stack
 
-## What I mean by an agent workflow
+I use LangGraph for orchestration, Pinecone for long-term memory, and Postgres for short-term state. The inference endpoint is an OpenAI-compatible API, but the logic does not depend on any single provider. I run three distinct calls per turn:
 
-An agent workflow is a loop where a large language model decides which tool to call, executes that tool, observes the result, and repeats until a goal is met. The model is the brain. The tools are the hands. The workflow is the skeleton that keeps them from flailing.
+- Planner: temperature 0.1, max tokens 500
+- Executor: temperature 0.3, max tokens 1,500
+- Verifier: temperature 0.0, max tokens 300
 
-The components I always include:
+I cap tool retries at three and set a hard timeout of sixty seconds per agent step. If a workflow hits either limit, it halts and returns the last valid state to a human queue.
 
-- **Goal schema**: A strict JSON structure defining what "done" looks like.
-- **Tool set**: Three to five specific functions the agent can call. More than five and the model starts hallucinating parameters.
-- **Memory**: Short-term context for the current turn, plus long-term storage for facts it needs to remember across runs.
-- **Guardrails**: Maximum iteration count, timeout per tool call, and a human-in-the-loop checkpoint for destructive actions.
-- **Observability**: A log of every prompt, tool call, and token spent.
+## The workflow pattern
 
-## My default stack
+Every agent I deploy follows the same sequence.
 
-I build most of these in Python because the tooling is mature and the community examples are easy to adapt. My typical stack looks like this:
+**1. Plan.** The planner receives the user goal and the current state. It outputs a single next action in JSON: the tool to call, the arguments, and the expected success criteria. It is forbidden to chain more than one tool call per turn.
 
-- **Orchestration**: LangGraph or CrewAI for defining nodes and edges. LangGraph gives me explicit control over state; CrewAI is faster when I need role-based agents (researcher, writer, reviewer) without wiring every edge by hand.
-- **LLM**: A model with strong function-calling support. I usually start with GPT-4 or Claude 3 Opus for complex reasoning, then switch to a smaller, cheaper model for simple extraction tasks once the prompt is stable.
-- **Vector memory**: Pinecone or Weaviate for long-term facts. I store summarized conversation turns and user preferences there, keyed by user ID.
-- **Task queue**: Redis or RabbitMQ if the agent needs to run asynchronously. Synchronous HTTP requests time out too often when a tool calls an external API.
-- **Logging**: LangSmith or custom Structlog output. I need to replay any failed run exactly as it happened.
+**2. Act.** The executor runs the tool. I wrap every tool in a try/except block. A failure returns an error object to the observer, not a crash to the user.
 
-## The workflow I follow
+**3. Observe.** The verifier reads the tool output and compares it against the success criteria from the plan. It returns one of three signals: `continue`, `retry`, or `complete`. A retry increments a counter; after three failures, the workflow escalates.
 
-### Step 1: Define the output schema first
+**4. Remember.** Before the next turn, I write the result and the verifier's signal to Postgres. I also embed the summary into Pinecone with a namespace tied to the user session. Future turns retrieve the top five most relevant memories by cosine similarity.
 
-Before I write a single tool, I write the JSON schema the agent must return. If the goal is to write a research brief, the schema might look like this:
+## Example: research-to-draft pipeline
 
-```json
-{
-  "topic": "string",
-  "sources": [{"url": "string", "title": "string"}],
-  "summary": "string (max 800 words)",
-  "confidence_score": "number between 0 and 1",
-  "needs_human_review": "boolean"
-}
-```
+Here is a concrete workflow I use to turn a source URL into a publication draft.
 
-The agent is not allowed to finish until it produces valid JSON matching this schema. I validate it with Pydantic in Python. If the model returns invalid JSON, I retry up to two times before escalating to a human.
+**Step 1 — Extract.** The planner selects a reader tool. The executor pulls the HTML and strips navigation, ads, and boilerplate. Output: clean text, roughly 3,000 to 8,000 tokens depending on the page.
 
-### Step 2: Limit the tool set
+**Step 2 — Outline.** The planner reads the clean text and generates a six-point outline. The verifier checks that each point maps to a section in the source text. If a point is hallucinated, it triggers a retry with a stricter prompt.
 
-I give the agent exactly four tools for most jobs:
+**Step 3 — Draft sections.** The executor writes each section separately, retrieving relevant chunks from Pinecone for context. I process sections in batches of two to stay within rate limits.
 
-1. `search_web(query)` — returns top three results with snippets.
-2. `fetch_page(url)` — returns cleaned text, max 4000 tokens.
-3. `save_to_database(record)` — writes to Postgres.
-4. `ask
+**Step 4 — Assemble.** A final verifier checks word count, tone consistency, and citation presence. If the draft is under 800 words or missing source links, it loops back to the draft step.
+
+**Step 5 — Save.** The completed draft writes to Postgres with a status of `pending_review`. No agent publishes directly.
+
+## Pseudocode for the loop
+
+```python
+state = initial_state(goal=user_goal)
+max_turns = 10
+
+for turn in range(max_turns):
+    plan = planner.invoke(state)
+    if plan.action == "FINISH":
+        break
+
+    result = execute_tool(
