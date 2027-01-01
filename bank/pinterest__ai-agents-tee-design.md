@@ -1,52 +1,54 @@
 # AI agents tee design
 
-# AI Agent T-Shirt Design
+# AI Agent Tee Design: My Automated Workflow
 
-I design AI‑generated tee graphics for an automated online‑earning platform. Below is the exact workflow I follow, the tools I use, and the trade‑off I accept.
+I run a print-on-demand tee shop where the design work is handled by a chain of AI agents instead of a freelance artist. The setup is simple: I feed a niche idea into the system, and it outputs print-ready shirt graphics and matching Pinterest pins without me opening a drawing tablet.
 
-## 1. Define the concept  
-I start with a short, concrete brief. For example: “minimalist mountain silhouette with a bold sans‑serif quote about perseverance.” The brief includes the exact color palette (e.g., deep navy #0A1F44, accent gold #D4AF37) and the intended print size (8 × 8 inches).
+Here is exactly how the workflow works, tool by tool.
 
-## 2. Choose the generation tool  
-I use **Stable Diffusion 2.1** with the “anime‑v5” checkpoint because it balances detail and line clarity. I set the resolution to **1024 × 1024 px** to give enough pixel density for a 300 DPI print file.
+## Step 1: Pick a Niche With Search Volume
 
-## 3. Prompt engineering  
-I craft a prompt that includes:  
-- Subject (“mountain silhouette”)  
-- Style (“minimalist line art”)  
-- Color constraints (“navy background, gold text”)  
-- Composition (“centered, 30% negative space”)  
+I start with a narrow topic rather than a broad one. "Coffee" is too saturated. "Retro graphic tees for morning shift baristas" is specific enough to rank. I check search suggestions on Pinterest and the print-on-demand marketplace to see if people are already saving similar designs. If I find at least ten active pins with repins, I proceed.
 
-The final prompt looks like:  
+## Step 2: Generate Prompts With an Agent
 
-```
-minimalist line art of a mountain silhouette, navy background, gold bold sans-serif quote about perseverance, centered composition, 30% negative space, high contrast, 1024x1024
-```
+I use an AI agent to write image prompts. Instead of typing "vintage coffee shirt design" by hand, the agent expands it into detailed instructions:
 
-I run **5 variations** in a single batch, which gives me a quick spread of options without extra time.
+- Subject: single centered illustration
+- Style: 1970s screen print, distressed texture, limited palette
+- Colors: cream, burnt orange, forest green
+- Composition: negative space around the edges for printing
+- Text: none (I add typography separately)
 
-## 4. Select the best candidate  
-I open the five PNG outputs in **Affinity Photo** and rate each on two criteria:  
-1. **Line clarity** (0–10)  
-2. **Color fidelity** (0–10)  
+The agent outputs five prompt variations per niche. I run them through Midjourney and Ideogram. Ideogram handles any lettering better, so I use it when the design needs words. Midjourney is better for the illustration itself.
 
-The highest combined score (usually 16–18) becomes the base design. I note the exact seed number (e.g., “seed 421739”) so I can reproduce the exact image later.
+## Step 3: Produce the Base Art
 
-## 5. Refine in Photoshop  
-I import the chosen PNG into **Adobe Photoshop**. Steps:  
+I generate 20 to 30 variations per niche. Each image is created at the highest available resolution, then upscaled to at least 4500 by 5400 pixels at 300 DPI. That is the standard file size most print-on-demand providers accept for direct-to-garment printing.
 
-1. **Resize** to 2400 × 2400 px (300 DPI for 8 × 8 in).  
-2. **Adjust levels** to sharpen the black lines (increase contrast by 15%).  
-3. **Add a subtle texture** (5% grain) to avoid a flat digital look.  
-4. **Export** as PNG with a transparent background and embed the ICC profile for sRGB.
+I discard anything with:
+- Muddy color gradients that will not separate well on fabric
+- Details smaller than two points (they disappear on cotton)
+- Off-center compositions that waste shirt real estate
 
-## 6. Prepare for print  
-The final file is saved as **“design_v421739.png”** and uploaded to the print‑on‑demand system. I double‑check that the file size is under 5 MB and that the transparent background aligns with the product’s template.
+## Step 4: Clean and Prepare the File
 
-## 7. Publish and monitor  
-I publish the listing with the exact product description and let the platform handle the rest. Occasionally I revisit the design after a week to see if any customer feedback suggests a tweak (e.g., adjusting text size).
+The AI output almost never goes straight to print. I run the selected image through Remove.bg to strip the background, then open it in Photoshop to check the edges. I add a slight stroke or drop shadow if the design blends into light-colored shirts. I save the final file as a transparent PNG.
 
----
+If the design includes text, I set the typography myself in Canva or Photoshop. AI image generators still mangle letter spacing and kerning, so I never trust the baked-in text for a product listing.
 
-### Honest limitation / trade‑off  
-The biggest trade‑off is **post‑generation cleanup**. Even with a high‑scoring seed, the AI may produce subtle artifacts — stray pixels or uneven line weight — that require manual touch‑ups in Photoshop. This adds roughly **30 minutes** of work per design, which can slow the overall throughput of the automated system. I accept this because the time saved on concept ideation and rapid iteration outweighs the occasional manual refinement.
+## Step 5: Build the Pinterest Pin
+
+Pinterest drives the traffic for my tee listings, so every design gets a dedicated pin. I use a vertical 2:3 aspect ratio, usually 1000 by 1500 pixels. The layout is:
+
+- Top third: lifestyle mockup of the tee on a model
+- Middle third: close-up of the graphic with a short benefit line
+- Bottom third: niche keyword and shop name
+
+I save two versions: one with a dark overlay for readability, one with a bright flat lay. I test which one gets more saves over time.
+
+## Step 6: Upload to Print-on-Demand
+
+I connect the cleaned PNG to a print-on-demand provider such as Printful or Printify. I select a cotton tee in white, black, and heather gray. I set the retail price between $24 and $28, which leaves a margin after base cost and platform fees.
+
+I write the product title using the exact niche phrase people search for, then add 10 to 15 tags. The description mentions the print style and fabric weight, not the AI process.
