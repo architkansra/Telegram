@@ -1,37 +1,44 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design T-Shirts That Sell
+# AI Agents for T-Shirt Design: My Pinterest-to-Print Workflow
 
-I run a print-on-demand tee shop, and for a long time I was the bottleneck. I would sketch ideas, hunt for fonts, and tweak colors until a single design ate an entire afternoon. Then I built a small stack of AI agents to handle the repetitive parts of the workflow. Here is the exact system I use.
+I run a print-on-demand tee shop where the designs come from AI agents and the traffic comes from Pinterest design pins. I do not draw, and I do not hold inventory. The system generates the artwork, formats the pin, and pushes the listing to my storefront while I sleep.
 
-## The setup
+## The Stack I Use
 
-I use three agents in a loose chain:
+- **Image generation:** Midjourney for illustration style, Ideogram when the design needs readable text, and DALL-E 3 for rough concept variations.
+- **Upscaling:** Topaz Gigapixel AI to push files to 4500 × 5400 pixels at 300 DPI, which is the baseline most print providers require.
+- **Design layout:** Canva with a saved 1000 × 1500 px pin template (2:3 aspect ratio) that includes a bold title bar and a small mockup of the tee.
+- **Print fulfillment:** Printify, connected to a Shopify store.
+- **Automation glue:** Make (formerly Integromat) watches a Google Drive folder. When I move an approved design into the "ready" folder, it triggers the product creation and pins the image to Pinterest.
 
-1. **Research agent** – A prompt I run through Claude that takes a broad niche (for example, "weekend fishing" or "office sarcasm") and spits out ten micro-angles with specific buyer intent. I pick the three with the clearest visual hook.
-2. **Design agent** – Midjourney or Ideogram. I feed the research output into image prompts. I lock the aspect ratio at 4:5 for Pinterest pins and 1:1 for the tee file. I request bold outlines, flat colors, and no photorealistic shading because DTG printers handle solid fields better than gradients.
-3. **Critique agent** – A second Claude prompt that reviews the generated image against print rules: minimum line weight, color count under six, transparent background ready, and text legibility at thumbnail size.
+## My Step-by-Step Process
 
-## The production steps
+**1. Pick a narrow niche.**  
+I avoid broad categories like "funny t-shirts." Instead, I target micro-niches such as "left-handed guitar players," "highland cattle owners," or "night-shift ICU nurses." I validate demand by searching Pinterest and Etsy for the exact phrase and checking how many repins or sales similar listings have. If I see fewer than a dozen relevant pins, I skip it.
 
-**Step 1: Generate the base art.**  
-I run the design agent at 2048 x 2048 pixels. If the image passes the critique agent, I upscale it to 4500 x 5400 pixels at 300 DPI. That is the standard file size most print providers accept without quality loss.
+**2. Generate the artwork.**  
+I run 20 to 30 prompt variations per niche. A typical prompt looks like:
 
-**Step 2: Clean and vectorize.**  
-I strip the background using remove.bg, then run the result through Vectorizer.ai to convert raster to SVG. I open the SVG in Illustrator or Inkscape to fix anchor points and convert any strokes to outlines. This step takes about eight minutes per design.
+> Minimalist vector illustration of a highland cow wearing glasses, flat colors, white background, no text, no shading, suitable for t-shirt print --ar 4:5 --v 6
 
-**Step 3: Build the Pinterest pin.**  
-I open Canva, set a 1000 x 1500 pixel vertical canvas, and place the tee mockup on the right third of the frame. I leave the left two-thirds for a bold title and two or three lifestyle angles of the same design. I export as PNG at 72 DPI.
+I select the strongest three, upscale them, and remove the background using Canva’s background remover or Photoshop.
 
-**Step 4: Publish and tag.**  
-I upload the pin to Pinterest with a description that includes the niche keyword, the garment type, and the style (for example, "vintage fishing tee, unisex cotton, flat vector art"). I link the pin directly to the product page on my shop.
+**3. Let the AI agent write the listing.**  
+I use a custom agent built with CrewAI that receives the final image file and outputs:
+- A product title under 60 characters
+- 13 Etsy tags
+- A 300-word description focused on gift occasions
+- A Pinterest pin title and description
 
-## Output numbers
+The agent pulls from a keyword spreadsheet I maintain, so it does not invent random tags. It repeats the same high-intent phrases buyers actually search.
 
-With this agent stack, I produce roughly 20 finished tee designs per week, down from about four when I did everything by hand. My Pinterest click-through rate sits between 2 and 4 percent, which is consistent with standard print-on-demand benchmarks.
+**4. Build the Pinterest design pin.**  
+Inside Canva, I place the tee mockup on the left third of the 1000 × 1500 canvas and the agent-written title on the right third in a heavy sans-serif font. I use one brand color across all pins so the profile looks cohesive. I export as a PNG at 2x resolution.
 
-## The honest trade-off
+**5. Publish and syndicate.**  
+I upload the design to Printify, set a retail price roughly 2.5× the base cost, and push it to Shopify. Simultaneously, I schedule the pin to a relevant Pinterest board using Tailwind. The pin links directly to the product page, not a blog post.
 
-The agents are strong at composition and style, but they routinely garble text inside the design. I still proofread every shirt manually before it goes live, which cuts my effective output by about half. If you are not willing to check each file by hand, you will upload misspelled shirts.
+## What the Numbers Look Like
 
-Start with one niche, run ten designs through the chain, and keep the two that survive the critique agent. Scale from there.
+From my own account, a single design typically costs me $0.04 to $0.12 in image generation credits and about eight minutes of hands-on time from prompt to live listing. A well-targeted pin can generate between 50 and 300 outbound clicks in its first three months, with a conversion rate around 1.5% to 3
