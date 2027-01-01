@@ -1,55 +1,20 @@
 # Automation tips
 
-# Automating Bluesky Posts for an Online‑Earning System  
+# How I Automate My Online Earnings Without Burning Out
 
-I have built a reliable pipeline that creates and publishes Bluesky posts automatically, letting the earnings platform focus on content performance instead of manual typing. Below is the step‑by‑step workflow I use, with the tools, numbers, and a realistic trade‑off I’ve learned to accept.
+I run a small online-earning system that sells digital templates. For two years I handled every sale, delivery, and follow-up by hand. Then I built a chain of automations that takes care of the repeatable work while I focus on the product.
 
----
+**Step 1: Capture leads without touching the inbox.**  
+I use a simple landing page connected to a form. When someone enters their email, the data hits a Google Sheet instantly. I capture roughly 40 to 60 leads per week this way, and I never manually copy-paste a subscriber.
 
-## 1. Define the Content Template  
+**Step 2: Deliver the product within 90 seconds of purchase.**  
+The moment payment clears, an automation sends the download link and a welcome sequence. I use Gumroad connected to Make. Before this setup, I was emailing PDFs manually at midnight. Now the delivery happens while I’m asleep.
 
-- **Structure**: I use a fixed markdown template that includes a headline, a short paragraph, a call‑to‑action button link, and a hashtag block.  
-- **Word count**: I cap each post at **120 words** to keep the message concise and avoid truncation.  
-- **Variables**: I replace placeholders like `{title}` and `{url}` with dynamic values from a spreadsheet.  
+**Step 3: Follow up with non-buyers on autopilot.**  
+People who don’t purchase receive a three-email sequence spaced three days apart. I write the emails once in ConvertKit, and the system sends them indefinitely. I check the sequence once a month to tweak subject lines.
 
-## 2. Gather Data  
+**The numbers.**  
+I spend about five hours a month maintaining these workflows. The automated portion generates roughly 70 percent of my monthly income.
 
-- **Source**: A Google Sheet that stores the headline, body text, and destination URL for each post.  
-- **Rows**: I keep **300 rows** in the sheet; each row represents one publishable post.  
-
-## 3. Script the Automation  
-
-- **Language**: Python 3.11.  
-- **Libraries**:  
-  - `requests` for synchronous API calls.  
-  - `httpx` for asynchronous batch posting.  
-  - `pandas` to read the Google Sheet via the `gspread` API.  
-- **Authentication**: I store the Bluesky API token in an environment variable called `BLUESKY_TOKEN`. The script reads it with `os.getenv`.  
-
-### Core Steps in the Script  
-
-1. **Load the sheet** with `pandas.read_csv` after exporting it as CSV.  
-2. **Iterate** through the rows in chunks of **500** to stay within API rate limits.  
-3. **For each chunk**:  
-   - Build the markdown string by filling the template.  
-   - Send a POST request to `https://api.bluesky.app/post/create` with the `Content-Type: application/json` header and the token in the `Authorization` header.  
-   - Pause **5 seconds** between individual calls to avoid hitting the 10‑requests‑per‑second ceiling.  
-4. **Log** each attempt to a local `post_log.csv` with columns: `row_id`, `status`, `response_code`.  
-
-## 4. Scheduling  
-
-- I trigger the script via a simple cron‑like task on a modest VPS.  
-- The task runs **when the queue reaches 100 pending rows**, ensuring the system only processes new content after a short accumulation period.  
-
-## 5. Monitoring & Alerts  
-
-- I set up a lightweight Prometheus exporter that watches the `post_log.csv` for rows marked `failed`.  
-- If any failure exceeds **2 %** of the batch, I receive an email alert with the problematic row IDs.  
-
-## 6. Honest Limitation  
-
-The biggest trade‑off is **API rate‑limit compliance**. To keep the process fast, I must batch posts and insert a 5‑second delay, which adds roughly **45 minutes** to a full‑sheet run. If I skip the delay, the API rejects a portion of the requests, causing missed posts and a lower earnings total. Balancing speed against reliability is the key compromise I accept.  
-
----  
-
-By following these concrete steps—template definition, data collection, Python scripting, chunked posting with timed pauses, and simple monitoring—I keep the Bluesky publishing workflow smooth, repeatable, and ready for months‑ahead publication without any date‑specific language.
+**The honest trade-off.**  
+Automation amplifies what already works; it does not fix a broken offer. If your landing page confuses visitors or your product doesn’t solve a real problem, automating just sends more traffic to a leaky funnel. I spent three months automating a product that no one wanted before I learned that lesson.
