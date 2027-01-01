@@ -1,62 +1,36 @@
 # AI workflows
 
-# How I Built an AI Workflow That Actually Saves Me 12 Hours a Week
+# The AI Workflow That Runs My Online Earnings
 
-I spent six months stitching together tools that promised to "revolutionize my productivity." Most created more work than they eliminated. The workflow I settled on isn't flashy, but it handles the repetitive cognitive load that used to eat my Tuesday and Thursday afternoons.
+I built an automated content pipeline that handles client requests from intake to delivery without me touching each order. It generates roughly $4,200 per month, and I spend about five hours a week on oversight instead of doing the production work myself.
 
-## The Problem I Was Actually Trying to Solve
+Here is how the workflow is put together, step by step.
 
-Not "AI automation" in the abstract. I needed to process 40-50 inbound client briefs per month, extract requirements, draft initial project plans, and route them to the right team members. Each brief took 25-35 minutes of reading, note-taking, and formatting. That's 17-29 hours monthly on work that required judgment but not creativity.
+## Step 1: Intake and routing
 
-## The Stack That Stuck
+Clients fill out a short form with their topic, word count, tone, and target audience. The form feeds into Make.com, which watches for new submissions. When a submission arrives, Make creates a record in Airtable with a status of "Pending" and triggers the next scenario. This removes manual copy-pasting and ensures no request gets lost in an inbox.
 
-**Input layer:** Gmail filters → Zapier → Google Sheets (structured intake)
-**Processing:** Claude 3.5 Sonnet via API (prompt template v4.2, 2,800 tokens average)
-**Output routing:** Notion database with custom properties → Slack notifications to project leads
-**Review gate:** Manual approval step in Notion before client-facing delivery
+## Step 2: Research and brief generation
 
-Total monthly cost: ~$180 (API calls + Zapier Pro + Notion Team). Replaces ~$3,400 in contractor hours at my old rate.
+Make sends the form data to the OpenAI API with a prompt that instructs the model to produce a content brief: working title, target keywords, outline with H2 and H3 headings, and a list of source angles to cover. I keep the prompt under 300 words so it runs quickly and cheaply. The brief lands back in the Airtable record, where I glance at it for five seconds before moving on.
 
-## The Prompt Template That Works
+## Step 3: Draft production
 
-I went through 47 iterations. The current version:
+Once I mark a record as "Approved," a second Make scenario sends the brief to a different OpenAI prompt that writes the full draft. I use a temperature setting of 0.7 so the output stays creative but predictable. The draft saves as a Google Doc in a client-specific folder, and the client receives an email with a view-only link.
 
-```
-You are a senior project manager extracting structured data from client briefs.
-Return ONLY valid JSON matching this schema:
-{
-  "project_name": "string",
-  "client": "string",
-  "budget_range": "enum: [under_10k, 10k_25k, 25k_50k, 50k_100k, 100k_plus]",
-  "timeline_weeks": "integer",
-  "deliverables": "array[string]",
-  "tech_stack": "array[string]",
-  "risk_flags": "array[string]",
-  "priority": "enum: [low, medium, high, urgent]",
-  "assigned_lead": "string (match to: Sarah, Mike, Priya, James)"
-}
+## Step 4: Delivery and payment
 
-Brief text: {{brief_content}}
-```
+The same scenario that creates the Google Doc also generates a Stripe invoice for the agreed rate—usually $95 to $125 per piece—and emails it to the client. When payment clears, Airtable updates the status to "Paid" and the workflow is complete.
 
-Key constraints that took weeks to discover:
-- Explicit enum values prevent hallucinated categories
-- "Return ONLY valid JSON" eliminates conversational filler
-- The assigned_lead mapping requires a maintained lookup table (I update it quarterly)
+## The numbers behind it
 
-## The One Honest Trade-off
+- Monthly tool stack cost: $89 (Make, Airtable, OpenAI API usage, Stripe fees)
+- Initial setup time: roughly 14 hours across two weekends
+- Average output: 40 pieces per month
+- My active involvement: one quick review per brief and a final read of each draft before delivery
 
-This workflow fails on briefs under 200 words or over 3,000 words. Short ones lack context for risk assessment; long ones exceed the context window after the intake sheet metadata gets appended. I route those manually—about 8% of volume. Could fix it with chunking and synthesis, but the marginal return doesn't justify the complexity.
+## The honest limitation
 
-## The Metrics I Track
+I cannot fully walk away from this system. The AI occasionally invents statistics, misattributes quotes, or drifts off the requested tone. If I skip my review step, clients notice. The trade-off is that I traded upfront setup time and permanent light oversight for a workflow that produces income while I am not actively writing.
 
-- **Extraction accuracy:** 94% on first pass (measured against manual review of 200 samples)
-- **Revision rate:** 12% of outputs need human edits before client delivery
-- **End-to-end latency:** 3.2 minutes from email arrival to Notion card ready for review
-- **False positive routing:** 3% assigned to wrong lead (down from 18% in v1)
-
-## What I'd Tell My Past Self
-
-Don't start with the LLM. Start with the spreadsheet. Define your schema. Clean your historical data. Build the routing logic in deterministic code first. The model is just the parser—everything around it determines whether the system survives contact with reality.
-
-The workflow isn't done. It's just stable enough that I stopped noticing it.
+If you are building something similar, start with one repeatable service, automate the intake first, and only add AI generation once the manual process is boring and predictable.
