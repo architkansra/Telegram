@@ -1,54 +1,48 @@
 # AI agents tee design
 
-# AI Agent Tee Design: My Automated Workflow
+# How I Use AI Agents to Design T-Shirts That Sell on Pinterest
 
-I run a print-on-demand tee shop where the design work is handled by a chain of AI agents instead of a freelance artist. The setup is simple: I feed a niche idea into the system, and it outputs print-ready shirt graphics and matching Pinterest pins without me opening a drawing tablet.
+I run a print-on-demand tee shop where most of my traffic comes from Pinterest design pins. I don’t illustrate every shirt by hand. I use AI agents to generate the concepts, then I clean them up and list them. Here is the exact process I follow.
 
-Here is exactly how the workflow works, tool by tool.
+## What I mean by AI agents
 
-## Step 1: Pick a Niche With Search Volume
+I don’t just type one prompt into an image generator and hope for the best. I chain tools together. A large language model writes design briefs, an image generator makes the art, an upscaler fixes resolution, and a mockup tool places it on a shirt. The human part is choosing the niche and approving the final file.
 
-I start with a narrow topic rather than a broad one. "Coffee" is too saturated. "Retro graphic tees for morning shift baristas" is specific enough to rank. I check search suggestions on Pinterest and the print-on-demand marketplace to see if people are already saving similar designs. If I find at least ten active pins with repins, I proceed.
+## My step-by-step workflow
 
-## Step 2: Generate Prompts With an Agent
+**1. Pick a micro-niche**  
+I search Pinterest for broad terms like “funny t-shirt” or “minimalist tee,” then look at the suggested tags underneath. I write down three to five specific audiences, such as night-shift nurses, backyard beekeepers, or people who hate Mondays. A narrow audience beats a generic one every time.
 
-I use an AI agent to write image prompts. Instead of typing "vintage coffee shirt design" by hand, the agent expands it into detailed instructions:
+**2. Generate design briefs with an LLM**  
+I ask an LLM to write ten design briefs for that niche. Each brief includes subject, style, color palette, and composition.  
+Example brief: “A distressed retro sunset silhouette of a coffee cup with steam forming the words ‘Espresso Yourself,’ cream and burnt orange palette, white background, flat vector style.”
 
-- Subject: single centered illustration
-- Style: 1970s screen print, distressed texture, limited palette
-- Colors: cream, burnt orange, forest green
-- Composition: negative space around the edges for printing
-- Text: none (I add typography separately)
+**3. Create the artwork**  
+I run the briefs through Midjourney or Ideogram. I set the aspect ratio to 4:5 because vertical images perform better on Pinterest. I generate four variations per brief and keep the one with the cleanest lines and the most legible text.
 
-The agent outputs five prompt variations per niche. I run them through Midjourney and Ideogram. Ideogram handles any lettering better, so I use it when the design needs words. Midjourney is better for the illustration itself.
+**4. Remove the background**  
+I upload the chosen image to remove.bg or use Photoshop’s select-and-mask tool. The goal is a transparent PNG with no white box around the art.
 
-## Step 3: Produce the Base Art
+**5. Size for print**  
+Print-on-demand vendors usually require 4500 x 5400 pixels at 300 DPI. If the AI output is too small, I run it through Vectorizer.ai to convert it to a vector, then export at the required dimensions.
 
-I generate 20 to 30 variations per niche. Each image is created at the highest available resolution, then upscaled to at least 4500 by 5400 pixels at 300 DPI. That is the standard file size most print-on-demand providers accept for direct-to-garment printing.
+**6. Build the mockup**  
+I place the design on a blank tee mockup in Canva or Placeit. I prefer heather-gray or cream shirts because they make colorful designs pop without competing with the background.
 
-I discard anything with:
-- Muddy color gradients that will not separate well on fabric
-- Details smaller than two points (they disappear on cotton)
-- Off-center compositions that waste shirt real estate
+**7. Create the Pinterest pin**  
+I design a vertical pin at 1000 x 1500 pixels. The top third shows the mockup, the middle third has a short benefit line in bold sans-serif text, and the bottom third carries my shop name. I link the pin directly to the product page.
 
-## Step 4: Clean and Prepare the File
+## Tools and costs I actually use
 
-The AI output almost never goes straight to print. I run the selected image through Remove.bg to strip the background, then open it in Photoshop to check the edges. I add a slight stroke or drop shadow if the design blends into light-colored shirts. I save the final file as a transparent PNG.
+- LLM for briefs: $20 per month  
+- Midjourney: $10 per month for the basic plan  
+- remove.bg: free for low-res, about $0.25 per high-res image  
+- Vectorizer.ai: around $9 per month  
+- Canva Pro: $12.99 per month  
+- Print-on-demand provider: no upfront fee; they take a cut of each sale
 
-If the design includes text, I set the typography myself in Canva or Photoshop. AI image generators still mangle letter spacing and kerning, so I never trust the baked-in text for a product listing.
+My typical tee lists for $24 to $28. After the base garment cost and platform fees, I keep roughly $6 to $9 per shirt. Volume matters more than margin on a single design.
 
-## Step 5: Build the Pinterest Pin
+## The honest limitation
 
-Pinterest drives the traffic for my tee listings, so every design gets a dedicated pin. I use a vertical 2:3 aspect ratio, usually 1000 by 1500 pixels. The layout is:
-
-- Top third: lifestyle mockup of the tee on a model
-- Middle third: close-up of the graphic with a short benefit line
-- Bottom third: niche keyword and shop name
-
-I save two versions: one with a dark overlay for readability, one with a bright flat lay. I test which one gets more saves over time.
-
-## Step 6: Upload to Print-on-Demand
-
-I connect the cleaned PNG to a print-on-demand provider such as Printful or Printify. I select a cotton tee in white, black, and heather gray. I set the retail price between $24 and $28, which leaves a margin after base cost and platform fees.
-
-I write the product title using the exact niche phrase people search for, then add 10 to 15 tags. The description mentions the print style and fabric weight, not the AI process.
+AI still struggles with readable text on apparel. I often have to retype the words in Canva or Illustrator because the image generator misspells them or warps the letters. That manual cleanup is the trade-off
