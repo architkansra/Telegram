@@ -1,37 +1,39 @@
 # Passive income systems
 
-# Building a Passive Income System That Actually Runs
+# My Three Passive Income Systems: Setup, Numbers, and the Trade-Off
 
-I spent 18 months building a system that now deposits money into my bank account while I sleep. It started with a single PDF guide I wrote in two weekends. I priced it at $29, listed it on Gumroad, and connected it to a landing page on ConvertKit. That was the entire product stack: one file, one sales page, one email list.
+The first time I woke up to a sale notification I didn’t trigger, I made $47. I didn’t know the customer. I hadn’t sent an invoice. The system handled the payment, delivered the file, and added the buyer to my email list while I was unconscious. That moment taught me the difference between active work and a system: one requires my attention, the other runs on its own schedule.
 
-Here is how the system works, step by step.
+I run three systems now. None of them require me to log in daily, but none of them were hands-off from day one.
 
-## The product
+## System 1: Digital product storefront
 
-I created a 42-page PDF that teaches a specific skill—finding freelance writing clients without using job boards. I did not write a book. I wrote a checklist with templates and scripts. The production cost was zero except for my time. I uploaded it to Gumroad, which handles payment processing and file delivery automatically. Gumroad takes 10 percent plus a small transaction fee, so I keep roughly $25 of every $29 sale.
+I sell a single PDF guide priced at $29. I built it over two weekends using a shared Google Doc, exported it as a PDF, and uploaded it to Gumroad. Gumroad handles checkout, tax collection, and file delivery. I connect it to Stripe for payouts, which hit my bank account every Friday.
 
-## The traffic source
+For traffic, I wrote one long-form article targeting a specific search phrase—something like “how to track freelance expenses without software”—and published it on a simple WordPress site. Hosting costs $4 per month. I added a link to the product inside the article and a pop-up offering a free budget spreadsheet in exchange for an email address.
 
-I publish three SEO-focused blog posts per month on a WordPress site. Each post targets a long-tail question people type into search engines, such as "how to pitch a freelance writing client by email." I do not pay for ads. One of my earliest posts still brings in about 800 unique visitors per month, two years after I wrote it. From that traffic, roughly 10 percent land on the product page, and about 2 percent buy. That math produces roughly 16 sales per month from that single post.
+Here are the approximate numbers from a typical month:
+- 600 visitors to the article
+- 4% join the email list (24 subscribers)
+- 2% of list members buy the $29 guide (roughly 1 sale per month from email, plus occasional direct sales from the article)
+- Total: around $100–$150 per month from this one product
 
-## The capture mechanism
+The email automation is a five-message sequence delivered over seven days through MailerLite (free tier up to 1,000 subscribers). It delivers the free spreadsheet, shares a quick case study, addresses two common objections, and links to the paid guide. Once written, it runs indefinitely.
 
-Every blog post ends with a link to a free checklist: "The 7-Point Client Pitch Checklist." Visitors enter their email address on a ConvertKit landing page to download it. My opt-in rate hovers around 12 percent. Once someone joins the list, they enter a five-email automated sequence delivered over seven days.
+## System 2: Software affiliate library
 
-- Email 1 (immediate): delivers the checklist and introduces the problem.
-- Email 2 (day 1): shares a case study of a client I landed using the method.
-- Email 3 (day 3): addresses the most common objection ("I have no portfolio").
-- Email 4 (day 5): presents the paid PDF as the next step, with a direct Gumroad link.
-- Email 5 (day 7): final reminder with a link to the product page.
+I maintain a small site that compares three tools in one narrow niche—say, invoicing apps for solo consultants. Each review contains an affiliate link. When someone clicks and subscribes, I earn a recurring commission. One program pays 20% monthly for as long as the customer stays subscribed. Another pays a one-time $50 bounty.
 
-The sequence runs forever. I wrote it once and have not touched it in months.
+Setup steps:
+1. Bought a domain ($12 per year) and installed WordPress on shared hosting ($4 per month).
+2. Wrote three review articles and one “best of” comparison page. Total writing time: about eight hours.
+3. Signed up for two affiliate programs. Approval took roughly one week each.
+4. Added a comparison table with affiliate links using a free table plugin.
 
-## The numbers
+Traffic comes from search engine results. I do not run ads. A typical article brings in 300 to 800 visitors per month. At a 3% click-through rate to affiliate links and a 5% conversion rate, that generates roughly 1 to 2 new sign-ups per article per month. With recurring commissions, the income compounds: a customer who signs up this month pays me again next month, and the month after, without any additional work from me.
 
-My list currently sits at about 2,100 subscribers. At a 1 percent conversion rate to the $29 product, that generates roughly 20 sales per month, or about $580 gross. After platform fees, I net around $520. It is not life-changing money, but it covers my hosting, software subscriptions, and a portion of groceries with no daily work required.
+Current monthly earnings from this library range between $200 and $600, depending on churn. The variance is honest: some months a few customers cancel, and the number dips.
 
-## The honest limitation
+## System 3: Automated content archive
 
-This is not passive on day one. I traded roughly 100 hours of upfront labor—writing the product, building the site, drafting the email sequence, and optimizing the landing page—for a system that now requires about two hours of maintenance per month. The other catch is that the income is only as stable as the traffic. If search rankings drop or a key post loses visibility, revenue drops with it. It is passive in execution, but not immune to neglect.
-
-If you want to replicate this, start with one product, one traffic channel, and one email sequence. Do not build a funnel until you have sold the product manually at least ten times. Automation amplifies what already works; it does not fix a broken offer.
+I wrote 12 short email courses, each five lessons long, delivered automatically after someone subscribes. The courses sit behind a paywall: $19 for access to the full archive. I used ConvertKit to build the automation. When someone pays, they are tagged and entered into a sequence that d
