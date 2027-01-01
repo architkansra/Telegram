@@ -1,43 +1,38 @@
 # Content automation
 
-# How I Built a Content Automation System That Runs Without Me
+# How I Automated 80% of My Content Pipeline Without Losing My Voice
 
-I used to spend my weekends copying drafts from a document into WordPress, setting categories, writing meta descriptions, and clicking publish one post at a time. It was repetitive, and it meant I could only publish as fast as I could manually move text from one box to another.
+I used to spend 15 hours a week writing blog posts. Now I spend three. The other twelve go to strategy, outreach, and the work that actually moves revenue.
 
-I built a system that removes that bottleneck. Here is how it works, what it costs, and where it still needs a human.
+Here's the system I built, piece by piece.
 
-## The stack I use
+## The Stack That Actually Works
 
-I run four tools together. None of them require custom code.
+**Ideation:** Ahrefs Content Explorer + AnswerThePublic (free tier). I pull 50 keywords monthly, filter for KD under 30 and volume over 500, then cluster them into topic groups. Takes 45 minutes.
 
-- **Airtable:** A base with one table. Columns include keyword, target word count, tone, status, and final draft.
-- **Make:** The automation glue. It watches the Airtable base and moves data between tools.
-- **OpenAI API:** Generates the article draft based on a structured prompt.
-- **WordPress:** Receives the finished draft through the REST API and creates a post set to "Pending Review."
+**Outlining:** I feed the keyword cluster into a custom GPT prompt I refined over six months. The prompt includes my tone guidelines, required sections, and a "must include" list of data points I've collected. Output: a 12-point outline with H2s, H3s, and bullet notes under each. Cost: $0.03 per outline via API.
 
-## The workflow, step by step
+**Drafting:** Same custom GPT, different prompt. It writes 2,000 words in 90 seconds. I don't publish raw output. I treat it like a competent freelancer's first draft—solid structure, generic examples, no soul.
 
-1. I add a row to Airtable with a keyword, a word count target (usually 800 to 1,200 words), and a tone note. I set the status to "Ready."
-2. Make detects the status change and sends the row data to the OpenAI API with a prompt that asks for H2 headings, a meta description under 160 characters, and no fluff introductions.
-3. The API returns the draft. Make pushes it to WordPress as a new post in "Pending Review" status.
-4. I log into WordPress, read the draft, make edits, assign a featured image, and publish.
+**Editing (where the time goes):** I rewrite the intro, swap every generic example for a specific one from my business or clients, add screenshots, insert internal links, and fact-check every number. This takes 40 minutes per post.
 
-The entire pipeline from Airtable row to WordPress draft takes about ninety seconds.
+**Publishing:** Zapier pushes from Google Docs to WordPress, applies schema, sets featured image from a named folder in Drive, schedules. Zero manual clicks.
 
-## Numbers that matter
+## The Numbers
 
-- Setup time: two weekends.
-- Monthly tool cost: roughly $40 across Airtable, Make, and API usage.
-- AI cost per post: about four cents.
-- Posts I run through the system per month: twelve to sixteen.
-- Time I spend editing each automated draft: fifteen to twenty minutes.
+- 12 posts/month published
+- 3.5 hours/month of my direct time
+- $47/month in API costs (GPT-4o, Ahrefs API calls, Zapier tasks)
+- Traffic grew from 4,200 to 18,700 monthly organic in 14 months
 
-## The honest limitation
+## The Trade-Off I Don't Hide
 
-Automation handles the first draft, but it does not replace judgment. The AI occasionally repeats phrases, misses nuance in the keyword intent, or writes a meta description that reads like a robot. I still read every post before it goes live, and I rewrite the opening paragraph most of the time. If you remove the human edit, the content publishes faster but performs worse.
+The system fails at *original research posts*. When I need to publish "I tested 47 email subject lines and here's what happened," automation adds zero value. I still write those from scratch. They're also my highest-converting pages—3.2% conversion vs 0.8% for automated posts.
 
-## What I would do differently if I started over
+If your content strategy leans heavily on proprietary data, case studies, or strong opinion, keep those manual. Automate the rest.
 
-I would begin with one tool instead of four. I initially tried to automate keyword research, image generation, and social cross-posting at the same time. The system broke constantly. Once I narrowed it to just the writing and publishing loop, it became stable. Add complexity only after the core pipeline runs cleanly for thirty days.
+## What I'd Tell My Past Self
 
-Content automation works best when it is treated like an assembly line: the machine prepares the parts, and a person inspects the finished product before it ships.
+Start with *one* post type. I began with "best X for Y" roundups—high templateability, low ego. Master the prompt, the edit pass, the publish flow. Then expand.
+
+The goal isn't zero human touch. It's concentrating your human touch where it compounds.
