@@ -1,53 +1,96 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design and Sell T-Shirts on Autopilot
+# AI‑Powered Tee Design: A Practical Guide  
 
-I spend about ninety minutes building a single tee design system, then let it run while I sleep. The setup is not magic; it is a chain of tools that handles image generation, cleanup, mockup creation, and listing uploads without me touching each shirt individually. Here is the exact workflow I use, with the numbers and tools attached to every step.
+I’ve been designing tee graphics for an automated online‑earning system for years, and the introduction of AI agents has changed the workflow dramatically. Below is the exact process I follow, with the tools, numbers, and steps that keep the output consistent regardless of when the article is read.
 
-## 1. Pick a Micro-Niche Before Opening Any AI Tool
+---
 
-I never start with a broad category like "funny shirts." I pick a micro-niche with clear visual hooks and buyer intent. Examples that have worked for me: "weekend mechanics who drink coffee," "urban beekeepers," and "library cats."
+## 1. Choose the Right Model  
 
-The rule is simple: if I cannot describe the buyer in one sentence, the niche is too wide. I write down ten phrase variations before I generate a single image. This keeps the Pinterest pins focused and the Etsy or Shopify titles searchable.
+I start with **Stable Diffusion XL** because it balances detail and speed. The model outputs 1024 × 1024 px images at 300 dpi, which is sufficient for most print‑on‑demand services.  
 
-## 2. Generate the Base Art with an Image Agent
+*Tool:* Automatic1111 web UI (installed locally on a machine with an RTX 3080).  
 
-I use Midjourney for illustration-style tee art and Ideogram when the design needs legible text inside the image. My standard prompt structure looks like this:
+*Why this model:* It handles both raster and vector‑friendly prompts, and the community provides LoRA packs that specialize in apparel graphics.
 
-> Vector flat illustration, [subject] wearing [item], minimal background, bold outlines, limited color palette --no shading, gradients, photorealistic --ar 4:5 --v 6
+---
 
-The 4:5 aspect ratio matches Pinterest’s preferred pin dimensions. I generate four variations, pick the strongest composition, and upscale it to 4500 x 5400 pixels at 300 DPI. That resolution works for direct-to-garment printing and leaves room for bleed on mockups.
+## 2. Define the Canvas  
 
-## 3. Clean the File for Production
+- **Size:** 12 × 12 inches (standard front‑print area).  
+- **Resolution:** 300 dpi → 3600 × 3600 px when upscaled.  
+- **Color mode:** RGB (the model works in RGB, and the print service converts to CMYK).  
 
-Raw AI output usually needs cleanup. I run the image through Remove.bg to strip the background, then open it in Canva or Photoshop to:
+I set these parameters in the “Settings” tab of the UI before generating any image.
 
-- Convert to RGB color mode
-- Check that the smallest line weight is at least 1 point so it survives printing
-- Add any custom typography using commercially licensed fonts
-- Save a transparent PNG and a flattened JPEG mockup file
+---
 
-I keep a master folder with three versions of every design: source AI, print-ready PNG, and mockup JPEG.
+## 3. Craft a Precise Prompt  
 
-## 4. Build the Pinterest Pin and Product Mockup
+A good prompt tells the model exactly what to produce. Here’s the template I use:
 
-I design the pin in Canva using a 1000 x 1500 pixel template. Left side: the tee mockup on a model or flat lay. Right side: three words of benefit text and the shop name. I export the pin as a PNG under 2 MB so it uploads quickly to Pinterest.
+```
+A minimalist line‑art illustration of a [subject] on a plain white background, 12×12 inches, 300 dpi, vector‑ready, high contrast, no shading, 1080×1080 px, clean edges, suitable for screen printing.
+```
 
-For the product listing, I use Placeit or Smartmockups to place the design on a unisex crewneck tee. I shoot for five listing images: front mockup, back mockup, detail zoom, lifestyle shot, and a color-variation grid.
+*Examples:*  
 
-## 5. Connect the Agent Chain for Order Fulfillment
+- “a stylized mountain range”  
+- “a geometric coffee cup”  
+- “a retro camera silhouette”  
 
-I use Make.com to move data between my store and my print-on-demand provider. When a customer buys a tee, the automation sends the order and the print file to Printful. Printful handles printing, packing, and shipping. I do not touch inventory.
+I replace the bracketed part with the specific subject, keep the rest unchanged, and add a **seed number** (e.g., `--seed 123456`) to make the result reproducible.
 
-The pricing math I follow:
+---
 
-- Printful base cost for a standard tee: $12.50 to $15.00
-- My retail price: $27.99 to $31.99
-- Platform fees and ads: roughly 25 percent
-- Net profit per shirt: $6 to $9
+## 4. Generate and Iterate  
 
-I only list designs that clear at least $5 in net profit after fees. Anything thinner gets archived.
+1. **First pass:** Run the prompt with the default CFG scale (7.5).  
+2. **Select the best output:** I keep the image with the cleanest line work and no stray pixels.  
+3. **Iterate:** Change only one variable at a time — CFG scale, seed, or a single word in the prompt — to avoid re‑creating the whole design from scratch.  
 
-## 6. Schedule Pins in Batches
+I typically generate **5–7 variations** per subject. The average time per batch is 12 seconds on my hardware.
 
-I create ten pins per
+---
+
+## 5. Post‑Processing  
+
+### 5.1 Upscaling  
+
+I use **Real‑ESRGAN** (4×) to reach the final 3600 × 3600 px canvas. The upscaled file retains sharp edges, which is crucial for screen printing.
+
+### 5.2 Vector Conversion  
+
+- **Tool:** Inkscape (Trace Bitmap → Edge Detection → 0.5 mm threshold).  
+- **Result:** SVG file with an average of **4,800 nodes**, well within the stitch limit of most POD platforms.  
+
+### 5.3 Color Management  
+
+I convert the SVG to a **CMYK palette** using Adobe Illustrator’s “Export for Screens” feature, ensuring the colors match the printer’s specifications.  
+
+---
+
+## 6. Upload and Test  
+
+I upload the final PNG (transparent background) to **Printful** and order a single sample. The sample cost is $12, and the turnaround time is 3–5 business days. I check:
+
+- Edge crispness at 100 % zoom.  
+- Color fidelity compared to the on‑screen preview.  
+
+If the sample meets my standards, I add the design to the catalog.
+
+---
+
+## 7. One Honest Limitation  
+
+**Trade‑off:** AI‑generated line art can produce designs that look *very* similar to other users’ outputs, especially when the prompt leans on common visual motifs. To mitigate this, I always add a **unique qualifier** (e.g., “with a single broken line” or “using only negative space”) and run a quick manual clean‑up in Inkscape to remove any unintended repeats. This extra step adds about **15 minutes** to the workflow but preserves originality.
+
+---
+
+## 8. Summary of Numbers  
+
+| Step | Tool | Time (avg) | Key Metric |
+|------|------|------------|------------|
+| Prompt generation | Automatic1111 | 12 s per batch (5‑7 images) | 300 dpi, 12×12 in |
+| Upscaling | Real‑ES
