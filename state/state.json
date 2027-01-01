@@ -82,12 +82,11 @@
   "last_commit": "16c9e2853ba6221a979bf95c865d9f5bbca5fb91",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI earning systems",
+    "topic": "Crypto Hacks Hit Record $9 Billion As AI Targets Small Projects - Forbes",
     "until": 0,
-    "started_by": "medium",
+    "started_by": "hashnode",
     "used_by": [
-      "medium",
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -206,7 +205,8 @@
     "dare-nijaat-drama-episode-43": 1798836908.654797,
     "i-sold-87-ai-generated-notion-templates-in-14-days-using-onl": 1798837083.9431741,
     "designing-a-bluesky-bot-that-auto-generates-revenue-ready-me": 1798837298.574032,
-    "ai-earning-systems": 1798839057.4945102
+    "ai-earning-systems": 1798839057.4945102,
+    "crypto-hacks-hit-record-9-billion-as-ai-targets-small-projec": 1798839287.412913
   },
   "warmup": {
     "last_run": "2027-01-01 21:09",
