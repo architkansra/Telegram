@@ -1,20 +1,14 @@
 # AI agents
 
-# How I Use AI Agents to Run Hands-Off Online Earnings
+# AI Agents That Handle My Lead Intake
 
-I run a small automated earning setup that relies on AI agents to handle repetitive tasks across freelance job boards and lead-gen sites. Here is the exact stack I use and the numbers I see.
+I run two AI agents to manage the front end of my online-earning funnel. The first agent monitors my contact form and inbox, pulls the sender’s website and LinkedIn profile, and scores the lead on a scale of 1 to 10 based on budget signals and industry fit. The second agent drafts a personalized reply using that research and sends it through my email relay.
 
-**Step 1: Scan for work.**  
-I built an agent using Browser Use and LangChain to watch three job boards for keywords I care about. It logs in, scans new listings every 30 minutes, and flags anything matching my rate floor of $60 per hour.
+Here is the exact setup I use:
 
-**Step 2: Draft proposals.**  
-When it finds a match, a second agent drafts a proposal using a template I keep in Notion. It pulls the client’s stated budget, inserts my standard two-paragraph intro, and saves the draft to a Google Doc. I spend about five minutes reviewing it before sending.
+1. **Trigger:** New submission hits my form.
+2. **Enrichment:** The agent queries a public data API for company size and tech stack.
+3. **Scoring:** A language model rates the lead and writes a one-paragraph response.
+4. **Delivery:** If the score is 7 or higher, the draft goes to my outbox for my approval. If it is 6 or lower, the agent sends a standard brochure link automatically.
 
-**Step 3: Follow up automatically.**  
-A third agent handles follow-up. If a client replies but does not book within two days, it sends a polite nudge with my Calendly link attached.
-
-**The numbers.**  
-My agents run about 40 job scans per day across the boards I monitor. I typically send 8 to 12 proposals per week from those scans. My conversion rate from proposal to paid project sits around 12 percent. The system nets me roughly $900 to $1,400 per month after I subtract tool costs.
-
-**The honest trade-off.**  
-The biggest weakness is fragility. If a job board changes its login flow or hides listings behind a new CAPTCHA, the agent breaks and I have to spend an hour or two fixing selectors before it runs again. Automation saves time, but it is not truly set-and-forget.
+I cap the monthly API spend at $150. On average, the system processes about 40 inbound messages per week and saves me roughly five hours of manual sorting. The honest trade-off is nuance: the agent occasionally misreads sarcasm or complex requirements, so I still personally review any reply that mentions pricing or technical integration before it goes out.
