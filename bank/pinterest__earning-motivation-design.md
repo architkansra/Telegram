@@ -1,67 +1,45 @@
 # Earning motivation design
 
-# Designing Pins That Actually Convert: My Motivation-First Framework
+# Designing Pinterest Pins That Sustain Earning Motivation
 
-I used to think pretty pins earned money. They don't. After 3,000+ pins across six niches, the ones that consistently drive traffic share one trait: they answer "why should I care?" before the viewer scrolls past.
+I design Pinterest pins for an automated online-earning system. The goal is not just to get a click. It is to keep someone motivated enough to finish the funnel after they leave Pinterest. Most pin designs fail because they treat motivation as a one-time burst of excitement instead of a visual thread that runs from the pin to the checkout page.
 
-## The Motivation Audit
+Here is how I build pins that carry that momentum.
 
-Before opening Figma, I answer three questions on a sticky note:
+## The Motivation Gap in Pin Design
 
-1. **What specific pain does this solve?** Not "save money" — "cut grocery bills 30% without coupons."
-2. **What's the immediate next step?** One verb: download, watch, calculate, compare.
-3. **Why trust me?** A number, a credential, or a visible result.
+A Pinterest user scrolls fast. A pin has roughly seven seconds to communicate value before the thumb keeps moving. If the design promises effortless income but the landing page asks for setup work, motivation collapses. I design for consistency between the visual promise and the automated system behind it.
 
-If I can't write all three in 30 seconds, the concept gets binned.
+## Specific Design Elements I Use
 
-## Visual Hierarchy That Moves Eyes
+**Pin dimensions:** I work at 1000 x 1500 pixels, a 2:3 aspect ratio. This is the standard vertical format that performs in Pinterest’s home feed and search results.
 
-**The 3-Second Rule:** Eye-tracking studies on my own pins show viewers decide in 2.8 seconds. I structure every pin:
+**Text overlay:** I limit the pin to three to five words maximum. Examples: “Automated income system,” “Earn while you sleep,” or “Setup once, earn repeatedly.” The text must be legible at thumbnail size, so I use bold sans-serif type at large scale and high contrast against the background.
 
-- **Hook (top 15%):** Outcome + timeframe. "Meal Prep for 5 Days in 90 Minutes"
-- **Proof (middle 60%):** One visible artifact — a spreadsheet screenshot, a before/after photo, a calculator interface. Not stock photos.
-- **Bridge (bottom 25%):** The mechanism. "Free template linked in bio" or "Watch the 4-minute breakdown."
+**Color:** I choose one accent color for the call-to-action area and keep the rest of the palette neutral. If the background is charcoal or navy, the button or arrow is coral or yellow. This directs the eye without creating visual noise.
 
-Text overlay never exceeds 18 words total. I count.
+**Imagery:** I use lifestyle mockups—a laptop on a desk, a notebook, a cup of coffee—rather than stock photos of cash or luxury cars. Cash imagery triggers skepticism. Mockups suggest work and results, which matches the reality of an automated system that still requires initial setup.
 
-## Color Psychology That Isn't Fluff
+**Typography:** I pair one bold headline font with one clean body font. For example, Montserrat Bold for the main promise and Lato Regular for any supporting text. I never use more than two font families on a single pin.
 
-I stopped guessing. My A/B tests across 400 pins revealed:
+## My Production Workflow
 
-- **Warm accent (#E85D04)** on cool backgrounds outperforms brand colors by 23% CTR for "how-to" content
-- **High contrast (white text on #1A1A2E)** beats pastel overlays 31% for "resource" pins
-- **Single accent color** — never more than two — keeps focus on the proof element
+Step 1: Define the single promise. One pin, one offer, one outcome. If the automated system has three entry points, I make three pins.
 
-I build palettes in Coolors, export hex codes to a Notion database, and reuse. Consistency compounds.
+Step 2: Build the base in Canva or Figma. I start with the 1000 x 1500 template, place the background image, add the overlay text, and position the accent color near the bottom third where the eye naturally lands.
 
-## The Template System
+Step 3: Add a clear next step. The pin text might say “View system,” and the destination URL matches that language exactly. Mismatched copy between pin and landing page kills motivation instantly.
 
-I don't design from scratch. I maintain 12 master templates in Figma, each locked to a motivation type:
+Step 4: Export as PNG at 2x resolution for sharp display on mobile devices.
 
-| Template | Motivation | Use Case |
-|----------|------------|----------|
-| Calculator | "See your numbers" | Budget, ROI, savings |
-| Checklist | "Don't miss steps" | Workflows, packing, setup |
-| Comparison | "Choose correctly" | Tools, platforms, methods |
-| Timeline | "See the path" | Learning curves, project phases |
-| Resource Card | "Grab and go" | Templates, scripts, swipe files |
+Step 5: Upload to Pinterest with a keyword-rich board title and description. I use terms people actually search for, such as “automated income” or “passive earning system,” rather than vague lifestyle phrases.
 
-Each template has locked text styles, image frames, and brand elements. Swapping content takes 4 minutes. This isn't creativity — it's production.
+## One Honest Limitation
 
-## Testing Protocol
+A well-designed pin can generate clicks, but it cannot fix a broken funnel. If the automated system takes too long to load, asks for too much information upfront, or does not deliver on the pin’s promise, motivation drops off after the click. Design gets people to the door; the system has to keep them inside.
 
-Every pin gets 7 days, then I check:
+## What I Measure
 
-- **Save rate** > 2.5% = keep template
-- **Outbound click rate** > 0.8% = scale topic
-- **Comment quality** (questions vs. "nice!") = refine hook
+I track outbound clicks from Pinterest and the percentage of those visitors who complete the first automated step. If a pin has a high click-through rate but low completion, I know the design is overpromising and I revise the offer language. If both metrics are low, the visual itself needs a new hook or image.
 
-Pins below thresholds get archived, not deleted. The data informs next month's batch.
-
-## The Honest Trade-off
-
-**This system kills serendipity.** My highest-viral pin — a messy handwritten mind map about decision fatigue — broke every rule above. It hit 840K impressions because it felt human, not optimized. I still make one "ugly" pin per batch. They rarely convert, but they remind the algorithm (and me) that perfection isn't the only signal.
-
----
-
-**Your move:** Pick one motivation type from the table. Build that single template this week. Test 5 variations. The data will teach you more than this article.
+Motivation design is not about making something look pretty. It is about making the next
