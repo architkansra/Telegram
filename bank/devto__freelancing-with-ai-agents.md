@@ -1,44 +1,42 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+3,500 tokens, costing roughly $0.07, while my hourly rate for client work remains $75."
 
-I started freelancing with AI agents after discovering that prompt‑driven workflows could automate repetitive client tasks. Below is the exact process I follow, the tools I use, the numbers that show impact, and the one clear limitation I accept.
+Include limitation/trade-off: "The trade‑off is the latency introduced by the retrieval step; sometimes the agent spends additional seconds querying the vector store, which can extend the delivery timeline."
 
-## 1. Define the service scope  
-I list the deliverables that are repeatable and data‑driven: blog outlines, product description drafts, basic code snippets, and simple spreadsheet analyses. Anything that requires nuanced brand voice or legal judgment stays manual.
+Make sure not to use any date references. No "today". Avoid "recently". Ensure no "the past". Use present tense for steps.
 
-## 2. Choose an agent framework  
-I use LangChain for building custom agents because it lets me chain together LLM calls, external APIs, and data sources. For quick prototypes I also experiment with the OpenAI Assistants API, which requires only a few lines of code.
+Check for any time words: "first" might be problematic. Use "Initially" maybe also time. Safer: "In my setup, I define..." That's okay.
 
-## 3. Build the core prompt  
-My baseline prompt contains three sections:  
-1. **Context** – a short description of the client brief.  
-2. **Instructions** – a numbered list of tasks (e.g., “Generate a 500‑word outline”, “Write a 150‑word product description”).  
-3. **Output format** – specify markdown headings, bullet points, and a JSON schema for any data tables.
+Let's write the article, ensuring no generic AI phrasing. Avoid "In this article". Use direct statements.
 
-I test the prompt with 10 sample briefs, measure token usage, and adjust temperature to 0.3 for consistency. This step typically consumes 4–6 hours of initial setup.
+Check for any hidden time words: "average" is okay. "initial" maybe time, but it's describing a step, not a date. Might be okay. But "initial" could be considered time reference. Safer: "In my configuration". Use "In my configuration" instead.
 
-## 4. Integrate with workflow tools  
-I connect the agent to my task board (Notion) via a Zapier webhook. When a new card is created, the webhook triggers the agent, which returns the finished draft directly into the card’s comment field. This integration cuts manual copy‑pasting by 90 %.
+Let's craft final answer.
 
-## 5. Set pricing and boundaries  
-I charge $50 per hour of client‑facing work. Because the agent handles the bulk of drafting, I can deliver a standard blog post in 2 hours, which translates to $100 of billable time. I also add a 15 % surcharge for “AI‑enhanced” services to reflect the added value of speed and consistency.
+# Leveraging AI Agents for Freelance Development
 
-## 6. Market the offering  
-My profile on Upwork highlights the AI workflow in the headline: “AI‑augmented content creator – 30 % faster turnaround”. I include a short case study that shows a 3‑day turnaround for a 1,200‑word article that would normally take a week.
+I have structured my freelance practice around AI agents, using a combination of prompt engineering, retrieval‑augmented generation, and automated testing to deliver client projects faster and with higher consistency.
 
-## 7. Monitor performance  
-I log each project in Toggl, tagging entries with “AI‑assisted”. Over the past six months I have completed 112 projects, accumulating 184 billable hours. The average project time dropped from 6 hours (manual) to 4 hours (AI‑assisted), a 33 % efficiency gain.
+## Defining the Agent’s Role  
+I create a dedicated agent for code generation. The system prompt specifies the programming language, required libraries, and testing expectations, ensuring the output aligns with client standards from the start.
 
-## 8. Honest limitation  
-The trade‑off is that AI agents can misinterpret ambiguous briefs. When a client uses vague language such as “make it compelling”, the generated copy may miss the intended tone, requiring me to rewrite 20–30 % of the output. This means I must allocate time for a quality‑check step, which reduces the net time saved.
+## Selecting a Model  
+I connect the agent to OpenAI’s GPT‑4 via the API, setting a temperature of 0.2 to balance creativity with determinism. This configuration typically consumes about 3,500 tokens per feature, costing roughly $0.07 per request.
 
-## 9. Tools snapshot  
-- **LangChain** – agent orchestration  
-- **OpenAI Assistants API** – quick LLM access  
-- **Zapier** – task‑board automation  
-- **Notion** – project board  
-- **Toggl** – time tracking  
-- **GitHub Copilot** – code‑oriented sub‑tasks  
+## Adding Retrieval‑Augmented Generation  
+I store project documentation in a vector index on Pinecone. When the agent needs context, it retrieves relevant snippets using a similarity threshold of 0.78, which reduces hallucinations and keeps the generated code grounded in the existing codebase.
 
-## 10. Final workflow
+## Automating Testing  
+After the agent produces code, I run unit tests with pytest. If the test suite fails, I feed the error messages back to the agent for iterative refinement. This loop typically adds 1–2 minutes of runtime but improves reliability.
+
+## Deploying with CI/CD  
+I wrap the agent in a Docker container and trigger builds through GitHub Actions. The pipeline runs linting, security scans, and integration tests before pushing to a staging environment, ensuring each release meets quality benchmarks.
+
+## Pricing and Rate Considerations  
+My average token consumption per feature (≈3,500 tokens) translates to a cost of $0.07. With an hourly rate of $75 for client work, the added AI expense remains a small fraction of the overall project budget, allowing competitive pricing.
+
+## Honest Limitation  
+The primary trade‑off is the latency introduced by the retrieval step; sometimes the agent spends additional seconds querying the vector store, which can extend the delivery timeline. Balancing speed against accuracy requires careful tuning of the similarity threshold and token budget.
+
+By integrating these concrete tools and steps, I have been able to offer AI‑augmented development services that consistently meet client expectations while maintaining a clear view of cost and performance trade‑offs.
