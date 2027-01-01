@@ -1,61 +1,62 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: How I Automate Client Work Without Replacing Myself
+# Freelancing with AI Agents: My Workflow and the Trade-Offs
 
-I run a small freelance practice doing technical writing and light software integration. For a long time, my bottleneck was the same as most freelancers: I spent too much time on the work around the work. Proposal research, first drafts, boilerplate code, status updates, and invoice follow-ups ate up hours that I could not bill.
+I hired my first AI agent to handle invoice follow-ups. It reads my inbox, checks which clients have unpaid balances past the due date, drafts a reminder, and waits for my approval before sending. That single task used to take me an hour every Friday. Now it takes five minutes of review.
 
-I changed that by bringing AI agents into my workflow. Not as a replacement for my judgment, but as a junior team member that never sleeps and does not complain about repetitive tasks.
-
-Here is how I actually use them, what I charge, and where the system breaks down.
+Here is how I actually use agents in my freelance business, what tools I connect, and where the system breaks down.
 
 ## What I mean by an agent
 
-When I say "agent," I do not mean a chat window where I paste a prompt and hope for the best. I mean a scripted sequence that can:
+I do not mean a chat window where I paste a prompt and wait for an answer. I mean a system that can chain actions across tools without me clicking every step. It can read a form submission, create a project folder, draft a contract, add a calendar event, and flag missing information—all before I open my laptop in the morning.
 
-1. Take an input (a client brief, a GitHub repo URL, a spreadsheet of leads).
-2. Call an LLM API to reason about that input.
-3. Take action outside the chat window (write a file, post a comment, update a CRM record, send an email).
-4. Stop and ask me for approval before doing anything irreversible.
+The agent is not autonomous in the sense of acting without oversight. I treat it like a junior assistant who works fast but needs a senior editor on every output.
 
-I build these with Python scripts, headless browser automation, and webhooks. The LLM provides the reasoning; my code provides the hands.
+## My stack
 
-## My daily workflow
+I use a Python-based agent framework connected to three services:
 
-I divide every client project into three zones: green, yellow, and red.
+- **Email** (via IMAP/SMTP) for reading client messages and sending drafts
+- **Notion** for project tracking and client databases
+- **Calendar** via API for scheduling and reminders
 
-**Green zone:** Tasks I hand off entirely to agents.
-- Prospect research before a discovery call.
-- Generating the first draft of API documentation from a codebase.
-- Writing unit test scaffolding for a new feature.
-- Sending polite follow-up emails after an invoice goes unpaid for 14 days.
+I run the agent on a small virtual private server. I set a hard monthly limit on API token spending so a runaway loop does not surprise me on the bill. When I started, that limit was $25 per month. I have since raised it to $50 as I added more workflows.
 
-**Yellow zone:** Tasks where the agent drafts and I edit.
-- Long-form technical articles.
-- Proposal outlines and pricing tables.
-- Code refactoring suggestions.
+The code is under 400 lines. Most of it is not complex logic; it is glue code that moves data between APIs and formats prompts so the agent knows which fields are required.
 
-**Red zone:** Tasks I never let an agent touch.
-- Final client deliverables.
-- Contract negotiation.
-- Any communication that requires tone, nuance, or a promise.
+## A concrete workflow: client onboarding
 
-A typical morning looks like this:
+Before an agent, onboarding a new client looked like this:
 
-1. I wake up to a summary the agent compiled overnight: three new job postings that match my skills, with key requirements extracted and ranked by fit.
-2. I pick one and tell the agent to draft a proposal. It pulls my standard rates, relevant case studies, and the client’s stated pain points into a Google Doc.
-3. I spend 20 minutes editing the proposal and send it.
-4. While I work on billable client code, another agent monitors a client’s staging environment and opens a draft pull request when it detects a documentation mismatch.
+1. Receive intake form
+2. Copy details into Notion
+3. Draft contract in Google Docs
+4. Email contract for signature
+5. Create folder in cloud storage
+6. Schedule kickoff call
+7. Send welcome email with next steps
 
-## Numbers that actually matter
+That took about 45 minutes per client if nothing was missing.
 
-I used to bill almost exclusively by the hour. Now I bill mostly by project or by deliverable, because agents compress the execution time.
+With the agent, the workflow is:
 
-- Proposal writing used to take me three to four hours. With an agent handling research and first draft, I am down to 30 to 45 minutes of review and customization.
-- A 20-page technical documentation project used to take two days. The agent generates the first full draft in about 20 minutes. I spend two to three hours editing for accuracy and voice. Total time: under four hours.
-- I typically run four to six agent workflows in parallel on a Saturday morning to clear administrative backlog for the coming week.
+1. Client submits intake form
+2. Agent parses the submission and creates a Notion page with the client name, project type, budget, and deadline
+3. Agent generates a contract from my template and inserts the client details
+4. Agent drafts the welcome email and the kickoff invitation
+5. I receive one notification with three items to approve: contract, email, calendar event
+6. I click approve on each, and the agent sends them
 
-Because I am not selling hours, my effective rate on agent-assisted work is higher. I charge $120 per hour for strategy and architecture, and I price execution deliverables at a flat rate that reflects the value to the client, not the minutes I spent typing.
+Total time on my end: about six minutes. The agent handles the rest.
+
+## How this changed my pricing
+
+I still charge per project, not per hour. The agent compresses administrative time, but it does not change the value I deliver to the client. If a website copy project used to take me eight hours including admin, and now it takes two, I do not bill two hours. I bill the project rate.
+
+What changed is capacity. I can take on two additional clients per month without hiring a virtual assistant or working evenings. The agent handles the repetitive parts, and I spend the saved time on actual writing and strategy.
 
 ## The honest limitation
 
-Agents are confidently wrong about edge cases. I once had an agent pull contact details from the wrong row in a spreadsheet
+Agents are bad at tone and context. My onboarding agent once drafted a contract with the wrong project deadline because it misread a date format in the intake form. It also once sent a follow-up email to a client who had already paid, because the payment webhook had not fired yet.
+
+I cannot fully automate anything that involves money, legal language, or sensitive client data. Every outgoing message still requires my approval. The agent saves me execution time, but it does not
