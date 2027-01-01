@@ -1,52 +1,53 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design T-Shirts That Sell
+# How I Use AI Agents to Design and Sell T-Shirts on Autopilot
 
-I design t-shirts using AI agents to generate the base art, then I refine it for print and list it on print-on-demand platforms. I do not sketch concepts on paper anymore. The agents handle the initial image generation, and I handle the quality control, file prep, and listing.
+I spend about ninety minutes building a single tee design system, then let it run while I sleep. The setup is not magic; it is a chain of tools that handles image generation, cleanup, mockup creation, and listing uploads without me touching each shirt individually. Here is the exact workflow I use, with the numbers and tools attached to every step.
 
-Here is my exact workflow.
+## 1. Pick a Micro-Niche Before Opening Any AI Tool
 
-## Step 1: Pick a Niche With Room for Specific Graphics
+I never start with a broad category like "funny shirts." I pick a micro-niche with clear visual hooks and buyer intent. Examples that have worked for me: "weekend mechanics who drink coffee," "urban beekeepers," and "library cats."
 
-I start with a narrow niche instead of a broad one. "Funny t-shirts" is too competitive. "Funny t-shirts for HVAC technicians" or "minimalist trail-running shirts" converts better because the buyer sees themselves in the design.
+The rule is simple: if I cannot describe the buyer in one sentence, the niche is too wide. I write down ten phrase variations before I generate a single image. This keeps the Pinterest pins focused and the Etsy or Shopify titles searchable.
 
-I keep a running list of sub-niches in a spreadsheet. Each entry has a note about whether it works better with illustration-style art, typography, or photographic mockups. I aim for niches where people buy gifts for others, because gift buyers search by interest rather than by brand.
+## 2. Generate the Base Art with an Image Agent
 
-## Step 2: Run the AI Agent Prompt
+I use Midjourney for illustration-style tee art and Ideogram when the design needs legible text inside the image. My standard prompt structure looks like this:
 
-I use a custom agent setup that chains two tools together. The first agent writes image prompts based on the niche. The second agent generates the image. I typically run Midjourney for illustrated graphics and Ideogram when the design needs clean text on the shirt.
+> Vector flat illustration, [subject] wearing [item], minimal background, bold outlines, limited color palette --no shading, gradients, photorealistic --ar 4:5 --v 6
 
-For a single design, I generate between 40 and 60 variations. I look for:
+The 4:5 aspect ratio matches Pinterest’s preferred pin dimensions. I generate four variations, pick the strongest composition, and upscale it to 4500 x 5400 pixels at 300 DPI. That resolution works for direct-to-garment printing and leaves room for bleed on mockups.
 
-* Clear subject with no extra limbs or distorted faces
-* Enough negative space around the edges for cropping
-* Colors that contrast well on both black and white fabric
+## 3. Clean the File for Production
 
-I save the best three to five outputs per niche.
+Raw AI output usually needs cleanup. I run the image through Remove.bg to strip the background, then open it in Canva or Photoshop to:
 
-## Step 3: Clean and Size the File
+- Convert to RGB color mode
+- Check that the smallest line weight is at least 1 point so it survives printing
+- Add any custom typography using commercially licensed fonts
+- Save a transparent PNG and a flattened JPEG mockup file
 
-Raw AI output is rarely print-ready. I take the chosen image into Photoshop or GIMP and:
+I keep a master folder with three versions of every design: source AI, print-ready PNG, and mockup JPEG.
 
-* Remove the background using Remove.bg or the select-and-mask tool
-* Upscale to at least 4500 by 5400 pixels at 300 DPI
-* Convert to PNG with a transparent background
-* Check the design at shirt scale by placing it on a blank tee mockup
+## 4. Build the Pinterest Pin and Product Mockup
 
-If the agent added garbled text or weird artifacts, I redraw that section manually or discard the image. I do not upload files with visible AI errors.
+I design the pin in Canva using a 1000 x 1500 pixel template. Left side: the tee mockup on a model or flat lay. Right side: three words of benefit text and the shop name. I export the pin as a PNG under 2 MB so it uploads quickly to Pinterest.
 
-## Step 4: Build the Pinterest Pin
+For the product listing, I use Placeit or Smartmockups to place the design on a unisex crewneck tee. I shoot for five listing images: front mockup, back mockup, detail zoom, lifestyle shot, and a color-variation grid.
 
-Pinterest drives traffic to my listings, so every design gets a dedicated pin. I use a 2:3 vertical aspect ratio (1000 by 1500 pixels). The top two-thirds show the shirt on a mockup. The bottom third has bold, readable text that names the niche or the joke.
+## 5. Connect the Agent Chain for Order Fulfillment
 
-I upload the pin to a board dedicated to that niche. The board name and pin description use the same keywords buyers search for, such as "nurse gift shirt" or "camping t-shirt design." I link the pin directly to the product page on my print-on-demand shop.
+I use Make.com to move data between my store and my print-on-demand provider. When a customer buys a tee, the automation sends the order and the print file to Printful. Printful handles printing, packing, and shipping. I do not touch inventory.
 
-## Step 5: Publish and Repeat
+The pricing math I follow:
 
-I upload the final PNG to Printful or Printify, connect it to my shop, and set the price. I usually mark up the base cost by 40 to 60 percent, depending on the niche and how complex the design is.
+- Printful base cost for a standard tee: $12.50 to $15.00
+- My retail price: $27.99 to $31.99
+- Platform fees and ads: roughly 25 percent
+- Net profit per shirt: $6 to $9
 
-I repeat this cycle until I have 12 to 20 active designs in a niche, then I move to the next one.
+I only list designs that clear at least $5 in net profit after fees. Anything thinner gets archived.
 
-## One Trade-Off
+## 6. Schedule Pins in Batches
 
-The agent can generate a hundred shirt concepts in an afternoon, but it cannot tell you which ones will actually sell. I still have to order samples, check print quality, and wait for sales data before I know if a design works. The speed of creation is real; the speed of validation is not.
+I create ten pins per
