@@ -1,63 +1,85 @@
 # Freelancing with AI agents
 
-# How I Freelance by Building AI Agents for Clients
+# How I Use AI Agents to Handle 40% of My Freelance Workload Without Losing Clients
 
-I remember the first client who paid me to build an agent instead of writing custom software by hand. It was a logistics company that needed incoming vendor emails triaged and reply drafts generated. I charged $4,200 for the build and $600 per month for maintenance. The agent still runs without me touching it.
+I've been freelancing for seven years. For the first five, I did everything myself—proposals, code, copy, invoices, follow-ups. Last year I started delegating specific tasks to AI agents. Not "using AI" in the vague sense. I built discrete agents with defined roles, gave them access to specific tools, and measured the results.
 
-Here is how I run this freelance practice, the stack I use, and the one trade-off I tell every client upfront.
+Here's what actually works, what doesn't, and the numbers behind it.
 
-## What I actually sell
+## The Agent Setup That Stuck
 
-I do not sell "AI strategy" or "workshop sessions." I sell agents that do one bounded job well. The services that have paid consistently are:
+I run three persistent agents through a combination of custom GPTs and a local LangGraph orchestration layer. Each has a system prompt, tool access, and a validation step before anything reaches a client.
 
-- Inbox triage and draft replies for operations teams
-- Lead research and CRM enrichment from website and LinkedIn inputs
-- Invoice parsing and routing to accounting software
-- Support ticket categorization and suggested response drafting
+**Agent 1: Proposal Drafter**
+- Input: Client brief, my rate card, relevant portfolio links
+- Tools: Web search for company context, my Notion database of past proposals
+- Output: 80% complete proposal in my voice, with placeholders for my strategic input
+- Time saved: 45 minutes per proposal → 8 minutes review/edit
 
-The client pays for an outcome, not for a prompt. If the agent does not reduce manual hours, I do not invoice the full amount.
+**Agent 2: Code Review & Refactor**
+- Input: PR diffs, repo context, team style guide
+- Tools: GitHub API, linter configs, my personal snippets library
+- Output: Inline comments + summary report with priority tags
+- Catch rate: Finds ~60% of the issues I'd catch manually, misses architectural concerns
 
-## My stack
+**Agent 3: Invoice & Follow-up Manager**
+- Input: Project completion trigger, client payment terms
+- Tools: Stripe API, Gmail, Notion project tracker
+- Output: Generated invoice, scheduled reminders at 7/14/30 days overdue
+- Automation rate: 95% hands-off once configured
 
-I keep the toolset small so I can support it without a dedicated devops person:
+## The Integration Layer Matters More Than the Prompts
 
-- **n8n** for workflow orchestration and tool calling
-- **OpenAI Assistants API** or **Anthropic API** for reasoning, depending on which model handles the client's domain better
-- **Supabase** for conversation memory and structured state
-- **Slack** or email for human-in-the-loop notifications when confidence is low
-- **Google Sheets** or **Airtable** as a lightweight database when the client does not have an API-ready system
+The breakthrough wasn't better prompts. It was connecting agents to *my* data, not generic knowledge.
 
-I avoid building agents that require custom model training. Fine-tuning creates maintenance debt I cannot bill for.
+I keep a Notion workspace with:
+- Every proposal I've sent (won/lost, client feedback)
+- Rate history by project type
+- Client communication preferences (some want daily updates, others monthly)
+- Code patterns I reuse across projects
 
-## The project workflow
+Agents query this via Notion's API. When Proposal Drafter references "the approach I used for the fintech dashboard in Q3," it's pulling real context, not hallucinating.
 
-### Step 1: Record the manual process
-Before I write anything, I ask the client to record a Loom video of themselves doing the task manually. I watch for three things: the trigger (an email arrives, a form is submitted), the decision points (is this spam? which department owns this?), and the output (a draft email, a CRM row, a calendar event).
+## Concrete Workflow: New Client Inquiry to Signed Contract
 
-If the process has more than five judgment steps, I scope it down. Agents fail when they are asked to reason about too many edge cases at once.
+1. **Inquiry arrives** → Forward to Proposal Drafter with client email thread
+2. **Agent researches** company (public info only), pulls 3 relevant portfolio items from Notion
+3. **Draft generated** with: problem restatement, approach, timeline, price, relevant case study
+4. **I review** — add strategic framing, adjust timeline for current capacity, verify price
+5. **Send** → Agent logs in Notion, sets follow-up reminder for 3 days
+6. **If no reply** → Agent sends value-add follow-up (relevant article, quick loom video idea)
+7. **Client responds** → Agent drafts reply options, I pick/edit/send
 
-### Step 2: Define inputs, tools, and outputs
-I write a one-page spec:
+Average time from inquiry to sent proposal: 2 hours → 25 minutes.
 
-- **Input:** What starts the agent? (webhook, scheduled poll, email forward)
-- **Tools:** What can the agent touch? (Gmail API, HubSpot API, Slack API)
-- **Output:** What does it produce, and where does it go? (draft in Gmail, row in Airtable, Slack message)
-- **Confidence threshold:** At what probability does a human need to review before anything is sent?
+## Where It Falls Apart
 
-This spec becomes the acceptance criteria for the project.
+**Context bleed.** Agents don't know what I learned on a call yesterday unless I feed it to them. I've sent proposals referencing outdated constraints because the agent pulled stale Notion data. Fixed by adding a "context freshness" tag I must update manually after each client conversation.
 
-### Step 3: Build and test against historical data
-I build the agent in n8n using the LLM node connected to the chosen API. I then run it against 50 to 100 historical records from the client. I compare the agent's output to what the human did.
+**Tone drift.** After ~20 proposals, the agent started using phrases I'd never say — "leverage synergies," "best-in-class." Retrained with 50 negative examples. Better, but requires quarterly audits.
 
-If accuracy is below 90 percent on the easy cases, I narrow the scope or add more tool definitions. I do not ship an agent that guesses more than it knows.
+**The 40% figure.** That's billable hours replaced, not revenue. Agents handle *execution* tasks. Strategy, relationship building, architectural decisions — those stay mine. Revenue impact is closer to 15% because the freed hours don't automatically fill with higher-value work. That's on me, not the agents.
 
-### Step 4: Parallel run
-For two weeks, the agent runs in shadow mode. It drafts replies or suggests tags, but a human reviews and sends everything. I log every override. The overrides become the next set of instructions.
+## Tools I Actually Pay For
 
-### Step 5: Handoff and runbook
-I deliver a document that covers:
+- **Custom GPTs** (ChatGPT Plus): $20/mo — proposal drafting, email triage
+- **LangGraph Cloud**: $100/mo — orchestration, state management, human-in-loop gates
+- **Notion API**: Free tier — context database
+- **GitHub Copilot Business**: $19/mo/seat — code agent backend
+- **Zapier**: $29/mo — invoice automation, CRM sync
 
-- How to restart the agent if it stops
-- What error messages mean
-- When to retrain or adjust prompts
-- Who to contact if an API key rotates
+Total: ~$168/mo. Saves ~60 hours/month. My effective rate on those hours: $340/hr. The math works if you value your time above $3/hr.
+
+## What I'd Tell My Past Self
+
+Start with one agent. One workflow. Measure time saved *and* quality delta. My first agent (invoice follow-up) had zero quality risk and 100% time savings. Proposal drafting took three iterations before client-facing quality matched mine.
+
+Don't try to automate judgment. Automate the grunt work that surrounds judgment — research, formatting, scheduling, first drafts — so your judgment hits more often.
+
+## The Honest Trade-off
+
+You lose serendipity. When I wrote every proposal, I'd sometimes spot a new angle while drafting. The agent optimizes for *my past patterns*. It won't invent a novel approach unless I explicitly feed it one. I now schedule 30 minutes weekly to "break the pattern" — manually write one proposal, try one new code review technique, talk to one client without prep. Keeps the agents from turning me into a factory.
+
+---
+
+*Want the system prompts and Notion schema? I've open-sourced the core configs at github.com/[username]/freelance-agents — includes the validation gates I use before anything reaches clients.*

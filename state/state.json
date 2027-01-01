@@ -82,11 +82,11 @@
   "last_commit": "b1799d8694e966358d889f8a37d43e20caa73c6a",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Tell HN: Opus 5.5 is aggressively checking licenses",
+    "topic": "India needs its own AI law. Here are five ways to make it work - ThePrint",
     "until": 0,
-    "started_by": "bluesky",
+    "started_by": "devto",
     "used_by": [
-      "bluesky"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -154,7 +154,8 @@
     "what-do-people-do-all-day": 1798774903.5244095,
     "sindarov-gukesh-chess-match-respect": 1798777049.0316284,
     "monthly-dev-report-grand-finale-discuss": 1798777176.7424893,
-    "tell-hn-opus-5-5-is-aggressively-checking-licenses": 1798777362.9783366
+    "tell-hn-opus-5-5-is-aggressively-checking-licenses": 1798777362.9783366,
+    "india-needs-its-own-ai-law-here-are-five-ways-to-make-it-wor": 1798780625.0169525
   },
   "warmup": {
     "last_run": "2027-01-01 04:23",
