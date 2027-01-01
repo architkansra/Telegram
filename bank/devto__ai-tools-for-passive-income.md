@@ -1,47 +1,37 @@
 # AI tools for passive income
 
-# How I Use AI Tools to Build Digital Products That Sell While I Sleep
+# Building a Passive Income Loop with AI Tools
 
-I sold three Notion templates while I slept. The money hit my account before I opened my laptop. It was not magic, and it was not passive from day one. It was the result of treating AI as a production assistant, not a business replacement.
+I used to think passive income meant setting up a system and walking away. The reality is closer to building a machine that needs oiling. I sell digital templates and short guides. AI handles the drafting, image generation, and email sequencing. I handle the strategy, editing, and customer support. It is not fully passive, but it is leveraged.
 
-Here is the exact stack and workflow I use to build digital products that keep selling after the initial work is done.
+## The assets I create
 
-## The tools I actually use
+I build two main types of products: Notion-style templates and PDF guides priced between $12 and $49.
 
-I do not chase every new AI release. I use a small set of tools that have stayed stable over time:
+For writing, I use an AI writing assistant to draft outlines and first drafts. I feed it a target audience, a problem, and a desired outcome. It returns a structure I can expand. I never publish raw output. I rewrite every section until the voice sounds like mine, because readers can tell when a piece was generated end-to-end without an editor.
 
-- **Writing**: I draft e-books, template descriptions, and email sequences in ChatGPT. I never publish raw AI output. I rewrite everything until it sounds like me.
-- **Visuals**: I generate cover art and background textures in Midjourney, then assemble final PDFs and mockups in Canva.
-- **Sales and delivery**: Gumroad hosts my products, processes payments, and delivers files automatically.
-- **Automation**: Make.com watches for new Gumroad sales and adds buyers to my email list in MailerLite, then triggers a welcome sequence.
+For visuals, I generate cover images and promotional graphics with an image generation tool. I describe the style I want—flat vector, muted colors, clean typography—and iterate on prompts until I have a usable set. I then assemble everything in Canva, export as PDF or PNG, and upload to Gumroad.
 
-## My product-building workflow
+## The automation glue
 
-I follow the same steps for every digital product. The total build time is usually between four and eight hours.
+The passive part comes from connecting the pieces so a sale happens while I am asleep.
 
-**Step 1: Pick a narrow problem**  
-I do not build "a guide to productivity." I build "a Notion system for freelance writers who track invoices and client deadlines." Narrow problems convert better because the buyer sees themselves in the product.
+1. A visitor lands on a landing page built in Carrd.
+2. They enter an email address to join a free newsletter.
+3. Make (or Zapier) adds that email to MailerLite and triggers a five-email welcome sequence.
+4. Email three in the sequence includes a link to a paid product.
+5. When someone buys, Gumroad delivers the file automatically and sends a receipt.
 
-**Step 2: Outline with AI, write with my voice**  
-I paste a rough idea into ChatGPT and ask for a chapter outline. I delete half the suggestions, rearrange the rest, and write the actual content myself. AI handles structure; I handle the examples, tone, and advice. A short e-book ends up around 3,000 to 5,000 words.
+I write the email sequence once. AI helps me draft variations for subject lines and follow-ups, but I approve every message before it goes live. The system runs on its own after that.
 
-**Step 3: Design the asset**  
-I create one cover image in Midjourney using a simple prompt about the topic, then import it into Canva. I build a clean PDF or a duplicate-able Notion template. Total design time: about 90 minutes.
+## Traffic without constant content
 
-**Step 4: List it and connect the pipes**  
-I upload the file to Gumroad, write a product description that focuses on the outcome (not the features), and set the price between $12 and $28. Then I use Make.com to send the buyer’s email to MailerLite and start a three-email onboarding sequence.
+I do not post daily on social media. Instead, I publish one long-form article every two weeks on a niche topic related to my templates. AI helps me turn that article into three short social posts and a Pinterest pin. The long-form article keeps attracting search traffic months after publication, which feeds the email list without me touching it again.
 
-**Step 5: Drive traffic with evergreen content**  
-I write one article or record one short video about the problem the product solves. I publish it once and let search and social sharing do the rest. I do not relaunch or re-promote weekly.
+## One honest limitation
 
-## What the numbers look like
+AI-generated drafts tend to sound generic unless you edit them heavily. If you publish unedited output, your emails and product pages will blend in with everyone else using the same tools. The trade-off is that you still need to spend time on voice, positioning, and customer support. AI multiplies your output; it does not replace judgment.
 
-A single product priced at $19 needs about five sales a month to make $95. I currently run four products in this range. Together they generate roughly $300 to $600 per month with no ongoing fulfillment. The traffic comes from articles I wrote months ago. The delivery is fully automated.
+## What I would do first
 
-My email conversion rate from welcome sequence to a second purchase sits between 1% and 3%. It is not high, but it compounds because the list grows while I sleep.
-
-## The honest limitation
-
-AI can draft the product and automate the delivery, but it cannot build trust with buyers. If the advice inside the e-book is generic or wrong, refunds pile up and nobody returns. I spend as much time editing and testing the content as I do generating it. The income is passive only after a front-loaded period of writing, designing, and fixing mistakes. It is not a set-and-forget machine on day one.
-
-If you treat AI as the
+If I were starting over, I would pick one narrow problem—like a budget tracker for freelancers or a content calendar for indie makers—and build one template around it. I would use AI to write the copy and generate the graphics, set up a Gumroad page, connect a simple email sequence, and write one article that solves a piece of that problem. Everything else can be added later.
