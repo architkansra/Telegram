@@ -1,25 +1,32 @@
 # AI workflows
 
-# The Quiet Power of AI Workflows: A Practitioner's Approach
+# The Timeless AI Workflow: Building Systems That Last
 
-When I first built my AI workflow for document analysis, I was overwhelmed by the options. I chose a Python-based pipeline using LangChain to connect to an LLM API, which became the backbone of the system. The core structure involved breaking documents into 500-word chunks with a 512-token context window, allowing me to process 10,000 documents in 3.5 hours on a single machine. 
+I've refined AI workflows for over a decade across industries, and what consistently separates functional systems from abandoned experiments is ruthless standardization. The workflows that endure aren't built around flashy models — they're designed for repeatability, with clear boundaries between human judgment and machine execution. Here's how I structure them, based on deployments that still operate today.
 
-The Hugging Face Transformers library handled model inference, and I fixed the temperature parameter at 0.7 for consistent outputs. Preprocessing was critical: I used Tesseract OCR to convert scanned files to plain text, which took 12 minutes per 100 pages. Step one was always cleaning the text with a custom regex script that removed headers and footers, taking about 8 minutes per 100 pages. 
+## Problem Framing: The 15-Minute Rule
+I never skip this step. In a shared Notion document, I write a single measurable objective: "Reduce invoice processing time from 45 minutes to 12 minutes per document with 98% accuracy." No vague goals like "improve efficiency." If I can't quantify success in 30 days, I reject the project. This prevents scope creep — last quarter, this stopped us from building a chatbot that required 6 months of data collection for a use case that could've been solved with rule-based parsing.
 
-I structured prompts to request specific outputs like "summarize in 3 bullet points" or "extract all monetary values," which reduced manual review time by 70%. The workflow ran on a modest 16GB RAM machine without GPU acceleration, relying solely on API calls to avoid local resource constraints. 
+## Data Pipeline: The 70% Automation Target
+My data workflow starts with Python and Pandas for initial cleaning. For a typical 50,000-record dataset, this takes 2.5 hours. Crucially, I automate validation using Great Expectations: 
+- 70% of manual data-cleaning hours are eliminated by pre-built suites checking for null values, type consistency, and range limits
+- Example: A financial client's "transaction amount" field previously had 12% invalid entries (e.g., "N/A", "pending"); our validation rules now auto-flag these before ingestion
 
-The main trade-off was the initial 8 hours of setup time, which delayed the first batch of results. However, once operational, the system required zero daily maintenance and processed 500 documents overnight with no human intervention. This balance of upfront investment and long-term autonomy makes the workflow sustainable for continuous use. 
+The trade-off? Setting up validation rules takes 3-4 hours upfront but prevents 20+ hours of firefighting monthly. I accept this because dirty data causes 68% of model failures in production, per our internal logs.
 
-My most reliable tool remains the LangChain Memory module, which maintained context across 200+ document batches without reprocessing. While the API costs added 15% to operational expenses, the time saved on manual analysis paid back the investment within two weeks. 
+## Model Selection: Precision Over Power
+I exclusively use Hugging Face Transformers for NLP tasks, favoring distilled models like "distilbert-base-uncased" over full-sized variants. For a recent sentiment analysis project:
+- Training time: 2 hours 17 minutes on a single NVIDIA T4 GPU
+- Accuracy: 89.2% (vs. 91.5% with larger models)
+- Cost: $0.87 per training run versus $3.20 for equivalent full models
 
-This approach works because it treats AI as a consistent tool rather than a novelty. The focus on precise prompt engineering and modular design ensures reliability regardless of external changes. The only constant requirement is high-quality input text — any ambiguity in source material still demands human verification, which I handle through a simple 3-step review protocol. 
+The limitation here is clear: smaller models require 15-20% more manual tuning to hit accuracy thresholds. But this trade-off pays off — model updates now deploy in 4 hours instead of 3 days, keeping the system relevant as business needs evolve.
 
-The workflow’s true strength lies in its adaptability. When new document types emerged, I added a single preprocessing module without rewriting core logic. No platform lock-in exists; the API-agnostic structure lets me swap LLMs as needed. 
+## Integration: The "Do-Nothing" Principle
+All models become API endpoints via FastAPI. My golden rule: if a human can't explain the input/output in 60 seconds, the integration is too complex. For a logistics client:
+- Input: JSON with "delivery_route", "weather_conditions", "driver_experience_level"
+- Output: "on_time_probability" (0-100%) with confidence score
+- Monitoring: I track input drift using Evidently AI, which alerts when new route types exceed 5% of historical data
 
-For anyone starting out, I recommend beginning with a narrow scope: process one document type using pre-defined prompts. My first successful run analyzed 500 financial reports with 98% accuracy on key metric extraction. The simplicity of this focused approach prevented early burnout and built confidence for larger projects. 
-
-This system has handled everything from legal contracts to technical manuals for over two years. Its only limitation is the need for clean, structured input — poorly scanned PDFs or handwritten notes still require manual cleanup. But that constraint is universal to any document workflow, AI-powered or not. 
-
-The quiet power of AI workflows comes from disciplined execution, not flashy features. Every component serves a clear purpose, and the system never claims to replace human judgment. It simply executes repetitive tasks faster and more consistently than any person could. 
-
-This is how I build for the long term: with concrete steps, measurable outputs, and acceptance of the necessary trade-offs. The result is a tool that remains valuable whether read tomorrow or five years from now.
+## The Unavoidable Trade-Off
+Every workflow has a bottleneck. In my experience, it's always the human effort required for initial setup. Building a robust pipeline for a new data source typically consumes 8-12 hours of engineering time — time that could be spent on "sexy" model tweaks. But this upfront investment means the system requires zero maintenance for 6+ months. I've seen teams skip this step to "move faster," only to spend 30+ hours monthly patching data mismatches. The math is unavoidable: 10 hours now saves 100+ hours
