@@ -1,82 +1,61 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: How I Run Scheduled Workflows Without Paying for SaaS
+# How I Run Online-Earning Automation on a $0 Budget
 
-I automate repetitive tasks because I hate doing the same thing twice. Most automation platforms charge monthly fees the moment you exceed a handful of runs, so I built a stack that costs nothing per month. It relies on self-hosted software, free CI minutes, and hardware I already own.
+I used to spend forty-five minutes every morning copying prices from competitor pages into a Google Sheet, then emailing the list to three affiliate partners. It was repetitive, boring, and easy to forget. I decided to remove the manual work without spending money on software subscriptions.
 
-Here is the exact setup I use, including the one trade-off I accept.
+Here is the exact stack I use, what it costs, and where it falls short.
 
-## The rule I follow
+## The zero-cost stack
 
-I only automate a task if it repeats at least once a week and takes more than five minutes per occurrence. If the automation breaks, I need to know about it within an hour. That second rule is why every workflow in this stack sends an alert when it fails.
+I run everything on free tiers or self-hosted open-source tools. Nothing here requires a credit card.
 
-## My zero-cost stack
+- **n8n** (self-hosted): visual workflow automation. I run it inside Docker on a free ARM compute instance.
+- **Google Sheets**: acts as the database and front-end dashboard.
+- **Telegram Bot API**: sends instant alerts when a workflow triggers.
+- **GitHub Actions**: serves as a backup scheduler that pings my n8n webhook if the main instance goes quiet.
+- **Cloudflare Workers**: hosts a tiny endpoint that receives webhooks from external services and forwards them to n8n.
 
-- **n8n** self-hosted via Docker on an old laptop. It handles visual workflows: trigger, transform, send.
-- **Python 3** with `requests` and `BeautifulSoup` for custom scrapers and API glue where n8n is overkill.
-- **GitHub Actions** for scheduled execution when I cannot leave a machine running.
-- **Telegram Bot API** for notifications. It is free, requires no credit card, and works on mobile and desktop.
-- **rclone** for syncing files to free storage tiers without manual drag-and-drop.
+Total monthly cost: $0.
 
-## Concrete example: page-change monitor with Telegram alert
+## The workflow I built
 
-I needed to know when a specific public page changed without checking it manually every morning. Here is how I built it.
+I monitor product pages for price drops. When a tracked item falls below a threshold, the system logs the row in a sheet and sends me a Telegram message with an affiliate link ready to paste.
 
-### Step 1: Create the Telegram bot
+### Step 1: Host the automation engine
 
-Open Telegram, message @BotFather, and run `/newbot`. Save the bot token. Then message your new bot once so it has a chat ID. To find the chat ID, call this endpoint in your browser:
+I provisioned an always-free ARM instance, installed Docker, and launched n8n with a persistent volume so workflows survive restarts. The instance gives me four OCPUs and 24 GB of memory, which is more than enough for a few dozen scheduled jobs.
 
-```
-https://api.telegram.org/bot<YOUR_TOKEN>/getUpdates
-```
+### Step 2: Set up the data sheet
 
-Look for the `"chat":{"id":...}` value. Save that number.
+I created a Google Sheet with these columns:
 
-### Step 2: Write the monitor script
+| URL | CSS Selector | Target Price | Last Seen | Status |
+|-----|--------------|--------------|-----------|--------|
 
-I named the file `monitor.py`. It fetches a target URL, hashes the visible text, and compares it to a stored hash. If the hash changed, it sends a Telegram message.
+I list ten product URLs. The selector points to the price element on each page. The target price is my buy-in threshold.
 
-```python
-import hashlib
-import os
-import requests
-from bs4 import BeautifulSoup
+### Step 3: Build the n8n workflow
 
-STATE_FILE = "state.txt"
-TARGET_URL = os.environ.get("TARGET_URL")
-BOT_TOKEN = os.environ.get("BOT_TOKEN")
-CHAT_ID = os.environ.get("CHAT_ID")
+The workflow runs on this schedule:
 
-def get_page_hash():
-    response = requests.get(TARGET_URL, timeout=30)
-    response.raise_for_status()
-    soup = BeautifulSoup(response.text, "html.parser")
-    text = soup.get_text(separator=" ", strip=True)
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+1. **Cron trigger** every thirty minutes.
+2. **HTTP Request** fetches the HTML of the first URL in the sheet.
+3. **HTML node** extracts text using the CSS selector from column B.
+4. **IF node** compares the extracted number to the target price in column C.
+5. If the price is lower or equal:
+   - **Telegram node** sends a message: "Price alert: [URL] is now $[price]. Affiliate link: [link]"
+   - **Google Sheets node** updates the "Last Seen" and "Status" columns.
+6. The workflow loops through the remaining rows.
 
-def send_telegram(message):
-    url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
-    payload = {"chat_id": CHAT_ID, "text": message}
-    requests.post(url, json=payload, timeout=30)
+It processes about two thousand checks per month without hitting any paid limits.
 
-def main():
-    current_hash = get_page_hash()
+### Step 4: Add a dead-man’s switch
 
-    if os.path.exists(STATE_FILE):
-        with open(STATE_FILE, "r") as f:
-            previous_hash = f.read().strip()
-    else:
-        previous_hash = ""
+Free compute instances can sleep or lose connectivity. I added a GitHub Action that runs hourly. It sends a GET request to my n8n health-check webhook. If n8n does not respond with `200 OK`, the Action sends me a Telegram alert so I know the automation stopped.
 
-    if current_hash != previous_hash:
-        send_telegram(f"Page changed: {TARGET_URL}")
-        with open(STATE_FILE, "w") as f:
-            f.write(current_hash)
+## One honest limitation
 
-if __name__ == "__main__":
-    main()
-```
+The free ARM instance is not guaranteed uptime. The cloud provider can reclaim capacity, and when that happens my Docker container stops. I have spent Saturday mornings rebuilding the instance and re-importing workflow JSON files because I did not want to pay five dollars a month for a guaranteed VPS. The trade-off is clear: zero monthly cost means I trade my own maintenance time instead of paying a provider to keep the engine running.
 
-### Step 3: Schedule it with GitHub Actions
-
-I created `.github/workflows/monitor.yml` in a private repository. GitHub Actions gives free minutes for private repos, which is enough for a daily
+If you are comfortable fixing SSH connections and Docker logs, this setup pays for itself in saved time. If you need guaranteed reliability with zero hands-on maintenance, zero-cost automation will eventually cost you more in lost hours than it saves in subscription fees.
