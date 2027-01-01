@@ -1,59 +1,47 @@
 # Automation side hustles
 
-# I Run a Side Hustle Selling Small Automations
+# I Build $500 Automation Side Hustles for Service Businesses
 
-The first automation I sold was a lead-routing bridge between a website contact form and a client’s spreadsheet. I charged $300. It took four hours to build and one hour to record a walkthrough video. That single workflow still runs without me touching it.
+The first automation I sold was a 20-minute Make scenario that copied form submissions into a Google Sheet and sent a Slack alert. I charged $400. The client had been doing it by hand every Monday morning for two years. They paid me because they wanted their Monday mornings back, not because they cared about webhooks or modules.
 
-I build small, single-purpose automations for owners of service businesses—lawn care companies, cleaning services, boutique agencies. The work is repetitive enough that a human shouldn’t be doing it, but specific enough that off-the-shelf software doesn’t quite fit.
+Here is how I run this side hustle, the exact stack I use, and the one trade-off that keeps it from being passive income.
 
-Here is how I do it.
+## The Offer I Actually Sell
 
-## The offer
+I do not sell "automation." I sell the removal of a repetitive task. The easiest pitch is to find a business that already does something manually twice a week and show them how it happens without them touching it.
 
-I sell one thing: a documented automation that moves data between two tools the client already uses. No custom software development. No mobile apps. Just a trigger, an action, and a short video showing the client how to fix it if it breaks.
+The service I repeat most often is lead intake. A service business (pressure washing, landscaping, HVAC) gets inquiries through a website form or Facebook. Someone on their team copies the name, phone number, and address into a spreadsheet, then sends a follow-up text. I build the automation that does that copying and texting for them.
 
-Common requests I handle:
+## My Standard Stack
 
-- New form submission creates a row in Google Sheets and sends a Slack message to the owner.
-- Completed invoice in accounting software triggers a thank-you email and a calendar follow-up task.
-- New lead in a CRM creates a folder in cloud storage and notifies the salesperson by text.
+I keep the toolset boring so clients can hand it off to another freelancer if they want.
 
-Each automation solves one manual task the client was doing by hand, usually copy-pasting between browser tabs.
+- **Make** (formerly Integromat) for the workflow logic
+- **Google Sheets** as the database
+- **Gmail** or **Twilio** for notifications
+- **Airtable** if the client needs a simple CRM view instead of a sheet
 
-## My stack
+Total monthly tool cost for me: under $30. The client usually pays for their own Make and Twilio accounts.
 
-I stick to three tools so I do not spend my weekends learning new platforms:
+## The Build Process
 
-- **Make.com** (or Zapier) for the workflow logic
-- **Airtable** or Google Sheets as the lightweight database
-- **Gmail** or **Outlook** for notifications
+1. **Record the manual process.** I ask the client to show me exactly what they do when a new lead arrives. I write down every click, every copy-paste, and every decision point.
+2. **Draw the scenario.** I map it in Make: trigger (new form response), action (add row to Google Sheet), action (send email or SMS), action (post to Slack channel).
+3. **Build with dummy data.** I submit five fake leads through the client’s actual form to make sure the fields match. If the form asks for "Phone" but the sheet column is labeled "Mobile," the automation breaks.
+4. **Add one safety check.** I include a filter so the scenario only runs if the email address is not empty. This prevents blank rows from cluttering the sheet.
+5. **Handoff.** I record a 10-minute Loom video showing how to turn it on, how to turn it off, and where the data lands. I do not leave the client dependent on me for daily operations.
 
-For documentation I record a five-minute Loom video and store it in a private Notion page the client can bookmark.
+## Pricing and Math
 
-## A real example
+- **Setup fee:** $300 to $800, depending on how many apps are connected
+- **Optional maintenance:** $100 per month for monitoring and minor fixes
 
-A local window-cleaning business was manually typing new booking requests from a web form into a calendar and then texting the crew. I built a three-step workflow:
+A typical lead-intake automation takes me three to six hours to build and test. At $500, that is roughly $83 to $166 per hour. The client saves about five hours per week of manual data entry. At their internal labor rate, the automation pays for itself in the first month.
 
-1. Form submission arrives.
-2. Scenario parses the customer name, address, and preferred date.
-3. Scenario creates a calendar event and sends a templated SMS to the crew lead.
+I do not charge by the hour. I charge by the outcome. If I can build it in two hours because I have done the same scenario three times before, I still charge $500.
 
-Build time: about three hours. Documentation: one hour. Setup fee: $400. Ongoing maintenance: $50 per month.
+## How I Find Clients
 
-I currently manage about ten of these automations at once. Most run quietly for months. When something breaks, it is usually because the client changed a field name in their form or the email provider updated its API.
+I look for businesses that are big enough to have a website form but small enough that the owner still does admin work. I search local directories, read reviews, and look for complaints about slow response times. Then I send a short email:
 
-## Pricing
-
-I charge a flat setup fee plus a small recurring maintenance fee. Setup ranges from $250 to $700 depending on how many apps are involved. Maintenance is usually $40 to $100 per month per automation. I do not bill by the hour for ongoing support unless the client asks for a new feature.
-
-At steady state, this side hustle brings in roughly the equivalent of a part-time job, but the hours are front-loaded. Once a workflow is stable, it can run for months with zero input from me.
-
-## The honest limitation
-
-The biggest trade-off is that clients expect automation to be permanent, but integrations break. An API changes, a password expires, or a third-party service updates its authentication flow. I spend a few hours every couple of weeks checking logs and fixing broken connections. If you cannot tolerate occasional debugging on a Saturday morning, this model will frustrate you.
-
-## How to start
-
-Pick one manual task you see a local business doing repeatedly. Ask them to record a Loom of themselves doing it. Build the workflow in Make or Zapier using their actual accounts. Charge a setup fee that covers your time plus a small monthly fee to keep it running. Document everything in a short video so you are not the only person who knows how it works.
-
-Start small, charge upfront, and let the automation do the work while you sleep.
+> I noticed your contact form goes to an inbox. I built an automation that logs new submissions into a spreadsheet and texts you immediately so you never
