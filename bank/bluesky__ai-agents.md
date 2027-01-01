@@ -1,14 +1,16 @@
 # AI agents
 
-# My AI Agent Setup for Online Earnings
+# I Let AI Agents Run Parts of My Online-Earning System
 
-I run two AI agents that handle lead generation for my consulting business. One watches a Typeform for new inquiries, then drafts a personalized reply using my pricing sheet and past case studies. The second agent monitors my calendar and sends follow-ups to anyone who has not replied in seven days.
+I use AI agents to handle the repetitive parts of my online-earning setup: scraping lead lists, drafting outreach messages, and logging results into a spreadsheet. My stack connects a browser automation tool to a language model through a workflow builder. I give the agent a fixed budget of $2 per task and a hard stop after three failed attempts.
 
-Here is the exact stack:
+Here is the step pattern I follow:
 
-- Make.com for workflow logic
-- OpenAI API for drafting
-- Gmail for sending
-- Google Sheets for tracking replies
+1. Pick one repeatable task with clear inputs and outputs.
+2. Give the agent read-only access to the data sources it needs.
+3. Set a dollar limit and a retry cap before it starts.
+4. Spot-check the first ten outputs before scaling.
 
-I set a hard rule: the agent writes the draft, but I click send. It takes me about 20 minutes a day to review and approve. Last month
+The trade-off is real: agents save me roughly five hours a week, but they occasionally misread a page layout and send malformed data downstream. I never connect an agent directly to a payment account or a primary email inbox without a manual approval step.
+
+This is not fully autonomous income. It is supervised automation, and the supervision is the part that takes time.
