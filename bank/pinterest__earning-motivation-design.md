@@ -1,46 +1,54 @@
 # Earning motivation design
 
-# Designing Pinterest Pins That Sustain Earning Motivation
+# How I Design Pinterest Pins That Keep an Automated Earning System Running
 
-I run a small automated online-earning system that funnels Pinterest traffic into digital offers. After testing more than three hundred pins, I learned that motivation is a design problem before it is a copy problem. Most pins fail because they look like advertisements instead of evidence.
+I don’t start with inspiration. I start with a spreadsheet of dead links and a dashboard showing $0.00. When I design Pinterest pins for an automated online-earning system, my job isn’t to make something pretty. It’s to make someone click, save, and eventually sign up while the system runs in the background.
 
-Here is the system I use to build evergreen motivation pins, including the exact numbers, tools, and steps I follow.
+Here is the exact workflow I use, with the numbers and tools attached.
 
-## The visual hierarchy
+## 1. Lock the canvas first
 
-I design every pin at 1000 by 1500 pixels, which is the 2:3 aspect ratio Pinterest displays in the feed. I work in Canva Pro because the brand kit lets me lock my colors and fonts so I do not have to re-decide them for every image.
+Every pin I build is 1000 × 1500 pixels. That 2:3 ratio is the standard vertical format Pinterest displays in the feed. If you drift from this, your design gets cropped or buried. I set up one master file in Figma (free tier) and duplicate it for every new campaign. In Canva Pro, I save it as a brand template so the colors, fonts, and margins never drift.
 
-My layout rules:
+## 2. Use a three-layer visual hierarchy
 
-- **Background:** white or off-white (#F7F7F7). Busy backgrounds lose to clean ones.
-- **Focal image:** one screenshot only—usually a payout notification or a dashboard view. I never use collages. One number per pin keeps the eye anchored.
-- **Typography:** two fonts maximum. Headline in Montserrat Bold at 80 points. Subtext in Open Sans Regular at 40 points. Anything smaller is unreadable on mobile.
-- **Color:** one accent color per pin. I use burnt orange (#D35400) against neutral grays. It stands out in a home-feed scroll without looking like a casino banner.
+Layer one: background. I use a solid dark charcoal or navy background with a subtle gradient. White backgrounds get lost in Pinterest’s white interface.
 
-## The motivation copy formula
+Layer one alternative: a screenshot mockup of the earning dashboard. I blur it slightly so it reads as context, not clutter.
 
-I write headlines using this structure: result plus method plus timeframe. Examples:
+Layer two: headline. I use Montserrat Bold at 96 pt. The headline is never longer than six words. Examples that have worked for me:
 
-- "$412 from automated pins"
-- "12 sales with one template"
-- "$0 ad spend, daily payouts"
+- Earn While You Sleep
+- $500 Per Month System
+- Automate Your Online Income
 
-I keep the headline to five words or fewer. The subtext adds one concrete step: "Free template. No ads. Set it once."
+Layer three: call to action. A solid rectangle in safety orange or bright yellow, rounded corners, with white text that says “Get the System” or “See How It Works.” The button sits in the bottom third of the pin, where the eye naturally lands after reading.
 
-I avoid words like "secret," "hack," or "fast." Those trigger skepticism. Specific numbers trigger trust.
+## 3. Pick colors that contrast, not match
 
-## The earning loop
+I run every pin through a free contrast checker before I export it. The headline must hit at least a 4.5:1 contrast ratio against the background. If the background is dark navy (#1a1a2e), the headline is white (#ffffff). The CTA button is always the highest-contrast color on the pin—usually #ffb703 or #fb8500. I never use pastels for Pinterest. They disappear in a scroll.
 
-A motivation pin only works if the click leads somewhere that confirms the promise. My landing page repeats the exact same number and color from the pin. If the pin says "$412," the landing page header says "$412." That visual continuity is what keeps a visitor from bouncing.
+## 4. Write the pin title and alt text like SEO copy
 
-I also include a single screenshot of the automated system in action on the thank-you page. Seeing the mechanism removes the abstract feeling of "make money online" and replaces it with something a person can picture themselves operating.
+Pinterest is a search engine, not a social feed. When I upload, I fill out:
 
-## One honest limitation
+- Pin title: 40–60 characters, front-loaded with the main keyword (for example, “automated online earning system”).
+- Description: two to three sentences that include the keyword once naturally, plus one benefit and one call to action.
+- Destination link: always a dedicated landing page, never the homepage.
 
-Motivation pins attract clickers, not necessarily doers. A high-click design can bring traffic that wants the result without wanting to build the system. I have seen pins with 50,000 impressions convert to almost zero active users because the visual promise outpaced the actual work required. Design can motivate, but it cannot replace the setup.
+I do not use hashtags. They do not move the needle for this kind of traffic.
 
-## How I batch them
+## 5. Batch design twenty pins in one afternoon
 
-I create ten pins at one time. I duplicate the same layout, change the headline number and the screenshot, and export them as PNGs. I schedule them to post across different boards so the same audience does not see the identical image twice in one week. The designs never reference a date, a holiday, or a platform update, so they stay valid indefinitely.
+I build one master template, then swap out the headline, the background color, and the dashboard screenshot for each variation. Twenty pins takes me about three hours. I export them as PNGs at 2× resolution so they stay sharp on mobile screens.
 
-If you are building an automated earning system, start with one number you can prove, one accent color, and one 1000-by-1500 canvas. Everything else is decoration.
+I upload them in batches of five to a scheduling tool, spacing them three days apart. I do not pin all twenty in one day. Pinterest distributes fresh pins more evenly when they are staggered.
+
+## 6. Measure what actually matters
+
+I ignore repins and comments. I track two numbers:
+
+- Outbound clicks: how many people leave Pinterest and land on the offer page.
+- Save rate: how many people save the pin to a board. Saves signal long-term interest and keep the pin circulating for months.
+
+If a pin gets under a 1% outbound click rate
