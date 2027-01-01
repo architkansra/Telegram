@@ -1,137 +1,82 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Building Workflows Without Spending a Dime
+# Zero-Cost Automation: The Stack I Run for $0
 
-I've automated roughly 40 hours of repetitive work per month across my projects without paying for a single SaaS subscription. The trick isn't finding free tiers — it's stitching together tools that are genuinely free forever, not just free for 14 days.
+I started automating because I was tired of copying data between spreadsheets and had no budget for software. My first script was a 12-line Python file that renamed 200 image files in a folder. It took me 40 minutes to write and saved me two hours every week. That was the moment I realized automation does not require a credit card; it requires a language runtime and a trigger.
 
-## The Stack That Costs $0
+Here is the stack I actually use, the exact workflow I built with it, and the trade-off no one mentions up front.
 
-**n8n (self-hosted)** — The workflow engine. I run it on a $5/month DigitalOcean droplet, but you can run it locally on a Raspberry Pi or an old laptop. The community edition has no node limits, no execution caps, no user limits. Compare that to Zapier's free tier: 100 tasks/month, 5 zaps, no multi-step workflows.
+## The Zero-Cost Stack
 
-**PostgreSQL** — Same droplet. Stores webhook payloads, transformation results, state between runs. One database, schemas per project.
+These are the tools I keep in regular rotation. None of them require a paid plan for the volume I run.
 
-**Caddy** — Reverse proxy with automatic HTTPS via Let's Encrypt. One config file, zero maintenance.
+- **Python 3** — The glue. I write scripts in Python because `pip install` handles almost every integration I need.
+- **GitHub Actions** — Free CI minutes. I use it to run scripts on a schedule without leaving a computer turned on.
+- **n8n (self-hosted)** — A visual workflow tool I run inside Docker on an old laptop. The community edition is free under a fair-code license.
+- **Google Apps Script** — Free JavaScript environment tied to a Google account. Good for touching Google Sheets, Gmail, and Calendar without provisioning a server.
+- **Telegram Bot API** — Free messaging endpoint. I use it to receive alerts from scripts instead of paying for SMS or push notification services.
+- **SQLite** — A file-based database that requires no server installation. It lives as a single file on disk.
 
-**GitHub Actions** — CI/CD for the n8n instance itself, plus standalone scripts. 2,000 free minutes/month on private repos.
+Total recurring cost: zero dollars.
 
-**Uptime Kuma** — Self-hosted monitoring. Pings endpoints, checks SSL expiry, sends alerts to Telegram/email/Slack webhook. Runs in Docker alongside n8n.
+## A Concrete Workflow: Daily Digest
 
-Total infrastructure: ~$5/month for the VPS. If you already have a server, it's literally zero.
+I built a daily digest that scans a public RSS feed, filters entries for specific keywords, and sends a summary to my phone. Here is the exact setup.
 
-## A Real Workflow: Invoice → Notion → Telegram
+**Step 1: Create a Telegram bot.**  
+Message the BotFather on Telegram, create a new bot, and save the API token. Note the chat ID by sending the bot a message and calling `https://api.telegram.org/bot<TOKEN>/getUpdates`.
 
-Every Friday I used to manually copy invoice data from Stripe into Notion, then message my accountant on Telegram. Now:
+**Step 2: Write the Python script.**  
+Save this as `digest.py`:
 
-1. **Stripe webhook** → n8n catches `invoice.payment_succeeded`
-2. **Function node** extracts: customer email, amount, invoice URL, metadata (project ID)
-3. **Notion node** creates page in "Invoices" database with those properties
-4. **HTTP Request node** posts formatted message to Telegram bot webhook
-5. **Error workflow** catches failures, retries 3x with exponential backoff, then alerts me via Telegram
+```python
+import feedparser
+import requests
+import os
 
-Setup time: 45 minutes. Runs every Friday since March. Zero failures.
+BOT_TOKEN = os.environ["BOT_TOKEN"]
+CHAT_ID = os.environ["CHAT_ID"]
+FEED_URL = "https://example.com/rss"
 
-The Notion node uses the official API — no community wrapper. n8n's built-in nodes handle auth, pagination, rate limiting. I've never hit Notion's rate limits because n8n batches automatically.
+feed = feedparser.parse(FEED_URL)
+keywords = ["automation", "python", "productivity"]
+matches = []
 
-## The "Free Tier" Trap
+for entry in feed.entries:
+    text = (entry.title + " " + entry.get("summary", "")).lower()
+    if any(k in text for k in keywords):
+        matches.append(f"{entry.title}\n{entry.link}")
 
-I wasted three weeks on Make (formerly Integromat). Their free tier: 1,000 operations/month, 2 scenarios. Sounds fine until you realize one "operation" = one module execution. A 5-step workflow run = 5 operations. My invoice flow alone burns 150 operations/month. Add a few more flows and you're upgrading.
+if matches:
+    message = "New items:\n\n" + "\n\n".join(matches[:5])
+else:
+    message = "No matches today."
 
-n8n self-hosted: unlimited executions. The only cost is the server.
-
-Same story with Pipedream — generous free tier, but workflow state disappears after 30 days unless you pay. n8n keeps execution history forever (or until you prune it).
-
-## Where It Breaks
-
-**Self-hosting is a tax.** You own uptime, backups, updates, SSL renewal (Caddy handles this), log rotation, disk space. Last month the droplet hit 95% disk because n8n's execution logs weren't rotating. I added a cron job:
-
-```bash
-0 3 * * * docker exec n8n n8n execute:command --command="prune --max-age=30d"
+url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
+requests.post(url, data={"chat_id": CHAT_ID, "text": message})
 ```
 
-Now it keeps 30 days. Problem solved, but I had to know to look.
-
-**No managed support.** When n8n 1.0 dropped breaking changes, my webhook URLs changed. I caught it because Uptime Kuma alerted me. If you can't debug a Docker container at 11 PM, this stack isn't for you.
-
-**Node gaps.** n8n has 400+ nodes, but obscure APIs (looking at you, obscure CRM) need custom HTTP Request nodes. You're writing raw JSON, handling auth manually, parsing responses. It works — I've done it for 12 APIs — but it's slower than a pre-built node.
-
-## The Migration Path
-
-If you're on Zapier/Make/Pipedream now:
-
-1. **Export** your workflow logic (not the platform config — the actual steps)
-2. **Recreate one flow** in n8n locally. Test with real data.
-3. **Run parallel** for two weeks. Compare outputs.
-4. **Cut over** when confidence is high.
-
-Don't migrate everything at once. I moved 3 flows, kept 2 on Zapier for a month. The mental switch cost is real.
-
-## What I'd Do Differently
-
-Start with **docker-compose** from day one. My first attempt was a bare-metal install — updating n8n meant downtime, config drift, "works on my machine" syndrome. The compose file:
+**Step 3: Add a GitHub Actions workflow.**  
+Create `.github/workflows/digest.yml`:
 
 ```yaml
-version: '3.8'
-services:
-  n8n:
-    image: n8nio/n8n:latest
-    restart: unless-stopped
-    ports:
-      - "5678:5678"
-    environment:
-      - N8N_HOST=automation.mydomain.com
-      - N8N_PROTOCOL=https
-      - WEBHOOK_URL=https://automation.mydomain.com/
-      - GENERIC_TIMEZONE=America/New_York
-    volumes:
-      - n8n_data:/home/node/.n8n
-    depends_on:
-      - postgres
+name: Daily Digest
+on:
+  schedule:
+    - cron: '0 8 * * *'
+  workflow_dispatch:
 
-  postgres:
-    image: postgres:15-alpine
-    restart: unless-stopped
-    environment:
-      - POSTGRES_DB=n8n
-      - POSTGRES_USER=n8n
-      - POSTGRES_PASSWORD_FILE=/run/secrets/postgres_password
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    secrets:
-      - postgres_password
-
-  caddy:
-    image: caddy:alpine
-    restart: unless-stopped
-    ports:
-      - "80:80"
-      - "443:443"
-    volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile
-      - caddy_data:/data
-      - caddy_config:/config
-    depends_on:
-      - n8n
-
-volumes:
-  n8n_data:
-  postgres_data:
-  caddy_data:
-  caddy_config:
-
-secrets:
-  postgres_password:
-    file: ./secrets/postgres_password.txt
-```
-
-One `docker-compose up -d` and the stack is reproducible. Moving servers takes 10 minutes.
-
-## The Honest Calculation
-
-| Approach | Monthly Cost | Time to Maintain | Vendor Lock-in |
-|----------|-------------|------------------|----------------|
-| Zapier Professional | $49 | 0 hrs | High |
-| Make Core | $29 | 0 hrs | High |
-| n8n Cloud | $20 | 0 hrs | Medium |
-| **Self-hosted n8n** | **$5** | **~2 hrs** | **None** |
-
-Two hours a month for updates
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install feedparser requests
+      - name: Run digest
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
