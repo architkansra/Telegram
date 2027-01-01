@@ -1,61 +1,55 @@
 # AI agent workflows
 
-# AI Agent Workflows
+# Building Reliable AI Agent Workflows
 
-I have built several AI agent workflows that run automatically without manual intervention. Below is the full process I follow, with concrete tools, numbers, and a clear limitation.
+I stopped treating LLMs as chat boxes and started treating them as workers inside a workflow. That shift is what made my agents move from demo-quality to production-quality.
 
-## 1. Define the objective
-I start by writing a single sentence that describes the exact task, for example: “extract product review text from a webpage and output a sentiment label (positive, neutral, negative).”
+An agent workflow is a directed graph where an LLM decides which tool to call next, based on the output of the previous step. Instead of one giant prompt, you chain small, specialized calls together. Below is the pattern I use, the tools I reach for, and the trade-off I accept.
 
-## 2. Choose a trigger
-The workflow is started by a concrete event. I use a webhook that is sent whenever a new article is published on a CMS. The webhook payload contains the article URL.
+## The pattern I use
 
-## 3. Select the tooling stack
-- **Programming language:** Python 3.11  
-- **LLM provider:** OpenAI API (gpt‑3.5‑turbo)  
-- **Orchestration framework:** LangChain (v0.1.2) for prompt chaining and memory handling  
-- **Workflow engine:** Make.com (formerly Integromat) for visual routing and scheduling  
-- **Data storage:** Google Sheets API (v4) for logging results  
-- **Containerization:** Docker (latest stable) to guarantee reproducible execution  
+I build three types of flows:
 
-## 4. Build the agent
-I create a prompt template that takes the raw article text and returns a JSON object:
+- **Sequential**: Step A feeds Step B feeds Step C. Good for extraction, enrichment, and formatting.
+- **Parallel**: One input fans out to three independent agents, then a reducer merges the results. Good for comparing vendor quotes or checking a claim against three knowledge bases.
+- **Supervisor**: One LLM acts as a router. It reads the state, picks a worker, reads the result, and either picks another worker or finishes.
 
-```python
-prompt = """
-You are a sentiment analyst. Read the following text and output a single JSON field "sentiment" with one of:
-- "positive"
-- "neutral"
-- "negative"
-Only output the JSON, no extra text.
-"""
-```
+For a support ticket triage system I maintain, the supervisor flow looks like this:
 
-The LangChain `LLMChain` receives the prompt, calls the OpenAI API, and returns the parsed JSON. I wrap the chain in a `SequentialChain` that also extracts the article URL from the webhook payload.
+1. Classify intent (billing, technical, account).
+2. If billing, call the Stripe lookup tool. If technical, query the internal vector store.
+3. Draft a response.
+4. Pass the draft to a critic agent that checks it against the source documents.
+5. If the critic flags a hallucination, rewrite once. If it fails twice, mark the ticket for human review.
 
-## 5. Test with concrete data
-I collected 50 sample articles from public blogs. Each article was processed, and I recorded:
+## Tools in my stack
 
-- **Success rate:** 48/50 (96 %)  
-- **Average latency:** 1.2 seconds per article  
-- **Token usage:** 45 tokens per request (average)  
+- **Orchestration**: LangGraph or CrewAI, depending on how much control I need over state transitions.
+- **Models**: GPT-4o-mini for routing and classification; Claude 3 Sonnet for drafting and criticism.
+- **Vector store**: Chroma, with 1536-dimensional embeddings from `text-embedding-3-small`.
+- **State**: Redis with a 24-hour TTL per conversation thread.
+- **Triggers**: n8n for webhook intake and Slack notifications.
 
-The test suite is stored in a GitHub repository for version control.
+## Step-by-step: how I build one
 
-## 6. Deploy the workflow
-1. I build a Docker image that contains the Python script, the LangChain code, and the required dependencies.  
-2. In Make.com, I create a scenario that receives the webhook, runs the Docker container, and writes the result to a Google Sheet row.  
-3. The scenario is set to trigger automatically whenever the webhook is received, so no manual scheduling is needed.  
+**1. Define the state schema**  
+I use Pydantic to model what moves between nodes. For the ticket router, the state includes `ticket_id`, `intent`, `customer_context`, `draft_response`, `critic_score`, and `retry_count`. Typed state prevents the graph from passing `None` into a tool that expects a string.
 
-## 7. Monitor and iterate
-A log file is written to `/tmp/agent.log` each run. The log includes:
+**2. Write tools with strict JSON schemas**  
+Every tool gets a narrow, explicit schema. A Stripe lookup tool accepts only `customer_email` and returns only `invoice_status` and `amount_due`. Broad schemas invite the model to hallucinate parameters.
 
-- Timestamp (UTC) – not used for any time‑based decision, only for debugging.  
-- Input URL hash.  
-- Output sentiment.  
-- API cost (in dollars).  
+**3. Set hard timeouts**  
+Each LLM call gets a 30-second timeout. If the model hangs, the workflow catches the exception, increments `retry_count`, and either retries or escalates.
 
-I review the log weekly and adjust the prompt if the error rate rises above 2 %. Currently the error rate is 0.8 % (8 failed runs out of 1,000).
+**4. Retry with exponential backoff**  
+I retry failed tool calls at 1s, 2s, and 4s. After the third failure, the node marks the item as `needs_human` and stops. This prevents infinite loops when an API is down.
 
-## 8. Honest limitation / trade‑off
-The main trade‑off is **cost versus latency**. Each OpenAI API call costs $0.02, so processing 1,000 articles per month costs about $20. To reduce cost I could switch to a self‑hosted model, but that would increase latency to 5–10 seconds per request and require additional infrastructure maintenance. I have chosen the API route because the speed of development outweighs the modest expense for my use case.
+**5. Add a human-in-the-loop gate**  
+Any action that writes to a database, sends an email, or issues a refund requires approval. The workflow pauses, writes to a review queue, and waits for a human to click confirm.
+
+**6. Log tokens and latency per node**  
+I log input tokens, output tokens, and wall-clock time for every LLM call. If one node starts costing more than the rest combined, I know where to optimize the prompt or swap to a cheaper model.
+
+## One honest limitation
+
+Non-determinism. The same ticket can route through the graph
