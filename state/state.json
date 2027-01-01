@@ -83,11 +83,12 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Monthly Dev Report: GRAND FINALE [discuss]",
-    "until": 1798796887.6269054,
+    "until": 0,
     "started_by": "telegraph",
     "used_by": [
       "telegraph",
-      "devto"
+      "devto",
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -153,7 +154,8 @@
     "river-ai-releases-cutting-edge-river-1-base-model-developed-": 1798770340.3653822,
     "the-ai-graveyard-a-running-list-of-projects-and-startups-tha": 1798772398.9757302,
     "what-do-people-do-all-day": 1798774903.5244095,
-    "sindarov-gukesh-chess-match-respect": 1798777049.0316284
+    "sindarov-gukesh-chess-match-respect": 1798777049.0316284,
+    "monthly-dev-report-grand-finale-discuss": 1798777176.7424893
   },
   "warmup": {
     "last_run": "2027-01-01 03:51",

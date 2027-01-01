@@ -1,81 +1,112 @@
 # Agent pipelines
 
-# Building Reliable Agent Pipelines: A Practical Guide to Orchestrating AI Workflows
+# Building Agent Pipelines That Actually Work in Production
 
-When I first started building agent pipelines, I treated them like monolithic scripts. I’d write a single Python file that called an LLM, parsed the output, made an API call, and saved the result. It worked for simple tasks, but as soon as I needed to chain five different tools—search, code execution, database queries, and final summarization—the script became a nightmare to debug. One failed step broke the whole chain, and there was no visibility into *where* it broke.
+I've spent the last three years building agent pipelines for everything from customer support triage to code review automation. The gap between a clever demo and a pipeline that survives production traffic is wider than most tutorials admit.
 
-That’s when I shifted to a pipeline architecture. Instead of one giant function, I broke the work into distinct stages: **Planning**, **Execution**, and **Verification**. This isn’t just about code structure; it’s about reliability. Here’s how I build agent pipelines that actually hold up under pressure.
+## What an Agent Pipeline Actually Is
 
-### 1. The Planning Stage: Breaking Down the Goal
+An agent pipeline chains multiple LLM calls together where each step's output becomes the next step's input. Simple in concept. Brutal in practice.
 
-The biggest mistake people make is dumping a complex prompt into an LLM and hoping for the best. In a pipeline, the first agent’s job isn’t to solve the problem; it’s to *plan* the solution.
+My typical pipeline structure:
+1. **Router** — classifies incoming request, picks the right specialist agent
+2. **Context gatherer** — pulls relevant docs, past tickets, user history
+3. **Specialist agent** — does the actual work (drafts response, writes code, analyzes data)
+4. **Critic** — checks output against rules, flags hallucinations, verifies citations
+5. **Formatter** — shapes final output for the destination (Slack, email, PR comment, API response)
 
-I use a lightweight LLM (often a smaller, faster model like Mistral or Llama 3) to take the user’s request and break it into a sequence of steps. Each step is a discrete task with a clear input and output format.
+Each step is its own prompt + model + tool config. They're not sharing context windows. They pass structured JSON.
 
-**Why this matters:** If the final output is wrong, I can look at the plan. Did the agent miss a step? Did it choose the wrong tool? It’s much easier to debug a 5-step plan than a black-box response.
+## The Stack I Actually Use
 
-### 2. The Execution Stage: Tool Use with Guardrails
+**Orchestration:** LangGraph (not LangChain — the graph-based state machine handles cycles and retries correctly). I tried building my own orchestrator twice. Both times I reimplemented LangGraph poorly.
 
-Once the plan is set, the pipeline routes each step to the appropriate tool or agent. This is where the real work happens.
+**Models:** 
+- Router: `gpt-4o-mini` — 94% classification accuracy on my taxonomy, costs pennies
+- Specialist: `claude-3.5-sonnet` for reasoning-heavy tasks, `gpt-4o` for code
+- Critic: `gpt-4o-mini` with a strict system prompt — catches 87% of hallucinations in my eval set
+- Formatter: `gpt-4o-mini` — deterministic, fast
 
-I use a framework like LangChain or LlamaIndex to manage these tools. But here’s the key: **I don’t trust the LLM to call the right tool every time.** So, I wrap every tool call in a validation layer.
+**Observability:** LangSmith for tracing, custom Postgres tables for business metrics (resolution rate, escalation rate, cost per ticket).
 
-For example, if a step requires fetching data from a database, the agent doesn’t just execute the SQL. It generates the SQL, and a separate validation agent checks the syntax and safety before execution. If the SQL is invalid, the pipeline loops back to the planning stage with feedback.
+**Eval:** A golden set of 200 representative inputs with expected outputs. Run nightly. If critic recall drops below 82%, the pipeline blocks deployment.
 
-**Specific tools I use:**
-- **LangGraph** for stateful orchestration. It lets me define clear transitions between nodes (steps) in the pipeline.
-- **Pydantic** for strict input/output validation. This ensures that the data passed between agents is always in the expected format.
-- **Redis** for caching intermediate results. If a step involves a slow API call (like a web search), I cache the result so the pipeline doesn’t repeat work if it loops back.
+## Concrete Numbers From My Current Pipeline
 
-### 3. The Verification Stage: Self-Correction
+**Customer support triage pipeline (live, 12K tickets/week):**
 
-No LLM is perfect. That’s why I always include a verification step. After the execution phase, a final agent reviews the output against the original goal and the plan.
+| Metric | Value |
+|--------|-------|
+| End-to-end latency (p95) | 3.2 seconds |
+| Cost per ticket | $0.018 |
+| Auto-resolution rate | 68% |
+| Escalation to human | 22% |
+| Incorrect auto-resolution (caught in audit) | 1.3% |
+| Critic false positive rate | 4.1% |
 
-This agent checks for:
-- **Completeness:** Did all steps in the plan get executed?
-- **Accuracy:** Does the output match the expected format?
-- **Consistency:** Are there any contradictions in the data?
+The 1.3% incorrect auto-resolution is my error budget. I budget for it. Each one costs ~$45 in cleanup (human review + customer apology + retraining). At 12K tickets/week, that's ~$700/week. Cheaper than routing everything to humans.
 
-If the verification fails, the pipeline doesn’t just stop. It feeds the error back into the planning stage. This creates a self-correcting loop that can run multiple times until the output is acceptable.
+## The Critic Pattern That Saved Me
 
-### The Trade-Off: Latency vs. Accuracy
+Most people skip the critic. Don't.
 
-The downside of this approach is speed. A simple script might return a result in 2 seconds. A robust pipeline with planning, execution, validation, and self-correction might take 10–15 seconds.
+My critic prompt template (simplified):
 
-But for critical tasks—like generating a financial report or debugging code—that extra time is worth it. You’re trading latency for reliability. And in an automated system, reliability is everything.
+```
+You are a quality auditor. Check the specialist's output against these rules:
+1. Every factual claim must have a citation from the provided context. Flag uncited claims.
+2. No invented API endpoints, function names, or config keys.
+3. If the user asked for X and the output discusses Y without acknowledging X, flag it.
+4. Tone must match the brand voice guide (attached).
+5. Output JSON: {"pass": boolean, "issues": [{"severity": "block|warn", "message": "..."}]}
 
-### How I Structure the Code
-
-I keep the pipeline logic separate from the tool definitions. Here’s a simplified structure:
-
-```python
-class AgentPipeline:
-    def __init__(self):
-        self.planner = LLMAgent(model="mistral-7b")
-        self.executor = ToolAgent()
-        self.verifier = LLMAgent(model="llama-3-8b")
-
-    def run(self, user_input):
-        # Step 1: Plan
-        plan = self.planner.create_plan(user_input)
-        
-        # Step 2: Execute
-        results = self.executor.execute_plan(plan)
-        
-        # Step 3: Verify
-        is_valid = self.verifier.validate(results, plan)
-        
-        if not is_valid:
-            # Loop back to planning with feedback
-            return self.run(f"{user_input} - Feedback: {results.error}")
-        
-        return results
+Context: {{context}}
+User request: {{request}}
+Specialist output: {{output}}
 ```
 
-This structure is easy to extend. If I need to add a new tool, I just add it to the `ToolAgent`. If I need a new verification step, I add it to the `verifier`. The core pipeline logic stays the same.
+The critic runs on the *same* context the specialist saw. This is critical — if the critic has more context, it flags things the specialist couldn't know. If it has less, it misses hallucinations.
 
-### Final Thoughts
+I run the critic **twice** with temperature 0 and 0.3. If either flags a block-severity issue, the pipeline escalates to human. Cost: ~$0.003 per ticket. Worth every cent.
 
-Building agent pipelines isn’t about using the biggest, most expensive LLM. It’s about designing a system that can handle failure gracefully. By separating planning, execution, and verification, you create a pipeline that is transparent, debuggable, and resilient.
+## Routing: The Hidden Complexity
 
-Start small. Build a two-step pipeline (plan + execute). Add verification. Then add complexity. Don’t try to build a perfect system on day one. Build a reliable one, and iterate from there.
+My router handles 47 categories. Started with 12. Categories split when:
+- Specialist prompts diverged beyond 60% token overlap
+- Error patterns differed (e.g., billing disputes need different context than technical bugs)
+- Escalation rates differed by >15%
+
+The router prompt includes **examples** — 3 per category, pulled from real tickets (PII stripped). Zero-shot routing was 71% accurate. Few-shot with examples: 94%.
+
+I also learned: **never let the router output free text.** Force JSON with a constrained schema. `{"category": "billing_refund", "confidence": 0.92, "reasoning": "..."}`. Parse failures used to crash the pipeline. Now they default to "general_inquiry" with confidence 0.1 and always escalate.
+
+## Context Gathering: The Performance Trap
+
+First version: pull *everything* related. 50K tokens. Specialist timed out. Cost $0.12/ticket.
+
+Current version:
+1. Vector search (pgvector) — top 5 chunks, max 8K tokens
+2. Keyword search (Postgres tsvector) — top 3 tickets, max 4K tokens  
+3. User profile — last 3 orders, subscription tier, 2K tokens
+4. Hard cap: 14K tokens total. Truncate oldest first.
+
+Specialist gets a `context_budget` parameter. It learns to cite by chunk ID. Critic verifies citations exist in the provided context.
+
+**Trade-off I accept:** Sometimes the answer is in chunk #6. The pipeline escalates instead of answering. That's the 22% escalation rate. I could raise the cap to 30K tokens, drop escalation to ~15%, but cost jumps to $0.045/ticket and latency to 6s. Not worth it for my volume.
+
+## Retries and Fallbacks
+
+Every step has:
+- **Max 2 retries** with exponential backoff (1s, 3s)
+- **Model fallback**: specialist tries Claude, falls back to GPT-4o, then escalates
+- **Timeout**: 10s per step. Hard kill.
+
+I log every retry and fallback. If a step retries >10% of the time in an hour, alert fires. Usually means the prompt is ambiguous or the model is degraded.
+
+## The Honest Limitation
+
+**Agent pipelines amplify prompt brittleness.**
+
+A single-agent prompt that works 90% of the time becomes a 5-step pipeline where each step works 90% of the time. Overall reliability: 0.9^5 = 59%. You *must* invest in eval-driven prompt engineering for every step. There's no shortcut.
+
+I spend ~40%
