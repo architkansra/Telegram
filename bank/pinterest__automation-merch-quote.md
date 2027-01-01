@@ -1,35 +1,140 @@
 # Automation merch quote
 
-# Automating Quote Merchandise with Pinterest Design Pins
+# How I Automated My Merchandise Quote System – A Step‑by‑Step Blueprint
 
-I run a print-on-demand shop that sells quote-based merchandise. I do not design every product by hand. Instead, I built a batch system that turns a list of short phrases into Pinterest-ready product pins, then routes those designs into a print-on-demand storefront. The entire loop runs on repeatable steps rather than one-off creative bursts.
+When I first started selling custom tees, I spent hours each day manually calculating costs, adding my markup, and typing out quotes for potential buyers. The process was error‑prone and stole precious time I could have spent designing new products. After a few frustrating weeks, I built an automated workflow that now generates accurate quotes instantly, every time a customer shows interest. Below is the exact setup I use, the tools involved, and the single trade‑off you should be aware of.
 
-Here is how I set it up.
+---
 
-## Step 1: Build the quote spreadsheet
+## Why Automation Matters
 
-I start with a Google Sheet containing three columns: niche, quote, and source. I only use quotes that are either original or confirmed public domain, and I keep each phrase under ten words so it remains legible on a small thumbnail. A typical batch holds fifty quotes across five niches—ten quotes per niche.
+- **Speed** – A quote is delivered in seconds, keeping the buyer’s excitement alive.  
+- **Accuracy** – No more mis‑typed numbers or missed shipping fees.  
+- **Scalability** – Whether you have 10 or 10,000 inquiries, the system handles them all.
 
-Specific numbers matter here. I aim for a 2:3 aspect ratio for every design, which matches Pinterest’s preferred pin dimensions. I set my canvas to 1000 by 1500 pixels at 300 DPI. That single resolution works for both the Pinterest pin and the product mockup, so I do not have to resize later.
+---
 
-## Step 2: Bulk-generate the designs
+## Core Tools I Use
 
-I use Canva’s Bulk Create feature. I upload the spreadsheet, connect the quote column to a text element in a base template, and generate twenty designs at once. The base template stays simple: one readable font, high-contrast color pairing, and plenty of negative space around the text. I export the batch as PNG files with transparent backgrounds.
+| Tool | Role | Cost (USD) |
+|------|------|------------|
+| **Google Sheets** | Central data hub (product catalog, base costs, profit margins) | Free |
+| **Printful API** | Real‑time product cost retrieval (base garment, printing, packaging) | Free tier available; pay per order |
+| **Zapier** | Connects the form, Sheets, and email; runs the automation | Free plan up to 100 tasks/month, paid plans for higher volume |
+| **Typeform** (or any form builder) | Captures customer request details (product, quantity, shipping destination) | Free tier; paid plans for advanced logic |
+| **Gmail** (or any SMTP) | Sends the final quote to the prospect | Free |
 
-If I need more variation, I duplicate the base template and swap the background color or font pairing before running the bulk generator again. This produces a library of designs without designing each one individually.
+*You can substitute any of these with equivalents (e.g., Integromat instead of Zapier, Airtable instead of Google Sheets) – the logic stays the same.*
 
-## Step 3: Connect to print-on-demand
+---
 
-I upload the finished designs to Printify and pair each one with a base product—usually a unisex cotton tee, a ceramic mug, or a poster. I set retail prices so that the base cost plus shipping leaves roughly a 30 percent margin after the platform fee. Once the products are published, I push them to an Etsy shop and a Shopify store. Orders flow to Printify automatically; I do not handle inventory or shipping.
+## Step‑by‑Step Setup
 
-## Step 4: Create Pinterest pins
+### 1. Build the Product Catalog in Google Sheets
+Create a sheet named **“Catalog”** with these columns:
 
-For every product, I make a vertical pin using the same 1000 by 1500 pixel design file. I add the product title as a short overlay text at the bottom, write a description that includes the niche keyword, and link the pin directly to the product page. I schedule pins in batches rather than pinning one at a time, spacing them across different boards that match each niche.
+| A | B | C | D | E |
+|---|---|---|---|---|
+| **SKU** | **Product Name** | **Base Cost** | **Desired Margin %** | **Shipping Cost (US)** |
 
-I do not rely on viral moments. The goal is a steady stream of evergreen pins that continue sending traffic months after they are published.
+- **Base Cost** is fetched from Printful (see step 2).  
+- **Desired Margin %** is the profit you want on each unit (e.g., 30%).  
+- **Shipping Cost** can be a flat rate or a lookup table for zones.
 
-## The honest limitation
+Add a formula in column **F** (**Final Unit Price**) to calculate the selling price:
 
-This system trades upfront setup time for hands-off fulfillment. The first batch takes several hours to build, and profit per sale is slim because print-on-demand base costs are high. You need volume to make meaningful income, and you must verify quote copyright yourself—using a phrase that is not actually public domain can get a listing removed.
+```excel
+=ROUND(C2 * (1 + D2/100) + E2, 2)
+```
 
-If you are willing to do the spreadsheet work once and accept modest margins per item, the automation handles the repetition after that.
+This rounds the price to two decimal places.
+
+### 2. Pull Live Product Costs from Printful
+1. Sign up for a Printful account and generate an **API key**.  
+2. In Zapier, create a **“Webhooks by Zapier – GET”** step.  
+3. Use the endpoint:  
+
+```
+https://api.printful.com/products/{SKU}
+```
+
+4. Map the `retail_price` field (or `variant_price`) back into the **Base Cost** column of the “Catalog” sheet using a **“Update Spreadsheet Row”** action.  
+5. Schedule this Zap to run **daily** so your cost data stays current.
+
+### 3. Capture Quote Requests with Typeform
+Design a short form:
+
+1. **Product SKU** – dropdown linked to your catalog.  
+2. **Quantity** – numeric field.  
+3. **Shipping Destination** – country selector.  
+
+Enable **“Redirect on Completion”** to a thank‑you page that confirms receipt.
+
+### 4. Compute the Quote in Zapier
+Create a new Zap triggered by **“New Entry”** in Typeform.
+
+1. **Lookup Row** – Find the matching SKU in the “Catalog” sheet.  
+2. **Calculate Total** – Add a **“Formatter – Numbers”** step:  
+
+   ```
+   Total = Final Unit Price * Quantity
+   ```
+
+3. **Add Shipping** – Use a **“Lookup Spreadsheet”** step to pull the correct shipping cost for the selected country and add it to the total.
+
+4. **Generate Email** – In the final action, use **Gmail** to send an email:
+
+   ```
+   Subject: Your Custom Merchandise Quote
+   Body:
+   Hi {{first_name}},
+
+   Thank you for your interest in our {{product_name}}. Here’s a quick breakdown:
+
+   • Unit price (incl. profit & domestic shipping): ${{final_unit_price}}
+   • Quantity: {{quantity}}
+   • Shipping to {{country}}: ${{shipping_cost}}
+   • **Total Quote:** ${{total_price}}
+
+   Let me know if you’d like to proceed or need any adjustments.
+
+   Best,
+   [Your Name]
+   ```
+
+### 5. Test the End‑to‑End Flow
+- Submit a test entry in Typeform.  
+- Verify that the Zap fetches the correct base cost, applies the margin, adds shipping, and fires the email.  
+- Double‑check the numbers against a manual calculation to confirm accuracy.
+
+---
+
+## Sample Quote Template (Copy‑Paste)
+
+```
+Hi {{first_name}},
+
+Here’s the quote for your custom {{product_name}}:
+
+- Unit price (incl. profit & domestic shipping): ${{final_unit_price}}
+- Quantity: {{quantity}}
+- Shipping to {{country}}: ${{shipping_cost}}
+- **Total:** ${{total_price}}
+
+Feel free to reply if you’d like any changes or to place the order.
+
+Thanks,
+[Your Name]
+```
+
+You can store this template in a separate Google Docs file and reference it in Zapier, making future edits painless.
+
+---
+
+## One Honest Limitation
+
+The workflow relies on **Printful’s API uptime**. If the API experiences downtime, the “Base Cost” column won’t refresh, and you could end up quoting outdated prices. To mitigate this, set up a **Zapier error notification** (e.g., Slack alert) that triggers whenever a GET request fails, so you can manually verify costs before responding.
+
+---
+
+## TL;
