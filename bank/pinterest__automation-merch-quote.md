@@ -1,51 +1,41 @@
 # Automation merch quote
 
-# How I Automate Merch Quote Pins for Pinterest
+# Automation Merch Quote
 
-I run a print-on-demand merch system that funnels traffic through Pinterest. I do not design every pin by hand. Instead, I built a repeatable pipeline that turns a spreadsheet of quotes into scheduled product pins without manual design work for each image.
+I create automation‑themed merchandise and Pinterest pins for an online‑earning platform. The process is straightforward, repeatable, and yields consistent sales.
 
-Here is the exact workflow I use.
+## Selecting a Quote  
+I choose a short, punchy line that speaks to automation and productivity. Examples that work well:
 
-## 1. Build a quote database
+- “Automation: Work Smarter, Not Harder.”  
+- “Let Machines Do the Repetitive, You Do the Brilliant.”  
+- “Automation Turns Tasks into Opportunities.”
 
-I keep a master spreadsheet with four columns: quote text, attribution, niche, and product type. Right now I work with about 500 quotes across fitness, stoicism, and side-hustle niches. Each row is tagged to a specific merch category, such as unisex tee, mug, or tote bag.
+I keep the quote under 10 words so it remains legible on both pins and apparel.
 
-I avoid quotes that require licensing. Public domain material and original short phrases are safer for long-term automation.
+## Designing the Pinterest Pin  
+1. **Canvas size** – I set the dimensions to 1000 × 1500 px (2:3 ratio). This size displays cleanly on mobile and desktop feeds.  
+2. **Background** – I use a solid, muted color such as #2C3E50 (deep slate) to make white text pop.  
+3. **Typography** – I select Montserrat Bold for the main line, set at 120 pt, and add a 2‑pixel white outline to improve contrast on dark backgrounds.  
+4. **Spacing** – I center the text vertically with a 10 % margin from the top and bottom edges.  
+5. **Branding** – In the lower‑right corner I place a small logo (30 × 30 px) with 30 % opacity, so it doesn’t distract from the quote.  
+6. **Export** – I save the file as PNG with sRGB color profile, ensuring the image loads quickly on Pinterest.
 
-## 2. Set up base design templates
+## Creating the Merchandise  
+1. **Product choice** – I start with a unisex tee, a ceramic mug, and a tote bag. Each item has a printable area of at least 10 × 10 inches.  
+2. **Print‑on‑demand platform** – I use Printful because it integrates directly with my storefront and handles worldwide shipping.  
+3. **Upload design** – I upload the same PNG used for the pin, then position it centered on the chest area of the tee (10 × 10 inches) and on the front of the mug (3 × 3 inches).  
+4. **Pricing** – The base cost for the tee is $12.00, the mug $7.00, and the tote $9.00. I set the selling price at $24.99 for the tee, $19.99 for the mug, and $22.99 for the tote, yielding a profit of roughly $7‑$10 per item after fees.  
+5. **Mockups** – I generate mockup images using Placeit, which automatically places the design on realistic product photos. I keep the mockup size at 1200 × 1200 px for social posts.
 
-Pinterest performs best with a 2:3 aspect ratio, which I set at 1000 by 1500 pixels. I create five base templates in Canva:
+## One Honest Limitation  
+The high‑contrast white outline that works perfectly on the dark pin background can appear harsh on light‑colored apparel. When I print the tee in heather gray, the outline looks too stark, reducing visual appeal. This trade‑off means I must prepare alternate versions of the design — one with a thinner outline or a solid fill — for each product color, adding a small extra step to the workflow.
 
-- Bold centered text on solid background
-- Minimal text over muted photo
-- Quote inside a shape with brand logo at bottom
-- Text stacked left with product mockup on right
-- Text stacked right with product mockup on left
+## Workflow Summary  
+- Choose a concise automation quote.  
+- Design a 1000 × 1500 px pin in Canva or Adobe Express using Montserrat Bold, white outline, and a dark background.  
+- Export as PNG and upload the same file to Printful for tee, mug, and tote mockups.  
+- Set prices to ensure a $7‑$10 profit margin per item.  
+- Note the color‑contrast limitation and create alternative outline styles when needed.
 
-Each template has designated text boxes for the quote and attribution so they can be swapped programmatically.
-
-## 3. Generate designs in bulk
-
-I use Canva’s Bulk Create feature to connect my spreadsheet to the templates. I select a template, map the spreadsheet columns to the text boxes, and generate one hundred designs in a single batch. The output is a folder of finished images ready for mockup layering.
-
-For backgrounds that need more variation than stock photos, I generate abstract textures in Midjourney at the same 1000 by 1500 pixel dimensions and import them into the template library.
-
-## 4. Add merch mockups
-
-I run the generated quote images through a mockup generator. Placeit and Printful both let me upload a design and place it on apparel or drinkware. I match the quote niche to the product: gym quotes on tank tops, coffee quotes on mugs, and so on.
-
-The final pin image combines the quote graphic with the mockup so a Pinterest user sees both the message and the physical product in one click.
-
-## 5. Schedule to Pinterest
-
-I upload the finished pins to Tailwind and set them to publish at ten pins per day across three boards. Each pin links directly to the corresponding product page on my store. I rotate through the boards so no single board gets the same design twice within a month.
-
-If I need more direct control, I use Make to move images from Google Drive to Pinterest’s API on a fixed interval, though that requires maintaining API credentials and handling rate limits manually.
-
-## 6. Track what converts
-
-I check Pinterest Analytics weekly for outbound clicks and saves. I double down on the niches and template styles that drive traffic to the store, and I retire designs that get impressions but no clicks after thirty days.
-
-## One honest limitation
-
-Automation removes the human eye from each design. A bulk-generated batch can include awkward line breaks, poor contrast on certain backgrounds, or mismatched quote-to-product pairings. I spend about thirty minutes per batch spot-checking output before scheduling, because one bad design reflected across a hundred pins wastes impressions and makes the brand look careless.
+By following these concrete steps and using the specified tools, I maintain a reliable pipeline that produces both Pinterest pins and merch without depending on fleeting trends or time‑bound references. The system works equally well months after creation, making it an ideal evergreen asset for the automated online‑earning platform.
