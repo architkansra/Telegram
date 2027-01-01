@@ -1,45 +1,43 @@
 # Agent pipelines
 
-# Building Agent Pipelines That Run Online Income on Autopilot
+# Agent Pipelines for Automated Online Earnings
 
-I run several small automated income streams, and the difference between the ones that scale and the ones that drain my time is whether I built an agent pipeline or just a script. A script does one thing. An agent pipeline chains multiple autonomous steps together so a lead, a piece of content, or a product listing moves from raw input to published output without me touching it.
+I run several small automated income sites, and the backbone of each one is an agent pipeline—not one all-knowing bot, but a chain of specialized agents that pass work to each other like an assembly line. I built my first pipeline two years ago because I was tired of manually qualifying leads, writing custom outreach, and chasing replies. Now the pipeline does that work while I focus on offers and traffic.
 
-Here is the exact architecture I use, the tools I rely on, and the one trade-off you have to accept.
+Here is how I structure it, what tools I use, and where it still needs me.
 
-## What an Agent Pipeline Looks Like
+## What an agent pipeline is
 
-I define an agent pipeline as a sequence where each step is handled by an agent—either a language model with a specific role or a deterministic automation step—that receives input, does work, and passes structured output to the next agent.
+An agent pipeline is a sequence of autonomous steps, each handled by a different agent or prompt, connected by triggers and data stores. Agent A gathers information. Agent B writes a message. Agent C checks quality. Agent D sends it. Agent E follows up if there is no reply. They do not all do the same thing. Each one has one job, one input, and one output.
 
-My standard pipeline has four stages:
+My typical pipeline has five stages:
 
-1. **Intake.** A trigger captures raw data. For me, this is usually a webhook from a form, a new row in Google Sheets, or an RSS feed item.
-2. **Research agent.** An LLM agent reads the input, searches for context, and outputs structured JSON (name, company, pain point, suggested angle).
-3. **Writer agent.** A second LLM agent takes that JSON and drafts the deliverable—an email, a blog outline, or a social post—using a voice template I saved.
-4. **Dispatch agent.** A workflow tool sends the draft to its destination: an email draft folder, a CMS, or a Slack channel for my review.
+1. **Capture** – A visitor submits a form or opts in to an email list.
+2. **Research** – An agent looks up public information about the lead.
+3. **Drafting** – An agent writes a personalized email or offer message.
+4. **Review** – An agent checks the draft for spam triggers, length, and tone.
+5. **Delivery and follow-up** – An agent sends the message, logs it, and checks for replies.
 
-## The Stack I Actually Use
+## The tools I use
 
-I keep the stack boring so I do not spend my weekends fixing broken integrations.
+I keep the stack simple so I do not spend more time fixing tools than earning money.
 
-- **Workflow orchestration:** n8n self-hosted on a small VPS. It handles the branching logic, API retries, and scheduling.
-- **LLM agents:** I call the OpenAI API and Anthropic API directly from n8n HTTP nodes. I assign one model to research (cheaper, faster) and a different model to writing (better tone).
-- **State and memory:** Google Sheets acts as the database. Each row is one pipeline run with columns for input, research output, draft output, and status.
-- **Delivery:** Gmail API for outreach drafts, WordPress REST API for content publishing.
+- **Workflow orchestration:** n8n or Make.com. I prefer n8n for self-hosting, but Make works fine if you want a hosted option.
+- **Language models:** OpenAI API or Anthropic API, called through LangChain or directly via HTTP requests.
+- **Data storage:** Airtable or Google Sheets. Every lead, draft, and outcome gets a row so I can audit what happened.
+- **Email sending:** Postmark or SendGrid for transactional email. I do not use my primary domain for cold outreach; I use a secondary domain to protect sender reputation.
+- **Payments:** Stripe or PayPal, connected via webhook so the pipeline knows when a lead converts.
 
-I do not use a dedicated "agent framework" like LangChain or CrewAI for production income pipelines. I found those add abstraction layers that break when an API changes. I prefer plain HTTP requests and explicit JSON schemas between steps.
+## How I build a pipeline step by step
 
-## A Concrete Pipeline I Run Weekly
+**Step 1: Set the trigger.**  
+I connect a form (Typeform, Tally, or a simple HTML form) to a webhook. When someone submits their name, email, and website URL, the webhook fires and creates a new record in Airtable with a status of "New."
 
-One pipeline I use for affiliate outreach works like this:
+**Step 2: Research agent.**  
+The pipeline sends the lead's website to a research agent. I give it a strict prompt: find the site's niche, whether it has a contact page, what monetization methods are visible (ads, affiliate links, products), and an estimated traffic tier based on publicly available signals. The agent returns a JSON summary. Cost per lead: roughly $0.01 to $0.02 in API calls.
 
-**Step 1:** A Google Sheet contains a list of target websites. A column marked "Status" sits empty.
+**Step 3: Drafting agent.**  
+A second agent receives the research summary and writes a 120- to 180-word email. My prompt instructs it to reference one specific detail from the research, propose a clear next step, and avoid hype words like "revolutionary" or "guaranteed." It outputs plain text.
 
-**Step 2:** n8n watches that sheet. When a row is added, it sends the URL to the research agent with this prompt: "Analyze this website. Return JSON with fields: site_name, niche, contact_email, content_gap, outreach_angle. If no contact email is found, set contact_email to null."
-
-**Step 3:** The research agent returns JSON. n8n parses it. If contact_email is null, the row is marked "Skipped" and the pipeline stops. If an email exists, the data passes to the writer agent.
-
-**Step 4:** The writer agent receives the JSON and my saved outreach template. It drafts a 150-word email and returns the subject line and body.
-
-**Step 5:** n8n creates a draft in Gmail (not sent automatically) and updates the Google Sheet row to "Ready."
-
-I review the drafts once a week and hit send. What used to take me four hours of manual research and writing now takes about twenty minutes of review. The cost is roughly $0.40 to $0.80 in API calls per ten leads, depending on
+**Step 4: Review agent.**  
+A third agent reads the draft. If it contains more than one exclamation point, if it is under 100 words, or if it sounds like a template, the agent flags it for rewrite. I set a maximum of two rewrite loops. If it still fails after two tries, the lead goes into a "manual review" folder and I handle it
