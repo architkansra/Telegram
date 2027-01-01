@@ -1,52 +1,39 @@
 # Automation merch quote
 
-# How I Automate Quote Merch Designs for Pinterest Pins
+# Automating Quote Merch for Pinterest Design Pins
 
-I run a print-on-demand shop that sells quote-based apparel, and most of my traffic comes from Pinterest design pins. Instead of designing every pin by hand, I built a repeatable system that turns a list of quotes into scheduled pins linked to merch listings. Here is the exact setup I use.
+I sell quote-based merchandise on Pinterest without designing every pin by hand. The system runs on a loop: generate quotes, bulk-produce designs, sync them to a print-on-demand provider, and schedule the pins. Once the templates are locked, adding a new niche takes about ninety minutes.
+
+Here is the exact workflow I use.
 
 ## 1. Build the quote database
 
-I keep a Google Sheet with three columns: quote, author, and category. I only use quotes that are in the public domain or that I wrote myself to avoid copyright strikes. Right now the sheet holds about 200 entries sorted by niche—fitness, writing, parenting, and minimalism.
+I start with a spreadsheet. Columns: Quote, Author/Source, Niche, and Pin URL. I write or source fifty to one hundred short quotes per niche—six to twelve words maximum. Long quotes break the visual hierarchy on a mobile Pinterest feed. I keep the list in Google Sheets so it can feed directly into a design tool later.
 
-Each row becomes one product design and one Pinterest pin. I batch the work in groups of 25 so I am not switching contexts constantly.
+## 2. Set up the master template in Canva
 
-## 2. Create the design template
+I create one design at 1000 by 1500 pixels, which is the 2:3 aspect ratio Pinterest favors for standard pins. The layout is simple: a background color or subtle texture, a text box for the quote centered in the safe zone, and a small brand mark in the bottom corner. I lock every element except the quote text box so bulk creation cannot scramble the layout.
 
-I design once in Canva using custom dimensions of 1000 × 1500 pixels, which is the standard 2:3 ratio Pinterest favors for discovery. The layout is simple:
+I save this as the master template and duplicate it for each niche. If I run three niches—minimalist motivation, dry workplace humor, and stoic philosophy—I maintain three master templates with different font pairings and color palettes.
 
-- Bold quote text centered in the upper two-thirds
-- Author name in smaller type below
-- A solid background or subtle gradient
-- A small brand mark in the bottom corner
+## 3. Bulk-generate the designs
 
-I save this as a template and duplicate it for every new quote. Swapping the text takes under two minutes per design. I export each finished image as a PNG at 300 DPI.
+Using Canva’s Bulk Create feature, I upload the spreadsheet column containing the quotes and connect it to the text box in the template. I click generate, and Canva produces one design per row. A batch of one hundred quotes exports as one hundred individual PNG files in under an hour.
 
-## 3. Generate the merch mockup
+Before I send anything to production, I spot-check every tenth image for awkward line breaks or orphaned words. If a quote wraps badly, I edit the spreadsheet cell and regenerate that row.
 
-I upload the design to Printful’s mockup generator and select two products: a unisex cotton tee and a ceramic mug. I download the lifestyle mockup images they produce. These images go into a folder named by quote ID so I can match them to the right pin later.
+## 4. Connect to print-on-demand
 
-The cost to generate a mockup is zero until a sale happens, which keeps my upfront expenses near nothing.
+I upload the approved PNGs to Printify and attach them to products—usually unisex cotton tees, tote bags, and matte posters. I set the markup so the profit per item lands between twelve and twenty dollars after base cost and shipping. I publish the products to an Etsy shop and a standalone storefront so each pin has a direct checkout destination.
 
-## 4. List the product
+## 5. Design the Pinterest pin specifically for clicks
 
-I connect Printful to an Etsy shop. For each quote, I create one listing using the mockup image as the primary photo and the PNG design as the secondary photo. I write the title around the quote theme rather than the exact words, because Etsy search behaves differently than Pinterest search.
+The merch mockup is not the pin. I make a separate pin image that shows the product in context—often a flat lay with the quote legible at a glance. I use the same 1000 by 1500 pixel canvas, add a headline strip at the top with the niche keyword, and include a small “Shop” button graphic. Pinterest is a search engine, so the pin filename and alt text include the niche phrase before I upload.
 
-I price the tee at $28 and the mug at $16. After production and Etsy fees, my margin lands around 22 percent per sale.
+## 6. Schedule and distribute
 
-## 5. Build the Pinterest pin
+I upload pins in batches of twenty to a scheduling tool and space them three to four days apart. I create three pin variations per design: one product close-up, one lifestyle mockup, and one quote-only graphic with a product thumbnail. Each variation links to the same product page. I do not pin all one hundred designs in one day; I drip them over eight to ten weeks per niche.
 
-I open Pin Generator and connect my Etsy shop. The tool pulls the listing images and lets me overlay the quote text directly onto the product mockup. I set the pin destination URL to the specific Etsy listing.
+## The trade-off
 
-I write the pin title using the quote topic plus a search-friendly phrase, such as “Morning Routine Quote – Coffee Lover Mug.” The description is two sentences that include the product type and the vibe, without keyword stuffing.
-
-## 6. Schedule and repeat
-
-I schedule five pins per week through Tailwind, spacing them across different boards. Each board is niche-specific, so a fitness quote goes to a workout motivation board and a writing quote goes to a creative workspace board.
-
-I do not pin the same image to more than three boards, and I rotate the designs every few months so the account does not look like a bot.
-
-## Honest limitation
-
-The trade-off is that automated quote designs can start to look similar to one another. Because I use the same template and font pairing across dozens of pins, the click-through rate is lower than it would be with fully custom illustration. I make up for it with volume, but a single hand-designed pin will sometimes outperform ten of my templated ones.
-
-If you want to scale without hiring a designer, this system works. Just expect to spend time refining your quote list and testing which niches actually convert on Pinterest
+The honest limitation is that automation flattens voice. If you batch-generate one hundred quotes without editing, the designs start to look and read like wallpaper. I spend about twenty minutes per batch rewriting the weakest lines so the shop does not feel like a content farm. Speed saves time, but it does not replace curation.
