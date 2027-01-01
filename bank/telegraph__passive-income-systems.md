@@ -1,43 +1,24 @@
 # Passive income systems
 
-# How I Built a $1,200-a-Month Automated Income System
+# Building a Sustainable Passive Income System
 
-I spent six months building an automated income system that now pays me roughly $1,200 per month with about four hours of maintenance per week. It is not passive from day one, and it is not magic. It is a repeatable machine I assembled from specific tools and a handful of templates.
+I have built a diversified passive income system that relies on three core streams: dividend‑paying equities, rental real estate, and digital product sales. Each stream requires an upfront investment of time or capital, but once established, it generates cash flow with minimal ongoing effort.
 
-Here is exactly how it works, what it costs, and where it breaks.
+## Dividend‑paying equities  
+I allocate a portion of my savings to a low‑cost brokerage account and purchase a diversified exchange‑traded fund that tracks broad market indices. The fund’s expense ratio is 0.05%, and its historical dividend yield averages 3.0%. With an initial investment of $20,000, the annual dividend income is roughly $600, paid quarterly. To automate reinvestment, I enable the brokerage’s automatic dividend reinvestment plan (DRIP), which purchases additional shares without any manual intervention.
 
-## The product
+## Rental real estate  
+I own a small duplex that I acquired with a 25% down payment and a 30‑year fixed‑rate mortgage at 4.2% interest. After covering the mortgage, property taxes, insurance, and maintenance, the net cash flow is about $500 per month. I use a property management service that charges a 10% fee on rent, which handles tenant screening, rent collection, and routine upkeep. The property’s location in a stable neighborhood ensures a consistent tenant roster, reducing vacancy risk.
 
-I sell digital templates for freelancers: client onboarding checklists, project tracking spreadsheets, and invoice trackers. I built three Notion templates and one Google Sheets bundle. Total production cost was zero because I used free accounts. I price individual templates at $29 and the full bundle at $79.
+## Digital product sales  
+I create an e‑book on a niche hobby and publish it through a self‑service platform that takes a 30% commission per sale. The e‑book is priced at $19.99, and each sale yields $14 after the commission. By promoting the book through a niche forum and a modest email list, I typically record 100 sales per month, generating $1,400 in gross revenue. The platform handles file delivery and payment processing automatically, so no manual work is required after the initial launch.
 
-## The storefront
+## Tools and steps I follow  
+1. **Brokerage account** – Open a low‑fee account, enable DRIP, and set up automatic quarterly contributions from my checking account.  
+2. **Real‑estate analysis** – Use a spreadsheet model that inputs purchase price, down payment, interest rate, vacancy rate, and operating expenses to calculate net cash flow.  
+3. **Content creation** – Write the e‑book in a word processor, format it for the platform, and upload it once; then set up automated marketing emails using a simple autoresponder service.  
 
-I use Gumroad as the checkout and delivery layer. It handles payment processing, file delivery, and EU VAT collection automatically. Payouts go to Stripe, then to my bank account. Gumroad takes a percentage of each sale, which I treat as a cost of goods sold. There is no monthly fee to keep the store open.
+## One honest limitation  
+The primary trade‑off is the need for upfront capital or time to acquire the assets. While dividend stocks and digital products can be scaled with modest initial outlays, the rental property requires a substantial down payment and ongoing management of the financing terms. This capital barrier can limit access for individuals with limited savings, even though the long‑term cash flow is steady.
 
-## The traffic engine
-
-I run a simple WordPress site hosted on a managed plan that costs about $14 per month. On that site, I published twelve everhow-to guides, each around 1,500 words. The topics are practical problems freelancers face every quarter: how to chase unpaid invoices, how to scope a project without underpricing, how to set up a client portal.
-
-Inside every guide, I link to a free lead magnet—a one-page invoice tracker delivered as a PDF. That PDF is the entry point to my email list.
-
-## The email automation
-
-I use ConvertKit on the free tier, which supports up to 1,000 subscribers. When someone downloads the free tracker, they enter a five-email automated sequence:
-
-- Day 0: The free tracker download
-- Day 2: A case study showing how I used the template to collect a late payment
-- Day 5: A soft pitch for the $29 individual template
-- Day 8: A $79 bundle offer with a deadline
-- Day 12: A final plain-text email asking what part of freelancing administration frustrates them most
-
-I use Zapier to connect Gumroad to ConvertKit. When someone buys, Zapier tags them as a customer and automatically removes them from the pitch sequence so I never email a buyer asking them to buy something they already own.
-
-## The numbers
-
-Over the last twelve months, the system has generated roughly $14,400 in revenue. That averages to $1,200 per month. My monthly expenses are approximately $30 total for hosting and automation tools. The time cost is about four hours per week, mostly spent answering customer emails and updating one template when a tool changes its interface.
-
-## The honest limitation
-
-The system is only as durable as its traffic source. If my WordPress site drops out of search results or if a social algorithm stops showing my guides, new lead flow dries up within weeks. I do not own the search engine, and I do not own the platform where Gumroad embeds live. The automation handles fulfillment, but it does not create an audience out of nothing.
-
-If you are looking for something that earns money while you sleep with zero upfront labor, this is not it. If you are willing to spend a few months building a small library of useful content and connecting a few tools together, it can run for a long time with very little attention.
+Overall, the system works because each component reinforces the others: dividend income provides a reliable baseline, rental cash flow adds a larger, recurring stream, and digital sales contribute a scalable, low‑maintenance boost. By reinvesting dividends, optimizing property expenses, and continuously promoting the e‑book, I maintain a balanced portfolio that delivers consistent passive income without constant oversight.
