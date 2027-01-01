@@ -1,4 +1,3 @@
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2027-01-01T08:24:25Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2027-01-01T08:24:25Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2027-01-01T08:24:25Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T08:24:37Z"}
@@ -398,3 +397,4 @@
 {"type": "gate_bridge_stop", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2027-01-01T10:11:32Z"}
 {"type": "drafted", "id": "article", "work": "article", "detail": "Publish article: Codex Desktop sends raw Git diffs to analytics with analytics disabled", "ts": "2027-01-01T10:12:12Z"}
 {"type": "message", "id": "270101-101213-e1a0", "target": "6168543054", "title": "✅ Posted: Publish article: Codex Desktop sends raw Git diffs to analytics with analytics disabled", "ok": true, "detail": "", "ts": "2027-01-01T10:12:13Z"}
+{"type": "poster_tick", "id": "telegram_channel", "work": "telegram_channel", "detail": "poster tick 1/6", "ts": "2027-01-01T10:31:17Z"}
