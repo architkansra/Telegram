@@ -1,54 +1,49 @@
 # Content automation
 
-# How I Automate Content Production Without Losing Quality
+# Content Automation: Building a Sustainable Workflow for Consistent Publishing
 
-I used to spend six hours writing and formatting blog posts. Now I spend forty-five minutes reviewing drafts and hitting publish. The difference is a content automation pipeline I built two years ago and have run continuously since.
+When I first started generating content regularly, I was juggling dozens of browser tabs, copying and pasting text between tools, and manually uploading everything to WordPress. The inconsistency in my publishing schedule wasn't due to lack of ideas—it was the manual process eating up my time. That's when I realized I needed to build a proper automation workflow.
 
-Here is the exact system I use, the tools involved, and where it still requires human judgment.
+## The Core Automation Stack
 
-## The Database Layer
+My current setup revolves around five essential tools that work together seamlessly:
 
-Everything starts in Airtable. I maintain a base with four columns:
+**Notion** serves as my content warehouse. I create a simple database with columns for topic, status, publish date, and tags. Each article starts as a template with sections for outline, key points, and draft content. This visual board lets me see my entire pipeline at a glance—drafting, editing, scheduled, and published statuses move smoothly across the board.
 
-1. **Topic** — a one-sentence article idea
-2. **Target keyword** — the primary search phrase
-3. **Status** — a single-select field with options: Idea, Ready, In Review, Published
-4. **Draft** — a long-text field where the automation drops the machine-generated article
+**Grammarly** catches my grammar and style issues before they become problems. I run every piece through it, even after I think I'm done editing. The browser extension makes this seamless across any platform I'm working in.
 
-When I change a record’s status to Ready, the automation triggers. I typically queue ten to fifteen articles at a time.
+**Google Docs** remains my drafting playground. I export from Notion, write in Docs where I can focus without distractions, then import back into Notion for organization. The version history in Docs has saved me from several accidental overwrites.
 
-## The Automation Workflow
+**WordPress** is where everything lands. I use the native editor for final formatting, adding internal links, and managing categories. I keep plugins minimal—Yoast for SEO, WPForms for contact forms, and a caching plugin for performance.
 
-I use Make.com to orchestrate the pipeline. The scenario runs on this sequence:
+**Buffer** handles my social media scheduling. I queue up three posts per platform weekly, linking back to new articles. The analytics show me what resonates so I can adjust future content.
 
-1. **Watch Airtable** — triggers when a record moves to Ready status.
-2. **Generate draft** — sends the topic and keyword to the OpenAI API with a prompt that requests an 800-word article, H2 subheadings, and a concluding summary. I set temperature to 0.7 and max tokens to 1,600.
-3. **Fetch image** — queries the Unsplash API for a photo matching the target keyword and downloads the URL.
-4. **Create WordPress post** — uses the WordPress REST API to create a new post as a draft, assigns it to the correct category, sets the featured image from Unsplash, and populates the post content with the AI draft.
-5. **Notify me** — sends a Slack message with the WordPress edit URL so I can review it.
+## The Workflow in Practice
 
-The entire technical setup took one weekend. Monthly tool costs run about $89 across Airtable, Make, and API usage.
+Here's how I actually move content from idea to publication:
 
-## My Review Step
+1. **Ideation Phase**: Every month, I dedicate two hours to brainwriting topics. I use AnswerThePublic.com to find common questions around my niche, then validate with Google's "related searches" at the bottom of SERPs. I aim for 15-20 ideas per session.
 
-The automation writes the first draft. I do not publish it untouched.
+2. **Planning**: From those ideas, I select 4-6 articles for the upcoming month. I batch-create outlines in Notion, spending about 20 minutes per piece. This includes identifying 3-5 internal linking opportunities and 10-15 external authoritative sources.
 
-When the Slack notification arrives, I open the WordPress editor and spend ten to fifteen minutes on each post:
+3. **Drafting**: I block two-hour windows for writing. During this time, I disable all notifications except emergency contacts. I write first, edit later. The average first draft comes in at 1,200-1,800 words depending on the topic complexity.
 
-- Rewrite the introduction to match my voice
-- Add two or three internal links to older articles on the site
-- Verify any statistics or product claims
-- Replace generic AI transitions with tighter phrasing
-- Set the publish date or schedule it
+4. **Editing Process**: After a 24-hour break from the draft, I do a structural edit—checking flow and logic. Then a line-by-line edit focusing on clarity and conciseness. Finally, Grammarly runs and I verify all links work.
 
-After review, I change the Airtable status to Published. The whole batch of ten articles usually takes me about two hours from notification to schedule.
+5. **Publishing**: I format in WordPress, add featured images (I use Canva templates for consistency), set publish dates, and configure SEO metadata. I aim to publish twice weekly, usually on Tuesday and Thursday mornings.
 
-## Honest Limitation
+6. **Distribution**: Once live, I create social media posts with compelling hooks, schedule them through Buffer, and notify my email list through Mailchimp (I send a weekly digest rather than individual notifications).
 
-Automation handles volume and structure, but it does not handle original insight. The AI drafts are grammatically correct and topically relevant, yet they consistently lack personal anecdotes, specific case studies, and nuanced opinion. If I publish without editing, the content reads like generic web filler. The trade-off is that I save roughly twelve hours of production time per month, but I must still invest editorial time in every piece, or the site loses its distinct voice.
+## One Limitation I've Had to Accept
 
-## What This Looks Like at Scale
+The trade-off with heavy automation is that it can become impersonal. My initial drafts read like they were written by a machine because I was rushing through the process. I had to deliberately slow down the first few paragraphs to inject my voice and personality. Now I treat the first 200 words as sacred—those deserve my full attention, even if it means the rest moves faster through automation.
 
-I run this pipeline for three niche sites. Combined, they publish thirty articles per month. Without automation, that output would require a part-time writer or my full attention for several days each month. With it, I manage the editorial calendar in an afternoon and spend the rest of my time on promotion and product work.
+## Measuring What Matters
 
-If you are considering a similar setup, start with one site and five articles. Map the manual steps you repeat every time, then automate them one at a time. The tools change, but the principle stays the same: let the machine handle the repeatable production work, and reserve your time for the judgment that machines cannot provide.
+I track three metrics religiously: organic traffic growth (via Google Search Console), time-to-publish (from outline to live), and reader engagement (comments and time-on-page). When my time-to-publish drops below 48 hours, I know I'm cutting corners too deeply. When engagement drops for two consecutive articles, I pause automation and write something longer-form and more conversational.
+
+## Getting Started Without Overcomplicating
+
+Don't try to automate everything at once. Start with a simple Notion board and WordPress drafts. Once that feels natural, add Grammarly to your writing process. After three months of consistent manual publishing, consider scheduling tools for social media. Each layer should solve a specific bottleneck you're experiencing.
+
+The goal isn't to eliminate all work—it's to create space for the creative, strategic thinking that actually grows your audience and builds authority in your field.
