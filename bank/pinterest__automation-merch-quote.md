@@ -1,67 +1,51 @@
 # Automation merch quote
 
-# How I Automate Quote Generation for Merch Designs Without Losing the Human Touch
+# How I Automate Merch Quote Pins for Pinterest
 
-I used to spend forty minutes per design hunting down the right quote, checking copyright status, formatting text, and testing placement on mockups. Now the same workflow takes six minutes. Here's the system I built.
+I run a print-on-demand merch system that funnels traffic through Pinterest. I do not design every pin by hand. Instead, I built a repeatable pipeline that turns a spreadsheet of quotes into scheduled product pins without manual design work for each image.
 
-## The Problem That Started This
+Here is the exact workflow I use.
 
-Running a print-on-demand shop across Redbubble, Teepublic, and Merch by Amazon means producing fifty to eighty new designs monthly. Each design needs a quote that fits the niche, passes trademark checks, and looks good at 4500×5400 pixels. Manual research doesn't scale.
+## 1. Build a quote database
 
-## My Automation Stack
+I keep a master spreadsheet with four columns: quote text, attribution, niche, and product type. Right now I work with about 500 quotes across fitness, stoicism, and side-hustle niches. Each row is tagged to a specific merch category, such as unisex tee, mug, or tote bag.
 
-**Core tools:**
-- **n8n** (self-hosted) for workflow orchestration
-- **Google Sheets** as the quote database and approval queue
-- **OpenAI API** (GPT-4o-mini) for quote generation and variation
-- **Python script** for trademark screening via USPTO bulk data
-- **Canva API** for automated mockup generation
+I avoid quotes that require licensing. Public domain material and original short phrases are safer for long-term automation.
 
-**Monthly cost:** $18 for API calls, $5 for n8n hosting, $0 for the rest.
+## 2. Set up base design templates
 
-## The Workflow Step by Step
+Pinterest performs best with a 2:3 aspect ratio, which I set at 1000 by 1500 pixels. I create five base templates in Canva:
 
-### 1. Niche Input → Quote Generation
+- Bold centered text on solid background
+- Minimal text over muted photo
+- Quote inside a shape with brand logo at bottom
+- Text stacked left with product mockup on right
+- Text stacked right with product mockup on left
 
-I drop a niche keyword into a Google Sheet (column A: "stoic morning routine"). The n8n webhook triggers, sends this prompt to GPT-4o-mini:
+Each template has designated text boxes for the quote and attribution so they can be swapped programmatically.
 
-> Generate 15 quote variations for print-on-demand merchandise in the "[niche]" niche. Requirements: under 12 words, no proper nouns, no trademarked phrases, conversational tone, fits 12×16 inch design at 300 DPI. Output as JSON array with fields: quote, word_count, estimated_char_width.
+## 3. Generate designs in bulk
 
-Returns something like:
-```json
-[
-  {"quote": "Discipline beats motivation every single morning", "word_count": 7, "estimated_char_width": 42},
-  {"quote": "Your future self is watching right now", "word_count": 8, "estimated_char_width": 45}
-]
-```
+I use Canva’s Bulk Create feature to connect my spreadsheet to the templates. I select a template, map the spreadsheet columns to the text boxes, and generate one hundred designs in a single batch. The output is a folder of finished images ready for mockup layering.
 
-### 2. Trademark Screening
+For backgrounds that need more variation than stock photos, I generate abstract textures in Midjourney at the same 1000 by 1500 pixel dimensions and import them into the template library.
 
-A Python script pulls the latest USPTO TESS bulk download (updated monthly via cron) and runs fuzzy matching against each quote. Anything above 85% similarity to a live trademark gets flagged. False positives happen—common phrases like "just do it" adjacent to "just do the work" trigger alerts—but I'd rather review five false positives than miss one infringement.
+## 4. Add merch mockups
 
-### 3. Human Approval Queue
+I run the generated quote images through a mockup generator. Placeit and Printful both let me upload a design and place it on apparel or drinkware. I match the quote niche to the product: gym quotes on tank tops, coffee quotes on mugs, and so on.
 
-Approved quotes land in columns D-F of the same Google Sheet with conditional formatting: green for clean, yellow for review, red for rejected. I spend three minutes each morning scanning yellow rows, deleting or editing. This is the only manual step I kept.
+The final pin image combines the quote graphic with the mockup so a Pinterest user sees both the message and the physical product in one click.
 
-### 4. Design Handoff
+## 5. Schedule to Pinterest
 
-Approved quotes auto-populate a Canva template via API: text box pre-sized, font preset (I use "Anton" for bold, "DM Sans" for clean), color palette locked to my brand kit. The API returns a design ID. My VA pulls the ID, swaps background art from my organized asset library, exports PNG. Done.
+I upload the finished pins to Tailwind and set them to publish at ten pins per day across three boards. Each pin links directly to the corresponding product page on my store. I rotate through the boards so no single board gets the same design twice within a month.
 
-## Numbers That Matter
+If I need more direct control, I use Make to move images from Google Drive to Pinterest’s API on a fixed interval, though that requires maintaining API credentials and handling rate limits manually.
 
-| Metric | Before Automation | After Automation |
-|--------|-------------------|------------------|
-| Time per design | 40 min | 6 min |
-| Quotes generated monthly | 60 | 300+ |
-| Trademark issues caught | 2/month (manual) | 12/month (auto) |
-| Designs published monthly | 35 | 78 |
+## 6. Track what converts
 
-## The Honest Trade-off
+I check Pinterest Analytics weekly for outbound clicks and saves. I double down on the niches and template styles that drive traffic to the store, and I retire designs that get impressions but no clicks after thirty days.
 
-**You lose serendipity.** The best-selling design I ever made came from a quote I stumbled across in a 1920s philosophy book—something no AI would generate because it's weirdly specific: "The obstacle is the path, but only if you keep walking." Automation optimizes for volume and safety, not for the strange, specific lines that sometimes resonate deeply. I still spend one Sunday a month reading old books manually. That's the part I won't automate.
+## One honest limitation
 
-## If You Want to Replicate This
-
-Start smaller. Set up a Zapier or Make.com flow: Google Form → GPT prompt → Google Sheet. Skip the trademark screening until you're doing thirty-plus designs monthly. The USPTO bulk data parsing is overkill for low volume. Add Canva API only when you have a VA or virtual assistant handling the visual side.
-
-The automation isn't the competitive advantage. The competitive advantage is knowing which quotes *work* in your niches—and that only comes from publishing, tracking, and iterating. Automation just lets you iterate faster.
+Automation removes the human eye from each design. A bulk-generated batch can include awkward line breaks, poor contrast on certain backgrounds, or mismatched quote-to-product pairings. I spend about thirty minutes per batch spot-checking output before scheduling, because one bad design reflected across a hundred pins wastes impressions and makes the brand look careless.
