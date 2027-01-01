@@ -1,54 +1,66 @@
 # Freelancing with AI agents
 
-# How I Freelance Using AI Agents
+# Freelancing with AI Agents: A Practical Workflow
 
-I used to spend Friday afternoons copying project briefs into spreadsheets and chasing clients for missing files. Now an agent handles that while I write code.
+I started outsourcing parts of my freelance work to AI agents because I hit a ceiling on how many client projects I could handle alone. The turning point was a competitor research project that took me twenty hours of manual searching, copying, and formatting. I rebuilt that same process with agents, and now I deliver similar reports in under three hours while keeping my margins intact.
 
-AI agents are autonomous workflows that can plan steps, call tools, and complete tasks without me clicking every button. They are not just chatbots that answer questions. An agent can read an email, extract the project scope, research the client's competitors, draft a proposal, and log everything in my CRM—all before I open my laptop.
+Here is the system I use, the tools I rely on, and the one trade-off I accept.
 
-Here is the system I run, the tools I use, and where it still breaks.
+## What I mean by AI agents
 
-## My agent stack
+I do not mean a chatbot that answers questions in a sidebar. I mean autonomous loops that can plan subtasks, call external tools, write files, and hand work back to me for review. An agent for my freelance business looks like this:
 
-I built this on a mix of open-source orchestration and no-code glue. The exact brands matter less than the pattern, but these are the tools I actually pay for and debug:
+- It receives a project brief from a client.
+- It decomposes the brief into research tasks.
+- It searches the web, scrapes public pages, and saves structured notes.
+- It drafts a deliverable document.
+- It pauses and waits for me to approve or edit before anything goes to the client.
 
-- **CrewAI** or **LangGraph** for multi-agent orchestration
-- **OpenAI API** or **Anthropic Claude** for reasoning and writing
-- **Perplexity API** for web research with citations
-- **n8n** for connecting apps and triggering workflows
-- **Google Sheets API** and **Gmail API** as the database and inbox
-- **Notion API** as the project archive
+## My current stack
 
-## The workflow
+I keep the stack small so I do not spend more time maintaining tools than doing billable work.
 
-I split freelance admin into four agent roles. Each one has a specific job and a hard output.
+- **Orchestration:** LangGraph or CrewAI. Either works for chaining agents together; I picked one and stuck with it to avoid context-switching.
+- **Language models:** I route simple tasks to a cheaper model and complex reasoning to a more expensive one. This keeps API costs under control.
+- **Search and data:** A web search API plus a lightweight scraper. I only pull from public sources to avoid legal gray areas.
+- **Storage:** Airtable or Notion for raw research notes; Google Docs for final deliverables.
+- **Client intake:** A simple form that captures domain, target competitors, and required output format.
+- **Payments:** Stripe invoices sent after delivery.
 
-**1. Intake agent**
-When a client submits my contact form, a webhook triggers n8n. The agent reads the brief, pulls out budget, timeline, and deliverables, then scores the lead from 1 to 5. If the score is 4 or 5, it drafts a reply in Gmail and adds a row to my tracking sheet. If it is below 4, it sends a polite referral template.
+## The workflow I follow for every project
 
-Time saved: about 45 minutes per new inquiry.
+### Step 1: Define the scope before building anything
 
-**2. Research agent**
-Before a discovery call, I drop the client's website into a research agent. It browses three competitor sites, summarizes pricing models, and writes a one-page brief with citations. I review it for five minutes instead of spending two hours manually clicking through pages.
+I write down exactly what the client receives. For a competitor research report, that means:
 
-**3. Proposal agent**
-Using the intake notes and research brief, a drafting agent writes the first version of my proposal. It pulls from a library of past proposals I fed it as context. I edit the numbers and tone, then send it. The first draft now takes 20 minutes instead of two hours.
+- Three to five competitor names
+- Pricing tiers for each competitor
+- Top three customer complaints from public reviews
+- A one-page summary with my recommendation
 
-**4. Delivery agent**
-After I finish a project, an agent bundles the final files, updates the Notion project page, and sends the invoice link. It also schedules a follow-up email for 30 days later.
+If the client cannot articulate this, I do not start the agent build. I charge a fixed fee per report rather than hourly, so scope creep kills profitability.
 
-## What this changed financially
+### Step 2: Build the agent team
 
-I charge flat project fees between $1,200 and $3,500. Clients do not pay more or less because I use agents. The difference is entirely on my side: I can take on two extra clients per month without working evenings, because the admin overhead dropped from roughly six hours a week to about ninety minutes.
+I use three agents in sequence.
 
-My effective hourly rate went up because the fixed-fee work stayed fixed while the hidden labor shrank.
+**Agent 1: The Planner**
+It reads the client brief and outputs a JSON task list. Example tasks: find competitor URLs, locate pricing pages, locate review sites, extract feature lists.
 
-## The honest limitation
+**Agent 2: The Researcher**
+It executes each task using the search tool. It saves raw snippets and source URLs into my database. I set a hard limit of ten searches per project so costs do not spiral.
 
-Agents hallucinate tool calls. An agent might draft an email that promises a deadline I cannot meet, or misread a client's casual comment as a formal approval. I never let an agent send client-facing messages without my review. The system is "set-and-verify," not "set-and-forget." If you are not comfortable editing agent output every time, this will create more work than it saves.
+**Agent 3: The Writer**
+It pulls the saved notes and drafts the report in my house style. It includes citations to source URLs so I can verify claims quickly.
 
-## How to start
+### Step 3: Human-in-the-loop review
 
-1. Pick one repetitive task you do weekly—intake, research summaries, or invoice reminders.
-2. Build a single-agent workflow using n8n and an LLM API. Do not start with a five-agent crew.
-3.
+I never send agent output directly to a client. I read every draft, check the math on pricing tables, and rewrite at least one paragraph per section. This takes thirty to forty minutes. It is the difference between a deliverable that looks professional and one that contains hallucinated pricing or broken links.
+
+### Step 4: Delivery and feedback
+
+I export the document as a PDF, send it through Stripe with an invoice, and ask the client for one round of revisions. If they want changes, I feed the feedback back into the planner agent and rerun the relevant section rather than rebuilding from scratch.
+
+## Numbers that matter
+
+- **Time per report:** Down from twenty hours to about three hours, including review.
