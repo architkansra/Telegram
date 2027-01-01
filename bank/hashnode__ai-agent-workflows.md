@@ -1,93 +1,112 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows
+# Building AI Agent Workflows That Actually Ship
 
-I have spent years constructing AI agent workflows that run autonomously, from data ingestion to decision making. The goal is to create a repeatable system that can be stored as a backup and still perform well months later.
+I spent six months building agent-based systems for a logistics company before I realized most of my complexity was self-inflicted. Here's what I'd tell my past self.
 
-## Define the Scope
+## The Problem I Kept Solving Wrong
 
-I start by breaking the overall task into discrete, well‑named steps. For example, a typical workflow I built handles three phases:
-1. **Ingest** – pull raw CSV files from an S3 bucket.
-2. **Transform** – clean, normalize, and enrich the data.
-3. **Act** – run classification, routing, and notification steps.
+My first agent workflow looked like this: a planner agent decomposed tasks, a researcher agent gathered data, a writer agent drafted responses, and a critic agent reviewed everything. Clean architecture. Beautiful diagrams. 
 
-Each phase is a separate module that can be tested in isolation.
+It failed in production because the planner hallucinated subtask dependencies, the researcher returned stale API docs, and the critic couldn't distinguish "factually wrong" from "stylistically different." The system worked great on happy-path examples. Real requests exposed every seam.
 
-## Choose an Orchestrator
+## What Actually Works: Constrained, Observable Loops
 
-I use **LangChain** as the core orchestrator. For linear flows I employ `SequentialChain`; for decision branches I use `GraphChain`. The orchestrator holds the state, passes inputs between steps, and manages retry logic.
+The workflow that replaced it has three properties:
 
-```python
-from langchain.chains import SequentialChain
-from langchain.agents import AgentType, load_tools
-
-agent = load_tools(["openai-classifier", "slack-notifier"])
-chain = SequentialChain([step1, step2, step3], agent=agent)
-```
-
-## Data Ingestion
-
-I pull CSV files from an S3 bucket using **boto3**:
+**1. Single-responsibility agents with hard output schemas**
 
 ```python
-import boto3, pandas as pd
-
-s3 = boto3.client('s3')
-obj = s3.get_object(Bucket='my-bucket', Key='raw/data.csv')
-df = pd.read_csv(obj['Body'])
+# Before: "Research the topic and return findings"
+# After:
+class ResearchOutput(BaseModel):
+    sources: List[Source]  # URL, title, excerpt, access_date
+    key_facts: List[Fact]  # claim, confidence, source_id
+    gaps: List[str]        # specific questions unanswered
 ```
 
-The raw file is stored in a **PostgreSQL** table called `raw_events`. I use **SQLAlchemy** to upsert rows, which guarantees idempotency.
+The researcher *must* return this structure. No free text. If it can't populate `key_facts` with confidence scores, it fails and the workflow retries with a narrower query.
 
-## Transformation Pipeline
+**2. Explicit handoff contracts between agents**
 
-Each transformation step is a pure Python function that takes a DataFrame and returns a new one. I use **Pandas** for vectorized operations and **Numba** for performance‑critical loops. Example:
+The planner doesn't say "research competitors." It emits:
 
-```python
-def clean_data(df):
-    df = df.dropna(subset=['id'])
-    df['timestamp'] = pd.to_datetime(df['timestamp']).astype('int64')
-    df['category'] = df['category'].fillna('unknown')
-    return df
+```json
+{
+  "task_id": "comp-analysis-001",
+  "agent": "researcher",
+  "params": {
+    "queries": ["[competitor] pricing 2024", "[competitor] API rate limits"],
+    "required_sources": 3,
+    "max_age_days": 30
+  },
+  "success_criteria": "key_facts length >= 5, all confidence >= 0.7"
+}
 ```
 
-The cleaned DataFrame is written to a **Redis** cache with a TTL of 12 hours, allowing downstream steps to retrieve data quickly without re‑processing.
+The researcher either satisfies the contract or returns a structured failure the planner can reason about.
 
-## Decision Logic
+**3. Human-in-the-loop at decision boundaries, not every step**
 
-The classification step calls the **OpenAI** API:
+I built a simple review UI using Streamlit. When the critic agent flags `confidence < 0.8` on any fact, the workflow pauses. A human sees the claim, the source excerpt, and the agent's reasoning. They approve, reject, or edit. The corrected fact feeds back into the context for downstream agents.
 
-```python
-import openai
+This cut hallucination-driven errors by ~87% in our eval set (200 production-like requests).
 
-response = openai.Completion.create(
-    model="text-davinci-003",
-    prompt=prompt,
-    max_tokens=150,
-    temperature=0.2
-)
-label = response.choices[0].text.strip()
-confidence = float(label.split(':')[1])   # format "label:0.92"
+## The Tooling That Survived Contact With Reality
+
+**LangGraph** for workflow orchestration. Not because it's perfect—the state management API still feels clunky—but because cycles, retries, and checkpointing are first-class. I can inspect the exact state at any node, replay from a checkpoint, and inject human input mid-flow.
+
+**Pydantic v2** for every agent input/output. Validation errors become structured retry signals instead of parsing nightmares.
+
+**LangSmith** (or any trace collector) for observability. I need to see: what did the planner emit? What did the researcher actually query? Which source did the critic reject? Without traces, debugging multi-agent flows is guesswork.
+
+**A local eval harness**. Not a benchmark suite. A JSONL file of 50 real requests with expected outputs. Run it after every prompt change. The harness catches regressions before they hit staging.
+
+## A Concrete Pattern: The "Research → Synthesize → Verify" Loop
+
+This pattern handles 70% of our agent workloads:
+
+```
+Planner → Researcher → Synthesizer → Critic → (Human Review?) → Final Output
+                    ↑_______________|
+                          retry
 ```
 
-If `confidence` is below 0.85, the workflow routes to a **human review** queue via a Slack webhook. The Slack payload includes the record ID, confidence, and a link to the raw data.
+**Planner**: Receives user request + context. Emits 1-3 research tasks with success criteria. Temperature 0.1.
 
-## Persistence and State
+**Researcher**: Executes queries against internal docs, web search, API specs. Returns structured facts with citations. Retries up to 2x with refined queries if criteria unmet.
 
-Intermediate results are stored in **PostgreSQL** under the table `intermediate_state`. I use **SQLAlchemy**’s upsert (`ON CONFLICT DO UPDATE`) to keep the state consistent across retries.
+**Synthesizer**: Takes *only* the verified facts. Drafts response. No external access. Temperature 0.3.
 
-## Scheduling
+**Critic**: Checks every claim against the fact list. Flags unsupported assertions, contradictions, missing caveats. Outputs structured issues.
 
-The workflow is triggered by a **GitHub Actions** cron schedule that runs every hour. I also expose a manual trigger via a **FastAPI** endpoint that accepts a JSON payload and starts the chain.
+**Human Review**: Only if critic finds issues above threshold. Otherwise auto-approves.
 
-```yaml
-name: Run AI Agent
-on:
-  schedule:
-    - cron: '0 * * * *'
-  workflow_dispatch:
-```
+**Key detail**: The researcher *cannot* see the synthesizer's draft. The critic *cannot* see the planner's reasoning. Information flow is deliberately restricted. This prevents error cascade.
 
-## Monitoring and Alerts
+## Numbers From Production
 
-All steps emit structured JSON
+- **Avg workflow latency**: 12-18 seconds (3-4 agent calls + 1-2 retries)
+- **Human review rate**: 23% of requests (down from 100% in v1)
+- **Fact hallucination rate**: <2% on eval set (measured by critic + human audit)
+- **Cost per workflow**: $0.08-$0.15 (GPT-4o for planner/synthesizer, 3.5-turbo for researcher/critic)
+- **Prompt iterations to stability**: ~15 per agent role
+
+## The Limitation I Don't Have a Clean Fix For
+
+**Context window pressure on the synthesizer.**
+
+When the researcher returns 50+ facts across 15 sources, the synthesizer loses track of nuance. It conflates similar claims, drops qualifiers, or invents transitions. 
+
+Mitigations I've tried:
+- Chunk facts by topic, run multiple synthesizer calls, then merge (adds latency, merge agent introduces its own errors)
+- RAG over the fact set with a "retrieve relevant facts for this section" step (helps but adds another agent)
+- Hard token budget per fact category (forces planner to be selective, but planner isn't great at predicting what's needed)
+
+The honest answer: I still manually tune the planner's `max_facts_per_category` parameter per use case. There's no general solution that doesn't trade off something else.
+
+## What I'd Build Next
+
+A **critic-first workflow**. Instead of generating then verifying, the critic defines the verification criteria *before* the synthesizer writes. The synthesizer then produces output + a self-assessment against those criteria. Early experiments show 40% fewer critic rejections.
+
+But that's for next quarter. The current loop ships. It's observable. It fails loudly. Humans only intervene where judgment matters. That's the bar.
