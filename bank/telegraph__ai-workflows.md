@@ -1,55 +1,78 @@
 # AI workflows
 
-# Building AI Workflows That Actually Save Time
+# Building AI Workflows That Actually Ship
 
-I spent six months stitching together language models, vector databases, and automation tools before realizing I'd built a Rube Goldberg machine that broke every Tuesday. Here's what I kept.
+I've spent the last two years stitching together language models, vector databases, and orchestration layers into systems that run in production. Most tutorials show you a clever prompt chain. Few show you what breaks at 3 AM when the API latency spikes.
 
-## The Core Pattern That Works
+Here's what I've learned building workflows that process 50,000 documents a month.
 
-Every reliable AI workflow I've built follows the same skeleton: **ingest → enrich → route → act → verify**. Skip any step and the failure rate jumps from 2% to 40%.
+## The Architecture That Held Up
 
-**Ingest** pulls raw input—emails, PDFs, Slack messages, form submissions. I use n8n for this because it handles 200+ integrations natively and self-hosts on a $5 DigitalOcean droplet. Zapier works too but costs $300/month at my volume.
+**Ingestion layer**: I use a simple Python script with `unstructured` library to parse PDFs, Word docs, and HTML into clean markdown. Chunk size 800 tokens, overlap 150. This handles 90% of document types without custom parsers.
 
-**Enrich** adds context. A customer email gets tagged with account tier, purchase history, and open ticket count. I store this in Supabase (PostgreSQL + vector extension) because I need both relational queries and similarity search. Pinecone is faster for pure vector work but $70/month minimum.
+**Embedding pipeline**: `text-embedding-3-small` at $0.02 per 1M tokens. I batch 100 chunks per API call, retry with exponential backoff (max 3 retries). Costs about $12/month for our volume.
 
-**Route** decides which model handles what. Simple classification → GPT-3.5-turbo ($0.002/1K tokens). Complex reasoning → GPT-4 ($0.03/1K tokens). Code generation → Claude 3 Opus. I route with a lightweight classifier I fine-tuned on 3,000 labeled examples—costs $12 to train, saves $200/month in model fees.
+**Vector store**: Pinecone serverless. 1536 dimensions, cosine similarity. I namespace by client and document type—makes deletion trivial when contracts expire.
 
-**Act** executes the output. Draft reply, create Jira ticket, update Notion page, trigger webhook. This is where most workflows fail: the model hallucinates a Jira field name and the whole chain stops. I wrap every action in a validation schema (Zod for TypeScript, Pydantic for Python) that rejects malformed output before it hits the API.
+**Retrieval**: Hybrid search. Dense vectors for semantic match, BM25 for exact keyword hits. Weight 0.7 dense / 0.3 sparse. Returns top 8 chunks, then rerank with `cross-encoder/ms-marco-MiniLM-L-6-v2` locally on a T4 GPU. Adds 120ms latency but cuts hallucination by roughly 40% in my eval set.
 
-**Verify** runs a shadow check. Did the ticket actually create? Does the draft reply reference the right order number? I log every input/output pair to a separate audit table. Once a week I sample 50 runs and grade them. My target: 95% pass rate.
+**Generation**: GPT-4o-mini for most tasks, GPT-4o only when the prompt exceeds 16k tokens or needs complex reasoning. Temperature 0.1, top_p 0.9. System prompt includes 3 few-shot examples pulled from our annotated eval set.
 
-## Tools I Actually Pay For
+**Observability**: LangSmith for tracing, custom dashboard for cost/latency/quality per workflow. Alert if p95 latency > 3s or error rate > 2%.
 
-| Tool | Monthly Cost | What It Replaces |
-|------|-------------|------------------|
-| n8n (self-hosted) | $5 (VPS) | Zapier, Make |
-| Supabase Pro | $25 | Airtable + Pinecone |
-| OpenAI API | ~$80 | Various SaaS AI features |
-| LangSmith | $39 | Custom logging/debugging |
-| Browserbase | $50 | Selenium/Playwright infrastructure |
+## The Prompt Pattern That Scales
 
-Total: ~$200/month for workflows that handle ~15,000 tasks. The SaaS equivalents would run $2,000+.
+```
+You are a [role]. Your task is [specific outcome].
 
-## A Concrete Example: Support Triage
+Context:
+{retrieved_chunks}
 
-**Before:** 3-person team manually routing 200 tickets/day. Average first response: 4.2 hours.
+Constraints:
+- Cite sources inline like [doc_3]
+- If uncertain, say "I don't have enough information"
+- Output JSON matching this schema: {schema}
 
-**After:** Workflow ingests via Gmail API → enriches with Supabase customer data → routes by issue type (billing → GPT-3.5, technical → GPT-4, feature request → Claude) → drafts reply in Gmail drafts → human reviews → sends.
+Examples:
+{3_few_shot_examples}
 
-**Results:** 180/200 tickets auto-drafted. Human review takes 90 seconds/ticket. First response: 22 minutes. One support hire deferred indefinitely.
+Input: {user_query}
+```
 
-**The catch:** Hallucinated refund amounts. GPT-3.5 invented $47.50 refunds on $29 plans. Fixed by adding a "refund calculator" tool the model must call—hardcoded logic, zero model discretion on money.
+Every workflow uses this template. Only the role, schema, and examples change. Version control the prompts in Git—treat them like code.
 
-## The Honest Limitation
+## Evaluation: The Part Everyone Skips
 
-These workflows degrade silently. A model update changes output format slightly. A vendor API adds a required field. The validation schema catches it, but the task sits in "failed" state until someone notices. I have no automated alerting that distinguishes "transient API blip" from "structural break." My weekly audit catches it, but that means up to 7 days of silent failures.
+I built a 200-question eval set from real user queries, annotated with expected answers and source documents. Run it nightly via GitHub Actions.
 
-I've tried automated regression tests against golden datasets. They catch 60% of breaks. The other 40% are semantic—output validates but means something wrong. No tooling solves this yet. Budget 2 hours/week for manual review if you run this in production.
+Metrics I track:
+- **Faithfulness**: Does the answer contradict retrieved context? (target > 95%)
+- **Answer relevance**: Does it actually address the question? (target > 90%)
+- **Citation accuracy**: Are cited chunks actually relevant? (target > 93%)
 
-## What I'd Build Next
+When faithfulness drops below 92%, I know the retriever is pulling garbage or the prompt needs tightening.
 
-A "workflow health score" dashboard: success rate, latency p95, token cost per task, human intervention rate. Alert when any metric shifts >2 standard deviations from 30-day baseline. But that's a month of engineering work, and the weekly audit works well enough for now.
+## One Honest Trade-off
+
+**Local reranking saves money but caps throughput.** The cross-encoder on a single T4 handles ~15 queries/second. At peak we hit 40 QPS and latency balloons. Options: batch rerank requests (adds complexity), provision more GPUs (costs $0.35/hr each), or accept higher hallucination risk by skipping rerank for low-stakes queries. I chose the last one—flagged in the UI as "fast mode"—and users barely noticed.
+
+## The Stack in One File
+
+```
+requirements.txt
+unstructured==0.14.6
+openai==1.35.0
+pinecone==3.1.0
+sentence-transformers==3.0.0
+langsmith==0.1.90
+```
+
+Total monthly infra: ~$180 (Pinecone $60, OpenAI $50, GPU $70). Engineering time: 2 weeks to v1, 6 months of incremental hardening.
+
+## What I'd Do Differently
+
+Start with evals before writing a single line of pipeline code. The first 50 annotated examples would have caught the chunking strategy that butchered table-heavy financial docs. I discovered that at month 4.
 
 ---
 
-*Running these workflows since 2023. Stack evolves monthly. Principles haven't changed.*
+*Running this in production since early 2024. The architecture hasn't changed—only the prompts, the eval set, and the confidence thresholds.*
