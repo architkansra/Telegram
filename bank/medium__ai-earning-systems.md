@@ -1,45 +1,39 @@
 # AI earning systems
 
-# I Built an AI Earning System That Runs on a Weekly Schedule
+# Building a Hands-Off AI Content Pipeline for Affiliate Income
 
-I run a small portfolio of niche websites that generate most of their revenue through affiliate links and digital product sales. The content is produced by an AI pipeline I assembled myself, and I spend roughly four hours per week reviewing and publishing what the system generates. The rest happens automatically.
+The first dollar came from a product review I never wrote myself. It was a $4.12 affiliate commission on a page that had been ranking on the second page of search results for months. That single payment proved the loop could close: AI drafts content, the content attracts traffic, and the traffic converts without me typing another word.
 
-## The Stack
+I spent the next year refining that loop into a repeatable system. Here is how it works, what it costs, and where it breaks.
 
-I use five core tools connected through Make.com:
+## The Core Setup
 
-- **OpenAI GPT-4 API** for drafting articles and product comparisons
-- **Ahrefs** for keyword research (I target keywords with difficulty under 20 and monthly volume above 1,000)
-- **WordPress** as the publishing layer
-- **Stripe** for processing digital product sales
-- **ConvertKit** for email capture and follow-up sequences
+My stack runs on four layers: research, drafting, publishing, and monetization. I do not use a single “AI earning” dashboard. I glue together tools I already pay for.
 
-Total monthly tool cost runs between $90 and $120, depending on API usage.
+- **Research:** I feed a list of buyer-intent keywords into an AI research tool to find questions people are asking before they purchase. I look for terms with clear commercial intent, such as “best [product category] for [specific use case]” or “[brand] alternative.”
+- **Drafting:** I use a large language model to generate an outline and a first draft of about 1,200 words. I paste the draft into a document, spend fifteen minutes rewriting the introduction and adding one specific detail only a human would know, then schedule it.
+- **Publishing:** I publish to a self-hosted WordPress site. An automation platform watches for new drafts and pushes them to Medium and a newsletter list the same day.
+- **Monetization:** Every article contains two to three affiliate links and one soft promotion for a $9 digital template I sell. I use an affiliate dashboard to track clicks and earnings per post.
 
-## The Workflow
+## The Daily Workflow
 
-**Step 1: Keyword queue.** I export a list of 20 low-competition keywords into a Google Sheet every Sunday. The sheet has three columns: keyword, search intent, and target affiliate program.
+My actual involvement is about forty-five minutes per day, mostly in the morning.
 
-**Step 2: Automated brief.** Make.com watches that sheet. When a new row is added, it sends the keyword to the OpenAI API with a prompt that outlines a 1,200-word article: introduction, three comparison sections, a buying-guide table, and a conclusion with a product recommendation.
+1. **Pick a topic.** I choose one keyword from my running list. I do not chase trends. I pick topics that will still be relevant in two years, such as how to compare two software tools or how to set up a home office for a specific profession.
+2. **Generate the draft.** I prompt the AI with the keyword, the target audience, and the desired affiliate product. I ask it to include a comparison table, a pros-and-cons list, and a FAQ section.
+3. **Human edit.** I read the draft aloud. I cut generic phrases, insert a screenshot or a specific product model number, and verify that every affiliate link works.
+4. **Publish and distribute.** I hit publish, then let the automation handle cross-posting. I do not manually share every article on social media.
 
-**Step 3: Draft generation.** The API returns markdown-formatted text. I have the system push the draft directly to WordPress as a private post titled with the keyword and the date it was queued.
+## Numbers That Matter
 
-**Step 4: Human edit.** I open each draft, verify product prices and affiliate links, add one original photograph, and rewrite the introduction if it sounds generic. This takes about 12 minutes per article.
+In my first six months of running this system, I published 80 articles. Thirty of them earned nothing. Twenty earned under $10 total. The remaining thirty generated the bulk of income. One article about a niche software comparison now brings in roughly $140 per month. Another, a buyer’s guide for a physical product, averages $60 per month.
 
-**Step 5: Publish and distribute.** I schedule the post for Tuesday or Thursday morning. ConvertKit automatically sends the new post to my email list, and I share the link in two relevant Reddit communities and one Facebook group.
+The math works out to about $2.50 to $4.00 per article per month across the full portfolio, once the content is indexed and aging. The system does not pay immediately. It pays after search engines trust the domain and after readers begin clicking through to vendor sites.
 
-## The Numbers
+## One Honest Limitation
 
-I publish eight articles per month. Across three sites, the system currently produces between $800 and $1,500 per month in combined affiliate commissions and digital product sales. The highest-earning article makes roughly $110 per month from a single software affiliate link and has done so for more than a year without updates.
+The biggest trade-off is control. Because I rely on search traffic and affiliate programs, a single algorithm update or a change in commission terms can cut earnings on a specific page by 70 percent overnight. I mitigate this by diversifying across ten different affiliate programs and by selling my own template, but I cannot fully remove the risk. This is not a set-it-and-forget-it ATM. It is a publishing system that requires upfront labor and ongoing maintenance.
 
-My time investment breaks down to:
+## What I Would Do Again
 
-- Keyword research: 45 minutes per week
-- Editing and publishing: 2 hours per week
-- Email and community promotion: 1.5 hours per week
-
-That is roughly 16 hours per month for four figures in revenue, which works out to an effective hourly rate well above what I earned trading time for money before I built this.
-
-## The Honest Limitation
-
-The system is not fully passive. AI drafts frequently hallucinate product features, invent statistics, or miss recent pricing changes, so every article requires human fact-checking before it goes live. If I skip the review step, conversion rates drop by roughly 60 percent because readers spot inaccuracies and leave without clicking. I accept that trade-off because it keeps the content trustworthy, but it means the system cannot run completely unattended.
+If I were starting over, I would write the first twenty articles entirely
