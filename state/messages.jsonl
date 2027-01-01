@@ -1,10 +1,3 @@
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: प्रधानमंत्री ग्रामीण आवास योजना", "ts": "2027-01-01T05:55:29Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): प्रधानमंत्री ग्रामीण आवास योजना", "ts": "2027-01-01T05:55:29Z"}
-{"type": "gate_bridge", "id": "telegraph", "work": "telegraph", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2027-01-01T05:55:29Z"}
-{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: 2027 gold silver outlook - 6h window, sab content works isko use karenge", "ts": "2027-01-01T05:55:29Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T05:55:48Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T05:56:01Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3299 -> 3113 chars)", "ts": "2027-01-01T05:56:01Z"}
 {"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: 2027 gold silver outlook) - post BLOCK", "ts": "2027-01-01T05:56:01Z"}
 {"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: 2027 gold silver outlook", "ts": "2027-01-01T05:56:01Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): 2027 gold silver outlook", "ts": "2027-01-01T05:56:01Z"}
@@ -398,3 +391,10 @@
 {"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Content automation", "ts": "2027-01-01T07:48:28Z"}
 {"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Creator economy", "ts": "2027-01-01T07:48:31Z"}
 {"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Creator economy", "ts": "2027-01-01T07:48:35Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T07:48:56Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T07:49:14Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2295 -> 2271 chars)", "ts": "2027-01-01T07:49:14Z"}
+{"type": "gate_reject", "id": "bluesky", "work": "bluesky", "detail": "final gate reject (topic: பார்டர்-கவாஸ்கர் டிராபி) - post BLOCK", "ts": "2027-01-01T07:49:14Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): பார்டர்-கவாஸ்கர் டிராபி", "ts": "2027-01-01T07:49:14Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T07:49:26Z"}
+{"type": "survival_bake", "id": "bluesky", "work": "bluesky", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Earning online", "ts": "2027-01-01T07:49:26Z"}
