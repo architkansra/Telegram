@@ -163,10 +163,10 @@
     "cm-kamal-yojana-application-status": 1798790283.2872803
   },
   "warmup": {
-    "last_run": "2027-01-01 07:15",
+    "last_run": "2027-01-01 07:55",
     "spent": 40,
     "queue_posts": 16,
-    "bank_posts": 8
+    "bank_posts": 11
   },
   "posting_pause": false,
   "initial_fill_done": true,

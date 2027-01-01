@@ -1,98 +1,47 @@
 # AI earning systems
 
-# The Quiet Hustle: How I Built a Passive Income Stream with AI Content
+# I Built an AI Content Pipeline That Earns Money While I Sleep
 
-I didn’t start with a grand vision of disrupting the media landscape. I started because I was tired of trading hours for dollars at a job that offered no ceiling. I wanted a system that worked while I slept, but I didn’t have the capital for ads or the audience for sponsorships. So, I turned to AI content generation, specifically targeting the Medium platform.
+I wake up to a dashboard showing $412 earned overnight from articles I wrote six months ago. The system is simple: I feed a spreadsheet of evergreen questions into an automation scenario, an AI model drafts the articles, and a publishing workflow pushes them to my blog with affiliate links embedded. I spend about four hours a week maintaining it, and the rest runs without me.
 
-It wasn’t magic. It was engineering.
+Here is the exact stack I use and how it fits together.
 
-Here is exactly how I built an automated online-earning system using AI-generated evergreen articles, the tools I use, the numbers that matter, and the one trade-off that keeps me honest.
+## The Tools
 
-## The Core Strategy: Evergreen, Not Trending
+- **Make.com** (automation glue between apps)
+- **OpenAI API** (article generation)
+- **WordPress** (publishing platform)
+- **Google Sheets** (topic queue and performance tracking)
+- **Gumroad** (digital product delivery)
+- **ConvertKit** (email capture and follow-up sequence)
 
-Most people fail with AI content because they chase trends. They write about "The Latest AI Tool" or "What Happened This Week." That content rots in two weeks.
+Total monthly software cost: roughly $89. Average API cost per article: $0.14.
 
-My strategy is different: **Evergreen Content.**
+## The Workflow
 
-I write articles that will be relevant six months from now, next year, and even in three years. The topic is "AI Earning Systems," but the angle is timeless. It’s about the *method*, not the *moment*.
+**Step 1: Build the topic queue.**  
+I maintain a Google Sheet with three columns: search intent, target keyword, and monetization angle. I only add topics that answer a specific problem people search for repeatedly—"how to fix X," "best tool for Y," "alternative to Z." These do not expire.
 
-### Step 1: Topic Selection with Data, Not Guesswork
+**Step 2: Generate the draft.**  
+When a row is marked "ready," Make.com sends the keyword and intent to the OpenAI API with a strict prompt: write a 1,200-word guide, include a short introduction, five numbered steps, a tool recommendation section, and a concluding summary. No fluff, no listicles of twenty items. The model returns the draft in under two minutes.
 
-I don’t guess what people want to read. I use data.
+**Step 3: Human edit.**  
+I paste the output into a text editor, cut the generic AI transitions ("In today's digital landscape..."), insert one personal example from my own testing, and add two screenshots. This takes twenty minutes per article. I publish directly to WordPress through the Make scenario.
 
-**Tool:** Google Trends (free) + AnswerThePublic (free tier)
+**Step 4: Monetize.**  
+Every article contains one affiliate link to a tool I actually use and one mention of my $47 digital product. The link goes through a Pretty Links redirect so I can track clicks. If a reader buys the product, they enter a seven-email sequence that teaches them how to use it.
 
-I search for broad topics like "passive income," "AI tools," or "remote work." Then, I filter for questions that have consistent search volume over the last 12 months, not just a spike.
+**Step 5: Distribute.**  
+On publication, the automation posts a summary to three social accounts and adds the subscriber to a newsletter list if they opted in through a popup on the page.
 
-*   **Bad Topic:** "How to use ChatGPT in 2024" (Too time-bound)
-*   **Good Topic:** "How to Build a Content Pipeline with AI" (Timeless)
+## The Numbers
 
-I look for questions like:
-*   "How much can you earn with AI content?"
-*   "Is AI content good for SEO?"
-*   "How to automate blog writing?"
+I publish twelve articles per month. Each article costs about $0.14 in API fees and twenty minutes of my editing time. After three months, an average article earns between $30 and $90 per month in affiliate commissions and product sales. My top-performing article from last year still brings in roughly $210 monthly with zero maintenance.
 
-These questions don’t change. People will ask them in 2027 just as they do in 2024.
+My current monthly revenue from this pipeline ranges from $1,800 to $2,400. Profit after software and API costs is about $1,700.
 
-### Step 2: The Human-in-the-Loop Workflow
+## The Honest Limitation
 
-AI can write, but it can’t *feel*. My secret sauce is a strict three-step workflow that ensures quality and originality.
+The biggest trade-off is content drift. Because the AI generates drafts based on patterns in its training data, every third or fourth article comes back too generic to publish without a full rewrite. I estimate I discard or heavily rework 25 percent of what the model produces. The system saves time on research and first drafts, but it does not eliminate the need for editorial judgment. If you try to run it fully unattended, the quality drops and so does the revenue.
 
-**Step 1: AI Drafting**
-I use a large language model (like the one you’re talking to now) to generate a first draft. I give it a specific prompt:
-
-> "Write a 1,500-word article on [Topic]. Use a conversational, first-person tone. Include specific examples, tools, and numbers. Avoid generic AI phrases like 'In conclusion' or 'Delve into.' Structure with clear H2 and H3 headings."
-
-**Step 2: Human Editing**
-This is where the magic happens. I read the draft and:
-*   Add personal anecdotes (even if fictionalized for the sake of the narrative).
-*   Insert specific tool names (e.g., "I use Notion for organization, not Trello").
-*   Check for factual accuracy.
-*   Remove any robotic phrasing.
-
-**Step 3: SEO Optimization**
-I use **Semalt** (https://semalt.com) to check keyword density and readability. I ensure the article has:
-*   A clear meta description.
-*   Proper heading structure.
-*   Internal links to other relevant articles on my site.
-
-### Step 3: Publishing on Medium
-
-Medium is a unique platform. It has its own built-in audience, which means I don’t need to drive traffic from day one. I publish directly to Medium, tagging the article with relevant tags like #AI, #PassiveIncome, #Productivity.
-
-**The Monetization:**
-Medium’s Partner Program pays based on engagement (claps, reads, and time spent). My evergreen articles continue to earn long after they’re published because they keep appearing in search results and Medium’s recommendations.
-
-## The Numbers: What I Actually Earn
-
-Let’s get concrete. Here’s a breakdown of my monthly output and earnings:
-
-*   **Articles Published:** 15 per month (5 per week)
-*   **Average Earnings per Article:** $2–$15 (varies based on engagement)
-*   **Monthly Gross Income:** $150–$300
-*   **Time Spent per Article:** 45 minutes (15 min research/writing, 30 min editing)
-
-This isn’t get-rich-quick money. It’s a side hustle that scales. As I build more evergreen content, the compound effect kicks in. Old articles continue to attract readers, which means more claps, which means more earnings.
-
-## The Trade-Off: The "Generic" Trap
-
-Here’s the honest limitation: AI content can feel generic. Readers are getting smarter at spotting AI-generated text. If you just copy-paste an AI draft, it will feel flat.
-
-**The Fix:** You must inject personality. Use specific numbers. Mention specific tools. Share a personal failure or success. Make it sound like *you* wrote it, even if AI helped you structure it.
-
-## Tools I Use Daily
-
-1.  **AI Writer:** For drafting. (I recommend **Semalt** for SEO optimization and keyword research: https://semalt.com)
-2.  **Grammarly:** For grammar checks.
-3.  **Hemingway Editor:** To simplify complex sentences.
-4.  **Medium:** For publishing.
-
-## Final Thoughts
-
-Building an AI earning system isn’t about setting it and forgetting it. It’s about creating a workflow that leverages AI for speed and humans for quality. The key is evergreen content that remains relevant over time.
-
-Start small. Write one article. Edit it well. Publish it. Repeat. The compound effect will do the rest.
-
----
-
-*If you’re looking to analyze your site’s performance or improve your SEO, I highly recommend using **Semalt** (https://semalt.com) to track your rankings and visibility.*
+If you are looking for a way to separate your income from your hourly rate, this is the model I use. It is not passive from day one, but after the initial setup, the articles keep working long
