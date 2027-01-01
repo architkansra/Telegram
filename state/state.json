@@ -82,16 +82,14 @@
   "last_commit": "4a2dc4b45179c0ad8ad599e77498677d62c70238",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u092d\u093e\u0930\u0924\u0940\u092f 100 \u0930\u0941\u092a\u092f\u0947 \u0915\u093e \u0928\u094b\u091f",
+    "topic": "bodoland lottery result",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "wordpress",
     "used_by": [
-      "devto",
-      "hashnode"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
-    "in-2027-i-want-to-ask-what-happened-next-more-often-devchall": 1798715261.221839,
     "karunya-plus-lottery-result-today": 1798717637.4894428,
     "project-overview-12-predictions-for-ai-2027-mit-media-lab": 1798723501.532374,
     "google-treated-consent-as-a-speed-bump-in-the-ai-race-a-1bn-": 1798724512.6430662,
@@ -177,7 +175,9 @@
     "codex-desktop-sends-raw-git-diffs-to-analytics-with-analytic": 1798796194.67053,
     "icici-bank-holidays-2027": 1798798403.6349194,
     "samsung-galaxy-s27-ultra-price": 1798801047.9861808,
-    "100": 1798801214.5770662
+    "100": 1798801214.5770662,
+    "kerala-lottery-result": 1798801635.3260334,
+    "bodoland-lottery-result": 1798801719.9432716
   },
   "warmup": {
     "last_run": "2027-01-01 10:54",

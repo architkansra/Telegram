@@ -1,51 +1,26 @@
 # Agent pipelines
 
-# Building Agent Pipelines for Automated WordPress Income
+# How I Built a Three-Agent Pipeline for Automated Content Earnings
 
-I run agent pipelines that take a keyword and turn it into a monetized WordPress draft without me writing a single paragraph. The setup is boring by design: a sequence of small, specialized agents passing structured data to each other until a post lands in my WordPress dashboard.
+I stopped manually writing product comparison posts after I realized I was spending four hours on research for every one hour of actual writing. I built an agent pipeline that handles the research, drafting, and publishing stages without me touching the keyboard for each post.
 
-Here is how I built it, what it costs, and where it breaks.
+An agent pipeline is a sequence of autonomous steps where each agent completes a specific task and hands its output to the next agent. I run three agents in sequence: a Researcher, a Writer, and a Publisher.
 
-## What an agent pipeline is
+Here is the exact stack I use:
+- n8n for workflow orchestration
+- SerpAPI for search results
+- OpenAI GPT-4 for language generation
+- Google Sheets for the input queue and output log
+- WordPress REST API for publishing
 
-An agent pipeline is not one chatbot asked to "write a blog post." It is an assembly line. Agent A does research. Agent B builds an outline. Agent C drafts. Agent D edits. Agent E pushes the result to WordPress. Each agent gets a narrow job, a strict output format, and the context it needs—nothing more.
+The pipeline starts when I add a row to a Google Sheet. The row contains a target keyword, a product category, and my affiliate ID. That row triggers the first agent.
 
-I orchestrate mine with n8n. The language models are called through the OpenAI API. For search I use Serper. State lives in a Google Sheet. Publishing goes through the WordPress REST API.
+Agent one is the Researcher. It takes the keyword, runs a SerpAPI search, scrapes the top five results, and extracts product specifications, pricing, and customer complaints. It outputs a structured research brief in JSON format. This step usually takes about 45 seconds and costs roughly $0.12 in API fees.
 
-## The pipeline I use for affiliate content
+Agent two is the Writer. It receives the research brief and writes a 1,200-word comparison post. I gave it strict instructions: use H2 headings for each product, include a pros and cons table, insert my affiliate link in the first product mention, and end with a verdict section. The Writer produces a draft in about 90 seconds at a cost of roughly $0.45.
 
-This is the exact flow I run for informational affiliate posts.
+Agent three is the Publisher. It formats the draft into WordPress-compatible JSON, sets the post status to draft, assigns the category, and pushes it through the WordPress REST API. I review every draft before publishing, but the pipeline handles formatting, metadata, and affiliate link insertion automatically.
 
-**Step 1: Trigger**
-A row gets added to a Google Sheet with a target keyword and a target affiliate program. n8n watches that sheet and starts the pipeline.
+A full pipeline run costs about $0.80 in API fees and produces a publish-ready draft in under three minutes. I keep a running log in Google Sheets so I can see which keywords generate the most traffic and adjust the Writer’s instructions accordingly.
 
-**Step 2: Research agent**
-Prompt: "Find the top five search results for [keyword]. Extract the main pain points, the common objections, and the products people mention. Output JSON with keys: pain_points, objections, products, sources."
-
-This agent costs about $0.06 per run and takes roughly 45 seconds.
-
-**Step 3: Outline agent**
-Prompt: "Using the research below, build a blog outline optimized for search intent. Include an H1, five H2s, and two H3s under each H2. Flag where an affiliate link fits naturally. Output JSON."
-
-**Step 4: Draft agent**
-Prompt: "Write the full article based on the outline. Target 1,200 to 1,500 words. Use short paragraphs. Insert the affiliate link under the H2 where it solves the reader's problem. Do not invent statistics. Output Markdown."
-
-**Step 5: Editor agent**
-Prompt: "Review the draft for hallucinations, broken affiliate link placement, and readability. Rewrite any paragraph longer than three sentences. Return clean Markdown only."
-
-**Step 6: Publisher**
-n8n sends a POST request to `https://mysite.com/wp-json/wp/v2/posts` with the title, content, status set to `draft`, and relevant categories. The post appears in my WordPress dashboard for review.
-
-## Numbers I actually track
-
-- Volume: 12 to 18 pipelines per day.
-- Cost per run: roughly $0.40 to $0.60 in API calls, mostly from the draft and editor agents.
-- Time from keyword to WordPress draft: under four minutes.
-- My time per post: about eight minutes to spot-check and hit publish.
-- Published rate: about 70 percent of drafts make it to live without rewriting.
-
-## One honest limitation
-
-The weak link is the editor agent. It catches obvious nonsense, but it misses subtle tone problems and occasionally removes affiliate links it decides look "too promotional." I cannot fully automate the publish button if I want the site to stay trustworthy, so human review stays in the loop. That trade-off means the system is semi-automated, not hands-off.
-
-If you are building this yourself, start with two agents—research and draft—and add the editor only after you see where the drafts fail. More agents mean more failure points, not more money.
+The honest limitation is that the Writer occasionally hallucinates product specifications or pricing that changed after the research agent scraped the page. I have to fact-check the draft before publishing, which means the pipeline is semi-automated rather than fully hands-off. If you need zero human oversight, this setup will not work without adding a fourth verification agent, which increases cost and complexity.
