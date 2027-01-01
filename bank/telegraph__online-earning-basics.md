@@ -1,44 +1,52 @@
 # Online earning basics
 
-# Online Earning Basics: What I Learned From My First $1,000
+# How I Started Earning Online Without a Special Degree
 
-I made my first dollar online writing a 400-word product description for $5. It took me ninety minutes. That hour-and-a-half taught me more about earning online than any course I bought later.
+I made my first $47 online by writing a 600-word article for a client I found on a freelance marketplace. I had no portfolio, no degree in writing, and no connections. What I had was a free account, a sample piece I wrote in Google Docs, and the willingness to send ten proposals before getting one reply.
 
-Here is how I actually started, with the tools, rates, and steps I used.
+Here is the exact setup I used, the numbers I tracked, and the one trade-off I had to accept.
 
-## Pick one skill and one platform
+## The setup that worked for me
 
-Do not try five things at once. I started with writing because it was the only skill I already had. I created profiles on two general freelance marketplaces and kept them under 200 words: what I do, one example of work, and my rate.
+I picked one skill I already had—writing short informational articles—and listed it on two platforms: Upwork and Fiverr. I did not build a website first. I did not buy a course. I created a simple profile with a clear headline, uploaded three samples in PDF format, and set my starting rate at $20 per hour.
 
-If you do not write, pick one repeatable task: data entry, basic graphic design, virtual assistance, or transcription. The specific skill matters less than the ability to deliver it the same way every time.
+For payments, I linked a PayPal account and a separate checking account so I could see exactly what came in and what went out. I also used Canva for basic cover images and Grammarly to catch spelling errors before I submitted anything.
 
-## Set a number and stick to it
+## The math I actually used
 
-My first rate was $15 per hour. I quickly switched to flat project fees because clients prefer knowing the cost upfront. My early price list looked like this:
+Platform fees are real, and I built them into my pricing from day one.
 
-- 500-word article: $25
-- Basic product listing: $10
-- Simple email draft: $20
+- Upwork takes a sliding percentage based on lifetime billings with a client. At the start, that was 20 percent.
+- Fiverr takes 20 percent of each order.
+- PayPal charges a standard transaction fee plus a fixed currency fee depending on the country.
 
-I tracked every job in a Google Sheet with columns for date, client, pay amount, and platform fee. After three months, my average rate had moved to $35 per project because I stopped accepting the lowest bids.
+If I charged $50 for an article on Fiverr, I received $40 before PayPal fees. After PayPal, I kept roughly $38. I treated that $38 as my real earnings, not the $50 the client saw.
 
-## Tools that cost nothing
+I tracked every project in a spreadsheet with these columns: date, client, platform, gross pay, platform fee, payment processor fee, net pay, and hours worked. This showed me that my effective hourly rate started around $18 and rose to about $35 after six months of repeat clients.
 
-I ran the entire operation with free tools:
+## The weekly routine
 
-- Google Docs for drafts and delivery
-- Canva free tier for simple graphics
-- PayPal for invoicing outside of platforms
-- A basic spreadsheet for tracking income
+I treated this like a part-time job with fixed blocks of time.
 
-Most freelance platforms take 10% to 20% of each payment. I built that fee into my quotes instead of being surprised by it later.
+- Monday: Browse new job posts and send five customized proposals. I never used copy-paste templates; I referenced one specific detail from the client's posting.
+- Tuesday through Thursday: Deliver work. I aimed for one article per day, usually between 800 and 1,200 words.
+- Friday: Follow up on unanswered proposals and request reviews from completed clients.
+- Saturday: Update samples and adjust my profile or rates if I had at least three positive reviews.
 
-## The first month
-
-My goal was five proposals or pitches per day, five days a week. I sent short messages that referenced the client's specific job post, not a generic template. In month one, I earned about $200. In month three, it was closer to $700. The jump came from repeat clients and higher flat fees, not from working more hours.
+Consistency mattered more than intensity. I worked ten hours per week, not forty, because I was also employed full-time.
 
 ## The honest limitation
 
-Online earning at the beginner level trades time for money. If you stop working, the income stops. There is no paid time off, no employer tax withholding, and no guaranteed workload. Platforms can also suspend accounts or change their fee structure without warning, which is why I eventually moved regular clients off the marketplace and invoiced them directly.
+The trade-off is income instability. Some weeks I earned $200; other weeks I earned nothing because a client paused their project or a platform held funds for a security review. I never relied on this as my only source of income until I had three months of living expenses saved and at least two retainer clients paying on a predictable schedule.
 
-Start with one skill, one rate, and five pitches a day. Everything else comes after the first payment clears.
+If you want predictable cash from day one, online freelancing is not the right starting point. It rewards people who can handle uneven cash flow and who keep applying even after a quiet week.
+
+## What to do first
+
+1. Choose one service you can deliver with tools you already own.
+2. Create profiles on two freelance platforms and set a rate that covers platform fees plus your time.
+3. Write or produce three samples and upload them as PDFs.
+4. Send five proposals per week and track every dollar in a spreadsheet.
+5. Raise your rate only after you have five positive reviews.
+
+Start small, track everything, and let the repeat clients build the stability.
