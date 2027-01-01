@@ -1,33 +1,36 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Running Reliable Workflows Without Subscription Fees
+# Zero-Cost Automation: How I Run Workflows Without Paying for SaaS
 
-Automation used to feel like something you needed a budget for. A few years ago, I spent money on Zapier and IFTTT just to move data between the handful of apps I used daily. What I didn’t realize was that most of what I was paying for was just a few lines of logic I could replicate for free, using tools I already had access to. Over time, I rebuilt my entire personal productivity stack without spending a dime on recurring subscriptions. Here’s exactly how I did it, the tools I rely on, and the one trade-off I’ve learned to live with.
+I used to pay $29 a month for a workflow tool that did one thing: it watched a Gmail label, parsed PDF attachments, and appended rows to a Google Sheet. After six months, I realized I was paying for infrastructure I already owned. I rebuilt the same pipeline for zero dollars using self-hosted software, free tiers, and a laptop that was already sitting on my desk. I have been running it that way for over two years.
 
-### What “zero-cost” actually means
+Zero-cost automation means replacing subscription services with open-source tools, generous free tiers, and hardware you already control. It does not mean using "free trials" that expire. It means designing systems where the marginal cost of running another workflow is zero.
 
-When I say zero-cost, I’m not talking about free trials that expire or freemium tiers that silently reduce your limits after a month. I’m talking about tools and workflows that remain functional indefinitely without requiring a credit card. The foundation is usually one of three things:
+## The stack I actually use
 
-1. **Self-hosted open-source software** – you install it once on a server, a cheap VPS, or even your own machine, and it stays free forever.
-2. **Built-in automation from platforms you already pay for** – Google Workspace, Microsoft 365, and many SaaS products include scripting or integration features that most users never touch.
-3. **Shell-level tools** – cron, bash, Python, and built-in OS schedulers that have been around since the 1970s and require no ongoing fees.
+I run four layers. None of them require a credit card.
 
-I landed on a hybrid approach. Most of my automation runs on a combination of Google Sheets macros, n8n (self-hosted via Docker), and the occasional bash script triggered by a cron job. None of these cost anything per month, and all of them have been stable for years.
+**Orchestration:** n8n, self-hosted via Docker. I run it on an old Intel NUC that also acts as a home media server. The community edition is source-available and free to self-host. It handles visual workflow building, HTTP requests, and branching logic without the per-task pricing of cloud automation platforms.
 
-### A concrete, step-by-step example
+**Scheduling and lightweight compute:** GitHub Actions. Private repositories include 2,000 free minutes per month. I use about 45 minutes a month for nightly checks and data syncs. For anything that needs to run more frequently than once a day, I fall back to cron on the NUC.
 
-Let’s say you need to pull daily stock prices into a Google Sheet, format them, and email a summary every morning. Here’s how I’d set it up for free:
+**Glue logic:** Google Apps Script. It is free, triggers on time intervals or Gmail events, and reads/writes Google Sheets natively. I use it as the bridge between Gmail and my self-hosted n8n instance.
 
-1. **Google Sheets + IMPORTHTML** – I use `=IMPORTHTML("https://finance.yahoo.com/quote/AAPL/history", "table", 1)` to pull the latest close price directly into a cell. No API keys, no third-party service. The formula updates when the sheet recalculates.
-2. **Google Apps Script for email** – I open the Sheet’s script editor (`Extensions ▶ Apps Script`) and write a simple function that reads the price cell, formats a message, and sends it via `MailApp.sendEmail()`. I’ve had this running on a daily trigger for over two years without touching the code.
-3. **n8n self-hosted for more complex logic** – If I need branching logic (e.g., “if price drops below X, send a different alert”), I spin up n8n in a Docker container on a $5/month VPS (or even on a home server with no cost). n8n’s free, open-source license means I pay nothing for the software itself, and I can connect it to Google Sheets, SMTP, and Slack without hitting per-execution fees.
+**Storage:** SQLite. A single file on the NUC’s SSD. No managed database, no connection limits, no monthly bill.
 
-The whole thing takes about 20 minutes to set up, and once it’s running, it just works. No monthly invoices, no “your free tier limit is now 100 runs per month” notifications.
+## A concrete workflow: invoice intake
 
-### Tools I’ve come to rely on
+Here is the exact pipeline I run for processing vendor invoices.
 
-| Purpose | Free Tool | Why It Stays Free |
-|---------|-----------|-------------------|
-| Visual workflow building | n8n (self-hosted) | Open-source MIT license; you pay for the server, not the software |
-| Spreadsheet automation | Google Sheets + Apps Script | Google’s free tier includes full script execution and triggers |
-| Simple scheduling | cron (Linux/mac
+1. **Capture:** Gmail applies the label `invoices` to any message with a PDF attachment from a known vendor domain.
+2. **Trigger:** A Google Apps Script bound to that Gmail account runs every five minutes. It searches for threads with the `invoices` label, downloads the PDF attachments to Google Drive, and sends an HTTP POST to my n8n webhook with the file URL, sender address, and timestamp.
+3. **Parse:** n8n receives the webhook, downloads the PDF, and runs it through a local OCR node (Tesseract, wrapped in a Python script executed via n8n’s Execute Command node). It extracts the invoice number, total amount, and due date.
+4. **Validate:** A code node checks that the total is greater than zero and that the invoice number does not already exist in the SQLite database. If it is a duplicate, n8n stops and logs the event.
+5. **Store:** n8n inserts the row into SQLite and appends a copy to a Google Sheet for my accountant.
+6. **Notify:** n8n sends a Slack message via an incoming webhook to a private channel. The message includes the amount and a link to the source PDF in Drive.
+
+I process roughly 40 invoices a month this way. The total compute time is under ten minutes. The cost is $0. The previous SaaS version cost $348 per year.
+
+## A second workflow: automated backups
+
+Every night at 02:00, a GitHub Actions workflow runs on a schedule. It connects via SSH to the NUC, tars the n8n data folder and the SQLite database, encrypts the archive with age, and pushes it to a private GitHub repository using Git LFS. The repository retains 90 days of history. Restoration takes one command
