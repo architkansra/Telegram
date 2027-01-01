@@ -1,60 +1,50 @@
 # Earning motivation design
 
-# Designing Pinterest Pins That Sustain Earning Motivation
+# Designing Pinterest Pins That Motivate Clicks for Automated Earning Systems
 
-I stopped treating Pinterest as a traffic source and started treating it as a motivation engine. Automated online-earning systems run in the background while you sleep, but the human side of the operation still needs visible proof that work is paying off. Without that proof, motivation decays inside thirty days. I design specific pins to interrupt that decay.
+I build Pinterest funnels for automated online-earning systems, and the pins that convert do not look like billboards. They look like useful answers. A pin has roughly one second to earn a click before a user scrolls past, so every design choice—font size, color block, headline length—must serve the motivation to click through to an automated offer.
 
-Here is the system I use.
+Here is the system I use, with the exact numbers and tools I rely on.
 
-## Step 1: Set Revenue Anchors Before You Design Anything
+## Start With the Pin Geometry
 
-I do not design motivation pins around vague ideas like “financial freedom.” I design them around exact dollar amounts that an automated system can realistically produce.
+I design every pin at 1000 by 1500 pixels, which is the 2:3 vertical ratio Pinterest displays most consistently in the home feed. Anything wider gets cropped or buried. I build the master template in Canva Pro because I can duplicate the layout across dozens of niches without rebuilding the grid from scratch.
 
-My anchors are:
+The layout follows a fixed visual hierarchy:
 
-- First payout: $100
-- Consistent monthly floor: $500
-- Scaling point: $1,000 per month
+*   **Top third:** One headline in bold sans-serif, minimum 96 points, no more than eight words.
+*   **Middle third:** One supporting visual element—a screenshot of the earning dashboard, a process diagram, or a mockup of the automated result.
+*   **Bottom third:** A single call-to-action button graphic with three to five words, such as "See the system" or "Get the template."
 
-Each anchor gets its own pin. The pin does not sell a course or a product. It sells the fact that the number is reachable, using a screenshot or mockup from my own dashboard.
+I never crowd the center of the pin. Pinterest overlays its own save icon and title text in the lower right, so I keep all critical copy inside a 200-pixel safe zone from every edge.
 
-## Step 2: Build a Repeatable Pin Template in Canva
+## Color and Contrast for Motivation
 
-I use Canva Pro for the design work because I can save brand colors and duplicate layouts quickly. My motivation pin template is always 1000 x 1500 pixels (the standard 2:3 Pinterest ratio).
+Motivation comes from contrast, not brightness. I use a 60-30-10 color rule: 60 percent neutral background, 30 percent secondary brand color, and 10 percent accent color reserved exclusively for the call-to-action button. If the accent color appears anywhere else on the pin, the eye loses its target.
 
-The layout I use every time:
+For automated earning offers, I test deep navy or charcoal backgrounds with white body text and an orange or yellow accent button. That combination consistently produces higher outbound click rates than pastel palettes, which read as decorative rather than actionable.
 
-- Background: solid navy (#1E2A38) or dark charcoal
-- Main number: 90-point Montserrat Bold in bright yellow (#FFD700), centered in the upper third
-- Sub-headline: 36-point Open Sans in white, directly below the number
-- Bottom strip: a 200-pixel-high image placeholder where I paste a cropped earnings screenshot or a clean mockup of the automated system’s interface
-- Small footer: my site URL in 18-point gray, bottom left corner
+## Copy That Drives Clicks
 
-I keep one master file and duplicate it whenever I hit a new anchor. Swapping the number and the screenshot takes under ten minutes.
+The text on the image is not a sales letter. It is a curiosity gap. I write headlines that promise a specific outcome without explaining the method:
 
-## Step 3: Log Real Numbers in a Spreadsheet
+*   "The $400/day setup I run on autopilot"
+*   "3 pins that built my email list while I slept"
+*   "What $1,000 in passive earnings looks like in one month"
 
-Motivation pins fail when they feel aspirational instead of evidentiary. I keep a Google Sheet with three columns: date, earning source, and amount. The sources are whatever my automated system is using that month—affiliate payouts, ad revenue, digital product sales, or lead generation.
+Each headline stays under 20 characters per line so it remains readable on mobile screens. I pair the headline with a destination URL that matches the promise exactly. If the pin says "automated dashboard," the landing page must show the dashboard within three seconds of loading.
 
-Every Sunday I spend fifteen minutes updating the sheet. I only design a motivation pin when I have a real number to attach to it. If my best week was $87, I do not design a $500 pin yet. I design an $87 pin and label it “First week over $50.”
+## Tools and Workflow
 
-## Step 4: Schedule a Fixed Ratio of Motivation Pins
+My production stack is simple and repeatable:
 
-I schedule pins through Tailwind. My rule is one motivation pin for every three promotional pins. If I publish twelve pins in a week, three of them are motivation pins showing actual earnings milestones.
+1.  **Canva Pro:** Master template with brand kit, saved colors, and uploaded fonts.
+2.  **Figma:** For custom dashboard mockups when I need to show specific numbers or graphs.
+3.  **Tailwind:** For scheduling pins to relevant boards at intervals I control, rather than pinning everything at once.
+4.  **Google Sheets:** I log every pin’s headline, image variant, destination URL, outbound clicks, and save rate. I review the sheet after every 50 pins and retire the bottom 20 percent of performers.
 
-I spread them across different boards:
+I batch-produce pins in groups of ten. That means one headline concept, ten visual variations, and ten scheduled distribution times. Batching keeps the design quality consistent and prevents the account from looking like a burst of spam.
 
-- One board for the specific earning method (e.g., “Automated Affiliate Systems”)
-- One general board for “Online Income Proof”
-- One secret board where I test new color variations
+## The Honest Limitation
 
-The repetition matters. Seeing the same $500 milestone pin resurface over six weeks reminds me—and anyone following the board—that the number is stable, not a one-time fluke.
-
-## Step 5: Close the Loop on the Landing Page
-
-A motivation pin is useless if it sends someone to a generic homepage. When I publish a pin showing the $500 monthly anchor, the click goes to a simple page that shows:
-
-- The exact automated setup I used
-- The tools and their monthly costs (hosting, email automation, landing page builder)
-- The time investment per week required to maintain it
--
+The trade-off is that high-motivation design often sacrifices
