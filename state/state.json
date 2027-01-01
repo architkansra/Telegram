@@ -153,9 +153,9 @@
     "good-enough-local-inference-on-mac": 1798764427.7378244
   },
   "warmup": {
-    "last_run": "2027-01-01 00:06",
-    "spent": 29,
-    "queue_posts": 10,
+    "last_run": "2027-01-01 00:49",
+    "spent": 25,
+    "queue_posts": 11,
     "bank_posts": 5
   },
   "posting_pause": false,
