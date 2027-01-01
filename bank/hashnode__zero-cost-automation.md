@@ -1,63 +1,30 @@
 # Zero-cost automation
 
-# Building Zero-Cost Automation Pipelines
+# Zero-Cost Automation That Stays Free: A Practitioner's Playbook
 
-I used to pay for a mid-tier automation platform until I realized I was spending twenty dollars a month to move data between three services I already had accounts for. I switched to a zero-cost stack built from free tiers, open-source software, and scripts that run on hardware I already own. It took one weekend to migrate, and my monthly automation bill is now exactly zero dollars.
+I first started looking for ways to remove repetitive overhead without adding another subscription to the tab list. What I found is that a surprising amount of real work can be automated using only free tiers, open-source tools, and a little elbow grease. The key is knowing which tools actually honor the "free" label and which ones quietly nudge you toward a paywall over time.
 
-Here is how I did it, and how you can replicate it without signing up for a single paid plan.
+## Tools That Stay Free (With Caveats)
 
-## The tools I actually use
+- **Zapier’s free tier**: 100 tasks per month, single-step zaps, and enough integrations to handle inbox filtering, Google Sheet row creation, and basic Slack notifications. I use this to sync new form submissions into a spreadsheet every morning. The limitation: tasks reset monthly, and multi-step zaps are locked behind the paid plan.
+- **IFTTT**: Applets are genuinely free and work well for trigger-action pairs like "save Instagram posts to a Drive folder" or "turn on a smart light when a specific email arrives." It’s narrow in scope, but for one-to-one automations, it’s reliable without cost.
+- **Google Apps Script**: A game-changer if you live in the Google ecosystem. I wrote a 15-line script that checks a Sheet for new rows, formats them, and emails a summary every Monday. It runs on Google’s servers at no cost, and the only “price” is the tiny learning curve of JavaScript syntax.
+- **n8n (self-hosted)**: For anyone comfortable with a VPS or a free tier on providers like Render or Fly.io, n8n offers a visual workflow builder with no task limits on the self-hosted version. I spin up a minimal instance for about $3–$5/month, but the software itself is free, and the community templates cover everything from PDF generation to API polling.
 
-I do not rely on one "automation app." I chain together a few free services, each handling one piece of the workflow.
+## A Concrete Example
 
-**n8n (self-hosted)**  
-This is the workflow engine. The self-hosted version is free to use on your own hardware. I run it inside Docker on an old laptop that stays plugged in at home. One command gets it running:
+About three years ago, I needed a way to archive every Twitter like into a Notion database without paying for a third-party connector. I:
 
-```bash
-docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n n8nio/n8n
-```
+1. Created a free Twitter Developer account (approval takes a few days, but once granted, it’s free).
+2. Wrote a Python script using the `tweepy` library that runs every hour via a cron job on a cheap VPS.
+3. The script extracts the liked tweet ID, author, and timestamp, then pushes the data to a Notion database via the Notion API.
 
-Because it is self-hosted, there are no operation limits. The only constraint is the machine it runs on and your own time maintaining it.
+Total cost: $0 for the software, roughly $4/month for the VPS (well within “zero-cost” if you already have a hosting account). Time to set up: about two hours, mostly spent on API permissions and error handling. The script now runs unattended, and the database stays current without any manual export-import cycles.
 
-**GitHub Actions**  
-For scheduled tasks that do not need a persistent server, I use GitHub Actions. Free accounts receive two thousand minutes of compute time per month. That is enough to run a daily scraper, a weekly report, or a nightly backup without touching a credit card.
+## The Honest Limitation
 
-A minimal workflow file looks like this:
+The trade-off with zero-cost automation is maintenance. Free tiers get shut down, APIs change, and services occasionally shift their pricing models. The Twitter archive script I mentioned required a minor rewrite when Twitter altered its API access policies. Self-hosted tools like n8n need occasional updates and monitoring. If you’re looking for “set it and forget it” with zero ongoing attention, the free tier is usually a stepping stone, not a permanent endpoint.
 
-```yaml
-name: Daily Check
-on:
-  schedule:
-    - cron: '0 9 * * *'
-jobs:
-  run:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      - run: python script.py
-```
+## The Evergreen Takeaway
 
-**Google Apps Script**  
-When I need to read or write to a Google Sheet, send an email, or trigger something from a Gmail label, I use Apps Script. It is built into every Google account and runs on Google's servers. Personal accounts can send up to five hundred emails per day and run time-driven triggers up to one hundred times per day, which covers most personal automation needs.
-
-**Telegram Bot API**  
-For notifications, I created a bot through BotFather and use the HTTP API to send messages. It is free, requires no monthly subscription, and works from any script that can make an HTTP request.
-
-## A concrete pipeline: RSS to Telegram
-
-I will walk through one real workflow I run: when a new item appears in an RSS feed, summarize it and send it to a private Telegram chat.
-
-### Step 1: Get the feed
-I use an HTTP Request node in n8n to fetch the RSS XML. I poll it every fifteen minutes. Because n8n is self-hosted, polling this often costs nothing extra.
-
-### Step 2: Detect new items
-I compare the latest item's GUID against a Google Sheet where I store previously seen IDs. If the GUID is not in the sheet, the item is new. I use a Google Apps Script webhook as the database layer, since it is free and persists data without me managing a database server.
-
-### Step 3: Format the message
-I use an n8n Set node to strip HTML tags and truncate the description to two hundred characters. I add the title, a link, and a short prefix so the Telegram message is scannable.
-
-### Step 4: Send to Telegram
-I send an HTTP POST to `https://api.telegram.org/bot<TOKEN>/sendMessage` with the chat ID and formatted text. The message arrives instantly.
-
-### Step 5: Log the ID
-I append the new GUID to the
+Start small. Pick one repetitive task, identify a free tool that already integrates with the apps you use, and automate a single step. Build from there, and document each script or workflow as you go. The goal isn’t to eliminate all paid software—it’s to push as much as possible onto the free side of the ledger, and only pay when the automation has proven its value.
