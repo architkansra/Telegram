@@ -2,67 +2,71 @@
 
 # How I Use AI to Ship Code Faster Without Losing Control
 
-I was stuck on a regular expression for parsing ISO timestamps in a legacy Node.js service. After twenty minutes of adjusting capture groups, I pasted the failing snippet into a chat window and asked for a version that handled optional timezone offsets. It returned a working pattern in ten seconds. I dropped it into the codebase, ran the test suite, and moved on. That moment changed how I write code, but it also taught me where to draw the line.
+I opened a pull request with 400 lines of changes. Half of it was boilerplate I had written a dozen times before: form validation schemas, API route handlers, and repetitive test cases. The other half was actual logic. I used AI for the boilerplate and reviewed everything else myself. That split is the core of my workflow.
 
-Here is the system I use, the numbers I track, and the one trade-off I accept.
+Here is how I integrate AI into daily development, the specific tools I reach for, and where I draw the line.
 
-## 1. I treat autocomplete as a draft, not a final answer
+## Inline autocomplete for repetitive code
 
-I keep an AI-powered inline completion tool active in my editor. It suggests the next ten to thirty lines as I type. I accept roughly one in three suggestions. When I accept one, I read every line before I save the file. I never let AI-generated code reach a pull request without executing it locally.
+I use GitHub Copilot in VS Code for inline suggestions. When I start typing a React component, it often proposes the full prop interface and default export before I finish the function name.
 
-Typical flow:
-1. Write the function signature and a one-line comment describing intent.
-2. Pause and let the inline suggestion appear.
-3. Accept, reject, or modify in place.
-4. Run the relevant unit test immediately.
-5. Commit only if I can explain what each line does.
+Example:
 
-This cuts the time I spend on standard CRUD controllers and data transfer objects by about half, but it does not remove the review step.
+```tsx
+interface UserCardProps {
+  user: User;
+  onEdit: (id: string) => void;
+}
 
-## 2. I use chat for tests and edge cases
+export default function UserCard({ user, onEdit }: UserCardProps) {
+  return (
+    <div className="card">
+      <h2>{user.name}</h2>
+      <button onClick={() => onEdit(user.id)}>Edit</button>
+    </div>
+  );
+}
+```
 
-Writing tests used to feel like a chore I deferred. Now I feed the implementation to a chat interface and ask it to generate test cases for happy paths, null inputs, and invalid types. I copy the output into my test file, then delete anything that tests behavior my code does not actually have.
+I accept roughly 40 to 60 percent of inline suggestions. The rest I delete or rewrite. The key is treating autocomplete as a fast first draft, not a final answer. I never tab-complete a block and move on without reading it.
 
-Example steps:
-- Paste the source function into the chat.
-- Request five unit tests covering success, empty input, type mismatch, and network failure.
-- Paste into the test runner.
-- Fix imports and mocks manually.
-- Run the suite.
+## Chat-driven refactoring
 
-This reduces test-writing time from roughly forty minutes to twelve minutes per module, but I still write the integration tests by hand because AI tends to invent external service responses that do not match reality.
+For structural changes, I use Cursor’s chat panel (Cmd+K or Ctrl+K). I select a block of code and give it a specific instruction rather than a vague request.
 
-## 3. I ask AI to explain unfamiliar code before I refactor it
+Bad prompt: "Make this better."
 
-When I inherit a module with no documentation, I paste a block of twenty to fifty lines into a chat and ask for a plain-language summary. I compare the explanation against the actual logic. If the AI misreads a loop condition or misses a side effect, I know the code is risky to touch.
+Good prompt: "Extract the date-formatting logic into a pure utility function called `formatDateISO`. Add JSDoc. Keep the existing component unchanged otherwise."
 
-I use this for:
-- Deciphering regex patterns
-- Tracing state changes in Redux-like stores
-- Understanding database migration order
+The tool returns a diff. I review the diff, apply it, then run the existing test suite. If the tests pass and the behavior is identical, I commit. If the AI renamed a variable I intended to keep public, I revert that specific hunk.
 
-The rule is simple: if I cannot summarize the code myself after reading the AI explanation, I do not refactor it. I add tests first, then change one line at a time.
+This approach cuts the time I spend on mechanical refactoring by about half. A function that used to take me twenty minutes to restructure safely now takes five to eight minutes, including review.
 
-## 4. I automate boilerplate, not architecture
+## Debugging with stack traces
 
-I let AI generate:
-- Interface definitions from JSON schemas
-- Standard error-handling wrappers
-- CSS class names for utility-first frameworks
-- Seed data for local databases
+When I hit an error I do not recognize, I copy the full stack trace and the relevant file into a chat window. I ask: "What are the most likely causes of this error in a Node.js Express route? List them from most to least probable."
 
-I do not let AI choose:
-- Database schema design
-- API boundary structure
-- Authentication flow
-- Concurrency model
+The AI often suggests causes I overlooked, such as a missing `await` or an undefined environment variable. I use its list as a checklist, not a diagnosis. I still verify each hypothesis against the actual code and logs.
 
-Those decisions require context about users, infrastructure, and business rules that a chat window does not have.
+One rule: I never paste production secrets, API keys, or customer data into the chat. I sanitize the stack trace first.
 
-## The honest limitation
+## Writing tests faster
 
-AI confidently invents functions and imports that do not exist. I once spent two hours debugging a runtime error caused by a hallucinated helper method from a popular library. The method looked real, matched the library's naming convention, and appeared in multiple generated snippets. It was not in the actual package. Since then, I verify every unfamiliar API call against official documentation before I trust it. AI speeds up typing, but it does not replace verification.
+I use AI to generate the scaffolding for unit tests, then I write the assertions myself.
 
-## What I track
+If I have this function:
 
-I keep a
+```ts
+export function calculateTotal(items: PriceItem[], taxRate: number): number {
+  const subtotal = items.reduce((sum, item) => sum + item.price, 0);
+  return subtotal * (1 + taxRate);
+}
+```
+
+I prompt: "Write 4 Jest test cases for `calculateTotal`: empty array, single item, multiple items, and negative tax rate. Use `describe` and `it` blocks."
+
+The AI gives me the structure. I fill in the expected values and edge cases. I find this especially useful for getting the boilerplate right—import statements, mock setup, and test naming—so I can focus on the logic being tested.
+
+## Explaining unfamiliar code
+
+When I join a codebase or revisit a module I have not touched
