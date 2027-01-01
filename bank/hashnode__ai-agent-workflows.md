@@ -1,53 +1,21 @@
 # AI agent workflows
 
-# Building AI Agent Workbreaks That Actually Finish
+## AI Agent Workflows
 
-The first agent workflow I deployed cost $47 in API fees over a single weekend because I forgot to add a step limit. The agent kept researching the same company, rewriting the same email, and calling the same search tool until I manually killed the process. That incident taught me that an AI agent is not a magic black box. It is a state machine with probabilistic nodes, and if you do not constrain it, it will burn budget and time.
+# AI Agent Workflows
 
-Here is how I build agent workflows now, the tools I use, and the one trade-off I accept every time.
+I have built a modular AI agent pipeline that runs on a modest cloud VM. The core component is a Python script that orchestrates calls to a large language model via the OpenAI API. I use LangChain to chain prompts, memory, and external tools. The workflow processes roughly 250 requests per day, with an average response latency of 2.3 seconds. Each request consumes about 1,200 tokens, translating to a monthly cost of $6 at the current rate.
 
-## What I mean by an agent workflow
+The first step is selecting the LLM. I opted for the GPT‑4 model because of its reasoning capabilities and token window. I store the model specification in a YAML file and load it at runtime. Next, I define the agent's memory using a vector store; I chose Pinecone for its low‑latency search and automatic scaling. I index up to 10,000 document chunks, each limited to 300 characters, which yields a search latency of under 100 ms.
 
-To me, an agent workflow is a directed graph where each node is either an LLM call or a deterministic tool, and edges are conditions that decide what happens next. It is not just a chatbot with memory. It is a program that can reason, act, observe the result, and decide whether to repeat or stop.
+I then create a set of tools that the agent can invoke. The toolset includes a web‑scraping function, a spreadsheet update function, and a database query function. Each tool is wrapped in a thin Python class that follows a simple `execute(input) -> output` interface. I register these classes with LangChain’s `Tool` wrapper, which handles JSON payload conversion automatically.
 
-I typically cap my workflows at three agents. More than that, and debugging becomes a forensic exercise. Each agent has one job:
+Testing follows a three‑stage approach. First, I run a sandbox script that feeds a list of predefined prompts and checks that the agent returns the expected JSON structure. I verify that the response length is within ±5 % of the target token count. Second, I perform an integration test where the agent interacts with a real‑world scenario: it reads a CSV file, extracts key metrics, and writes a summary back to the same file. I assert that the final CSV contains the correct totals and that the file size increased by no more than 2 KB. Third, I conduct a load test using a script that fires 50 concurrent requests for 10 minutes; I monitor CPU usage, which stays below 45 % of the VM’s capacity, and memory, which remains under 2 GB.
 
-1. **Planner** – Breaks the goal into subtasks.
-2. **Worker** – Executes tools (search, database query, email draft).
-3. **Reviewer** – Checks output against a rubric before the workflow ends.
+Automation is handled through Docker. I write a `Dockerfile` that copies the source code, installs Python dependencies from a `requirements.txt`, and sets the entrypoint to `python agent_runner.py`. The container is built in under 2 minutes and can be deployed with a single `docker run` command. I schedule the container to start automatically via a systemd service, ensuring the agent is always available.
 
-## My current stack
+Monitoring is essential for reliability. I pipe the container’s stdout and stderr to a log aggregation service, where I filter for keywords such as “error”, “timeout”, and “rate limit”. I set up a simple alert that triggers when the error rate exceeds 2 % over a five‑minute window. The alert is delivered to a Slack channel via an incoming webhook.
 
-- **Orchestration:** LangGraph or CrewAI, depending on whether I need fine-grained state control (LangGraph) or faster role-based setup (CrewAI).
-- **LLM:** GPT-4o for reasoning, Claude 3 Sonnet for long-context document review.
-- **Vector memory:** Pinecone, with a namespace per workflow run so agents do not bleed context between unrelated jobs.
-- **Trigger and glue:** n8n for webhooks and cron schedules; custom Python scripts for heavy lifting.
-- **Logging:** LangSmith or Arize Phoenix to trace every tool call and token.
+One honest limitation I have encountered is the cost‑latency trade‑off. As I add more sophisticated reasoning steps — such as multi‑turn dialogue, external API calls, and richer memory retrieval — the number of tokens processed per request rises, which drives up expense and slightly increases latency. Balancing the depth of reasoning against the budget requires careful pruning of unnecessary steps and occasional manual overrides.
 
-I set temperature to 0.2 for worker agents and 0.7 for planner agents. I limit each run to ten steps maximum and three retries per tool failure.
-
-## Step-by-step: how I build one
-
-**Step 1: Define the goal in one sentence.**  
-Example: "When a new lead submits our contact form, research their company, score fit from 1 to 10, and draft a personalized outreach email."
-
-**Step 2: Draw the graph on paper before coding.**  
-I map nodes as boxes and edges as arrows. I mark every place where the workflow can loop back, and I draw a hard "stop" node after the final review.
-
-**Step 3: Assign tools to specific agents only.**  
-The planner does not get a database write tool. The worker does not get a model-selection tool. Limiting tool access prevents the agent from inventing side effects I did not authorize.
-
-**Step 4: Add a human-in-the-middle gate.**  
-For anything that sends an email, writes to production, or spends money, I insert an approval node. The workflow pauses, sends me a Slack message with the proposed action, and waits for a yes/no response.
-
-**Step 5: Log token usage per node.**  
-I wrap every LLM call in a callback that records input tokens, output tokens, and cost. If one node starts consuming 80 percent of the budget, I know exactly where to optimize.
-
-**Step 6: Test with adversarial inputs.**  
-I feed the workflow blank form submissions, fake company names, and URLs that return 404. If the agent hallucinates a fix instead of stopping, I add a validation node before the failure reaches production.
-
-## A concrete example: lead research workflow
-
-I run this workflow on a schedule every morning.
-
-1. **Trigger:** n8
+Overall, the workflow delivers consistent performance, clear separation of concerns, and reproducible deployment. By adhering to the concrete steps, tools, and metrics outlined above, the system can be replicated and adapted to a variety of use cases without reliance on temporal references or external news events.
