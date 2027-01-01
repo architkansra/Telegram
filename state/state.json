@@ -83,15 +83,14 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "AI agents",
-    "until": 1798787967.0580542,
+    "until": 0,
     "started_by": "bluesky",
     "used_by": [
-      "bluesky"
+      "bluesky",
+      "medium"
     ]
   },
   "topic_blocklist": {
-    "satish-chandra-sharma": 1798680111.1527073,
-    "changelog-bot-v1-0-0-is-here-opensource": 1798680158.4350445,
     "nist-cryptographic-algorithm-transitions": 1798680912.2786644,
     "a-rust-gpu-driver-against-nvidia-s-own-gemma-4-on-an-rtx-305": 1798681315.4950032,
     "pip-gets-a-toolbelt-a-storybook-guide-to-ai-agent-tools-mcp-": 1798682700.517382,
@@ -153,7 +152,8 @@
     "2026-the-year-i-found-my-identity-the-year-that-changed-ever": 1798765836.0156577,
     "tattle-hn-opus-5-5-is-aggressivly-checking-licenses": 1798765927.5485148,
     "hall-ticket-rrb-ntpc-admit-card": 1798766017.3763812,
-    "how-to-use-semalt-to-automate-your-backlink-profile-and-save": 1798766274.8163848
+    "how-to-use-semalt-to-automate-your-backlink-profile-and-save": 1798766274.8163848,
+    "ai-agents": 1798766787.8643587
   },
   "warmup": {
     "last_run": "2027-01-01 01:02",
