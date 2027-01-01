@@ -1,46 +1,31 @@
 # AI tools for passive income
 
-# Leveraging AI Tools for Sustainable Passive Income
+# Automating Passive Income with AI Tools: My Setup and the Trade-Offs
 
-I have built a system that generates revenue without active daily effort. Below is a step‑by‑step outline of the tools, numbers, and workflow I use, along with a realistic limitation.
+I run three small income streams that use AI tools to handle production, and together they bring in roughly $1,200 to $1,800 per month with about five hours of maintenance per week. None of them required a large upfront budget, but none of them are truly hands-off from day one. Here is the exact stack and workflow I use.
 
-## 1. Choose a content generation engine  
-I use the OpenAI API (GPT‑4 model). The cost is roughly $0.03 per 1,000 tokens. By crafting a concise prompt, I can produce a 300‑word article in about 500 tokens, which translates to less than $0.02 per piece of content.
+## 1. Niche content sites with AI writing
 
-**Prompt example**  
-```
-Write a 300‑word article about “low‑maintenance investment strategies for beginners”. Include a clear headline, three bullet points, and a call‑to‑action linking to an affiliate resource.
-```
+I start by picking a narrow niche with clear buyer intent—something like software comparisons, pet care gear, or home organization tools. I publish 30 to 40 articles targeting long-tail search queries. Each article is drafted with an AI writing assistant, then I manually edit for accuracy, add personal examples, and insert affiliate links.
 
-## 2. Automate the workflow with Make.com  
-Make.com (formerly Integromat) handles the sequence:
+My monthly stack for this stream costs about $49 for the writing tool and $12 for hosting. Once the site reaches roughly 5,000 monthly visitors, display ads and affiliate commissions usually settle between $300 and $600 per month. The key is not publishing volume; it is picking topics where a reader is already close to a purchase decision.
 
-1. **Trigger** – a Google Sheet row containing the target keyword.  
-2. **Action** – call the OpenAI API with the prompt above.  
-3. **Formatter** – clean up the response, add a title tag, and generate a short meta description.  
-4. **POST** – use the WordPress REST API to publish the article automatically.
+## 2. Digital products sold on marketplaces
 
-The Make.com plan I subscribe to costs $5 per month and supports up to 1,000 operations, more than enough for my current volume.
+I create simple digital products—checklists, Notion templates, and short PDF guides—and list them on a digital marketplace. AI image tools generate the cover graphics and preview mockups, while an AI writing tool handles the product description and email follow-up sequence.
 
-## 3. Host the content on a niche WordPress site  
-I run a WordPress site on a $10‑per‑month shared host. The site focuses on “personal finance tips”, a niche with steady search interest and a solid pool of affiliate products (e.g., brokerage accounts, robo‑advisors, credit‑card rewards).
+I price most items between $9 and $27. A single template that takes four hours to build can sell 10 to 20 copies per month without additional work. The marketplace handles delivery and payments, so my only ongoing task is answering occasional customer questions and uploading new products every six to eight weeks.
 
-## 4. Monetize through affiliate links and display ads  
-- **Affiliate links** – I embed one relevant link per article. Using Amazon Associates, each click yields an average commission of $0.15.  
-- **Display ads** – I have enabled Mediavine, which pays $20 per 1,000 pageviews. With the current traffic pattern, I earn roughly $15 per month from ad revenue.
+## 3. Faceless video content
 
-## 5. Track performance and iterate  
-Google Analytics shows an average of 500 pageviews per article. I review the data weekly and tweak the prompt to improve headline click‑through rates. Small adjustments have increased the average earnings per article by about 12 %.
+For video, I write scripts with an AI text tool, generate voiceover with ElevenLabs, and pair the audio with stock footage from free libraries. I publish these videos on YouTube and enable monetization once the channel meets the platform’s thresholds.
 
-## 6. Concrete numbers for my setup  
-- **Monthly API cost:** $6 (200 articles × 0.03)  
-- **Make.com subscription:** $5  
-- **Hosting:** $10  
-- **Total monthly expense:** $21  
-- **Estimated monthly revenue:** $90 (affiliate) + $15 (ads) = $105  
-- **Net passive profit:** $84
+A typical video takes me about two hours to assemble. I publish one per week. Ad revenue and affiliate links in the description currently contribute roughly $200 to $400 per month across a small library of evergreen videos. I avoid news-based topics because they lose value quickly; I stick to tutorials and explanations that remain useful for years.
 
-## Honest limitation / trade‑off  
-The primary trade‑off is the need for occasional manual review. AI‑generated articles can contain factual errors or awkward phrasing, requiring a quick edit before the post goes live. This adds a small time investment, but it ensures quality and protects the site’s credibility.
+## The honest limitation
 
-By combining a low‑cost AI API, an automation platform, and a niche WordPress site with affiliate and ad monetization, I have created a self‑sustaining income stream that continues to generate revenue without daily hands‑on work. The system scales with the number of prompts I feed into the workflow, and the only ongoing effort is the periodic quality check.
+The biggest trade-off is that “passive” only applies after the initial build. I spent roughly 80 hours across the first three months before any stream earned more than $50 in a month. AI tools reduce production time, but they do not remove the need for niche research, quality control, and platform dependency. If a marketplace changes its commission structure or an ad network updates its policies, income can drop without warning.
+
+## What I would do first
+
+If I were starting over, I would pick one stream, publish ten pieces of content, and measure the result before adding another. AI makes it easy to launch five things at once, but managing five half-built projects usually earns less than managing one completed one.
