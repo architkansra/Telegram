@@ -82,11 +82,11 @@
   "last_commit": "198f241bcef607eb8a3f9e8b29a1078cd4830042",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u0baa\u0bbe\u0bb0\u0bcd\u0b9f\u0bb0\u0bcd-\u0b95\u0bb5\u0bbe\u0bb8\u0bcd\u0b95\u0bb0\u0bcd \u0b9f\u0bbf\u0bb0\u0bbe\u0baa\u0bbf",
+    "topic": "cm kamal yojana application status",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "devto",
     "used_by": [
-      "telegraph"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -159,7 +159,8 @@
     "microsoft-ai-chief-s-2027-predictions-read-like-science-fict": 1798787285.9750612,
     "ai-dreams-take-stage-at-ces-exhibit-but-fears-lurk-in-backgr": 1798787462.9863448,
     "the-last-shelf-a-project-to-decentralize-anna-s-archive": 1798787674.584857,
-    "esds-software-begins-sydney-ai-cluster-operations-with-8-208": 1798789132.715229
+    "esds-software-begins-sydney-ai-cluster-operations-with-8-208": 1798789132.715229,
+    "cm-kamal-yojana-application-status": 1798790283.2872803
   },
   "warmup": {
     "last_run": "2027-01-01 07:15",
