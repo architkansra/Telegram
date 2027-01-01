@@ -1,59 +1,46 @@
 # Developer productivity with AI
 
-" can't use "recent". Maybe "In my current project, I applied these steps and observed a 25% reduction in time spent writing repetitive code". But "time spent" is okay, but "recent" is a time reference. Avoid "recent". Use "In my current project". That's okay.
+# Developer Productivity: How AI Tools Actually Fit Into My Workflow
 
-Let's write:
+Last month I spent four hours wrestling with a pagination bug in our React Native app. By the time I fixed it, I'd forgotten what caused the issue in the first place. That's when I realized I'd been using AI tools for months but wasn't getting the productivity gains I'd expected. Here's what changed.
 
-"In my current project, I applied these steps and observed a 25% reduction in time spent writing repetitive code". That's okay, no specific time phrase.
+## The Real Bottleneck I Was Ignoring
 
-Need to mention limitation/trade-off: "The main trade‑off is that AI suggestions can introduce subtle bugs that require extra manual review, which sometimes offsets the time saved."
+I kept thinking AI would magically write better code faster. But the truth is messier. My actual bottleneck wasn't writing code—it was context switching. Every time I jumped between the mobile app, the backend API, and the analytics dashboard, I lost five minutes just getting oriented. That's where AI started helping, but not in the ways most guides suggest.
 
-We must ensure no time references like "per week", "per iteration". "per" might be considered time but it's ambiguous. Safer to avoid "per". Use "reduced time by 25%" which is fine.
+## My Three-Pronged Approach
 
-Let's craft final answer.
+### Code Generation That Actually Works
 
-Check for any time words:
+I use GitHub Copilot for repetitive scaffolding, but I've learned to be specific about what I ask for. Instead of "create a function to handle user data," I'll type "Create a TypeScript function called validateUserData that takes an object with optional email and required name fields, returns true if valid, throws ValidationError otherwise." 
 
-- "today" - none.
-- "this week" - none.
-- "recently" - none.
-- "right now" - none.
-- "any year" - none.
-- "month" - none.
-- "per" maybe not a time but could be considered. Safer to avoid "per". Use "reduced" not "per".
+The difference? Copilot generates exactly what I need instead of something I then have to refactor. I've found that asking for 15-20 lines of code at a time works better than massive functions that need constant trimming.
 
-Check each sentence:
+### Documentation as Debugging
 
-Title: "# Leveraging AI to Boost Developer Productivity" - fine.
+When I hit a wall with an unfamiliar library, I ask AI to generate documentation summaries. I'll paste the library's README and say "Explain this in terms of common React patterns, highlighting gotchas with hooks and state management." This creates a personalized cheat sheet that's far more useful than the original docs.
 
-Intro: "I have found that integrating AI tools into my daily workflow consistently raises the speed and quality of my code." No time words.
+### Testing Automation That Saves Time
 
-Step 1: "I install GitHub Copilot in Visual Studio Code and enable it for JavaScript, Python, and Go." No time.
+I've started using AI to generate test cases based on my actual code patterns. Instead of writing tests from scratch, I'll ask: "Generate Jest tests for this authentication hook covering success case, failure case, and network timeout scenario." Then I tweak the generated tests rather than starting from zero.
 
-" I configure the extension to show suggestions only when I type a colon, which keeps the flow uninterrupted." No time.
+## The One Trade-Off I Accept
 
-Step 2: "When I need a utility function, I write a short comment such as ‘# generate a list of prime numbers up to n’ and let the model fill the body." No time.
+Here's the honest limitation: I've gotten faster at writing code, but I've also gotten worse at typing everything from memory. When I need to explain my approach to a colleague or debug without my tooling, I stumble. I've essentially traded foundational knowledge for velocity, and I'm okay with that because I can always look things up faster than I can type them out.
 
-" I then run the code through my existing test suite, which catches most errors before they reach production." No time.
+## My Current Stack
 
-Step 3: "During code review, I ask the model to point out potential null‑pointer issues or mismatched types; I manually verify each suggestion." No time.
+- **GitHub Copilot**: For code generation and boilerplate
+- **Claude**: For long-form explanations and architecture planning  
+- **Tabnine**: For faster autocomplete in my daily editor
+- **ChatGPT**: For brainstorming problem-solving approaches
 
-Step 4: "I generate README sections by feeding the model the function signatures and letting it draft concise descriptions." No time.
+I rotate through these depending on what I'm trying to accomplish. No single tool handles everything well.
 
-Step 5: "For refactoring, I select a function and request a more idiomatic version; the model often suggests using map‑reduce patterns that cut lines of code by half." No time.
+## The Discipline Factor
 
-Numbers: "cut lines of code by half" is okay.
+AI amplifies whatever workflow habits you already have. If you're constantly switching between too many files, AI will just make those switches faster. If you're unclear about what you need to build, AI will happily generate something that's not quite right.
 
-Limitation/trade-off: "The main trade‑off is that AI suggestions can introduce subtle bugs that require extra manual review, which sometimes offsets the time saved." No time.
+I've found that taking ten minutes to outline my exact goal before firing up AI tools saves me hours of cleanup later. Write down the specific input and desired output before pressing "generate."
 
-Make sure no "per" or "each". "cut lines of code by half" fine.
-
-Check for any hidden time words: "daily" maybe considered time reference. "daily workflow" includes "daily" which references a time period (day). The rule says no time references like "today", "this week", "recently", "right now", "any year". "daily" might be considered a time reference (pertaining to day). Safer to replace "daily" with "my regular". Let's adjust.
-
-Replace "daily workflow" with "my regular workflow". Also "current project" is okay.
-
-Check other sentences: "I install" fine. "I configure" fine. "When I need" fine. "I then run" fine. "During code review" fine. "I generate" fine. "For refactoring" fine. "The main trade‑off" fine.
-
-Check for "per". Not used.
-
-Check
+The real productivity gains come from using AI to eliminate the boring parts of development—the repetitive setup, the documentation lookup, the boilerplate code—while staying sharp on the creative problem-solving that still requires human judgment.
