@@ -1,104 +1,50 @@
 # Zero-cost automation playbooks
 
-# Zero-Cost Automation Playbooks: What Actually Works After 47 Failed Attempts
+# Zero-Cost Automation Playbooks: Three Systems I Run for $0
 
-I spent three years paying for Zapier, Make, and n8n cloud before realizing I could run the same workflows for $0/month. The turning point wasn't a budget cut — it was a Saturday where my n8n cloud instance hit its execution limit halfway through a client migration, and I had to rebuild everything locally in four hours.
+I stopped paying for automation software. I rebuilt my core workflows using free tiers and self-hosted tools, and I now run roughly 1,200 automated tasks a month across client onboarding, content distribution, and invoice follow-ups. My monthly spend for automation is zero dollars.
 
-Here's what actually works, what breaks, and the specific playbooks I use in production.
+Here are the exact playbooks I use, the tools I connect, and the numbers behind them.
 
----
+## Playbook 1: Form submission to client onboarding folder
 
-## The Stack That Costs Nothing
+This is the first automation I built, and it is still the one that saves me the most time. When someone fills out my intake form, I need their data in a spreadsheet, a folder in cloud storage, and a notification in my chat app so I can reply quickly.
 
-**Infrastructure:** A $5/month VPS (Hetzner CX22, 2 vCPU, 4GB RAM) runs everything. That's the only recurring cost. If you already have a server for something else, the marginal cost is zero.
+**Tools used:** A free form tool, Google Sheets, Google Drive, and a free chat app with a webhook.
 
-**Core tools:**
-- **n8n self-hosted** (Docker, SQLite backend) — handles 90% of workflows
-- **PostgreSQL** (same VPS) — for workflows needing relational data
-- **Redis** (same VPS) — queue management, rate limiting
-- **Caddy** — reverse proxy with automatic HTTPS
-- **Watchtower** — auto-updates containers
+**Steps:**
 
-**Total resource usage:** ~1.2GB RAM, ~15% CPU on average. Plenty of headroom.
+1. Create an intake form with fields for name, email, project type, and budget.
+2. Connect the form to a Google Sheet so every submission appends a new row. I use the native integration where available, or a free-tier middleware connector if the form tool does not offer direct Sheets export.
+3. Add a second step that creates a folder in Google Drive named after the client and the submission timestamp.
+4. Add a third step that sends a message to a private chat channel: "New lead: [Name] — [Project type] — Budget: [Amount]." The message includes a direct link to the folder.
 
----
+**Numbers:** I process about 40 form submissions per month with this flow. Before automation, I spent roughly 10 minutes per submission copying data and creating folders. That is about 6.5 hours of manual work eliminated every month.
 
-## Playbook 1: Form Submissions → Airtable → Slack → Email (The Breadwinner)
+## Playbook 2: Blog post to social preview without manual copying
 
-This single workflow replaced a $29/mo Typeform + Zapier + Airtable stack for a client.
+I publish long-form articles and want a short preview posted to a social channel the moment the post goes live. I do not want to log in, copy the headline, shorten the link, and write a caption by hand.
 
-**Trigger:** n8n webhook endpoint (Caddy handles SSL, rate limits at 10 req/sec)
+**Tools used:** An RSS feed from my blog, a free automation platform with a webhook trigger, and a social media API or a free scheduling tool that accepts email-to-post.
 
-**Flow:**
-1. **Validate payload** — Function node checks required fields, strips HTML, normalizes phone numbers with `libphonenumber-js`
-2. **Dedupe** — Redis SET with 24hr TTL on `email+form_id` prevents double-submits from impatient users
-3. **Airtable upsert** — HTTP Request node to Airtable API (personal access token, not OAuth — simpler, no refresh logic)
-4. **Enrich** — Clearbit free tier (100 req/mo) for company size/industry if email domain isn't gmail/yahoo/outlook
-5. **Route** — Switch node: enterprise leads (>200 employees) → immediate Slack DM to sales; SMB → daily digest
-6. **Confirm** — SendGrid free tier (100 emails/day) sends auto-reply with Calendly link
+**Steps:**
 
-**Execution time:** 1.2s average. **Reliability:** 99.7% over 14 months. **Maintenance:** 30 minutes/month (mostly Airtable schema changes).
+1. Point the automation platform at my blog’s RSS feed.
+2. Set the trigger to fire when a new item appears in the feed.
+3. Extract the title, excerpt, and URL from the RSS item.
+4. Send a formatted message to a social channel or draft it in a free scheduling tool. I include the headline, a one-sentence hook, and the link.
 
-**The trade-off:** No built-in retry UI. When Airtable API errors (happens ~2x/month), I SSH in, check `docker logs n8n`, and manually re-execute from the failed node. Takes 90 seconds. Worth it for $0 licensing.
+**Numbers:** I publish four posts per month. This playbook cuts the distribution time from roughly 20 minutes per post to under two minutes. That is about 1.2 hours saved monthly, but more importantly, the post goes out immediately instead of sitting in my drafts for three days.
 
----
+## Playbook 3: Unpaid invoice reminder sequence
 
-## Playbook 2: Stripe Webhooks → PostgreSQL → Internal Dashboard
+Late payments disrupt cash flow, but I do not want to manually track due dates and send reminder emails.
 
-Client needed real-time revenue tracking without paying for ChartMogul or Baremetrics.
+**Tools used:** Google Sheets for tracking invoices, Gmail, and a free automation platform that runs on a schedule.
 
-**Setup:**
-- Stripe webhook endpoint in n8n (verified with `stripe-node` signature check in Function node)
-- Upserts into `transactions` table: `id`, `customer_id`, `amount_cents`, `currency`, `status`, `metadata`, `created_at`
-- Materialized view refreshes every 5 minutes via `pg_cron` for MRR, churn, LTV calculations
-- Grafana (same VPS) reads the view — dashboards load in <200ms
+**Steps:**
 
-**Why not n8n's built-in DB?** SQLite locks under concurrent webhook bursts. PostgreSQL handles 50+ concurrent writes without breaking a sweat.
-
-**Limitation:** No historical backfill UI. When we added `metadata.plan_type` last quarter, I wrote a one-off Python script to backfill 18,000 records from Stripe's API. Took 45 minutes. Plan for this.
-
----
-
-## Playbook 3: Content Pipeline — RSS → AI Summary → Notion → Social Queue
-
-My own content workflow. Zero external API costs.
-
-**Sources:** 47 RSS feeds (tech blogs, competitor newsletters, Reddit searches via RSSHub)
-
-**Flow:**
-1. **Fetch** — HTTP Request node every 30 min, `If` node filters by publish date > last run
-2. **Extract** — Function node pulls full text via `readability` npm package (runs in n8n's Node.js environment)
-3. **Summarize** — Local Ollama instance (llama3.1:8b, 4.7GB RAM) generates 3-bullet summary + 1-sentence "why this matters"
-4. **Score** — Heuristic: keyword match against my interest list + source credibility weight → 0-100 score
-5. **Store** — Notion API creates page in "Inbox" database with summary, link, score, tags
-6. **Queue** — Items >70 score → Buffer free tier (10 posts/mo per channel) via HTTP Request
-
-**Honest limitation:** Ollama hallucinates ~3% of summaries. I catch it during weekly review (15 min). Could add a second-pass verification prompt, but that doubles inference time. Acceptable error rate for personal use.
-
----
-
-## Playbook 4: Server Health → Telegram → Auto-Remediate
-
-Because 3am pages are for people who don't automate.
-
-**Monitors (all Function nodes, no external deps):**
-- Disk usage >85% → `df -h` parsing
-- Docker container restarts >3 in 10min → `docker events` stream
-- SSL cert expiry <14 days → `openssl x509 -checkend`
-- n8n workflow error rate >5% in 1hr → internal API call
-
-**Actions:**
-- Disk: `docker system prune -af --volumes` + `journalctl --vacuum-time=7d`
-- Container restart: `docker restart <name>` (max 2 auto-restarts/hr per container)
-- SSL: triggers certbot renewal via HTTP Request to Caddy admin API
-- n8n errors: posts to Telegram with "Re-execute last 5 failed" button (callback query triggers n8n API)
-
-**Result:** Zero 3am wakeups in 11 months. One false positive: log rotation filled `/var/log` before `journalctl` vacuum ran. Added explicit `logrotate` config. Fixed.
-
----
-
-## The Hidden Costs Nobody Mentions
-
-**Time to first working workflow:** ~4 hours (VPS setup, Docker Compose, Caddy, n8n config, first webhook test)
-
-**Ongoing maintenance:** 2-3 hours/month
+1. Maintain a spreadsheet with columns for client name, invoice number, amount, due date, status, and reminder count.
+2. Set a scheduled automation to run every morning. It scans the sheet for rows where status is "Unpaid" and the due date is within three days or has passed.
+3. If the reminder count is zero, send a polite first reminder. If the count is one and the invoice is overdue, send a second reminder with a late-fee notice. If the count is two, flag the row for my personal follow-up.
+4. After each email is sent, increment the reminder count

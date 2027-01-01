@@ -82,11 +82,11 @@
   "last_commit": "4a2dc4b45179c0ad8ad599e77498677d62c70238",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Gautam Adani lays out five big bets for 2027 to strengthen India's AI, energy and manufacturing capabilities - ET Enterprise AI",
+    "topic": "Man-made viruses, weight-loss jabs and AI diagnostics \u2013 my health predictions for 2027 | Devi Sridhar - The Guardian",
     "until": 0,
-    "started_by": "bluesky",
+    "started_by": "medium",
     "used_by": [
-      "bluesky"
+      "medium"
     ]
   },
   "topic_blocklist": {
@@ -178,7 +178,8 @@
     "100": 1798801214.5770662,
     "kerala-lottery-result": 1798801635.3260334,
     "bodoland-lottery-result": 1798801719.9432716,
-    "gautam-adani-lays-out-five-big-bets-for-2027-to-strengthen-i": 1798801796.5959105
+    "gautam-adani-lays-out-five-big-bets-for-2027-to-strengthen-i": 1798801796.5959105,
+    "man-made-viruses-weight-loss-jabs-and-ai-diagnostics-my-heal": 1798801935.213632
   },
   "warmup": {
     "last_run": "2027-01-01 10:54",
