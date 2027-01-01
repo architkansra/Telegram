@@ -1,51 +1,46 @@
 # Automation side hustles
 
-# How I Run Automation Side Hustles Without Trading Hours for Dollars
+# Automation Side Hustles: What I Actually Build and Charge For
 
-I built my first automation side hustle because I was tired of manually copying data between a client’s Shopify store and their accounting spreadsheet. That single task took them four hours every week. I connected the two with a scenario that runs on its own, and they paid me $500 to set it up plus $120 a month to keep it running. I have not touched that client’s account in fourteen months.
+The first automation I sold was a 20-minute Zapier flow that copied Typeform entries into a Google Sheet and sent a Slack notification. I charged $150. It took me two hours total, including the client back-and-forth.
 
-Here is how I approach automation side work, the stack I use, and what I charge.
+That was years ago, and the math still works. Businesses pay to remove repetitive manual work, and you do not need a computer science degree to deliver it. I run these as side projects alongside full-time work, usually five to ten hours per week. Here is how I structure it, what I charge, and where it breaks down.
 
-## What I actually sell
+## The automations I build most often
 
-I do not sell “automation” as a vague concept. I sell the removal of a specific manual task. The most repeatable offers I have used are:
+I do not invent new categories. I solve boring, high-frequency problems:
 
-- **Lead intake:** A website form submission creates a record in Airtable, sends a Slack alert to the owner, and triggers a Gmail sequence to the lead.
-- **Invoice follow-up:** A sheet of unpaid invoices checks dates daily and sends reminder emails when an item is seven days overdue.
-- **Content cross-posting:** An RSS feed or Airtable base pushes updates to Twitter, LinkedIn, and a Telegram channel without manual copying.
-- **Price monitoring:** A script checks competitor pages once per day and emails when a tracked product changes price.
+- **Lead intake:** Form submission → CRM record → Slack alert → calendar invite.
+- **Invoice matching:** Email attachment → spreadsheet row → QuickBooks or Xero entry → payment reminder.
+- **Content cross-posting:** RSS feed or Notion database → LinkedIn, X, and Threads drafts (with human approval before publishing).
+- **Customer support triage:** Support email → sentiment tag → assigned Trello card → canned response draft.
+- **Data sync:** Airtable base ↔ Google Sheets ↔ Shopify order list, so inventory and pricing stay consistent without manual CSV exports.
 
-Each of these solves a visible pain. Business owners understand “stop copying and pasting” much faster than they understand “API integration.”
+The common thread is moving data between two apps that do not talk to each other natively, or adding a rule-based step that a human was doing by hand.
 
-## My stack and what it costs
+## My stack
 
-I keep the toolbox small so I am not juggling ten platforms.
+I keep the toolbox small. Learning a new platform for every client is a margin killer.
 
-- **Make.com** (formerly Integromat): This is the engine for most of my client work. A basic scenario with three to four modules costs about $9 per month.
-- **Airtable:** I use it as a lightweight database for clients who do not have a CRM. The free tier handles most small businesses.
-- **Gmail and Google Sheets:** Free, reliable, and easy to hand off to a client who wants to tweak rows themselves.
-- **Python with Selenium or Playwright:** I use this only when a website has no API and no integration exists. It adds complexity, so I treat it as a last resort.
-- **Loom:** I record five-minute walkthroughs for clients instead of writing long manuals.
+- **Make.com** for complex, multi-step workflows with filters and iterators. Cheaper than Zapier at higher task volumes.
+- **Zapier** for quick proofs of concept or when the client already pays for it and wants admin access.
+- **Google Apps Script** when I need a free, lightweight trigger inside Google Workspace.
+- **Airtable** as the lightweight database layer for clients who outgrew spreadsheets but do not want SQL.
+- **Pipedream** for code-heavy steps (Node.js or Python) inside a visual workflow.
+- **Loom** for handoff videos. I record a 3-minute walkthrough so the client can self-serve instead of emailing me questions.
 
-My total monthly software cost across all active automations stays under $40. I bill clients separately for setup and a monthly maintenance retainer.
+## How I find work
 
-## A concrete example
+I do not bid on generic automation marketplaces where race-to-the-bottom pricing is the norm. My clients come from three places:
 
-One client runs a local cleaning business. New booking requests arrived through a Typeform, and the owner manually typed each one into Google Calendar, then texted the cleaner.
+1. **Former coworkers and LinkedIn connections.** I post once every few months about a specific problem I solved, not a generic "I automate things" announcement. Example: "I just built a flow that saves a marketing team four hours a week syncing event registrations to Mailchimp. Open to one more client this quarter."
+2. **Niche Slack and Discord communities.** I search for keywords like "manually copy," "export CSV," and "copy-paste." When someone complains about a repetitive task, I ask if they have tried automating it.
+3. **Referrals from one happy client.** One automation usually leads to three more requests from the same company once they see what is possible.
 
-I built a scenario that:
+## Pricing and scope
 
-1. Watches the Typeform for new submissions.
-2. Creates a Google Calendar event with the client name, address, and time.
-3. Sends an SMS-style email to the cleaner’s phone gateway.
-4. Adds the lead to an Airtable base for monthly invoicing.
+I price by outcome, not by hour, but I track hours internally so I know if a project went sideways.
 
-I charged $400 for the build and $60 per month for maintenance. The scenario runs about 30 times per month. I spend roughly fifteen minutes per month checking the execution log. The client saves about five hours per week.
-
-## How I find clients without job boards
-
-I avoid general freelance marketplaces for this work. They are flooded with low-budget automation gigs that pay less than the setup is worth.
-
-Instead, I look for service businesses with visible manual processes: property managers, cleaning companies, boutique agencies, and e-commerce shops selling on multiple platforms. My outreach is simple. I find a public form or a public spreadsheet they use, record a Loom video showing where a human is copying data from one place to another, and send it with a short note: “I can make this run by itself. Here is what it looks like.”
-
-If they respond, I offer a paid audit for $
+- **Flat project fee:** $300 to $1,200 per automation, depending on app count and complexity. A two-app Zapier flow is on the low end. A four-app Make scenario with error handling and Airtable logic is on the high end.
+- **Optional maintenance retainer:** $150 to $400 per month. Covers monitoring, fixing broken connections when an API changes, and minor tweaks. About 40 percent of clients take this.
+- **Hourly
