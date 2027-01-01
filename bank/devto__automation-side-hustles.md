@@ -1,55 +1,51 @@
 # Automation side hustles
 
-# Selling Small Automations: A Practical Side Hustle
+# I Sell Small Business Automations for $500 to $2,000 Each
 
-The first automation I sold was a Google Sheets row that triggered a Slack message. The client paid me $350. It took me four hours to build, most of which was spent copying data between browser tabs because I had not yet learned how to map fields properly. That job taught me the pattern I still use: find a repetitive manual task, move it into a no-code tool, and charge for the time the client gets back.
+The first automation I sold cost me ninety minutes to build and earned me four hundred dollars. A local landscaping company needed its website contact form to do more than send an email that might get buried. I connected the form to a Google Sheet, sent a Slack notification to the owner, and triggered an automatic Gmail reply to the customer. They paid me upfront, and I have been doing variations of that same work ever since.
 
-## What I actually sell
+Here is how I run the side hustle, what I charge, and where it breaks down.
 
-I do not sell "digital transformation." I sell small, bounded automations that solve one annoying task. Common examples:
+## What I actually build
 
-- New Typeform responses added to Airtable and routed to the right Slack channel based on the answer.
-- Gmail attachments saved to a specific Google Drive folder and logged in a spreadsheet.
-- New Shopify customers added to a newsletter list with a welcome tag.
-- Invoice PDFs parsed from email and entered into an accounting spreadsheet.
+I do not build enterprise workflows. I build small, repetitive fixes for service businesses: landscapers, cleaning companies, tutoring centers, and boutique marketing agencies. The most common requests fall into three patterns.
 
-These are not complex systems. They are single-purpose workflows that replace copying and pasting between two apps.
+First, lead capture. A website form or Facebook Lead Ad goes into Airtable or Google Sheets, then a Slack message hits the owner's phone, and an auto-responder email goes to the lead. I usually add a second step that creates a calendar event if the lead fills out a phone number.
 
-## The stack I use
+Second, invoice chasing. When a row in a Google Sheet is marked "unpaid" and the date is past due, the system sends a polite Gmail reminder to the client and CCs the business owner. If the invoice stays unpaid after seven days, it sends a firmer second notice.
 
-I keep the toolset small so I do not spend my side-hustle time learning new platforms.
+Third, appointment confirmation. A booking comes in through Calendly or Typeform, the system logs it in Airtable, sends a confirmation SMS via Twilio, and emails a PDF intake form to the client.
 
-- **Make.com** for the actual workflow logic. I prefer it over Zapier for multi-step scenarios because the visual builder makes it easier to show a client exactly where data moves.
-- **Zapier** only when a client already has a paid account and refuses to connect another tool.
-- **Airtable** as a lightweight database when the client needs more structure than a spreadsheet but less than a full app.
-- **Google Sheets** for simple lists and logs.
-- **Loom** to record a walkthrough for the client so they do not schedule a meeting just to ask how it works.
+## My stack
 
-Monthly tool costs stay under $60 total across all client accounts, though most clients pay for their own workspace plans.
+I keep the tool list short. More tools mean more things to break.
 
-## How I find work
+- **Make.com** (formerly Integromat) for the heavy lifting. It handles multi-step logic better than Zapier for my use cases, and the free tier is enough to test ideas before a client pays.
+- **Zapier** only when a client already pays for it and refuses to switch.
+- **Airtable** as a lightweight database when the client needs to view and edit records.
+- **Google Sheets** when the client already lives in spreadsheets and wants to see the data there.
+- **Gmail** and **Slack** for notifications.
+- **Twilio** for SMS, though I only use it if the client specifically wants text messages. Email is free and usually enough.
 
-I do not bid on generic freelance marketplaces where automation is a race to the bottom on price. Instead, I look for businesses already using two or three cloud tools and ask one question: "What do you copy and paste every week?"
+I do not write custom Python or Node.js scripts for client work unless there is no other option. Maintaining custom code for someone else's business is a good way to turn a side hustle into a second full-time job.
 
-Usually the answer is something like lead intake, weekly reporting, or onboarding paperwork. I ask for a screen recording of the task, then I build a prototype in Make using dummy data. If it works, I quote a flat project fee.
+## A concrete example
 
-## Pricing and scope
+A cleaning company came to me because they were losing leads. Their website form emailed the owner, but the owner checked email once a day, and by then the leads had called someone else.
 
-My standard pricing is:
+Here is the exact flow I built:
 
-- **Build fee:** $300 to $800 per automation, depending on the number of steps and whether I need to clean messy data first.
-- **Handoff:** One 30-minute video call plus a Loom recording showing how to turn it on and off.
-- **Support window:** 14 days of bug fixes after delivery.
-- **Optional maintenance:** $50 per month if the client wants me to monitor it and fix API breaks.
+1. Website form submission via Make webhook.
+2. Create record in Airtable with name, email, service type, and timestamp.
+3. Send Slack message to a private channel: "New lead: [name] wants [service]."
+4. Send Gmail auto-reply: "Thanks for reaching out. We usually respond within four business hours. Here is our price sheet."
+5. If the Airtable record is not marked "contacted" within twenty-four hours, send a second Slack reminder to the owner.
 
-Most builds take me between three and six hours. That works out to an effective hourly rate well above my day job, which is the point of the side hustle.
+I charged eight hundred dollars to build it and one hundred dollars per month to monitor it and fix anything that breaks. The client paid because they said they recovered the cost in one new job.
 
-I scope strictly. If a client wants "a system that manages my entire business," I say no. I build one workflow at a time. Additional workflows are separate projects with separate quotes.
+## Pricing and packaging
 
-## The honest limitation
+I sell two things: a build fee and a maintenance fee.
 
-Automation side hustles are not passive income. APIs change, clients rename columns in their spreadsheets, and third-party apps update their authentication requirements. When a workflow breaks, the client messages me directly. I have spent Saturday mornings fixing a connection because a client's entire lead process stopped. Unless you productize the automation into a template you sell many times, you are trading custom labor for money, not building a machine that runs while you sleep.
-
-## Getting started
-
-Pick one tool you already know well. Find one person who does manual data entry between
+- Simple one-app-to-one-app automation: $500 flat build, $50 per month maintenance.
+- Multi-step workflow with conditions
