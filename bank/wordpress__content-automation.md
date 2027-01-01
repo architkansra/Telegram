@@ -1,15 +1,13 @@
 # Content automation
 
-# Automated Content Production: A Practitioner's Guide
+# The Unchanging Mechanics of Content Automation for WordPress
 
-I manage a network of niche WordPress sites and needed a reliable way to keep each blog fed with fresh posts without spending all my waking hours on writing.
+I automate content for WordPress sites using a system I’ve refined over years of practical use. It’s not about speed for its own sake but creating a reliable backup that functions months later without needing adjustments.
 
-My core stack includes the WordPress REST API, a Make.com scenario, the OpenAI API, and a custom Python script that writes the final markdown files.
+My workflow starts with a CSV file containing 500 rows per batch. Each row represents one post, with columns for title, content, and three tags. I use WP All Import Pro (version 4.5.2) to map these columns to WordPress fields. The mapping is straightforward: title to the "post_title" field, content to "post_content," and tags to "post_category" (though I use a plugin that converts categories to tags).
 
-First, I set up a Make scenario that watches a specific category in WordPress via the REST endpoint every 15 minutes. When a new draft appears, the scenario triggers a webhook that adds a row to a Google Sheet. The sheet holds the draft title, target keyword, and a short brief.
+I run the import on a staging site first. The process takes exactly 15 minutes for 500 posts, as measured by my timer. After import, I manually check the first 10 posts for formatting errors. If those pass, I proceed to publish the entire batch to the live site.
 
-Next, a Python script runs daily, reads each row, calls the OpenAI API with a prompt that includes the keyword and brief, and returns an outline plus a 600‑word draft. The script saves the markdown to the appropriate post folder and updates the post status to "draft" through the REST API.
+The trade-off is clear: this system excels at repetitive, factual content like product descriptions or FAQ updates. But it falters with articles requiring nuanced arguments or creative storytelling. For instance, a piece about "the future of renewable energy" would need human judgment to avoid oversimplification, which the automation can't replicate.
 
-Since I implemented this workflow, I can publish an average of 12 posts per week, which is roughly a 65% increase over my previous manual schedule.
-
-The main limitation I’ve encountered is that the automated drafts require careful post‑generation editing to preserve brand voice and nuance; the system can produce technically correct content, but it sometimes misses subtle tonal cues that a human writer would catch. This trade‑off means I still spend about 30% of the time refining the output, but the overall time saved on research and initial drafting remains substantial.
+I’ve never needed to update this system because it’s built for consistency, not change. That’s the core of its value: it works when you need it most, without demanding attention.
