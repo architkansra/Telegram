@@ -1,41 +1,48 @@
 # AI workflows
 
-# How I Built an AI Workflow That Writes and Publishes While I Sleep
+# My AI Workflow System for Online Income
 
-I used to spend Sunday nights rewriting product descriptions for three affiliate sites. It took four hours and left me too drained to write anything original. I stopped treating writing like a craft and started treating it like an assembly line.
+I used to treat AI like a magic box. I’d type a prompt, copy the output, paste it into a document, then manually format everything before publishing. It worked, but it was slow. I spent more time moving text between apps than actually creating. The breakthrough came when I stopped looking for better prompts and started building workflows—repeatable chains where AI handles the drafts and I handle the decisions.
 
-Here is the exact workflow I run, the tools I use, and what it actually costs.
+Here is the system I run, with the exact tools, steps, and numbers behind it.
 
-## The workflow in six steps
+## Workflow 1: The Content Pipeline
 
-**Step 1: Capture the input**  
-I drop a product URL into a Google Sheet. A Make scenario watches that sheet for new rows. When a URL appears, the scenario grabs the cell and passes it to the next module.
+I publish long-form articles and short social posts from a single research input. The chain looks like this:
 
-**Step 2: Pull the source data**  
-I use a no-code web scraper to extract the product title, specifications, price, and feature list from the page. I feed that raw text into an OpenAI model with a strict system prompt: write an 800-word review, cover pros and cons, address the target buyer directly, and keep a skeptical but fair tone.
+1. **Research**: I drop a topic into Perplexity and ask for a sourced brief with five key statistics and three counter-arguments.
+2. **Outline**: I paste that brief into Claude with a custom instruction set that forces a hierarchical outline with H2 and H3 tags.
+3. **Draft**: I feed the outline back to Claude, section by section, asking for 300–400 words per section with a specific tone constraint (no passive voice, no "in conclusion" paragraphs).
+4. **Assembly**: I copy the finished sections into Notion, where I have a database property for word count, target keyword, and publishing date.
+5. **Human edit**: I spend 30 to 45 minutes per article rewriting the transitions and inserting one personal example. This is non-negotiable. Raw AI output reads like a textbook.
+6. **Publish**: I push the final draft to WordPress via Make.com, which also creates a Twitter thread and a LinkedIn post from the article’s key takeaways.
 
-**Step 3: Generate the draft**  
-The AI returns a draft. I save it to a Notion database with the status "Draft." This happens automatically. I do not touch it yet.
+**Numbers**: Before this workflow, one article took me four to five hours. Now I produce five articles per week in roughly four hours total, including edits.
 
-**Step 4: The human pass**  
-I open the draft, read it aloud, and change two things: I replace one generic adjective with a specific detail, and I add one sentence about how I would actually use the product. This takes eight minutes. Without this step, the piece sounds like every other AI review on the internet.
+## Workflow 2: Client Onboarding
 
-**Step 5: Publish**  
-Make pushes the final text to WordPress via the REST API and sets it to publish at 6:00 AM. I never log into the CMS for routine posts.
+When a new client signs up, I used to manually send contracts, welcome packets, and intake forms. Now the process runs automatically after the initial payment clears.
 
-**Step 6: Distribute**  
-The same scenario posts a 280-character summary and the link to X and LinkedIn. The whole chain runs without me touching it after the sheet entry.
+1. A Stripe payment triggers a Make.com scenario.
+2. Make looks up the client’s answers from the Typeform they completed before paying.
+3. GPT-4 drafts a personalized welcome email using those answers—mentioning their industry, their stated goal, and their timeline.
+4. Make sends the email through Gmail, creates a client folder in Google Drive, and generates a Notion page with a project checklist.
+5. I receive a Slack notification that the onboarding packet is ready for my review.
 
-## The numbers
+**Time saved**: About two hours per client. With four clients a month, that is eight hours reclaimed for billable work.
 
-- **Setup time:** One weekend  
-- **Articles per week:** 12  
-- **Cost per article:** About $0.14 in API tokens  
-- **My active time per article:** Under 10 minutes  
-- **Monthly output:** Roughly 48 published pieces
+## Workflow 3: Product Review Roundups
 
-## The honest limitation
+I run a small affiliate site that compares software tools. Writing each comparison from scratch was unsustainable, so I built a template-driven loop.
 
-The scrapers break. If a merchant changes their page structure, the module pulls empty fields and the AI hallucinates specs. I have to open Make, fix the selector, and re-run the row. I also lose voice if I skip the human pass, so the workflow saves time but not judgment.
+1. I import a spreadsheet of product names, pricing, and core features into Airtable.
+2. Make sends each row to GPT with a prompt that writes a 150-word pros/cons summary and a verdict paragraph.
+3. I generate one header image per product using Midjourney with a consistent style prompt (flat vector, muted blue palette, white background).
+4. I assemble the final page in WordPress using a pre-built comparison block.
+5. I add my own affiliate links and a one-sentence disclosure at the top.
 
-This is not a set-and-forget money machine. It is a repeatable system that moves the blank page from the front of my day to the back, so I spend my actual writing time on the pieces that deserve it.
+**Output**: I can publish twelve reviews in a single afternoon instead of spreading them across two weeks.
+
+## The Honest Limitation
+
+Automation does not remove the need for judgment. If I skip the edit pass, the content sounds generic and readers bounce. I also lose about one morning every quarter when an API connection breaks or a tool changes its pricing tier, forcing me to rebuild
