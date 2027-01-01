@@ -1,47 +1,50 @@
 # Passive income systems
 
-# Building a Passive Income System That Runs Without Daily Attention
+# How I Built Three Passive Income Streams That Run Without Me
 
-I spent eighteen months building a system that now earns money while I sleep. It did not start that way. The first six months produced less than fifty dollars in total. What changed was not a secret tactic but a repeatable assembly line: one digital product, one traffic source, one email sequence, and a calendar reminder to check metrics once per month.
+I spent eighteen months building systems that make money while I sleep. The first one took forty hours to set up and earned $12 in its first month. That is the honest starting point: passive income is front-loaded work disguised as ease.
 
-Here is the exact setup I use.
+Here are the three systems I actually use, with the exact tools, numbers, and steps I followed.
 
-## The product
+## 1. Digital templates sold through Gumroad
 
-I sell a single spreadsheet template priced at twenty-nine dollars. It solves one narrow problem: tracking freelance project expenses across multiple clients. I built it in Google Sheets, exported it as an Excel file, and listed it on Gumroad. Gumroad handles payment processing, file delivery, and VAT collection. I pay no monthly platform fee; Gumroad takes a percentage of each sale plus a small transaction fee.
+I created one Notion project tracker and one spreadsheet for freelance rate calculations. I listed both on Gumroad for $19 each. Gumroad handles checkout, tax, and file delivery, so I do not touch orders after they are listed.
 
-Because the product is digital, fulfillment costs zero dollars per unit. A customer buys, receives an automatic download link, and I never touch the transaction.
+The traffic comes from a single tutorial article I wrote three years ago. It ranks for a specific long-tail search term and brings roughly 400 visitors per month. About 2 percent of those visitors buy a template. That works out to eight sales monthly, or $152 in revenue.
 
-## The traffic source
+Setup steps:
+- Built the template in Notion and exported it as a duplicate link
+- Uploaded the PDF instruction file and the Notion link to Gumroad
+- Wrote a tutorial article that naturally references the template as the tool I use
+- Added a Gumroad embed button at the end of the article
 
-I run a WordPress site on shared hosting. I publish one long-form article every two weeks targeting specific questions people type into search engines, such as "how to track freelance expenses by client" or "spreadsheet for contractor taxes." Each article is roughly one thousand five hundred words and includes a contextual link to the product page.
+Maintenance is zero unless Notion changes its sharing interface, which has happened once in three years and took twenty minutes to fix.
 
-At current volume, the site receives about two thousand visitors per month. Roughly two percent join my email list, which I manage on ConvertKit using the free tier. From that list, approximately five percent purchase the template within sixty days of subscribing.
+## 2. Affiliate links in evergreen software tutorials
 
-Those numbers mean the system generates roughly three hundred dollars per month from evergreen articles written months ago. The exact figure fluctuates, but the floor has held steady because search traffic does not require daily posting.
+I write step-by-step guides for tools I use daily: an email marketing platform, a project management app, and a cloud backup service. Each article contains one affiliate disclosure and one tracked link.
 
-## The automation
+One tutorial about automating client onboarding gets about 900 organic visitors per month. Four percent click the affiliate link, and the program pays a $25 commission per qualified signup. That article produces roughly $90 monthly with no updates in fourteen months.
 
-When someone joins the email list, they receive a five-email sequence spaced over fourteen days.
+The specific stack:
+- WordPress site hosted on Cloudways
+- ThirstyAffiliates for link management and cloaking
+- Google Search Console to track which articles earn clicks
 
-- Email one delivers the promised free guide and introduces the problem.
-- Email two shows a before-and-after example of using the spreadsheet.
-- Email three shares a customer screenshot with permission.
-- Email four answers the three most common objections.
-- Email five offers a limited-time discount code and links to the Gumroad page.
+I only link to products I pay for myself. That rule keeps the conversion rate higher because the screenshots show my actual dashboard, not a stock demo account.
 
-After the sequence, subscribers move into a monthly newsletter that I write once per quarter. The entire sequence runs automatically. I do not send broadcast emails for this funnel.
+## 3. Display advertising on a niche content site
 
-## The steps to replicate it
+I run a small informational site in a narrow hobby niche. Once it passed 25,000 monthly sessions, I applied to an ad network (Mediavine). Ads are now placed automatically between paragraphs and in the sidebar.
 
-1. Pick a problem you have already solved for yourself or a client.
-2. Build one simple digital asset: a template, checklist, short video course, or preset.
-3. List it on a delivery platform that handles checkout and file hosting automatically.
-4. Write search-focused articles that answer questions related to that problem.
-5. Offer a free resource in exchange for an email address.
-6. Connect that email address to an automated welcome sequence that pitches the paid product.
-7. Review analytics once per month and update the top three articles only when information becomes outdated.
+Revenue varies by season, but the site averages $12 per 1,000 page views. At 18,000 page views monthly, that is about $216 per month. The content consists of twelve in-depth guides written once and updated only when facts change, not on a schedule.
 
-## The honest limitation
+The honest trade-off: ad revenue requires traffic before it pays anything. I wrote those twelve guides over four months and earned exactly $0 until month five. If you need cash next week, this system will not help.
 
-Passive is a relative term. The upfront work is heavy—writing articles, building the product, configuring email automation, and debugging checkout links can take hundreds of hours before the first meaningful payout. Also, because this system relies on search traffic and a one-time purchase, income stops growing if you stop maintaining the articles. Without a recurring subscription or a backlog of multiple products, a drop in search visibility can cut revenue by half within a few weeks. I treat the system as low-maintenance, not no-maintenance.
+## The limitation no one mentions
+
+None of these systems is truly passive forever. The template sales decay if search rankings slip. The affiliate earnings vanish if I stop believing in the product and my writing sounds hollow. Ad revenue drops if Google changes its algorithm.
+
+I spend about four hours per month checking analytics, fixing broken links, and rewriting one paragraph where conversions have cooled. That is the real cost: not money, but the quiet upkeep that keeps automated systems from going silent.
+
+If you are starting now, pick one system, build it for a specific audience you already understand, and measure the first dollar before you add a second stream.
