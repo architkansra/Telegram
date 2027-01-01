@@ -1,41 +1,39 @@
 # AI workflows
 
-# How I Run My Online Earnings With AI Workflows
+# Building AI Workflows That Run Without Me
 
-I built my first AI workflow after losing three hours to manual data entry. I was copying product descriptions from a supplier spreadsheet into a listing tool, then rewriting them for my shop. It was repetitive, and I kept making typos. Now I run the same process in under ten minutes without touching the keyboard. I want to show you the exact setup I use, what it costs, and where it still needs me.
+I started automating because I was tired of copying lead details from a form into a spreadsheet, then pasting them into a chat window to draft a reply. My first workflow cost almost nothing to build: a free n8n instance, an OpenAI API key, and a Google Sheet. It took one afternoon to wire together, and it now qualifies inbound messages while I am away from the desk.
 
-## The Workflow I Use Every Week
+Here is how I structure the workflows that actually earn money.
 
-I process about 40 product listings per week. Here is the four-step sequence that handles the bulk of it.
+## 1. Capture with a webhook
 
-**Step 1: Trigger.** A new row appears in a Google Sheet where my supplier uploads raw product data. That sheet feeds into Make, an automation platform I chose because its visual builder is easier to debug than Zapier and its pricing scales better for high-volume runs.
+Every workflow begins with an entry point. I use Tally forms connected to Make via webhook. When someone submits their website and budget, the payload hits Make instantly. I map three fields: name, website URL, and monthly budget. If any field is blank, the scenario stops and logs an error instead of pushing garbage downstream.
 
-**Step 2: Rewrite.** Make sends the raw product title and description to the ChatGPT API with a prompt I wrote once and saved. The prompt instructs the model to rewrite the copy in my shop’s voice, keep it under 150 characters for the meta description, and highlight two specific benefits. I do not use the default “write a product description” prompt; mine includes examples of good and bad listings from my own store so the output matches my brand.
+## 2. Enrich with AI
 
-**Step 3: Review and format.** The rewritten text lands in an Airtable base. I open it, scan for hallucinated features, and hit “approve.” This manual checkpoint takes about 30 seconds per item. Once approved, Make pushes the final copy to my store via its API and marks the row as complete in Google Sheets.
+The next module sends the website URL to Perplexity with a strict prompt: summarize the business model, estimate company size, and output valid JSON with keys for `industry`, `size_tier`, and `buy_intent`. I parse the JSON in the following module. If the API returns malformed JSON, Make routes the record to a Google Sheet labeled "needs_review" so I can fix it manually later.
 
-**Step 4: Log.** Every finished listing is logged in Airtable with the date, product SKU, and time saved. I review that log once a month to verify the workflow is actually cutting my labor.
+I keep the prompt under 200 words. Longer prompts cost more per run and increase latency without improving accuracy.
 
-## What It Costs
+## 3. Route based on score
 
-My monthly stack runs roughly $21:
-- Make: $9
-- ChatGPT API: about $12, depending on volume
-- Airtable: free tier
-- Google Sheets: free
+I assign a lead score from 1 to 10 inside the AI prompt. The routing logic looks like this:
 
-That replaces roughly ten hours of manual work per week. At my billing rate, the workflow pays for itself in the first hour.
+- Score 8 to 10: create a record in Airtable, send a Slack direct message to my phone, and draft a Gmail reply using a saved template.
+- Score 5 to 7: add to a nurture Google Sheet and trigger a three-email sequence spaced four days apart.
+- Score 1 to 4: log to a rejection sheet and send a polite decline template.
 
-## How I Set It Up
+This split means I only personally engage with the top 20 percent of inbound traffic. The rest runs on autopilot.
 
-1. **Map the data.** List every field you need: title, description, price, SKU, image URL. Do not start building until you know exactly which columns feed which step.
-2. **Write one prompt.** Keep it under 200 words. Include tone, length constraints, and two before-and-after examples.
-3. **Connect the apps.** Use Make to link Google Sheets to the AI API, then to Airtable, then to your store or delivery method.
-4. **Add the human gate.** Never let AI publish directly without a review step. I learned this after one workflow described a cotton shirt as “waterproof.”
-5. **Run a batch of ten.** Check every output. Adjust the prompt. Then turn it on.
+## 4. Close the loop in a spreadsheet
 
-## The Limitation
+I maintain a master Google Sheet with one row per lead. Columns include source, score, AI summary, outreach status, and revenue outcome. Make appends a row at every stage. At the end of each month, I filter by "won" to see which workflows produced actual income. Last month, the top workflow attributed $3,200 in closed projects to leads that required fewer than five minutes of my total attention.
 
-The honest trade-off is maintenance. When my supplier changes a column header or the API pricing shifts, the workflow breaks and I spend an hour fixing it. Automation does not mean “set and forget”; it means “set and monitor.”
+## Tools and costs
 
-If you are comfortable spending an afternoon on setup and ten minutes a week on oversight, this kind of workflow can handle the repetitive part of your online earnings while you focus on the decisions that actually require your judgment.
+I run eight active scenarios. Monthly spend breaks down to roughly $29 for Make, $18 for API usage, $10 for Airtable, and $0 for n8n because I self-host. That is under $60 per month to handle about 150 leads.
+
+## The honest limitation
+
+The trade-off is brittleness. If Tally changes a field name or the AI provider alters its output format, the scenario breaks and I wake up to a queue of failed executions. I do not use these workflows for client invoicing or contract generation because a silent error there costs more than the time saved. For everything else, a manual fallback sheet keeps the business moving while I repair the automation.
