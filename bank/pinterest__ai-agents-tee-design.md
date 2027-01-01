@@ -1,48 +1,37 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design T-Shirts That Sell on Pinterest
+# How I Use AI Agents to Design T-Shirts That Sell
 
-I run a print-on-demand tee shop where most of my traffic comes from Pinterest design pins. I don’t illustrate every shirt by hand. I use AI agents to generate the concepts, then I clean them up and list them. Here is the exact process I follow.
+I run a print-on-demand tee shop, and for a long time I was the bottleneck. I would sketch ideas, hunt for fonts, and tweak colors until a single design ate an entire afternoon. Then I built a small stack of AI agents to handle the repetitive parts of the workflow. Here is the exact system I use.
 
-## What I mean by AI agents
+## The setup
 
-I don’t just type one prompt into an image generator and hope for the best. I chain tools together. A large language model writes design briefs, an image generator makes the art, an upscaler fixes resolution, and a mockup tool places it on a shirt. The human part is choosing the niche and approving the final file.
+I use three agents in a loose chain:
 
-## My step-by-step workflow
+1. **Research agent** – A prompt I run through Claude that takes a broad niche (for example, "weekend fishing" or "office sarcasm") and spits out ten micro-angles with specific buyer intent. I pick the three with the clearest visual hook.
+2. **Design agent** – Midjourney or Ideogram. I feed the research output into image prompts. I lock the aspect ratio at 4:5 for Pinterest pins and 1:1 for the tee file. I request bold outlines, flat colors, and no photorealistic shading because DTG printers handle solid fields better than gradients.
+3. **Critique agent** – A second Claude prompt that reviews the generated image against print rules: minimum line weight, color count under six, transparent background ready, and text legibility at thumbnail size.
 
-**1. Pick a micro-niche**  
-I search Pinterest for broad terms like “funny t-shirt” or “minimalist tee,” then look at the suggested tags underneath. I write down three to five specific audiences, such as night-shift nurses, backyard beekeepers, or people who hate Mondays. A narrow audience beats a generic one every time.
+## The production steps
 
-**2. Generate design briefs with an LLM**  
-I ask an LLM to write ten design briefs for that niche. Each brief includes subject, style, color palette, and composition.  
-Example brief: “A distressed retro sunset silhouette of a coffee cup with steam forming the words ‘Espresso Yourself,’ cream and burnt orange palette, white background, flat vector style.”
+**Step 1: Generate the base art.**  
+I run the design agent at 2048 x 2048 pixels. If the image passes the critique agent, I upscale it to 4500 x 5400 pixels at 300 DPI. That is the standard file size most print providers accept without quality loss.
 
-**3. Create the artwork**  
-I run the briefs through Midjourney or Ideogram. I set the aspect ratio to 4:5 because vertical images perform better on Pinterest. I generate four variations per brief and keep the one with the cleanest lines and the most legible text.
+**Step 2: Clean and vectorize.**  
+I strip the background using remove.bg, then run the result through Vectorizer.ai to convert raster to SVG. I open the SVG in Illustrator or Inkscape to fix anchor points and convert any strokes to outlines. This step takes about eight minutes per design.
 
-**4. Remove the background**  
-I upload the chosen image to remove.bg or use Photoshop’s select-and-mask tool. The goal is a transparent PNG with no white box around the art.
+**Step 3: Build the Pinterest pin.**  
+I open Canva, set a 1000 x 1500 pixel vertical canvas, and place the tee mockup on the right third of the frame. I leave the left two-thirds for a bold title and two or three lifestyle angles of the same design. I export as PNG at 72 DPI.
 
-**5. Size for print**  
-Print-on-demand vendors usually require 4500 x 5400 pixels at 300 DPI. If the AI output is too small, I run it through Vectorizer.ai to convert it to a vector, then export at the required dimensions.
+**Step 4: Publish and tag.**  
+I upload the pin to Pinterest with a description that includes the niche keyword, the garment type, and the style (for example, "vintage fishing tee, unisex cotton, flat vector art"). I link the pin directly to the product page on my shop.
 
-**6. Build the mockup**  
-I place the design on a blank tee mockup in Canva or Placeit. I prefer heather-gray or cream shirts because they make colorful designs pop without competing with the background.
+## Output numbers
 
-**7. Create the Pinterest pin**  
-I design a vertical pin at 1000 x 1500 pixels. The top third shows the mockup, the middle third has a short benefit line in bold sans-serif text, and the bottom third carries my shop name. I link the pin directly to the product page.
+With this agent stack, I produce roughly 20 finished tee designs per week, down from about four when I did everything by hand. My Pinterest click-through rate sits between 2 and 4 percent, which is consistent with standard print-on-demand benchmarks.
 
-## Tools and costs I actually use
+## The honest trade-off
 
-- LLM for briefs: $20 per month  
-- Midjourney: $10 per month for the basic plan  
-- remove.bg: free for low-res, about $0.25 per high-res image  
-- Vectorizer.ai: around $9 per month  
-- Canva Pro: $12.99 per month  
-- Print-on-demand provider: no upfront fee; they take a cut of each sale
+The agents are strong at composition and style, but they routinely garble text inside the design. I still proofread every shirt manually before it goes live, which cuts my effective output by about half. If you are not willing to check each file by hand, you will upload misspelled shirts.
 
-My typical tee lists for $24 to $28. After the base garment cost and platform fees, I keep roughly $6 to $9 per shirt. Volume matters more than margin on a single design.
-
-## The honest limitation
-
-AI still struggles with readable text on apparel. I often have to retype the words in Canva or Illustrator because the image generator misspells them or warps the letters. That manual cleanup is the trade-off
+Start with one niche, run ten designs through the chain, and keep the two that survive the critique agent. Scale from there.
