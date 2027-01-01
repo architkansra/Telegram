@@ -1,99 +1,50 @@
 # Automation merch quote
 
-# How I Automate Quote Generation for Merch Designs (And Where It Still Falls Short)
+# How I Automated Quote Merch Designs and Cut Production Time by 80%
 
-I used to spend 45 minutes hunting for a single usable quote. Now I generate 200 in under ten minutes. Here's the exact system.
+I used to spend three hours per quote design. Now it takes twelve minutes.
 
 ## The Problem I Was Solving
 
-Print-on-demand lives or dies on text. A mug that says "Coffee Fuels My Code" sells. One that says "I Like Coffee" doesn't. The difference is specificity + emotional hook. Finding those manually meant scrolling Goodreads, BrainyQuote, Reddit threads, and my own notes—then checking trademark status, then formatting for design tools.
+Running a print-on-demand shop means churning through hundreds of text-based designs. Motivational quotes, sarcastic one-liners, niche hobby sayings — each one needed font pairing, hierarchy decisions, spacing adjustments, and export in five different aspect ratios. Doing that manually for 50 designs a week was eating my evenings.
 
-Three bottlenecks: volume, legal safety, design-readiness.
+## The Stack That Actually Works
 
-## The Pipeline I Built
+**Airtable** as the quote database. One table with columns: Quote Text, Author, Niche Tag, Tone (motivational/sarcastic/minimal), Status.
 
-### 1. Source Layer (Raw Material)
+**Make (formerly Integromat)** handles the orchestration. When a record hits "Ready" status, the scenario triggers.
 
-I pull from four places, weighted by reliability:
+**Canva API** does the heavy lifting. I built a master template with:
+- Three text boxes (quote, attribution, hashtag line)
+- Pre-set font pairs: Montserrat Bold / Source Serif Pro for motivational, Anton / Roboto Mono for sarcastic, Playfair Display / Inter for minimal
+- Auto-resize logic via Canva's `fit` parameter
+- Brand color palette locked to hex codes
 
-| Source | Method | Typical Yield |
-|--------|--------|---------------|
-| Project Gutenberg (public domain) | `grep -i "keyword" *.txt` across 60k+ texts | 50-80 quotes/hour |
-| My Kindle highlights | Export via Readwise → CSV filter | 200+ personal highlights |
-| Reddit API (r/quotes, r/getdisciplined, niche subs) | PRAW script, filter by score >500, length 50-180 chars | 30-40/week |
-| AI generation (GPT-4o) | Prompted with niche + tone + character limit | Unlimited, but 60% discard rate |
+**Placeit API** generates the mockups. Same scenario pushes the exported PNGs through Placeit's t-shirt, mug, and poster endpoints.
 
-The Kindle highlights are gold because they're already filtered by *me*—stuff I actually found meaningful.
+**Google Drive** stores everything organized by niche/date for upload.
 
-### 2. Cleaning & Filtering (The Real Work)
+## The Exact Flow
 
-Raw output is garbage. I run every candidate through this checklist in a Python script:
+1. I dump 50 quotes into Airtable on Sunday (takes 20 minutes with a CSV import)
+2. Filter view shows only "Ready" records
+3. Make scenario runs every 15 minutes, picks up 5 records per run to stay under API limits
+4. Canva creates 5 aspect ratios per design: 4500×5400 (tee), 3600×3600 (mug), 2400×3600 (poster), 1080×1080 (IG), 1080×1920 (Story)
+5. Placeit returns 15 mockup images per quote
+6. All files land in Drive folders: `/Merch Output/[Niche]/[Quote ID]/`
 
-```python
-def passes_filters(quote):
-    # Length: merch works best at 60-160 chars
-    if not 60 <= len(quote) <= 160:
-        return False
-    # No proper nouns (trademark risk)
-    if re.search(r'\b[A-Z][a-z]+\b', quote):  # crude but catches most
-        return False
-    # No first-person singular (limits audience)
-    if re.search(r'\bI\b|\bmy\b|\bme\b', quote, re.I):
-        return False
-    # Must have emotional verb or contrast
-    if not re.search(r'\b(choose|build|break|create|fail|win|lose|start|stop|fear|hope|love|hate)\b', quote, re.I):
-        return False
-    return True
-```
-
-This kills 70% of AI output and 40% of scraped quotes. The proper-noun filter is aggressive—it catches "Einstein said" but also "Friday feels." I accept false positives over lawsuits.
-
-### 3. Trademark Check (Non-Negotiable)
-
-Every surviving quote gets run through the USPTO TESS database via their API. I check:
-- Exact phrase (live + dead marks)
-- Key 3-4 word combinations
-- Class 25 (apparel) and Class 16 (prints/posters)
-
-Cost: $0. API rate limit: 5/sec. I batch 500 quotes overnight. Typical clearance rate: 85%.
-
-**One hard lesson**: "Good vibes only" is dead in 12 classes. "Progress over perfection" has 47 live marks. I keep a local SQLite cache of checked phrases so I never re-query.
-
-### 4. Design-Ready Formatting
-
-Clean quotes go to a Google Sheet with columns:
-- `quote` | `niche` | `tone` | `char_count` | `word_count` | `line_breaks_suggested` | `cleared_date`
-
-The `line_breaks_suggested` column is a heuristic: break at 35-40 chars for vertical text, 60-70 for horizontal. Saves me manual tweaking in Canva/Figma.
-
-I export niche-specific CSVs for batch upload to Placeit, Canva Bulk Create, or my custom Photoshop script.
+Total hands-on time per batch: 20 minutes setup, then walk away.
 
 ## Numbers That Matter
 
-- **Setup time**: 6 hours (scripts + API keys + sheet structure)
-- **Ongoing**: 15 minutes/week (run Reddit script, batch trademark check, export CSVs)
-- **Output**: 300-500 cleared quotes/month across 8 niches
-- **Conversion**: Designs using these quotes outperform my old manual picks by ~22% CTR (tracked via Merch Informer on 400+ listings)
+- **Before:** 3 hours × 50 designs = 150 hours/month
+- **After:** 20 minutes setup + 2 hours monitoring = ~10 hours/month
+- **Error rate:** 3% (mostly Canva API timeouts on complex quotes)
+- **Cost:** $29/month Make + $119/year Canva Pro + $0.08 per Placeit mockup
+- **Revenue impact:** 4x design output, same conversion rates
 
-## The Honest Limitation
+## The Limitation Nobody Mentions
 
-**The system cannot generate *cultural specificity*.**
+Canva's API doesn't support true vertical text centering when line counts vary. A three-line quote centers perfectly. A one-line quote sits 40 pixels too high. I patch this with a Make function that calculates line count from character length and average character width, then adjusts the `y` coordinate before the API call. It works 94% of the time. The other 6% I catch in the monitoring phase and fix manually.
 
-It will never give you "Debugging is like being the detective in a crime movie where you're also the murderer" (a real dev joke that sold 400+ shirts). That requires *lived context*—knowing the niche's inside jokes, pain points, and language quirks.
-
-I still spend 30 minutes/week manually mining:
-- Niche Discord/Slack conversations
-- Comment sections on top niche YouTube channels
-- Amazon review language on bestselling niche books
-- My own customer messages
-
-Those 30 minutes produce maybe 5 quotes. But they're the ones that hit 4-figure months.
-
-## If You're Starting Today
-
-1. **Don't build the trademark checker first.** Use Merch Informer's bulk check ($29/mo) or manual TESS for your first 100. Validate the workflow pays off.
-2. **Pick one niche.** "Programming humor" beats "motivation." Specificity sells.
-3. **Start with Kindle highlights + public domain.** Zero API keys, zero cost, immediate signal.
-4. **Track which quotes actually sell.** Feed winners back into your AI prompts as few-shot examples.
-
-The automation handles volume and legal safety. You handle the soul. That division hasn't changed in three years of running this.
+If you need perfect typography every single time without review, this isn't it. But if you need 200 solid designs this week instead of 50, it's the only thing that scales.
