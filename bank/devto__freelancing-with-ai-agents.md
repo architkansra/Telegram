@@ -1,52 +1,48 @@
 # Freelancing with AI agents
 
-# How I Freelance Using AI Agents
+# Freelancing with AI Agents: My Workflow Setup
 
-I started using AI agents because I was tired of selling hours. As a freelancer, your income caps when you trade time for money, so I built a workflow where autonomous agents handle the repetitive research and drafting while I handle strategy, quality control, and client management. Here is how it works, what I charge, and where it breaks down.
+I hit a ceiling when I was manually copying data between client spreadsheets, email drafts, and project briefs. The work was repetitive, the margins were thin, and I could only take on so many clients before my inbox became unmanageable. I started building AI agents to handle the intake and research parts of my freelance process, and now I run most of my client onboarding through autonomous loops instead of manual copy-paste.
+
+Here is how I set it up, what I charge, and where the system still breaks down.
 
 ## What I mean by an agent
 
-A chatbot answers one question. An agent takes a goal, breaks it into steps, uses tools to gather information, and loops until the task is done. I do not sell "AI content." I sell completed work products—prospect lists, SEO briefs, competitor summaries—where an agent did 70 to 80 percent of the labor and I did the final review.
+I do not mean a chatbot that answers questions in a sidebar. I mean a multi-step program that receives an input, decides what to do, uses tools to gather information, writes a deliverable, and flags exceptions for my review. The agent has access to an API, a scratchpad for memory, and a set of rules that tell it when to stop and ask me.
 
 ## My stack
 
-I keep the stack boring so it does not break under me.
+I keep the stack simple so it survives tool changes:
 
-- **Orchestration:** CrewAI or LangGraph, depending on whether I need sequential tasks or a state machine
-- **LLM:** OpenAI API or Anthropic, selected per task based on context window and cost
-- **Scraping:** Apify for public web data; Playwright when I need to log into a protected portal
-- **Storage:** Supabase for structured outputs; Google Sheets for client handoffs
-- **Glue:** n8n to move data between the agent and the client’s CRM
-- **Billing:** Stripe, flat project fees only
+- **Orchestration:** n8n or Make for connecting triggers and steps
+- **Reasoning:** An LLM API with a system prompt and JSON output mode
+- **Browsing:** Playwright or Puppeteer for reading public client pages
+- **Storage:** Google Drive or Airtable for saving final deliverables
+- **Notifications:** Slack or email when an agent needs human review
 
-## A typical project
+## The workflow I run for every new client
 
-Last month, a client hired me to build a custom outreach list for 120 B2B SaaS companies. In the past, this would have taken a virtual assistant two weeks. I did it in three days, most of which was prompt tuning and QA.
+When a client fills out my intake form, the following sequence starts automatically:
 
-Here is the exact flow:
+1. **Ingestion agent.** Reads the form submission and extracts the client’s website, industry, and stated goals. It saves these into a short-lived project record.
+2. **Research agent.** Visits the client’s homepage and two linked pages. It pulls the value proposition, pricing structure, and contact information. It writes the findings into a structured summary.
+3. **Drafting agent.** Receives the research summary and my service template. It writes a project proposal, a scope of work, and three possible timelines. It outputs everything in Markdown.
+4. **Review agent.** Compares the draft against my brand guidelines and checks for placeholder text or unsupported claims. If it finds an issue, it pauses and messages me. If it passes, it saves the draft to my Drive folder and emails me a link.
 
-1. **Ingestion.** The client uploads a CSV of target domains.
-2. **Research.** An agent visits each company’s website, reads the pricing page and blog, identifies the tech stack from public headers, and finds the most likely decision maker by role title.
-3. **Drafting.** A second agent writes a personalized first line for cold email based on the research.
-4. **Review.** I read every output. I delete hallucinated phone numbers, fix wrong job titles, and rewrite robotic intros.
-5. **Delivery.** I push the cleaned data to a shared Google Sheet and invoice a flat fee.
+I review the output before the client ever sees it. The entire loop takes about eight minutes. Doing the same intake manually used to take me ninety minutes.
 
-The agent runtime cost me about $35 in API tokens. I billed the client $2,100.
+## Numbers I track
 
-## Pricing and positioning
+I bill per project, not per hour, so time saved goes directly to margin. Across three active clients, I run roughly twelve agent flows per week. That frees up about ten hours that I either use for higher-value work or use to take on one additional small project each month.
 
-I stopped charging hourly for agent-delivered work. If I charge $80 per hour and the agent finishes in four hours, I make $320. If I charge $1,800 per project and the agent finishes in four hours, I make $1,800. The client pays for the outcome, not my keystrokes.
+My setup cost was under one hundred dollars in API credits and automation platform fees during the first month. After that, the marginal cost per client intake is a few cents.
 
-My current rate card for agent-built projects:
+## One honest limitation
 
-- Prospect research and enrichment: $1,000 to $3,000 per 100 records
-- SEO content brief generation: $600 to $1,200 per brief
-- Competitor monitoring setup: $2,500 flat, plus $400 per month for maintenance
+The agents hallucinate client-specific context if I do not give them a strict schema. If the research agent misreads a pricing page, the drafting agent will confidently build a proposal around the wrong number. I spend about fifteen minutes auditing every agent output before delivery. I have not found a way to eliminate that review step without risking errors reaching the client.
 
-I never tell clients the work is fully automated. I say I use "automated research pipelines" and that a human reviews every deliverable. That framing protects me when an agent misses a detail.
+## What I would do differently
 
-## Client management
+If I were starting over, I would build one agent for a single repetitive task instead of trying to automate the whole pipeline at once. Debugging a five-agent loop is harder than fixing a single broken step, and the first version of my full pipeline failed twice because one agent passed malformed JSON to the next.
 
-Clients expect speed when they hear "AI agent." I manage that by setting delivery windows that account for my review time, not just the agent’s runtime. If an agent can research 50 companies in 20 minutes, I still promise delivery in three business days. That buffer lets me fix errors without panic.
-
-I also include a revision round in
+Agents will not replace your judgment, but they can handle the structure around it. If you are
