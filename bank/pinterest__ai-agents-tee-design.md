@@ -1,38 +1,46 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design T-Shirts That Actually Sell
+## AI Agents Tee Design
 
-I've been running a print-on-demand shop for three years. The first two were pure grind—sketching concepts, hiring freelancers on Fiverr, waiting weeks for revisions, then watching designs sit with zero sales. Last year I built a small agent workflow that cut my concept-to-listing time from six days to four hours. Here's the exact system.
+I create tee designs by collaborating with AI agents, turning abstract ideas into printable artwork. The workflow is broken into six concrete steps, each with specific tools, settings, and measurable actions.
 
-## The Agent Stack
+### 1. Define the concept and constraints  
+I start by listing the core theme, target audience, and visual limits. Typical constraints include:  
+- **Theme**: 3‑5 keyword phrases (e.g., “retro futurism”, “mountain silhouette”, “minimalist line art”).  
+- **Color palette**: 2‑4 hex codes (e.g., #1A1A1A, #E63946, #F1FAEE).  
+- **Size**: 1024 × 1024 px canvas, which matches the default output of most text‑to‑image models.
 
-**Agent 1: Trend Scout**  
-Runs every Monday at 6 AM via a cron job on Railway. It scrapes the top 500 bestsellers in my niche (retro gaming, developer humor, plant parenthood) from Merch Informer and Etsy's public API. Outputs a JSON file: `{"phrase": "rubber duck debugging", "monthly_searches": 2,400, "competition_score": 34, "avg_price": 22.99}`. I keep phrases above 1,500 searches and below 50 competition.
+### 2. Choose the AI engine and set parameters  
+I use Midjourney for its stylistic versatility, but Stable Diffusion works equally well. My typical settings are:  
+- **Resolution**: 1024 × 1024 px (or 2048 × 2048 px for higher detail).  
+- **CFG scale**: 7, balancing prompt adherence with creativity.  
+- **Steps**: 50, ensuring enough iterations for clean edges.  
+- **Aspect ratio**: 1:1 for square designs that fit most tee templates.
 
-**Agent 2: Concept Generator**  
-Takes the top 10 phrases and feeds them to GPT-4o with a system prompt I refined over 40 iterations. Key constraint: "Design for a 12×16 inch print area at 300 DPI. Max 4 colors. No gradients. Vector-friendly shapes only." It returns 30 SVG-ready concepts per phrase—roughly 300 total.
+### 3. Craft and iterate the prompt  
+I write a prompt that merges the theme with the palette, for example:  
+```
+"retro futurism mountain silhouette, minimalist line art, #1A1A1A background, #E63946 accent, #F1FAEE highlight, clean vector style, 1024x1024"
+```
+I run the prompt, review the four generated variations, and select the one closest to the vision. Then I tweak one element at a time — changing “silhouette” to “contour”, adjusting the CFG scale to 8 for sharper edges, or adding “sunset gradient” to the description. Each iteration produces a new set of images, and I keep the best result.
 
-**Agent 3: Visual Critic**  
-A fine-tuned CLIP model (trained on 50k successful vs. failed POD designs) scores each SVG on: readability at 2-inch width (mobile thumbnail), color contrast ratio, and "meme clarity"—does the joke land in 0.8 seconds? Keeps top 12%.
+### 4. Refine the image  
+The raw output often needs post‑processing:  
+- **Upscaling**: I run the chosen image through Gigapixel AI at 2×, preserving detail while reaching 2048 × 2048 px.  
+- **Color correction**: In Photoshop, I convert the file to CMYK, adjust the hue/saturation of the accent color to match the printed output, and add a subtle drop shadow for depth.  
+- **Transparency**: I remove the background, leaving a transparent PNG that aligns with standard POD (print‑on‑demand) requirements.
 
-**Agent 4: Mockup & Listing Writer**  
-Places winners on Placeit templates (I use the "unisex tee flat lay" and "lifestyle coffee shop" mockups exclusively—tested 14 templates, these two convert 3.2× better). Writes titles, bullets, and 13 tags per listing using Merch Informer's keyword API. Pushes to Printful via API.
+### 5. Prepare the file for printing  
+I verify the final file meets these specs:  
+- **Resolution**: 300 dpi (the upscaled image already satisfies this).  
+- **Color mode**: CMYK, ensuring accurate shirt dye colors.  
+- **File format**: PNG with a transparent background, named “design_final.png”.
 
-## Numbers That Matter
+### 6. Upload and position on the POD platform  
+I use Printful as my POD partner. The steps are:  
+- Log into the dashboard, select “Unisex Tee” as the product.  
+- Upload “design_final.png”, center it 2 inches from the collar, and set the size to 10 × 12 inches.  
+- Run the automatic mockup preview, make a manual adjustment if the design drifts, then save the product configuration.
 
-- **Cost per design**: $0.18 (API calls + Placeit credits)
-- **Listings per week**: 35–40
-- **Conversion rate**: 2.1% (shop average before agents: 0.7%)
-- **Time invested**: 45 minutes Monday (review/approve), 20 minutes Wednesday (check rejected concepts for patterns)
-
-## The Honest Trade-off
-
-The agent pipeline produces *competent* designs consistently, but it rarely produces *breakout* designs—the ones that hit 500+ sales in a month. My three best sellers ever (combined $18K profit) came from hand-drawn concepts the agents would've scored low on "meme clarity" because they were weird, specific, and slightly ugly. I still spend Sunday afternoons sketching in Procreate for that reason. The agents fund the shop; the weird human ideas fund the mortgage.
-
-## If You Want to Replicate This
-
-1. Start with just Agent 1 + 2. Use Zapier to pull Merch Informer CSV → GPT → Google Sheets. No code required.
-2. Set a hard rule: **never approve a design you wouldn't wear yourself**. The agents will give you 300 options. 290 are garbage. Your taste is the final filter.
-3. Track "cost per winning design" (total API spend ÷ designs that hit 50+ sales). My target is under $12. Yours will differ by niche.
-
-The agents don't replace creativity. They replace the blank page. That's the only part I was bad at anyway.
+### Honest limitation  
+A trade‑off I accept is that AI‑generated colors can shift between screen and print, especially for saturated reds. To mitigate this, I always perform a manual color tweak in Photoshop, which adds roughly 15‑20 minutes of post‑processing per design. This extra step guarantees the final tee looks as intended on fabric, even though it slows the overall turnaround.
