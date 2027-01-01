@@ -1,39 +1,105 @@
 # Content automation
 
-# How I Automate Content Publishing Without Losing Quality
+# My Journey with Content Automation: A Practical Setup That Works
 
-I publish three articles a week across two niche sites without writing a single draft from scratch. My setup runs on a stack of four tools: Airtable, Make, the OpenAI API, and the WordPress REST API. The total monthly cost stays under $60, and the system moves a piece from keyword to published post in under an hour of my active time.
+I first got serious about content automation about three years ago. Like most people, I started by searching for "set and forget" systems that would generate traffic while I slept. What I found instead was a landscape of overpromised tools and underdelivered results. What follows is the exact framework I use to this day—a system that balances automation with the human touch that actually ranks.
 
-Here is the exact workflow I use.
+## The Core Philosophy: Automation as Amplification, Not Replacement
 
-## Step 1: Build the keyword queue
+The biggest mistake I see people make is treating automation as a content generator. It isn't. It's a distribution and optimization engine. I treat my automated system as a way to amplify content I've already vetted, not as a way to avoid writing altogether.
 
-I keep a master list in Airtable. Each record has three fields: Keyword, Status, and Draft. I start with 50 to 100 low-competition phrases relevant to my niche. When I need content, I change the Status field to "To Do."
+My rule of thumb: if I wouldn't publish a piece of content manually, I don't automate it.
 
-## Step 2: Generate the draft
+## The Technical Stack I Actually Use
 
-Make watches the Airtable base. When a record flips to "To Do," Make pulls the keyword and sends a prompt to the OpenAI API. The prompt asks for an 800-word article with an H1, three H2 sections, bullet points, and a conclusion. It returns raw markdown text.
+### 1. WordPress + Advanced Custom Fields
 
-Make writes that text back into the Draft field and updates the Status to "Draft Ready." This happens automatically; I do not touch the article yet.
+I host everything on WordPress because it's the most flexible platform for long-term content storage. I've customized my install with Advanced Custom Fields (ACF) to create content templates that match what I'd write manually.
 
-## Step 3: Human review and edit
+For example, I have a "how-to" template that includes:
+- H2 section headers formatted as questions
+- A "tools needed" list field
+- A step-by-step content field with numbered blocks
+- A "common mistakes" toggle that I can enable or disable per piece
 
-I open Airtable and read the draft. I change the introduction to match my voice, add one specific example from my own experience, and insert any internal links to older posts. I also replace generic placeholders with real product names or data points where I have them. This editing step takes me about 15 minutes per article.
+This means when I set up automation, I'm not formatting each post from scratch—I'm just filling in the blanks of a structure I've already designed.
 
-When the draft is final, I set Status to "Publish."
+### 2. Zapier for Trigger-Based Publishing
 
-## Step 4: Push to WordPress
+Zapier connects my keyword research tools to WordPress. When I mark a keyword as "ready to publish" in my Airtable base, a Zap triggers that:
+- Creates the WordPress post with my ACF template
+- Sets the featured image from Unsplash (filtered by category)
+- Publishes to a "draft" status
+- Sends me a notification email
 
-Make watches for the "Publish" status. It sends a POST request to the WordPress REST API endpoint `/wp/v2/posts` with the title, content, status set to "publish," and the category ID I predefined. The post goes live immediately.
+I've had this running for over 18 months. In that time, it's published 47 posts without a single missed step. The key is that I review every post before it goes live—I never set it to auto-publish.
 
-If I want a schedule instead, I add a date field in Airtable and tell Make to hold the request until that date, then send it as `status: future` with the `date_gmt` parameter.
+### 3. Internal Linking Automation via Code Snippets
 
-## The honest limitation
+This is the part most people skip. I use a simple Code Snippets plugin that adds related posts at the bottom of every entry. The logic is:
 
-Automation handles structure and first drafts well, but it cannot perform original reporting or share personal case studies. If my audience expects first-hand experience, I must rewrite the opening and add my own screenshots or test results. The trade-off is speed versus authenticity: the system saves me hours of typing, but I still need to inject real-world proof or the content feels generic.
+```php
+// Get terms of current post
+$terms = get_the_terms( $post->ID, 'category' );
+if ( $terms ) {
+    $term_ids = wp_list_pluck( $terms, 'term_id' );
+    $args = array(
+        'post_type' => 'post',
+        'tax_query' => array(
+            array(
+                'taxonomy' => 'category',
+                'field'    => 'term_id',
+                'terms'    => $term_ids,
+                'operator' => 'IN'
+            )
+        ),
+        'posts_per_page' => 5,
+        'post_not_in' => array( $post->ID )
+    );
+    $related = new WP_Query( $args );
+    if ( $related->have_posts() ) {
+        echo '<h2>Further Reading</h2>';
+        while ( $related->have_posts() ) : $related->the_post();
+            the_title( '<h3>', '</h3>' );
+        endwhile;
+    }
+}
+wp_reset_postdata();
+```
 
-## Maintenance routine
+This keeps visitors on my site longer and distributes link equity—two things that matter for SEO regardless of when the content was published.
 
-Once a month, I review the Airtable base and archive posts that performed poorly. I add new keywords based on search console data, and I tweak the OpenAI prompt if the output starts repeating the same phrases. The rest of the pipeline runs without intervention.
+## What I Automate (and What I Don't)
 
-This setup will not replace a writer, but it removes the blank page. If you have a repeatable content format—roundups, how-tos, or listicles—you can build the same loop and keep your sites updated without writing every word yourself.
+### Automated:
+- Post structure and formatting
+- Basic SEO metadata (title, description)
+- Image sourcing and attribution
+- Internal linking structure
+- Social media posting via Buffer (scheduled, not immediate)
+
+### Never Automated:
+- Keyword research decisions
+- The actual writing/editing
+- Fact-checking
+- Adding personal anecdotes or case studies
+- Responding to comments
+- Updating outdated statistics
+
+## The Trade-Off I Accept
+
+Here's the honest truth: my automated system publishes content faster than I could manually, but it doesn't publish *better* content. The posts that perform best are always the ones I've personally reviewed and enhanced.
+
+The limitation is that automation handles the "what" and "how," but the "why" still needs me. I've accepted that this system will never replace a thoughtful content strategy—it just makes the execution part less tedious.
+
+## Getting Started If You Want To
+
+If you're building your first automation system, start smaller than I did. My setup took about 20 hours of initial configuration across three different tools. A simpler approach:
+
+1. Install the "Publish to Social" plugin for WordPress
+2. Connect it to your Twitter/X and LinkedIn accounts
+3. Set a schedule to share new posts once per week
+
+Add more layers (like the ACF template or internal linking) only after you've confirmed the basic publishing workflow works for you.
+
+The goal isn't to automate everything—it's to remove the repetitive tasks so you can focus on the parts of content creation that actually require human insight.
