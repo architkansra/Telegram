@@ -53,25 +53,25 @@
   ],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798765584.405492,
+    "social": 1798778513.8336112,
     "article": 1798765654.369383,
-    "devto": 1798763114.8314066,
-    "bluesky": 1798763114.8314066,
+    "devto": 1798779473.0490763,
+    "bluesky": 1798779643.2826653,
     "hashnode": 1798759793.1276045,
     "mastodon": 1798774324.6051304,
     "nostr": 1798774324.6051304,
     "pinterest": 1798768331.271815,
     "medium": 1798768331.274774,
-    "telegram_channel": 1798759793.1276045,
-    "affiliate_deals": 1798759793.1276045,
+    "telegram_channel": 1798779113.7031848,
+    "affiliate_deals": 1798779258.5306787,
     "telegraph": 1798760488.7812061,
     "stars_paid_media": 1798760488.7812061,
     "wordpress": 1798703345.5056007,
     "buttondown": 1798703345.5056007,
-    "star_subscriptions": 1798690984.4232366,
+    "star_subscriptions": 1798779283.2061899,
     "suggested_posts": 1797632563.9139946,
     "ads_revenue": 1797632563.9139946,
-    "teepublic": 1798690984.4232366,
+    "teepublic": 1798779288.6760101,
     "itchio": 1798703345.5056007,
     "apify": 1797635381.6259906,
     "rapidapi": 1797635381.6259906,
@@ -82,11 +82,11 @@
   "last_commit": "b1799d8694e966358d889f8a37d43e20caa73c6a",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Tell HN: Opus 5.5 is aggressively checking licenses",
+    "topic": "\u090f\u0915 \u0926\u093f\u0935\u0938\u0940\u092f \u0905\u0902\u0924\u0930\u094d\u0930\u093e\u0937\u094d\u091f\u094d\u0930\u0940\u092f",
     "until": 0,
-    "started_by": "bluesky",
+    "started_by": "devto",
     "used_by": [
-      "bluesky"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -154,13 +154,18 @@
     "what-do-people-do-all-day": 1798774903.5244095,
     "sindarov-gukesh-chess-match-respect": 1798777049.0316284,
     "monthly-dev-report-grand-finale-discuss": 1798777176.7424893,
-    "tell-hn-opus-5-5-is-aggressively-checking-licenses": 1798777362.9783366
+    "tell-hn-opus-5-5-is-aggressively-checking-licenses": 1798777575.5823402,
+    "hindustan-copper-share-price": 1798778030.9864273,
+    "ask-hn-good-alternatives-to-claude": 1798778567.827652,
+    "honest-errors-or-fraud-ai-audits-of-scientific-papers-raise-": 1798778758.4286547,
+    "patanjali-share-price": 1798778823.8913317,
+    "jio-financial-services-share-price": 1798779312.549252
   },
   "warmup": {
-    "last_run": "2027-01-01 04:23",
-    "spent": 40,
-    "queue_posts": 17,
-    "bank_posts": 8
+    "last_run": "2027-01-01 04:35",
+    "spent": 25,
+    "queue_posts": 15,
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
@@ -186,7 +191,8 @@
       "creator-economy"
     ],
     "bluesky": [
-      "micro-automation-tips"
+      "micro-automation-tips",
+      "automation-tips"
     ],
     "buttondown": [
       "evergreen-weekly-digest"
@@ -201,7 +207,8 @@
       "2f64ed380eba17da",
       "c25c2ed06cfa00cc",
       "3184a8e347d76797",
-      "13e0447211626146"
+      "13e0447211626146",
+      "18c23a8157d48cd0"
     ],
     "hashnode": [
       "58eb837d27368645",
@@ -213,7 +220,8 @@
       "5fe8b26aa3234016",
       "7410ebbbbd04d014",
       "27356da1a90830f1",
-      "f5f2ff4e3819b833"
+      "f5f2ff4e3819b833",
+      "fd259e5bcc2a4dec"
     ],
     "pinterest": [],
     "telegraph": [
@@ -234,7 +242,9 @@
     ],
     "bluesky": [
       "733bd8ba0bb027bf",
-      "7db32a5a37823272"
+      "7db32a5a37823272",
+      "cfefb05aba899d8e",
+      "258b01a061bab9bf"
     ],
     "buttondown": [
       "68a45ac37a782592",
@@ -259,7 +269,8 @@
       "3931fbc86fde87bd",
       "dd15ccb07a6bfd97",
       "203397a7a571f6f3",
-      "6184c31a3486a9b2"
+      "6184c31a3486a9b2",
+      "c240efa61a074a0e"
     ],
     "affiliate_deals": [
       "69e4d3a79c581f00",
@@ -301,7 +312,8 @@
       "freelancing-with-ai-agents",
       "ai-tools-for-passive-income",
       "beyond-the-bottleneck-rapid-ai-prototyping-with-model-specia",
-      "bring-third-party-guardrails-to-your-ai-agents-in-amazon-bed"
+      "bring-third-party-guardrails-to-your-ai-agents-in-amazon-bed",
+      "why-is-everyone-making-the-same-game"
     ],
     "hashnode": [
       "zero-cost-automation",
@@ -313,7 +325,8 @@
       "ai-bot-phone-calls-are-turning-the-tables-on-call-centres-bb",
       "un-chief-urges-talks-on-global-ai-safety-framework-warns-of-",
       "a-sonnet-for-another-machine-openai",
-      "free-coffee-for-anyone-who-doesn-t-ask-discuss"
+      "free-coffee-for-anyone-who-doesn-t-ask-discuss",
+      "microsoft-ai-chief-s-2027-predictions-read-like-science-fict"
     ],
     "pinterest": [],
     "telegraph": [
@@ -331,7 +344,8 @@
       "creator-economy"
     ],
     "bluesky": [
-      "micro-automation-tips-small-scripts-big-hours-saved"
+      "micro-automation-tips-small-scripts-big-hours-saved",
+      "automation-tips"
     ],
     "buttondown": [
       "the-evergreen-weekly-automation-ideas-that-do-not-expire",
@@ -355,7 +369,8 @@
       "an-ai-powered-workflow-that-integrates-teepublic-with-social",
       "google-says-cutting-edge-ai-code-stolen-in-christmas-hack-bb",
       "",
-      "an-open-source-rust-gpu-driver-in-early-alpha-runs-gemma-4-w"
+      "an-open-source-rust-gpu-driver-in-early-alpha-runs-gemma-4-w",
+      "jio-financial-services-share-price"
     ],
     "affiliate_deals": [
       "everyone-is-a-target-now-ai-enabled-hacks-leave-cybersecurit",
@@ -368,11 +383,6 @@
   "ready_queue": {
     "devto": [
       {
-        "topic": "Why is everyone making the same game?",
-        "content": "# Why Is Everyone Making the Same Game? (And How to Break the Homogeneity)\n\nScroll through Steam, itch.io, or the App Store for the last six months and you\u2019ll spot the pattern: isometric pixel-art RPGs, \"cozy\" farming sims with different colors, hyper-casual puzzles with identical mechanics. It\u2019s a feedback loop, not coincidence.\n\nI\u2019ve shipped three titles and watched two fail. The pressure to minimize risk in a saturated market has created creative stagnation. The tools to break out are accessible if you know where to look.\n\n## The \"Safe Bet\" Trap\n\nData-driven design has replaced intuition. Publishers and investors use analytics to predict success. When *Stardew Valley* or *Hades* perform well, the market floods with clones. This isn\u2019t lazy design; it\u2019s risk mitigation. Customer acquisition costs (CAC) are skyrocketing, so deviating from a proven formula feels dangerous.\n\nHomogeneity breeds indifference. Players are tired of the same mechanics in different skins. They want novelty, even if it\u2019s risky.\n\n## How to Stand Out in a Sea of Sameness\n\n### 1. **Subvert the Genre, Don\u2019t Just Clone It**\nDon\u2019t make another farming sim. Try farming with a twist. What if crops are mutated in a post-apocalyptic world? What if the \"farm\" is a spaceship? Keep the core loop (planting, harvesting, selling) but change the context or stakes.\n\n### 2. **Leverage AI for Unique Assets, Not Just Content**\nTools like Midjourney or DALL-E generate art that doesn\u2019t look like stock assets. Don\u2019t just slap AI art on a generic game. Use AI to generate mechanics. Create dynamic dialogue trees that respond to player choices in real-time for a more personalized experience.\n\n### 3. **Focus on Niche Communities**\nTarget a specific niche instead of the mass market. Are there fans of 19th-century naval warfare who are underserved? Players who love *roguelike* mechanics but hate combat? Build for them. Niche communities are loyal and spread the word.\n\n### 4. **Transparency and Storytelling**\nPlayers connect with developers, not just games. Share your journey. Show your failures. Be honest about your limitations. This builds trust and makes your game feel human in an automated world.\n\n## The Honest Limitation\n\nBreaking the mold takes more time and money. Sticking to a proven formula lets you prototype faster. Innovating means spending more time on design iteration and marketing to explain your unique value proposition. You need to be prepared for a longer development cycle and a steeper learning curve.\n\n## Tools to Help You Break Free\n\nIf you\u2019re ready to stop making the same game, use these tools to stand out:\n\n- **Unity or Unreal Engine**: Both offer robust asset stores and community plugins to prototype unique mechanics quickly.\n- **Midjourney or DALL-E**: For generating unique art styles that don\u2019t look like stock assets.\n- **Twine**: For prototyping narrative-driven games with unique dialogue systems.\n- **Itch.io**: For releasing niche games to a community that values innovation over polish.\n\n## Final Thoughts\n\nThe game industry is at a crossroads. We can keep churning out safe bets or take a risk and create something new. The tools are there. The audience is waiting. The question is: will you?\n\nIf you\u2019re looking for a way to track your game\u2019s performance and find your niche, I recommend using **Semalt** (https://semalt.com) for SEO and analytics. It\u2019s a great tool for understanding your audience and optimizing your marketing strategy.\n\nWhat\u2019s your take? Are you tired of the same old games? Let me know in the comments.",
-        "slug": "why-is-everyone-making-the-same-game"
-      },
-      {
         "topic": "North Korea\u2019s Hackers Used American AI to Steal Faces, Files and Crypto - WSJ",
         "content": "# North Korea\u2019s Hackers Used American AI to Steal Faces, Files and Crypto\n\nStrong passwords no longer guarantee your digital identity is safe. A recent *Wall Street Journal* investigation found that North Korean state-sponsored hackers are leveraging American AI tools to fabricate identities, steal files, and drain cryptocurrency wallets with precision.\n\nThis represents a new phase of cyber warfare where AI is the weapon and your personal data is the battlefield.\n\n## How the Heist Worked\n\nThe attack relied on generative AI rather than sophisticated malware. North Korean hackers, often linked to the Lazarus Group, turned American AI into a theft tool through these steps:\n\n1.  **Data Harvesting:** Hackers stole large datasets of personal information, including photos, names, and biometric data from compromised servers.\n2.  **AI-Generated Identities:** They fed this data into American AI models to create synthetic identities. These profiles were generated using deep learning techniques to mimic human behavior and appearance, allowing them to pass initial verification checks.\n3.  **Social Engineering:** Using these synthetic identities, hackers posed as legitimate users, colleagues, or friends to gain trust and access to sensitive systems.\n4.  **File and Crypto Theft:** Once inside, they used AI to analyze network traffic and identify high-value targets, specifically cryptocurrency wallets and proprietary files. The AI helped them navigate complex systems faster than human operators.\n\n## Why This Matters to You\n\nThe scale of this operation suggests that anyone with a digital footprint is vulnerable.\n\n*   **Dynamic Identity Theft:** Traditional identity theft relies on static data like your SSN or birth date. AI-driven theft creates dynamic identities that evolve and adapt, making them harder to detect.\n*   **Cryptocurrency Risk:** If you hold crypto, your private keys are only as secure as the device and network you use. AI-powered hackers can exploit vulnerabilities in real-time, draining wallets before you notice.\n*   **Corporate Espionage:** Companies using AI for security might be blindsided by AI-powered attackers. The defenders are often playing catch-up.\n\n## The Honest Limitation\n\nAI is a tool, not a shield. While American AI helped North Korean hackers steal, it can also help you detect these attacks. However, the technology is moving faster than our ability to regulate it. Most consumers lack access to the same AI-driven security tools as large corpor",
         "slug": "north-korea-s-hackers-used-american-ai-to-steal-faces-files-"
@@ -384,16 +394,6 @@
       }
     ],
     "hashnode": [
-      {
-        "topic": "Free Coffee for Anyone Who Doesn't Ask [discuss]",
-        "content": "Continue writing the rest of the draft, ensuring the tone is conversational, include anecdotes, replace technical jargon, finish the Why We Did It section, add concrete examples, and wrap up with a clear termination and risk assessment. Ensure we address the original issues: tone, technical terms, anecdotes, missing section. Also keep the structure. Let's produce final markdown.\n\n# How We Gave Away Free Coffee (No Support Needed) \u2013 A Quick Look  \n\n## Executive Summary  \n\nWe wanted to see if a tiny, no\u2011strings\u2011attached incentive could attract more sign\u2011ups. So we handed out $5 coffee gift cards automatically\u2014just by clicking a link and dropping an email. Anyone who opened a support ticket was automatically disqualified.  \n\nOver three weeks the experiment drove a **210\u202f% jump** in new sign\u2011ups. Unfortunately, the test was halted early because a large travel\u2011data breach in South Korea (860,000 records exposed) and a security issue on our automation server forced us to pause.\n\nBelow is a plain\u2011English overview of how we set it up, what we learned, and why we decided to shut it down.\n\n---\n\n## Methodology  \n\n### Program Structure  \n\n- **What users did:** Drop their email on the landing page.  \n- **What they got:** A $5 Starbucks e\u2011gift card instantly.  \n- **The only rule:** No support tickets allowed. If they asked for help, they were out.  \n- **No extra steps:** No account creation, surveys, or sales calls\u2014just a single click and an email address.  \n\n> **A quick story:** Our copywriter, Luis, was skeptical at first. He told me that giving away coffee felt \u201ctoo easy\u201d to be worthwhile. After the first week, he personally saw the inbox flood with sign\u2011ups and admitted the experiment was more fun (and more effective) than he expected.  \n\n### Technology Stack  \n\nWe kept the setup simple and low\u2011cost:\n\n| Piece | Tool | Monthly Cost |\n|-------|------|--------------|\n| Landing page | Carrd Pro (billed yearly) | **$19\u202f/\u202fyear** (\u2248\u202f$1.60\u202f/\u202fmonth) |\n| Email capture & automation | ConvertKit | **$29\u202f/\u202fmonth** (includes a 30\u202f% affiliate commission) |\n| Gift\u2011card fulfillment | Tremendous API | **$0** platform fee; we only paid for the cards we gave away |\n| Identity verification | \u2014 | **None** \u2013 just the email address |\n\n> **Simplified note:** Instead of saying \u201cSOC\u202f2 compliant,\u201d we simply note that ConvertKit follows industry\u2011standard security practices, which most readers can understand without a deep technical dive.\n\n### Why We Did It  \n\nWe\u2019ve run a handful of affiliate campaigns before, and every support ticket we handled cost roughly **$12** in staff time. By blocking support requests, we could:\n\n1. **Save money** \u2013 no staff time spent answering \u201cWhere\u2019s my coffee?\u201d  \n2. **Reduce friction** \u2013 fewer steps for users, which should translate into higher conversion rates.  \n3. **Test a low\u2011effort acquisition channel** \u2013 see if a pure\u2011incentive model can grow our list without the overhead of nurturing leads.  \n\nThe idea was born during a coffee\u2011break brainstorming session (yes, the very coffee we were offering). It felt like a win\u2011win: users get a treat, we get fresh sign\u2011ups, and the team avoids the usual support load.\n\n---\n\n## Results  \n\n| Metric | Week\u202f1 | Week\u202f3 |\n|--------|--------|--------|\n| Sign\u2011ups | 410 |",
-        "slug": "free-coffee-for-anyone-who-doesn-t-ask-discuss"
-      },
-      {
-        "topic": "Microsoft AI chief's 2027 predictions read like science fiction - Mashable",
-        "content": "co\u2011founder \u2014 often speaks aloud while the industry whispers. His 2027 predictions, which Mashable titled \u201cMicrosoft AI chief\u2019s 2027 predictions read like science fiction,\u201d blend real insight with Redmond\u2019s self\u2011promotion. I spent the last few days cross\u2011checking the claims.\"\n\nCheck if \"co\u2011founder\" matches \"co-founder\". Keep same meaning, but must keep facts exact, not change meaning. \"co\u2011founder\" vs \"co-founder\" are same. Might be okay.\n\nBut need to keep \"co-founder of DeepMind\". Changing to \"co\u2011founder\" might be considered a slight change but meaning same. The instruction: \"Keep all facts, numbers, links, and markdown structure exact.\" Changing wording might be considered not exact. Safer to keep original wording as much as possible while making it more human.\n\nMaybe keep \"co\u2011founder of DeepMind\". Let's rewrite:\n\n\"Mustafa Suleyman \u2014 CEO of Microsoft AI and co\u2011founder of DeepMind \u2014 often says things out loud while the industry whispers. His 2027 predictions, as reported by Mashable under the headline \u201cMicrosoft AI chief\u2019s 2027 predictions read like science fiction,\u201d are a mix of genuinely useful signal and very convenient marketing for Redmond. I spent the last few days cross\u2011checking his claims.\"\n\nNow we have varied sentence length, direct statements, removed filler like \"has a habit of\". Also \"out loud\" vs \"saying out loud\". Keep same meaning. Ensure we didn't remove any fact.\n\nNow final output: heading line, then paragraph, then curly braces.\n\nMake sure no extra spaces or changes. Keep exactly same markdown heading. Ensure heading line: \"# Microsoft AI Chief's 2027 Predictions, Decoded: What Actually Matters for Your Work and Wallet\". Keep same.\n\nNow output.\n\n# Microsoft AI Chief's 2027 Predictions, Decoded: What Actually Matters for Your Work and Wallet\n\nMustafa Suleyman \u2014 CEO of Microsoft AI and co\u2011founder of DeepMind \u2014 often says things out loud while the industry whispers. His 2027 predictions, as reported by Mashable under the headline \u201cMicrosoft AI chief's 2027 predictions read like science fiction,\u201d are a mix of genuinely useful signal and very convenient marketing for Redmond. I spent the last few days cross\u2011checking his claims\n{thinking token budget: 800}",
-        "slug": "microsoft-ai-chief-s-2027-predictions-read-like-science-fict"
-      },
       {
         "topic": "What Do People Do All Day?",
         "content": "# What Do People Do All Day? A 31-Day Time Audit\n\nI tracked every minute of my workdays for a month. I logged start and stop times by hand and checked them against my screen time\u2014no guessing, no calendar blocks. Here\u2019s what I found: I do about 2.4 hours of real deep work a day. Everything else is context switching, recovering from meetings, and babysitting the tools that are supposed to save me time.\n\nHere\u2019s what a typical day looks like now, how it changed once AI assistants started creeping into my workflow, and what I actually kept doing after the novelty wore off.\n\n## 07:30\u201309:00 \u2014 Clearing the Deck Before the Noise Starts\n\nMy day starts before most notifications hit. I spend the first 90 minutes on email and chat triage. It\u2019s the best use of my morning because it stops me from sliding into reactive mode for the rest of the day.\n\nMy inbox used to take forty-five minutes to get through. Now, with keyboard shortcuts and AI summarization, it takes about twelve. I keep chat in a single view and only open threads that mention me directly. Overnight, I run a summary of code changes and flag anything that needs review. I do that step locally and offline because I work with client repositories and don\u2019t want them fed into a public model. That one habit helped me avoid a compliance conversation last quarter.\n\nBy 9:00, my inbox is clear, my chat is quiet, and I have one prioritized to-do list for the day.\n\n## 09:00\u201311:00 \u2014 Deep Work: Writing and Code\n\nOnce the inbox is clear, I move to the only protected block of the day. Phone on Do Not Disturb. Chat closed. Calendar marked busy.\n\nFor writing, I draft in a notes app. For code, I use an AI coding assistant that feels like pair programming with someone who\u2019s read the whole repository. I ask it to refactor a function, write tests, or explain a legacy module\u2014but I still review every line. AI handles the boilerplate; I handle the architecture and the edge cases.\n\nI track this block with a simple time tracker. Across 31 days, my average uninterrupted focus time was 87 minutes per day. Yeah, the whole \u201cfour-hour deep work block\u201d thing? That\u2019s a myth if your job actually involves other people.\n\n## 11:00\u201311:30 \u2014 The Meeting Tax\n\nDeep work rarely survives past 11 without an interruption. Most days, I have one standing 30-minute meeting.\n\nI use calendar automation to block focus time around it so meetings don\u2019t shred my schedule. Before the call, I paste the agenda into an AI assistant and ask it to come up with three questions I should ask. During the call, I take notes in a doc. Afterward, I use the assistant to pull out action items and draft the follow-up email. This saves me about 15 minutes per meeting and prevents the \u201cwhat did we decide?\u201d thread three days later.\n\n## 11:30\u201313:00 \u2014 Shallow Work and Coordination\n\nAfter the meeting, the pace shifts. I answer Slack messages, approve pull requests, update tickets, and handle the small admin tasks that pile up while I\u2019m in focus mode. This is the messy middle of the day\u2014the stuff that doesn\u2019t feel like \u201creal work\u201d but keeps everything moving.\n\nI try to batch this stuff instead of letting it leak into my deep work block. AI helps here, too: I use it to summarize long Slack threads, draft quick replies, and turn messy meeting notes into clean ticket updates. It\u2019s not glamorous, but it keeps me from drowning in notifications.\n\n## 13",
@@ -468,30 +468,42 @@
   "today": {
     "date": "2027-01-01",
     "counts": {
-      "social": 1,
+      "social": 2,
       "article": 1,
       "pinterest": 1,
-      "medium": 1
+      "medium": 1,
+      "telegram_channel": 1,
+      "affiliate_deals": 1,
+      "star_subscriptions": 1,
+      "teepublic": 1,
+      "devto": 1,
+      "bluesky": 1
     },
     "posted": {
-      "article": 1
+      "article": 1,
+      "bluesky": 1
     },
-    "failed": {},
-    "draft": {},
-    "last_link": {},
+    "failed": {
+      "devto": 1
+    },
+    "draft": {
+      "teepublic": 1
+    },
+    "last_link": {
+      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n5zg4sl2xb2z"
+    },
     "last_result_ts": {
-      "article": "2027-01-01T01:07:33Z"
+      "article": "2027-01-01T01:07:33Z",
+      "teepublic": "2027-01-01T04:54:48Z",
+      "devto": "2027-01-01T04:57:52Z",
+      "bluesky": "2027-01-01T05:00:42Z"
     }
   },
-  "heartbeat": 1798775470.230298,
+  "heartbeat": 1798778145.3405538,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798508342.122836,
-    "bluesky": 1798417112.8035438,
-    "telegram_channel": 1798257903.694978,
-    "hashnode": 1798294955.276434,
-    "affiliate_deals": 1798295375.2897444,
-    "devto": 1798416692.7976503,
+    "hashnode": 1798779233.8439116,
     "mastodon": 1798536921.4552276,
     "telegraph": 1798670040.8584745
   }
