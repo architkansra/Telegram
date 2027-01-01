@@ -1,33 +1,47 @@
 # Automation merch quote
 
-# Automating Quote Merchandise with Pinterest Design Pins
+# How I Automate Merch Quote Pins for Pinterest
 
-I sell quote-based T-shirts, mugs, and tote bags through a print-on-demand setup, and Pinterest is the top traffic source for my shop. Instead of making one pin per product, I built a repeatable system that turns a single quote design into multiple Pinterest assets that keep working after I publish them.
+I stopped designing merch pins one at a time after I spent an entire afternoon on a single coffee mug design that sold once. Now I run a repeatable loop: I pick one narrow quote niche, generate twenty quote lines, batch-build the Pinterest assets, push them to a print-on-demand store, and schedule the pins so they keep working while I do something else. It is not passive from day one, but after the first batch is live, the system runs on a schedule.
 
 Here is the exact workflow I use.
 
-## Step 1: Pick a quote with commercial intent
+## 1. Choose a specific quote niche
 
-I search for phrases that fit specific identities—dog owners, nurses, accountants, new mothers—rather than generic motivation. A quote like "I survived another meeting that should have been an email" sells better than "Believe in yourself" because the buyer sees themselves in it. I keep a spreadsheet with quote text, target audience, and source, noting whether the phrase is public domain or original copy I wrote.
+I avoid broad categories like "motivation" or "inspiration." Those pins drown in volume. Instead, I target a specific identity or job with shared language. Examples I have used: night-shift nurses, freelance bookkeepers, new puppy owners, remote software engineers, and people who hate meetings.
 
-## Step 2: Design the pin in Canva
+I start with a Google Sheet. Column A holds the quote. Column B holds the niche tag. Column C holds the call-to-action, such as "Shop the tee" or "Get the mug." I write twenty lines per niche. If I am stuck, I look at the exact phrases people use in Reddit threads or Amazon reviews for that niche and turn those complaints into short, printable quotes.
 
-I use Canva Pro because I need transparent backgrounds and the ability to save brand colors. My Pinterest pin canvas is 1000 by 1500 pixels. I place the quote in the center using a bold sans-serif font, add a simple background shape or texture, and include a small product mockup at the bottom. I export the final image as a PNG at 300 DPI.
+## 2. Build one master pin template
 
-## Step 3: Upload to print-on-demand
+Pinterest favors the 2:3 aspect ratio, so I design every template at 1000 x 1500 pixels. In Canva, I set up a single master file with:
 
-I sync my designs to Printful, which connects to my Shopify store. For each quote, I create three product variations: a unisex T-shirt, a ceramic mug, and a canvas tote. I set prices so I keep between $8 and $12 profit per item after production and shipping costs.
+- A bold sans-serif headline that takes up 60 percent of the canvas
+- A smaller subhead for the call-to-action
+- Two brand colors that contrast against white backgrounds
+- A clean margin so the quote text never touches the edge
 
-## Step 4: Build the Pinterest pin
+I save this as a template and duplicate it for every new niche. The design takes twenty minutes once, and then I never touch the layout again.
 
-I create a pin in Pinterest using the Canva image. The destination URL goes directly to the product page on my Shopify store, not to a blog post or landing page. I write a title under 100 characters that includes the quote and the product type, then add a description with two or three search phrases a buyer might use, such as "nurse gift ideas" or "funny office mug."
+## 3. Batch the designs with bulk create
 
-## Step 5: Batch and schedule
+I export my Google Sheet as a CSV and use Canva’s bulk create tool to map the quote column to the headline text box. In one click, Canva generates twenty unique pins from that single template. I review them quickly to fix line breaks—long quotes sometimes wrap awkwardly—and download the batch as PNG files.
 
-I design five pins at once, schedule them across two weeks, and then repeat the process with a new quote. I aim for ten to fifteen pins per design over time, varying the background color or mockup angle so the same product does not look identical in every feed.
+For each quote, I make three pin variations:
+1. Text-only quote on a solid background
+2. Quote overlaid on a product mockup
+3. Lifestyle photo with the quote in a text box
 
-## The honest trade-off
+That gives me sixty pins per niche, which is enough to test which visual style performs best without designing anything new.
 
-This system is not passive from day one. Pinterest often takes several months to index and distribute new pins, so I cannot rely on immediate sales after uploading a design. The automation handles fulfillment and delivery, but the upfront design and pinning work still requires my time.
+## 4. Connect the designs to print-on-demand
 
-If you want a repeatable way to sell quote merchandise without holding inventory, this workflow scales because each new quote becomes another pin that can bring traffic months after you publish it.
+I upload the winning designs to Printful and connect it to my Etsy shop. I only list products where the base cost leaves me at least eight dollars of profit after fees and shipping. For example, if a standard tee costs $14.99 to produce, I list it at $26.99. That $12 margin covers Pinterest ad spend if I choose to boost a pin later, and it still leaves room for a sale.
+
+I use the same quote across multiple products—t-shirt, mug, tote bag, phone case—so one design batch becomes five listings. Each listing links back to a dedicated Pinterest pin.
+
+## 5. Schedule pins on a repeating cycle
+
+I upload the pins to Tailwind and set them to publish at ten pins per day, spaced across morning and evening. I write keyword-rich titles like "Funny Nurse Quote T-Shirt" and descriptions that include the niche, the product type, and one long-tail phrase someone might type into Pinterest search.
+
+I do not pin everything at once. Pinterest distributes content better when it sees a steady drip rather than a one-day
