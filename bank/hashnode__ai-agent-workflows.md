@@ -1,38 +1,48 @@
 # AI agent workflows
 
-# Building Deterministic AI Agent Workflows
+# How I Run AI Agent Workflows Without Supervision
 
-I spent three months debugging a single agent loop before I realized the problem wasn't the model—it was the state machine. I had built what looked like an autonomous agent: it read an input, picked a tool, executed it, and wrote a result. In practice, it wandered. It called the same API twice, forgot context between steps, and occasionally fabricated a tool name. Once I stopped treating the agent like a chatbot and started treating it like a state machine with explicit checkpoints, the failure rate dropped from roughly 40 percent to under 5 percent.
+I spent three hours watching an agent loop itself into a $12 API bill because I forgot to cap the iteration count. The task was simple: scrape a list of URLs, summarize each page, and email me the results. Instead, the agent re-read the same page eight times, changed its mind about the summary format twice, and never sent the email. That failure taught me how I build AI agent workflows now.
 
-Here is the pattern I use, the tools I reach for, and one trade-off I still live with.
+An AI agent workflow is not just a prompt with a model attached. It is a sequence of deterministic steps where a large language model makes decisions, but the surrounding system enforces limits. I separate the thinking from the execution. The agent proposes actions; my orchestration layer approves, runs, or blocks them.
 
-## The core loop
+Here is the pattern I use.
 
-Every agent workflow I build follows the same five-node graph:
+### 1. Trigger
+I start with an event, not a continuous loop. Common triggers are a webhook, a cron schedule, or a new row in a database. I never let an agent poll indefinitely. If there is no new input, the workflow does not start.
 
-1. **Plan**: The model receives the user input and a list of available tools. It outputs a single next step, not a full solution.
-2. **Act**: The system executes that step using a tool wrapper. The wrapper enforces a timeout—usually 10 seconds—and captures the raw output or error.
-3. **Observe**: A second, smaller model call summarizes the tool output into a structured observation. This prevents the main agent from drowning in raw JSON or HTML.
-4. **Reflect**: The agent compares the observation against the goal. If the goal is met, it terminates. If not, it writes a revised plan.
-5. **Checkpoint**: The full state—plan history, observations, and thread ID—is written to durable storage before the next iteration.
+### 2. Plan
+The agent receives the input and returns a JSON plan. I require three fields: `steps`, `tools`, and `stop_condition`. An example plan looks like this:
 
-I cap the loop at four iterations. If the agent has not resolved the task after four plan-act-observe cycles, it hands off to a human queue or returns a structured failure message. Without that cap, a misconfigured tool can burn through an hour of API calls in minutes.
+```json
+{
+  "steps": ["fetch_url", "extract_text", "summarize", "send_email"],
+  "tools": ["web_scraper", "text_model", "smtp"],
+  "stop_condition": "summary_length_under_200_words"
+}
+```
 
-## Tools and stack
+If the plan is missing any field, the workflow halts. I do not let the agent improvise its own structure.
 
-- **Orchestration**: LangGraph. I model the workflow as a directed graph with conditional edges. The graph persists state in PostgreSQL using the built-in checkpointer, so if the process crashes mid-run, I can resume from the exact node that failed.
-- **Language model**: Any model that supports tool calling and JSON mode. I keep the planner model separate from the observation model. The planner uses a larger context window; the observation model runs on a cheaper, faster endpoint because it only summarizes tool output.
-- **Tool sandbox**: Docker containers with no network access by default. Each tool gets a read-only filesystem and a 64 MB memory limit. If a tool needs external API access, I inject credentials through environment variables at runtime, never hardcoded in the agent prompt.
-- **Queue and rate limiting**: Redis. I track calls per tool per thread_id. If a single thread hits 20 calls to the same tool, the graph routes to an escalation node instead of continuing.
+### 3. Act with hard limits
+Each step runs inside a container with a time cap. I set a 60-second timeout per step and a maximum of five steps per run. The agent can request more steps, but the orchestrator denies anything beyond five. I also set a dollar ceiling: if the estimated API cost for the run exceeds $0.50, the workflow pauses for manual approval.
 
-## A concrete example
+### 4. Observe and reflect
+After each step, I capture the raw output and the exit code. If a step fails, the agent gets one chance to revise its approach. I give it the error message and the previous output, then ask for a corrected plan. If it fails a second time, the workflow stops and sends me an alert. I do not allow infinite retry loops.
 
-I run a workflow that processes incoming support tickets. The input is a plain-text ticket and a customer ID.
+### 5. Output
+The final step writes to a destination I control: a spreadsheet row, an email, or a Slack message. The agent never has direct write access to production databases. It produces a payload, and my system writes it.
 
-- **Node 1**: Classify the ticket into one of five categories using few-shot examples embedded in the system prompt.
-- **Node 2**: If the category is billing, query the internal invoices API. If it is technical, search a vector index of documentation.
-- **Node 3**: Draft a response. The prompt includes the ticket text, the tool output, and the company’s tone guidelines.
-- **Node 4**: Verify. A separate model call checks the draft against the tool output for hallucinated facts—specifically, dollar amounts, dates, and policy claims. It returns a pass or fail with a reason.
-- **Node 5**: If pass, push to the helpdesk API. If fail, rewrite the draft once. If the rewrite also fails, mark for manual review.
+### Tools I actually use
+- **n8n** for orchestration and visual flow control
+- **OpenAI API** (gpt-4o-mini for planning, gpt-4o for complex reasoning)
+- **Pinecone** for short-term memory when the workflow needs context from previous runs
+- **Apify** for web scraping
+- **SendGrid** for email delivery
 
-Typical run time is 12 to 18 seconds
+A typical run costs me between $0.02 and $0.08, depending on how many pages the agent processes. I track every run in a log table with input, output, token count, and cost so I can spot regressions.
+
+### The honest trade-off
+The biggest limitation is non-determinism. The same input can produce a different plan on different runs, which makes debugging frustrating. I have seen a workflow succeed five times and fail on the sixth because the model chose a different tool order. I compensate with strict schemas and narrow tool choices, but I never fully eliminate the variability. If you need guaranteed identical output every time, a deterministic script is the better choice.
+
+I review my agent workflows monthly to prune

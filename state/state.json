@@ -82,11 +82,10 @@
   "last_commit": "8740b2c5d4476719640bb80d444b088b038e960f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Why China is worried about AI\u2019s encryption threat - Financial Times",
+    "topic": "president cup cricket",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto",
       "hashnode"
     ]
   },
@@ -189,7 +188,8 @@
     "my-best-ai-trick-making-two-ais-check-each-other-s-work-pcwo": 1798811467.4019432,
     "the-promise-of-ai-in-2027-financial-times": 1798811668.8459852,
     "axis-direct-2027-stock-picks": 1798811878.1433244,
-    "why-china-is-worried-about-ai-s-encryption-threat-financial-": 1798813815.2627764
+    "why-china-is-worried-about-ai-s-encryption-threat-financial-": 1798813815.2627764,
+    "president-cup-cricket": 1798813887.7691767
   },
   "warmup": {
     "last_run": "2027-01-01 14:20",
