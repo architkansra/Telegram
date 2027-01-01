@@ -1,80 +1,57 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: A Practitioner's Guide
+# Building AI Agent Workflows That Run Without Babysitting
 
-The first agent workflow I put into production handled support ticket triage. It read incoming messages, classified the issue, pulled relevant documentation, and drafted a reply for a human to review. It worked, but only after I stopped treating it like a single prompt and started treating it like a small program with state, branches, and retry logic.
+I stopped treating large language models as chatbots and started treating them as workers on an assembly line. The difference is that a chatbot waits for input, while an agent workflow takes a trigger, makes decisions, calls tools, and ships output without me hovering over every step.
 
-An AI agent workflow is a sequence of LLM calls connected by tools and memory, where each step can decide what happens next. Unlike a linear chain, a workflow can loop, skip steps, or hand off to a different agent based on intermediate results. I have found this distinction to be the difference between a demo that breaks on real input and a system that runs unattended.
+Here is how I build them, what stack I use, and where they still break down.
 
-## The pattern I use
+## What I mean by an agent workflow
 
-For most use cases, I build around four node types:
+An AI agent workflow is a directed graph. It is not a single prompt. It is a sequence of steps where each step can read the output of the previous one, decide whether to continue, call an external tool, or hand off to another agent.
 
-1. **Router** — Classifies the input and picks a path.
-2. **Worker** — Executes a specific task using tools.
-3. **Reviewer** — Checks output against constraints or sources.
-4. **Orchestrator** — Manages state and decides whether to continue, loop, or finish.
+I typically design workflows with four repeating blocks:
 
-A concrete example is a content research workflow I run for internal briefs. It takes a topic string as input and produces a sourced summary.
+1. **Trigger** — a webhook, a cron job, or a new row in a database.
+2. **Planner** — an LLM that decides which tool to call next.
+3. **Executor** — code that runs the tool and returns structured data.
+4. **Router** — logic that sends the result to the next agent or ends the run.
 
-The steps are:
+If the graph has cycles, I add a hard step limit. Without one, an agent can loop forever while burning tokens.
 
-1. **Planner agent** breaks the topic into three to five sub-questions.
-2. **Search agent** queries a search API in parallel for each sub-question, keeping the top five results per query.
-3. **Synthesizer agent** reads the raw results and writes a brief under 800 words, citing URLs inline.
-4. **Reviewer agent** checks the brief against the source URLs. If it finds an unsupported claim, it sends the job back to the search agent with a correction note. The loop allows a maximum of two retries before flagging for human review.
+## My current stack
 
-## Tools in my stack
+I keep the stack boring so I can debug it at midnight.
 
-I use the following specific tools because they separate orchestration from model logic:
+- **Orchestration:** LangGraph or CrewAI, depending on whether I need fine-grained state machines or role-based agent teams.
+- **LLM provider:** OpenAI API with GPT-4o for reasoning and GPT-4o-mini for classification steps.
+- **Memory:** Supabase Postgres with pgvector for storing conversation history and extracted entities.
+- **Tool execution:** Python functions wrapped as tools, plus n8n for HTTP calls to external APIs.
+- **Notifications:** Slack webhooks and Resend for email.
 
-- **LangGraph** for defining the state graph and conditional edges.
-- **OpenAI GPT-4** for reasoning and generation.
-- **Tavily** for web search and source retrieval.
-- **PostgreSQL** for persistent workflow state.
-- **Redis** for short-term memory between retries.
+## A concrete workflow: inbound lead qualification
 
-This stack is not mandatory, but the separation matters. The orchestration layer should not care which model provider you use; it should only care about state transitions and tool results.
+I run a workflow that qualifies new website form submissions. Here is the exact sequence:
 
-## Example structure
+1. A form submission hits an n8n webhook.
+2. Agent 1 receives the lead's email and company domain. It uses a search tool to pull the company's about page and recent press mentions.
+3. Agent 2 scores the lead from 1 to 100 against my ideal customer profile. The criteria are company size, industry, and whether the tech stack matches my integration list.
+4. If the score is 70 or above, Agent 3 drafts a personalized outreach email using the research from Agent 1.
+5. The draft is written to a Supabase table and flagged for review. I get a Slack notification.
+6. If I approve it within four hours, Resend sends the email. If not, the lead goes into a nurture sequence.
 
-Here is a simplified representation of the graph in Python:
+Specific numbers from this setup:
 
-```python
-from langgraph.graph import StateGraph, END
+- **Timeout per agent step:** 30 seconds.
+- **Maximum retries per tool call:** 3.
+- **Hard step limit per run:** 12 steps.
+- **Average cost per lead:** roughly $0.10 to $0.18 in API tokens.
+- **End-to-end latency:** usually 45 to 90 seconds.
 
-class WorkflowState(TypedDict):
-    topic: str
-    sub_questions: list[str]
-    search_results: list[dict]
-    brief: str
-    review_notes: str
-    retry_count: int
+I do not let agents send email directly. The human approval step is non-negotiable for outbound communication.
 
-def planner(state: WorkflowState):
-    # LLM breaks topic into sub-questions
-    return {"sub_questions": [...], "retry_count": 0}
+## The honest limitation
 
-def searcher(state: WorkflowState):
-    # Parallel search calls for each sub-question
-    return {"search_results": [...]}
+Agent workflows are not deterministic. The same input can produce a different tool call or a different summary on two separate runs. I once watched a research agent call the same API five times in a row because it misread its own output and thought the data was missing. That single run cost me about $8 in tokens before the step limit killed it.
 
-def synthesizer(state: WorkflowState):
-    # Merge results into cited brief
-    return {"brief": "..."}
-
-def reviewer(state: WorkflowState):
-    # Check claims against sources
-    if claims_unsupported:
-        return {"review_notes": "Fix claim about X", "retry_count": state["retry_count"] + 1}
-    return {"brief": state["brief"]}
-
-def route_after_review(state: WorkflowState):
-    if state["retry_count"] >= 2:
-        return END
-    if state["review_notes"]:
-        return "searcher"
-    return END
-
-builder = StateGraph(WorkflowState)
-builder.add_node("planner
+The trade-off is autonomy versus predictability. If you need every run to produce byte-for-byte identical output, an agent workflow is the wrong tool. Use a deterministic script instead.
