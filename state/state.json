@@ -87,13 +87,11 @@
     "started_by": "wordpress",
     "used_by": [
       "wordpress",
-      "devto"
+      "devto",
+      "hashnode"
     ]
   },
   "topic_blocklist": {
-    "at-private-retreat-meta-a-i-chief-called-humans-retards-whom": 1798675260.547165,
-    "a-list-of-websites-that-are-closed-for-the-holidays": 1798676617.2895904,
-    "shrooms-md-recreational-drugs-for-your-agent": 1798676668.8058069,
     "down-the-usb-c-rabbit-hole": 1798678221.624787,
     "rss-is-the-best-social-media-network-platform-protocol-here-": 1798679547.2677479,
     "satish-chandra-sharma": 1798680111.1527073,
@@ -151,7 +149,8 @@
     "ai-curated-newsletters-that-monetize-telegraph-premium-exper": 1798757387.1231573,
     "building-a-300-mo-micro-saas-with-claude-code-and-zero-emplo": 1798760866.6766267,
     "using-claude-projects-to-write-and-sell-50-page-digital-work": 1798761155.5454953,
-    "opus-5-6-refuses-to-engage-in-jokes-about-anthropic-or-dario": 1798761427.786725
+    "opus-5-6-refuses-to-engage-in-jokes-about-anthropic-or-dario": 1798761427.786725,
+    "new-year-apos-s-day-traditions": 1798763733.8426156
   },
   "warmup": {
     "last_run": "2027-01-01 00:06",
