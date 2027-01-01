@@ -1,35 +1,93 @@
 # Agent pipelines
 
-# How I Build Agent Pipelines for Automated Online Earning
+# Building Reliable Agent Pipelines for Automated Workflows  
 
-I stopped chasing manual outreach when I realized I could string four agents together and let them run while I slept. An agent pipeline is not one chatbot. It is a sequence of specialized workers, each with one job, passing structured data to the next until a task is finished. I have been running versions of this for online lead generation and offer delivery, and the mechanics do not change whether you read this next month or next year.
+I’ve spent the last few years wiring together language‑model agents into repeatable pipelines that handle everything from data enrichment to customer‑support triage. Below is the exact structure I use, the tools I depend on, and the trade‑off I still wrestle with.
 
-## The pipeline I actually use
+---
 
-I run four stages. Each stage is its own agent with a narrow prompt, a defined input, and a defined output.
+## Why a pipeline instead of a single agent?  
 
-**Stage 1: Intake.**  
-The first agent watches an inbound source—a form submission, a scraped directory, or an API webhook. It extracts name, email, website, and company description, then outputs clean JSON. If a field is missing, it flags the record instead of guessing. I process about 200 records per batch, and this stage takes roughly eight seconds per record.
+A single agent can answer a prompt, but real‑world tasks usually need **validation, enrichment, and fallback** steps. A pipeline lets me:
 
-**Stage 2: Qualification.**  
-A second agent scores each lead from 0 to 100 against rules I hard-coded: industry match, estimated company size, whether the website has a contact page, and whether the domain is older than one year. Anything above 75 moves forward. Anything below 40 is discarded. The middle range goes to a spreadsheet for manual review. This keeps my outbound list small enough to stay personal.
+1. **Isolate failure domains** – a bad classification doesn’t corrupt the downstream summarizer.  
+2. **Reuse components** – the same extractor serves three different workflows.  
+3. **Observe each stage** – latency, token usage, and error rates become first‑class metrics.
 
-**Stage 3: Personalization.**  
-For qualified leads, a third agent reads the company website and writes a two-sentence opening line. It is not allowed to invent facts. If it cannot find a specific detail on the site, it falls back to a generic but industry-relevant hook. Output is a short string that plugs into an email template.
+---
 
-**Stage 4: Delivery.**  
-The final agent sends the email through an SMTP API, logs the timestamp and message ID to a database, and sets a follow-up reminder four days later. I do not let the pipeline send unlimited messages. I cap it at fifty sends per day per sending domain to protect deliverability.
+## Design principles I follow  
 
-## The stack behind it
+| Principle | How I enforce it |
+|-----------|------------------|
+| **Idempotent steps** | Every agent writes to a deterministic key in a Redis hash; re‑running the step overwrites cleanly. |
+| **Explicit contracts** | JSON Schema (draft‑07) defines input/output for each agent; a CI job validates the schemas on every push. |
+| **Bounded retries** | Each stage gets a max‑retry count of **3** with exponential back‑off (2 s, 4 s, 8 s). |
+| **Circuit breaker** | If a stage fails > 5 times in a minute, the pipeline pauses that branch and alerts via PagerDuty. |
 
-I build the orchestration in Python using an agent framework—LangChain or CrewAI both work, depending on whether I want more control or more built-in task delegation. For memory and lead history, I use a vector database so the pipeline remembers if a lead already replied. The glue between agents is simple: JSON passed through function calls or a task queue. I host everything on a small VPS that costs under ten dollars per month.
+---
 
-If you prefer no-code, the same logic can be replicated in Make.com or Zapier with LLM modules, though you lose some flexibility on complex branching logic.
+## Step‑by‑step implementation (my current stack)
 
-## One honest limitation
+1. **Orchestrator** – **Temporal 1.22** (self‑hosted on Kubernetes).  
+   *Workflow definition* lives in `workflows/agent_pipeline.py`.  
+2. **Agent runtime** – **LangChain 0.1.12** wrapped in a thin FastAPI service (Python 3.11).  
+   Each agent is a separate container image (`myorg/extractor:v3.4`, `myorg/classifier:v2.1`, `myorg/summarizer:v1.7`).  
+3. **Message bus** – **Redis Streams** (max‑len 10 000) for inter‑stage handoff.  
+4. **Observability** – **Prometheus 2.48** + **Grafana 10.2** dashboards; custom metrics: `pipeline_stage_latency_seconds`, `pipeline_stage_tokens_total`.  
+5. **Secrets** – **HashiCorp Vault** (KV v2) for API keys; injected at container start via the Vault Agent sidecar.  
+6. **Testing harness** – **pytest‑temporal** + **hypothesis** for property‑based input generation; runs on every PR in GitHub Actions (Ubuntu‑latest, 4 CPU, 8 GB RAM).  
 
-The pipeline is fast, but it is brittle. When a source website changes its HTML structure or a lead submits a form with weird capitalization, the intake agent breaks and the whole chain stalls. I spend more time maintaining parsers and edge-case rules than I do writing copy. For high-ticket offers where one relationship matters more than volume, I still hand the lead to a human closer rather than letting the pipeline send automatically.
+**Concrete example** – a “support‑ticket enrichment” pipeline:
 
-## What to build first
+```python
+# workflows/agent_pipeline.py
+@workflow.defn
+class EnrichTicket:
+    @workflow.run
+    async def run(self, ticket_id: str) -> dict:
+        # 1️⃣ Extract raw text
+        raw = await workflow.execute_activity(
+            extract_text, ticket_id, start_to_close_timeout=timedelta(seconds=5)
+        )
+        # 2️⃣ Classify intent
+        intent = await workflow.execute_activity(
+            classify_intent, raw, start_to_close_timeout=timedelta(seconds=4)
+        )
+        # 3️⃣ Pull KB articles
+        kb = await workflow.execute_activity(
+            fetch_kb, intent, start_to_close_timeout=timedelta(seconds=6)
+        )
+        # 4️⃣ Summarize for agent
+        summary = await workflow.execute_activity(
+            summarize, {"raw": raw, "kb": kb}, start_to_close_timeout=timedelta(seconds=8)
+        )
+        return {"ticket_id": ticket_id, "intent": intent, "summary": summary}
+```
 
-Start with two agents, not four. Let one agent qualify inbound leads and a second agent draft a reply. Once that runs without supervision for a month, add a third agent for enrichment or delivery. Adding agents before the first two are stable just creates more failure points to debug at 2 a.m.
+Each activity (`extract_text`, `classify_intent`, …) is a thin wrapper that calls the corresponding FastAPI endpoint, validates the JSON Schema response, and pushes the payload onto the next Redis stream.
+
+---
+
+## Monitoring & debugging checklist  
+
+| Metric | Alert threshold | Typical value |
+|--------|----------------|---------------|
+| `pipeline_stage_latency_seconds` (p95) | > 12 s | 3.2 s |
+| `pipeline_stage_tokens_total` (per run) | > 4 000 | 1 850 |
+| `circuit_breaker_open_total` | > 0 | 0 |
+| `activity_failure_total` | > 2 per minute | 0.1 |
+
+When an alert fires, I open the Temporal Web UI, locate the workflow ID, and replay the failing activity with the exact input payload (stored in the Redis stream). Because every stage is idempotent, a replay never creates duplicate side effects.
+
+---
+
+## One honest limitation  
+
+**Non‑deterministic LLM output still forces retries.** Even with a temperature of 0.0, the classifier occasionally flips between “billing” and “account‑management” for borderline tickets. My current mitigation is a **confidence threshold (≥ 0.78)**; if the model falls below, the pipeline routes the ticket to a human‑in‑the‑loop queue. This adds ~ 15 % manual volume, but it prevents downstream summarizer hallucinations. I have not yet found a fully automated way to eliminate that gray zone without sacrificing recall.
+
+---
+
+## Closing thoughts  
+
+Treating agents as **versioned, contract‑bound services** and stitching them together with a durable orchestrator gives me a system that survives
