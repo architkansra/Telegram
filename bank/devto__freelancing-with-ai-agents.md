@@ -1,35 +1,68 @@
 # Freelancing with AI agents
 
-# How I Freelance with AI Agents
+# How I Freelance Using AI Agents
 
-I started using AI agents for client work after a lead-generation project ate two weekends. The client wanted 500 qualified contacts from a specific industry. I copied company names from a directory, visited each website, found the decision-maker’s email, and pasted everything into a spreadsheet. By Sunday night I was cross-eyed and halfway through. I billed for 16 hours and felt like I had been robbed by my own process.
+I started using AI agents to freelance because I kept hitting the same wall: I could only bill for hours I was awake. My first agent handled lead qualification. It read intake forms, asked follow-up questions, and booked discovery calls. Now I run a small practice where agents do the repetitive execution and I handle strategy, quality control, and client relationships.
 
-That was the last time I did that manually.
+Here is the system I use.
 
-Now I treat AI agents as junior subcontractors. I do not use them to write my proposals or talk to clients. I use them to execute deterministic, repetitive sequences: scrape a directory, enrich records with public data, format a CSV, draft a first version of a boilerplate contract, or move items between project boards. The client pays for the outcome. I keep the margin between what I quote and what the agent costs me to run.
+## 1. Pick a narrow, repeatable service
 
-## My standard workflow
+Agents fail when the scope is vague. I only offer agent-powered freelancing for three things:
 
-Step one is task selection. I only hand off work that follows a fixed set of rules. If a task requires judgment calls, taste, or client negotiation, I keep it. Good candidates include data enrichment, list building, content repurposing across formats, and status updates across disconnected tools.
+- Content repurposing (one long article into five social posts, one newsletter, and one LinkedIn thread)
+- Lead research (company background, decision-maker names, outreach drafts)
+- Support ticket triage (categorizing messages, drafting replies, flagging urgent issues)
 
-Step two is mapping the manual path. I record myself doing the task once, click by click, and write down every decision point. If I cannot explain the steps to a smart intern in five minutes, the agent will not handle it either.
+Each service follows the same input-to-output pattern, which makes it possible to automate the middle.
 
-Step three is choosing the stack. For browser-based work I use Browserbase with Playwright to control sessions. For orchestration I use CrewAI or LangChain, depending on whether I need role-based agents (researcher, writer, reviewer) or a single chain of prompts. I glue everything together with Make or Zapier when I need to move data into Google Sheets, Airtable, or Slack. I keep API keys in a .env file and never commit them to GitHub.
+## 2. Build the agent stack
 
-Step four is the sandbox test. I run the agent on ten records while watching the screen. I correct missteps, tighten prompts, and add fallback logic. If the agent hits a login wall or a CAPTCHA, I stop and build a manual checkpoint instead of trying to brute-force it.
+I use four layers. You can swap the brands, but the logic stays the same.
 
-Step five is the human gate. Every agent output goes through my review before it reaches a client. I check a random sample against the source, verify email formats, and make sure no private data was logged where it should not be.
+**Orchestration:** CrewAI or LangGraph. I define a crew with two agents: one researcher and one writer. The researcher gathers context from a client-provided URL or document. The writer turns that context into a deliverable.
 
-Step six is delivery and documentation. I record a short Loom video showing the agent in action and hand the client a one-page SOP. If they want to run it themselves, I sell them the setup. If they want me to keep running it, I charge a monthly retainer.
+**Memory:** Supabase. I store each client’s brand voice guide, past deliverables, and style preferences as vector records. Before an agent writes anything, it retrieves the three most relevant examples.
 
-## Pricing and numbers
+**Glue:** Make.com. It watches a Typeform submission, triggers the agent crew, saves the output to Google Drive, and sends a Slack notification to me.
 
-I quote flat fees for agent-built deliverables rather than hourly rates, because the agent does not bill by the hour. A lead-list agent that outputs 500 qualified contacts costs the client $600. It takes me about two hours to build and test, and roughly thirty minutes per week to supervise. My effective rate on that project is north of $200 per hour.
+**Payments:** Stripe. I generate a payment link after the client approves the scope. No agent touches money.
 
-For custom integrations—say, syncing a CRM with an invoicing tool through an agent—I charge $900 to $1,400 upfront plus a $150 monthly maintenance fee. The maintenance covers API changes, prompt tuning, and the occasional broken selector on a target website.
+## 3. Set human-in-the-loop checkpoints
 
-My agent costs are low but real. I spend roughly $30 to $80 per month on LLM tokens and browser sessions across active clients. I bake that into my pricing so it never comes out of profit.
+Agents draft. I approve.
+
+My workflow has three mandatory gates:
+
+1. **Plan gate:** The agent outputs a brief outline. I edit it or reject it before any writing happens.
+2. **Draft gate:** The agent produces the first version. I read every line.
+3. **Delivery gate:** I paste the final version into the client’s channel myself. The agent never sends email directly.
+
+This adds about 15 minutes of my time per project, but it prevents hallucinated facts and off-brand tone from reaching the client.
+
+## 4. Price by outcome, not by hour
+
+I stopped charging hourly for agent work. Instead, I use flat project fees:
+
+- Content repurposing package: $450 per campaign
+- Lead research list (50 prospects): $300
+- Support triage setup: $1,200 one-time build plus $200 per month maintenance
+
+Because the agent does the bulk of execution, my effective hourly rate is high. I keep the client price lower than a traditional agency would charge, which makes the offer easy to sell.
+
+## 5. Onboard clients without overwhelming them
+
+Most clients do not need to know how agents work. I sell the result, not the stack.
+
+My onboarding form asks for:
+
+- The goal of the project
+- Examples of past work they like
+- Who receives the final deliverable
+- Any hard constraints (for example, "never mention competitors by name")
+
+I paste those answers into the agent’s memory before the first run. If a client wants changes, they send feedback to me, not to the agent. I update the prompt or the memory and rerun.
 
 ## The honest limitation
 
-Agents are brittle. A small change to a website’s HTML, a rate-limit error
+Agents are probabilistic, not deterministic. The same input can produce a different output on a second run, and agents occasionally invent details when source material is thin. I treat every agent draft as untrusted until I verify it. That verification step is the trade-off: you gain speed, but you cannot fully
