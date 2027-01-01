@@ -1,14 +1,3 @@
-{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: Online earning basics) - post BLOCK", "ts": "2026-12-31T22:28:30Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Online earning basics", "ts": "2026-12-31T22:28:30Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Online earning basics", "ts": "2026-12-31T22:28:30Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-31T22:28:47Z"}
-{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Online earning basics", "ts": "2026-12-31T22:28:47Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-31T22:29:07Z"}
-{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Passive income systems", "ts": "2026-12-31T22:29:07Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-31T22:29:26Z"}
-{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Online earning basics", "ts": "2026-12-31T22:29:26Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-31T22:29:46Z"}
-{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI workflows", "ts": "2026-12-31T22:29:46Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-31T22:30:02Z"}
 {"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Passive income systems", "ts": "2026-12-31T22:30:02Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-31T22:30:19Z"}
@@ -398,3 +387,14 @@
 {"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Passive income systems", "ts": "2027-01-01T01:15:57Z"}
 {"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI workflows", "ts": "2027-01-01T01:16:36Z"}
 {"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Passive income systems", "ts": "2027-01-01T01:16:55Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2027-01-01T01:16:59Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2027-01-01T01:16:59Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2027-01-01T01:16:59Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2027-01-01T01:16:59Z"}
+{"type": "brain_topic_gen", "id": "wordpress", "work": "wordpress", "detail": "brain ne bilkul naye topics bane: How to use Semalt to automate your backlink profil", "ts": "2027-01-01T01:17:02Z"}
+{"type": "campaign_start", "id": "wordpress", "work": "wordpress", "detail": "topic: How to use Semalt to automate your backlink profil - 6h window, sab content works isko use karenge", "ts": "2027-01-01T01:17:02Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5043 -> 4743 chars)", "ts": "2027-01-01T01:17:49Z"}
+{"type": "gate_reject", "id": "wordpress", "work": "wordpress", "detail": "final gate reject (topic: How to use Semalt to automate your backlink profile and save) - post BLOCK", "ts": "2027-01-01T01:17:54Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: How to use Semalt to automate your backlink profil", "ts": "2027-01-01T01:17:54Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): How to use Semalt to automate your backlink profil", "ts": "2027-01-01T01:17:54Z"}
+{"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Content automation", "ts": "2027-01-01T01:18:10Z"}

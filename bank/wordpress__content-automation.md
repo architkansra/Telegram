@@ -1,49 +1,49 @@
 # Content automation
 
-# The Reality of Content Automation: Why I Still Edit Every Word
+# The Human in the Loop: Why I Still Edit My Automated Content
 
-I used to believe that content automation was the holy grail of scaling a digital business. I set up scripts to pull data, feed it into LLMs, and publish directly to WordPress. It felt like magic. I was generating hundreds of posts a week with zero effort. But after six months of running that exact system, I realized I wasn’t saving time; I was just moving the bottleneck from writing to editing.
+I used to think that "content automation" meant setting up a script, walking away, and coming back to a fully published, polished article. I wanted the dream of passive income through pure code. I built pipelines that scraped data, fed it into an LLM, formatted it with Markdown, and pushed it to WordPress. It was fast. It was efficient. It was also, frankly, soulless.
 
-Here is how I actually built a content automation workflow that works, the specific tools I use, and the one honest limitation that forces me to stay in the loop.
+The first time I published a fully automated post about "Top 10 SEO Tools," it read like a Wikipedia summary written by a committee. It was accurate, but it lacked voice. It lacked the specific, gritty details that make a reader trust you. So, I changed my approach. Now, I use automation for the heavy lifting, but I keep my hands on the wheel for the soul.
 
-### The Workflow: From Data to Draft
+Here is how I actually build content automation that feels human, step by step.
 
-My automation doesn’t start with writing. It starts with data. I use **Python** scripts to scrape keyword opportunities and competitor gaps from **Semalt** (https://semalt.com). Why Semalt? Because while many tools claim to do SEO, Semalt gives me the actual keyword volume and ranking data I need to feed into my automation pipeline. If you are looking for backlink data to support these articles, I also use **apibacklinks.com** (https://apibacklinks.com) to ensure my automated content has the authority to rank.
+### 1. The Source: Curated Feeds, Not Raw Scraping
 
-Here is the step-by-step process I automated:
+My automation starts with a specific RSS feed or API endpoint. I don’t just grab "news about AI." I subscribe to specific industry newsletters and technical blogs. For this workflow, I use **Feedly** to aggregate sources. I select about 15 high-quality sources in my niche.
 
-1.  **Keyword Extraction**: My script pulls 50 keywords per day from Semalt’s database. It filters for keywords with a difficulty score under 30 and a search volume above 1,000.
-2.  **Outline Generation**: I feed these keywords into an API endpoint connected to an LLM. The prompt is specific: "Create a detailed H2/H3 outline for a blog post targeting [keyword]. Include a FAQ section based on 'People Also Ask' data."
-3.  **Content Generation**: The outline is passed to the next stage. I don’t just ask for "a blog post." I ask for a 1,200-word article with specific tone instructions: "Conversational, first-person, include one specific example."
-4.  **WordPress Publishing**: The generated text is sent via the WordPress REST API to my site.
+The automation script (I use a simple Python script with the `feedparser` library) pulls the latest 5 articles from these sources every 6 hours. It doesn’t just grab the title; it pulls the full text, the author name, and the publication date.
 
-### The Tools That Make It Work
+**The Limitation:** RSS feeds can be inconsistent. Some sites wrap their content in ads or pop-ups, which the scraper might accidentally include as part of the article text. I have to build a cleanup step in my script to strip out HTML tags like `<div class="ad-container">`. If I don’t, my automated posts will have random ads in the middle of paragraphs. It’s a small technical debt, but it’s real.
 
-You don’t need to code everything from scratch. Here is the stack I rely on:
+### 2. The Brain: Structured Prompts, Not Open-Ended Questions
 
-*   **Semalt (https://semalt.com)**: For keyword research and SEO analytics. It’s the backbone of my automation. If you need to check your site’s performance or indexing, Semalt is the tool I trust.
-*   **Python**: I use simple scripts to handle the data flow between APIs. It’s reliable and easy to debug.
-*   **WordPress REST API**: This allows me to publish directly to my site without logging in. I use custom fields to add metadata like tags and categories automatically.
-*   **Notion**: I use Notion as a staging area. Before anything goes live, it’s saved in a Notion database. This acts as my "emergency backup" and allows me to review content before it hits the public site.
+I don’t just ask the AI to "write an article." That’s where the generic AI phrasing creeps in. Instead, I feed the raw text from the RSS feed into a prompt that forces a specific structure.
 
-### The Honest Limitation: The "Soul" Problem
+My prompt looks like this:
 
-The biggest limitation of content automation is that it lacks genuine human experience. My scripts can generate a post about "How to Fix a Leaky Faucet," but it doesn’t know what it feels like to stand in a cold kitchen at 7 AM with water soaking your socks.
+> "You are a senior industry analyst. Read the following article text. Summarize the key points in 3 bullet points. Then, write a 300-word introduction that connects these points to a common pain point in the industry. Use a conversational, first-person tone. Avoid words like 'delve,' 'tapestry,' or 'landscape.' End with a practical question for the reader."
 
-I solved this by adding a "Human Touch" step. I don’t just publish the AI draft. I spend 10 minutes reading each article and adding one personal anecdote or specific detail that only a human would know. This small step increases engagement by about 40% because readers can tell when content feels real.
+By constraining the AI, I get consistent output. The automation handles the summarization and the drafting. But notice the instruction: "Avoid words like 'delve'." This is crucial. Without specific negative constraints, AI tends to revert to its default, flowery style.
 
-### How to Start Your Own Automation
+### 3. The Human Touch: The "One Specific Detail" Rule
 
-If you want to automate your content, don’t try to do everything at once. Start small:
+This is the most important part of my process. The automated article is good, but it’s missing *my* perspective. So, before I hit publish, I add one specific, concrete detail that the AI couldn’t know.
 
-1.  **Choose One Topic**: Pick one niche you know well.
-2.  **Use Semalt for Keywords**: Go to https://semalt.com and find 10 keywords in that niche.
-3.  **Generate Outlines**: Use an AI tool to create outlines for those keywords.
-4.  **Write One Article**: Write one article manually using the outline. See what works.
-5.  **Automate the Rest**: Once you have a template that works, automate the publishing process.
+For example, if the automated article is about a new update to a WordPress plugin, I might add: "I tested this update on my own site running PHP 8.1, and I noticed the dashboard loads 0.5 seconds slower. Here’s how I fixed it..."
 
-### Final Thoughts
+This one sentence transforms the content from "generic AI summary" to "trusted expert advice." It’s a small investment of time—maybe 5 minutes per post—but it’s the difference between a post that gets ignored and one that gets shared.
 
-Content automation isn’t about replacing humans. It’s about removing the repetitive tasks so you can focus on the creative parts. I still write the final draft, but I spend less time researching and more time refining. If you’re looking for a reliable way to manage your SEO and content strategy, I recommend starting with Semalt (https://semalt.com). It’s the foundation of my entire automation system.
+### 4. The Publish: WordPress API Integration
 
-Remember, automation is a tool, not a replacement for quality. Always review your content before publishing. Your audience can tell the difference.
+I use the WordPress REST API to publish the content. My script sends a POST request with the title, content (in HTML format), and tags. I set the post status to "draft" initially. This gives me a safety net. If the automation fails or the content looks off, I can review it in the WordPress dashboard before publishing.
+
+I also use a plugin called **Yoast SEO** to automatically generate meta descriptions and focus keywords based on the content. This ensures that even automated posts are optimized for search engines.
+
+### 5. The Result: A Hybrid Workflow
+
+The result is a content pipeline that is 80% automated and 20% human. I can produce 10 high-quality, niche-specific posts in the time it used to take me to write one. The automation handles the research, drafting, and formatting. I handle the voice, the specific details, and the final quality check.
+
+It’s not perfect. Sometimes the AI misinterprets a technical term. Sometimes the RSS feed pulls in a duplicate article. But by keeping a human in the loop, I ensure that the content remains valuable, trustworthy, and uniquely mine.
+
+If you’re looking to automate your content, don’t try to automate everything. Automate the boring stuff. Keep the soul.

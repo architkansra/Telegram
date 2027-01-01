@@ -82,11 +82,11 @@
   "last_commit": "c5a7c41ec087f43ae964467a2eedd95f4a4a0c77",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "hall ticket rrb ntpc admit card",
+    "topic": "How to use Semalt to automate your backlink profile and save hours on manual out",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -152,7 +152,8 @@
     "quadrantids-meteor-shower-peak": 1798764875.699406,
     "2026-the-year-i-found-my-identity-the-year-that-changed-ever": 1798765836.0156577,
     "tattle-hn-opus-5-5-is-aggressivly-checking-licenses": 1798765927.5485148,
-    "hall-ticket-rrb-ntpc-admit-card": 1798766017.3763812
+    "hall-ticket-rrb-ntpc-admit-card": 1798766017.3763812,
+    "how-to-use-semalt-to-automate-your-backlink-profile-and-save": 1798766274.8163848
   },
   "warmup": {
     "last_run": "2027-01-01 01:02",
