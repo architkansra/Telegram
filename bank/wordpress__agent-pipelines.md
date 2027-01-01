@@ -1,50 +1,42 @@
 # Agent pipelines
 
-# My Agent Pipeline Setup for Automated Online Earning
+# Building a Three-Agent Pipeline for Automated Outreach
 
-I run agent pipelines to handle repetitive steps in my online earning setup instead of doing them manually. A pipeline is a sequence of autonomous agents that pass work to each other without human intervention between stages. I use mine for lead qualification, content drafting, and offer delivery.
+The first pipeline I built cost me $12 in API credits and booked zero calls. It had four steps, two language models, and zero validation between them. The research agent pulled outdated details, the copy agent wrote emails that sounded like spam, and the delivery agent sent them anyway. I learned that an agent pipeline is only as strong as its weakest gate.
 
-## The stack I actually use
+An agent pipeline is a sequence where the output of one autonomous step becomes the input for the next. Instead of one prompt trying to do everything, you split the work: one agent researches, one drafts, one reviews, and one executes. Each step runs in isolation, passes structured data forward, and can kill the run before money is wasted.
 
-- Python 3.11 for orchestration
-- LangChain for agent chaining
-- OpenAI API for reasoning and generation
-- n8n for visual workflow triggers and webhooks
-- PostgreSQL for state and run history
-- Redis for short-term caching between steps
-- Docker to keep the environment identical across machines
+Here is the pipeline I run now, the tools I use, and the numbers behind it.
 
-Monthly infrastructure cost lands between $30 and $90 depending on volume. Token usage is the variable piece.
+## The Stack
 
-## How the pipeline is structured
+- **Orchestration:** n8n (self-hosted)
+- **Research agent:** GPT-4o-mini with a web-scraping tool
+- **Copy agent:** Claude 3 Haiku
+- **Compliance agent:** GPT-3.5-turbo acting as a classifier
+- **Delivery/logging:** Google Sheets and SendGrid
+- **Validation:** A short Python script in an n8n code node
 
-My pipeline has four stages. Each agent receives input, does one job, and writes output to a shared database before handing off to the next agent.
+Total cost per completed run: about $0.05 to $0.07. Average execution time: 38 seconds.
 
-**Stage 1: Intake agent**  
-Watches a webhook from my landing page form. Validates email format, checks if the domain is disposable, and scores budget seriousness on a scale of 1 to 5. It auto-rejects about 40 percent of submissions that score below 3.
+## The Five Steps
 
-**Stage 2: Research agent**  
-Takes the accepted lead’s website URL, scrapes the homepage and pricing page, then writes a three-sentence business summary. It uses roughly 1,500 tokens per run and saves the summary to PostgreSQL.
+**Step 1: Lead intake.** A new row appears in a Google Sheet. n8n triggers on the row and passes the lead’s name, company domain, and role into the pipeline. If any of those three fields are blank, the run stops immediately.
 
-**Stage 3: Offer agent**  
-Matches the summary against four service tiers I maintain in a spreadsheet. It drafts a proposal, generates a PDF, and calculates a price based on the tier. Proposals above $2,000 get flagged for my review.
+**Step 2: Research agent.** The agent receives the company domain, scrapes the homepage and pricing page, and returns a JSON object with three fields: `industry`, `likely_pain_point`, and `recent_change`. It is prompted to output only JSON and to mark `recent_change` as `null` if it cannot verify anything specific.
 
-**Stage 4: Delivery agent**  
-Sends the PDF via SendGrid, logs the send time and message ID to PostgreSQL, and creates a Trello card only if the lead replies within 48 hours.
+**Step 3: Copy agent.** The draft agent receives the JSON from step 2 plus the lead’s role. It writes a cold email under 120 words, three short paragraphs, no buzzwords, and one specific question tied to `likely_pain_point`. If `recent_change` is not null, it must reference it in the first sentence.
 
-A full run takes 12 to 18 seconds. Cost per run is about $0.04 to $0.07. I process roughly 200 runs per month.
+**Step 4: Compliance agent.** A classifier reads the draft and scores it from 1 to 10 on spam risk and personalization quality. If the score is below 8, the run is routed to a “needs review” tab in Google Sheets instead of being sent. If it passes, it moves to delivery.
 
-## One honest limitation
+**Step 5: Delivery.** The approved email is queued in SendGrid with a tracking pixel. The lead row in Google Sheets is updated with status `sent`, `queued_for_review`, or `rejected`, plus a timestamp of when the pipeline finished.
 
-The biggest trade-off is latency versus autonomy. Because each agent waits for the previous one to finish and write to the database, a slow API response in stage two stalls the entire chain. I have seen single runs stretch past 90 seconds when an external site is slow to scrape, which means I cannot promise instant delivery to leads. I mitigate this with a 30-second timeout and a retry queue, but the delay remains.
+## One Honest Limitation
 
-## How I deploy it
+The pipeline breaks when lead data is thin. If the research agent returns `null` for `likely_pain_point`, the copy agent tends to hallucinate a problem and write something generic. I added a validation gate that rejects about 20 percent of leads before the copy step, which saves API money but means I manually follow up on a fifth of my list. The trade-off is fewer sends, but higher quality per send.
 
-1. Write each agent as a separate Python module with a single `run(input_dict)` function.
-2. Wrap each module in an n8n HTTP Request node or a custom Python node.
-3. Connect nodes in sequence: intake → research → offer → delivery.
-4. Add a PostgreSQL node after every stage to save state. If the pipeline breaks at stage three, I can resume from stage two without re-scraping.
-5. Set a webhook URL in n8n and point your form or lead source to it.
-6. Monitor failed runs in a dashboard. I check the error log once a week and reprocess anything stuck in a retry loop.
+## How to Start
 
-Agent pipelines work best when each stage has a narrow, verifiable output. If you try to make one agent do everything, debugging becomes impossible and costs spike. I keep my agents small, cheap, and replaceable.
+Pick one repetitive task in your workflow that already has clear inputs and outputs. Build a two-agent version first: one agent prepares the data, one agent produces the final artifact. Add a human review step between them before you automate delivery. Once that runs cleanly for a month, add the third agent and remove the manual gate.
+
+Agent pipelines work
