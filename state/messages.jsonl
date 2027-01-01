@@ -1,20 +1,3 @@
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (344 -> 275 chars)", "ts": "2027-01-01T18:16:18Z"}
-{"type": "gate_reject", "id": "mastodon", "work": "mastodon", "detail": "final gate reject (topic: বাংলাদেশ জাতীয়তাবাদী দল) - post BLOCK", "ts": "2027-01-01T18:16:18Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: বাংলাদেশ জাতীয়তাবাদী দল", "ts": "2027-01-01T18:16:18Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): বাংলাদেশ জাতীয়তাবাদী দল", "ts": "2027-01-01T18:16:18Z"}
-{"type": "gate_bridge_stop", "id": "mastodon", "work": "mastodon", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2027-01-01T18:16:18Z"}
-{"type": "campaign_start", "id": "nostr", "work": "nostr", "detail": "topic: avengers doomsday movie - 6h window, sab content works isko use karenge", "ts": "2027-01-01T18:16:18Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T18:16:34Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T18:17:00Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3577 -> 3577 chars)", "ts": "2027-01-01T18:17:00Z"}
-{"type": "gate_reject", "id": "nostr", "work": "nostr", "detail": "final gate reject (topic: avengers doomsday movie) - post BLOCK", "ts": "2027-01-01T18:17:00Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: avengers doomsday movie", "ts": "2027-01-01T18:17:00Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): avengers doomsday movie", "ts": "2027-01-01T18:17:00Z"}
-{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2027-01-01T18:17:00Z"}
-{"type": "campaign_start", "id": "nostr", "work": "nostr", "detail": "topic: বাংলাদেশ জাতীয়তাবাদী দল - 6h window, sab content works isko use karenge", "ts": "2027-01-01T18:17:00Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T18:17:18Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T18:17:30Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2375 -> 1634 chars)", "ts": "2027-01-01T18:17:30Z"}
 {"type": "gate_reject", "id": "nostr", "work": "nostr", "detail": "final gate reject (topic: বাংলাদেশ জাতীয়তাবাদী দল) - post BLOCK", "ts": "2027-01-01T18:17:30Z"}
 {"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: বাংলাদেশ জাতীয়তাবাদী দল", "ts": "2027-01-01T18:17:30Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): বাংলাদেশ জাতীয়তাবাদী দল", "ts": "2027-01-01T18:17:30Z"}
@@ -398,3 +381,20 @@
 {"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Creator economy", "ts": "2027-01-01T20:26:32Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T20:26:52Z"}
 {"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Creator economy", "ts": "2027-01-01T20:26:52Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T20:27:08Z"}
+{"type": "survival_bake_reject", "id": "wordpress", "work": "wordpress", "detail": "hard-gate fail: cut-off lagta hai - sentence adhura khatam hua, poora content remake karo", "ts": "2027-01-01T20:27:08Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2027-01-01T20:27:08Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2027-01-01T20:27:08Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2027-01-01T20:27:08Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2027-01-01T20:27:08Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T20:27:16Z"}
+{"type": "brain_topic_gen", "id": "bluesky", "work": "bluesky", "detail": "brain ne bilkul naye topics bane: Sell a Notion dashboard that auto-imports your Blu", "ts": "2027-01-01T20:27:16Z"}
+{"type": "campaign_start", "id": "bluesky", "work": "bluesky", "detail": "topic: Sell a Notion dashboard that auto-imports your Blu - 6h window, sab content works isko use karenge", "ts": "2027-01-01T20:27:17Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T20:27:30Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T20:27:44Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3383 -> 3351 chars)", "ts": "2027-01-01T20:27:44Z"}
+{"type": "gate_reject", "id": "bluesky", "work": "bluesky", "detail": "final gate reject (topic: Sell a Notion dashboard that auto-imports your Bluesky likes) - post BLOCK", "ts": "2027-01-01T20:27:44Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Sell a Notion dashboard that auto-imports your Blu", "ts": "2027-01-01T20:27:44Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Sell a Notion dashboard that auto-imports your Blu", "ts": "2027-01-01T20:27:44Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T20:27:52Z"}
+{"type": "survival_bake", "id": "bluesky", "work": "bluesky", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Earning online", "ts": "2027-01-01T20:27:52Z"}

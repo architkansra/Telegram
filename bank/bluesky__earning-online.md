@@ -1,16 +1,16 @@
 # Earning online
 
-# My Automated Online-Earning Setup
+# My Automated Online Earning Setup
 
-I run a small automated system that sells digital templates to freelancers. It took me about six weekends to build, and now it runs while I sleep.
+I earn roughly $400 a month from a simple automated system that sells a $17 Notion budget template through Gumroad. Traffic comes from a static Pinterest pin and a blog post targeting "simple budget template."
 
-Here is exactly how it works:
+Here is the exact flow:
 
-1. I created one Notion template for tracking client projects. I sold it for $19 on Gumroad.
-2. I wrote a three-email welcome sequence in ConvertKit. Anyone who buys gets the template link automatically via Stripe webhook.
-3. I drive traffic with one pinned post that explains the problem and links to the product. I do not run ads.
-4. I check the dashboard once a week. Stripe deposits hit my bank account two days after each sale.
+1. Pinterest pin links to the blog post.
+2. Blog post links to the Gumroad product page.
+3. Gumroad delivers the PDF and Notion link automatically after payment.
+4. Make.com watches for new Gumroad sales and adds the customer to a MailerLite email sequence.
 
-In a typical month, this brings in between $300 and $700 with about 30 minutes of maintenance. The math is simple: $19 per sale, roughly 20 to 35 sales, minus platform fees.
+Setup took one weekend. Monthly upkeep is about 30 minutes: checking Gumroad payouts and refreshing the pin image once a quarter.
 
-The honest trade-off is that automation does not mean passive. If a customer cannot download the file, I am the support desk. I also spend the first hour of every month rewriting one piece of copy because conversion drifts over time. It is steady, but it is not effortless.
+The honest trade-off: this is not passive income. Automation handles delivery, not customer acquisition. If I stop pinning or the blog post loses search visibility, sales slow down within weeks.
