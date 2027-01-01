@@ -1,34 +1,30 @@
 # AI agents tee design
 
-# AI Agents Tee Design
+## AI Agents Tee Design
 
-I begin each tee design by sketching the concept on paper, then move to a digital workspace where precise measurements guide every element.
+I design AI agents tee shirts by combining prompt engineering, image refinement, and print‑on‑demand workflows. The process is repeatable and can be executed at any time without relying on current trends.
 
-## Define the agent identity  
-I decide whether the agent will be represented by a robot, an animal, or an abstract symbol. This choice shapes the silhouette and the visual language I will use.
+**1. Prompt creation**  
+I start with a concise prompt that defines the visual style, color palette, and composition. For example:  
+`"minimalist mountain range, pastel gradient, vector art, 8k resolution, clean lines"`  
+I specify an aspect ratio of 1:1 for square tee prints and set the stylize parameter to 250 in Midjourney V5. Running four variations gives me a selection range without needing to adjust the prompt repeatedly.
 
-## Set canvas dimensions  
-I use a 256 × 256 px square canvas in Figma, adding a 10 px transparent margin around the edges to ensure the design stays clear when placed on different backgrounds.
+**2. Image generation**  
+The AI produces 4‑image batches in under two minutes on a mid‑range GPU. I choose the image with the strongest silhouette and balanced negative space, which is crucial for small‑scale printing.
 
-## Choose a color palette  
-I select three primary colors with exact hex values: #1E88E5 (deep blue), #43A047 (forest green), and #F5A623 (warm amber). These colors provide contrast while staying within a limited palette that scales well.
+**3. Manual refinement**  
+I open the selected PNG in Photoshop. Using the Pen Tool, I trace the outer edge to create a precise selection, then apply a layer mask to remove any residual background pixels. I zoom to 200 % to verify edge quality, especially around fine details like tree branches. The refined file is saved as a transparent PNG at 300 dpi.
 
-## Create vector shapes  
-Using Adobe Illustrator, I draw the main silhouette as a single solid shape, then add two accent lines for eyes or antennae. I keep line thickness at 4 px to maintain clarity at small sizes.
+**4. Mockup generation**  
+I import the transparent PNG into Placeit’s mockup studio. I select a unisex tee template, set the size to “Large” (which aligns with a standard chest measurement of 38 cm), and apply three view angles: front, side, and flat lay. Each mockup is exported as a high‑resolution JPEG.
 
-## Apply opacity and shadows  
-I set the primary shape to 100 % opacity, the accent lines to 85 % opacity, and add a subtle drop shadow with a 2 px offset and 15 % opacity to give depth without clutter.
+**5. Listing preparation**  
+The mockups and the clean PNG are uploaded to Printful. I choose a 100% cotton, unisex tee, set the base cost at $12.00, and price the final product at $24.95. The product description highlights “AI‑generated minimalist design, vector‑style artwork, perfect for casual wear.” I add the three mockup images to the gallery, ensuring the transparent PNG is displayed as the primary image.
 
-## Export for web  
-I export the final artwork as an SVG file for crisp scaling and also generate a PNG at 72 dpi with a transparent background. I run the SVG through SVGO to reduce file size by roughly 15 % while preserving visual quality.
+**6. Workflow automation**  
+To speed up repetitive jobs, I use a Python script that calls the Midjourney API, extracts the highest‑resolution image, and triggers the Photoshop action file that performs the masking and export steps. The script runs on a schedule, allowing me to produce new designs without manual intervention.
 
-## Test readability  
-I place the PNG at 64 px size on a mock product page and verify that the agent remains recognizable. If details blur, I simplify the silhouette or increase the margin.
+**Limitation**  
+The AI sometimes introduces subtle copyrighted motifs — such as recognizable logos or trademarked patterns — that require manual correction. This trade‑off means I must allocate additional time for legal review, especially when the design includes complex background elements.
 
-## Optimize for performance  
-I combine the PNG with the SVG in the product listing, ensuring the total asset size stays under 150 KB to keep page load times fast.
-
-### Honest limitation  
-The biggest trade‑off I face is balancing visual detail with legibility at tiny sizes; simplifying the design can make the tee look generic, while keeping intricate elements may cause the image to become unreadable when printed on small apparel.
-
-By following these concrete steps and keeping the trade‑off in mind, I create tee designs that work reliably for AI agents across any future context.
+Overall, the combination of precise prompt engineering, targeted manual cleanup, and automated publishing creates a reliable pipeline for AI‑generated tee designs that remains effective regardless of when the content is accessed.
