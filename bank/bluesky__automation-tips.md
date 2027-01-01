@@ -1,15 +1,13 @@
 # Automation tips
 
-# My 3-Step Automation Setup for Online Earnings
+# Automation Tips That Actually Pay
 
-I run a small automated funnel that sells digital templates. Here is exactly how I set it up, step by step.
+I automate three parts of my online earning system: lead capture, delivery, and follow-up.
 
-Step 1: Capture. I use Tally forms to collect email addresses. When someone submits, the data hits a Make.com scenario within 30 seconds.
+First, I connect a Typeform to a Google Sheet via Make. When someone submits, Make adds a row and triggers a Stripe payment link. This takes about 20 minutes to set up and handles $500 to $1,200 a month without me touching it.
 
-Step 2: Filter. I added a router in Make. Only submissions with a valid email domain pass through. Fake entries drop to a separate Google Sheet tab so I can review them later without cluttering my main list.
+Second, I run a five-email autoresponder sequence in ConvertKit. Each email goes out three days apart. The sequence sells a $47 digital product. I wrote it once and it runs indefinitely.
 
-Step 3: Deliver and follow up. Valid leads get added to ConvertKit. They receive a welcome sequence: one email immediately, another after 24 hours, and a product offer on day three. The product is hosted on Gumroad. When a purchase happens, Gumroad sends a webhook back to Make, which tags the customer in ConvertKit and moves them out of the sales sequence.
+Third, I use Zapier to move completed sales into Notion as tasks. I review them once a week for 15 minutes.
 
-This setup handles about 120 signups per month. Roughly 8 percent buy the $29 offer. I spend roughly 20 minutes a week checking the fake-lead tab and tweaking subject lines. Everything else runs without me touching it.
-
-The trade-off is that if Gumroad’s webhook fails, customers do not get the tag, and they keep receiving sales emails after they already bought. I check the Make logs once a week to catch those breaks before they become refund requests.
+The honest limitation: automation hides problems. If a payment fails or a link breaks, I might not notice for days because nothing is screaming for my attention. I trade immediate visibility for time saved.
