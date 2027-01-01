@@ -82,11 +82,11 @@
   "last_commit": "b1799d8694e966358d889f8a37d43e20caa73c6a",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "India needs its own AI law. Here are five ways to make it work - ThePrint",
+    "topic": "Ask HN: Good alternatives to Claude?",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "telegraph",
     "used_by": [
-      "devto"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -155,7 +155,8 @@
     "sindarov-gukesh-chess-match-respect": 1798777049.0316284,
     "monthly-dev-report-grand-finale-discuss": 1798777176.7424893,
     "tell-hn-opus-5-5-is-aggressively-checking-licenses": 1798777362.9783366,
-    "india-needs-its-own-ai-law-here-are-five-ways-to-make-it-wor": 1798780625.0169525
+    "india-needs-its-own-ai-law-here-are-five-ways-to-make-it-wor": 1798780625.0169525,
+    "ask-hn-good-alternatives-to-claude": 1798781208.974012
   },
   "warmup": {
     "last_run": "2027-01-01 04:23",
