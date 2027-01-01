@@ -1,31 +1,54 @@
 # AI tools for passive income
 
-# Automating Passive Income with AI Tools: My Setup and the Trade-Offs
+# Building a Passive Income System With AI Tools
 
-I run three small income streams that use AI tools to handle production, and together they bring in roughly $1,200 to $1,800 per month with about five hours of maintenance per week. None of them required a large upfront budget, but none of them are truly hands-off from day one. Here is the exact stack and workflow I use.
+I run several small income sites that rely on AI-generated content. The setup is not fully automatic, but it runs with minimal daily oversight once the initial assets are in place.
 
-## 1. Niche content sites with AI writing
+Here is how I structure it, what I use, and what the numbers actually look like.
 
-I start by picking a narrow niche with clear buyer intent—something like software comparisons, pet care gear, or home organization tools. I publish 30 to 40 articles targeting long-tail search queries. Each article is drafted with an AI writing assistant, then I manually edit for accuracy, add personal examples, and insert affiliate links.
+## My Core Stack
 
-My monthly stack for this stream costs about $49 for the writing tool and $12 for hosting. Once the site reaches roughly 5,000 monthly visitors, display ads and affiliate commissions usually settle between $300 and $600 per month. The key is not publishing volume; it is picking topics where a reader is already close to a purchase decision.
+I use three categories of tools across my sites:
 
-## 2. Digital products sold on marketplaces
+**Writing:** Jasper for long-form articles and Copy.ai for short social captions and product descriptions.
 
-I create simple digital products—checklists, Notion templates, and short PDF guides—and list them on a digital marketplace. AI image tools generate the cover graphics and preview mockups, while an AI writing tool handles the product description and email follow-up sequence.
+**Visuals:** Midjourney for featured images and thumbnails, Canva for resizing and layout.
 
-I price most items between $9 and $27. A single template that takes four hours to build can sell 10 to 20 copies per month without additional work. The marketplace handles delivery and payments, so my only ongoing task is answering occasional customer questions and uploading new products every six to eight weeks.
+**Video:** Pictory for turning scripts into stock-footage videos, and Synthesia for AI-presenter explainers when I need a face on camera.
 
-## 3. Faceless video content
+I pay roughly $90 per month in combined subscription fees across these platforms.
 
-For video, I write scripts with an AI text tool, generate voiceover with ElevenLabs, and pair the audio with stock footage from free libraries. I publish these videos on YouTube and enable monetization once the channel meets the platform’s thresholds.
+## The Workflow I Follow
 
-A typical video takes me about two hours to assemble. I publish one per week. Ad revenue and affiliate links in the description currently contribute roughly $200 to $400 per month across a small library of evergreen videos. I avoid news-based topics because they lose value quickly; I stick to tutorials and explanations that remain useful for years.
+**Step 1: Pick a narrow niche.**  
+I avoid broad topics like "fitness" or "make money online." Instead, I target something specific, such as "meal-prep guides for shift workers" or "Excel templates for freelance bookkeepers." A narrow niche faces less competition and converts better for affiliate links and digital products.
 
-## The honest limitation
+**Step 2: Generate a content list.**  
+I feed my niche into an AI writing tool and ask for 50 article titles that answer specific questions. I filter out anything too generic and keep titles that include a clear intent, like "how to," "best," or "template."
 
-The biggest trade-off is that “passive” only applies after the initial build. I spent roughly 80 hours across the first three months before any stream earned more than $50 in a month. AI tools reduce production time, but they do not remove the need for niche research, quality control, and platform dependency. If a marketplace changes its commission structure or an ad network updates its policies, income can drop without warning.
+**Step 3: Draft in batches.**  
+I write two articles per week per site. Each article takes about 45 minutes from prompt to publish: I generate an outline, expand each section with AI, then rewrite the introduction and conclusion in my own voice so the piece does not read like a machine output.
 
-## What I would do first
+**Step 4: Add visuals.**  
+I create one featured image per article in Midjourney and resize it in Canva. For YouTube companion content, I turn the article script into a six-minute video using Pictory’s stock footage library.
 
-If I were starting over, I would pick one stream, publish ten pieces of content, and measure the result before adding another. AI makes it easy to launch five things at once, but managing five half-built projects usually earns less than managing one completed one.
+**Step 5: Publish and link.**  
+Each article includes one affiliate link to a relevant tool and one plug for a digital product I sell, usually a $12 template or checklist. I interlink new articles to older ones on the same site so link equity spreads automatically.
+
+## What the Income Looks Like
+
+Across three niche sites and one Etsy shop selling printable planners, my monthly breakdown looks roughly like this:
+
+- Display ads: $300 to $500
+- Affiliate commissions: $200 to $400
+- Digital product sales: $150 to $300
+
+Total: approximately $650 to $1,200 per month. These numbers fluctuate based on traffic and seasonality, but the floor has remained stable once a site passes 10,000 monthly visitors.
+
+## The Honest Trade-Off
+
+The biggest limitation is content decay. AI-generated articles rank well at first, but they lose position if competitors publish deeper, more original research. I spend about four hours every month refreshing old posts with updated statistics and personal examples. Without that maintenance, passive income slowly turns into declining income.
+
+## Final Note
+
+AI tools handle the production, but they do not handle the strategy. I still choose the niches, approve the angles, and monitor which pages actually earn money. The automation is real, but it sits on top of a handful of decisions that only a human can make.
