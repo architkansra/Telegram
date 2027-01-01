@@ -1,51 +1,40 @@
 # Earning motivation design
 
-# Designing Pinterest Pins That Actually Motivate Clicks
+# Designing Pinterest Pins That Keep an Automated Earning System Running
 
-I design Pinterest pins for automated online-earning systems, and I learned early that a pretty pin does not earn money. A pin that motivates a click does. Most designers treat Pinterest like a mood board. I treat it like a direct-response advertisement where the product is the promise of earning.
+I design Pinterest pins for an automated online-earning system, and the visuals are what keep me showing up when the numbers are flat. Automation handles the delivery, but design handles the human side: clicks, saves, and the motivation to keep feeding the system. Here is the exact setup I use.
 
-Here is the system I use, with the exact dimensions, tools, and trade-offs I have encountered.
+## The motivation problem in automated earning
 
-## 1. Start With the Earning Hook, Not the Image
+Automated systems run on quiet servers. They do not cheer when you make a sale, and they do not warn you when traffic stalls. Without a visible feedback loop, it is easy to stop publishing pins because the work feels disconnected from the result. I treat pin design as the motivation layer. Each pin is a small, tangible artifact I can point to and say, "This is what I built today." That visual proof matters more than abstract dashboard numbers.
 
-Before opening any design tool, I write the hook in one sentence. It must name a specific outcome and a specific barrier. Weak hooks say "make money online." Strong hooks say "earn $50 per day with a 30-minute setup."
+## My pin design workflow
 
-I keep the headline under 12 words. On a standard Pinterest pin, that means the main text sits at roughly 100 to 120 points in Canva or Figma, while any subtext stays at 50 to 60 points. If the reader cannot grasp the earning promise in three seconds, the design fails.
+I use a repeatable batch process so design never becomes a bottleneck.
 
-## 2. Use the 2:3 Ratio and Leave Room for the Algorithm
+1. **Template library.** I keep a master set of 12 pin templates in Canva. Each template is set to 1000 by 1500 pixels, which is the standard vertical Pinterest ratio. The templates cover three styles: benefit-led text, product close-up, and quote-style authority. Having them pre-built means I never start from a blank canvas.
 
-I export every pin at 1000 by 1500 pixels. That 2:3 vertical ratio performs consistently in the Pinterest feed. I also keep the top 300 pixels clear of critical text because Pinterest sometimes overlays the profile icon and save button there, and I do not want my headline covered.
+2. **Copy bank.** I maintain a Google Sheet with 50 headline variations and 50 call-to-action phrases. When I batch design, I pull one headline and one CTA, paste them into the template, and swap the background image. This keeps the copy fresh without forcing me to write new copy every time.
 
-The background is usually a solid color or a very subtle gradient. Busy photography competes with the text and lowers readability on mobile screens, where most pins are viewed.
+3. **Image sourcing.** I use one consistent photo style across all pins so the board looks like a single brand. I source from two free stock sites and one paid subscription, then run every image through a color filter in Canva to match my brand hex codes. Consistency builds recognition, and recognition builds clicks.
 
-## 3. Pick One Accent Color for the Action
+4. **Batch export.** I design 20 pins in one sitting. I export them as PNG files, name them by keyword theme, and upload them to a scheduling tool in groups of five. I space them across the week so the board stays active without daily manual work.
 
-I choose a neutral base—navy, charcoal, or off-white—and one accent color for the call-to-action. Orange or red tends to draw the eye for buttons and arrows, while blue or green works better when the offer emphasizes trust or payout proof.
+5. **Performance check.** After 30 days, I review Pinterest Analytics for outbound clicks and saves. I look at which of the 12 templates generated the most traffic, then retire the bottom two and create two new variations based on the winner. This turns design into a feedback loop instead of a one-time task.
 
-I never use more than two accent colors. Too many colors make the pin look like a banner ad, and users scroll past banner ads.
+## Specific numbers I track
 
-## 4. Add a Motivation Trigger
+- **Pin dimensions:** 1000 x 1500 pixels
+- **Batch size:** 20 pins per session
+- **Upload frequency:** 5 pins per week per board
+- **Template count:** 12 master templates
+- **Review window:** 30 days before rotating templates
+- **Target metric:** At least 3 outbound clicks per pin per month before I consider a design successful
 
-Every pin needs one element that answers the question: "Why should I believe this?" I use one of three triggers:
+## One honest limitation
 
-* A screenshot of a dashboard showing a specific dollar amount.
-* A checklist with three to five steps, implying the system is simple.
-* A before-and-after mockup showing a laptop next to a calendar or bank icon.
+Design time is not earning time. I spend roughly two hours every batch session in Canva, and that is two hours I am not tweaking the automation, answering emails, or scaling the offer. The trade-off is real: better pins bring better traffic, but the design work itself does not generate revenue directly. I accept that cost because without the visual motivation layer, I would stop publishing pins altogether, and the automated system would have nothing to automate.
 
-The trigger occupies no more than 25 percent of the pin. It supports the headline; it does not replace it.
+## Why this works long term
 
-## 5. Build a Template for Automation
-
-Because this is for an automated earning system, I design one master template and swap variables. In Canva, I set up a brand kit with the exact hex codes, fonts, and logo placement. Then I duplicate the design and change only:
-
-* The dollar amount in the headline.
-* The benefit phrase in the subtext.
-* The background color for A/B testing.
-
-This lets me produce 20 pins in an afternoon instead of 20 days. I export them as PNG files at 2x resolution for sharpness on retina displays.
-
-## 6. Schedule and Rotate, Do Not Dump
-
-I upload pins directly to Pinterest or through a scheduler like Tailwind, spacing them out over several days. Pinning 50 images in one hour often triggers spam filters and lowers distribution. I publish three to five pins per week per board, rotating the headline and accent color so the feed does not look repetitive.
-
-I track outbound clicks and saves. If a pin earns saves but no clicks, the design is inspiring but not motivating. If it earns clicks but no saves, the promise is strong but the destination
+Pinterest is a slow-burn platform. A pin can surface in search months after it is published. By designing evergreen visuals that solve a specific problem or promise a clear benefit, I create assets that keep working while I focus on other parts of the business. The design system keeps me motivated to produce
