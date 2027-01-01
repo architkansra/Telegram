@@ -1,55 +1,52 @@
 # Developer productivity with AI
 
-# How I Use AI to Ship Code Faster Without Breaking Things
+# Shipping Code Faster with AI: My Daily Workflow
 
-I used to keep a text file of boilerplate snippets for every project. When I needed a React form handler, a database migration, or a Jest test suite, I copied and pasted from that file, then spent twenty minutes fixing variable names and edge cases. Now I ask an AI assistant to draft it, and I spend those twenty minutes reviewing and integrating instead of typing from scratch.
+I spent three hours debugging a regex that should have taken twenty minutes. The pattern looked correct in isolation, but it failed against real input in ways I did not anticipate. That afternoon, I started treating AI as a pair programmer rather than a search engine. It changed how I ship code, though not in the way most tutorials describe.
 
-Here is the workflow that actually works for me, with the tools and numbers I track.
+## My stack
 
-## 1. I treat the AI as a junior pair programmer, not an autopilot
+I work primarily in TypeScript and Go. My editor setup is Cursor for AI-native editing, Continue for local model integration, and GitHub Copilot for inline completions. I run a small Ollama instance on my machine for private repositories so I never send source code to a public API. The repo I maintain has roughly 50,000 lines across services, shared packages, and infrastructure definitions.
 
-I run GitHub Copilot inside VS Code and use Cursor for larger refactors. For architecture questions or unfamiliar libraries, I paste error messages and code blocks into ChatGPT or Claude. I never paste production secrets, API keys, or customer data into any of them.
+I accept about 40 percent of Copilot’s inline suggestions. The rest I reject or rewrite. My rule is simple: if I do not understand a suggestion well enough to explain it in a code review, I do not commit it.
 
-My rule is simple: if the AI writes it, I read it. Every line. I have caught AI-generated functions that imported nonexistent packages, used deprecated methods, or silently returned `null` instead of throwing an error.
+## Step 1: Generate boilerplate, then delete half of it
 
-## 2. The prompt template I reuse
+When I start a new feature, I write a comment describing the contract, not the implementation.
 
-For feature work, I use a consistent prompt structure:
-
-```
-Context: I am working in a [language] project using [framework]. The codebase follows [style guide or pattern].
-
-Task: Write a function that [specific behavior].
-
-Constraints: Handle [error case], return [type], and do not use [library or pattern].
-
-Tests: Include unit tests for [happy path] and [edge case].
+```typescript
+// Fetches user preferences from the cache layer.
+// Falls back to the database if the cache misses.
+// Returns null if the user does not exist.
+async function getUserPreferences(userId: string): Promise<Preferences | null>
 ```
 
-Being specific about constraints cuts down on back-and-forth. A vague prompt like "write a login component" returns generic code I have to rewrite. A constrained prompt returns something I can merge in under ten minutes.
+I trigger completion and let the AI draft the function. A typical first pass is 60 lines with error handling, logging, and retries. I review it line by line and usually cut it to 30 lines by removing redundant checks the framework already handles. The AI draft saves me from typing the happy path, but I still write every error branch myself.
 
-## 3. Where I see the biggest time savings
+## Step 2: Refactor with context
 
-Boilerplate is the clearest win. Writing a standard CRUD controller, a form validation schema, or a Dockerfile used to take me forty-five minutes. With an AI draft, I am usually done in eight to twelve minutes, including review.
+I select a block of code and ask the assistant to extract a method or rename a variable across the file. Before I accept, I run the test suite. My test command takes about 90 seconds. If the refactor breaks anything, I revert immediately rather than debugging AI-generated indentation errors.
 
-Debugging is the second win. When I paste a stack trace and the surrounding function, the AI often spots the off-by-one error or the missing null check I stared past for twenty minutes. I estimate I save roughly thirty to forty percent of my time on repetitive tasks. Complex logic and new domains do not get faster; they just get a starting point.
+Example prompt I use repeatedly:
 
-## 4. My review checklist before merging AI code
+> Extract the validation logic in this function into a pure function. Keep all error messages identical. Do not change the public API.
 
-1. Run the existing test suite to confirm nothing broke.
-2. Read the AI-generated code aloud to check for logic that compiles but does the wrong thing.
-3. Verify every imported package exists in my lock file.
-4. Write at least one test case the AI did not suggest.
-5. Run a linter and type checker.
+This works best when the selected block is under 80 lines. Larger refactors tend to introduce subtle behavior changes that tests do not catch.
 
-If I skip step two, I almost always regret it during code review.
+## Step 3: Debug with hypotheses, not answers
 
-## 5. The honest trade-off
+When an error occurs, I copy the stack trace and the surrounding 40 lines into the chat window. I ask for three possible causes, ranked by likelihood. I do not ask it to fix the bug directly. Instead, I pick the most plausible hypothesis and verify it with a debugger or a targeted unit test.
 
-AI writes plausible-looking code fast, but it also writes confident-looking code that is subtly wrong. I have merged AI suggestions that passed type checks but failed in production because they handled an edge case incorrectly. The time I save drafting is time I must spend reviewing. If I am not willing to review every line, I do not use the tool for that task.
+Last month, this approach caught a nil pointer in a Go service that the AI had attributed to a JSON parsing issue. The real problem was a missing database migration. The AI saved me from guessing, but I still had to confirm the root cause myself.
 
-## What I would tell someone starting out
+## Step 4: Write documentation last
 
-Pick one repetitive task in your workflow—writing tests, generating API clients, or converting JSON to types—and automate the draft with AI. Measure how long it takes you to review and merge versus writing it yourself. Expand from there only where the review stays fast.
+I generate docstrings after the code is stable. The AI produces reasonable descriptions of parameters and return values, but it often invents edge cases that do not exist. I treat its documentation draft as a first pass and trim anything I cannot verify by reading the implementation.
 
-The goal is not to write less code. It is to ship correct code with less typing.
+## The honest limitation
+
+AI writes plausible-looking code faster than I can review it. That speed becomes a liability in security-sensitive paths, such as authentication or cryptography, where a subtle bug compiles cleanly and passes tests. I spend extra time reviewing those sections manually, which means the net time savings for critical code is closer to 15 percent than the 40 percent I see for routine feature work.
+
+## What I keep in mind
+
+AI handles syntax and boilerplate well. It does not understand my product requirements
