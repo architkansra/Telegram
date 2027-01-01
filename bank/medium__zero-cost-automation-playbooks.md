@@ -1,82 +1,46 @@
 # Zero-cost automation playbooks
 
-# The Zero-Cost Automation Playbook I Actually Run
+# Zero-Cost Automation Playbooks: The $0 Stack I Use to Run Repeat Work
 
-I've spent the last few years building automations for clients and side projects, and I've learned that the most valuable ones cost nothing to operate. Not "cheap." Nothing. Here's the exact playbook I use, the tools I stack, and where it quietly breaks.
+The first automation I built copied form submissions into a spreadsheet and emailed me when a new row appeared. It cost nothing, ran while I slept, and saved me about five hours a week. I have not paid for an automation tool since.
 
-## What "Zero-Cost" Really Means
+Here are the three playbooks I actually run, the exact tools and limits I work within, and where each one breaks.
 
-Free automation isn't about finding magic tools. It's about composing free tiers that never overlap in their limits. Each tool has a ceiling; the trick is keeping your usage under every ceiling simultaneously. My working rule: if a workflow touches more than 200 records a month, I redesign it before I build it.
+## The ground rules
 
-## My Core Stack (All Free Tiers)
+Zero-cost does not mean unlimited. It means I stay inside free tiers and self-hosted open-source tools. My stack is:
 
-- **Make (formerly Integromat):** 1,000 operations per month on the free plan. One "operation" is one module run, so a 4-step scenario consumes 4 operations per trigger.
-- **n8n (self-hosted):** Unlimited executions if you run it on a free VPS or your own machine. I use the $0 Oracle Cloud Always Free tier for one instance.
-- **Google Sheets:** Acts as my database. 5 million cells per spreadsheet, which is more than enough for lead lists and logs.
-- **Airtable free tier:** 1,000 records per base. I use it only for small curated datasets, never for logs.
-- **Gmail + Google Apps Script:** Free, and Apps Script gives you 6 minutes of execution time per trigger, which is plenty.
-- **Telegram Bot API:** Free, instant, and I use it as my notification layer instead of paid SMS.
+- **Gmail** and **Google Sheets** (free personal account)
+- **Google Apps Script** (built into Sheets, no separate account)
+- **Make.com** free tier (1,000 operations per month)
+- **n8n** self-hosted on a spare machine (free software; I pay only for electricity and hardware I already own)
 
-## Playbook 1: Lead Capture to Notification
+If a playbook needs more than 1,000 operations a month, I either move it to Apps Script or I do not run it. That constraint keeps the system honest.
 
-This is the one I build most often. Someone fills out a form; within seconds I get a Telegram message with the details, a row lands in Sheets, and a welcome email goes out.
+## Playbook 1: Form submission to action log
 
-**Steps:**
+I use a Google Form as the intake. Every submission lands in a connected Google Sheet. An Apps Script trigger watches that sheet and sends me a Gmail message the moment a new row is added.
 
-1. Form submit (Google Forms or Tally free tier) triggers a webhook.
-2. Make scenario receives payload, writes a row to Google Sheets via the Google Sheets module.
-3. Same scenario posts to a Telegram bot using the HTTP module — no paid connector needed.
-4. A second Make scenario (or Apps Script time-driven trigger) sends the welcome email through Gmail's SMTP.
+The script is about 20 lines. It grabs the timestamp, name, and request type from the row, then sends an email with the subject line `New intake: [name]`. I do not check the form manually. I check my inbox.
 
-**Cost:** $0. **Operations per lead:** ~3 in Make. At 300 leads/month, that's 900 operations — under the 1,000 ceiling with room to spare.
+**Concrete numbers:** The form gets roughly 12 submissions per week. Without this, I would open the sheet, sort by date, and copy details into a task list. That took about 20 minutes per submission. Now it takes zero minutes, and nothing sits unread for more than a few minutes.
 
-## Playbook 2: Content Repurposing Queue
+**The trade-off:** If someone submits the form while my Google account is rate-limited, the trigger can skip a row. I check the sheet once a day as a backup.
 
-I write long-form pieces, then need them sliced into short posts. I never pay for a scheduling tool.
+## Playbook 2: Inbox triage to spreadsheet
 
-1. Drop the finished article into a specific Google Drive folder.
-2. Apps Script watches the folder on a 10-minute trigger, reads the doc, and splits it into paragraphs.
-3. It pushes each chunk into a "queue" tab in Sheets with a status column.
-4. A second script runs hourly, picks the next "queued" row, formats it, and posts to a webhook (Buffer's free tier or a direct platform API).
-5. Status updates to "posted" with a timestamp.
+I route specific emails—receipts, vendor confirmations, and support replies—into a Google Sheet using Make.com free tier.
 
-**Cost:** $0. **Limitation:** Google Drive triggers via Apps Script poll, not push, so there's a delay of up to 10 minutes. For most content, that's fine.
+The workflow watches a Gmail label. When a message arrives with that label, Make extracts the sender, subject, and date, then appends a row to a tracking sheet. It also adds a link back to the email thread. I review the sheet once a day instead of digging through search results.
 
-## Playbook 3: Inbox Zero for Receipts
+**Concrete numbers:** Make’s free tier allows 1,000 operations per month. This playbook uses about 180 operations per month, leaving room for two more small workflows. I process roughly 60 tagged emails per month.
 
-Receipts arrive by email. I used to sort them manually.
+**The trade-off:** If Gmail changes how labels trigger, or if I cross the operation limit, the scenario stops silently. I get no alert unless I build a separate watchdog scenario, which costs more operations.
 
-1. Gmail filter labels anything with "receipt" or "invoice" into a folder.
-2. Apps Script runs every morning, reads unread emails in that label, extracts sender, amount (via regex on the body), and date.
-3. Writes a row to a Sheets "expenses" tab.
-4. Marks email as read.
+## Playbook 3: Weekly report assembly without meetings
 
-**Cost:** $0. **Regex caution:** Amounts appear in inconsistent formats. I handle three patterns: "$12.50", "12.50 USD", and "Total: 12.50". Anything else lands in a "review" column for manual cleanup.
+Every Sunday evening, a self-hosted n8n instance pulls data from three Google Sheets, calculates totals, and drafts an email in Gmail. It does not send the email; it leaves it in my drafts folder with the subject line `Weekly numbers – [week]`. I open it, verify the math, and hit send.
 
-## Playbook 4: Price Monitoring
+n8n runs on an old laptop I keep plugged in. The software is free. I only pay for the power the laptop draws, which I was already paying for because the machine was sitting idle.
 
-I track prices on a handful of products I buy regularly.
-
-1. n8n self-hosted runs a cron every 6 hours.
-2. HTTP Request node fetches the product page.
-3. HTML Extract node pulls the price element (CSS selector).
-4. Compare to last stored value in a SQLite node (n8n has built-in SQLite).
-5. If dropped by more than 5%, send Telegram alert.
-
-**Cost:** $0. **Fragility:** If the site changes its markup, the selector breaks silently. I added a "last successful scrape" timestamp column; if it's older than 24 hours, the workflow sends me an alert that the scraper itself is broken.
-
-## The honest limitation
-
-Free tiers don't just have caps — they have **reliability ceilings**. Make's free scenarios can be paused after 60 days of inactivity. Google Apps Script quotas reset daily but a single runaway loop can exhaust your 6-minute budget and kill every other script. n8n self-hosting means you're also the on-call engineer; when the Oracle instance reboots, your automations stop until you restart them. I've lost data to all three.
-
-My honest advice: build the zero-cost version first, run it for 30 days, and measure actual usage against the caps. Only upgrade the specific bottleneck. Most workflows never outgrow free. The ones that do usually pay for themselves by then.
-
-## What I'd skip
-
-- IFTTT's free tier is too limited now for anything serious.
-- Zapier's free plan (100 tasks/month, 5-step max) is fine for one simple workflow, but I hit the ceiling fast.
-- Anything requiring OAuth with "enterprise" scopes usually forces a paid tier.
-
-## Closing
-
-The hardest part of zero-cost automation isn't the tools. It's the discipline to keep volume low and design around caps instead of through them. Start with Playbook 1. It'll pay for itself in the first week, even if the only currency is your own hours back.
+**Concrete numbers:** The draft contains three tables and a summary line. Building it by hand used to take me 45 minutes on Sunday. Now it takes three
