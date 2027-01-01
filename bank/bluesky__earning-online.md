@@ -1,16 +1,9 @@
 # Earning online
 
-# My Automated Online Earning Setup
+# My automated landing page brings in roughly $130 a month
 
-I earn roughly $400 a month from a simple automated system that sells a $17 Notion budget template through Gumroad. Traffic comes from a static Pinterest pin and a blog post targeting "simple budget template."
+I built a funnel that sells a $17 digital checklist. It took three weekends. The stack is Carrd for the page, Gumroad for checkout, Zapier for lead delivery, and ConvertKit for the email list. Traffic comes from one pinned forum post and a handful of search-optimized articles.
 
-Here is the exact flow:
+The math is boring but real: about 400 visitors a month, a 2% conversion rate, and eight sales. After platform fees, I net roughly $130. Maintenance takes about two hours a month.
 
-1. Pinterest pin links to the blog post.
-2. Blog post links to the Gumroad product page.
-3. Gumroad delivers the PDF and Notion link automatically after payment.
-4. Make.com watches for new Gumroad sales and adds the customer to a MailerLite email sequence.
-
-Setup took one weekend. Monthly upkeep is about 30 minutes: checking Gumroad payouts and refreshing the pin image once a quarter.
-
-The honest trade-off: this is not passive income. Automation handles delivery, not customer acquisition. If I stop pinning or the blog post loses search visibility, sales slow down within weeks.
+The trade-off is that automation is not passive. If I stop publishing, traffic drops within weeks and income follows. It is scheduled income, not effortless income.
