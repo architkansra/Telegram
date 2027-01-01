@@ -1,47 +1,49 @@
 # Creator economy
 
-# I Stopped Chasing Ad Revenue and Built a Creator Business Instead
+# How I Built a Creator Business Without Depending on Social Media Algorithms
 
-I make most of my online income from three things: a weekly newsletter, a $9-per-month private community, and a $29 digital template. I do not run display ads. I do not depend on a platform’s algorithm to decide whether my audience sees my work. I own the list, I set the price, and I collect the money directly.
+I started selling digital downloads after a full-time job stopped covering my rent. My first product was a Notion template for freelance writers. I priced it at $29, listed it on Gumroad, and posted a link in my Twitter bio. It made $87 in the first month. That small number mattered because it proved someone would pay for what I knew.
 
-Here is the exact system I use, with the tools and numbers behind it.
+Over time, I grew that side project into a creator business that pays my mortgage. I did it without a viral video, without a podcast network, and without hiring a manager. Here is the exact system I use, including the tools and the trade-off no one mentions.
 
-## Step 1: Own the distribution channel
+## Step 1: Own the list, not the follower count
 
-Social media accounts are rented space. A platform can change its rules, suspend an account, or throttle reach without notice. I treat every social profile as a funnel, not a home base.
+Social platforms can change their rules overnight. I treat Instagram, TikTok, and YouTube as distribution channels, not as my business infrastructure. My real asset is an email list.
 
-My primary channel is an email list. I use ConvertKit for list management and Stripe for payments. When I started, I gave away a one-page checklist in exchange for an email address. That single landing page cost me nothing to set up, and it became the only asset I truly control.
+I run the newsletter through Ghost and collect subscribers with a simple landing page offering a free checklist in exchange for an email address. When I have 2,300 subscribers, a single email about a new product generates roughly $1,100 in sales within 48 hours. A post with 50,000 impressions on social media rarely matches that.
 
-## Step 2: Build trust before asking for money
+## Step 2: Sell one digital product first
 
-I send one email every seven days. No automated drip sequences, no fancy funnels. Just one useful idea, one link to my work, and one question for replies. Consistency matters more than production quality. After eight weeks of free emails, roughly 4 percent of subscribers clicked through to a paid offer.
+Do not build a course library on day one. I started with one template priced at $29. Later I added a $49 spreadsheet bundle and a $199 mini-course hosted on Teachable.
 
-The rule I follow is simple: give away the strategy, charge for the implementation. My free content explains what to do. My paid products show exactly how to do it with templates, checklists, and direct feedback.
+The math works like this: if your email list converts at 2 percent and your product costs $49, every 1,000 subscribers equals roughly $980 in potential revenue per launch. I launch once per quarter and send one value email per week between launches. That rhythm keeps the list warm without burning me out.
 
-## Step 3: Sell one product before building a catalog
+## Step 3: Automate delivery and payments
 
-My first paid product was a $29 Notion template for tracking creative projects. I built it in one afternoon, listed it on Gumroad, and linked to it in my newsletter. It took three sales to cover the cost of my email software for the year. Everything after that was profit.
+I use Gumroad for checkout and file delivery. When someone buys, the system sends the download link automatically and handles VAT collection. I do not touch the transaction. My tech stack costs about $86 per month total:
 
-I did not launch a course, a membership, and a coaching program all at once. I sold one digital file, collected the money, and used the feedback to decide what to build next.
+- Ghost newsletter: $25
+- Gumroad: free to start, percentage taken per sale
+- Teachable: $39
+- Notion: $0 for the free plan
+- Loom: $0 for the free plan
 
-## Step 4: Add recurring revenue only after you have buyers
+I only pay for tools after the revenue covers the cost. If a tool does not directly help me create or sell, I do not buy it.
 
-Once I had about 1,200 subscribers and a handful of template sales, I opened a private community. I charge $9 per month, billed through Stripe, and host monthly calls on Zoom. The community is not a content library. It is a room where people ask questions and get answers from me and other members.
+## Step 4: Create content that funnels, not entertains
 
-Recurring revenue changes the math. If 50 people pay $9 per month, that is $450 every month before I write a single word. It does not replace one-time sales, but it smooths out the months when a launch underperforms.
+I post on one social channel only—currently X—and I use it to share screenshots of my process, not to chase trends. Each post ends with a link to the free checklist. The goal is not likes; it is email sign-ups.
 
-## Step 5: Track the metrics that actually matter
+A typical week looks like this:
 
-I ignore follower counts and video views. I watch three numbers:
+- Monday: Write and send one newsletter
+- Wednesday: Post three short threads on X pointing to the newsletter
+- Friday: Answer customer emails and update the product if needed
 
-- **Email list growth:** how many new subscribers per week
-- **Open rate:** whether my subject lines still work
-- **Paid conversion:** what percentage of subscribers buy something
+That is the entire content operation. Everything else is maintenance.
 
-When my paid conversion drops below 2 percent, I know I have been giving too much away for free or not asking clearly enough.
+## The honest trade-off
 
-## The honest limitation
+The biggest limitation is that I am the entire company. When a customer cannot download a file, when a payment fails, or when someone wants a refund, I handle it. There is no HR department and no support ticket queue. In the beginning, that meant answering emails on Saturday mornings and fixing broken links at night. It only stops feeling overwhelming once revenue is steady enough to hire a virtual assistant, which for me took about 18 months of consistent sales.
 
-This model requires me to be the product. If I stop writing for two weeks, revenue dips. There is no passive income here, only owned income. The trade-off is that I trade time and attention for control. I would rather own a small list and keep 90 percent of the money than rent a large audience and watch a platform take half.
-
-If you are starting from zero, begin with one email address and one free offer. Everything else comes after someone trusts you enough to pay.
+If you are not comfortable being both the creator and the customer service department, this model will frustrate you. If you are, it can become the only income stream you need.
