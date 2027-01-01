@@ -1,56 +1,51 @@
 # AI tools for passive income
 
-# Building a Passive Income Stream With AI Tools
+# How I Use AI Tools to Build Passive Income Streams
 
-I started using AI writing tools to scale a niche blog. The goal was simple: publish enough useful content to earn affiliate commissions and display ad revenue without writing every sentence by hand. After several months of publishing, the site now generates a small monthly check while I spend most of my time on other projects.
+I built my first passive income stream using an AI writing assistant and a $12 domain name. The product was a set of Notion templates for freelancers. I wrote the copy with AI, designed the preview images in Canva, and listed them on Gumroad. That single listing has generated sales every month since I published it, with almost no ongoing work.
 
-Here is the exact workflow I use, the tools I pay for, and the trade-off I accept.
+Here is the exact setup I use, including the tools, the numbers, and the one trade-off you should know about before you start.
 
-## The setup
+## 1. Sell AI-assisted digital templates
 
-I run a single niche site focused on home office equipment. I chose that topic because I already know the products, which makes fact-checking AI output faster. I do not write about subjects I cannot verify myself.
+I create printable planners, budget spreadsheets, and Notion workspaces. The workflow is repeatable:
 
-My stack costs roughly $90 per month:
+- Pick a narrow audience (for example, freelance photographers who track expenses).
+- Use an AI writing tool to draft the copy, headers, and instructions inside the template.
+- Design the cover and preview images in Canva using its AI image generator and magic resize features.
+- Export as PDF or duplicate the Notion page as a template link.
+- List the product on Gumroad or Etsy for $12 to $28.
 
-- **Jasper** for long-form drafts and outlines ($49/month)
-- **Midjourney** for featured images and product illustrations ($10/month)
-- **Zapier** to move drafts from Google Docs to WordPress ($30/month)
-- **Grammarly** for a final readability pass (free tier)
+I currently have eight active listings. My best performer sells about 18 copies per month at $19, which nets roughly $340 monthly after platform fees. The maintenance is minimal: I check the dashboard once a week and answer occasional buyer questions.
 
-Total monthly cost: around $89. I treat that as a fixed overhead against whatever the site earns.
+## 2. Run niche content sites with AI-drafted articles
 
-## The publishing process
+I operate two small content websites in the personal finance and home organization niches. I do not publish raw AI output. My process looks like this:
 
-I publish two articles per week. Each article targets one specific buying-intent keyword, such as "best ergonomic keyboard for programmers" or "monitor arm for standing desk."
+- Research keywords with a free tool like Ubersuggest or Google Keyword Planner.
+- Generate an outline and first draft using an AI writing assistant.
+- Edit the draft myself to add personal examples, check facts, and rewrite any generic transitions.
+- Publish on WordPress with Mediavine or AdSense for display ads, plus affiliate links for tools I actually use.
 
-Step 1: Keyword selection  
-I use a free keyword tool to find phrases with under 500 monthly searches and low competition. I ignore anything with a difficulty score above 25.
+One site earns approximately $210 per month from display ads and affiliate commissions. The articles I published over a year ago still receive traffic and generate revenue without new updates.
 
-Step 2: Outline generation  
-I paste the keyword into Jasper and ask for a 10-section outline. I delete sections that do not answer a buyer's question and add two sections of my own based on products I have actually used.
+## 3. Create faceless short-form videos for affiliate offers
 
-Step 3: Drafting  
-I generate the draft section by section. I never publish raw AI text. I rewrite every introduction, add specific model numbers I can confirm, and insert at least one comparison table per article. A 1,500-word post takes me about 45 minutes from outline to publishable draft.
+I make 30- to 60-second videos for TikTok, YouTube Shorts, and Instagram Reels that review software and digital tools. I never appear on camera. My stack:
 
-Step 4: Images  
-I create one featured image and two in-product images with Midjourney. I use simple prompts like "ergonomic keyboard on a wooden desk, soft natural lighting, product photography, 4k." I spend no more than 10 minutes per image.
+- Write the script with an AI writing tool.
+- Generate the voiceover with ElevenLabs.
+- Assemble stock footage and captions in Canva or CapCut.
+- Post the video with an affiliate link in the bio or description.
 
-Step 5: Monetization  
-I add Amazon affiliate links to every product mention. I also insert one display ad block above the fold and one at the end of the article.
+A single video that ranks in search can earn affiliate commissions for months. One video about a project management tool has generated $90 in recurring affiliate revenue since I posted it. I spend about 45 minutes producing each video.
 
-Step 6: Publishing  
-Zapier moves the finished Google Doc to WordPress as a draft. I schedule it for Tuesday and Thursday mornings.
+## 4. Offer productized micro-services with AI coding help
 
-## What the numbers look like
-
-After six months of consistent publishing, the site receives roughly 12,000 page views per month. Display ads earn about $8 per 1,000 views. Affiliate commissions add another $120 to $200 per month depending on which products readers buy.
-
-That puts total monthly revenue in the $200 to $250 range. It is not life-changing money, but it covers the tool subscription and then some. The real benefit is that each article continues earning after it is published. A review I wrote last year still generates clicks every week.
+I use GitHub Copilot to speed up small website fixes and custom Shopify theme tweaks. I list these as fixed-price services on a simple landing page. Because Copilot handles the boilerplate code, I can complete a $75 task in under two hours. The income is not fully passive, but the productized scope keeps it predictable and separates it from hourly consulting.
 
 ## The honest limitation
 
-AI drafts are generic. They lack specific opinions, real-world testing, and nuanced comparisons. I spend nearly as much time editing and fact-checking as I save in initial drafting. If I skip the human rewrite, the content ranks poorly and readers do not click affiliate links. The passive part only works after the active work of editing, publishing, and waiting for search traffic to arrive.
+AI tools reduce production time, but they do not remove the need for distribution. I have published AI-assisted products that earned zero dollars because I did not drive traffic to them. The tools write the content and design the assets, but I still have to manage listings, answer customer messages, and optimize for search. Passive income with AI is more accurately described as "front-loaded work with recurring returns," not money that appears without effort.
 
-## Final note
-
-Treat AI as a production
+If you are starting, pick one channel—templates, content sites, or short-form video—and publish

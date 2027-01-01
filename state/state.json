@@ -82,11 +82,11 @@
   "last_commit": "ee7f66aa5e2e12dee2bbf183a1ef907f42b4beb7",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u0baa\u0bbe\u0bb0\u0bcd\u0b9f\u0bb0\u0bcd \u0b95\u0bb5\u0bbe\u0bb8\u0bcd\u0b95\u0bb0\u0bcd \u0b9f\u0bbf\u0bb0\u0bbe\u0baa\u0bbf",
-    "until": 0,
-    "started_by": "hashnode",
+    "topic": "\u092d\u093e\u0930\u0924\u0940\u092f 100 \u0930\u0941\u092a\u092f\u0947 \u0915\u093e \u0928\u094b\u091f",
+    "until": 1798821870.0358195,
+    "started_by": "devto",
     "used_by": [
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
