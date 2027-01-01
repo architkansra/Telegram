@@ -1,47 +1,55 @@
 # Creator economy
 
-# Building a Creator Income System That Runs Without Constant Attention
+# How I Built a Creator Income Stack Without Relying on Ads
 
-I stopped trading hours for dollars when I realized my best-performing content kept earning months after I published it. The creator economy is simply the infrastructure that lets individuals monetize expertise, audience, and digital products without needing a publisher, a record label, or a venture-backed employer. I have spent the last few years building a repeatable version of this for my own work, and this is the exact system I use.
+I spent years trading hours for dollars as a freelancer. The ceiling was obvious: more income required more time, and time is finite. I switched to the creator economy model because it lets me sell digital products once and deliver them automatically. Here is the exact stack I use, the numbers behind it, and the one trade-off I accept.
 
-## What I sell and what I avoid
+## The Core Offer
 
-I do not rely on ad revenue or brand sponsorships as my primary income. Platforms change their algorithms, and ad rates fluctuate outside my control. Instead, I sell digital products directly to a small email list: spreadsheet templates, short video courses, and paid newsletters for freelancers who want to organize their finances.
+I sell one type of product: practical templates and short courses for freelancers who want to systemize their client work. My entry product costs $27. My flagship course costs $197. I do not sell advertising, sponsorships, or brand deals. Every dollar comes directly from a customer who bought something I created.
 
-My current stack:
-- **Email capture:** ConvertKit landing pages linked from my content
-- **Product delivery:** Gumroad for files and license keys
-- **Automation:** Zapier to move new subscribers into a welcome sequence
-- **Content hub:** Notion for organizing customer resources and FAQs
+## The Tool Stack
 
-I keep roughly 90 percent of each sale after processing fees. The remaining 10 percent goes to the payment processor and the platform hosting the checkout.
+I keep the stack small so I do not spend my week managing software.
 
-## The five-step system I follow
+- **WordPress**: My central hub. It hosts my blog, my about page, and the embedded forms that capture email addresses.
+- **ConvertKit**: My email list. I use it to send a welcome sequence and occasional product updates. I pay for the creator plan because I need automated sequences.
+- **Gumroad**: My checkout for low-ticket items. It handles VAT, file delivery, and affiliate links without me touching code.
+- **Teachable**: My course platform. I use it for the $197 product because it supports video hosting, quizzes, and drip content.
+- **YouTube**: My top-of-funnel channel. I post tutorials that solve one specific problem, then link to a free guide in the description.
 
-**Step 1: Pick one narrow problem.**  
-I do not try to help "everyone." I help solo service providers track quarterly taxes. Narrow positioning makes it easier to rank in search and easier for people to remember what I sell.
+Total monthly software cost: approximately $89. Everything else is profit after taxes and payment processing fees.
 
-**Step 2: Create one free asset and one paid asset.**  
-The free asset is a one-page tax checklist. I offer it in exchange for an email address. The paid asset is a $27 spreadsheet that automates the calculations behind that checklist. Having both lets me test demand before building anything bigger.
+## The Funnel, Step by Step
 
-**Step 3: Set up an automated email sequence.**  
-When someone joins my list, they receive five emails over two weeks. The first delivers the free checklist. The second tells a short story about a mistake I made with my own taxes. The third introduces the paid spreadsheet. The fourth shares a customer screenshot. The fifth is a simple reminder that the link is still active. After that, subscribers go into a weekly broadcast list.
+**Step 1: Pick one narrow topic.**  
+I do not teach "marketing." I teach "how to write better client proposals." Narrow topics are easier to rank for, easier to explain in a short video, and easier to convert into a paid product.
 
-**Step 4: Drive evergreen traffic, not viral traffic.**  
-I write search-focused articles and record short tutorials that answer specific questions. A video titled "How to set aside money for taxes as a freelancer" continues to bring in new subscribers long after it is posted. I do not chase trends because they expire.
+**Step 2: Create a free lead magnet.**  
+I offer a one-page proposal checklist in exchange for an email address. It takes ten minutes to read and delivers one immediate win. This is the only free thing I give away.
 
-**Step 5: Add a higher-priced offer once the low-ticket product sells consistently.**  
-After the $27 spreadsheet sold regularly, I added a $199 video course that walks through setting up a full freelance financial system. About 3 percent of spreadsheet buyers upgrade within the first 60 days.
+**Step 3: Build a landing page on WordPress.**  
+The page has one headline, three bullet points, and an email capture form. No navigation menu. No sidebar. The only action is subscribing.
 
-## Numbers I track
+**Step 4: Send an automated welcome sequence.**  
+After someone subscribes, they receive three emails over several days. The first delivers the checklist. The second shares a case study. The third introduces the $27 template pack with a direct Gumroad link.
 
-I pay attention to three metrics above all others:
-- **Subscriber-to-customer conversion:** roughly 2 percent of new email subscribers buy the $27 product within 30 days.
-- **Email open rate:** usually between 35 and 45 percent for the welcome sequence.
-- **Refund rate:** under 5 percent across all digital products.
+**Step 5: Add a higher-priced upsell.**  
+Customers who buy the $27 product see a one-click offer for the $197 course. About 8 percent take it. That single upsell raises my average order value significantly.
 
-If any of those numbers move significantly, I know where to look: the landing page copy, the email sequence, or the product itself.
+**Step 6: Drive traffic from one platform only.**  
+I publish on YouTube. Each video ends with a call to action to download the free checklist. I do not post on five platforms. I post on one and repurpose the transcript into a WordPress article.
 
-## The honest trade-off
+## What I Track
 
-You own the customer relationship, but you also own every problem that comes with it. When a download link breaks, a payment fails, or a customer cannot open a file, there is no support team to ticket it for you. You are the developer, the marketer, and the customer service department. The income is passive only after the system is built; the maintenance
+I watch three numbers:
+
+- **Email list growth**: How many new subscribers per month.
+- **Conversion rate**: What percentage of subscribers buy the $27 product.
+- **Revenue per subscriber**: Total revenue divided by list size.
+
+When revenue per subscriber drops, I know either my offer is misaligned or my emails are not connecting. I adjust the sequence, not the ad budget, because I do not run ads.
+
+## The Honest Limitation
+
+The biggest trade-off is income volatility. A digital product business can make $5,000 one month and $
