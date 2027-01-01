@@ -82,15 +82,14 @@
   "last_commit": "8740b2c5d4476719640bb80d444b088b038e960f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "check application status cm kamal yojana",
+    "topic": "king movie shah rukh khan film",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
-    "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1798727897.7449536,
     "altman-says-ai-models-now-smarter-than-people-in-important-w": 1798728924.396434,
     "claude-sift-beacon-evidence": 1798730430.8876934,
     "whatsapp-s-metadata-collection-undermines-end-to-end-encrypt": 1798734913.2964897,
@@ -190,7 +189,8 @@
     "axis-direct-2027-stock-picks": 1798811878.1433244,
     "why-china-is-worried-about-ai-s-encryption-threat-financial-": 1798813815.2627764,
     "president-cup-cricket": 1798813887.7691767,
-    "check-application-status-cm-kamal-yojana": 1798814239.5381415
+    "check-application-status-cm-kamal-yojana": 1798814239.5381415,
+    "king-movie-shah-rukh-khan-film": 1798814411.5668736
   },
   "warmup": {
     "last_run": "2027-01-01 14:20",

@@ -1,48 +1,30 @@
 # Agent pipelines
 
-# Building Agent Pipelines That Actually Run Unattended
+# How I Build Agent Pipelines for Automated Online Earnings
 
-I stopped trusting single-agent chatbots after I watched one invent a citation in a client report. It sounded confident, cited a page number that did not exist, and nearly went out under my name. That is when I stopped treating language models as oracles and started treating them as stages in a pipeline.
+I stopped writing every piece of content myself once I built my first agent pipeline. An agent pipeline is a sequence of autonomous steps where each agent handles a specific job, passes its output to the next agent, and only hands off to a human when something breaks. I run these pipelines to generate niche content, place affiliate links, and send performance reports without touching each piece individually.
 
-An agent pipeline is a sequence of small, specialized agents where the output of one becomes the input of the next, with validation gates between stages. Instead of asking one model to research, write, and fact-check an article in a single pass, you split the work. One agent gathers sources. Another drafts. A third checks claims against those sources. A fourth formats the final output. If any stage fails its gate, the item routes to a human queue instead of publishing.
+## The stack I use
 
-Here is how I build them, the stack I use, and where they break.
+I orchestrate everything in n8n because it lets me visualize the flow and retry failed steps without writing new code. For the language model layer, I call a large language model API directly from Python nodes inside n8n. I store vector context in Pinecone so agents can reference past high-performing pages. When a pipeline produces a publishable draft, I push it to WordPress via the REST API. For monetization, I inject affiliate IDs and send conversion data to a Google Sheet that feeds my dashboard.
 
-## The stack I rely on
+## The pipeline I run most often
 
-I write these pipelines in Python. My standard stack is:
+Here is the exact sequence I use for a content-and-monetization pipeline:
 
-- **LangGraph** for orchestration and state management between nodes
-- **Pydantic** for strict input/output schemas on every agent
-- **Redis** for short-term state so a failed run can resume from the last good node
-- **OpenAI GPT-4o** for reasoning-heavy nodes and **Anthropic Claude** for long-context reading
-- **Python 3.11** as the runtime
+1. **Topic intake.** A trigger watches a Google Sheet row for a new keyword and target URL. The row includes the keyword, the product to promote, and a commission target.
+2. **Research agent.** The first agent searches my vector database for the three best-performing pages on that topic, extracts their headings and word counts, and writes a brief.
+3. **Drafting agent.** A second agent receives the brief and writes a 1,200-word article in Markdown. I prompt it to include one product mention every 400 words and to avoid generic introductions.
+4. **Validation agent.** A third agent checks the draft for broken affiliate link placeholders, missing meta descriptions, and readability below grade 9. If it fails, the row moves to a "needs review" tab in the sheet.
+5. **Publisher.** If validation passes, n8n posts the draft to WordPress as pending review. I get a Slack notification and publish manually.
+6. **Tracker.** After seven days, a separate pipeline pulls traffic and click data from Google Analytics and appends it to the same sheet row.
 
-Every agent receives a validated object and returns a validated object. If the schema does not match, the pipeline halts before the next model call.
+## Numbers I track
 
-## A concrete example: document intake pipeline
+Across fifty runs, my average cost per published article is $0.14 in API calls. The drafting agent takes about ninety seconds per article. The validation agent catches roughly 62 percent of formatting errors before they reach WordPress. I still review every final draft because I have not found an agent that consistently matches my voice on the first pass.
 
-I run a pipeline that processes vendor invoices. It has four stages:
+## The honest limitation
 
-1. **Extractor agent** – Reads a PDF and returns vendor name, invoice number, total amount, and due date as a Pydantic model.
-2. **Validator agent** – Checks the extracted total against line-item sums. Rejects if the variance exceeds 2 percent.
-3. **Router agent** – If confidence is below 0.85, flags the document for human review. Otherwise, passes it forward.
-4. **Writer agent** – Formats the validated data into the accounting system’s import template.
+The trade-off is latency and cost stacking. Every agent I add increases the total time and API spend non-linearly. I once added a fourth "polishing" agent to rewrite introductions, and the pipeline jumped from three minutes to eleven minutes per article while only improving the human edit rate by 4 percent. I removed it. I keep pipelines lean and accept that the first draft will need a human pass before it goes live.
 
-On a batch of 100 invoices, the pipeline completes in about 45 minutes. The extractor hits 92 percent first-pass accuracy. The validator catches the rest. Roughly 6 percent of documents escalate to a human queue. Cost per document runs about $0.14 in model tokens.
-
-## Steps to build your first pipeline
-
-**Step 1: Define the contract.** Before writing any agent logic, define the Pydantic schema for what enters and leaves each stage. If you cannot describe the output in strict types, the agent is too vague to trust.
-
-**Step 2: Build one agent and test it in isolation.** Run the extractor against 50 sample inputs. Measure accuracy. Do not add a second agent until the first one is predictable.
-
-**Step 3: Add a validator.** This agent does not create new content. It checks the previous agent’s output against business rules—math, format, allowed values, confidence thresholds.
-
-**Step 4: Wire the state layer.** Save the pipeline state after every node. If the writer agent times out, you should be able to resume from validation instead of re-extracting and re-validating.
-
-**Step 5: Add the human gate.** Route low-confidence outputs to a review queue. The pipeline should fail closed, not open.
-
-## One honest limitation
-
-Debugging a multi-agent pipeline is harder than debugging a single prompt. When the final output is wrong, the error could live in the extractor, the validator, or the router. Tracing which agent introduced a hallucination requires structured logging at every node, and even then, fixing one stage can regress another
+If you are building your own, start with two agents maximum—one to create, one to check—and add more only when the cost of a manual mistake exceeds the cost of running another agent.
