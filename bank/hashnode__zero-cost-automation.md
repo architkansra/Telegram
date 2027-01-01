@@ -1,78 +1,70 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: A Self-Hosted Uptime Monitor That Runs for Free
+# Zero-Cost Automation: My Free-Tier Stack
 
-I built an uptime monitor for my side projects that checks five URLs every fifteen minutes and pings me on Discord when something goes down. It costs nothing. I run it on GitHub Actions using the free minutes included with a private repository, a Python script under forty lines, and a free Discord webhook.
+I used to pay a monthly subscription for a workflow tool that sent me price alerts and logged them to a spreadsheet. After a few billing cycles I realized I was paying for something a shell script could handle. I rebuilt the same system using only free tools and removed the subscription entirely. Here is the exact stack I use, the limits I hit, and how to set it up.
 
-Here is exactly how I set it up, the numbers I work within, and the one trade-off I accept.
+## The zero-cost stack
 
-## The stack I use
+I rely on four tools that do not require a credit card to start:
 
-- **GitHub Actions**: 2,000 free minutes per month on private repositories.
-- **Python 3**: already installed on the GitHub-hosted runners.
-- **Discord webhook**: free, no account tier required.
-- **Repository**: private, so the target URLs and webhook stay out of public view.
+- **n8n** (self-hosted): visual workflow builder. I run it in a Docker container on an old laptop that stays plugged in at my desk.
+- **GitHub Actions**: time-based triggers that run scripts on GitHub's servers at no cost for public repositories.
+- **Google Apps Script**: free JavaScript environment tied to a Google account. Good for reading and writing Sheets, sending email, and interacting with Drive.
+- **Telegram Bot API**: completely free message delivery. I use it for alerts instead of paying for SMS or push notification services.
 
-## The math that keeps it free
+Together these cover scheduling, logic, data storage, and delivery without a monthly fee.
 
-A fifteen-minute interval means ninety-six checks per day. Over a thirty-day month that is 2,880 workflow runs. Each run takes roughly thirty seconds to execute the Python script and finish.
+## A concrete example: price monitor
 
-2,880 runs × 0.5 minutes = 1,440 minutes per month.
+The workflow I run most often checks a product page once per hour. If the price drops below a threshold, it sends me a Telegram message and appends a row to a Google Sheet.
 
-That leaves me about 560 minutes of headroom under the 2,000-minute free limit. If I ever add more sites or increase the frequency, I would hit the cap, so I keep the list short and the interval conservative.
+Here are the steps I followed.
 
-## The Python script
+### Step 1: Create the bot
+I messaged @BotFather in Telegram, created a new bot, and saved the API token. I then started a chat with my bot and used `https://api.telegram.org/bot<TOKEN>/getUpdates` to find my chat ID. I store both values as secrets, never in plain text inside the script.
 
-I commit this as `monitor.py` in the repository root:
+### Step 2: Write the checker script
+I wrote a small Python script that uses `requests` and `BeautifulSoup` to fetch a product page, extract the price text, and compare it to my target number.
 
 ```python
-import os
 import requests
+from bs4 import BeautifulSoup
+import os
 
-SITES = os.environ.get("MONITOR_SITES", "").split(",")
-WEBHOOK = os.environ.get("DISCORD_WEBHOOK")
+URL = os.environ["PRODUCT_URL"]
+TARGET = float(os.environ["TARGET_PRICE"])
+TOKEN = os.environ["TELEGRAM_TOKEN"]
+CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 
-def check_site(url):
-    try:
-        response = requests.get(url, timeout=10)
-        return response.status_code == 200
-    except requests.RequestException:
-        return False
+headers = {"User-Agent": "Mozilla/5.0"}
+response = requests.get(URL, headers=headers, timeout=15)
+soup = BeautifulSoup(response.text, "html.parser")
 
-def send_alert(url):
-    payload = {
-        "content": f"🚨 Site down or unreachable: {url}"
-    }
-    requests.post(WEBHOOK, json=payload, timeout=10)
+price_text = soup.select_one(".price").get_text(strip=True)
+current_price = float(price_text.replace("$", "").replace(",", ""))
 
-def main():
-    down = []
-    for site in SITES:
-        site = site.strip()
-        if not site:
-            continue
-        if not check_site(site):
-            down.append(site)
-
-    for site in down:
-        send_alert(site)
-
-if __name__ == "__main__":
-    main()
+if current_price <= TARGET:
+    message = f"Price drop: ${current_price} (target ${TARGET})\n{URL}"
+    telegram_url = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
+    requests.post(telegram_url, data={"chat_id": CHAT_ID, "text": message})
 ```
 
-I also keep a `sites.txt` file with one URL per line, but the script reads from an environment variable so I do not have to hardcode targets in the repository.
+### Step 3: Host it for free
+I created a private GitHub repository, added the script, and included a `requirements.txt` file:
 
-## The GitHub Actions workflow
+```
+requests==2.31.0
+beautifulsoup4==4.12.2
+```
 
-I create `.github/workflows/uptime.yml`:
+Then I added a GitHub Actions workflow at `.github/workflows/check.yml`:
 
 ```yaml
-name: Uptime Monitor
-
+name: Price Check
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: "0 * * * *"
   workflow_dispatch:
 
 jobs:
@@ -80,25 +72,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.x'
-
+          python-version: "3.11"
       - name: Install dependencies
-        run: pip install requests
-
-      - name: Run monitor
-        env:
-          MONITOR_SITES: ${{ secrets.MONITOR_SITES }}
-          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
-        run: python monitor.py
-```
-
-I add two repository secrets under Settings > Secrets and variables > Actions:
-
-- `MONITOR_SITES`: a comma-separated list of URLs.
-- `DISCORD_WEBHOOK`: the webhook URL from a Discord channel.
-
-Once I push the workflow file, the Actions tab shows scheduled runs. If a site returns
+        run: pip install -r requirements.txt
