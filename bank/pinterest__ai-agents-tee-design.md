@@ -1,37 +1,61 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design T-Shirts for Print-on-Demand
+# How I Use AI Agents to Design and Sell T-Shirts
 
-I design and sell t-shirts through an automated print-on-demand system. My workflow relies on AI agents to handle image generation, background removal, and mockup creation so I can publish designs without holding inventory.
+I run a small print-on-demand t-shirt business, and for the last two years I have used AI agents to handle the design work that used to eat my weekends. My setup is not fully autonomous, but it removes the blank-canvas problem and lets me focus on which designs actually sell.
 
-Here is the exact process I use, with the tools and numbers behind it.
+Here is the exact workflow I follow, with the tools and numbers I use.
 
-## Step 1: Pick a Narrow Niche
-I avoid broad categories like "funny t-shirts." Instead, I target specific micro-niches—examples include vintage camping gear, particular dog breeds, or coffee roasting terminology. Narrow niches face less competition on Pinterest and convert better because the buyer sees something made specifically for them.
+## Step 1: Pick a narrow niche before opening any AI tool
 
-## Step 2: Generate the Core Art with an AI Agent
-I use Midjourney for the initial illustration. A typical prompt structure looks like this:
+I do not ask an AI agent to "make cool shirts." I start with a specific audience. Examples that have worked for me include:
 
-`vintage enamel pin style illustration of a border collie wearing hiking gear, minimal vector art, white background, flat colors, no shading, --ar 4:5 --v 6`
+- Left-handed guitar players
+- Night-shift warehouse workers
+- People who grow heirloom tomatoes
+- First-year nursing students
 
-I generate four variations, pick the strongest composition, and upscale it. If the design needs clean typography, I switch to Ideogram because it renders text more reliably than image-only models.
+A narrow niche gives the AI a clear direction and reduces competition. I keep a running list of 20 niche ideas in a spreadsheet and add search-volume notes from free keyword tools.
 
-## Step 3: Clean and Vectorize
-AI output is usually a raster image, which prints poorly at large sizes. I run the upscaled image through Vectorizer.ai to convert it to SVG, then open the file in Photopea (a free browser-based Photoshop alternative) to fix stray pixels and adjust line weight. This step takes about ten minutes per design.
+## Step 2: Generate the artwork with an image generator
 
-## Step 4: Remove the Background and Build the Mockup
-I strip the background using remove.bg, then place the transparent PNG onto a blank apparel template in Canva. I order physical samples from my print provider once per quarter to check color accuracy, but for daily workflow I use Canva’s Smartmockups plugin to generate flat-lay and on-model images.
+I use Midjourney for most of my tee art, though Stable Diffusion works just as well if you want local control. My standard prompt structure is:
 
-## Step 5: Publish and Pin
-I upload the design to Printful and connect it to my Shopify store. When the product is live, I create a Pinterest pin using a 2:3 vertical image (1000 x 1500 pixels). The pin links directly to the product page. I write the pin description around the niche interest, not the shirt itself—for example, "minimalist border collie hiking gift for outdoor dog owners."
+```
+[subject], minimal vector style, white background, no text, flat colors, bold outlines, t-shirt graphic design --ar 4:5 --v 6
+```
 
-## The Numbers
-- Time to go from idea to published listing: 30 to 45 minutes
-- Monthly tool cost: roughly $20 to $40 depending on subscription tiers
-- Profit per shirt after production and platform fees: typically $8 to $12
-- Pinterest image ratio that performs best for apparel: 2:3 vertical
+I generate four variations, upscale the strongest one, and download the PNG. I aim for a transparent or clean white background so the design separates easily from the shirt color.
 
-## One Honest Limitation
-The trade-off is speed versus originality. AI agents produce designs quickly, but if you publish raw output without editing, your shop fills with lookalike graphics that compete on price instead of brand. I treat the agent as a junior designer: it drafts the concept, and I do the final refinement before anything goes live.
+If I need text inside the design, I do not rely on the image generator. I add it later in Canva or Photoshop because AI still misspells words and places letters awkwardly on apparel.
 
-If you are building an automated earning system, start with one niche, run ten designs through this workflow, and measure which pins drive traffic before scaling to more categories.
+## Step 3: Use an AI agent to write listings and tags
+
+Once the design is ready, I feed a short brief to a writing agent (I use ChatGPT, but Claude works the same way). The prompt looks like this:
+
+```
+Write an Etsy title and 13 tags for a t-shirt design targeting [niche]. The design features [describe image]. Keep the title under 140 characters. Use a friendly, specific tone. Avoid hype words like "epic" or "must-have."
+```
+
+The agent returns a title, a two-sentence description, and a tag list. I copy them directly into my listing, then change one or two words so the voice sounds like mine.
+
+## Step 4: Upload to print-on-demand and set prices
+
+I use Printful connected to an Etsy shop, but Printify and Shopify follow the same logic. For each design I:
+
+1. Upload the PNG to the mockup generator.
+2. Choose a unisex cotton tee and three shirt colors.
+3. Set the retail price at $26.99.
+4. Keep the base cost around $10.50, leaving roughly $13 profit per shirt before platform fees and ads.
+
+I publish 10 to 15 new designs per month. That pace keeps the shop active without burning me out.
+
+## Step 5: Track what sells and double down
+
+I check sales once a week. If a design sells three times in 30 days, I create two variations using the same style and a slightly different niche angle. If a design sells zero copies in 60 days, I delete it and replace it.
+
+## One honest limitation
+
+AI-generated art looks great on screen, but it does not always translate to fabric. Fine lines and gradients can disappear on cheap cotton, and colors often shift between the digital mockup and the physical shirt. I always order one sample of every new design before I run ads, which cuts into my margin but prevents a batch of refunds.
+
+If you want to start, pick one niche, make five designs, and list them. The system scales only
