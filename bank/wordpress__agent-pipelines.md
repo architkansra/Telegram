@@ -1,112 +1,35 @@
 # Agent pipelines
 
-# Building Agent Pipelines That Actually Work in Production
+# How I Build Agent Pipelines for Automated Online Earning
 
-I've spent the last three years building agent pipelines for everything from customer support triage to code review automation. The gap between a clever demo and a pipeline that survives production traffic is wider than most tutorials admit.
+I stopped chasing manual outreach when I realized I could string four agents together and let them run while I slept. An agent pipeline is not one chatbot. It is a sequence of specialized workers, each with one job, passing structured data to the next until a task is finished. I have been running versions of this for online lead generation and offer delivery, and the mechanics do not change whether you read this next month or next year.
 
-## What an Agent Pipeline Actually Is
+## The pipeline I actually use
 
-An agent pipeline chains multiple LLM calls together where each step's output becomes the next step's input. Simple in concept. Brutal in practice.
+I run four stages. Each stage is its own agent with a narrow prompt, a defined input, and a defined output.
 
-My typical pipeline structure:
-1. **Router** — classifies incoming request, picks the right specialist agent
-2. **Context gatherer** — pulls relevant docs, past tickets, user history
-3. **Specialist agent** — does the actual work (drafts response, writes code, analyzes data)
-4. **Critic** — checks output against rules, flags hallucinations, verifies citations
-5. **Formatter** — shapes final output for the destination (Slack, email, PR comment, API response)
+**Stage 1: Intake.**  
+The first agent watches an inbound source—a form submission, a scraped directory, or an API webhook. It extracts name, email, website, and company description, then outputs clean JSON. If a field is missing, it flags the record instead of guessing. I process about 200 records per batch, and this stage takes roughly eight seconds per record.
 
-Each step is its own prompt + model + tool config. They're not sharing context windows. They pass structured JSON.
+**Stage 2: Qualification.**  
+A second agent scores each lead from 0 to 100 against rules I hard-coded: industry match, estimated company size, whether the website has a contact page, and whether the domain is older than one year. Anything above 75 moves forward. Anything below 40 is discarded. The middle range goes to a spreadsheet for manual review. This keeps my outbound list small enough to stay personal.
 
-## The Stack I Actually Use
+**Stage 3: Personalization.**  
+For qualified leads, a third agent reads the company website and writes a two-sentence opening line. It is not allowed to invent facts. If it cannot find a specific detail on the site, it falls back to a generic but industry-relevant hook. Output is a short string that plugs into an email template.
 
-**Orchestration:** LangGraph (not LangChain — the graph-based state machine handles cycles and retries correctly). I tried building my own orchestrator twice. Both times I reimplemented LangGraph poorly.
+**Stage 4: Delivery.**  
+The final agent sends the email through an SMTP API, logs the timestamp and message ID to a database, and sets a follow-up reminder four days later. I do not let the pipeline send unlimited messages. I cap it at fifty sends per day per sending domain to protect deliverability.
 
-**Models:** 
-- Router: `gpt-4o-mini` — 94% classification accuracy on my taxonomy, costs pennies
-- Specialist: `claude-3.5-sonnet` for reasoning-heavy tasks, `gpt-4o` for code
-- Critic: `gpt-4o-mini` with a strict system prompt — catches 87% of hallucinations in my eval set
-- Formatter: `gpt-4o-mini` — deterministic, fast
+## The stack behind it
 
-**Observability:** LangSmith for tracing, custom Postgres tables for business metrics (resolution rate, escalation rate, cost per ticket).
+I build the orchestration in Python using an agent framework—LangChain or CrewAI both work, depending on whether I want more control or more built-in task delegation. For memory and lead history, I use a vector database so the pipeline remembers if a lead already replied. The glue between agents is simple: JSON passed through function calls or a task queue. I host everything on a small VPS that costs under ten dollars per month.
 
-**Eval:** A golden set of 200 representative inputs with expected outputs. Run nightly. If critic recall drops below 82%, the pipeline blocks deployment.
+If you prefer no-code, the same logic can be replicated in Make.com or Zapier with LLM modules, though you lose some flexibility on complex branching logic.
 
-## Concrete Numbers From My Current Pipeline
+## One honest limitation
 
-**Customer support triage pipeline (live, 12K tickets/week):**
+The pipeline is fast, but it is brittle. When a source website changes its HTML structure or a lead submits a form with weird capitalization, the intake agent breaks and the whole chain stalls. I spend more time maintaining parsers and edge-case rules than I do writing copy. For high-ticket offers where one relationship matters more than volume, I still hand the lead to a human closer rather than letting the pipeline send automatically.
 
-| Metric | Value |
-|--------|-------|
-| End-to-end latency (p95) | 3.2 seconds |
-| Cost per ticket | $0.018 |
-| Auto-resolution rate | 68% |
-| Escalation to human | 22% |
-| Incorrect auto-resolution (caught in audit) | 1.3% |
-| Critic false positive rate | 4.1% |
+## What to build first
 
-The 1.3% incorrect auto-resolution is my error budget. I budget for it. Each one costs ~$45 in cleanup (human review + customer apology + retraining). At 12K tickets/week, that's ~$700/week. Cheaper than routing everything to humans.
-
-## The Critic Pattern That Saved Me
-
-Most people skip the critic. Don't.
-
-My critic prompt template (simplified):
-
-```
-You are a quality auditor. Check the specialist's output against these rules:
-1. Every factual claim must have a citation from the provided context. Flag uncited claims.
-2. No invented API endpoints, function names, or config keys.
-3. If the user asked for X and the output discusses Y without acknowledging X, flag it.
-4. Tone must match the brand voice guide (attached).
-5. Output JSON: {"pass": boolean, "issues": [{"severity": "block|warn", "message": "..."}]}
-
-Context: {{context}}
-User request: {{request}}
-Specialist output: {{output}}
-```
-
-The critic runs on the *same* context the specialist saw. This is critical — if the critic has more context, it flags things the specialist couldn't know. If it has less, it misses hallucinations.
-
-I run the critic **twice** with temperature 0 and 0.3. If either flags a block-severity issue, the pipeline escalates to human. Cost: ~$0.003 per ticket. Worth every cent.
-
-## Routing: The Hidden Complexity
-
-My router handles 47 categories. Started with 12. Categories split when:
-- Specialist prompts diverged beyond 60% token overlap
-- Error patterns differed (e.g., billing disputes need different context than technical bugs)
-- Escalation rates differed by >15%
-
-The router prompt includes **examples** — 3 per category, pulled from real tickets (PII stripped). Zero-shot routing was 71% accurate. Few-shot with examples: 94%.
-
-I also learned: **never let the router output free text.** Force JSON with a constrained schema. `{"category": "billing_refund", "confidence": 0.92, "reasoning": "..."}`. Parse failures used to crash the pipeline. Now they default to "general_inquiry" with confidence 0.1 and always escalate.
-
-## Context Gathering: The Performance Trap
-
-First version: pull *everything* related. 50K tokens. Specialist timed out. Cost $0.12/ticket.
-
-Current version:
-1. Vector search (pgvector) — top 5 chunks, max 8K tokens
-2. Keyword search (Postgres tsvector) — top 3 tickets, max 4K tokens  
-3. User profile — last 3 orders, subscription tier, 2K tokens
-4. Hard cap: 14K tokens total. Truncate oldest first.
-
-Specialist gets a `context_budget` parameter. It learns to cite by chunk ID. Critic verifies citations exist in the provided context.
-
-**Trade-off I accept:** Sometimes the answer is in chunk #6. The pipeline escalates instead of answering. That's the 22% escalation rate. I could raise the cap to 30K tokens, drop escalation to ~15%, but cost jumps to $0.045/ticket and latency to 6s. Not worth it for my volume.
-
-## Retries and Fallbacks
-
-Every step has:
-- **Max 2 retries** with exponential backoff (1s, 3s)
-- **Model fallback**: specialist tries Claude, falls back to GPT-4o, then escalates
-- **Timeout**: 10s per step. Hard kill.
-
-I log every retry and fallback. If a step retries >10% of the time in an hour, alert fires. Usually means the prompt is ambiguous or the model is degraded.
-
-## The Honest Limitation
-
-**Agent pipelines amplify prompt brittleness.**
-
-A single-agent prompt that works 90% of the time becomes a 5-step pipeline where each step works 90% of the time. Overall reliability: 0.9^5 = 59%. You *must* invest in eval-driven prompt engineering for every step. There's no shortcut.
-
-I spend ~40%
+Start with two agents, not four. Let one agent qualify inbound leads and a second agent draft a reply. Once that runs without supervision for a month, add a third agent for enrichment or delivery. Adding agents before the first two are stable just creates more failure points to debug at 2 a.m.
