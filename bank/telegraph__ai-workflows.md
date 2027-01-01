@@ -1,49 +1,110 @@
 # AI workflows
 
-# How I Built an AI Workflow That Runs While I Sleep
+# Building AI Workflows That Actually Work: A Practitioner's Guide
 
-I stopped manually drafting outreach emails after I built my first AI workflow. It was not a magic button. It was a chain of tools where the output of one step became the input of the next, with an AI model handling the judgment calls I used to make myself.
+I've spent countless hours staring at blank code files and wondering where my AI project went wrong. The difference between a prototype that works once and a workflow that scales reliably comes down to structure, not magic.
 
-Here is how I set it up, what it costs, and where it falls short.
+## The Foundation: Data Pipeline First
 
-## The Stack I Use
+Before touching a single model, I map out my data journey. I start with a simple CSV structure: inputs in column one, expected outputs in column two, and metadata in column three. This isn't sexy, but it's saved me from rebuilding datasets three times already.
 
-I keep the tool list short so the workflow does not break when one service changes its pricing.
+My current preference is SQLite for storage—yes, a single file database—because it handles concurrent writes without the overhead of PostgreSQL setup. For preprocessing, I chain operations using `pandas` pipes:
 
-- **Make.com** (formerly Integromat): the visual automation layer. I use the paid plan at $9 per month, which gives me 10,000 operations. The free tier caps at 1,000 operations per month, which is enough to test but not enough to run a content system.
-- **Airtable**: the database where I store topics, product URLs, and status flags. The free plan works for a single workflow; I pay $20 per month because I track more than 1,200 records.
-- **OpenAI API**: the writing engine. I use GPT-4o-mini for drafting and GPT-4o for final editing. I budget $30 to $50 per month for API usage at my current volume.
-- **Perplexity API**: the research layer. It fetches current information and cites sources, which I feed into the writer so the output is not just generic hallucination.
-- **Gmail** and **Google Docs**: the delivery points. Drafts land in Gmail for my approval; finished pieces save to a folder in Google Docs.
+```python
+def clean_text(df):
+    df['cleaned'] = df['raw'].str.lower().str.replace(r'[^a-z\s]', '', regex=True)
+    return df
 
-## The Workflow, Step by Step
+pipeline = (df
+    .pipe(clean_text)
+    .assign(word_count=lambda x: x['cleaned'].str.split().str.len())
+)
+```
 
-I run a content repurposing workflow that turns a single product URL into an email, a social post, and a short blog summary.
+## Model Selection: Less Is More
 
-**Step 1: Trigger.**  
-I paste a URL into an Airtable base and change a status field from "Empty" to "Process." Make.com watches that base and triggers the moment the status changes.
+I stopped chasing the latest model release months ago. Instead, I test three baselines: a small distilled model (200M parameters), a medium general model (7B), and my fallback—simple heuristics or rule-based patterns.
 
-**Step 2: Research.**  
-Make.com sends the URL to Perplexity API with a prompt asking for the product’s core features, price point, and target audience. Perplexity returns a short brief with source links.
+For text classification, I default to `distilbert-base-uncased` because it balances speed and accuracy. I load it with `transformers`:
 
-**Step 3: Draft.**  
-The brief goes to OpenAI API with three separate prompts in parallel:
-1. Write a 200-word review in a skeptical but fair tone.
-2. Write a 90-word email announcement.
-3. Write three social media captions, each under 280 characters.
+```python
+from transformers import pipeline
 
-**Step 4: Review.**  
-All three outputs land in a Google Doc. I also get an email notification with the drafts. I do not publish automatically. I read each piece, change about 15 percent of the wording, and either schedule it or delete it.
+classifier = pipeline(
+    "text-classification",
+    model="distilbert-base-uncased-finetuned-sst-2-english",
+    device=0  # GPU
+)
+```
 
-**Step 5: Archive.**  
-Once I mark the Airtable record as "Done," Make.com moves the row to an archive tab and logs the date it was completed.
+The trade-off? I lose some performance on niche domains, but I gain consistency across projects.
 
-I run roughly 40 pieces through this system per month. It saves me about ten to twelve hours of research and drafting. My direct cost is approximately $60 per month across all subscriptions and API usage.
+## Automation Layer: Keep It Dumb, Keep It Working
 
-## One Honest Limitation
+I use `prefect` for orchestration, but I've also run successful workflows with plain bash scripts. The key is state tracking:
 
-The workflow is only as good as the source material. If the product page is thin or the URL returns a 404 error, Perplexity returns garbage and OpenAI writes confident nonsense. I still have to fact-check every name, price, and claim before anything goes live. The automation handles the first draft; it does not handle accuracy.
+```yaml
+# prefect flow
+- task: validate_input_data
+  retry: 2
+- task: preprocess_batch
+  depends_on: validate_input_data
+- task: run_inference
+  timeout: 300
+- task: postprocess_results
+```
 
-## What I Would Do Differently If I Started Today
+I check data validity before processing—missing files crash entire pipelines when I let them. A simple file existence check prevents most failures.
 
-I would not try to build the whole chain at once. I would start with one trigger and one AI action—say, a new
+## Evaluation That Matters
+
+I generate predictions in batches of 500 and write results to Parquet files for analysis. I calculate three metrics always: precision at top-1, precision at top-5, and processing time per item.
+
+```python
+from sklearn.metrics import precision_score
+
+# Always compare against ground truth
+precision = precision_score(y_true, y_pred, average='weighted')
+```
+
+I log everything to Weights & Biases, but I've also used plain JSON files when I need offline access.
+
+## Deployment: Containerize or Die
+
+I build Docker images with multi-stage builds to keep sizes under 1GB:
+
+```dockerfile
+FROM python:3.10-slim as builder
+COPY requirements.txt .
+RUN pip install --user -r requirements.txt
+
+FROM python:3.10-slim
+COPY --from=builder /root/.local /root/.local
+COPY src/ /app/
+CMD ["python", "/app/main.py"]
+```
+
+My current limitation: I don't handle model updates automatically. Every new version requires manual redeployment, which adds 2-3 hours of work per update but prevents unexpected behavior changes.
+
+## Monitoring: Trust Nothing
+
+I set up health checks that verify three things: input data format, model response time, and output structure. Alerts go to Slack with a specific channel for each model.
+
+```python
+def health_check():
+    start = time.time()
+    result = classifier("test input")
+    latency = time.time() - start
+    
+    if not isinstance(result, list) or len(result) == 0:
+        raise ValueError("Invalid output structure")
+    
+    if latency > 2.0:
+        raise TimeoutError("Model too slow")
+```
+
+## The Reality Check
+
+My workflows aren't perfect. I still lose data occasionally during edge cases where text encoding breaks. I handle this with try-except blocks around individual records, logging failures to a separate file for manual review. It's not elegant, but it keeps production running.
+
+The goal isn't building the fanciest pipeline—it's building one you can actually maintain when things go wrong at 11 PM.
