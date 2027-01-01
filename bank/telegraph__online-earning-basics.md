@@ -1,50 +1,42 @@
 # Online earning basics
 
-# How I Earn Money Online: A Practical Breakdown
+# The Basics of Earning Online: What I Actually Do
 
-I started making money online by selling a single PDF guide for $17. I did not have an email list, a course platform, or an ad budget. I had a Google Doc, a PayPal account, and a Reddit post that took me forty-five minutes to write. That first sale taught me something most introductory guides skip: you do not need a complicated system. You need three things in sequence—something to sell, a way to collect money, and a way to get people to see it.
+I made my first dollar online writing a 500-word article for a client who paid $15 through PayPal. It took me three hours. The math was terrible, but the proof was real: someone far away saw value in something I produced, and they sent money for it. Since then, I have built a small mix of online income streams. Here is how the basics work, in practice.
 
-Here is the setup I actually use.
+## The three models I use
 
-## 1. Pick one micro-offer
+Most online earning falls into one of three buckets. I use all three, but they behave differently.
 
-I sell digital templates and short consulting slots. A micro-offer solves one narrow problem for one specific person. Examples from my own work:
+**1. Client work (freelancing)**  
+I sell a specific skill—writing, editing, or basic data organization—to businesses or individuals. Platforms like Upwork and Fiverr handle the escrow and payment processing. I charge per project, not per hour. A typical article or landing page brings in $75 to $200. The advantage is speed: once a client accepts the work, the money arrives within days. The disadvantage is that income stops when I stop working.
 
-- A Notion budget tracker priced at $29
-- A Canva social media checklist priced at $12
-- A thirty-minute website review priced at $75
+**2. Digital products**  
+I create a file once—usually a template, checklist, or short guide—and sell it repeatedly. I use Gumroad for delivery and payment handling. Gumroad takes 10 percent of each sale. I price most products between $9 and $29. A product that sells ten times a month adds a predictable layer on top of client work, but building the first product takes unpaid time upfront.
 
-The price point matters less than the clarity. If a visitor cannot understand what they are buying within five seconds, they leave.
+**3. Affiliate referrals**  
+When I recommend a tool I actually use, I include an affiliate link. If someone signs up and pays, I receive a commission. I only link to services with free trials or transparent pricing, because trust is the only asset that lasts. Commissions range from a few dollars to $50 per referral, depending on the program.
 
-## 2. Set up payment collection
+## A step-by-step start
 
-I use Gumroad for digital products because it handles file delivery, tax calculation, and payouts automatically. For service bookings, I use Calendly connected to Stripe. Both tools take a percentage of each sale—Gumroad charges 10 percent, Stripe charges 2.9 percent plus thirty cents per transaction—and I factor those fees into my pricing.
+If I were starting from zero today, this is the exact sequence I would follow:
 
-If you are completely starting out, PayPal works, but I moved away from it for digital goods because buyers sometimes dispute intangible deliveries, and PayPal tends to side with the buyer in those cases.
+1. **Pick one sellable skill.** Not "make money online." Something concrete: writing product descriptions, transcribing audio, designing simple graphics in Canva, or organizing spreadsheets.
+2. **Set up two accounts.** One freelance platform (Upwork or Fiverr) and one payment processor (PayPal or Stripe). Stripe charges 2.9 percent plus 30 cents per transaction; PayPal is similar.
+3. **Create three samples.** If you write, write three short pieces in the niche you want. If you design, make three mockups. Clients buy proof, not promises.
+4. **Send five proposals or create five gigs per day.** Most will be ignored. One or two will respond. Consistency matters more than perfection.
+5. **Deliver early and ask for a review.** A single five-star review makes the next client easier to win.
 
-## 3. Build a landing page
+## Tools I actually use
 
-A landing page does not need to be fancy. I use Carrd for simple one-page sites and Gumroad’s built-in product pages for downloads. Each page has:
-
-- A headline that states the result, not the features
-- One image or preview of the product
-- A short paragraph explaining who it is for
-- A single call-to-action button
-
-I avoid navigation menus, social media icons, and “about me” sections on sales pages. Every extra link is an exit door.
-
-## 4. Drive traffic from one source
-
-I tried five traffic sources at once and failed at all of them. Now I pick one platform and post consistently until it works. For me, that is Pinterest for visual templates and Quora for consulting offers.
-
-The process is simple: answer a question people are already asking, include a link to the relevant product, and measure the click-through rate. I treat each platform like an experiment. If I get fewer than fifty clicks after twenty posts, I switch platforms or change the offer.
-
-## 5. Collect email addresses
-
-I use MailerLite’s free plan, which supports up to one thousand subscribers. I offer a free checklist in exchange for an email address, then send one email per week with a helpful tip and a soft mention of a paid product.
-
-Email is the only audience I own. Social media algorithms can change, but my list stays mine.
+- **Google Docs:** Free. For drafts and client deliverables.
+- **Notion:** Free plan. For tracking leads, deadlines, and invoices.
+- **Gumroad:** For digital product delivery. No monthly fee; they take a percentage of sales.
+- **Canva:** Free version is enough for basic graphics and PDF covers.
+- **Stripe:** For invoicing clients directly when I bypass freelance platforms.
 
 ## Honest limitation
 
-The trade-off is time versus speed. I spent my first three months earning less than one hundred dollars total before I had a month that cleared five hundred dollars. Online earning compounds slowly, and most people quit before the compounding starts. If you need cash next week, this is not the right path. If you can treat it like a skill you build over months, it becomes a repeatable system.
+The trade-off I have learned is that active income—freelancing and service work—scales linearly with your time. There are only so many hours in a day, and clients expect replies during their business hours. Passive streams like digital products take months to gain traction and often earn almost nothing at first. I balance both because relying on only one means either capping my income or waiting forever for it to arrive.
+
+If you want to start, pick one skill,
