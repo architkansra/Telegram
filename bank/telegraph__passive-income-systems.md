@@ -1,39 +1,36 @@
 # Passive income systems
 
-## Building Passive Income Streams  
+## Building a Sustainable Passive Income System
 
-I have built several passive income streams over the years, each with its own concrete setup and measurable results. Below is the step‑by‑step process I follow, the tools I use, and the realistic numbers I see.
+I have built a diversified passive income system that combines dividend stocks, a REIT, and a digital product. Here’s how I did it, step by step, using concrete tools and numbers.
 
-### 1. Dividend‑stock portfolio  
+### 1. Choose a brokerage with low fees and automatic dividend reinvestment  
+I opened an account with Vanguard because it offers fractional share purchasing and a built‑in DRIP (Dividend Reinvestment Plan). The platform charges a $0 commission on ETF trades and lets me set the DRIP with a single click.
 
-1. **Select a stable dividend payer** – I look for companies with a payout ratio below 60 % and a history of increasing dividends for at least ten consecutive years.  
-2. **Open a low‑fee brokerage account** – I use a platform that charges $0 per trade and offers automatic dividend reinvestment (DRIP).  
-3. **Invest a lump sum** – I allocate $15,000 across three stocks, aiming for an average dividend yield of 3.5 % annually.  
-4. **Set up a spreadsheet** – I track the number of shares, dividend per share, and total cash received each quarter. This spreadsheet automatically calculates the cash‑on‑cash return.  
-5. **Reinvest or withdraw** – I let the dividends compound for the first two years, then redirect the cash to a high‑yield savings account.
+### 2. Allocate capital to high‑yield assets  
+- **Dividend ETF:** I invested $5,000 in the Vanguard High Dividend Yield ETF (VYM). This fund holds a basket of large‑cap stocks that historically yield around 4 % annually.  
+- **REIT ETF:** I allocated $3,000 to the Vanguard Real Estate ETF (VNQ), which currently distributes about 4.5 % in dividends.  
 
-**Result:** At a 3.5 % yield, the portfolio generates roughly $525 in dividend cash each year, which grows as the companies raise their payouts.
+Both ETFs can be bought in fractional shares, so I could start with the amounts above without needing a large lump sum.
 
-### 2. Rental property  
+### 3. Enable automatic dividend reinvestment  
+In the Vanguard account settings I turned on DRIP for both ETFs. Every dividend payment is automatically used to purchase additional shares, compounding the return without any manual effort.
 
-1. **Identify a property with strong cash flow** – I target a median‑price home in a city with a 5 % cap rate.  
-2. **Secure financing** – I put 20 % down ($40,000) on a $200,000 property and obtain a 4.5 % mortgage.  
-3. **Purchase property‑management software** – I use Buildium to handle tenant communications, rent collection, and maintenance requests.  
-4. **Set rent at market‑aligned level** – The unit rents for $1,800 per month, delivering a gross monthly income of $21,600 annually.  
-5. **Calculate cash flow** – After mortgage, taxes, insurance, and management fees (10 % of rent), the net cash flow is about $1,200 per month, or a 6 % cash‑on‑cash return on the down‑payment.  
+### 4. Create a low‑maintenance digital product  
+I spent roughly 20 hours writing a 30‑page guide on “Simple Budgeting for Freelancers.” Using Canva, I designed a clean cover, then uploaded the manuscript to Amazon Kindle Direct Publishing (KDP). The guide is priced at $4.99, and after Amazon’s 30 % royalty, each sale nets about $3.50. In the first six months, the book generated roughly $150 in passive earnings.
 
-**Result:** The property produces roughly $14,400 in net cash each year, which covers the mortgage and leaves a surplus for reinvestment.
+### 5. Track performance in a simple spreadsheet  
+I maintain a Google Sheet that logs:  
+- Dividend amounts received (e.g., $210 from VYM in the last quarter).  
+- REIT distribution totals (e.g., $135 from VNQ).  
+- Kindle sales and net royalties.  
 
-### 3. Digital product (e‑book)  
+The sheet updates automatically via a Google Finance add‑on that pulls the latest dividend numbers, so I only need to review it once a month.
 
-1. **Choose a niche with evergreen demand** – I write a guide on “budget travel hacks” after researching keyword volume and competition.  
-2. **Create the e‑book** – I use Google Docs for drafting and Canva for cover design, then export to PDF.  
-3. **Publish on a platform** – I upload the file to Gumroad, setting the price at $9.99.  
-4. **Promote via a simple email list** – I collect leads through a free newsletter sign‑up on my website, using Mailchimp’s free tier.  
-5. **Track sales** – A Google Sheet records units sold, revenue, and conversion rate.  
-
-**Result:** Selling 500 copies yields $4,995 in revenue, with a net profit of about $3,500 after Gumroad’s 10 % fee and payment processing costs.
+### 6. Reinforce the system with a side‑hustle (optional)  
+If you have a skill you can package, consider creating a short video course on a platform like Udemy. I recorded a 2‑hour course on “Basic Excel for Data Entry,” listed it for $19.99, and after Udemy’s 50 % cut, each sale yields about $10. A modest launch has produced $80 so far, adding a small extra stream.
 
 ### Honest limitation / trade‑off  
+The primary trade‑off is the need for upfront capital to generate meaningful dividends. While the REIT and dividend ETFs provide steady cash flow, they also expose the portfolio to market volatility; a significant drop in share price can reduce both the principal and the yield. Additionally, the digital product requires an initial time investment before it starts earning, and its income can fluctuate with market demand.
 
-The primary trade‑off is **capital requirement versus active management**. Dividend stocks and digital products need less day‑to‑day effort but demand a sizable initial investment to generate meaningful cash flow. Rental properties can provide higher cash‑on‑cash returns, yet they require ongoing oversight, tenant relations, or the cost of a property manager, which can erode the passive nature of the income. Balancing these factors is essential to sustain a truly passive income system.
+By combining these three pillars — dividend‑paying ETFs, a REIT, and a simple digital product — I have created a system that continues to generate cash flow with minimal ongoing effort. The setup is replicable, the tools are widely available, and the only real constraint is the amount of capital you’re comfortable committing upfront.
