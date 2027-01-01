@@ -1,16 +1,13 @@
 # Automation tips
 
-# Automation That Actually Sticks
+# I Run My Online Earnings on Automation—Here’s My Setup
 
-After three years of over-engineering workflows, here's what survived the "I'll fix it later" graveyard:
+I used to manually send invoices, follow up with leads, and post updates across platforms. It took about six hours a week. Now it takes roughly forty minutes, and most of that is just checking that nothing broke.
 
-**Start with the boring stuff.** My first win was a 4-line Python script that renames invoice PDFs from `Invoice_20240315_ClientName.pdf` to `2024-03-15_ClientName_Invoice.pdf`. Saves me 3 minutes per file. Processes ~40/month. That's two hours back per quarter for code I wrote during a lunch break.
+**Lead capture runs on Tally, Make, and ConvertKit.** When someone submits my form, Make adds them to a specific ConvertKit sequence and tags them by source. I built a five-email welcome sequence that delivers automatically. About 18 percent of form submitters buy the low-ticket offer inside that sequence without me sending a single follow-up.
 
-**Tools that earned their keep:**
-- **Keyboard Maestro** (Mac) — triggers macros via typed strings. `;addr` expands to my mailing address. `;inv` opens my invoice template, fills today's date, puts cursor in the client field. 200+ expansions, maybe 50 uses/day.
-- **Zapier free tier** — moves form submissions to Notion, tags them by source. 100 tasks/month covers my lead intake. Paid tier kicks in at 750; I'm not there yet.
-- **cron + rsync** — nightly backup of `~/Documents/active-projects` to a Synology NAS. Zero maintenance since 2021.
+**Content distribution lives in Airtable with Zapier.** I write one long-form piece per week in Airtable. When I flip the status to "Publish," Zapier pushes platform-specific snippets to Bluesky, LinkedIn, and my newsletter. I keep separate columns for each platform so the same core idea fits each audience without manual rewriting.
 
-**The trap:** I once spent a weekend building a Notion-to-Notion sync because I wanted "bidirectional linking." Never used it. The manual copy-paste takes 15 seconds. Automation ROI math: if the task takes <30 seconds and happens <5×/week, script it only when you're bored.
+**Payment delivery uses Gumroad plus Zapier.** After a purchase, Zapier triggers the delivery email with the download link and adds the buyer to a separate "customers" list so they never hit the sales sequence again. That prevents the awkward moment where a paying customer gets a "buy now" pitch.
 
-**One limitation:** Keyboard Maestro breaks on macOS updates roughly once a year. Budget 30 minutes for fixes each October. Worth it, but not "set and forget."
+**The honest trade-off:** automation hides problems. If a form breaks or an API connection drops, I might not notice for a day or two because no one is manually clicking through the funnel. I check the logs once a week to catch silent failures before they cost sales.
