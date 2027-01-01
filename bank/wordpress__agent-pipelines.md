@@ -1,56 +1,56 @@
 # Agent pipelines
 
-# Building Agent Pipelines for Automated Online Earnings
+# How I Build Agent Pipelines for Automated Online Earnings
 
-I used to run one AI agent to write articles and publish them to WordPress. It worked until it didn't. The agent would pick a keyword, draft a post, and push it live. The problem was quality control: affiliate links went to dead products, headlines were generic, and the site picked up thin content flags. I rebuilt the workflow as a pipeline—four or five agents that pass work to each other like stations on an assembly line. Each agent does one job, and none of them publish without the previous agent signing off.
+I use agent pipelines to run the repetitive parts of my online income streams. A pipeline is a sequence of autonomous agents, each responsible for one narrow task, passing structured output to the next until a job is finished. Rather than asking one prompt to research, write, and send, I split the work into stages so each agent has a clear job and a verifiable output.
 
-## What an Agent Pipeline Looks Like
+## The pipeline I run for service outreach
 
-A pipeline chains specialized agents together instead of asking one model to handle everything. In my setup, the flow runs like this:
+I built a pipeline that finds local businesses, qualifies them, drafts personalized outreach, and logs the result. Here is how it is wired together.
 
-1. **Research agent** takes a keyword and pulls five source URLs.
-2. **Outline agent** turns those sources into an H2/H3 structure with a word count target.
-3. **Drafting agent** writes each section separately, following tone and length rules.
-4. **Editor agent** checks for broken affiliate placeholders, readability, and disclosure text.
-5. **Publisher agent** posts to WordPress through the REST API and assigns categories.
+**Tools in the stack**
+- n8n (self-hosted) for orchestration
+- OpenAI API (GPT-4o-mini for classification, GPT-4o for writing)
+- Google Sheets as the state database
+- Apify for web scraping
+- SendGrid for email delivery
 
-If the editor agent flags an issue, the draft loops back to the drafting agent. Nothing goes live without passing every station.
+**The five steps**
+1. **Scrape**: Apify pulls business names, websites, and review counts from a directory. Output lands in a Google Sheet with a status column set to "pending."
+2. **Qualify**: Agent A reads the business homepage and decides if the company is a fit. It returns JSON with `fit` (yes/no), `estimated_budget`, and `reason`. I set a temperature of 0.2 here because I want deterministic decisions, not creativity.
+3. **Personalize**: Agent B reads the "About" page and writes one specific first sentence referencing a real detail on the site. It outputs only that sentence.
+4. **Assemble**: Agent C combines the first sentence with a fixed offer template, checks for spam trigger words, and assigns a send hour based on the business timezone.
+5. **Send and log**: SendGrid delivers the email. n8n updates the row in Google Sheets to "sent" and records the message ID.
 
-## The Stack I Use
+**Numbers I track**
+- Volume: 300 prospects per week
+- API cost: roughly $8 per week in tokens
+- Qualification accuracy: about 85% on fit decisions; the remaining 15% go to a manual review tab
+- Reply rate: roughly 4% across cold sends
 
-I run this on a small VPS with Python. The core pieces are:
+## How to build your first pipeline
 
-- **n8n** for orchestrating the handoffs between agents
-- **OpenAI API** (GPT-4o-mini for drafting, GPT-3.5-turbo for simple classification)
-- **Serper.dev** for search results in the research step
-- **WordPress REST API** for publishing and updating posts
-- **JSON** for the payload that moves between agents
+**Step 1: Pick one repeatable income task**
+Choose something you already do manually at least once a week. Examples: finding affiliate partners, summarizing competitor pricing, turning blog posts into social threads, or qualifying inbound leads. The task must have a clear input and a clear output.
 
-A typical run costs me about $0.06 to $0.12 in API fees per article, depending on length. The whole pipeline finishes in roughly three to five minutes from keyword to published draft.
+**Step 2: Map the stages**
+Draw the workflow on paper before touching any tool. For example:
+- Input: raw URL
+- Stage 1: extract text
+- Stage 2: classify intent
+- Stage 3: generate response
+- Stage 4: store or send
 
-## Step-by-Step Build
+Each stage should be testable in isolation. If Agent B writes garbage, you should be able to see exactly what Agent A passed to it.
 
-### Step 1: Set the trigger
-I start with a Google Sheet that contains one column of target keywords. n8n watches that sheet and starts the pipeline when a new row appears. You can also trigger it from a product feed if you are running affiliate content around physical items.
+**Step 3: Set up state storage**
+Use Google Sheets, Airtable, or Supabase to track every run. Columns should include input, stage outputs, status, error message, and timestamp. Without state, you cannot debug why a pipeline stalled at step three.
 
-### Step 2: Build the research agent
-The research agent receives the keyword, queries Serper.dev, and returns the top five URLs with titles and snippets. I save those into a JSON object that gets passed to the next agent. I limit it to five sources so the context window stays tight and the cost stays low.
+**Step 4: Build agents with narrow prompts**
+Write system prompts that define one job, one output format, and one fallback behavior. Example for a qualification agent:
+- Job: decide if the website belongs to a local service business with under 50 employees
+- Output: valid JSON only, keys `fit`, `confidence`, `reason`
+- Fallback: if the site is unreachable, return `fit: "unknown"` and stop
 
-### Step 3: Build the outline agent
-The outline agent reads the research JSON and produces:
-- A headline under 60 characters
-- Five to seven H2 headings
-- A target word count (usually 1,200 to 1,800 words)
-- Notes on which sections need affiliate links
-
-I prompt it to avoid clickbait phrasing and to match the structure of the top-ranking pages it found in research.
-
-### Step 4: Build the drafting agent
-This is the most expensive step. I split the outline into sections and call the drafting agent once per section. It writes 200 to 300 words per call, inserts `[AFFILIATE_LINK]` placeholders where the editor will fill them later, and keeps a consistent voice. I found that asking for one full article in a single prompt produces repetitive, lower-quality output.
-
-### Step 5: Build the editor agent
-The editor agent receives the full draft and checks:
-- Affiliate disclosure appears within the first 150 words
-- No more than three affiliate links per 1,000 words
-- Readability at roughly an eighth-grade level
--
+**Step 5: Connect with orchestration**
+Use n8n or Make to watch your spreadsheet for new rows, pass data between API calls, and handle
