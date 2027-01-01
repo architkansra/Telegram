@@ -1,52 +1,51 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: My $0 Stack for Repetitive Work
+# Zero-Cost Automation: Running Pipelines Without Paying for Infrastructure
 
-I used to pay $29 a month for a workflow tool that sent me price alerts and copied rows between spreadsheets. I canceled it after building the same system on hardware I already owned, using only free tiers and open-source tools. Here is how I did it, step by step.
+I built my first zero-cost automation because I was tired of copying data between two spreadsheets every Monday morning. It took me forty minutes each week, and I kept forgetting to do it until Tuesday. I wrote a script, hooked it to a free scheduler, and now it runs while I sleep. I have not paid for automation infrastructure in years.
 
-## The stack I actually run
+Here is how I approach it, the specific stack I use, and the one trade-off you have to accept.
 
-I run everything on a repurposed laptop with Ubuntu and Docker installed. The core pieces are:
+## The mindset: pay with time, not money
 
-- **n8n** (self-hosted via Docker) for visual workflow building
-- **GitHub Actions** for scheduled triggers on the free tier
-- **Google Apps Script** for reading and writing to Google Sheets
-- **Telegram Bot API** for instant notifications
+Paid automation tools sell convenience. They give you polished dashboards, pre-built connectors, and customer support. Zero-cost automation means you provide the glue code, the error handling, and the maintenance. The software is free; your time is the currency.
 
-None of these required a credit card. The only recurring cost is electricity, which I was already paying for the laptop.
+I only automate tasks that meet three conditions:
+- The task repeats on a predictable schedule or trigger.
+- The task is rules-based, not judgment-based.
+- A failure will not cost me money or data if I do not notice it for twenty-four hours.
 
-## Workflow one: price monitoring
+If a process fails those tests, I do not automate it yet.
 
-I track three product pages and get alerted when any price drops below $45.
+## My zero-cost stack
 
-1. A GitHub Action runs on a schedule and fetches the HTML of each page.
-2. A small Python script inside the action parses the price element and compares it to my threshold.
-3. If the price is lower, the action sends an HTTP request to my self-hosted n8n instance.
-4. n8n formats the message and forwards it to my Telegram bot.
-5. The same action appends a row to a Google Sheet via Apps Script so I have a history.
+I use three layers that cost nothing to run:
 
-The free GitHub Actions tier provides 2,000 minutes per month. This workflow uses roughly 12 minutes per month across all three checks.
+**1. GitHub Actions**  
+For anything tied to code or a repository, I use GitHub Actions. It runs workflows on virtual machines provided by GitHub. Public repositories get unlimited free minutes; private repositories get a monthly allotment that is enough for personal scripts. I use it for tasks like checking whether a website is still online, pulling an API response into a CSV, or triggering a notification when a dependency updates.
 
-## Workflow two: form intake to task list
+**2. n8n self-hosted**  
+For visual workflows with multiple steps, I run n8n in a Docker container on hardware I already own. n8n is fair-code licensed, so self-hosting it is free. I connect it to services that offer free tiers or webhooks, and I let it handle the branching logic: if condition A, send email; if condition B, write to a spreadsheet.
 
-When someone fills out a Google Form, I want the entry in n8n without paying for a middleware connector.
+**3. Cron on existing hardware**  
+For simple, single-command tasks, I use the cron daemon on a machine that is already running. A Raspberry Pi, an old laptop, or a virtual private server I pay for anyway can execute a bash script at any interval I choose. There is no additional cost because the hardware is already amortized.
 
-1. The Google Form writes responses to a linked Google Sheet.
-2. Google Apps Script watches the sheet for new rows.
-3. On a new row, Apps Script sends a JSON payload to a webhook in n8n.
-4. n8n creates a task in my self-hosted task board and sends me a Telegram summary.
+## A concrete example: archiving starred repositories
 
-Setup took one afternoon. The Apps Script editor is free, and the webhook endpoint costs nothing because it lives on my existing n8n instance.
+I wanted a list of every GitHub repository I star, saved to a Google Sheet so I could review them later. Doing it manually meant opening GitHub, copying the URL, opening the sheet, and pasting. I automated it in four steps.
 
-## Specific numbers from my setup
+**Step 1: Get a personal access token**  
+I generated a GitHub personal access token with `public_repo` scope. This token lets a script read my starred repositories without me entering a password.
 
-- Docker container for n8n: ~300 MB RAM idle
-- Time to create a Telegram bot and get an API token: under five minutes
-- Number of workflows currently running: 4
-- Monthly cost: $0
+**Step 2: Write the Python script**  
+The script uses the GitHub REST API to list starred repositories, then appends new entries to a Google Sheet via the Google Sheets API. It compares the repository ID against what is already in the sheet so it does not create duplicates. The script is about sixty lines long.
 
-## The honest limitation
+**Step 3: Store secrets safely**  
+I put the GitHub token and Google credentials in GitHub Secrets, never in the code itself. The workflow pulls them in as environment variables at runtime.
 
-Running n8n on my own hardware means I am the operations team. If the laptop loses power, the Docker container stops, and webhooks fail until I restart it. There is no support ticket to open and no uptime guarantee. I trade money for time and for the responsibility of keeping the machine awake.
+**Step 4: Schedule the workflow**  
+I created a GitHub Actions workflow file that runs the script once per day. The YAML file is roughly twenty lines. It checks out the repository, sets up Python, installs dependencies, and executes the script.
 
-If you want automation without a monthly bill, start with one repetitive task, pick one free tool, and build the connection yourself. The logic is the same whether you pay for it or not; only the infrastructure changes.
+The whole thing runs on GitHub's infrastructure. I do not own a server for this, and I do not pay a monthly subscription.
+
+##
