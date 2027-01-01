@@ -1,70 +1,41 @@
 # Content automation
 
-# How I Automate WordPress Content for Niche Sites
+# How I Automate Content Publishing Without Losing Quality
 
-I run several niche WordPress sites that earn through affiliate links and display ads. I used to write every post by hand, which meant spending most of my week in the editor instead of growing the sites. I built a content automation pipeline that handles topic queuing, first-draft generation, formatting, and publishing. I still review every piece before it goes live, but the system handles the bulk of the production work.
+I run three niche sites and used to publish everything by hand. That stopped working when I hit twenty articles per week across the network. I built a content automation system that handles drafting, formatting, and distribution, but I still edit every piece before it goes live.
 
 Here is the exact setup I use.
 
-## 1. The Topic Queue
+## The workflow
 
-I keep a master list in Airtable. Each row has these fields:
+**1. Idea capture in Airtable**
+I keep one base per site. Each record has these fields: topic, primary keyword, target word count, status, draft, final, and publish date. When I add a new idea, I set the status to "queued." I aim for six hundred to eight hundred words per article.
 
-- Target keyword
-- Primary affiliate product or offer
-- Target word count
-- Status (Queued, Drafting, Review, Published)
-- Publish date
+**2. Automated drafting**
+A Make scenario watches the Airtable base. When a record moves to "queued," the scenario sends the topic and keyword to an LLM API with a strict prompt: write an outline, then expand each section into markdown, include H2 and H3 headers, and end with a summary. The API returns the draft, which the scenario writes back into the Airtable "draft" field. API cost runs about two cents per article at current token rates.
 
-When I find a keyword with low competition and a product that pays a recurring commission, I add it to the queue with a status of Queued. I never start a draft without a keyword and a monetization path attached.
+**3. Manual review**
+I never auto-publish. I open the draft, read it aloud, fix awkward transitions, replace generic examples with specific ones, and verify any factual claims. This takes fifteen to twenty minutes per piece. If the draft is unusable, I reject it and write from scratch, which happens about one time in ten.
 
-## 2. Outline Generation
+**4. WordPress deployment**
+Once I change the status to "ready," a second Make scenario pushes the content to WordPress via the REST API. It creates the post, assigns the category, sets the featured image from a predefined Unsplash source URL, and applies the publish date stored in Airtable. The scenario also adds the primary keyword to the Yoast SEO focus keyphrase field through a custom meta update.
 
-Before I generate a full article, I create an outline. I send the target keyword to a large language model via API with this instruction:
+**5. Repurposing**
+The same record triggers a Zapier workflow that sends the headline and excerpt to my newsletter platform, and a separate Make scenario pulls the first three hundred characters plus a link for social posting. I write unique social captions manually; I do not automate those.
 
-"Create a detailed blog outline for the keyword [KEYWORD]. Include an H1 title, an introduction hook, six to eight H2 sections, and a conclusion. For each H2, list two to three bullet points of what the section should cover. Output in Markdown."
+## Tools and stack
 
-I copy the outline into the Airtable record and change the status to Drafting. This step takes about three minutes per article.
+- Airtable: content database and editorial calendar
+- Make: automation glue between apps
+- WordPress REST API: publishing endpoint
+- OpenAI API or Anthropic API: text generation, depending on which model performs better for the niche
+- Unsplash: featured image source
+- Zapier: newsletter integration
 
-## 3. First Draft Production
+Total monthly spend for the automation layer sits between forty and seventy dollars, mostly API usage and Make operations.
 
-Once the outline is approved, I run a second API call. I paste the full outline into the prompt and ask for a complete article. Key settings I use:
+## The honest limitation
 
-- Temperature: 0.7
-- Maximum tokens: 4,000
-- Format: Markdown
-- Word count target: 1,200 to 1,800 words
+Automation speeds up production, but it does not remove the need for editorial judgment. The biggest trade-off is time: I save roughly ninety percent of the copy-paste and formatting work, yet I still spend about half my total production hours on editing and fact-checking. If I skip that step to publish faster, the content reads like generic filler, and search traffic drops within weeks. The system works because it handles the mechanical parts while I keep the voice and accuracy under my control.
 
-I instruct the model to:
-
-- Write in a practical, first-person voice
-- Include one concrete example or step-by-step list per major section
-- Avoid generic introductions like "In today's digital world"
-- End with a summary and a natural call to action related to the affiliate product
-
-The API returns a Markdown file. Total token cost is usually under $0.50 per article.
-
-## 4. Formatting and Internal Links
-
-I paste the Markdown into a local editor and do three things:
-
-1. Add H2 and H3 tags where missing.
-2. Insert two to three internal links to older posts on the same site.
-3. Add image placeholders with descriptive alt text. I source images from Unsplash or generate them in Canva, then upload manually to the WordPress media library.
-
-I do not publish raw AI output. The draft always needs a human pass for fact-checking, tone, and link placement.
-
-## 5. Publishing to WordPress
-
-I use Make.com to move content from Airtable to WordPress. The scenario runs like this:
-
-- Trigger: Airtable record status changes to "Review"
-- Action 1: Convert Markdown to HTML
-- Action 2: Create a WordPress post via the REST API with status set to Draft
-- Action 3: Send me a Slack notification with the post preview link
-
-I log into WordPress, review the draft, set the category and tags, upload the featured image, and click Publish. The entire handoff from Airtable to live site takes under ten minutes once I am in the editor.
-
-## 6. Distribution
-
-After publishing, I use a separate automation to share the post. Make.com watches for new WordPress posts in the Publish category and sends the title and link to my social media accounts. I write the social captions manually in advance and store them in a Google Sheet, so
+If you are publishing more than ten pieces a week and find yourself spending more time formatting than writing, this stack is worth replicating. Start with one site, one Airtable base, and one Make scenario. Add complexity only after the first ten posts publish cleanly.
