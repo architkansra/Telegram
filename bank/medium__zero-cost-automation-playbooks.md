@@ -2,61 +2,65 @@
 
 # Zero-Cost Automation Playbooks
 
-I used to copy-paste form submissions into a spreadsheet every Monday morning. It took forty-five minutes, and I always missed at least one entry. When I finally automated it, the setup cost me zero dollars and about twenty minutes. That playbook is still running without touching my credit card.
+I run my side projects on a $0 automation stack. Not a trial. Not a freemium teaser that expires after fourteen days. Zero dollars per month. The catch is that you trade money for time and setup, but once the playbooks are running, they execute without a monthly bill.
 
-The idea is simple: connect tools you already have using free tiers, open-source software, or built-in scripting. You do not need a developer, a monthly subscription, or a stack of paid integrations. You need a repeatable task, a free trigger, and a destination.
+Here are the specific free tools, exact limits, and step-by-step playbooks I use.
 
-Here are three playbooks I use.
+## The free tier map
 
-## Playbook 1: Form to Sheet to Slack
+Before building anything, know the hard ceilings. These numbers change occasionally, but the relative limits have stayed stable for years.
 
-This is the one that started it all. A website visitor fills out a contact form. The entry lands in a Google Sheet. A message pings me in Slack. No manual copying.
+| Tool | Free tier limit | Best for |
+|------|----------------|----------|
+| n8n (self-hosted) | Unlimited workflows | Complex multi-step logic |
+| Make.com | 1,000 operations/month | Simple app-to-app connections |
+| Zapier | 100 tasks/month | One or two-step zaps |
+| Google Apps Script | 100 triggers/day, 6 minutes execution per trigger | Spreadsheet and Gmail automation |
+| GitHub Actions | 2,000 minutes/month | Scheduled scripts and repo maintenance |
+| IFTTT | 2–3 active applets | Single device or service triggers |
 
-**Tools:** Google Forms, Google Sheets, Google Apps Script, Slack (free workspace).
+I host n8n on an Oracle Cloud Always Free ARM instance. It costs nothing as long as I stay within the compute and storage allowance. If you do not want to manage a server, Google Apps Script runs entirely in the browser and requires zero infrastructure.
 
-**Steps:**
-1. Create a Google Form and link it to a new Google Sheet.
-2. In the Sheet, click Extensions > Apps Script.
-3. Paste a trigger script that watches for new form responses. About thirty lines of JavaScript is enough.
-4. Set the script to run on form submit. It appends the timestamp, name, email, and message to the next empty row.
-5. Add a Slack webhook URL to the script so it posts a message to a private channel every time a row is added.
+## Playbook one: Form submissions to personalized email
 
-**Time saved:** Five hours per month.  
-**Cost:** Zero.
+This is the first automation I built because it replaces a paid email responder.
 
-## Playbook 2: RSS to Email Digest
-
-I follow a handful of industry blogs and newsletters. Checking them individually was a time sink. Now I get one weekly digest.
-
-**Tools:** Free RSS reader with webhook output, Make.com (free tier), Gmail.
+**Tools:** Google Forms, Google Sheets, Google Apps Script. Cost: $0.
 
 **Steps:**
-1. Add your source feeds to the RSS reader.
-2. Connect the reader to Make.com using the free module.
-3. Set a filter: only items published in the last seven days.
-4. Aggregate the titles and links into an HTML table.
-5. Use the Gmail module to send the table to yourself every Monday at 8:00 AM.
 
-**Time saved:** Roughly one hour per week.  
-**Cost:** Zero, provided you stay within the free operation limit.
+1. Create a Google Form with fields for name, email, and message.
+2. Link the form to a Google Sheet so responses land in a tab called "Form Responses 1."
+3. Open the sheet, click Extensions > Apps Script, and paste a trigger script that watches for new rows.
+4. The script reads the newest row, pulls the name and email, and sends a Gmail message from your account.
+5. Add an installable trigger: Resources > Current project's triggers > Add trigger. Set it to run on form submit.
 
-## Playbook 3: Invoice Follow-Up
+**Concrete result:** Every time someone submits the form, they receive an email within seconds. I use this for lead magnets and workshop signups. The sheet becomes the database; the email becomes the delivery mechanism.
 
-Unpaid invoices used to slip through the cracks. I built a sheet that tracks due dates and sends gentle reminders automatically.
+**Honest limitation:** Google Apps Script quotas reset daily. If you expect more than a hundred form submissions per day, this playbook will throttle or fail until the quota resets.
 
-**Tools:** Google Sheets, Google Apps Script, Gmail.
+## Playbook two: RSS feed to email digest
+
+I monitor several niche blogs and newsletters without visiting each site.
+
+**Tools:** Google Apps Script, Gmail. Cost: $0.
 
 **Steps:**
-1. Maintain a sheet with columns: Client, Invoice Number, Amount, Due Date, Status, Last Reminder.
-2. Write a script that scans the Due Date column.
-3. If a date is within three days and Status is not "Paid," the script drafts an email from your Gmail account.
-4. The script updates Last Reminder so the client does not get spammed daily.
-5. Run the script daily via a time-driven trigger.
 
-**Honest limitation:** Free automation breaks when an API changes or a free tier tightens its limits. You become the support team. When Google updated its Apps Script quota, my invoice script stopped running until I rewrote the trigger logic. There is no customer service ticket to file. You trade money for your own debugging time.
+1. Write an Apps Script function that uses `UrlFetchApp.fetch()` to grab an RSS feed URL.
+2. Parse the XML with `XmlService` to extract item titles, links, and publication dates.
+3. Filter for items newer than the last run timestamp stored in a sheet cell or script property.
+4. Compose an HTML email in GmailApp and send it to yourself.
+5. Set a time-driven trigger to run every six hours.
 
-## How to Start Without Spending a Dollar
+**Concrete result:** I receive one morning email containing new posts from five sources. I scan the headlines and click through only what matters. It replaces five paid feed-reader subscriptions.
 
-Pick one task you do at least once a week. Write down exactly where the data starts and where it needs to end. Look for a free connector between those two points. If none exists, check whether the destination has a scripting engine—most spreadsheets and email clients do.
+## Playbook three: Scheduled database backup to GitHub
 
-Set it up, run it once manually, then let it run. Check the logs after the first week. If it survives seven days without intervention, it
+For small projects with a database, I automate nightly dumps and push them to a private repository.
+
+**Tools:** GitHub Actions, a small shell script, Git. Cost: $0 (within the 2,000 free minutes).
+
+**Steps:**
+
+1. Create
