@@ -1,39 +1,41 @@
 # Passive income systems
 
-# My Three Passive Income Systems: Setup, Numbers, and the Trade-Off
+# How I Built Three Passive Income Streams (And What Actually Broke)
 
-The first time I woke up to a sale notification I didn’t trigger, I made $47. I didn’t know the customer. I hadn’t sent an invoice. The system handled the payment, delivered the file, and added the buyer to my email list while I was unconscious. That moment taught me the difference between active work and a system: one requires my attention, the other runs on its own schedule.
+I started chasing passive income because I was tired of trading hours for dollars. The first thing I learned is that "passive" usually means heavy upfront work followed by maintenance. I run three systems: a niche content site with display advertising, a dividend stock portfolio, and a small library of downloadable templates sold through a checkout page.
 
-I run three systems now. None of them require me to log in daily, but none of them were hands-off from day one.
+## 1. The Content Site
 
-## System 1: Digital product storefront
+I picked a narrow niche—home office equipment for remote workers—and published articles answering specific questions people type into search engines. I used WordPress on shared hosting, a free theme, and Google Search Console to find what people were actually asking.
 
-I sell a single PDF guide priced at $29. I built it over two weekends using a shared Google Doc, exported it as a PDF, and uploaded it to Gumroad. Gumroad handles checkout, tax collection, and file delivery. I connect it to Stripe for payouts, which hit my bank account every Friday.
+My process was simple:
 
-For traffic, I wrote one long-form article targeting a specific search phrase—something like “how to track freelance expenses without software”—and published it on a simple WordPress site. Hosting costs $4 per month. I added a link to the product inside the article and a pop-up offering a free budget spreadsheet in exchange for an email address.
+1. Find keywords with search volume but few strong competitors.
+2. Write one article per week, targeting a single question.
+3. Join an ad network once traffic passes their threshold.
+4. Update the top five articles every six months so they keep ranking.
 
-Here are the approximate numbers from a typical month:
-- 600 visitors to the article
-- 4% join the email list (24 subscribers)
-- 2% of list members buy the $29 guide (roughly 1 sale per month from email, plus occasional direct sales from the article)
-- Total: around $100–$150 per month from this one product
+I spent about $120 per year on hosting and a domain. I wrote 40 articles across three months. It took roughly eight months before the site earned $100 in a single month. Now it generates between $300 and $500 per month, and I spend about one hour per week on it.
 
-The email automation is a five-message sequence delivered over seven days through MailerLite (free tier up to 1,000 subscribers). It delivers the free spreadsheet, shares a quick case study, addresses two common objections, and links to the paid guide. Once written, it runs indefinitely.
+## 2. Dividend Stocks
 
-## System 2: Software affiliate library
+I opened a brokerage account and set up an automatic transfer of $500 per month. I buy shares of companies with long histories of raising dividends, plus a broad index fund for diversification. Dividends are automatically reinvested until I decide to take them as cash.
 
-I maintain a small site that compares three tools in one narrow niche—say, invoicing apps for solo consultants. Each review contains an affiliate link. When someone clicks and subscribes, I earn a recurring commission. One program pays 20% monthly for as long as the customer stays subscribed. Another pays a one-time $50 bounty.
+This system requires almost no decisions after the initial setup. The trade-off is that it is slow. It took nearly two years of contributions before the quarterly dividend payments covered a single monthly utility bill. It is reliable, but it will not replace a salary quickly.
+
+## 3. Digital Templates
+
+I built a handful of spreadsheet templates for freelancers—project trackers, invoice logs, and tax estimators. I host them on Gumroad and drive traffic through a simple email capture page.
 
 Setup steps:
-1. Bought a domain ($12 per year) and installed WordPress on shared hosting ($4 per month).
-2. Wrote three review articles and one “best of” comparison page. Total writing time: about eight hours.
-3. Signed up for two affiliate programs. Approval took roughly one week each.
-4. Added a comparison table with affiliate links using a free table plugin.
 
-Traffic comes from search engine results. I do not run ads. A typical article brings in 300 to 800 visitors per month. At a 3% click-through rate to affiliate links and a 5% conversion rate, that generates roughly 1 to 2 new sign-ups per article per month. With recurring commissions, the income compounds: a customer who signs up this month pays me again next month, and the month after, without any additional work from me.
+1. Create the template in Google Sheets or Excel.
+2. Record a five-minute Loom video showing how to use it.
+3. Upload the file to Gumroad and write a plain-language sales page.
+4. Connect an email sequence that delivers the template after purchase.
 
-Current monthly earnings from this library range between $200 and $600, depending on churn. The variance is honest: some months a few customers cancel, and the number dips.
+Each template sells for $12 to $19. I have three products in the library. Combined, they bring in roughly $400 to $700 per month. The only ongoing work is answering occasional customer emails and updating the sheets when tax rules change.
 
-## System 3: Automated content archive
+## The Honest Limitation
 
-I wrote 12 short email courses, each five lessons long, delivered automatically after someone subscribes. The courses sit behind a paywall: $19 for access to the full archive. I used ConvertKit to build the automation. When someone pays, they are tagged and entered into a sequence that d
+None of these systems are truly hands-off. The content site needs article updates. The dividend portfolio needs occasional rebalancing. The templates need customer support. The biggest trade-off is time: I spent roughly 200 hours building these assets before they produced meaningful cash flow. Passive income is better described as "upfront work for later leverage," not "money for nothing."
