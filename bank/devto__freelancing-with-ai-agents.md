@@ -1,51 +1,50 @@
 # Freelancing with AI agents
 
-# How I Freelance Using AI Agents
+# Freelancing With AI Agents: My Actual Workflow
 
-I started outsourcing parts of my freelance work to AI agents after I missed a deadline because I spent six hours formatting a client spreadsheet. That was the moment I realized I was selling my time on tasks that didn’t require my judgment, only my patience.
+I started using AI agents for freelance work after I missed a deadline on a content project. I was juggling three clients and spending too much time on research and first drafts. Now I use agents to handle the repetitive parts of client delivery while I focus on strategy and quality control.
 
-An AI agent, in my setup, is different from a chatbot. A chatbot answers questions. An agent takes a goal, breaks it into steps, and uses tools—email, a database, a code interpreter, a browser—to complete pieces of the work without me clicking every button. I still steer it, but I no longer do the manual labor between decisions.
+## What I delegate to agents
 
-Here is the system I use, the tools I rely on, and the trade-off I accept.
+I do not let agents talk to clients or submit final work without review. I use them for:
 
-## The workflow I run for clients
+- **Research**: Summarizing competitor websites, pulling pricing pages, and extracting themes from customer reviews.
+- **Drafting**: Writing email sequences, social media captions, and blog outlines based on client brand guidelines.
+- **Data cleanup**: Formatting lead lists, standardizing CSV files, and tagging support tickets.
+- **Code scaffolding**: Generating boilerplate for API integrations and writing basic unit tests.
 
-I divide my freelance work into three buckets: prospecting, delivery, and reporting. Agents handle the repetitive middle layers of each.
+My stack is split between coded and no-code pieces. For custom workflows, I use Python with LangChain or CrewAI for orchestration and a vector database to store client context. For simpler tasks, I connect Make.com to OpenAI's API. I keep a separate knowledge base per client so agents do not mix up brand voices or confidential details.
 
-### 1. Prospecting and outreach
-I used to spend Monday mornings copying LinkedIn profiles into a spreadsheet and writing individual emails. Now I run an agent that:
+## My step-by-step workflow
 
-- Reads a list of target domains I paste into a Google Sheet.
-- Scrapes the public contact page and the company’s about page.
-- Writes a three-sentence outreach email referencing a specific detail from the site.
-- Drafts the email in my draft folder but does not send it.
+**Step 1: Client intake.**  
+I send every new client a short form asking for brand guidelines, target audience, and three examples of work they like. I save their answers and files in a dedicated folder.
 
-I review each draft, change one or two sentences, and send. The agent saves me roughly four hours per week. I built this with n8n for orchestration, an LLM API for writing, and a simple headless browser for scraping. I pay about $30 per month in API costs for this workflow.
+**Step 2: Context loading.**  
+Before starting a project, I upload the client's style guide and past work examples into that client's knowledge base. This takes about ten minutes.
 
-### 2. Project delivery
-This is where I bill for outcomes, not hours. A client hired me to clean and categorize 2,000 rows of messy vendor data. Doing it by hand would have taken two days. Instead, I:
+**Step 3: Agent research and brief.**  
+I run an agent that reads the intake form, researches three competitors, and writes a project brief. I review the brief in ten minutes and adjust priorities.
 
-- Exported the data to CSV.
-- Wrapped the file in a Python script that sends batches to an LLM with strict formatting rules.
-- Used the LLM to normalize names, fix capitalization, and tag each row with a category.
-- Imported the cleaned file back into the client’s CRM.
+**Step 4: First-draft generation.**  
+Once the brief is approved, I trigger a second agent to produce draft assets. For a blog project, this means an outline, section drafts, and suggested meta descriptions. For a lead list, it means cleaned rows with contact roles and company size.
 
-I charged $1,200 for the project. The agent execution took twenty minutes. My actual work was writing the prompts, validating a sample of 50 rows, and fixing edge cases the agent flagged as uncertain. I delivered in four hours total.
+**Step 5: Human edit and delivery.**  
+I rewrite anything that sounds generic, add specific examples from my own experience, and deliver the final file. I never send agent output directly to a client.
 
-For coding freelance work, I use agents to generate boilerplate and write unit tests. I never let an agent push to production. It writes the code; I review it, run the tests, and deploy.
+## The numbers behind it
 
-### 3. Client reporting
-After a project ends, clients usually want a summary of what was done and what to maintain next. I feed the project notes, commit history, and deliverables into an agent that produces a one-page handoff document. I edit it for tone and send it as a PDF. This takes ten minutes instead of two hours.
+- Research time dropped from four hours to roughly twenty-five minutes per project.
+- I run five to seven agent workflows per week across active clients.
+- API and tool costs average between forty and eighty dollars per month, depending on volume.
+- I currently take on two additional clients per quarter because the administrative load is lower.
 
-## The stack I actually use
+## One honest limitation
 
-- **Orchestration:** n8n or Make, depending on whether I need self-hosting or cloud convenience.
-- **LLM reasoning:** A self-hosted model via Ollama for sensitive client data, plus a commercial API for general drafting.
-- **Memory/context:** Pinecone or a local vector database so the agent remembers client preferences across projects.
-- **Storage:** Google Sheets for input/output, Notion for the final client handoff.
+Agents are confident about things they do not know. I have received drafts that cited product features a client does not offer or quoted statistics that do not exist. Because of that, I treat every agent output as a first draft that requires full fact-checking. The time I save on generation is partly spent on verification, and for one-off micro-projects, setting up an agent workflow is not worth the effort.
 
-I do not recommend buying an expensive “agent platform” if you are just starting. I started with a single n8n workflow and one API key. Expand only when a task repeats at least three times.
+## What I tell clients
 
-## How I talk to clients about it
+I do not hide that I use automation, but I do not lead with it either. If a client asks how I work quickly, I explain that I use internal tools to speed up research and drafting, while I personally handle strategy, editing, and final quality control. Most clients care about the result and the deadline, not the specific toolchain.
 
-I disclose that I use automation. I
+If you are freelancing, start with one repeatable task—like drafting a weekly newsletter or cleaning a prospect list—and build an agent around that single task. Expand only after you have verified the output a few times.
