@@ -1,29 +1,43 @@
 # Online earning basics
 
-# The Basics of Earning Online: What Worked for Me
+# How I Earn Money Online: The Basics That Actually Work
 
-I started earning online with a laptop, a PayPal account, and about ten hours a week I could spare after my day job. The first thing I learned is that most "make money fast" guides skip the boring part: you need a skill someone will pay for, and you need to prove you can deliver it before the money arrives.
+I made my first $47 online writing a 600-word product review for a small niche site. It took me four hours, which worked out to less than minimum wage, but it proved the model worked. Since then, I have built a small freelance operation that consistently brings in between $800 and $2,000 per month, depending on how much capacity I have. Here is the exact setup I use, step by step.
 
-I began with freelance writing. I made profiles on two platforms, uploaded three samples I had written for free, and set my rate at $20 per 500 words. My first client paid me $30 for a short blog post. It took me four hours to write, which worked out to $7.50 an hour. That felt low, but it gave me a review and a portfolio piece. My second client paid $50 for a similar piece that took two hours because I had already done the research.
+## The platforms I rely on
 
-From there, I added a second income stream using user testing sites. I signed up for three platforms that pay visitors to record their screens while navigating websites. Each test pays between $4 and $12 and takes fifteen to twenty minutes. I average about $60 a month from this alone, usually by completing two or three tests per week.
+I do not depend on a single website. If one platform changes its rules or suspends an account, I need another place to bill clients. I use three main channels:
 
-Here is the exact setup I use and still recommend:
+- **Upwork**: For longer-term writing and editing clients. I keep my profile narrow—blog posts, case studies, and email newsletters for B2B software companies. Upwork takes a 10 percent fee on earnings.
+- **Fiverr**: For fixed-price micro-projects. I list specific deliverables such as "800-word SEO article" or "5-email welcome sequence" at set prices ranging from $45 to $120.
+- **Direct clients**: Found through LinkedIn and personal referrals. These pay the most because there is no platform commission. I invoice through Stripe or PayPal and require a 50 percent deposit before starting work.
 
-- **Computer:** Any laptop that runs a current web browser and word processor.
-- **Internet:** A stable connection; I lost one test mid-recording because my Wi-Fi dropped, and I was not paid.
-- **Payments:** A PayPal account linked to a bank account. Most platforms pay through PayPal, and some offer direct deposit once you hit a threshold, often $10 or $20.
-- **Samples:** Three to five pieces of work relevant to what you want to sell. If you have no clients yet, create spec pieces—write an article, design a mockup, or record a test video—and label them as samples.
-- **Tracking:** A simple spreadsheet with columns for date, platform, task, hours, and payout. I review it every Sunday to see which stream is actually worth my time.
+I also maintain a simple one-page portfolio on Carrd. It costs $19 per year and links to three published samples. Clients hire based on samples, not resumes.
 
-My process for landing the first paying client looks like this:
+## My daily workflow
 
-1. Choose one skill you can do competently (writing, data entry, virtual assistance, basic graphic design, transcription).
-2. Create three samples that demonstrate that skill.
-3. Set up profiles on two general freelance platforms and one niche platform related to your skill.
-4. Apply to five small jobs per day. I target jobs under $50 at first because competition is lower and clients take a chance on new sellers.
-5. Deliver early and ask for a review. One good review makes the next application easier.
+I treat this like a service business, not a lottery ticket. My routine looks like this:
 
-The honest limitation is that online earning is inconsistent at the start. Some weeks I make $200; other weeks I make $12. Platforms also take a cut—often 10 to 20 percent of each payment—and you are responsible for your own taxes. It is not a steady paycheck until you build repeat clients, which can take months of unpaid applications and low-rate work.
+1. **Morning prospecting**: I send five personalized proposals or outreach messages before noon. Each one references a specific detail about the client’s website or product.
+2. **Production block**: From 1 p.m. to 4 p.m., I write or edit with notifications off. I track time in Toggl so I know exactly how long each project takes.
+3. **Admin and invoicing**: Fridays are for sending invoices, following up on unpaid bills, and updating my rates.
 
-If I were starting over, I would pick one platform, master its application process, and ignore every other opportunity until I had three paid reviews. Splitting my attention across five sites slowed me down. Once one stream is reliable, adding a second—like user testing or selling digital templates—makes sense. Until then, consistency beats variety.
+My standard rate is $40 per hour for writing and $60 per hour for editing. On fixed-price projects, I calculate the price by estimating hours and multiplying by my rate, then adding a 20 percent buffer for revisions.
+
+## The numbers that matter
+
+In a typical month, I aim for:
+
+- **10 to 15 billable hours** per week
+- **Two to three active clients** at any time
+- **One new client** every six weeks to replace churn
+
+I keep a spreadsheet with columns for client, project, rate, hours, date invoiced, and date paid. If a client pays late more than once, I stop taking their work.
+
+## The honest limitation
+
+The trade-off is that I carry all the risk. There is no paid sick leave, no employer-sponsored health insurance, and no guaranteed paycheck. If I do not work for two weeks because of illness or a slow period, I earn nothing for those two weeks. I manage this by keeping three months of essential expenses in a separate savings account, but the instability never fully goes away.
+
+## Getting started without overcomplicating it
+
+If you are starting from zero, pick one skill you can sell—writing, graphic design, virtual assistance, or programming—and create three samples even if you have to do them for free. Set up profiles on two platforms, not ten. Charge less than you want at first to collect reviews, then raise your rates once you have proof of results. Consistency matters more than perfection.
