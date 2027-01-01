@@ -82,11 +82,11 @@
   "last_commit": "16c9e2853ba6221a979bf95c865d9f5bbca5fb91",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "I Turned 102 DEV Posts Into an Interactive Chinese Handscroll. The Last Page Is Yours. [devchallenge]",
+    "topic": "6 New Year's Resolutions for a Developer Who Can't Slow Down [devchallenge]",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "bluesky",
     "used_by": [
-      "wordpress"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -200,7 +200,8 @@
     "hakeem-jeffries-calls-for-pause-of-advanced-ai-models-financ": 1798832179.0938814,
     "trump-hesitates-to-sign-ai-chip-export-bill-we-ll-see-mashab": 1798832366.581828,
     "new-ott-releases-movies": 1798832594.3318608,
-    "i-turned-102-dev-posts-into-an-interactive-chinese-handscrol": 1798832835.0438902
+    "i-turned-102-dev-posts-into-an-interactive-chinese-handscrol": 1798832835.0438902,
+    "6-new-year-s-resolutions-for-a-developer-who-can-t-slow-down": 1798833023.4506922
   },
   "warmup": {
     "last_run": "2027-01-01 18:55",
