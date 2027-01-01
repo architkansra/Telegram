@@ -1,44 +1,55 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design T-Shirts That Sell
+# How I Design AI Agent T-Shirts That Actually Sell on Pinterest
 
-I run a small print-on-demand shop, and for a long time I was the bottleneck. I spent hours sketching concepts, removing backgrounds, and resizing files for every new listing. I built an AI agent crew to take over the repetitive design work so I can focus on choosing niches and checking quality.
+I've been selling print-on-demand tees since 2019. The AI agent niche exploded in my shop last year—here's the exact workflow I use to go from concept to a pin that converts.
 
-Here is the exact workflow I use, the tools I rely on, and the one trade-off you should know about before you start.
+## The Research Phase (30 Minutes Max)
 
-## The agent stack I use
+I don't guess. I open Pinterest and search "AI agent humor," "coding agent memes," "autonomous agent fails." I save 20-30 pins to a private board. Patterns emerge fast: developers love jokes about agents getting stuck in loops, hallucinating API calls, or ordering 500 pizzas instead of booking a flight.
 
-I run a small crew of specialized agents rather than one general chatbot. Each agent has a single job:
+I pull the top 10 phrases into a spreadsheet. Column A: the joke. Column B: search volume (using Pinterest Trends, free). Column C: competition level—how many existing pins use that exact phrasing. I only pursue phrases with 500+ monthly searches and under 50 competing pins.
 
-- **Research agent:** Scrapes public listing data from Pinterest and Etsy to find recurring phrases, color palettes, and shirt styles in a niche I select.
-- **Image agent:** Generates 4 to 6 graphic concepts per prompt using an image-generation model. I prompt for vector-style, flat-color artwork with transparent backgrounds.
-- **Upscale agent:** Takes the best concept and increases resolution to 4500 x 5400 pixels at 300 DPI, which is the standard most print providers require.
-- **Cleanup agent:** Removes backgrounds and isolates the graphic so it prints cleanly on any shirt color.
-- **Mockup agent:** Places the finished design on blank tee templates for front, back, and sleeve views.
+My sweet spot: "My AI agent just..." or "When your agent..." constructions. They're relatable, specific, and visual.
 
-I trigger the crew with one niche keyword—for example, "vintage camping humor"—and the agents return a folder of print-ready files in about twenty minutes.
+## Design Process: Tools & Specs
 
-## My step-by-step process
+**Canvas:** 4500×5400 px at 300 DPI in Affinity Designer (one-time $69, no subscription). This prints clean on Printful's Bella+Canvas 3001.
 
-**1. Pick a narrow niche.**  
-Broad categories like "funny shirts" are too saturated. I target micro-niches such as "retro beekeeping" or "minimalist mountain town." The research agent looks for phrases that appear on at least five top pins but have fewer than fifty competing listings.
+**Typography:** I use three font weights max—usually Inter Bold for the punchline, Inter Regular for setup text, and a monospace like JetBrains Mono for "code" snippets. All free on Google Fonts.
 
-**2. Generate concepts.**  
-I give the image agent a prompt like: "Flat vector illustration of a vintage coffee mug with steam forming a mountain range, white background, no text, bold outlines, limited color palette." I usually generate twenty variations and keep the three strongest.
+**Color palette:** I stick to 4 colors per design max. Dark navy (#1a1a2e) background, off-white (#f5f5f0) primary text, electric cyan (#00d4ff) for highlights, and a warning orange (#ff6b35) for error states. This prints consistently across light and dark shirts.
 
-**3. Upscale and clean.**  
-The upscale agent outputs PNG files at 300 DPI. The cleanup agent strips the background and saves a transparent version. I check that the lines are clean and there are no stray pixels around the edges.
+**Layout formula:**
+- Top 15%: setup text, centered, 72pt
+- Middle 60%: visual element (terminal window, speech bubble, flowchart)
+- Bottom 25%: punchline, centered, 96pt bold
 
-**4. Build the mockup.**  
-I use a 1000 x 1500 pixel vertical canvas for Pinterest. The mockup agent layers the design on a heather gray unisex tee, a black tee, and a cream tee. I add a simple text overlay in a bold sans-serif font that reads something like "Vintage Mountain Coffee Tee" so the pin is understandable at thumbnail size.
+I create the visual element in Figma (free tier) using simple shapes—terminal windows are just rounded rectangles with a 3-dot traffic light. Takes 10 minutes once you have a component library.
 
-**5. Publish and link.**  
-I upload the design to my print-on-demand provider, set the retail price usually between $24 and $28 depending on the base cost, and publish the Pinterest pin with a direct link to the product page. I write the pin description using the same niche keywords the research agent found.
+## The Pinterest Pin Itself
 
-## Pinterest-specific details
+**Pin dimensions:** 1000×1500 px (2:3 ratio). I export the design at this size directly from Affinity.
 
-Pinterest favors vertical images with a 2:3 aspect ratio. I export every pin at 1000 x 1500 pixels. The design occupies the top two-thirds of the pin, and the text overlay stays in the bottom third so it is not covered by the Pinterest interface. I save the board to a niche-specific board rather than a generic "T-Shirts" board, which helps the algorithm categorize the pin correctly.
+**Text overlay:** I add the punchline *again* as pin text—Pinterest's OCR reads it for search. Font: Inter Bold, 48pt, white with 2px navy stroke for readability on mobile.
 
-## The honest limitation
+**Pin description template (copy-paste, swap variables):**
+> [Punchline text] — because every developer knows the pain of autonomous agents going rogue. 🤖 Perfect gift for AI engineers, ML researchers, and anyone who's debugged an agent loop at 2 AM. Available on [shop link] in 5 colors, sizes XS-3XL. #AIAgent #DeveloperHumor #CodingLife #PrintOnDemand
 
-The biggest trade-off is quality control versus speed. My agents can produce a full collection in under an hour, but they occasionally
+**Board strategy:** I pin to three boards: "AI Developer Humor" (my main, 12k followers), "Coding Gifts for Programmers" (group board, 45k followers), and "Tech T-Shirt Designs" (my niche board, 3k followers). I schedule via Tailwind ($15/mo) at 8 AM, 1 PM, 9 PM EST—spaced 3 hours apart.
+
+## The Honest Trade-Off
+
+**This niche saturates fast.** A winning design lasts 3-4 months before copycats flood the search results with lower-quality versions. My margin drops from $12/shirt to $4. I combat this by releasing 2 new designs weekly and retiring anything under 5 sales/month. It's a treadmill—you keep running or you stop earning.
+
+## My Quality Checklist Before Publishing
+
+- [ ] Spell-check the punchline (I've shipped typos twice—embarrassing)
+- [ ] Verify text stays 0.5" from all edges for print bleed
+- [ ] Test pin on mobile: is the punchline readable at 300px width?
+- [ ] Confirm Printful mockup shows no cutoff on neck/seams
+- [ ] Add alt text: "T-shirt design reading '[punchline]' with terminal window graphic"
+
+---
+
+**Want the template file?** I sell my Affinity Designer starter kit (terminal components, font styles, color swatches, pin templates) for $27. It saves ~45 minutes per design. Link in bio.
