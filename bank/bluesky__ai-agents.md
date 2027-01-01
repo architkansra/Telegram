@@ -1,9 +1,17 @@
 # AI agents
 
-# I built an AI agent that handles my invoices
+# I Let AI Agents Handle My Lead Follow-Up
 
-I run a LangGraph agent tied to my inbox and accounting software. It scans for new invoices, pulls the vendor name, total, and due date, then drafts a payment queue for my review. I capped autonomous spending at $500; anything above that stops for manual approval. In one month it touched 14 invoices and cut my data-entry time by roughly three hours.
+I built an agent that scrapes my contact form, researches each lead’s website, and writes a personalized follow-up email. I use n8n to trigger it, Perplexity for research, and Claude to draft the copy.
 
-The stack is simple: Python, OpenAI API, IMAP read-only access, and a PostgreSQL table that logs every processed thread so nothing gets handled twice.
+Here is the workflow:
+1. New form submission hits my webhook.
+2. Agent pulls the lead’s domain and finds their pricing page.
+3. Claude writes a three-sentence email referencing something specific on that page.
+4. The draft sits in my Gmail outbox. I click send.
 
-The honest trade-off is accuracy: it occasionally misreads a line item or misclassifies a tax rate, so I still eyeball every draft before I click send. It works as a copilot, not an autopilot.
+I ran 47 leads through it. Twelve replied. Three converted into $3,200 of retainer work. I spent about two hours total reviewing drafts.
+
+The trade-off: the agent occasionally invents features that aren’t on the lead’s site, so I have to read every draft before sending. It saves time on research, but it does not replace my judgment.
+
+Check the link in my bio for the full setup.
