@@ -1,55 +1,57 @@
 # Earning motivation design
 
-# Earning Motivation Design: The Psychology Behind the Pin
+# Designing Pinterest Pins That Sustain Earning Motivation
 
-I’ve spent years tweaking Pinterest pins not just for clicks, but for *conversion*. The difference between a pin that gets saved and one that actually drives a sale or sign-up isn’t luck—it’s design psychology. Most people think "motivation" means a pretty picture of a sunrise with a quote. That works for inspiration, but it doesn’t drive revenue.
+I design Pinterest pins for automated online-earning systems, and I have learned that motivation is not a sticker you slap on an image. It is a layout decision. A person scrolling Pinterest makes a click-or-skip judgment in less than a second, so the design must carry the entire motivational load before anyone reads a sales page.
 
-When I design a pin for an automated earning system (like a digital product, a course, or a tool), I treat the pin as a mini-landing page. Here is exactly how I structure it to trigger action, using specific tools and steps.
+Here is the system I use, with the exact numbers and tools I rely on.
 
-### 1. The Hook: Solve a Specific Pain Point in 3 Seconds
+## Start with the correct canvas
 
-Your headline isn’t a title; it’s a promise. I don’t write "How to Make Money Online." That’s too vague. I write: *"The 3-Step Email Sequence That Generated $1,200 in 48 Hours."*
+I work in Canva Pro, though Figma or Photoshop produce the same result. The canvas is always 1000 by 1500 pixels, which is Pinterest’s standard 2:3 ratio. Anything wider gets cropped in the mobile feed, and anything taller pushes the call-to-action below the fold.
 
-**Why it works:** It’s specific, quantifiable, and addresses a direct desire.
+I set up three guides: one at the top third, one at the center, and one at the bottom third. The headline lives in the top third. The proof or benefit statement goes in the center. The button lives in the bottom third. This vertical stack matches how the eye travels down a phone screen.
 
-**My process:**
-*   **Tool:** I use **Canva** for layout, but I start with **AnswerThePublic** to find the exact questions people are asking about making money online.
-*   **Step:** Pick one question. Example: "How to start a print-on-demand store with no money?"
-*   **Design:** Put that question in large, bold font at the top 20% of the image. Use a high-contrast color like electric blue or bright orange against a white or light gray background.
+## Use two fonts and a maximum of three colors
 
-### 2. Visual Proof: Show, Don’t Just Tell
+Readability at thumbnail size determines whether the design survives the feed. I use Montserrat Bold at 80 points for the main headline and Open Sans at 40 points for the supporting line. If the text cannot be read when the image is shrunk to 200 pixels wide, the design fails.
 
-People trust evidence more than claims. If I’m promoting a tool, I show a screenshot of the dashboard. If I’m promoting a course, I show a student’s testimonial or a before/after result.
+For color, I limit the palette to three hex codes:
 
-**Concrete Detail:**
-*   I always include a "proof element" in the bottom third of the pin. This could be a screenshot of an earnings dashboard, a 5-star review, or a simple checklist of what they’ll get.
-*   **Tool:** I use **Snagit** to capture clean, clutter-free screenshots. I then add a subtle drop shadow in Canva to make the screenshot pop against the background.
+- Navy #1E3A8A for trust and background weight
+- Orange #F97316 for the call-to-action button
+- White #FFFFFF for text contrast
 
-### 3. The Call to Action (CTA): Tell Them Exactly What to Do
+I never use neon gradients or clip-art style illustrations. Automated earning systems already trigger skepticism, so the design needs to look like a tool, not a lottery ticket.
 
-Most pins fail because they assume the user knows what to do next. I never assume. I add a clear, bold button or text box at the bottom that says:
-*   "Click to Download the Template"
-*   "Get the Free Guide"
-*   "Shop the Collection"
+## Show proof inside the pin
 
-**Specific Number:** I’ve found that pins with a single, clear CTA convert 20% better than those with multiple links or vague "Learn More" text.
+A headline alone does not create motivation. I include a cropped screenshot of a dashboard or earnings summary inside the pin image. I blur the account name and transaction IDs, but I leave one number visible, such as $1,247. That specific figure performs better than round numbers like $1,000 because it looks recorded rather than invented.
 
-### 4. The Trade-Off: Simplicity vs. Information
+The proof image sits in the center third of the pin, underneath a six-word benefit statement. Examples that have worked for me:
 
-Here’s the honest limitation: You can’t put all the information on the pin. If you try to explain your entire system in one image, it looks cluttered and confusing.
+- "Set up once. Earn while offline."
+- "No clients. No cold calls."
+- "System runs while you sleep."
 
-**My rule:** The pin’s job is only to get the click. The landing page’s job is to close the sale. So, I strip away everything except the hook, the proof, and the CTA. If I need to explain more, I use the pin description (the text below the image) to provide context, but the image itself stays minimal.
+Six words is the upper limit. More than that, and the text becomes decorative instead of motivational.
 
-### 5. Technical Setup for Maximum Reach
+## Design the button as a destination
 
-*   **Dimensions:** Always 1000 x 1500 pixels (2:3 ratio). This takes up the most vertical space in the feed.
-*   **File Format:** PNG for crisp text and graphics. JPEG only if you’re using a photo-heavy background.
-*   **Alt Text:** I always write descriptive alt text including keywords like "passive income," "digital products," and "Pinterest marketing." This helps with SEO and accessibility.
+The call-to-action is not text. It is a shaped destination. I draw a rounded rectangle 120 pixels high and 450 pixels wide, filled with the orange hex code, centered in the bottom third. The button text reads "Open System" or "See How It Works" in white Montserrat Bold at 44 points.
 
-### Final Checklist Before Publishing
+I add a 4-pixel drop shadow in black at 20 percent opacity so the button lifts off the background. Flat buttons get ignored; raised buttons get clicked.
 
-1.  Is the headline readable on a mobile screen? (Test by shrinking the image to 1/4 size.)
-2.  Is there a clear visual hierarchy? (Headline > Proof > CTA.)
-3.  Does the pin match the landing page? (If the pin says "Free Guide," the link must go to a free guide, not a paid course.)
+## Test three variations before scaling
 
-Designing for earning motivation isn’t about making art. It’s about reducing friction. Make it easy to understand, easy to believe, and easy to act. That’s how you turn a scroll into a sale.
+I never publish a single pin and hope. I create three versions of the same design with one variable changed:
+
+- Variation A: headline only
+- Variation B: headline plus proof screenshot
+- Variation C: headline plus proof screenshot plus button
+
+I upload all three to Pinterest and track outbound clicks. After a variation reaches 1,000 impressions, I compare the click-through rate and retire the lowest performer. The winner becomes the template for the next batch.
+
+## One honest limitation
+
+High-motivation design can attract clicks from people who expect passive income with zero setup. If the automated system requires
