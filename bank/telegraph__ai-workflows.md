@@ -1,39 +1,45 @@
 # AI workflows
 
-# Building AI Workflows That Run Without Me
+# Building an AI Workflow That Runs Without Me
 
-I started automating because I was tired of copying lead details from a form into a spreadsheet, then pasting them into a chat window to draft a reply. My first workflow cost almost nothing to build: a free n8n instance, an OpenAI API key, and a Google Sheet. It took one afternoon to wire together, and it now qualifies inbound messages while I am away from the desk.
+I started using AI inside my online earning system because I was spending too many hours on the same repetitive tasks: researching leads, writing first-draft emails, and reformatting content for different platforms. My goal was not to hand over judgment to a model. It was to move data between tools and produce rough drafts so I only edit instead of starting from a blank page.
 
-Here is how I structure the workflows that actually earn money.
+Here is the workflow I actually run, the tools I use, and where it still falls short.
 
-## 1. Capture with a webhook
+## The lead qualification loop
 
-Every workflow begins with an entry point. I use Tally forms connected to Make via webhook. When someone submits their website and budget, the payload hits Make instantly. I map three fields: name, website URL, and monthly budget. If any field is blank, the scenario stops and logs an error instead of pushing garbage downstream.
+This is the workflow that touches revenue most directly. When someone fills out an intake form on my site, their details land in a Google Sheet. From there, an automation platform watches for new rows and kicks off a multi-step process.
 
-## 2. Enrich with AI
+**The stack:** Google Sheets, Make, OpenAI API, Airtable, Gmail.
 
-The next module sends the website URL to Perplexity with a strict prompt: summarize the business model, estimate company size, and output valid JSON with keys for `industry`, `size_tier`, and `buy_intent`. I parse the JSON in the following module. If the API returns malformed JSON, Make routes the record to a Google Sheet labeled "needs_review" so I can fix it manually later.
+**The steps:**
 
-I keep the prompt under 200 words. Longer prompts cost more per run and increase latency without improving accuracy.
+1. A new submission appears in the sheet with name, company, website, and a short message.
+2. Make detects the row and packages those four fields into a JSON payload.
+3. The payload goes to the OpenAI API with a system prompt that asks the model to score lead fit from 1 to 10, summarize the company in one sentence, and flag any missing information.
+4. If the score is 7 or higher, Make generates a personalized outreach email draft using the summary and the lead’s message as context.
+5. The draft lands in Gmail as a draft, not a sent email. I review it, tweak one or two sentences, and send it manually.
+6. The score, summary, and draft status are written back to an Airtable base so I have a searchable record.
 
-## 3. Route based on score
+**Concrete numbers:** I run roughly 150 records through this loop each month. API token cost averages about $0.02 per record, or roughly $3 total. Compared to manually researching and scoring each lead, it saves me about five hours per week.
 
-I assign a lead score from 1 to 10 inside the AI prompt. The routing logic looks like this:
+## The content repurposing loop
 
-- Score 8 to 10: create a record in Airtable, send a Slack direct message to my phone, and draft a Gmail reply using a saved template.
-- Score 5 to 7: add to a nurture Google Sheet and trigger a three-email sequence spaced four days apart.
-- Score 1 to 4: log to a rejection sheet and send a polite decline template.
+The second workflow handles long-form content. I record a video or podcast episode, upload the transcript to a folder, and the system turns it into platform-specific drafts.
 
-This split means I only personally engage with the top 20 percent of inbound traffic. The rest runs on autopilot.
+**The stack:** Dropbox, Make, OpenAI API, Notion.
 
-## 4. Close the loop in a spreadsheet
+**The steps:**
 
-I maintain a master Google Sheet with one row per lead. Columns include source, score, AI summary, outreach status, and revenue outcome. Make appends a row at every stage. At the end of each month, I filter by "won" to see which workflows produced actual income. Last month, the top workflow attributed $3,200 in closed projects to leads that required fewer than five minutes of my total attention.
+1. A new transcript file appears in a Dropbox folder.
+2. Make reads the file and sends it to the OpenAI API with three separate prompts: one for a 300-word newsletter summary, one for five Twitter/X-style posts, and one for a LinkedIn article outline.
+3. Each output is saved as a separate page in a Notion database tagged with the original content date and format.
+4. I open Notion, edit the drafts, and schedule them.
 
-## Tools and costs
+**Concrete numbers:** One hour-long transcript produces roughly eight usable draft assets. Editing them takes me about 45 minutes. Doing the same work from scratch would take closer to three hours.
 
-I run eight active scenarios. Monthly spend breaks down to roughly $29 for Make, $18 for API usage, $10 for Airtable, and $0 for n8n because I self-host. That is under $60 per month to handle about 150 leads.
+## Where I still spend time
 
-## The honest limitation
+The honest limitation is drift. A prompt that produces tight, usable output can start returning generic or overly wordy responses after a model update, and I do not always notice immediately. I now audit every active prompt once a month, and I keep a spreadsheet of prompt versions so I can roll back if quality drops. I also never let the system send email without my approval. Automating the draft saves time, but automating the send would eventually cost me a client relationship.
 
-The trade-off is brittleness. If Tally changes a field name or the AI provider alters its output format, the scenario breaks and I wake up to a queue of failed executions. I do not use these workflows for client invoicing or contract generation because a silent error there costs more than the time saved. For everything else, a manual fallback sheet keeps the business moving while I repair the automation.
+If you are building your own version, start with one narrow task, hard-code the rules around it, and add a human review step before anything goes live. The workflow should handle the grunt work; you should still handle the judgment.
