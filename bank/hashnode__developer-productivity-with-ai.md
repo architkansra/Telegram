@@ -1,64 +1,51 @@
 # Developer productivity with AI
 
-# How I Cut My Coding Time in Half Using AI (And Where It Still Falls Short)
+# Coding Faster, Thinking Clearer: How I Integrated AI Into My Daily Workflow
 
-I used to spend six hours on a feature that now takes me two and a half. The difference isn't talent or experience—it's knowing exactly where AI fits in my workflow and where it actively slows me down.
+I used to spend hours staring at a blank editor, trying to remember the exact syntax for a complex regex or wrestling with boilerplate code that felt like it repeated itself in every project. Then I started treating AI not as a magic wand, but as a pair programmer who never sleeps and never gets tired of explaining the same concept for the tenth time.
 
-## My Actual Workflow
+The shift wasn’t about letting the AI write my entire application. It was about removing the friction between my idea and the code. Here is exactly how I structure my workflow to get real productivity gains, the specific tools I rely on, and the one trade-off I had to accept.
 
-**Morning: Spec → Tests → Implementation**
+## The "Context-First" Approach
 
-I start by writing a detailed spec in a markdown file. Not a prompt—an actual spec with input/output examples, edge cases, and acceptance criteria. Then I feed that spec to Claude with a system prompt that says: "Write failing tests first. Use pytest. Follow the existing codebase patterns in @/tests."
+The biggest mistake developers make is asking AI to "write a function" without giving it the full picture. My process starts with context. Before I ask for code, I paste the relevant interface definitions, the database schema, or the error logs into the chat.
 
-The model generates tests that actually pass once I implement the feature. About 70% of the time they're usable as-is. The other 30% need fixing—usually because the model invented a helper function that doesn't exist or assumed a database schema I haven't created yet.
+For example, instead of asking, "How do I sort this array?" I paste the array structure, the desired output format, and the performance constraints (e.g., "must be O(n log n)"). The AI then generates code that fits *my* specific architecture, not just a generic solution.
 
-**Midday: Refactoring with Context**
+**Concrete Step:**
+1.  Open your code editor (I use VS Code with the GitHub Copilot extension).
+2.  Highlight the block of code you are struggling with.
+3.  Add a comment above it: `// Refactor this to handle null values safely.`
+4.  Let the AI suggest the change.
+5.  **Crucial:** Review the diff. Don’t just accept it.
 
-When I need to touch legacy code, I paste the relevant files (usually 3-5 files, under 2000 lines total) and ask: "Here's the current implementation. I need to add X without breaking Y. Show me the minimal diff."
+## Specific Tools in My Stack
 
-Key constraint: I never ask for a full rewrite. I ask for a diff. The model returns unified diff format, which I apply with `git apply --check` first, then `git apply`. If it fails, I paste the error and the model fixes it. Usually takes two rounds.
+I don’t use every AI tool available. I stick to a few that integrate deeply into my existing workflow:
 
-**Afternoon: Code Review Simulation**
+*   **GitHub Copilot:** For inline suggestions. It’s great for boilerplate. If I’m writing a standard CRUD operation, Copilot fills in 80% of the code. I save about 15–20 minutes per feature on repetitive tasks.
+*   **Cursor (cursor.sh):** This is my editor of choice for complex refactoring. It allows me to reference my entire codebase. When I need to understand how a specific API endpoint connects to the database, I can ask, "Where is `userId` used in the user model?" and it searches across files.
+*   **ChatGPT (or similar LLMs):** For architectural decisions and explaining concepts. If I need to understand a new library, I ask for a comparison with one I already know.
 
-Before I push, I run my changes through a local LLM with this prompt: "Act as a senior engineer reviewing this PR. Check for: SQL injection, race conditions, memory leaks, and inconsistent error handling. Be nitpicky."
+## The "Explain Like I’m Five" Technique
 
-It catches about 40% of the issues my human reviewers would catch. The rest are architectural—things like "this service is doing too much" or "we already have a pattern for this in module X." The model doesn't know our codebase history.
+One of the most powerful uses of AI is not writing code, but *understanding* it. When I inherit a legacy codebase, I paste a confusing function into the AI and ask: "Explain what this does step-by-step, as if I’m a junior developer."
 
-## Tools I Actually Pay For
+This helps me:
+1.  Identify edge cases I missed.
+2.  Document the code for future reference.
+3.  Learn new patterns by seeing them explained in simple terms.
 
-| Tool | Monthly Cost | What I Use It For |
-|------|-------------|-------------------|
-| Claude Pro | $20 | Spec-to-tests, refactoring diffs, code review simulation |
-| GitHub Copilot | $10 | Inline completions in VS Code, mostly boilerplate |
-| Cursor | $20 | Multi-file edits, but I cancelled after 3 months—see below |
+## The Trade-Off: Over-Reliance and "AI Hallucinations"
 
-I cancelled Cursor because its "composer" feature hallucinated file paths in our monorepo about 15% of the time. Claude's manual copy-paste workflow is slower but has zero hallucination on file structure because *I* provide the context.
+The honest limitation I’ve faced is the tendency to trust the AI too much. AI can generate code that *looks* correct but has subtle bugs, especially with complex logic or newer library versions.
 
-## The Honest Trade-off
+**My Rule:** Never copy-paste AI code without reading it line by line. I treat AI output as a draft, not a final product. I always run the code through my test suite. If the tests pass, I still review the logic. If the tests fail, I use the AI to help debug, but I don’t assume the fix is correct until I understand *why* it works.
 
-**AI makes me faster at writing code. It makes me slower at understanding code.**
+## Actionable Steps to Start Today
 
-When I write the implementation myself, I build a mental model. When AI writes it, I have to *read* the code to build that same model—and reading unfamiliar code takes me longer than writing familiar code. For a feature I'll own for months, I still write the core logic myself. I only delegate: tests, boilerplate, migration scripts, and one-off internal tools.
+1.  **Pick one repetitive task:** Is it writing unit tests? Generating SQL queries? Creating CSS styles? Ask the AI to generate a template for that task.
+2.  **Use comments as prompts:** Write your intent in comments before writing code. This forces you to think about the logic before the syntax.
+3.  **Review, don’t just accept:** Make it a habit to read every line of AI-generated code. This builds your intuition and helps you spot errors faster.
 
-Last month I let AI write a payment reconciliation module. It worked. Three weeks later a bug appeared in production. I spent four hours tracing through code I didn't write, adding logging, reconstructing the logic. If I'd written it, I'd have found the bug in twenty minutes.
-
-**Rule I follow now:** If I'll be the one debugging it at 2 AM, I write it. Everything else is fair game.
-
-## Concrete Numbers From My Last Quarter
-
-- **Features delivered:** 23 (vs 14 previous quarter)
-- **Lines of code written by me:** ~8,400 (vs ~11,200)
-- **Lines of code reviewed from AI:** ~31,000
-- **Bugs caught in production:** 3 (vs 5 previous quarter)
-- **Time spent debugging AI-generated code:** ~18 hours
-
-The bug count didn't drop proportionally with speed. That's the tax.
-
-## What I'd Tell My Past Self
-
-1. **Invest in context management.** A 50-line spec saves 2 hours of back-and-forth. I keep a `/specs` folder in every repo now.
-2. **Never paste secrets.** I use a local `.env.example` template and tell the model "assume standard env vars."
-3. **Learn to read diffs fast.** `git diff --color-words` changed my review speed more than any AI tool.
-4. **Accept the comprehension tax.** Budget 20% of "saved time" for reading and understanding what the model produced.
-
-The productivity gain is real. But it's not magic—it's a shift from *writing* to *directing and verifying*. If you enjoy the writing part, you'll hate this workflow. If you enjoy the shipping part, you'll wonder how you ever worked without it.
+AI won’t replace developers, but developers who use AI will replace those who don’t. The key is to stay in the driver’s seat. Let the AI handle the grunt work, so you can focus on the architecture and the user experience.
