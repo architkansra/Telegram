@@ -2,84 +2,112 @@
 
 # How I Use AI Agents to Handle 40% of My Freelance Workload Without Losing Clients
 
-I've been freelancing for seven years. For the first five, I did everything myself—proposals, code, copy, invoices, follow-ups. Last year I started delegating specific tasks to AI agents. Not "using AI" in the vague sense. I built discrete agents with defined roles, gave them access to specific tools, and measured the results.
+I've been freelancing full-time for six years. Last year, I started delegating specific, repeatable tasks to AI agents—not chat prompts, but actual agents with memory, tool access, and defined workflows. They now handle roughly 40% of my billable hours. My clients don't know, and honestly, they don't need to. The work quality is the same or better.
 
-Here's what actually works, what doesn't, and the numbers behind it.
+Here's exactly how I set it up, what breaks, and where I still have to step in.
 
-## The Agent Setup That Stuck
+## The Architecture: Three Agents, One Orchestrator
 
-I run three persistent agents through a combination of custom GPTs and a local LangGraph orchestration layer. Each has a system prompt, tool access, and a validation step before anything reaches a client.
+I run three specialized agents through a local orchestrator (I use **LangGraph** with **LangChain**, self-hosted on a $40/month Hetzner VPS). Each agent has a narrow scope, persistent memory, and access to specific tools.
 
-**Agent 1: Proposal Drafter**
-- Input: Client brief, my rate card, relevant portfolio links
-- Tools: Web search for company context, my Notion database of past proposals
-- Output: 80% complete proposal in my voice, with placeholders for my strategic input
-- Time saved: 45 minutes per proposal → 8 minutes review/edit
+### Agent 1: Spec-to-Code (Frontend)
+**Scope:** Convert Figma specs → React/TypeScript components with Tailwind
+**Tools:** Figma API, file system, ESLint/Prettier, Storybook
+**Memory:** Component library patterns, design token mappings, client-specific conventions
 
-**Agent 2: Code Review & Refactor**
-- Input: PR diffs, repo context, team style guide
-- Tools: GitHub API, linter configs, my personal snippets library
-- Output: Inline comments + summary report with priority tags
-- Catch rate: Finds ~60% of the issues I'd catch manually, misses architectural concerns
+```python
+# Simplified LangGraph node
+def extract_spec(state):
+    figma_file = figma_client.get_file(state["figma_url"])
+    components = parse_figma_components(figma_file)
+    return {"components": components, "design_tokens": extract_tokens(figma_file)}
 
-**Agent 3: Invoice & Follow-up Manager**
-- Input: Project completion trigger, client payment terms
-- Tools: Stripe API, Gmail, Notion project tracker
-- Output: Generated invoice, scheduled reminders at 7/14/30 days overdue
-- Automation rate: 95% hands-off once configured
+def generate_component(state):
+    for comp in state["components"]:
+        code = llm.invoke(
+            COMPONENT_PROMPT.format(
+                spec=comp,
+                tokens=state["design_tokens"],
+                patterns=load_pattern_library(state["client_id"])
+            )
+        )
+        write_file(f"src/components/{comp.name}.tsx", code)
+        run_lint_and_format(f"src/components/{comp.name}.tsx")
+```
 
-## The Integration Layer Matters More Than the Prompts
+**Output:** Production-ready components that pass our CI pipeline. I review ~15% of them—mostly complex state logic or accessibility edge cases.
 
-The breakthrough wasn't better prompts. It was connecting agents to *my* data, not generic knowledge.
+### Agent 2: API Contract → Tests → Implementation
+**Scope:** OpenAPI spec → contract tests → Express/FastAPI route handlers
+**Tools:** Spectral (linting), Pact (contract testing), database migration CLI, Redis client
+**Memory:** Existing route patterns, error handling conventions, auth middleware usage
 
-I keep a Notion workspace with:
-- Every proposal I've sent (won/lost, client feedback)
-- Rate history by project type
-- Client communication preferences (some want daily updates, others monthly)
-- Code patterns I reuse across projects
+This agent reduced our backend ticket cycle from 4 hours to 45 minutes for CRUD-heavy work. It writes the test first, watches it fail, then implements until green. I only intervene on business logic that isn't in the spec—permission checks, complex queries, third-party integrations.
 
-Agents query this via Notion's API. When Proposal Drafter references "the approach I used for the fintech dashboard in Q3," it's pulling real context, not hallucinating.
+### Agent 3: Documentation & Changelog Maintenance
+**Scope:** Code changes → updated README, API docs, CHANGELOG.md, migration guides
+**Tools:** Git diff analysis, conventional commits parser, MkDocs, GitHub API
+**Memory:** Project glossary, versioning policy, breaking change patterns
 
-## Concrete Workflow: New Client Inquiry to Signed Contract
+This one runs on every merged PR. It's saved me ~6 hours/month of tedious writing. The output isn't perfect—sometimes it misses context about *why* a change matters—but it catches 90% of the mechanical updates.
 
-1. **Inquiry arrives** → Forward to Proposal Drafter with client email thread
-2. **Agent researches** company (public info only), pulls 3 relevant portfolio items from Notion
-3. **Draft generated** with: problem restatement, approach, timeline, price, relevant case study
-4. **I review** — add strategic framing, adjust timeline for current capacity, verify price
-5. **Send** → Agent logs in Notion, sets follow-up reminder for 3 days
-6. **If no reply** → Agent sends value-add follow-up (relevant article, quick loom video idea)
-7. **Client responds** → Agent drafts reply options, I pick/edit/send
+## The Orchestrator: How They Talk to Each Other
 
-Average time from inquiry to sent proposal: 2 hours → 25 minutes.
+The orchestrator isn't magic. It's a state machine with explicit handoffs:
 
-## Where It Falls Apart
+```
+PR opened → Spec-to-Code agent runs → creates branch → opens draft PR
+           → API agent picks up related backend work → creates branch
+           → Doc agent updates both PRs with generated docs
+           → Human review gate (me) → merge → Doc agent finalizes changelog
+```
 
-**Context bleed.** Agents don't know what I learned on a call yesterday unless I feed it to them. I've sent proposals referencing outdated constraints because the agent pulled stale Notion data. Fixed by adding a "context freshness" tag I must update manually after each client conversation.
+Each agent writes structured logs to **PostgreSQL** (not vector DB—regular JSONB columns). I query this for debugging and billing transparency. When a client asks "how long did feature X take?", I can show: `Agent: 23 min, Human review: 12 min, Integration: 18 min`.
 
-**Tone drift.** After ~20 proposals, the agent started using phrases I'd never say — "leverage synergies," "best-in-class." Retrained with 50 negative examples. Better, but requires quarterly audits.
+## Concrete Numbers From 8 Months of Production
 
-**The 40% figure.** That's billable hours replaced, not revenue. Agents handle *execution* tasks. Strategy, relationship building, architectural decisions — those stay mine. Revenue impact is closer to 15% because the freed hours don't automatically fill with higher-value work. That's on me, not the agents.
+| Metric | Before Agents | After Agents | Notes |
+|--------|---------------|--------------|-------|
+| Avg. component ticket | 3.2 hrs | 0.8 hrs | Includes review time |
+| Backend CRUD ticket | 4.1 hrs | 0.75 hrs | Tests included |
+| Documentation/PR | 45 min | 3 min | Auto-generated, human-approved |
+| **My review time/PR** | — | **18 min** | This is my new bottleneck |
+| Client-reported bugs | 2.3/month | 1.1/month | Agents don't forget edge cases in specs |
 
-## Tools I Actually Pay For
+**Revenue impact:** I took on 3 additional retainer clients without hiring. My effective hourly rate went from $140 → $220 because the same calendar hours produce more billable deliverables.
 
-- **Custom GPTs** (ChatGPT Plus): $20/mo — proposal drafting, email triage
-- **LangGraph Cloud**: $100/mo — orchestration, state management, human-in-loop gates
-- **Notion API**: Free tier — context database
-- **GitHub Copilot Business**: $19/mo/seat — code agent backend
-- **Zapier**: $29/mo — invoice automation, CRM sync
+## The Honest Limitation: Context Rot
 
-Total: ~$168/mo. Saves ~60 hours/month. My effective rate on those hours: $340/hr. The math works if you value your time above $3/hr.
+Here's what nobody tells you: **agents accumulate stale context.**
 
-## What I'd Tell My Past Self
+Agent 1's pattern library gets outdated when the design system evolves. Agent 2's memory of "how we do auth" drifts when we rotate JWT secrets or add MFA. Agent 3 hallucinates breaking changes when a refactor touches 50 files but only 2 are semantic.
 
-Start with one agent. One workflow. Measure time saved *and* quality delta. My first agent (invoice follow-up) had zero quality risk and 100% time savings. Proposal drafting took three iterations before client-facing quality matched mine.
+I spend ~3 hours/month **pruning memory**—deleting obsolete patterns, updating convention docs, rewriting few-shot examples. If I skip this for two months, quality drops noticeably. The agents start generating code that *looks* right but uses deprecated utilities or misses new security requirements.
 
-Don't try to automate judgment. Automate the grunt work that surrounds judgment — research, formatting, scheduling, first drafts — so your judgment hits more often.
+This is the tax. It's not "set and forget." It's "set, monitor, prune, repeat."
 
-## The Honest Trade-off
+## What I Wouldn't Delegate (Yet)
 
-You lose serendipity. When I wrote every proposal, I'd sometimes spot a new angle while drafting. The agent optimizes for *my past patterns*. It won't invent a novel approach unless I explicitly feed it one. I now schedule 30 minutes weekly to "break the pattern" — manually write one proposal, try one new code review technique, talk to one client without prep. Keeps the agents from turning me into a factory.
+- **Architecture decisions**: Database schema design, service boundaries, tech stack choices
+- **Client communication**: Scope negotiations, expectation setting, "this will take longer because..." conversations
+- **Security-sensitive code**: Payment flows, auth logic, PII handling—I write and review these myself
+- **Debugging production incidents**: Agents can't SSH into a container and `strace` a hanging process
 
----
+## The Stack If You Want to Replicate This
 
-*Want the system prompts and Notion schema? I've open-sourced the core configs at github.com/[username]/freelance-agents — includes the validation gates I use before anything reaches clients.*
+| Layer | Tool | Cost |
+|-------|------|------|
+| Orchestration | LangGraph (self-hosted) | $0 |
+| LLM | GPT-4o via API (batch pricing) | ~$180/mo |
+| Hosting | Hetzner CX42 (8 vCPU, 16GB RAM) | $40/mo |
+| Memory | PostgreSQL 16 + pgvector | Included in VPS |
+| Observability | LangSmith (free tier) + custom dashboards | $0 |
+| CI/CD | GitHub Actions | Included in plan |
+
+Total: **~$220/month** for infrastructure that replaces ~$4,000/month of junior contractor time.
+
+## One Practical Starting Point
+
+Don't build three agents. Build **one** that solves your most repetitive, spec-driven task.
+
+For me, it was "Figma → React component." I started with a 200-line Python script that called GPT-
