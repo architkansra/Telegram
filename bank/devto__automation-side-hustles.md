@@ -1,59 +1,59 @@
 # Automation side hustles
 
-# Automating My Side Hustle: A Timeless Guide to Scalable Automation
+# I Run a Small Automation Side Hustle for Local Service Businesses
 
-I used to run my side hustle as a freelance data analyst manually, spending 20+ hours weekly on repetitive tasks like client onboarding, report generation, and invoice chasing. When I automated key workflows, I reclaimed 8 hours per week and scaled to 3x the client volume without burning out. Here’s exactly how I did it, with concrete tools and steps that work regardless of when you read this.
+I charge between $300 and $600 to build a single automation for a small business. The first one I sold took me four hours to build in Make.com. It copied new entries from a Typeform into a Google Sheet, then sent a Slack message to the owner. I charged $400. I have repeated that pattern with several plumbing, cleaning, and landscaping companies.
 
-## The Core Automation Framework I Use
+Here is how the side hustle works, the tools I use, and where it falls short.
 
-My system hinges on three non-negotiable principles: **trigger-based action**, **data consistency**, and **minimal maintenance**. I never automate for automation’s sake — I target tasks consuming 2+ hours weekly with high repetition. For example, I automated client onboarding after noticing it ate 5 hours weekly across 12 clients.
+## The offer I actually sell
 
-### Step 1: Map Time-Sinks to Triggers
-I identified three high-impact tasks:
-- **Client onboarding**: 5 hours/week (spreadsheets, welcome emails, contract setup)
-- **Weekly report generation**: 4 hours/week (pulling data from 3 sources, formatting)
-- **Invoice chasing**: 3 hours/week (tracking payment statuses, sending reminders)
+Most local service businesses do the same thing manually every day. A customer fills out a website form. The owner opens the email, copies the name and address into a spreadsheet, then texts a technician. I replace that copy-paste chain with an automation.
 
-Each task had a clear trigger: new client signup → onboarding; Monday 9 AM → reports; overdue invoice → reminder.
+My standard package includes:
 
-### Step 2: Build with Specific Tools (No Fluff)
-I used **Make.com** (not Zapier) for its visual workflow builder and **Python scripts** for custom logic. Here’s how I implemented each:
+- One trigger, such as a form submission or a new email
+- One destination, usually a Google Sheet or Airtable base
+- One notification, usually a Gmail message or Slack alert
+- A short video showing the client how to turn it off
 
-- **Onboarding Automation**  
-  *Trigger*: New signup in Google Form → *Action*:  
-  1. Create client profile in Airtable (replacing manual spreadsheet entry)  
-  2. Send personalized welcome email via Gmail API (using templated HTML)  
-  3. Auto-generate contract in DocuSign with client-specific fields  
-  *Result*: Cut onboarding time from 5 to 0.5 hours/week. Used **Airtable’s API** to sync data with **QuickBooks** for invoicing.
+I quote a flat fee for the build and a smaller monthly fee if they want me to check it once a month. I do not promise unlimited revisions. I promise that the data moves from point A to point B without a human typing it.
 
-- **Report Automation**  
-  *Trigger*: Every Monday 9 AM → *Action*:  
-  1. Pull latest sales data from **Google Sheets** via **Python script** (using `gspread` library)  
-  2. Merge with **Tableau** dashboard data (no manual copy-paste)  
-  3. Email PDF to clients using **SendGrid** with dynamic client names  
-  *Result*: Eliminated 4 hours weekly. My script runs in **Google Cloud Functions** (cost: $0.50/month).
+## Tools I use and why
 
-- **Invoice Chasing**  
-  *Trigger*: Invoice due date + 3 days overdue → *Action*:  
-  1. Check payment status via **Stripe API**  
-  2. Send 1st reminder email (Gmail) if unpaid  
-  3. Escalate to 2nd email + SMS via **Twilio** if 7 days overdue  
-  *Result*: Reduced payment delays by 65%. Used **Stripe’s webhook** for real-time status updates.
+- **Make.com** for the workflow builder. It handles multi-step scenarios better than Zapier for my use case, and the operation counting makes it easy to explain costs to clients.
+- **Google Sheets** as the database. Every small business already has a Google account, and they can open the sheet to see the data even if they do not understand the automation.
+- **Typeform** or **Tally** for intake forms. They embed easily on a Wix or Squarespace site and send clean JSON to Make.
+- **Gmail** and **Slack** for notifications. Most clients already use one or both.
 
-### Concrete Numbers That Matter
-- **Initial setup cost**: 18 hours (I tracked every minute)  
-- **Monthly savings**: $1,200+ in reclaimed billable hours  
-- **Client retention**: 22% increase (faster onboarding = better first impressions)  
-- **Tool cost**: $25/month total (Make.com Pro + Cloud Functions)
+A typical scenario looks like this:
 
-## The Honest Limitation I Live With
+1. Typeform submission received
+2. Make.com parses the fields
+3. Row added to Google Sheet
+4. Message posted to a private Slack channel
+5. Confirmation email sent to the customer
 
-The biggest trade-off? **Initial complexity**. Setting up the first workflow took 18 hours of focused work — I had to learn Make.com’s error-handling logic and debug Python API calls. But here’s the key: I only automated *after* validating the task’s repetition rate. If I’d tried to automate a one-off task, I’d have wasted that time. My rule: *If it takes <2 hours to complete manually and happens <4x/month, skip automation*. This prevented me from over-engineering.
+I build the scenario in the client’s own Make account so they own the login. I charge for my time to set it up, not for a monthly platform license I resell.
 
-## Why This Works Timelessly
+## How I find clients
 
-These systems don’t rely on trending tools or fleeting trends. Make.com’s visual builder works the same in 2024 as it will in 2027. Python scripts I wrote use stable APIs (Stripe, Google Sheets) that won’t vanish. The real scalability comes from **focusing on universal pain points**: time wasted on data movement, repetitive communication, and manual tracking.
+I do not run ads. I look at local business directories, find service companies with contact forms, and submit one to see what happens. If I get a generic email reply three days later, I know they are processing leads by hand.
 
-I now spend 12 hours weekly on my side hustle instead of 28. The automation handles the grind while I focus on high-value work — like developing new analysis methods for clients. That’s the timeless win: not just saving hours, but using them to create more value.
+My first message is short and specific:
 
-> *My one tool recommendation: Start with Make.com’s free tier. Build one workflow for your biggest time-sink. If it saves 2+ hours in the first month, scale from there. The math is undeniable.*
+> I filled out your contact form. It looks like a person copies those submissions into a spreadsheet by hand. I can move that data into a sheet and alert your team automatically for a flat build fee. Here is a two-minute video of it working with a dummy form.
+
+I attach a screen recording of a fake submission flowing into a sheet. That video does more selling than any proposal I have written.
+
+## One honest limitation
+
+The automations break when the client changes something on their end. If they add a required field to their form, rename a sheet column, or switch from Gmail to Outlook, the scenario stops. I spend roughly one day every few weeks fixing broken connections after a client edit. That unplanned maintenance eats into the hourly rate, and it means I cannot treat the income as fully passive.
+
+## What I charge
+
+- Build fee: $300 to $600 per automation, depending on the number of steps
+- Optional monthly check-in: $75 to $150 per month
+- Emergency fix: $100 per incident
+
+I keep the pricing simple so I do

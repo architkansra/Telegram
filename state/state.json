@@ -82,18 +82,14 @@
   "last_commit": "16c9e2853ba6221a979bf95c865d9f5bbca5fb91",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Tell HN: You can't ever change your Anthropic email",
+    "topic": "Hakeem Jeffries calls for pause of advanced AI models - Financial Times",
     "until": 0,
-    "started_by": "bluesky",
+    "started_by": "devto",
     "used_by": [
-      "bluesky"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "most-frontier-labs-are-tracking-you-and-you-cannot-stop-them": 1798743870.1627746,
-    "2026-was-the-year-that-ai-became-impossible-to-ignore-npr": 1798744608.889215,
-    "our-10th-year-and-a-new-home-dev-s-2026-in-review-devto": 1798745224.9345872,
-    "open-source-got-me-0-contributors-going-private-got-me-130-u": 1798745696.8336453,
     "ai-generated-document-errors-come-under-delhi-courts-scrutin": 1798747261.4604723,
     "every-new-democrat-in-the-house-has-campaign-money-from-peop": 1798749159.9823794,
     "pakistani-drama-dar-e-nijaat": 1798749360.6120524,
@@ -200,7 +196,8 @@
     "microsoft-ai-ceo-s-predictions-for-2027-are-straight-out-of-": 1798828785.6883695,
     "how-ats-automation-reduces-recruitment-turnaround-time-shrm": 1798829289.9404907,
     "rbi-looks-to-strengthen-ai-cybersecurity-capabilities-via-la": 1798829543.6981475,
-    "tell-hn-you-can-t-ever-change-your-anthropic-email": 1798829645.2239282
+    "tell-hn-you-can-t-ever-change-your-anthropic-email": 1798829645.2239282,
+    "hakeem-jeffries-calls-for-pause-of-advanced-ai-models-financ": 1798832179.0938814
   },
   "warmup": {
     "last_run": "2027-01-01 18:55",
