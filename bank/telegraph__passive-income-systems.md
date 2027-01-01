@@ -1,47 +1,37 @@
 # Passive income systems
 
-# How I Run Three Automated Income Streams Without a Full-Time Job
+# Building a Passive Income System That Actually Runs
 
-I built my first automated income stream with a £12 domain name, a free WordPress theme, and a spreadsheet of affiliate links. It made £47 in its first month. Today I run three separate systems that deposit money into my account while I sleep, though none of them started that way.
+I spent 18 months building a system that now deposits money into my bank account while I sleep. It started with a single PDF guide I wrote in two weekends. I priced it at $29, listed it on Gumroad, and connected it to a landing page on ConvertKit. That was the entire product stack: one file, one sales page, one email list.
 
-Here is how each one works, what I pay to run them, and where they still require my attention.
+Here is how the system works, step by step.
 
-## System 1: Content sites with affiliate commissions
+## The product
 
-I run two niche content sites. One covers budget espresso equipment; the other compares accounting software for freelancers. Both follow the same structure.
+I created a 42-page PDF that teaches a specific skill—finding freelance writing clients without using job boards. I did not write a book. I wrote a checklist with templates and scripts. The production cost was zero except for my time. I uploaded it to Gumroad, which handles payment processing and file delivery automatically. Gumroad takes 10 percent plus a small transaction fee, so I keep roughly $25 of every $29 sale.
 
-I write long-form guides—usually 2,000 to 3,000 words—targeting specific purchase-intent keywords. Each guide contains affiliate links to retailers. When a reader clicks and buys within the cookie window, I earn a percentage.
+## The traffic source
 
-My stack:
-- Hosting: Cloudways, roughly £24 per month for both sites
-- Domain names: £10–£15 per year each
-- Keyword research: Ahrefs, £99 per month
-- Affiliate networks: Amazon Associates, ShareASale, and Impact
+I publish three SEO-focused blog posts per month on a WordPress site. Each post targets a long-tail question people type into search engines, such as "how to pitch a freelance writing client by email." I do not pay for ads. One of my earliest posts still brings in about 800 unique visitors per month, two years after I wrote it. From that traffic, roughly 10 percent land on the product page, and about 2 percent buy. That math produces roughly 16 sales per month from that single post.
 
-The process is repeatable. I find a product category with steady search volume, check that affiliate programs exist, write the guide, publish, and then leave it alone. One espresso review I wrote two years ago still generates between £80 and £120 per month with zero maintenance.
+## The capture mechanism
 
-## System 2: Digital templates sold on a marketplace
+Every blog post ends with a link to a free checklist: "The 7-Point Client Pitch Checklist." Visitors enter their email address on a ConvertKit landing page to download it. My opt-in rate hovers around 12 percent. Once someone joins the list, they enter a five-email automated sequence delivered over seven days.
 
-I sell spreadsheet templates for freelancers through Gumroad. Each template costs £19. I created the first one in a weekend using Google Sheets, recorded a five-minute Loom video showing how to use it, and listed it with a PDF instruction file.
+- Email 1 (immediate): delivers the checklist and introduces the problem.
+- Email 2 (day 1): shares a case study of a client I landed using the method.
+- Email 3 (day 3): addresses the most common objection ("I have no portfolio").
+- Email 4 (day 5): presents the paid PDF as the next step, with a direct Gumroad link.
+- Email 5 (day 7): final reminder with a link to the product page.
 
-Gumroad handles delivery, VAT, and payment processing. They take 10% of each sale. I drive traffic to the listing from the accounting software site mentioned above, plus a few pinned posts on social platforms.
+The sequence runs forever. I wrote it once and have not touched it in months.
 
-Numbers from the last twelve months:
-- Templates sold: 340
-- Gross revenue: £6,460
-- Platform fees: £646
-- Net: £5,814
+## The numbers
 
-Once the template is built, the only recurring task is answering occasional customer emails, usually one or two per week.
-
-## System 3: Display advertising on a content site
-
-The espresso site runs display ads through Ezoic. I placed their ad placeholder code in my WordPress theme, and their system fills the slots automatically.
-
-Rates vary by niche and geography, but my average RPM (revenue per thousand page views) sits between £14 and £18. The site receives roughly 45,000 page views per month, which produces roughly £630 to £810 monthly.
-
-The trade-off is user experience. Ads slow the page and clutter the layout. I accept that because the income is genuinely passive once the traffic exists, but I cap the number of ad positions so the site remains readable.
+My list currently sits at about 2,100 subscribers. At a 1 percent conversion rate to the $29 product, that generates roughly 20 sales per month, or about $580 gross. After platform fees, I net around $520. It is not life-changing money, but it covers my hosting, software subscriptions, and a portion of groceries with no daily work required.
 
 ## The honest limitation
 
-None of these systems are passive from day one. The espresso site took eight months before it earned more than £50 in a month. The template required a month of email outreach before sales became regular. Automated income is better described as "upfront work followed by maintenance" than "money for nothing." If you are not willing to spend evenings writing, building, or fixing broken links for six months with little return, this model will not work for you.
+This is not passive on day one. I traded roughly 100 hours of upfront labor—writing the product, building the site, drafting the email sequence, and optimizing the landing page—for a system that now requires about two hours of maintenance per month. The other catch is that the income is only as stable as the traffic. If search rankings drop or a key post loses visibility, revenue drops with it. It is passive in execution, but not immune to neglect.
+
+If you want to replicate this, start with one product, one traffic channel, and one email sequence. Do not build a funnel until you have sold the product manually at least ten times. Automation amplifies what already works; it does not fix a broken offer.
