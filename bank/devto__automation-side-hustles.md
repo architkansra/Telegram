@@ -1,58 +1,57 @@
 # Automation side hustles
 
-# How I Run an Automation Side Hustle Without Burning Out
+# How I Run an Automation Side Hustle
 
-I started selling small automations after I built one for my own invoicing and realized other people hated the same manual copy-paste work I did. The first client paid me $300 to move form submissions from a website into a spreadsheet and send a Slack alert. Since then, I have sold similar setups to e-commerce stores, agencies, and solo consultants.
+I built my first paid automation because I was tired of copying form submissions from Typeform into a client's Google Sheet by hand. The client paid me $350 to connect the two apps, and it took me about four hours to build and test. That was the moment I realized people will pay to remove repetitive work.
 
-## The services I actually sell
+## What I actually sell
 
-Most of my revenue comes from four repeatable workflows:
+I do not sell "AI" or "digital transformation." I sell one thing: a workflow that used to require manual copying and pasting now runs without anyone touching it.
 
-- **Lead capture to CRM**: Website form submissions go straight into Airtable or HubSpot, with an instant notification to the owner.
-- **Invoice follow-up**: Unpaid invoices trigger a reminder email three days after the due date, then a second one a week later.
-- **Content cross-posting**: A new blog post or product listing automatically posts to Twitter, LinkedIn, and a newsletter draft.
-- **Data sync**: Two apps that do not talk to each other are forced to share customer records without manual CSV exports.
+Common automations I build:
+
+- New Typeform submission creates a row in Airtable, sends a Slack message to the team, and adds the lead to a Mailchimp audience.
+- Shopify order creates an invoice in QuickBooks, then notifies the fulfillment team in Slack.
+- Gmail attachment gets saved to a specific Google Drive folder, then logged in a spreadsheet.
+
+The client rarely cares how it works. They care that a task they used to do at 9 p.m. now happens while they sleep.
 
 ## My stack
 
-I keep the tool list short so I am not maintaining ten different platforms.
+I stick to tools with public APIs and visual builders so I do not have to write custom code for every client.
 
-- **Make.com** for visual workflows. It handles complex logic cheaper than Zapier once you pass a few hundred tasks per month.
-- **Airtable** as a lightweight database when the client needs something more structured than a spreadsheet.
-- **Google Sheets** for clients who refuse to learn a new tool.
-- **Python with Playwright** for sites that have no API and no official integration. I use this sparingly because scrapers break when page layouts change.
-- **Gmail and Outlook** as triggers for email-based processes.
+- **Make** (formerly Integromat) for the workflow logic. It handles branching, filters, and error handling better than Zapier for complex scenarios.
+- **Zapier** for simple two-app connections when speed matters more than flexibility.
+- **Airtable** as a lightweight database when the client does not have one.
+- **Google Sheets** when the client wants to see and edit the data themselves.
+- **Gmail, Slack, Typeform, Webflow, Shopify, Stripe** as the apps being connected.
 
-## Pricing model
+I keep a library of templates so I am not rebuilding the same logic from scratch every time.
 
-I charge in three buckets:
+## Pricing and numbers
 
-- **Audit**: $150 flat. I spend 45 minutes looking at their current process and documenting where time leaks out.
-- **Build**: $800 to $2,500 per workflow, depending on the number of apps and the amount of error handling required.
-- **Maintenance**: $150 to $400 per month. This covers monitoring, fixing broken connections, and minor tweaks.
+I charge in two parts:
 
-## A real project walkthrough
+1. **Build fee:** $400 to $900, depending on how many apps are involved and how many decision points exist in the workflow.
+2. **Maintenance retainer:** $100 to $250 per month. I monitor the automation, fix broken connections, and make small changes.
 
-A local landscaping business had leads sitting in a website contact form for days before anyone replied. The owner was checking email manually and often missed messages.
+A typical client saves five to ten hours per week. At their hourly rate, the automation pays for itself in the first month.
 
-Here is what I built:
+## A typical project, step by step
 
-1. Website form submission hits a webhook.
-2. Make.com parses the name, email, address, and service type.
-3. The data creates a record in Airtable.
-4. Make sends an SMS to the owner and an email confirmation to the customer.
-5. If the owner does not mark the lead as contacted within four hours, a second reminder fires.
-
-Build time: six hours, plus two hours writing a handoff document. Fee: $1,100. The owner told me their average response time dropped from twenty-four hours to under twenty minutes.
-
-## How I find clients
-
-I do not run ads. I use three channels:
-
-- **Cold email** to businesses with visible contact forms. I mention one specific manual task I noticed on their site.
-- **LinkedIn posts** with before-and-after screenshots of a workflow, always with the client’s name removed.
-- **Referrals** from accountants and bookkeepers who see their clients struggling with data entry.
+1. **Discovery call.** I ask the client to show me exactly what they do, click by click. I record the screen.
+2. **Process map.** I write down every trigger and action. If a human has to make a judgment call, that step stays manual unless the rules are clear.
+3. **Build in Make.** I connect the apps, map the data fields, and add filters so bad data does not break the flow.
+4. **Test with fake data.** I run ten test records through the scenario before turning it on for real.
+5. **Handoff.** I give the client a short video showing how to check the run history and what to do if an error appears.
+6. **Retainer.** I check the automation once a week for the first month, then monthly after that.
 
 ## The honest limitation
 
-Automation breaks. APIs change, websites update their HTML structure, and a client will inevitably paste a phone number into an email field. When something breaks, the client expects an instant fix because they think the system runs itself. I spend roughly one hour per week just monitoring and patching workflows that used to work fine. If you sell automation, you are also selling ongoing maintenance, not a one-time setup.
+Automation is not set-and-forget. Apps change their APIs, clients add fields without telling me, and authentication tokens expire. I have spent Saturday mornings fixing a broken integration that I built six months ago, and I do not always bill for that time. If you hate troubleshooting other people's software at odd hours, this side hustle will frustrate you.
+
+## How to start
+
+Pick one repetitive task you or someone you know does every week. Map it out. Build it in Make using free-tier accounts. Charge a friend or former coworker a flat fee to set it up. Once you have three working examples, you have a portfolio.
+
+Start
