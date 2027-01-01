@@ -1,84 +1,51 @@
 # Automation side hustles
 
-# How I Built Three Automation Side Hustles That Pay My Mortgage
+# How I Run Automation Side Hustles Without Trading Hours for Dollars
 
-I didn't set out to build a portfolio of automation income streams. I started with a single Python script that saved me four hours a week at my day job, and a coworker offered me $200 to customize it for their team. That was the proof of concept I needed.
+I built my first automation side hustle because I was tired of manually copying data between a client’s Shopify store and their accounting spreadsheet. That single task took them four hours every week. I connected the two with a scenario that runs on its own, and they paid me $500 to set it up plus $120 a month to keep it running. I have not touched that client’s account in fourteen months.
 
-Five years later, three distinct automation products cover my mortgage payment every month. Here's exactly how each one works, what they earn, and the trade-offs nobody talks about.
+Here is how I approach automation side work, the stack I use, and what I charge.
 
----
+## What I actually sell
 
-## Hustle 1: E-commerce Order Routing Bot
+I do not sell “automation” as a vague concept. I sell the removal of a specific manual task. The most repeatable offers I have used are:
 
-**Monthly revenue:** $1,800–$2,200  
-**Time investment:** 3–4 hours/month maintenance  
-**Tech stack:** Python, Shopify API, Google Sheets, Zapier
+- **Lead intake:** A website form submission creates a record in Airtable, sends a Slack alert to the owner, and triggers a Gmail sequence to the lead.
+- **Invoice follow-up:** A sheet of unpaid invoices checks dates daily and sends reminder emails when an item is seven days overdue.
+- **Content cross-posting:** An RSS feed or Airtable base pushes updates to Twitter, LinkedIn, and a Telegram channel without manual copying.
+- **Price monitoring:** A script checks competitor pages once per day and emails when a tracked product changes price.
 
-A friend runs a mid-sized Shopify store doing ~3,000 orders/month across three warehouses. Their team manually copied order data into a Google Sheet, filtered by SKU and destination, then emailed CSV files to each fulfillment center. Errors meant wrong items shipped, chargebacks, and angry customers.
+Each of these solves a visible pain. Business owners understand “stop copying and pasting” much faster than they understand “API integration.”
 
-I built a middleware service that:
-1. Polls Shopify's REST Admin API every 15 minutes for new paid orders
-2. Enriches each line item with warehouse assignment rules (stored in a separate Google Sheet they control)
-3. Pushes formatted CSVs to each warehouse's SFTP drop folder
-4. Tags orders in Shopify with fulfillment status and tracking links
+## My stack and what it costs
 
-**The numbers:** They pay $1,500/month base + $0.10/order over 2,000. Average month lands around $1,950. I spend roughly 90 minutes per quarter updating API versions or adjusting logic when they add a warehouse.
+I keep the toolbox small so I am not juggling ten platforms.
 
-**The catch:** Shopify's rate limits are brutal during flash sales. Black Friday 2022 broke the poller—I had to implement exponential backoff and a dead-letter queue in one night while orders piled up. Now I maintain a separate "burst mode" that spins up a temporary worker on Railway ($5/month) when webhook volume exceeds 100/minute.
+- **Make.com** (formerly Integromat): This is the engine for most of my client work. A basic scenario with three to four modules costs about $9 per month.
+- **Airtable:** I use it as a lightweight database for clients who do not have a CRM. The free tier handles most small businesses.
+- **Gmail and Google Sheets:** Free, reliable, and easy to hand off to a client who wants to tweak rows themselves.
+- **Python with Selenium or Playwright:** I use this only when a website has no API and no integration exists. It adds complexity, so I treat it as a last resort.
+- **Loom:** I record five-minute walkthroughs for clients instead of writing long manuals.
 
----
+My total monthly software cost across all active automations stays under $40. I bill clients separately for setup and a monthly maintenance retainer.
 
-## Hustle 2: Real Estate Lead Enrichment Pipeline
+## A concrete example
 
-**Monthly revenue:** $900–$1,300 (seasonal)  
-**Time investment:** 2 hours/month  
-**Tech stack:** Node.js, Puppeteer, Airtable, Twilio, SendGrid
+One client runs a local cleaning business. New booking requests arrived through a Typeform, and the owner manually typed each one into Google Calendar, then texted the cleaner.
 
-A realtor friend complained that Zillow/Realtor.com leads arrived with just a name and phone number. Her team spent 20 minutes per lead manually searching county records, LinkedIn, and Facebook to qualify before calling.
+I built a scenario that:
 
-The pipeline:
-1. Webhook receives new lead from their CRM (Follow Up Boss)
-2. Puppeteer scrapes county assessor sites for property ownership history, tax assessed value, and equity position
-3. Clearbit enrichment adds employment, company size, LinkedIn URL
-4. Twilio Lookup validates phone type (mobile vs landline) and carrier
-5. Scored lead (0–100) lands in Airtable with "Call Now" / "Nurture" / "Trash" tags
-6. Automated SMS + email sequence triggers for "Nurture" tier
+1. Watches the Typeform for new submissions.
+2. Creates a Google Calendar event with the client name, address, and time.
+3. Sends an SMS-style email to the cleaner’s phone gateway.
+4. Adds the lead to an Airtable base for monthly invoicing.
 
-**The numbers:** She pays $0.75/enriched lead, minimum $500/month. Volume swings wildly—January runs ~600 leads, July ~1,200. My costs: $45/month for Clearbit, $20 for Twilio, $5 for Railway hosting. Net margin ~85%.
+I charged $400 for the build and $60 per month for maintenance. The scenario runs about 30 times per month. I spend roughly fifteen minutes per month checking the execution log. The client saves about five hours per week.
 
-**The catch:** County websites change HTML structure without notice. I maintain 47 separate scraper modules. When Cook County (Illinois) redesigned their portal last year, 3,200 leads errored out before I caught it. Now I run a daily "canary" test against each scraper and alert on schema changes—but I still lose ~2% of leads to silent failures.
+## How I find clients without job boards
 
----
+I avoid general freelance marketplaces for this work. They are flooded with low-budget automation gigs that pay less than the setup is worth.
 
-## Hustle 3: SaaS Churn Prediction Micro-SaaS
+Instead, I look for service businesses with visible manual processes: property managers, cleaning companies, boutique agencies, and e-commerce shops selling on multiple platforms. My outreach is simple. I find a public form or a public spreadsheet they use, record a Loom video showing where a human is copying data from one place to another, and send it with a short note: “I can make this run by itself. Here is what it looks like.”
 
-**Monthly revenue:** $2,400 (flat, 12 customers at $200/mo)  
-**Time investment:** 6–8 hours/month (support + feature requests)  
-**Tech stack:** FastAPI, PostgreSQL, Redis, Stripe, React admin panel
-
-This one started as an internal tool at my last full-time job. The CS team needed to know which accounts would churn 60 days before renewal. I built a lightweight ML pipeline using only behavioral signals—login frequency, feature adoption depth, support ticket sentiment, invoice payment timing.
-
-When I left, I negotiated rights to the model (not the customer data) and rebuilt it as a standalone B2B product. Current version:
-- Ingests event data via Segment/webhook/CSV upload
-- Computes 47-day rolling features per account
-- XGBoost model outputs churn probability + top 3 risk factors
-- Daily sync pushes scores to Salesforce/HubSpot custom fields
-- Admin panel lets CSMs set intervention thresholds and track save rates
-
-**The numbers:** 12 customers at $200/month = $2,400 MRR. Churn on *my* product is 0% in 18 months (knock wood). Support load is low—mostly onboarding new event schemas. Biggest cost is my time selling: 3–4 demo calls/month to maintain pipeline.
-
-**The catch:** Enterprise sales cycles are 60–90 days. I've had three "verbal yes" deals ghost after legal review. The model also degrades silently—feature drift means I must retrain quarterly and validate against holdout sets. One customer's score distribution shifted 15 points over six months because they launched a mobile app that changed login patterns. I caught it in a scheduled audit, but it's a reminder: *models rot.*
-
----
-
-## The Honest Trade-Off Nobody Mentions
-
-**You become the on-call engineer for other people's revenue.**
-
-When the Shopify bot goes down, my friend loses $12K/hour in unfulfilled orders. When the lead pipeline breaks, the realtor's team wastes 40 hours on manual research. When the churn model drifts, a CSM might miss a saveable account worth $50K ARR.
-
-I've taken calls at 11 PM, canceled weekend plans, and debugged production issues from a hotel lobby. The "passive income" narrative is a lie—these are *products with customers*, and customers have SLAs (explicit or implied).
-
-I mitigate this three ways:
-1. **Contractual boundaries:** Each agreement defines "business hours support" and "emergency rate" ($300/hr, 2-hour minimum). I've invoked emergency rate twice in five years.
-2. **Observability first:** Every service has health endpoints, structured logs to Loki, and P
+If they respond, I offer a paid audit for $
