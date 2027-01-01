@@ -1,46 +1,33 @@
 # Agent pipelines
 
-# Building Agent Pipelines for Automated Online Earnings
+# Building Agent Pipelines That Earn While Offline
 
-The first agent pipeline I built was a mess. I connected three language model steps with a spreadsheet and hoped the output would turn into paying clients. It didn’t. What worked was treating the pipeline like an assembly line: each agent has one job, a strict input, and a strict output. If a step fails, the whole thing stops instead of spitting out garbage.
+I run three agent pipelines that handle lead qualification, content distribution, and invoice tracking. The first one cost me $47 to build and now processes about 120 inbound requests per month without me touching it.
 
-## What I mean by agent pipeline
+An agent pipeline is not a single chatbot. It is a chain of LLM calls connected by tools, where each step passes structured data to the next. Think of it as an assembly line where the worker is a language model and the conveyor belt is your automation software.
 
-An agent pipeline is a sequence of autonomous steps where a language model agent handles a task, passes its result to the next agent, and repeats until a business outcome is reached. It is not a single chatbot. It is a workflow. In my setup, one agent researches a prospect, another writes the outreach message, a third checks it against my pricing rules, and a fourth logs everything into my invoicing system.
+## The stack I use
 
-## The stack I actually use
+- **n8n** for orchestration. I self-host it on a small VPS for $11 per month.
+- **OpenAI API**. I use gpt-4o-mini for classification and extraction, and gpt-4 for drafting and reasoning.
+- **Google Sheets** as the lightweight database and audit log.
+- **Resend** for transactional email and **Slack** for alerts.
 
-I run this on a combination of no-code and code tools so I do not have to manage servers.
+A single pipeline run usually costs between $0.03 and $0.08 in API fees. At my volume, the entire infrastructure runs under $30 per month.
 
-- **Framework:** CrewAI or LangGraph, depending on whether I need strict sequential control or conditional branching.
-- **Model:** A large language model API accessed through a provider I already use for other projects.
-- **Database:** Airtable for storing leads, pipeline status, and payout records.
-- **Automation glue:** Make.com to move data between Airtable, my email sender, and Stripe.
-- **Payments:** Stripe for invoicing once a lead converts.
+## A concrete pipeline: inbound lead triage
 
-Monthly tool costs stay under $200, not including the LLM API usage, which varies by volume.
+Step 1: A webhook catches a form submission from my website.
+Step 2: An LLM extracts name, company, budget, and intent from the raw text.
+Step 3: A router splits the flow. If the budget is under $500, the lead goes into a nurture sequence. If it is over $500, I get a Slack alert.
+Step 4: Another LLM drafts a personalized reply using the extracted fields.
+Step 5: A human approval gate pauses the run. I review the draft in a simple n8n form and click send or reject.
+Step 6: The final email is sent, and the result is logged to Google Sheets.
 
-## A pipeline I run for lead generation
+Before this pipeline, I spent roughly 90 minutes every morning triaging inbound messages. Now I review about eight pre-drafted messages instead of 120 raw submissions.
 
-Here is the exact flow I use for a service-based offer:
+## Where pipelines break
 
-1. **Intake:** A form submission lands in Airtable with a website URL and budget range.
-2. **Research agent:** Visits the URL, extracts the business niche, team size, and whether they already use a competitor. Output: a structured JSON object.
-3. **Qualify agent:** Compares the research against my ideal client profile. If budget is under $1,000 or the niche is excluded, the pipeline stops and sends a polite decline email.
-4. **Outreach agent:** Drafts a cold email using the research details and my offer template. It references one specific thing from the website so it does not look like spam.
-5. **Review agent:** Checks the draft for banned phrases, length, and placeholder errors. If it fails, it rewrites once. If it fails again, it flags the record for me.
-6. **Send and log:** Make.com sends the email through SendGrid and marks the Airtable record as "Contacted."
+The honest limitation is state management. LLMs are stateless, so if a pipeline step fails halfway through—say, the email send succeeds but the spreadsheet write fails—you can end up with duplicate outreach or missing records. I built a retry queue and a unique run ID for every lead, but debugging a broken loop still costs time and API money. You cannot set it and forget it forever.
 
-I track conversion at each step. On average, 60 percent of form submissions pass qualification, 40 percent of qualified leads get an email sent, and about 12 percent of those emails turn into a booked call.
-
-## Where the money actually comes from
-
-The pipeline itself does not earn money. It earns time. By automating research and first contact, I can handle four times the lead volume without hiring an assistant. The revenue comes when a lead books a call and signs a service agreement. I invoice through Stripe, and the pipeline records the payment so I know which lead source produced which client.
-
-## The honest limitation
-
-LLM agents hallucinate details. About one in ten outreach emails includes a slightly wrong claim about the prospect’s business, even after the review agent checks it. I have to spot-check a sample of outputs every week, and if I scale volume without increasing review, the error rate climbs fast. The trade-off is speed versus accuracy: the faster the pipeline runs, the more manual oversight it needs to avoid sending incorrect information to prospects.
-
-## How to start without breaking anything
-
-Pick one repetitive task in your earning process that has clear inputs and outputs. Build a two-agent pipeline
+If you are starting out, build one pipeline for a repetitive task you already do manually. Map the steps on paper first, then automate only the parts with clear inputs and outputs. The rest should stay human.
