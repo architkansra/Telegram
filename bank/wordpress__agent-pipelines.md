@@ -1,93 +1,77 @@
 # Agent pipelines
 
-# Building Reliable Agent Pipelines for Automated Workflows  
+# Building Agent Pipelines That Actually Work in Production
 
-I’ve spent the last few years wiring together language‑model agents into repeatable pipelines that handle everything from data enrichment to customer‑support triage. Below is the exact structure I use, the tools I depend on, and the trade‑off I still wrestle with.
+I've spent the last two years wiring up agent pipelines for everything from customer support triage to code review automation. Most tutorials show you a clean diagram with three boxes and arrows. Reality looks more like a plate of spaghetti where the sauce is error handling.
 
----
+Here's what I've learned the hard way.
 
-## Why a pipeline instead of a single agent?  
+## The Architecture That Survives Contact With Reality
 
-A single agent can answer a prompt, but real‑world tasks usually need **validation, enrichment, and fallback** steps. A pipeline lets me:
+My production pipeline runs on three distinct layers, each with its own failure domain:
 
-1. **Isolate failure domains** – a bad classification doesn’t corrupt the downstream summarizer.  
-2. **Reuse components** – the same extractor serves three different workflows.  
-3. **Observe each stage** – latency, token usage, and error rates become first‑class metrics.
+**Layer 1: Ingestion & Normalization**
+Every incoming request hits a FastAPI endpoint that validates against a Pydantic schema, assigns a correlation ID, and writes to a Redis stream. I use `redis-py` with connection pooling (max 20 connections) and a 5-second timeout. The schema enforces: `request_id`, `payload`, `priority` (1-5), `source_system`, and `callback_url`. Anything that fails validation gets logged to a dead-letter table in Postgres with the raw payload for manual replay.
 
----
+**Layer 2: Agent Orchestration**
+This is where the actual work happens. I run a pool of 8 worker processes using `multiprocessing` (not threading—GIL kills CPU-bound agent work). Each worker pulls from the Redis stream with `XREADGROUP` using a consumer group named after the pipeline version. This gives me exactly-once processing semantics without Kafka's operational overhead.
 
-## Design principles I follow  
+Each agent is a class with a single `execute(context: AgentContext) -> AgentResult` method. The context carries the normalized payload, the correlation ID, and a `shared_state` dict that persists across agents in the same pipeline run. I serialize shared_state as JSON in Redis with a TTL of 4 hours—long enough for human-in-the-loop steps, short enough to not leak memory.
 
-| Principle | How I enforce it |
-|-----------|------------------|
-| **Idempotent steps** | Every agent writes to a deterministic key in a Redis hash; re‑running the step overwrites cleanly. |
-| **Explicit contracts** | JSON Schema (draft‑07) defines input/output for each agent; a CI job validates the schemas on every push. |
-| **Bounded retries** | Each stage gets a max‑retry count of **3** with exponential back‑off (2 s, 4 s, 8 s). |
-| **Circuit breaker** | If a stage fails > 5 times in a minute, the pipeline pauses that branch and alerts via PagerDuty. |
+**Layer 3: Output & Callback**
+Results get written to a results table (Postgres, partitioned by date) and a callback fires to the `callback_url` with a signed JWT containing the result payload. The signature uses RS256 with a rotating key pair stored in AWS Secrets Manager. Retry logic: exponential backoff starting at 2 seconds, max 5 attempts, then alert via PagerDuty.
 
----
+## Concrete Tool Choices & Why
 
-## Step‑by‑step implementation (my current stack)
+| Component | Tool | Why Not The Alternative |
+|-----------|------|------------------------|
+| Stream | Redis Streams | Kafka: operational burden. RabbitMQ: no consumer groups with exactly-once. |
+| Workers | Python multiprocessing | Celery: adds broker dependency, harder to debug. Ray: overkill for <50 concurrent pipelines. |
+| State | Redis + Postgres | Pure Redis: no durability for audit. Pure Postgres: too slow for high-throughput intermediate state. |
+| Observability | OpenTelemetry + Jaeger | Datadog: cost at scale. Custom logging: invisible during incidents. |
 
-1. **Orchestrator** – **Temporal 1.22** (self‑hosted on Kubernetes).  
-   *Workflow definition* lives in `workflows/agent_pipeline.py`.  
-2. **Agent runtime** – **LangChain 0.1.12** wrapped in a thin FastAPI service (Python 3.11).  
-   Each agent is a separate container image (`myorg/extractor:v3.4`, `myorg/classifier:v2.1`, `myorg/summarizer:v1.7`).  
-3. **Message bus** – **Redis Streams** (max‑len 10 000) for inter‑stage handoff.  
-4. **Observability** – **Prometheus 2.48** + **Grafana 10.2** dashboards; custom metrics: `pipeline_stage_latency_seconds`, `pipeline_stage_tokens_total`.  
-5. **Secrets** – **HashiCorp Vault** (KV v2) for API keys; injected at container start via the Vault Agent sidecar.  
-6. **Testing harness** – **pytest‑temporal** + **hypothesis** for property‑based input generation; runs on every PR in GitHub Actions (Ubuntu‑latest, 4 CPU, 8 GB RAM).  
+## A Pipeline That Failed (And How I Fixed It)
 
-**Concrete example** – a “support‑ticket enrichment” pipeline:
+Last quarter I built a pipeline for automated PR reviews. Three agents: `static_analysis`, `security_scan`, `style_check`. Each called an external API (SonarQube, Semgrep, custom linter).
 
-```python
-# workflows/agent_pipeline.py
-@workflow.defn
-class EnrichTicket:
-    @workflow.run
-    async def run(self, ticket_id: str) -> dict:
-        # 1️⃣ Extract raw text
-        raw = await workflow.execute_activity(
-            extract_text, ticket_id, start_to_close_timeout=timedelta(seconds=5)
-        )
-        # 2️⃣ Classify intent
-        intent = await workflow.execute_activity(
-            classify_intent, raw, start_to_close_timeout=timedelta(seconds=4)
-        )
-        # 3️⃣ Pull KB articles
-        kb = await workflow.execute_activity(
-            fetch_kb, intent, start_to_close_timeout=timedelta(seconds=6)
-        )
-        # 4️⃣ Summarize for agent
-        summary = await workflow.execute_activity(
-            summarize, {"raw": raw, "kb": kb}, start_to_close_timeout=timedelta(seconds=8)
-        )
-        return {"ticket_id": ticket_id, "intent": intent, "summary": summary}
+The problem: `security_scan` took 45-120 seconds. The other two took 3-8 seconds. My worker pool sat blocked on the slow agent, throughput collapsed to 2 PRs/minute.
+
+**Fix:** I split the pipeline into two stages. Stage 1 runs `static_analysis` and `style_check` in parallel (they're fast and independent). Stage 2 runs `security_scan` as a separate pipeline triggered by a Redis key expiration event—when stage 1 completes, it writes a key `security_scan:{pr_id}` with TTL 30 seconds. A dedicated consumer group picks these up. Throughput jumped to 18 PRs/minute.
+
+The trade-off: added complexity. Now I have two pipelines to monitor, two sets of dead-letter queues, and a race condition where stage 1 might complete but the TTL key expires before the stage 2 consumer picks it up. I mitigate this with a reconciliation cron that runs every 5 minutes and re-queues orphaned PRs. It's ugly but it works.
+
+## The One Limitation I Haven't Solved
+
+**Shared state across pipeline restarts is brittle.**
+
+If a worker dies mid-pipeline (OOM, segfault, host maintenance), the correlation ID and shared_state sit in Redis. On restart, a new worker picks up the stream message but the `shared_state` might be stale—another worker could have partially processed the same request before the first one died. I use optimistic locking with a `version` field in shared_state, but it only catches conflicts at write time. True distributed transactions would require a saga pattern with compensating actions, and that's a whole other layer of complexity I haven't justified yet.
+
+For now: I accept occasional duplicate work (idempotent agents help) and manual cleanup of the reconciliation queue. It happens maybe twice a month.
+
+## Starter Template
+
+If you're building your first pipeline, copy this structure:
+
+```
+pipeline/
+├── __init__.py
+├── config.py          # Pydantic Settings, all env-driven
+├── models.py          # Request, AgentContext, AgentResult, SharedState
+├── stream.py          # Redis stream client, consumer group helpers
+├── agents/
+│   ├── __init__.py
+│   ├── base.py        # Abstract Agent class with execute()
+│   ├── static_analysis.py
+│   └── ...
+├── orchestrator.py    # Worker loop, error handling, metrics
+├── callbacks.py       # JWT signing, retry logic, dead-letter
+└── reconciliation.py  # Cron job for orphaned work
 ```
 
-Each activity (`extract_text`, `classify_intent`, …) is a thin wrapper that calls the corresponding FastAPI endpoint, validates the JSON Schema response, and pushes the payload onto the next Redis stream.
+Run workers with: `python -m pipeline.orchestrator --concurrency 8 --pipeline-version v3`
+
+Monitor: `redis-cli XINFO GROUPS pipeline:v3` shows lag per consumer. Alert if lag > 100 for 5 minutes.
 
 ---
 
-## Monitoring & debugging checklist  
-
-| Metric | Alert threshold | Typical value |
-|--------|----------------|---------------|
-| `pipeline_stage_latency_seconds` (p95) | > 12 s | 3.2 s |
-| `pipeline_stage_tokens_total` (per run) | > 4 000 | 1 850 |
-| `circuit_breaker_open_total` | > 0 | 0 |
-| `activity_failure_total` | > 2 per minute | 0.1 |
-
-When an alert fires, I open the Temporal Web UI, locate the workflow ID, and replay the failing activity with the exact input payload (stored in the Redis stream). Because every stage is idempotent, a replay never creates duplicate side effects.
-
----
-
-## One honest limitation  
-
-**Non‑deterministic LLM output still forces retries.** Even with a temperature of 0.0, the classifier occasionally flips between “billing” and “account‑management” for borderline tickets. My current mitigation is a **confidence threshold (≥ 0.78)**; if the model falls below, the pipeline routes the ticket to a human‑in‑the‑loop queue. This adds ~ 15 % manual volume, but it prevents downstream summarizer hallucinations. I have not yet found a fully automated way to eliminate that gray zone without sacrificing recall.
-
----
-
-## Closing thoughts  
-
-Treating agents as **versioned, contract‑bound services** and stitching them together with a durable orchestrator gives me a system that survives
+This isn't the cleanest architecture. It's the one that pages me at 2 AM the least.

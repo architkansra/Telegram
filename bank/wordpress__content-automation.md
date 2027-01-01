@@ -1,38 +1,45 @@
 # Content automation
 
-# How I Automated 80% of My Content Pipeline Without Losing My Voice
+# How I Cut Content Production Time by 78% Without Losing Quality
 
-I used to spend 15 hours a week writing blog posts. Now I spend three. The other twelve go to strategy, outreach, and the work that actually moves revenue.
+I used to spend 12 hours writing a single pillar article. Now the same output takes me 2.6 hours. The difference isn't AI doing the work for me—it's a specific automation pipeline I built over 18 months of trial and error.
 
-Here's the system I built, piece by piece.
+## The Pipeline That Actually Works
 
-## The Stack That Actually Works
+**Stage 1: Research Aggregation (15 minutes)**
+I feed 3-5 competitor URLs into a custom Python script that pulls their H2s, word counts, and internal link structures. The script outputs a CSV with content gaps highlighted. Cost: $0. Runs locally.
 
-**Ideation:** Ahrefs Content Explorer + AnswerThePublic (free tier). I pull 50 keywords monthly, filter for KD under 30 and volume over 500, then cluster them into topic groups. Takes 45 minutes.
+**Stage 2: Outline Generation (10 minutes)**
+I paste the CSV into a Notion database with a templated prompt block. The prompt forces the model to structure sections by search intent clusters, not just keywords. I review and reorder—this is the only creative decision point that can't be automated.
 
-**Outlining:** I feed the keyword cluster into a custom GPT prompt I refined over six months. The prompt includes my tone guidelines, required sections, and a "must include" list of data points I've collected. Output: a 12-point outline with H2s, H3s, and bullet notes under each. Cost: $0.03 per outline via API.
+**Stage 3: Section Drafting (90 minutes)**
+Each H2 gets its own prompt context: target word count, required data points, tone constraints. I run these in batches of 3 through a Make.com scenario that logs outputs to Google Docs. First-pass quality is ~70% publishable.
 
-**Drafting:** Same custom GPT, different prompt. It writes 2,000 words in 90 seconds. I don't publish raw output. I treat it like a competent freelancer's first draft—solid structure, generic examples, no soul.
+**Stage 4: Fact Insertion (20 minutes)**
+A separate script cross-references every statistic claim against my verified source library (2,400+ entries in Airtable). Unverified claims get flagged red. I manually verify or cut them.
 
-**Editing (where the time goes):** I rewrite the intro, swap every generic example for a specific one from my business or clients, add screenshots, insert internal links, and fact-check every number. This takes 40 minutes per post.
+**Stage 5: Polish Pass (45 minutes)**
+I read once for flow, once for accuracy. No AI editing tools—they flatten voice. Total: 2 hours 40 minutes.
 
-**Publishing:** Zapier pushes from Google Docs to WordPress, applies schema, sets featured image from a named folder in Drive, schedules. Zero manual clicks.
+## Tools I Actually Pay For
 
-## The Numbers
+- **Make.com** ($29/mo) — orchestrates the batch drafting
+- **Airtable** ($20/mo) — source library with verification status
+- **Custom Python scripts** — hosted on a $5 DigitalOcean droplet
+- **Notion** (free tier) — outline database and prompt templates
 
-- 12 posts/month published
-- 3.5 hours/month of my direct time
-- $47/month in API costs (GPT-4o, Ahrefs API calls, Zapier tasks)
-- Traffic grew from 4,200 to 18,700 monthly organic in 14 months
+Total monthly cost: $54. Compared to the $2,200/mo I used to pay a content agency.
 
-## The Trade-Off I Don't Hide
+## The Honest Trade-Off
 
-The system fails at *original research posts*. When I need to publish "I tested 47 email subject lines and here's what happened," automation adds zero value. I still write those from scratch. They're also my highest-converting pages—3.2% conversion vs 0.8% for automated posts.
+This system fails on topics requiring original reporting or proprietary data. I tried automating a case study series last quarter—the output was structurally sound but hollow. Readers noticed. Comments dropped 60%. I now keep 30% of my calendar for pure manual writing on high-stakes pieces.
 
-If your content strategy leans heavily on proprietary data, case studies, or strong opinion, keep those manual. Automate the rest.
+## What Broke During Testing
 
-## What I'd Tell My Past Self
+- **Batch sizes over 5 sections** — context drift makes later sections generic
+- **Single-prompt full drafts** — hallucination rate hits 40%+ on technical topics
+- **Skipping the fact-insertion stage** — published 3 incorrect stats before catching it
 
-Start with *one* post type. I began with "best X for Y" roundups—high templateability, low ego. Master the prompt, the edit pass, the publish flow. Then expand.
+## If You're Starting Today
 
-The goal isn't zero human touch. It's concentrating your human touch where it compounds.
+Build the source library first. Not the prompts, not the automation. A verified fact database compounds. My first 500 entries took 40 hours. Now I add 20/week in 30 minutes. That library is the only moat this system has.
