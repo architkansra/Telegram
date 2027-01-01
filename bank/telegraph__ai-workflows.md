@@ -1,45 +1,35 @@
 # AI workflows
 
-# How I Run an AI Lead-to-Invoice Workflow
+# How I Built an AI Workflow That Runs My Online Writing Business
 
-I used to copy-paste client details from a form into an email, then rewrite the same pitch for every new lead. It took about 25 minutes per client, and I was losing weekends to admin.
+I used to spend four hours staring at a blank document before typing a single word. That changed when I stopped writing from scratch and started building a pipeline instead.
 
-Now I run a workflow that handles the intake, drafts the outreach, and queues the invoice. I still approve every message before it goes out, but the heavy lifting is done by a scenario I built in Make, connected to Airtable, the OpenAI API, and Stripe.
+Here is the exact workflow I run, with the tools and numbers I actually use.
 
-Here is the exact setup.
+## Step 1: Capture the brief
+Clients fill out a short intake form with their topic, target audience, word count, and three reference links. That form feeds directly into an Airtable base I call "Pipeline." Each new record gets a status of "Queued."
 
-## The stack
+I process about twelve briefs per week. Before automation, I copied each one by hand into a spreadsheet and spent twenty minutes just organizing them. Now the form does it in seconds.
 
-- **Make** for the automation scenario
-- **Airtable** as the lead database
-- **OpenAI API** (GPT-4o, temperature 0.3, max tokens 400) for drafting
-- **Gmail** for sending approved drafts
-- **Stripe** for invoicing
+## Step 2: Pull source material
+I use a no-code automation platform (Make.com) to watch the Airtable base. When a record hits "Queued," the scenario grabs the three reference links and sends them to a research tool that extracts the main text. The cleaned text lands in a Notion database tagged with the client name and project ID.
 
-## The four steps
+This step costs roughly $0.12 per project in API fees and replaces what used to be thirty minutes of manual copying and pasting.
 
-**Step 1: Capture the lead.**  
-A prospect fills out a short intake form. The submission creates a new record in Airtable with fields for name, company, budget, timeline, and project type. I use a single-select field called "Status" set to "New."
+## Step 3: Generate the first draft
+The automation then sends the research text to a large-language model API with a prompt template I refined over about sixty test runs. The prompt specifies tone, structure, word count, and a rule to never invent statistics. I set temperature to 0.7 and max output to 2,000 tokens.
 
-**Step 2: Enrich and draft.**  
-Make watches the Airtable base. When a record hits "New," it sends the lead details to the OpenAI API with this prompt:
+The model returns a draft in under ninety seconds. I store it back in Notion under a "Draft" status.
 
-> Write a 120-word outreach email for a freelance copywriter. Tone: direct, no fluff. Reference the client's budget of {{Budget}} and timeline of {{Timeline}}. Include one specific question about their current project. End with a Calendly link. Do not use the words "excited" or "thrilled."
+## Step 4: Human edit pass
+I open the draft, read it once for flow, and spend twenty minutes tightening transitions and verifying any numbers against the source links. I never publish straight from the model. The machine handles structure and first-draft prose; I handle voice and accuracy.
 
-The API returns a draft, which Make writes back into an Airtable field called "AI Draft."
+This is the only manual step in the chain, and it brings my total hands-on time per article down from four hours to roughly forty-five minutes.
 
-**Step 3: Human approval.**  
-I open Airtable once a day. I read the AI draft, fix any hallucinated numbers, and change the Status to "Approved." If something is off, I edit the draft directly in Airtable and then set it to Approved. I never let the AI send without this click.
+## Step 5: Delivery and invoicing
+Once I mark a Notion record as "Ready," another automation pushes the text to the client’s content management system and triggers an invoice in my billing tool. The client gets an email with the live link and a payment request for the agreed rate, which is typically $150 to $250 per piece depending on length.
 
-**Step 4: Send and invoice.**  
-When Status flips to "Approved," Make sends the email through Gmail and creates a Stripe invoice for 50 percent of the quoted project fee. The client gets the draft and the invoice at the same time.
+## The honest limitation
+The system occasionally fabricates a statistic or misattributes a quote, especially when the source material is dense. Because of that, I cannot remove the human edit pass without risking errors. The trade-off is speed versus full autonomy: I save hours, but I still have to read every word before it goes live.
 
-## The numbers
-
-I process about 40 leads a month. The workflow saves me roughly six hours of writing and invoicing each month. Each approved lead generates an invoice averaging $350. The entire scenario costs me under $15 a month in API and platform fees.
-
-## The limitation
-
-The AI sometimes invents details or pulls the wrong custom field, especially when a lead uses odd capitalization in the form. Because of that, I trade full automation for accuracy. It is a semi-automated system, not a set-it-and-forget-it machine. If I skip the approval step, I end up sending emails with wrong names or mismatched budgets, which costs more time to fix than the automation saves.
-
-If you want to replicate this, start with one scenario and one client type. Do not try to automate your entire business in a weekend. Build the approval step first, then remove it only when you trust the output.
+If you are thinking about building something similar, start with one repeatable task—intake, research, or formatting—and automate only that. Add the next piece only after the first one runs without errors for a full month.
