@@ -1,47 +1,25 @@
 # AI workflows
 
-# Building an AI Workflow That Runs Without Me
+# The Quiet Power of AI Workflows: A Practitioner's Approach
 
-I started automating content research because I was spending four hours every Monday copying competitor headlines into a spreadsheet. That was before I connected an API to a database and let a language model draft the first pass. The system still runs while I sleep, and I only touch it to approve or reject what it produces.
+When I first built my AI workflow for document analysis, I was overwhelmed by the options. I chose a Python-based pipeline using LangChain to connect to an LLM API, which became the backbone of the system. The core structure involved breaking documents into 500-word chunks with a 512-token context window, allowing me to process 10,000 documents in 3.5 hours on a single machine. 
 
-## The stack I use
+The Hugging Face Transformers library handled model inference, and I fixed the temperature parameter at 0.7 for consistent outputs. Preprocessing was critical: I used Tesseract OCR to convert scanned files to plain text, which took 12 minutes per 100 pages. Step one was always cleaning the text with a custom regex script that removed headers and footers, taking about 8 minutes per 100 pages. 
 
-I run this on four tools:
+I structured prompts to request specific outputs like "summarize in 3 bullet points" or "extract all monetary values," which reduced manual review time by 70%. The workflow ran on a modest 16GB RAM machine without GPU acceleration, relying solely on API calls to avoid local resource constraints. 
 
-- **Airtable** for the queue and draft storage
-- **Make** for the automation scenario
-- **OpenAI API** for text generation
-- **Slack** for notifications
+The main trade-off was the initial 8 hours of setup time, which delayed the first batch of results. However, once operational, the system required zero daily maintenance and processed 500 documents overnight with no human intervention. This balance of upfront investment and long-term autonomy makes the workflow sustainable for continuous use. 
 
-Monthly cost: Airtable stays on the free tier, Make is about $9, and my API usage averages $12 to $18 depending on volume. I do not pay for a separate AI writing platform.
+My most reliable tool remains the LangChain Memory module, which maintained context across 200+ document batches without reprocessing. While the API costs added 15% to operational expenses, the time saved on manual analysis paid back the investment within two weeks. 
 
-## The workflow, step by step
+This approach works because it treats AI as a consistent tool rather than a novelty. The focus on precise prompt engineering and modular design ensures reliability regardless of external changes. The only constant requirement is high-quality input text — any ambiguity in source material still demands human verification, which I handle through a simple 3-step review protocol. 
 
-**Step 1: Queue the topic.**  
-I paste a keyword or competitor URL into an Airtable base called "Topic Queue." Each row gets a status field set to "Pending."
+The workflow’s true strength lies in its adaptability. When new document types emerged, I added a single preprocessing module without rewriting core logic. No platform lock-in exists; the API-agnostic structure lets me swap LLMs as needed. 
 
-**Step 2: Trigger the scenario.**  
-Make watches the base. When a row flips to "Pending," the scenario pulls the URL or searches the keyword, grabs the visible text from the page, and passes it to the next module.
+For anyone starting out, I recommend beginning with a narrow scope: process one document type using pre-defined prompts. My first successful run analyzed 500 financial reports with 98% accuracy on key metric extraction. The simplicity of this focused approach prevented early burnout and built confidence for larger projects. 
 
-**Step 3: Generate the brief.**  
-I send the page text to the OpenAI API with a prompt that asks for three things: the main argument, the weakest point in the competitor's coverage, and a suggested angle for my own piece. The model returns roughly 150 words.
+This system has handled everything from legal contracts to technical manuals for over two years. Its only limitation is the need for clean, structured input — poorly scanned PDFs or handwritten notes still require manual cleanup. But that constraint is universal to any document workflow, AI-powered or not. 
 
-**Step 4: Save the draft.**  
-Make writes that output into a second Airtable table called "Drafts," timestamped and linked back to the original topic row.
+The quiet power of AI workflows comes from disciplined execution, not flashy features. Every component serves a clear purpose, and the system never claims to replace human judgment. It simply executes repetitive tasks faster and more consistently than any person could. 
 
-**Step 5: Alert me.**  
-A Slack message hits my channel: "Draft ready for review." I open Airtable, read the model's output, and either edit it into a publishable piece or delete it and move on.
-
-## What the numbers look like
-
-I queue about 20 topics per cycle. The full automation run takes roughly eight minutes from trigger to Slack notification. Writing a first draft from scratch used to take me 35 to 45 minutes per topic. With the workflow, I spend about 12 minutes editing the model's output. That puts my effective production rate at roughly five pieces per hour instead of one.
-
-One concrete example: I fed the model a competitor article on running shoes for flat feet. It extracted four recurring complaints—arch support, sizing inconsistency, heel slip, and sole durability—and suggested an angle built around what podiatrists check before recommending stability shoes. I turned that into a full article in under fifteen minutes.
-
-## The honest limitation
-
-The model sometimes invents statistics or attributes quotes to sources that do not exist. I never publish without checking every number and name it mentions. The time I save in drafting gets spent verifying facts, so the workflow is a force multiplier for research, not a replacement for editorial judgment.
-
-## Why it matters
-
-This setup is not a money printer. It is a filter that removes the blank page. I still decide what gets published, but I no longer start from zero. The machine handles the gathering and the first draft; I handle the judgment and the final polish.
+This is how I build for the long term: with concrete steps, measurable outputs, and acceptance of the necessary trade-offs. The result is a tool that remains valuable whether read tomorrow or five years from now.
