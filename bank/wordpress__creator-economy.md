@@ -1,53 +1,51 @@
 # Creator economy
 
-# The Creator Economy Works If You Own the Distribution
+# My Creator Economy Stack: Direct Audience Income Without Platform Gambling
 
-I make most of my online income from three digital products and a paid newsletter. I do not rely on a single social media algorithm to pay my bills, and I do not post daily dance videos or chase trending audio. My business is small, boring, and repeatable.
+I stopped relying on platform ad revenue as my primary income. Instead, I built a creator economy around direct audience relationships. Here is the exact system I use, the tools I pay for, and the numbers behind it.
 
-Here is exactly how I built it, what it costs, and where it falls short.
+## The Core Principle
 
-## What I sell
+Platforms rent you attention. You own nothing on a social network, and an algorithm change can cut your reach by half overnight. My rule is simple: publish everywhere, but convert to email everywhere. The email list is the asset. Everything else is a rental.
 
-I keep three offers. That is it.
+## My Tool Stack
 
-- A $27 Notion template for freelance project tracking
-- A $149 video course on editing podcast audio in Audacity
-- A $19-per-month membership with a monthly template drop and a group call
+I run the entire operation on a small, stable stack:
 
-Selling three things means I only need to write three sales pages, set up three checkout flows, and manage one customer-support inbox. More offers would split my attention and slow down email writing.
+- **WordPress (self-hosted)** – The content hub. I pay roughly $12 per month for hosting and own the domain outright.
+- **ConvertKit** – Email capture and automation. Free up to 10,000 subscribers, then $29 per month.
+- **Gumroad** – Digital product delivery. No monthly fee; they take 10 percent of each sale.
+- **Zoom** – Paid workshops and one-on-one calls. $15 per month.
+- **OBS Studio** – Free screen recording for tutorials.
 
-## The stack I actually use
+Total fixed software cost: about $56 per month.
 
-I run this on a self-hosted WordPress site. My monthly tool bill before revenue is roughly $60.
+## The Repeatable Process
 
-- **Website:** WordPress with a lightweight theme and WPForms for contact
-- **Email marketing:** ConvertKit (free up to 1,000 subscribers, then $29/month)
-- **Payments:** Gumroad for digital downloads, Stripe for membership recurring billing
-- **Video recording:** Loom for screencasts
-- **Video editing:** DaVinci Resolve (free version)
-- **Graphics:** Canva Pro ($12.99/month)
-- **Course hosting:** Gumroad’s built-in delivery for the video course; membership content lives behind a WordPress password-protected page
+Step 1: Pick a narrow topic. I do not teach "productivity." I teach "Notion systems for freelance writers." Narrow topics convert better because the audience recognizes a specific problem.
 
-I do not use a course platform with a 10% transaction fee. I do not use a landing-page builder that costs $99/month. Cheap tools force me to focus on the product instead of the dashboard.
+Step 2: Publish one long-form article per week on WordPress. Each article solves one tactical problem and includes a free resource—usually a checklist or template—in exchange for an email address.
 
-## How I get traffic without burning out
+Step 3: Send one email per week to the list. No automated welcome sequences longer than three emails. I write like I am emailing one person, not a broadcast list.
 
-I publish two long-form articles per month on my WordPress site. Each article targets one specific problem—something like “how to reduce podcast background noise” or “freelance invoice template for designers.” I write them once, and they keep drawing search traffic for years.
+Step 4: Sell a low-ticket digital product first. My entry offer is a $27 template. It is cheap enough that a new subscriber buys without thinking, which trains them to pay me.
 
-From each article, I link to a free checklist in exchange for an email address. That is my only lead magnet. I send one email per week to the list. When I have 1,200 subscribers, a broadcast usually produces two to four sales within two days.
+Step 5: Upsell to a higher-ticket offer. After someone buys the template, I offer a $197 live workshop or a $49 per month community. This is where most of the profit lives.
 
-I use one short-form social account as a discovery layer only. I repurpose article highlights into short posts, but I never treat that platform as my home base. If it changes its rules tomorrow, my revenue does not move.
+## The Numbers
 
-## Revenue reality
+I track three metrics religiously:
 
-The first three months earned zero dollars. By month six, I was at roughly $400 per month. By month twelve, I crossed $1,800 per month. Right now, the business averages between $2,000 and $3,500 per month, depending on whether I ran a launch that month.
+- **Subscriber value:** Across my list, each email subscriber is worth roughly $2.50 per month in product and workshop revenue.
+- **Conversion rate:** About 3 percent of new subscribers buy the $27 template within 14 days.
+- **Upsell rate:** Roughly 10 percent of template buyers purchase the $197 workshop within 60 days.
 
-About 60% of revenue comes from email broadcasts. The rest comes from evergreen search traffic clicking directly to product pages. Membership revenue is the most predictable part because it recurs, but it is also the part that demands the most ongoing work.
+With a list of 2,000 subscribers, that math produces predictable monthly revenue without needing viral traffic.
 
-## The honest limitation
+## The Honest Limitation
 
-This model is slow. It took me a full year to reach the point where the income replaced a part-time job, and I still handle every support email, every refund, and every broken download link myself. There is no team. If I stop writing emails for a month, revenue drops. The trade-off is that I own the customer list and the platform, so no algorithm can unpublish me overnight.
+This model trades speed for control. It takes months of consistent publishing before the email list generates enough income to replace a salary, and every piece of content requires my direct time. I cannot outsource the relationship-building part without losing the trust that makes people buy.
 
-## If you are starting today
+## What to Do First
 
-Pick one problem you can solve in under 30 minutes. Build one digital product that solves
+If you are starting from zero, install WordPress, connect an email form, and publish one useful article this week with a free download. Do not worry about social media followers yet. Worry about getting one person to give you their email address. That is where the creator economy actually begins.
