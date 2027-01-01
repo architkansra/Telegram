@@ -1,52 +1,44 @@
 # AI tools for passive income
 
-# Leveraging AI Tools for Sustainable Passive Income
+# How I Use AI Tools to Build Passive Income Streams
 
-I have built a modest stream of passive income by combining a handful of AI services with simple automation scripts. Below is the exact setup I use, the tools involved, the steps I follow, and the single trade‑off I accept.
+I sell three digital products on Gumroad. They bring in roughly $2,100 per month with fewer than five hours of maintenance per week. AI wrote the first drafts of my sales pages, generated the product images, and handles most of my customer FAQ responses. I did not build this overnight, and I do not rely on AI to run the business by itself.
 
-## 1. Automated Content Generation with OpenAI GPT‑3.5 API  
+Here is the stack and the process I use, broken down by the specific jobs each tool performs.
 
-- **Tool**: OpenAI GPT‑3.5 (text‑davinci‑003) accessed via the official API.  
-- **Cost**: $0.02 per 1,000 tokens (approximately $0.10 for a 500‑word article).  
-- **Steps**:  
-  1. Create a prompt template that asks for a list‑style article on a target keyword (e.g., “10 ways to improve home office ergonomics”).  
-  2. Use a Python script (requests library) to send the prompt and receive the response.  
-  3. Post‑process the output to insert a by‑line, add a short intro, and format with Markdown.  
-- **Result**: Each article costs under $0.15 and can be published on niche blogs that earn ad revenue or affiliate commissions.
+## 1. Product creation: AI writing and image generation
 
-## 2. Affiliate‑Link Insertion with WordPress Auto‑Post Plugin  
+My main products are Notion templates and short PDF guides. I start every product in the same way.
 
-- **Tool**: WordPress with the “Auto‑Post” plugin (free version).  
-- **Setup**:  
-  1. Connect the plugin to the RSS feed of the blog where the article will appear.  
-  2. In the plugin settings, map the AI‑generated content to the “post title,” “content,” and “excerpt.”  
-  3. Add a pre‑defined list of affiliate links (e.g., Amazon product URLs) and configure the plugin to insert a relevant link after each heading.  
-- **Outcome**: The blog automatically publishes the article, and the affiliate links generate commissions without further manual effort.
+**Writing:** I use Copy.ai to generate the initial outline and first draft of the guide text. I feed it a product description and target audience, then ask for a 1,500-word draft with specific section headers. The output usually needs a 60 percent rewrite. I replace vague claims with concrete steps, add screenshots, and insert my own voice. The final document lives in Google Docs before I export it as a PDF.
 
-## 3. Print‑On‑Demand Merchandise with Printful API  
+**Images:** For product mockups and social cards, I use Midjourney. I generate clean, flat-lay style images of a laptop or tablet with placeholder text, then overlay the real product title in Canva. A single product thumbnail takes about 15 minutes to produce, compared to the several hours it used to take me to stage photos manually.
 
-- **Tool**: Printful (free account) with its REST API.  
-- **Process**:  
-  1. Write a short, design‑agnostic description (e.g., “Minimalist coffee lover quote”) using the GPT‑3.5 API.  
-  2. Use a Node.js script to call the Printful “create product” endpoint, selecting a t‑shirt template.  
-  3. The script uploads a simple text‑based graphic generated via a free online tool (Canva’s free API).  
-- **Pricing**: Base product cost $12; selling price $25 yields $13 profit per sale.  
-- **Passive Aspect**: Once the product is listed, Printful handles production, shipping, and customer service.
+**Code:** When a product includes a small calculator or spreadsheet tool, I use GitHub Copilot to write the JavaScript. I recently built a budget calculator embedded in a Notion page. Copilot wrote the form handler and validation logic in under ten minutes. I tested it locally, then pasted the snippet into an HTML embed block.
 
-## 4. Data‑Driven Niche Site with Python Scraping  
+## 2. Sales and delivery: automation glue
 
-- **Tool**: Python (requests, BeautifulSoup) + a low‑cost VPS (e.g., DigitalOcean $5/month).  
-- **Steps**:  
-  1. Identify a niche with steady search interest (e.g., “indoor plant care”).  
-  2. Write a scraper that pulls the top 20 Google results for a set of seed keywords.  
-  3. Feed each extracted paragraph into the GPT‑3.5 API to rewrite it into a 300‑word guide, adding a “buy this tool” recommendation with an affiliate link.  
-  4. Store the content in a MySQL database and schedule a daily cron job to publish one article automatically on a static site generator (Hugo).  
-- **Metrics**: The site currently averages 2,000 monthly pageviews, translating to roughly $30 in ad revenue and $45 in affiliate commissions per month.
+I use Gumroad as the storefront because it handles file delivery, VAT, and payouts without requiring me to maintain a checkout page. The passive part comes from what happens after the sale.
 
-## Honest Limitation  
+I connect Gumroad to Make.com (formerly Integromat). When a purchase completes, Make triggers a sequence:
 
-The initial technical setup demands a modest learning curve: you need basic scripting skills, API key management, and familiarity with WordPress or static site generators. This upfront time investment is the primary trade‑off; once the pipelines are running, the workload drops to near‑zero maintenance.
+1. Add the customer to a MailerLite audience.
+2. Send a welcome email with the download link.
+3. Add a row to a Google Sheet that tracks revenue by product.
+4. Slack me a notification so I know something sold.
 
-## Final Thoughts  
+I check the Google Sheet once a week. If a product’s conversion rate drops below 2 percent, I review the sales page copy and test a new headline.
 
-By chaining together AI‑generated content, automated publishing, and low‑maintenance monetization methods, I have created a portfolio of passive income streams that continue to operate without daily oversight. The key is to choose tools with transparent pricing, automate each step with a short script, and accept the initial technical effort as the only non‑automated phase. The model scales: add more keywords, more affiliate products, or more design variations, and the revenue can grow proportionally without a corresponding increase in time spent.
+## 3. Traffic: SEO content with AI assistance
+
+Passive income needs passive traffic. I publish one tutorial article per week on my own site. Each article solves a specific problem related to my products, such as “How to track freelance expenses in Notion.”
+
+I use Jasper to draft the article structure and write the introduction. I then write the body myself, including code snippets and step-by-step instructions. I optimize for one long-tail keyword per article using Ahrefs. After publishing, I set up an internal link to the relevant product page.
+
+One article about expense tracking now brings in about 800 organic visits per month. Roughly 3 percent of those visitors click through to the product page, and about 1 percent buy. That single article generates roughly $180 per month in product sales.
+
+## 4. Customer support: AI FAQ handling
+
+The biggest maintenance drain used to be repetitive email questions. I built a simple FAQ page on my site and connected it to an AI chat widget trained on my product documentation and refund policy.
+
+When a customer asks something covered in the docs, the bot answers instantly. If it cannot answer, it creates a ticket in my help desk. I respond to those tickets once per day, usually in under 15 minutes total.
