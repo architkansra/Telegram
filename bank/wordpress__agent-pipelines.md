@@ -2,42 +2,45 @@
 
 # Building Agent Pipelines for Automated Online Earnings
 
-I stopped writing individual follow-up emails and started wiring agents together. An agent pipeline is simply a chain of specialized steps where each agent handles one piece of a job and hands structured data to the next. I use them to move cold traffic from a landing page to a paid offer without touching the lead myself.
+The first agent pipeline I built was a mess. I connected three language model steps with a spreadsheet and hoped the output would turn into paying clients. It didn’t. What worked was treating the pipeline like an assembly line: each agent has one job, a strict input, and a strict output. If a step fails, the whole thing stops instead of spitting out garbage.
 
-Here is the exact pipeline I run, the tools I use, and where it breaks.
+## What I mean by agent pipeline
 
-## What the pipeline looks like
+An agent pipeline is a sequence of autonomous steps where a language model agent handles a task, passes its result to the next agent, and repeats until a business outcome is reached. It is not a single chatbot. It is a workflow. In my setup, one agent researches a prospect, another writes the outreach message, a third checks it against my pricing rules, and a fourth logs everything into my invoicing system.
 
-My pipeline has five agents. The trigger is a webhook from my landing page when someone submits their email. From there, the data moves through:
+## The stack I actually use
 
-1. **Intake agent** – Parses the raw webhook, extracts email, intent, and budget range, and outputs clean JSON.
-2. **Qualification agent** – Scores the lead from 1 to 10 based on intent keywords and past behavior logged in my spreadsheet. Anything below a 4 gets an automated decline message and exits the chain.
-3. **Offer agent** – Matches the lead to one of three offers based on score and tags, then generates a custom affiliate link and short email body.
-4. **Delivery agent** – Sends the email through my ESP API, logs the contact to a Google Sheet, and schedules a follow-up for 48 hours later.
-5. **Reconciliation agent** – Runs once per day, compares my sheet against Stripe, matches conversions back to the original lead, and flags any mismatches for manual review.
+I run this on a combination of no-code and code tools so I do not have to manage servers.
 
-## The stack and the numbers
+- **Framework:** CrewAI or LangGraph, depending on whether I need strict sequential control or conditional branching.
+- **Model:** A large language model API accessed through a provider I already use for other projects.
+- **Database:** Airtable for storing leads, pipeline status, and payout records.
+- **Automation glue:** Make.com to move data between Airtable, my email sender, and Stripe.
+- **Payments:** Stripe for invoicing once a lead converts.
 
-I orchestrate everything in n8n. The logic inside each agent runs through the OpenAI API using GPT-4o-mini. I store lead history and offer rules in Pinecone so agents can reference past interactions without re-reading the entire sheet. Payments go through Stripe, and email delivery goes through ConvertKit’s API.
+Monthly tool costs stay under $200, not including the LLM API usage, which varies by volume.
 
-Processing one lead through the full chain costs me roughly $0.60 to $1.20 in API and tool fees. I average about 150 leads per month through this pipeline, which puts my monthly agent cost between $90 and $180. The same work done manually would take me several hours each week.
+## A pipeline I run for lead generation
 
-## How I set it up
+Here is the exact flow I use for a service-based offer:
 
-Step 1: Connect your landing page form to n8n via webhook so every submission creates a new execution.
+1. **Intake:** A form submission lands in Airtable with a website URL and budget range.
+2. **Research agent:** Visits the URL, extracts the business niche, team size, and whether they already use a competitor. Output: a structured JSON object.
+3. **Qualify agent:** Compares the research against my ideal client profile. If budget is under $1,000 or the niche is excluded, the pipeline stops and sends a polite decline email.
+4. **Outreach agent:** Drafts a cold email using the research details and my offer template. It references one specific thing from the website so it does not look like spam.
+5. **Review agent:** Checks the draft for banned phrases, length, and placeholder errors. If it fails, it rewrites once. If it fails again, it flags the record for me.
+6. **Send and log:** Make.com sends the email through SendGrid and marks the Airtable record as "Contacted."
 
-Step 2: Build the intake agent with a strict JSON schema. Do not let it return free text. Force it to output fields like `email`, `intent_score`, and `budget_tier`.
+I track conversion at each step. On average, 60 percent of form submissions pass qualification, 40 percent of qualified leads get an email sent, and about 12 percent of those emails turn into a booked call.
 
-Step 3: Add the qualification agent. Give it access to your Google Sheet so it can check if the email already exists or if the user previously bought a low-ticket offer.
+## Where the money actually comes from
 
-Step 4: Build the offer agent. Use a simple lookup table: if score is 8–10, offer Product A; if 5–7, offer Product B; if below 5, end the chain.
+The pipeline itself does not earn money. It earns time. By automating research and first contact, I can handle four times the lead volume without hiring an assistant. The revenue comes when a lead books a call and signs a service agreement. I invoice through Stripe, and the pipeline records the payment so I know which lead source produced which client.
 
-Step 5: Wire the delivery agent to your email API. Log the result immediately so you have an audit trail if a customer says they never received the link.
+## The honest limitation
 
-Step 6: Add the reconciliation agent as a scheduled trigger, not a webhook. Let it run at the same interval every day and write mismatches to a separate tab in your sheet.
+LLM agents hallucinate details. About one in ten outreach emails includes a slightly wrong claim about the prospect’s business, even after the review agent checks it. I have to spot-check a sample of outputs every week, and if I scale volume without increasing review, the error rate climbs fast. The trade-off is speed versus accuracy: the faster the pipeline runs, the more manual oversight it needs to avoid sending incorrect information to prospects.
 
-## One honest limitation
+## How to start without breaking anything
 
-Debugging a multi-agent pipeline is harder than debugging a single script. If the intake agent misreads a budget field, the qualification agent scores the lead wrong, the offer agent sends the wrong product, and the reconciliation agent flags a false mismatch. The error compounds silently, and you will not notice it until revenue looks off. I now add a validation step after every agent, but that adds latency and cost.
-
-If you are just starting, build one agent at a time and test it with fake data before chaining it to the next.
+Pick one repetitive task in your earning process that has clear inputs and outputs. Build a two-agent pipeline
