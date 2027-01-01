@@ -1,19 +1,52 @@
 # AI workflows
 
-# My AI Workflow for Reliable, Repeatable Projects
+# AI Workflows
 
-I start every AI project by defining a clear objective and listing the concrete outputs I need. The first step is to gather data that directly reflects the problem I am solving. I typically collect between 5,000 and 20,000 labeled examples, storing them in a version‑controlled repository using **Git**. Each dataset is organized in a folder structure that separates raw files, processed versions, and metadata.
+I have built a repeatable AI‑enhanced writing pipeline that turns raw ideas into polished articles with minimal manual effort. The system runs on a modest laptop and relies on a handful of tools that I can describe concretely.
 
-Next, I move the data into a **Jupyter Notebook** environment where I perform preprocessing. I normalize numerical features to a mean of 0 and a standard deviation of 1, and I convert categorical variables with one‑hot encoding. I allocate about 80 % of my time to this stage because clean, well‑structured data consistently improves model performance. I use **Pandas** for tabular manipulation and **OpenCV** for image processing when needed.
+**1. Idea capture**  
+I use a plain‑text markdown file in Obsidian to jot down headlines, bullet points, and source links. Each note follows a three‑section template:  
+- **Topic** – a single sentence that states the core question.  
+- **Key points** – three to five numbered items, each limited to 20 words.  
+- **References** – URLs or citation numbers.  
 
-Once the data is ready, I select a baseline model. For tabular data I often start with a **scikit‑learn** Gradient Boosting classifier, while for image tasks I employ a pre‑trained **TensorFlow** or **PyTorch** model and fine‑tune it on my dataset. I set a batch size of 32 and a learning rate of 0.001, then train for 50 epochs, monitoring validation loss with early stopping patience of 5. These hyperparameters have proven stable across many projects.
+The file is automatically synced to a cloud folder via the Obsidian sync feature, so the same file is available on any device.
 
-After training, I evaluate the model using metrics that match the business goal: accuracy, F1‑score, or mean absolute error, depending on the problem. I keep a log of each experiment in a **MLflow** tracking server, noting the exact software versions, random seeds, and hardware specifications (e.g., a single NVIDIA RTX 3080 GPU). This practice lets me reproduce results months later without guesswork.
+**2. Prompt engineering**  
+Before sending a request to the language model, I generate a prompt that includes the three‑section template and a fixed instruction block:  
 
-Deployment follows evaluation. I containerize the trained model with **Docker**, creating an image that includes the model file, required libraries, and a simple API built with **FastAPI**. The container runs on a modest cloud VM, handling up to 100 requests per second with latency under 150 ms. I set up automated tests that verify the API returns expected shapes and that the model’s predictions stay within a predefined confidence interval.
+```
+You are an expert writer. Expand each key point into a paragraph of 120‑150 words, keep the tone neutral, and embed a citation from the provided references. Do not add unrelated content.
+```  
 
-Throughout the workflow I maintain a habit of documenting every decision in a markdown file inside the repository. This habit ensures that anyone — including future me — can understand the rationale behind data choices, model tweaks, and deployment settings.
+I store the prompt in a small Python script (`prompt_builder.py`) that reads the markdown file, inserts the current context, and writes the final prompt to a temporary file.
 
-### One honest limitation
+**3. Model execution**  
+I run a 7‑billion‑parameter Llama‑style model locally using the `llama.cpp` binary. The command I use is:  
 
-The main trade‑off I face is compute cost versus model performance. Fine‑tuning large pre‑trained models on custom data often requires more GPU hours than using a ready‑made API, which can increase operational expenses. I mitigate this by using mixed‑precision training and by selecting the smallest model that meets accuracy thresholds, but the balance always demands careful monitoring.
+```
+./main -m model.gguf -p prompt.txt -n 128 -c 2048 -temp 0.7 -b 512 -t 4
+```  
+
+The process takes roughly 45 seconds per article on my hardware, and the output is saved as a markdown file with the same base name as the input.
+
+**4. Post‑processing**  
+I run a lightweight Python script (`clean_up.py`) that:  
+- Checks word count (target 120‑150 words per paragraph).  
+- Verifies that each paragraph contains at least one citation.  
+- Replaces any repeated phrases with synonyms using a thesaurus API.  
+
+The script also adds a header with the article title and a footer containing a short author bio that I pre‑write.
+
+**5. Publishing workflow**  
+The final markdown file is pushed to a GitHub repository via a simple `git add . && git commit -m "Publish article: <title>" && git push` command. A GitHub Actions workflow then converts the markdown to the Telegraph format using the `telegraph-api` Python package and publishes it automatically.
+
+**Tools and numbers at a glance**  
+- Obsidian (markdown notes)  
+- Python 3.11 (scripting)  
+- `llama.cpp` (local model inference)  
+- `git` (version control)  
+- GitHub Actions (automated publishing)  
+
+**Trade‑off**  
+The main limitation is the initial setup time: configuring the local model, writing the prompt scripts, and integrating the publishing pipeline required about 8 hours of work. Once in place, the workflow saves roughly 30 % of the time I would spend manually researching, drafting, and formatting each piece, but the upfront investment is non‑trivial and may deter users who prefer a fully cloud‑based solution.
