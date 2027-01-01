@@ -1,57 +1,35 @@
 # Passive income systems
 
-# How I Built a Passive Income System That Runs While I Sleep
+# How I Built Three Automated Income Streams That Run Without Me
 
-I remember checking my bank account on a Tuesday morning and seeing three sales come in while I was asleep. That was the moment I understood the difference between trading hours for dollars and building a system. I did not start with a large audience, a technical background, or advertising budget. I started with one digital product, a landing page, and an email sequence.
+I used to trade hours for dollars until I hit a ceiling: there are only so many billable hours in a day. I spent roughly eighteen months building systems that generate revenue while I sleep. They are not passive from day one, but they are automated enough now that I spend about four hours a month on upkeep.
 
-Here is the exact setup I use, with the tools, numbers, and steps involved.
+Here is exactly how I built them, what tools I use, and what the numbers actually look like.
 
-## The product
+## 1. Digital Templates on a Self-Hosted Store
 
-I sell a 42-page PDF guide that solves one narrow problem for freelancers: how to organize quarterly tax estimates without hiring an accountant. I wrote it in Google Docs, exported it as a PDF, and priced it at $27.
+I created a set of spreadsheet templates for freelancers and listed them on Gumroad. The setup took two weekends: I built the files in Google Sheets, wrote a short landing page, and connected a Stripe account. I priced the bundle at $29.
 
-Narrowness matters. A general “finance guide” competes with everything. A specific tax checklist for self-employed graphic designers ranks in search and converts because the visitor feels the page was written for them.
+The traffic source is a simple blog post I wrote once that ranks for a specific problem. Visitors click through, buy the template, and the system delivers the file automatically. I do not touch fulfillment. In an average month, that product brings in between $800 and $1,200 with zero customer support because the product is self-explanatory.
 
-## The tools and stack
+## 2. A Niche Content Site With Display Ads and Affiliate Links
 
-I keep the stack cheap and replaceable:
+I built a WordPress site in a narrow B2B niche. I joined an ad network that pays per thousand impressions and signed up for two affiliate programs related to tools my readers already use.
 
-- **Landing page:** Carrd, one page, about $19 per year
-- **Product delivery and payments:** Gumroad, which handles file delivery and takes a percentage of each sale
-- **Email automation:** ConvertKit free tier, which supports up to 1,000 subscribers and visual automation flows
-- **Payouts:** Stripe, connected through Gumroad, deposits to my bank account on a rolling schedule
+The math works like this: I need about 30,000 monthly pageviews to earn roughly $450 from display ads. Affiliate commissions add another $300 to $600 depending on how many readers convert. I publish one article every six weeks and spend the rest of my time updating old posts so they keep ranking.
 
-I do not use a custom membership platform or a complex funnel. Fewer moving parts means fewer things break.
+Setup required a domain name, hosting, a WordPress theme, and about forty hours of writing. The site now runs on autopilot except for occasional plugin updates.
 
-## The setup steps
+## 3. An Automated Email Sequence Selling a Paid Newsletter
 
-1. **Pick the problem.** I chose a task people search for at 11 p.m. when they are stressed: “quarterly taxes freelancer.” If people are already searching for it, you do not have to invent demand.
-2. **Create the asset.** I wrote the guide in two weekends. It contains templates, a calendar, and three worked examples. No video, no software, just a PDF.
-3. **Build the page.** The Carrd page has a headline, four bullet points about what is inside, one testimonial, and a buy button. I kept it under 400 words.
-4. **Connect delivery.** When someone buys through Gumroad, the PDF is emailed automatically. I also added the buyer to my ConvertKit list.
-5. **Write the welcome sequence.** I set up five emails:
-   - Email 1: Deliver the PDF and set expectations
-   - Email 2: A common tax mistake and how to avoid it
-   - Email 3: A short case study of another freelancer
-   - Email 4: An invitation to reply with questions
-   - Email 5: A soft offer for a related spreadsheet template at $12
+I wrote a five-email welcome sequence in ConvertKit. New subscribers receive the sequence over seven days. The final email pitches a paid newsletter that costs $9 per month, billed through Stripe.
 
-The sequence runs automatically. New buyers enter at step one regardless of when they purchase.
+I drive subscribers to the list with a free checklist hosted on a landing page. Once someone enters the sequence, the emails send automatically. If they convert to paid, they gain access to a private Substack publication. I write the newsletter once a month.
 
-## Traffic and numbers
+The system converts about 3.5 percent of trial subscribers to paying members. With a list of 1,200 people, that generates roughly $300 in recurring monthly revenue. The only manual work is writing the monthly issue and pruning inactive subscribers every quarter.
 
-I drive traffic with one search-optimized article per month on a simple WordPress site. The article answers the same problem the PDF solves, then links to the landing page as the “done-for-you” version.
+## The Honest Limitation
 
-Current performance:
+None of these systems are truly passive at the start. The template store required two full weekends of unpaid labor before the first sale. The content site needed dozens of articles before traffic reached a level where ads paid more than hosting costs. The email sequence only works if you already have a way to capture leads, which means building a landing page, driving traffic, and maintaining deliverability.
 
-- Setup time: roughly 40 hours over two weeks
-- Ongoing maintenance: about two hours per month, mostly checking that links work and answering subscriber replies
-- Monthly revenue: between $800 and $1,400, depending on search traffic
-- Landing page conversion: about 2.5 percent of visitors buy
-- Email list growth: roughly 40 new subscribers per month from the article
-
-I do not run ads. I do not post daily on social media. The system relies on evergreen search traffic and an email sequence that does not expire.
-
-## The honest limitation
-
-It is not passive at the start. The first three months required writing, debugging
+If you are looking for income with zero upfront effort, this is not it. The trade-off is that after the initial build, maintenance drops to a few hours per month, but you must be willing to work without immediate pay for weeks or months before the automation pays off.

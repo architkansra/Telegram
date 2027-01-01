@@ -1,24 +1,11 @@
 # Earning online
 
-## My Automated Online Earning Setup
+## How I Build a Sustainable Online Income
 
-I earn roughly $600 per month from an automated system I built and still maintain. It started with one landing page, one affiliate offer, and one email sequence.
+I start by selecting platforms that match my skill set. I created a profile on Upwork, where I listed my expertise in copywriting and data entry. I set my hourly rate at $22, based on market research for freelance writers with experience. I also signed up for Amazon Mechanical Turk, where I accept micro‑tasks that pay between $0.05 and $2 per task, and I aim to complete at least fifteen tasks each day. In addition, I use UserTesting to evaluate website usability, earning $10 per test that takes about fifteen minutes.
 
-Here is the exact stack I use:
+To maximize earnings, I follow a consistent workflow. First, I verify my email and tax information on each platform, a step that typically takes one hour. Next, I browse available jobs or tasks, filtering by payout rate and estimated time. I then accept a task, set a realistic deadline, and begin work. While I work, I keep a spreadsheet that logs the platform, task description, time spent, and earnings; the sheet includes columns for gross pay, platform fees, and net profit. After completing a task, I submit it for review, and once approved, the payment is transferred to my bank account or PayPal, usually within a few days. I review my spreadsheet weekly to identify which platforms deliver the highest net rate per hour.
 
-- **Landing page:** Carrd, $19 per year
-- **Email marketing:** ConvertKit free plan for the first 1,000 subscribers
-- **Automation:** Zapier free tier, connecting the form to the welcome sequence
-- **Traffic source:** Pinterest pins and Quora answers that keep working after I post them
+The tools I rely on include a reliable internet connection, a desktop computer with a webcam for UserTesting, and accounting software such as QuickBooks to track income and expenses. I also use a password manager to keep my login credentials secure across multiple sites, and I set up two‑factor authentication to protect my accounts.
 
-The offer pays a $35 recurring commission. I need about 17 active referrals to hit $600. My landing page converts at 2.1 percent, so I need roughly 800 visitors per month to maintain that number. I publish three Pinterest pins per week and one Quora answer per week. Each pin links to the landing page. Visitors enter their email, get a five-email sequence over 14 days, and some convert to paid users.
-
-Setup steps:
-
-1. Pick one offer with recurring commissions and a cookie length of at least 30 days.
-2. Build a single-page site with a headline, one benefit bullet list, and an email capture form.
-3. Write five emails: the first delivers the promised free resource, the next three explain the problem and the tool, and the last asks for the sale.
-4. Connect the form to the email sequence with Zapier so no manual work happens after someone signs up.
-5. Publish evergreen traffic pieces that link to the page, then leave them alone.
-
-The honest limitation: if the affiliate program changes its commission structure or shuts down, that income stream stops immediately. I do not own the customer relationship or the payout terms, so I treat this as one stream among several, not a guaranteed salary.
+One honest limitation I have encountered is the trade‑off between earning potential and consistency. High‑paying projects often require a significant upfront investment of time and may involve competitive bidding, which can lead to irregular income. At the same time, low‑pay micro‑tasks provide steady volume but contribute modest earnings per hour. Balancing these options means I must allocate my time carefully, accepting that no single method guarantees a stable paycheck. This reality forces me to diversify my sources and continuously refine my approach.

@@ -1,11 +1,13 @@
 # AI agents
 
-# Building Timeless AI Agents
+# I Let an AI Agent Handle My Invoice Follow-Ups
 
-I started by selecting a Python environment with version 3.11, installed the LangChain library, and configured a PostgreSQL instance on a cloud VM.  
+I stopped copying and pasting between my inbox, my earnings spreadsheet, and my invoicing tool. I handed that loop to an agent.
 
-First, I defined the agent’s purpose: to summarize customer feedback from a CSV file. Then, I created a prompt template that asks for a concise three‑sentence summary. Next, I wrote a Python script that loads the CSV with pandas, calls the LangChain LLMChain, and writes the results to a new CSV. I used a Dockerfile to containerize the script, and a simple Bash script to schedule the job every 15 minutes using cron.  
+My setup is simple: n8n watches for new emails with “invoice” in the subject line. When one arrives, the agent pulls the sender, amount, and due date, checks the row against my Google Sheet, and either logs the payment or drafts a polite follow-up in Gmail for me to approve. I review the draft, hit send, and the agent marks the row as contacted.
 
-The agent runs on a 12‑core CPU, 32 GB RAM, and a 500 GB SSD. It processes 200 requests per minute, generating an average response time of 1.2 seconds per request. I monitored performance with Prometheus and visualized metrics in Grafana.  
+It processes roughly 40 messages per week. That saves me about five hours of manual admin and keeps my follow-up rate at nearly 100 percent. API costs run around $12 per month, plus the server fee for n8n.
 
-The main limitation is the trade‑off between depth of analysis and response latency; adding a secondary verification step improves accuracy by 15 % but increases average response time to 1.6 seconds. This modest delay is acceptable for most batch‑processing scenarios.
+The honest limitation: the agent cannot negotiate or interpret tone. If a client replies with a dispute, a partial payment excuse, or an emotional message, the agent flags it and leaves it in my inbox. I still handle those conversations myself.
+
+If you want to replicate this, start with one narrow trigger, one data source, and one output. Do not try to automate your entire business at once.

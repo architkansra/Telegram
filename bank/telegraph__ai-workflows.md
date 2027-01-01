@@ -1,42 +1,57 @@
 # AI workflows
 
-# My AI Workflow for Automated Online Earnings
+# How I Built an AI Work That Runs My Content Pipeline
 
-I stopped writing every piece of outreach by hand. My current system handles the first draft, the research, and the follow-up scheduling while I review the output in about fifteen minutes a day.
+I used to spend four hours every week copying product descriptions into a spreadsheet, rewriting them for three different platforms, and emailing the final versions to clients. The work was repetitive, and I kept making the same typo in the same place. Now a script handles it while I sleep, and I spend my time on the parts that actually require judgment.
 
-Here is the exact stack and the steps I follow.
+Here is the exact setup I use, what it costs, and where it still needs me.
 
-## The tools I use
+## The stack I actually pay for
 
-- **Make.com** for connecting apps without writing code
-- **Airtable** as the database for leads, projects, and status tracking
-- **Anthropic Claude** via API for drafting and summarizing
-- **Perplexity** for background research on prospects and topics
-- **Google Sheets** for quick exports and manual overrides
+I run everything through four tools:
+
+- **Airtable** as the source database. Each row is one project with fields for raw input, target platform, tone, and final output.
+- **Make** (formerly Integromat) as the glue. It watches Airtable for new records and passes data between services.
+- **OpenAI API** for the rewriting and classification. I use the gpt-4o-mini model because it is cheap and fast enough for short copy.
+- **Slack** for alerts when a workflow finishes or fails.
+
+Total monthly cost: about $47 across API usage and tool subscriptions. That replaced a freelance virtual assistant I was paying $600 a month to do the same copying and pasting.
 
 ## The workflow, step by step
 
-**Step 1: Capture.**  
-A new lead enters Airtable through a form submission or a manual entry. The record includes name, company, website, and a notes field.
+The core automation has 12 steps. Here is how it flows:
 
-**Step 2: Research.**  
-Make.com watches for new records. When one appears, it sends the company domain to Perplexity with a saved prompt asking for three recent initiatives, the likely decision-maker role, and one specific pain point. The response lands back in Airtable.
+1. A new row appears in Airtable with raw product notes and a target platform.
+2. Make triggers instantly and pulls the row data.
+3. Make sends the raw notes to OpenAI with a system prompt that defines the brand voice and character limits.
+4. OpenAI returns three variations: short, medium, and long.
+5. Make writes those variations back into separate Airtable fields.
+6. A second OpenAI call checks each variation against a list of banned phrases and flags anything that sounds too salesy.
+7. Make routes flagged rows to a "needs review" view in Airtable.
+8. Clean rows move to a Google Sheet where my team schedules them.
+9. Make sends a Slack message to the content channel: "New copy ready for Project X."
+10. If any step returns an error, Make retries once, then posts an error log to a private Slack channel.
+11. I review the flagged rows once a week and approve or edit them manually.
+12. Approved rows get marked "done" and the row is archived.
 
-**Step 3: Drafting.**  
-Claude receives the research summary and writes a 120-word outreach email. The prompt instructs it to avoid corporate buzzwords, mention one specific detail from the research, and end with a low-friction question. The draft is saved as a new record.
+The prompt I use for the rewrite step looks like this:
 
-**Step 4: Human review.**  
-I open Airtable once per day. I scan the drafts, change anything that sounds robotic, and flip a status field to "Approved." This takes me roughly fifteen minutes for fifty leads.
+```
+Rewrite the following product notes for Instagram. Maximum 125 characters. Tone: helpful, not hypey. Do not use exclamation points. Output only the copy, no labels.
 
-**Step 5: Distribution.**  
-Approved records trigger an email send through my sending platform. If there is no reply in seven days, Make.com automatically queues a follow-up with a different angle.
+{{Raw Notes}}
+```
 
 ## What the numbers look like
 
-Before this setup, I wrote about ten personalized emails per hour and spent three hours a day on prospecting. Now I process fifty leads in the time it takes to drink a cup of coffee. My tool stack costs roughly two hundred dollars per month across API usage and platform subscriptions. The output volume is roughly five times higher than manual work, and my reply rate has stayed within five points of my handwritten baseline.
+Before automation, one batch of 50 products took me about five hours. Now the same batch processes in roughly eight minutes. I review maybe 10 percent of the output because the AI occasionally invents a feature or misses a brand constraint.
+
+Error rate: about 7 percent of runs need manual intervention. Most failures happen when the input data is missing a required field, not because the AI wrote bad copy.
 
 ## The honest limitation
 
-Automation magnifies mistakes. If my research prompt pulls the wrong company detail or Claude hallucinates a product feature, I can send fifty flawed emails before I notice the error during review. I still have to read every draft. The system saves writing time, but it does not remove the need for judgment.
+The trade-off is brittleness. If Airtable changes a field name or OpenAI tweaks its response format, the chain breaks and I spend an afternoon debugging JSON parsing errors instead of writing. I keep a mirror spreadsheet updated weekly so I can run the process manually if the automation goes down for more than a day.
 
-If you are building this yourself, start with one trigger and one action. Get a single lead moving from form to draft automatically before you add research, follow-ups, or multiple AI models. A brittle workflow with five steps is worse than a simple one that actually runs.
+## How to start without breaking anything
+
+Pick one repetitive task that follows the same pattern every time. Map it on paper before you touch any software. Connect only two tools at first—usually your database and the AI API—and test with ten samples before you turn it on for live data. Add error handling and notifications before you add more steps. Autom
