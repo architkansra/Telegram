@@ -1,51 +1,47 @@
 # Agent pipelines
 
-# Building Agent Pipelines That Run Without Me
+# Building Agent Pipelines for Automated Online Earnings
 
-I stopped checking my dashboard constantly because the pipeline handles it. An agent pipeline is a chain of autonomous steps where each agent completes a specific task and hands output to the next. I use them to qualify leads, generate offers, and deliver digital products without manual intervention.
+I used to spend my mornings copying data between spreadsheets, drafting the same emails, and checking affiliate dashboards by hand. The work was repetitive, but the decisions required context—who bought what, which offer converted, where the traffic came from. That context is exactly what made it hard to delegate to a simple script.
 
-Here is how I build and run them.
+I eventually stopped writing one-off automations and started building agent pipelines. Instead of a single bot doing one task, I chain several agents together so the output of one becomes the input of the next. Each agent has a narrow job, a defined output format, and a fallback when it gets stuck.
 
-## The stack I use
+Here is how I structure mine, and what I learned running them for online income projects.
 
-I keep the toolbox small so I can debug it fast.
+## What an agent pipeline actually is
 
-- **n8n** for workflow orchestration and webhooks
-- **OpenAI API** (GPT models) for reasoning and writing
-- **Pinecone** for vector memory and document retrieval
-- **Google Sheets** as the lightweight database
-- **Stripe** for payment triggers
-- **SendGrid** for transactional email
+An agent pipeline is a sequence of autonomous steps where each step can reason, use tools, and pass structured data downstream. It is not a linear Zapier flow. A regular automation moves data from A to B. An agent pipeline decides *what* data to move, reformats it, and sometimes refuses to move it if the quality is wrong.
 
-Total monthly tool cost runs around $60 to $90 depending on volume.
+My current stack runs on n8n for orchestration, OpenRouter for model access, Pinecone for long-term memory, Google Sheets as the working database, and Stripe for payouts. I write the agent logic in Python where I need custom scraping, and I keep the orchestration visual so I can debug a broken node without rewriting everything.
 
-## A pipeline I actually run
+## A pipeline I run for outreach and monetization
 
-This is the inbound offer pipeline I use for digital products:
+The pipeline I use most often turns raw web data into paid placements. It has six stages:
 
-**Step 1: Capture.** A visitor submits a form on my site. n8n catches the webhook and logs name, email, and budget range into Google Sheets.
+**1. Scout agent**  
+Watches keyword feeds and publication sites for new articles in my niche. It extracts the URL, the author name, and the publication date, then writes a one-sentence summary of the article’s angle. Output goes to a Google Sheet row marked “pending.”
 
-**Step 2: Enrichment.** An agent searches the submitted domain, pulls the company description, and identifies the likely decision-maker role.
+**2. Research agent**  
+Opens the flagged URL, scrapes the visible text, and looks for three things: the site’s advertising or guest post guidelines, the editor’s contact page, and any competing products mentioned. It saves the findings as structured JSON attached to that row.
 
-**Step 3: Scoring.** A second agent scores the lead from 0 to 100 based on budget, industry fit, and company size.
+**3. Draft agent**  
+Writes a short, specific outreach email. It references the article by title, points to a gap in the coverage, and proposes my product or service as a complement. It does not sound like a template because it pulls real details from the research agent’s JSON.
 
-**Step 4: Routing.** Leads above 70 enter an email sequence. Leads between 40 and 69 get a nurture sequence. Anything below 40 is archived.
+**4. Approval gate**  
+This is the only human step. I review the draft, change one sentence if needed, and click “approve” or “reject.” Nothing goes out without this step.
 
-**Step 5: Closure.** A follow-up agent checks for replies every six hours. If no reply after four touches, it sends a final breakup message and marks the row closed.
+**5. Sender agent**  
+Sends the approved email through an SMTP relay, logs the send time, and sets a reminder for follow-up.
 
-I run roughly 200 leads through this monthly. API token costs stay near $40. It saves me about twelve hours of manual sorting and follow-up per week. My offer acceptance rate moved from 8 percent to 21 percent after I added the scoring step.
+**6. Follow-up agent**  
+Checks for replies after five days. If there is no response, it writes a one-line follow-up and queues it for my approval gate.
 
-## How to build one
+## Numbers I track
 
-1. **Map the manual process first.** Write down every step you currently do by hand. If a step requires a judgment call, that is where an agent goes.
-2. **Set the trigger.** Use a webhook, form submission, or scheduled poll to start the pipeline.
-3. **Build one agent at a time.** Do not chain five agents before the first one works. Test each with ten sample inputs.
-4. **Store state in a sheet.** Every agent should read and write to the same row so you can see where a lead stalled.
-5. **Add a kill switch.** Include a manual approval step before any agent sends email or charges a card.
-6. **Log everything.** Save prompts, responses, and timestamps to a separate sheet. You will need them when an agent hallucinates a price.
+I run roughly 40 to 60 outreach pieces per month through this pipeline. The API token cost stays between $12 and $18 per month because the prompts are short and the models are small. My reply rate sits around 8 to 12 percent, which is higher than when I sent cold emails manually, because the research agent forces personalization.
 
-## The honest trade-off
+The maintenance time is about 20 minutes per week. Most of that is clearing the approval queue and fixing one broken scraper when a site changes its layout.
 
-Agent pipelines are not set-and-forget. A single bad prompt can create an infinite loop that burns through your API budget in one run, and debugging agent logic takes longer than debugging a standard form because the output changes every time. I treat the pipeline like a junior employee: useful, but requiring weekly review.
+## The honest limitation
 
-Once the logic is stable, the pipeline runs while I sleep, and that is the point.
+I cannot fully remove the approval gate. Agents hallucinate contact names, misread paywalls, and occasionally propose my offer to a site that explicitly says “no solicitation.” I trade volume for accuracy. If I removed the human step, I
