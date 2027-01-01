@@ -1,35 +1,33 @@
 # AI workflows
 
-# How I Built an AI Workflow That Runs My Online Writing Business
+# A Timeless Framework for AI-Enhanced Workflows
 
-I used to spend four hours staring at a blank document before typing a single word. That changed when I stopped writing from scratch and started building a pipeline instead.
+I’ve learned that the difference between a one-off experiment and a repeatable system comes down to structure, not the model itself. Over years of integrating language models into daily production tasks, I’ve settled on a framework that doesn’t care which model is running behind the scenes—it works the same whether the engine is updated next month or three years from now.
 
-Here is the exact workflow I run, with the tools and numbers I actually use.
+### The Four Anchors of a Durable Workflow
 
-## Step 1: Capture the brief
-Clients fill out a short intake form with their topic, target audience, word count, and three reference links. That form feeds directly into an Airtable base I call "Pipeline." Each new record gets a status of "Queued."
+1. **Objective-first documentation**  
+   Before I open any interface, I write the goal in plain language, including the desired output format, tone, and non-negotiable constraints. This document becomes the single source of truth for every prompt variation I generate later. If the goal shifts, I update this text first; the rest of the pipeline stays untouched.
 
-I process about twelve briefs per week. Before automation, I copied each one by hand into a spreadsheet and spent twenty minutes just organizing them. Now the form does it in seconds.
+2. **Prompt skeleton with pluggable variables**  
+   I use a consistent skeleton: role, context, task, format, constraints. The variables—the "what" and "how much"—change per project, but the skeleton never does. This means I can swap models, adjust temperature, or adjust token limits without re‑inventing the prompt from scratch.
 
-## Step 2: Pull source material
-I use a no-code automation platform (Make.com) to watch the Airtable base. When a record hits "Queued," the scenario grabs the three reference links and sends them to a research tool that extracts the main text. The cleaned text lands in a Notion database tagged with the client name and project ID.
+3. **Output validation layer**  
+   Every run passes through a quick check against a predefined checklist: Does the response match the requested format? Are all required sections present? Is the tone appropriate? I usually do this with a simple script or a secondary, lighter model call. If it fails, the workflow loops back to the prompt skeleton with a specific error note, not a vague “try again.”
 
-This step costs roughly $0.12 per project in API fees and replaces what used to be thirty minutes of manual copying and pasting.
+4. **Export and hand‑off protocol**  
+   The final step is always the same: output is exported to a agreed‑upon format (markdown, CSV, JSON, etc.) and placed in a designated folder with a naming convention that includes the project tag and a version identifier. This makes archiving and later retrieval straightforward, regardless of how many iterations have occurred.
 
-## Step 3: Generate the first draft
-The automation then sends the research text to a large-language model API with a prompt template I refined over about sixty test runs. The prompt specifies tone, structure, word count, and a rule to never invent statistics. I set temperature to 0.7 and max output to 2,000 tokens.
+### Concrete Numbers and Tools That Have Stayed Useful
 
-The model returns a draft in under ninety seconds. I store it back in Notion under a "Draft" status.
+- **Token budgeting:** I keep the core prompt under 300 tokens when possible, reserving the rest for context. This keeps costs predictable and response times consistent.
+- **Temperature setting:** 0.2 for deterministic tasks (extraction, formatting), 0.7 for creative drafting. I never change this mid‑workflow; it’s part of the skeleton.
+- **Checklist length:** Typically 5 to 7 items. Any more and the validation step becomes noisy; any fewer and quality slips go unnoticed.
 
-## Step 4: Human edit pass
-I open the draft, read it once for flow, and spend twenty minutes tightening transitions and verifying any numbers against the source links. I never publish straight from the model. The machine handles structure and first-draft prose; I handle voice and accuracy.
+### One Honest Limitation
 
-This is the only manual step in the chain, and it brings my total hands-on time per article down from four hours to roughly forty-five minutes.
+The framework is rigid by design, which means it doesn’t adapt well to projects that require heavy, unstructured exploration. If a task’s objectives shift daily or its output format changes frequently, the skeleton needs a substantial rewrite rather than a simple variable swap. I treat that as a signal to either adjust the workflow’s scope or fall back to a more flexible, ad‑hoc approach for that specific project.
 
-## Step 5: Delivery and invoicing
-Once I mark a Notion record as "Ready," another automation pushes the text to the client’s content management system and triggers an invoice in my billing tool. The client gets an email with the live link and a payment request for the agreed rate, which is typically $150 to $250 per piece depending on length.
+### Why This Endures
 
-## The honest limitation
-The system occasionally fabricates a statistic or misattributes a quote, especially when the source material is dense. Because of that, I cannot remove the human edit pass without risking errors. The trade-off is speed versus full autonomy: I save hours, but I still have to read every word before it goes live.
-
-If you are thinking about building something similar, start with one repeatable task—intake, research, or formatting—and automate only that. Add the next piece only after the first one runs without errors for a full month.
+Because every step is documented in plain text, version‑controlled, and free of model‑specific syntax, I can revisit a workflow from two years ago and run it through a new model with zero adjustments. The value isn’t in the model—it’s in the repeatable structure that sits between the user and the model.
