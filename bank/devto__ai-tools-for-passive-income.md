@@ -1,102 +1,53 @@
 # AI tools for passive income
 
-# How I Built Three AI-Powered Income Streams That Actually Pay Rent
+# Building Passive Income with AI Tools: What Actually Worked for Me
 
-I've been experimenting with AI tools for side income since GPT-3's API opened up. Most "passive income with AI" content is fantasy. Here's what actually worked for me, the numbers behind each stream, and where the maintenance burden actually lives.
+My first attempt at AI-generated passive income made exactly zero dollars. I treated the tools like a magic button, published a dozen low-effort articles, and waited for traffic that never came. The second attempt took forty hours of upfront work, cost about $120 in software subscriptions, and now earns between $300 and $600 per month with roughly two hours of maintenance per week.
 
-## The Three Streams
+Here is the stack, the numbers, and the one trade-off I wish someone had told me upfront.
 
-### 1. Niche Micro-SaaS: SEO Title Generator for Real Estate Agents
-**Monthly revenue:** $340–$520 (last 8 months)
-**Time to build:** 3 weekends
-**Ongoing maintenance:** 2–3 hours/month
+## The tools I use
 
-**Stack:** Next.js, Vercel, Supabase, OpenAI API (gpt-4o-mini), Stripe
+I keep the stack small. More tools mean more breakage and more monthly fees.
 
-Real estate agents waste hours writing listing titles. I built a tool that takes property details (beds, baths, neighborhood, unique features) and generates 15 SEO-optimized titles. They pick one, copy-paste to MLS.
+- **Writing:** A large language model (I use ChatGPT) for outlines, first drafts, and code snippets. I never publish raw AI output.
+- **Images:** Midjourney for covers and feature images, then Canva for final layout and text overlays.
+- **Sales and delivery:** Gumroad for digital product delivery and payments.
+- **Automation:** Make (formerly Integromat) to move data between Gumroad, my email list, and a Google Sheet where I track revenue.
+- **Email:** ConvertKit for a simple welcome sequence and occasional broadcast.
 
-**The economics:**
-- OpenAI costs: ~$12/month (gpt-4o-mini at $0.15/1M input, $0.60/1M output)
-- Vercel Pro: $20/month
-- Supabase: free tier covers it
-- Stripe: 2.9% + $0.30 per transaction
-- **Net margin: ~88%**
+Total monthly tool cost: under $60.
 
-**What nobody tells you:** The hard part isn't the AI. It's the auth flow, payment edge cases, and SEO. I spent 60% of build time on non-AI plumbing.
+## The product: a niche template pack
 
-**Acquisition:** One Reddit post in r/realtors (genuine helpful comment, not promo), plus cold-emailing 50 top-producing agents in my metro area. 12 converted. Churn is near zero—agents renew because it saves them 45 minutes per listing.
+Instead of writing a generic ebook, I built a template pack for a specific developer problem: API documentation templates for small SaaS teams. The audience is small but has money, and they search for specific phrases like "REST API documentation template" and "OpenAPI example."
 
-### 2. Automated Content Site: Vintage Watch Maintenance Guides
-**Monthly revenue:** $180–$290 (ads + affiliate)
-**Time to build:** 6 weeks (nights/weekends)
-**Ongoing maintenance:** 4–5 hours/month
+The build process:
 
-**Stack:** Astro, Cloudflare Pages, Google AdSense, Amazon Associates, eBay Partner Network
+1. **Research:** I searched Reddit, Indie Hackers, and dev.to for complaints about API docs. I found a recurring pain point: teams know they need documentation but don't know where to start.
+2. **Outline:** I asked the language model to generate a table of contents for a starter kit, including a README template, an OpenAPI spec example, and a changelog format.
+3. **Draft:** I wrote each section myself, using the AI only to generate sample code blocks and to rephrase awkward sentences. Every output went through a heavy edit pass.
+4. **Design:** I created three cover variations in Midjourney, picked one, and assembled the final PDF in Canva.
+5. **Listing:** I uploaded the PDF to Gumroad, wrote a product description that focused on the time saved (roughly six hours per project), and set the price at $29.
 
-I identified 200+ long-tail keywords like "omega seamaster 300m crown replacement cost" and "rolex datejust quickset date not working." Each article follows a template: problem → diagnosis steps → parts needed → video tutorial embed → where to buy parts (affiliate links).
+## The automation flow
 
-**AI workflow:**
-1. Keyword → outline via Claude (system prompt enforces structure)
-2. Draft via GPT-4o with few-shot examples of my tone
-3. I edit every article—fact-check part numbers, add personal photos from my watchmaker bench, verify torque specs
-4. Publish via Git push
+The goal was to remove manual work from the sale.
 
-**Numbers:**
-- 187 articles published
-- ~42k monthly sessions (85% organic)
-- RPM: $4.20 (AdSense) + $1.80 (affiliate)
-- Content cost: ~$0.80/article in API calls
-- **Break-even: month 3**
+When someone buys the template, Gumroad sends the file automatically. Make watches for new Gumroad sales and adds the customer to a ConvertKit sequence. The sequence delivers the download, asks for feedback three days later, and suggests a related template two weeks after purchase.
 
-**The limitation:** Google's helpful content updates hit thin AI sites hard. My moat is the 15 years I've spent turning wrenches on vintage movements. The AI writes structure; I inject the "I stripped this screw three times last Tuesday" details that rank.
+I also set up a Google Sheet that logs every sale, refund, and payout. I check it once a week. If the sheet breaks, I fix it manually. That is the entire operation.
 
-### 3. Digital Product: Notion Template Pack for Freelance Developers
-**Monthly revenue:** $220–$380 (gumroad)
-**Time to build:** 10 days
-**Ongoing maintenance:** 30 minutes/month (support emails)
+## The numbers
 
-**Stack:** Notion, Gumroad, ConvertKit (email capture)
+Month one: $0. I spent forty hours building and had no traffic strategy.
 
-Templates: project scope document, retainer agreement, invoice tracker, client onboarding checklist, rate calculator, proposal template. Each has a 2-minute Loom walkthrough.
+Month two: $450 net after tool costs. Traffic came from a dev.to post and a few Reddit comments where I answered questions about API docs and linked to the product in my profile.
 
-**AI's role:** Drafted the legalese clauses in contracts (then had a lawyer friend review—cost $200), generated the formula logic for the rate calculator, wrote the email sequence.
+Month three onward: $300 to $600 per month. Maintenance is about two hours weekly—answering customer emails, updating a template when an API standard changes, and posting once on social channels.
 
-**Launch:** Posted in 3 Discord communities I genuinely participate in. 47 sales first week. Now 8–12 sales/month organic via search.
+The margin is high because there is no inventory and no shipping. The cost to deliver one more copy is effectively zero.
 
-**The trade-off:** Digital products look passive until a Stripe dispute or a customer who wants a refund because "it didn't make me rich." I've had 3 chargebacks in 14 months. Each takes 20 minutes to fight.
+## The honest limitation
 
-## The Real Cost Breakdown
-
-| Stream | Monthly Costs | Monthly Revenue | Net | Hours/Month |
-|--------|--------------|-----------------|-----|-------------|
-| Micro-SaaS | $32 | $430 avg | $398 | 2.5 |
-| Content Site | $0 | $235 avg | $235 | 4.5 |
-| Digital Product | $15 (Gumroad + ConvertKit) | $300 avg | $285 | 0.5 |
-| **Total** | **$47** | **$965** | **$918** | **7.5** |
-
-## What I'd Do Differently
-
-**Start with distribution, not code.** The micro-SaaS only works because I had agent contacts. The content site only ranks because I know the niche. The template pack only sells because I'm in those Discords.
-
-**Charge more, sooner.** The SaaS launched at $12/month. Moved to $29/month at 50 users—zero churn impact. Should've started there.
-
-**Automate the boring parts first.** I built a GitHub Action that runs nightly: checks API costs, alerts if >$15, backs up Supabase to S3, regenerates sitemap. Took 2 hours. Saves me checking dashboards.
-
-## The Honest Limitation
-
-**None of this is truly passive.** The content site needs fresh articles or traffic decays. The SaaS needs feature requests handled or competitors eat your lunch. The digital product needs platform policy monitoring (Gumroad changed fee structure twice).
-
-**Real passive income** is index funds. This is **leveraged active income**—you build once, sell many times, but the maintenance floor is real. Budget 5–10 hours/month per stream if you want it to last.
-
-## Tools I Actually Use Daily
-
-- **Cursor** (IDE) — inline AI editing, not chat
-- **Claude Projects** — persistent context for each product's codebase
-- **Warmer.ai** — cold email personalization (saved 40 hrs on agent outreach)
-- **Ahrefs** — keyword research, $99/mo, worth it
-- **PostHog** — product analytics, free tier generous
-- **Raycast** + **API keys snippet** — instant model switching
-
-## Starter Project If You're Building Your First
-
-Pick **one** niche you know cold. Build
+It is not passive at the start. The "passive" income only exists because I spent weeks doing active work
