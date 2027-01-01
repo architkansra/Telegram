@@ -1,85 +1,55 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: How I Run Scheduled Tasks Without Paying for a SaaS
+# Zero-Cost Automation: A Practical Setup That Runs on Free Tiers
 
-I stopped paying for automation tools after my monthly bill hit $29 for a workflow that took 30 seconds to run. I rebuilt the same logic using free tiers and open-source tools, and it has run unattended for months.
+I used to pay for a mid-tier workflow platform that charged me monthly to move data between three apps. After auditing my usage, I discovered I was using less than ten percent of its features. I rebuilt the same system using only free tools, and it runs without missed triggers.
 
-The setup handles one specific job: every time a form submission arrives in my inbox, the script extracts the attachment, renames it with a timestamp, saves it to a folder, and appends a row to a tracking spreadsheet. Previously I did this by hand. Now it runs on a schedule without me touching it.
+Here is the exact stack I use, what each piece costs, and how to put it together.
 
-## The stack I use
+## The core stack
 
-I rely on three layers, all of which have permanent free tiers:
+These are the tools I rely on. All have permanent free tiers or are open source.
 
-- **Google Apps Script** for the core logic and triggers
-- **GitHub Actions** for scheduled execution when I need more control than a built-in trigger allows
-- **Gmail and Google Sheets** as the data source and destination
+**GitHub Actions**
+Free for public repositories. Private repositories get 2,000 minutes per month at no charge. I use it for scheduled jobs that run on a cron schedule. A typical automation script finishes in under two minutes, so one repository can handle dozens of weekly tasks without touching the limit.
 
-No paid seats, no credit card required, and no usage-based billing that surprises me at the end of the month.
+**n8n (self-hosted)**
+The source-available version is free to self-host. I run it in a Docker container on an old laptop that sits on my desk. It handles visual workflow building: when a webhook receives data, n8n processes it and sends it to the next app. Because I host it myself, there are no per-task fees.
 
-## Step 1: Write the automation in Google Apps Script
+**Google Apps Script**
+Completely free with a Google account. It runs server-side JavaScript that can read Google Sheets, write to Google Docs, send Gmail, and trigger on form submissions. I use it for document generation and email routing.
 
-I open the script editor from a Google Sheet (Extensions > Apps Script) and write a function that does the actual work. Here is a simplified version of what I use:
+**Python with cron**
+If you have any always-on machine—a Raspberry Pi, an old desktop, or a cheap VPS—you can run Python scripts on Linux cron. This costs nothing beyond electricity you are already paying for.
 
-```javascript
-function processAttachments() {
-  var threads = GmailApp.search('has:attachment subject:"Form Submission"');
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Log');
-  
-  threads.forEach(function(thread) {
-    var messages = thread.getMessages();
-    messages.forEach(function(message) {
-      var attachments = message.getAttachments();
-      attachments.forEach(function(attachment) {
-        var file = DriveApp.createFile(attachment);
-        var folder = DriveApp.getFolderById('FOLDER_ID_HERE');
-        folder.addFile(file);
-        DriveApp.getRootFolder().removeFile(file);
-        
-        var date = new Date();
-        sheet.appendRow([
-          message.getDate(),
-          message.getFrom(),
-          attachment.getName(),
-          file.getUrl()
-        ]);
-      });
-      message.markRead();
-    });
-  });
-}
-```
+## Example: automated invoice delivery
 
-This searches for unread emails with attachments, saves each file to a specific Drive folder, logs the sender, filename, and link to the sheet, and marks the email as read so it is not processed twice.
+This is the workflow I run most often. It takes a client submission and turns it into a PDF invoice without any manual steps.
 
-## Step 2: Set the trigger
+Step 1: Create a Google Form with fields for client name, email, amount, and due date.
 
-Inside the Apps Script editor, I click the clock icon (Triggers) and add a new trigger:
+Step 2: Link the form to a Google Sheet so responses land in rows.
 
-- Choose which function to run: `processAttachments`
-- Select event source: Time-driven
-- Type of time based trigger: Hour timer
-- Select interval: Every 6 hours
+Step 3: Open the sheet, go to Extensions > Apps Script, and paste a script that triggers on form submit. The script reads the row, creates a new Google Doc from a template, replaces placeholder text with the client data, exports the doc as a PDF, and emails it to the client using GmailApp.
 
-That means the script wakes up four times a day, checks for new matching emails, and processes whatever it finds. I keep the volume low—usually under 40 files per week—so I never bump into execution limits.
+Step 4: Set the trigger to run on every form submission.
 
-## Step 3: Add a backup scheduler with GitHub Actions
+Cost: zero. Time saved: roughly fifteen minutes per invoice. Volume: about eight invoices per month, which means two hours recovered monthly.
 
-Apps Script triggers are reliable for simple jobs, but I wanted a second layer for tasks that need to run on a strict calendar even if Google’s trigger service hiccups. I created a private repository, added a small Node.js script, and configured a workflow file:
+## Example: cross-posting new content
 
-```yaml
-name: Nightly Export
-on:
-  schedule:
-    - cron: '0 2 * * *'
-jobs:
-  run:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      - run: node export.js
-    env:
-      SHEET_ID: ${{ secrets.SHEET_ID }}
-      API_KEY: ${{ secrets.API_KEY }}
-```
+When I publish a new article, I want it shared on social platforms without opening each app.
 
-The `cron: '0 2 * * *'` line runs the job every night at 2:00 UTC. GitHub Actions
+I wrote a Python script that reads an RSS feed, compares the latest entry against a local text file of already-posted links, and if there is a new entry, it posts to the platforms I use through their free API tiers.
+
+I wrapped that script in a GitHub Actions workflow with a cron schedule set to run every six hours. The workflow checks out the repository, installs Python dependencies, runs the script, and commits back the updated text file if anything changed.
+
+Because the job runs for under two minutes, it fits comfortably inside the free monthly minute allowance.
+
+## Honest limitation
+
+The trade-off is that you become the system administrator. When an API key expires, a platform changes its authentication method, or your self-hosted n8n container stops after a power outage, there is no support ticket to open. You fix it yourself, or the automation stops. Paid services absorb that maintenance; free tools push it onto you.
+
+## Getting started without spending money
+
+Pick one repetitive task that takes you five to ten minutes and happens at least once a week. Map the inputs and outputs. Choose the cheapest tool that can connect them—often Google Apps Script if you
