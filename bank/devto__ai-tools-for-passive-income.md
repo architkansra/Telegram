@@ -1,111 +1,98 @@
 # AI tools for passive income
 
-# How I Built Three Passive Income Streams Using AI Tools (And What Nobody Tells You About Maintenance)
+# How I Built a $400/Month Content Pipeline Using AI Tools (And Where It Breaks)
 
-I've been experimenting with AI-assisted side projects since GPT-3's API opened up. Most tutorials promise you'll be rich in 30 days. Reality: my first meaningful payout took 8 months, and the "passive" part only kicked in after I stopped treating these like lottery tickets and started treating them like products.
+I've been running a small portfolio of niche websites and digital products for three years. For the first two, I wrote everything myself. Last year I started systematically integrating AI into the workflow. The result: content output tripled, revenue grew from ~$150 to ~$400 monthly, and I spend about 60% less time at the keyboard.
 
-Here's what actually worked, the tools I use daily, and the maintenance burden nobody mentions.
+Here's the actual stack, the numbers, and where it still falls short.
 
----
+## The Stack That Actually Works
 
-## Stream 1: Niche Micro-SaaS (Chrome Extension)
+**Ideation & Research**
+- **Ahrefs** ($99/mo) — keyword difficulty, search volume, competitor gaps
+- **AnswerThePublic** (free tier) — question clusters around seed terms
+- **Custom Python script** — pulls "People Also Ask" data for 500+ keywords nightly, stores in PostgreSQL
 
-**What it does:** A productivity extension that summarizes Slack threads using GPT-4o-mini. Users highlight a conversation, right-click, get a 3-bullet summary.
+**Drafting**
+- **Claude 3.5 Sonnet** (API, ~$0.003/1K tokens) — long-form articles, 2,000-3,500 words
+- **GPT-4o** (API) — product descriptions, comparison tables, FAQ sections
+- **Local Llama 3.1 70B** (via Ollama) — first-pass outlines, zero cost after hardware
 
-**Stack:** Manifest V3, Firebase Auth, Stripe Billing, Vercel for the API proxy.
+**Editing & Polish**
+- **Grammarly Business** ($15/mo) — catches the weird AI phrasing patterns
+- **Custom style guide checker** (Python + spaCy) — enforces my voice rules: no "delve," no "tapestry," active voice > 85%, sentences < 25 words average
 
-**Revenue:** $340/month after 14 months. 47 paying users at $8/month.
+**Publishing**
+- **WordPress REST API + custom scheduler** — pushes 3-5 articles/week across 4 sites
+- **IndexNow API** — instant Bing/ Yandex notification
+- **Manual GSC submission** for the 2 money pages per site
 
-**AI tools in the loop:**
-- **Cursor** for 80% of the TypeScript/React code. I still write the Stripe webhook handlers manually—webhook debugging with AI is a special kind of hell.
-- **GPT-4o-mini** for the actual summarization prompt. Took 47 prompt iterations to stop hallucinating action items that don't exist.
-- **GitHub Copilot** for the Chrome extension boilerplate (background scripts, content scripts, messaging).
+## The Workflow (Concrete Steps)
 
-**The hidden cost:** Chrome Web Store review cycles. My last update sat in review for 11 days. During that time, a Slack UI change broke the content script. Zero revenue protection.
+```
+Monday 7am: Run keyword script → outputs 20 prioritized topics
+Monday 8am: Feed top 5 to Claude with prompt template (see below)
+Monday 9am: Review drafts, fact-check claims, add screenshots/data
+Tuesday: Edit pass 1 (Grammarly + style checker)
+Wednesday: Edit pass 2 (human read-aloud)
+Thursday: Schedule + push to WP
+Friday: Internal linking audit (custom script finds orphan pages)
+```
 
----
+**My Claude prompt template** (refined over 200+ articles):
 
-## Stream 2: Digital Product Bundle (Notion Templates + AI Prompts)
+```
+Write a 2,500-word guide on [TOPIC] for [SPECIFIC AUDIENCE].
+Structure: Problem → Why existing solutions fail → Step-by-step solution → 
+Common mistakes → FAQ (8 questions) → Next steps.
+Tone: Practitioner who's done this. Use "I" statements. Include specific 
+numbers, tool names, prices. No fluff. No "in today's world." 
+Target keyword: [KEYWORD] — use naturally 3-4 times.
+```
 
-**What it is:** A $29 one-time purchase: 12 Notion templates for freelance developers + 200 tested prompts for code review, API design, and debugging.
+## Real Numbers From My Sites
 
-**Platform:** Gumroad (5% + $0.25 per sale) + ConvertKit for delivery.
+| Metric | Before AI | After AI (6 months) |
+|--------|-----------|---------------------|
+| Articles/month | 8 | 28 |
+| Avg. word count | 1,800 | 2,600 |
+| Time/article | 4.5 hrs | 1.8 hrs |
+| Monthly revenue | $150 | $420 |
+| API costs/month | $0 | $45 |
+| Total tool costs/month | $114 | $159 |
 
-**Revenue:** $1,200 total over 10 months. 48 sales. Conversion rate: 3.2% from email list.
+The revenue jump isn't purely from volume. Longer, better-structured articles rank for more long-tail keywords. Three of my top 10 earning pages are AI-drafted, human-edited pieces targeting "how to [specific technical task]" queries.
 
-**AI tools in the loop:**
-- **Claude 3.5 Sonnet** for generating the initial prompt library. I fed it 50 real prompts I'd saved, asked for variations. Kept ~60%.
-- **Midjourney v6** for template cover images. $30/month subscription. Took ~200 generations to get 12 consistent styles.
-- **Notion AI** for cleaning up template documentation. Saved maybe 15 hours of writing.
+## Where It Breaks (The Honest Limitation)
 
-**The honest limitation:** This isn't passive. Every macOS update breaks something in the Notion templates. I spend 2-3 hours/month fixing checkbox behaviors that changed. Gumroad doesn't auto-deliver updates to past buyers—I have to email them manually.
+**AI cannot do original research.** 
 
----
+If a topic requires:
+- Running actual experiments and reporting real results
+- Interviewing practitioners
+- Analyzing proprietary data
+- Testing 5 competing tools side-by-side for 30 days
 
-## Stream 3: Affiliate Content Site (Technical Comparisons)
+...AI hallucinates plausible-sounding nonsense. I learned this the hard way on a "best email marketing software" comparison. The AI invented pricing tiers that didn't exist, missed a major feature launch, and confidently stated one tool had "no API" when it had a robust one.
 
-**What it is:** A static site comparing hosting providers, CI/CD platforms, and monitoring tools for developers. 47 articles. Affiliate links to 12 programs.
+Now: I only use AI for topics where I already have domain knowledge and can verify every claim. For true reviews and comparisons, I still do the work myself — or hire a specialist.
 
-**Stack:** Astro + Tailwind + Cloudflare Pages (free tier). Content in MDX.
+## The Economics Don't Work For Everyone
 
-**Revenue:** $180/month average over 6 months. Highly seasonal—Black Friday does 40% of annual revenue.
+Break-even analysis for a new site:
+- Tool stack: ~$160/mo
+- Domain + hosting: ~$15/mo
+- **Need $175/mo revenue to cover costs**
 
-**AI tools in the loop:**
-- **Perplexity Pro** for research. "Compare Railway vs Render vs Fly.io for Node.js apps with PostgreSQL, include pricing at 100k requests/month." Saves 3-4 hours per article.
-- **Claude** for first drafts. I give it my outline, my voice examples, and the Perplexity research. It produces ~2,000 words. I rewrite 60%.
-- **Custom GPT** trained on my published articles for internal linking suggestions.
-
-**The trade-off nobody discusses:** Affiliate programs change terms quarterly. Railway cut their commission from $50 to $10 per referral last quarter. I had 12 articles featuring them. Updating all affiliate links took a full weekend. The "passive" site requires quarterly audits.
-
----
-
-## My Actual Daily/Weekly Workflow
-
-**Daily (15 min):**
-- Check Stripe dashboard for failed payments (extension)
-- Scan Gumroad for refund requests (templates)
-- Check Cloudflare Analytics for traffic drops (affiliate site)
-
-**Weekly (2 hours):**
-- Run the extension's summarization prompt against 20 test threads to catch regressions
-- Update one affiliate article with fresh pricing
-- Answer 3-5 customer emails (mostly "how do I install this?")
-
-**Monthly (4 hours):**
-- Chrome Web Store policy compliance check
-- Notion template compatibility test on latest browser versions
-- Affiliate program terms review
-- Rotate API keys, update dependencies
-
----
-
-## Tools I Tried and Dropped
-
-| Tool | Why I Dropped It |
-|------|------------------|
-| AutoGPT / BabyAGI | Spent $200 in API costs for zero usable output. Too much babysitting. |
-| Jasper / Copy.ai | Generic output. Couldn't match technical depth my audience expects. |
-| Zapier AI actions | Unreliable for Stripe → Notion → Email flows. Moved to custom webhooks. |
-| Numerous.ai (Sheets + GPT) | Hit rate limits constantly. Switched to batch scripts with exponential backoff. |
-
----
-
-## The Numbers That Matter
-
-**Total monthly revenue (6-month average):** $620  
-**Total monthly maintenance:** ~11 hours  
-**Effective hourly rate:** ~$56/hour (and dropping as streams mature)  
-**Upfront investment:** ~400 hours over 14 months before first $100/month  
-**API costs/month:** ~$45 (GPT-4o-mini, Perplexity, Midjourney)
-
----
+At current RPMs ($15-25 for my niches), that's 7,000-12,000 monthly sessions. Most new sites take 8-14 months to hit that. If you're starting from zero, the tooling is a net loss for the first year.
 
 ## What I'd Tell My Past Self
 
-1. **Build for a specific person you can name.** My extension started as "for developers." It worked when I narrowed to "for senior devs who lead 3+ person teams and drown in Slack."
+1. **Build the keyword database first.** Six months of Ahrefs data before writing a single AI article.
+2. **Create a "human checkpoint" that can't be automated.** Mine: reading every draft aloud. Catches 90% of AI voice leaks.
+3. **Track which AI-drafted pages actually earn.** My top performer: a 3,200-word technical tutorial. My worst: "ultimate guide" listicles. Double down on the former.
+4. **Don't automate publishing entirely.** Manual GSC submission for money pages gets them indexed 2-3 days faster. That compounds.
 
-2. **Charge from day one.** Free users give feedback that optimizes for free users. Paying users tell you what's worth paying for.
+---
 
-3. **Document your prompts like code.** Version control them. Test them. My prompt library is a JSON file with test cases and expected outputs. When GPT-4o-mini dropped, I ran 200 test cases in 10 minutes and knew exactly what broke.
-
-4. **Expect 10x the maintenance you think.** The "passive" in passive income is a lie for the first 18-
+The pipeline isn't passive. It's *leveraged*. I still work 10-12 hours/week on it. But those hours now produce 3x the assets, and the assets compound. If you have existing domain knowledge and some traffic, the math works. If you're starting from scratch, build the foundation manually first.
