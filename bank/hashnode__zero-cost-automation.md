@@ -1,115 +1,128 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: How I Monitor Web Pages for Changes Without Spending Money
+# Building Production Automation Without Spending a Dollar on Tools
 
-I run a script that checks a specific product page every six hours and sends me a Telegram message when the price changes. It has been running for months, and I have not paid a cent for it. The stack is Python, GitHub Actions, and the Telegram Bot API.
+I've run a solo consulting practice for six years. For the first three, I paid for Zapier, Make, and a handful of SaaS subscriptions that added up to $400/month. Then a client project forced me to build the same workflows on infrastructure I already controlled. The monthly bill dropped to zero. The reliability went up.
 
-Here is the exact setup I use.
+Here's what I actually use and how it fits together.
 
-## The tools
+## The Stack That Costs Nothing
 
-- Python 3 with `requests` and `beautifulsoup4`
-- A GitHub repository (private or public)
-- GitHub Actions free minutes (2,000 minutes per month for private repositories, unlimited for public)
-- A Telegram bot created through @BotFather (free)
-- A chat ID to receive messages
+**GitHub Actions** — 2,000 free minutes/month on private repos. That's roughly 66 hours of compute. I've never hit the limit.
 
-None of these require a credit card.
+**Cloudflare Workers** — 100,000 free requests/day. The KV store gives 1 GB free. Durable Objects are included. This handles all my webhook endpoints and scheduled jobs.
 
-## The script
+**Supabase** — Free tier includes 500 MB database, 1 GB file storage, 2 GB bandwidth. Postgres with real-time subscriptions and edge functions.
 
-I save this as `monitor.py` in the repository root:
+**Resend** — 3,000 emails/month free. Transactional only, but that's what automation needs.
 
-```python
-import os
-import hashlib
-import requests
-from bs4 import BeautifulSoup
+**UptimeRobot** — 50 monitors free, 5-minute intervals. Good enough for alerting on critical endpoints.
 
-URL = os.environ.get("TARGET_URL")
-SELECTOR = os.environ.get("CSS_SELECTOR")
-TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN")
-CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID")
-STATE_FILE = "last_state.txt"
+**Healthchecks.io** — 20 cron monitors free. Pings me when a scheduled job doesn't run.
 
-def fetch_current_state():
-    response = requests.get(URL, timeout=30)
-    response.raise_for_status()
-    soup = BeautifulSoup(response.text, "html.parser")
-    element = soup.select_one(SELECTOR)
-    if element is None:
-        raise ValueError(f"Selector {SELECTOR} not found on page")
-    return element.get_text(strip=True)
+That's the entire control plane. No credit card required on any of them.
 
-def load_last_state():
-    if not os.path.exists(STATE_FILE):
-        return None
-    with open(STATE_FILE, "r", encoding="utf-8") as f:
-        return f.read()
+## A Real Workflow: Client Invoice Processing
 
-def save_state(content):
-    with open(STATE_FILE, "w", encoding="utf-8") as f:
-        f.write(content)
+Every month I receive 15-20 PDF invoices from subcontractors. They land in a dedicated Gmail label. Here's the pipeline:
 
-def send_telegram(message):
-    api_url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
-    payload = {
-        "chat_id": CHAT_ID,
-        "text": message,
-        "parse_mode": "HTML"
-    }
-    requests.post(api_url, json=payload, timeout=30)
+### 1. Email → Webhook (GitHub Actions)
 
-def main():
-    current = fetch_current_state()
-    last = load_last_state()
-
-    if last is None:
-        save_state(current)
-        return
-
-    if current != last:
-        save_state(current)
-        message = f"<b>Change detected</b>\n{URL}\n\nNew value: {current}"
-        send_telegram(message)
-
-if __name__ == "__main__":
-    main()
-```
-
-The script pulls the page, extracts the text matched by a CSS selector, compares it to the last saved value, and messages me only when something actually changes. On the first run, it establishes a baseline and stays silent.
-
-## The GitHub Actions workflow
-
-I create `.github/workflows/monitor.yml`:
+A scheduled workflow runs every 15 minutes:
 
 ```yaml
-name: Page Monitor
-
+# .github/workflows/check-invoices.yml
 on:
   schedule:
-    - cron: '0 */6 * * *'
-  workflow_dispatch:
-
+    - cron: '*/15 * * * *'
 jobs:
-  check:
+  fetch:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.x'
-
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install requests beautifulsoup4
-
-      - name: Run monitor
+      - name: Fetch unread invoices
+        run: python scripts/fetch_invoices.py
         env:
-          TARGET_URL: ${{ secrets.TARGET_URL }}
-          CSS_SELECTOR: ${{ secrets.CSS_SELECTOR }}
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CH
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          WEBHOOK_URL: ${{ secrets.CLOUDFLARE_WEBHOOK_URL }}
+```
+
+The Python script uses `imaplib` — standard library, no dependencies. It searches for unread messages with PDF attachments in the "Invoices" label, downloads them, and POSTs each to a Cloudflare Worker endpoint. Marks messages read on success.
+
+### 2. PDF → Structured Data (Cloudflare Worker)
+
+The Worker receives the PDF, extracts text with `pdf-parse` (bundled), and runs a regex pipeline:
+
+```javascript
+// workers/invoice-parser/index.js
+import { parse } from 'pdf-parse';
+
+export default {
+  async fetch(request, env) {
+    const formData = await request.formData();
+    const pdf = formData.get('file');
+    const buffer = await pdf.arrayBuffer();
+    
+    const data = await parse(Buffer.from(buffer));
+    const text = data.text;
+    
+    // Vendor-specific extraction
+    const vendor = detectVendor(text);
+    const extracted = extractors[vendor](text);
+    
+    // Validate required fields
+    if (!extracted.amount || !extracted.invoiceNumber || !extracted.date) {
+      return new Response(JSON.stringify({ error: 'Missing required fields' }), { status: 400 });
+    }
+    
+    // Store in Supabase
+    await env.SUPABASE.from('invoices').insert(extracted);
+    
+    return new Response(JSON.stringify({ ok: true }));
+  }
+}
+```
+
+Each vendor has a small extraction function. Adding a new one takes ~20 lines. I have 12 vendors mapped.
+
+### 3. Validation → Human Review (Supabase + Email)
+
+A database trigger flags anything with confidence < 0.85 or amount > $5,000. A daily GitHub Action queries flagged rows and sends a summary email via Resend:
+
+```
+Subject: 3 invoices need review (2024-01-15)
+
+1. ACME Corp #INV-2241 — $12,500 — Low confidence on line items
+2. Beta LLC #7892 — $800 — Missing PO number
+3. Delta Inc #4451 — $3,200 — Date parsing ambiguous
+
+Review: https://my-admin.example.com/invoices?status=flagged
+```
+
+I click through, fix the two or three fields that need human eyes, mark approved. Another Action picks up approved rows and pushes to QuickBooks via their API.
+
+### 4. Observability
+
+Every step logs to a `pipeline_logs` table in Supabase with `step`, `status`, `duration_ms`, `error`. A Cloudflare Worker cron runs nightly and alerts via Healthchecks.io if any step failed more than 3 times in 24 hours.
+
+Total monthly cost: $0. Total maintenance: ~2 hours/year updating vendor regexes.
+
+## Where This Breaks Down
+
+**File size limits.** GitHub Actions runners have 14 GB RAM but Cloudflare Workers cap request bodies at 100 MB. One client sends 200 MB PDFs. I work around it by having the Actions script split large PDFs page-by-page before sending, but it's fragile. If you regularly process files > 50 MB, you need a different ingress path — maybe direct upload to R2 (Cloudflare object storage, 10 GB free) and pass the key to the Worker.
+
+**Cold starts.** Cloudflare Workers are fast (~0ms cold start), but Supabase edge functions can take 500-2000ms on first invocation after idle. For user-facing flows this matters. For batch automation it doesn't.
+
+**No visual debugger.** You're reading logs, not clicking through a flowchart. When a regex fails on a weird PDF layout, you add logging, re-run, adjust. It's slower than Zapier's step-by-step replay for the first week. After that it's faster because you own the code.
+
+## The Migration Path
+
+If you're on Zapier/Make today, don't rewrite everything at once. Pick one workflow that:
+
+- Runs frequently (high ROI)
+- Has stable inputs (same vendors, same formats)
+- Doesn't need complex branching
+
+Build it in this stack. Run both in parallel for two weeks. Compare logs. Switch when the new one has zero failures for 10 consecutive runs.
+
+I moved 12 workflows this way over four months. The only one I kept on Zapier triggers on Stripe webhooks and updates Notion — the Notion API rate limits are painful to handle manually, and Zapier's built-in retry logic handles it cleanly. That's the honest trade-off: some SaaS integrations are
