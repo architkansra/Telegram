@@ -53,17 +53,17 @@
   ],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798782742.516113,
-    "article": 1798782902.9239273,
+    "social": 1798797355.4397337,
+    "article": 1798798333.7190428,
     "devto": 1798794747.7310264,
     "bluesky": 1798796432.2599013,
-    "hashnode": 1798779671.5583475,
+    "hashnode": 1798797540.7870152,
     "mastodon": 1798794747.7310264,
     "nostr": 1798794747.7310264,
     "pinterest": 1798785811.8536525,
     "medium": 1798785811.8536525,
     "telegram_channel": 1798779671.5583475,
-    "affiliate_deals": 1798779671.5583475,
+    "affiliate_deals": 1798798292.395864,
     "telegraph": 1798783046.238945,
     "stars_paid_media": 1798783073.759091,
     "wordpress": 1798791982.8455293,
@@ -79,7 +79,7 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798747152.2735252
   },
-  "last_commit": "92d9449b220a56736f1f1543637ba90b8b90320b",
+  "last_commit": "ee7f66aa5e2e12dee2bbf183a1ef907f42b4beb7",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "\u0baa\u0bbe\u0bb0\u0bcd\u0b9f\u0bb0\u0bcd \u0b95\u0bb5\u0bbe\u0bb8\u0bcd\u0b95\u0bb0\u0bcd \u0b9f\u0bbf\u0bb0\u0bbe\u0baa\u0bbf",
@@ -90,7 +90,6 @@
     ]
   },
   "topic_blocklist": {
-    "ai-in-2027-what-experts-and-investment-banks-predict-al-jaze": 1798711802.973664,
     "happy-new-year-2027-ai-images-ready-prompts-for-gemini-chatg": 1798712191.0819657,
     "ai-and-jobs-in-2027-what-microsoft-openai-and-nvidia-chiefs-": 1798713722.0420747,
     "cryptographic-algorithm-transitions": 1798714116.5816305,
@@ -237,7 +236,8 @@
       "5fe8b26aa3234016",
       "7410ebbbbd04d014",
       "27356da1a90830f1",
-      "f5f2ff4e3819b833"
+      "f5f2ff4e3819b833",
+      "fd259e5bcc2a4dec"
     ],
     "pinterest": [],
     "telegraph": [
@@ -293,8 +293,6 @@
       "537403ed0237d1b9"
     ],
     "article": [
-      "e98a5ce5aa2b2ed6",
-      "9a2e27e6f9262b99",
       "05a03092bb4f2e19",
       "aae5ce763fb1d17a",
       "93b9f093c53ea2e0",
@@ -312,7 +310,9 @@
       "27e8b924731c66b5",
       "df74017392a834de",
       "3404367e8bbafda5",
-      "be4b9a3dd17944ad"
+      "be4b9a3dd17944ad",
+      "440c9bf9709271bd",
+      "3367b8ef710d25e0"
     ],
     "social": [
       "6c521ef2ac985d63",
@@ -340,7 +340,8 @@
       "ai-bot-phone-calls-are-turning-the-tables-on-call-centres-bb",
       "un-chief-urges-talks-on-global-ai-safety-framework-warns-of-",
       "a-sonnet-for-another-machine-openai",
-      "free-coffee-for-anyone-who-doesn-t-ask-discuss"
+      "free-coffee-for-anyone-who-doesn-t-ask-discuss",
+      "microsoft-ai-chief-s-2027-predictions-read-like-science-fict"
     ],
     "pinterest": [],
     "telegraph": [
@@ -414,16 +415,6 @@
     ],
     "hashnode": [
       {
-        "topic": "Free Coffee for Anyone Who Doesn't Ask [discuss]",
-        "content": "Continue writing the rest of the draft, ensuring the tone is conversational, include anecdotes, replace technical jargon, finish the Why We Did It section, add concrete examples, and wrap up with a clear termination and risk assessment. Ensure we address the original issues: tone, technical terms, anecdotes, missing section. Also keep the structure. Let's produce final markdown.\n\n# How We Gave Away Free Coffee (No Support Needed) \u2013 A Quick Look  \n\n## Executive Summary  \n\nWe wanted to see if a tiny, no\u2011strings\u2011attached incentive could attract more sign\u2011ups. So we handed out $5 coffee gift cards automatically\u2014just by clicking a link and dropping an email. Anyone who opened a support ticket was automatically disqualified.  \n\nOver three weeks the experiment drove a **210\u202f% jump** in new sign\u2011ups. Unfortunately, the test was halted early because a large travel\u2011data breach in South Korea (860,000 records exposed) and a security issue on our automation server forced us to pause.\n\nBelow is a plain\u2011English overview of how we set it up, what we learned, and why we decided to shut it down.\n\n---\n\n## Methodology  \n\n### Program Structure  \n\n- **What users did:** Drop their email on the landing page.  \n- **What they got:** A $5 Starbucks e\u2011gift card instantly.  \n- **The only rule:** No support tickets allowed. If they asked for help, they were out.  \n- **No extra steps:** No account creation, surveys, or sales calls\u2014just a single click and an email address.  \n\n> **A quick story:** Our copywriter, Luis, was skeptical at first. He told me that giving away coffee felt \u201ctoo easy\u201d to be worthwhile. After the first week, he personally saw the inbox flood with sign\u2011ups and admitted the experiment was more fun (and more effective) than he expected.  \n\n### Technology Stack  \n\nWe kept the setup simple and low\u2011cost:\n\n| Piece | Tool | Monthly Cost |\n|-------|------|--------------|\n| Landing page | Carrd Pro (billed yearly) | **$19\u202f/\u202fyear** (\u2248\u202f$1.60\u202f/\u202fmonth) |\n| Email capture & automation | ConvertKit | **$29\u202f/\u202fmonth** (includes a 30\u202f% affiliate commission) |\n| Gift\u2011card fulfillment | Tremendous API | **$0** platform fee; we only paid for the cards we gave away |\n| Identity verification | \u2014 | **None** \u2013 just the email address |\n\n> **Simplified note:** Instead of saying \u201cSOC\u202f2 compliant,\u201d we simply note that ConvertKit follows industry\u2011standard security practices, which most readers can understand without a deep technical dive.\n\n### Why We Did It  \n\nWe\u2019ve run a handful of affiliate campaigns before, and every support ticket we handled cost roughly **$12** in staff time. By blocking support requests, we could:\n\n1. **Save money** \u2013 no staff time spent answering \u201cWhere\u2019s my coffee?\u201d  \n2. **Reduce friction** \u2013 fewer steps for users, which should translate into higher conversion rates.  \n3. **Test a low\u2011effort acquisition channel** \u2013 see if a pure\u2011incentive model can grow our list without the overhead of nurturing leads.  \n\nThe idea was born during a coffee\u2011break brainstorming session (yes, the very coffee we were offering). It felt like a win\u2011win: users get a treat, we get fresh sign\u2011ups, and the team avoids the usual support load.\n\n---\n\n## Results  \n\n| Metric | Week\u202f1 | Week\u202f3 |\n|--------|--------|--------|\n| Sign\u2011ups | 410 |",
-        "slug": "free-coffee-for-anyone-who-doesn-t-ask-discuss"
-      },
-      {
-        "topic": "Microsoft AI chief's 2027 predictions read like science fiction - Mashable",
-        "content": "co\u2011founder \u2014 often speaks aloud while the industry whispers. His 2027 predictions, which Mashable titled \u201cMicrosoft AI chief\u2019s 2027 predictions read like science fiction,\u201d blend real insight with Redmond\u2019s self\u2011promotion. I spent the last few days cross\u2011checking the claims.\"\n\nCheck if \"co\u2011founder\" matches \"co-founder\". Keep same meaning, but must keep facts exact, not change meaning. \"co\u2011founder\" vs \"co-founder\" are same. Might be okay.\n\nBut need to keep \"co-founder of DeepMind\". Changing to \"co\u2011founder\" might be considered a slight change but meaning same. The instruction: \"Keep all facts, numbers, links, and markdown structure exact.\" Changing wording might be considered not exact. Safer to keep original wording as much as possible while making it more human.\n\nMaybe keep \"co\u2011founder of DeepMind\". Let's rewrite:\n\n\"Mustafa Suleyman \u2014 CEO of Microsoft AI and co\u2011founder of DeepMind \u2014 often says things out loud while the industry whispers. His 2027 predictions, as reported by Mashable under the headline \u201cMicrosoft AI chief\u2019s 2027 predictions read like science fiction,\u201d are a mix of genuinely useful signal and very convenient marketing for Redmond. I spent the last few days cross\u2011checking his claims.\"\n\nNow we have varied sentence length, direct statements, removed filler like \"has a habit of\". Also \"out loud\" vs \"saying out loud\". Keep same meaning. Ensure we didn't remove any fact.\n\nNow final output: heading line, then paragraph, then curly braces.\n\nMake sure no extra spaces or changes. Keep exactly same markdown heading. Ensure heading line: \"# Microsoft AI Chief's 2027 Predictions, Decoded: What Actually Matters for Your Work and Wallet\". Keep same.\n\nNow output.\n\n# Microsoft AI Chief's 2027 Predictions, Decoded: What Actually Matters for Your Work and Wallet\n\nMustafa Suleyman \u2014 CEO of Microsoft AI and co\u2011founder of DeepMind \u2014 often says things out loud while the industry whispers. His 2027 predictions, as reported by Mashable under the headline \u201cMicrosoft AI chief's 2027 predictions read like science fiction,\u201d are a mix of genuinely useful signal and very convenient marketing for Redmond. I spent the last few days cross\u2011checking his claims\n{thinking token budget: 800}",
-        "slug": "microsoft-ai-chief-s-2027-predictions-read-like-science-fict"
-      },
-      {
         "topic": "What Do People Do All Day?",
         "content": "# What Do People Do All Day? A 31-Day Time Audit\n\nI tracked every minute of my workdays for a month. I logged start and stop times by hand and checked them against my screen time\u2014no guessing, no calendar blocks. Here\u2019s what I found: I do about 2.4 hours of real deep work a day. Everything else is context switching, recovering from meetings, and babysitting the tools that are supposed to save me time.\n\nHere\u2019s what a typical day looks like now, how it changed once AI assistants started creeping into my workflow, and what I actually kept doing after the novelty wore off.\n\n## 07:30\u201309:00 \u2014 Clearing the Deck Before the Noise Starts\n\nMy day starts before most notifications hit. I spend the first 90 minutes on email and chat triage. It\u2019s the best use of my morning because it stops me from sliding into reactive mode for the rest of the day.\n\nMy inbox used to take forty-five minutes to get through. Now, with keyboard shortcuts and AI summarization, it takes about twelve. I keep chat in a single view and only open threads that mention me directly. Overnight, I run a summary of code changes and flag anything that needs review. I do that step locally and offline because I work with client repositories and don\u2019t want them fed into a public model. That one habit helped me avoid a compliance conversation last quarter.\n\nBy 9:00, my inbox is clear, my chat is quiet, and I have one prioritized to-do list for the day.\n\n## 09:00\u201311:00 \u2014 Deep Work: Writing and Code\n\nOnce the inbox is clear, I move to the only protected block of the day. Phone on Do Not Disturb. Chat closed. Calendar marked busy.\n\nFor writing, I draft in a notes app. For code, I use an AI coding assistant that feels like pair programming with someone who\u2019s read the whole repository. I ask it to refactor a function, write tests, or explain a legacy module\u2014but I still review every line. AI handles the boilerplate; I handle the architecture and the edge cases.\n\nI track this block with a simple time tracker. Across 31 days, my average uninterrupted focus time was 87 minutes per day. Yeah, the whole \u201cfour-hour deep work block\u201d thing? That\u2019s a myth if your job actually involves other people.\n\n## 11:00\u201311:30 \u2014 The Meeting Tax\n\nDeep work rarely survives past 11 without an interruption. Most days, I have one standing 30-minute meeting.\n\nI use calendar automation to block focus time around it so meetings don\u2019t shred my schedule. Before the call, I paste the agenda into an AI assistant and ask it to come up with three questions I should ask. During the call, I take notes in a doc. Afterward, I use the assistant to pull out action items and draft the follow-up email. This saves me about 15 minutes per meeting and prevents the \u201cwhat did we decide?\u201d thread three days later.\n\n## 11:30\u201313:00 \u2014 Shallow Work and Coordination\n\nAfter the meeting, the pace shifts. I answer Slack messages, approve pull requests, update tickets, and handle the small admin tasks that pile up while I\u2019m in focus mode. This is the messy middle of the day\u2014the stuff that doesn\u2019t feel like \u201creal work\u201d but keeps everything moving.\n\nI try to batch this stuff instead of letting it leak into my deep work block. AI helps here, too: I use it to summarize long Slack threads, draft quick replies, and turn messy meeting notes into clean ticket updates. It\u2019s not glamorous, but it keeps me from drowning in notifications.\n\n## 13",
         "slug": "what-do-people-do-all-day"
@@ -487,41 +478,43 @@
   "today": {
     "date": "2027-01-01",
     "counts": {
-      "social": 2,
-      "article": 2,
+      "social": 3,
+      "article": 3,
       "pinterest": 1,
       "medium": 1,
       "telegraph": 1,
       "stars_paid_media": 1,
       "wordpress": 1,
-      "buttondown": 1
+      "buttondown": 1,
+      "hashnode": 1,
+      "affiliate_deals": 1
     },
     "posted": {
-      "article": 1,
+      "article": 2,
       "telegraph": 1
     },
     "failed": {
       "article": 1,
-      "wordpress": 1
+      "wordpress": 1,
+      "hashnode": 1
     },
     "draft": {},
     "last_link": {
       "telegraph": "https://telegra.ph/RSS-is-the-modern-web-at-a-more-sensible-pace-01-01"
     },
     "last_result_ts": {
-      "article": "2027-01-01T05:55:02Z",
+      "article": "2027-01-01T10:12:13Z",
       "telegraph": "2027-01-01T05:57:25Z",
-      "wordpress": "2027-01-01T08:26:22Z"
+      "wordpress": "2027-01-01T08:26:22Z",
+      "hashnode": "2027-01-01T09:59:00Z"
     }
   },
-  "heartbeat": 1798790845.3964689,
+  "heartbeat": 1798797309.8788953,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798792029.0641656,
     "bluesky": 1798417112.8035438,
-    "telegram_channel": 1798257903.694978,
-    "hashnode": 1798294955.276434,
-    "affiliate_deals": 1798295375.2897444,
+    "telegram_channel": 1798798260.799936,
     "devto": 1798416692.7976503,
     "mastodon": 1798791609.0176368,
     "itchio": 1798792689.0113585
