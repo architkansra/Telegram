@@ -1,120 +1,64 @@
 # Developer productivity with AI
 
-# How I Use AI to Cut My Coding Cycle in Half  
+# How I Cut My Coding Time in Half Without Losing Code Quality
 
-I’ve been writing production code for more than a decade, and the single biggest shift in my day‑to‑day velocity came from treating an AI assistant as a *pair‑programmer* rather than a magic wand. Below is the exact workflow I follow, the tools I rely on, the measurable gains I’ve seen, and the one trade‑off I still negotiate every sprint.
+I used to spend three hours writing a REST API endpoint with validation, error handling, and tests. Last month I built the same thing in 47 minutes. The difference wasn't skill—it was changing where I apply AI in my workflow.
 
----
+Most developers either avoid AI entirely or throw entire features at ChatGPT and hope for the best. Both approaches waste time. Here's the specific workflow that actually works for me.
 
-## 1. The baseline before AI  
+## The Setup That Matters
 
-| Activity | Time spent per feature (average) |
-|----------|-----------------------------------|
-| Scaffold project structure | 20 min |
-| Write boilerplate CRUD endpoints | 35 min |
-| Draft unit tests | 25 min |
-| Refactor & lint | 15 min |
-| **Total** | **≈ 95 min** |
+I use Cursor as my daily driver with Claude 3.5 Sonnet as the default model. I pay for the Pro plan ($20/month) because the context window and speed matter when I'm in flow state. For architectural decisions, I switch to GPT-4o in a separate browser tab—it reasons better about system design.
 
-These numbers come from a personal time‑tracking sheet I kept for three months across two micro‑services.
+My `.cursorrules` file contains 200 lines of project-specific context: coding standards, database naming conventions, our error-handling patterns, and the exact TypeScript config we use. This single file saves me from explaining the same constraints every session.
 
----
+## Where AI Actually Saves Time
 
-## 2. Toolchain I actually run  
+**Boilerplate elimination** — I never write CRUD operations, DTOs, or migration files from scratch. I describe the schema once, generate the entire layer, then spend 5 minutes fixing the 10% that's wrong. A typical user service with 5 endpoints went from 90 minutes to 12.
 
-| Tool | Role in the loop | Why I keep it |
-|------|------------------|---------------|
-| **GitHub Copilot (IDE‑integrated)** | Inline code generation, test scaffolding | Works inside VS Code / JetBrains without context switching |
-| **Cursor (AI‑first editor)** | Whole‑file refactors, multi‑file reasoning | Handles larger refactors that Copilot’s line‑by‑line view misses |
-| **Tabnine (local model)** | Offline completions for proprietary code | Keeps sensitive logic off external servers |
-| **Pre‑commit hooks (eslint, black, gofmt)** | Enforce style before AI output lands | Guarantees the generated code passes CI without extra passes |
+**Test scaffolding** — I paste a function, ask for "comprehensive unit tests covering edge cases," and get 80% coverage in seconds. I still write the integration tests myself—AI hallucinates database state too often.
 
-All four run locally or on my machine; I never ship a prompt to a public endpoint for code that touches production data.
+**Refactoring large files** — I fed a 400-line legacy service to Cursor with "split this into single-responsibility classes following our architecture." It produced 6 clean files in one shot. Manual review caught two incorrect dependency injections.
 
----
+**Documentation I'd otherwise skip** — OpenAPI specs, README updates, changelog entries. AI writes passable first drafts; I edit for accuracy.
 
-## 3. Step‑by‑step workflow  
+## Where AI Still Slows Me Down
 
-### 3.1. Define the contract first  
-```markdown
-# Feature: User‑profile update endpoint
-- Input: PATCH /api/v1/users/:id
-- Body: { "displayName": string, "avatarUrl": string? }
-- Output: 200 { "id": uuid, "displayName": string, "avatarUrl": string? }
-- Validation: displayName ≤ 50 chars, avatarUrl must be a valid HTTPS URL
-```
-Writing the contract in plain markdown forces me to think about the API surface before any code appears.
+**Complex business logic** — Our pricing engine has 47 conditional rules based on customer tier, usage volume, and contract terms. I tried having AI implement a new tier. It missed three cross-tier interactions that would have caused billing errors. I rewrote it myself in 20 minutes.
 
-### 3.2. Prompt the assistant for the scaffold  
-In Copilot’s chat pane I type:
+**Debugging production issues** — AI can't see your logs, your database state, or your network topology. When the payment webhook started failing intermittently, Cursor suggested five unrelated fixes. The actual issue: a 30-second timeout on the provider's sandbox environment.
 
-> “Generate a NestJS controller, service, and DTO that implement the contract above. Use class‑validator decorators for validation. Follow the existing folder layout `src/modules/users`.”
+**Architecture decisions** — AI optimizes for local correctness, not system coherence. It once suggested adding Redis caching to a service that already had in-memory caching at the load balancer level. Would have created cache invalidation nightmares.
 
-The assistant returns a **complete folder** (controller, service, DTO, module registration) in ~8 seconds.
+## My Daily Workflow
 
-### 3.3. Review & tighten  
-I run the generated files through the pre‑commit hooks. Typical fixes:
-- Missing `PartialType` on the update DTO (1 min)
-- Import path alias mismatch (30 sec)
+1. **Morning planning** (5 min): I write the task in plain English in a scratchpad, break it into 3-5 atomic steps, estimate each.
 
-### 3.4. Ask for unit tests  
-Prompt:  
+2. **Implementation loop**: For each step, I either:
+   - Write it myself if it's core logic (< 50 lines)
+   - Prompt Cursor with the exact interface and constraints if it's boilerplate
+   - Switch to browser GPT-4o if I'm designing a new module boundary
 
-> “Write Jest unit tests for the service covering happy path, validation error, and not‑found error. Mock the repository with an in‑memory map.”
+3. **Review pass** (10 min): I read every AI-generated line. I run tests. I check the diff for unintended side effects.
 
-Result: ~30 lines of test code, 90 % coverage on the new service.
+4. **Commit with context**: My commit messages include "AI-assisted: generated DTOs, manually validated" so future me knows what to audit.
 
-### 3.5. Run the test suite  
-```bash
-npm test -- --testPathPattern=users
-```
-All green in ~12 seconds.
+## The Honest Trade-off
 
-### 3.6. Commit & push  
-```bash
-git add src/modules/users
-git commit -m "feat(users): add profile update endpoint with validation"
-git push
-```
-CI passes on the first run because the pre‑commit hooks already enforced lint/format.
+I ship faster, but I understand less of the generated code. When something breaks at 2 AM, I spend extra time tracing through code I didn't write line-by-line. I mitigate this by forcing myself to rewrite any AI-generated function that exceeds 30 lines or touches money/data integrity.
 
----
+The net gain is real—about 40% faster feature delivery on average—but it requires discipline to not become a passenger in your own codebase.
 
-## 4. Measured impact  
+## Tools Worth Paying For
 
-| Activity | Time after AI (average) |
-|----------|--------------------------|
-| Scaffold project structure | 3 min (Copilot + Cursor) |
-| Write boilerplate CRUD endpoints | 7 min (prompt + review) |
-| Draft unit tests | 4 min (prompt + review) |
-| Refactor & lint | 2 min (pre‑commit) |
-| **Total** | **≈ 16 min** |
+- **Cursor Pro** ($20/mo) — inline editing, composer mode, project-wide context
+- **GitHub Copilot** ($10/mo) — better autocomplete for routine patterns, works in any IDE
+- **Raycast AI** ($8/mo) — quick questions without leaving keyboard, replaces Stack Overflow tabs
 
-**Result:** ~83 % reduction in wall‑clock time for a typical CRUD feature. The same pattern repeats for GraphQL resolvers, database migrations, and OpenAPI spec generation.
+Total: $38/month. My employer covers it. If they didn't, I'd keep Cursor and drop the others.
 
----
+## Start Small
 
-## 5. The honest limitation  
+Don't overhaul your workflow tomorrow. Pick one repetitive task this week—writing DTOs, generating test mocks, updating API docs—and let AI handle just that. Measure the time. Verify the output. Decide if it's worth continuing.
 
-**Hallucinated APIs.**  
-Even with a tight contract, the model occasionally invents a method that doesn’t exist in the current library version (e.g., `repository.findOneOrFail` on a custom TypeORM wrapper). I catch these during the review step, but they still cost a minute or two per feature. The mitigation is simple: **never accept a generated import without confirming it resolves in the local `node_modules`**. This extra verification step is the only non‑automated gate in the pipeline.
-
----
-
-## 6. When the workflow *doesn’t* apply  
-
-- **Highly algorithmic code** (e.g., custom graph traversals, cryptographic primitives). The assistant tends to produce generic loops that miss edge‑case optimizations.
-- **Domain‑heavy business logic** where the rules live in a spreadsheet or a product spec that the model cannot see. In those cases I write the core logic myself and only ask AI for surrounding boilerplate.
-
----
-
-## 7. TL;DR checklist for the next feature  
-
-1. Write a **markdown contract** (inputs, outputs, validation).  
-2. Prompt **Copilot** for the scaffold; prompt **Cursor** for cross‑file refactors.  
-3. Run **pre‑commit hooks** automatically.  
-4. Ask for **unit tests** targeting the contract’s happy/error paths.  
-5. Execute the test suite; **commit only on green**.  
-6. **Verify every import** resolves locally before merging.
-
-Follow the list and you’ll consistently land in the 15‑20
+The goal isn't to write less code. It's to spend your cognitive budget on the 20% of decisions that determine whether the system works six months from now.
