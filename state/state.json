@@ -82,11 +82,11 @@
   "last_commit": "8740b2c5d4476719640bb80d444b088b038e960f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Selling a $199 Instagram DM automation to independent coffee shops without writi",
+    "topic": "China proposes law to curb runaway AI models, raising hope of US safety pact - The Guardian",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "bluesky",
     "used_by": [
-      "wordpress"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -198,7 +198,8 @@
     "localhost-has-automatic-subdomains": 1798820346.4145722,
     "kerala-lottery-results": 1798820608.9316065,
     "i-turned-102-dev-posts-into-an-interactive-chinese-handscrol": 1798820841.853331,
-    "selling-a-199-instagram-dm-automation-to-independent-coffee-": 1798821099.1286068
+    "selling-a-199-instagram-dm-automation-to-independent-coffee-": 1798821099.1286068,
+    "china-proposes-law-to-curb-runaway-ai-models-raising-hope-of": 1798821283.5466673
   },
   "warmup": {
     "last_run": "2027-01-01 15:57",
