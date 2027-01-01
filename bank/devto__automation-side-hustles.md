@@ -1,52 +1,48 @@
 # Automation side hustles
 
-# How I Run a Solo Automation Side Hustle
+# I Sell Boring Automations as a Side Hustle
 
-I sell small automations to small businesses. Not AI agents or complex enterprise workflows—just the boring stuff that eats up someone’s Tuesday morning: copying leads from a form into a spreadsheet, moving orders from a store to an accounting tool, posting the same blog link across three social accounts.
+The first automation I sold was a bridge between Typeform and Google Sheets that routed new inquiry submissions to a Slack channel and tagged them by priority. The client paid $450 for the setup and $120 per month for maintenance. It took me about eight hours to build and test. I have repeated that pattern with three other clients since then, and the work has become my primary side income.
 
-I started after I got tired of manual data entry at my day job. I built one automation for my own team, showed it to a friend who runs a landscaping business, and charged him $350 to replicate it. That was my first client. I now have a steady side income from automations that run while I sleep.
+I do not build flashy bots or promise passive income while I sleep. I sell boring, repetitive process fixes. A law firm needed intake forms to populate a case-management spreadsheet. A boutique agency wanted invoice data pulled from emailed PDFs and logged in Airtable. A consultant asked for a weekly report that merged Stripe revenue with Google Ads spend. The tasks are unglamorous, which means there is less competition and clients understand the value immediately.
 
-Here is how I do it.
+## The tools I actually use
 
-## The stack I actually use
+I keep the stack small so I do not spend my free time learning new platforms.
 
-I keep my toolbox small. Learning a new platform for every client is a quick way to burn evenings.
+- **Make.com** for visual workflow automation. It handles multi-step logic better than Zapier for complex scenarios, and the operations pricing scales predictably.
+- **Zapier** for simple one-to-one connections when a client already has it and does not want to learn a new tool.
+- **Airtable** as a lightweight database when the client needs a usable interface, not just a spreadsheet.
+- **Google Sheets** for clients who want to see and edit raw data themselves.
+- **Python with BeautifulSoup and Selenium** for scraping public directories or pulling data from sites without APIs. I only use this when no prebuilt connector exists.
+- **Gmail and Slack** for notifications and triggers.
 
-- **Make.com** for the core logic. It handles multi-step workflows better than Zapier for my use cases, and the free tier is enough to build and test most prototypes.
-- **Airtable** as a lightweight database when a client needs something more structured than Google Sheets.
-- **Google Sheets** for simple lists, lead tracking, and client dashboards.
-- **Python with BeautifulSoup** for scraping public directories when no API exists.
-- **Puppeteer** for sites that block basic scrapers or require JavaScript rendering.
+Monthly tool costs stay under $60 across all client accounts because most run on free or starter tiers until volume justifies an upgrade.
 
-I do not build custom software. I connect existing tools.
+## A real workflow example
 
-## A typical project, step by step
+Here is a client onboarding automation I built for a design studio:
 
-1. **Find the pain point.** I ask prospective clients to show me the task they hate most. If it happens more than once a week and involves moving data between two apps, it is a candidate.
-2. **Record the process.** I have them record a five-minute Loom video doing the task manually. I watch it at 1.5x speed and write down every click, copy-paste, and decision point.
-3. **Map the workflow in Make.** I build the scenario with dummy data first. A typical flow looks like: new Typeform submission → add row to Airtable → send Slack notification → create Google Calendar event.
-4. **Test with real data.** I run it five times with actual customer data before showing it to the client. If an API returns an error, I fix it now, not during the demo.
-5. **Hand over with a walkthrough.** I record a 15-minute Loom explaining how to turn it on, where to find logs, and who to email if something breaks. I charge extra for ongoing maintenance.
+1. A potential client fills out a Typeform.
+2. Make watches for new submissions.
+3. If the budget field is above $5,000, the lead is added to an Airtable base labeled "High Priority" and a message posts to the owner's Slack.
+4. If the budget is below $5,000, the lead goes to a "Nurture" view and receives an automated email with a pricing guide.
+5. Once a week, Make pulls all new leads into a Google Sheet the studio uses for pipeline review.
 
-## Pricing and numbers
+The studio owner told me this saved them about five hours per week of manual copying and follow-up. I charged $600 for the build and $100 per month to monitor the workflow and fix breaks.
 
-I price by the project, not by the hour. Hourly rates punish you for getting faster.
+## Pricing and quoting
 
-- Simple two-app sync: $300–$500
-- Multi-step workflow with conditions and error handling: $600–$1,200
-- Web scraping plus delivery to a database: $800–$1,500
-- Monthly maintenance retainer: $100–$250 per automation, depending on complexity
+I quote in two parts: a build fee and a monthly retainer.
 
-My average build takes six to ten hours spread across a week. I cap active builds at three clients because debugging eats evenings, and I do not want this side hustle to feel like a second full-time job.
+Build fees range from $300 to $1,200 depending on the number of apps, steps, and whether I need custom code. Retainers range from $75 to $200 per month. The retainer covers monitoring, minor edits, and fixing broken connections when an API changes.
 
-## How I find work
+I do not charge by the hour for the build because clients fixate on the clock. I price by the outcome: "This will save you six hours per week" is easier to sell than "This will take me ten hours."
 
-Most of my clients come from three places:
+## The honest trade-off
 
-- Referrals from previous clients. One happy landscaping company led to two property management firms.
-- Local Facebook groups for small business owners. I search for phrases like “copy paste” and “manual entry” and offer a free 15-minute audit.
-- A simple one-page site that lists the specific automations I build, not a generic “digital transformation” pitch.
+You become the on-call support. When a client changes a field name in their CRM or an API updates its authentication, the automation breaks and the client expects a fix quickly. A side hustle that is supposed to run in the evenings can turn into urgent Slack messages at 9 p.m. I mitigate this by setting clear support windows in the contract, but the responsibility never fully disappears.
 
-I do not cold email. I do not run ads. I wait for people who are already frustrated enough to search for help.
+## How to start
 
-## The honest limitation
+Pick one manual task you or someone you know does weekly. Map every step
