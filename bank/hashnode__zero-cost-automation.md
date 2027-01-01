@@ -1,57 +1,63 @@
 # Zero-cost automation
 
-# Zero-Cost Automation for Online Earning Workflows
+# Building Zero-Cost Automation Pipelines
 
-I spent $0 building the automation that handles my lead capture, follow-up reminders, and payout tracking. Not "free trial" zero. Actually zero. The only cost was an old laptop sitting on a shelf and a few weekends of configuration.
+I used to pay for a mid-tier automation platform until I realized I was spending twenty dollars a month to move data between three services I already had accounts for. I switched to a zero-cost stack built from free tiers, open-source software, and scripts that run on hardware I already own. It took one weekend to migrate, and my monthly automation bill is now exactly zero dollars.
 
-Here is the exact stack I use, the workflow I built with it, and the one trade-off I accept every day.
+Here is how I did it, and how you can replicate it without signing up for a single paid plan.
 
-## The stack
+## The tools I actually use
 
-I run everything on three layers:
+I do not rely on one "automation app." I chain together a few free services, each handling one piece of the workflow.
 
-1. **n8n self-hosted via Docker** on an old laptop with 8 GB of RAM. It handles the visual workflow logic.
-2. **GitHub Actions** for scheduled triggers. A cron job fires every 15 minutes to wake up the workflow if the laptop is online.
-3. **Google Sheets** as the database and **Telegram Bot API** for instant notifications.
+**n8n (self-hosted)**  
+This is the workflow engine. The self-hosted version is free to use on your own hardware. I run it inside Docker on an old laptop that stays plugged in at home. One command gets it running:
 
-No monthly subscriptions. No credit card required.
+```bash
+docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n n8nio/n8n
+```
 
-## A concrete workflow: lead capture to payout log
+Because it is self-hosted, there are no operation limits. The only constraint is the machine it runs on and your own time maintaining it.
 
-This is the automation I actually use for my online earning system.
+**GitHub Actions**  
+For scheduled tasks that do not need a persistent server, I use GitHub Actions. Free accounts receive two thousand minutes of compute time per month. That is enough to run a daily scraper, a weekly report, or a nightly backup without touching a credit card.
 
-### Step 1: Capture
-A visitor fills out a Google Form. The form writes directly to a Google Sheet. Columns include: `timestamp`, `email`, `offer`, `status`.
+A minimal workflow file looks like this:
 
-### Step 2: Trigger
-A GitHub Action runs on a `schedule` event:
 ```yaml
+name: Daily Check
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '0 9 * * *'
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - run: python script.py
 ```
-It sends an HTTP request to my self-hosted n8n webhook.
 
-### Step 3: Process
-Inside n8n, the workflow:
-1. Reads new rows from Google Sheets where `status` is empty.
-2. For each row, sends a Telegram message to me: `New lead: {{email}} for {{offer}}`.
-3. Waits for my reply (manual trigger in n8n) or auto-approves if the offer is under $50.
-4. Writes `processed` back to the `status` column and appends a row to a separate `payouts` sheet with the amount and date.
+**Google Apps Script**  
+When I need to read or write to a Google Sheet, send an email, or trigger something from a Gmail label, I use Apps Script. It is built into every Google account and runs on Google's servers. Personal accounts can send up to five hundred emails per day and run time-driven triggers up to one hundred times per day, which covers most personal automation needs.
 
-### Step 4: Notify
-If the payout sheet crosses $100 in pending earnings, n8n sends me a Telegram alert so I know to initiate a withdrawal.
+**Telegram Bot API**  
+For notifications, I created a bot through BotFather and use the HTTP API to send messages. It is free, requires no monthly subscription, and works from any script that can make an HTTP request.
 
-## Numbers that matter
+## A concrete pipeline: RSS to Telegram
 
-- **Monthly software cost:** $0.
-- **Self-hosted n8n limit:** None, other than the hardware it runs on.
-- **GitHub Actions free minutes:** 2,000 minutes per month for private repositories. My 15-minute cron uses a fraction of that.
-- **Google Sheets API quota:** 500 requests per 100 seconds per project. I stay well under that with under 100 leads per week.
-- **Setup time:** Roughly 12 hours across two weekends, mostly spent debugging OAuth for Google Sheets and port-forwarding on my home router.
+I will walk through one real workflow I run: when a new item appears in an RSS feed, summarize it and send it to a private Telegram chat.
 
-## The honest limitation
+### Step 1: Get the feed
+I use an HTTP Request node in n8n to fetch the RSS XML. I poll it every fifteen minutes. Because n8n is self-hosted, polling this often costs nothing extra.
 
-The trade-off is reliability. Because n8n runs on a laptop in my apartment, if the power goes out or the Wi-Fi drops, the automation stops. I traded money for uptime. A $5 VPS would remove that single point of failure, but then it would no longer be zero-cost. I monitor it with a simple Telegram heartbeat every morning, and if I miss two heartbeats in a row, I know the laptop is offline.
+### Step 2: Detect new items
+I compare the latest item's GUID against a Google Sheet where I store previously seen IDs. If the GUID is not in the sheet, the item is new. I use a Google Apps Script webhook as the database layer, since it is free and persists data without me managing a database server.
 
-If you are comfortable maintaining a Docker container and accepting occasional downtime, this stack works. If you need guaranteed 24/7 execution without touching hardware, zero-cost automation will eventually cost you in time instead of money.
+### Step 3: Format the message
+I use an n8n Set node to strip HTML tags and truncate the description to two hundred characters. I add the title, a link, and a short prefix so the Telegram message is scannable.
+
+### Step 4: Send to Telegram
+I send an HTTP POST to `https://api.telegram.org/bot<TOKEN>/sendMessage` with the chat ID and formatted text. The message arrives instantly.
+
+### Step 5: Log the ID
+I append the new GUID to the
