@@ -83,7 +83,7 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Why China is worried about AI\u2019s encryption threat - Financial Times",
-    "until": 1798834253.7773776,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
       "devto",
@@ -188,7 +188,8 @@
     "internet-will-never-be-the-same-again-ashwini-vaishnaw-s-ai-": 1798811058.724705,
     "my-best-ai-trick-making-two-ais-check-each-other-s-work-pcwo": 1798811467.4019432,
     "the-promise-of-ai-in-2027-financial-times": 1798811668.8459852,
-    "axis-direct-2027-stock-picks": 1798811878.1433244
+    "axis-direct-2027-stock-picks": 1798811878.1433244,
+    "why-china-is-worried-about-ai-s-encryption-threat-financial-": 1798813815.2627764
   },
   "warmup": {
     "last_run": "2027-01-01 14:20",

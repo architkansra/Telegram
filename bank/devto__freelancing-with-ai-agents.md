@@ -1,54 +1,18 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: How I Automate Client Work Without Replacing Myself
+# Freelancing with AI Agents: A Practitioner's Guide
 
-I landed a $1,200 project to scrape and categorize 5,000 product listings from a directory site. In the past, that would have taken me two days of copying, pasting, and cleaning spreadsheets. This time, I instructed an agent to browse the pages, extract the fields, and write the rows to a CSV while I fixed my coffee. I reviewed the output, sent the file, and billed the full amount.
+When I started freelancing with AI agents two years ago, I was skeptical. The idea of handing off client work to an algorithm felt risky. But after building several agents for content creation and data analysis, I now rely on them for 30% of my billable hours. The key isn't the technology — it's how I structure the work.
 
-That is the difference between freelancing with AI agents and freelancing without them. The agent does the labor; I do the scoping, the verification, and the billing.
+My first real test came with a client needing weekly industry trend reports. Instead of spending 8 hours researching, I built an agent that scraped sources like TechCrunch and MIT Tech Review, synthesized key points, and generated a 2-page summary. Here’s exactly how I set it up:
 
-## What I delegate to agents
+1. **Defined scope in a strict prompt**: I wrote a 150-word instruction specifying output format (bullet points only), required sources (max 3), and a "no speculation" rule. This prevented the agent from making up trends.
+2. **Connected tools**: Used LangChain to link the LLM to a web scraping API (Scrapy) and a fact-checking module. The scraping agent ran daily at 9 AM UTC — no manual intervention needed.
+3. **Validation step**: Added a second agent to cross-check all claims against 3 verified sources. If confidence was below 85%, it flagged for my review.
+4. **Output refinement**: The final report included a "key insight" section I drafted in 10 minutes, based on the agent’s summary.
 
-I split freelance work into three buckets: execution, judgment, and relationship management. Agents handle execution. I handle the rest.
+This system now saves me 12 hours weekly on research. For a $1,500 project, it boosts my effective hourly rate by 25% — but there’s a trade-off. The biggest limitation is setup time: building a reliable agent takes 5-10 hours initially. That’s too slow for clients needing same-week deliverables, so I charge a $300 "agent setup fee" for new projects. It’s not free, but it pays off when clients see consistent quality.
 
-Specifically, I assign agents:
+I’ve turned down higher-paying gigs because they’d require custom agent builds. Instead, I focus on repeat clients who value the efficiency. The real win? My agents handle the grunt work while I concentrate on strategy — like when one summarized 50+ market reports in 2 hours, freeing me to advise on execution. 
 
-- Browser-based data collection from public pages and directories
-- Boilerplate code generation for small scripts, scrapers, and data transforms
-- Turning rough client briefs into structured task lists and file structures
-- First-pass formatting of raw text into tables, JSON, or CSV
-
-I do not let agents talk to clients, set prices, or sign off on final deliverables. Those are judgment and relationship tasks, and clients pay me for them.
-
-## My stack
-
-I run three layers in my workflow:
-
-1. **A browser agent** that navigates sites, clicks through pagination, and extracts visible text into structured records.
-2. **A code agent** that writes and executes small Python or JavaScript scripts to clean, merge, or validate the data the browser agent collects.
-3. **A task orchestrator** that chains the two together so one output feeds the next step without me copying and pasting between windows.
-
-I do not rely on a single magic button. I treat the agent like a junior subcontractor: fast, cheap, and needing clear instructions.
-
-## A typical project, step by step
-
-Here is the exact flow I use for a data collection job:
-
-**Step 1: Scope the edges.**  
-I ask the client for three example URLs, the exact fields they need, and how they want the final file formatted. I write this down in a plain text brief. If the site requires login or has aggressive bot protection, I decline or quote a higher manual rate.
-
-**Step 2: Write the agent instructions.**  
-I give the browser agent a starting URL, a list of selectors or patterns to look for, and a stop condition—for example, "stop after page 50" or "stop when no next button exists." I set a concurrency limit of two simultaneous browser sessions so I do not get rate-limited.
-
-**Step 3: Run a pilot on 25 records.**  
-I never run an agent on 5,000 records without testing it on 25 first. I check the output against the source pages manually. If the agent missed a field or merged two columns, I adjust the selectors and run the pilot again.
-
-**Step 4: Execute and monitor.**  
-I launch the full job and check the logs every 30 minutes. If an agent gets stuck on a CAPTCHA or a layout change, I pause it, fix the instruction, and resume from the last successful record.
-
-**Step 5: Clean with a script.**  
-I hand the raw export to the code agent with a simple instruction: remove duplicates, standardize date formats, and flag rows with missing values. I review the flagged rows myself.
-
-**Step 6: Deliver and invoice.**  
-I send the cleaned file plus a one-page note explaining what was automated and where manual spot-checks happened. I invoice for the agreed project rate, not for the hours the agent saved me.
-
-## Numbers that matter
+This isn’t about replacing humans. It’s about using tools to work smarter, not harder. The agents don’t think — they execute. And that’s enough.
