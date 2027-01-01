@@ -1,41 +1,38 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: My $0 Stack for Repetitive Work
+# Zero-Cost Automation: Running Workflows Without Monthly Fees
 
-I stopped paying for automation when my monthly bill hit $47 for a service that mostly moved rows between spreadsheets. I rebuilt the same logic using free tiers and self-hosted tools, and it has run without a subscription.
+I used to manually copy form submissions from my website into a spreadsheet, then send a follow-up email to each lead. It took about 45 minutes per batch, and I inevitably missed entries. I built a replacement that costs nothing to run, and it has processed thousands of records without a single invoice.
 
-Here is the stack I rely on, the exact workflow I use most, and the trade-off you should accept before you start.
+The stack I rely on is either completely free or self-hosted on free-tier infrastructure:
 
-## The tools I actually use
+- **GitHub Actions** for scheduled scripts (2,000 free minutes per month on public repositories; self-hosted runners cost nothing beyond your existing hardware)
+- **n8n** self-hosted via Docker on an Oracle Cloud Always Free instance or a Raspberry Pi (visual workflow builder with 400+ integrations)
+- **Google Apps Script** for moving data between Google Sheets, Gmail, and Drive (no server required)
+- **SQLite** for local data storage instead of a paid database service
 
-**Google Apps Script.** Free with any Google account. I use it to watch a Gmail label, parse the sender and subject line, and append the data to a Google Sheet. The daily trigger quota is enough for low-volume personal workflows, and there is no credit card required.
+Here is the exact workflow I use for lead capture:
 
-**n8n self-hosted.** I run n8n on an old laptop using Docker. It connects Gmail, Google Sheets, and a Telegram bot without paying for a cloud workflow platform. The community node library covers most apps, and I can build multi-step logic visually instead of writing glue code.
+1. A website form submits data to a Google Apps Script webhook.
+2. The script appends the row to a Google Sheet and sends a confirmation email using `MailApp.sendEmail()`.
+3. A separate Google Apps Script trigger runs nightly, checks the sheet for new rows, and pushes them into a SQLite database on a self-hosted n8n instance.
+4. n8n watches the database and posts a Slack message via an incoming webhook when a high-priority lead arrives.
 
-**GitHub Actions.** For scripts that need to run on a schedule but do not justify a dedicated server. I have a Python script that checks a public API once per hour and pushes a message to a Discord webhook. The free tier allows 2,000 minutes per month for private repositories, which covers my use case.
+Total monthly cost: $0. Time saved: roughly three hours per week. Setup time: about one afternoon.
 
-**Telegram Bot API.** Free to create and use. I use it as the notification layer so I know when an automation succeeds or fails without checking dashboards.
+If you want to replicate this, start with Google Apps Script. Open a Google Sheet, click Extensions > Apps Script, and paste a basic doPost function that accepts JSON and writes to the sheet. Deploy it as a web app with "Anyone" access. Connect your form's fetch endpoint to that URL. You now have a zero-cost intake pipe.
 
-**SheetDB or Airtable free tier.** When I need a simple database that accepts HTTP requests, I use the free tier of SheetDB to turn a Google Sheet into an API endpoint. Airtable’s free plan works if I need relational records and a usable UI.
+For more complex logic, install n8n with Docker:
 
-## The workflow I run every week
+```
+docker run -it --rm \
+  -p 5678:5678 \
+  -v ~/.n8n:/home/node/.n8n \
+  n8nio/n8n
+```
 
-Every Monday morning, a report arrives in my inbox as a CSV attachment. I used to download it, open it, and copy numbers into a tracking sheet. Now this happens automatically:
+Point your browser to `localhost:5678`, create a workflow with a Webhook node, and connect it to a Google Sheets node using OAuth2. The free self-hosted version places no limit on workflow executions; your only constraint is the hardware it runs on.
 
-1. Gmail receives an email with the subject "Weekly Report" and a CSV attachment.
-2. Google Apps Script detects the new message, downloads the attachment, and parses the CSV rows.
-3. Apps Script sends each row as an HTTP POST to my SheetDB endpoint, which appends it to a master Google Sheet.
-4. n8n watches that same SheetDB endpoint for new records. When it finds one, it formats a message and sends it to my Telegram channel.
-5. If the Apps Script fails, GitHub Actions runs a backup Python script at 09:00 that checks the inbox directly and logs any missed rows to a separate sheet.
+One honest limitation: free automation shifts the maintenance burden to you. When a self-hosted Docker container crashes after a system update, there is no support ticket to open. You check logs, restart the container, and fix the breakage yourself. I accept that trade-off because I would rather spend an hour troubleshooting than pay a monthly subscription forever.
 
-Setup took about three hours the first time. Now it runs without me touching it.
-
-## Honest limitation
-
-Free tiers break silently. A Google Apps Script quota reset, an n8n container crash after a power outage, or a GitHub Actions rate limit can stop your automation with no alert unless you build your own monitoring. I once lost three days of data because my laptop updated and restarted, killing the Docker container. You trade money for maintenance responsibility.
-
-## How to start without spending money
-
-Pick one repetitive task that takes under five minutes and happens at least once a week. Connect exactly two apps. Use Google Apps Script if both are in the Google ecosystem; use n8n if you need to bridge different services. Test it manually, then add a trigger. Do not try to automate your entire business on day one. Start with one workflow, confirm it survives a failure, and expand from there.
-
-Zero-cost automation works, but only if you treat the free infrastructure as something you operate, not something you subscribe to and forget.
+Start with one repetitive task. Automate it for free. Add the next one only after the first runs unattended for a month.
