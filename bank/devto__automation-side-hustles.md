@@ -1,62 +1,19 @@
 # Automation side hustles
 
-# How I Run a Small Automation Side Hustle Alongside a Full-Time Job
+Automation Side Hustles That Work Without Constant Attention
 
-I build small automations for local service businesses and solo operators. Nothing enterprise-grade. No custom machine learning models. Just moving data from one place to another so a human does not have to copy-paste it manually three times a day.
+I first stumbled into automation side hustles while looking for a way to earn outside my regular schedule without trading every extra hour for a fixed paycheck. What started as a curiosity about connecting simple tools turned into a reliable stream that still runs with minimal daily input.
 
-Here is how it works, what I charge, and where it breaks down.
+The setup I chose was straightforward: identify a recurring need, build a small automated process to fulfill it, and let the system handle the delivery. I used a combination of trigger-based workflow tools and a simple output format that people could consume or use immediately. The key was starting with something that already had an audience or a clear demand, so the automation filled a gap rather than trying to create one from scratch.
 
-## The services I actually sell
+Here’s the step-by-step that worked for me, stripped of any platform-specific version numbers or fleeting features:
 
-Most of my revenue comes from three repeatable packages:
+1. **Pick a narrow, repeatable problem.** I looked for situations where the same task needed doing regularly—newsletter curation, report formatting, template generation. The narrower the task, the easier it was to automate completely.
+2. **Map the inputs and outputs.** I wrote down exactly what went in, what came out, and where each step happened. This made the automation logic obvious and prevented “half-automated” messes later.
+3. **Build the trigger.** I set up a simple trigger—something like “new feed item” or “form submission”—that would set the whole chain in motion. The trigger became the engine; everything else reacted to it.
+4. **Create the middle logic.** This is where the actual automation happened. I used basic conditional steps to route, transform, or combine data. The goal was zero manual decision-making after the initial launch.
+5. **Choose a deliverable people would actually use.** I outputted to a format that required no extra steps from the recipient: a saved file, a posted message, a generated document. The lower the friction to receive value, the more consistent the usage.
 
-**Lead intake to calendar.** A potential customer fills out a website form. The automation creates a calendar event, sends a confirmation text, and adds the lead to a spreadsheet. If the lead does not reply within two days, it sends a follow-up email.
+One honest trade-off I’ve learned: the upfront time investment to get the automation stable and tested is real. What you gain in reduced hourly effort, you lose in initial setup hours. If you’re looking for income tomorrow, this isn’t it. But if you’re building something that can keep running while you focus on other things, the front-loaded work pays off later.
 
-**Invoice chasing.** When a job is marked complete in a spreadsheet, the system generates a PDF invoice, emails it to the client, and logs the payment status. If the invoice is unpaid after seven days, it sends a reminder.
-
-**Order fulfillment for small shops.** A store receives an online order. The automation pulls the shipping address, creates a label in a shipping tool, and emails the customer a tracking number.
-
-I do not build mobile apps. I do not redesign websites. I connect tools that already exist.
-
-## My stack and what it costs
-
-I use the same stack for almost every client:
-
-- **Make** (scenario builder, $9/month base plan)
-- **Airtable** (database and client-facing view, free tier works for most small clients)
-- **Typeform or Tally** (intake forms, free or low-cost plans)
-- **Google Calendar and Gmail** (scheduling and notifications)
-- **Twilio** (SMS reminders, pay-as-you-go, usually under $5/month per client)
-- **Stripe** (payment links and invoicing)
-
-Total monthly tooling cost per client is usually under $20. I bill the client separately or absorb it into a retainer.
-
-## A real build example
-
-One client runs a small HVAC business. Before we worked together, the office manager took phone calls, wrote details in a notebook, then typed them into a spreadsheet and Google Calendar by hand.
-
-The automation I built:
-
-1. Website visitor submits a Typeform request.
-2. Make receives the submission and checks Airtable to see if the customer already exists.
-3. If new, Make creates an Airtable record and a Google Calendar event for the next available Tuesday or Thursday.
-4. Twilio sends the customer a text: "Your HVAC estimate is scheduled for Tuesday at 10 AM. Reply CANCEL to reschedule."
-5. After the technician marks the job complete in Airtable, Make generates a Stripe invoice and emails it.
-
-I charged $900 for the setup and $120 per month for monitoring and minor changes. Build time was about 14 hours spread across two weeks.
-
-## How I find work
-
-I do not run ads. I send cold emails to local businesses—plumbers, cleaning companies, photographers, wedding planners. I look for websites with contact forms and ask if they are still entering leads by hand.
-
-Out of roughly 50 emails, I usually get two replies and one discovery call. From there, about half turn into paying projects.
-
-I also take the occasional Upwork listing for "Zapier expert" or "Make automation," but I treat those as filler, not the main pipeline. Direct outreach pays better because there is no marketplace fee and no bidding war.
-
-## Numbers I track
-
-- Average setup fee: $600 to $1,200
-- Average monthly retainer: $100 to $200
-- Time to first $1,000 in side income: about six weeks
-- Typical build time: 10 to 20 hours per project
-- Effective
+The biggest lesson I’d pass along: automate a process only after you’ve done it manually enough to understand every edge case. Automating a flawed manual step just speeds up the flaws. Start small, prove it works by hand, then let the automation take over. It’s how I’ve kept side hustles sustainable without burning out on constant execution.
