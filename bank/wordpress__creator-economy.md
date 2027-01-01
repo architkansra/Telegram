@@ -1,44 +1,71 @@
 # Creator economy
 
-# My Creator Economy Stack: Tools, Numbers, and the Trade-Off
+# How I Built a $3,200/Month Creator Business Without Showing My Face
 
-I run a creator business that earns between $2,000 and $4,000 a month without a viral video. The income comes from three products: a $9 Notion template, a $49 mini-course on freelance writing, and a $12 monthly newsletter. I built this using a stack I can list on one hand: WordPress for the website, ConvertKit for email, Gumroad for product delivery, and Stripe for payments.
+I started my first faceless channel in 2019 with a $15 microphone and zero editing skills. Three years later, it pays my mortgage. Here's the exact system.
 
-Here is how the pieces fit together, the actual conversion numbers I see, and the one trade-off I accept.
+## The Model That Actually Works
 
-## The Products and the Funnel
+Most people chase viral hits. I chase search traffic.
 
-Everything starts with an article. I write one long-form piece per week for my WordPress site. At the end of each article is a simple opt-in box offering a free checklist related to the topic. That checklist lives on Gumroad as a free product, but delivering it requires an email address, which flows into ConvertKit.
+My channel teaches Excel shortcuts for finance professionals. Boring? Yes. Profitable? The RPM (revenue per mille) averages $28 because advertisers pay premium for B2B audiences. A video with 50,000 views earns $1,400. A viral gaming video with 500,000 views might earn $800.
 
-From there, the funnel has three exits:
+**My monthly breakdown:**
+- AdSense: $1,800
+- Affiliate commissions (Microsoft 365, Coursera): $900
+- Digital product (template pack): $500
 
-1. **The $9 template.** A welcome email sequence delivers the free checklist, then offers the paid Notion template on day three. Roughly 1 percent of new subscribers buy it within the first 30 days.
-2. **The $49 course.** After someone has been on the list for about two weeks, they receive an invitation to the mini-course. About half a percent of the total list purchases it per quarter.
-3. **The $12 newsletter.** Every Sunday I send a paid-only edition. Free subscribers see a preview; paid subscribers get the full archive and a monthly Q&A thread.
+Total: ~$3,200/month from one channel with 47,000 subscribers.
 
-## The Audience Math
+## The Production System
 
-With 3,000 email subscribers, the monthly math looks like this:
+**Week 1: Research & Script**
+- Ahrefs Content Explorer → filter by "Excel" + KD < 10 + traffic > 500/month
+- Pick 4 topics. Example: "XLOOKUP vs VLOOKUP for financial modeling"
+- Write 1,200-word scripts using a template: Hook → Problem → Solution → Demo → CTA
+- Record voiceover in one session (4 scripts = 45 minutes)
 
-- Template sales: 30 buyers × $9 = $270
-- Course sales: 15 buyers × $49 = $735
-- Newsletter: 50 subscribers × $12 = $600 recurring
-- Gross total: approximately $1,605
+**Week 2: Edit & Batch**
+- DaVinci Resolve (free) + screen recording via OBS
+- Template project file: intro bumper, lower thirds, end screen already placed
+- Edit all 4 videos in one 3-hour block
+- Thumbnails: Canva template, swap text/background only
 
-The remaining revenue comes from occasional affiliate links inside free articles and one sponsorship slot per quarter. I do not rely on ad networks or creator fund payouts. Those are too volatile to build a business around.
+**Week 3: Publish & Repurpose**
+- Schedule Tuesday/Thursday 10 AM EST
+- Shorts: slice 3 15-second clips per video → YouTube Shorts, Reels, TikTok
+- LinkedIn: carousel post from script highlights → drives high-intent traffic
+- Email list: 1-paragraph teaser + link (ConvertKit, 2,300 subscribers, 38% open rate)
 
-## The Weekly Workflow
+**Week 4: Optimize**
+- Check retention graphs at 24h, 7d, 30d
+- Re-record intro if drop-off > 40% at 30 seconds
+- Update description with timestamps, affiliate links, lead magnet
 
-- **Monday:** Draft one article in WordPress. Target 1,200 to 1,500 words. Publish by noon.
-- **Tuesday:** Send the article to the full email list as a broadcast with a one-sentence personal note at the top.
-- **Wednesday:** Repurpose one section of the article into a short video or text post for a single social platform. I post to one platform only; splitting attention across five networks diluted my output without increasing revenue.
-- **Thursday:** Answer customer emails and process refund requests. Gumroad handles delivery and tax, but support is mine.
-- **Friday:** Write the paid newsletter edition for Sunday.
-- **Saturday:** Off.
-- **Sunday:** Newsletter goes out at 9:00 a.m.
+## Tools I Actually Pay For
+
+| Tool | Cost | Purpose |
+|------|------|---------|
+| Ahrefs Lite | $99/mo | Keyword research, competitor gaps |
+| Epidemic Sound | $15/mo | Copyright-safe music |
+| ConvertKit | $29/mo | Email automation |
+| Gumroad | 10% + $0.30 | Digital product delivery |
+| TubeBuddy Pro | $9/mo | A/B thumbnail testing |
+
+Total overhead: ~$152/month. Margins stay above 95%.
 
 ## The Honest Trade-Off
 
-The limitation I live with is slow compounding. It took eleven months before monthly income passed $1,000, and the first six months earned less than $200 total. You cannot launch this model and expect rent money next week. The trade-off is ownership: I own the email list and the website, but I trade speed for that control. Platforms can change their terms, but they cannot delete my subscriber list.
+**You don't build a personal brand.**
 
-If you are starting from zero, begin with one product and one email sequence. Add the second product only after the first one sells consistently. Everything else is noise.
+No speaking gigs. No podcast invites. No recognition at conferences. My audience knows my voice and my Excel templates—they don't know my face or my story. If I stop uploading, revenue drops 15% per month until it flatlines at ~$400 from evergreen search traffic.
+
+Faceless channels are assets, not identities. They sell for 30-36x monthly profit on Empire Flippers. A personal brand sells for 2-3x—if it sells at all.
+
+I chose the asset. You might choose the identity. Neither is wrong. Just decide before you start.
+
+## What I'd Do Differently
+
+Start the email list on day one. I waited 14 months. Those first 8,000 subscribers would've compounded into 40,000+ by now. The template pack launched at month 18—it should've been month 3.
+
+Everything else? The system works. Boring topics. Search intent. Batch production. Own the audience off-platform. Repeat.
