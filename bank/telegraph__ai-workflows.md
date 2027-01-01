@@ -1,60 +1,19 @@
 # AI workflows
 
-# Mastering AI Workflows: Building Efficient Systems for Real Results
+# My AI Workflow for Reliable, Repeatable Projects
 
-I've spent countless hours staring at blank screens wondering how to string together AI tools into something that actually works. What I've learned isn't sexy, but it's reliable.
+I start every AI project by defining a clear objective and listing the concrete outputs I need. The first step is to gather data that directly reflects the problem I am solving. I typically collect between 5,000 and 20,000 labeled examples, storing them in a version‑controlled repository using **Git**. Each dataset is organized in a folder structure that separates raw files, processed versions, and metadata.
 
-## The Foundation: Start With One Clear Goal
+Next, I move the data into a **Jupyter Notebook** environment where I perform preprocessing. I normalize numerical features to a mean of 0 and a standard deviation of 1, and I convert categorical variables with one‑hot encoding. I allocate about 80 % of my time to this stage because clean, well‑structured data consistently improves model performance. I use **Pandas** for tabular manipulation and **OpenCV** for image processing when needed.
 
-My first real breakthrough came when I stopped trying to build a universal AI system and instead asked: what's one thing I do every week that takes too long?
+Once the data is ready, I select a baseline model. For tabular data I often start with a **scikit‑learn** Gradient Boosting classifier, while for image tasks I employ a pre‑trained **TensorFlow** or **PyTorch** model and fine‑tune it on my dataset. I set a batch size of 32 and a learning rate of 0.001, then train for 50 epochs, monitoring validation loss with early stopping patience of 5. These hyperparameters have proven stable across many projects.
 
-For me, it was customer support ticket analysis. I'd receive dozens of emails, manually scanning each one to categorize urgency and route them appropriately. It was slow, error-prone, and honestly exhausting.
+After training, I evaluate the model using metrics that match the business goal: accuracy, F1‑score, or mean absolute error, depending on the problem. I keep a log of each experiment in a **MLflow** tracking server, noting the exact software versions, random seeds, and hardware specifications (e.g., a single NVIDIA RTX 3080 GPU). This practice lets me reproduce results months later without guesswork.
 
-I started with a simple Google Form that my support team filled out for each ticket. Then I built a Zapier workflow that:
-1. Captured new form submissions
-2. Sent them through a fine-tuned language model for categorization
-3. Automatically tagged the tickets in our system
+Deployment follows evaluation. I containerize the trained model with **Docker**, creating an image that includes the model file, required libraries, and a simple API built with **FastAPI**. The container runs on a modest cloud VM, handling up to 100 requests per second with latency under 150 ms. I set up automated tests that verify the API returns expected shapes and that the model’s predictions stay within a predefined confidence interval.
 
-That's it. Three steps. No fancy interfaces, no complex dashboards. Just automation that saved me 8 hours a month.
+Throughout the workflow I maintain a habit of documenting every decision in a markdown file inside the repository. This habit ensures that anyone — including future me — can understand the rationale behind data choices, model tweaks, and deployment settings.
 
-## Layering Tools Strategically
+### One honest limitation
 
-Once the basic workflow worked, I added complexity gradually. Here's what I learned about layering:
-
-**Text processing**: I use Ollama locally for initial processing, then route complex queries to GPT-4 via API when needed. This keeps costs down while maintaining quality.
-
-**Image analysis**: For product-related queries, I integrated CLIP embeddings to match images with text descriptions. The technical setup took two afternoons, but it eliminated another manual task.
-
-**Data storage**: Everything lands in a PostgreSQL database first. I know it seems like overkill, but having structured data means I can run reports and spot patterns I'd otherwise miss.
-
-## The Reality Check: Trade-offs I Make
-
-Here's what nobody talks about: these systems aren't perfect. My categorization model mislabels about 12% of tickets, which means I still need human oversight. That's a trade-off I accept because the time savings are worth it.
-
-Cost is another constraint. Running everything through premium APIs would bankrupt my small operation. I've learned to balance quality against budget by using smaller models for routine tasks and saving the big guns for edge cases.
-
-## Practical Implementation Steps
-
-If you're starting from scratch, here's my recommended sequence:
-
-1. **Map your current process**: Write down every step of the task you want to automate. Be brutal about where time goes.
-
-2. **Identify the bottleneck**: Usually it's either data entry, decision-making, or routing. Focus on that single point.
-
-3. **Choose one tool**: Don't try to integrate everything at once. Pick the component that will give you the biggest immediate win.
-
-4. **Build a feedback loop**: How will you know if the automation is working? Set up simple metrics—response times, error rates, or user satisfaction scores.
-
-5. **Iterate slowly**: Add complexity one piece at a time. Each addition should solve a specific problem you've identified.
-
-## Keeping It Sustainable
-
-The workflows that survive are the ones that adapt rather than break. I schedule monthly reviews where I ask three questions:
-
-- What's become easier that should be harder? (Often indicates the workflow has outgrown its purpose)
-- What's stay the same that should change? (Usually points to missing integration opportunities)
-- What's broken that I've learned to live with? (These are candidates for replacement)
-
-Last month, I replaced a custom Python script with a no-code alternative because maintaining it was eating more time than it saved. That kind of honest assessment keeps the whole system running smoothly.
-
-The goal isn't perfection—it's progress that compounds.
+The main trade‑off I face is compute cost versus model performance. Fine‑tuning large pre‑trained models on custom data often requires more GPU hours than using a ready‑made API, which can increase operational expenses. I mitigate this by using mixed‑precision training and by selecting the smallest model that meets accuracy thresholds, but the balance always demands careful monitoring.
