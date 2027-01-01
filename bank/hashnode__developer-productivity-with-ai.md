@@ -1,110 +1,61 @@
 # Developer productivity with AI
 
-# How I Cut My Coding Time in Half Using AI (And Where It Still Fails Me)
+# How I Use AI to Ship Code Faster Without Losing Control
 
-I've been writing production code for twelve years. Six months ago, I started treating AI as a pair programmer rather than a search engine. My throughput on routine tasks dropped from hours to minutes. But the messy middle—architecture decisions, legacy refactors, debugging weird race conditions—barely budged.
+I used to spend the first hour of most workdays writing the same boilerplate: API clients, form validation schemas, database migrations, and repetitive unit tests. It was necessary work, but it drained my focus before I ever touched the actual feature logic.
 
-Here's what actually changed, with numbers.
+Now I treat AI as a pair programmer who never gets tired of typing, but who occasionally makes things up. Here is the workflow I have settled on, the numbers I track, and the one trade-off I watch closely.
 
-## The Setup That Works for Me
+## The tools in my rotation
 
-**Editor:** VS Code with GitHub Copilot (the $10/month individual plan)  
-**Chat:** Claude 3.5 Sonnet via the web interface for anything requiring context > 200 lines  
-**Local:** Ollama running CodeLlama-13b for offline work on planes  
+I do not rely on a single tool. I use different ones for different jobs:
 
-I don't use Cursor, Cody, or the JetBrains AI assistant. Tried them. They add latency without better suggestions for my stack (TypeScript/Node/PostgreSQL/React).
+- **GitHub Copilot** for inline autocomplete inside my editor. It handles imports, repetitive property mappings, and standard error-handling blocks.
+- **Cursor** for large refactors. I highlight a file and ask it to extract a component, rename a module across ten files, or convert a class component to hooks.
+- **Claude** for architecture discussions. I paste a rough idea for a service boundary and ask it to poke holes in the design.
+- **A local model** for anything touching proprietary or customer data. I never paste production secrets or user PII into a cloud chat interface.
 
-## Where AI Saves Me Hours
+## My daily workflow
 
-### 1. Boilerplate Generation: 80% Time Reduction
+### Step 1: Write the test first, then ask AI to implement
 
-Writing a new Express route with validation, error handling, logging, and OpenAPI docs used to take 25 minutes. Now:
+I start with a failing test. Then I open the chat panel and paste the test file, asking the AI to write the minimum implementation needed to make it pass.
 
-```typescript
-// I type this comment:
-// POST /api/v1/projects - create project with validation, returns 201 with location header
+Example prompt:
+> Make this test pass. Use only the standard library and the dependencies already in package.json. Do not add new frameworks.
 
-// Copilot generates the full handler, Zod schema, error wrapper, and swagger annotations in ~3 seconds
-```
+This keeps me in a test-driven loop. The AI writes the function, I run the test, and if it fails, I paste the error back in. Usually we converge in two or three turns.
 
-I still review every line. But I'm editing, not authoring. The cognitive load difference is massive.
+### Step 2: Debug by feeding stack traces directly
 
-**Measured:** 12 routes last sprint. 4.5 hours → 45 minutes.
+When an exception hits, I copy the full stack trace and the relevant source file into the chat. I ask:
+> Explain the likely root cause and suggest a fix. Point out any assumptions you are making about the environment.
 
-### 2. Test Scaffolding: 70% Faster
+I do not copy-paste the suggested fix directly into production. I read it, compare it against the language documentation, and apply it manually. This forces me to understand *why* the change works instead of blindly accepting it.
 
-Give it a function signature and one happy-path example. It generates 15-20 test cases including edge cases I'd forget: empty arrays, null inputs, boundary values, type coercion weirdness.
+### Step 3: Generate the boring surrounding text
 
-```typescript
-// My prompt:
-// generate vitest tests for calculateShippingCost(weightKg: number, zone: 'domestic' | 'intl', fragile: boolean)
-// example: calculateShippingCost(2.5, 'domestic', false) === 12.50
-```
+AI is strong at the structural glue around code. I use it for:
+- Commit messages that follow conventional commits format.
+- Pull request descriptions that summarize changes and list manual testing steps.
+- README sections for internal tools.
+- JSDoc or docstring generation for public functions.
 
-It catches the `zone` typo I made in the example (I wrote `'domestic'` but the enum is `'DOMESTIC'`). That alone saved a debug cycle.
+This saves me roughly fifteen to twenty minutes per feature, and it keeps my documentation consistent.
 
-### 3. SQL Migration Drafts: 60% Faster
+### Step 4: Document legacy code before touching it
 
-Describe the schema change in plain English. Get a reversible migration with proper indexes, foreign keys, and a rollback statement.
+When I inherit a module with no comments, I feed the file to the AI and ask for a plain-language summary of inputs, outputs, and side effects. I verify the summary against the actual code, then use it as a starting point for my own documentation. I never publish AI-generated documentation without reading it line by line.
 
-```
-"Add nullable published_at timestamp to articles table. Backfill with created_at for existing published rows. Add partial index for published articles sorted by published_at desc."
-```
+## What the numbers look like
 
-Output is PostgreSQL-fluent. I fix the index name convention (it uses `idx_` prefix, we use `ix_`) and ship.
+I track my time loosely, not with a stopwatch, but with enough consistency to see patterns:
 
-### 4. Regex and One-Liners: Near 100%
+- **Boilerplate API client:** dropped from roughly 45 minutes to about 10 minutes.
+- **Debugging a null reference in a data pipeline:** dropped from about two hours to roughly 25 minutes.
+- **Pull request review time:** down by approximately 40%, mostly because the AI-generated description makes the changes easier to scan.
+- **AI-written code ratio:** I try to keep AI-generated lines under 30 percent of any new feature. The core business logic, state transitions, and security checks are always written by me.
 
-Complex regex, jq filters, ffmpeg commands, cron expressions—I stopped memorizing syntax. Describe the input/output. Verify with one test case. Done.
+## The honest limitation
 
-## Where It Still Wastes My Time
-
-### Architecture Decisions: Zero Help
-
-"Should this be a separate service or a module?" "How do I handle eventual consistency between the order and inventory services?" "What's the right boundary for this bounded context?"
-
-AI gives generic textbook answers. It doesn't know our traffic patterns, team size, deployment constraints, or the three-year-old technical debt in the payments module. I've learned to stop asking.
-
-### Legacy Codebase Navigation: Negative Value
-
-Pointing AI at a 50k-line spaghetti codebase and asking "where does the user permission check happen?" produces confident hallucinations. It invents files that don't exist. I waste 20 minutes verifying before realizing it's fiction.
-
-**Better:** `grep -r "checkPermission" --include="*.ts" | head -20`
-
-### Debugging Production Issues: Useless
-
-"Here's a stack trace and the relevant service code. Why does this deadlock happen under load?"
-
-AI suggests textbook fixes: "add a timeout," "use a connection pool," "avoid nested transactions." The real cause is almost always a specific query plan regression, a missing index on a join column, or a lock ordering inversion in code written four years ago by someone who left. AI has zero access to that context.
-
-## The Workflow That Stuck
-
-**Morning (fresh context):**
-1. Write the failing test or spec comment for the new feature
-2. Let Copilot generate the implementation
-3. Review, fix types, run tests
-4. Commit
-
-**Afternoon (context degraded):**
-1. Use chat for isolated tasks: "write a utility that converts this CSV to JSON with these transformations"
-2. Paste result, run, move on
-3. Don't ask follow-ups in the same session—context pollution makes it worse
-
-**Never:**
-- Ask AI to "refactor this whole module"
-- Paste 500 lines and say "fix the bugs"
-- Treat it as a code reviewer (it misses logic errors, flags style nits)
-
-## One Honest Trade-off
-
-**I've lost some "muscle memory" for APIs I used daily.**
-
-Three years ago, I could write a full Express middleware chain from memory—error handling, request validation, rate limiting, correlation IDs. Now I tab-complete through Copilot suggestions. When Copilot is wrong (wrong status code, wrong header name), I catch it. But if I'm on a plane without internet, I'm slower.
-
-Is that worth 10 hours/week saved? For me, yes. But it's a real cost.
-
-## What I'd Tell My Past Self
-
-Start with **one** repetitive task you hate. Tests. Migrations. DTOs. Measure the before/after. Don't try to "AI-ify" your whole workflow at once.
-
-And keep a local model running. The day your internet dies or the API rate-limits you mid-sprint, you'll be glad you did.
+AI confidently invents things
