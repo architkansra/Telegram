@@ -1,48 +1,42 @@
 # AI workflows
 
-# My AI Workflow System for Online Income
+# My AI Workflow for Automated Online Earnings
 
-I used to treat AI like a magic box. I’d type a prompt, copy the output, paste it into a document, then manually format everything before publishing. It worked, but it was slow. I spent more time moving text between apps than actually creating. The breakthrough came when I stopped looking for better prompts and started building workflows—repeatable chains where AI handles the drafts and I handle the decisions.
+I stopped writing every piece of outreach by hand. My current system handles the first draft, the research, and the follow-up scheduling while I review the output in about fifteen minutes a day.
 
-Here is the system I run, with the exact tools, steps, and numbers behind it.
+Here is the exact stack and the steps I follow.
 
-## Workflow 1: The Content Pipeline
+## The tools I use
 
-I publish long-form articles and short social posts from a single research input. The chain looks like this:
+- **Make.com** for connecting apps without writing code
+- **Airtable** as the database for leads, projects, and status tracking
+- **Anthropic Claude** via API for drafting and summarizing
+- **Perplexity** for background research on prospects and topics
+- **Google Sheets** for quick exports and manual overrides
 
-1. **Research**: I drop a topic into Perplexity and ask for a sourced brief with five key statistics and three counter-arguments.
-2. **Outline**: I paste that brief into Claude with a custom instruction set that forces a hierarchical outline with H2 and H3 tags.
-3. **Draft**: I feed the outline back to Claude, section by section, asking for 300–400 words per section with a specific tone constraint (no passive voice, no "in conclusion" paragraphs).
-4. **Assembly**: I copy the finished sections into Notion, where I have a database property for word count, target keyword, and publishing date.
-5. **Human edit**: I spend 30 to 45 minutes per article rewriting the transitions and inserting one personal example. This is non-negotiable. Raw AI output reads like a textbook.
-6. **Publish**: I push the final draft to WordPress via Make.com, which also creates a Twitter thread and a LinkedIn post from the article’s key takeaways.
+## The workflow, step by step
 
-**Numbers**: Before this workflow, one article took me four to five hours. Now I produce five articles per week in roughly four hours total, including edits.
+**Step 1: Capture.**  
+A new lead enters Airtable through a form submission or a manual entry. The record includes name, company, website, and a notes field.
 
-## Workflow 2: Client Onboarding
+**Step 2: Research.**  
+Make.com watches for new records. When one appears, it sends the company domain to Perplexity with a saved prompt asking for three recent initiatives, the likely decision-maker role, and one specific pain point. The response lands back in Airtable.
 
-When a new client signs up, I used to manually send contracts, welcome packets, and intake forms. Now the process runs automatically after the initial payment clears.
+**Step 3: Drafting.**  
+Claude receives the research summary and writes a 120-word outreach email. The prompt instructs it to avoid corporate buzzwords, mention one specific detail from the research, and end with a low-friction question. The draft is saved as a new record.
 
-1. A Stripe payment triggers a Make.com scenario.
-2. Make looks up the client’s answers from the Typeform they completed before paying.
-3. GPT-4 drafts a personalized welcome email using those answers—mentioning their industry, their stated goal, and their timeline.
-4. Make sends the email through Gmail, creates a client folder in Google Drive, and generates a Notion page with a project checklist.
-5. I receive a Slack notification that the onboarding packet is ready for my review.
+**Step 4: Human review.**  
+I open Airtable once per day. I scan the drafts, change anything that sounds robotic, and flip a status field to "Approved." This takes me roughly fifteen minutes for fifty leads.
 
-**Time saved**: About two hours per client. With four clients a month, that is eight hours reclaimed for billable work.
+**Step 5: Distribution.**  
+Approved records trigger an email send through my sending platform. If there is no reply in seven days, Make.com automatically queues a follow-up with a different angle.
 
-## Workflow 3: Product Review Roundups
+## What the numbers look like
 
-I run a small affiliate site that compares software tools. Writing each comparison from scratch was unsustainable, so I built a template-driven loop.
+Before this setup, I wrote about ten personalized emails per hour and spent three hours a day on prospecting. Now I process fifty leads in the time it takes to drink a cup of coffee. My tool stack costs roughly two hundred dollars per month across API usage and platform subscriptions. The output volume is roughly five times higher than manual work, and my reply rate has stayed within five points of my handwritten baseline.
 
-1. I import a spreadsheet of product names, pricing, and core features into Airtable.
-2. Make sends each row to GPT with a prompt that writes a 150-word pros/cons summary and a verdict paragraph.
-3. I generate one header image per product using Midjourney with a consistent style prompt (flat vector, muted blue palette, white background).
-4. I assemble the final page in WordPress using a pre-built comparison block.
-5. I add my own affiliate links and a one-sentence disclosure at the top.
+## The honest limitation
 
-**Output**: I can publish twelve reviews in a single afternoon instead of spreading them across two weeks.
+Automation magnifies mistakes. If my research prompt pulls the wrong company detail or Claude hallucinates a product feature, I can send fifty flawed emails before I notice the error during review. I still have to read every draft. The system saves writing time, but it does not remove the need for judgment.
 
-## The Honest Limitation
-
-Automation does not remove the need for judgment. If I skip the edit pass, the content sounds generic and readers bounce. I also lose about one morning every quarter when an API connection breaks or a tool changes its pricing tier, forcing me to rebuild
+If you are building this yourself, start with one trigger and one action. Get a single lead moving from form to draft automatically before you add research, follow-ups, or multiple AI models. A brittle workflow with five steps is worse than a simple one that actually runs.
