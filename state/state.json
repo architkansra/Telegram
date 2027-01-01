@@ -82,11 +82,11 @@
   "last_commit": "8740b2c5d4476719640bb80d444b088b038e960f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "president cup cricket",
+    "topic": "check application status cm kamal yojana",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -189,7 +189,8 @@
     "the-promise-of-ai-in-2027-financial-times": 1798811668.8459852,
     "axis-direct-2027-stock-picks": 1798811878.1433244,
     "why-china-is-worried-about-ai-s-encryption-threat-financial-": 1798813815.2627764,
-    "president-cup-cricket": 1798813887.7691767
+    "president-cup-cricket": 1798813887.7691767,
+    "check-application-status-cm-kamal-yojana": 1798814239.5381415
   },
   "warmup": {
     "last_run": "2027-01-01 14:20",

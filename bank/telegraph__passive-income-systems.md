@@ -1,35 +1,53 @@
 # Passive income systems
 
-# How I Built Three Automated Income Streams That Run Without Me
+# Building a Passive Income System That Actually Runs Without You
 
-I used to trade hours for dollars until I hit a ceiling: there are only so many billable hours in a day. I spent roughly eighteen months building systems that generate revenue while I sleep. They are not passive from day one, but they are automated enough now that I spend about four hours a month on upkeep.
+The first passive product I sold was a 27-page spreadsheet template priced at $12. I listed it on Gumroad, connected a ConvertKit landing page, and drove traffic from a niche blog. That single link kept generating sales long after I stopped promoting it because search engines and email archives never sleep. I have since replicated that model across four products, and the combined system now deposits money into my account while I am asleep, traveling, or working on unrelated client projects.
 
-Here is exactly how I built them, what tools I use, and what the numbers actually look like.
+Here is how I build these systems, the exact tools I use, and the trade-off you must accept before starting.
 
-## 1. Digital Templates on a Self-Hosted Store
+## The Core Principle
 
-I created a set of spreadsheet templates for freelancers and listed them on Gumroad. The setup took two weekends: I built the files in Google Sheets, wrote a short landing page, and connected a Stripe account. I priced the bundle at $29.
+Passive income is not income without work. It is income with delayed and decoupled work. You invest effort upfront to build an asset—a digital product, a content library, an automated email sequence, or a portfolio of dividend assets—and then you collect returns while maintenance requires only a fraction of the original effort.
 
-The traffic source is a simple blog post I wrote once that ranks for a specific problem. Visitors click through, buy the template, and the system delivers the file automatically. I do not touch fulfillment. In an average month, that product brings in between $800 and $1,200 with zero customer support because the product is self-explanatory.
+My rule is simple: if a revenue stream requires my active presence more than two hours per week after launch, it is not passive. It is a job with flexible hours.
 
-## 2. A Niche Content Site With Display Ads and Affiliate Links
+## Step 1: Choose a Narrow, Evergreen Problem
 
-I built a WordPress site in a narrow B2B niche. I joined an ad network that pays per thousand impressions and signed up for two affiliate programs related to tools my readers already use.
+Broad markets are crowded. Narrow problems have desperate buyers and less competition.
 
-The math works like this: I need about 30,000 monthly pageviews to earn roughly $450 from display ads. Affiliate commissions add another $300 to $600 depending on how many readers convert. I publish one article every six weeks and spend the rest of my time updating old posts so they keep ranking.
+I look for problems that meet three criteria:
+* People are actively searching for a solution.
+* The solution does not change fundamentally over time.
+* The buyer can pay digitally without a sales call.
 
-Setup required a domain name, hosting, a WordPress theme, and about forty hours of writing. The site now runs on autopilot except for occasional plugin updates.
+Examples from my own portfolio: a Notion template for freelance bookkeeping, a checklist for Shopify store migrations, and a set of email templates for SaaS customer onboarding. None of these depend on a news cycle, a platform algorithm change, or a seasonal trend.
 
-## 3. An Automated Email Sequence Selling a Paid Newsletter
+## Step 2: Build the Asset Once
 
-I wrote a five-email welcome sequence in ConvertKit. New subscribers receive the sequence over seven days. The final email pitches a paid newsletter that costs $9 per month, billed through Stripe.
+I create the product in a single focused sprint. For digital products, that means:
 
-I drive subscribers to the list with a free checklist hosted on a landing page. Once someone enters the sequence, the emails send automatically. If they convert to paid, they gain access to a private Substack publication. I write the newsletter once a month.
+1. Outline the solution in a Google Doc.
+2. Record a 15-minute Loom video or write a 20-page PDF.
+3. Design a simple cover in Canva.
+4. Host the file on Gumroad or Lemon Squeezy.
 
-The system converts about 3.5 percent of trial subscribers to paying members. With a list of 1,200 people, that generates roughly $300 in recurring monthly revenue. The only manual work is writing the monthly issue and pruning inactive subscribers every quarter.
+Total time for my first product: eight hours. Total cost: $0 beyond the tools I already paid for.
 
-## The Honest Limitation
+If you prefer not to create your own product, the alternative is an affiliate system. You review tools you already use, place affiliate links in a resource page, and earn a percentage when readers sign up. The asset is the review page; the product belongs to someone else.
 
-None of these systems are truly passive at the start. The template store required two full weekends of unpaid labor before the first sale. The content site needed dozens of articles before traffic reached a level where ads paid more than hosting costs. The email sequence only works if you already have a way to capture leads, which means building a landing page, driving traffic, and maintaining deliverability.
+## Step 3: Set Up the Funnel
 
-If you are looking for income with zero upfront effort, this is not it. The trade-off is that after the initial build, maintenance drops to a few hours per month, but you must be willing to work without immediate pay for weeks or months before the automation pays off.
+A product without traffic is a file on a hard drive. I use a three-part funnel that runs automatically:
+
+**Lead capture.** A ConvertKit landing page offers a free checklist in exchange for an email address. The page is plain text with one headline, three bullet points, and a button. Conversion rates on my pages range from 22% to 38%, depending on how closely the freebie matches the paid product.
+
+**Email sequence.** After someone joins the list, they receive five automated emails over two weeks. Email one delivers the freebie. Emails two through four teach a small part of the problem and agitate the pain. Email five presents the paid product with a direct link. I write the sequence once and it runs indefinitely.
+
+**Sales page.** The product lives on Gumroad with a sales page that includes a headline, a short bulleted list of what is inside, a screenshot, and a buy button. Gumroad handles payment processing, VAT, and file delivery. I never touch an invoice.
+
+## Step 4: Drive Evergreen Traffic
+
+Paid ads can work, but they stop working the moment you stop paying. I rely on two free sources that compound:
+
+**Search traffic.** I write one detailed article per product, targeting a specific long-tail keyword. Example: "how to
