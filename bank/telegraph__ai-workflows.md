@@ -1,30 +1,41 @@
 # AI workflows
 
-# My AI Workflow for Earning Online Without Burning Out
+# How I Built an AI Workflow That Pays My Bills
 
-I used to spend four hours every morning copying client briefs from emails into a spreadsheet, then rewriting product descriptions one by one before pasting them into a website builder. It was repetitive, draining, and capped how much I could earn. I rebuilt that process into an AI workflow that handles the repetition while I focus on editing and strategy.
+I used to spend four hours every morning rewriting product descriptions for a niche e-commerce store. By noon I was exhausted, and by the end of the month I had made barely enough to cover the software subscriptions. I needed a system that could handle volume without burning me out, so I built an AI workflow around three rules: capture everything in one place, let the machine do the first draft, and reserve my human energy for the final 20 percent that actually converts readers into buyers.
 
-Here is the exact setup I run.
+Here is the exact workflow I run, the tools I use, and the numbers behind it.
 
-## Step 1: Intake
-Clients fill out a short form with fields for product name, target audience, tone, and key features. The responses land in a Google Sheet. I do not touch the data manually after that.
+## The workflow in five steps
 
-## Step 2: Automation trigger
-I use Make to watch the spreadsheet. When a new row appears, the scenario pulls the brief fields and assembles a prompt for an AI model via API. The prompt follows a fixed structure: role, context, task, constraints, and output format. For example, I tell the model to act as a direct-response copywriter, write in a skeptical but helpful tone, keep paragraphs under three sentences, and return only the body text—no introductions or sign-offs.
+**Step 1: Idea intake**  
+I keep a single Google Sheet titled "Content Pipeline." Columns include topic, target keyword, intended platform, status, and publish date. When I find a topic worth covering—usually from customer questions, competitor gaps, or search autocomplete—I drop it in the sheet with a priority score from one to five. Nothing enters production without a score of four or five.
 
-## Step 3: Draft generation
-The automation sends the prompt and receives a draft back. That draft is pushed into a Notion database with a status set to "Needs Review." I batch these reviews once per day.
+**Step 2: Automated outline generation**  
+I use Make to watch that sheet. When a row moves to "Ready," Make sends the topic and keyword to a large-language-model API with a strict prompt: generate an H1, three to five H2 sections, and a bullet-point list of what each section must cover. The prompt forbids fluff introductions and demands at least one specific example per section. The API returns the outline, and Make writes it back into the same Google Sheet row.
 
-## Step 4: Human edit
-I spend about ten minutes per piece checking facts, adjusting brand voice, and formatting. I never publish raw AI output. My edit is the quality gate.
+**Step 3: First draft**  
+I open the outline in a separate document and feed it back to the same LLM API with a second prompt: "Write a 900-word article based on this outline. Use short paragraphs. Include one data point or statistic in the body. End with a clear call to action." The draft lands in Google Docs within sixty seconds.
 
-## Step 5: Publish and invoice
-Once I change the Notion status to "Approved," another automation pushes the text to the CMS and generates a Stripe payment link for the client. The client gets the link automatically, and I get paid without chasing invoices.
+**Step 4: Human edit**  
+This is the only manual block in the chain. I read the draft aloud and check three things: factual accuracy, voice consistency, and whether the call to action matches the product I am actually promoting. I cut any sentence that sounds like it was written by a committee. I typically spend fifteen minutes on this stage. If the draft needs more than a rewrite, I kill it and move on.
+
+**Step 5: Publish and distribute**  
+Once the draft is marked "Approved" in the sheet, Make pushes it to WordPress as a draft post, creates a social-media caption in Notion, and adds the URL to my email newsletter queue. I review the WordPress draft, hit publish, and the piece is live.
+
+## The tools I actually use
+
+- **Google Sheets:** the database and trigger point for everything.
+- **Make:** the automation layer that moves data between apps without me clicking buttons.
+- **A large-language-model API:** for outlines and first drafts. I connect via API rather than a chat window so the process stays programmable.
+- **Google Docs:** where the human edit happens.
+- **WordPress:** the publishing endpoint.
+- **Notion:** where I store the final social captions and newsletter copy before they go out.
+
+I do not use a dozen different AI tools. I use two prompts, one automation scenario, and one spreadsheet. Adding more tools only adds more places for things to break.
 
 ## The numbers
-Before this workflow, I completed about three projects per week at $50 each. Now I complete nine to twelve projects per week at $150 each. Production time per project dropped from four hours to roughly twenty minutes, including my review. The additional capacity is the difference between scraping by and actually saving money.
 
-## The trade-off
-The AI sometimes invents details or misses subtle brand cues. If I skip my review, about one in three pieces contains a factual error or an off-tone phrase. I cannot fully remove the human step without risking client trust, so the workflow saves time but not all labor.
+Before this workflow, I published three pieces per week and spent roughly thirty hours on research, writing, and formatting. Now I publish ten pieces per week in about six hours of total human time. At my average client rate, that shift moved my monthly output from roughly $1,200 to $4,000 without increasing my hours. The cost of the API calls and automation stays under $40 per month.
 
-If you are building something similar, start with one repeatable task, connect your tools with an automation platform, and keep a human in the loop for final approval. The technology handles the volume; you handle the standards.
+## The honest
