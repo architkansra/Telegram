@@ -1,55 +1,55 @@
 # Creator economy
 
-# How I Built a Creator Income Stack Without Relying on Ads
+# How I Run a Creator Economy Setup on Autopilot
 
-I spent years trading hours for dollars as a freelancer. The ceiling was obvious: more income required more time, and time is finite. I switched to the creator economy model because it lets me sell digital products once and deliver them automatically. Here is the exact stack I use, the numbers behind it, and the one trade-off I accept.
+I stopped chasing viral moments and started building a system that sells while I sleep. That shift changed everything.
 
-## The Core Offer
+Here is the exact setup I use, the numbers I track, and the one trade-off I accept.
 
-I sell one type of product: practical templates and short courses for freelancers who want to systemize their client work. My entry product costs $27. My flagship course costs $197. I do not sell advertising, sponsorships, or brand deals. Every dollar comes directly from a customer who bought something I created.
+## The Stack I Actually Use
 
-## The Tool Stack
+I run this on a self-hosted WordPress site. My core tools are:
 
-I keep the stack small so I do not spend my week managing software.
+- **WordPress** for the publishing hub and evergreen archive
+- **ConvertKit** for email capture and automated sequences
+- **Gumroad** for digital product delivery and payments
+- **Make** (formerly Integromat) to move data between apps without manual copying
+- **Canva** for simple thumbnail and PDF design
 
-- **WordPress**: My central hub. It hosts my blog, my about page, and the embedded forms that capture email addresses.
-- **ConvertKit**: My email list. I use it to send a welcome sequence and occasional product updates. I pay for the creator plan because I need automated sequences.
-- **Gumroad**: My checkout for low-ticket items. It handles VAT, file delivery, and affiliate links without me touching code.
-- **Teachable**: My course platform. I use it for the $197 product because it supports video hosting, quizzes, and drip content.
-- **YouTube**: My top-of-funnel channel. I post tutorials that solve one specific problem, then link to a free guide in the description.
+I pay roughly $50 to $90 per month across these tools. Everything else is time, not software.
 
-Total monthly software cost: approximately $89. Everything else is profit after taxes and payment processing fees.
+## My Content-to-Cash Workflow
 
-## The Funnel, Step by Step
+I publish one long-form piece per week on WordPress. That piece becomes the engine for everything else.
 
-**Step 1: Pick one narrow topic.**  
-I do not teach "marketing." I teach "how to write better client proposals." Narrow topics are easier to rank for, easier to explain in a short video, and easier to convert into a paid product.
+**Step 1: Write the pillar post.**  
+I target a specific problem I have already solved for someone else. Examples: "How to set up automated client onboarding" or "Pricing templates for freelance video editors." The post lives on my site forever and keeps drawing search traffic.
 
-**Step 2: Create a free lead magnet.**  
-I offer a one-page proposal checklist in exchange for an email address. It takes ten minutes to read and delivers one immediate win. This is the only free thing I give away.
+**Step 2: Gate the best part.**  
+Inside the post, I offer a downloadable checklist or template in exchange for an email address. ConvertKit captures the subscriber and immediately sends a welcome sequence: three emails over five days that teach one small win and introduce a paid product.
 
-**Step 3: Build a landing page on WordPress.**  
-The page has one headline, three bullet points, and an email capture form. No navigation menu. No sidebar. The only action is subscribing.
+**Step 3: Sell a low-friction digital product.**  
+I sell guides, Notion templates, or short video courses priced between $19 and $49. Gumroad handles checkout, file delivery, and tax. I do not touch the transaction after setup.
 
-**Step 4: Send an automated welcome sequence.**  
-After someone subscribes, they receive three emails over several days. The first delivers the checklist. The second shares a case study. The third introduces the $27 template pack with a direct Gumroad link.
+**Step 4: Automate distribution.**  
+When I publish a new WordPress post, Make triggers an email broadcast to my list and cross-posts a summary to my social profiles. I batch-create social assets once a month and schedule them ahead of time.
 
-**Step 5: Add a higher-priced upsell.**  
-Customers who buy the $27 product see a one-click offer for the $197 course. About 8 percent take it. That single upsell raises my average order value significantly.
+## Numbers I Watch
 
-**Step 6: Drive traffic from one platform only.**  
-I publish on YouTube. Each video ends with a call to action to download the free checklist. I do not post on five platforms. I post on one and repurpose the transcript into a WordPress article.
+I do not care about follower counts. I care about three metrics:
 
-## What I Track
+- **Email list growth:** I aim for 50 to 100 new subscribers per month from organic search and referrals.
+- **Conversion rate:** Roughly 2 to 5 percent of new subscribers buy something within the first 30 days.
+- **Revenue per subscriber:** I track how much each email address generates over 12 months. When that number trends up, I know the product and message are aligned.
 
-I watch three numbers:
-
-- **Email list growth**: How many new subscribers per month.
-- **Conversion rate**: What percentage of subscribers buy the $27 product.
-- **Revenue per subscriber**: Total revenue divided by list size.
-
-When revenue per subscriber drops, I know either my offer is misaligned or my emails are not connecting. I adjust the sequence, not the ad budget, because I do not run ads.
+At 1,000 engaged subscribers and a $29 product, a 3 percent conversion rate means roughly $870 in revenue from a single launch cycle, plus recurring sales from evergreen traffic.
 
 ## The Honest Limitation
 
-The biggest trade-off is income volatility. A digital product business can make $5,000 one month and $
+Automation handles delivery, but it does not build trust. I still have to show up personally in email replies, comment sections, and occasional live calls. If I disappear completely, open rates drop and sales flatten within about two months. The system runs on autopilot, but it does not run on autopilot forever without maintenance.
+
+## Why This Works as a Backup
+
+Evergreen content keeps working long after I publish it. A post written today can still bring in subscribers and sales months later because it solves a problem that does not expire. That is the difference between chasing attention and owning an asset.
+
+If you are building this as part of an automated earning system, start with one product, one email sequence, and one publishing schedule. Add complexity only after the first sale comes through without you touching it.
