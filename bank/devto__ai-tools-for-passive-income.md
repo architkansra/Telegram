@@ -1,53 +1,55 @@
 # AI tools for passive income
 
-# My Passive Income Stack: AI Tools and the Math Behind Them
+# How I Use AI Tools to Build Small Passive Income Streams
 
-I run three small income streams that require almost no daily maintenance. Together they bring in roughly $900 to $1,400 per month. I did not build them by chasing trends. I built them by combining a few AI tools with repeatable production steps.
+I spent three weekends building a printable budget tracker. It took me about four hours to write the copy, design the layout, and set up the checkout page. Most of that work was handled by AI tools I already paid for. The tracker has sold every month since I listed it, and I have not touched the product page in over a year.
 
-Here is exactly what I use, what I produce, and where the money actually comes from.
+That is the model I use. I do not build software. I do not run ads. I create small digital products, use AI to speed up production, and list them on marketplaces that handle delivery automatically. Here is how the system works, what I use, and where it falls short.
 
-## 1. Niche content sites with AI writing and SEO
+## The tools in my stack
 
-I start with a keyword that has search volume but few authoritative sites ranking for it. I plug that keyword into an AI writing tool to generate an outline, then draft about 1,500 words per article. I rewrite the introduction and conclusion myself, add original screenshots or data where possible, and publish on a WordPress site.
+I keep the stack small. Adding more tools means more subscriptions to track, which eats into the margins of a small passive product.
 
-My stack for this stream:
-- Keyword research: Ahrefs or Ubersuggest
-- AI drafting: Jasper or Copy.ai
-- SEO grading: SurferSEO
-- Hosting: Cloudways or Namecheap
-- Monetization: Google AdSense and affiliate links
+- **Writing:** A large language model for drafting product descriptions, email sequences, and help documentation. I use it to turn rough notes into polished sales copy in minutes instead of hours.
+- **Design:** Canva for layout and Midjourney for cover images and decorative elements. I keep a brand folder with my colors and fonts so every product looks like it came from the same place.
+- **Sales and delivery:** Gumroad. It hosts the file, processes payment, and sends the download link automatically. I have also used Lemon Squeezy for products that need VAT handling, but Gumroad is my default for simple digital downloads.
+- **Automation:** Zapier to move data between Gumroad and my email list. When someone buys, they get added to a sequence that asks for a review and suggests related products.
 
-I publish 20 to 30 articles in a niche, then leave the site alone except for one quarterly check for broken links. One site in a home-organization niche now earns about $400 per month from display ads and affiliate commissions. It took roughly 40 hours of upfront work across writing, editing, and setup.
+## What I actually sell
 
-## 2. Digital templates sold on marketplaces
+I only sell products that solve one narrow problem. Broad ebooks do not convert well for me. Specific templates do.
 
-I use AI image generators to create base assets, then refine them in Canva into printable planners, budget trackers, and social media kits. I list them on Gumroad and Etsy. The listings run automatically; when someone buys, the platform delivers the file and deposits the payment.
+The products that have worked best:
 
-My stack for this stream:
-- Image generation: Midjourney or DALL-E
-- Layout and export: Canva Pro
-- Storefront: Gumroad
-- Delivery: automatic via Gumroad
+- Notion templates for freelance project tracking
+- Printable meal planners and grocery lists
+- Short PDF guides on very specific software tasks
+- Prompt libraries for writers and designers
 
-A single budget tracker template I made in an afternoon has sold 120 copies at $9 each over the last year. That is $1,080 from one asset. I spend about two hours per month answering customer questions and uploading new variations.
+Each product takes between six and fifteen hours to build from idea to listing. After that, maintenance is occasional customer support and checking that download links still work.
 
-## 3. Faceless short-form video channels
+## My step-by-step workflow
 
-I write scripts with an AI writing tool, generate voiceovers with ElevenLabs, and assemble stock footage in CapCut. I publish the finished videos to YouTube Shorts and TikTok, then enable monetization once the account meets platform thresholds.
+**Step 1: Pick a problem people search for**
 
-My stack for this stream:
-- Scripting: ChatGPT or Claude
-- Voiceover: ElevenLabs
-- Editing: CapCut
-- Stock footage: Pexels or Storyblocks
-- Publishing: YouTube Studio and TikTok
+I look at autocomplete suggestions on marketplaces and question sites. If people are typing "freelance invoice tracker Notion" or "weekly meal planner printable," that is a signal there is existing demand. I do not try to invent a new category.
 
-One channel in a personal-finance niche now earns roughly $300 per month from ad revenue and a few affiliate links in the video descriptions. I produce eight videos per month, spending about three hours per video including script tweaks and editing.
+**Step 2: Draft everything with AI**
 
-## The honest limitation
+I give the language model a detailed outline and ask it to write sections one at a time. For a budget tracker, that means writing the setup instructions, the category descriptions, and the sales page copy. I rewrite everything in my own voice so it does not sound generic, but the model handles the first draft and the structure.
 
-AI handles the first draft, but it does not handle trust. Readers and buyers can tell when content is generic, and platforms demonetize or bury low-effort spam. Every stream above still requires human editing, fact-checking, and at least one original perspective per piece. If you remove the human layer, the income usually drops to zero within a few months.
+**Step 3: Design the product**
 
-## What I would do if I started over
+I build the actual file in Canva or Notion, depending on the format. For printables, I use US Letter dimensions and export as PDF. For Notion templates, I build the page, duplicate it as a template, and copy the public link.
 
-I would pick one niche, build ten pieces of content or one digital product, and automate only the delivery. I would not try to launch all three streams at once. Passive income with AI tools is real, but it is front-loaded work disguised as automation. The tools get faster; the strategy stays the same.
+**Step 4: List it and connect automation**
+
+I upload the file to Gumroad, write the product description using the AI draft I edited, set a price, and connect Zapier to add buyers to my email list. Gumroad handles the file delivery, so I do not email anything manually.
+
+**Step 5: Drive slow, steady traffic**
+
+I do not run paid ads. I write one search-optimized article or pin related to the product and let it accumulate traffic over months. A single Pinterest pin or blog post can bring in sales long after I forget I published it.
+
+## What the numbers look like
+
+Across four products, I typically earn
