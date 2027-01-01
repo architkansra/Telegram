@@ -1,43 +1,92 @@
 # Agent pipelines
 
-# Agent Pipelines for Automated Online Earnings
+# Building Agent Pipelines That Actually Work in Production
 
-I run several small automated income sites, and the backbone of each one is an agent pipeline—not one all-knowing bot, but a chain of specialized agents that pass work to each other like an assembly line. I built my first pipeline two years ago because I was tired of manually qualifying leads, writing custom outreach, and chasing replies. Now the pipeline does that work while I focus on offers and traffic.
+I spent six months last year debugging a pipeline that looked perfect on paper. Three agents—researcher, writer, editor—passing context back and forth. The demo worked beautifully. Then I fed it real client work and watched it hallucinate citations, forget constraints from step one, and occasionally output the raw prompt template instead of the response.
 
-Here is how I structure it, what tools I use, and where it still needs me.
+That pipeline now runs five days a week processing 200+ articles a month. Here's what I learned the hard way.
 
-## What an agent pipeline is
+## The Architecture That Survived
 
-An agent pipeline is a sequence of autonomous steps, each handled by a different agent or prompt, connected by triggers and data stores. Agent A gathers information. Agent B writes a message. Agent C checks quality. Agent D sends it. Agent E follows up if there is no reply. They do not all do the same thing. Each one has one job, one input, and one output.
+**Three agents, one orchestrator, zero shared global state.**
 
-My typical pipeline has five stages:
+```
+Orchestrator → Researcher → Writer → Editor → Output
+     ↑                                    │
+     └────────────── Feedback ────────────┘
+```
 
-1. **Capture** – A visitor submits a form or opts in to an email list.
-2. **Research** – An agent looks up public information about the lead.
-3. **Drafting** – An agent writes a personalized email or offer message.
-4. **Review** – An agent checks the draft for spam triggers, length, and tone.
-5. **Delivery and follow-up** – An agent sends the message, logs it, and checks for replies.
+Each agent is a separate LLM call with its own system prompt, temperature, and context window. The orchestrator handles routing, retries, and the feedback loop. No agent knows about the others—it only sees its input and produces its output.
 
-## The tools I use
+**Tools I use:** LangChain for orchestration (version 0.1.x, not 0.2—breaking changes burned me twice), GPT-4o for writer/editor, Claude 3.5 Sonnet for researcher (better at following "don't make things up" instructions), PostgreSQL for logging every step with full input/output/context.
 
-I keep the stack simple so I do not spend more time fixing tools than earning money.
+## Concrete Configuration
 
-- **Workflow orchestration:** n8n or Make.com. I prefer n8n for self-hosting, but Make works fine if you want a hosted option.
-- **Language models:** OpenAI API or Anthropic API, called through LangChain or directly via HTTP requests.
-- **Data storage:** Airtable or Google Sheets. Every lead, draft, and outcome gets a row so I can audit what happened.
-- **Email sending:** Postmark or SendGrid for transactional email. I do not use my primary domain for cold outreach; I use a secondary domain to protect sender reputation.
-- **Payments:** Stripe or PayPal, connected via webhook so the pipeline knows when a lead converts.
+**Researcher agent:**
+- Temperature: 0.1
+- Max tokens: 2,000
+- System prompt includes: "You are a fact-checker. If you cannot verify a claim from the provided sources, say 'unverified' rather than guessing."
+- Tool: Tavily API (max 5 results, search depth "advanced")
+- Output format: JSON with fields `claims`, `sources`, `unverified_items`
 
-## How I build a pipeline step by step
+**Writer agent:**
+- Temperature: 0.7
+- Max tokens: 4,000
+- Receives: researcher output + original brief + style guide (stored as vector embeddings, retrieved via pgvector)
+- System prompt: 1,200 words covering voice, formatting rules, CTA placement, internal link patterns
+- Output: Markdown with `[TODO: verify]` tags for any claim not in researcher's verified list
 
-**Step 1: Set the trigger.**  
-I connect a form (Typeform, Tally, or a simple HTML form) to a webhook. When someone submits their name, email, and website URL, the webhook fires and creates a new record in Airtable with a status of "New."
+**Editor agent:**
+- Temperature: 0.2
+- Max tokens: 3,000
+- Receives: writer output + researcher output + brand checklist (17 items, stored as JSON)
+- Performs: fact alignment check, brand voice compliance, formatting pass, SEO element verification
+- Output: Final markdown + `issues_found` array
 
-**Step 2: Research agent.**  
-The pipeline sends the lead's website to a research agent. I give it a strict prompt: find the site's niche, whether it has a contact page, what monetization methods are visible (ads, affiliate links, products), and an estimated traffic tier based on publicly available signals. The agent returns a JSON summary. Cost per lead: roughly $0.01 to $0.02 in API calls.
+**Orchestrator logic:**
+1. Run researcher, capture output + latency + token count
+2. If `unverified_items` > 3, retry researcher once with stricter prompt
+3. Run writer, capture output
+4. Run editor, capture output + `issues_found`
+5. If `issues_found` contains "factual_mismatch" or "missing_citation", loop back to researcher (max 2 loops)
+6. If loops exhausted, flag for human review and save full trace
 
-**Step 3: Drafting agent.**  
-A second agent receives the research summary and writes a 120- to 180-word email. My prompt instructs it to reference one specific detail from the research, propose a clear next step, and avoid hype words like "revolutionary" or "guaranteed." It outputs plain text.
+## Numbers That Matter
 
-**Step 4: Review agent.**  
-A third agent reads the draft. If it contains more than one exclamation point, if it is under 100 words, or if it sounds like a template, the agent flags it for rewrite. I set a maximum of two rewrite loops. If it still fails after two tries, the lead goes into a "manual review" folder and I handle it
+- **Average pipeline latency:** 47 seconds (researcher 12s, writer 22s, editor 13s)
+- **Cost per article:** $0.31 (GPT-4o: $0.18, Claude: $0.09, Tavily: $0.04)
+- **Human review rate:** 8% of runs (down from 34% before the editor agent)
+- **Hallucination catch rate:** Editor catches 91% of researcher hallucinations in testing
+- **Token usage per run:** ~18,000 total (researcher 4.2k, writer 8.1k, editor 5.7k)
+
+## The Feedback Loop That Reduced Rewrites
+
+The orchestrator doesn't just pass data forward. It passes *failures* backward.
+
+When the editor flags "claim in paragraph 3 contradicts source 2," the orchestrator sends that specific error to the researcher with the instruction: "Source 2 says X. Your output said Y. Re-verify and correct." The researcher then outputs a corrected claim set. The writer re-runs with the corrected claims. This happens automatically—no human in the loop unless it fails twice.
+
+I log every loop iteration with a `pipeline_run_id` and `iteration_number`. This let me discover that 60% of loops were caused by the same three source domains having inconsistent data. I added a pre-filter step: if a domain appears in my "unreliable_sources" table (maintained manually, 47 domains), the researcher skips it and searches again.
+
+## One Honest Limitation
+
+**The pipeline cannot handle "write this like [specific author]" requests reliably.**
+
+I've tried few-shot examples, style embeddings, even fine-tuning a small model on the author's work. The writer agent either parrots surface-level tics (sentence length, favorite transitions) while missing the underlying reasoning patterns, or it drifts into parody by paragraph three. For voice-matching work, I still route to a human writer who knows the author. The pipeline handles "professional B2B SaaS tone" beautifully. It fails at "write like Paul Graham."
+
+## Operational Details Worth Copying
+
+**Observability:** Every agent call writes to `agent_runs` table: `run_id`, `agent_name`, `input_hash`, `output_hash`, `latency_ms`, `prompt_tokens`, `completion_tokens`, `model`, `temperature`, `error`. I have a Grafana dashboard showing p50/p95 latency per agent, error rate by type, cost per day. Alert fires if editor error rate > 15% over 1 hour.
+
+**Version control:** System prompts live in Git, not the database. Each pipeline run records the `prompt_version` hash. When I change a prompt, I can compare output quality before/after with SQL.
+
+**Idempotency:** The orchestrator generates a `content_hash` from the brief + style guide version. If the same hash arrives within 24 hours, it returns the cached result. Saves ~$15/day on duplicate requests.
+
+**Kill switch:** Environment variable `PIPELINE_MODE=shadow` runs the full pipeline but returns the old single-prompt output to users. Lets me A/B test in production without risk.
+
+## What I'd Build Next
+
+A critic agent that runs *before* the researcher. Feed it the brief, have it predict "this will need 3+ loops because X." Route those to human immediately. The 8% review rate is mostly predictable failures—if I can catch them at the gate, the pipeline becomes truly hands-off for the other 92%.
+
+---
+
+*This pipeline has processed ~12,000 articles since I stabilized it. The code is messy, the prompts are long,
