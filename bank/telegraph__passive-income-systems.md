@@ -1,48 +1,55 @@
 # Passive income systems
 
-# How I Built a Passive Income System That Runs Without Me
+# How I Built Three Passive Income Systems That Run Without Me
 
-The first passive income asset I built made $47 in its first month. After I stacked three more assets on top of it, the combined system started producing between $1,200 and $2,400 a month. I spend roughly four hours a month keeping it alive. Everything else runs on automation.
+I spent three years trading hours for dollars before I built my first system that paid me while I slept. It was not magic. It was a $17 digital checklist hosted on Gumroad, delivered automatically after purchase, and promoted through a five-email sequence in ConvertKit. The first month it made $84. The second month it made $312. That was the moment I understood the difference between active income and a system.
 
-Here is exactly how I put it together, what tools I use, and where the system still breaks.
+Here is how I built three systems, the exact tools I use, and the trade-off no one mentions upfront.
 
-## What I mean by passive income
+## System One: The Digital Product Funnel
 
-I do not believe in money that appears with zero effort. What I built is front-loaded work. I spend days or weeks creating an asset once, then I set up distribution and sales automation so the asset keeps earning while I sleep. Passive, in my system, means the revenue is decoupled from my hourly time. It does not mean I never touch it again.
+I create one reusable asset—a template, a checklist, or a short guide—and sell it repeatedly without holding inventory or shipping anything.
 
-## The stack I actually use
+**Tools I use:** Gumroad for delivery and payments, ConvertKit for email automation, and Carrd for a simple landing page.
 
-- **WordPress** for the content hub and evergreen articles
-- **Ahrefs** for keyword research (I look for topics with steady search volume and commercial intent, not viral spikes)
-- **ConvertKit** for email capture and automated sequences
-- **Gumroad** for digital product delivery and checkout
-- **Stripe** for processing payments
-- **Cloudflare** for DNS and basic security
-- **Google Analytics** for traffic monitoring
+**Steps:**
+1. Pick a specific problem I have already solved for myself or a client.
+2. Build the product in Google Docs or Canva, then export it as a PDF.
+3. Write a landing page with one headline, three bullet points, and a buy button.
+4. Connect Gumroad to ConvertKit so every buyer enters a five-email welcome sequence that teaches them how to use the product.
+5. Drive traffic with evergreen blog posts or Pinterest pins that answer the same problem the product solves.
 
-Total monthly tool cost: roughly $90. I do not use expensive funnel builders or custom-coded platforms. Simplicity makes the system easier to repair when something breaks.
+**Numbers:** I price most digital products between $17 and $47. A typical funnel converts around 2% of landing page visitors into buyers. With 500 monthly visitors, that is roughly ten sales, or $170 to $470 per month from one product.
 
-## The asset model
+## System Two: Dividend Index Funds
 
-I publish one long-form guide per niche site. Each guide targets a specific problem people search for when they are ready to spend money—for example, comparing software tools, explaining a technical setup, or reviewing a service category. The guide itself is free. Inside it, I include affiliate links to the tools I recommend and a link to a paid digital product I wrote that goes deeper.
+This is the slowest system, but it requires the least ongoing maintenance once it is running.
 
-The paid product is usually a short PDF or video course priced between $29 and $79. I write it once, upload it to Gumroad, and link to it from the email sequence and the article.
+**Tools I use:** A low-cost brokerage account and a total stock market index fund (I use Vanguard’s VTI, though any broad-market fund works).
 
-## Step-by-step: how I build one system
+**Steps:**
+1. Open a brokerage account and link a bank account.
+2. Set up an automatic monthly transfer—even $100 works to start.
+3. Direct that money into the index fund and turn on automatic dividend reinvestment.
+4. Leave it alone. Do not check the price daily.
 
-**Step 1: Pick a topic with lasting intent.**  
-I search for keywords where someone is evaluating a purchase or solving a recurring problem. I avoid news, trends, and anything with a date in the title. If the topic will still matter in three years, it qualifies.
+**Numbers:** Broad-market index funds have historically paid annual dividend yields between 1% and 2%. It is not get-rich-quick money, but it is cash that arrives in the account without me writing a single email or building a landing page.
 
-**Step 2: Write the cornerstone article.**  
-I aim for 2,500 to 4,000 words. I include screenshots, step-by-step instructions, and honest pros and cons. I do not stuff keywords; I answer the question completely so the page earns backlinks and search traffic over time.
+## System Three: The Niche Affiliate Content Site
 
-**Step 3: Create the lead magnet.**  
-I offer a checklist, template, or short video related to the article. Visitors trade their email address for it. I place the opt-in form in three spots: the introduction, the middle of the article, and a slide-in at the end.
+I write evergreen guides that solve specific problems and include affiliate links to tools I actually use.
 
-**Step 4: Set up the email sequence.**  
-When someone subscribes, they get five automated emails over two weeks. Email one delivers the lead magnet. Emails two and three expand on the article topic. Email four introduces the paid product with a specific use case. Email five is a plain-text reminder that the product exists, with a direct link. I wrote this sequence once. It sends automatically to every new subscriber.
+**Tools I use:** WordPress for the site, Amazon Associates and ShareASale for affiliate programs, and Ubersuggest for keyword research.
 
-**Step 5: Place affiliate links.**  
-I sign up for affiliate programs for the tools I genuinely use in my own workflow. I add disclosure text near the first link, as required. Links go into the article, the lead magnet, and the email sequence.
+**Steps:**
+1. Choose a narrow topic where people spend money (for example, home coffee gear or small-business accounting software).
+2. Publish 20 to 30 detailed guides answering specific questions, such as “best grinder for espresso under $100.”
+3. Insert affiliate links naturally inside the recommendations.
+4. Link the guides to each other so visitors stay on the site longer.
+5. Check affiliate dashboards monthly to see which links earn clicks.
 
-**Step 6: Publish and stop
+**Numbers:** A modest site with 1,000 monthly visitors and a 3% affiliate click-through rate might generate 30 clicks. If the average commission is $8, that is $240 per month from content written once.
+
+## The Honest Limitation
+
+None of these systems are passive at the start. The trade-off is front-loaded labor: I spent roughly 40 hours building the first digital funnel before it made its first dollar. “Passive” means the income continues after
