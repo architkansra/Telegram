@@ -1,17 +1,23 @@
 # Earning online
 
-# How I Set Up a Hands-Off Online Income Stream
+# How I Run a Small Automated Online Income Stream
 
-I sell a $29 digital checklist through a landing page built in Carrd. When someone buys, Gumroad handles the payment and delivers the file automatically. I drive traffic with a single pinned post on a social profile that links to a Notion page with three free templates. That Notion page has an embedded Typeform that captures email addresses into ConvertKit.
+I sell one digital template for $27. After someone pays, the file delivers automatically. I do not pack orders, answer invoices, or chase payments. Here is the exact setup I use.
 
-Here is the exact flow:
+**Step 1: Pick a single offer.**  
+I built one Notion template that tracks freelance invoices. I did not build a course, a membership, or a product suite. One item. One price. One problem solved.
 
-1. Visitor clicks the link in my profile.
-2. They download a free Notion template in exchange for their email.
-3. ConvertKit sends a five-email sequence over seven days.
-4. The final email links to the $29 checklist on Gumroad.
-5. Gumroad delivers the product and sends the buyer a receipt without me touching it.
+**Step 2: Set up the storefront.**  
+I host the file on Gumroad. It handles checkout, tax collection, and file delivery. There is no monthly fee; Gumroad takes a percentage of each sale only when money arrives. I wrote the product page and uploaded the file in one afternoon.
 
-I check the dashboard once a week. Last month it brought in $310 from 11 sales. The traffic comes from answering questions in forums and leaving the same link in my profile. I do not run ads. I do not post daily.
+**Step 3: Automate the follow-up.**  
+When a purchase completes, Gumroad emails the download link instantly. I also connected Gumroad to MailerLite through Zapier so buyers receive a short three-email sequence over the next week explaining how to use the template. I write the emails once, and they send automatically.
 
-The trade-off: the system only works if the free template actually solves a problem. If it does not, nobody joins the email list and the automation never starts. I spent two weeks refining the template before I made my first dollar.
+**Step 4: Drive traffic without ads.**  
+I write short posts that break down the specific problem the template solves—late payments, messy spreadsheets, unclear records—and link to the product page. I do not buy traffic. I rely on search and reposts accumulating over time.
+
+**The numbers.**  
+In a typical month, the page receives roughly 800 visitors. About 2 percent convert, which is approximately 16 sales. At $27 each, that is around $432 gross. Gumroad’s fee takes roughly 10 percent, leaving me closer to $390 net.
+
+**The honest trade-off.**  
+This system only works if people arrive at the page. Automation handles delivery, but it does not create an audience. I spend more time writing and distributing content than I do maintaining the store, and income stops if I stop publishing.
