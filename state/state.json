@@ -82,11 +82,11 @@
   "last_commit": "4a2dc4b45179c0ad8ad599e77498677d62c70238",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "My best AI trick? Making two AIs check each other\u2019s work - PCWorld",
+    "topic": "The promise of AI in 2027 - Financial Times",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -185,7 +185,8 @@
     "happy-new-year-2027-a-thank-you-a-story-and-a-request-to-the": 1798807389.1196907,
     "project-overview-12-predictions-for-ai-2027-mit-media-lab": 1798810888.9647787,
     "internet-will-never-be-the-same-again-ashwini-vaishnaw-s-ai-": 1798811058.724705,
-    "my-best-ai-trick-making-two-ais-check-each-other-s-work-pcwo": 1798811467.4019432
+    "my-best-ai-trick-making-two-ais-check-each-other-s-work-pcwo": 1798811467.4019432,
+    "the-promise-of-ai-in-2027-financial-times": 1798811668.8459852
   },
   "warmup": {
     "last_run": "2027-01-01 12:14",

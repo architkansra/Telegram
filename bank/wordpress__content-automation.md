@@ -1,34 +1,49 @@
 # Content automation
 
-# Automating WordPress Content Creation  
+# How I Automate Content Publishing Without Losing Quality
 
-## Overview  
-I built an automated pipeline that creates and publishes WordPress posts without daily manual input. The system pulls ideas from a keyword list, formats them with SEO plugins, and schedules publishing.  
+I used to spend six hours every week copying drafts into WordPress, formatting headings, and resizing images. That left me with roughly two hours for actual writing. I built a content automation system to flip that ratio. It now handles the mechanical work while I keep control of the editing and publishing decisions.
 
-## Tools I Use  
-- **WordPress REST API** – handles post creation programmatically.  
-- **Zapier** – connects the API to a Google Sheet where I store post drafts.  
-- **Python 3.11** – runs a script that reads the sheet, generates content using **OpenAI API** (text‑davinci‑003) and writes the JSON payload.  
-- **Yoast SEO** – configured to auto‑optimize meta title and description from the generated content.  
-- **Buffer** – used to queue posts for publishing at set intervals (I set a 3‑hour interval between each post).  
+## The Setup I Use
 
-## Step‑by‑Step Workflow  
-1. **Collect keywords** – I add 30 new keywords to a Google Sheet each week (the sheet has columns: keyword, priority, status).  
-2. **Trigger script** – A Zapier “New Row” trigger fires when a row’s status changes to “ready”.  
-3. **Generate content** – The Python script sends the keyword to the OpenAI API, requesting a 300‑word article. I include a prompt that specifies the target keyword density and a call‑to‑action.  
-4. **Format post** – The script wraps the article in WordPress’s required JSON structure, sets the post type to “post”, and adds categories (e.g., “Tutorial”, “Review”).  
-5. **Publish** – Yoast SEO runs automatically, generating a meta title (max 60 characters) and meta description (max 155 characters). The script then calls the WordPress REST endpoint to publish the post with status “publish”.  
-6. **Schedule** – Buffer monitors the WordPress publishing status via its API; once published, Buffer adds the post to its queue with a 3‑hour delay before the next post goes live.  
+I run this on a stack of four tools:
 
-## Concrete Numbers  
-- **Posts per day:** 5 (one every 4.8 hours)  
-- **Word count per post:** 300 ± 20 words  
-- **API calls:** 1 OpenAI request + 1 WordPress REST call per post (2 calls)  
-- **Time to generate content:** ~12 seconds per post (including API latency)  
+- **Airtable** for the content database
+- **Google Docs** for drafting
+- **Make** (formerly Integromat) for the automation logic
+- **WordPress** as the publishing platform
 
-## One Honest Limitation  
-The automation occasionally misplaces HTML tags when the AI‑generated text includes unescaped angle brackets, requiring a manual cleanup step that adds about 5 minutes per post. This trade‑off saves time overall but introduces a small, recurring manual effort.  
+My Airtable base has one main table called "Content Queue" with these fields: Title, Outline, Draft Link, Status, Target Keyword, Category, Featured Image URL, and Meta Description. Status options are Idea, Drafting, Ready for Review, and Scheduled.
 
----  
+## Step 1: Capture and Draft
 
-This guide is ready to publish and will remain relevant regardless of when it is read.
+When I have a topic, I create a row in Airtable and set the status to Idea. I add a working title, a bullet-point outline, and the target keyword. Then I write the full draft in Google Docs and paste the doc link into the Draft Link field. Once the draft is finished, I change the status to Ready for Review.
+
+That status change is the trigger for everything that follows.
+
+## Step 2: Move Content to WordPress
+
+I have a Make scenario that watches the Airtable table. When a record moves to Ready for Review, the scenario does the following:
+
+1. Creates a new draft post in WordPress.
+2. Maps the Airtable Title field to the WordPress post title.
+3. Pulls the Google Docs content, converts it to HTML, and inserts it into the WordPress post content.
+4. Sets the post category based on the Airtable Category field.
+5. Fills the Yoast SEO meta description using the Airtable Meta Description field.
+6. Assigns the Featured Image URL as the post’s featured image.
+
+The result is a WordPress draft, not a live post. I open the draft, read it once, and make any final edits before clicking Schedule or Publish.
+
+## Step 3: Cross-Post Automation
+
+After a post is published in WordPress, a second Make scenario triggers. It sends a short summary and link to my LinkedIn page and Twitter account. I keep the social copy separate from the blog post so each platform gets a native-style message instead of an auto-shared headline.
+
+## What This Produces in Real Terms
+
+I publish 12 posts per month through this system. The initial setup took one weekend of configuration. Once running, I save about five hours per week on formatting, uploading, and manual distribution. The time I reclaim goes back into research and editing, which is where the actual value lives.
+
+## The Honest Limitation
+
+Automation handles the plumbing, not the voice. If I skip the manual review pass and publish directly from the draft, engagement drops noticeably. The system can move text from one place to another, but it cannot tell whether a paragraph sounds stiff or whether an example actually helps the reader. I treat automation as a distribution layer, not a replacement for editorial judgment.
+
+If you are considering this, start with one tool connection—Airtable to WordPress drafts—before adding social cross-posting or image automation. It is easier to fix a broken scenario when you only have one moving part.
