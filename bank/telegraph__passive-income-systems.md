@@ -1,29 +1,55 @@
 # Passive income systems
 
-# What I Learned Building a Passive Income System That Actually Pays Out
+# Building Passive Income Systems That Run Without You
 
-I spent about fourteen months building a small passive income system before it produced anything I could spend. That is the honest headline, and I am going to walk through the actual mechanics because most writing on this topic skips the boring parts that determine whether you get paid.
+I stopped trading hours for dollars when I set up a system that sells while I sleep. It did not happen overnight, and it was never truly hands-off, but it became predictable. Here is how I built it, what it costs to maintain, and where it still demands my attention.
 
-A passive income system, as I define it, is a chain of automated steps where a customer can pay you while you are asleep, and the delivery happens without your direct involvement. The key word is chain. Most people build one link — a product — and wonder why nothing moves.
+## 1. Start with one narrow problem
 
-Here is the chain I built, in order.
+I tried selling general "productivity advice" first. It made almost nothing. The system only worked after I narrowed the scope to a single, painful problem: helping freelance graphic designers track unpaid invoices without chasing clients by email.
 
-**1. An asset with a long shelf life.** I wrote a 90-page guide on a narrow topic I had real experience with. Not a general niche — a specific one with roughly 4,000 monthly searches across all engines combined. I chose narrow deliberately. Broad topics have more competition and lower conversion. The guide took six weeks to write and edit. I priced it at £19.
+The rule I follow now is to pick one audience, one problem, and one format. If you cannot describe your customer in one sentence, the system will not scale.
 
-**2. A landing page that does one job.** Not a homepage. Not a blog. One page, one headline, one button. I used Carrd because it cost less than £20 for the year and I could have it live in an afternoon. The page had three elements: the promise, three bullet points of what was inside, and a buy button. No navigation, no sidebar, no distractions.
+## 2. Build one digital asset
 
-**3. A payment and delivery pipeline.** Gumroad handled this. Customer pays, file downloads, I receive an email. The fee is around 10 percent plus a small transaction charge. I accepted that fee because building my own checkout would have taken me weeks and would have introduced failure points I could not debug. The trade-off: I do not own the customer relationship fully, and Gumroad can change its terms.
+I created a 14-page PDF guide plus three Notion templates for invoice tracking and client follow-up. I wrote it myself in Google Docs, designed the cover in Canva, and hosted the files on Gumroad. Total upfront cost: about $40 in software subscriptions and roughly 40 hours of writing and editing.
 
-**4. Traffic that does not require me daily.** This was the hard part. I did not run ads. Instead I wrote twelve articles answering specific questions in my niche, each linking to the guide. I also recorded nine short videos and posted them on two platforms with links in the description. Total creation time was about eight weeks, spread across weekends. After that, I stopped actively promoting.
+I priced the bundle at $27. That price point is high enough to feel valuable but low enough that a visitor can buy without a long sales call.
 
-**5. A feedback loop.** I checked which articles and videos sent buyers, then wrote more in the same vein. I ignored everything else. After four months, three articles and two videos accounted for almost all sales. I doubled down on those.
+## 3. Set up the checkout and delivery
 
-The numbers, roughly: in month one, four sales. Month three, eleven. Month six, around thirty per month. Month twelve, roughly fifty-five per month at £19 each, minus fees and the occasional refund. Call it £850 to £950 a month. Not life-changing, but it arrives without my daily attention, and it has stayed in that range for over a year since.
+The technical stack I use is:
 
-The honest limitation: this system is fragile in ways I did not expect. Platform algorithm changes cut my video traffic by about a third in one quarter. One article lost ranking after a search engine update and cost me roughly £120 a month until I updated it. Passive does not mean permanent. I still spend two to four hours a month maintaining it — fixing links, updating statistics in the guide, refreshing older articles. If I stopped entirely, income would decay over six to twelve months rather than vanish overnight.
+- **Gumroad** for product hosting, checkout, and file delivery
+- **Stripe** connected to Gumroad for payouts
+- **ConvertKit** for email capture and automation
+- **WordPress** for the landing page
 
-The other trade-off: the income is small. People sell courses promising thousands per month from passive systems, and some of those exist, but they usually require either a large existing audience or significant ad spend. Mine required neither, and the ceiling reflects that. I chose reliability over scale.
+When someone buys, Gumroad delivers the PDF instantly and adds the customer to my ConvertKit list. From there, a five-email sequence runs automatically over two weeks: welcome, how to use the templates, a case study, a limited-time offer for a coaching add-on, and a final checkout reminder.
 
-If I were starting again, I would do three things differently. First, I would pick a topic with a clearer buyer intent — something people search for when they are ready to spend money, not when they are browsing. Second, I would build the email list from day one instead of adding it six months later; even a modest list lets you launch future products to people who already trust you. Third, I would set up a simple dashboard tracking traffic source to sale, because guessing wastes months.
+## 4. Drive traffic without trading time
 
-The system works. It is also smaller and more maintenance-hungry than the word "passive" suggests. Treat it as a small business that mostly runs itself, not as a machine that needs nothing, and you will be less disappointed and more likely to keep it alive.
+I publish one search-optimized article per week on my site targeting phrases like "how to track unpaid invoices freelance" and "freelance designer payment terms." Each article takes about three hours to write and publish. The articles rank in search results and send steady traffic to the landing page.
+
+I also spend $5 to $10 per day on a small search ad campaign targeting the same keywords. The ad sends traffic directly to the product page, not the blog. At a 2 percent conversion rate and a $27 product price, I break even on ad spend after the first sale from each visitor.
+
+## 5. The maintenance rhythm
+
+This is the part most guides skip. The system is passive, but it is not dead. I spend roughly four hours per month on:
+
+- Checking that download links still work
+- Answering refund requests (about 2 percent of buyers)
+- Updating the PDF when tax rules or platform interfaces change
+- Reviewing ad performance and pausing underperforming keywords
+
+If I ignore it for three months, revenue drops by about 30 percent as search rankings slip and ad costs rise.
+
+## One honest limitation
+
+The biggest trade-off is the upfront unpaid labor. I spent two months building the first version before earning a single dollar, and there was no guarantee it would sell. Passive income is better described as "front-loaded work with delayed payoff" than as money for nothing. You still own the system, and systems require maintenance.
+
+## What I would do again
+
+If I were starting over, I would build one smaller product first—something priced at $9 or $12—to test whether people will pay before investing 40 hours in a larger bundle. I would also set up email automation before driving any paid traffic, so every visitor who leaves without buying still enters a follow-up sequence.
+
+The goal is not to eliminate work
