@@ -2,89 +2,83 @@
 
 # Building AI Agent Workflows That Actually Ship
 
-I spent six months last year debugging a document processing pipeline that kept hallucinating invoice numbers. The fix wasn't a better prompt—it was restructuring how the agents talked to each other.
-
-Here's what I learned building production agent systems.
+I spent six months last year debugging a document-processing pipeline that kept hallucinating invoice totals. The fix wasn't a better model—it was adding a deterministic validation step that caught 94% of errors before they reached the database. That lesson reshaped how I design every agent workflow since.
 
 ## The Architecture That Works
 
-**Three layers, no more.**
+My production workflows follow a three-layer pattern:
+
+**Layer 1: Deterministic Guards**
+Every agent starts with regex, schema validation, and rule-based filters. A document classifier routes PDFs to the right extractor before any LLM sees them. This cuts token costs by roughly 60% and eliminates entire categories of hallucination.
+
+**Layer 2: Specialized Agents**
+Each agent does one thing well:
+- `extractor` pulls structured data with function calling
+- `validator` runs business logic checks (totals match line items, dates are chronological)
+- `enricher` adds external data (vendor lookup, currency conversion)
+- `formatter` outputs canonical JSON for downstream systems
+
+**Layer 3: Orchestration with Explicit State**
+I use a simple state machine: `pending → extracting → validating → enriching → complete | failed`. Each transition logs input/output to Postgres. When something breaks, I replay from the last good state instead of re-running the whole pipeline.
+
+## Concrete Stack
+
+| Component | Tool | Why |
+|-----------|------|-----|
+| Orchestration | Temporal | Durable execution, built-in retries, visibility |
+| Agent Framework | Instructor + Pydantic | Structured outputs, validation at the boundary |
+| Models | GPT-4o for extraction, Haiku for classification | Cost/quality trade-off per task |
+| Observability | Langfuse + custom dashboards | Token costs, latency, error rates per agent |
+| Queue | Redis + BullMQ | Priority jobs, dead-letter handling |
+
+## A Real Pipeline: Invoice Ingestion
 
 ```
-┌─────────────────────────────────────┐
-│         Orchestration Layer         │  (decides what runs when)
-├─────────────────────────────────────┤
-│           Agent Layer               │  (specialized workers)
-├─────────────────────────────────────┤
-│           Tool Layer                │  (deterministic functions)
-└─────────────────────────────────────┘
+PDF → classify → extract → validate → enrich → store → notify
 ```
 
-The orchestration layer is just a state machine. I use **LangGraph** for this—it handles cycles, retries, and human-in-the-loop checkpoints without fighting me. The agent layer contains 3-5 specialized agents max. More than that and debugging becomes nightmare fuel. The tool layer is pure Python functions with type hints and unit tests. No LLM calls there.
+**Classify** (Haiku, ~$0.0002/page): Routes to `us_invoice`, `eu_invoice`, `receipt`, or `reject`.
 
-## Concrete Agent Definitions
+**Extract** (GPT-4o, function calling): Returns `Invoice{line_items: LineItem[], totals: Totals, vendor: Vendor}`. Pydantic model enforces types—no optional fields unless truly optional.
 
-My invoice pipeline uses four agents:
-
-| Agent | Responsibility | Tools | Failure Mode |
-|-------|---------------|-------|--------------|
-| Classifier | Routes document type | `pdfplumber`, regex patterns | Misroutes 2% of weird layouts |
-| Extractor | Pulls structured fields | `pytesseract` + custom prompts | Misses handwritten totals |
-| Validator | Cross-checks math | Python `decimal` arithmetic | Can't fix source errors |
-| Formatter | Outputs JSON/CSV | `pydantic` models | Schema drift upstream |
-
-Each agent gets a **single system prompt under 500 tokens**. The extractor prompt is 347 tokens. I counted. Longer prompts don't improve accuracy—they just make debugging harder when something breaks.
-
-## The Handoff Protocol
-
-Agents don't chat. They pass **validated Pydantic models**.
-
+**Validate** (deterministic): 
 ```python
-class ExtractedInvoice(BaseModel):
-    vendor_name: str
-    invoice_number: str
-    line_items: list[LineItem]
-    subtotal: Decimal
-    tax: Decimal
-    total: Decimal
-    confidence: float  # 0.0-1.0, set by extractor
+def validate(invoice: Invoice) -> ValidationResult:
+    errors = []
+    if sum(item.amount for item in invoice.line_items) != invoice.totals.subtotal:
+        errors.append("Line items don't sum to subtotal")
+    if invoice.totals.subtotal + invoice.totals.tax != invoice.totals.total:
+        errors.append("Tax calculation mismatch")
+    if invoice.date > date.today():
+        errors.append("Future date")
+    return ValidationResult(errors=errors)
 ```
 
-The validator receives this, runs deterministic checks (does subtotal + tax == total?), and either passes a `ValidatedInvoice` downstream or returns a `ValidationError` with specific field paths. The orchestrator routes errors back to the extractor with the error context—max two retries before escalating to human review.
+**Enrich** (cached lookups): Vendor normalization via internal API, exchange rates from ECB daily feed (cached 24h).
 
-This eliminated the "agent argues with itself" loops I saw with free-form JSON passing.
+**Store**: Upsert to Postgres with idempotency key (hash of PDF content).
 
-## Tool Design Rules
+**Notify**: Slack webhook for failures, email summary for successes.
 
-Every tool in the tool layer follows three rules:
+## Numbers That Matter
 
-1. **Pure function** — same input, same output, no side effects
-2. **Typed signature** — `def extract_tables(pdf_bytes: bytes) -> list[Table]`
-3. **Under 100 lines** — if it's longer, it's two tools
+- **Cost per invoice**: $0.018 median (range $0.008–$0.045)
+- **End-to-end latency**: 12s p50, 45s p99
+- **Human review rate**: 3.2% (mostly rejected classifications)
+- **Hallucination rate after validation**: <0.1% (measured via quarterly audit of 500 samples)
 
-My OCR wrapper is 47 lines. The table normalizer is 83. The currency parser is 31. Each has ≥90% test coverage with real production samples, not synthetic data.
+## The Honest Trade-off
 
-## Observability That Catches Things
+This architecture adds latency. A single LLM call with a massive prompt would be faster end-to-end—but it would also be opaque, untestable, and expensive to debug. I accept 12 seconds of latency to get:
+- Replayability without re-running LLMs
+- Per-agent cost tracking
+- Deterministic validation that catches what models miss
+- Ability to swap models per agent without rewriting the pipeline
 
-I log **four metrics per agent run**:
+## What I'd Change
 
-- `latency_ms` (p50, p95, p99)
-- `token_count` (input + output)
-- `confidence_score` (from the agent's self-assessment)
-- `error_type` (enum: `VALIDATION`, `PARSING`, `TIMEOUT`, `UNKNOWN`)
+The validation layer is still too custom. Every new document type needs new validation rules written in Python. I'm experimenting with a rules engine (probably JSONLogic) so domain experts can update checks without code deploys. Not there yet.
 
-A daily cron job alerts me when any agent's p95 latency exceeds 2x its 7-day baseline or when confidence drops below 0.72 on >5% of runs. That 0.72 threshold came from analyzing 3 months of human-reviewed cases—below that, human correction rate jumps from 12% to 67%.
+---
 
-## The Honest Limitation
-
-**This architecture fails on genuinely novel document types.**
-
-When a vendor sends a completely new invoice layout—different table structure, weird column ordering, handwritten annotations—the extractor confidence tanks and the validator rejects everything. The system correctly escalates to human review, but then a human has to write new regex patterns or few-shot examples. I don't have a good automated way to handle *structural* novelty, only *content* variation within known structures.
-
-If your documents follow consistent templates, this works reliably. If every document is a snowflake, you'll spend more time maintaining the tool layer than the agents save you.
-
-## What I'd Build Next
-
-A **layout clustering step** before classification. Group incoming documents by visual structure (using perceptual hashing on rendered pages), then route each cluster to a specialist extractor trained on that layout. New clusters auto-flag for human labeling. That would push the "novel structure" problem from runtime to a manageable labeling queue.
-
-But that's a v2 problem. The current system processes ~12,000 documents/month with 94% straight-through rate. Good enough to ship.
+**Start small**: Pick one document type. Build the classify → extract → validate loop. Add observability before you add a second agent. The orchestration framework matters less than the discipline of keeping agents small, typed, and auditable.
