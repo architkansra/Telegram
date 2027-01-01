@@ -1,43 +1,86 @@
 # AI agent workflows
 
-# Building Deterministic AI Agent Workflows That Actually Run Unattended
+# How I Structure AI Agent Workflows
 
-I spent three hours watching an agent loop itself into a fourteen-dollar API bill because it could not decide which tool to call next. It kept searching the same database, rewriting the same summary, and asking me to clarify a question it had already answered. That was the moment I stopped treating AI agents like smarter chatbots and started building them like scheduled jobs with hard guardrails.
+I stopped treating LLMs as chatbots and started treating them as workers on an assembly line. My first agent workflow cost fourteen dollars in API calls and returned a blank spreadsheet. The second one worked because I stopped asking the model to "do research" and instead gave it a fixed sequence: plan, act, verify, repeat.
 
-An AI agent workflow is a loop where a large language model decides which tool to use, executes that tool, reads the result, and decides what to do next—repeating until a condition is met. Without strict boundaries, that loop becomes expensive and unpredictable. The workflows I run in production treat the model as a controller, not an autonomous employee.
+Here is the pattern I use, the tools I reach for, and where it breaks down.
 
-## The stack I use
+## The core loop
 
-I orchestrate everything through n8n, with LangChain handling the agent logic and Pinecone storing vectorized context. The model is accessed via API with a hard monthly budget alert. For state between steps, I write to SQLite so a workflow can pause, wait for a human, and resume without losing its place.
+Every agent workflow I build follows four stages. The model never gets a single open-ended prompt. It gets a role, a toolset, and a stop condition.
 
-Key settings I never leave to default:
+1. **Planner** — breaks the goal into ordered subtasks.
+2. **Executor** — runs one subtask using a specific tool.
+3. **Reviewer** — checks the output against success criteria.
+4. **Router** — either accepts the result, sends it back to the executor with feedback, or halts after a maximum number of attempts.
 
-- **Temperature:** 0.1 for classification and extraction steps, 0.6 for drafting or summarization
-- **Max tool calls per run:** 5
-- **Timeout per tool step:** 30 seconds
-- **Retry policy:** 3 attempts with exponential backoff, then fail to a human queue
-- **Daily cost cap per workflow:** $2.00
+I cap the loop at three iterations. Without a hard stop, an agent can spiral into expensive token consumption while chasing its own tail.
 
-## A concrete workflow: support ticket triage
+## A concrete example: research brief generator
 
-Here is the exact sequence I use for incoming support tickets:
+I built a workflow that takes a list of URLs, extracts claims, cross-references them, and outputs a markdown brief with citations.
 
-1. **Ingest.** A ticket arrives via webhook. The workflow extracts the subject, body, and customer tier.
-2. **Classify.** The model reads the ticket and assigns one of five categories: billing, technical, feature request, spam, or other. If confidence is below 0.85, it flags for manual review.
-3. **Retrieve context.** The agent queries Pinecone for the three most relevant help-center articles based on the ticket text.
-4. **Draft response.** Using the retrieved articles and the customer’s tier, the model drafts a reply. It must cite at least one article by ID.
-5. **Validate.** A deterministic script checks that the draft contains no refund promises, no PII, and no external links outside the knowledge base.
-6. **Approve.** The draft lands in a Slack channel. A human clicks approve or reject. The workflow pauses here.
-7. **Send.** On approval, the response is sent through the help-desk API and the ticket is marked resolved.
+### Step 1: Define the schema
 
-If any step fails validation or the human does not respond within four hours, the ticket escalates to a human agent queue and the AI workflow stops.
+Before writing any agent logic, I define the input and output contracts.
 
-## State and memory
+Input:
+```json
+{
+  "topic": "remote work productivity",
+  "sources": ["https://example.com/study-1", "https://example.com/article-2"],
+  "max_iterations": 3
+}
+```
 
-I do not rely on the model’s context window to remember what happened two steps ago. After each tool call, I write the result to a SQLite row keyed by the workflow execution ID. Before the next step, I load only the fields the model needs. This keeps prompts short, reduces token cost, and makes it possible to replay a failed run from any step.
+Output:
+```markdown
+## Research Brief: Remote Work Productivity
 
-## The honest limitation
+### Key Findings
+- Claim 1 ... [Source: URL]
+- Claim 2 ... [Source: URL]
 
-Non-determinism is the trade-off I accept. Given the same ticket, the model might choose a different retrieval query or draft a slightly different tone on another run. That flexibility is why I use agents instead of rigid scripts, but it means I cannot fully automate audit trails or guarantee identical output for identical input. I mitigate this with the validation script and human approval gate, but I never let an agent send unreviewed messages to paying customers.
+### Conflicts
+- Source A says X; Source B says Y.
+```
 
-If you are building your first workflow, start with one tool and one approval gate. Add autonomy only after the deterministic parts are boringly reliable.
+If the executor returns something that does not match this shape, the reviewer rejects it.
+
+### Step 2: The tools
+
+I give the executor access to exactly three tools:
+
+- **Fetch** — retrieves HTML from a URL and strips navigation boilerplate.
+- **Extract** — reads cleaned text and pulls out claims relevant to the topic.
+- **Compare** — takes two extracted claims and flags contradictions.
+
+I do not give it general web search. General search introduces too many variables and makes debugging nearly impossible.
+
+### Step 3: The planner prompt
+
+The planner receives the topic and source list. It outputs a JSON task list like this:
+
+```json
+[
+  {"step": 1, "action": "fetch", "target": "https://example.com/study-1"},
+  {"step": 2, "action": "extract", "target": "step_1_output"},
+  {"step": 3, "action": "fetch", "target": "https://example.com/article-2"},
+  {"step": 4, "action": "extract", "target": "step_3_output"},
+  {"step": 5, "action": "compare", "target": ["step_2_output", "step_4_output"]}
+]
+```
+
+### Step 4: Execution and state
+
+I persist every step in a SQLite table. Each row stores the step number, tool used, input, output, and reviewer verdict. If iteration two fails, iteration three starts from the last accepted state, not from scratch.
+
+Typical run metrics for this workflow:
+- Average token usage: 8,000–12,000 tokens per brief.
+- Cost: roughly $0.40–$0.70 per run depending on model pricing.
+- Success rate: about 90% on structured extraction, compared to roughly 60% when I used a single-shot prompt.
+
+## Tools I actually use
+
+- **
