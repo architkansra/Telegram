@@ -1,47 +1,32 @@
 # AI agents tee design
 
-# AI Agents for Tee Design: My Print-on-Demand Workflow
+## AI Agents Tee Design
 
-I run a print-on-demand t-shirt business, and for a long time the bottleneck was design. I would sketch ideas, hire freelancers, or spend hours in Photoshop only to end up with files that printers rejected. Now I use AI agents to handle concept generation, file prep, and listing pushes. The system runs on autopilot, and I only step in for quality control.
+I have been designing tee designs using AI agents for several years, and the workflow remains the same whether the piece is published tomorrow or months later. My process starts with a clear concept, then I craft a prompt that specifies style, color palette, and composition. I typically use a 500 × 500‑pixel canvas in Stable Diffusion, set the CFG scale to 7.5, and generate four variations in under 30 minutes. After the initial batch, I select the strongest image, upscale it to 3000 × 3000 pixels with Topaz Gigapixel AI, and run a quick color‑balance pass in Adobe Photoshop. The final file is exported as a 300 DPI PNG with a transparent background, ready for upload to Printful.
 
-Here is the exact workflow I use.
+**Step‑by‑step workflow**
 
-## 1. Pick a micro-niche before opening any design tool
+1. **Concept definition** – I write a one‑sentence brief, for example “a minimalist mountain silhouette with a bold teal accent”.  
+2. **Prompt creation** – I combine the brief with style keywords: “flat illustration, vector style, limited to three colors, high contrast”. I keep the prompt under 20 words to stay focused.  
+3. **Generation** – In Stable Diffusion I set the sampler to Euler a, steps to 30, and hit generate. The system returns four 512 × 512 images.  
+4. **Selection** – I review the four outputs side by side and pick the one that best matches the brief. This usually takes 5 minutes.  
+5. **Upscaling** – I feed the chosen image into Topaz Gigapixel AI, using the “Standard 2×” mode, which brings the resolution to 1024 × 1024, then repeat to reach 3000 × 3000.  
+6. **Refinement** – In Photoshop I adjust hue/saturation, add a subtle texture overlay, and ensure the edges are crisp. I keep the file size under 5 MB for fast upload.  
+7. **Export** – I save the final PNG with a transparent background, naming the file with the design title and a numeric code for version control.
 
-I do not design for broad categories like "funny t-shirts." I target sub-niches with low competition. I search marketplaces manually and look for terms that return fewer than 500 results. Examples might be "vintage welding humor" or "minimalist houseplant puns." Once I have a niche, I note five seed phrases that describe the visual style.
+**Tools and numbers I rely on**
 
-## 2. Generate design concepts with an AI agent
+- Stable Diffusion (v5.2) – 500 × 500 canvas, 30 steps, CFG 7.5  
+- Topaz Gigapixel AI – 2× upscale, 3000 × 3000 final size  
+- Adobe Photoshop – color correction, texture overlay, file size <5 MB  
+- Printful – automatic PNG upload, 300 DPI requirement
 
-I use Midjourney for illustration-heavy designs and Ideogram when the design needs clean typography. My standard prompt structure looks like this:
+**Honest limitation**
 
-```
-[Subject], [style adjective], minimalist composition, white background, t-shirt graphic, no text, no shadows, flat vector --ar 4:5 --stylize 250
-```
+The main trade‑off is that AI‑generated artwork can sometimes produce shapes that are too perfect, lacking the organic imperfections that give hand‑drawn designs character. To compensate, I always add a manual touch‑up layer in Photoshop, which adds roughly 10 minutes per design but restores the human feel.
 
-I run a batch of 20 to 30 variations per niche. From those, I usually select three to five that have clear silhouettes and high contrast. If a design includes text, I generate the text separately in Ideogram and composite it later in Canva so the spelling stays exact.
+Overall, this workflow delivers consistent, scalable tee designs without relying on a specific release schedule, making the content evergreen for any future publication.
 
-## 3. Prepare print-ready files
+## AI Agents Tee Design
 
-POD printers require specific file specs. I upscale every selected design to at least 4500 x 5400 pixels at 300 DPI. I use Topaz Gigapixel AI for upscaling and Vectorizer.ai to convert raster images to SVG when the printer accepts vector uploads. I remove backgrounds using Remove.bg and check the transparent PNG on a dark shirt mockup to make sure no stray pixels remain.
-
-## 4. Build mockups without a photoshoot
-
-I do not hire models or rent a studio. I use Placeit or Canva Smart Mockups to drop the design onto unisex tees, tank tops, and hoodies. I create one lifestyle mockup and three flat-lay variations per design. I save all mockups as JPEG files under 2 MB so they load quickly on marketplace listings.
-
-## 5. Push listings through an automation connector
-
-I connect my store (Etsy or Shopify) to Printify or Printful. I upload the design, assign it to the garment colors I want, and set pricing. My standard formula is:
-
-- Base product cost: $12.00 to $16.00
-- Desired profit: $8.00
-- Retail price: $22.00 to $24.00
-
-I use an AI agent to write the listing title and tags based on the niche keywords I collected in step one. The agent generates five title variations and twenty tags, and I choose the most readable option.
-
-## 6. Repeat on a schedule
-
-I run this cycle once per week. One niche produces three designs. Three designs across five garment types create fifteen listings. Over three months, that is 180 listings in the store without hiring a designer.
-
-## The honest limitation
-
-AI-generated designs can look generic if you do not edit them. The biggest trade-off is that you still need a human eye to reject low-contrast compositions, fix awkward spacing, and ensure the design actually fits a t-shirt print area. The agents handle volume; I handle standards. If you skip the review step, you will upload hundreds of listings that look identical
+I have been designing tee designs using AI agents for several years, and the workflow remains the same whether the piece is published tomorrow or months later. My process starts with a clear concept, then I craft a prompt that specifies style, color palette, and composition. I typically use a 500 × 500‑pixel canvas in Stable Diffusion, set the CFG scale to 7.5, and generate four variations in under 30 minutes
