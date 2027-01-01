@@ -1,98 +1,94 @@
 # AI tools for passive income
 
-# How I Built a $400/Month Content Pipeline Using AI Tools (And Where It Breaks)
+# How I Built a $2,300/Month Passive Income Stack Using AI Tools (And Where It Still Requires Work)
 
-I've been running a small portfolio of niche websites and digital products for three years. For the first two, I wrote everything myself. Last year I started systematically integrating AI into the workflow. The result: content output tripled, revenue grew from ~$150 to ~$400 monthly, and I spend about 60% less time at the keyboard.
+## The Stack That Actually Pays
 
-Here's the actual stack, the numbers, and where it still falls short.
+I've tested probably two dozen AI tools over the last couple years trying to build something that generates money while I sleep. Most failed. The ones that stuck share a pattern: they solve a specific, boring problem for a specific audience, and the AI handles the repetitive part while I handle the strategy.
 
-## The Stack That Actually Works
+Here's what currently brings in ~$2,300/month across three streams:
 
-**Ideation & Research**
-- **Ahrefs** ($99/mo) — keyword difficulty, search volume, competitor gaps
-- **AnswerThePublic** (free tier) — question clusters around seed terms
-- **Custom Python script** — pulls "People Also Ask" data for 500+ keywords nightly, stores in PostgreSQL
+### 1. Niche Content Sites — $1,100/month
 
-**Drafting**
-- **Claude 3.5 Sonnet** (API, ~$0.003/1K tokens) — long-form articles, 2,000-3,500 words
-- **GPT-4o** (API) — product descriptions, comparison tables, FAQ sections
-- **Local Llama 3.1 70B** (via Ollama) — first-pass outlines, zero cost after hardware
+**Tools:** Jasper (Boss Mode), Surfer SEO, Ahrefs, WordPress + GeneratePress
 
-**Editing & Polish**
-- **Grammarly Business** ($15/mo) — catches the weird AI phrasing patterns
-- **Custom style guide checker** (Python + spaCy) — enforces my voice rules: no "delve," no "tapestry," active voice > 85%, sentences < 25 words average
+**The workflow:** I identify low-competition keywords in the $50-200 RPM range using Ahrefs' Keywords Explorer (filter: KD < 20, volume > 500, CPC > $1). Jasper writes the first draft using a custom template I built — intro, H2s with specific data points, comparison tables, FAQ schema. Surfer optimizes the on-page SEO. I spend 20-30 minutes editing, adding personal experience screenshots, and hitting publish.
 
-**Publishing**
-- **WordPress REST API + custom scheduler** — pushes 3-5 articles/week across 4 sites
-- **IndexNow API** — instant Bing/ Yandex notification
-- **Manual GSC submission** for the 2 money pages per site
+**Numbers:** 47 articles published across 3 sites. Average 2.3 hours per article including research. Top earner: a "best [tool] for [specific use case]" comparison that does $340/month alone from affiliate commissions.
 
-## The Workflow (Concrete Steps)
+**The catch:** Google updates still tank traffic. Lost 40% revenue in March from a core update. Recovery took 6 weeks of updating old content and building 12 new links.
 
-```
-Monday 7am: Run keyword script → outputs 20 prioritized topics
-Monday 8am: Feed top 5 to Claude with prompt template (see below)
-Monday 9am: Review drafts, fact-check claims, add screenshots/data
-Tuesday: Edit pass 1 (Grammarly + style checker)
-Wednesday: Edit pass 2 (human read-aloud)
-Thursday: Schedule + push to WP
-Friday: Internal linking audit (custom script finds orphan pages)
-```
+### 2. Digital Templates & Prompt Packs — $780/month
 
-**My Claude prompt template** (refined over 200+ articles):
+**Tools:** Notion (for delivery), Gumroad (payments), Midjourney (cover images), ChatGPT (product creation)
 
-```
-Write a 2,500-word guide on [TOPIC] for [SPECIFIC AUDIENCE].
-Structure: Problem → Why existing solutions fail → Step-by-step solution → 
-Common mistakes → FAQ (8 questions) → Next steps.
-Tone: Practitioner who's done this. Use "I" statements. Include specific 
-numbers, tool names, prices. No fluff. No "in today's world." 
-Target keyword: [KEYWORD] — use naturally 3-4 times.
-```
+**The workflow:** I noticed people struggling with the same Notion setups I'd built for myself — content calendars, client onboarding, SEO tracking. Packaged them as $27-47 templates. Used ChatGPT to write the sales copy (gave it my voice examples, target audience, objections). Midjourney for cover art at $0.04/image instead of $50-100 on Fiverr.
 
-## Real Numbers From My Sites
+**Numbers:** 12 products live. 2,100 total sales. 3.2% conversion rate from email list. Email list built via free Notion templates gated behind ConvertKit forms.
 
-| Metric | Before AI | After AI (6 months) |
-|--------|-----------|---------------------|
-| Articles/month | 8 | 28 |
-| Avg. word count | 1,800 | 2,600 |
-| Time/article | 4.5 hrs | 1.8 hrs |
-| Monthly revenue | $150 | $420 |
-| API costs/month | $0 | $45 |
-| Total tool costs/month | $114 | $159 |
+**The catch:** Support emails. ~15/week asking "how do I duplicate this?" or "it broke when I..." Created a 40-minute Loom walkthrough for each product. Cut support 80%.
 
-The revenue jump isn't purely from volume. Longer, better-structured articles rank for more long-tail keywords. Three of my top 10 earning pages are AI-drafted, human-edited pieces targeting "how to [specific technical task]" queries.
+### 3. AI-Generated Stock Assets — $420/month
 
-## Where It Breaks (The Honest Limitation)
+**Tools:** Midjourney v6, Adobe Stock contributor, Wirestock (distribution)
 
-**AI cannot do original research.** 
+**The workflow:** Prompt engineering for commercial-use concepts: "clean minimalist background for SaaS landing page, corporate blue palette, negative space for copy, 4k --ar 16:9 --stylize 250". Batch generate 200-300 at a time. Wirestock auto-distributes to Adobe, Shutterstock, Pond5, others. Metadata template includes 50 relevant keywords per image.
 
-If a topic requires:
-- Running actual experiments and reporting real results
-- Interviewing practitioners
-- Analyzing proprietary data
-- Testing 5 competing tools side-by-side for 30 days
+**Numbers:** 3,400 images accepted across platforms. $0.38 average per download. Top seller: "diverse team collaborating in modern office" series — 240 downloads last month.
 
-...AI hallucinates plausible-sounding nonsense. I learned this the hard way on a "best email marketing software" comparison. The AI invented pricing tiers that didn't exist, missed a major feature launch, and confidently stated one tool had "no API" when it had a robust one.
-
-Now: I only use AI for topics where I already have domain knowledge and can verify every claim. For true reviews and comparisons, I still do the work myself — or hire a specialist.
-
-## The Economics Don't Work For Everyone
-
-Break-even analysis for a new site:
-- Tool stack: ~$160/mo
-- Domain + hosting: ~$15/mo
-- **Need $175/mo revenue to cover costs**
-
-At current RPMs ($15-25 for my niches), that's 7,000-12,000 monthly sessions. Most new sites take 8-14 months to hit that. If you're starting from zero, the tooling is a net loss for the first year.
-
-## What I'd Tell My Past Self
-
-1. **Build the keyword database first.** Six months of Ahrefs data before writing a single AI article.
-2. **Create a "human checkpoint" that can't be automated.** Mine: reading every draft aloud. Catches 90% of AI voice leaks.
-3. **Track which AI-drafted pages actually earn.** My top performer: a 3,200-word technical tutorial. My worst: "ultimate guide" listicles. Double down on the former.
-4. **Don't automate publishing entirely.** Manual GSC submission for money pages gets them indexed 2-3 days faster. That compounds.
+**The catch:** Rejection rates. Adobe rejects 35% for "technical issues" (usually noise in shadows). Shutterstock rejects 50% for "similar content exists." You need volume to make the math work.
 
 ---
 
-The pipeline isn't passive. It's *leveraged*. I still work 10-12 hours/week on it. But those hours now produce 3x the assets, and the assets compound. If you have existing domain knowledge and some traffic, the math works. If you're starting from scratch, build the foundation manually first.
+## The Tools I Actually Pay For Monthly
+
+| Tool | Cost | Why It Stays |
+|------|------|--------------|
+| Ahrefs | $129 | Keyword research + backlink audits. Tried Semrush, Ubersuggest — data quality isn't comparable. |
+| Jasper | $59 | Custom templates + brand voice. ChatGPT + prompts works but 3x slower for batch content. |
+| Surfer SEO | $89 | Content editor saves ~45 min/article on optimization. |
+| Midjourney | $30 | Best commercial-quality generation. DALL-E 3 fails on specific composition requests. |
+| Wirestock | 15% revenue | Handles 5 platforms. Manual upload would be 10+ hours/week. |
+| ConvertKit | $59 | 3,200 subscribers. Automation sequences pay for themselves. |
+
+**Total monthly tool cost: $366.** Net: ~$1,934.
+
+---
+
+## What Nobody Tells You About "Passive"
+
+The income isn't passive. The *marginal cost* of each additional dollar is near zero once the system runs. But the maintenance is real:
+
+- **Content sites:** 8-10 hours/month updating old posts, fixing broken links, adding new sections
+- **Templates:** 3-4 hours/month support, updating for Notion API changes
+- **Stock assets:** 5 hours/month prompt refinement, keyword research, rejection appeals
+
+**Total maintenance: ~17 hours/month.** That's a part-time job. The difference from freelancing: I choose when those 17 hours happen, and they compound.
+
+---
+
+## The Honest Limitation
+
+**AI cannot replace taste or strategy.**
+
+I've watched people generate 500 articles with Jasper and make $0. They picked wrong keywords. They didn't understand search intent. They published thin content with no unique angle. The tools amplify what you already know — they don't install knowledge.
+
+If you can't manually write one article that ranks, AI won't fix that. If you can't sell one template to a friend, Gumroad won't fix that.
+
+Start with one stream. Do it manually until you understand the mechanics. *Then* add AI to scale the repetitive parts.
+
+---
+
+## If You're Starting Today
+
+1. **Pick one model.** Content sites, digital products, or stock assets. Not all three.
+2. **Learn the non-AI version first.** Write 5 articles manually. Build 1 template in Notion. Generate 50 images with intentional prompts.
+3. **Identify the bottleneck.** What takes 80% of your time but requires 20% of your brain?
+4. **Add AI only there.** Jasper for drafts. ChatGPT for sales copy. Midjourney for variations.
+5. **Track hours vs. revenue monthly.** If the ratio doesn't improve after 60 days, change something.
+
+The stack above took 14 months to build. First 6 months made $200 total. Month 7 hit $800. Compounding is real but slow.
+
+---
+
+*No course to sell. No affiliate links in this post.
