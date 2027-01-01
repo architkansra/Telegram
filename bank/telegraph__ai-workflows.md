@@ -1,52 +1,54 @@
 # AI workflows
 
-# My AI Workflow for Automated Online Earnings
+# My AI Workflow for Client Intake and Drafting
 
-I remember the first time I let an AI agent handle a client inquiry while I was asleep. It wasn’t magic—it was a chain of tools I wired together myself, and it has been running in the background ever since.
+I used to spend Tuesday mornings copying form entries into a spreadsheet, then drafting the same three emails by hand. It was repeatable, boring, and easy to mess up when I was tired. I built an AI workflow to take over the mechanical parts, and I still use the same setup whenever a new project comes in.
 
-Here is the exact workflow I use, the tools I rely on, and the one trade-off I accept every month.
+Here is how it works, step by step.
 
-## The Setup
+## Step 1: Capture the intake
 
-My goal is simple: capture inbound interest, qualify it with AI, and route qualified leads to a paid offer without manual intervention.
+Clients fill out a short form with seven fields: name, company, project type, budget range, deadline, goals, and any reference materials. When the form is submitted, it triggers an automation scenario in Make.com. I pay about $10 a month for the plan that handles this volume.
 
-**Tools in the stack:**
-- **Make** (automation glue)
-- **Airtable** (lead database)
-- **OpenAI API** (classification and drafting)
-- **Stripe** (payment link generation)
-- **Gmail** (outreach)
+## Step 2: Log and enrich
 
-## Step 1: Capture the Lead
+The automation creates a new record in Airtable. All seven fields land in their own columns. I added a formula field that flags any submission missing a required answer, so incomplete briefs never reach the AI.
 
-A visitor fills out a short intake form on my site. The form feeds directly into an Airtable base with fields for name, email, budget, timeline, and a free-text question.
+## Step 3: Draft with an LLM
 
-I get about 40 submissions per week. Without automation, that is roughly five hours of manual sorting. With this workflow, I touch fewer than ten.
+The automation sends the brief to an LLM API—I use OpenAI’s—through a custom prompt I wrote once and have not changed in months. The prompt asks the model to:
 
-## Step 2: Qualify with AI
+- Summarize the client’s goal in two sentences.
+- List three recommended deliverables.
+- Draft a project overview email in my voice.
 
-When a new record hits Airtable, Make triggers a scenario that sends the free-text response to an AI model with this instruction:
+The model returns the text in under ten seconds. I set a hard monthly cap of $50 on API spending so a runaway loop cannot surprise me.
 
-> Classify this lead as Hot, Warm, or Cold. If Hot, draft a one-paragraph reply that includes a payment link template. If Warm, draft a follow-up question. If Cold, mark it for archival.
+## Step 4: Review and send
 
-The model returns a category and a draft message. Make writes both back into the Airtable record.
+The draft lands in a Google Doc inside a client-specific folder. The automation also posts a Slack message to my workspace with a link to the doc. I open it, read the model’s output, and make three kinds of edits:
 
-I set a budget threshold: anything under $500 is automatically classified as Cold unless the timeline is under two weeks. That rule alone filters out roughly half the tire-kickers.
+1. Fix any invented details (the model sometimes adds constraints that were not in the brief).
+2. Adjust the tone if the client sounds more formal or casual than the template assumes.
+3. Paste the final email into Gmail and send it manually.
 
-## Step 3: Route to Revenue
+I never let the automation send email on its own.
 
-For Hot leads, the workflow generates a Stripe payment link and inserts it into the draft email. Make then sends the email through my Gmail account using a send-only alias so it looks like it came from me personally.
+## Step 5: Archive
 
-Warm leads get a follow-up question drafted in Airtable. I review those once a week and send them manually. Cold leads are tagged and moved to a separate view I check once a month.
+Once I mark the Airtable record as “Contacted,” the automation moves the row to a separate base for closed intake. That base is my searchable history if a client comes back six months later.
 
-## Step 4: Review the Exceptions
+## The trade-off
 
-I log into Airtable every Monday morning. I scan the Hot queue to make sure the AI did not misread a complex request, and I approve the drafts. This takes about 45 minutes.
+The workflow saves me roughly 40 minutes per client, but it is not hands-off. I still review every draft because the model can sound plausible while getting a detail wrong. If you are not willing to read the output before it reaches a client, this setup will create more work than it removes.
 
-The rest of the week, the system runs on its own.
+## What you need to replicate it
 
-## The Honest Limitation
+- A form tool (Typeform, Tally, or Google Forms)
+- An automation platform (Make.com, Zapier, or n8n)
+- A database (Airtable or Google Sheets)
+- An LLM API account with a spending limit
+- A document tool (Google Docs or Notion)
+- A chat tool for notifications (Slack or Discord)
 
-The workflow breaks when a lead uses heavy slang or asks a multi-part question the model misroutes. I lose roughly 5 to 10 percent of potential leads to false negatives unless I audit the Cold folder weekly. I accept that trade-off because the time saved outweighs the occasional missed opportunity.
-
-If you are building something similar, start with one trigger and one AI decision. Do not try to automate the entire funnel on day one. Add steps only after the first one runs cleanly for a full month.
+Start with one repeatable task. Build the workflow for that task only. Add the next piece once the first one runs without errors for a month.
