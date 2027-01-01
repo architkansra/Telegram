@@ -1,61 +1,43 @@
 # Developer productivity with AI
 
-# How I Use AI to Ship Code Faster Without Losing Control
+# How I Ship Code Faster With AI
 
-I used to spend the first hour of most workdays writing the same boilerplate: API clients, form validation schemas, database migrations, and repetitive unit tests. It was necessary work, but it drained my focus before I ever touched the actual feature logic.
+I used to spend entire mornings staring at a blank test file, unsure where to start. Now I start with a prompt, and the blank page never lasts more than a minute.
 
-Now I treat AI as a pair programmer who never gets tired of typing, but who occasionally makes things up. Here is the workflow I have settled on, the numbers I track, and the one trade-off I watch closely.
+AI did not change what I build. It changed how quickly I get from idea to working code. Here is the workflow I use, the tools in my setup, and the one trade-off I accept.
 
-## The tools in my rotation
+## My AI-assisted workflow
 
-I do not rely on a single tool. I use different ones for different jobs:
+I treat AI as a pair programmer who types fast but needs constant supervision. I never let it design system architecture, choose databases, or approve pull requests. I do let it handle the repetitive parts of implementation.
 
-- **GitHub Copilot** for inline autocomplete inside my editor. It handles imports, repetitive property mappings, and standard error-handling blocks.
-- **Cursor** for large refactors. I highlight a file and ask it to extract a component, rename a module across ten files, or convert a class component to hooks.
-- **Claude** for architecture discussions. I paste a rough idea for a service boundary and ask it to poke holes in the design.
-- **A local model** for anything touching proprietary or customer data. I never paste production secrets or user PII into a cloud chat interface.
+**Step 1: Turn requirements into structure.**  
+Before I touch the editor, I paste a rough feature description into a chat window and ask it to break the work into file-level tasks. If I am building a checkout flow, it might suggest `cart.service.ts`, `payment.intent.ts`, and `webhook.handler.ts`, plus the interfaces between them. I edit the list until it matches my mental model, then I create the files.
 
-## My daily workflow
+**Step 2: Generate scaffolding, not logic.**  
+I ask the AI to fill in the boring parts: type definitions, error handling boilerplate, API route skeletons, and basic validation. I review every line. If it suggests a library function I do not recognize, I look it up before I accept it. This step usually cuts my initial setup time by about half.
 
-### Step 1: Write the test first, then ask AI to implement
+**Step 3: Write tests first, let AI suggest cases.**  
+I write the test names myself—`should_reject_expired_payment_method`, `should_retry_idempotent_request`—then ask the AI to generate the bodies. It often catches edge cases I would have forgotten, like time zones or null responses. I typically end up with three times as many test cases as I would have written alone.
 
-I start with a failing test. Then I open the chat panel and paste the test file, asking the AI to write the minimum implementation needed to make it pass.
+**Step 4: Refactor with context.**  
+When a function grows past fifty lines, I paste it into the chat and ask for a refactor that keeps the same public interface. I accept the suggestion only if the diff is smaller than the original and the logic remains obvious to someone reading it six months later.
 
-Example prompt:
-> Make this test pass. Use only the standard library and the dependencies already in package.json. Do not add new frameworks.
+**Step 5: Document the why, not the what.**  
+I ask the AI to write inline comments only for non-obvious business rules. For everything else, I write the names so clearly that comments are unnecessary. For README files, I use AI to draft the installation and usage sections, then I rewrite them in my own voice.
 
-This keeps me in a test-driven loop. The AI writes the function, I run the test, and if it fails, I paste the error back in. Usually we converge in two or three turns.
+## Tools I keep in my setup
 
-### Step 2: Debug by feeding stack traces directly
+I use two things consistently:
 
-When an exception hits, I copy the full stack trace and the relevant source file into the chat. I ask:
-> Explain the likely root cause and suggest a fix. Point out any assumptions you are making about the environment.
+- An AI-enabled IDE with inline autocomplete. It suggests the next ten lines as I type, which keeps me in flow because I do not have to switch windows to look up syntax.
+- A separate chat model for larger tasks: architecture sketches, test generation, and refactoring prompts. I keep a text file of reusable prompts so I do not rewrite them every time.
 
-I do not copy-paste the suggested fix directly into production. I read it, compare it against the language documentation, and apply it manually. This forces me to understand *why* the change works instead of blindly accepting it.
-
-### Step 3: Generate the boring surrounding text
-
-AI is strong at the structural glue around code. I use it for:
-- Commit messages that follow conventional commits format.
-- Pull request descriptions that summarize changes and list manual testing steps.
-- README sections for internal tools.
-- JSDoc or docstring generation for public functions.
-
-This saves me roughly fifteen to twenty minutes per feature, and it keeps my documentation consistent.
-
-### Step 4: Document legacy code before touching it
-
-When I inherit a module with no comments, I feed the file to the AI and ask for a plain-language summary of inputs, outputs, and side effects. I verify the summary against the actual code, then use it as a starting point for my own documentation. I never publish AI-generated documentation without reading it line by line.
-
-## What the numbers look like
-
-I track my time loosely, not with a stopwatch, but with enough consistency to see patterns:
-
-- **Boilerplate API client:** dropped from roughly 45 minutes to about 10 minutes.
-- **Debugging a null reference in a data pipeline:** dropped from about two hours to roughly 25 minutes.
-- **Pull request review time:** down by approximately 40%, mostly because the AI-generated description makes the changes easier to scan.
-- **AI-written code ratio:** I try to keep AI-generated lines under 30 percent of any new feature. The core business logic, state transitions, and security checks are always written by me.
+I do not chase every new release. My setup has stayed stable because the underlying pattern—generate, review, edit, test—works regardless of which model is behind the interface.
 
 ## The honest limitation
 
-AI confidently invents things
+AI writes plausible code faster than I can verify it. I estimate that I spend roughly twenty percent of the time I save reviewing and correcting AI suggestions. The worst cases are subtle: a deprecated method name, a nonexistent library import, or an async function missing `await`. The code looks correct at a glance, but it fails in production under specific conditions. Because of that, I never merge AI-generated code without running the full test suite and reading the diff line by line.
+
+## What actually changes
+
+Shipping faster does not mean shipping more features without thinking. It means I spend less time on boilerplate and more time on decisions that actually matter: data modeling, error recovery, and user experience.
