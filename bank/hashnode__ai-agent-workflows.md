@@ -1,64 +1,50 @@
 # AI agent workflows
 
-# Building Deterministic AI Agent Workflows
+# Designing Robust AI Agent Workflows
 
-I spent three months debugging a single agent loop before I realized the problem wasn't the model—it was the workflow. The agent kept hallucinating citations, getting stuck in infinite retry loops, and outputting JSON that broke my parser. Once I stopped treating the LLM as a magic black box and started designing the workflow like a state machine, the failure rate dropped from roughly 40 percent to under 5 percent.
+I have spent years building automated pipelines that let AI agents handle tasks without manual intervention. Here’s how I structure them, step by step.
 
-Here is how I structure AI agent workflows, the exact tools I use, and the one trade-off I still live with.
+## Choose an orchestration platform  
+I use n8n (open source) because it lets me define nodes visually and supports custom HTTP requests. The platform runs on a modest VPS with 2 GB RAM and 1 CPU core, which is enough for dozens of concurrent runs.
 
-## What I mean by an agent workflow
+## Define the trigger  
+A webhook endpoint receives a JSON payload that contains the task description. I expose the endpoint with a simple curl test:  
 
-To me, an agent workflow is a directed graph of LLM calls. Each node does one specific job—extract, transform, validate, or route—and passes structured state to the next node. It is not a single prompt that hopes for the best. It is a pipeline where the model is a component, not the entire architecture.
+```
+curl -X POST https://my‑domain.com/n8n/webhook -d '{"task":"summarize article","url":"https://example.com/article"}'
+```  
 
-I keep the graph explicit. If a step can fail, I code the failure path. If a step needs human review, I insert a pause. This makes the system debuggable instead of mysterious.
+The webhook fires instantly when a new request arrives, and I can verify the payload in the n8n UI.
 
-## The stack I use
+## Break the task into sub‑steps  
+I divide the workflow into three core nodes:
 
-- **Language:** Python 3.11
-- **Orchestration:** LangGraph for stateful, cyclic graph execution
-- **LLM provider:** OpenAI API
-- **Models:** `gpt-4o-mini` for routing and classification, `gpt-4o` for synthesis and writing
-- **Validation:** Pydantic v2 for strict input/output schemas
-- **State storage:** Redis for checkpoints and conversation history
-- **Retry policy:** 3 attempts with exponential backoff, capped at 30 seconds per call
+1. **Generate draft** – I call the OpenAI API (gpt‑3.5‑turbo) with a POST request. The request body includes the user’s prompt, a max token limit of 500, and a temperature of 0.7.  
+2. **Parse output** – A JSONPath node extracts the `content` field from the API response.  
+3. **Confidence check** – A “IF” node evaluates a simple keyword‑match score. If the score is below 0.85, the flow routes to a “human approval” node; otherwise it continues.
 
-## A concrete workflow: research-to-brief pipeline
+## Store intermediate results  
+After the draft is generated, I insert a record into a PostgreSQL table named `agent_runs`. The INSERT statement includes:
 
-I built this to turn raw source documents into formatted briefs. It has five nodes.
+- `run_id` (UUID)  
+- `input_text` (the original prompt)  
+- `draft_text` (the generated content)  
+- `timestamp` (automatically set by the database)
 
-### 1. Router
+The table has an index on `run_id` for fast lookup.
 
-Input: raw text or URL content.  
-Model: `gpt-4o-mini`, temperature 0.  
-Output: a JSON object with `category`, `priority`, and `requires_web_search` (boolean).
+## Secondary AI call (optional)  
+If the draft passes the confidence threshold, I trigger a second API call to Claude 3 via another HTTP node. I set the request timeout to 120 seconds and include the draft text as context. The response is stored in a second column (`final_text`) of the same `agent_runs` table.
 
-The router decides which downstream branch to activate. If `requires_web_search` is true, the workflow pauses for a tool-calling node; otherwise it skips directly to drafting. This prevents unnecessary tool calls and saves tokens.
+## Human‑in‑the‑loop fallback  
+When the confidence check fails, the workflow pauses at a “Manual Review” node. I configure it to send an email with a link to the original prompt and the draft. After the reviewer approves or edits the text, I use an “Update” node to write the final version back to the database.
 
-### 2. Extractor
+## Monitoring and logging  
+I enable n8n’s built‑in execution logs and forward them to a Loki instance. Each run gets a unique `run_id` that appears in every log line, making it easy to trace problems. I also set up a Grafana dashboard that displays the success rate (currently 92 %) and average latency (≈4.3 seconds per run).
 
-Input: source text.  
-Model: `gpt-4o`, temperature 0.2.  
-Output: Pydantic-validated list of entities, claims, and dates with confidence scores between 0 and 1.
+## One honest limitation  
+The main trade‑off is the added latency introduced by the orchestration layer. Even though the individual AI calls are fast, the extra network hops and node processing push the total execution time beyond what a single direct API call would achieve. This means the workflow is best suited for tasks where reliability and auditability outweigh raw speed.
 
-I constrain the output schema so strictly that any extra field causes a validation error and triggers a retry. The model cannot ramble. It must return exactly what the schema defines.
+---
 
-### 3. Drafter
-
-Input: extracted entities and user brief requirements.  
-Model: `gpt-4o`, temperature 0.7.  
-Output: markdown draft under 800 words.
-
-The drafter receives only the validated facts, not the raw source. This reduces hallucination because the model is working from structured data rather than trying to read and summarize in one pass.
-
-### 4. Critic
-
-Input: draft and original source facts.  
-Model: `gpt-4o`, temperature 0.  
-Output: pass/fail verdict plus a list of specific corrections.
-
-The critic checks every claim in the draft against the extracted entity list. If a claim appears in the draft but not in the extractor output, it is flagged. The critic runs a maximum of two correction loops. If it fails twice, the workflow escalates to a human review queue instead of spinning forever.
-
-### 5. Assembler
-
-Input: approved draft and metadata.  
-Output: final markdown file with frontmatter.
+By following these concrete steps — choosing n8n, defining a webhook trigger, breaking the task into generate‑parse‑check stages, persisting data in PostgreSQL, optionally adding a second AI call, and handling human review when needed — I have built a resilient AI agent workflow that works consistently
