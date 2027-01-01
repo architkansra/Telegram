@@ -1,72 +1,45 @@
 # AI agents tee design
 
-# AI Agent Tee Design: My Step-by-Step Workflow for Print-on-Demand Pins
+# How I Use AI Agents to Design T-Shirts for Pinterest-Driven Print-on-Demand
 
-I start every tee design with a prompt, not a sketch. When I build pins for AI agent apparel, I treat the graphic like a product listing rather than artwork. That shift is what separates a design that gets repins from one that gets scrolled past.
+I run a print-on-demand t-shirt shop where most of my traffic comes from Pinterest. For a long time, I designed every shirt myself in Photoshop. It worked, but I could only finish three or four designs a week. Now I use a chain of AI agents to handle concepting, image generation, and Pinterest formatting. I still make the final creative calls, but I produce ten to fifteen shirt designs in the time it used to take me to finish one.
 
-Here is the exact process I use, with the tools, numbers, and trade-offs I have learned along the way.
+Here is the exact workflow I use, with the tools and numbers I rely on.
 
-## 1. Choose one agent persona per design
+## What I mean by "AI agents"
 
-I do not mix concepts. A single pin performs better when it speaks to one specific role. Examples I have used include:
+I do not use a single magic button. I use a small chain of automated steps. One agent takes a niche keyword and writes five to ten image prompts. Another sends those prompts to an image generator. A third resizes the winning images into Pinterest pin dimensions and adds my shop watermark. I review everything before anything goes live.
 
-- Autonomous inventory agent
-- Smart contract auditor
-- Fleet dispatch bot
-- Personal finance agent
+## The tools in my stack
 
-I write the persona down before opening any design tool. If I cannot describe the agent in one sentence, the design stays in drafts.
+- **Ideogram or Midjourney** for generating the actual t-shirt artwork. Ideogram handles text inside designs better; Midjourney is stronger for illustrative styles.
+- **Vectorizer.ai** or Adobe Illustrator Image Trace to convert raster outputs into clean vector files.
+- **Canva** for assembling Pinterest pins and product mockups.
+- **Printful** (or Printify) for fulfillment and shipping.
+- **Zapier** or **Make** to move new product listings from my store to a Pinterest board automatically.
 
-## 2. Generate the graphic with an image model
+## Step 1: Pick an evergreen niche
 
-I use a text-to-image model that handles typography well, such as Ideogram or Midjourney, depending on whether the design needs words.
+I start with Pinterest search, not a trend report. I type a broad term like "camping t-shirt" or "minimalist coffee shirt" and look at the autocomplete suggestions and the pins with the highest save counts. I look for niches that do not depend on a holiday or a news cycle—things like hiking, gardening, vintage typography, or dog breeds. I keep a running list of 20 to 30 niche keywords in a spreadsheet.
 
-My standard prompt structure looks like this:
+## Step 2: Generate design prompts with an agent
 
-> Minimalist vector graphic of a cybersecurity AI agent, shield icon with circuit traces, flat design, two colors max, white background, no shading, no photorealism, 2D logo style --ar 1:1 --no text, letters, watermark
+I feed a niche keyword into a simple prompt-writing agent. It outputs variations like:
 
-Key settings I lock in:
+- "minimalist line drawing of a pine tree, single color, white background, t-shirt design, vector style"
+- "distressed typography with the words 'Trail Ready', vintage aesthetic, white background, apparel graphic"
+- "cute cartoon corgi wearing a backpack, flat design, isolated on white, t-shirt print"
 
-- Canvas: 4500 x 5400 pixels
-- Resolution: 300 DPI
-- File type: PNG with transparent background
-- Color count: two to three colors maximum
+I generate 20 to 30 prompts per niche and paste them into the image generator in batches.
 
-Keeping the palette small matters because print-on-demand providers charge more for complex color separations on dark garments.
+## Step 3: Create and refine the artwork
 
-## 3. Clean up the output
+I run the prompts and usually get 20 to 40 images per batch. I keep the top three to five that have clean lines, plenty of empty space around the edges, and no messy text unless I plan to fix it myself.
 
-AI models still misspell words and add extra fingers to robot hands. I run every generation through a background remover first—usually remove.bg or the built-in tool in my design editor—then I zoom in to 400 percent and fix artifacts manually.
+I upscale the selected images to at least 4500 by 5400 pixels at 300 DPI, which is the standard my print provider accepts. Then I run them through a vectorizer so the design stays crisp at any print size. If the design needs text, I add it in Canva using a licensed font, because AI-generated text is often misspelled.
 
-I spend about 20 to 30 minutes per design cleaning edges and checking for stray pixels. That manual step is the honest trade-off: the generation is fast, but the file is not ready for production until I have reviewed it closely.
+## Step 4: Build the Pinterest pin
 
-## 4. Place it on a mockup
+Pinterest is a visual search engine, so the pin matters as much as the shirt. I create a vertical pin at 1000 by 1500 pixels. The top two-thirds show the t-shirt mockup on a model or flat lay. The bottom third has a short text overlay like "Minimalist Hiking Tee" and my shop name.
 
-I use Canva or Placeit to drop the transparent PNG onto a tee mockup. My go-to setup:
-
-- Garment: unisex heather charcoal or black cotton tee
-- Placement: front chest, centered
-- Graphic width: 3 inches
-- Distance below collar: 3 inches
-
-I export the mockup at 1000 x 1500 pixels, which is the 2:3 vertical ratio Pinterest prefers for standard pins.
-
-## 5. Build the pin image
-
-Inside Canva, I layer the mockup on the left two-thirds of the canvas and add text on the right third.
-
-Text rules I follow:
-
-- Headline: three words or fewer
-- Font: bold sans-serif, all caps
-- Size: large enough to read on a phone screen
-- Contrast: white text over a semi-transparent black bar if the mockup background is busy
-
-I save the final pin as a PNG and upload it to a board named something specific like "Agent Tee Drops" or "AI Workwear." The board name helps Pinterest categorize the pin, and I write a description that includes the agent role and the phrase "print on demand tee."
-
-## 6. List and price the product
-
-I connect the design to a print-on-demand provider such as Printful or Printify. My pricing formula:
-
-- Base cost: $11.50 to $13.00 depending on garment and print area
-- Retail price: $24.9
+I save the pin directly to
