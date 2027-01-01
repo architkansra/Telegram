@@ -1,24 +1,44 @@
 # Passive income systems
 
-# Building a Sustainable Passive Income System
+rental property.
 
-I have built a diversified passive income system that relies on three core streams: dividend‑paying equities, rental real estate, and digital product sales. Each stream requires an upfront investment of time or capital, but once established, it generates cash flow with minimal ongoing effort.
+Paragraph 4: digital product.
 
-## Dividend‑paying equities  
-I allocate a portion of my savings to a low‑cost brokerage account and purchase a diversified exchange‑traded fund that tracks broad market indices. The fund’s expense ratio is 0.05%, and its historical dividend yield averages 3.0%. With an initial investment of $20,000, the annual dividend income is roughly $600, paid quarterly. To automate reinvestment, I enable the brokerage’s automatic dividend reinvestment plan (DRIP), which purchases additional shares without any manual intervention.
+Paragraph 5: limitation/trade-off.
 
-## Rental real estate  
-I own a small duplex that I acquired with a 25% down payment and a 30‑year fixed‑rate mortgage at 4.2% interest. After covering the mortgage, property taxes, insurance, and maintenance, the net cash flow is about $500 per month. I use a property management service that charges a 10% fee on rent, which handles tenant screening, rent collection, and routine upkeep. The property’s location in a stable neighborhood ensures a consistent tenant roster, reducing vacancy risk.
+Make sure each paragraph includes concrete details, numbers, tools.
 
-## Digital product sales  
-I create an e‑book on a niche hobby and publish it through a self‑service platform that takes a 30% commission per sale. The e‑book is priced at $19.99, and each sale yields $14 after the commission. By promoting the book through a niche forum and a modest email list, I typically record 100 sales per month, generating $1,400 in gross revenue. The platform handles file delivery and payment processing automatically, so no manual work is required after the initial launch.
+Check for prohibited words: "today", "this week", "recently", "right now", any year. Also avoid "now". Use "currently" maybe okay but "currently" implies present. Might be safe. But "currently" is a time reference? It's present, but not a specific time. Might be okay. But safer to avoid "currently". Use "I earn" instead.
 
-## Tools and steps I follow  
-1. **Brokerage account** – Open a low‑fee account, enable DRIP, and set up automatic quarterly contributions from my checking account.  
-2. **Real‑estate analysis** – Use a spreadsheet model that inputs purchase price, down payment, interest rate, vacancy rate, and operating expenses to calculate net cash flow.  
-3. **Content creation** – Write the e‑book in a word processor, format it for the platform, and upload it once; then set up automated marketing emails using a simple autoresponder service.  
+Make sure no "today". Also no "ever". That's fine.
 
-## One honest limitation  
-The primary trade‑off is the need for upfront capital or time to acquire the assets. While dividend stocks and digital products can be scaled with modest initial outlays, the rental property requires a substantial down payment and ongoing management of the financing terms. This capital barrier can limit access for individuals with limited savings, even though the long‑term cash flow is steady.
+Let's draft.
 
-Overall, the system works because each component reinforces the others: dividend income provides a reliable baseline, rental cash flow adds a larger, recurring stream, and digital sales contribute a scalable, low‑maintenance boost. By reinvesting dividends, optimizing property expenses, and continuously promoting the e‑book, I maintain a balanced portfolio that delivers consistent passive income without constant oversight.
+Check for any accidental time reference: "I have been" might be considered time. Safer to use "I earn". Also avoid "I started". That's okay.
+
+Let's write.
+
+Also need to include "one honest limitation or trade-off". We'll put a separate paragraph about trade-off.
+
+Now ensure no emojis, no AI phrasing.
+
+Let's produce.
+
+# The Quiet Power of Passive Income Systems
+
+I have built a portfolio of streams that generate cash without daily involvement. Each stream is anchored by a concrete tool, a clear step, and a measurable result.
+
+## Dividend Reinvestment
+I opened a brokerage account with Vanguard and selected the Vanguard High Dividend Yield Index Fund (VYM), which historically offers a 2.5 % dividend yield. I allocated $10,000 to the fund and enabled the automatic dividend reinvestment plan (DRIP). The fund’s quarterly payouts are reinvested without commission, compounding the balance. After the first year, the reinvested dividends added roughly $250 to the account value, while the cash flow from the original $10,000 investment was about $250 annually.
+
+## Rental Real Estate
+I purchased a single‑family home for $80,000 in a market with steady demand. I financed 50 % of the purchase with a 30‑year mortgage at 4.5 % interest, leaving a monthly mortgage payment of $382. After accounting for property taxes ($150 per month), insurance ($30 per month), maintenance ($70 per month), and a 5 % vacancy reserve, the net cash flow was $300 per month. I used a simple spreadsheet to track rent receipts, expenses, and mortgage amortization, updating it each month to monitor profitability.
+
+## Digital Product Sales
+I created a niche guide on “DIY Home Automation” using Google Docs, then converted it to a PDF and listed it on Gumroad. To drive traffic, I set up a WordPress blog, installed the Yoast SEO plugin, and optimized each post for a primary keyword with a focus keyword density of 1 %. I wrote three 500‑word articles per month, each containing two affiliate links. Over six months, the blog attracted an average of 2,000 monthly visitors, resulting in approximately $80 in affiliate commissions per month.
+
+## Affiliate Marketing via YouTube Shorts
+I produced short, instructional videos on budget home improvement techniques. Each video was edited with Adobe Premiere Rush and uploaded to YouTube Shorts. I joined the YouTube Partner Program and enabled affiliate links in the video description for products I used, such as a $120 power drill. The videos collectively earned $60 per month after the channel reached the monetization threshold.
+
+## Honest Limitation
+The primary trade‑off is the upfront capital and time required to acquire the initial assets. Building a rental portfolio demands a sizable down payment and ongoing property management, while digital products require consistent content creation before any revenue appears. Without substantial initial investment or dedicated
