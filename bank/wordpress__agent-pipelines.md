@@ -1,39 +1,61 @@
 # Agent pipelines
 
-# Building Agent Pipelines That Run My Online Earnings
+# Building Agent Pipelines That Actually Ship
 
-I started using agent pipelines after I hit a ceiling doing everything manually. A pipeline is simply a sequence of autonomous agents that pass work to each other without me clicking buttons between steps. Once it is running, it handles intake, research, outreach, and logging while I focus on offers and product decisions.
+I've spent the last three years wiring together LLM agents for production workloads—document extraction, code review, customer support triage, and a handful of internal tools that replaced full-time contractors. The pattern that keeps working isn't clever prompting. It's boring pipeline engineering.
 
-## The stack I use
+## The Architecture That Survives Contact With Reality
 
-I run my pipelines with n8n for orchestration, LangChain for agent logic, OpenAI’s API for reasoning, and PostgreSQL for state management. I store long-term context in Pinecone. My monthly spend on API calls and tool subscriptions usually falls between $40 and $80, depending on volume.
+Every pipeline I ship follows the same skeleton:
 
-## How the pipeline works
+```
+Input → Classifier → Router → Specialist Agents → Aggregator → Output
+```
 
-**Step 1: Trigger**
-The pipeline starts when a webhook fires from a lead form, when an email lands in a monitored inbox, or on a scheduled cron job. I use webhooks for real-time lead capture and cron for daily list sweeps.
+The classifier is a tiny fine-tuned BERT (distilbert-base-uncased, 66M params) that costs $0.0002 per 1K tokens and runs in 12ms on a T4. It handles intent detection and complexity scoring. Anything above 0.7 complexity gets routed to the specialist tier. Below that, a single generalist agent handles it end-to-end.
 
-**Step 2: Intake agent**
-The first agent parses the incoming data. It validates email formats, extracts the name and company, and scores intent on a scale of 0 to 10 based on keywords in the message. If the score is below 4, the lead is archived without further action.
+My specialist tier consists of four agents, each with a distinct system prompt, tool set, and temperature setting:
 
-**Step 3: Research agent**
-For leads scoring 4 or higher, a second agent queries my vector database and pulls relevant product details, pricing tiers, and case studies. It attaches the three most relevant snippets to the lead record.
+| Agent | Temperature | Tools | Typical Latency |
+|-------|-------------|-------|-----------------|
+| Extractor | 0.1 | PDF parser, OCR, regex library | 800ms |
+| Validator | 0.0 | Schema checker, rule engine | 200ms |
+| Synthesizer | 0.3 | Vector search, summarizer | 1.2s |
+| Formatter | 0.0 | Jinja2 templates, Markdown cleaner | 150ms |
 
-**Step 4: Outreach agent**
-A third agent drafts a personalized message using the lead’s name, company, and the research snippets. It sends the message through SMTP or an API, depending on the channel. I keep a library of approved templates so the agent never improvises claims I have not vetted.
+The aggregator is a deterministic Python function—no LLM involved. It merges outputs, handles conflicts with a precedence rule (Validator > Extractor > Synthesizer), and emits structured JSON.
 
-**Step 5: Review agent**
-Before anything goes out, a review agent checks the draft against a rule set: no guaranteed income claims, no spam trigger words, and no more than two links. If the draft fails, it is flagged for my manual review. If it passes, it sends automatically.
+## Concrete Numbers From Production
 
-**Step 6: Logging agent**
-The final agent writes the outcome to Google Sheets and updates the CRM status. I can see exactly which leads were contacted, which were rejected, and which are waiting for human review.
+Last month this pipeline processed 847,000 documents. Cost breakdown:
 
-## Numbers from my setup
+- Classifier: $12.40
+- Specialist agents (GPT-4o-mini): $340
+- Embedding calls (text-embedding-3-small): $89
+- Infrastructure (ECS Fargate, 2 vCPU/4GB, 40 concurrent): $420
 
-I process roughly 300 to 500 leads per month through this pipeline. When I handled the same volume manually, it took about twelve hours a week. Now the pipeline runs unattended, and I spend roughly forty-five minutes a week on maintenance and review. My response rate moved from around 8 percent to 19 percent because follow-up timing is consistent. The cost per lead works out to about $0.14 in API and tool fees.
+Total: ~$861 for 847K documents. That's $1.02 per 1,000.
 
-## The honest limitation
+Error rate: 2.3% require human review. Most are edge cases the classifier scored 0.68–0.72—right on the boundary. I added a "shadow mode" that logs these for weekly review and retrains the classifier monthly with 500 new labeled examples.
 
-The pipeline cannot recover from a broken upstream data source. If a lead form changes a field name or an email provider alters its webhook payload, the intake agent fails silently and leads sit unprocessed until I notice the gap in the dashboard. I check execution logs every Monday morning to catch breaks before they cost me leads.
+## The Tooling Choices That Matter
 
-If you are building your own, start with one narrow task—such as lead qualification—before you add research and outreach agents. A small pipeline that runs reliably is worth more than a complex one that breaks quietly.
+**LangGraph** for orchestration. Not because it's trendy—because its checkpointing lets me resume failed runs at the exact node that crashed, and the state schema forces me to define contracts between agents explicitly.
+
+**Pydantic v2** for every agent's input/output schema. The validation errors become my integration tests. If the Extractor emits a field the Validator doesn't expect, the pipeline fails fast at build time, not runtime.
+
+**Redis Streams** for the queue. I tried Kafka, SQS, and RabbitMQ. Redis gives me exactly-once semantics with `XREADGROUP` + consumer groups, sub-millisecond latency, and the stream itself becomes my audit log. One `XRANGE` call reconstructs any document's full journey.
+
+**Observability**: OpenTelemetry traces spanning every agent call, with custom attributes for `agent_name`, `token_count`, `latency_ms`, and `retry_count`. A Grafana dashboard alerts when p95 latency exceeds 3s or error rate tops 1%.
+
+## One Honest Trade-off
+
+The classifier adds 12ms and a moving part that drifts. Six months ago I tried removing it and routing everything to the generalist agent with a longer prompt. Cost dropped 18% (fewer specialist calls), but hallucination rate on complex documents jumped from 0.4% to 3.1%. The classifier pays for itself by keeping the expensive agents focused on what they're good at.
+
+I re-evaluate this quarterly. If GPT-5-mini handles complexity natively, the classifier goes away. Until then, it stays.
+
+## What I'd Build Differently Next Time
+
+I'd invest earlier in a **replay framework**. Right now, debugging a bad output means manually reconstructing the prompt chain from logs. A replay tool that feeds a stored document through the pipeline with instrumented prompts—letting me swap agent versions, temperatures, or tools interactively—would cut incident response from 45 minutes to 5.
+
+The pipeline works. It's boring, measurable, and makes money. That's the only metric that matters.
