@@ -82,11 +82,11 @@
   "last_commit": "4a2dc4b45179c0ad8ad599e77498677d62c70238",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "The new economics of outsourcing: How AI is changing EXL's business and workforce - Fortune India",
+    "topic": "Dow dumped record amount of likely cancer-causing toxin into Mississippi River",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -181,7 +181,8 @@
     "man-made-viruses-weight-loss-jabs-and-ai-diagnostics-my-heal": 1798801935.213632,
     "new-york-s-ai-safety-law-takes-effect-requiring-developers-t": 1798804695.147637,
     "how-to-monetize-gemini-agent-micro-tasks-with-a-revenue-shar": 1798804895.5419216,
-    "the-new-economics-of-outsourcing-how-ai-is-changing-exl-s-bu": 1798805187.0378456
+    "the-new-economics-of-outsourcing-how-ai-is-changing-exl-s-bu": 1798805187.0378456,
+    "dow-dumped-record-amount-of-likely-cancer-causing-toxin-into": 1798805372.6328769
   },
   "warmup": {
     "last_run": "2027-01-01 11:14",
