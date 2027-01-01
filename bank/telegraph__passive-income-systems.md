@@ -1,32 +1,31 @@
 # Passive income systems
 
-# Building Passive Income Systems That Actually Run Without You
+# How I Built Three Passive Income Systems That Run Without Me
 
-I spent three years building income streams that were supposed to make money while I slept. The first two failed because I treated "passive" as "no work." The third worked because I built a system instead of a product.
+I spent eighteen months building automated income streams before the first one covered my monthly rent. The systems I use now are not complicated, but they required specific setup work upfront. Here is how I structured them, what tools I use, and what the numbers actually look like.
 
-Here is how I actually set it up, with the numbers and tools I use.
+## System 1: Digital Templates Sold Through an Automated Storefront
 
-## The systems I run
+I sell spreadsheet templates and checklist packs for freelancers. Each product costs $27. I host them on Gumroad and deliver them automatically after purchase. I drive traffic with a simple landing page and a lead magnet—a free budgeting template—that captures email addresses into ConvertKit.
 
-**Digital products on Gumroad**
+The math works like this: for every 1,000 visitors to the landing page, about 60 people join the email list (a 6% opt-in rate). Of those subscribers, roughly 2% buy a template within the first 30 days. That means 1,000 visitors generate about $324 in revenue. I do not touch the delivery process. Gumroad handles payment, file delivery, and tax collection.
 
-I created one spreadsheet template for freelancers and listed it on Gumroad. I spent about 40 hours building it and writing the sales page. It connects to ConvertKit for email delivery. For the first six months it made almost nothing. Now it brings in roughly $800 to $1,100 per month with about two hours of maintenance per month, mostly answering customer emails and updating the file once a year.
+## System 2: A Niche Content Site With Ads and Affiliate Links
 
-**Dividend index funds**
+I run a content site about home coffee equipment. I publish informational articles and product comparisons, then monetize with display ads and affiliate links to retailers. I write the articles once, optimize them for search, and let them earn over time.
 
-I put a lump sum into a low-cost total stock market index fund through Vanguard. Depending on the yield, a $50,000 position typically generates somewhere between $1,200 and $1,500 per year in dividends, paid quarterly. The work is zero after the initial purchase, but the capital requirement is real.
+For this site, I use WordPress for publishing, Ahrefs for keyword research, and an ad network that pays based on impressions. My average revenue per thousand visitors sits between $15 and $25. When an article ranks on the first page for a term like "best pour-over kettle," it can bring in a few hundred visitors per month with no additional work from me. Affiliate commissions add another 3% to 7% on qualifying sales.
 
-**Niche affiliate site**
+## System 3: An Evergreen Email Funnel for a Third-Party Course
 
-I built a WordPress site reviewing a specific type of home office equipment. I wrote 30 articles over four months, joined Amazon Associates and one direct affiliate program, and used Ahrefs for keyword research. It took eight months to reach $200 per month. It now earns roughly $400 per month, and I spend about two hours per month checking for broken links and updating prices.
+I promote a $97 online course about freelance writing through a five-email automated sequence. When someone joins my list through a free writing checklist, they receive one email per day for five days. The sequence explains the problem, shares a case study, handles common objections, and makes a direct offer. I built this sequence in ConvertKit, and it runs automatically.
 
-## The steps I follow
+My conversion rate on this funnel is about 4%. For every 100 new subscribers, four people buy the course, generating $388. I earn a 30% affiliate commission, so those 100 subscribers are worth roughly $116 to me before I send a single broadcast email.
 
-1. **Pick one distribution channel you already understand.** Do not start a YouTube channel, a blog, and a newsletter at the same time. Choose the one where you already know how to get attention.
-2. **Build one asset, not ten.** One digital product, one rental property, or one portfolio of funds. Stacking systems before the first one works is how most people burn out.
-3. **Automate delivery and payment.** Use Stripe or Gumroad for payments, ConvertKit or MailerLite for email, and WordPress or Shopify for the storefront. The customer should be able to buy and receive the product without you being awake.
-4. **Measure for 90 days before adding a second system.** If the first system does not produce revenue after three months of consistent effort, fix it or kill it. Do not layer complexity on top of failure.
+## The Honest Limitation
 
-## The honest limitation
+None of these systems are truly passive at the start. Building the templates, writing the articles, and setting up the email sequences took hundreds of hours before I saw meaningful income. They also require maintenance: links break, ad networks change their requirements, and digital products need occasional updates. If you stop maintaining them, revenue declines. The automation removes daily labor, but it does not remove ownership responsibility.
 
-Passive income is not passive at the start. The trade-off is that you must invest significant upfront time or capital before the system pays for itself, and every system decays without occasional maintenance. Links break, products become outdated, and ad platforms change their rules. You buy freedom later by working harder now.
+## How to Start Without Overcomplicating It
+
+Pick one system. Build a single digital product or write five search-optimized articles. Connect it to an email list so you own the audience. Measure the conversion rate, then reinvest the first earnings into traffic or better tools. Add a second system only after the first one runs without your daily attention.
