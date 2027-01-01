@@ -1,109 +1,46 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: How I Built a Sustainable Side Hustle
+# Freelancing with AI Agents: How I Ship Client Work Without Hiring a Team
 
-I’ve spent the last few years juggling a full‑time job, family obligations, and a growing portfolio of freelance gigs. The turning point came when I started experimenting with AI agents—software that can write code, draft copy, and even handle client communication automatically. In this article, I’ll walk you through the exact workflow I use, the tools that keep me productive, and one honest limitation that every freelancer should know.
+I used to turn down data cleanup projects because they paid too little for the hours they required. A client would send me a spreadsheet of 800 vendor contacts with missing phone numbers, wrong time zones, and duplicate names. Manually fixing it would take two days. I couldn’t charge enough to make it worth my time, so I passed.
 
----
+Now I run those same files through an agent workflow I built myself. I deliver the cleaned list in under an hour, charge a flat project fee, and keep the margin.
 
-## 1. Defining the Niche
+Here is how I do it, what I charge, and where it breaks down.
 
-**Why it matters**  
-Clients love specialists. AI can help you deliver faster, but it can’t replace a deep understanding of a particular domain.
+## What I mean by “agent”
 
-**My approach**  
-- Pick a niche that you’re already comfortable with (e.g., e‑commerce copy, WordPress development, data‑visualization).  
-- Create a list of 10–15 common client requests in that niche.  
-- Rank them by how much time they usually take and how much you can charge (e.g., a product description rewrite vs. a full‑stack web app).  
+An agent is not just a chatbot. It is a language model wrapped in a loop that can call tools, check its own output, and retry when something fails. I use Python to glue everything together. My typical stack looks like this:
 
-*Tip:* Use a spreadsheet to track time vs. revenue for each task. It will help you spot which gigs are truly profitable.
+- **Language model API:** Anthropic or OpenAI, depending on which model handles the client’s task better.
+- **Orchestration:** LangChain or CrewAI. I pick whichever fits the task; for linear workflows I write my own loop instead of importing a framework.
+- **Vector database:** pgvector or Chroma, used when the agent needs to reference a client’s style guide, past invoices, or product catalog.
+- **Deployment:** Railway or DigitalOcean App Platform. I run the agent as a background worker, not a website.
+- **Authentication:** OAuth or API keys stored in environment variables, never committed to git.
 
----
+I do not sell clients on “AI.” I sell them on a deliverable: a cleaned CRM, a categorized lead list, or a set of product descriptions. The agent is invisible infrastructure.
 
-## 2. Setting Up the AI Toolkit
+## A real project: enriching 1,200 product rows
 
-| Tool | Purpose | How I Use It |
-|------|---------|--------------|
-| **ChatGPT (or GPT‑4)** | Drafting, brainstorming, code snippets | Prompt templates for proposals, emails, and code scaffolding. |
-| **GitHub Copilot** | Writing and debugging code | Autocomplete and suggestions while building web projects. |
-| **Midjourney / Stable Diffusion** | Generating images, mockups | Quick visual assets for UI or marketing materials. |
-| **Zapier / Make** | Automating workflows | Connect your email, CRM, and invoicing tools. |
-| **Notion** | Knowledge base | Store prompts, client briefs, and versioned templates. |
-| **Figma** | UI/UX prototyping | AI‑assisted design suggestions via plugins. |
+A skincare brand hired me to fix their product feed. Each row had a name, a raw ingredient list, and a category, but the descriptions were missing, the categories were inconsistent, and the ingredient lists needed to be checked against a banned-substances document.
 
-*Why this stack?* Each tool has a clear, well‑documented API or integration that lets me automate repetitive tasks without writing a single line of custom code.
+If I had done this manually, it would have taken about 30 hours. I quoted $2,400 for the project, which was below my normal day rate but still profitable because of the automation.
 
----
+Here is the agent flow I built:
 
-## 3. Creating a Repeatable Process
+1. **Ingest.** I uploaded the CSV and the brand’s banned-ingredients PDF to a local folder.
+2. **Parse.** The agent read each row, extracted the ingredient list, and compared every item against the banned list using semantic matching, not just exact string matching.
+3. **Classify.** It assigned each product to one of the brand’s five official categories based on the product name and ingredients.
+4. **Write.** It generated a 40–60 word description following the brand’s voice guide, which I had loaded into the vector database.
+5. **Validate.** A second pass flagged any row where the confidence score was below 0.85 or where a banned ingredient was detected.
+6. **Export.** It wrote a new CSV with the cleaned data and a separate flagged-rows report.
 
-### Step 1: Intake & Proposal  
-1. **Client brief** → fill out a Notion form.  
-2. **AI‑generated proposal** → copy a pre‑built template, replace placeholders, and send via Gmail.
+The agent processed all 1,200 rows in about 18 minutes. I reviewed the flagged report—roughly 60 rows—and manually corrected 12 of them. Total hands-on time: four hours to build and test, one hour to review. I delivered in two days and charged the flat $2,400.
 
-### Step 2: Research & Planning  
-1. **Data gathering** → Zapier pulls relevant industry stats from Google Sheets.  
-2. **Outline creation** → ChatGPT drafts a structured outline (introduction, 5 key points, CTA).  
+## Pricing and positioning
 
-### Step 3: Production  
-| Task | AI Tool | Action |
-|------|---------|--------|
-| Writing copy | ChatGPT | Prompt: “Rewrite this paragraph with a friendly tone for a 30‑year‑old audience.” |
-| Coding | Copilot | Write boilerplate, then let Copilot auto‑complete functions. |
-| Images | Midjourney | Prompt: “Generate a minimalist banner for a SaaS landing page.” |
+I price by outcome, not by hour. If a task saves a client 40 hours of manual work, I charge a portion of that value, not my hourly rate multiplied by the four hours I actually spent.
 
-### Step 4: Review & Refine  
-- **Human edit** → I read the output, fix any factual errors, and ensure brand consistency.  
-- **Client feedback loop** → Use a shared Notion page where the client can comment directly.
+My typical project range is:
 
-### Step 5: Delivery & Follow‑up  
-- Upload final assets to a cloud folder (Dropbox/Google Drive).  
-- Send a thank‑you email with a brief survey (Zapier → Google Forms).  
-- Invoice via QuickBooks or FreshBooks.
-
----
-
-## 4. Time Management Hacks
-
-| Habit | Benefit | Example |
-|-------|---------|---------|
-| **Batch prompts** | Reduces context switching | 30‑minute block for all copy drafts. |
-| **Template library** | Cuts down on repetitive writing | 15 copy templates stored in Notion. |
-| **Automation** | Frees up 20‑30% of your day | Zapier sends invoice reminders automatically. |
-
-I keep a “Daily Kanban” board in Trello. Each card represents a client task, and I move it from “To‑Do” → “In‑Progress” → “Review” → “Done” as the AI and I iterate.
-
----
-
-## 5. Pricing Strategy
-
-1. **Base rate**: $35/hour for most tasks.  
-2. **AI‑assisted tasks**: Add a 20% markup for speed (e.g., $42/hour).  
-3. **Package deals**: Bundle 3‑5 tasks for a flat $1,200 (great for retainer clients).  
-
-*Why markup matters*: Even though AI reduces the time you spend, the value you deliver (speed, quality, scalability) justifies a higher fee.
-
----
-
-## 6. Honest Limitation: Quality Control
-
-AI is powerful, but it can hallucinate facts or produce generic phrasing. I’ve learned that the most time‑consuming part of freelancing with AI is **verifying** the output. Here’s my routine:
-
-- **Cross‑check data**: Use a spreadsheet to pull verified statistics.  
-- **Human polish**: Allocate at least 30% of the final edit time to read through the AI’s work.  
-- **Client hand‑off**: Provide a brief “AI‑Generated” disclaimer in the proposal, so clients know what to expect.
-
-If you skip these steps, you risk delivering subpar work and damaging your reputation—something that no AI can fix.
-
----
-
-## 7. Final Thoughts
-
-Freelancing with AI agents isn’t a magic bullet, but it is a lever that multiplies your output without sacrificing quality. By:
-
-- Picking a niche,  
-- Building a reliable tech stack,  
-- Standardizing your workflow, and  
-- Maintaining rigorous quality checks,
-
-you can create a steady stream of gigs that feel like a second job rather than a side hustle. The key is to treat AI as a *partner*, not a replacement. That way, you stay in control of the narrative and the dollars.
+- **Simple enrichment or categorization:**
