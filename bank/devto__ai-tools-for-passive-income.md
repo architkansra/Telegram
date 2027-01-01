@@ -1,48 +1,49 @@
 # AI tools for passive income
 
-# How I Use AI Tools to Build Passive-Income Sites
+# Building a Hands-Off Content Pipeline with AI Tools
 
-I publish a network of niche sites that earn affiliate revenue, and I write almost none of the content by hand anymore. My setup uses a small set of AI tools glued together with scripts, and it runs on a schedule without me touching it daily. It is not fully hands-off forever, but the daily workload is close to zero once the pipeline is built.
+I run a small digital products business that earns between $400 and $900 a month with less than five hours of active work per week. The system is not fully autonomous, but it is close enough that I can step away for a week and still see sales come in. Here is the stack I use, the exact steps I follow, and the one trade-off I accept.
 
-## The stack I actually use
+## The Stack
 
-I run four tools in a loop:
+I use six tools, none of which require me to train a model or manage infrastructure.
 
-1. **Anthropic API** (via Python) for long-form article generation.
-2. **GitHub Actions** to trigger the pipeline on a timer.
-3. **Ghost** as the publishing platform, using its Admin API to create and schedule posts.
-4. **Gumroad** for the digital product that sits behind the affiliate content.
+- **Claude** for long-form writing and product documentation
+- **Copy.ai** for short-form sales copy and email subject lines
+- **Midjourney** for product cover images and social thumbnails
+- **ElevenLabs** for voiceovers when I turn written guides into audio products
+- **Gumroad** for payment processing and automatic file delivery
+- **Make.com** for connecting the content pipeline to email and distribution
 
-Total monthly fixed cost is under $30, mostly API usage and hosting. The rest is variable based on volume.
+Monthly subscription cost runs about $110 across these services. Gumroad takes a percentage of each sale, but I do not pay for hosting or customer support infrastructure.
 
-## The pipeline, step by step
+## The Product
 
-**Step 1: Keyword queue.**  
-I keep a spreadsheet of low-competition long-tail keywords in a specific vertical—usually something with clear buyer intent, like "best [tool] for [specific job]." Each row has a keyword, a target word count, and an affiliate product ID.
+I sell Notion templates and short PDF guides targeted at freelance developers. The niche is small, which means lower competition and higher intent from buyers.
 
-**Step 2: Outline generation.**  
-A Python script pulls the next keyword from the queue and asks the language model to produce a detailed outline: H2s, H3s, and the key comparison points to hit. I review the outline once before approving it. If it looks thin, I discard it and move to the next keyword.
+My process for a new product looks like this:
 
-**Step 3: Section drafting.**  
-Instead of asking for a 2,000-word article in one prompt—which usually turns generic—I generate each section separately. The script loops through the outline, sending one section prompt at a time with context from previous sections. This keeps the tone consistent and reduces repetition.
+1. **Research:** I search developer forums and GitHub issues for a recurring pain point. Example: "tracking client payments across multiple freelance platforms."
+2. **Drafting:** I prompt Claude to write a 12-page guide covering setup, templates, and common edge cases. I give it the exact structure I want, not a vague topic.
+3. **Visuals:** I generate three Midjourney variations for the cover image and select the cleanest one.
+4. **Audio version:** I feed the PDF text into ElevenLabs to produce a 25-minute audiobook. This becomes a second product tier at a higher price point.
+5. **Listing:** I upload the PDF, the Notion template duplicate link, and the MP3 to Gumroad. I write the sales page using Copy.ai for the headline and bullet points, then rewrite the first paragraph myself.
 
-**Step 4: Affiliate insertion.**  
-A post-processing script swaps placeholder tokens like `[AFF_LINK]` with my actual tracking URLs. It also adds a disclosure paragraph at the top of every post.
+## Distribution Automation
 
-**Step 5: Publish and schedule.**  
-The script pushes the finished markdown to Ghost through its Admin API. I set the publish date to a future slot so the site updates on a cadence even when I am not working.
+I do not manually post to social media. Instead, I built a Make.com scenario that triggers when I publish a new article on my personal blog.
 
-**Step 6: Product funnel.**  
-Inside the article, I link to a Gumroad product that solves the same problem more directly. The affiliate links capture passive clicks; the product captures higher-margin sales from readers who want a faster solution.
+- The scenario reads the blog RSS feed.
+- It summarizes the article using Claude.
+- It posts the summary with a link to my Gumroad product on X and LinkedIn.
+- It adds new Gumroad customers to a ConvertKit sequence.
 
-## What the numbers look like
+The email sequence is four messages over seven days. The first delivers the receipt and download link. The second asks a single question about how they are using the template. The third offers a 20% discount on the audio version. The fourth is a plain-text check-in. I wrote all four messages once; they run automatically.
 
-At my current volume, I publish roughly 40 articles per month across three sites. The API cost per finished article is about $0.12 to $0.20, depending on length. My time cost is about 30 minutes per week for queue management and spot-checking output.
+## Honest Limitation
 
-Affiliate commissions vary by niche, but I aim for at least one conversion per 1,000 page views. The digital product converts higher—usually between 1% and 3% of traffic that reaches the landing page—so even modest traffic supports the stack.
+The biggest trade-off is quality control. AI-generated drafts convert poorly if I publish them without editing. I spend roughly 30 minutes polishing every article and sales page the AI produces. If I skip that step, my landing page bounce rate climbs and refund requests increase. Passive income from AI tools still requires a human editing pass before anything goes live.
 
-I do not promise passive income from day one. The first twenty articles on a new site usually earn nothing. Revenue starts appearing after the content is indexed and has aged enough to rank, which means the first months are mostly setup with little return.
+## What I Would Do Again
 
-## The honest limitation
-
-AI-generated content can rank, but it rarely stands out without human editing. My biggest ongoing cost is not money; it is the time I spend rewriting introductions, fact-checking product claims, and adding original screenshots or comparison tables. If you publish completely unedited AI output, you risk thin-content penalties and low trust, which kills
+If I were starting from zero today, I would pick one narrow developer problem, build one AI-assisted product around it, and automate only the delivery and email follow-up. I would not try to automate content creation, design, and customer support all at once. The income is real, but it scales only after the first product is solid enough to sell without daily intervention.
