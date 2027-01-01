@@ -1,54 +1,48 @@
 # Creator economy
 
-# Building Sustainable Income in the Creator Economy
+# How I Run a One-Person Creator Business
 
-I have built a reliable income stream by treating content creation like a small business. Below is the exact framework I follow, with the tools, numbers, and steps that keep the flow steady.
+I sell a $49 Notion template for freelance writers. It brings in about $3,100 a month. I have two thousand newsletter subscribers and no employees. I do not run ads. I do not have a course with forty modules. I write one email a week and link to a sales page.
 
-## 1. Define a razor‑sharp niche  
-I focus on “budget travel hacks for solo backpackers.” This specificity lets me speak directly to a community that values the same problems I solve daily.
+Here is how the system works, and where it breaks.
 
-## 2. Choose the right platforms  
-I split my output between a video platform that shares ad revenue and a subscription service that collects recurring fees.  
-- **Video platform:** I upload 2‑minute tutorials that earn roughly $4 CPM.  
-- **Subscription service:** I offer a monthly newsletter that costs $5 per subscriber.
+## What I mean by creator economy
 
-## 3. Produce with a batch workflow  
-I batch‑produce content every Monday and Wednesday.  
-- **Batch size:** 4 videos per week, each filmed in a single 2‑hour session.  
-- **Equipment:** DSLR camera, Rode microphone, and a portable lighting kit.  
-- **Editing software:** DaVinci Resolve (free version) for cutting and color correction.
+To me, the creator economy is not a gold rush. It is a direct relationship between a person who makes something useful and a group of people willing to pay for it. The middle layer—publishers, ad networks, gatekeepers—gets thinner. The creator keeps most of the money and most of the risk.
 
-## 4. Optimize for discovery  
-- **Keyword research:** I use a free keyword tool to identify phrases with 5,000‑10,000 monthly searches.  
-- **Title formula:** “[Number] Budget Hacks for Solo Backpackers – [Benefit]”.  
-- **Thumbnail design:** High‑contrast text and a close‑up of the backpack to boost click‑through rates.
+My product is a digital template. It costs nothing to reproduce, but it took me three weekends to build and refine. I sell it through Gumroad. Payments process through Stripe. I capture email addresses with ConvertKit. That is the whole stack.
 
-## 5. Engage and convert  
-- **Community interaction:** I reply to every comment within 24 hours, asking follow‑up questions that drive discussion.  
-- **Call‑to‑action:** Each video ends with a prompt to join the newsletter via a link in the description.  
-- **Conversion rate:** Approximately 4 % of viewers subscribe, translating to 40 new paying members per 1,000 views.
+## The stack I actually use
 
-## 6. Track finances in a spreadsheet  
-I maintain a simple Google Sheet with the following columns:  
-- **Date** (but I avoid any calendar dates)  
-- **Views**  
-- **Ad revenue** (average $4 per 1,000 views)  
-- **Newsletter revenue** (average $5 per subscriber)  
-- **Total income**  
+- **Newsletter:** ConvertKit. Free plan up to one thousand subscribers, then $29 per month.
+- **Payments:** Gumroad. They take 10 percent of each sale and handle VAT.
+- **Product:** Notion template, duplicated for the buyer via a share link.
+- **Traffic:** One long-form post per week on LinkedIn and one email per week to the list. No paid promotion.
 
-Current snapshot:  
-- **Views per month:** 150,000  
-- **Ad revenue:** $600  
-- **Subscribers:** 1,200  
-- **Newsletter revenue:** $6,000  
-- **Total monthly income:** $6,600  
+I chose Gumroad because it collects sales tax automatically. If I used Stripe alone, I would spend hours calculating VAT for European buyers. The 10 percent fee is the price of not doing that math myself.
 
-## 7. Diversify income streams  
-Beyond ads and subscriptions, I sell a digital guide titled “Backpacker’s Budget Blueprint” for $15. Sales average 20 copies per month, adding $300 to the total.
+## My weekly workflow
 
-## 8. Honest limitation / trade‑off  
-The biggest trade‑off is platform dependency. If the video platform changes its algorithm or revenue share, my ad earnings can drop sharply, while the subscription service remains stable. I mitigate this risk by keeping the newsletter list independent of any single platform’s rules.
+**Monday:** Draft one email. Eight hundred to one thousand words. One specific problem, one example from my own freelance work, one link to the template sales page.
 
----
+**Wednesday:** Publish the same essay on LinkedIn. I do not repurpose it into a carousel, a short video, and a podcast. I paste the text and add a link to the newsletter signup.
 
-By following these concrete steps, using the listed tools, and monitoring the numbers closely, I have created a sustainable creator‑economy income that continues to work even when the broader market shifts. The model is replicable, measurable, and adaptable, making it a solid foundation for anyone looking to build a lasting online business.
+**Friday:** Check Gumroad analytics. I look at three numbers: unique visitors to the sales page, conversion rate, and refund rate. If conversion is below 2 percent, I rewrite the headline. If refunds exceed 5 percent, I look at whether the template description matches what buyers actually receive.
+
+**Sunday:** Off. No content, no checking stats.
+
+This schedule has stayed the same for two years. The only variable is the topic of the email.
+
+## Pricing and numbers
+
+I started at $19. Sales were steady but the revenue did not cover the time I spent answering support emails. I moved to $29, then $49. Conversion dropped slightly, but total revenue went up because each sale covered more of my time. At $49, I need about sixty-five sales per month to hit the $3,100 figure.
+
+My email list converts at roughly 3 percent when I mention the product. Cold traffic from LinkedIn converts closer to 0.8 percent. That gap is why I treat the newsletter as the asset and social media as the top of the funnel.
+
+## The honest limitation
+
+Everything depends on one inbox. If ConvertKit changes its pricing, if my emails land in spam, or if I stop writing for six weeks, revenue drops immediately. I do not own the social platforms where people find me, and I do not own the payment processor. I rent the relationship with my audience through a third-party tool, and that rent can go up or the terms can change without my permission.
+
+## What I would tell someone starting
+
+Pick one narrow problem. Do not teach "freelancing"; teach "how to write a freelance writing contract." Build the smallest useful version of a solution. Put it behind a simple payment link.
