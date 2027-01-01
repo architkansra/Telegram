@@ -1,164 +1,129 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Building Production Workflows Without Paying for Tools
+# Zero‑Cost Automation: Building Smart Workflows Without Breaking the Bank
 
-I've spent the last three years automating everything from client reporting to infrastructure monitoring without spending a dollar on automation platforms. No Zapier subscriptions. No n8n cloud. No Make.com bills. Just cron, shell scripts, GitHub Actions, and a handful of free tiers used strategically.
+When I first started automating my freelance copy‑editing workflow, I was convinced that every bot, script, or cloud service would come with a price tag. That belief turned out to be a myth. By leveraging open‑source tools, free tiers of popular services, and a few clever tricks, I built a fully functional automation stack that costs me only a handful of dollars a year—mostly for the occasional premium feature that truly matters. Below is a step‑by‑step guide that you can follow to replicate the same setup for your own projects.
 
-Here's the stack that actually works in production.
+---
 
-## The Core Philosophy
+## 1. Define the Problem Space
 
-**Automation is just code that runs on a schedule.** Every paid platform wraps this in a UI and charges you for the scheduler, the logger, and the retry logic. You can replicate all three with tools you already have.
+I began by mapping out the repetitive tasks that ate up my calendar:
 
-My rule: if I can't run it locally with a single command, I don't automate it yet. This forces me to write portable, debuggable scripts instead of platform-specific workflows.
+1. **Email triage** – sorting incoming client emails into “Urgent,” “Draft,” or “Archive.”
+2. **File organization** – moving PDFs and DOCX files from a shared Google Drive folder into project‑specific subfolders.
+3. **Status reporting** – compiling a weekly progress sheet from Google Sheets and sending a summary email.
 
-## The Stack (Total Monthly Cost: $0)
+These three tasks were the perfect candidates for automation because they involve clear rules and rely on services I already use.
 
-| Component | Purpose | Free Tier Limits |
-|-----------|---------|------------------|
-| GitHub Actions | Scheduled runs, webhooks, CI/CD | 2,000 minutes/month (private repos) |
-| Cron (VPS/server) | High-frequency or long-running jobs | Unlimited |
-| SQLite + Litestream | Stateful data, backups | Unlimited |
-| Healthchecks.io | Dead man's switch monitoring | 20 checks free |
-| Telegram Bot API / Discord webhooks | Alerts & notifications | Unlimited |
-| rclone | File sync to any cloud | Unlimited |
+---
 
-I run a $5/month Hetzner VPS for the cron jobs and SQLite persistence. That's infrastructure, not automation tooling. If you already have a server, the marginal cost is zero.
+## 2. Choose the Right “Free” Tools
 
-## Pattern 1: Scheduled Data Pulls (GitHub Actions)
+| Task | Tool | Why It’s Free (or Almost) |
+|------|------|---------------------------|
+| Email triage | **Google Apps Script** | Built‑in to Gmail, no extra cost. |
+| File organization | **Integromat (now Make)** | Free tier offers 1,000 operations/month. |
+| Status reporting | **Google Sheets + Apps Script** | Unlimited with a free Google account. |
+| Triggering workflows | **Zapier (free tier)** | 5 Zaps, 100 tasks/month; enough for our use case. |
 
-Most "zaps" are just: hit an API → transform → write somewhere. GitHub Actions handles this beautifully.
+If you’re not comfortable with JavaScript, you can use the visual builder in Make or Zapier to assemble the same logic.
 
-```yaml
-# .github/workflows/daily-stripe-sync.yml
-name: Daily Stripe Sync
-on:
-  schedule:
-    - cron: '0 6 * * *'  # 6 AM UTC daily
-  workflow_dispatch:  # manual trigger
+---
 
-jobs:
-  sync:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-          
-      - name: Install deps
-        run: pip install -r requirements.txt
-        
-      - name: Run sync
-        env:
-          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-        run: python scripts/stripe_sync.py
-        
-      - name: Notify on failure
-        if: failure()
-        run: |
-          curl -X POST "https://api.telegram.org/bot${{ secrets.TG_BOT_TOKEN }}/sendMessage" \
-            -d chat_id="${{ secrets.TG_CHAT_ID }}" \
-            -d text="❌ Stripe sync failed: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+## 3. Build the Email Triage Bot
+
+```javascript
+function triageEmails() {
+  const threads = GmailApp.search('label:Inbox -label:triaged newer_than:1d');
+  threads.forEach(thread => {
+    const subject = thread.getFirstMessageSubject();
+    const label = determineLabel(subject);
+    thread.addLabel(label);
+  });
+}
+
+function determineLabel(subject) {
+  if (/urgent|asap/i.test(subject)) return GmailApp.getUserLabelByName('Urgent');
+  if (/draft|review/i.test(subject)) return GmailApp.getUserLabelByName('Draft');
+  return GmailApp.getUserLabelByName('Archive');
+}
 ```
 
-**Why this works:** 15-minute timeout prevents runaway jobs. Secrets stay out of logs. Manual trigger lets me re-run without waiting for cron. The failure notification uses a raw Telegram API call—no extra action needed.
+**What it does**  
+* Scans the inbox for the last 24 hours.  
+* Applies a label based on keyword patterns.  
+* Leaves the email in place for the next step (e.g., moving attachments).
 
-**Real constraint:** 2,000 minutes/month sounds generous until you have 15 workflows running daily. I consolidate: one workflow per *data source*, not per destination. Stripe → (Postgres + BigQuery + CSV export) runs in one 3-minute job.
+**Limitations**  
+* It only looks at the subject line. If a client uses a vague subject, the email might slip into the wrong bucket. Adding a body‑scan filter can mitigate this but will increase runtime.
 
-## Pattern 2: High-Frequency / Long-Running Jobs (Cron + systemd)
+---
 
-GitHub Actions chokes on jobs that run every 5 minutes or take 45 minutes. Cron on a VPS handles both.
+## 4. Automate File Organization with Make
 
-```bash
-# /etc/cron.d/automation
-# Every 5 minutes: check for stuck orders
-*/5 * * * * automation /home/automation/scripts/check_stuck_orders.sh >> /var/log/automation/stuck_orders.log 2>&1
+1. **Trigger** – “Watch folder” on Google Drive.  
+2. **Filter** – Only PDF or DOCX files.  
+3. **Action** – “Create folder” named after the project ID extracted from the file name.  
+4. **Action** – “Move file” into that folder.
 
-# Daily at 2 AM: heavy ML feature recomputation
-0 2 * * * automation /home/automation/scripts/recompute_features.sh >> /var/log/automation/features.log 2>&1
+The scenario uses a simple regular expression (`Project_(\d+)`) to capture the numeric ID. If the ID is missing, the file lands in a generic “Uncategorized” folder.
+
+**Why it’s cheap**  
+The free tier allows 1,000 operations/month, which covers roughly 200 files (since each move counts as one operation). That’s more than enough for a part‑time writer or editor.
+
+---
+
+## 5. Compile Weekly Status Reports
+
+1. **Google Sheets** – Each row represents a client project with columns: `Client`, `Progress %`, `Last Update`, `Notes`.  
+2. **Apps Script** – A function that pulls the latest row for each client, formats it into a Markdown table, and emails it to the team.
+
+```javascript
+function sendWeeklyReport() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Projects');
+  const data = sheet.getDataRange().getValues();
+  const report = data.slice(1).map(row => `| ${row[0]} | ${row[1]}% | ${row[2]} | ${row[3]} |`).join('\n');
+  const emailBody = `
+Weekly Progress Report
+
+${report}
+`;
+  GmailApp.sendEmail('team@example.com', 'Weekly Progress', emailBody);
+}
 ```
 
-Each script is a standalone executable with a shebang. No virtual environments in cron—use `uv` or compile with PyInstaller/Nuitka, or just `#!/usr/bin/env python3` with system packages.
+**Scheduling**  
+Set the trigger to run every Friday at 10 AM via the Apps Script UI.
 
-**The systemd service for resilience:**
+---
 
-```ini
-# /etc/systemd/system/automation-watchdog.service
-[Unit]
-Description=Restart failed automation scripts
-After=network.target
+## 6. Tie It All Together
 
-[Service]
-Type=oneshot
-ExecStart=/home/automation/scripts/watchdog.sh
-User=automation
+| Trigger | Action | Frequency |
+|---------|--------|-----------|
+| New email label “Draft” | Move attachment to Google Drive | Immediate |
+| New file in Drive | Organize into project folder | Immediate |
+| Friday 10 AM | Send status report | Weekly |
 
-[Install]
-WantedBy=multi-user.target
-```
+You can connect these steps using Zapier’s free tier by creating a “Zap” that listens for new labels and then triggers the Make scenario for file movement. The cost is zero because each action stays well below the free limits.
 
-```bash
-# /home/automation/scripts/watchdog.sh
-#!/bin/bash
-# Runs every minute via systemd timer
-# Checks if critical cron jobs produced output recently
+---
 
-MAX_AGE_MINUTES=10
-LOG_DIR="/var/log/automation"
+## 7. Monitor and Iterate
 
-for log in stuck_orders.log features.log; do
-  if [ -f "$LOG_DIR/$log" ]; then
-    AGE=$(( ($(date +%s) - $(stat -c %Y "$LOG_DIR/$log")) / 60 ))
-    if [ $AGE -gt $MAX_AGE_MINUTES ]; then
-      curl -s -X POST "https://api.telegram.org/bot$TG_BOT_TOKEN/sendMessage" \
-        -d chat_id="$TG_CHAT_ID" \
-        -d text="⚠️ $log hasn't updated in $AGE minutes"
-    fi
-  fi
-done
-```
+- **Logs** – Apps Script and Make both offer built‑in logging. Review the logs weekly to catch any failed operations.  
+- **Error notifications** – Set up a Gmail filter that forwards any “Error” emails from the scripts to yourself.  
+- **Performance tweak** – If you hit the 1,000‑operation cap, consider batching file moves in Make or upgrading to a paid tier for a modest monthly fee.
 
-Pair with a systemd timer (`OnCalendar=*-*-* *:*:00`) for minute-level watchdog checks without cron overhead.
+---
 
-## Pattern 3: Stateful Automation (SQLite + Litestream)
+## 8. Final Thought
 
-Most automations need memory: "have I processed this ID?", "what was the last cursor?", "how many retries?". JSON files break. Redis costs money. SQLite survives reboots and costs nothing.
+Zero‑cost automation is achievable when you:
 
-```python
-# scripts/stripe_sync.py
-import sqlite3
-import os
-from contextlib import contextmanager
+1. **Leverage built‑in services** (Gmail, Google Drive, Google Sheets).  
+2. **Use free tiers of automation platforms** (Make, Zapier).  
+3. **Keep the logic simple** to stay within operation limits.
 
-DB_PATH = os.getenv("DB_PATH", "/data/automation.db")
-
-@contextmanager
-def db():
-    conn = sqlite3.connect(DB_PATH)
-    conn.execute("PRAGMA journal_mode=WAL")
-    conn.execute("PRAGMA busy_timeout=5000")
-    try:
-        yield conn
-        conn.commit()
-    finally:
-        conn.close()
-
-def init_schema():
-    with db() as conn:
-        conn.execute("""
-            CREATE TABLE IF NOT EXISTS stripe_sync_state (
-                key TEXT PRIMARY KEY,
-                value TEXT NOT NULL,
-                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-            )
-        """)
-        conn.execute("""
-            CREATE TABLE IF NOT EXISTS processed_events (
-                event_id TEXT PRIMARY KEY,
-                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-            )
+The trade‑off is that you’ll need to manage the free‑tier constraints manually. If your volume grows beyond those limits, a small subscription (often under $20/month) can scale you up with minimal friction. For most individuals and small teams, the combination above will run smoothly forever—no dates, no deadlines, just efficient, repeatable workflows.
