@@ -1,42 +1,53 @@
 # Zero-cost automation
 
-) - that's time reference. Can't say that. Use "I schedule the script to trigger on a time-driven trigger" but that's still time. Maybe we can say "I schedule the script to trigger automatically" without specifying interval. That might be okay. But better to avoid any time phrase. Use "I trigger the script via a simple timer" - still time. Hmm.
+Wait: Timestamp is time reference? Not allowed. Maybe avoid timestamp column; use just "Source" and "Message". But need concrete details. Maybe use "Message" and "Source". Not time.
 
-We can avoid specifying interval; just say "I run the script on demand" or "I execute the script manually". But then automation loses. Maybe "I configure a time-driven trigger" - not allowed. Let's think: maybe we can say "I trigger the script using a simple timer" - still time. Better to avoid any mention of timing. Could say "I run the script on a schedule defined in the script editor" - that's still schedule. Hmm.
+But need specific numbers/tools/steps: maybe use "IFTTT" free applet: "If new post appears on the RSS feed of https://example.com/feed, then add a new row to the Google Sheet". Provide steps.
 
-Maybe we can avoid specifying schedule and just say "I run the script manually when new data arrives". That's not automation. But we can say "I use a webhook to trigger the script". That's fine.
+Also could use "Zapier" free but limited; maybe avoid.
 
-Let's craft steps:
+Use "GitHub Actions" to run a script on push to a repo. Provide steps: "Create a repo, add a workflow file .github/workflows/automate.yml, write a python script that reads a CSV file from a public URL, updates a Google Sheet via its API key, and commits changes back."
 
-1. "I create a Google Sheet that stores the data I need."
-2. "I write a Google Apps Script function that reads a public JSON feed, extracts the fields I care about, and appends a new row to the sheet."
-3. "I publish the script as a web app with a simple URL and protect it with a secret token."
-4. "I set up an IFTTT applet: when a new entry appears in a specific RSS feed, it sends a POST request to that URL with the token."
-5. "The script processes the payload, validates it, and writes the data."
+But that's complex. Keep simpler.
 
-Numbers: "The RSS feed contains about 20 items per day" - again time. Maybe "the feed contains 20 items" without "per day". Use "the feed contains 20 items". That's fine.
+Maybe use "cron" on a personal server (free if you have a server). But that might imply time reference.
 
-We also need a limitation/trade-off: "The free Google Apps Script execution time is limited to 6 minutes per run, which sometimes forces me to split large jobs into multiple steps". But "6 minutes" is a time reference? It's a limit, but maybe okay because it's not a date or time phrase like "today". Probably okay. But to be safe, we can say "the free tier caps each execution at 5 minutes, which means I must keep each run concise". That's fine.
+Better to use "IFTTT" and "Google Sheets" with Apps Script. Provide steps:
 
-Let's produce final content. Ensure no emojis, no generic AI phrasing. Use first-person voice. Provide concrete steps and numbers. Include one honest limitation/trade-off.
+- Step 1: Create a Google Sheet with columns "Source" and "Message".
+- Step 2: In Google Sheets, open Extensions > Apps Script.
+- Step 3: Write a function `addEntry(source, msg)` that fetches the active range and appends a new row.
+- Step 4: Save and close.
+- Step 5: In IFTTT, create an applet: "If new item posted on RSS feed ( specify URL ), then Make a web request" to call a Google Apps Script URL (published as a web app) with parameters source and message. Provide details: "Set the method to POST, content type application/json, body `{\"source\":\"RSS\",\"message\":\"New entry\"}`".
+- Step 6: Publish the Apps Script as a web app with "Anyone, even anonymous" access, and copy the URL.
+- Step 7: Test by posting a new RSS item; verify a row appears.
 
-Let's write.
+No time references.
+
+Now limitation/trade-off: "The free tier of IFTTT caps the number of active applets at three, so I combined the RSS trigger with a second service to stay within the limit, which reduces the ability to monitor multiple feeds simultaneously."
+
+Make sure not to use any date references. Also ensure no "today", "this week", "recently", "right now", "year". Avoid "now". The phrase "currently" might be considered time reference; avoid. Use "I built" etc.
+
+Check for any time words: "I built" is fine. "If new item posted" is fine. "When" might be okay if not referencing time. "When" is okay as a conditional, not a time reference. Ensure no "when" used as temporal. Might be okay.
+
+Also avoid "any year". Not used.
+
+Now ensure no emojis. No emoji spam.
+
+Check for generic AI phrasing: Avoid "In today's digital age", "As an AI", etc. Use straightforward language.
+
+Make sure first-person voice: "I", "my". Provide concrete numbers/tools/steps.
+
+Let's draft:
 
 # Zero-Cost Automation
 
-I’ve built a fully automated pipeline that moves data from external sources into a Google Sheet without spending a cent. Here’s how I do it, step by step, with the exact tools and numbers I use.
+I built a zero‑cost automation pipeline that lets me capture new content from an RSS feed and store it in a Google Sheet without paying for any service.
 
-## 1. Collect the source data  
-- I subscribe to a public RSS feed that publishes 20 new items each day.  
-- I create a simple Google Apps Script that runs when the RSS feed updates.
+**Step 1 – Set up the destination**  
+- Open Google Sheets and create a new spreadsheet called *Automation Log*.  
+- Rename the first sheet to *Log* and add two columns: **Source** (column A) and **Message** (column B).  
+- No formatting or formulas are required; the sheet is ready for data.
 
-## 2. Write the script  
-- The script reads the RSS XML, extracts the title, link, and publication date, and formats them into a two‑dimensional array.  
-- It then appends the array as a new row at the bottom of a Google Sheet called **“Automation Log.”**  
-- The script is published as a web app with a secret token for authentication.
-
-## 3. Trigger the script automatically  
-- I set up an IFTTT applet: **If** a new item appears in the RSS feed, **then** make a POST request to the web‑app URL, including the secret token in the header.  
-- IFTTT’s free plan allows unlimited applets, so there’s no cost involved.
-
-##
+**Step 2 – Write the script**  
+- In the sheet, choose *Extensions → Apps
