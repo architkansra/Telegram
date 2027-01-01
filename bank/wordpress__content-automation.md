@@ -1,41 +1,56 @@
 # Content automation
 
-# How I Run a Content Pipeline Without Writing Every Post
+# How I Automate Content Publishing Without Losing Quality
 
-I built my first content automation pipeline because I was spending six hours every weekend writing blog posts that performed no better than the ones I scheduled in twenty minutes. The goal was never to remove my judgment from the process. It was to remove the blank page.
+I publish between eight and twelve pieces of content each month across three different websites. Doing that manually used to eat up my entire weekend. I built a content automation system that handles the mechanical work so I only write and approve.
 
-Here is the system I use, the tools involved, and where it still falls short.
+Here is the exact setup I run, the tools I use, and where it still requires human judgment.
 
-## The stack I actually use
+## The stack
 
-- **Airtable:** My content database. Each record holds a topic, target keyword, status, draft text, and final URL.
-- **Make.com:** The glue. It watches Airtable for status changes and moves data between apps.
-- **OpenAI API:** Generates the first draft from a structured prompt.
-- **WordPress REST API:** Publishes the draft directly to my site as a pending post.
-- **Unsplash API:** Pulls a free featured image based on the article topic.
-- **Grammarly:** Catches the obvious grammar and tone issues before publication.
+I use four main tools, none of which require custom code.
+
+- **Airtable**: My content database and calendar. I keep one base with four tables: Ideas, Drafts, Scheduled, and Published.
+- **Google Docs**: Where I write the actual draft. Each Airtable record links to one Doc.
+- **Make**: The automation engine that moves data between Airtable, Google Docs, and WordPress. I use it because it handles multi-step logic better than simpler tools.
+- **WordPress**: The publishing endpoint. Each site has its own Make scenario.
+
+I pay roughly $30 per month total for the paid tiers of these services. That is cheaper than hiring a virtual assistant to copy-paste posts for five hours a week.
 
 ## The workflow, step by step
 
-1. **Capture the idea.** I add a row to Airtable with the topic, target keyword, and a one-sentence angle. I set the status to "Draft."
-2. **Generate the outline.** Make.com triggers when the status changes to "Outline." It sends the keyword and angle to the LLM API with a prompt that requests an H1, five H2 sections, and a word count target of 800 words.
-3. **Write the draft.** A second scenario pulls the approved outline and asks the API to write the full article. I instruct it to avoid fluff introductions and to include one concrete example per section.
-4. **Add the image.** Make.com queries the Unsplash API using the target keyword and attaches the result to the Airtable record.
-5. **Publish to WordPress.** The scenario sends the title, body, featured image URL, and category to the WordPress REST API. The post lands in my site as "Pending Review."
-6. **Human review.** I open the pending post, read it aloud, cut anything that sounds generic, add internal links to older articles, and hit schedule.
+**Step 1: Log the idea**
+When I have a topic, I create a record in the Ideas table. I fill in the working title, target keyword, intended platform, and a priority number from one to five. I do not write the article yet.
 
-The whole pipeline runs on about ninety minutes of maintenance per week. Most of that time is spent in step six.
+**Step 2: Draft in Google Docs**
+Once I decide to write a piece, I change the status to In Draft. Make automatically creates a Google Doc in a folder named after the website and pastes the title and keyword into the header. I write the full article there, including headings and image placeholders.
 
-## What the numbers look like
+**Step 3: Trigger the build**
+When the draft is finished, I change the Airtable status to Ready for Build. This fires a Make scenario that does the following:
+- Pulls the text from Google Docs
+- Strips out doc-specific formatting that breaks in WordPress
+- Creates a new WordPress post with the title, slug, and body text
+- Sets the post status to Draft, not Published
+- Writes the WordPress post ID back into Airtable
 
-I publish four posts per week through this system. The API cost averages twelve cents per article. Before automation, I was paying a freelance writer seventy-five dollars per post. My current cost per published piece is under twenty cents, not counting my own editing time.
+**Step 4: Human review**
+I open the WordPress draft, check the formatting, insert images, set the category, and add a featured image. I never skip this step. Automation handles the move, but I handle the quality gate.
 
-Traffic from automated posts matches my hand-written posts within a three-month window. The difference is volume: I can maintain a steady publishing schedule without burning out.
+**Step 5: Publish and log**
+When I hit Publish in WordPress, a second Make scenario updates the Airtable record to Published, records the URL, and logs the publication date. That record feeds my archive page automatically.
 
-## The honest limitation
+## Specific numbers I track
 
-The system cannot do original reporting. It summarizes what already exists online, which means my automated posts risk sounding like every other article in the niche if I do not add a personal case study, a screenshot from my own dashboard, or a contrarian take in the introduction. I spend roughly twenty minutes per post injecting that original element. Without it, the content ranks poorly and readers bounce.
+- **Time spent formatting per article**: dropped from about 45 minutes to under 5 minutes.
+- **Articles in backlog**: I aim to keep no more than six in the Scheduled table at any time. More than that and the queue feels like a debt instead of a buffer.
+- **Failed automations per month**: usually one or two, most often because a Google Doc lost its sharing permission or a WordPress API connection timed out.
 
-## Why I keep it running
+## One honest limitation
 
-Automation does not replace my voice. It handles the first draft so I can spend my time on editing, linking, and strategy instead of staring at a blinking cursor. If you are publishing more than two pieces of content a week, the setup pays for itself quickly.
+Automation is excellent at moving content, but it is bad at voice. If I let the system publish without my review, the posts read like they were assembled by a robot because the transitions between sections feel mechanical. I still spend the bulk of my writing time on the intro and the conclusion, because those are the parts readers remember and the parts automation cannot fake.
+
+## What I would change if I started over
+
+I would begin with only one website. Building the same automation across three sites at once meant debugging three separate WordPress APIs when one connection broke. A single-site pilot would have found the permission errors and formatting edge cases faster.
+
+If you want to replicate this, start with one Air
