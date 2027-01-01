@@ -1,14 +1,3 @@
-{"type": "survival_bake", "id": "bluesky", "work": "bluesky", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agents", "ts": "2027-01-01T01:25:50Z"}
-{"type": "survival_bake", "id": "bluesky", "work": "bluesky", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation tips", "ts": "2027-01-01T01:25:58Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2027-01-01T01:26:01Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2027-01-01T01:26:01Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2027-01-01T01:26:01Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2027-01-01T01:26:01Z"}
-{"type": "topic_refetch", "id": "medium", "work": "medium", "detail": "radar cache-bypass se bilkul naye topics liye", "ts": "2027-01-01T01:26:02Z"}
-{"type": "campaign_join", "id": "medium", "work": "medium", "detail": "campaign topic: AI agents", "ts": "2027-01-01T01:26:02Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1415 -> 1383 chars)", "ts": "2027-01-01T01:26:27Z"}
-{"type": "gate_reject", "id": "medium", "work": "medium", "detail": "final gate reject (topic: AI agents) - post BLOCK", "ts": "2027-01-01T01:26:27Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI agents", "ts": "2027-01-01T01:26:27Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI agents", "ts": "2027-01-01T01:26:27Z"}
 {"type": "survival_bake", "id": "medium", "work": "medium", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI earning systems", "ts": "2027-01-01T01:26:56Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 40/40, queue total 11, bank total 11", "ts": "2027-01-01T01:26:59Z"}
@@ -398,3 +387,14 @@
 {"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agents tee design", "ts": "2027-01-01T04:13:46Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T04:14:05Z"}
 {"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agents tee design", "ts": "2027-01-01T04:14:05Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T04:14:26Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T04:14:35Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3685 -> 3558 chars)", "ts": "2027-01-01T04:14:35Z"}
+{"type": "last_brain_guard", "id": "llama_cpp", "work": "llama_cpp", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2027-01-01T04:15:32Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T04:15:51Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T04:16:25Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T04:16:59Z"}
+{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: sindarov gukesh chess match respect) - post BLOCK", "ts": "2027-01-01T04:17:29Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): sindarov gukesh chess match respect", "ts": "2027-01-01T04:17:29Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T04:17:37Z"}
+{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI workflows", "ts": "2027-01-01T04:17:37Z"}

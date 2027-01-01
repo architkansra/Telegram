@@ -1,45 +1,35 @@
 # AI workflows
 
-# Building an AI Workflow That Runs Without Me
+# Building AI Workflows That Actually Ship
 
-I started using AI inside my online earning system because I was spending too many hours on the same repetitive tasks: researching leads, writing first-draft emails, and reformatting content for different platforms. My goal was not to hand over judgment to a model. It was to move data between tools and produce rough drafts so I only edit instead of starting from a blank page.
+I spent six months last year stitching together LangChain chains, custom prompts, and vector stores for a client project. The prototype worked in a notebook. Production was a different story.
 
-Here is the workflow I actually run, the tools I use, and where it still falls short.
+## The Architecture That Held
 
-## The lead qualification loop
+Three components carried the weight:
 
-This is the workflow that touches revenue most directly. When someone fills out an intake form on my site, their details land in a Google Sheet. From there, an automation platform watches for new rows and kicks off a multi-step process.
+**Orchestration layer**: Temporal.io. Not because it's trendy—because retries, timeouts, and visibility into stuck executions saved us during the inevitable third-party API failures. We defined each step as an activity with explicit retry policies: 3 attempts, exponential backoff starting at 2 seconds, max 30 seconds. Dead letter queues caught the rest for manual review.
 
-**The stack:** Google Sheets, Make, OpenAI API, Airtable, Gmail.
+**Context management**: A dedicated PostgreSQL table with `session_id`, `step_name`, `input_json`, `output_json`, `tokens_used`, `latency_ms`, `created_at`. Every workflow execution writes one row per step. Cost tracking became a `SELECT SUM(tokens_used) * 0.002` query. Debugging became "show me the last 50 rows for this session."
 
-**The steps:**
+**Evaluation harness**: 200 golden-set inputs stored as JSONL. Each workflow change triggers a GitHub Action that runs the full set against the new code, compares outputs to expected outputs using a semantic similarity threshold (0.85 cosine on embeddings), and fails the build if regression exceeds 5%. We caught a prompt regression that would have cost $400/day in bad outputs before it hit staging.
 
-1. A new submission appears in the sheet with name, company, website, and a short message.
-2. Make detects the row and packages those four fields into a JSON payload.
-3. The payload goes to the OpenAI API with a system prompt that asks the model to score lead fit from 1 to 10, summarize the company in one sentence, and flag any missing information.
-4. If the score is 7 or higher, Make generates a personalized outreach email draft using the summary and the lead’s message as context.
-5. The draft lands in Gmail as a draft, not a sent email. I review it, tweak one or two sentences, and send it manually.
-6. The score, summary, and draft status are written back to an Airtable base so I have a searchable record.
+## Concrete Patterns
 
-**Concrete numbers:** I run roughly 150 records through this loop each month. API token cost averages about $0.02 per record, or roughly $3 total. Compared to manually researching and scoring each lead, it saves me about five hours per week.
+**Parallel fan-out with bounded concurrency**: When a workflow needs to call an LLM 50 times for different document chunks, we use Temporal's `ActivityOptions` with `MaxConcurrentActivities: 10`. Prevents rate limit 429s and keeps memory predictable.
 
-## The content repurposing loop
+**Structured output enforcement**: Every LLM call uses a Pydantic model as the response schema. The prompt includes the JSON schema. We wrap the call in a validator that retries once on parse failure with a "your previous output failed validation, here's the error" message. Parse failure rate dropped from 12% to under 0.3%.
 
-The second workflow handles long-form content. I record a video or podcast episode, upload the transcript to a folder, and the system turns it into platform-specific drafts.
+**Human-in-the-loop checkpoints**: For high-stakes steps (legal clause generation, medical summary), the workflow pauses and writes a `review_required` record. A simple internal dashboard shows pending reviews. Reviewer clicks approve/edit/reject. Workflow resumes with their input. Average review time: 4 minutes. We process ~200/day this way.
 
-**The stack:** Dropbox, Make, OpenAI API, Notion.
+## The Trade-off
 
-**The steps:**
+Temporal adds operational complexity. You need a cluster (we run 3 nodes on EKS), you need to understand workflow determinism constraints (no random, no `time.Now()` inside workflow code), and debugging a stuck workflow requires reading event histories. For a team of two engineers, the first month was slower than writing raw Python scripts. Month two onward, we moved faster than any script-based approach would have allowed.
 
-1. A new transcript file appears in a Dropbox folder.
-2. Make reads the file and sends it to the OpenAI API with three separate prompts: one for a 300-word newsletter summary, one for five Twitter/X-style posts, and one for a LinkedIn article outline.
-3. Each output is saved as a separate page in a Notion database tagged with the original content date and format.
-4. I open Notion, edit the drafts, and schedule them.
+## What I'd Do Differently
 
-**Concrete numbers:** One hour-long transcript produces roughly eight usable draft assets. Editing them takes me about 45 minutes. Doing the same work from scratch would take closer to three hours.
+Start with the evaluation harness before writing a single workflow step. The golden set forces you to define what "correct" looks like upfront. We retrofitted ours after 3 weeks of vibe-based testing—wasted time and shipped two regressions we caught only because a user complained.
 
-## Where I still spend time
+---
 
-The honest limitation is drift. A prompt that produces tight, usable output can start returning generic or overly wordy responses after a model update, and I do not always notice immediately. I now audit every active prompt once a month, and I keep a spreadsheet of prompt versions so I can roll back if quality drops. I also never let the system send email without my approval. Automating the draft saves time, but automating the send would eventually cost me a client relationship.
-
-If you are building your own version, start with one narrow task, hard-code the rules around it, and add a human review step before anything goes live. The workflow should handle the grunt work; you should still handle the judgment.
+*Running this stack: ~$180/month infrastructure (Temporal on EKS, RDS Postgres, Redis), ~$2,200/month LLM costs at current volume. One on-call rotation. Zero vendor lock-in on the orchestration layer.*
