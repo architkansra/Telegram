@@ -1,50 +1,69 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: A Practical Pattern
+# How I Build AI Agent Workflows for Automated Online Earnings
 
-The first time I chained an LLM to a SQL database, it invented a column name and deleted a test row. That mistake taught me that an agent is not just a chatbot with tools; it is a state machine that happens to use language to make decisions.
+I stopped writing standalone prompts and started building agent workflows when my manual outreach process hit a ceiling. A single LLM call could draft an email, but it could not find the right contact, verify the site was active, log the interaction, and follow up two weeks later without me babysitting every step. That gap is what an agent workflow closes.
 
-I define an AI agent workflow as a directed graph where a model selects a tool, executes it, observes the result, and decides whether to continue or stop. The LLM is the router, not the worker.
+## What I mean by an agent workflow
 
-Here is the pattern I use, the stack I run it on, and the one trade-off I accept.
+To me, an agent workflow is a chain of LLM-powered steps where each step can call external tools, make a decision based on results, and pass structured context to the next step. It is not one big prompt. It is a small team of specialized agents sharing a scratchpad.
 
-## The Core Loop
+I run mine on an automation platform (I use n8n, but Make or similar works), connected to an LLM API, a search API, a scraping tool, and a spreadsheet for state. The cost per full run is usually between $0.40 and $1.20, depending on how many pages the research agent reads.
 
-Every workflow I build follows the same five nodes:
+## The workflow I use for content-driven earnings
 
-1. **Trigger**: An event starts the graph. It can be an inbound email, a webhook, or a manual button press.
-2. **Plan**: The model reads the input and writes a short plan in structured text: which tool to call, with what arguments, and what success looks like.
-3. **Execute**: The system calls the tool and captures the raw output.
-4. **Verify**: A second, smaller prompt checks whether the output matches the success criteria. If not, it routes back to Plan with the error attached.
-5. **Terminate**: The graph ends when the goal state is reached, when a human approves the result, or when the loop cap is hit.
+Here is the exact five-agent pattern I use to turn a keyword list into published, monetized content.
 
-I set the loop cap at five iterations. Without it, a misconfigured agent can burn through a token budget in minutes while chasing its own tail.
+### Agent 1: Research
 
-## My Current Stack
+Input: one keyword and one target domain.
 
-I run these workflows in Python using LangGraph for orchestration, OpenAI-compatible APIs for the model layer, and Postgres for state persistence. For vector memory I use Pinecone, though any vector store works.
+This agent runs three search queries, opens the top three results, and extracts:
+- The main topic angle
+- The average word count of ranking pages
+- The monetization methods visible (affiliate links, display ads, products)
 
-Specific configuration details I have found stable:
+It writes a brief to a Google Sheet row and flags if the domain appears abandoned (no updates in the visible archive).
 
-- **Planner model**: A reasoning-capable model with tool-calling support, temperature set to 0.2.
-- **Verifier model**: A smaller, faster model, temperature set to 0.
-- **Retries**: Three attempts with exponential backoff before the graph hands off to a human queue.
-- **Context window**: I treat the context limit as a hard boundary and summarize older turns before they fill 70 percent of the window.
+### Agent 2: Outline
 
-I avoid putting secret keys or customer PII in the planner prompt. The model only sees schemas and redacted examples.
+Input: the research brief.
 
-## A Concrete Example
+This agent generates a content outline with H2 and H3 headings, a proposed title, and a list of internal linking opportunities. It does not write the article yet. It only plans.
 
-I recently built a workflow to triage support tickets. Here is the step-by-step:
+I review the outline manually. If I reject it, the row moves to a "revision" tab and Agent 2 tries again with a tighter constraint. If I approve, it moves forward.
 
-1. **Ingest**: A ticket arrives via webhook. The system extracts the subject, body, and customer tier.
-2. **Classify**: The planner model reads the ticket and selects one of three tools: `refund_lookup`, `escalate_to_engineering`, or `send_standard_reply`.
-3. **Execute**: If `refund_lookup` is chosen, the system queries the orders database using the customer email found in the ticket.
-4. **Verify**: The verifier checks that the returned order status matches the customer's claim. If the database returns nothing, it routes back to the planner with the message "no order found; ask for order number."
-5. **Respond**: Once verification passes, the system drafts a reply and either sends it automatically for low-tier customers or queues it for approval for high-tier customers.
+### Agent 3: Draft
 
-The entire graph is version-controlled. Each node logs its input and output to Postgres so I can replay any failed run.
+Input: the approved outline plus the research brief.
 
-## The Honest Limitation
+This agent writes the full article in sections. It writes one section at a time so the context window does not collapse, then stitches them together. It inserts placeholder affiliate links where the research agent flagged relevant products.
 
-The trade-off I accept is non-determinism. Give the same ticket to the same graph twice, and the model may choose a different tool order or phrase the verification differently. That makes regression testing difficult. I cannot write a traditional unit test that asserts a fixed output. Instead, I run each workflow against a golden dataset of fifty historical tickets and measure whether the final state
+Typical output: 1,200 to 1,800 words.
+
+### Agent 4: Publish
+
+Input: the drafted article.
+
+This agent pushes the content to my CMS via API, sets the category, adds the meta description, and schedules the post. It also updates the spreadsheet row with the published URL and the date-free status flag "live."
+
+### Agent 5: Follow-up
+
+Input: the published URL.
+
+Seven to fourteen days after publication (the exact gap is a variable I set), this agent checks if the page is indexed by querying the search API with the URL. If it is not indexed, it triggers a re-submission to the search console API. If it is indexed, it logs the position and moves on.
+
+## The numbers I track
+
+For every 100 keywords I feed into this system:
+
+- About 70 make it past Agent 1 because the other 30 are on dead domains or overly saturated topics.
+- Of the 70, I manually reject about 10 outlines at the gate.
+- The remaining 60 get drafted, published, and monitored.
+- My time investment drops from roughly four hours per article manually to about 12 minutes of review per article in the workflow.
+
+The system does not replace my judgment. It replaces the copying, pasting, and formatting.
+
+## One honest limitation
+
+The biggest trade-off is error propagation. If Agent 1 misreads a competitor’s monetization model
