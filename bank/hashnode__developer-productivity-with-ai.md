@@ -1,37 +1,37 @@
 # Developer productivity with AI
 
-# AI in My Daily Developer Workflow
+# My AI-Augmented Development Workflow
 
-I use AI coding tools because I was tired of spending an hour on a regular expression that should take five minutes. That realization changed how I ship code: these tools are not replacements for thinking. They are force multipliers for the parts of programming that feel like grinding.
+I used to spend afternoons writing the same CRUD controllers, the same Dockerfiles, the same regex patterns for email validation. I still write them, but I no longer start from a blank file. Over the last year, I have folded AI into my daily loop as a pair programmer that never gets tired of repetition. It has not replaced my judgment, but it has changed where I spend my energy.
 
-Here is the workflow I actually run, with the tools and numbers I track.
+Here is the system I use, the tools that earned a permanent place in my setup, and the one trade-off I have learned to manage.
 
-## My setup
+## 1. I let AI write the boilerplate, I write the boundaries
 
-I work in VS Code with GitHub Copilot enabled for inline autocomplete. When I need to reason through architecture or debug a confusing error, I open a separate chat window—usually Claude or ChatGPT—and paste code or stack traces there. I do not use AI to commit code on my behalf. Every line that reaches production passes through my review first.
+My IDE has inline completion enabled. When I start a new service, I type the first line of a route handler or a database migration and let the model suggest the rest. For a standard Express route with input validation and error handling, the suggestion usually covers 80 percent of the structure. I accept it, then I rewrite the parts that touch business logic, authentication, and database transactions.
 
-## The workflow I follow
+The concrete time difference is stark. Scaffolding a new REST endpoint with validation, a model, and a route file used to take me about forty minutes. With inline suggestions, I get to a compilable draft in five minutes. The remaining thirty-five minutes go into edge cases, unit tests, and deciding where the logic actually belongs.
 
-**Step 1: Write a failing test first.**  
-I spend about five minutes defining the input and expected output. This gives me a spec before any code exists.
+Tools I use for this:
+- GitHub Copilot for inline completion inside VS Code and JetBrains IDEs.
+- Cursor for multi-file edits when I need the model to understand context across three or four files at once.
 
-**Step 2: Ask the AI to implement the function.**  
-I paste the test and a one-sentence description of the edge cases I care about. The AI typically returns 30 to 60 lines of code.
+## 2. I paste legacy code into the chat and ask for a summary, not a rewrite
 
-**Step 3: Review every line.**  
-I do not copy-paste blindly. I rename variables to match my codebase, remove unused imports, and rewrite any logic that looks clever but opaque. This review usually takes 10 to 15 minutes.
+Joining a project with undocumented code used to mean two days of reading, tracing variables by hand, and asking teammates questions that interrupted their flow. Now I copy a suspicious function into the IDE chat panel and ask: "What does this do, and what are the failure modes?"
 
-**Step 4: Run the tests and refactor.**  
-If the tests pass, I run the linter and trim the implementation. A recent data-transformation function came back from the AI at 44 lines. After my review, it was 19 lines and easier to read.
+The model often returns a plain-English summary that catches the obvious bugs: a missing null check, an off-by-one loop, a SQL query that ignores the index. I verify the summary against the actual code, then write a test that locks in the current behavior before I refactor anything.
 
-## Where I actually use it
+This cut my onboarding time on a legacy codebase from two days to roughly four hours. The key is that I never ask the model to rewrite legacy code on the first pass. I ask it to explain. Rewriting comes after I understand the invariants.
 
-- **Boilerplate:** API route handlers, React form components, and SQL migration files. AI writes the first draft; I add validation and error handling.
-- **Debugging:** I paste a stack trace and the surrounding function. The AI returns three or four likely causes. I verify each one against the actual code.
-- **Legacy code:** I paste an unfamiliar module and ask for a plain-language summary of what it does. This saves me from reading 200 lines of undocumented logic just to change one parameter.
+## 3. I use AI as a rubber duck for debugging
 
-## The honest trade-off
+When I hit a stack trace I do not recognize, I paste the error and the surrounding twenty lines into the chat. I ask for three possible causes, ranked by likelihood. The model is wrong more often than it is right, but it is wrong in useful directions. It reminds me to check the environment variable I forgot, the nullable column I assumed was required, or the race condition I ignored.
 
-AI-generated code often looks correct at a glance but hides subtle security issues or edge-case bugs. I spend as much time reviewing AI output as I would writing the code myself, just a different kind of work. If I skip that review, technical debt accumulates faster than it would if I had typed every line myself.
+For example, I recently debugged a timeout in a background job. The model suggested checking the database connection pool size. It turned out the real issue was a missing index, but the suggestion forced me to look at the connection layer, where I found the pool was exhausting itself because of the missing index. The model pointed me to the right neighborhood, even if it did not identify the exact house.
 
-AI does not write production code for me. It writes drafts that I sign my name to.
+I keep a scratchpad open while debugging. Every time the model suggests a fix, I write it down as a hypothesis and test it before I apply it. I do not paste API keys, customer data, or internal credentials into the chat window.
+
+## 4. I generate documentation after the code is stable
+
+I write the code and tests first. Once a feature is merged, I ask the model to draft a README section or an API doc based on the diff. It produces a first draft in seconds.
