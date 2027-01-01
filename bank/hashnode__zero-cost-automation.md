@@ -1,102 +1,39 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Tracking Prices with Python, GitHub Actions, and Telegram
+# Automating Repetitive Work Without Spending Money
 
-I check the same product page every morning. It used to take two minutes. Now a script does it while I sleep, and I get a message on my phone only when the price drops. The entire stack costs nothing: no monthly subscription, no credit card, no free trial that expires.
+The first automation I built for zero dollars was a script that checked a vendor's pricing page every 60 minutes and sent me a Telegram message when the cost dropped below a threshold I set. It ran on an old laptop under my desk and cost nothing except the electricity I was already paying. That experience taught me that most automation does not require a monthly subscription. It requires a repeatable task and a free place to run code.
 
-Here is how I built it, and where it falls short.
+## The free stack I rely on
 
-## The tools
+I use four tools that have genuine free tiers, not just trials.
 
-I use three pieces:
+**Google Apps Script** runs JavaScript in the cloud at no charge. I use it to read emails, write to Google Sheets, and hit public APIs. The daily quota is generous enough for personal workflows: roughly 100 minutes of execution time per day and 20,000 calls to most Google services.
 
-- **Python 3** with `requests` and `BeautifulSoup4` to fetch a webpage and extract the price.
-- **GitHub Actions** to run the script on a schedule. Public repositories get unlimited free minutes; private repositories get a generous monthly allotment that is more than enough for a once-daily job.
-- **Telegram Bot API** to send myself a notification. Creating a bot through @BotFather is free, and the API has no usage fee for personal volume.
+**n8n** is a workflow automation tool I self-host on the same old laptop. The desktop app is free, and the self-hosted version is free if you provide the hardware. I connect it to webhooks, HTTP requests, and SQL databases without paying for per-task credits.
 
-I store the last known price in a small JSON file inside the repository so the script knows whether something actually changed.
+**GitHub Actions** gives free minutes for public repositories and a smaller but usable allotment for private ones. I use it to run nightly checks that do not need a computer left on at home.
 
-## The script
+**Telegram Bot API** is completely free for sending messages. I created a bot through BotFather, copied the token, and used it as a notification channel for every script I write.
 
-The core logic is roughly thirty lines. It fetches the page, finds the element that contains the price, parses it into a number, compares it to the stored value, and sends a Telegram message if the new price is lower.
+## A concrete automation: price monitoring
 
-```python
-import os
-import json
-import requests
-from bs4 import BeautifulSoup
+Here is the exact workflow I run for zero cost.
 
-URL = os.environ["TARGET_URL"]
-SELECTOR = os.environ.get("PRICE_SELECTOR", ".price")
-STATE_FILE = "price_state.json"
-BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
-CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
+1. **Target:** A public product page that lists a price in a `<span class="price">` element.
+2. **Checker:** A Google Apps Script bound to a Google Sheet. It fetches the HTML, extracts the price with a regular expression, and compares it to the last known price stored in the sheet.
+3. **Trigger:** A time-driven trigger in Apps Script set to run every hour. This costs nothing and requires no server.
+4. **Alert:** If the price is lower than the previous value, the script sends a POST request to `https://api.telegram.org/bot<TOKEN>/sendMessage` with my chat ID and the new price.
+5. **Log:** Every run appends a row to the sheet with the timestamp, price, and whether an alert fired.
 
-def get_price():
-    html = requests.get(URL, timeout=30).text
-    soup = BeautifulSoup(html, "html.parser")
-    element = soup.select_one(SELECTOR)
-    text = element.get_text(strip=True)
-    digits = "".join(c for c in text if c.isdigit() or c == ".")
-    return float(digits)
+The sheet now contains months of price history. I did not pay for a scraping service, a database, or a messaging platform.
 
-def load_state():
-    if not os.path.exists(STATE_FILE):
-        return None
-    with open(STATE_FILE) as f:
-        return json.load(f)
+## Where free automation breaks
 
-def save_state(price):
-    with open(STATE_FILE, "w") as f:
-        json.dump({"last_price": price}, f)
+The honest trade-off is reliability. When you run on free tiers and self-hosted hardware, there is no support team to call when something changes. A website can update its HTML structure, a free API can tighten its rate limit, or a laptop can go to sleep and stop your cron job. My price monitor has failed silently before because the vendor changed one class name. I only noticed days later when I manually checked the page and saw the price had already dropped and recovered. Free automation works well, but you accept that you are the on-call engineer.
 
-def send_message(text):
-    requests.post(
-        f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
-        json={"chat_id": CHAT_ID, "text": text},
-    )
+## Keeping it running for the long term
 
-def main():
-    current = get_price()
-    previous = load_state()
+I treat zero-cost automation like infrastructure, not a magic button. I keep a text file with every bot token, webhook URL, and trigger schedule so I can rebuild a broken workflow in minutes. I also avoid chaining too many free services together. If one link in the chain changes its terms, the whole automation dies. Keeping each piece independent means I only replace one part instead of rebuilding everything.
 
-    if previous is None:
-        save_state(current)
-        return
-
-    if current < previous["last_price"]:
-        save_state(current)
-        send_message(f"Price dropped: {previous['last_price']} → {current}\n{URL}")
-
-if __name__ == "__main__":
-    main()
-```
-
-## The schedule
-
-I add a GitHub Actions workflow file at `.github/workflows/check.yml`:
-
-```yaml
-name: Price check
-on:
-  schedule:
-    - cron: "0 9 * * *"
-  workflow_dispatch:
-
-jobs:
-  check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.x"
-      - name: Install dependencies
-        run: pip install requests beautifulsoup4
-      - name: Run checker
-        env:
-          TARGET_URL: ${{ secrets.TARGET_URL }}
-          PRICE_SELECTOR: ${{ secrets.PRICE_SELECTOR }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM
+If you have a repetitive digital task and an hour to spend, you can probably automate it for nothing. Start with one trigger, one action, and one free tool. The rest follows.
