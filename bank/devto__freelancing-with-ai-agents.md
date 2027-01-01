@@ -1,55 +1,55 @@
 # Freelancing with AI agents
 
-# How I Freelance Using AI Agents
+# How I Use AI Agents to Scale My Freelance Work
 
-The first client paid me $400 to clean and categorize 2,000 product listings. I did not open a spreadsheet and edit rows by hand. I wrote a short script that read each row, asked a language model to decide the correct category, and wrote the result back. That was my first freelance job delivered by an agent.
+I used to spend six hours every week manually copying data from client spreadsheets into project briefs, then drafting follow-up emails, then updating my own tracking sheet. It was repetitive, billable, and exhausting. Now I run that same loop with AI agents, and I spend about forty minutes reviewing what they produce.
 
-Since then, I have built a small practice around this model. I do not sell hours. I sell completed work, and I use agents to do the repetitive parts.
+Here is how I actually do it, what I charge, and where it breaks down.
 
 ## What I mean by an agent
 
-An agent, in my workflow, is a program that loops through a task without me clicking buttons for every item. It takes an input, uses a language model to decide what to do next, executes an action—fetching a page, calling an API, writing a file—and then repeats or stops based on the result. The human part is setting the rules, checking the first few outputs, and handling exceptions.
+I do not mean a chatbot that answers questions. I mean a system that receives a trigger, plans a sequence of steps, uses tools to execute them, and reports back for my approval. The agent can read an email, parse an attachment, write a draft document, push it to a client folder, and log the activity—all without me clicking through each step.
 
-## The stack I use
+My stack looks like this:
 
-I keep the stack boring so it does not break under me.
+- **Orchestration:** n8n or Make for workflow automation
+- **Reasoning:** A large language model accessed via API (I use OpenAI and Anthropic depending on the task)
+- **Memory:** Airtable or Supabase to store client context and past deliverables
+- **Triggers:** Webhooks from Typeform, Gmail, or Slack
+- **Actions:** Gmail API, Google Drive API, and Notion API
 
-- Python or Node.js for the glue code
-- A headless browser controlled through a standard automation library when I need to interact with websites
-- An LLM API for classification, extraction, and drafting
-- A simple database or even Google Sheets for input and output
-- Git for version control
+I keep the stack boring. The value is not in the tools; it is in defining clear boundaries for what the agent can and cannot do.
 
-I do not chase new agent frameworks every month. Stability matters more than novelty when a client is waiting on a deliverable.
+## A concrete workflow: client onboarding
 
-## How I find work suited to agents
+When a new client submits my intake form, this happens:
 
-Not every freelance project fits. I look for work that meets three conditions:
+1. The form submission triggers a webhook in n8n.
+2. The agent reads the form answers and extracts the project scope, deadline, and budget.
+3. It checks my Airtable base to see if I have worked with this client before and pulls relevant style notes.
+4. It drafts a project brief in Google Docs using a template I maintain.
+5. It creates a folder in Google Drive and moves the brief inside.
+6. It drafts an email to the client welcoming them and attaching the brief.
+7. It logs the client, project value, and start date in my tracking base.
+8. It sends me a Slack message with a link to review the draft email.
 
-1. The input is structured or semi-structured (CSV, JSON, URLs, text files).
-2. The rule set can be written down ("if price is missing, mark as incomplete"; "if the email contains 'unsubscribe', skip it").
-3. The volume is high enough that manual work is painful but low enough that a script can finish it in minutes.
+I open the draft, change one sentence, and hit send. The entire sequence takes under two minutes of my active time. Previously, this onboarding process took me ninety minutes per client.
 
-Typical projects include lead enrichment, product categorization, SEO metadata generation, and turning long-form articles into social media posts.
+## How it changed my pricing
 
-## My delivery workflow
+I stopped billing hourly for work that an agent delivers. If I charge $120 per hour and a task used to take three hours, I was capping my earnings at $360 regardless of efficiency. Now I price by outcome. I charge a flat project fee that reflects the value to the client, and I use agents to handle the execution. My effective hourly rate went up because the delivery time dropped, but the client still receives the same quality because I review everything before it reaches them.
 
-Step one: I scope the project as a deliverable, not an hourly engagement. If a client wants 500 company profiles researched, I quote a flat price for 500 profiles.
+I currently run four active agent workflows:
 
-Step two: I build a pilot. I run the agent on 10 to 20 items and manually verify every result. If the language model misclassifies two out of twenty, I tighten the prompt before running the full batch.
+- Client onboarding and brief generation
+- Weekly status report compilation from client analytics
+- Lead research and personalized outreach drafting
+- Invoice reconciliation and payment follow-up reminders
 
-Step three: I run the full job. I log errors to a separate file so I can review failures instead of letting silent bad data reach the client.
+Together they save me roughly twelve hours per week. That time goes into higher-value strategy work or taking on additional clients without increasing my weekly hours.
 
-Step four: I deliver the output in the format the client requested—usually CSV, JSON, or a direct import into their CRM—and I include a short note about any rows that needed manual review.
+## The honest limitation
 
-Step five: I invoice for the completed batch. My rates have ranged from $0.50 to $3.00 per item depending on complexity, which usually works out to a much higher effective hourly rate than if I did the work manually.
+Agents hallucinate. I once had an agent invent a delivery deadline that did not exist in the client’s contract and include it in a draft email. Because I review all outgoing messages, I caught it before sending. But the risk is real. I never let an agent send final deliverables, publish content, or move money without a mandatory human review step. The agent does the draft work; I do the judgment work.
 
-## One honest limitation
-
-Agents are brittle when the underlying source changes. If a website updates its layout or an API changes its response format, the agent can break mid-job. I have had to refund or redo work because a scraper started returning empty fields after a site redesign. I now build in validation checks and budget time for maintenance, but I cannot fully automate away the need to monitor what the agent is doing.
-
-## What I would do differently if I started over
-
-I would spend less time trying to make the agent fully autonomous and more time making the human review step fast. A good interface for approving or rejecting batches saves more time than a marginally smarter prompt.
-
-Freelancing with agents is
+If you are considering this, start with one internal workflow that does not touch clients
