@@ -1,74 +1,104 @@
 # Passive income systems
 
-# The Passive Income System That Actually Paid My Mortgage (And The Part Nobody Talks About)
+# The Passive Income Systems That Actually Paid My Rent (And the Ones That Didn't)
 
-I built my first genuine passive income stream in 2019. It was a $29 PDF guide on Notion workspace setup for freelance designers. Took me three weekends to write, design, and set up the delivery automation. First month: $47. Second month: $231. By month six it was doing $1,800 monthly with zero additional work.
+I've built seven income streams over the past decade. Three failed completely. Two barely cover their hosting costs. Two pay my mortgage.
 
-That product still sells today. I haven't touched the file since 2020.
+Here's the breakdown of what worked, what didn't, and the specific mechanics behind each.
 
-Here's the system that got me there, the numbers behind each piece, and the trade-off that almost made me quit.
+## The Two That Pay the Bills
 
-## The Architecture: Three Layers, No Magic
+### 1. Micro-SaaS: PDF Tool for Real Estate Agents ($3,400/month)
 
-**Layer 1: The Asset**
-Something you build once that delivers value repeatedly without your presence. My Notion guide. A friend's Figma component library. Another's email course on cold outreach for agencies. The common thread: each solves a specific, painful problem for a defined buyer who has money.
+Built in 2019 on a weekend using Laravel and a $40 Tailwind UI kit. Solves one problem: converting messy MLS data exports into client-ready PDF comparison sheets.
 
-**Layer 2: The Distribution Engine**
-How the right people find the asset. I used SEO-optimized landing pages + Pinterest pins + a weekly newsletter. My agency friend runs TikTok ads to a free Notion template that upsells his $97 component library. The designer with the email course partners with coding bootcamps for affiliate distribution.
+**The stack:** Laravel Forge + DigitalOcean ($24/month), SendGrid for transactional email ($15/month), Stripe for billing. Zero employees.
 
-**Layer 3: The Fulfillment Automation**
-Payment → delivery → onboarding → support → upsell. All hands-off. I use Gumroad for checkout/delivery, ConvertKit for email sequences, and a Notion database that tags buyers for future segmentation. Total monthly tool cost: $79.
+**Acquisition:** Cold emailed 200 agents. 12 replied. 3 bought. Those 3 referred 40 more in year one. Now 140 paying users at $29/month. Churn sits at 3.2% annually—agents don't switch tools once their workflow locks in.
 
-## The Numbers That Matter
+**Maintenance:** 2-3 hours/month. Mostly dependency updates and occasional Stripe webhook debugging. I automate security patches via GitHub Dependabot.
 
-| Metric | My Notion Guide | Agency Friend's Library | Designer's Email Course |
-|--------|-----------------|------------------------|------------------------|
-| Build time | 48 hours | 120 hours | 200 hours |
-| Tool costs/month | $79 | $142 | $89 |
-| Month 1 revenue | $47 | $0 (ads testing) | $12 (affiliate only) |
-| Month 6 revenue | $1,800 | $4,200 | $3,100 |
-| Month 24 revenue | $2,100 | $8,700 | $5,400 |
-| Hours maintenance/month | 0.5 | 2 | 1 |
+**The trade-off:** It's a niche tool in a dying industry. MLS platforms are slowly building this natively. I give it 3-4 more years before revenue drops 50%. No moat beyond switching costs.
 
-The agency friend spent $3,400 on ads before his first profitable month. That's the number nobody posts on Twitter.
+### 2. Digital Product: Notion Template System for Freelancers ($1,800/month)
 
-## The Build Process (What I'd Do Again)
+Launched 2021. A $47 template pack: project tracker, invoice generator, client portal, tax estimator. Built in Notion, sold via Gumroad.
 
-**Week 1: Problem Validation**
-- Interview 8-12 people in target niche (I used LinkedIn DMs, 40% response rate)
-- Document exact language they use for the problem
-- Confirm they've paid for solutions before (courses, tools, consultants)
-- Build a waitlist landing page with ConvertKit — 100 emails = green light
+**Numbers:** 3,200 units sold lifetime. 60% organic search (long-tail: "freelance notion template tax tracker"), 25% Twitter thread compounding, 15% affiliates (10 creators at 30% commission).
 
-**Week 2-3: Asset Creation**
-- Outline in Notion using their language, not yours
-- Create in the format they already use (Notion template, Figma file, PDF, video series)
-- Price at 10x the hourly rate of the problem's cost (designers lose $500/project on messy handoffs → $49 guide)
+**Maintenance:** Near zero. Updated the tax brackets once in 2023. Answer 2-3 support emails/week—mostly "how do I duplicate this?"
 
-**Week 4: Distribution Setup**
-- One primary channel (SEO, paid ads, partnerships, organic social)
-- One backup channel
-- Email sequence: 5 emails delivering value, then pitch
-- Analytics: UTM parameters on everything, conversion tracking in Gumroad + ConvertKit
+**The limitation:** Notion could change their sharing model tomorrow and break the delivery mechanism. I have zero control over the platform. Also, template market is saturated—conversion rate dropped from 4.2% to 1.8% over two years.
 
-**Week 5+: Iterate Only What's Broken**
-- If traffic < 50 visits/week → fix distribution
-- If conversion < 2% → fix offer/landing page
-- If refund rate > 5% → fix product
-- Everything else is noise
+---
 
-## The Honest Limitation
+## The Two That Barely Cover Hosting
 
-**Passive income systems require active maintenance when the platform changes.**
+### 3. Affiliate Site: "Best Tools for X" ($180/month)
 
-Gumroad changed their fee structure in 2021 — cost me $200/month until I migrated to Lemon Squeezy. Pinterest killed my traffic source in 2022 when they deprioritized external links. ConvertKit's deliverability dropped for three weeks last year and my sequence stopped converting.
+50 articles targeting "best [category] software" keywords. Built on WordPress + GeneratePress. Content cost: $3,200 for 50 articles via vetted Upwork writers ($65/article).
 
-Each time: 15-40 hours of unplanned work. Revenue dipped 30-60% during fixes.
+**Traffic:** 12,000 sessions/month. 85% organic. Revenue: Amazon Associates ($40), SaaS affiliate programs ($140).
 
-The "passive" part is real — but it's punctuated by acute, unpredictable active periods. I budget 10% of revenue and 5 hours/month for platform risk. Most creators don't, and that's why their "passive" income vanishes.
+**Why it stalls:** Google's product review updates killed 60% of traffic in 2022. Recovery requires rewriting every article with original testing data—photos, screenshots, video. I won't do it. The ROI math doesn't work: $150/article rewrite × 50 = $7,500 for uncertain recovery.
 
-## What I'd Tell My 2019 Self
+**Lesson:** Affiliate content without original testing is a depreciating asset. I treat this as a $180/month annuity that will eventually hit zero.
 
-Start smaller. Charge more. Build the email list before the product. Expect platform breakage. And never, ever believe the "set it and forget it" stories — the people telling them either haven't been doing it long enough or they're selling you the course on how to do it.
+### 4. Print-on-Demand: Technical T-Shirts ($95/month)
 
-The system works. It's paid my mortgage for four years. But it's not magic. It's a machine — and machines need oil, parts replacement, and someone who knows how to fix them when they break.
+~200 designs uploaded to Redbubble and TeePublic since 2020. Niche: dev humor, sysadmin jokes, Kubernetes puns.
+
+**Reality:** 90% of revenue comes from 12 designs. The other 188 earn pennies. I stop uploading. Margins too thin ($3-5/shirt) and platform algorithm changes randomly suppress visibility.
+
+**Honest assessment:** This is a hobby that pays for coffee. Not a system.
+
+---
+
+## The Three That Failed
+
+### 5. Dropshipping: Home Office Accessories (Lost $4,200)
+
+Shopify store, Oberlo suppliers, Facebook ads. 2018.
+
+**What killed it:** Ad costs doubled in 60 days. Supplier shipped wrong color on 30% of orders. Chargebacks hit 2.8%—Stripe held $3,000 reserve. I quit at month 4.
+
+**Takeaway:** No control over fulfillment, no brand moat, platform dependency on FB ads. Pure arbitrage dies when margins compress.
+
+### 6. Course: "Build a Micro-SaaS in 30 Days" (Lost $1,800 production cost)
+
+Recorded 6 hours of video. Launched to 2,000 email subscribers. 47 sales at $97. Refund rate: 14%.
+
+**Why:** Buyers wanted hand-holding, not videos. I refused to build a cohort component. Competitors shipped cohort-based versions at $500+ and ate the market.
+
+**Lesson:** Information products require community or accountability to justify price. Pure content courses race to zero.
+
+### 7. Mobile App: Habit Tracker for Developers (Lost 400 hours, $0 revenue)
+
+React Native. App Store + Play Store. 200 downloads. 3 daily active users after month 2.
+
+**Failure mode:** No distribution channel. ASO doesn't work for utility apps without brand. Paid acquisition CAC > LTV. I had no audience in this niche.
+
+**Hard truth:** Building the product is 20% of the work. Distribution is 80%. I keep relearning this.
+
+---
+
+## The Meta-System: How I Evaluate New Ideas Now
+
+Every new project passes through this filter before I write code or spend money:
+
+| Criteria | Threshold | Why |
+|----------|-----------|-----|
+| **Recurring revenue potential** | Yes/No | One-time sales require constant acquisition |
+| **Platform dependency** | < 2 critical platforms | Notion + Gumroad = 2. Shopify + FB + Supplier = 3 (too many) |
+| **Distribution channel I own** | Email list or SEO asset | Rented audiences vanish |
+| **Maintenance ceiling** | < 5 hrs/month at scale | Otherwise it's a job |
+| **Moat** | Switching cost or data advantage | Templates have none. SaaS has workflow lock-in. |
+| **Downside cap** | < $500 + 40 hours to test | Limits catastrophic failure |
+
+If it fails any criterion, I don't build it.
+
+---
+
+## What I'd Build If Starting Today
+
+**A B2B data product.**
