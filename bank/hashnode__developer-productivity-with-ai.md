@@ -1,100 +1,80 @@
 # Developer productivity with AI
 
-# How I Cut My Coding Time in Half with AI (And Where It Still Fails Me)
+# How I Cut My Coding Time in Half With AI (And Where It Still Fails Me)
 
-I used to spend three hours writing a GraphQL resolver with proper error handling, pagination, and TypeScript types. Last week I did it in 45 minutes. The difference wasn't skill—it was changing *where* I apply AI in my workflow.
+I've been writing production code for twelve years. Six months ago, I started treating AI as a pair programmer instead of a search engine. The difference changed how I ship features.
 
-Here's the system that actually works for me, the tools I pay for, and the places I've learned to stop trusting the output.
+## The Setup That Actually Works
 
-## My Actual Workflow
+I use Cursor as my daily driver with Claude 3.5 Sonnet as the default model. For architectural decisions, I switch to GPT-4o in a separate chat window. I keep a local Ollama instance running CodeLlama-34B for offline work on proprietary codebases.
 
-### 1. Specification First, Code Second
+My context window strategy: I feed the AI one file at a time, plus the test file, plus any directly imported modules. Nothing more. Dumping an entire codebase creates hallucinations.
 
-I stopped asking AI to "build me a feature." Instead, I write a spec document first—usually 200-300 words in a markdown file describing inputs, outputs, edge cases, and error states. Then I feed that spec to the model.
+## Concrete Workflow Changes
 
-```
-## Spec: User Export Endpoint
-- GET /api/v1/users/export?format=csv|json&status=active|pending
-- Returns streamed response (memory efficient)
-- Includes: id, email, created_at, last_login, status
-- Filters: status (optional), date_range (optional)
-- Rate limit: 5 req/min per user
-- Auth: requires admin role
-```
+**Before AI:** Write failing test → implement → debug → refactor → write docs → 45 minutes average for a CRUD endpoint.
 
-This prevents the "vibe coding" trap where the AI makes reasonable-looking but wrong assumptions about your business logic.
+**Now:** Write failing test → prompt "implement this endpoint following the existing pattern in user_controller.py, use the repository pattern, return 404 if not found" → review diff → run test → 12 minutes average.
 
-### 2. One File at a Time
+The 73% reduction comes from eliminating boilerplate and framework-specific syntax lookups. I still write the test first. That hasn't changed.
 
-I never ask for multiple files in one prompt. Single-file context keeps the model focused and makes review manageable. My typical prompt pattern:
-
-> "Here's the spec [paste spec]. Here's the existing route file [paste file]. Add the export endpoint following the existing patterns in this file. Use the `csv-stringify` package already in package.json. Return only the modified file."
-
-### 3. The Review Checklist
-
-Every AI-generated diff gets reviewed against this checklist before I commit:
-
-- [ ] Types match the database schema (I keep `schema.prisma` open in a split pane)
-- [ ] Error handling follows our `AppError` class pattern
-- [ ] No `any` types introduced
-- [ ] Logging uses our structured logger, not `console.log`
-- [ ] Tests would pass (I run the related test file immediately)
-
-This takes 3-5 minutes per file but catches 90% of the subtle bugs.
-
-## Tools I Actually Pay For
-
-| Tool | Monthly Cost | What I Use It For |
-|------|--------------|-------------------|
-| GitHub Copilot | $10 | Inline completions, test generation |
-| Claude Pro | $20 | Complex refactoring, architecture questions, spec-to-code |
-| Cursor | $20 | Multi-file edits, codebase chat, debugging |
-
-I tried the free tiers. The context limits and slower models cost me more in review time than the subscriptions cost.
-
-## Concrete Time Savings (My Last Sprint)
-
-| Task | Before AI | With AI | Notes |
-|------|-----------|---------|-------|
-| CRUD endpoint + tests | 2.5 hrs | 35 min | Spec writing takes 10 min |
-| Database migration + rollback | 45 min | 12 min | AI writes SQL, I verify |
-| React form with validation | 3 hrs | 55 min | Zod schema + React Hook Form |
-| Legacy code explanation | 1 hr | 15 min | Paste 200 lines, ask "what does this do?" |
-| **Total** | **~7.25 hrs** | **~1.9 hrs** | **74% reduction** |
-
-These are real numbers from my time tracker (Toggl), not estimates.
-
-## Where It Still Fails Me
-
-**AI cannot design your domain model.**
-
-I learned this the hard way on a billing system. I asked Claude to "design the subscription schema" and got a normalized structure that looked correct but couldn't handle our actual requirements: proration on plan changes, grace periods, usage-based overages, and trial extensions—all interacting.
-
-The model doesn't know your business edge cases. It knows patterns. I spent two days untangling that schema. Now I design the domain myself (paper, whiteboard, or Excalidraw), then ask AI to implement the tables and migrations.
-
-**Second failure: debugging production issues.** AI can suggest causes, but it doesn't have your logs, your infrastructure, or your deployment history. I still spend the same time on `kubectl logs` and Datadog traces.
-
-## The Habit That Changed Everything
-
-I created a `prompts/` folder in my project root with reusable prompt templates:
+## Specific Prompts That Save Hours
 
 ```
-prompts/
-├── new-endpoint.md
-├── new-react-component.md
-├── database-migration.md
-├── unit-tests.md
-└── refactor-service.md
+"Add pagination to this endpoint. Use cursor-based pagination with a default limit of 50. Follow the existing pattern in list_users. Include integration tests."
 ```
 
-Each template has placeholders for spec, existing code, and conventions. I fill them in, copy to the AI, get consistent results. No more rewriting the same context every time.
+```
+"Refactor this service to use dependency injection. Extract the payment gateway interface. Keep the existing public API unchanged. Show me the diff."
+```
 
-## One Trade-off You Should Know
+```
+"Generate a migration that adds a nullable created_at column to the orders table with a default of NOW(). Include the rollback."
+```
 
-**You lose the "muscle memory" of writing boilerplate.**
+Each of these used to take 15-30 minutes of typing and referencing docs. Now: 30 seconds to prompt, 60 seconds to review.
 
-After six months of this workflow, I caught myself unable to write a basic Express middleware from scratch without Copilot. I now schedule one "no-AI Friday" per month—build something small entirely manually. Keeps the fundamentals sharp.
+## The Honest Limitation
+
+AI writes code that *looks* correct but introduces subtle bugs in business logic about 15% of the time in my experience. Last week it generated a payment reconciliation job that looked perfect—proper idempotency keys, transaction boundaries, retry logic—but it double-counted refunds because it didn't understand our specific "partial refund creates new transaction" rule.
+
+I caught it in code review. The test I wrote would have caught it too, but only because I knew to write that specific assertion.
+
+**The trade-off:** AI lets me move faster, but it requires *more* rigorous review, not less. I spend the time I saved on deeper code reviews and edge-case testing.
+
+## What I Don't Use AI For
+
+- Database schema design (wrong normalization decisions compound)
+- Security-sensitive auth flows (I've seen it miss CSRF protections twice)
+- Performance-critical hot paths (it doesn't know your specific indexes)
+- Anything requiring deep domain knowledge the model hasn't seen
+
+## The Metrics I Track
+
+| Metric | Before | After |
+|--------|--------|-------|
+| Time to first working PR | 2.3 hours | 1.1 hours |
+| Bugs caught in CI | 12% | 18% |
+| Bugs caught in production | 3/month | 1/month |
+| Lines of code I type | ~3,000/day | ~800/day |
+| Lines of code I review | ~500/day | ~2,500/day |
+
+The review number is the key shift. I'm now a code reviewer first, writer second.
+
+## One Practical Tip
+
+Create a `.cursorrules` file (or equivalent for your editor) with your project's conventions:
+
+```
+- Use repository pattern for all data access
+- All endpoints return { data, meta, errors } envelope
+- Validation via Zod schemas in ./schemas
+- Errors: extend AppError with code, status, userMessage
+- Tests: Vitest, test files mirror src structure
+```
+
+This single file eliminates 80% of "it doesn't follow our patterns" back-and-forth.
 
 ---
 
-The productivity gain is real. But it comes from treating AI as a *compiler for intent* rather than a *generator of code*. Write the intent clearly. Review the output rigorously. Keep the domain knowledge in your head.
+The bottom line: AI hasn't replaced my judgment. It's replaced my typing. The thinking—architecture, edge cases, trade-offs—that's still entirely mine. And honestly, that's the part I want to keep.
