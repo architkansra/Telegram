@@ -1,43 +1,43 @@
 # Passive income systems
 
-# How I Built a Passive Income System That Runs Without Me
+# Building a Passive Income System That Actually Runs Without Me
 
-I spent eighteen months building a system that now earns money while I sleep. It did not start passive. It started as a spreadsheet, a landing page, and a lot of unpaid hours.
+I remember the first night I made money while asleep. It was $14.27 from a $29 spreadsheet template I had built months earlier. It was not life-changing, but it proved the machine could turn on by itself. Since then, I have rebuilt that system three times for different products. Each version follows the same structure.
 
-Here is exactly how I put it together, what it earns, and where it still breaks.
+Here is how I set it up, what it costs, and where it still breaks down.
 
-## The product
+## 1. Sell one asset, not a service
 
-I created a 47-page PDF guide on pricing freelance services. I priced it at $29. I wrote every word myself, designed the cover in Canva, and hosted the file on Gumroad, which handles payment processing and automatic delivery.
+Passive income starts with something you build once and sell repeatedly. I chose digital templates because they have zero shipping cost and no inventory. My first product was a Notion project tracker for freelance writers. I priced it at $29.
 
-Why a digital guide? Because inventory is zero. Once the file exists, selling ten copies costs the same as selling ten thousand.
+The rule I follow: the asset must solve one specific problem for one specific person. If you try to serve everyone, you serve no one, and the page will not convert.
 
-## The traffic engine
+## 2. Use a storefront that delivers automatically
 
-I do not run ads. I rely on one long-form article on my WordPress site that ranks for a specific search phrase, plus three guest posts I placed on niche industry sites years ago. That article brings in roughly 600 to 900 visitors per month. About 12 percent of those visitors land on my email capture page.
+I host my products on Gumroad. When someone buys, the platform handles payment, tax, and file delivery. I do not touch the order. Gumroad takes 10 percent of each sale. There are no monthly fees unless you upgrade to Pro.
 
-I use ConvertKit for the landing page and the email list. The lead magnet is a free one-page pricing checklist. People trade their email address for it, and then they enter an automated sequence.
+Alternative tools I have tested include Lemon Squeezy and Payhip. They all work. The important part is that the customer receives a download link immediately, without you sending an email.
 
-## The email sequence
+## 3. Build an evergreen traffic source
 
-The automation is five emails delivered over seven days.
+Social media posts die in 48 hours. I do not rely on them for income. Instead, I write three long-form guides that answer questions people type into search engines. Each guide lives on a simple WordPress site and links to my product page.
 
-- Email 1: Delivers the checklist and tells the story of why I wrote the guide.
-- Email 2: Breaks down one common pricing mistake.
-- Email 3: Shows a before-and-after example from a student who used the method.
-- Email 4: Answers the three objections I hear most often.
-- Email 5: Offers the $29 guide with a direct purchase link.
+Those three articles currently bring between 400 and 600 visitors a month. They were written once and updated once a year at most. The rest of the time, they run on their own.
 
-The sequence converts at about 3.1 percent. That means for every hundred new subscribers, roughly three people buy the guide.
+## 4. Capture email addresses before the sale
 
-## The numbers
+Not everyone buys on the first visit. I use ConvertKit to collect email addresses with a free checklist related to the paid product. After someone signs up, they receive a five-email sequence over seven days.
 
-Setting this up took about 140 hours of work across writing, design, email setup, and testing. Today, maintaining it takes roughly two hours per month—mostly checking that links still work and answering occasional customer questions.
+The sequence does three things: it explains the problem, shows how the paid template solves it, and offers a limited-time discount. My conversion rate from visitor to buyer is roughly 2.3 percent. From email subscriber to buyer, it is closer to 6 percent.
 
-Revenue fluctuates between $800 and $1,400 per month depending on how well the search article is performing. Gumroad deposits the money directly to my bank account. I do not touch the fulfillment.
+## 5. Automate the handoff
+
+I connect the tools with Zapier. When someone submits the ConvertKit form, Zapier adds them to the email sequence. When Gumroad records a sale, Zapier tags the customer in ConvertKit so they stop receiving sales emails and start receiving onboarding tips.
+
+The stack costs about $29 per month total: $19 for ConvertKit, $10 for Zapier, and roughly $1 for domain hosting. Gumroad takes its cut only when I make a sale.
 
 ## The honest limitation
 
-"Passive" does not mean "zero maintenance." Search rankings can shift, email lists churn at roughly 2 percent per month, and the product itself becomes outdated. If I do not refresh the guide or update the article periodically, revenue trends down. The system is lower maintenance, not maintenance-free.
+This system is not passive on day one. I spent about 40 hours building the first template, writing the guides, and connecting the automation. For the first three months, I earned less than minimum wage for that time. The passivity only arrives after the asset exists and the traffic starts flowing. If you are looking for income tomorrow, this is not the path. If you can treat the upfront work as an unpaid investment, the maintenance afterward is about two hours per month—mostly answering customer emails and checking that links still work.
 
-If you want to replicate this, start with one product, one traffic source, and one email sequence. Build it once, measure the conversion at each step, and remove anything that does not pay for itself.
+If you want to start, pick one problem you have already solved for someone else, turn that solution into a downloadable file, and put it behind a payment link. Everything else is just plumbing.
