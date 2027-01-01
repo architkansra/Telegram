@@ -1,39 +1,87 @@
 # Zero-cost automation
 
-# Automating Repetitive Work Without Spending Money
+# Running My Automation on a Zero-Dollar Budget
 
-The first automation I built for zero dollars was a script that checked a vendor's pricing page every 60 minutes and sent me a Telegram message when the cost dropped below a threshold I set. It ran on an old laptop under my desk and cost nothing except the electricity I was already paying. That experience taught me that most automation does not require a monthly subscription. It requires a repeatable task and a free place to run code.
+I used to spend Friday afternoons copying rows from one spreadsheet into another, then emailing the result to three people. It took forty minutes every time, and I kept forgetting a column. I decided to stop doing it by hand, but I also refused to pay for a subscription just to move data around.
 
-## The free stack I rely on
+Here is the setup I built, what it costs, and where it breaks down.
 
-I use four tools that have genuine free tiers, not just trials.
+## The stack I actually use
 
-**Google Apps Script** runs JavaScript in the cloud at no charge. I use it to read emails, write to Google Sheets, and hit public APIs. The daily quota is generous enough for personal workflows: roughly 100 minutes of execution time per day and 20,000 calls to most Google services.
+Everything in this pipeline runs on free tiers or local hardware. I do not enter a credit card for any of it.
 
-**n8n** is a workflow automation tool I self-host on the same old laptop. The desktop app is free, and the self-hosted version is free if you provide the hardware. I connect it to webhooks, HTTP requests, and SQL databases without paying for per-task credits.
+- **GitHub Actions** – triggers workflows on a schedule or when code is pushed. My account includes a monthly allotment of build minutes at no charge.
+- **Python 3** – handles the logic inside those workflows. I install only standard-library modules plus `requests` so I do not depend on heavy packages.
+- **Google Apps Script** – reads and writes to Google Sheets without spinning up a server.
+- **n8n** – self-hosted through Docker on an old laptop I keep plugged in at home. It connects services that do not have native webhooks.
+- **A free webhook service** – catches notifications and forwards them to a Discord channel I created for logs.
 
-**GitHub Actions** gives free minutes for public repositories and a smaller but usable allotment for private ones. I use it to run nightly checks that do not need a computer left on at home.
+Total monthly cost: zero dollars.
 
-**Telegram Bot API** is completely free for sending messages. I created a bot through BotFather, copied the token, and used it as a notification channel for every script I write.
+## A concrete example: the weekly report pipeline
 
-## A concrete automation: price monitoring
+I automate a report that pulls numbers from a form, formats them, and sends a summary to a team channel.
 
-Here is the exact workflow I run for zero cost.
+**Step 1: Collect the data**
 
-1. **Target:** A public product page that lists a price in a `<span class="price">` element.
-2. **Checker:** A Google Apps Script bound to a Google Sheet. It fetches the HTML, extracts the price with a regular expression, and compares it to the last known price stored in the sheet.
-3. **Trigger:** A time-driven trigger in Apps Script set to run every hour. This costs nothing and requires no server.
-4. **Alert:** If the price is lower than the previous value, the script sends a POST request to `https://api.telegram.org/bot<TOKEN>/sendMessage` with my chat ID and the new price.
-5. **Log:** Every run appends a row to the sheet with the timestamp, price, and whether an alert fired.
+A Google Form writes responses to a Google Sheet. I open Apps Script from the sheet (Extensions > Apps Script) and paste a function that grabs the last row:
 
-The sheet now contains months of price history. I did not pay for a scraping service, a database, or a messaging platform.
+```javascript
+function sendNewResponse() {
+  var sheet = SpreadsheetApp.getActiveSheet();
+  var lastRow = sheet.getLastRow();
+  var data = sheet.getRange(lastRow, 1, 1, 5).getValues()[0];
+  
+  var payload = JSON.stringify({
+    name: data[0],
+    email: data[1],
+    score: data[2],
+    timestamp: data[4]
+  });
+  
+  UrlFetchApp.fetch("YOUR_N8N_WEBHOOK_URL", {
+    method: "post",
+    contentType: "application/json",
+    payload: payload
+  });
+}
+```
 
-## Where free automation breaks
+I set a trigger so this runs on every form submission. That costs nothing.
 
-The honest trade-off is reliability. When you run on free tiers and self-hosted hardware, there is no support team to call when something changes. A website can update its HTML structure, a free API can tighten its rate limit, or a laptop can go to sleep and stop your cron job. My price monitor has failed silently before because the vendor changed one class name. I only noticed days later when I manually checked the page and saw the price had already dropped and recovered. Free automation works well, but you accept that you are the on-call engineer.
+**Step 2: Process it in n8n**
 
-## Keeping it running for the long term
+On the old laptop, I run n8n in Docker:
 
-I treat zero-cost automation like infrastructure, not a magic button. I keep a text file with every bot token, webhook URL, and trigger schedule so I can rebuild a broken workflow in minutes. I also avoid chaining too many free services together. If one link in the chain changes its terms, the whole automation dies. Keeping each piece independent means I only replace one part instead of rebuilding everything.
+```bash
+docker run -it --rm \
+  -p 5678:5678 \
+  -v n8n_data:/home/node/.n8n \
+  n8nio/n8n
+```
 
-If you have a repetitive digital task and an hour to spend, you can probably automate it for nothing. Start with one trigger, one action, and one free tool. The rest follows.
+I create a workflow with these nodes:
+
+1. **Webhook** – receives the JSON from Apps Script.
+2. **Code** – a short JavaScript block that validates the score. If it is below 70, the workflow flags the row for review.
+3. **HTTP Request** – appends a row to a second Google Sheet using the Sheets API with a service account key I generated once.
+4. **Discord** – posts a one-line message to a private channel: `New response: [name] scored [score]`.
+
+The whole workflow takes about two seconds to execute.
+
+**Step 3: Schedule cleanup**
+
+Every Sunday at 02:00, a GitHub Actions workflow runs a Python script that archives rows older than thirty days into a separate tab and sends me an email if the archive contains more than one hundred rows.
+
+The workflow file looks like this:
+
+```yaml
+name: Weekly Archive
+on:
+  schedule:
+    - cron: '0 2 * * 0'
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses:
