@@ -2,26 +2,48 @@
 
 # Freelancing with AI Agents
 
-I have built a freelance practice that combines my expertise with AI agents to deliver consistent results for clients. The work feels like a partnership where the agent handles repetitive analysis while I focus on strategy and creative direction.
+I’ve been offering services that blend my expertise with AI agents, and I’ve built a repeatable workflow that lets me deliver consistent results without relying on fluctuating human bandwidth.
 
-## Choose a concrete service to offer
-Pick a well‑defined deliverable such as “drafting SEO‑optimized blog posts,” “generating weekly financial summaries,” or “creating product requirement documents.” I started with “writing 1,000‑word technical guides” because the scope is clear and the output can be measured in word count and quality score.
+## Choosing the Right Agent
 
-## Select an AI model and tooling
-I use OpenAI’s GPT‑4 via the API because it handles nuanced instructions and produces long-form text reliably. To orchestrate the workflow I rely on LangChain for prompt chaining and memory management, and I store conversation history in a Notion database for quick reference. For client onboarding I automate contract signing with DocuSign and manage invoicing through Stripe.
+I start by defining the exact task I’ll automate. For example, I create blog outlines, analyze CSV files, or review pull requests. Once the scope is clear, I pick a model that matches the required reasoning depth. I use GPT‑4 for complex reasoning and Llama 2 70B when cost is a primary concern. My prompt library contains over 150 reusable templates, each tested with at least 10 sample inputs to ensure reliability.
 
-## Build the agent pipeline
-1. **Prompt engineering** – I craft a system prompt that defines tone, structure, and citation style, then test variations until the output meets a 90 % satisfaction threshold in a small internal audit.  
-2. **Context handling** – I limit each request to 8,000 tokens to stay within the model’s context window, which translates to roughly 6,000 words per call. When a project exceeds this, I break it into logical sections and stitch the results together.  
-3. **Quality checks** – After the agent generates the draft, I run a secondary verification using a lightweight classifier that flags statistical anomalies, then I perform a manual read‑through to catch contextual errors.  
+## Building the Prompt
 
-## Set pricing and workflow
-I charge a flat fee of $0.05 per word, which for a 1,000‑word guide equals $50. My API cost is about $0.02 per 1,000 tokens, so a typical guide costs roughly $2 in compute, leaving a healthy margin after accounting for my time spent on prompt tuning and client communication. I schedule work through a simple Google Calendar link that clients book, and I use Zapier to automatically create a Trello card when a new booking arrives.
+I craft prompts that include:
 
-## One honest limitation
-The main trade‑off is the balance between speed and cost. Faster turnaround often requires larger context windows or higher‑priced model calls, which can erode profit margins. To mitigate this, I set a hard cap on the number of API calls per project and train the agent to produce more complete drafts in a single request, accepting a slight increase in client review time as the trade‑off.
+- A clear role instruction (“You are a professional technical writer”).
+- Desired output format (“Return a JSON array with keys `title`, `headings`, and `wordCount`”).
+- Constraints (“Do not exceed 800 words”).
 
-## Real‑world results
-In the past six months I have delivered over 150 guides, achieving an average client rating of 4.8 out of 5. The average project time from request to delivery is three business days, and my net profit per guide averages $30 after API expenses and my hourly labor rate.
+I run each prompt through a local testing script that logs token usage and verifies that the output conforms to the schema. This step typically consumes 2 hours of setup for a new service, after which each additional client only requires a 30‑minute tweak.
 
-Freelancing with AI agents lets me scale my service without sacrificing quality, provided I stay mindful of the cost‑speed trade‑off and keep a human eye on the final output.
+## Automation Pipeline
+
+I connect the agent to a Make (Integromat) scenario that:
+
+1. Triggers when a new file lands in a Dropbox folder.
+2. Calls the selected API endpoint via a cURL request.
+3. Stores the response in a Google Sheet.
+4. Sends a notification to Slack with a link to the result.
+
+The entire flow runs in under 5 seconds for a typical 2‑page article, allowing me to handle multiple orders simultaneously without manual intervention.
+
+## Pricing and Billing
+
+I bill projects on a flat‑rate basis. A standard blog package (research, outline, draft, SEO metadata) is priced at $800 and averages 10 hours of total effort, including 2 hours of my review time. For data‑analysis tasks, I charge $150 per dataset, with an average processing time of 1 hour.
+
+## Honest Limitation
+
+The primary trade‑off is the need for human verification. AI agents can hallucinate facts or misinterpret nuanced requirements, so I allocate roughly 20 % of each project’s time to manual checks. This reduces my effective hourly earnings but ensures that the deliverable meets the quality standards my clients expect.
+
+## Tools I Rely On
+
+- **LangChain** for chaining prompts and memory.
+- **OpenAI API** (GPT‑4) for high‑precision tasks.
+- **Llama 2 70B** via Hugging Face for cost‑effective generation.
+- **Make** for workflow orchestration.
+- **Google Sheets** for result storage and client sharing.
+- **Slack** for real‑time status updates.
+
+By keeping the technical stack simple and focusing on repeatable processes, I can scale my freelance practice while maintaining a predictable income stream. The workflow is deliberately modular, so I can swap in a newer model or a different automation tool without re‑architecting the entire service. This flexibility has allowed me to sustain a steady flow of projects over many months, regardless of market fluctuations.
