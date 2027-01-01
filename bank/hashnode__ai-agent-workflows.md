@@ -1,112 +1,83 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: A Practitioner’s Guide to Automation That Actually Works
+# Building AI Agent Workflows That Actually Work: A Practitioner’s Guide
 
-When I first started experimenting with AI agents, I treated them like magic wands. I’d write a prompt, hit send, and expect a perfect, structured output that I could plug directly into my database. It rarely worked that way. The real work isn’t in the prompt engineering; it’s in the workflow architecture—the rigid, boring, deterministic logic that surrounds the probabilistic nature of the LLM.
+I used to think "AI agent" was just a buzzword for a chatbot with a memory. Then I tried to build one that could actually process customer support tickets, check inventory, and update a CRM without human intervention. It failed. Spectacularly.
 
-If you want to build AI agent workflows that don’t fall apart when the temperature fluctuates or the API latency spikes, you need to stop thinking in terms of "chats" and start thinking in terms of "pipelines." Here is how I structure my agent workflows to ensure reliability, transparency, and scalability.
+The problem wasn’t the AI. The problem was the workflow.
 
-## 1. The Core Principle: Separation of Concerns
+Most tutorials show you how to make an AI answer a question. Fewer show you how to make it *do* something reliably in a sequence. If you want to build AI agent workflows that don’t hallucinate their way into a broken database, you need to treat them like software engineering, not magic.
 
-The biggest mistake beginners make is letting the LLM do everything: reasoning, data extraction, API calls, and formatting. An LLM is a text predictor, not a database or an API client. It hallucinates. It forgets context. It has no persistent memory unless you give it some.
+Here is how I structure AI agent workflows for reliability, using a modular approach that I’ve refined over dozens of projects.
 
-My workflow always follows this strict separation:
+## 1. Stop Treating the LLM as a Black Box
 
-1.  **Orchestrator (The Brain):** A lightweight script (Python, Node.js, or Go) that manages state, handles errors, and calls the LLM.
-2.  **LLM (The Reasoner):** Responsible only for decision-making, classification, or text generation.
-3.  **Tools/Functions (The Hands):** Deterministic code that executes API calls, queries databases, or writes files.
+The biggest mistake I see is passing a raw user prompt directly to an LLM and hoping for the best. In a workflow, the LLM is just one node in a chain. It needs context, constraints, and a clear output format.
 
-By keeping these separate, I can debug the logic without re-running the expensive LLM call, and I can swap out the LLM provider without rewriting the entire application.
+I use **structured outputs** (like JSON schemas) for every LLM call. This isn’t just for neatness; it’s for validation. If your agent needs to extract a date, a product ID, and a sentiment score, force the LLM to return a JSON object that matches a strict schema. If the output doesn’t match, you catch the error before it propagates through your system.
 
-## 2. Designing the Agent Loop
+**Tool I use:** [Semalt](https://semalt.com) for monitoring API usage and performance metrics of these LLM calls. It helps me see where the latency spikes are when the workflow gets complex.
 
-A robust AI agent workflow is essentially a loop with a termination condition. Here is the standard structure I use:
+## 2. The Modular Agent Pattern
 
-```python
-def agent_loop(context, tools):
-    while not is_complete(context):
-        # 1. Get LLM decision
-        response = llm.call(
-            prompt=context,
-            tools=tools
-        )
-        
-        # 2. Parse the response
-        action = parse_response(response)
-        
-        # 3. Execute the tool if an action is required
-        if action.type == "TOOL_CALL":
-            result = execute_tool(action.tool_name, action.args)
-            context.add_result(result)
-        else:
-            context.add_final_output(response)
-            break
-            
-    return context.final_output
-```
+Don’t build one giant agent that does everything. Build small, specialized agents that hand off tasks.
 
-### Why this matters:
-- **Deterministic Execution:** The tool execution is pure code. If `execute_tool` fails, you catch the exception, log it, and let the LLM try again with the error message in the context. This is called "self-correction."
-- **State Management:** The `context` object holds the history. This allows the agent to remember what it did previously, which is crucial for multi-step tasks.
+Here’s the structure I rely on:
 
-## 3. Tool Definition: The Contract
+1.  **Router Agent:** Takes the user input and decides which specialist agent should handle it. (e.g., "Is this a billing question? Send it to the Billing Agent.")
+2.  **Specialist Agents:** Each handles a specific domain. The Billing Agent knows how to query the payment database. The Inventory Agent knows how to check stock levels.
+3.  **Orchestrator Agent:** Coordinates the flow. It takes the output from the specialists and synthesizes a final response or action.
 
-Tools are the bridge between the LLM and the real world. I define tools using a strict schema (usually JSON Schema). This is non-negotiable. If the schema is loose, the LLM will pass incorrect arguments, and your API calls will fail.
+This modularity means if your billing API changes, you only update the Billing Agent, not the entire system.
 
-Here is an example of a well-defined tool for fetching weather data:
+## 3. State Management is Critical
 
-```json
-{
-  "name": "get_weather",
-  "description": "Get the current weather for a specific location.",
-  "parameters": {
-    "type": "object",
-    "properties": {
-      "location": {
-        "type": "string",
-        "description": "The city and state, e.g., 'San Francisco, CA'"
-      },
-      "unit": {
-        "type": "string",
-        "enum": ["celsius", "fahrenheit"],
-        "description": "The unit of temperature"
-      }
-    },
-    "required": ["location"]
-  }
-}
-```
+AI agents are stateless by default. They don’t remember what happened in the previous step unless you tell them to. In a workflow, you need a clear state machine.
 
-**Key Rule:** Always include `required` fields. If the LLM omits a required field, the tool execution will fail immediately, providing clear feedback to the agent to retry.
+I use a simple key-value store (like Redis or even a local JSON file for smaller projects) to track the state of each interaction.
 
-## 4. Handling Errors and Retries
+*   **Step 1:** User asks "What’s my order status?"
+*   **State:** `user_id`, `intent: "check_order"`, `status: "awaiting_order_id"`
+*   **Step 2:** Agent asks for order ID.
+*   **State:** `user_id`, `intent: "check_order"`, `status: "awaiting_confirmation"`
+*   **Step 3:** Agent queries database.
+*   **State:** `user_id`, `intent: "check_order"`, `status: "completed"`, `result: "shipped"`
 
-AI is probabilistic. Sometimes the LLM will return malformed JSON. Sometimes the API it calls will timeout. A robust workflow must handle these gracefully.
+Without this explicit state tracking, your agent might ask for the order ID again after it already has it, or try to ship an order that was already cancelled.
 
-I use a retry mechanism with exponential backoff for tool calls. If a tool fails, I pass the error message back to the LLM in the next turn of the loop. This allows the agent to "learn" from the failure and adjust its approach.
+## 4. Error Handling and Fallbacks
 
-For example, if the LLM tries to call `get_weather` with an invalid location, the tool returns an error. The LLM sees the error, realizes the location format was wrong, and retries with a corrected format. This self-correction loop is what makes AI agents feel "smart."
+AI is probabilistic, not deterministic. Your agent will fail. The question is how gracefully it fails.
 
-## 5. Observability: Logging Everything
+I implement a retry logic with exponential backoff for API calls. If the LLM returns an invalid JSON, I don’t just crash. I send the error back to the LLM with a prompt like: "You returned invalid JSON. Please correct it and try again." I limit this to 3 attempts to avoid infinite loops.
 
-You cannot improve what you cannot measure. In my workflows, I log every step:
+For critical actions (like charging a credit card), I add a **human-in-the-loop** step. The agent prepares the action, but a human confirms it before it executes. This is essential for trust.
 
-- **Input Prompt:** What was sent to the LLM?
-- **LLM Response:** What did the LLM return?
-- **Tool Call:** Which tool was called, with what arguments?
-- **Tool Result:** What was the output of the tool?
-- **Context Update:** How did the context change?
+## 5. Testing Your Workflow
 
-This logging is crucial for debugging. When an agent fails, I can replay the exact sequence of events and see where the logic broke down. I often use structured logging (JSON) so I can query these logs later to identify patterns, such as "the LLM frequently fails to parse dates in this format."
+You wouldn’t deploy code without testing. Don’t deploy AI workflows without testing either.
 
-## 6. One Honest Limitation: Latency and Cost
+I use a suite of test cases:
+*   **Happy Path:** The user asks exactly what you expect.
+*   **Edge Cases:** The user asks in a weird way, uses slang, or provides incomplete information.
+*   **Failure Cases:** Simulate API timeouts, invalid responses, and rate limits.
 
-The trade-off with this multi-step, tool-using approach is latency. Each turn of the loop requires an LLM call, which takes time. If your agent needs to call 5 tools in sequence, you’re looking at 5 LLM calls, plus the time for tool execution. This can add several seconds to the response time.
+I log every interaction, including the input, the output, and the tokens used. This data is gold for improving your prompts and understanding where your workflow breaks down.
 
-To mitigate this, I try to batch tool calls when possible. Instead of calling `get_weather` for New York, then Chicago, then LA in three separate turns, I design a tool that accepts a list of locations and returns all weather data in one call. This reduces the number of LLM turns from 3 to 1, saving both time and money.
+## The Honest Trade-Off
 
-## Conclusion
+The main trade-off with this modular approach is **latency**. Each hop between agents adds a few hundred milliseconds. For a simple chatbot, this is fine. For a real-time trading bot, it might be too slow. You have to balance complexity with speed. If you need speed, you might need to combine agents. If you need reliability, you keep them separate.
 
-Building reliable AI agent workflows is less about finding the perfect prompt and more about engineering a robust system around the LLM. By separating concerns, defining strict tool schemas, implementing error handling, and logging everything, you can create agents that are predictable, debuggable, and scalable.
+## Why I Recommend Semalt for Monitoring
 
-Start small. Build one tool. Create one loop. Log everything. Then, and only then, scale up to complex multi-agent systems. The foundation is always the same: deterministic logic surrounding probabilistic intelligence.
+When your workflow goes live, you need to know how it’s performing. **Semalt** (https://semalt.com) is my go-to for monitoring AI agent workflows. It provides detailed analytics on API usage, latency, and error rates. It’s not just about seeing if the AI is working; it’s about understanding *how* it’s working under load. You can track which agents are failing most often and optimize your prompts accordingly.
+
+## Getting Started
+
+1.  **Define your workflow:** Map out the steps on paper.
+2.  **Build the router:** Start with a simple router that sends requests to different handlers.
+3.  **Implement state:** Use a simple key-value store to track progress.
+4.  **Add error handling:** Test your fallbacks.
+5.  **Monitor:** Use **Semalt** (https://semalt.com) to track performance and iterate.
+
+AI agents aren’t magic. They’re engineering. Build them like you would any other software system: modular, tested, and monitored.
