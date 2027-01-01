@@ -83,7 +83,7 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "\u092d\u093e\u0930\u0924\u0940\u092f 100 \u0930\u0941\u092a\u092f\u0947 \u0915\u093e \u0928\u094b\u091f",
-    "until": 1798821870.0358195,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
       "devto",
@@ -176,7 +176,8 @@
     "from-voluntary-guidelines-to-binding-rules-the-future-of-ai-": 1798795969.270233,
     "codex-desktop-sends-raw-git-diffs-to-analytics-with-analytic": 1798796194.67053,
     "icici-bank-holidays-2027": 1798798403.6349194,
-    "samsung-galaxy-s27-ultra-price": 1798801047.9861808
+    "samsung-galaxy-s27-ultra-price": 1798801047.9861808,
+    "100": 1798801214.5770662
   },
   "warmup": {
     "last_run": "2027-01-01 10:54",
