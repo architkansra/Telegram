@@ -188,10 +188,10 @@
     "happy-new-year-2027-a-thank-you-a-story-and-a-request-to-the": 1798807389.1196907
   },
   "warmup": {
-    "last_run": "2027-01-01 12:14",
-    "spent": 40,
-    "queue_posts": 13,
-    "bank_posts": 8
+    "last_run": "2027-01-01 13:22",
+    "spent": 6,
+    "queue_posts": 6,
+    "bank_posts": 0
   },
   "posting_pause": false,
   "initial_fill_done": true,
