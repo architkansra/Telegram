@@ -83,7 +83,7 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Why 2027 Could Be The Year Consumers Delegate To AI - Forbes",
-    "until": 1798837276.6844103,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
       "devto",
@@ -91,8 +91,6 @@
     ]
   },
   "topic_blocklist": {
-    "altman-says-ai-models-now-smarter-than-people-in-important-w": 1798728924.396434,
-    "claude-sift-beacon-evidence": 1798730430.8876934,
     "whatsapp-s-metadata-collection-undermines-end-to-end-encrypt": 1798734913.2964897,
     "sri-lankan-academy-trains-hundreds-to-flood-britain-with-ai-": 1798735871.9264736,
     "top-10-healthcare-ai-stories-of-2026-fast-moving-on-all-fron": 1798737752.93881,
@@ -193,7 +191,8 @@
     "check-application-status-cm-kamal-yojana": 1798814239.5381415,
     "king-movie-shah-rukh-khan-film": 1798814411.5668736,
     "cert-in-may-ramp-up-hiring-amid-increase-in-ai-led-cyberatta": 1798814620.5131059,
-    "ram-madhav-in-2027-the-ai-singularity-is-upon-us-the-indian-": 1798814801.2061362
+    "ram-madhav-in-2027-the-ai-singularity-is-upon-us-the-indian-": 1798814801.2061362,
+    "why-2027-could-be-the-year-consumers-delegate-to-ai-forbes": 1798818045.5053313
   },
   "warmup": {
     "last_run": "2027-01-01 15:11",
