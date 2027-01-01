@@ -1,48 +1,46 @@
 # AI agent workflows
 
-# How I Structure AI Agent Workflows
+# Building AI Agent Workflows That Run Unsupervised
 
-The first agent I built to process vendor invoices ran for six hours and cost $47 before I killed it. It kept re-reading the same PDF, hallucinating a missing tax ID, and spawning new sub-tasks to find it. I had given it a goal but no guardrails.
+I started building AI agent workflows after I got tired of copying and pasting between my CRM, my notes, and my invoice generator. The first version took three hours to set up and broke every time the LLM changed its output format. After running about forty production workflows across client onboarding, content research, and expense reconciliation, I settled on a pattern that works without babysitting.
 
-Since then, I have rebuilt that workflow three times. Each version replaced open-ended autonomy with a tighter loop: plan, act, observe, and stop. Here is the pattern I use now, with the exact tools, numbers, and trade-offs.
+## What I mean by "agent workflow"
 
-## The Core Loop
+An agent workflow is not just a chatbot with a fancy prompt. It is a directed graph where language models decide which tool to call next, based on the output of previous steps. Unlike a static prompt chain, an agent can loop, skip steps, or flag a result for human review before moving forward.
 
-I treat every agent as a state machine, not a free-form chat. The cycle has four steps:
+The difference matters. A static chain fails hard when one step returns unexpected data. An agent workflow can detect that failure, retry with a different tool, or route the exception to a queue.
 
-1. **Plan** — The LLM decides the next single action based on the current state.
-2. **Act** — A deterministic tool executes that action (query a database, call an API, read a file).
-3. **Observe** — The result is written back into state as structured text.
-4. **Decide** — A router checks whether the goal is met, or whether to loop again.
+## My stack
 
-If the router does not see progress after three cycles, the workflow halts and flags a human.
+I use a small, repeatable set of tools:
 
-## Tools I Actually Use
+- **CrewAI** for role-based agent orchestration. I define agents with names like "Researcher," "Enricher," and "Writer," each with a specific goal and a backstory that constrains behavior.
+- **LangChain** when I need a custom state machine rather than a role-based crew.
+- **OpenAI GPT-4** or **Claude** for reasoning, depending on which model handles the task more cheaply.
+- **Pinecone** for vector memory when the workflow needs to remember context across runs.
+- **n8n** as the glue between webhooks, databases, and email.
+- **Python** for custom tool wrappers that scrape websites, validate email formats, or query internal APIs.
 
-- **Orchestration:** Python with LangGraph. I prefer explicit graph nodes over magic auto-agent loops because I can trace exactly which node failed.
-- **State:** PostgreSQL. Each run gets a `run_id`, and every tool output is inserted as a row before the next LLM call. This makes replaying a failed run trivial.
-- **LLM calls:** A single model endpoint with a 10-second timeout and temperature set to 0.1. Creativity is the enemy of reliable workflows.
-- **Scheduling:** n8n or cron triggers the entry point; the agent itself never decides when to start.
+## A concrete workflow: lead qualification
 
-## A Concrete Example: Invoice Intake
+Here is the exact flow I run for inbound sales leads.
 
-Here is the step sequence for an invoice-processing agent:
+**Step 1: Trigger.** An inbound email hits a webhook in n8n. The payload includes sender address, subject, and body text.
 
-1. Receive PDF via webhook.
-2. Extract text with a fixed OCR tool (not an LLM).
-3. Agent parses vendor name, invoice number, and total amount.
-4. Tool checks the vendor against an internal allow-list.
-5. If matched, tool writes a draft record to the accounting system.
-6. Agent summarizes the result and emails a stakeholder.
+**Step 2: Researcher agent.** This agent extracts company name, domain, industry, and estimated company size from the email body. It also runs a domain lookup to verify the company exists. Output is a structured JSON object.
 
-Constraints I hard-code into every run:
+**Step 3: Enricher agent.** The agent queries a B2B data provider for firmographic data: employee count, revenue range, tech stack, and funding stage. If the data provider returns nothing, the agent retries once with a domain-only query.
 
-- **Max 5 LLM steps** per workflow. If the agent cannot finish in five decisions, it stops.
-- **Max $2 cost** per run. I track token usage in state and abort if the limit is approached.
-- **No write actions without confirmation.** The agent can draft records, but a separate endpoint requires a human click to commit.
+**Step 4: Qualifier agent.** This agent compares the enriched data against my ideal customer profile. Rules include: 50 to 500 employees, SaaS or fintech industry, headquartered in North America, and not a direct competitor. It outputs a score from 0 to 100 and a one-sentence rationale.
 
-## One Honest Limitation
+**Step 5: Branching.** 
+- Score above 70: the Writer agent drafts a personalized outreach email using the research and enrichment data. The draft lands in my draft folder for review. It is never sent automatically.
+- Score below 70: the lead is logged to a Google Sheet labeled "nurture" and the workflow ends.
 
-Agents are non-deterministic. Give the same input twice, and you may get two different execution paths. That flexibility is the reason to use an agent instead of a script, but it means you cannot guarantee identical output or identical latency. I mitigate this by capping steps, logging every transition, and reserving irreversible actions for human approval.
+**Step 6: Human checkpoint.** I review the draft, edit if necessary, and send. The agent logs whether I sent, edited, or rejected the draft so it can learn which patterns lead to acceptance.
 
-If you need a task to produce the exact same result every time, write a script. Use an agent only when the task requires judgment between steps and you can afford the variance.
+## Numbers I track
+
+- **Setup time:** roughly six hours for the first version of a new workflow. Cloning it for a different client takes about forty-five minutes.
+- **Cost per run:** between $0.08 and $0.22 in API tokens, depending on email length and how many enrichment lookups are required.
+- **Routing accuracy:** about 85 percent of leads are routed to
