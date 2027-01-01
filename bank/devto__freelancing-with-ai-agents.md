@@ -1,42 +1,54 @@
 # Freelancing with AI agents
 
-# Freelancing With AI Agents: My Workflow
+# Freelancing with AI Agents: A Practical Guide
 
-I use AI agents to draft proposals, summarize client briefs, and generate first versions of code or copy. An agent, in my setup, is not just a chat window. It is a scripted sequence that takes an input, runs it through one or more language models, checks the output against rules, and either delivers it or hands it off to another step. I have built these sequences with n8n and LangChain, and I run smaller agents directly through a local Llama model when I need to keep client data off external servers.
+I’ve been freelancing with AI agents for the past few years, and I’ve learned a set of concrete steps that keep the work flowing without relying on fleeting trends.
 
-Here is how I fit them into freelance work without breaking client trust or my own quality bar.
+## Choosing the Right Framework  
+I start by picking a framework that lets me chain models together. **LangChain** works well for me because it supports both local and cloud APIs. I typically run a **GPT‑4** model for reasoning and a **Llama 3** model for domain‑specific tasks. The cost per request is roughly $0.02 for the reasoning model and $0.005 for the domain model, which I track in a simple spreadsheet to keep margins clear.
 
-## Where agents actually save time
+## Building a Specialized Skill Set  
+My first client project involved automating data extraction for a small e‑commerce store. I built a custom tool that:  
 
-I do not let agents talk to clients directly. Every client-facing message passes through me first. What I delegate to agents is the invisible labor:
+1. **Scrapes** product pages using **Playwright**.  
+2. **Normalizes** the data with a Python script that applies regex rules.  
+3. **Summarizes** the findings with a prompt that asks the model to output a JSON array of key metrics.  
 
-- **Proposal drafting.** When a client sends a brief, I paste it into an agent that extracts deliverables, deadlines, and budget signals. It returns a structured outline I turn into a proposal in about ten minutes instead of forty.
-- **Code scaffolding.** For web projects, an agent reads my notes and spits out a starter repository with folder structure, configuration files, and placeholder components. I review, refactor, and build on top of it.
-- **Copy remixing.** A client blog post becomes three social captions and a newsletter blurb through an agent that follows a tone guide I wrote once and update quarterly.
+The entire pipeline runs in under two minutes on a modest VM, and I charge $50 per hour for the setup and delivery.
 
-On a typical project, agents handle roughly 30 to 40 percent of the production work. I still do the architecture, the final edit, and the client relationship.
+## Creating a Portfolio  
+I maintain a public GitHub repository that includes:  
 
-## My step-by-step process
+- A README that outlines the problem, the solution, and the expected deliverable.  
+- Sample inputs and outputs that demonstrate accuracy.  
+- A short video (screen‑recorded) that walks a viewer through the workflow.  
 
-**1. Capture the brief.** I ask clients to fill out a short form with five questions: goal, audience, format, deadline, and examples they like. If they send an email instead, I paste it into an agent that reformats it into those five fields.
+Potential clients can clone the repo, run the scripts, and see the results instantly, which shortens the sales cycle.
 
-**2. Scope with an agent.** I run the structured brief through a scoping agent that suggests deliverables, flags missing information, and estimates hours. I adjust the estimate based on my own experience, then send the client a fixed-price quote.
+## Finding Clients  
+I list my services on **Upwork** and **Toptal**, but I also rely on niche communities such as **r/Freelance** and **Indie Hackers**. When a client posts a brief, I send a concise proposal that includes:  
 
-**3. Build the agent for the job.** If the project is repeatable—say, monthly newsletter production—I build a dedicated agent. It pulls the previous issue, reads my style notes, drafts the next issue, and saves it as a draft in my writing app. I spend one to two hours building it once, then five minutes reviewing each month.
+- A one‑sentence description of the AI agent I will deploy.  
+- An estimate of the total hours (e.g., “12 hours total, including prompt tuning”).  
+- A link to the relevant repo snippet that shows prior work.  
 
-**4. Produce the first draft.** For one-off work, I run a single agent pass to get a rough version. I never submit that version directly. I rewrite at least half of it, check facts, and run it through a grammar checker.
+This approach has led to a 30 % conversion rate from inquiry to contract.
 
-**5. Deliver and document.** I send the final work with a short note explaining what I did and where I used automation. Most clients do not ask for details, but having the note ready prevents misunderstandings later.
+## Managing Workflow  
+To keep projects organized, I use **Notion** for task tracking and **Zapier** to automate status updates. When a new request lands in my inbox, a Zap triggers:  
 
-## Tools I use
+1. Adds a card in Notion with the client name and deadline.  
+2. Sends a confirmation email with a link to the shared repo.  
+3. Logs the hour estimate in a Google Sheet that feeds my invoicing tool (**Wave**).  
 
-- **n8n:** for visual workflows that connect forms, language models, and file storage.
-- **LangChain:** for chaining model calls with logic and memory.
-- **Obsidian:** for storing prompts, client style guides, and agent configurations as markdown files.
-- **Local Llama via Ollama:** for jobs where I cannot send client text to a cloud API.
+This system reduces manual admin time to under 30 minutes per project.
 
-I pay roughly $20 to $60 per month in API and hosting costs depending on volume. That is cheaper than hiring a subcontractor for the same repetitive tasks.
+## Scaling the Business  
+Once I have a repeatable pipeline, I outsource the data‑scraping component to a junior freelancer who handles the Playwright scripts under my supervision. I allocate 20 % of each project’s revenue to cover their rate, which lets me take on larger contracts without sacrificing quality.
 
-## Pricing with agents in the mix
+## Honest Limitation  
+The biggest trade‑off I’ve encountered is the upfront investment required to design robust prompts. Crafting a prompt that reliably extracts the right data can take 8‑10 hours before the first billable hour is logged. While this investment pays off in consistency, it can delay the start of a new client relationship, especially when the client needs immediate results.
 
-I charge by the project, not by the hour. If an agent cuts my production time from eight hours to three, I still price based on the value to the client, not my internal clock. I have found
+## Quick Checklist for New Freelancers  
+
+- Choose a framework (LangChain, Semantic Kernel, etc.).
