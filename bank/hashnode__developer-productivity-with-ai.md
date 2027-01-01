@@ -2,109 +2,63 @@
 
 # How I Cut My Coding Time in Half Using AI (And Where It Still Falls Short)
 
-I used to spend six hours on a feature that now takes me two and a half. The difference isn't magic—it's knowing exactly where AI accelerates me and where it creates more work than it saves.
-
-## The Setup That Actually Works
-
-I run a local-first workflow with **Cursor** as my primary editor, **Claude 3.5 Sonnet** for architecture discussions, and **GitHub Copilot** for inline completions. I pay for all three because the $50/month combined cost pays for itself in a single afternoon of avoided context-switching.
-
-My rule: AI writes the first draft. I write the second. I never accept a suggestion without reading it line by line.
-
-## Where AI Saves Me Hours
-
-### Boilerplate That Used to Eat Mornings
-
-Last month I needed a REST API with authentication, rate limiting, and OpenAPI docs for a side project. Three years ago this was a full day. With Cursor's `@codebase` context, I described the requirements in a comment block, hit `Cmd+K`, and got:
-
-- Express + TypeScript scaffold with Zod validation
-- JWT middleware with refresh token rotation
-- Redis-backed rate limiter (100 req/min per IP)
-- Swagger UI at `/docs` with all schemas generated from Zod
-
-**Time: 47 minutes.** I spent another 20 minutes fixing the refresh token expiry logic—the AI had set it to 7 days instead of my required 30.
-
-### Test Generation That Catches Real Bugs
-
-I feed the AI my implementation and ask: "Write integration tests for the happy path, then three edge cases a junior dev would miss."
-
-For a payment webhook handler, it generated tests covering:
-- Idempotency key replay (caught a duplicate charge bug)
-- Malformed signature header (prevented 500 errors from Stripe retries)
-- Network timeout during downstream service call (revealed missing circuit breaker)
-
-**Result: 84% coverage in 15 minutes vs. 2 hours manual.** I still write unit tests myself—the AI tends to mock too aggressively.
-
-### Refactoring Legacy Codebases
-
-I inherited a 12,000-line React codebase with zero tests and prop drilling six levels deep. I asked Cursor to:
-
-1. Identify all components using `useContext` for the same three values
-2. Extract a single `AppProvider` with TypeScript interfaces
-3. Update every consumer component
-
-**Two hours.** Would have taken me two days manually. The AI missed one dynamic import in a lazy-loaded route—I caught it during the smoke test.
-
-## Where AI Creates More Work
-
-### Architecture Decisions It Can't Make
-
-I asked Claude to design a microservice boundary for a monolith split. It gave me a clean domain-driven design with event sourcing. Beautiful on paper. 
-
-**The problem:** It didn't know our team of three can't operate Kafka, our compliance team forbids event replay, and our latency budget is 50ms p99.
-
-I spent three hours explaining constraints, then designed the boundary myself in 45 minutes. AI doesn't know your organizational reality.
-
-### Debugging Production Issues
-
-When our checkout service started returning 502s under load, I pasted the stack trace and Docker configs into Claude. It suggested:
-- Increase Node.js `--max-old-space-size`
-- Add connection pooling to PostgreSQL
-- Implement request queuing
-
-**None worked.** The real issue: a third-party fraud API with a 2-second timeout that our circuit breaker didn't account for. AI sees code, not system behavior.
-
-### The "Almost Right" Trap
-
-This is the biggest time sink. AI generates code that *looks* correct but has subtle bugs:
-
-```typescript
-// AI suggestion
-const user = await db.users.findUnique({ 
-  where: { email }, 
-  include: { subscriptions: true } 
-});
-return user.subscriptions[0]; // Crashes when user has zero subscriptions
-```
-
-I now add a comment: `// TODO: handle empty array` before accepting any data access code. Learned this after three production incidents.
+I used to spend six hours on a feature that now takes me two and a half. The difference isn't talent or experience—it's knowing exactly where AI fits in my workflow and where it actively slows me down.
 
 ## My Actual Workflow
 
-| Task | Tool | Time Before | Time Now | Verification Step |
-|------|------|-------------|----------|-------------------|
-| New endpoint + tests | Cursor + Copilot | 3-4 hrs | 45 min | Run tests, check OpenAPI |
-| Bug fix in unknown codebase | Cursor `@codebase` | 2-3 hrs | 30 min | Add failing test first |
-| Database migration | Claude (planning) + Cursor (SQL) | 1 hr | 15 min | Run against staging copy |
-| Code review | Manual (AI assists) | 30 min | 20 min | I read every diff |
+**Morning: Spec → Tests → Implementation**
+
+I start by writing a detailed spec in a markdown file. Not a prompt—an actual spec with input/output examples, edge cases, and acceptance criteria. Then I feed that spec to Claude with a system prompt that says: "Write failing tests first. Use pytest. Follow the existing codebase patterns in @/tests."
+
+The model generates tests that actually pass once I implement the feature. About 70% of the time they're usable as-is. The other 30% need fixing—usually because the model invented a helper function that doesn't exist or assumed a database schema I haven't created yet.
+
+**Midday: Refactoring with Context**
+
+When I need to touch legacy code, I paste the relevant files (usually 3-5 files, under 2000 lines total) and ask: "Here's the current implementation. I need to add X without breaking Y. Show me the minimal diff."
+
+Key constraint: I never ask for a full rewrite. I ask for a diff. The model returns unified diff format, which I apply with `git apply --check` first, then `git apply`. If it fails, I paste the error and the model fixes it. Usually takes two rounds.
+
+**Afternoon: Code Review Simulation**
+
+Before I push, I run my changes through a local LLM with this prompt: "Act as a senior engineer reviewing this PR. Check for: SQL injection, race conditions, memory leaks, and inconsistent error handling. Be nitpicky."
+
+It catches about 40% of the issues my human reviewers would catch. The rest are architectural—things like "this service is doing too much" or "we already have a pattern for this in module X." The model doesn't know our codebase history.
+
+## Tools I Actually Pay For
+
+| Tool | Monthly Cost | What I Use It For |
+|------|-------------|-------------------|
+| Claude Pro | $20 | Spec-to-tests, refactoring diffs, code review simulation |
+| GitHub Copilot | $10 | Inline completions in VS Code, mostly boilerplate |
+| Cursor | $20 | Multi-file edits, but I cancelled after 3 months—see below |
+
+I cancelled Cursor because its "composer" feature hallucinated file paths in our monorepo about 15% of the time. Claude's manual copy-paste workflow is slower but has zero hallucination on file structure because *I* provide the context.
 
 ## The Honest Trade-off
 
-**I've lost some deep understanding of code I didn't write.**
+**AI makes me faster at writing code. It makes me slower at understanding code.**
 
-When AI generates a complex regex for log parsing or a recursive tree traversal, I often can't explain *why* it works six months later. I mitigate this by:
-- Adding explanatory comments for anything non-obvious
-- Rewriting one AI-generated function per week from scratch
-- Keeping a "patterns I should know" Notion page
+When I write the implementation myself, I build a mental model. When AI writes it, I have to *read* the code to build that same model—and reading unfamiliar code takes me longer than writing familiar code. For a feature I'll own for months, I still write the core logic myself. I only delegate: tests, boilerplate, migration scripts, and one-off internal tools.
 
-But there's no free lunch. The 50% speedup comes with a maintenance tax I'm still calculating.
+Last month I let AI write a payment reconciliation module. It worked. Three weeks later a bug appeared in production. I spent four hours tracing through code I didn't write, adding logging, reconstructing the logic. If I'd written it, I'd have found the bug in twenty minutes.
 
-## Start Small
+**Rule I follow now:** If I'll be the one debugging it at 2 AM, I write it. Everything else is fair game.
 
-Don't overhaul your workflow. Pick **one** repetitive task this week:
-- Generate a CRUD endpoint with tests
-- Convert a JavaScript file to TypeScript with strict mode
-- Write a GitHub Actions workflow from a description
+## Concrete Numbers From My Last Quarter
 
-Measure the time. Read every line. Decide if it's worth it for *your* codebase, your team, your constraints.
+- **Features delivered:** 23 (vs 14 previous quarter)
+- **Lines of code written by me:** ~8,400 (vs ~11,200)
+- **Lines of code reviewed from AI:** ~31,000
+- **Bugs caught in production:** 3 (vs 5 previous quarter)
+- **Time spent debugging AI-generated code:** ~18 hours
 
-The AI isn't replacing you. It's handling the typing so you can focus on the decisions that actually matter.
+The bug count didn't drop proportionally with speed. That's the tax.
+
+## What I'd Tell My Past Self
+
+1. **Invest in context management.** A 50-line spec saves 2 hours of back-and-forth. I keep a `/specs` folder in every repo now.
+2. **Never paste secrets.** I use a local `.env.example` template and tell the model "assume standard env vars."
+3. **Learn to read diffs fast.** `git diff --color-words` changed my review speed more than any AI tool.
+4. **Accept the comprehension tax.** Budget 20% of "saved time" for reading and understanding what the model produced.
+
+The productivity gain is real. But it's not magic—it's a shift from *writing* to *directing and verifying*. If you enjoy the writing part, you'll hate this workflow. If you enjoy the shipping part, you'll wonder how you ever worked without it.
