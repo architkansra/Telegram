@@ -1,69 +1,64 @@
 # AI agent workflows
 
-# How I Build AI Agent Workflows for Automated Online Earnings
+# Building Reliable AI Agent Workflows Without the Hype
 
-I stopped writing standalone prompts and started building agent workflows when my manual outreach process hit a ceiling. A single LLM call could draft an email, but it could not find the right contact, verify the site was active, log the interaction, and follow up two weeks later without me babysitting every step. That gap is what an agent workflow closes.
+I started building AI agent workflows because I was tired of copying outputs between chat windows and spreadsheets. A single research task used to mean ten manual steps: open a browser, find a competitor page, copy pricing, paste into a sheet, repeat. I wanted a system that could plan its own steps, call the tools it needed, and stop when the job was done.
+
+Here is how I build them, what stack I use, and where they still break.
 
 ## What I mean by an agent workflow
 
-To me, an agent workflow is a chain of LLM-powered steps where each step can call external tools, make a decision based on results, and pass structured context to the next step. It is not one big prompt. It is a small team of specialized agents sharing a scratchpad.
+An agent workflow is not just a prompt sent to a model. It is a loop where a language model decides which tool to call, reads the result, and decides what to do next. The loop ends when a condition is met—usually a structured output, a human approval, or a hard step limit.
 
-I run mine on an automation platform (I use n8n, but Make or similar works), connected to an LLM API, a search API, a scraping tool, and a spreadsheet for state. The cost per full run is usually between $0.40 and $1.20, depending on how many pages the research agent reads.
+I treat the model as the controller, not the worker. The worker is the code: scrapers, APIs, database writes, and validation functions.
 
-## The workflow I use for content-driven earnings
+## The stack I actually use
 
-Here is the exact five-agent pattern I use to turn a keyword list into published, monetized content.
+- **Language model access:** OpenAI API and Anthropic API, depending on the task. I use GPT-4-class models for planning and smaller models for extraction.
+- **Orchestration:** LangGraph for stateful graphs. It lets me define nodes and edges explicitly instead of hoping the model figures out the order.
+- **Search:** Serper API for web search results returned as JSON.
+- **Storage:** Supabase for saving intermediate state and final outputs.
+- **Human gate:** A simple Notion database or Airtable base where I review outputs before they go live.
 
-### Agent 1: Research
+Typical settings I start with:
+- Temperature `0.1` for extraction and validation steps.
+- Temperature `0.7` for drafting and summarization.
+- Maximum `5` iterations per agent run to prevent infinite loops.
+- `30` second timeout per tool call.
 
-Input: one keyword and one target domain.
+## A concrete workflow: competitor pricing monitor
 
-This agent runs three search queries, opens the top three results, and extracts:
-- The main topic angle
-- The average word count of ranking pages
-- The monetization methods visible (affiliate links, display ads, products)
+This is a workflow I run on a schedule. It takes a list of competitor domains and returns a clean pricing table.
 
-It writes a brief to a Google Sheet row and flags if the domain appears abandoned (no updates in the visible archive).
+**Step 1: URL discovery**
+The agent receives a domain. It calls a search tool with the query `"[domain] pricing"`. It parses the top three results and picks the most likely pricing page URL.
 
-### Agent 2: Outline
+**Step 2: Extraction**
+A scraper node fetches the page HTML. A second model call extracts pricing tiers, features, and limits into a fixed JSON schema:
+```json
+{
+  "tier": "string",
+  "price_monthly": "number",
+  "features": ["string"],
+  "limit": "string or null"
+}
+```
 
-Input: the research brief.
+**Step 3: Validation**
+A validation node checks that `price_monthly` is a number and that at least one feature exists. If validation fails, the agent retries the extraction once with a corrected prompt. If it fails again, the node flags the domain for manual review.
 
-This agent generates a content outline with H2 and H3 headings, a proposed title, and a list of internal linking opportunities. It does not write the article yet. It only plans.
+**Step 4: Storage**
+Valid records are inserted into Supabase. Invalid records are logged with the raw HTML so I can debug later.
 
-I review the outline manually. If I reject it, the row moves to a "revision" tab and Agent 2 tries again with a tighter constraint. If I approve, it moves forward.
+**Step 5: Human gate**
+A row is added to a Notion table with status `pending_review`. I look at it once a week and flip it to `approved`. Only approved rows are exposed to the rest of the business.
 
-### Agent 3: Draft
+## How I structure the code
 
-Input: the approved outline plus the research brief.
+I separate the workflow into three layers so I can test them independently.
 
-This agent writes the full article in sections. It writes one section at a time so the context window does not collapse, then stitches them together. It inserts placeholder affiliate links where the research agent flagged relevant products.
+**Tool layer:** Pure functions with no LLM involvement. `search_web(query)`, `fetch_page(url)`, `extract_json(text, schema)`, `write_to_db(record)`. Each function returns a success or error object.
 
-Typical output: 1,200 to 1,800 words.
+**Agent layer:** LangGraph nodes that call the model with a system prompt describing available tools. The model outputs a tool choice and arguments. The graph executes the tool, feeds the result back, and repeats.
 
-### Agent 4: Publish
-
-Input: the drafted article.
-
-This agent pushes the content to my CMS via API, sets the category, adds the meta description, and schedules the post. It also updates the spreadsheet row with the published URL and the date-free status flag "live."
-
-### Agent 5: Follow-up
-
-Input: the published URL.
-
-Seven to fourteen days after publication (the exact gap is a variable I set), this agent checks if the page is indexed by querying the search API with the URL. If it is not indexed, it triggers a re-submission to the search console API. If it is indexed, it logs the position and moves on.
-
-## The numbers I track
-
-For every 100 keywords I feed into this system:
-
-- About 70 make it past Agent 1 because the other 30 are on dead domains or overly saturated topics.
-- Of the 70, I manually reject about 10 outlines at the gate.
-- The remaining 60 get drafted, published, and monitored.
-- My time investment drops from roughly four hours per article manually to about 12 minutes of review per article in the workflow.
-
-The system does not replace my judgment. It replaces the copying, pasting, and formatting.
-
-## One honest limitation
-
-The biggest trade-off is error propagation. If Agent 1 misreads a competitor’s monetization model
+**Control layer:** Step counters, timeouts, and circuit
