@@ -1,80 +1,60 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: My Free-Tier Stack
+# Zero-Cost Automation: A Free-Tier Stack That Runs Itself
 
-I used to pay a monthly subscription for a workflow tool that sent me price alerts and logged them to a spreadsheet. After a few billing cycles I realized I was paying for something a shell script could handle. I rebuilt the same system using only free tools and removed the subscription entirely. Here is the exact stack I use, the limits I hit, and how to set it up.
+I used to spend forty minutes every weekend copying numbers from one dashboard into a spreadsheet, then emailing the file to three people. I wrote a Python script that does the same job in thirty seconds, and I have not paid a cent to run it. The trick is not finding one magic tool. It is layering free tiers and open-source software so that if one service changes its pricing, the whole pipeline does not collapse.
 
-## The zero-cost stack
+## The rules I follow
 
-I rely on four tools that do not require a credit card to start:
+Before I automate anything, I check three conditions. First, the tool must have a permanent free tier or a self-hostable open-source version. Second, I should not need a credit card to sign up. Third, if the automation breaks at 2 a.m., I must be able to read the logs and fix it myself without opening a support ticket.
 
-- **n8n** (self-hosted): visual workflow builder. I run it in a Docker container on an old laptop that stays plugged in at my desk.
-- **GitHub Actions**: time-based triggers that run scripts on GitHub's servers at no cost for public repositories.
-- **Google Apps Script**: free JavaScript environment tied to a Google account. Good for reading and writing Sheets, sending email, and interacting with Drive.
-- **Telegram Bot API**: completely free message delivery. I use it for alerts instead of paying for SMS or push notification services.
+If a service fails any of those tests, I do not use it for core logic. I might use it for a convenience feature, but never for the part that moves money or data.
 
-Together these cover scheduling, logic, data storage, and delivery without a monthly fee.
+## The stack I actually use
 
-## A concrete example: price monitor
+Here is the specific combination that has kept my personal automations running at zero cost.
 
-The workflow I run most often checks a product page once per hour. If the price drops below a threshold, it sends me a Telegram message and appends a row to a Google Sheet.
+**GitHub Actions** — I host small scripts in private repositories and trigger them on a schedule. My account includes 2,000 free minutes per month, which is enough for a daily job that runs for under two minutes. I use it for backups, report generation, and API polling.
 
-Here are the steps I followed.
+**Google Apps Script** — For anything touching Google Sheets, Gmail, or Drive, I write a serverless script inside the Google ecosystem. It is free for standard use, and the daily trigger runs on Google's infrastructure, not mine.
 
-### Step 1: Create the bot
-I messaged @BotFather in Telegram, created a new bot, and saved the API token. I then started a chat with my bot and used `https://api.telegram.org/bot<TOKEN>/getUpdates` to find my chat ID. I store both values as secrets, never in plain text inside the script.
+**n8n (self-hosted)** — When I need a visual workflow with conditional logic, I run n8n in a Docker container on a Raspberry Pi I already own. The community version is free. I only pay the electricity cost of the device, which was already running for other tasks.
 
-### Step 2: Write the checker script
-I wrote a small Python script that uses `requests` and `BeautifulSoup` to fetch a product page, extract the price text, and compare it to my target number.
+**Python + cron** — On a small VPS or even an old laptop, a simple Python script plus a cron entry handles file conversion, CSV merging, and folder cleanup. This costs nothing beyond the hardware I already maintain.
+
+**Telegram Bot API** — I use a free Telegram bot to receive alerts when an automation fails. Sending messages through the Bot API is free, and I can route critical errors to my phone without building a custom notification service.
+
+## A concrete example: daily website monitor
+
+Here is a step-by-step automation I built and still run. It checks whether a page is online and sends me a Telegram message if it goes down.
+
+**Step 1: Create the bot.**  
+I messaged the BotFather on Telegram, created a new bot, and copied the API token. I then started a chat with my bot and used the `getUpdates` endpoint once to find my chat ID.
+
+**Step 2: Write the checker script.**  
+I saved this as `monitor.py` in a GitHub repository:
 
 ```python
 import requests
-from bs4 import BeautifulSoup
 import os
 
-URL = os.environ["PRODUCT_URL"]
-TARGET = float(os.environ["TARGET_PRICE"])
-TOKEN = os.environ["TELEGRAM_TOKEN"]
-CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
+URL = os.environ.get("TARGET_URL")
+BOT_TOKEN = os.environ.get("BOT_TOKEN")
+CHAT_ID = os.environ.get("CHAT_ID")
 
-headers = {"User-Agent": "Mozilla/5.0"}
-response = requests.get(URL, headers=headers, timeout=15)
-soup = BeautifulSoup(response.text, "html.parser")
-
-price_text = soup.select_one(".price").get_text(strip=True)
-current_price = float(price_text.replace("$", "").replace(",", ""))
-
-if current_price <= TARGET:
-    message = f"Price drop: ${current_price} (target ${TARGET})\n{URL}"
-    telegram_url = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
-    requests.post(telegram_url, data={"chat_id": CHAT_ID, "text": message})
+try:
+    response = requests.get(URL, timeout=10)
+    if response.status_code != 200:
+        raise Exception(f"Status code {response.status_code}")
+except Exception as error:
+    message = f"⚠️ {URL} is down: {error}"
+    requests.post(
+        f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
+        data={"chat_id": CHAT_ID, "text": message}
+    )
 ```
 
-### Step 3: Host it for free
-I created a private GitHub repository, added the script, and included a `requirements.txt` file:
-
-```
-requests==2.31.0
-beautifulsoup4==4.12.2
-```
-
-Then I added a GitHub Actions workflow at `.github/workflows/check.yml`:
+**Step 3: Add the GitHub Actions workflow.**  
+I created `.github/workflows/monitor.yml`:
 
 ```yaml
-name: Price Check
-on:
-  schedule:
-    - cron: "0 * * * *"
-  workflow_dispatch:
-
-jobs:
-  check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - name: Install dependencies
-        run: pip install -r requirements.txt
