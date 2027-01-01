@@ -1,38 +1,48 @@
 # Agent pipelines
 
-# How I Built an Agent Pipeline That Runs While I Sleep
+# Building Agent Pipelines That Actually Run Unattended
 
-The first time I let an agent pipeline run overnight, I woke up to $87 in affiliate commissions and three new email subscribers. I did not write a single word that morning. The pipeline had found a keyword, drafted a review, edited it, published it to my site, and scheduled the social shares while I was asleep.
+I stopped trusting single-agent chatbots after I watched one invent a citation in a client report. It sounded confident, cited a page number that did not exist, and nearly went out under my name. That is when I stopped treating language models as oracles and started treating them as stages in a pipeline.
 
-An agent pipeline is a chain of autonomous workers where the output of one agent becomes the input for the next. Instead of prompting one AI to do everything, you split the job into specialist roles. I run four pipelines on my sites, and each one handles a specific part of the content-to-revenue loop.
+An agent pipeline is a sequence of small, specialized agents where the output of one becomes the input of the next, with validation gates between stages. Instead of asking one model to research, write, and fact-check an article in a single pass, you split the work. One agent gathers sources. Another drafts. A third checks claims against those sources. A fourth formats the final output. If any stage fails its gate, the item routes to a human queue instead of publishing.
 
-## My stack
+Here is how I build them, the stack I use, and where they break.
 
-I use CrewAI to orchestrate the agents, Serper.dev for search results, Make.com as the glue between services, and the WordPress REST API for publishing. Payments flow through Stripe, and I track performance with a simple Google Sheet connected via Make. The total API cost runs about $12 per month per pipeline.
+## The stack I rely on
 
-## The pipeline I use most often
+I write these pipelines in Python. My standard stack is:
 
-**Step 1: Research agent**
-The agent takes a niche seed—say, "camping gear for beginners"—and searches for long-tail keywords with low competition. It outputs a list of ten topics with estimated search intent and a difficulty score.
+- **LangGraph** for orchestration and state management between nodes
+- **Pydantic** for strict input/output schemas on every agent
+- **Redis** for short-term state so a failed run can resume from the last good node
+- **OpenAI GPT-4o** for reasoning-heavy nodes and **Anthropic Claude** for long-context reading
+- **Python 3.11** as the runtime
 
-**Step 2: Writer agent**
-The writer receives one keyword and produces a 1,200-word product review. It includes an introduction, a comparison table, three product recommendations with affiliate links, and a buying guide section. I give it a tone guideline: helpful, not salesy.
+Every agent receives a validated object and returns a validated object. If the schema does not match, the pipeline halts before the next model call.
 
-**Step 3: Editor agent**
-A second agent checks the draft for grammar, formatting, internal linking opportunities, and affiliate disclosure placement. It flags anything that looks thin or generic and returns a clean version.
+## A concrete example: document intake pipeline
 
-**Step 4: Publisher agent**
-The final agent posts the article to WordPress as a draft, assigns the category, sets the featured image from a royalty-free source, and pushes the link to my social scheduling tool.
+I run a pipeline that processes vendor invoices. It has four stages:
 
-**Step 5: Monitor agent**
-Once a week, a monitoring agent checks click-through rates and commission data. If a post has zero clicks after fourteen days, the agent moves it to a "rewrite" queue instead of leaving it idle.
+1. **Extractor agent** – Reads a PDF and returns vendor name, invoice number, total amount, and due date as a Pydantic model.
+2. **Validator agent** – Checks the extracted total against line-item sums. Rejects if the variance exceeds 2 percent.
+3. **Router agent** – If confidence is below 0.85, flags the document for human review. Otherwise, passes it forward.
+4. **Writer agent** – Formats the validated data into the accounting system’s import template.
 
-## What the numbers look like
+On a batch of 100 invoices, the pipeline completes in about 45 minutes. The extractor hits 92 percent first-pass accuracy. The validator catches the rest. Roughly 6 percent of documents escalate to a human queue. Cost per document runs about $0.14 in model tokens.
 
-One pipeline produces roughly three to five articles per week. From keyword to live post, the whole process takes about eight minutes. I have seen individual pipelines earn between $200 and $900 per month depending on the niche and how many affiliate programs I have joined. The math works because the marginal cost of publishing another article is near zero once the pipeline is built.
+## Steps to build your first pipeline
 
-## The honest limitation
+**Step 1: Define the contract.** Before writing any agent logic, define the Pydantic schema for what enters and leaves each stage. If you cannot describe the output in strict types, the agent is too vague to trust.
 
-This is not passive income. It is leased income. When an API changes its response format or a merchant site updates its structure, the research agent breaks and starts returning empty results. I spend about two hours a month fixing broken connections and rewriting prompts rather than building new pipelines. If you are not willing to do that maintenance, the earnings will flatline.
+**Step 2: Build one agent and test it in isolation.** Run the extractor against 50 sample inputs. Measure accuracy. Do not add a second agent until the first one is predictable.
 
-The advantage is that the system does not take days off. While I am sleeping, eating, or working on something else, the agents are still moving content from idea to published post. That consistency is what separates a pipeline from a one-off experiment.
+**Step 3: Add a validator.** This agent does not create new content. It checks the previous agent’s output against business rules—math, format, allowed values, confidence thresholds.
+
+**Step 4: Wire the state layer.** Save the pipeline state after every node. If the writer agent times out, you should be able to resume from validation instead of re-extracting and re-validating.
+
+**Step 5: Add the human gate.** Route low-confidence outputs to a review queue. The pipeline should fail closed, not open.
+
+## One honest limitation
+
+Debugging a multi-agent pipeline is harder than debugging a single prompt. When the final output is wrong, the error could live in the extractor, the validator, or the router. Tracing which agent introduced a hallucination requires structured logging at every node, and even then, fixing one stage can regress another
