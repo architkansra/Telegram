@@ -1,54 +1,49 @@
 # Developer productivity with AI
 
-# How I Use AI to Ship Code Faster Without Losing Control
+# Shipping Code Faster: My AI-Assisted Developer Workflow
 
-I started using AI coding assistants because I was tired of writing the same boilerplate over and over. Not because I wanted to replace my judgment, but because I wanted to spend less time on syntax and more time on architecture. After two years of integrating these tools into my daily workflow, here is the system that actually stuck.
+I used to spend hours writing the same authentication middleware, pagination logic, and form validation schemas for every new project. Now I treat AI as a pair programmer that handles the rough draft while I handle the architecture, security review, and final sign-off. Here is the exact workflow I use, with the tools and numbers I actually track.
 
-## The setup I rely on
+## 1. Scaffolding with inline autocomplete
 
-I run two things side by side: an IDE-integrated autocomplete tool and a separate chat window for larger reasoning. The inline tool handles line-by-line suggestions as I type. The chat window handles things that require context beyond a single file, like explaining why a test is failing or designing a new module.
+I write TypeScript in VS Code with GitHub Copilot enabled. When I start a new feature—say, a REST endpoint that exports user data to CSV—I write the function signature and a one-line comment describing the intent:
 
-I do not paste production secrets, API keys, or customer data into either one. That rule is non-negotiable.
+```typescript
+export async function handler(req: Request, res: Response): Promise<void> {
+  // Stream query results to CSV and set the correct content-disposition header
+}
+```
 
-## Step 1: Boilerplate and scaffolding
+Copilot usually suggests the route handler, the database query, the CSV stringification, and the response headers in one block. I accept roughly 60 percent of these inline suggestions and rewrite the rest. What used to take me 40 minutes of boilerplate now takes about 10 minutes, and most of that time is spent reading the generated code rather than typing it.
 
-When I spin up a new component, I ask the assistant to generate the skeleton first. For a React form with validation, I might prompt:
+## 2. Debugging stack traces with a second pair of eyes
 
-> Create a TypeScript interface for a user registration form with email, password, and confirm password. Include Zod validation rules and React Hook Form integration.
+When a production endpoint returns a `500` and the stack trace points to a database client I rarely touch, I copy the error message and the surrounding 30 lines of code into a chat window with Claude. I ask two things: what are the three most likely causes, and what is the minimal code change to test each one.
 
-The output usually covers 60 to 70 percent of the file. I delete what I do not need, rename variables to match my codebase conventions, and write the business logic myself. This step alone saves me roughly 20 to 30 minutes per feature.
+Last month this surfaced a connection-pool timeout that I would have spent an hour reproducing locally. The AI pointed out that the client was being instantiated inside the request handler instead of reused across invocations. I moved it to a module-level singleton, added a health-check route, and the error stopped recurring. The entire debugging cycle took 20 minutes instead of an afternoon.
 
-## Step 2: Debugging without the rabbit hole
+## 3. Writing tests I would otherwise skip
 
-When an error appears, I copy the full stack trace and the surrounding function into the chat window. I ask for three possible causes, ranked by likelihood. Then I test the most likely one first.
+I used to write the happy-path test and move on. Now I ask the AI to generate edge cases for a function before I write the implementation. For a date-range validation utility, it suggested:
 
-This prevents me from spending forty minutes staring at a null pointer when the real issue was a missing environment variable. I treat the AI’s suggestions as hypotheses, not answers.
+- Start date after end date
+- Same start and end date
+- Dates spanning a leap year
+- Timezone offsets at the boundaries
+- Null and undefined inputs
 
-## Step 3: Refactoring legacy code
+I paste those cases into a Jest file, run them to confirm they fail, then write the implementation until they pass. This approach pushed my feature test coverage from roughly 55 percent to above 85 percent without adding meaningful time to the task.
 
-I pick one function at a time. I paste it into the chat and ask:
+## 4. Refactoring legacy functions
 
-> Refactor this for readability. Keep the same behavior. Explain each change.
+I keep a rule: if a function exceeds 60 lines or has more than three nested conditionals, it gets a refactor pass. I paste the function into the AI and ask it to extract pure functions, name the side effects explicitly, and return a diff I can review.
 
-I review the diff carefully. If the refactored version uses a language feature I do not understand, I do not merge it. I ask for a simpler version or rewrite it myself. The goal is maintainable code, not clever code.
+A 200-line report generator became four files: a fetcher, a transformer, a formatter, and a thin orchestrator. The logic is easier to unit test, and I can swap the data source without touching the formatting layer. I spend about five minutes reviewing the AI’s proposed diff and another ten minutes adjusting variable names to match my codebase conventions.
 
-## Step 4: Writing tests
+## The honest trade-off
 
-I write the test cases myself, then ask the assistant to generate the implementation to make them pass. Or I reverse it: I paste a function and ask for edge cases I might have missed. This catches gaps in my thinking, especially around error handling and empty states.
+AI writes code that looks correct but can silently use deprecated APIs, invent method names, or miss authorization checks. I treat every AI-generated block as untrusted input: I run it through my linter, write a test for it, and read it line by line before merging. The productivity gain is real, but it disappears if I stop reviewing and start assuming the machine knows my production environment better than I do.
 
-## The honest limitation
+## Bottom line
 
-AI writes code that works, but not always code I fully understand. When I accept a suggestion without tracing through the logic, I create future debugging debt. Six months later, I am the one who has to fix it, and I may not remember why a particular conditional was written that way. I now require myself to explain any AI-generated block out loud before committing it. If I cannot explain it, I do not ship it.
-
-## What this looks like in practice
-
-My workflow is not fully automated. It looks like this:
-
-1. Write a failing test.
-2. Ask the assistant for a minimal implementation.
-3. Run the test.
-4. Refactor until the code is readable.
-5. Delete any AI-generated comments that state the obvious.
-6. Commit only when I can defend every line.
-
-The speed gain is real. I ship small features in hours instead of days. But the quality gain only happens when I treat the assistant as a junior developer who needs code review, not as a replacement for my own judgment.
+I use AI for the repetitive parts of development—boiler
