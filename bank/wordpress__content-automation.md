@@ -1,47 +1,39 @@
 # Content automation
 
-# How I Automate Content Publishing Without Losing Quality
+# How I Automate Content on WordPress
 
-I publish between 12 and 18 pieces of content a month across three niche sites while spending roughly four hours a week in my dashboard. The rest happens through a pipeline I built once and rarely touch. This is not a set-it-and-forget-it money machine. It is a repeatable production line that moves a topic from keyword to published post with as little manual typing as possible.
+I run content automation across three WordPress sites. The system publishes about 16 posts per month, and I spend roughly four hours per week on maintenance and review. It is not a set-it-and-forget-it machine, but it does handle the repetitive parts of publishing so I can focus on editing and strategy.
 
 ## The stack I use
 
-I keep the tool count low so the system does not break when one service changes its API.
+I keep the toolset small. Adding more services means more break points.
 
-- **Airtable**: My content database. Each record holds a target keyword, proposed title, target word count, status, and final URL.
-- **Make.com**: The automation layer that watches Airtable and moves data between apps.
-- **OpenAI API**: Generates outlines and first drafts based on strict prompts I control. I do not use it to publish unedited output.
-- **WordPress REST API**: Receives the finished draft and creates a post in draft status.
-- **Hemingway Editor**: My quick readability check before anything goes live.
+- **Airtable:** I use one base as the content database. Each record holds a topic, target keyword, outline notes, status, and the final draft.
+- **Make:** This is the automation layer. It watches Airtable for status changes, sends prompts to an AI writing API, receives the draft, and pushes it to WordPress.
+- **WordPress:** I publish through the REST API so posts land as drafts, not live articles. I never let automation publish directly to the public.
+- **Grammarly:** I run every automated draft through this before I read it myself. It catches the obvious grammar and style slips.
+- **Google Sheets:** I keep a simple log of published URLs, publish dates, and primary keywords so I can spot patterns later.
 
-Monthly tool costs run between $60 and $90, depending on API usage and Airtable record volume.
+## The workflow step by step
 
-## The workflow, step by step
+1. **Capture the idea.** I add a row to Airtable with a working title, target keyword, and a short brief. I set the status to "Queued."
+2. **Trigger the draft.** When I change the status to "Generate Draft," Make pulls the row data and sends a prompt to the AI writing API. The prompt asks for a 1,000- to 1,500-word article with H2 headings, an introduction, and a conclusion.
+3. **Review the raw output.** The API returns text. I paste it into Grammarly first, then read it myself. I look for factual claims that need verification and for any phrasing that sounds generic.
+4. **Edit and format.** I rewrite the introduction if it feels flat, add internal links to older posts on the same site, and insert at least one image from my media library. I set the featured image, category, and tags manually.
+5. **Schedule or publish.** I change the Airtable status to "Ready," and Make pushes the post to WordPress as a draft. I log into WordPress, give it a final read, and hit Publish or schedule it for the following week.
 
-**Step 1: Queue the topic**
-I add a row to Airtable with a seed keyword, a target word count (usually 1,200 to 1,800 words), and set the status to "Queued." I never let the automation pick keywords on its own. Keyword selection still requires human judgment about search intent and commercial value.
+## Numbers I track
 
-**Step 2: Generate the outline**
-A Make scenario watches for "Queued" records. When it finds one, it sends the keyword and word count to the OpenAI API with a prompt that demands an H1, five to seven H2 headings, and a short note under each heading explaining what to cover. The outline returns to Airtable, and I mark the record "Outline Ready."
-
-**Step 3: Draft the article**
-The same scenario sends the approved outline back to the API with instructions to write the full draft. I set temperature to 0.7 and ask for plain, active language. The draft lands in an Airtable long-text field.
-
-**Step 4: Human edit**
-This is the non-negotiable step. I open the draft, rewrite the introduction, replace generic examples with specific ones from my own experience, and cut any repetitive transitions. I spend 15 to 20 minutes per article here. Without this pass, the content reads like every other automated post on the internet.
-
-**Step 5: Publish to WordPress**
-Once I change the Airtable status to "Approved," Make pushes the title, body, meta description, and featured image URL to WordPress via the REST API. The post is created as a draft. I log into WordPress, set the category and tags, and hit publish or schedule.
-
-**Step 6: Log the result**
-I record the publication date and target keyword in the same Airtable row so I can track which topics actually earn traffic later.
-
-## What the numbers look like
-
-Over a typical month, I produce 12 to 18 articles. Writing them from scratch would take me 20 to 30 hours. With the pipeline, my active time is about four hours per week, mostly editing and quality control. The cost per article, including tools and API calls, comes out to roughly $4 to $6.
-
-I do not claim this replaces a full-time writer. It replaces the blank-page problem and the mechanical work of formatting and uploading.
+- **16 posts per month** across the three sites.
+- **1,000 to 1,500 words** per automated draft.
+- **15 to 20 minutes** of human editing per post.
+- **4 hours per week** total system maintenance.
+- **Zero posts** published without a human reading them first.
 
 ## The honest limitation
 
-Automation handles structure and first drafts well, but it cannot produce original experience. If I rely on it too heavily, the content becomes technically correct but emotionally flat, and readers
+Automation is strong at structure, volume, and keyword targeting, but it is weak at original insight. If a topic requires a personal story, a strong opinion, or firsthand reporting, I write it manually. The system works best for explanatory content, listicles, and product roundups—not for thought leadership.
+
+## Why this matters
+
+Content automation frees up time, but it does not remove the need for judgment. I use it to handle the first draft and the technical publishing steps, while I keep the editing, linking, and final approval in my own hands. That balance keeps the output consistent without making it feel robotic.
