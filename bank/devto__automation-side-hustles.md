@@ -1,54 +1,54 @@
 # Automation side hustles
 
-# How I Built an Automation Side Hustle for Small Businesses
+# Automation Side Hustles: What I Build, Charge, and Maintain
 
-I started selling automation setups to small businesses after I built one for my own consulting work and realized most owners were doing the same repetitive data entry by hand. The pattern was always the same: a lead came in through a website form, someone copied it into a spreadsheet, sent a follow-up email, and added a task to a project board. That manual handoff took fifteen minutes per lead and happened ten times a week. I charged $450 to replace that workflow with a scenario that runs in the background.
+I build small automations for service businesses on the side. Not enterprise workflows—just the repetitive stuff that eats up a few hours every week: moving form submissions into a spreadsheet, sending reminder texts, creating invoices from completed jobs, and syncing calendars across platforms.
 
-Here is how I structure the work, what I charge, and where the friction actually lives.
+The clients are usually solo operators or small teams: cleaning companies, handymen, tutors, photographers, and landscapers. They do not need custom software. They need their existing tools to talk to each other without manual copy-paste.
 
-## The offer I sell
+## The automations that actually sell
 
-I do not sell "automation" as a vague concept. I sell one specific outcome: information moves from point A to point B without a human touching it twice. My most common package covers three steps:
+I stick to a few repeatable patterns. Each one solves a specific pain point and uses the same toolset.
 
-1. Capture: a form submission, email, or spreadsheet row enters the system.
-2. Transform: the data is cleaned, split, or enriched (for example, separating a full name into first and last fields, or looking up a time zone from a ZIP code).
-3. Deliver: the result lands in a CRM, a project board, a Slack channel, or an email inbox.
+**Lead intake to calendar.** A website form or Facebook lead ad creates a record in Airtable, sends a Slack notification to the owner, and creates a Google Calendar event. If the client uses Calendly, I route new bookings into the same Airtable base so they have one client list instead of two.
 
-I have delivered this exact architecture for a property management company routing maintenance requests, an e-commerce shop syncing orders to a fulfillment spreadsheet, and a marketing agency moving new clients from a sales pipeline into an onboarding folder.
+**Invoice and reminder workflow.** A job is marked complete in Airtable. That triggers a draft invoice in QuickBooks or Stripe, sends a payment link by email, and schedules a follow-up text seven days later if the invoice remains unpaid. I have built this exact flow for three different home-service businesses.
 
-## My actual stack
+**Content cross-posting.** A client publishes a blog post or project photo. The automation pulls it into a buffer and posts to their social accounts with a slight delay. I charge less for this because it is straightforward, but it brings in steady monthly maintenance fees.
 
-I keep the toolset small because clients do not want to learn a new operating system. They want their current tools to talk to each other.
+## My stack
 
-- **Make.com** for multi-step logic. It handles branching, filters, and error handling better than simpler tools when a workflow has more than three steps.
-- **Zapier** for simple two-app connections when the client already has a paid plan and wants something they can tweak themselves.
-- **Airtable** as a lightweight database when the client needs to view, filter, and update records manually.
-- **Google Sheets** when the client already lives in spreadsheets and just needs rows appended automatically.
-- **Gmail** and **Slack** for notifications and outbound messages.
-- **Typeform** or **Tally** for intake forms that feed the automation.
+I do not write custom code for most client work. My standard stack is:
 
-I do not build custom code unless the client specifically requests it. Maintenance is lower when I stick to no-code platforms with public APIs and visual editors.
+- **Make.com** (formerly Integromat) for multi-step logic. It handles conditional branching better than Zapier for complex handoffs.
+- **Zapier** only when the client already pays for it and wants to maintain it themselves.
+- **Airtable** as the lightweight database and client dashboard.
+- **Google Sheets** for clients who refuse to learn Airtable.
+- **Gmail** and **Twilio** for email and SMS triggers.
+- **Stripe** or **PayPal** for payment links.
+
+I avoid building on top of platforms with unstable public APIs unless the client specifically requests it and agrees to higher maintenance fees.
+
+## Pricing and scope
+
+I use a two-part model: a flat build fee plus a monthly maintenance retainer.
+
+- **Simple build** (one trigger, two actions, no error handling): $300–$500.
+- **Standard build** (3–6 steps, conditional logic, one custom API call): $600–$900.
+- **Complex build** (multi-app sync, error handling, client dashboard): $1,000+.
+- **Monthly maintenance:** $50–$150 per client, covering monitoring, fixing broken connections, and minor tweaks.
+
+Most builds take me four to ten hours. I scope the work tightly before quoting. If a client asks for "just one more thing" mid-build, I write it into a change order rather than absorbing it.
+
+A typical month looks like eight to twelve active maintenance clients. That covers my tool subscriptions and leaves a few hundred dollars in profit after I account for the time spent on support.
 
 ## A concrete example
 
-A landscaping business wanted to stop copying new website inquiries into a shared Google Sheet, then messaging the crew lead in Slack, then emailing the customer a welcome packet. The owner was doing this for every lead, usually after hours.
+One client runs a residential cleaning service. Their old process was: customer fills out a website form, owner emails the customer manually, owner adds the job to a paper calendar, owner sends an invoice after the visit.
 
-I built a scenario that:
+I replaced it with this flow:
 
-1. Watches a Typeform submission.
-2. Creates a row in a Google Sheet with the lead details.
-3. Sends a Slack message to the crew lead channel with the job address and service type.
-4. Sends the customer a templated email from a shared Gmail alias.
-5. Adds a task to a Trello board if the service type is "installation" rather than "maintenance."
-
-I charged $600 for the build and testing. The client pays a separate fee if they want me to monitor it and fix breakages. That engagement took me about six hours across two days.
-
-## Pricing
-
-I price by the project, not by the hour. Hourly pricing penalizes me for getting faster at something. My typical range:
-
-- Simple two-app sync: $250–$400
-- Multi-step workflow with conditions and error handling: $500–$900
-- Full intake-to-delivery system with database and notifications: $1,000–$1,800
-
-I also offer a maintenance option at
+1. Website form submission hits Make.com via webhook.
+2. Make creates a client record in Airtable if one does not exist.
+3. Make creates a Google Calendar event with the service address and notes.
+4. Make sends a confirmation
