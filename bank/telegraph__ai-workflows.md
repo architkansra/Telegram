@@ -1,35 +1,47 @@
 # AI workflows
 
-# How I Built an AI Workflow That Runs My Content Pipeline
+# Building an AI Workflow That Runs Without Me
 
-I run a small niche publishing site, and for a long time I was the bottleneck. I did the research, the outlining, the drafting, and the formatting myself. It took four hours to produce one article, and I could only manage two pieces a week. I built an AI workflow to handle the mechanical parts so I could focus on editing and publishing.
+I started automating content research because I was spending four hours every Monday copying competitor headlines into a spreadsheet. That was before I connected an API to a database and let a language model draft the first pass. The system still runs while I sleep, and I only touch it to approve or reject what it produces.
 
-Here is the exact stack I use and the steps that run every time.
+## The stack I use
 
-**Tools**
-- Notion: topic database and editorial calendar
-- Make.com: automation glue between apps
-- Perplexity: research and source gathering
-- Claude: outlining and drafting
-- WordPress: final publishing destination
+I run this on four tools:
 
-**The workflow, step by step**
+- **Airtable** for the queue and draft storage
+- **Make** for the automation scenario
+- **OpenAI API** for text generation
+- **Slack** for notifications
 
-1. I drop a topic keyword into a Notion database. I include a category tag and a target word count. That row is the trigger for everything else.
-2. Make.com watches the Notion database. When a new row appears, it sends the keyword to Perplexity with a saved prompt asking for statistics, quotes, and source URLs.
-3. Perplexity returns the research bundle. Make.com passes that bundle to Claude along with my outline template prompt. Claude generates a structured outline with H2 headings, bullet points, and suggested source placement.
-4. I open the outline in Notion. I spend about fifteen minutes cutting weak sections, adding one personal example, and reordering points. I do not let AI decide the narrative arc.
-5. I feed the edited outline back to Claude section by section. I ask for a first draft of each H2 separately, with a strict instruction to avoid corporate phrasing like "in today's digital landscape" or "it is important to note."
-6. Once all sections are drafted, I paste the full text into a WordPress draft via Make.com. The post status is set to pending review.
-7. I do a final read-through in WordPress, add internal links to older posts, set the featured image, and publish.
+Monthly cost: Airtable stays on the free tier, Make is about $9, and my API usage averages $12 to $18 depending on volume. I do not pay for a separate AI writing platform.
 
-**Numbers I track**
-- Articles per month: 8
-- Human time per article: 45 minutes, down from roughly four hours
-- Monthly tool cost: approximately $60 across Notion, Make.com, Perplexity, and Claude
-- Prompt templates saved: 12, stored in a plain text file so I can swap them in without rebuilding the automation
+## The workflow, step by step
 
-**The honest limitation**
-AI drafts tend to sound generic unless I spend time injecting specific examples and personal case studies. If I skip that step, engagement drops and the content blends in with everything else. I now budget twenty minutes per piece just for original examples, which means the workflow saves time but does not eliminate the need for a human voice.
+**Step 1: Queue the topic.**  
+I paste a keyword or competitor URL into an Airtable base called "Topic Queue." Each row gets a status field set to "Pending."
 
-If you are building something similar, start with one trigger and one destination. Do not try to automate the entire publishing stack on day one. Connect Notion to one AI tool, get that stable, then add the next step.
+**Step 2: Trigger the scenario.**  
+Make watches the base. When a row flips to "Pending," the scenario pulls the URL or searches the keyword, grabs the visible text from the page, and passes it to the next module.
+
+**Step 3: Generate the brief.**  
+I send the page text to the OpenAI API with a prompt that asks for three things: the main argument, the weakest point in the competitor's coverage, and a suggested angle for my own piece. The model returns roughly 150 words.
+
+**Step 4: Save the draft.**  
+Make writes that output into a second Airtable table called "Drafts," timestamped and linked back to the original topic row.
+
+**Step 5: Alert me.**  
+A Slack message hits my channel: "Draft ready for review." I open Airtable, read the model's output, and either edit it into a publishable piece or delete it and move on.
+
+## What the numbers look like
+
+I queue about 20 topics per cycle. The full automation run takes roughly eight minutes from trigger to Slack notification. Writing a first draft from scratch used to take me 35 to 45 minutes per topic. With the workflow, I spend about 12 minutes editing the model's output. That puts my effective production rate at roughly five pieces per hour instead of one.
+
+One concrete example: I fed the model a competitor article on running shoes for flat feet. It extracted four recurring complaints—arch support, sizing inconsistency, heel slip, and sole durability—and suggested an angle built around what podiatrists check before recommending stability shoes. I turned that into a full article in under fifteen minutes.
+
+## The honest limitation
+
+The model sometimes invents statistics or attributes quotes to sources that do not exist. I never publish without checking every number and name it mentions. The time I save in drafting gets spent verifying facts, so the workflow is a force multiplier for research, not a replacement for editorial judgment.
+
+## Why it matters
+
+This setup is not a money printer. It is a filter that removes the blank page. I still decide what gets published, but I no longer start from zero. The machine handles the gathering and the first draft; I handle the judgment and the final polish.
