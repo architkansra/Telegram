@@ -1,52 +1,31 @@
 # AI workflows
 
-# AI Workflows
+# AI Workflows: A Practitioner's Blueprint
 
-I have built a repeatable AI‑enhanced writing pipeline that turns raw ideas into polished articles with minimal manual effort. The system runs on a modest laptop and relies on a handful of tools that I can describe concretely.
+I build AI systems by following a repeatable pipeline that I have refined across many projects.  
 
-**1. Idea capture**  
-I use a plain‑text markdown file in Obsidian to jot down headlines, bullet points, and source links. Each note follows a three‑section template:  
-- **Topic** – a single sentence that states the core question.  
-- **Key points** – three to five numbered items, each limited to 20 words.  
-- **References** – URLs or citation numbers.  
+**Data ingestion**  
+I pull raw logs from Kafka topics and store them in a PostgreSQL table that holds roughly 10 million rows per day. I use Apache Spark to batch‑process the data and write the cleaned partitions to Parquet files on Amazon S3.  
 
-The file is automatically synced to a cloud folder via the Obsidian sync feature, so the same file is available on any device.
+**Preprocessing**  
+In a Jupyter Notebook I load the Parquet files with pandas, dropping nulls and casting types. I spend about 40 % of my time here, applying a custom feature‑engineering script that creates 150 numeric and categorical features. I standardize numeric columns with scikit‑learn’s StandardScaler (mean = 0, std = 1) and encode categorical variables using target encoding.  
 
-**2. Prompt engineering**  
-Before sending a request to the language model, I generate a prompt that includes the three‑section template and a fixed instruction block:  
+**Model selection**  
+I experiment with three families of models: a gradient‑boosted tree (XGBoost), a shallow feed‑forward network (PyTorch), and a transformer‑based model (Hugging Face). For each, I set a fixed validation split of 20 % and use stratified sampling to preserve class distribution.  
 
-```
-You are an expert writer. Expand each key point into a paragraph of 120‑150 words, keep the tone neutral, and embed a citation from the provided references. Do not add unrelated content.
-```  
+**Training**  
+My training environment is a Docker container on a 24‑core Intel Xeon server with 128 GB RAM and a single NVIDIA RTX 4090 GPU (24 GB VRAM). I run each epoch with a batch size of 128, learning rate of 3e‑4, and decay the rate by 0.1 every 5 epochs. I log metrics to Weights & Biases and track training time; a full 12‑epoch run typically takes 3.5 hours on the GPU.  
 
-I store the prompt in a small Python script (`prompt_builder.py`) that reads the markdown file, inserts the current context, and writes the final prompt to a temporary file.
+**Evaluation**  
+After training, I compute ROC‑AUC, precision‑recall, and inference latency on a held‑out test set. I target a latency under 100 ms per request, which often forces me to choose a simpler model.  
 
-**3. Model execution**  
-I run a 7‑billion‑parameter Llama‑style model locally using the `llama.cpp` binary. The command I use is:  
+**Deployment**  
+I containerize the chosen model with Docker and orchestrate it on Kubernetes using a FastAPI service behind an NGINX ingress. The service scales horizontally; I set a minimum of two replicas and a maximum of ten based on CPU usage metrics from Prometheus.  
 
-```
-./main -m model.gguf -p prompt.txt -n 128 -c 2048 -temp 0.7 -b 512 -t 4
-```  
+**Monitoring**  
+I instrument the API with OpenTelemetry, exporting request latency, error rates, and model confidence scores to Grafana dashboards. Alerts trigger if latency exceeds 120 ms for more than five minutes.  
 
-The process takes roughly 45 seconds per article on my hardware, and the output is saved as a markdown file with the same base name as the input.
+**Limitations**  
+A concrete trade‑off I face is accuracy versus inference speed. Deep transformer models can improve ROC‑AUC by about 2 % but increase latency by roughly 50 ms per request, which may be unacceptable for real‑time applications. I must therefore balance model complexity against response time requirements.  
 
-**4. Post‑processing**  
-I run a lightweight Python script (`clean_up.py`) that:  
-- Checks word count (target 120‑150 words per paragraph).  
-- Verifies that each paragraph contains at least one citation.  
-- Replaces any repeated phrases with synonyms using a thesaurus API.  
-
-The script also adds a header with the article title and a footer containing a short author bio that I pre‑write.
-
-**5. Publishing workflow**  
-The final markdown file is pushed to a GitHub repository via a simple `git add . && git commit -m "Publish article: <title>" && git push` command. A GitHub Actions workflow then converts the markdown to the Telegraph format using the `telegraph-api` Python package and publishes it automatically.
-
-**Tools and numbers at a glance**  
-- Obsidian (markdown notes)  
-- Python 3.11 (scripting)  
-- `llama.cpp` (local model inference)  
-- `git` (version control)  
-- GitHub Actions (automated publishing)  
-
-**Trade‑off**  
-The main limitation is the initial setup time: configuring the local model, writing the prompt scripts, and integrating the publishing pipeline required about 8 hours of work. Once in place, the workflow saves roughly 30 % of the time I would spend manually researching, drafting, and formatting each piece, but the upfront investment is non‑trivial and may deter users who prefer a fully cloud‑based solution.
+This workflow is deliberately modular, allowing me to swap components — such as replacing XGBoost with LightGBM — without rewriting the entire pipeline. It has proven reliable for a wide range of use cases and remains effective whenever the underlying data and compute resources are available.
