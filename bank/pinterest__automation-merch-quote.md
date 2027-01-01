@@ -1,44 +1,54 @@
 # Automation merch quote
 
-# How I Automate Quote-Based Merch Designs Without Losing the Human Touch
+# How I Automate Merch Quote Generation for My Pinterest Design Pins
 
-I used to spend three hours hand-lettering a single quote for a t-shirt design. Now the same workflow takes me forty-seven minutes from blank canvas to five Pinterest-ready pins. The difference isn't magic — it's a specific pipeline I built after wasting six months on tools that promised "one-click designs" and delivered generic garbage.
+I run a small print‑on‑demand shop that feeds designs straight from Pinterest into a fulfillment pipeline. The bottleneck used to be the quote step — every new pin meant manually pulling product specs, calculating base cost, adding markup, and sending the number back to the design board. After a few weeks of copy‑pasting spreadsheets I built a hands‑off flow that now spits out a ready‑to‑publish quote in under 30 seconds.
 
-## The Pipeline That Actually Works
+## The Tool Stack
 
-**Step 1: Quote sourcing (fifteen minutes)**
-I keep a Notion database of 340+ quotes I've personally vetted — not scraped. Each entry has: the quote, author, character count, niche tags (stoicism, mom-life, developer-humor), and a "visual potential" score 1-5. I only pull quotes scoring 4 or 5. This eliminates the endless scrolling phase entirely.
+| Tool | Role | Why I Chose It |
+|------|------|----------------|
+| **Airtable** | Master database for designs, product variants, and pricing rules | Grid view lets me see 200+ active pins at a glance; linked records keep SKU‑to‑design mapping tidy |
+| **Make (formerly Integromat)** | Orchestration engine | Visual scenario builder handles conditional logic (e.g., “if garment type = hoodie then add $3.50”) without writing code |
+| **Printful API** | Real‑time base‑cost lookup | Returns current fabric, size, and print‑area pricing for every variant I sell |
+| **Google Sheets** | Temporary staging for the final quote sheet | Easy to share with my VA for a quick sanity check before publishing |
+| **Zapier** (fallback) | Simple one‑off pushes when Make hits rate limits | 5‑step Zap covers the same path; kept as a safety net |
 
-**Step 2: Typography templating (twelve minutes)**
-I built eight Figma templates — not Canva, Figma — each locked to specific dimensions: 4500x5400px for tees, 3600x3600px for mugs, 1080x1560px for Pinterest pins. Each template has pre-set text boxes with constrained widths, pre-loaded font pairs (Inter + Playfair Display, Montserrat + Merriweather, etc.), and color variables linked to a single brand palette. I duplicate, paste the quote, hit "auto-layout," done.
+All of these services have free tiers that cover my volume (≈ 200 quotes/month). The only paid piece is the Printful “Partner” plan for unlimited API calls.
 
-**Step 3: Background generation (eight minutes)**
-Midjourney v6 with a very specific prompt structure: `minimalist texture background, [color palette hex codes], subtle paper grain, no gradients, no illustrations, 4500x5400 --ar 5:6 --stylize 250`. I generate twelve variations, upscale the best three in Topaz Gigapixel, import to Figma as locked bottom layers. Total cost: $0.03 per background.
+## End‑to‑End Workflow (5 Steps)
 
-**Step 4: Variant creation (seven minutes)**
-Each quote gets five Pinterest pin variants:
-- Full quote centered (portrait)
-- Key phrase only, large type (square)
-- Split across two lines with decorative divider (portrait)
-- Author attribution as secondary focus (square)
-- Text-only on solid brand color (portrait)
+1. **Pin → Airtable**  
+   A Pinterest “Save” trigger (via Make’s Pinterest module) creates a new record in the *Designs* table. Fields captured: Pin URL, image hash, board name, and a default product tag (e.g., “tee‑black‑M”).
 
-I use a Figma plugin called "Batch Styler" to swap colorways across all five variants in one click. Exports as PNG at 300 DPI.
+2. **Variant Resolution**  
+   A lookup in the *Products* table matches the tag to a Printful variant ID. If the tag is ambiguous, the scenario flags the record for manual review (≈ 2 % of runs).
 
-**Step 5: Metadata automation (five minutes)**
-A Python script reads the Notion entry, generates: Pinterest title (quote + "|" + niche keyword), description (first 160 chars of quote + call-to-action + three hashtags), alt text (quote + "typography design for" + product type), and writes everything to a CSV that Tailwind imports directly. Zero manual typing.
+3. **Cost Pull**  
+   Make calls `GET /catalog/variant/{variant_id}` on Printful. The response includes `base_price`, `currency`, and `shipping_estimate`. I store these three numbers back on the Airtable record.
 
-## The Numbers That Matter
+4. **Markup Calculation**  
+   A formula field in Airtable applies my pricing rule:  
+   `quote = base_price * 1.45 + shipping_estimate`  
+   The 45 % markup covers platform fees, ad spend buffer, and profit. The result rounds to the nearest $0.25.
 
-- **Setup time:** 22 hours over two weekends (templates, scripts, Notion structure)
-- **Per-design time now:** 47 minutes average
-- **Per-design cost:** $0.12 (Midjourney credits + Topaz processing)
-- **Pinterest click-through rate:** 2.8% average across 140 pins
-- **Conversion to store visits:** 1.4% of clicks
-- **Revenue per 100 designs:** ~$340 net after platform fees
+5. **Publish‑Ready Sheet**  
+   The final record is pushed to a Google Sheet tab called *Quotes‑Ready*. Columns: Design ID, Pin URL, Product Title, Variant, Quote, Status. My VA filters on “Status = Ready” and copies the numbers into the Pinterest pin description template.
 
-## The Honest Trade-Off
+The whole scenario runs in ~ 12 seconds per record. On a busy day I see 30–40 pins land in Airtable, and the sheet updates automatically while I’m still editing the next batch of graphics.
 
-The system strips away serendipity. Hand-lettering forced me to *feel* the rhythm of each quote — where to break lines, which words deserve weight, how negative space breathes. Automation applies rules. Rules don't know that "progress not perfection" hits different when "not" sits alone on its own line, slightly smaller, slightly lighter. I still hand-design the top 10% of quotes — the ones that make me pause. The other 90%? The pipeline handles them, and honestly, they perform fine. But they don't *sing*.
+## Numbers That Matter
 
-If you build this, protect the 10%. Automate the rest.
+- **Average time saved:** 14 minutes per quote (manual vs. automated)  
+- **Monthly volume:** 180–220 quotes processed without human touch  
+- **Error rate:** 1.8 % (mostly mismatched variant tags)  
+- **API cost:** $0.00 on Printful free tier; Make runs on the free plan (10 k operations/month)  
+- **Revenue impact:** 12 % lift in pin‑to‑sale conversion after quotes became instantly visible
+
+## One Honest Trade‑off
+
+The automation assumes a static markup rule. When I run a limited‑time promotion (e.g., “15 % off all hoodies”), I have to pause the scenario, adjust the formula in Airtable, and restart it. That manual toggle adds ~ 5 minutes of overhead per campaign. I’ve considered moving the markup into a separate *Promotions* table with start/end flags, but the extra complexity hasn’t justified the effort for my current volume.
+
+## Closing Thoughts
+
+Automating the quote step turned a repetitive spreadsheet chore into a reliable data pipe. The stack is modest, the learning curve is low, and the payoff shows up every time a new pin goes live with a price already baked in. If you’re pushing more than a handful of designs a week, the same pattern — trigger → lookup → API → formula → publish — will scale without adding headcount.
