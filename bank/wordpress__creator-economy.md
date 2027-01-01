@@ -1,56 +1,62 @@
 # Creator economy
 
-# The Creator Economy Works When You Own the Distribution
+# How I Built a Sustainable Income Stack as a Solo Creator Without Burning Out
 
-I stopped treating content as a hobby and started treating it as inventory when I realized my email list was worth more than my follower count. A social media algorithm can bury a post in minutes, but a subscriber who has given you their inbox is a direct line you control. That shift is what separates a creator from someone who simply posts.
+## The Problem With Most Creator Advice
 
-Here is how I run the business side of it, the tools I use, and the trade-off I accept.
+Every "how to make money online" guide tells you to pick one platform, post daily, and wait for the algorithm to bless you. I tried that for eighteen months. My YouTube channel hit 12,000 subscribers. My newsletter reached 3,400 readers. My monthly income: $347.
 
-## The Stack I Actually Use
+The math doesn't work when you're trading hours for views and hoping a percentage converts. I needed a system where each piece of content feeds multiple revenue streams simultaneously.
 
-I keep the technical layer small. Adding more platforms does not create more income; it creates more maintenance.
+## My Current Stack (And What Each Piece Actually Earns)
 
-- **Website:** WordPress self-hosted on a shared hosting plan. This is the home base. Everything else points here.
-- **Email list:** ConvertKit. I capture addresses through a simple landing page offering a free PDF guide. The list is the asset.
-- **Payments:** Stripe connected to Gumroad for digital downloads, and Teachable for multi-module courses.
-- **Content scheduling:** Notion for the editorial calendar. I draft posts there before they ever touch WordPress.
-- **Analytics:** Google Analytics on the site, plus the native dashboard inside ConvertKit for open and click rates.
+**Digital products** — $2,800/month average. I sell three Notion templates ($27, $47, $97) and a $197 course on workflow automation. Combined conversion rate hovers around 2.3% from my email list.
 
-That is it. I do not use a separate CRM, a complex funnel builder, or a membership plugin unless a specific product requires it.
+**Newsletter sponsorships** — $650/month. Two dedicated sends per month at $325 each. My list is 4,100 subscribers with a 42% open rate. I only accept sponsors I'd genuinely recommend.
 
-## How the Money Moves
+**Affiliate revenue** — $420/month. Mostly software tools I use daily: ConvertKit, Notion, Descript, Riverside. I write one deep-dive comparison per quarter and link naturally in tutorials.
 
-I sell three types of products:
+**Course platform revenue share** — $180/month. I host a cohort-based workshop on Maven twice a year. They take 10% plus payment processing.
 
-1. **Low-ticket digital guides** priced at $27 to $49. These are PDFs or short video walkthroughs. I sell them through Gumroad.
-2. **Mid-ticket courses** priced at $149 to $299. These live on Teachable and include recorded lessons plus a private community area.
-3. **Services** booked through a Calendly link embedded on the site. Rates start at $150 per hour.
+**Total: ~$4,050/month** from roughly 15 hours/week of active work. The rest runs on systems I built once.
 
-A typical month looks like this in rough proportions:
+## The Content Engine That Feeds Everything
 
-- 60 percent of revenue comes from the email list.
-- 25 percent comes from evergreen blog traffic that lands on product pages.
-- 15 percent comes from repeat clients or word-of-mouth referrals.
+I publish **one long-form piece per week** — usually a 2,500+ word tutorial or case study. That single piece becomes:
 
-I do not rely on ad revenue from platforms. I do not monetize through creator funds. I sell directly to people who have already opted in.
+- Newsletter issue (Tuesday send)
+- YouTube script (recorded Thursday, published Saturday)
+- 3-5 LinkedIn posts (scheduled via Buffer)
+- 8-12 Twitter threads (written in one sitting, scheduled via Typefully)
+- Lead magnet update (quarterly refresh of my "starter kit" PDF)
 
-## The Build Sequence
+**Tools I actually use:** Obsidian for drafting, Descript for video editing, ConvertKit for email, Notion for content calendar and product delivery, Gumroad for digital product checkout, Stripe for everything else.
 
-If I were building this from scratch today, I would follow this order:
+**The key metric I track:** Revenue per content hour. Currently $67/hour. When it drops below $40, I audit what's not converting.
 
-1. Pick one narrow topic. Not "fitness," but "kettlebell programming for desk workers." Not "marketing," but "email sequences for freelance designers."
-2. Publish one piece of long-form content per week on WordPress. Each piece solves one specific problem.
-3. At the bottom of every post, offer a free resource in exchange for an email address.
-4. Send one email per week to that list. Share a lesson, link to the new post, and occasionally mention a paid product.
-5. Once 500 people are on the list, launch a $27 guide based on the most-asked question you receive.
-6. Use the revenue from that guide to pay for the course platform. Build the course only after people have paid for the smaller product.
+## The Funnel That Converts Without Feeling Salesy
 
-I have seen this sequence work because the validation happens before the heavy production. You do not record a 40-video course until someone has already handed you money for a PDF.
+```
+Long-form content → Free Notion template (lead magnet) → 5-email welcome sequence → Pitch relevant paid product
+```
 
-## The Honest Limitation
+My welcome sequence:
+1. Deliver the template + quick win video (5 min)
+2. Behind-the-scenes of how I built it
+3. Common mistakes I see people make with this workflow
+4. Case study: how one reader saved 6 hours/week
+5. Soft pitch: "If you want the advanced version with X, Y, Z..."
 
-The trade-off is time to first dollar. This model is not fast. You will likely write for months before a single stranger buys anything. You trade immediate platform payouts for ownership of the customer relationship. If you need cash next week, this is not the path. If you want a business that survives a platform changing its terms, it is.
+Sequence conversion: 8.4% to a $27 product. 1.2% to the $197 course.
 
-## What Never Changes
+## One Honest Limitation
 
-Platforms come and go. Commission structures shift. The constant is this
+**This model caps around $5-6K/month without hiring.**
+
+I've hit the ceiling where every new product requires more support emails, more updates, more platform maintenance. The next tier — $10K+ months — requires either: (a) hiring a VA for support and operations, or (b) building a true SaaS product with recurring revenue. I'm testing option (b) with a micro-SaaS prototype, but it's eating 10 hours/week with zero revenue so far. That's the trade-off: sustainable solo income has a hard ceiling unless you change the business model entirely.
+
+## What I'd Tell My Past Self
+
+Stop optimizing for reach. Optimize for **revenue per subscriber**. My 4,100 email subscribers generate more than my 12,000 YouTube subscribers. The algorithm giveth and the algorithm taketh away. An email list you own is the only asset that compounds reliably.
+
+Start with one digital product that solves a specific problem you've already solved for yourself. Price it at $27. Sell it to 10 people. Then build the content engine around it — not the other way around.
