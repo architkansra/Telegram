@@ -1,25 +1,41 @@
 # AI workflows
 
-# How I Built a Repeatable AI Workflow That Runs Without Me
+# How I Built an AI Workflow That Writes and Publishes While I Sleep
 
-I sit down at my desk with a blank Notion page and a CSV of 200 product descriptions. I do not write them by hand anymore. I built a pipeline that takes raw inputs, runs them through a large language model, cleans the output, and pushes it to a publishing queue—all while I am away from the keyboard.
+I used to spend Sunday nights rewriting product descriptions for three affiliate sites. It took four hours and left me too drained to write anything original. I stopped treating writing like a craft and started treating it like an assembly line.
 
-Here is the exact setup I use.
+Here is the exact workflow I run, the tools I use, and what it actually costs.
 
-**Step 1: Capture the input.**  
-I maintain a Google Sheet with three columns: product name, raw features, and target tone. When a new row is added, Make.com detects it within two minutes. I pay $20 a month for the Make plan that handles this volume.
+## The workflow in six steps
 
-**Step 2: Send it to the model.**  
-Make.com posts the row to the OpenAI API with a system prompt I wrote once and never touch. The prompt tells the model to convert bullet features into a 100-word description, avoid passive voice, and include the product name in the first sentence. The API call costs roughly $0.02 per item.
+**Step 1: Capture the input**  
+I drop a product URL into a Google Sheet. A Make scenario watches that sheet for new rows. When a URL appears, the scenario grabs the cell and passes it to the next module.
 
-**Step 3: Route to review.**  
-The model’s response lands in a Notion database titled “AI Drafts.” I set a filter so anything with a confidence flag below 90 percent shows up in my “Needs Edit” view. Everything else moves automatically to “Ready to Publish.”
+**Step 2: Pull the source data**  
+I use a no-code web scraper to extract the product title, specifications, price, and feature list from the page. I feed that raw text into an OpenAI model with a strict system prompt: write an 800-word review, cover pros and cons, address the target buyer directly, and keep a skeptical but fair tone.
 
-**Step 4: Publish.**  
-When I change a Notion status to “Approved,” a second Make scenario pushes the text to WordPress via the REST API and schedules it for the next available slot. The entire loop takes about 45 seconds per item.
+**Step 3: Generate the draft**  
+The AI returns a draft. I save it to a Notion database with the status "Draft." This happens automatically. I do not touch it yet.
 
-I used to spend roughly 20 minutes rewriting each description manually. Now I spend about two minutes auditing a batch of fifty, and the rest runs unattended.
+**Step 4: The human pass**  
+I open the draft, read it aloud, and change two things: I replace one generic adjective with a specific detail, and I add one sentence about how I would actually use the product. This takes eight minutes. Without this step, the piece sounds like every other AI review on the internet.
 
-The honest trade-off is voice drift. The model consistently nails structure and grammar, but it smooths out the idiosyncratic phrasing that makes our brand sound human. I still spend one hour every week reading a random sample of published pieces and rewriting the ones that sound generic. If I skip that audit, the output is clean but forgettable.
+**Step 5: Publish**  
+Make pushes the final text to WordPress via the REST API and sets it to publish at 6:00 AM. I never log into the CMS for routine posts.
 
-If you are starting from zero, begin with one repetitive writing task, one spreadsheet, and one API connection. Do not try to automate your entire content operation in a single weekend. Build one leg of the pipeline, watch it fail a few times, fix the breaks, and then add the next leg.
+**Step 6: Distribute**  
+The same scenario posts a 280-character summary and the link to X and LinkedIn. The whole chain runs without me touching it after the sheet entry.
+
+## The numbers
+
+- **Setup time:** One weekend  
+- **Articles per week:** 12  
+- **Cost per article:** About $0.14 in API tokens  
+- **My active time per article:** Under 10 minutes  
+- **Monthly output:** Roughly 48 published pieces
+
+## The honest limitation
+
+The scrapers break. If a merchant changes their page structure, the module pulls empty fields and the AI hallucinates specs. I have to open Make, fix the selector, and re-run the row. I also lose voice if I skip the human pass, so the workflow saves time but not judgment.
+
+This is not a set-and-forget money machine. It is a repeatable system that moves the blank page from the front of my day to the back, so I spend my actual writing time on the pieces that deserve it.
