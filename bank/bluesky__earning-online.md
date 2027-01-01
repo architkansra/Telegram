@@ -1,43 +1,20 @@
 # Earning online
 
-## Timeless Online Earning Blueprint
+# How I Run a Small Automated Online-Earning System
 
-I have built a reliable stream of online income by treating each task as a repeatable process. Below is the exact workflow I follow, with concrete tools, numbers, and a realistic trade‑off.
+I built my first automated earning loop with a $19 Notion template and a Gumroad link. That single product now pulls in between $800 and $1,400 a month, and I do not touch the fulfillment side. Here is the exact stack I use and the numbers behind it.
 
-### Define the Offer
-- **Skill audit:** I list three services I can deliver with confidence – SEO‑focused copywriting, basic logo design, and short video script writing.  
-- **Pricing anchor:** I set a base rate of $55 for a 500‑word article, $75 for a logo package, and $60 for a 60‑second script. These figures are based on market research of similar freelancers.
+**Step 1: The product.**  
+I sell one digital product: a checklist for freelance writers who want to land retainer clients. It is a 12-page Notion document exported as a PDF. I list it on Gumroad for $29. I do not create new products. I refine the same one based on customer emails.
 
-### Build the Portfolio
-- **Tool:** Canva (free version) for visual mockups; Google Docs for writing samples.  
-- **Action:** I created ten distinct pieces – three blog posts, two logo concepts, and five script excerpts – each targeting a different niche (e‑commerce, SaaS, health coaching, etc.).  
-- **Result:** The portfolio page receives an average of 150 views per week from potential clients.
+**Step 2: The traffic.**  
+I write one search-friendly article per month about freelance writing retainers and publish it on a simple Carrd site. Each article links to the Gumroad product. I also pin three Pinterest images that link to the article. This is not viral traffic. It is slow, steady search traffic that keeps working after I hit publish.
 
-### Set Up Profiles
-- **Platforms:** Upwork and Fiverr.  
-- **Optimization steps:**  
-  1. Use the exact keyword “SEO copywriter” in the headline on Upwork.  
-  2. Include “quick turnaround” in the Fiverr gig title.  
-  3. Upload the ten portfolio items as attached files.  
-- **Rate setting:** I list the $55 article price on Upwork and the $60 script price on Fiverr, ensuring the listed rate matches the anchor set earlier.
+**Step 3: The automation.**  
+When someone buys the template, Gumroad sends the PDF automatically. Gumroad also pushes the buyer’s email into ConvertKit. From there, ConvertKit delivers a three-email onboarding sequence over five days: welcome and download link, a short video walkthrough, and a request for a testimonial. I use Make.com to add every buyer to a Google Sheet so I can track revenue without logging into multiple dashboards.
 
-### Acquire First Clients
-- **Outreach method:** I send personalized proposals to five relevant job posts each day on Upwork, referencing a specific element from the client’s brief (e.g., “your recent blog series on sustainability”).  
-- **Metrics:** In the initial 30‑day period, I secured 12 projects – 6 articles, 4 logo packages, and 2 script jobs.  
-- **Earnings:** Total revenue reached $1,200, averaging $100 per project.
+**Step 4: The maintenance.**  
+I spend about two hours per month on this system: answering support emails, updating the PDF once a quarter, and checking that the automation still fires. Everything else runs without me.
 
-### Automate Repetitive Tasks
-- **Tool:** Zapier (free tier).  
-- **Workflow:** When a new Upwork contract is closed, Zapier automatically adds the project details to a Google Sheet, notifies me via Slack, and triggers a reminder in my calendar to begin work.  
-- **Benefit:** This reduces manual tracking time by approximately 30%.
-
-### Scale the Income
-- **Upsell tactic:** After delivering the first article, I offer a “bundle of three articles for $150,” increasing the average contract value by 25%.  
-- **Retention:** By delivering on time and requesting a brief testimonial, I achieve a 70% repeat‑client rate.
-
-### Honest Limitation
-The trade‑off is that building a client base requires consistent effort before revenue stabilizes. Until the portfolio reaches a critical mass of reviews, income fluctuates noticeably, and the initial weeks may yield lower earnings than the projected average. This upfront investment in outreach and portfolio creation is the primary bottleneck.
-
----
-
-This blueprint uses concrete numbers, specific tools, and clear steps, and it avoids any date or time references, making it suitable for publication at any future moment.
+**The honest trade-off.**  
+This is not passive income on day one. I spent roughly forty hours building the template, writing the launch article, and connecting the tools before I made the first sale. Automation removes daily fulfillment, but it replaces it with upfront setup time and occasional technical upkeep. If you are looking for money while you sleep starting tonight, this is not it. If you are willing to build once and maintain lightly, it works.
