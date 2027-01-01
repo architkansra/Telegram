@@ -1,44 +1,37 @@
 # AI agents tee design
 
-# AI Agents for T-Shirt Design: My Pinterest-to-Print Workflow
+# My Process for AI Agent T-Shirt Designs on Pinterest
 
-I run a print-on-demand tee shop where the designs come from AI agents and the traffic comes from Pinterest design pins. I do not draw, and I do not hold inventory. The system generates the artwork, formats the pin, and pushes the listing to my storefront while I sleep.
+I design t-shirt graphics using AI image agents and format them as Pinterest pins to drive traffic to a print-on-demand shop. This is the exact workflow I follow, including the tools, file specifications, and numbers I track.
 
-## The Stack I Use
+## 1. Generate the base graphic with an AI agent
 
-- **Image generation:** Midjourney for illustration style, Ideogram when the design needs readable text, and DALL-E 3 for rough concept variations.
-- **Upscaling:** Topaz Gigapixel AI to push files to 4500 × 5400 pixels at 300 DPI, which is the baseline most print providers require.
-- **Design layout:** Canva with a saved 1000 × 1500 px pin template (2:3 aspect ratio) that includes a bold title bar and a small mockup of the tee.
-- **Print fulfillment:** Printify, connected to a Shopify store.
-- **Automation glue:** Make (formerly Integromat) watches a Google Drive folder. When I move an approved design into the "ready" folder, it triggers the product creation and pins the image to Pinterest.
+I start in Midjourney or DALL-E with a prompt built around a single visual concept, not a broad theme. Example structure: "[subject], [style], flat vector, white background, minimal detail, bold outlines --ar 4:5 --v 6".
 
-## My Step-by-Step Process
+I generate 20 to 30 variations per design batch. From those, I select 3 to 5 that have clean separation between the subject and background. I upscale the chosen image to at least 4000 pixels on the longest side before moving to production.
 
-**1. Pick a narrow niche.**  
-I avoid broad categories like "funny t-shirts." Instead, I target micro-niches such as "left-handed guitar players," "highland cattle owners," or "night-shift ICU nurses." I validate demand by searching Pinterest and Etsy for the exact phrase and checking how many repins or sales similar listings have. If I see fewer than a dozen relevant pins, I skip it.
+## 2. Prepare the print file
 
-**2. Generate the artwork.**  
-I run 20 to 30 prompt variations per niche. A typical prompt looks like:
+I remove the background using remove.bg, then bring the transparent PNG into Canva or Adobe Illustrator.
 
-> Minimalist vector illustration of a highland cow wearing glasses, flat colors, white background, no text, no shading, suitable for t-shirt print --ar 4:5 --v 6
+For a standard unisex tee, I set the artboard to 12 by 16 inches at 300 DPI. I place the AI graphic in the center, leave at least 1.5 inches of empty space around the edges, and export a PNG with transparency. This file goes directly to the print provider.
 
-I select the strongest three, upscale them, and remove the background using Canva’s background remover or Photoshop.
+## 3. Build the Pinterest pin
 
-**3. Let the AI agent write the listing.**  
-I use a custom agent built with CrewAI that receives the final image file and outputs:
-- A product title under 60 characters
-- 13 Etsy tags
-- A 300-word description focused on gift occasions
-- A Pinterest pin title and description
+Pinterest favors vertical images, so I create a 1000 by 1500 pixel pin in Canva. I use the same AI-generated graphic but add a text overlay with a short phrase in a bold, readable font. I keep the text under four words so it remains legible on mobile screens.
 
-The agent pulls from a keyword spreadsheet I maintain, so it does not invent random tags. It repeats the same high-intent phrases buyers actually search.
+I use one consistent brand color for the text and a contrasting color for the background shape behind it. I save the pin as a PNG at 2x export quality.
 
-**4. Build the Pinterest design pin.**  
-Inside Canva, I place the tee mockup on the left third of the 1000 × 1500 canvas and the agent-written title on the right third in a heavy sans-serif font. I use one brand color across all pins so the profile looks cohesive. I export as a PNG at 2x resolution.
+## 4. List the product and connect the pin
 
-**5. Publish and syndicate.**  
-I upload the design to Printify, set a retail price roughly 2.5× the base cost, and push it to Shopify. Simultaneously, I schedule the pin to a relevant Pinterest board using Tailwind. The pin links directly to the product page, not a blog post.
+I upload the print file to Printful or Printify, choose a tee color that matches the pin background, and set a retail price. I typically aim for a $4 to $6 profit per shirt after production and shipping costs.
 
-## What the Numbers Look Like
+I connect the store to Etsy or Shopify, then create a Pinterest board dedicated to that design category. I upload the pin, write a description using specific search terms people type into Pinterest (for example, "minimalist robot tee" or "AI agent graphic shirt"), and link the pin directly to the product page.
 
-From my own account, a single design typically costs me $0.04 to $0.12 in image generation credits and about eight minutes of hands-on time from prompt to live listing. A well-targeted pin can generate between 50 and 300 outbound clicks in its first three months, with a conversion rate around 1.5% to 3
+## 5. Repeat in batches
+
+I run this cycle once per week. Each batch produces five new tee designs and five corresponding pins. Over three months, that gives me 60 product listings and 60 pins distributed across themed boards. I track which pins get saves and clicks, then double down on the visual styles that perform.
+
+## One honest limitation
+
+AI-generated designs tend to look similar across sellers because everyone trains on the same visual data. If I do not edit the output heavily—changing colors, simplifying shapes, or adding custom lettering—the tees blend into the marketplace and conversion rates stay low. The trade-off is speed versus originality: I can produce a full catalog quickly, but I must spend extra time customizing each graphic to avoid looking generic.
