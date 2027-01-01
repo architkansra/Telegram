@@ -1,82 +1,27 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Running an Online System on Free Tiers
+# Zero-Cost Automation
 
-I stopped paying for automation tools after my monthly bill hit $89 for a workflow that mostly moved data between two spreadsheets. I rebuilt the same system using only free tiers.
+I automate repetitive tasks without spending a cent by combining free cloud scripts with simple triggers.  
 
-Here is the stack I use and the exact steps I followed.
+First, I identify a task that repeats often, such as checking a Google Sheet for new entries and sending a notification.  
 
-## The tools
+Next, I create a Google Apps Script that runs on a time‑driven trigger every five minutes. The script reads the sheet, looks for rows where a status column equals “pending”, and uses the built‑in Gmail service to send an email to my address.  
 
-- **Google Sheets** as the database and input form
-- **Google Apps Script** as the free serverless glue
-- **Make.com** free tier for multi-step routing
-- **Telegram** for instant notifications
-- **GitHub Actions** for scheduled jobs that run without a computer being on
+To keep the script free, I host it in Google’s cloud environment, which imposes no charge for the modest execution time it consumes.  
 
-None of these require a credit card to start.
+I also set up an IFTTT applet that watches the same sheet for changes via the Google Sheets service. When a new row appears, the applet fires a webhook that calls a simple Node.js script on a free Heroku instance. The script posts a message to a Slack channel, giving me an instant visual cue.  
 
-## The workflow
+The steps I follow are:
 
-I run a lead-capture pipeline. A visitor fills out a form, the data lands in a Google Sheet, and the system routes it to the right person based on the value in a dropdown column.
+1. Open Google Sheets and add a “status” column.  
+2. Create a new Google Apps Script project, paste the code that scans the sheet and sends email, then save.  
+3. In the script editor, click “Triggers”, add a time‑driven trigger set to “Every 5 minutes”, and grant the required permissions.  
+4. In IFTTT, create an applet: “If new row in Google Sheets (status = pending) then Make a web request” to the Heroku URL.  
+5. Deploy the Node.js script on Heroku’s free tier; it listens for the webhook and posts to Slack.  
 
-### Step 1: Capture the data
+All the services I use — Google Sheets, Google Apps Script, IFTTT, and Heroku’s free tier — are free to use within their standard limits.  
 
-I created a Google Sheet with columns for `timestamp`, `name`, `email`, `service`, and `status`. I attached a Google Form to the sheet so submissions arrive automatically.
+The main limitation I face is the execution ceiling of the free Google Apps Script plan: it allows only a limited number of runs per day. When I exceed that threshold, the script stops until the next day, so I must monitor the run count and occasionally adjust the trigger interval. This trade‑off means I cannot guarantee uninterrupted automation without either upgrading to a paid plan or manually re‑enabling the script after a day.  
 
-### Step 2: Detect new rows with Apps Script
-
-I opened the sheet, clicked Extensions > Apps Script, and pasted this code:
-
-```javascript
-function onFormSubmit(e) {
-  var sheet = SpreadsheetApp.getActiveSheet();
-  var row = sheet.getLastRow();
-  var email = e.values[1];
-  var service = e.values[3];
-  
-  var payload = {
-    email: email,
-    service: service,
-    timestamp: e.values[0]
-  };
-  
-  var options = {
-    method: 'post',
-    contentType: 'application/json',
-    payload: JSON.stringify(payload)
-  };
-  
-  UrlFetchApp.fetch('https://hook.make.com/your-webhook-url', options);
-}
-```
-
-I set a trigger so `onFormSubmit` runs on every form submission. This costs nothing and handles up to 100 triggers per day on the free Google quota.
-
-### Step 3: Route the data in Make.com
-
-I created a scenario in Make.com with a custom webhook trigger. The webhook receives the JSON payload from Apps Script.
-
-Next, I added a router with three paths:
-
-1. If `service` equals "Design", send a Telegram message to the design lead.
-2. If `service` equals "Writing", send a Telegram message to the writing lead.
-3. For anything else, send a Telegram message to a general inbox channel.
-
-Make.com’s free tier includes 1,000 operations per month. My pipeline uses about 120 operations monthly, so I stay well under the limit.
-
-### Step 4: Notify instantly via Telegram
-
-I created a Telegram bot with BotFather, grabbed the API token, and added the Telegram module to each router path in Make.com. The message includes the lead’s email and requested service. Notifications arrive within seconds.
-
-### Step 5: Run scheduled maintenance for free
-
-Once a week, I archive rows where `status` is "Done" and move them to a separate sheet called `Archive`. I wrote a second Apps Script function and set a time-driven trigger to run it every Monday. This keeps the main sheet under 5,000 rows, which helps it load quickly.
-
-## What this saves me
-
-Before the rebuild, I spent roughly five hours per week copying form responses into a notebook and emailing teammates manually. Now the same work happens in seconds. I process about 200 submissions per month without paying for a CRM, an automation platform, or a notification service.
-
-## The honest limitation
-
-Free tiers have silent ceilings. Make.com stops running scenarios once the monthly operation limit is reached, and Google Apps Script enforces daily quotas on triggers and URL fetches. If a service changes its
+By sticking to these free tools and clear steps, I keep my workflow fully automated without any ongoing cost.
