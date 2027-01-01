@@ -1,49 +1,48 @@
 # Automation side hustles
 
-# How I Run a One-Person Automation Side Hustle
+# How I Run Automation Side Hustles Without Hiring Developers
 
-My first paying automation client was a residential cleaning service. They were copying customer inquiries from a Typeform into a Google Sheet, then manually emailing welcome packets. I connected the form to Airtable, triggered a templated email through Gmail, and posted a Slack notification to their team channel. They paid me $450 for the build and $60 a month to keep it running. That single job paid for my entire software stack for the year.
+I charge $500 to set up a system that takes form submissions from a website, enriches them with public company data, and delivers them into a Slack channel where a sales team can act on them. The client pays me once to build it, then pays a smaller recurring amount to keep it running. I do not employ developers. I use no-code platforms, a little Python, and a strict rule about which workflows are worth automating.
 
-I now run this side hustle on weekends and evenings while keeping a full-time job. Here is how it actually works.
-
-## What I sell
-
-I do not sell "digital transformation." I sell small, specific automations that remove one repetitive task from a small business owner's week. The builds that actually sell are:
-
-- New website form submissions added to a CRM and routed to the right salesperson
-- Invoice reminders that trigger three days before a due date and again on the due date
-- Social media cross-posting from one source to three destinations with platform-specific formatting
-- Lead enrichment that pulls company details from a domain and appends them to a spreadsheet
-- Appointment confirmations that read a calendar, check a client database, and send a customized text message
-
-Most of my builds take between two and six hours. I price them as flat projects, not hourly work, because clients pay for the outcome, not my typing speed.
+Here is how I structure the work, the tools I use, and where it falls short.
 
 ## The stack I actually use
 
-I keep my toolbox small. Switching tools costs more time than it saves.
+I keep my toolbox small so I can support what I build.
 
-**Make.com** is my main automation engine. I prefer it over Zapier for multi-step workflows because the visual scenario builder makes it easier to show a client exactly how data moves. I use Zapier only when a client already pays for it and refuses to switch.
+- **Make.com** for visual workflows. It connects apps without writing glue code, and I can hand the scenario to a client if they want to tweak it later.
+- **Airtable** as a lightweight database. Clients can edit records in a spreadsheet-like interface without breaking the automation.
+- **Google Sheets** for client-facing dashboards. It is familiar, free, and easy to share.
+- **Python with Playwright** for scraping websites that do not offer an API. I run these scripts on a cheap virtual private server.
+- **Gmail API** and **SendGrid** for sending automated emails that do not land in spam folders.
+- **OpenAI API** for summarizing long-form content before reposting it.
 
-**Airtable** acts as the lightweight database for almost everything. It handles client records, inventory, job tracking, and content calendars without requiring me to spin up PostgreSQL.
+## A repeatable offer: lead delivery
 
-**Google Apps Script** fills the gaps where Make or Zapier do not have a native integration. I have written scripts that read Gmail attachments, parse them, and write rows to Google Sheets.
+This is my most common side hustle. A business wants leads from a specific directory, marketplace, or competitor listing, but they do not want to copy-paste them by hand.
 
-**Slack and Gmail** are the notification layer. Most clients want alerts where they already work, not a new dashboard they have to check.
+**Step 1:** I ask the client for the source URL and the fields they need—usually name, email, company, and location.
 
-## How I find clients
+**Step 2:** I check if the site has a public API. If it does, I pull data directly. If not, I write a Playwright script that navigates the site, extracts the fields, and saves them to a JSON file.
 
-I do not run ads. I do not post on TikTok. I use three timeless channels:
+**Step 3:** I send the data to Airtable through Make.com. The automation deduplicates records by email address so the client does not get the same lead twice.
 
-1. **Local cold email.** I find businesses with visible manual processes—outdated contact forms, no online booking, spreadsheets taped to office walls—and send a short email pointing out one specific friction point. I include a Loom video showing a 30-second fix. One in ten emails gets a reply.
-2. **Niche referrals.** After the cleaning service, I picked up two more cleaning companies through word of mouth. Specializing in one industry means I can reuse 80 percent of the same automation logic.
-3. **Freelance marketplaces.** Upwork and Fiverr bring in one-off builds, but I use them only to fill gaps between retainer clients. The platform fees eat too much margin for long-term work.
+**Step 4:** I add a final step that emails the client a CSV every time ten new leads are collected, or posts a summary to their Slack workspace.
 
-## A real example: invoice reminder flow
+I charge $300 to build the workflow and $150 per billing cycle for maintenance. Most clients stay for six to twelve months because manually collecting leads is slower than paying me.
 
-This is a build I have repeated for three different service businesses.
+## A second offer: content reposting
 
-1. Client adds a new invoice to Airtable with fields for client email, amount, due date, and status.
-2. Make watches the Airtable base for new records.
-3. At creation, Make schedules two delayed actions: one three days before the due date, one on the due date.
-4. On each trigger, Make pulls the invoice details and sends a Gmail from the client's address using a template.
-5. If the status field changes to "Paid," Make cancels any pending reminders and logs the payment in a separate table
+Some clients publish blog posts or newsletters and want them reposted to LinkedIn and Twitter with a short summary.
+
+I build a Make.com scenario that watches an RSS feed. When a new item appears, the scenario sends the text to an LLM API for a 100-word summary, then posts the summary and link to the client's social accounts. I charge $400 to set this up. The client pays for their own API credits and social tool subscriptions.
+
+## Pricing and numbers
+
+I price by the project, not by the hour. A simple two-app automation takes me four to six hours and sells for $250 to $400. A multi-step system with scraping, enrichment, and delivery takes fifteen to twenty hours and sells for $800 to $1,200. Recurring maintenance is usually 20 to 30 percent of the build price.
+
+I keep my overhead under $50 per month across server costs, Make.com operations, and API usage. Everything beyond that is profit.
+
+## Getting the first client
+
+I look for businesses doing manual copy-paste work. A real estate agent entering leads from Zillow into a spreadsheet. A recruiter copying job postings into an Airtable
