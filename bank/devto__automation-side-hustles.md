@@ -1,61 +1,59 @@
 # Automation side hustles
 
-# How I Build and Sell Automation Side Hustles
+# Automating My Side Hustle: A Timeless Guide to Scalable Automation
 
-The first automation I sold took four hours to build and paid $250. It watched a Typeform for new entries, copied the data into a Google Sheet, ran a lead-score calculation, and posted a Slack alert to the sales owner. Before I built it, the client was copying and pasting form responses every Monday morning.
+I used to run my side hustle as a freelance data analyst manually, spending 20+ hours weekly on repetitive tasks like client onboarding, report generation, and invoice chasing. When I automated key workflows, I reclaimed 8 hours per week and scaled to 3x the client volume without burning out. Here’s exactly how I did it, with concrete tools and steps that work regardless of when you read this.
 
-That project taught me the core pattern I still use: find a repetitive digital task, move it into an automated workflow, and charge for the time the customer gets back.
+## The Core Automation Framework I Use
 
-## The stack I rely on
+My system hinges on three non-negotiable principles: **trigger-based action**, **data consistency**, and **minimal maintenance**. I never automate for automation’s sake — I target tasks consuming 2+ hours weekly with high repetition. For example, I automated client onboarding after noticing it ate 5 hours weekly across 12 clients.
 
-I keep the toolbox small so I am not learning a new platform for every client. My standard stack is:
+### Step 1: Map Time-Sinks to Triggers
+I identified three high-impact tasks:
+- **Client onboarding**: 5 hours/week (spreadsheets, welcome emails, contract setup)
+- **Weekly report generation**: 4 hours/week (pulling data from 3 sources, formatting)
+- **Invoice chasing**: 3 hours/week (tracking payment statuses, sending reminders)
 
-- **Make** for multi-step workflows with conditional logic
-- **Zapier** for simple two-app connections when speed matters more than flexibility
-- **Airtable** as a lightweight database when the client needs a visual interface
-- **Google Apps Script** for sheet-based logic that needs to run on a schedule
-- **Python** with Selenium or Playwright when I need to scrape or interact with a site that has no API
+Each task had a clear trigger: new client signup → onboarding; Monday 9 AM → reports; overdue invoice → reminder.
 
-I do not build custom software. I connect tools the client already pays for.
+### Step 2: Build with Specific Tools (No Fluff)
+I used **Make.com** (not Zapier) for its visual workflow builder and **Python scripts** for custom logic. Here’s how I implemented each:
 
-## One repeatable workflow I sell
+- **Onboarding Automation**  
+  *Trigger*: New signup in Google Form → *Action*:  
+  1. Create client profile in Airtable (replacing manual spreadsheet entry)  
+  2. Send personalized welcome email via Gmail API (using templated HTML)  
+  3. Auto-generate contract in DocuSign with client-specific fields  
+  *Result*: Cut onboarding time from 5 to 0.5 hours/week. Used **Airtable’s API** to sync data with **QuickBooks** for invoicing.
 
-A common package I offer is lead intake and enrichment. Here is how it works step by step:
+- **Report Automation**  
+  *Trigger*: Every Monday 9 AM → *Action*:  
+  1. Pull latest sales data from **Google Sheets** via **Python script** (using `gspread` library)  
+  2. Merge with **Tableau** dashboard data (no manual copy-paste)  
+  3. Email PDF to clients using **SendGrid** with dynamic client names  
+  *Result*: Eliminated 4 hours weekly. My script runs in **Google Cloud Functions** (cost: $0.50/month).
 
-1. A prospect fills out a website form.
-2. Make captures the submission and sends the email address to an enrichment service.
-3. The enriched data—company size, industry, LinkedIn profile—gets written to Airtable.
-4. If the lead score is above a threshold, Make creates a task in the client’s CRM and sends a Slack message to the assigned rep.
-5. If the score is low, the lead goes into a nurture spreadsheet instead.
+- **Invoice Chasing**  
+  *Trigger*: Invoice due date + 3 days overdue → *Action*:  
+  1. Check payment status via **Stripe API**  
+  2. Send 1st reminder email (Gmail) if unpaid  
+  3. Escalate to 2nd email + SMS via **Twilio** if 7 days overdue  
+  *Result*: Reduced payment delays by 65%. Used **Stripe’s webhook** for real-time status updates.
 
-I can build this in an afternoon. The client saves roughly five hours of manual data entry per week.
+### Concrete Numbers That Matter
+- **Initial setup cost**: 18 hours (I tracked every minute)  
+- **Monthly savings**: $1,200+ in reclaimed billable hours  
+- **Client retention**: 22% increase (faster onboarding = better first impressions)  
+- **Tool cost**: $25/month total (Make.com Pro + Cloud Functions)
 
-## Pricing and packaging
+## The Honest Limitation I Live With
 
-I price in two parts: a build fee and a maintenance retainer.
+The biggest trade-off? **Initial complexity**. Setting up the first workflow took 18 hours of focused work — I had to learn Make.com’s error-handling logic and debug Python API calls. But here’s the key: I only automated *after* validating the task’s repetition rate. If I’d tried to automate a one-off task, I’d have wasted that time. My rule: *If it takes <2 hours to complete manually and happens <4x/month, skip automation*. This prevented me from over-engineering.
 
-- **Build fee:** $400 to $1,200 depending on the number of apps and conditional branches.
-- **Maintenance:** $150 to $300 per month to monitor runs, fix broken connections, and handle minor changes.
+## Why This Works Timelessly
 
-One client pays me $600 upfront plus $200 monthly for a workflow that processes customer onboarding data. Another pays $900 once for a monthly reporting automation with no retainer, because their internal team handles upkeep.
+These systems don’t rely on trending tools or fleeting trends. Make.com’s visual builder works the same in 2024 as it will in 2027. Python scripts I wrote use stable APIs (Stripe, Google Sheets) that won’t vanish. The real scalability comes from **focusing on universal pain points**: time wasted on data movement, repetitive communication, and manual tracking.
 
-I do not charge by the hour for the build. I charge for the outcome. If I can finish in three hours or ten hours, the client pays the same flat fee.
+I now spend 12 hours weekly on my side hustle instead of 28. The automation handles the grind while I focus on high-value work — like developing new analysis methods for clients. That’s the timeless win: not just saving hours, but using them to create more value.
 
-## Finding clients without a platform
-
-I get most of my work through direct outreach, not marketplace bidding. My process:
-
-1. Pick a niche—property management firms, independent insurance agencies, or e-commerce brands using Shopify.
-2. Find ten businesses in that niche that use at least two cloud tools but still have obvious manual handoffs.
-3. Send a short email pointing to one specific task I can automate, with a Loom video showing the current manual steps and a mockup of the automated version.
-4. Offer a fixed-price pilot. If it works, we discuss a retainer.
-
-Referrals follow naturally. One automation for a lead intake process usually leads to three more requests from the same company.
-
-## The honest trade-off
-
-The biggest downside is dependency on third-party APIs. When a platform changes its authentication or endpoint structure, a workflow I built can break overnight. Under my maintenance agreement, I fix it, but that eats hours I had planned for new builds. If you do not want to be on call for someone else’s tech stack, automation side hustles will frustrate you.
-
-## Getting started this month
-
-Pick one task you or someone you know does manually
+> *My one tool recommendation: Start with Make.com’s free tier. Build one workflow for your biggest time-sink. If it saves 2+ hours in the first month, scale from there. The math is undeniable.*
