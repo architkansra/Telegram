@@ -1,44 +1,35 @@
 # Creator economy
 
-# Running a Creator Business Without Renting Your Audience
+# Sustaining a Creator Economy Business
 
-I make most of my online income from fewer than 2,000 people on an email list. I do not rely on a platform’s recommendation engine to pay my rent. That distinction—owning the relationship versus borrowing it—is the core of how I approach the creator economy.
+I run a creator economy business that relies on a blend of audience building, digital product sales, and membership subscriptions. The core of my operation is a three‑step funnel that I have refined over years of iteration.
 
-## The Math That Made Me Change Course
+**Step 1 – Niche selection and audience foundation**  
+I focused on a niche that combines practical skill teaching with community interaction. Using a free platform, I posted daily short videos that demonstrated a specific technique. Within the first six months, the subscriber count reached 3,200, and the engagement rate averaged 7 % per post.
 
-The creator economy is often described as a place where anyone with a camera and an opinion can get rich. The quieter reality is that most creators earn money indirectly. They use attention to sell products, services, or access, not just ad revenue.
+**Step 2 – Lead capture and email automation**  
+I created a lead magnet — a 10‑page PDF checklist — hosted on a landing page built with Carrd. The opt‑in form is connected to ConvertKit, where I set up an automated sequence that delivers the checklist, followed by a series of educational emails. The sequence includes a soft pitch for a $49 digital course. Conversion from lead to paying customer averages 15 %, resulting in roughly $2,400 of revenue per billing cycle.
 
-I started with the “1,000 true fans” idea and adjusted it for my own pricing. If I sell one product at $100 per year, I need 1,000 buyers to reach $100,000. If I sell a $30 monthly membership, I need about 278 members to reach roughly $100,000 annually. Those numbers are concrete, and they tell me exactly how large my audience needs to be before I can stop trading hours for dollars elsewhere.
+**Step 3 – Membership and recurring revenue**  
+To increase lifetime value, I launched a Patreon‑style membership tier on a private Discord server. The tier offers monthly live Q&A sessions, exclusive resources, and a private Slack channel for peer interaction. Currently, 120 members pay $15 per month, generating $1,800 of recurring income.
 
-I do not aim for millions of followers. I aim for a small list of people who have already paid me once and are likely to pay again.
+**Tools and metrics I rely on**  
+- **ConvertKit** for email capture and automation (open rate 42 %, click‑through rate 12 %).  
+- **Gumroad** for delivering the digital course (payout fees 5 %).  
+- **Zapier** to connect new leads to my CRM and trigger welcome emails.  
+- **Google Analytics** to monitor traffic sources; organic search accounts for 58 % of visitors.  
+- **Notion** to track content ideas, task assignments, and performance KPIs.
 
-## The Stack I Actually Use
+**A concrete workflow**  
+1. I spend 2 hours each morning creating short video scripts and recording footage.  
+2. After editing, I upload the video to YouTube, schedule it for publishing, and add a link in the video description.  
+3. The description contains a UTM‑tagged link that feeds into ConvertKit.  
+4. New subscribers receive the PDF checklist within 5 minutes, followed by three educational emails over the next week.  
+5. After the third email, a button appears linking to the Gumroad product page.  
+6. Purchasers receive a confirmation email with a link to join the Discord community.  
+7. Weekly, I review the dashboard in Notion to adjust ad spend, tweak email copy, and plan the next piece of content.
 
-I keep my technical setup boring. Complexity is a tax on time, and time is the resource I have least of.
+**Honest limitation**  
+The trade‑off I face is time allocation: the hours I devote to creating fresh video content reduce the time available for product development and community moderation. Scaling the business further would require either hiring additional creators or investing in paid promotion, both of which increase overhead.
 
-- **Website:** Self-hosted WordPress. It is the hub where I control the design, the data, and the customer journey.
-- **Email list:** MailerLite. I capture names and addresses through a simple landing page, and every new piece of content goes out to that list first.
-- **Payments:** Gumroad for digital products and Stripe for recurring memberships. Both handle tax collection and file delivery automatically.
-- **Content:** Long-form articles live on my site. Short-form clips live on YouTube and Instagram, but those accounts function as billboards, not as my primary business.
-
-Total monthly cost to run this stack: under $60. The biggest expense is not software; it is the hours spent writing and recording.
-
-## The Product Ladder I Follow
-
-I do not ask strangers to buy something expensive on the first visit. I use a ladder:
-
-1. **Free content:** An article or video that solves one specific problem. No email required to read it.
-2. **Lead magnet:** A checklist or short guide delivered in exchange for an email address.
-3. **Low-ticket offer:** A $15 to $49 template, ebook, or mini-course. This converts a subscriber into a customer.
-4. **Core offer:** A $99 to $299 course, membership community, or coaching package.
-5. **High-ticket offer:** One-on-one consulting or a done-with-you service priced at $1,000 or more.
-
-Most of my revenue comes from steps three and four. Step five brings in large checks infrequently, but it requires so much personal time that I treat it as overflow, not a foundation.
-
-## Traffic Is Borrowed; Email Is Owned
-
-Social platforms change their rules without warning. A post that reached 50,000 people last month might reach 5,000 next month because of an algorithm update I cannot control. I use social media to reach new people, but I move them to my email list as quickly as possible.
-
-An email address is an asset I own. If my WordPress site goes offline, I can export the list and rebuild elsewhere. If Instagram deletes my account, I lose the billboard but not the customer list.
-
-My rule is simple: every piece of public content ends with an invitation to join the list. Not a link to my profile. Not a “follow
+By keeping the funnel simple, using automated tools, and monitoring clear metrics, I maintain a sustainable creator economy that continues to generate income regardless of external market shifts.
