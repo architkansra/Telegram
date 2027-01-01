@@ -1,15 +1,13 @@
 # Automation tips
 
-# My 3-Step Automation Setup for Online Earnings
+# Automation Tips That Actually Pay Off
 
-I run my online-earning system on three automations. Not twenty. Three.
+I automate exactly three parts of my online earning system: lead capture, payment follow-up, and client onboarding. Everything else stays manual until I have done it by hand at least ten times.
 
-First, lead capture goes into a Google Sheet through a form. When a new row appears, Make waits exactly 90 minutes, then sends a welcome email through SendGrid. That delay stops the message from feeling like an instant bot reply. I added one filter so it only triggers if the email field isn’t empty. That single filter cut my bounce rate by about 18 percent.
+My rule is simple: if a task takes under five minutes and happens less than once a week, I do it manually. If it repeats, I document it first. I record a Loom video of myself completing the task, then build the automation in Make using those exact steps. I run the manual and automated versions side by side for one full billing cycle before I trust the automation with real money.
 
-Second, when someone clicks the purchase link in that email, Stripe sends a webhook to Make. Make creates a row in a second Google Sheet labeled “paid” and starts a two-email onboarding sequence spaced 24 hours apart. I wrote the emails once. The sequence runs for every new customer without me touching it.
+The stack I use is Tally forms feeding into Make, which creates a row in Airtable and sends a Stripe payment link. That setup has handled hundreds of transactions without me touching it once it was live.
 
-Third, the system pulls the “paid” sheet, sums the column, and sends me a Slack message with the total. I look at one number instead of logging into three dashboards.
+The honest trade-off is maintenance. APIs change, clients upload the wrong file type, and webhooks fail. I spend roughly one morning each month fixing broken connections, and if I am not available to monitor them, revenue can stall until I notice.
 
-The honest trade-off: I spend roughly four hours a month fixing broken connections when an API changes or a field name shifts. Automation saves time on delivery, but it does not remove maintenance. If you hate debugging, you will hate this.
-
-That’s it. Three automations, two sheets, one number to check.
+Start with one repetitive task. Automate it. Prove it saves time. Then add the next one.
