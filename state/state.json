@@ -82,11 +82,11 @@
   "last_commit": "8740b2c5d4476719640bb80d444b088b038e960f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Ram Madhav: In 2027, the AI singularity is upon us - The Indian Express",
-    "until": 0,
-    "started_by": "medium",
+    "topic": "Why 2027 Could Be The Year Consumers Delegate To AI - Forbes",
+    "until": 1798837276.6844103,
+    "started_by": "devto",
     "used_by": [
-      "medium"
+      "devto"
     ]
   },
   "topic_blocklist": {
