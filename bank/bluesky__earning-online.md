@@ -1,18 +1,16 @@
 # Earning online
 
-# How I Run a Small Automated Online Earning System
+# A Simple Automated Online Income Setup
 
-I started with a $19/year landing page, a free email account, and one digital product priced at $27. My system does three things: captures email addresses, sends a five-email welcome sequence, and pitches the product. I drive traffic with one long-form article per week posted to three platforms. That is it.
+I run a small automated system that deposits money into my account without me logging in every day. It is not passive from day one, but it runs on a schedule now.
 
-Here is the exact setup:
+Here is the exact stack I use:
 
-1. **Landing page:** Carrd or ConvertKit landing pages. One headline, one bullet list of what the product solves, one button.
-2. **Email automation:** ConvertKit free tier up to 1,000 subscribers, then $25/month. Five emails spaced two days apart. The last email contains the sales link.
-3. **Product:** A PDF guide I wrote in one weekend, delivered via Gumroad (10% transaction fee).
-4. **Traffic:** One article per week, reposted to three sites with the same link in the bio.
+1. **Offer:** A one-page PDF checklist built in Google Docs, exported as PDF.
+2. **Storefront:** Gumroad handles delivery and payments. They keep 10 percent of each sale.
+3. **Landing page:** Carrd, one page, $19 per year.
+4. **Traffic:** One pinned post in a niche forum plus a three-email welcome sequence in ConvertKit free tier.
 
-Numbers from my last full month: 412 visitors, 38 email sign-ups (9.2% conversion), 4 sales at $27 each. That is $108 revenue. After tool costs ($25 email plus $3 hosting), I kept $80.
+The numbers from my own dashboard: it took 11 days to earn the first $100. Right now it averages between $180 and $220 per month. I spend roughly 45 minutes a week checking sales and tweaking the ad copy.
 
-It is not passive income. It is maintenance income. I spend about four hours a week writing and checking links.
-
-The honest trade-off: automation means I am not talking to customers. If someone has a question about the product, they get an FAQ link, not me. I lose some trust and a few sales because of that.
+The honest trade-off: if the forum changes its linking rules or the ad audience saturates, income drops immediately. I never treat this as my only source of income, and I keep the setup simple enough to rebuild in a weekend if I have to.
