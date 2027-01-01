@@ -1,65 +1,62 @@
 # Zero-cost automation playbooks
 
-# Zero-Cost Automation Playbooks for Online Earning
+# Zero-Cost Automation Playbooks
 
-I started automating my online earning workflows with exactly zero dollars in software budgets. The first thing I automated was a lead intake form that used to eat my Saturday mornings. I copied submissions by hand from a Google Form into a spreadsheet, then typed individual Gmail replies. After three weekends of that, I built a free automation chain and never went back.
+I used to copy-paste form submissions into a spreadsheet every Monday morning. It took forty-five minutes, and I always missed at least one entry. When I finally automated it, the setup cost me zero dollars and about twenty minutes. That playbook is still running without touching my credit card.
 
-Here are the three playbooks I still run, the exact tools I use, and the one trade-off you need to accept before you start.
+The idea is simple: connect tools you already have using free tiers, open-source software, or built-in scripting. You do not need a developer, a monthly subscription, or a stack of paid integrations. You need a repeatable task, a free trigger, and a destination.
 
-## Playbook 1: The Lead Router
+Here are three playbooks I use.
 
-This playbook captures new inquiries, qualifies them by budget, and sends the right reply without you touching the inbox.
+## Playbook 1: Form to Sheet to Slack
 
-**Tools:** Google Forms, Google Sheets, Make.com (free tier), Gmail.
+This is the one that started it all. A website visitor fills out a contact form. The entry lands in a Google Sheet. A message pings me in Slack. No manual copying.
 
-**Steps:**
-
-1. Create a Google Form with fields for name, email, service interest, and monthly budget.
-2. Link the form to a Google Sheet so every submission lands as a new row.
-3. In Make.com, create a scenario that watches the Google Sheet for new rows.
-4. Add a filter: only continue if the budget column is greater than or equal to 500.
-5. Add a Gmail module that sends a templated reply to the email address in the row.
-6. Add a Google Sheets module that updates the status column to "Contacted."
-
-I run this on roughly 40 submissions per month. It saves me about two hours each week, and it cost nothing to set up beyond the time I spent building the scenario.
-
-## Playbook 2: The Follow-Up Sequence
-
-Most online earning income lives in the follow-up, not the first contact. This playbook makes sure no lead goes cold.
-
-**Tools:** Google Sheets, Gmail, Make.com (free tier).
+**Tools:** Google Forms, Google Sheets, Google Apps Script, Slack (free workspace).
 
 **Steps:**
+1. Create a Google Form and link it to a new Google Sheet.
+2. In the Sheet, click Extensions > Apps Script.
+3. Paste a trigger script that watches for new form responses. About thirty lines of JavaScript is enough.
+4. Set the script to run on form submit. It appends the timestamp, name, email, and message to the next empty row.
+5. Add a Slack webhook URL to the script so it posts a message to a private channel every time a row is added.
 
-1. Set up a Google Sheet with columns for contact name, email, last contact date, next follow-up date, and status.
-2. In Make.com, create a scheduled scenario that runs once per day.
-3. Use a search module to find rows where the next follow-up date has passed and the status is not "Closed."
-4. For each matching row, send a Gmail draft using the contact's name and email.
-5. Update the next follow-up date column by adding seven days.
-6. If a contact replies, manually change the status to "Closed" so the sequence stops.
+**Time saved:** Five hours per month.  
+**Cost:** Zero.
 
-I keep about 60 active contacts in this sheet. The daily check takes seconds, and it prevents the kind of silent lead loss that used to cost me real money.
+## Playbook 2: RSS to Email Digest
 
-## Playbook 3: The Delivery Trigger
+I follow a handful of industry blogs and newsletters. Checking them individually was a time sink. Now I get one weekly digest.
 
-When someone buys a digital product or books a low-ticket offer, they need their access details immediately. This playbook delivers them automatically.
-
-**Tools:** Gumroad (or any platform that sends webhook notifications), Make.com (free tier), Gmail.
+**Tools:** Free RSS reader with webhook output, Make.com (free tier), Gmail.
 
 **Steps:**
+1. Add your source feeds to the RSS reader.
+2. Connect the reader to Make.com using the free module.
+3. Set a filter: only items published in the last seven days.
+4. Aggregate the titles and links into an HTML table.
+5. Use the Gmail module to send the table to yourself every Monday at 8:00 AM.
 
-1. Configure your sales platform to send a webhook notification whenever a purchase completes.
-2. In Make.com, create a scenario triggered by that webhook.
-3. Extract the buyer's email and product purchased from the webhook payload.
-4. Use a Gmail module to send the corresponding access link or PDF.
-5. Log the transaction in a Google Sheet for your records.
+**Time saved:** Roughly one hour per week.  
+**Cost:** Zero, provided you stay within the free operation limit.
 
-This handles delivery at any hour without me being online. On a typical month, it processes between 15 and 30 automated deliveries.
+## Playbook 3: Invoice Follow-Up
 
-## The Numbers
+Unpaid invoices used to slip through the cracks. I built a sheet that tracks due dates and sends gentle reminders automatically.
 
-Across all three playbooks, I spend roughly $0 per month on software. Make.com's free tier covers the operation volume I described above. Google Sheets, Gmail, and Google Forms are free. The only resource I spend is setup time: about four hours to build the first router, then roughly one hour for each subsequent playbook.
+**Tools:** Google Sheets, Google Apps Script, Gmail.
 
-## The Honest Limitation
+**Steps:**
+1. Maintain a sheet with columns: Client, Invoice Number, Amount, Due Date, Status, Last Reminder.
+2. Write a script that scans the Due Date column.
+3. If a date is within three days and Status is not "Paid," the script drafts an email from your Gmail account.
+4. The script updates Last Reminder so the client does not get spammed daily.
+5. Run the script daily via a time-driven trigger.
 
-Free automation tiers have operation limits. If your lead volume jumps
+**Honest limitation:** Free automation breaks when an API changes or a free tier tightens its limits. You become the support team. When Google updated its Apps Script quota, my invoice script stopped running until I rewrote the trigger logic. There is no customer service ticket to file. You trade money for your own debugging time.
+
+## How to Start Without Spending a Dollar
+
+Pick one task you do at least once a week. Write down exactly where the data starts and where it needs to end. Look for a free connector between those two points. If none exists, check whether the destination has a scripting engine—most spreadsheets and email clients do.
+
+Set it up, run it once manually, then let it run. Check the logs after the first week. If it survives seven days without intervention, it
