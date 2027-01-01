@@ -1,45 +1,31 @@
 # Passive income systems
 
-# How I Built Three Passive Income Streams That Run Without Daily Attention
+# How I Built a Passive Income System That Runs Without Me
 
-The first passive income system I built took six weeks to launch and earned $47 in its first month. I had read that passive income meant money while sleeping, but what I actually built was a machine that required heavy upfront assembly before it could run on its own. Here are the three systems I operate, the tools I use, and the real numbers behind them.
+I run a small digital shop that sells spreadsheet templates and short video courses. The system brings in between $900 and $1,400 per month. I do not answer customer emails at midnight. I do not launch new products every week. The money arrives while I sleep because I built a machine once and set it to repeat.
 
-## System 1: Digital Template Shop
+Here is how I put it together, and where it still breaks down.
 
-I sell spreadsheet and Notion templates through Gumroad. Each template costs $19. Gumroad takes 10 percent plus standard payment processing, so I keep roughly $16.50 per sale.
+## Step 1: Sell one asset, not ten
 
-Setup steps:
-1. I built one template solving a specific problem—tracking freelance income and taxes.
-2. I recorded a five-minute Loom video showing how to use it.
-3. I wrote a simple landing page with one headline, one benefit, and a buy button.
-4. I listed it on Gumroad and connected my bank account for payouts.
+I started with a single product: a budgeting spreadsheet for freelancers. I priced it at $27. I did not build a course, a membership site, or a coaching program. One product keeps the support load low and makes the funnel easy to audit. If the asset does not sell, the problem is obvious: either the offer is wrong or the traffic is wrong.
 
-Maintenance: about two hours per month answering customer emails and updating the template when software changes break a formula. Revenue ranges between $300 and $600 per month depending on how many people discover it through organic search.
+## Step 2: Host it where delivery is automatic
 
-## System 2: Niche Content Site with Affiliate Links
+I use Gumroad to host the file and handle payments. When a customer buys, Gumroad sends the download link automatically. I pay no upfront fee; the platform takes a percentage of each sale. For email capture, I connect the Gumroad product to ConvertKit. The buyer enters their email, receives the receipt, and enters a three-email welcome sequence. The sequence thanks them, explains how to use the spreadsheet, and offers a related template at a higher price point. All of this runs without me touching it.
 
-I run a WordPress site reviewing budget software for freelancers. Hosting costs $5 per month and the domain is $12 per year. I wrote 30 articles targeting specific search queries like “best invoicing software for solo designers.” Each article contains affiliate links. When someone clicks and subscribes, I earn between $15 and $120 per referral.
+## Step 3: Build the traffic source once
 
-Setup steps:
-1. I installed WordPress on shared hosting.
-2. I published one article per week for eight months.
-3. I signed up for affiliate programs directly through software companies.
-4. I added a simple email capture form using ConvertKit to collect addresses for a free budgeting checklist.
+I write one long-form article about freelancer taxes and link to the spreadsheet inside it. That article lives on a WordPress site I pay $15 per month to host. I do not post daily. I do not chase algorithms. The article ranks for specific search terms and brings in steady visitors. From there, roughly 3 percent of visitors join the email list, and roughly 5 percent of those subscribers buy the spreadsheet within thirty days. Those percentages are not promises; they are averages I have watched hold steady across different products.
 
-Maintenance: four to five hours per month. I refresh three older articles per quarter so links stay current and prices remain accurate. The site earns roughly $800 per month, though it fluctuates with search traffic.
+## Step 4: Add a second product only after the first works
 
-## System 3: Dividend Index Fund
+After the spreadsheet reached a consistent sales baseline, I added a $49 video course that walks through the same spreadsheet cell by cell. I recorded it once using a $60 microphone and free screen-recording software. I uploaded the videos to Teachable and connected it to the same ConvertKit list. Now buyers of the spreadsheet see an offer for the course on the thank-you page. The course does not require new traffic; it monetizes the same audience.
 
-I set up an automatic monthly deposit of $500 into a low-cost total stock market index fund through Vanguard. The fund pays a dividend yield of roughly 1.5 to 2 percent annually, which I reinvest automatically.
+## Step 5: Measure the right numbers
 
-Setup steps:
-1. I opened a brokerage account.
-2. I linked my checking account.
-3. I scheduled a recurring buy on the first of each month.
-4. I turned on dividend reinvestment.
+I track three figures weekly: traffic to the landing page, email sign-up rate, and sales per product. If traffic drops, I update the article or write one new supporting piece. If sign-ups fall, I rewrite the headline. If sales stall, I adjust the price or the offer. Everything else is ignored. This keeps the maintenance time under two hours per week.
 
-Maintenance: zero hours per month. The only work is ensuring the checking account has sufficient funds.
+## The honest limitation
 
-## The Honest Limitation
-
-None of these systems was passive at the start. I traded roughly 120 hours of upfront work across all three for about nine hours of monthly upkeep now. Passive income is better described as “front-loaded labor” than as money for nothing. If a platform changes its fees, a search algorithm shifts, or a dividend gets cut, income can drop without warning, so I do not rely on any single stream to cover essential expenses.
+It is not passive at the start. I spent roughly eighty hours building the first spreadsheet, writing the article, and configuring the email sequence before the first sale. The system only becomes passive after the upfront work is finished and the traffic source is stable. If you are not willing to work without immediate payment, this model will not work for you.
