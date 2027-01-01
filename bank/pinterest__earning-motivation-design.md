@@ -1,66 +1,51 @@
 # Earning motivation design
 
-# Designing Motivation Into an Automated Earning System
+# Earning Motivation Design: A Pin System That Keeps Me Working
 
-I stopped treating Pinterest as a social network and started treating it as a visual engine for my automated online-earning system. That shift changed everything.
+I design Pinterest pins for two reasons: to drive traffic to my automated offers, and to give myself visible proof that the system is moving. When income is delayed by days or weeks, a stack of scheduled pins is the only immediate feedback I have. That visual proof is what keeps me logging in.
 
-The core idea is simple: every pin must do two jobs at once. It has to attract a click from someone browsing Pinterest, and it has to remind me—every time I look at my dashboard—why the automation is worth maintaining. I call this earning motivation design.
+Here is the exact system I use, the tools I rely on, and the one trade-off I accept.
 
-Here is the exact setup I use.
+## The Motivation Problem in Automated Earning
 
-## 1. The template system
+Automated online earning has a dead zone. You set up a funnel, connect an email sequence, and publish a pin. Then nothing happens for a while. No sale. No notification. Just silence.
 
-I build all pins in Canva Pro using a single master template. The canvas is 1000 by 1500 pixels, which is the standard vertical ratio Pinterest displays most clearly in the home feed.
+In that silence, it is easy to assume the system is broken and stop working. I solved this by making the design work itself the reward. Every pin I finish is a completed unit of progress. I do not wait for a commission to feel like I earned something today. I earn the satisfaction of a full queue.
 
-Each template contains four fixed zones:
+## My Pin Design Specifications
 
-*   **Top third:** A bold benefit statement in Montserrat Bold, size 64, all caps. Example: "Earn while you sleep." No dates, no percentages that expire.
-*   **Middle third:** A flat-lay photo of the actual workspace—laptop, notebook, coffee mug—shot in natural light. I keep ten base photos in a folder and rotate them so the feed never looks identical.
-*   **Bottom third:** A thin bar with my site URL in Open Sans, size 32, plus a small logo lockup.
-*   **Overlay:** A semi-transparent shape behind the text so it reads against any background image.
+I use one master template and duplicate it. This removes decision fatigue, which is the biggest killer of consistency.
 
-I duplicate this master into 48 variations. Twenty-four use dark backgrounds with light text. Twenty-four use light backgrounds with dark text. I label them by color and headline so I can grab one without thinking.
+- **Canvas size:** 1000 x 1500 pixels (2:3 ratio, the Pinterest standard)
+- **Tool:** Canva. I keep a Brand Kit with two fonts and three hex codes so I never spend time picking colors.
+- **Template count:** Five master layouts. One for listicles, one for quotes, one for before/after, one for tool roundups, and one for personal results.
+- **Export format:** PNG at 2x for sharpness on mobile feeds.
 
-## 2. The motivation layer
+When I sit down to design, I open the correct master file, swap the headline and background image, change the offer name, and export. That is it. No starting from a blank canvas.
 
-Before I publish a single pin, I add a private note in the Canva design description that says exactly what this pin represents in the earning system: which offer it links to, what the average payout is, and how many sales it needs to cover the design time.
+## The Batch Workflow
 
-I also build a matching Airtable base with one row per pin. Columns include:
+I work in batches because context switching destroys motivation. I do not design one pin at a time.
 
-*   Pin filename
-*   Destination URL
-*   Board name
-*   Headline text
-*   Date added (internal only, never published)
-*   Status: draft, live, retired
-*   Lifetime clicks
-*   Lifetime sign-ups
+**Step 1:** Pick one offer or blog post to promote for the batch.  
+**Step 2:** Write five headlines in a Google Sheet. Each headline targets one specific pain point.  
+**Step 3:** Duplicate the matching Canva master template five times.  
+**Step 4:** Insert one headline per pin. Use the same font pairing every time so the series looks intentional.  
+**Step 5:** Export all five as numbered PNGs (01, 02, 03, 04, 05).  
+**Step 6:** Upload to a scheduler with a one-week spacing between each pin.
 
-When I open Airtable, I see a progress bar that fills as clicks accumulate. That bar is the motivation hook. It turns abstract earnings into a visible number I can check every morning.
+A full batch of twenty pins takes me about ninety minutes. When I finish, I have three to four weeks of content already queued. Looking at that calendar is what gets me through the slow days when no sales come in.
 
-## 3. Automation that handles distribution
+## Tracking the Right Numbers
 
-I use Make.com to move finished pins from Canva to Pinterest without opening the Pinterest app manually. The workflow runs like this:
+I track three numbers in a simple spreadsheet, and I update it once per week:
 
-1. I mark a row in Airtable as "ready."
-2. Make.com pulls the image file and the metadata.
-3. It creates the pin on the target board.
-4. It updates the Airtable status to "live."
+1. **Pins published** — total count in the queue.
+2. **Outbound clicks** — from Pinterest analytics.
+3. **Sign-ups or sales** — from the offer’s dashboard.
 
-I keep three boards active at any time. One board is for broad inspiration, one is for product-specific comparisons, and one is for behind-the-scenes process pins. Each board holds between eight and twelve pins. When a board drops below eight, the automation queue pulls the next batch from the Airtable backlog.
+If pins published is high but clicks are low, I know my headlines or images need work. If clicks are high but sales are low, I know the landing page is the problem, not the design. This separates design effort from income results so I do not quit when the money lags.
 
-## 4. The review loop
+## The Honest Limitation
 
-Every Sunday I open Google Analytics and check traffic from Pinterest referrals. I look at three numbers:
-
-*   Sessions from pinterest.com
-*   Sign-up conversions from those sessions
-*   Earnings per click from the linked offer
-
-If a pin has fewer than fifty impressions after fourteen days, I retire it and replace it with a new variation using the same headline but a different photo. If a pin converts above baseline, I duplicate its headline structure and build four more pins around it.
-
-This loop keeps the system fed without requiring me to invent new ideas constantly.
-
-## The honest limitation
-
-Design automation solves
+The trade-off is time. Every hour I spend designing pins is an hour I am not writing copy, testing offers, or improving the funnel. A beautiful Pinterest queue does not generate income by itself. I have spent weeks building a polished pin system only to realize the offer underneath was weak. Design creates motivation and visibility, but it
