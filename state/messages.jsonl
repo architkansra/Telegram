@@ -1,5 +1,3 @@
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2027-01-01T01:05:40Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2027-01-01T01:05:40Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2027-01-01T01:05:40Z"}
 {"type": "radar_source", "id": "news", "work": "news", "detail": "non-200 (503) - ye source is run me khali rahega", "ts": "2027-01-01T01:05:46Z"}
 {"type": "clip_team", "id": "council", "work": "council", "detail": "{'anyapi': '**Safe fallback plan – priority order**\\n\\n| # | Action (what to run) | Why it is safe & read‑only | What you gain |\\n|---|----------------------|---------------------------|--------------", "ts": "2027-01-01T01:06:00Z"}
@@ -398,3 +396,5 @@
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2027-01-01T03:45:32Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T03:45:50Z"}
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2027-01-01T03:45:50Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T03:46:09Z"}
+{"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation merch quote", "ts": "2027-01-01T03:46:09Z"}
