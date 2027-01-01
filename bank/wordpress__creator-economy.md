@@ -1,55 +1,48 @@
 # Creator economy
 
-# How I Run a Creator Economy Setup on Autopilot
+# Building a Creator Economy Business Around One Skill
 
-I stopped chasing viral moments and started building a system that sells while I sleep. That shift changed everything.
+I make most of my online income by teaching one specific skill to a small email list. I do not rely on ad revenue, brand deals, or algorithmic reach. The creator economy, in practice, means selling direct access to your knowledge through digital products, memberships, or services instead of renting attention from a platform.
 
-Here is the exact setup I use, the numbers I track, and the one trade-off I accept.
+Here is the system I use, the tools I pay for, and the numbers behind it.
 
-## The Stack I Actually Use
+## The Offer Stack
 
-I run this on a self-hosted WordPress site. My core tools are:
+I started with a single outcome: helping freelance writers set up automated client onboarding. I did not try to teach "freelancing" broadly. Narrowing the topic made the product easier to explain and easier to sell.
 
-- **WordPress** for the publishing hub and evergreen archive
-- **ConvertKit** for email capture and automated sequences
-- **Gumroad** for digital product delivery and payments
-- **Make** (formerly Integromat) to move data between apps without manual copying
-- **Canva** for simple thumbnail and PDF design
+My current stack:
 
-I pay roughly $50 to $90 per month across these tools. Everything else is time, not software.
+- **WordPress** for the main website and landing pages
+- **MailerLite** for email capture and automation (free up to 1,000 subscribers)
+- **Gumroad** for delivering PDFs, video courses, and license keys
+- **Stripe** connected to Gumroad for payouts
+- **Zoom** for monthly group calls
+- **Notion** as a private client portal and content library
 
-## My Content-to-Cash Workflow
+Total monthly tool cost: roughly $45.
 
-I publish one long-form piece per week on WordPress. That piece becomes the engine for everything else.
+## The Funnel
 
-**Step 1: Write the pillar post.**  
-I target a specific problem I have already solved for someone else. Examples: "How to set up automated client onboarding" or "Pricing templates for freelance video editors." The post lives on my site forever and keeps drawing search traffic.
+Step one is a free lead magnet. I offer a seven-page checklist titled "Client Onboarding Checklist for Freelance Writers." It lives behind a simple MailerLite form on a WordPress page. About 30 percent of visitors who reach that page subscribe.
 
-**Step 2: Gate the best part.**  
-Inside the post, I offer a downloadable checklist or template in exchange for an email address. ConvertKit captures the subscriber and immediately sends a welcome sequence: three emails over five days that teach one small win and introduce a paid product.
+Step two is an automated email sequence. After someone subscribes, they receive five emails over seven days. The first three teach a small piece of the onboarding process. The fourth introduces a paid product. The fifth is a deadline reminder.
 
-**Step 3: Sell a low-friction digital product.**  
-I sell guides, Notion templates, or short video courses priced between $19 and $49. Gumroad handles checkout, file delivery, and tax. I do not touch the transaction after setup.
+Step three is the paid product. I sell a $49 video course that walks through setting up the same onboarding system I use. When I send a launch email to my list, roughly 2 percent of subscribers buy within thirty days. With 800 subscribers, that is about 16 sales, or around $784 per launch.
 
-**Step 4: Automate distribution.**  
-When I publish a new WordPress post, Make triggers an email broadcast to my list and cross-posts a summary to my social profiles. I batch-create social assets once a month and schedule them ahead of time.
+Step four is a recurring tier. I run a $29 per month private community with a monthly Zoom call and a Notion workspace. I currently have 40 members, which adds up to $1,160 per month in recurring revenue.
 
-## Numbers I Watch
+Combined, a typical month brings in between $1,900 and $2,500, depending on whether I ran a course launch that month.
 
-I do not care about follower counts. I care about three metrics:
+## Traffic That Lasts
 
-- **Email list growth:** I aim for 50 to 100 new subscribers per month from organic search and referrals.
-- **Conversion rate:** Roughly 2 to 5 percent of new subscribers buy something within the first 30 days.
-- **Revenue per subscriber:** I track how much each email address generates over 12 months. When that number trends up, I know the product and message are aligned.
+I do not chase viral posts. I write two search-focused articles per month on my WordPress site, targeting questions people type into search engines when they are already looking for a solution. One article might cover "how to welcome a new writing client," another might cover "freelance contract onboarding template." Each article links to the free checklist.
 
-At 1,000 engaged subscribers and a $29 product, a 3 percent conversion rate means roughly $870 in revenue from a single launch cycle, plus recurring sales from evergreen traffic.
+Search traffic is slower than social media traffic, but it compounds. An article I published two years ago still brings in new subscribers every week without any additional work from me.
 
 ## The Honest Limitation
 
-Automation handles delivery, but it does not build trust. I still have to show up personally in email replies, comment sections, and occasional live calls. If I disappear completely, open rates drop and sales flatten within about two months. The system runs on autopilot, but it does not run on autopilot forever without maintenance.
+The trade-off is speed. Because I am not running ads or posting daily on short-form video platforms, it took me about nine months to reach 800 email subscribers and $1,000 in monthly recurring revenue. The creator economy works best when you own the relationship with your audience, but building that relationship from scratch takes patience. If you need income within the next thirty days, this model will not deliver it.
 
-## Why This Works as a Backup
+## What to Do First
 
-Evergreen content keeps working long after I publish it. A post written today can still bring in subscribers and sales months later because it solves a problem that does not expire. That is the difference between chasing attention and owning an asset.
-
-If you are building this as part of an automated earning system, start with one product, one email sequence, and one publishing schedule. Add complexity only after the first sale comes through without you touching it.
+If you want to replicate this, pick one problem you have already solved for yourself or a client. Create a one-page PDF that documents the solution. Set up a WordPress page with an email form. Drive traffic with one search-optimized article. Sell a $29 to $49 product to the people who download the free PDF.
