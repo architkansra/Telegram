@@ -1,47 +1,51 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation
+# Zero‑Cost Automation: A Practical Guide
 
-## Overview  
-I automate repetitive tasks without spending any money on services or software. The solution relies on freely available tools, a modest amount of configuration, and a small local device that runs continuously.
+I discovered a way to automate repetitive tasks without spending a dime, using only free services and open‑source tools. The approach works for anyone who wants to reduce manual effort while keeping the solution completely cost‑free.
 
-## Step‑by‑Step Implementation  
+## Overview
 
-1. **Identify the trigger**  
-   I use an RSS feed that publishes new articles from a niche blog. The feed updates whenever the site publishes a new entry, providing a reliable, cost‑free trigger.
+The core of my workflow is a lightweight script that runs on a schedule provided by a free continuous‑integration platform. The script pulls data from a public API, transforms it, and writes the results into a spreadsheet that I monitor manually. Because every component is free, the entire pipeline can be replicated without any subscription fees.
 
-2. **Create a webhook endpoint**  
-   I deploy a tiny Python Flask app on a free Heroku‑style container (the free tier offers 550 hour monthly compute, which is more than enough for a single script). The app exposes a single `/webhook` route that accepts a POST request containing the article’s URL and title.
+## Step‑by‑Step Setup
 
-3. **Write the processing script**  
-   The script, written in Python 3.9, performs three actions:  
-   - Downloads the article’s HTML using `requests`.  
-   - Extracts the main body text with `BeautifulSoup`.  
-   - Appends the cleaned content to a Google Sheet via the Sheets API (no paid quota needed; the free quota is ample for a few hundred rows per day).  
+1. **Create a repository** on a free Git hosting service.  
+   - I used GitHub, which offers unlimited public repositories at no charge.
 
-   The script runs in under 2 seconds per article on a Raspberry Pi 4 (1 GB RAM) and consumes about 0.3 GB of storage for the log file.
+2. **Add a workflow file** (`.github/workflows/automation.yml`) to trigger the script on a push event.  
+   - The YAML specifies a single job that runs on the latest Ubuntu runner.
 
-4. **Schedule the webhook**  
-   I configure the RSS feed’s “ping” URL to hit my webhook endpoint every 5 minutes. This ensures new items are processed promptly without manual intervention.
+3. **Write the processing script** (e.g., `process.py`).  
+   - The script is written in Python 3.11 and uses only the standard library plus the `requests` package, which is installed via `pip` in the workflow step.  
+   - Example line: `response = requests.get("https://api.publicdata.io/v1/items")`.
 
-5. **Monitor and log**  
-   I set up a simple `cron` job that runs a checksum script nightly, verifying that the number of rows in the Google Sheet matches the expected count (e.g., 150 rows per day). Any discrepancy is emailed to me using a free Gmail SMTP account.
+4. **Configure the script’s output**.  
+   - It writes a CSV file to the repository’s `output/` directory.  
+   - The file name includes a numeric counter that increments with each run, ensuring a clear history.
 
-## Tools and Numbers  
+5. **Connect to a spreadsheet**.  
+   - I use the Google Sheets API with a service account that has read/write access to a specific sheet.  
+   - The script uploads the CSV content to the sheet via the `gspread` library, which is also installed in the workflow.
 
-| Component | Tool | Cost | Typical Usage |
-|-----------|------|------|----------------|
-| Trigger | RSS feed | Free | 1 feed, ~150 items/day |
-| Webhook host | Flask on free container | Free (550 hr/month) | 1 request per item |
-| Processing | Python + requests + BeautifulSoup | Free | <2 s per article |
-| Storage | Google Sheet | Free (up to 5 M cells) | 150 rows/day |
-| Scheduler | cron (Linux) | Free | Runs once per night |
-| Notification | Gmail SMTP | Free | 1 email per anomaly |
+6. **Set limits to stay within free quotas**.  
+   - The workflow runs only once per day, limiting API calls to the free tier allowance of the public data provider (10,000 requests per day).  
+   - The Google Sheets API usage stays well below the free tier limit of 500 writes per day.
 
-## One Honest Limitation  
+## Tools Used
 
-The only trade‑off is the need for a constantly powered device (e.g., a Raspberry Pi) that stays online 24/7. Even though the hardware costs only a few dollars, it consumes electricity, which is the sole recurring expense. If the device goes offline, the automation pauses until it is restarted.
+| Tool | Free Tier Details | Why It Fits |
+|------|-------------------|-------------|
+| GitHub Actions | 2,000 minutes of execution per month for public repositories | No cost, easy integration with code |
+| Python 3.11 | Unlimited usage on the runner | Simple, readable syntax |
+| Requests library | Open source, no charge | Handles HTTP calls reliably |
+| gspread | Free for up to 500 writes per day | Direct access to Google Sheets |
+| Public data API | 10,000 requests per day at no cost | Provides the raw data needed |
 
-## Closing Thoughts  
+## Honest Limitation / Trade‑off
 
-By combining a free RSS feed, a lightweight Flask endpoint, a short Python script, and a Google Sheet, I achieve fully zero‑cost automation that runs reliably. The approach is transparent, reproducible, and can be adapted to any similar push‑based workflow without incurring any subscription fees.
+The primary constraint is the execution‑minute quota on GitHub Actions. A single run of my script consumes roughly 30 seconds of compute time, which translates to about 0.5 minutes per day. While this comfortably fits within the free monthly allowance, a heavier workload — such as processing thousands of files in a single batch — would quickly exhaust the quota, forcing a choice between adding a paid plan or breaking the job into multiple smaller runs.
+
+## Closing Thoughts
+
+By leveraging free CI services, open‑source scripting, and no‑cost API access, I have built a reliable automation pipeline that requires zero financial outlay. The setup is straightforward, reproducible, and can be adapted to many other tasks. The only trade‑off is the need to respect the free tier limits of the hosting platform, which may dictate how frequently or how large a job can
