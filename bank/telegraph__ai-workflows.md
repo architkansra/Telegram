@@ -1,27 +1,44 @@
 # AI workflows
 
-# Building an AI Workflow That Earns While I Sleep
+# The AI Workflow I Use to Automate Online Earnings
 
-I run a small portfolio of niche websites. For years, I wrote every article by hand, posted it manually, and watched traffic trickle in. I replaced that manual loop with an AI workflow that now publishes three articles a week across two sites without me touching the keyboard after the initial setup.
+I used to copy-paste between five browser tabs every morning before I made my first dollar. Now a single automation handles intake, drafting, and delivery while I do something else. I built it with off-the-shelf tools, and it has run for months without me touching it.
 
-Here is the exact stack I use:
+## The stack
 
-- Make.com (scenario automation)
-- OpenAI GPT-4 (drafting)
-- Perplexity API (fact-checking and sourcing)
-- Airtable (content calendar and queue)
-- WordPress API (publishing)
+I use four main pieces:
 
-Step 1: Idea queue. I keep a running list of keywords in Airtable. Each row has a target keyword, a search volume estimate, and a status field. I spend about 30 minutes on Sunday adding 10 to 15 ideas.
+- **n8n** for workflow orchestration (self-hosted on a $10 VPS)
+- **OpenAI API** for text generation and classification
+- **Google Sheets** as the lightweight database
+- **Gmail** for outbound messages
 
-Step 2: Research. Make.com watches the Airtable base. When a row moves to "Ready," it sends the keyword to Perplexity. Perplexity returns facts, stats, and source URLs. I do not let the AI invent sources; I pull real URLs and paste them into the brief.
+Total monthly cost is roughly $40 including server fees and API usage. I process about 40 inbound inquiries per week through this system.
 
-Step 3: Drafting. The brief goes to OpenAI with a strict prompt: write 1,200 words, H2 structure, include the keyword in the first paragraph, no fluff intros. I get a draft in about 90 seconds.
+## The workflow, step by step
 
-Step 4: Human edit. I read every draft. I cut the robotic transitions, add one personal example, and insert an affiliate link where it fits naturally. This takes 12 to 15 minutes per article.
+**Step 1: Capture.** A visitor fills out a Typeform on my site. The submission triggers an n8n webhook. I capture name, email, budget range, and project type.
 
-Step 5: Publish. Make.com pushes the final text to WordPress via API, sets the category, and schedules it for Tuesday and Thursday at 8:00 a.m.
+**Step 2: Classify.** n8n sends the project type and budget to the OpenAI API with a strict system prompt: classify the lead as high, medium, or low priority, and suggest a service tier. The model returns JSON. I parse it with an n8n code node.
 
-Numbers: The whole pipeline costs me roughly $60 a month in tool subscriptions and API usage. It produces six articles a month. At my old freelance rate, that would be $900 to $1,200 in writing fees. My sites earn between $800 and $1,400 a month from display ads and affiliate commissions, so the workflow pays for itself many times over.
+**Step 3: Draft.** If the lead is high or medium priority, n8n calls the OpenAI API again to draft a personalized email. I feed it the lead’s details and a pricing table stored in Google Sheets. The output is a 120-word email with a Calendly link and a payment option.
 
-The honest limitation: the first draft always sounds generic until I edit it. If I skip the human pass, bounce rates go up and affiliate clicks drop. The AI handles volume; I still handle voice.
+**Step 4: Log and send.** n8n writes the lead and the AI draft to a Google Sheet row. It waits for my manual approval flag in the sheet. When I mark the row "approved," n8n sends the email through Gmail and moves the row to a "sent" tab.
+
+**Step 5: Follow-up.** Seven days after the first email, n8n checks if the lead replied. If not, it sends a one-line follow-up automatically.
+
+## Numbers that matter
+
+- Time spent on intake per week: dropped from 6 hours to 20 minutes.
+- Cost per lead processed: roughly $0.15 in API and server costs.
+- Response time to new inquiries: under 90 seconds during business hours, instant overnight.
+
+## The honest trade-off
+
+The system is brittle. If OpenAI changes its model behavior or my prompt drifts, the emails start sounding generic or the classification breaks. I spend one morning every few weeks auditing logs and rewriting prompts rather than earning. Automation saves time, but it trades that time for maintenance work.
+
+## How I keep it running
+
+I review the Google Sheet once a day to approve drafts. I never let the AI send without my sign-off because a pricing error costs more than the time I save. I also keep a manual Typeform-to-email fallback in case n8n goes down.
+
+If you want to replicate this, start with one trigger and one AI action. Do not try to automate the entire business on day one. Build the piece that costs you the most repetitive hours, prove it works for thirty days, then add the next step.
