@@ -1,4 +1,3 @@
-{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: India’s AI scope: From outsourcing powerhouse to owner of in) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2027-01-01T01:42:20Z"}
 {"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2027-01-01T01:48:51Z"}
 {"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2027-01-01T01:48:51Z"}
 {"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2027-01-01T01:48:51Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: Tell HN: Travis CI shutting down by July 2027) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2027-01-01T23:13:02Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: The frustrations of Show HN in the AI age) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2027-01-01T23:24:11Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Newer Claude seems more willing to implement user tracking) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2027-01-01T23:27:26Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (LN3FHaw7ZI8): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2027-01-01T23:34:23Z"}
