@@ -82,11 +82,11 @@
   "last_commit": "16c9e2853ba6221a979bf95c865d9f5bbca5fb91",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Designing a Bluesky bot that auto-generates revenue\u2011ready meme captions using re",
-    "until": 0,
-    "started_by": "bluesky",
+    "topic": "AI earning systems",
+    "until": 1798859030.9572797,
+    "started_by": "medium",
     "used_by": [
-      "bluesky"
+      "medium"
     ]
   },
   "topic_blocklist": {
