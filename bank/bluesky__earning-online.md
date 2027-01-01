@@ -1,9 +1,18 @@
 # Earning online
 
-# My automated landing page brings in roughly $130 a month
+# The $400/Month Automation I Run From My Laptop
 
-I built a funnel that sells a $17 digital checklist. It took three weekends. The stack is Carrd for the page, Gumroad for checkout, Zapier for lead delivery, and ConvertKit for the email list. Traffic comes from one pinned forum post and a handful of search-optimized articles.
+I run a small automated system that earns about $400 a month selling a $17 digital guide. It is not passive income. It is maintenance income.
 
-The math is boring but real: about 400 visitors a month, a 2% conversion rate, and eight sales. After platform fees, I net roughly $130. Maintenance takes about two hours a month.
+Here is the exact stack I use:
 
-The trade-off is that automation is not passive. If I stop publishing, traffic drops within weeks and income follows. It is scheduled income, not effortless income.
+- Gumroad for product delivery
+- ConvertKit for email sequences
+- Make.com to move data between them
+- A simple three-page site built in Carrd
+
+Step one: I wrote a 22-page guide on one narrow problem and priced it at $17. Step two: I built a landing page with a single call to action. Step three: I connected a five-email welcome sequence that delivers the guide and follows up twice. Step four: I set up Make.com to tag buyers in ConvertKit so they never receive the sales sequence again.
+
+I drive traffic with long-form search articles. Roughly two out of every hundred visitors buy. At current volume, that produces about $400 a month after fees.
+
+The honest trade-off: automation removes the repetition, but not the work. I still spend roughly two hours a week fixing broken links, answering refund requests, and updating the guide when the underlying tool changes. If you are looking for something that runs while you sleep without any oversight, this is not it.
