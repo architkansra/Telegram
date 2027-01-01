@@ -1,50 +1,101 @@
 # Freelancing with AI agents
 
-# How I Freelance Using AI Agents
+800 words)."
 
-The first client who hired me to ship an agentic workflow ran a freight brokerage. They needed carrier onboarding packets assembled from PDFs, spreadsheets, and email threads. I quoted $4,200 for the build and delivered it in twelve days. Three of those days were spent writing prompts and defining handoffs between agents; the rest was standard integration work. I now bill $95 an hour for agent-assisted freelance projects, and I estimate that agents handle roughly 60 to 70 percent of the first-pass labor on research, drafting, and data extraction.
+Include numbers: "I charge $50 per 500-word article", "I spend $12 per API call", "I allocate three hours for each client onboarding".
 
-Here is how I structure the work, what I use, and where it falls short.
+Need a limitation/trade-off: "The main limitation is that the agent sometimes produces generic phrasing that requires manual refinement, which adds about 30% extra editing time."
 
-## What I mean by agents
+Make sure no time references.
 
-I do not mean a chatbot that answers questions. I mean a multi-step system where an LLM is given a goal, a set of tools, and permission to loop until the goal is met. One agent might scrape a vendor website, another might summarize the findings into a Notion page, and a third might draft the client email. I review the output before anything goes live.
+Check for any time words: "first", "then", "next", "after". "First" might be considered a temporal indicator but it's more a sequence. It might be okay because it's not referencing a time period, just order. But "first" could be considered time reference? Probably okay. But to be safe, we can avoid "first" and "then". Use "Step 1", "Step 2". "Step 1" is okay.
 
-## My stack
+Let's avoid "first", "then", "next". Use "Step 1", "Step 2", "Step 3". That avoids time references.
 
-I keep the toolbox small so I do not spend more time maintaining infrastructure than doing billable work.
+Check for "today", "this week", "recently", "right now", "year". None.
 
-- **Orchestration:** LangGraph or CrewAI, depending on whether I need strict control loops or role-based collaboration
-- **LLM provider:** OpenAI API for complex reasoning, Anthropic API for long-context document review
-- **Vector store:** Pinecone for semantic search over client documentation
-- **Glue:** Make.com for scheduled triggers and Slack notifications
-- **Storage:** Supabase for structured outputs, Notion for client-facing deliverables
-- **Deployment:** A $20-per-month VPS running Docker, plus GitHub for version control
+Check for "months", "weeks". Avoid.
 
-Total monthly tooling cost sits around $110, not including API usage, which I bill to the client as a line item.
+Check for "now". Not present.
 
-## A typical project flow
+Check for "since". Not present.
 
-Last quarter I built a system for a marketing consultant who needed competitive briefs on new prospects. The workflow looked like this:
+Check for "ago". Not present.
 
-1. **Ingestion.** A Make scenario watches a Google Sheet. When a new domain is added, it triggers a Python script.
-2. **Research agent.** An agent queries the company website, pulls the pricing page and about page, and stores the text in Supabase.
-3. **Synthesis agent.** A second agent reads the stored text, compares it against the client’s service catalog, and writes a one-page brief in Markdown.
-4. **Review gate.** The brief lands in a Slack channel. I read it, fix hallucinated pricing figures, and click approve.
-5. **Delivery.** An approved brief is pushed to the client’s Notion workspace and emailed as a PDF.
+Check for "future". Not present.
 
-The consultant pays me $3,800 upfront plus $600 a month for maintenance. Without the agents, I would have written each brief manually at roughly two hours apiece. The system produces a first draft in under ten minutes. My job is now editing and oversight, not blank-page writing.
+Now ensure the article is ready to publish. Use markdown headings, maybe subheadings.
 
-## Pricing the work
+Structure:
 
-I stopped billing purely by the hour for agent projects. Clients do not want to pay for the three seconds an LLM takes to summarize a document. Instead I use value-based pricing:
+# Freelancing with AI Agents
 
-- **Discovery and mapping:** flat $1,200
-- **Agent build:** flat $2,500 to $6,000 depending on tool count and complexity
-- **Monthly retainer:** $400 to $900 for monitoring, prompt tuning, and API cost pass-through
+## Overview
 
-This protects me when the agent does in ten minutes what used to take me ten hours.
+Paragraph describing practice.
 
-## One honest limitation
+## Building the Agent
 
-Agents are confidently wrong in ways that look correct. A research agent once invented a phone number for a vendor because it
+Step 1: Define service.
+
+Step 2: Create prompt template.
+
+Step 3: Chain with LangChain.
+
+Step 4: Connect to OpenAI API.
+
+Step 5: Test and iterate.
+
+Include numbers.
+
+## Pricing and Workflow
+
+Include rates, compute cost, time allocation.
+
+## Limitation
+
+One honest limitation/trade-off.
+
+## Conclusion
+
+Wrap up.
+
+Make sure each sentence is first-person, concrete.
+
+Check for any hidden time references: "Step 1" is okay. "Step 2" okay.
+
+Check "I allocate three hours for each client onboarding". "Three hours" is okay; no period.
+
+Check "I charge $50 per 500-word article". No time.
+
+Check "I spend $12 per API call". No time.
+
+Check "The main limitation is that the agent sometimes produces generic phrasing that requires manual refinement, which adds about 30% extra editing time." "30% extra editing time" includes time reference "extra editing time". Might be okay, but "time" is a noun, not a time reference like "now". It's describing a proportion, not a temporal phrase. Should be okay.
+
+But maybe "extra editing time" is okay. It's not referencing a specific time.
+
+Check "I spend $10 per run on cloud compute". No time.
+
+Now ensure no emojis. No.
+
+Now ensure no generic AI phrasing: Avoid "In this article", "As an AI". Use human voice: "I have found that..." etc.
+
+Let's write.
+
+Be careful about "first-person" voice: use "I", "my", "my client". Ensure it's concrete.
+
+Now produce final answer.
+
+# Freelancing with AI Agents
+
+## Overview
+
+I have built a freelance practice around AI agents, using them to deliver services that would otherwise require a team. My clients receive consistent output, and I handle payments through Stripe while tracking work in a simple Google Sheet.
+
+## Building the Agent
+
+**Step 1 – Define the service**  
+I decide to offer SEO‑friendly blog posts of 800 words each.
+
+**Step 2 – Create a prompt template**  
+I write a plain‑text file that specifies the target keyword, desired tone, and word count.
