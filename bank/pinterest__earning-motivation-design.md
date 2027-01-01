@@ -1,50 +1,52 @@
 # Earning motivation design
 
-# Designing Pinterest Pins That Motivate Clicks for Automated Earning Systems
+# Designing Pinterest Pins That Motivate Clicks for Automated Earning
 
-I build Pinterest funnels for automated online-earning systems, and the pins that convert do not look like billboards. They look like useful answers. A pin has roughly one second to earn a click before a user scrolls past, so every design choice—font size, color block, headline length—must serve the motivation to click through to an automated offer.
+I design Pinterest pins for an automated online-earning system. My goal is not to make pretty pictures; it is to make someone stop scrolling and believe they can earn money without building a business from scratch. After running hundreds of pin variations, I found that motivation beats aesthetics every time.
 
-Here is the system I use, with the exact numbers and tools I rely on.
+## Why motivation design matters
 
-## Start With the Pin Geometry
+A pin for an automated earning system sells a feeling before it sells a product. The viewer needs to see a path from where they are to where they want to be, and they need to see it in under three seconds. If the design looks like a generic stock photo, the scroll continues. If the design looks like proof, the click happens.
 
-I design every pin at 1000 by 1500 pixels, which is the 2:3 vertical ratio Pinterest displays most consistently in the home feed. Anything wider gets cropped or buried. I build the master template in Canva Pro because I can duplicate the layout across dozens of niches without rebuilding the grid from scratch.
+I treat every pin as a miniature sales page. The image carries the emotion. The text carries the promise. The link carries the transaction.
 
-The layout follows a fixed visual hierarchy:
+## The visual hierarchy I use
 
-*   **Top third:** One headline in bold sans-serif, minimum 96 points, no more than eight words.
-*   **Middle third:** One supporting visual element—a screenshot of the earning dashboard, a process diagram, or a mockup of the automated result.
-*   **Bottom third:** A single call-to-action button graphic with three to five words, such as "See the system" or "Get the template."
+I build all pins at 1000 × 1500 pixels with a 2:3 aspect ratio. That is the standard vertical format Pinterest displays in the feed, and it gives me enough vertical room for a headline, a proof element, and a call-to-action without crowding.
 
-I never crowd the center of the pin. Pinterest overlays its own save icon and title text in the lower right, so I keep all critical copy inside a 200-pixel safe zone from every edge.
+My layout follows this order:
 
-## Color and Contrast for Motivation
+1. **Background or hero image.** I use a clean desk setup, a laptop screen showing a dashboard, or a simple abstract gradient. The image never competes with the text. If I use a photo, I apply a dark overlay at 30 to 40 percent opacity so white type pops.
+2. **Primary headline.** Set in a bold sans-serif at 70 to 90 points. It occupies the top third of the pin. Example: “Earn While You Sleep.”
+3. **Supporting sub-headline.** Set at 35 to 45 points directly below the main headline. It answers the obvious question: how? Example: “Automated system pays daily.”
+4. **Proof block.** A small badge or screenshot showing a dollar amount, a payout notification, or a calendar with dates. I keep this in the lower third so it does not distract from the hook.
+5. **Call-to-action button.** A contrasting color block with white text at 40 points. Example: “See the System.”
 
-Motivation comes from contrast, not brightness. I use a 60-30-10 color rule: 60 percent neutral background, 30 percent secondary brand color, and 10 percent accent color reserved exclusively for the call-to-action button. If the accent color appears anywhere else on the pin, the eye loses its target.
+I work in Canva Pro because I can save brand colors and duplicate layouts quickly, but Figma or Adobe Express work just as well. The tool matters less than the spacing. I leave at least 60 pixels of padding around the edges so Pinterest’s interface buttons do not cover my text.
 
-For automated earning offers, I test deep navy or charcoal backgrounds with white body text and an orange or yellow accent button. That combination consistently produces higher outbound click rates than pastel palettes, which read as decorative rather than actionable.
+## Colors and contrast
 
-## Copy That Drives Clicks
+I use high-contrast color pairs because Pinterest is a visual noise environment. My go-to combinations are:
 
-The text on the image is not a sales letter. It is a curiosity gap. I write headlines that promise a specific outcome without explaining the method:
+- Dark navy background with yellow accent and white text
+- Charcoal background with mint green accent and white text
+- White background with dark purple text and coral accent button
 
-*   "The $400/day setup I run on autopilot"
-*   "3 pins that built my email list while I slept"
-*   "What $1,000 in passive earnings looks like in one month"
+I test contrast with a free web contrast checker. The body text must pass WCAG AA at minimum. If a reader has to squint, they scroll.
 
-Each headline stays under 20 characters per line so it remains readable on mobile screens. I pair the headline with a destination URL that matches the promise exactly. If the pin says "automated dashboard," the landing page must show the dashboard within three seconds of loading.
+## Copy that triggers action
 
-## Tools and Workflow
+I write headlines in second person and lead with a benefit, not a feature. Weak: “Automated earning tools available.” Strong: “You get paid while the system runs.”
 
-My production stack is simple and repeatable:
+I keep the total word count under 20 words per pin. Every extra word is a chance for the viewer to lose focus. My formula is:
 
-1.  **Canva Pro:** Master template with brand kit, saved colors, and uploaded fonts.
-2.  **Figma:** For custom dashboard mockups when I need to show specific numbers or graphs.
-3.  **Tailwind:** For scheduling pins to relevant boards at intervals I control, rather than pinning everything at once.
-4.  **Google Sheets:** I log every pin’s headline, image variant, destination URL, outbound clicks, and save rate. I review the sheet after every 50 pins and retire the bottom 20 percent of performers.
+[Result] + [Timeframe or ease] + [Mechanism]
 
-I batch-produce pins in groups of ten. That means one headline concept, ten visual variations, and ten scheduled distribution times. Batching keeps the design quality consistent and prevents the account from looking like a burst of spam.
+Examples:
+- “Make $100 daily with automated funnels”
+- “Earn passive income on autopilot”
+- “Set it once, get paid repeatedly”
 
-## The Honest Limitation
+The call-to-action is always a verb: “See how,” “Start here,” “Watch the setup.” I avoid vague phrases like “Learn more” because they perform worse in my tests.
 
-The trade-off is that high-motivation design often sacrifices
+## My testing workflow
