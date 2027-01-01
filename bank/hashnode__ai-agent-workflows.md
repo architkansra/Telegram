@@ -1,13 +1,61 @@
 # AI agent workflows
 
-# Building Timeless AI Agent Workflows for Consistent Efficiency
+# Building AI Agent Workflows That Actually Finish
 
-I design AI agent workflows to automate repetitive tasks, and I've found that the most reliable systems are built on clear, step-by-step processes that remain effective long after they're created. The core principle is to focus on the workflow mechanics rather than the tools themselves—tools evolve, but the foundational structure stays constant.
+I built my first autonomous agent to compile competitor research. It ran for six hours, burned through $40 in API calls, and never sent a report. The problem wasn't the language model. It was the workflow.
 
-My standard workflow starts with identifying one specific repetitive task. For instance, I automate lead collection from a website form. I set up a trigger in Make.com to watch for new form submissions. The agent then scrapes the data, removes duplicates using a simple Python script (with 15 lines of code), and sends cleaned entries to my CRM via its API. This entire sequence takes under 5 minutes to execute per submission.
+An AI agent workflow is not just a chatbot with extra steps. It is a loop where a model decides which tool to call, interprets the result, and decides what to do next—repeating until a condition is met. Without strict boundaries, that loop can run forever.
 
-The time savings are significant: this workflow saves me 12 hours weekly. I measure this by tracking manual effort before and after implementation. For example, before automation, I spent 15 minutes per lead on data entry; now it's 30 seconds with zero manual steps. I use Google Sheets to log the time saved, updating it weekly to confirm consistency.
+Here is the setup I use now, with the exact tools, numbers, and trade-offs I have learned the hard way.
 
-The main trade-off is the initial setup time. Mapping out the workflow requires 5-10 hours of focused work to define triggers, actions, and error handling. This upfront investment pays off quickly, but it's a barrier for those seeking instant results. Once running, the workflow requires minimal maintenance—just quarterly checks to adjust for minor tool updates or data format changes.
+## The stack I rely on
 
-This approach has proven timeless because it prioritizes clear logic over fleeting tool features. I've used similar structures for years with different platforms, and the workflows continue functioning without adaptation. The real value isn't in the technology but in the disciplined process of breaking down tasks into atomic, repeatable steps.
+I keep the stack small so I can debug it at 2 a.m. without guessing which layer failed.
+
+- **Orchestration:** LangGraph or CrewAI. I prefer LangGraph when I need explicit state machines; CrewAI when I want role-based agents out of the box.
+- **LLM provider:** OpenAI GPT-4 or Anthropic Claude, accessed through their APIs. I never hard-code keys; they live in environment variables.
+- **Vector memory:** Pinecone or Weaviate, for storing document chunks the agent can retrieve mid-task.
+- **Trigger layer:** n8n or Make. A webhook starts the run when a form is submitted, or a cron schedule fires it weekly.
+- **Glue code:** Python scripts that handle retries, timeouts, and output formatting.
+
+## A concrete workflow: research-to-report
+
+This is the exact flow I use for a weekly market briefing. It runs without human intervention once deployed.
+
+### Step 1: Trigger and input validation
+An n8n webhook receives a JSON payload with a topic and a date range. A Python step validates that both fields exist. If either is missing, the run stops and logs an error. I do not let the agent guess missing inputs.
+
+### Step 2: Planner agent
+A planner LLM receives the topic and breaks it into exactly three subtasks:
+1. Find recent company announcements.
+2. Extract pricing pages from three competitor sites.
+3. Summarize customer sentiment from public reviews.
+
+The planner output is a JSON array. I set temperature to `0.1` here because I want deterministic planning, not creativity.
+
+### Step 3: Worker agents with tool access
+Each subtask goes to a worker agent with access to a specific tool set:
+- Web search tool (Serper or Tavily)
+- Web scraper (Playwright or Scrapy)
+- Calculator tool for margin math
+
+I limit each worker to **five tool calls maximum** per subtask. If the answer is not found after five calls, the worker returns "insufficient data" rather than spinning.
+
+### Step 4: Critic agent
+A separate LLM reviews the combined output against a rubric:
+- Are all three competitors covered?
+- Are prices listed as numbers, not ranges?
+- Is there a one-sentence summary per competitor?
+
+The critic scores the draft from 1 to 10. I use temperature `0.2` here.
+
+### Step 5: Revision loop
+If the score is below `8`, the draft goes back to the writer agent with the critic's comments. The writer can revise up to **three times**. On the fourth failure, the run flags the output for manual review and stops.
+
+### Step 6: Delivery
+The final report is formatted as Markdown and posted to a Slack channel and a Notion database. The whole run takes between **90 seconds and four minutes**, depending on how many web pages need scraping.
+
+## Specific numbers I have standardized
+
+- **LLM timeout:** 30 seconds per call. Anything longer usually means a hung request.
+- **Retry limit:** 3 retries with exponential backoff
