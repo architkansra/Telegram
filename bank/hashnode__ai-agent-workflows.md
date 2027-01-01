@@ -1,86 +1,54 @@
 # AI agent workflows
 
-# How I Structure AI Agent Workflows
+# Building Reliable AI Agent Workflows: A Practical Framework
 
-I stopped treating LLMs as chatbots and started treating them as workers on an assembly line. My first agent workflow cost fourteen dollars in API calls and returned a blank spreadsheet. The second one worked because I stopped asking the model to "do research" and instead gave it a fixed sequence: plan, act, verify, repeat.
+I debugged an AI agent that kept inventing API endpoints. The fix was not a larger model or a better prompt. It was a rigid workflow with hard boundaries between thinking and acting.
 
-Here is the pattern I use, the tools I reach for, and where it breaks down.
+Most people treat agents like chatbots: they feed a goal into a model and hope it figures out the rest. I treat them like assembly lines. Each step has one job, one input, and one output.
 
-## The core loop
+## What an Agent Workflow Actually Is
 
-Every agent workflow I build follows four stages. The model never gets a single open-ended prompt. It gets a role, a toolset, and a stop condition.
+An agent workflow is a loop that moves data through four stations:
 
-1. **Planner** — breaks the goal into ordered subtasks.
-2. **Executor** — runs one subtask using a specific tool.
-3. **Reviewer** — checks the output against success criteria.
-4. **Router** — either accepts the result, sends it back to the executor with feedback, or halts after a maximum number of attempts.
+1. **Trigger** — an event starts the process (a form submission, a webhook, a scheduled job).
+2. **Reasoning** — an LLM decides the next action based on context.
+3. **Action** — the agent calls a tool, queries a database, or sends an email.
+4. **Observation** — the result feeds back into the reasoning station, and the loop repeats or stops.
 
-I cap the loop at three iterations. Without a hard stop, an agent can spiral into expensive token consumption while chasing its own tail.
+Without this loop, you just have a fancy autocomplete. With it, you have a system that can multi-step without human hand-holding.
 
-## A concrete example: research brief generator
+## A Workflow I Run Weekly
 
-I built a workflow that takes a list of URLs, extracts claims, cross-references them, and outputs a markdown brief with citations.
+I use a three-agent crew to monitor competitor pricing pages and summarize changes.
+
+- **Agent A (Scraper):** Reads a list of URLs, extracts pricing tables, saves them to a Supabase table.
+- **Agent B (Comparator):** Compares the new table against the previous snapshot, flags deltas above 5 percent.
+- **Agent B (Comparator):** Compares the new table against the previous snapshot, flags deltas above 5 percent.
+- **Agent C (Reporter):** Drafts a 200-word summary and posts it to a Slack channel.
+
+Tools in the stack: LangChain for orchestration, Playwright for scraping, Supabase for state, OpenAI GPT-4 for reasoning, Slack API for delivery.
+
+The whole run takes under 90 seconds. I set a max of five tool calls per agent to prevent runaway loops.
+
+## Step-by-Step Setup
 
 ### Step 1: Define the schema
+Before writing agent logic, define what passes between stations. I use a JSON object with four keys: `goal`, `context`, `action`, and `result`. If a station returns anything outside that schema, the workflow halts.
 
-Before writing any agent logic, I define the input and output contracts.
+### Step 2: Pick one tool per agent
+Do not give an agent ten tools. Give it one. The scraper agent only scrapes. The comparator agent only diffs. The reporter agent only writes. This cuts hallucinations because the model cannot confuse tool selection with task execution.
 
-Input:
-```json
-{
-  "topic": "remote work productivity",
-  "sources": ["https://example.com/study-1", "https://example.com/article-2"],
-  "max_iterations": 3
-}
-```
+### Step 3: Add a circuit breaker
+Set a hard limit on loop iterations. My default is five. If the agent has not produced a final answer after five reasoning-action cycles, it returns a timeout error instead of spinning forever.
 
-Output:
-```markdown
-## Research Brief: Remote Work Productivity
+### Step 4: Persist state
+Store every step’s input and output in a database table. When an agent fails, you can replay the exact payload that caused the failure instead of guessing what happened.
 
-### Key Findings
-- Claim 1 ... [Source: URL]
-- Claim 2 ... [Source: URL]
+### Step 5: Test with static inputs
+Run the workflow against a saved HTML snapshot before pointing it at live URLs. This isolates prompt bugs from network flakiness.
 
-### Conflicts
-- Source A says X; Source B says Y.
-```
+## The Honest Limitation
 
-If the executor returns something that does not match this shape, the reviewer rejects it.
+Agents are non-deterministic. The same input can produce a different action path on a second run. That makes them unsuitable for tasks where exact repeatability matters, such as moving money or deploying infrastructure. I only use agent workflows for summarization, research, and drafting—never for irreversible actions without a human approval gate.
 
-### Step 2: The tools
-
-I give the executor access to exactly three tools:
-
-- **Fetch** — retrieves HTML from a URL and strips navigation boilerplate.
-- **Extract** — reads cleaned text and pulls out claims relevant to the topic.
-- **Compare** — takes two extracted claims and flags contradictions.
-
-I do not give it general web search. General search introduces too many variables and makes debugging nearly impossible.
-
-### Step 3: The planner prompt
-
-The planner receives the topic and source list. It outputs a JSON task list like this:
-
-```json
-[
-  {"step": 1, "action": "fetch", "target": "https://example.com/study-1"},
-  {"step": 2, "action": "extract", "target": "step_1_output"},
-  {"step": 3, "action": "fetch", "target": "https://example.com/article-2"},
-  {"step": 4, "action": "extract", "target": "step_3_output"},
-  {"step": 5, "action": "compare", "target": ["step_2_output", "step_4_output"]}
-]
-```
-
-### Step 4: Execution and state
-
-I persist every step in a SQLite table. Each row stores the step number, tool used, input, output, and reviewer verdict. If iteration two fails, iteration three starts from the last accepted state, not from scratch.
-
-Typical run metrics for this workflow:
-- Average token usage: 8,000–12,000 tokens per brief.
-- Cost: roughly $0.40–$0.70 per run depending on model pricing.
-- Success rate: about 90% on structured extraction, compared to roughly 60% when I used a single-shot prompt.
-
-## Tools I actually use
-
-- **
+If you need deterministic behavior, use a standard script. If you need adaptive, multi-step reasoning, build the workflow, set the limits, and watch the circuit breaker.
