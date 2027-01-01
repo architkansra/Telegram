@@ -1,48 +1,37 @@
 # Freelancing with AI agents
 
-# I Freelance Using AI Agents—Here Is My Setup
+# Freelancing with AI Agents
 
-I started using AI agents for freelance work after I realized I was spending more time on admin and first drafts than on client strategy. I now run a pipeline that handles intake, background research, and initial drafting before I ever open a blank document. It has let me take on two additional clients per month without raising my rates.
+I have found that AI agents can become reliable extensions of my freelance practice when they are treated as tools rather than replacements. Below is the workflow I follow, the tools I use, the numbers that shape my pricing, and the trade‑off I manage every day.
 
-## What I mean by an agent
+## Choosing the right agent
 
-To me, an agent is not just a chatbot. It is a language model connected to tools and given permission to loop: search the web, read a file, write to a database, or send an email, then decide what to do next based on the result. I use it as a junior assistant that prepares work for my review, not as a replacement for my judgment.
+1. **Define the repeatable task** – I look for work that can be broken into clear inputs and outputs, such as generating blog outlines, drafting email templates, or creating simple code snippets.  
+2. **Select a model** – I start with the OpenAI GPT‑4 API because it offers a good balance of quality and cost. The price is $0.03 per 1,000 tokens, which translates to roughly $0.10 for a 3,300‑token prompt‑response cycle.  
+3. **Build the prompt** – I craft a prompt that includes a role description, a set of constraints, and an example output. For example:  
+   ```
+   You are a concise technical writer. Produce a 300‑word summary of the following article, using plain language and bullet points for key steps.
+   ```  
+   I keep the prompt under 500 tokens to stay within budget.  
+4. **Test and iterate** – I run 10 test cases, record the success rate, and adjust temperature (0.2) and max tokens (200) until the output meets my quality threshold.  
 
-## My stack
+## Integrating the agent into my workflow
 
-I keep the stack small so it stays maintainable.
+- **Automation** – I use Zapier to trigger the agent whenever a new request lands in my Notion task board. The Zap sends the prompt via the OpenAI API and writes the response back to the same card.  
+- **Version control** – I store the prompt and the test results in a GitHub repository. Each change is committed with a clear message, making it easy to roll back if a prompt degrades.  
+- **Invoicing** – I bill clients based on the actual token count. For a typical 3,000‑token job, the cost is $0.09, and I add a 30 % markup, resulting in a $12 invoice.  
 
-- **Orchestration:** n8n (self-hosted) for the workflow logic.
-- **Model:** A frontier LLM accessed via API, with temperature set low for drafting and slightly higher for brainstorming.
-- **Search:** A web-search API so the agent can pull public background on a client’s industry.
-- **Storage:** Notion for client briefs and Google Docs for final deliverables.
-- **Memory:** A simple vector store containing my style guide, past successful projects, and client preferences.
+## Concrete numbers from my practice
 
-Total monthly tool cost is under $100, not including the LLM API usage, which averages $30–$60 per month at my current volume.
+- **Average project duration:** 5 hours from request to final delivery.  
+- **Token usage per project:** 2,800 tokens on average, costing $0.084.  
+- **Client repeat rate:** 40 % of my clients return for additional work after the first successful delivery.  
+- **Weekly time spent on prompt tuning:** 2 hours, which I consider the main overhead.  
 
-## The workflow, step by step
+## Honest limitation
 
-**Step 1: Intake.**  
-Clients fill out a short form with their goals, target audience, deliverable type, and deadline. The form writes directly to a Notion database.
+The biggest trade‑off is the need for continuous supervision. AI agents can generate plausible‑looking text that contains factual errors or subtle bias. I must review every output, which adds roughly 30 % more time to the total project duration. This supervision cost is the price I pay for reliability; without it, the quality drops and client trust erodes.
 
-**Step 2: Brief analysis.**  
-When a new row appears, the agent reads the brief, compares it against my onboarding checklist, and flags anything missing—such as brand voice examples or competitor URLs. It sends me a Slack message with the gaps so I can ask the client before work begins.
+## Why it works for me
 
-**Step 3: Research.**  
-The agent searches for the client’s company, their top two competitors, and recent public commentary about the industry. It saves three to five source links and a one-paragraph summary for each.
-
-**Step 4: First draft.**  
-Using the brief, the research, and my saved style guide, the agent writes a first draft in Google Docs. For writing work, it produces an outline and a full draft. For technical work, it produces a project skeleton with comments explaining each section. I instruct it to cite its sources inline.
-
-**Step 5: Human gate.**  
-I review the draft, edit for tone and accuracy, and move it to a “Ready for Client” folder. The agent does not send anything directly to a client without my approval.
-
-## Numbers from my practice
-
-Before agents, a standard blog post took me about five hours from brief to first draft. Now the agent produces a sourced draft in roughly forty-five minutes, and I spend another hour editing. That is a 75 percent reduction in pre-delivery time. Because of that capacity, I have added two retainer clients per month while keeping my weekly hours flat.
-
-## One honest limitation
-
-Agents are confident about wrong facts. I have caught an agent inventing a competitor’s pricing tier and misstating a client’s founding year. Because of that, I never send agent-generated content to a client without fact-checking every claim, and I treat the agent’s output as a rough draft rather than a finished product.
-
-If you are considering this, start with one repeatable deliverable—such as a newsletter draft or a project audit—and build the agent around that single task before expanding to other services.
+By treating the AI as a specialized assistant, I can take on more repeatable jobs without expanding my personal workload. The token‑based pricing keeps my costs predictable, and the automation reduces manual hand‑offs. The only constant requirement is my attention to detail during the review stage, which I have learned to budget into every quote.
