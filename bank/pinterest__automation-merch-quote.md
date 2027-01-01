@@ -1,48 +1,38 @@
 # Automation merch quote
 
-# How I Automate Merch Quote Pins for Pinterest
+# Automating Quote Merch for Pinterest Pins
 
-I run a print-on-demand merch operation where Pinterest pins do the selling. I don’t design every pin by hand. I built a repeatable system that turns quote-based merchandise into scheduled Pinterest traffic, and I quote each project based on volume, not hours.
+I run a print-on-demand merch system that turns short quotes into Pinterest design pins and funnels traffic to shirts, mugs, and tote bags. Instead of designing every pin by hand, I batch the work once and let the system keep posting. Here is the exact workflow I use, the tools I rely on, and the one trade-off you should expect.
 
-## The setup I use
+## Step 1: Build a quote library
 
-- **Canva Pro** for the master template and bulk image generation
-- **Printful** for fulfillment and mockups
-- **Etsy** as the storefront where pins land
-- **Tailwind** for scheduling pins to Pinterest boards
-- **Google Sheets** to track quotes, product SKUs, and pin URLs
+I start with a spreadsheet of 30 to 60 quotes per batch. I stick to public-domain lines or original short phrases under 12 words. Long quotes break on mobile Pinterest feeds. I tag each row by niche—fitness, minimalism, pet ownership, gardening—so I can group pins to specific boards later.
 
-## Step-by-step workflow
+## Step 2: Create one master template
 
-**1. Pick one narrow niche.**  
-I do not design generic “inspirational quote” merch. I pick a specific audience—veterinary techs, night-shift nurses, plant collectors—and collect 20 to 30 quotes that speak directly to that group. Each quote goes into a spreadsheet with columns for text, author attribution, and product type (mug, tote, tee).
+In Canva, I build a single template at 1000 by 1500 pixels, which is the standard 2:3 Pinterest pin ratio. The layout has:
 
-**2. Build a single master template.**  
-I create one Canva template at 1000 × 1500 pixels, which is the 2:3 vertical ratio Pinterest prefers. I lock the layout, set two font pairings, and define three colorways. The template has one text box for the quote and one image frame for the product mockup.
+- A bold sans-serif headline for the quote
+- A muted background shape behind the text for contrast
+- A product mockup placeholder at the bottom
+- My shop URL in small text at the bottom edge
 
-**3. Bulk-generate the designs.**  
-Using Canva’s Bulk Create feature, I upload the spreadsheet and connect the quote column to the text box. Canva spits out 20 to 30 finished pin images in minutes. I then swap in the corresponding Printful mockup for each product so the pin shows the actual merch, not just text on a blank background.
+I duplicate this template for every quote, swap the text, change the accent color to match the niche, and export PNG files. A batch of 40 designs takes me about two hours.
 
-**4. List and connect the product.**  
-I push each design to Printful, set a retail price, and draft the Etsy listing. I copy the product URL.
+## Step 3: Connect to print-on-demand
 
-**5. Schedule pins in batches.**  
-In Tailwind, I upload the batch of pin images, write one title and one description template per niche, and insert the Etsy URL. I schedule pins across relevant boards at intervals—usually four to six pins per design spread over two to three weeks. I do not pin all at once; Pinterest rewards consistent, spaced-out activity.
+I upload the winning designs to Printify and attach them to products—usually a unisex cotton tee, a ceramic mug, and a canvas tote. I set retail prices so I keep roughly $6 to $12 profit per shirt after production and shipping costs. Each product gets a title that repeats the quote plus a keyword like "minimalist gift" or "gym motivation."
 
-## How I quote this work
+## Step 4: Automate the pin schedule
 
-When a client asks me to set up this system, I quote per project tier:
+I use Make to pull rows from my spreadsheet and push them to Tailwind, which queues pins to my Pinterest boards. I schedule 5 to 10 pins per day, spaced across morning and evening slots. Each pin links directly to the product page in my shop. I rotate designs so the same quote does not appear twice in a seven-day window.
 
-- **Starter:** 25 designs, one niche, five product types — $350
-- **Standard:** 50 designs, two niches, ten product types — $650
-- **Advanced:** 100 designs, three niches, full board setup and 90-day pin schedule — $1,200
+## Step 5: Track what sells
 
-These prices include template creation, bulk image generation, mockup integration, and pin scheduling. They do not include ongoing ad spend or monthly platform subscriptions.
+After 30 days, I check Pinterest Analytics and Printify order data. I look for pins with an outbound click rate above 0.2 percent and products with at least one sale. I archive the underperforming quotes and double down on the niches that convert, creating new batches around those themes.
 
 ## The honest limitation
 
-The biggest trade-off is that bulk-generated quote pins can start to look similar across niches. If you do not invest in strong copy and tight audience targeting, the pins blend into the rest of Pinterest and click-through rates stay low. Automation handles the production; it does not replace the need for a distinct point of view.
+This system is not passive from day one. The upfront work—building templates, setting up automation rules, and designing mockups—takes several hours before the first pin goes live. If you stop making new designs, traffic and sales will slowly decline because Pinterest rewards fresh content. It is semi-automated, not set-and-forget.
 
-## What makes it sustainable
-
-Once the template and spreadsheet exist, adding a new niche takes hours, not days. I can rerun the same system with different quotes and mockups indefinitely. The pins keep working after they are published, which means the front-loaded effort pays off over months rather than days.
+If you want to scale, repeat the batch process monthly and keep your quote library growing. The pins keep working as long as the designs stay visible and the products remain listed.
