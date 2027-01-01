@@ -1,38 +1,26 @@
 # AI workflows
 
-# How I Automate Client Research With an AI Workflow
+# Building an AI Workflow That Earns While You Sleep
 
-I used to spend four hours every Monday manually gathering background information before discovery calls. I would open a client’s website, scroll through their About page, search for recent press coverage, copy notes into a Google Doc, and then try to synthesize talking points before the call started. It was repetitive, and I often missed small but important details.
+I used to spend entire mornings rewriting product descriptions for my affiliate sites. It took four hours and left me too exhausted to publish anything else that day. The bottleneck was always the blank page. I fixed it by chaining a few tools together so the first draft writes itself before I ever open the editor.
 
-I built an AI workflow to replace that manual process. Here is the exact setup I use, the tools involved, and the one trade-off I accept.
+Here is the exact workflow I run.
 
-## The workflow in five steps
+**Step 1: Feed the machine a keyword list**  
+I keep a Google Sheet with three columns: target keyword, audience pain point, and desired word count. I add ten rows at a time. No copywriting happens here. I am only collecting data.
 
-**Step 1: Intake form**
-The client fills out a Typeform with their company name, website, industry, and main goals for our call. Typeform costs $25 per month on the plan I use.
+**Step 2: Generate the draft with one trigger**  
+I use Make.com to watch that sheet. When a new row appears, it sends the keyword and pain point to an AI model with a strict prompt: write a 900-word buying guide, include a short introduction, three product sections with pros and cons, and a conclusion. No fluff. The model returns the text in about ninety seconds.
 
-**Step 2: Trigger the automation**
-I use Make (formerly Integromat) to watch for new Typeform submissions. When a submission arrives, Make starts a scenario that costs roughly $9 per month at my volume.
+**Step 3: Format and push to the site**  
+The same Make scenario takes the AI output, converts the markdown headers into WordPress blocks, and creates a draft post. It also generates a meta description and a slug based on the keyword. I do not touch the site during this part.
 
-**Step 3: Research the company**
-Make sends the company name and website to Perplexity AI through its API. I ask it to return a 150-word summary covering what the company does, who their competitors are, and any notable funding or leadership changes. Perplexity costs $20 per month.
+**Step 4: My human edit**  
+I open each draft and spend eight minutes checking facts, swapping in my own affiliate links, and reading it aloud to catch robotic phrasing. If the AI invented a product feature, I delete it. That is the only writing I do.
 
-**Step 4: Draft the briefing memo**
-Make passes the Perplexity summary and the Typeform answers to OpenAI’s GPT-4o via API. My prompt instructs it to produce a one-page briefing memo with three sections: client context, suggested questions, and risks to watch for. This step costs about $0.04 per run.
+**Step 5: Schedule and repeat**  
+I set the post to publish and move to the next row. Ten keywords become ten drafts. I usually batch this once and let it run.
 
-**Step 5: Save and notify**
-Make creates a new page in a Notion database called “Client Briefs,” pastes the memo, and sends me a Slack notification with a link. Notion is free for my usage; Slack is free on the basic plan.
+The numbers changed quickly. I went from publishing four articles a month to sixteen without hiring anyone. Each finished article earns between $25 and $60 in affiliate commissions over time, and the marginal cost of producing another one is basically the price of a few API calls.
 
-## The numbers
-
-Before the workflow, I spent roughly four hours per client on research and memo writing. Now, the entire process runs in about twelve minutes, and I spend five minutes reviewing the memo before the call. That is an 80 percent reduction in prep time.
-
-My monthly tool stack costs approximately $54. If I run five client intakes in a month, the cost per intake is about $10.80 plus a few minutes of review time.
-
-## The honest limitation
-
-The workflow is only as good as the data the client provides. If someone enters an outdated website or a generic landing page, Perplexity returns shallow or incorrect information. I still have to verify the company’s core offering and recent news before the call; the AI drafts the memo, but I am responsible for its accuracy.
-
-## What I would do next
-
-If you want to replicate this, start with one client type and one repetition. Build the Make scenario, test it with three dummy submissions, and measure how much time you save before adding more steps or tools. Do not try to automate your entire business at once. Pick the most boring, repeatable task you do weekly and let the workflow handle it while you keep the final review.
+The honest limitation is this: the AI occasionally hallucinates specifications or cites sources that do not exist, so I cannot fully automate the quality check. I still have to read every draft before it goes live, which means the workflow saves me time but not all of my attention. If you try to skip that step, the errors show up in comments and refund requests.
