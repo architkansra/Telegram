@@ -1,66 +1,61 @@
 # Automation side hustles
 
-# Three Automation Side Hustles I Actually Ran From My Laptop
+# The Automation Side Hustle That Actually Paid Me (And the One That Didn't)
 
-I didn’t get into automation because I loved productivity frameworks. I got into it because I was spending roughly twelve hours a week copying leads out of a web form, pasting them into a CRM, and then emailing the same follow-up message to each one.
+I started selling automations on the side three years ago, and I've made roughly $14,000 doing it. That's not life-changing money, but it's consistent, and it came from nights-and-weekends work that didn't burn me out. The part I don't see discussed enough: most of the automation "business" advice online is written by people selling courses about selling automations. Here's what the work actually looks like from the practitioner side.
 
-Once I automated that sequence, I realized the same pattern existed in almost every small business I talked to: a human was acting as glue between two tools that already had APIs.
+## What I actually sell
 
-These are the three automation side hustles that produced real income for me, with the tools, pricing, and failure modes included.
+I don't sell "AI automation consulting." I sell two specific, narrow deliverables:
 
-## 1. Workflow audits for small businesses
+1. **Zapier/Make.com rebuilds for agencies.** A marketing agency has a Frankenstein of Zaps connecting HubSpot, Slack, Google Sheets, and their project tool. Things break. I audit the whole thing, rebuild it with error handling and logging, document it, and charge a flat fee. Typical project: 6-12 hours of work, $400-$900.
+2. **Python scripts for one-off data tasks.** A recruiter wants to scrape a niche job board daily and email them a digest. A real estate investor wants every new listing in three zip codes dropped into a Google Sheet with a rent estimate. These are ugly, single-purpose scripts. $150-$350 each.
 
-This is the easiest service to sell because the client can usually name the pain immediately.
+I used to also offer "custom automation retainers" — monthly fees to maintain and tweak things. I stopped. The revenue was predictable but the scope creep was relentless, and I was effectively on call for $200/month per client. Not worth it for side-hustle hours.
 
-A typical engagement starts with a 45-minute call. I ask them to screen-share the exact process they hate most. Then I map it into four buckets:
+## How I find clients
 
-- Input: where the data starts
-- Decision: what rule determines the next step
-- Action: what gets sent, created, or updated
-- Exception: what happens when something is missing or wrong
+This is the part people skip. Automations are a solution looking for a problem. Nobody wakes up and searches "I need an automation." They search "how to move HubSpot contacts to Slack automatically" or "automate invoice reminders QuickBooks."
 
-Most “complex” processes are only complex because nobody wrote down the exceptions.
+So I write. Specifically:
 
-After the map, I build the automation in Make or Zapier. A common stack is:
+- **Niche forum answers.** I'm active in a handful of communities where operators hang out — small agency owner groups, real estate investing forums, recruiting communities. When someone complains about a manual process, I reply with a specific answer and mention I do this for a living. Roughly one in fifteen of those replies turns into a paid conversation.
+- **A small library of "how I built this" posts.** I have maybe a dozen short writeups of automations I've built (with client details scrubbed). They rank for long-tail queries. They bring in maybe two inbound leads a month. That's enough.
+- **Upwork, selectively.** I take Upwork work only when the job description is specific and the budget is stated. "Need someone to automate our reporting" with no budget listed is a waste of a proposal. "Need a Zapier flow that pulls Meta ad spend into a Google Sheet daily, $300 budget" — that's a real job with a real buyer.
 
-- Typeform or Jotform for intake
-- Google Sheets or Airtable as the temporary source of truth
-- HubSpot, Pipedrive, or a niche CRM as the final destination
-- Gmail, Slack, or SMS for notifications
-- Make for branching logic, retries, and formatting
+I don't do cold outreach. I'm bad at it and the conversion is terrible for this kind of work.
 
-I price this as a fixed project, usually $400 to $1,200 for the first workflow, depending on the number of branches and external systems involved. If the client wants ongoing maintenance, I charge $75 to $150 per month for monitoring, small changes, and fixing broken connections when a vendor changes a field name.
+## The tech stack that actually matters
 
-The deliverable I always include is a one-page runbook. It lists every module, every credential owner, and what to check when an alert fires. Clients rarely read it, but when a key employee leaves, it becomes the reason they keep paying.
+I've used a lot of tools. Here's what survived:
 
-The limitation: clients will ask you to automate a broken process. If the sales team enters garbage data into a form, the automation will politely move garbage faster. I now require one week of clean manual data before I touch anything.
+- **Make.com over Zapier for anything complex.** Zapier is faster to build in for simple flows, but the moment you need branching, error handling, or data transformation, Make's visual scenario builder saves hours. Pricing is also friendlier for multi-step flows. I still use Zapier for clients who already have it and don't want to migrate.
+- **Python with `requests`, `pandas`, `gspread`, and `playwright`.** Playwright for scraping dynamic sites, gspread for Google Sheets. I don't use Selenium anymore — Playwright is faster and less flaky.
+- **n8n for self-hosted clients.** Only two clients have wanted this. It's a good tool but the self-hosting overhead is real, and I only recommend it when data privacy is a hard constraint.
+- **Notion for documentation.** Every deliverable includes a Notion page: what it does, how to run it, what to do when it breaks, credentials location. This single thing reduced my support load by about 80%.
 
-## 2. Lead research and enrichment pipelines
+## Pricing: what I got wrong for a long time
 
-This one looks like “data scraping” from the outside, but the value is not in collecting data. The value is in turning messy public information into a list a sales rep can actually use.
+I used to price by the hour. $45/hour. Terrible idea. Clients would micromanage, scope would balloon, and my effective rate would crater.
 
-I’ve built pipelines that pull public business listings, remove duplicates, normalize phone numbers, verify email addresses, and export a clean CSV. The tools change by project, but a representative stack is:
+I switched to flat-fee project pricing with a defined scope and a stated number of revisions. The work didn't change; the money got better, and clients were happier because they knew what they were paying.
 
-- Python with requests and BeautifulSoup for collection
-- pandas for deduplication and normalization
-- Hunter.io or a similar email verification API
-- Google Sheets API for delivery
-- A small logging layer so failed rows are visible instead of silently dropped
+The other thing I got wrong: charging for discovery. I used to do free 30-minute calls. Half of them were people who wanted free consulting and had no budget. Now I charge $50 for a discovery session, credited toward the project if they proceed. This filters out roughly 70% of tire-kickers and doesn't seem to deter real buyers.
 
-I charge per verified lead, usually $0.15 to $0.40 depending on volume and difficulty. A 2,000-lead job at $0.25 is $500 of revenue, but the real work is in the edge cases: businesses with no website, listings with stale phone numbers, and duplicate entries across directories.
+## The honest limitation
 
-The workflow I use is boring on purpose:
+Here it is: **automation side hustles don't scale without becoming a real business.** Every hour is billable. There's no passive income. The "build once, sell many times" dream is mostly marketing — my scripts are too specific to one client's setup to resell, and generic templates compete with free YouTube tutorials. I've tried packaging a couple of common flows as templates on a marketplace. Total revenue: about $90. The marketplace takes 50% and the support burden for a $15 template is the same as for a $400 project.
 
-1. Collect raw records into a staging table.
-2. Normalize names, domains, and phone numbers.
-3. Deduplicate by domain first, then by normalized phone number.
-4. Verify emails only after deduplication, so I don’t pay for checks I don’t need.
-5. Export valid rows and send a separate “rejected rows” file with reasons.
+If you want passive income, this isn't it. If you want a side hustle that pays well per hour, builds a skill that compounds, and has steady demand, it is.
 
-That rejected-rows file is the part clients remember. It tells them why 300 records were excluded instead of making them wonder where the leads went.
+The trade-off I made peace with: I cap this at roughly 10 hours a week. Above that, I'm running a consulting practice, not a side hustle, and I'd rather keep my day job's stability. That cap means I turn away work, which feels wrong but keeps the thing sustainable.
 
-The honest trade-off: this work sits close to spam territory if the client uses it badly. I now ask how the list will be used before I quote the job. If the answer is “we’re going to blast 10,000 cold emails,” I pass. If the answer is “our reps will research each account and personalize outreach,” I’m interested.
+## If you're starting from zero
 
-## 3. Scheduled reporting and internal dashboards
+1. Pick one tool. Make.com is the best starting point — visual, forgiving, generous free tier.
+2. Pick one industry. Don't be "an automation person." Be "the person who automates things for [specific niche]."
+3. Build three portfolio pieces on your own accounts, with real data, documented publicly. Screenshots and a Loom walkthrough beat a resume.
+4. Answer questions in two communities for a month before mentioning you charge money. Build reputation first.
+5. Charge flat fees from project one. Don't "start low to build a portfolio." Your first client at $400 teaches you more than ten projects at $50.
 
-This is less
+The boring truth:
